@@ -1,0 +1,182 @@
+
+<p-toast position="top-center" key="tc"></p-toast>
+<form [formGroup]="FGleads">
+    <div style="margin-top: 15px"></div>
+
+    <div style="margin-top: 15px"></div>
+
+    <div class="row m-0 flex-fill justify-content-end">
+        <button class="col-md-3  uploadbtn" type="button" mat-flat-button (click)="btnUploaddLead()"> <img src="assets/images/upload.svg" /> {{'uplod_lead' |
+            translate}}</button>
+        <button class=" col-md-3 addbtn" type="button" mat-flat-button (click)="btnAddLead()">+ {{'add_lead' |
+            translate}}</button>
+    </div>
+
+    <div style="margin-top: 15px"></div>
+    <div class="row m-0" style="background-color:transparent; padding-left: 2.5em; padding-right: 1em;">
+        <div class="col-lg-12">
+
+
+            <p-table #dt1 dataKey="id" [rows]="25" [value]="this.leadsAllnewList" [showCurrentPageReport]="true"
+                [paginator]="true" [globalFilterFields]="['firstName','lastName','phoneNumber','emailID','productInterested','dateforContact']" sortField="leadID" [sortOrder]="-1" (onFilter)="fnTableRecord($event,dt1)">
+
+
+
+                <ng-template pTemplate="caption">
+                    <div class="flex">
+                        <span class="p-input-icon-left ml-auto">
+                            <mat-form-field class="search-form">
+                                <mat-label>{{'search'|translate}}</mat-label>
+                                <input matInput pInputText type="text" [disabled]="visibility" #txtname
+                                (input)="fnInputSerach(txtname.value,true,dt1)"
+                                    (input)="dt1.filterGlobal(txtname.value, 'contains')"
+                                    placeholder="{{'fst_lst_phn_email_pdt'|translate}}" />
+                            </mat-form-field>
+                        </span>
+
+                        <mat-checkbox class="show" formControlName="searchFormControl" #chkshowall
+                        (change)="fnCheckShowall(chkshowall.checked,dt1)"
+                            (change)="visibility==true && txtname.value='' ">
+                            {{'shw_al'|translate}}
+                        </mat-checkbox>
+
+
+
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr class="head">
+                        <th>{{'srno' | translate}}
+                        </th>
+
+                        <th pSortableColumn="firstName">{{'fst_name' | translate}}<p-sortIcon field="firstName">
+                            </p-sortIcon>
+                            <p-columnFilter type="text" field="firstName" display="menu"></p-columnFilter>
+
+                        </th>
+
+                        <th pSortableColumn="lastName">{{'lst_name' | translate}}<p-sortIcon field="lastName">
+                            </p-sortIcon>
+                            <p-columnFilter type="text" field="lastName" display="menu"></p-columnFilter>
+
+                        </th>
+
+                        <th pSortableColumn="phoneNumber">{{'phno' | translate}}<p-sortIcon field="phoneNumber">
+                            </p-sortIcon>
+                            <p-columnFilter type="text" field="phoneNumber" display="menu"></p-columnFilter>
+
+                        </th>
+
+                        <th pSortableColumn="emailID">{{'mail' | translate}}<p-sortIcon field="emailID">
+                            </p-sortIcon>
+                            <p-columnFilter type="text" field="emailID" display="menu"></p-columnFilter>
+
+                        </th>
+
+                        <th pSortableColumn="dateforContact">{{'date_contact' | translate}}<p-sortIcon
+                                field="dateforContact">
+                            </p-sortIcon>
+                            <p-columnFilter type="text" field="dateforContact" display="menu"></p-columnFilter>
+
+                        </th>
+
+                        <th pSortableColumn="timeforContact">{{'time_contact' | translate}}<p-sortIcon
+                                field="timeforContact">
+                            </p-sortIcon>
+                            <p-columnFilter type="text" field="timeforContact" display="menu"></p-columnFilter>
+
+                        </th>
+
+                        <th pSortableColumn="productInterested">{{'pdt_intrstd' | translate}}<p-sortIcon
+                                field="productInterested">
+                            </p-sortIcon>
+                            <p-columnFilter type="text" field="productInterested" display="menu"></p-columnFilter>
+
+                        </th>
+
+                        <th>{{'status' | translate}}
+
+                        </th>
+
+                        <th>{{'details' | translate}}
+
+                        </th>
+
+
+                    </tr>
+                </ng-template>
+
+
+
+                <ng-template pTemplate="body" let-rowIndex="rowIndex" let-leadsList>
+                    <tr class="content" [hidden]="!this.datavisibilty">
+                        <td>
+                            <span class="p-column-title">srno</span>
+                            <span> {{rowIndex+1}}</span>
+                        </td>
+
+
+                        <td>
+                            <span class="p-column-title">FirstName</span>
+                            <span>{{leadsList.firstName}}</span>
+                        </td>
+
+
+                        <td>
+                            <span class="p-column-title">LastName</span>
+                            <span>{{leadsList.lastName}}</span>
+                        </td>
+
+
+                        <td>
+                            <span class="p-column-title">Phone No</span>
+                            <span>{{leadsList.phoneNumber}}</span>
+                        </td>
+
+
+                        <td>
+                            <span class="p-column-title">Email ID</span>
+                            <span>{{leadsList.emailID}}</span>
+                        </td>
+
+
+                        <td>
+                            <span class="p-column-title">Date for Contact</span>
+                            <span>{{leadsList.dateforContact}}</span>
+                        </td>
+
+
+                        <td>
+                            <span class="p-column-title">Time for Contact</span>
+                            <span>{{leadsList.timeforContact}}</span>
+                        </td>
+
+
+                        <td>
+                            <span class="p-column-title">Product Interested</span>
+                            <span>{{leadsList.productInterested}}</span>
+                        </td>
+
+                        <td>
+                            <span class="p-column-title">Status</span>
+                            <span *ngIf="leadsList.status=='Interested'" style="background-color:#459DD2;padding: 7px;border-radius: 20px;">{{leadsList.status}}</span>
+                            <span *ngIf="leadsList.status=='Waiting'" style="background-color:#D9EBF7;padding: 7px;border-radius: 20px;">{{leadsList.status}}</span>
+                            <span *ngIf="leadsList.status=='Reflecting'" style="background-color:#FFF1C6;padding: 7px;border-radius: 20px;">{{leadsList.status}}</span>
+                            <span *ngIf="leadsList.status=='Abandoned'" style="background-color:#FFBE00;padding: 7px;border-radius: 20px;">{{leadsList.status}}</span>
+                            <span *ngIf="leadsList.status=='Not Interested'" style="background-color:#FF0000;padding: 7px;border-radius: 20px;">{{leadsList.status}}</span>
+                        </td>
+
+                        <td>
+                            
+                          
+                            <a class="view hover" (click)="fnView(leadsList.leadID)">{{'view'|translate}}</a>
+                        </td>
+
+
+                    </tr>
+                </ng-template>
+
+            </p-table>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,45 @@
+<div style="margin-top: 15px"></div>
+
+<div style="overflow: hidden;">
+<div class="row m-0 flex-fill headng">
+    <label style=" margin-left:2.5em;">{{'frqntly_ask_que'|translate}}</label>
+</div>
+<div style="margin-top: 15px"></div>
+
+<div  *ngFor="let details of faqTypeInfoList" class="row m-0 ">
+  
+    <!-- <button class="add_btn col-md-1" mat-stroked-button>{{details.name}}</button> -->
+
+    <div >
+       
+    <mat-list class="heading" style="margin-left: 3em;cursor: pointer;" (click)="btnFaqname(details.name)"> 
+    
+        {{details.name}} 
+
+     
+<img src="assets\images\chevron_right.svg" style="position: relative;cursor: pointer;" (click)="btnFaqname(details.name)">
+</mat-list>
+</div>
+    
+   
+<!-- 
+<div style="margin-left:1em;margin-right:1em;" *ngFor="let faqdetail of details.faqSectionInfoList">
+
+    <div style="margin-top: 15px ;margin-left:1em">{{faqdetail.sectionName}}</div>
+
+    <div *ngFor="let faqinfo of faqdetail.faqList">
+        <mat-accordion multi>
+            <mat-expansion-panel class="color answer">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="question">
+                     {{faqinfo.faqQuestionEnglish}}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+
+                {{faqinfo.faqResponseEnglish}}
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+    <hr class="accordion">
+</div> -->
+</div>

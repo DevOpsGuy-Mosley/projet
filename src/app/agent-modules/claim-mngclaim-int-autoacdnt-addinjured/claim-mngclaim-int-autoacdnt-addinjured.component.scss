@@ -1,0 +1,52 @@
+h4 {
+    padding-left: 1em;
+    padding-right: 2.5em;
+    font-family:'AllianzNeo-Light';
+    font-weight: 700;
+    font-size: 16px;
+  }
+  p{
+    padding-left: 1em;
+    padding-right: 2.5em;
+    font-family:'AllianzNeo-Light';
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .cancelbtn {
+    color: white;
+    background-color: #017d8c;
+    // margin-left: 80em;
+    margin-top: 30px;
+    height:33px !important;
+    font-size: 12px;
+    font-family:'AllianzNeo-Light';
+    overflow: hidden;
+    width:12%;
+  }
+
+.updatebtn {
+      background-color: #017d8c;
+      color: white;
+      margin-left:2em;
+      margin-top: 30px;
+      height:33px !important;
+      font-size: 12px;
+      font-family:'AllianzNeo-Light';
+      overflow: hidden;
+      width:12%;
+  
+}
+div{
+  font-family:'AllianzNeo-Light';
+}
+
+::ng-deep {
+    .mat-form-field .mat-form-field-flex{
+      background-color: transparent;       
+      font-family:'AllianzNeo-Light';
+      font-weight:700; 
+      margin-top: .5em;
+      font-size: 13px;
+    
+    }   
+}

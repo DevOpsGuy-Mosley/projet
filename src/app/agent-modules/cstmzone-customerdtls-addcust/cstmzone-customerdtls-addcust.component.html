@@ -1,0 +1,177 @@
+<!-- <form [formGroup]="myFormAddNewCustmr"> 
+    <div style="margin-top: 15px;"></div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+        <h5 class="header">
+            {{'add_nw_cust' | translate}}
+        </h5>
+    
+    </div>
+    
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+    
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'fst_name' | translate}}</mat-label>
+            <input matInput placeholder="type here" type="text">
+    
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'lst_name' | translate}}</mat-label>
+            <input matInput placeholder="type here" type="text">
+    
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'dob' | translate}}</mat-label>
+            <input matInput (click)="pickerdob.open()" (keydown)="false" autocomplete="off" [matDatepicker]="pickerdob" >
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                    {{'req_field' | translate}}
+                  </mat-error>
+            <mat-datepicker-toggle matSuffix [for]="pickerdob">
+                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+            </mat-datepicker-toggle>
+            <mat-datepicker #pickerdob></mat-datepicker>
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'ph_no' | translate}}</mat-label>
+            <input matInput placeholder="type here" maxlength="10" type="text">
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                    {{'phno_required' | translate}}
+                </mat-error>
+                <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                    {{'phno_warn' | translate}}
+                </mat-error> 
+        </mat-form-field>
+    
+    
+    </div>
+    
+    
+    
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+    
+        
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'mail' | translate}}</mat-label>
+            <input matInput placeholder="type here" type="email">
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                    {{'email_required' | translate}}
+                </mat-error>
+                <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                   {{'en_valid_email'| translate}} 
+                </mat-error>
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'add_ln1' | translate}}</mat-label>
+            <input matInput placeholder="type here" type="text">
+    
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'add_ln2' | translate}}</mat-label>
+            <input matInput placeholder="type here" type="text">
+    
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'region' | translate}}</mat-label>
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                    {{'req_field' | translate}}
+                  </mat-error>
+    
+            <mat-select class="list_style" matNativeControl >
+                <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
+                <mat-option class="list_style" value="Bouaké">Bouaké</mat-option>
+                <mat-option class="list_style" value="Yamoussoukro">Yamoussoukro</mat-option>
+                <mat-option class="list_style" value="Korhog">Korhog</mat-option>
+                <mat-option class="list_style" value="Daloa">Daloa</mat-option>
+                <mat-option class="list_style" value="San Pedro">San Pedro</mat-option>
+            </mat-select>
+        </mat-form-field>
+    
+       
+    
+    </div>
+    
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+    
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'country' | translate}}</mat-label>
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                    {{'req_field' | translate}}
+                  </mat-error>
+    
+            <mat-select class="list_style" matNativeControl >
+                <mat-option class="list_style" value="gg">gg</mat-option>
+                <mat-option class="list_style" value="hh">hh</mat-option>
+            </mat-select>
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-6" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'coments' | translate}}</mat-label>
+            <input matInput placeholder="{{'type_here' | translate}}" type="text" >
+        </mat-form-field>
+    </div>
+    
+    <div style="margin-top: 15px;"></div>
+    
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+        <h5 class="header">
+            {{'add_exst_pol' | translate}}
+        </h5>
+    
+    </div>
+    
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+    
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'contract_no' | translate}}</mat-label>
+            <input matInput placeholder="type here" maxlength="10" type="text">
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                {{'phno_required' | translate}}
+            </mat-error>
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                {{'phno_warn' | translate}}
+            </mat-error> 
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'pdt_name' | translate}}</mat-label>
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                    {{'req_field' | translate}}
+                  </mat-error>
+    
+            <mat-select class="list_style" matNativeControl >
+                <mat-option class="list_style" value="aa">aa</mat-option>
+                <mat-option class="list_style" value="bb">bb</mat-option>
+            </mat-select>
+        </mat-form-field>
+    
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'plan_name' | translate}}</mat-label>
+            <mat-error *ngIf="myFormAddNewCustmr.invalid">
+                    {{'req_field' | translate}}
+                  </mat-error>
+    
+            <mat-select class="list_style" matNativeControl >
+                <mat-option class="list_style" value="gg">gg</mat-option>
+                <mat-option class="list_style" value="hh">hh</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+    <div class="row m-0 flex-fill">
+        <button class="justify-content-end addpolcybtn" mat-flat-button>{{'ad_pol' |
+            translate}}</button>
+    </div>
+    
+    <div class="row m-0 flex-fill justify-content-end">
+        <button (click)="onCancel()" mat-flat-button class="cancelbtn">{{'cancel' | translate}}</button>
+        <button mat-flat-button type="submit" class="submitbtn">{{'addd' | translate}}</button>
+    </div>
+   </form>
+ -->
+
+<p>La fonctionnalité d'Ajouter un nouveau client est actuellement en cours</p>

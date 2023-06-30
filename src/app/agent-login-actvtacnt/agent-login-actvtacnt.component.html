@@ -1,0 +1,186 @@
+<app-agent-login-headerbar></app-agent-login-headerbar>
+<p-toast position="bottom-center"></p-toast>
+<div style="margin-top: 15px"></div>
+<div style="overflow: hidden;" *ngIf="loginform">
+    <div class="header">
+        <div class="row m-0 flex-fill" style="justify-content: center;">
+            {{'agnt_valdn' | translate}}
+        </div>
+    </div>
+
+    <div class="row" style="justify-content: center;">
+        <mat-card class="login-form mat-elevation-z5">
+
+            <mat-card-content>
+
+                <div style="margin-left: 2.5em;margin-right: 2.5em;margin-top:1em;">
+                    <div class="row m-0 flex-fill">
+                        <h1 class="heading">{{'valdt_mail_phno' | translate}}</h1>
+                    </div>
+                    <div class="row m-0 flex-fill">
+                        <p class="sub_heading">
+                            {{'enter_verify' | translate}}
+                        </p>
+                    </div>
+
+                    <form [formGroup]="myFormLogin" (ngSubmit)="myFormLogin.valid && onVerify()">
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <mat-form-field appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>{{'email' | translate}}</mat-label>
+                                <input matInput type="email" placeholder="{{'type_here' | translate}}"
+                                    formControlName="emailFormControl">
+                                <mat-error *ngIf="myFormLogin.invalid">
+                                    {{'req_field' | translate}}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <mat-form-field appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>{{'phone_no' | translate}}</mat-label>
+                                <input matInput  type="tel" pattern="[0-9]*" placeholder="{{'type_here' | translate}}"
+                                    formControlName="phoneFormControl">
+                                <mat-error *ngIf="myFormLogin.invalid">
+                                    {{'req_field' | translate}}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <mat-form-field appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>{{'agent_code' | translate}}</mat-label>
+                                <input matInput  type="text" placeholder="{{'type_here' | translate}}"
+                                    formControlName="agentCodeFormControl">
+                                <mat-error *ngIf="myFormLogin.invalid">
+                                    {{'req_field' | translate}}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <button mat-flat-button type="submit" class="genbtn" [disabled]="!myFormLogin.valid"
+                               >{{'verify' | translate}}</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div style="margin-top: 15px"></div>
+<div style="overflow: hidden;" *ngIf="actForm">
+    <div class="header">
+        <div class="row m-0 flex-fill" style="justify-content: center;">
+            {{'agent_actn' | translate}}
+        </div>
+    </div>
+
+    <div class="row" style="justify-content: center;">
+        <mat-card class="login-form mat-elevation-z5">
+
+            <mat-card-content>
+
+                <div style="margin-left: 2.5em;margin-right: 2.5em;margin-top:1em;">
+                    <div class="row m-0 flex-fill">
+                        <h1 class="heading">{{'act_acnt' | translate}}</h1>
+                    </div>
+                    <div class="row m-0 flex-fill">
+                        <p class="sub_heading">
+                            {{'gent_otp' | translate}}
+                        </p>
+                    </div>
+
+                    <form [formGroup]="myFormLogin" >
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <mat-form-field appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>{{'email' | translate}}</mat-label>
+                                <input matInput type="email" formControlName="emailFormControl" readonly>
+
+                            </mat-form-field>
+                        </div>
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <mat-form-field appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>{{'phone_no' | translate}}</mat-label>
+                                <input matInput  type="tel" pattern="[0-9]*" formControlName="phoneFormControl" readonly>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <button mat-flat-button class="genbtn" [disabled]="!myFormLogin.valid"
+                                (click)="onGenerate()">{{'gen_otp' | translate}}</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div style="margin-top: 15px"></div>
+<div style="overflow: hidden;" *ngIf="otpForm">
+    <div class="header">
+        <div class="row m-0 flex-fill" style="justify-content: center;">
+            {{'agent_actn' | translate}}
+        </div>
+    </div>
+
+    <div class="row" style="justify-content: center;">
+        <mat-card class="login-form mat-elevation-z5">
+
+            <mat-card-content>
+
+                <div style="margin-left: 2.5em;margin-right: 2.5em;margin-top:1em;">
+                    <div class="row m-0 flex-fill">
+                        <h1 class="heading">{{'act_acnt' | translate}}</h1>
+                    </div>
+                    <div class="row m-0 flex-fill">
+                        <h6 class="sub_heading">
+                            {{'entr_otp' | translate}}
+                        </h6>
+                    </div>
+
+                    <form [formGroup]="myFormOtp" (ngSubmit)="myFormOtp.valid && onActivate()">
+                        <div class="row m-0 flex-fill">
+                            <p [style.color]=this.emailerrorcolor class="sub_hdng">{{'entr_otp_mail' | translate}} </p>
+                        </div>
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <mat-form-field appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>OTP</mat-label>
+                                <input matInput type="password" formControlName="otponeFormControl">
+                            </mat-form-field>
+                            <mat-hint *ngIf="this.emailotp" style="color:red">{{'wrong' | translate}} OTP</mat-hint>
+                        </div>
+                        <div class="row m-0 flex-fill">
+                            <p [style.color]=this.emailerrorcolor class="sub_hdng">{{'entr_otp_phone' | translate}} </p>
+                        </div>
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <mat-form-field appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>OTP</mat-label>
+                                <input matInput type="password" formControlName="otptwoFormControl">
+                            </mat-form-field>
+                            <mat-hint *ngIf="this.emailotp" style="color:red">{{'wrong' | translate}} OTP</mat-hint>
+                        </div>
+
+
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <button mat-flat-button type="submit" class="genbtn" [disabled]="!myFormOtp.valid"
+                               >{{'actvte' | translate}}</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

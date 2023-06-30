@@ -1,0 +1,91 @@
+import { DatePipe } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { DateAdapter } from '@angular/material/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { Beneficiary } from '../models/commonDS';
+import { QuoteBuyServiceService } from '../services/quote-buy-service.service';
+
+@Component({
+  selector: 'app-quote-mngquote-buy-benfdtls-editpopup',
+  templateUrl: './quote-mngquote-buy-benfdtls-editpopup.component.html',
+  styleUrls: ['./quote-mngquote-buy-benfdtls-editpopup.component.scss']
+})
+export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
+
+  productcode:any;
+  mail:string='';
+  artblBenificiary:Beneficiary[]=[];
+  firstname:string='';
+  lastname:string='';
+
+  hideRequired: boolean = true;
+
+  FGEditBeneficiary = this.formBuilder.group({
+    firstnameFormControl: new FormControl('', [Validators.required],),
+    lastnameFormControl: new FormControl('', [Validators.required],),
+    genderFormControl: new FormControl('', [Validators.required],),
+    dobFormControl: new FormControl('', [Validators.required],),
+    relationFormControl: new FormControl('', [Validators.required],),
+    beneficyFormControl: new FormControl('', [Validators.required],),
+    emailFormControl: new FormControl('', [Validators.required,Validators.email,]),
+    phoneFormControl: new FormControl('', [Validators.required, Validators.pattern(("[0-9]\\d{9}"))]),
+  });
+
+
+  constructor(private formBuilder: FormBuilder,public dialogRef: MatDialogRef<any>,private datepipe:DatePipe,private quoteBuyServiceService:QuoteBuyServiceService,private dateAdapter: DateAdapter<Date>){ this.dateAdapter.setLocale('en-GB');}
+
+  ngOnInit(): void {
+    this.mail=this.quoteBuyServiceService.getemail();
+    this.firstname=this.quoteBuyServiceService.getfirstname();
+    this.lastname=this.quoteBuyServiceService.getlastname();
+    this.artblBenificiary = JSON.parse(sessionStorage.getItem('arbenificiarylife') || '');
+  
+  
+  this.artblBenificiary.forEach(element =>{
+    if(element.lastname==this.lastname && element.firstname==this.firstname){
+    this.FGEditBeneficiary.patchValue({
+      firstnameFormControl:element.firstname,
+      lastnameFormControl:element.lastname ,
+      genderFormControl: element.gender,
+      dobFormControl: element.birthdate,
+      relationFormControl:element.relationshipCode ,
+      beneficyFormControl: element.percentageOfDistribution,
+      emailFormControl:element.email ,
+      phoneFormControl: element.phone,
+
+
+    })
+      
+    }
+    })
+    }
+
+
+  btnUpdate(){
+
+
+    this.artblBenificiary = JSON.parse(sessionStorage.getItem('arbenificiarylife') || '');
+
+    this.artblBenificiary.forEach(element => {
+      if(element.lastname==this.lastname && element.firstname==this.firstname){
+        element.firstname = this.FGEditBeneficiary.value.firstnameFormControl;
+        element.lastname = this.FGEditBeneficiary.value.lastnameFormControl;
+        element.gender = this.FGEditBeneficiary.value.genderFormControl;
+        element.birthdate = this.FGEditBeneficiary.value.dobFormControl;
+        element.relationshipCode = this.FGEditBeneficiary.value.relationFormControl;
+        element.percentageOfDistribution = this.FGEditBeneficiary.value.beneficyFormControl;
+        element.email = this.FGEditBeneficiary.value.emailFormControl;
+        element.phone = this.FGEditBeneficiary.value.phoneFormControl;
+      }
+    })
+
+    sessionStorage.setItem('arbenificiarylife', JSON.stringify(this.artblBenificiary));
+    this.dialogRef.close(QuoteMngquoteBuyBenfdtlsEditpopupComponent);  
+  }
+
+  btnCancel(){
+    this.dialogRef.close(QuoteMngquoteBuyBenfdtlsEditpopupComponent);  
+  }
+
+}

@@ -1,0 +1,91 @@
+<div class="row m-0 flex-fill" style="background-color:transparent">
+    <div style="margin-top: .5em;background-color:transparent" class="col-lg-6" >
+        <mat-form-field class="search-form">
+            <mat-label>
+                {{'search_cust' | translate}}
+            </mat-label>
+            <input #inputSrch matInput placeholder="{{'search_pay_agent_placeholder' | translate}}">
+        </mat-form-field>
+        <span mat-fab style="margin-top: 1.5em; margin-left: 1.5em;" (click)="onClickSearch()">
+            <img src="assets/images/search.svg" width="50" height="50">
+        </span>
+    </div>
+
+</div>
+
+<div style="margin-top: 15px"></div>
+<div class="row m-0" style="background-color:transparent; padding-left: 2.5em; padding-right: 1em;">
+    <div class="col-lg-12">
+        <p-table styleClass="p-datatable-customers" [rows]="10" [autoLayout]="true" [paginator]="true">
+            <ng-template pTemplate="header">
+                <tr class="head">
+                    <th class="sr">{{'srno' | translate}}</th>
+                    
+                    <th pSortableColumn="">{{'pol_no' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'name' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'d_o_b' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'policy' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'pol_start_date' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'email' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th>{{'share_doc' | translate}}
+                    </th>
+
+                </tr>
+            </ng-template>
+
+
+
+            <ng-template pTemplate="body">
+                <tr>
+                    <td>
+                        <span class="p-column-title">srno</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Policy no</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Name</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">D.O.B</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Policy</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Policy Start Date</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Email</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Share Documents</span>
+                        <span></span>
+                    </td>
+
+
+                </tr>
+            </ng-template>
+
+        </p-table>
+    </div>
+</div>

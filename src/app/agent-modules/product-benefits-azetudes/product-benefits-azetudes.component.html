@@ -1,0 +1,52 @@
+<div class="common_margin"></div>
+<div>
+    <div class="row m-0 flex-fill label2">
+        <p style="font-weight:500;">{{'etudes_benefit1' | translate}}</p>
+    </div>
+    <div class="row m-0 flex-fill label2">
+        <p>{{'etudes_benefit2' | translate}}</p>
+    </div>
+</div>
+<div class="table_align">
+    <p-table [value]="data">
+        <ng-template pTemplate="header">
+            <tr class="head">
+                <th></th>
+                <th>{{'formula' | translate}} 1<br>Option 1</th>
+                <th>{{'formula' | translate}} 1<br>Option 2</th>
+                <th>{{'formula' | translate}} 2<br>Option 1</th>
+                <th>{{'formula' | translate}} 2<br>Option 2</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data>
+            <tr class="data">
+                <td>{{'etudes_benefit3' | translate}}</td>
+                <td>5 {{'years' | translate}}</td>
+                <td>7 {{'years' | translate}}</td>
+                <td>5 {{'years' | translate}}</td>
+                <td>7 {{'years' | translate}}</td>
+
+            </tr>
+            <tr class="data">
+                <td>{{'etudes_benefit4' | translate}}</td>
+                <td>250 000 CFA francs</td>
+                <td>250 000 CFA francs</td>
+                <td>500 000 CFA francs</td>
+                <td>500 000 CFA francs</td>
+            </tr>
+            <tr class="data">
+                <td>{{'etudes_benefit5' | translate}}</td>
+                <td>13 500 CFA francs</td>
+                <td>18 500 CFA francs</td>
+                <td>27 000 CFA francs</td>
+                <td>36 500 CFA francs</td>
+            </tr>
+
+
+        </ng-template>
+    </p-table>
+
+
+
+
+</div>

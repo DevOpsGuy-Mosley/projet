@@ -1,0 +1,427 @@
+import { Errors } from './commonDS';
+import { PeriodicityNonLife } from './subscriptionDS';
+
+export interface ApaQuoteCalcReq {
+  customerEmail: string;
+  agentEmail: string;
+  inputsAPAObj: InputsAPA;
+}
+
+export interface InputsAPA {
+  categorySP: SocioProfessionalCategory;
+  deathCapital: number;
+  disabilityCapital: number;
+  medicalFees: number;
+  email: string;
+  dateofBirth: string;
+  effectiveDate: string;
+  mainActivity: string;
+  sportPratice: boolean;
+  manualWork: boolean;
+  historiqueCouverture: boolean;
+  resiliationContrat: boolean;
+  raisonresiliation: string;
+}
+
+export enum SocioProfessionalCategory {
+  CLASS1,
+  CLASS2,
+  CLASS3,
+  CLASS4,
+  CLASS5,
+  CLASS6,
+}
+
+export interface ApaQuoteCalcResp {
+  categorySP: string;
+  classSP: string;
+  deathCapital: number;
+  disabilityCapital: number;
+  medicalFees: number;
+  deathPremium: number;
+  permanentDisabilityPremium: number;
+  medicalExpensesPremium: number;
+  annualPremium: number;
+  accessoryCompany: number;
+  tax: number;
+  premiumPaid: number;
+  effectiveDate: string;
+  endDate: string;
+  cotationNumber: string;
+  ageSouscripteur: string;
+}
+
+export enum ReasonForAPAInsuCancelation {
+  DEFAULT = 0,
+  RAISON1 = 1,
+  RAISON2 = 2,
+  RAISON3 = 3,
+  RAISON4 = 4,
+  RAISON5 = 5,
+}
+
+export interface SaveApaQuoteCalcValuesReq {
+  customerEmail: string;
+  tarificateurAPAObj: TarificateurAPA;
+  apaQuoteCalcReqObj: ApaQuoteCalcReq;
+}
+
+export interface TarificateurAPA {
+  categorySP: string;
+  classSP: string;
+  deathCapital: number;
+  disabilityCapital: number;
+  medicalFees: number;
+  deathPremium: number;
+  permanentDisabilityPremium: number;
+  medicalExpensesPremium: number;
+  annualPremium: number;
+  accessoryCompany: number;
+  tax: number;
+  premiumPaid: number;
+  effectiveDate: string;
+  endDate: string;
+  cotationNumber: string;
+  ageSouscripteur: string;
+}
+
+export interface SaveApaQuoteCalcValuesResp {
+  quoteID: number;
+  apiStatus: boolean;
+  apiErrorDtls: Errors;
+}
+
+export class CalcInputsMotor {
+  customerEmail: string;
+  inputsMotor: InputsMotor = {
+    profession: '',
+    energie: '',
+    motorPower: '',
+    legalQuality: '',
+    dmc: '',
+    valeurNeuve: 0,
+    valeurVenale: 0,
+    numberSeats: 0,
+    typeClient: '',
+    seniority: '',
+    periodicity: 0,
+    effectiveDate: '',
+    authorClaim: '',
+  };
+}
+
+export interface InputsMotor {
+  profession: string;
+  energie: string;
+  motorPower: string;
+  legalQuality: string;
+  dmc: string;
+  valeurNeuve: number;
+  valeurVenale: number;
+  numberSeats: number;
+  typeClient: string;
+  seniority: string;
+  periodicity: number;
+  effectiveDate: string;
+  authorClaim: string;
+}
+
+export enum MotorPower {
+  P0_FUEL,
+  P1_FUEL,
+  P2_FUEL,
+  P3_FUEL,
+  P4_FUEL,
+  P5_FUEL,
+  P6_FUEL,
+  P7_FUEL,
+  P8_FUEL,
+  P9_FUEL,
+  P10_FUEL,
+  P11_FUEL,
+  P12_FUEL,
+  PMG1_GASOLINE,
+  PMG2_GASOLINE,
+  PMG3_GASOLINE,
+  PMG4_GASOLINE,
+  PMG5_GASOLINE,
+  PMG6_GASOLINE,
+  PMG7_GASOLINE,
+  PMG8_GASOLINE,
+  PMG9_GASOLINE,
+  PMG10_GASOLINE,
+}
+
+export interface UnderwriterMotor {
+  periodicity: number;
+  annexeQuotationMotor: InfoQuotationMotor;
+  offer: OfferMotor;
+  accessory: MotorAccessory[];
+}
+export enum MotorType {
+  PHYSIQUE,
+  MORALE,
+}
+export interface InfoQuotationMotor {
+  profession: string;
+  motorPower: string;
+  energy: string;
+  dmc: string;
+  valeurNeuve: number;
+  valeurVenale: number;
+  numberSeats: string;
+  bonus: string;
+  redComm: string;
+  periodicity: PeriodicityNonLife;
+  motorType: MotorType;
+  categorie: string;
+  nbrFormule: string;
+  cotationNumber: string;
+}
+
+export interface OfferMotor {
+  formules: FormulesMotor[];
+}
+
+export interface FormulesMotor {
+  positionId: number;
+  formula: string;
+  premiumAnnualHT: number;
+  feesAccessory: number;
+  contributingAccessory: number;
+  taxes: number;
+  totalPremium: number;
+  amountFGA: number;
+  amountCEDEAO: number;
+  premiumTotalPayer: number;
+  primeRC: number;
+  soucrivableId: number;
+  soucrivable: string;
+  garanties: WarrantyMotor[];
+  assistance: AssistanceMotor[];
+  vehiculeOption: EquivalentMotor[];
+}
+
+export interface WarrantyMotor {
+  id: number;
+  garantie: string;
+  montant: number;
+  obligatoire: number;
+  indexGarOP: boolean;
+  refs: string;
+  mttc: number;
+  mtax: number;
+}
+
+export interface MotorAccessory {
+  from: string;
+  begin: number;
+  end: number;
+  fees: number;
+}
+
+export interface AssistanceMotor {
+  id: number;
+  indexAA: boolean;
+  assistance: string;
+  montant: number;
+  selectionnable: number;
+  refs: string;
+  mttc: number;
+  mtax: number;
+}
+
+export interface EquivalentMotor {
+  id: number;
+  indexVE: boolean;
+  libelle: string;
+  amount: number;
+  selectable: number;
+  refs: string;
+  mttc: number;
+  mtax: number;
+}
+
+export interface MotorTotalValuse {
+  totalPayPremium: number;
+  totalPublicLiabality: number;
+  totalPublicLiabalityobligatoire: boolean;
+  totalPublicLiabalityVisible: boolean;
+  totalDefence: number;
+  totalDefenceobligatoire: boolean;
+  totalDefenceVisible: boolean;
+  totalFire: number;
+  totalFireobligatoire: boolean;
+  totalFireVisible: boolean;
+  totalTheft: number;
+  totalTheftobligatoire: boolean;
+  totalTheftVisible: boolean;
+  totalBrokenGlass: number;
+  totalBrokenGlassobligatoire: boolean;
+  totalBrokenGlassVisible: boolean;
+  totalDamageAccident: number;
+  totalDamageAccidentobligatoire: boolean;
+  totalDamageAccidentVisible: boolean;
+  totalAnticipatedAppeal: number;
+  totalAnticipatedAppealobligatoire: boolean;
+  totalAnticipatedAppealVisible: boolean;
+  totalAFP: number;
+  totalAFPobligatoire: boolean;
+  totalAFPVisible: boolean;
+  totalSDAces: number;
+  totalSDAcesobligatoire: boolean;
+  totalSDAcesVisible: boolean;
+
+  totalPublicLiabalityChecked: boolean,
+  totalDefenceChecked: boolean,
+  totalFireChecked: boolean,
+  totalTheftChecked: boolean,
+  totalBrokenGlassChecked: boolean,
+  totalDamageAccidentChecked: boolean,
+  totalAnticipatedAppealChecked: boolean,
+  totalAFPChecked: boolean,
+  totalSDAcesChecked: boolean
+
+}
+export interface MotorTotalValuseAssistance {
+  totalRescue: boolean;
+  totalOxygen: boolean;
+  totalZen: boolean;
+  totalRelax: boolean;
+  totalRescueamount: number;
+  totalOxygenamount: number;
+  totalZenamount: number;
+  totalRelaxamount: number;
+}
+
+export interface MotorTotalValuseVechleoptions {
+  replacevehicle: boolean;
+  ConventionalValue: boolean;
+  eqlvalent: boolean;
+}
+
+export interface SaveAutoQuoteCalcValuesResp {
+  quoteID: number;
+  apiStatus: boolean;
+  apiErrorDtls: Errors;
+}
+
+export interface SaveMotorQutationReq {
+  customerEmail: string;
+  producttype: MotorProductType;
+  formulatype: MotorFormulaType;
+  plancode: number;
+  TotalPayPremium: number;
+  inputsMotor: InputsMotor;
+  selectedGaranties: GarantiesSelected;
+  selectedAsstandEq: AsstandEqSelected;
+  underwriterMotorObj: UnderwriterMotor;
+  underwriterMotorUserSelectedObj: UnderwriterMotor;
+}
+
+export interface AsstandEqSelected {
+  vehiclEquilant: boolean;
+  replacemnetVehicle: boolean;
+  conventionalValue: boolean;
+  asstnceSelectedType: MotorAssistanceType;
+}
+
+export enum MotorFormulaType {
+  AllRisk,
+  SimpleThird,
+  FullThird
+}
+
+export enum MotorAssistanceType {
+  Rescue,
+  Oxygen,
+  Zen,
+  Relax
+}
+
+export enum MotorProductType {
+  Motor,
+  Motorcycle
+}
+
+export interface GarantiesSelected {
+  publicliability: boolean;
+  defenseandAppeals: boolean;
+  fire: boolean;
+  theft: boolean;
+  brokenGlass: boolean;
+  sDAccessoryFlight: boolean;
+  anticipatedAppeal: boolean;
+  aFPTwin: boolean;
+  damageFromAccidents: boolean;
+}
+export interface CalcInputsMotorcycle {
+  customerEmail: string;
+  inputsMotorcycle: InputsMotorcycle;
+}
+
+export interface InputsMotorcycle {
+  profession: string;
+  cylinder: string;
+  typeClient: string;
+  periodicity: number;
+  seniority: string;
+  effectiveDate: string;
+  authorClaim: string;
+}
+
+export interface Motorcyclequotation {
+  garantie2roues: Garantie2roues[];
+  annexeQuotationMotorcycle: DevisMotorcycle;
+  formula: string;
+  typeClient: string;
+  premiumAnnualHT: number;
+  feesAccessory: number;
+  contributingAccessory: number;
+  taxes: number;
+  totalPremium: number;
+  amountFGA: number;
+  premiumTotalPayer: number;
+  cotationNumber: string;
+  nombreMois: string;
+  primeRC: number;
+  periodicity: PeriodicityNonLife;
+}
+
+export interface Garantie2roues {
+  acronym: string;
+  amount: number;
+  guarantee: string;
+  refs: string;
+}
+
+export interface DevisMotorcycle {
+  bonus: string;
+  cylinder: string;
+  profession: string;
+  redComm: string;
+}
+export interface SaveMotorcycleQutationReq {
+  customerEmail: string;
+  producttype: MotorProductType;
+  formulatype: MotorFormulaType;
+  plancode: number;
+  totalPayPremium: number;
+  inputsMotorcycle: InputsMotorcycle;
+  motorcyclequotationObj: Motorcyclequotation;
+}
+export interface ViewAutoQuoteResp {
+  plancode: number;
+  totalPayPremium: number;
+  inputsMotor: InputsMotor;
+  selectedGaranties: GarantiesSelected;
+  selectedAsstandEq: AsstandEqSelected;
+  apistatus: boolean;
+  apiErrorDtls: Errors;
+  formulatype: MotorFormulaType;
+}
+export interface ViewMotorcycleQuoteResp {
+  saveMotorcycleQutationIbj: SaveMotorcycleQutationReq;
+  apistatus: boolean;
+  apiErrorDtls: Errors;
+}

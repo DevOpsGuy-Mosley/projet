@@ -1,0 +1,62 @@
+
+.sharebtn{
+    font-size:14px ;
+    height: 33px !important;
+    width:5%;
+    margin-left:16em;
+    background-color: transparent;
+    font-family: AllianzNeo-SemiBold !important;
+    color: #017D8C;
+}
+.getquotebtn{
+  margin-left:.5em;
+    font-size: 14px;
+   position: relative;
+   width:5%;
+//   right: 200px;
+  bottom: 3px;
+    background-color: transparent;
+    font-family: AllianzNeo-SemiBold !important;
+    color: #017D8C;
+  
+  }
+.bodystyle{
+ font-family:'AllianzNeo-Light';
+ 
+}
+.heading{
+    font-family:'AllianzNeo-Light';
+    padding-left: 2.5em;
+}
+.etudes{
+   font-weight: 600;
+}
+.question{
+    font-weight: 600;
+}
+.color{
+    background-color: transparent;
+}
+.accordion{
+  color:#017D8C;
+  height:3px;
+}
+.label{
+    font-size: 16px;
+    font-family: 'AllianzNeo-Light'; 
+  }
+::ng-deep{
+    .mat-expansion-panel-header{
+        font-family: 'AllianzNeo-Light'; 
+
+    }
+    .mat-expansion-panel:not([class*='mat-elevation-z']) {
+        box-shadow: none;
+       
+    }
+    .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:not([aria-disabled='true']):hover { 
+        background: transparent; }
+    
+    
+   
+}

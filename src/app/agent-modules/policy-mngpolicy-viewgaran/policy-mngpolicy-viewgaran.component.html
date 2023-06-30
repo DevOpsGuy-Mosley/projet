@@ -1,0 +1,39 @@
+<form [formGroup]="myFormViewGarant">
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>
+                {{'garante'|translate}}
+            </mat-label>
+            <input matInput readonly formControlName="GarantFormControl">
+            <label class="modify" (click)="onModify()">
+                {{'modify' | translate}}
+            </label>
+        </mat-form-field>
+    </div>
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>
+                {{'assistance_formula' | translate}}
+            </mat-label>
+            <input matInput readonly formControlName="FormulaFormControl">
+            <label class="modify" (click)="onModify()">
+                {{'modify' | translate}}
+            </label>
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>
+                 {{'equvalnt_vehicle'| translate}}
+            </mat-label>
+            <input matInput readonly formControlName="EquvalntFormControl">
+            <label class="modify" (click)="onModify()">
+                {{'modify' | translate}}
+            </label>
+        </mat-form-field>
+
+
+
+    </div>
+
+</form>

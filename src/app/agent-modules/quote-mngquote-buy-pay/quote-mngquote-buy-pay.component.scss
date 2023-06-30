@@ -1,0 +1,47 @@
+*{
+  width: 600px;
+}
+.successheader {
+    color:#417505;
+    font-family: 'AllianzNeo-Light';
+    font-weight: 700;
+    text-align: center;
+  }
+  .header {
+    
+    font-family: 'AllianzNeo-Bold';
+    font-weight: 700;
+    
+    font-size:16px;
+  }
+  
+  .successsubheader {
+    font-size: 14px;
+    text-align: center;
+    font-family: 'AllianzNeo-Light';
+    margin-top: 10px;
+  }
+  .successheaderno  {
+    color:#417505;
+    font-family: 'AllianzNeo-Light';
+    font-weight: 700;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .donebtn{
+    background-color: #017d8c;
+    color: white;
+    margin-top: 30px;
+    margin-bottom: 2.5em;
+   
+    // margin-right:2em;
+    height:33px !important;
+    font-size: 12px;
+    font-family:'AllianzNeo-Light';
+    overflow: hidden;
+    width:12%;
+    padding-left: 1em;
+    padding-right: 1em;
+  }
+  

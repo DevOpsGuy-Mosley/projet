@@ -1,0 +1,117 @@
+<div class="row m-0 flex-fill" style="background-color:transparent">
+  <label>
+     {{'edit_beneficiary' | translate}}
+
+  </label>
+</div>
+<form [formGroup]="FGEditBeneficiary">
+<div class="row m-0 flex-fill" style="background-color:transparent">
+
+  <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label> {{'frst_nme' | translate}}</mat-label>
+      <input matInput class="color" formControlName="firstnameFormControl">
+  </mat-form-field>
+
+
+  <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label> {{'scnd_nme' | translate}}</mat-label>
+      <input matInput class="color" formControlName="lastnameFormControl">
+  </mat-form-field>
+
+
+  <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'gender' | translate}}</mat-label>
+      <mat-error *ngIf="FGEditBeneficiary.invalid">
+          {{'req_field' | translate}}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix >
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select class="list_style" matNativeControl formControlName="genderFormControl">
+        <mat-option class="list_style" value="Féminin">{{'female' | translate}}</mat-option>
+            <mat-option class="list_style" value="Masculin">{{'male' | translate}}</mat-option>
+      </mat-select>
+  </mat-form-field>
+
+
+
+  <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label> {{'dte_o_brth' | translate}}</mat-label>
+      <input matInput (click)="pickerdob1.open()" (keydown)="false" autocomplete="off" [matDatepicker]="pickerdob1"  formControlName="dobFormControl" >
+      <mat-error *ngIf="FGEditBeneficiary.invalid">
+          {{'req_field' | translate}}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix [for]="pickerdob1">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob1></mat-datepicker>
+  </mat-form-field>
+
+
+</div>
+
+<div class="row m-0 flex-fill" style="background-color:transparent">
+
+  <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label> {{'relatnshp' | translate}}</mat-label>
+
+      <mat-error *ngIf="FGEditBeneficiary.invalid">
+          {{'req_field' | translate}}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix >
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select class="list_style" matNativeControl formControlName="relationFormControl">
+        <mat-option class="list_style" value="Epouse">{{'wife' | translate}}</mat-option>
+        <mat-option class="list_style" value="Epoux">{{'husband' | translate}}</mat-option>
+        <mat-option class="list_style" value="Tante">{{'aunt' | translate}}</mat-option>
+        <mat-option class="list_style" value="Oncle">{{'uncle' | translate}}</mat-option>
+        <mat-option class="list_style" value="Mére">{{'mother' | translate}}</mat-option>
+        <mat-option class="list_style" value="Pére">{{'father' | translate}}</mat-option>
+        <mat-option class="list_style" value="Sœur">{{'sister' | translate}}</mat-option>
+        <mat-option class="list_style" value="Frère">{{'brother' | translate}}</mat-option>
+        <mat-option class="list_style" value="Cousine">{{'f_cousin' | translate}}</mat-option>
+        <mat-option class="list_style" value="Cousin">{{'cousin' | translate}}</mat-option>
+        <mat-option class="list_style" value="Grand Mére">{{'g_mother' | translate}}</mat-option>
+        <mat-option class="list_style" value="Grand Pére">{{'g_father' | translate}}</mat-option>
+        <mat-option class="list_style" value="Fille">{{'daughter' | translate}}</mat-option>
+        <mat-option class="list_style" value="Fils">{{'son' | translate}}</mat-option>
+        <mat-option class="list_style" value="Niéce">{{'niece' | translate}}</mat-option>
+        <mat-option class="list_style" value="Neveu">{{'nephew' | translate}}</mat-option>
+        <mat-option class="list_style" value="Petite Fille">{{'g_daughter' | translate}}</mat-option>
+        <mat-option class="list_style" value="Petit Fils">{{'g_son' | translate}}</mat-option>
+        <mat-option class="list_style" value="Autre">{{'othr' | translate}}</mat-option>
+
+      </mat-select>
+  </mat-form-field>
+
+
+  <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'benf_per' | translate}}</mat-label>
+      <input matInput class="color" formControlName="beneficyFormControl" type="number">
+  </mat-form-field>
+
+  <mat-form-field class="col-md-3 flex-fill" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'email' | translate}}</mat-label>
+      <input #txtEmail class="field" matInput type="email"
+      formControlName= "emailFormControl"   >
+
+
+  </mat-form-field>
+
+  <mat-form-field class="col-md-3 flex-fill" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'phno' | translate}}</mat-label>
+      <input #txtPhoneNumber formControlName= "phoneFormControl"  class="field" matInput  maxlength="10" type="text">
+
+
+  </mat-form-field>
+
+
+
+</div>
+<div class="row m-0 flex-fill justify-content-end">
+  <button mat-flat-button  class="Cancel col-md-1" style="margin-top: 5%;" (click)="btnCancel()">{{'cancel' |translate}}</button>
+  <button mat-flat-button   class="add col-md-1" style="margin-top: 5%;" (click)="btnUpdate()">{{'update' | translate}}</button>
+</div>
+</form>
+

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="23px" height="23px" viewBox="0 0 23 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 52.4 (67378) - http://www.bohemiancoding.com/sketch -->
+    <title>menu_claims</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Claims-Copy-22" transform="translate(-230.000000, -468.000000)">
+            <g id="privacy_tip_black_24dp" transform="translate(231.000000, 469.000000)">
+                <rect id="Rectangle" x="0" y="0" width="21" height="21"></rect>
+                <path d="M10.5,2.79125 L16.625,5.5125 L16.625,9.625 C16.625,13.58 14.0175,17.22875 10.5,18.31375 C6.9825,17.22875 4.375,13.58 4.375,9.625 L4.375,5.5125 L10.5,2.79125 Z M10.5,0.875 L2.625,4.375 L2.625,9.625 C2.625,14.48125 5.985,19.0225 10.5,20.125 C15.015,19.0225 18.375,14.48125 18.375,9.625 L18.375,4.375 L10.5,0.875 Z M9.625,6.125 L11.375,6.125 L11.375,7.875 L9.625,7.875 L9.625,6.125 Z M9.625,9.625 L11.375,9.625 L11.375,14.875 L9.625,14.875 L9.625,9.625 Z" id="Shape" fill="#FFFFFF" fill-rule="nonzero"></path>
+            </g>
+        </g>
+    </g>
+</svg>

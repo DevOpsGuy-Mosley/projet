@@ -1,0 +1,73 @@
+<div style="margin-top: 15px"></div>
+
+<form [formGroup]="fgBuyVehicleInfo">
+
+<div class="row m-0 flex-fill" style="background-color:transparent">
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'mke'|translate}}</mat-label>
+        <mat-datepicker-toggle matSuffix >
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+              <mat-select class="list_style" matNativeControl formControlName="ddnMake">
+            <mat-option class="list_style" *ngFor="let value of this.vehicleDtls" value="{{value.make}}">{{value.make}}</mat-option>
+
+
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'mdl'|translate}}</mat-label>
+        <input matInput type="text" placeholder="{{'type_here' | translate}}"
+            formControlName="txtModel">
+
+    </mat-form-field>
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'rgstrn_no'|translate}}</mat-label>
+        <input matInput type="text" placeholder="{{'type_here' | translate}}"
+            formControlName="txtRegistrationno">
+
+    </mat-form-field>
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'chsis_no'|translate}}</mat-label>
+        <input matInput type="text" placeholder="{{'type_here' | translate}}"
+            formControlName="txtChassisno">
+
+    </mat-form-field>
+
+
+
+</div>
+
+<div class="row m-0 flex-fill" style="background-color:transparent">
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'crtfct_pruf'|translate}}</mat-label>
+        <mat-datepicker-toggle matSuffix >
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker ></mat-datepicker>
+        <mat-select class="list_style" matNativeControl #certificate (selectionChange)="onCertificateSelection(certificate.value)" formControlName="ddnCertificateProof">
+            <mat-option class="list_style" value="File Upload">{{'fl_upld'|translate}}</mat-option>
+            <mat-option class="list_style" value="Declaration of Honour" (click)="btnDeclaration()">{{'dclrn_honr'|translate}}</mat-option>
+
+        </mat-select>
+    </mat-form-field>
+
+
+
+    <mat-form-field  class="col-lg-3" appearance="fill" *ngIf="this.selectfile==true">
+        <mat-label>{{'upld_crfct'|translate}}</mat-label>
+        <mat-toolbar>
+            <input matInput [value]="this.filename" readonly name="File" />
+            <img src="assets/images/upload.svg" />
+
+        </mat-toolbar>
+        <input type="file" #uploadControl id="fileControlInput" (change)="inpFileChange($event)" />
+
+
+    </mat-form-field>
+    </div>
+</form>
+

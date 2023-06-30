@@ -1,0 +1,26 @@
+
+<!-- <mat-sidenav-container>
+    <mat-sidenav style="overflow: hidden !important;"  [opened]="sideBarOpen">
+        <app-navbar ></app-navbar>
+    </mat-sidenav>
+   
+    <mat-sidenav-content >
+        <app-headerbar style="position:fixed !important;width:100%;z-index: 100;" (toggleSideBarEvt)="sideBarToggle()"></app-headerbar>
+        <router-outlet style="width:100%;"></router-outlet>
+    </mat-sidenav-content>
+</mat-sidenav-container> -->
+
+
+<mat-sidenav-container>
+    <mat-sidenav style="overflow: hidden !important;"  [opened]="sideBarOpen">
+        <app-navbar ></app-navbar>
+    </mat-sidenav>
+   
+    <mat-sidenav-content>
+        <app-headerbar  (toggleSideBarEvt)="sideBarToggle()"></app-headerbar>
+        <router-outlet></router-outlet>
+    </mat-sidenav-content>
+</mat-sidenav-container>
+
+
+

@@ -1,0 +1,94 @@
+<form [formGroup]="myFormViewVehicle">
+    <div style="margin-left: 1.5em;margin-right: 1.5em;">
+
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>
+                    {{'mke' | translate}}
+                </mat-label>
+                <input matInput readonly formControlName="markeFormControl">
+                <label class="modify-btn">
+                    {{'modify' | translate}}
+                </label>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>
+                    {{'mdl' | translate}}
+                </mat-label>
+                <input matInput readonly formControlName="modelFormControl">
+                <label class="modify-btn">
+                    {{'modify' | translate}}
+                </label>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>
+                    {{'rgstrn_no' | translate}}
+                </mat-label>
+                <input matInput readonly formControlName="regnumFormControl">
+                <label class="modify-btn" (click)="onModifyClick()">
+                    {{'modify' | translate}}
+                </label>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>
+                   {{'tax' | translate}}
+                </mat-label>
+                <input matInput readonly formControlName="taxpowerFormControl">
+                <label class="modify-btn">
+                    {{'modify' | translate}}
+                </label>
+            </mat-form-field>
+
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>
+                    {{'fuel_energie' | translate}}
+                </mat-label>
+                <input matInput readonly formControlName="fuelFormControl">
+                <label class="modify-btn">
+                    {{'modify' | translate}}
+                </label>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>
+                    {{'no_seat' | translate}}
+                </mat-label>
+                <input matInput readonly formControlName="numofseatsFormControl">
+                <label class="modify-btn">
+                    {{'modify' | translate}}
+                </label>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>
+                    {{'new_val' | translate}}
+                </mat-label>
+                <input matInput readonly formControlName="newvalueFormControl">
+                <label class="modify-btn">
+                    {{'modify' | translate}}
+                </label>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>
+                    {{'markt_val' | translate}}
+                </mat-label>
+                <input matInput readonly formControlName="marketvalueFormControl">
+                <label class="modify-btn">
+                    {{'modify' | translate}}
+                </label>
+
+            </mat-form-field>
+
+        </div>
+
+    </div>
+</form>

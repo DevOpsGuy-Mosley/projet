@@ -1,0 +1,231 @@
+<p-toast position="top-center" key="tc"></p-toast>
+<div style="margin-top: 15px"></div>
+<form [formGroup]="myFormManageClaimInit">
+    <div class="row m-0 flex-fill">
+        <button class="justify-content-end claiminfobtn" mat-flat-button (click)="onClaimInfo()">{{'claim_info' |
+            translate}}</button>
+    </div>
+
+    <div style="margin-top: 15px"></div>
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+        <h5 class="header">
+            {{'claim_form' | translate}}
+        </h5>
+    </div>
+
+    <div style="margin-left:1.5em;margin-right:1.5em;">
+
+
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'sel_claim_type' | translate}}</mat-label>
+                <mat-error *ngIf="myFormManageClaimInit.invalid">
+            {{'req_field' | translate}}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix >
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+                <mat-select class="list_style" #claimtype matNativeControl
+                    (ngModelChange)='onClaimTypeChange(claimtype.value)' [(ngModel)]='ngSelect'
+                    formControlName="claimtypeFormControl">
+                    <mat-option class="list_style" value="Total redemption">{{'tot_redemp' | translate}}</mat-option>
+                    <mat-option class="list_style" value="IAD (Absolute and Definitive Disability)">{{'iad'|translate}}
+                    </mat-option>
+                    <mat-option class="list_style" value="Partial Buyback" *ngIf="this.partlbuy">{{'part_buyback' | translate}}</mat-option>
+                    <mat-option class="list_style" value="Retirement or End of contract">{{'rtrmnt_cntrct'|translate}}
+                    </mat-option>
+
+
+                </mat-select>
+            </mat-form-field>
+
+
+            <mat-form-field class="col-md-3 " appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'lst_name' | translate}}</mat-label>
+                <input class="color" matInput formControlName="lastnameFormControl">
+            </mat-form-field>
+
+            <mat-form-field class="col-md-3 " appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'fst_name' | translate}}</mat-label>
+                <input class="color" matInput formControlName="firstnameFormControl">
+            </mat-form-field>
+
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'reason_clm' | translate}}</mat-label>
+                <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                    formControlName="reasonFormControl">
+                <mat-error *ngIf="myFormManageClaimInit.invalid">
+                    {{'req_field' | translate}}
+                </mat-error>
+            </mat-form-field>
+
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired"
+                *ngIf="this.claimtypeselection=='Partial Buyback'">
+                <mat-label>{{'svng'|translate}}</mat-label>
+                <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                    formControlName="savngFormControl">
+                <mat-error *ngIf="myFormManageClaimInit.invalid">
+                    {{'req_field' | translate}}
+                </mat-error>
+            </mat-form-field>
+
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired"
+                *ngIf="this.claimtypeselection=='Partial Buyback'">
+                <mat-label>{{'pldg'|translate}}</mat-label>
+                <mat-error *ngIf="myFormManageClaimInit.invalid">
+                    {{'req_field' | translate}}
+                </mat-error>
+                <mat-datepicker-toggle matSuffix >
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-select class="list_style" #pledgetype matNativeControl formControlName="pledgeFormControl"
+                    (ngModelChange)="onPledge(pledgetype.value)">
+                    <mat-option class="list_style" value="Yes">{{'yes'|translate}}</mat-option>
+                    <mat-option class="list_style" value="No">{{'no'|translate}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired"
+                *ngIf="this.claimtypeselection=='Partial Buyback'">
+                <mat-label>{{'amt_part_redemp' | translate}}</mat-label>
+                <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                    formControlName="redemptnFormControl">
+                <mat-error *ngIf="myFormManageClaimInit.invalid">
+                    {{'req_field' | translate}}
+                </mat-error>
+            </mat-form-field>
+
+
+
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+            <mat-form-field class="col-lg-3" appearance="fill"
+                *ngIf="(this.claimtypeselection=='Total redemption') || (this.claimtypeselection=='Retirement or End of contract')">
+                <mat-label>{{'ident_doc' | translate}}</mat-label>
+                <mat-toolbar>
+                    <input matInput [value]="this.iddoc" readonly name="File" />
+                    <img src="assets/images/upload.svg" />
+
+                </mat-toolbar>
+                <input type="file" #uploadControl id="fileControlInput" (change)="onChangeIDDoc($event)" formControlName="iddocFormControl">
+
+
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill"
+                *ngIf="(this.claimtypeselection=='Total redemption')|| (this.claimtypeselection=='Partial Buyback')">
+                <mat-label>{{'mem_form' | translate}}</mat-label>
+                <mat-toolbar>
+                    <input matInput [value]="this.membershiploss" readonly name="File" />
+                    <img src="assets/images/upload.svg" />
+
+                </mat-toolbar>
+                <input type="file" #uploadControl id="fileControlInput" (change)="onChangeMemLoss($event)" formControlName="memFormControl">
+
+
+            </mat-form-field>
+
+
+            <mat-form-field class="col-lg-3" appearance="fill" *ngIf="this.claimtypeselection=='Total redemption'">
+                <mat-label>{{'clos_cert' | translate}}</mat-label>
+                <mat-toolbar>
+                    <input matInput [value]="this.closure" readonly name="File" />
+                    <img src="assets/images/upload.svg" />
+
+                </mat-toolbar>
+                <input type="file" #uploadControl id="fileControlInput" (change)="onChangeAccClos($event)" formControlName="closureFormControl">
+
+
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" *ngIf="this.claimtypeselection=='IAD (Absolute and Definitive Disability)'">
+                <mat-label>{{'crtfct_o_los'|translate}}</mat-label>
+                <mat-toolbar>
+                    <input matInput [value]="this.loss" readonly name="File" />
+                    <img src="assets/images/upload.svg" />
+
+                </mat-toolbar>
+                <input type="file" #uploadControl id="fileControlInput" (change)="onChangeIad($event)" formControlName="lossFormControl">
+
+
+            </mat-form-field>
+
+            
+            <mat-label class="header3">{{'pymnt_choic'|translate}}</mat-label>
+            <div style="margin-top:1.5em;">
+            <mat-radio-group style="margin-top:.5em;" (change)="onPayment($event)" formControlName="radPaymentChoice">
+                <mat-radio-button class="radio-option" value="1" [checked]='true'>
+                    {{'bnk_trnsfr'|translate}}
+                </mat-radio-button>
+                <mat-radio-button class="radio-option" value="2" *ngIf="!this.bankdtls">
+                    {{'crsd_chk'|translate}}
+                </mat-radio-button>
+                <mat-radio-button class="radio-option" value="3" *ngIf="!this.bankdtls">
+                    {{'chk_nt_crsd'|translate}}
+                </mat-radio-button>
+                <mat-radio-button class="radio-option" value="4" *ngIf="!this.bankdtls">
+                    {{'mble_mny'|translate}}
+                </mat-radio-button>
+            </mat-radio-group>
+        </div>
+            <div class="row m-0 flex-fill" style="background-color:transparent">
+                <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired"
+                    *ngIf="this.onbank=='4'">
+                    <mat-label>{{'phn'|translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                        formControlName="phoneFormControl">
+                    <mat-error *ngIf="myFormManageClaimInit.invalid">
+                        {{'req_field' | translate}}
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired"
+                    *ngIf="this.onbank=='1'">
+                    <mat-label>{{'bank_name' | translate}}</mat-label>
+                    <mat-error *ngIf="myFormManageClaimInit.invalid">
+                        {{'req_field' | translate}}
+                    </mat-error>
+                    <mat-datepicker-toggle matSuffix >
+                        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                    </mat-datepicker-toggle>
+                    <mat-select class="list_style" #claimtype matNativeControl formControlName="bankFormControl">
+                        <mat-option  class="list_style" *ngFor="let dropdown of this.dMWAllProductsDetails.bancaProducts" value="{{dropdown.bankCode}}">{{dropdown.bankName}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired"
+                    *ngIf="this.onbank=='1'">
+                    <mat-label>{{'agncy' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                        formControlName="agencyFormControl">
+                    <mat-error *ngIf="myFormManageClaimInit.invalid">
+                        {{'req_field' | translate}}
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired"
+                    *ngIf="this.onbank=='1'">
+                    <mat-label>{{'acc_num' | translate}}</mat-label>
+                    <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                        formControlName="acctnnoFormControl" [maxlength]="24" [minlength]="24">
+                    <mat-error *ngIf="myFormManageClaimInit.invalid">
+                        {{'req_field' | translate}}
+                    </mat-error>
+                </mat-form-field>
+
+
+
+            </div>
+        </div>
+        <div class="row m-0 flex-fill justify-content-end" style="padding-left:1.5em;">
+            <button mat-flat-button class="submitclaimbtn col-md-1" type="submit" (click)="onSubmit()">{{'submit_claim' |
+                translate}}</button>
+        </div>
+</div>
+</form>

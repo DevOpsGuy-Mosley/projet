@@ -1,0 +1,181 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormControl } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
+import { MessageService } from 'primeng/api';
+import { Table } from 'primeng/table';
+import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
+import { LeadsAddleadComponent } from '../leads-addlead/leads-addlead.component';
+import { LeadsUploadleadComponent } from '../leads-uploadlead/leads-uploadlead.component';
+import { LeadsViewleadComponent } from '../leads-viewlead/leads-viewlead.component';
+import { AddleadInfo, GetAllleadReq, GetAllleadResp } from '../models/LeadsDS';
+import { LeadsserviceService } from '../services/leadsservice.service';
+
+@Component({
+  selector: 'app-leads',
+  templateUrl: './leads.component.html',
+  styleUrls: ['./leads.component.scss'],
+  providers: [MessageService],
+})
+export class LeadsComponent implements OnInit {
+
+  datavisibilty: boolean = false;
+  totalLeads: number;
+
+  agentDtls: RepresentativeAgentDto = {
+    id: 0,
+    codedp: '',
+    nameagent: '',
+    phone: '',
+    email: '',
+    typeAgent: '',
+    active: false,
+    nomPS: '',
+    codeAgency: '',
+  };
+
+  getAllleadReq: GetAllleadReq = {
+    agentCode: '',
+    agentEmailID: '',
+  };
+  searchinput:string='';
+
+  getAllleadResp: GetAllleadResp;
+  addleadInfo: AddleadInfo[] = [];
+  leadsList: AddleadInfo[] = [];
+  leadsAllnewList: AddleadInfo[] = [];
+
+  FGleads = this.formBuilder.group({
+    searchFormControl: new FormControl(''),
+  });
+
+  constructor(private formBuilder: FormBuilder,private dialog: MatDialog,private leadsservice: LeadsserviceService,private messageService: MessageService) {}
+
+  ngOnInit(): void {
+
+    this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
+    this.getAllleadReq.agentCode = this.agentDtls.codedp;
+    this.getAllleadReq.agentEmailID = this.agentDtls.email;
+
+    this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
+      this.getAllleadResp = data;
+      this.leadsList = this.getAllleadResp.leadDetailslist;
+      console.log(this.getAllleadResp);
+    });
+
+  }
+
+  fnInputSerach(value:any,chkshowall:boolean,dt1:Table){
+    this.searchinput=value;
+    if(value.length>0){
+      this.datavisibilty = true;
+      if (this.leadsList.length == 0) {
+        this.agentDtls = JSON.parse(
+          sessionStorage.getItem('agentdetails') || ''
+        );
+        this.getAllleadReq.agentCode = this.agentDtls.codedp;
+        this.getAllleadReq.agentEmailID = this.agentDtls.email;
+        this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
+        this.getAllleadResp = data;
+            if (this.getAllleadResp.apistatus) {
+              this.leadsList = this.getAllleadResp.leadDetailslist;
+              this.leadsAllnewList = this.leadsList;
+              this.totalLeads = this.leadsList.length;
+            }
+                  
+    
+          });
+      } 
+    else {
+        
+        this.leadsAllnewList = this.leadsList;
+              
+      }
+    } 
+    else if (value.length == 0) {
+    
+      this.datavisibilty = false;
+     
+    }
+  }
+
+  fnTableRecord(event:any,dt1:Table){
+    if(this.searchinput.length>0){
+      let succssmesage =event.filteredValue.length + " Records Found ";
+      this.showTopCenter('success', 'Success', succssmesage); // count of displayed rows 
+    }
+    
+  }
+
+  visibility: boolean;
+  fnCheckShowall(d:boolean,table: Table){
+    if (d) {
+      table.reset();
+      this.visibility = d;
+      table._sortField = 'leadID';
+      table._sortOrder = -1;
+      this.leadsList = this.getAllleadResp.leadDetailslist;
+      this.leadsAllnewList = this.leadsList;
+      console.log(this.leadsAllnewList);
+      
+      let succssmesage = this.leadsAllnewList.length + " Records Found ";
+      this.showTopCenter('success', 'Success', succssmesage);
+    } else {
+      this.visibility = d;
+      this.leadsAllnewList = [];
+      console.log(this.leadsAllnewList);
+      
+    }
+    this.datavisibilty = d;
+  }
+
+  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+    this.messageService.add({
+      key: 'tc',
+      severity: 'success',
+      summary: summary,
+      detail: detail,
+      life: 1000,
+    });
+  }
+
+  btnAddLead() {
+    let dialogRef = this.dialog.open(LeadsAddleadComponent);
+    dialogRef.afterClosed().subscribe(() => {
+      this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
+          this.getAllleadResp = data;
+          if (this.getAllleadResp.apistatus) {
+            this.leadsList = this.getAllleadResp.leadDetailslist;
+            this.leadsAllnewList = this.leadsList;
+            this.totalLeads = this.leadsList.length;
+          }
+        });
+    });
+  }
+
+  btnUploaddLead() {
+    this.dialog.open(LeadsUploadleadComponent, {
+      width: '40%',
+    });
+  }
+
+  fnView(leadID: any) {
+    this.leadsservice.setAllLeadsData(this.getAllleadResp);
+    this.leadsservice.setLeadID(leadID);
+
+    console.log(this.getAllleadResp);
+    let dialogRef=this.dialog.open(LeadsViewleadComponent);
+    
+    dialogRef.afterClosed().subscribe(() => {
+      this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
+          this.getAllleadResp = data;
+          console.log("ggg");
+          if (this.getAllleadResp.apistatus) {
+            this.leadsList = this.getAllleadResp.leadDetailslist;
+            this.leadsAllnewList = this.leadsList;
+          }
+          console.log("refresh",this.leadsList)
+        });
+    });
+  }
+}

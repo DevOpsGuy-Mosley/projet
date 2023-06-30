@@ -1,0 +1,25 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { AgntcrnrCstmrmtngsComponent } from './agntcrnr-cstmrmtngs.component';
+
+describe('AgntcrnrCstmrmtngsComponent', () => {
+  let component: AgntcrnrCstmrmtngsComponent;
+  let fixture: ComponentFixture<AgntcrnrCstmrmtngsComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ AgntcrnrCstmrmtngsComponent ]
+    })
+    .compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(AgntcrnrCstmrmtngsComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

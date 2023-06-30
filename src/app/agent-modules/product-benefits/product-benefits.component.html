@@ -1,0 +1,39 @@
+<form [formGroup]="fgBenefits">
+    <div style="margin-top: 15px"></div>
+    <div class="row m-0 flex-fill" style="background-color: transparent;padding-left: 2.5em;">
+        <div class="col-md-12">
+
+            <mat-form-field class="col-md-2 " appearance="fill"  [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'sel_prod' | translate}}</mat-label>
+                <mat-datepicker-toggle matSuffix >
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-select class="list_style" matNativeControl #producttype [(value)]="selected" formControlName="ddnPdtSelection">
+                    <mat-option class="list_style" value="AZ Assur Etudes">AZ Assur Etudes</mat-option>
+                    <mat-option class="list_style" value="AZ Assur Solidas">AZ Assur Solidas</mat-option>
+                    <mat-option class="list_style" value="AZ Assur Retraite">AZ Assur Retraite</mat-option>
+                    <!-- <mat-option class="list_style" value="AZ APA">AZ APA</mat-option> -->
+                    <mat-option class="list_style" value="AZ Assur Protecta">AZ Assur Protecta</mat-option>
+                    <mat-option class="list_style" value="AZ Assurance Auto">AZ Assurance Auto</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+
+        </div>
+    </div>
+</form>
+<form *ngIf="this.selected=='AZ Assur Etudes'">
+    <app-product-benefits-azetudes></app-product-benefits-azetudes>
+</form>
+<form *ngIf="this.selected=='AZ Assur Solidas'">
+    <app-product-benefits-azsolidas></app-product-benefits-azsolidas>
+</form>
+<form *ngIf="this.selected=='AZ Assur Retraite'">
+    <app-product-benefits-azretraite></app-product-benefits-azretraite>
+</form>
+<form *ngIf="this.selected=='AZ Assur Protecta'">
+    <app-product-benefits-azprotecta></app-product-benefits-azprotecta>
+</form>
+<form *ngIf="this.selected=='AZ Assurance Auto'">
+    <app-product-benefits-azauto></app-product-benefits-azauto>
+</form>

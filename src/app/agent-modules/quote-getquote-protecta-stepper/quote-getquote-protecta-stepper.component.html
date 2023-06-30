@@ -1,0 +1,22 @@
+
+<!-- <div *ngIf="this.insurerDetailsResp!=null"> -->
+    <p-toast position="top-center" key="tc"></p-toast>
+    <div style="margin-top: 15px"></div>
+    <mat-horizontal-stepper #stepper style="margin-left: 2.5em;margin-right: 2.5em;margin-top:1em;">
+        <mat-step label="{{'Sub_modl' | translate}}">
+            <app-quote-getquote-protecta-subscription (aftersubmit)="aftersubmit($event)" (inputChanged)="CheckSubscpnValidity($event)"></app-quote-getquote-protecta-subscription>
+            <div class="row m-0 flex-fill justify-content-end">
+                <button mat-flat-button  *ngIf="this.subscpnstatus==true" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="SubmitSubscptn()">{{'next' | translate}}</button>
+                <!-- <button mat-flat-button  *ngIf="!this.subscpnstatus" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="SubmitSubscptn()">{{'next' | translate}}</button> -->
+            </div>
+        </mat-step>
+        <mat-step label="{{'view_quot' | translate}}">
+            <app-quote-getquote-protecta-viewquote></app-quote-getquote-protecta-viewquote>
+            <div class="row m-0 flex-fill justify-content-end">
+                <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
+                 <button mat-flat-button *ngIf="this.quote==true" type="submit" class="savebtn col-md-1" style="margin-top: 5%;" (click)="SaveQuote()">{{'save' | translate}}</button>
+                <!-- <button mat-flat-button type="submit" class="savesharebtn col-md-1" style="margin-top: 5%;">{{'save_share' | translate}}</button> -->
+            </div>
+        </mat-step>
+    </mat-horizontal-stepper>
+    <!-- </div> -->

@@ -1,0 +1,212 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+
+import { MatStepper } from '@angular/material/stepper';
+
+import { Errors } from '../models/commonDS';
+import { AZAssurProductQouteCalcs, LifeQuoteCalcinputs, LifeQuoteCalcResponseValues, QuoteReferenceValues, SaveLifeQuoteValuesReq, SaveLifeQuoteValuesResp } from '../models/LifeQuoteCalcDS';
+import { QuoteGetquoteEtudesSubscriptionComponent } from '../quote-getquote-etudes-subscription/quote-getquote-etudes-subscription.component';
+import { QuoteGetquoteEtudesViewquoteComponent } from '../quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component';
+import { MessageService, PrimeNGConfig } from 'primeng/api';
+
+import { LifequotecalcServiceService } from '../services/lifequotecalc-service.service';
+import { Router } from '@angular/router';
+import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
+import { MatDialog } from '@angular/material/dialog';
+
+@Component({
+  selector: 'app-quote-getquote-etudes-stepper',
+  templateUrl: './quote-getquote-etudes-stepper.component.html',
+  styleUrls: ['./quote-getquote-etudes-stepper.component.scss'],
+  providers: [MessageService]
+})
+export class QuoteGetquoteEtudesStepperComponent implements OnInit {
+
+  @ViewChild('stepper') myStepper: MatStepper;
+  @ViewChild(QuoteGetquoteEtudesSubscriptionComponent) childquoteGetquoteEtudesSubscription: QuoteGetquoteEtudesSubscriptionComponent;
+  @ViewChild(QuoteGetquoteEtudesViewquoteComponent) childquoteGetquoteEtudesViewquoteComponent: QuoteGetquoteEtudesViewquoteComponent;
+
+  subscpnstatus:boolean=false;
+  quote:boolean=false;
+  lifeQuoteCalcinputs:LifeQuoteCalcinputs={
+    gender: 0,
+    subscriptionType: 0,
+    productcode: 0,
+    plancode: 0,
+    haveExistingpolicy: false,
+    initialContribution: 0,
+    benafitsAmount: 0,
+    curntMonthContribution: 0,
+    newMonthContribution: 0,
+    dOB: '',
+    retirementAge: 0,
+    contributionStartDate: ''
+  }
+  quoteReferenceValues:QuoteReferenceValues={
+    autoKey: 0,
+    productName: '',
+    nUM_PROD: 0,
+    planName: '',
+    nUM_REGIME: 0,
+    tX_GEST: 0,
+    tX_ACQ: 0,
+    tX_CHARG: 0,
+    tX_TAXE: 0,
+    pRIME_DC_AN: 0,
+    pRIME_TIRAGE: 0,
+    tXINT_SIMUL: 0,
+    initialContribution: 0,
+    term_yrs: 0,
+    quoteValidity: 0,
+    renteFuneral: 0
+  }
+  aZAssurProductQouteCalcs:AZAssurProductQouteCalcs={
+    haveExistingpolicy: false,
+    genderType: 0,
+    productCode: 0,
+    plansCode: 0,
+    subscriptionType:0,
+    date_simulation: '',
+    age_ret: 0,
+    age_act: 0,
+    date_naissance: '',
+    apport: 0,
+    cot_old: 0,
+    cot_deces: 0,
+    cot_new: 0,
+    terme: '',
+    date_deb_cot: '',
+    tx_charg: 0,
+    tx_reval: 0,
+    i_an: 0,
+    i_mois: 0,
+    i_quart: 0,
+    uo_old: 0,
+    uo_new: 0,
+    q_mois: 0,
+    q_an: 0,
+    duree_cot_rest: 0,
+    duree_garDC_restante: 0,
+    cot_dec_reval: 0,
+    cotAmountCurrent: 0,
+    cotAmountNew: 0,
+    cotAmountDiff: 0,
+    cotTermSavingsCur: 0,
+    cotTermSavingsNew: 0,
+    cotTermSavingsDiff: 0,
+    cotAccumulationCur: 0,
+    cotAccumulationNew: 0,
+    cotAccumulationDiff: 0,
+    epargne_terme: 0,
+    benefitsCot_new: 0,
+    benefitsContri_diff: 0,
+    quoteReferenceValuesObj: this.quoteReferenceValues
+  }
+  errors:Errors={
+    errorrCode: '',
+    actualError: '',
+    errorrTitle: '',
+    errorrMessage: ''
+  }
+  lifeQuoteCalcResponseValues:LifeQuoteCalcResponseValues={
+    gender: 0,
+    subscriptionType: 0,
+    product: '',
+    plan: 0,
+    curntContr: 0,
+    newContr: 0,
+    contrDifference: 0,
+    termSavWthCurntContr: 0,
+    termSavWthNewContr: 0,
+    termSavDifference: 0,
+    accumulationWthCurntContr: 0,
+    accumulationWthNewContr: 0,
+    accumulationDifference: 0,
+    annualdeathpremium: 0,
+    actualAge: 0,
+    remainingYears: 0,
+    remainingMonths: 0,
+    termofcontract: '',
+    loadingrate: 0,
+    revaluationrate: 0,
+    benefitsContr: 0,
+    benefitTermSav: 0,
+    benefitAccumulation: 0,
+    benefitoldContr: 0,
+    benefitNewContr: 0,
+    benefitContrDifference: 0,
+    lifeQuoteCalcinputsObj:this.lifeQuoteCalcinputs,
+    lifeQuoteCalculatedValuesObj: this.aZAssurProductQouteCalcs,
+    apiStatus: false,
+    apiErrorDtls: this.errors
+  }
+  saveLifeQuoteValuesReq:SaveLifeQuoteValuesReq={
+    customerEmail: '',
+    lifeQuoteCalcResponseValuesObj: this.lifeQuoteCalcResponseValues
+  }
+  saveLifeQuoteValuesResp:SaveLifeQuoteValuesResp;
+
+  constructor(private dialog: MatDialog,private lifequotecalcservice: LifequotecalcServiceService,private messageService: MessageService,private router:Router) { }
+
+  ngOnInit(): void {
+
+    if(sessionStorage.getItem('getquotecustomeremail') != null){
+this.quote=true;
+    }
+    else{
+      this.quote=false;
+    }
+   
+  }
+ async  ngOnDestroy()
+{
+sessionStorage.removeItem('getquotecustomeremail');
+console.log("destroy");
+} 
+
+ CheckSubscpnValidity(data: any) {
+    this.subscpnstatus = data;
+    console.log(data);
+  }
+
+  aftersubmit(data: any) {
+    if (data == true) {
+      this.childquoteGetquoteEtudesViewquoteComponent.onView();
+      setTimeout(() => { this.myStepper.selectedIndex = 1; }, 1);
+    }
+  }
+
+  async SubmitSubscptn(){
+    if (this.childquoteGetquoteEtudesSubscription) {
+   await this.childquoteGetquoteEtudesSubscription.onSubmit();
+    }
+  }
+  async SaveQuote(){
+    this.lifeQuoteCalcResponseValues = await this.lifequotecalcservice.getEtudesSubDetails();
+    this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj=this.lifeQuoteCalcResponseValues;
+    this.saveLifeQuoteValuesReq.customerEmail=sessionStorage.getItem('getquotecustomeremail') || '';
+    console.log(this.saveLifeQuoteValuesReq);
+    (await this.lifequotecalcservice.LifeQuoteCalcSave(this.saveLifeQuoteValuesReq)).subscribe(async data => {
+      this.saveLifeQuoteValuesResp = data;
+
+    if(this.saveLifeQuoteValuesResp.apiStatus){
+        sessionStorage.removeItem('email');
+        console.log(this.saveLifeQuoteValuesResp);
+        this.dialog.open(QuoteGetquoteSuccesspopupComponent); 
+  // this.showTopCenter('success', 'Success', 'Quote Saved Successfully');
+
+}
+
+    });
+
+  }
+  // showTopCenter(severity: string = 'info', summary: string, detail: string) {
+  //   this.messageService.add({ key: 'tc', severity: 'success', summary: summary, detail: detail,life:3000 });
+  //   this.router.navigate(['Quotes/ManageQuotes']);
+  // }
+  // clear() {
+  //   this.messageService.clear();
+  // }
+
+}
+
+

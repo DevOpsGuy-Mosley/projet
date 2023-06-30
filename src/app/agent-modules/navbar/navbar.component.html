@@ -1,0 +1,222 @@
+<div class="row m-0 flex-fill" style="background-color: transparent;overflow: hidden;">
+  <mat-nav-list style="overflow: hidden;">
+    <div class="logo">
+      <!-- <p-button styleClass="p-px-3"  (click)="toggleSidenavBar()">
+        <img src="assets/images/menu_dashboard.svg" style="width: 1.5rem;"/>
+    </p-button> -->
+      <img src="assets/images/diapazon_logo.svg" />
+    </div>
+
+    <!-- Customer Zone -->
+    <mat-accordion displayMode="flat" multi="true">
+      <a mat-list-item routerLink="/Dashboard" routerLinkActive="list-item-active" hideToggle>
+        <img src="assets/images/menu_dashboard.svg" style="margin-right: 15px;" />
+        {{ 'dashboard' | translate }}
+      </a>
+      <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <img src="assets/images/menu_cust_zone.svg" style="margin-right: 15px;" />
+            <a routerLink="/CustomerZone" routerLinkActive="list-item-active">
+              {{ 'cust_zone' | translate }}
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item routerLink="/CustomerZone/Customer" routerLinkActive="list-item-active" class="inactive">
+          {{ 'search_cust' | translate }}
+        </a>
+        <a mat-list-item routerLink="/CustomerZone/Queries" routerLinkActive="list-item-active" class="inactive">
+          {{ 'queries' | translate }}
+        </a>
+        <!-- <a mat-list-item routerLink="/CustomerZone/ChangeRequests" routerLinkActive="list-item-active">
+          {{'change_req' | translate}}
+        </a> -->
+        <a mat-list-item style="color: #065059;">
+          {{ 'gen_doc' | translate }}
+        </a>
+      </mat-expansion-panel>
+      <!-- payment -->
+      <mat-expansion-panel class="mat-elevation-z0" *ngIf="this.paymentGuard">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <img src="assets\images\menu_payment.svg" style="margin-right: 15px;" />
+            <a routerLink="/Payment" routerLinkActive="list-item-active" class="inactive">
+              {{ 'pymnt' | translate }}
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item routerLink="/Payment/PayAtAgent" routerLinkActive="list-item-active" class="inactive">
+          {{ 'pay_agent' | translate }}
+        </a>
+
+        <!-- <a mat-list-item routerLink="" routerLinkActive="list-item-active">
+          Product comparisons
+         </a> -->
+      </mat-expansion-panel>
+      <!-- Products -->
+      <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <img src="assets/images/menu_products.svg" style="margin-right: 15px;" />
+            <a routerLink="/Products" routerLinkActive="list-item-active">
+              {{ 'prdt' | translate }}
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item routerLink="/Products/Brochureware" routerLinkActive="list-item-active" class="inactive">
+          {{ 'brochure' | translate }}
+        </a>
+        <a mat-list-item routerLink="/Products/product-benefits" routerLinkActive="list-item-active" class="inactive">
+          {{ 'benefts' | translate }}
+        </a>
+
+        <!-- <a mat-list-item routerLink="" routerLinkActive="list-item-active">
+          Product comparisons
+         </a> -->
+      </mat-expansion-panel>
+      <!-- Quotes -->
+
+      <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <img src="assets/images/menu_quotes.svg" style="margin-right: 15px;" />
+            <a routerLink="/Quotes" routerLinkActive="list-item-active">
+              {{ 'quots' | translate }}
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item routerLink="/Quotes/GetQuote" routerLinkActive="list-item-active" class="inactive">
+          {{ 'get_quot' | translate }}
+        </a>
+        <a mat-list-item routerLink="/Quotes/ManageQuotes" routerLinkActive="list-item-active" class="inactive">
+          {{ 'mnge_quot' | translate }}
+        </a>
+      </mat-expansion-panel>
+
+      <!-- Policies -->
+      <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <img src="assets/images/menu_policies.svg" style="margin-right: 15px;" />
+            <a routerLink="/Policies" routerLinkActive="list-item-active">
+              {{ 'policies' | translate }}
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item routerLink="/Policies/ManagePolicies" routerLinkActive="list-item-active" class="inactive">
+          {{ 'mng_policies' | translate }}
+        </a>
+      </mat-expansion-panel>
+
+      <!-- Policies -->
+      <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <img src="assets/images/punctual_payment.svg" style="margin-right: 15px;" />
+            <a routerLink="/PunctualPayment" routerLinkActive="list-item-active">
+              {{ 'punctl_pay' | translate }}
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a
+          mat-list-item
+          routerLink="/PunctualPayment/PayforThirdParty"
+          routerLinkActive="list-item-active"
+          class="inactive"
+        >
+          {{ 'pay_thirdparty' | translate }}
+        </a>
+      </mat-expansion-panel>
+
+      <!-- Claims -->
+      <!-- <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title >
+            <img src="assets/images/menu_claims.svg" style="margin-right: 15px;">
+            <a routerLink="/Claims"  routerLinkActive="list-item-active">
+            {{'claims' | translate}}
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+         <a mat-list-item routerLink="/Claims" routerLinkActive="list-item-active">
+          {{'sub_claims' | translate}}
+        </a>
+      </mat-expansion-panel> -->
+
+      <!-- Leads -->
+      <a mat-list-item routerLink="/Leads" routerLinkActive="list-item-active" hideToggle>
+        <img src="assets\images\leads.svg" style="margin-right: 14px;margin-left:.5em;" />
+        {{ 'leads' | translate }}
+      </a>
+
+      <!-- Agent Corner -->
+      <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title style="color: #065059;">
+            <img src="assets/images/menu_agents_corner.svg" style="margin-right: 15px;" />
+            <a routerLink="" routerLinkActive="list-item-active">
+              {{ 'agent_corner' | translate }}
+            </a>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item style="color: #065059;">
+          {{ 'conct_req' | translate }}
+        </a>
+        <a mat-list-item style="color: #065059;">
+          {{ 'payclct' | translate }}
+        </a>
+        <a mat-list-item style="color: #065059;">
+          {{ 'mngnotify' | translate }}
+        </a>
+        <a mat-list-item style="color: #065059;">
+          {{ 'cust_mtg' | translate }}
+        </a>
+        <!--
+        <a mat-list-item routerLink="/AgentCorner/ConnectionRequest" routerLinkActive="list-item-active">
+          {{'conct_req' | translate}}
+          </a>
+        <a mat-list-item routerLink="/AgentCorner/PaymentCollection" routerLinkActive="list-item-active">
+          {{'payclct' | translate}}
+        </a>
+        <a mat-list-item routerLink="/AgentCorner/ManageNotifications" routerLinkActive="list-item-active">
+          {{'mngnotify' | translate}}
+        </a>
+        <a mat-list-item routerLink="/AgentCorner/CustomerMeetings" routerLinkActive="list-item-active">
+          {{'cust_mtg' | translate}}
+        </a> -->
+      </mat-expansion-panel>
+
+      <!-- Admin-->
+      <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title style="color: #065059;">
+            <img src="assets/images/menu_admin.svg" style="margin-right: 15px;" />
+            {{ 'admin' | translate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item style="color: #065059;">
+          {{ 'admin' | translate }}
+        </a>
+        <!-- <a mat-list-item routerLink="/Admin" routerLinkActive="list-item-active">
+          {{'admin' | translate}}
+        </a> -->
+      </mat-expansion-panel>
+      <!-- FAQ-->
+      <a mat-list-item routerLink="/FAQ" routerLinkActive="list-item-active" hideToggle>
+        <img src="assets/images/menu_faq.svg" style="margin-right: 15px;" />
+        {{ 'faq' | translate }}
+      </a>
+      <!-- <mat-expansion-panel class="mat-elevation-z0">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <img src="assets/images/menu_faq.svg" style="margin-right: 15px;">
+            {{'faq' | translate}}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <a mat-list-item routerLink="/FAQ" routerLinkActive="list-item-active">
+          {{'faq' | translate}}
+        </a>
+      </mat-expansion-panel> -->
+    </mat-accordion>
+  </mat-nav-list>
+</div>

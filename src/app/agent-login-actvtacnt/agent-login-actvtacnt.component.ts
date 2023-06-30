@@ -1,0 +1,150 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+
+import { MessageService } from 'primeng/api';
+import { AgentActivateResp, agentLoginReq, ContactInfoType, ValidateOtpReq, ValidateOtpResp } from '../Model/authModelDS';
+import { AuthService } from '../Service/auth.service';
+
+@Component({
+  selector: 'app-agent-login-actvtacnt',
+  templateUrl: './agent-login-actvtacnt.component.html',
+  styleUrls: ['./agent-login-actvtacnt.component.scss'],
+  providers: [MessageService]
+})
+export class AgentLoginActvtacntComponent implements OnInit {
+
+  hideRequired: boolean = true;
+  loginform: boolean = true;
+  actForm: boolean = false;
+  otpForm: boolean = false;
+
+  myFormLogin = this.formBuilder.group({
+    emailFormControl: new FormControl(''),
+    phoneFormControl: new FormControl(''),
+    agentCodeFormControl: new FormControl(''),
+    otpFormControl: new FormControl(''),
+
+  });
+
+  myFormOtp = this.formBuilder.group({
+    otponeFormControl: new FormControl(''),
+    otptwoFormControl: new FormControl(''),
+
+
+  });
+  agentLoginReq: agentLoginReq = {
+    emailID: '',
+    phoneNumber: '',
+    agnetCode: ''
+  }
+  activateResp: AgentActivateResp;
+
+  validateOtpReq: ValidateOtpReq = {
+    otpType: ContactInfoType.Email,
+    agentID: 0,
+    emailID: '',
+    phoneNumber: '',
+    otp: ''
+  }
+  phoneNumber: string = '';
+  validateOtpResp: ValidateOtpResp;
+  constructor(private formBuilder: FormBuilder, private router: Router, private messageservice: MessageService, private authService: AuthService) { }
+
+  ngOnInit(): void {
+
+    this.myFormLogin.get('emailFormControl')?.setValidators([Validators.required, Validators.email,],);
+    // this.myFormLogin.get('phoneFormControl')?.setValidators([Validators.required, Validators.pattern(("[0-9]\\d{10}"))],);
+    this.myFormLogin.get('phoneFormControl')?.setValidators([Validators.required,Validators.pattern("^[0-9]*$")],);
+    this.myFormLogin.get('agentCodeFormControl')?.setValidators([Validators.required, ],);
+    this.myFormLogin.get('otpFormControl')?.removeValidators([Validators.required],);
+
+    this.myFormLogin.updateValueAndValidity();
+
+    this.myFormOtp.get('otponeFormControl')?.setValidators([Validators.required,],);
+    this.myFormOtp.get('otptwoFormControl')?.setValidators([Validators.required,],);
+    
+
+    this.myFormOtp.updateValueAndValidity();
+
+  }
+  async onVerify() {
+    this.agentLoginReq.emailID = this.myFormLogin.value.emailFormControl;
+    this.agentLoginReq.agnetCode = this.myFormLogin.value.agentCodeFormControl;
+    this.phoneNumber = this.myFormLogin.value.phoneFormControl;
+    this.agentLoginReq.phoneNumber = this.phoneNumber.toString();
+    (await this.authService.agentVerifyProfile(this.agentLoginReq)).subscribe(async data => {
+      this.activateResp = data;
+      if (this.activateResp.apiStatus) {
+        this.actForm = !this.actForm;
+        this.loginform = !this.loginform;
+      }
+    });
+
+  }
+
+  async onGenerate() {
+    this.agentLoginReq.emailID = this.myFormLogin.value.emailFormControl;
+    this.agentLoginReq.agnetCode = this.myFormLogin.value.agentCodeFormControl;
+    let phoneNumber: any = this.myFormLogin.value.phoneFormControl;
+    this.agentLoginReq.phoneNumber = phoneNumber.toString();
+    (await this.authService.agentActivateProfile(this.agentLoginReq)).subscribe(async data => {
+      this.activateResp = data;
+      if (this.activateResp.apiStatus) {
+        this.otpForm = !this.otpForm;
+        this.actForm = !this.actForm;
+      }
+    });
+  }
+
+  showSuccess() {
+    this.messageservice.add({ severity: 'success', summary: 'Success', detail: 'Account successfully activated', life: 1000 });
+  }
+emailotp:boolean;
+phoneotp:boolean;
+emailerrorcolor:string='black';
+phoneerrorcolor:string='black';
+  async onActivate() {
+    this.validateOtpReq.otp = this.myFormOtp.value.otponeFormControl;
+    this.validateOtpReq.otpType = ContactInfoType.Email;
+    this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
+    this.agentLoginReq.agnetCode = this.myFormLogin.value.agentCodeFormControl;
+    this.validateOtpReq.phoneNumber = this.phoneNumber.toString();
+    this.validateOtpReq.agentID = 0;
+   console.warn(this.validateOtpReq);
+
+    (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe(async data => {
+      this.validateOtpResp = data;
+      console.warn(this.validateOtpResp);
+      if (this.validateOtpResp.otpStatus) {
+        this.emailerrorcolor='black';
+        this.validateOtpReq.otp = this.myFormOtp.value.otptwoFormControl;
+        this.validateOtpReq.otpType = ContactInfoType.Phone;
+        this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
+        this.agentLoginReq.agnetCode = this.myFormLogin.value.agentCodeFormControl;
+        this.validateOtpReq.phoneNumber = this.phoneNumber.toString();
+        this.validateOtpReq.agentID = 0;
+        (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe(data => {
+          this.validateOtpResp = data;  
+             
+          if (this.validateOtpResp.otpStatus) {
+            this.phoneerrorcolor='black';
+            this.showSuccess();
+            this.router.navigate(['Login'])
+          }
+          // else{
+          //   this.phoneotp=true;
+          //   this.phoneerrorcolor='red';
+          // }
+        });
+      }
+      else{
+        this.emailotp=true
+        this.emailerrorcolor='red';
+      }
+    });
+
+
+
+  }
+}

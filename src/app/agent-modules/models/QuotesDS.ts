@@ -1,0 +1,63 @@
+import { Errors } from "./commonDS";
+import { LifeQuoteCalcResponseValues } from "./LifeQuoteCalcDS";
+import { LifeQuoteProtectaresp } from "./LifeQuoteCalcProtDS";
+import { SaveApaQuoteCalcValuesReq } from "./NonLifeQuoteDs";
+
+export interface QuoteDetailsResp {
+    quoteDetails: QuoteDetails[];
+    apiStatus: boolean;
+    apiErrorDtls: Errors;
+    totalquoteCount: number,
+  activequoteCount: number,
+  expiredquoteCount: number,
+  expiringquoteCount: number,
+  convertedquoteCount: number,
+}
+
+export interface QuoteDetails {
+    quoteID: number;
+    customerID: number;
+    customerName: string;
+    productName: string;
+    productCode: number;
+    quoteNumber: string;
+    createdDate: string;
+    guaranteedCapital:string;
+}
+
+export interface QuoteDetailsReq {
+    agentCode: string;
+}
+
+
+export interface ViewLifeQuotesReq {
+    quoteid: string;
+    customerid: string;
+    customerEmail: string;
+    agentcode: string;
+}
+
+export interface ViewLifeQuoteResp {
+    productcode: string;
+    plancode: string;
+    lifeQuoteCalcObj: LifeQuoteCalcResponseValues;
+    apistatus: boolean;
+    apiErrorDtls: Errors;
+}
+
+export interface ViewapaQuoteResp {
+    productcode: string;
+    plancode: string;
+    quoteid: string;
+    apaquoteValuesObj: SaveApaQuoteCalcValuesReq;
+    apistatus: boolean;
+    apiErrorDtls: Errors;
+}
+
+export interface ViewprotectaQuoteResp {
+    productcode: string;
+    plancode: string;
+    protectaCalcObjresp: LifeQuoteProtectaresp;
+    apistatus: boolean;
+    apiErrorDtls: Errors;
+}
