@@ -3,10 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: true,
-  url:"https://espace-agentdiapazon.allianz-ci.com/"
-  //url:"http://AllianzCiAgentPortal-bsdmb6d9b8drc7da.z01.azurefd.net/"
-};
+  production: false,
+  url:"https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/"
+   // url:"https://espace-agentdiapazon.allianz-ci.com/"
+};  
 
 /*
  * For easier debugging in development mode, you can import the following file

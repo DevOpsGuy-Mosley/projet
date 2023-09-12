@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { agentLoginReq, AgentLoginResp, ContactInfoType, ValidateOtpReq, ValidateOtpResp } from '../Model/authModelDS';
-import { AuthService } from '../Service/auth.service';
+import { agentLoginReq, AgentLoginResp, ContactInfoType, ValidateOtpReq, ValidateOtpResp } from '../../Model/authModelDS';
+import { AuthService } from '../../Service/auth.service';
 import { MessageService } from 'primeng/api';
+import { TokenStorageService } from 'src/app/@core/services/token-service/token-storage.service';
 
 @Component({
   selector: 'app-agent-login',
@@ -42,7 +43,9 @@ export class AgentLoginComponent implements OnInit {
     private formBuilder: FormBuilder,
     private authService: AuthService,
     private router: Router,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private tokenStorageService:TokenStorageService
+
   ) {}
 
   ngOnInit(): void {
@@ -60,7 +63,6 @@ export class AgentLoginComponent implements OnInit {
     this.validateOtpReq.agentID = 0;
     this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
     this.validateOtpReq.phoneNumber = this.phoneno.toString();
-    console.log('otpvalidatereq', this.validateOtpReq);
     (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe({
       next: (data: ValidateOtpResp) => {
         this.validateOtpResp = data;
@@ -69,6 +71,8 @@ export class AgentLoginComponent implements OnInit {
           this.otperrorcolor = 'black';
           this.authService.setGuardFlagPayment(this.loginResp.paymentFlag);
           sessionStorage.setItem('agentdetails', JSON.stringify(this.loginResp.agentDtls));
+                      // this.tokenStorageService.saveAccessToken( this.validateOtpResp.token)
+
           this.router.navigate(['/Dashboard']);
         } else {
           this.otperrorcolor = 'red';
@@ -90,8 +94,6 @@ export class AgentLoginComponent implements OnInit {
       this.agentLoginReq.emailID = this.myFormLogin.value.emailFormControl;
       this.phoneno = this.myFormLogin.value.phoneFormControl;
       this.agentLoginReq.phoneNumber = this.phoneno.toString();
-
-      console.log('req', this.agentLoginReq);
       (await this.authService.agentLogin(this.agentLoginReq)).subscribe({
         next: (data: AgentLoginResp) => {
           this.loginResp = data;

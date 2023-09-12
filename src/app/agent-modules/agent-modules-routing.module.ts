@@ -66,11 +66,13 @@ import { PolicyMngpolicyViewstprProtectaComponent } from './policy-mngpolicy-vie
 import { PunctualpaySearchComponent } from './punctualpay-search/punctualpay-search.component';
 import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-stepper.component';
 import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
+import { AuthorizeGuardGuard } from '../@core/guards/authorize-guard.guard';
 
 const routes: Routes = [
   {
     path: '',
     component: AgentModulesComponent,
+    canActivate: [AuthorizeGuardGuard],
     children: [
       {
         path: 'Admin',

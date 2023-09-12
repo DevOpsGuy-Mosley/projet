@@ -1,7 +1,7 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, OnInit } from '@angular/core';
-import { NavbarServiceService } from '../agent-modules/services/navbar-service.service';
-import { BasicLoaderService } from '../interceptor/basic-loader.service';
+import { NavbarServiceService } from '../../agent-modules/services/navbar-service.service';
+import { BasicLoaderService } from '../../interceptor/basic-loader.service';
 
 @Component({
   selector: 'app-agent-login-headerbar',

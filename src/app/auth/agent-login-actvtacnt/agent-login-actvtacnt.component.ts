@@ -3,8 +3,8 @@ import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { MessageService } from 'primeng/api';
-import { AgentActivateResp, agentLoginReq, ContactInfoType, ValidateOtpReq, ValidateOtpResp } from '../Model/authModelDS';
-import { AuthService } from '../Service/auth.service';
+import { AgentActivateResp, agentLoginReq, ContactInfoType, ValidateOtpReq, ValidateOtpResp } from '../../Model/authModelDS';
+import { AuthService } from '../../Service/auth.service';
 
 @Component({
   selector: 'app-agent-login-actvtacnt',
@@ -68,6 +68,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
     this.myFormOtp.updateValueAndValidity();
 
   }
+
   async onVerify() {
     this.agentLoginReq.emailID = this.myFormLogin.value.emailFormControl;
     this.agentLoginReq.agnetCode = this.myFormLogin.value.agentCodeFormControl;
@@ -79,8 +80,9 @@ export class AgentLoginActvtacntComponent implements OnInit {
         this.actForm = !this.actForm;
         this.loginform = !this.loginform;
       }
-    });
-
+      return data
+    },
+    );
   }
 
   async onGenerate() {
@@ -104,6 +106,7 @@ emailotp:boolean;
 phoneotp:boolean;
 emailerrorcolor:string='black';
 phoneerrorcolor:string='black';
+
   async onActivate() {
     this.validateOtpReq.otp = this.myFormOtp.value.otponeFormControl;
     this.validateOtpReq.otpType = ContactInfoType.Email;
@@ -111,11 +114,8 @@ phoneerrorcolor:string='black';
     this.agentLoginReq.agnetCode = this.myFormLogin.value.agentCodeFormControl;
     this.validateOtpReq.phoneNumber = this.phoneNumber.toString();
     this.validateOtpReq.agentID = 0;
-   console.warn(this.validateOtpReq);
-
     (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe(async data => {
       this.validateOtpResp = data;
-      console.warn(this.validateOtpResp);
       if (this.validateOtpResp.otpStatus) {
         this.emailerrorcolor='black';
         this.validateOtpReq.otp = this.myFormOtp.value.otptwoFormControl;
@@ -132,10 +132,6 @@ phoneerrorcolor:string='black';
             this.showSuccess();
             this.router.navigate(['Login'])
           }
-          // else{
-          //   this.phoneotp=true;
-          //   this.phoneerrorcolor='red';
-          // }
         });
       }
       else{
@@ -143,8 +139,5 @@ phoneerrorcolor:string='black';
         this.emailerrorcolor='red';
       }
     });
-
-
-
   }
 }

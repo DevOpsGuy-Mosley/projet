@@ -68,6 +68,35 @@
               ],
               "outputHashing": "all"
             },
+            "staging":{
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "8mb",
+                  "maximumError": "8mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "fileReplacements":[
+                 {
+                    "replace":"src/environments/environment.ts",
+                    "with":"src/environments/environment.staging.ts"
+                 }
+              ]
+           },
+
             "development": {
               "buildOptimizer": false,
               "optimization": false,
@@ -81,10 +110,17 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "diapazon-agentportal:build",
+            "port": 4055
+          },
           "configurations": {
             "production": {
               "browserTarget": "diapazon-agentportal:build:production"
             },
+            "staging":{
+              "browserTarget":"diapazon-agentportal:build:staging"
+           },
             "development": {
               "browserTarget": "diapazon-agentportal:build:development"
             }

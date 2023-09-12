@@ -1,0 +1,151 @@
+<p-toast position="top-center" key="tc"></p-toast>
+<app-agent-login-headerbar></app-agent-login-headerbar>
+<div style="margin-top: 15px"></div>
+<div style="overflow: hidden">
+  <div class="header">
+    <div class="row m-0 flex-fill" style="justify-content: center">
+      {{ "agent_portal_login" | translate }}
+    </div>
+  </div>
+  <div class="row" style="justify-content: center">
+    <mat-card class="login-form mat-elevation-z5">
+      <mat-card-content>
+        <div style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+          <div class="row m-0 flex-fill">
+            <h1 class="heading">{{ "login" | translate }}</h1>
+          </div>
+          <div class="row m-0 flex-fill">
+            <p class="sub_heading">
+              {{ "enter_phone_mail" | translate }}
+            </p>
+          </div>
+
+          <form [formGroup]="myFormLogin" (ngSubmit)="(myFormLogin.valid)">
+            <div
+              class="row m-0 flex-fill"
+              style="background-color: transparent"
+            >
+              <mat-form-field
+                appearance="fill"
+                [hideRequiredMarker]="hideRequired"
+              >
+                <mat-label>{{ "email" | translate }}</mat-label>
+                <input
+                  matInput
+                  type="email"
+                  placeholder="{{ 'type_here' | translate }}"
+                  formControlName="emailFormControl"
+                />
+                <mat-error *ngIf="myFormLogin.invalid">
+                  {{ "req_field" | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div
+              class="row m-0 flex-fill"
+              style="background-color: transparent"
+            >
+              <mat-form-field
+                appearance="fill"
+                [hideRequiredMarker]="hideRequired"
+              >
+                <mat-label>{{ "phone_no" | translate }}</mat-label>
+                <input
+                  matInput
+                  type="tel"
+                  pattern="[0-9]*"
+                  placeholder="{{ 'type_here' | translate }}"
+                  formControlName="phoneFormControl"
+                />
+                <mat-error *ngIf="myFormLogin.invalid">
+                  {{ "req_field" | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div
+              class="row m-0 flex-fill"
+              style="background-color: transparent"
+            >
+              <button
+                mat-flat-button
+                class="genbtn"
+                type="submit"
+                (click)="generate()"
+              >
+                {{ "gen_otp" | translate }}
+              </button>
+            </div>
+            <div
+              class="row m-0 flex-fill"
+              style="background-color: transparent"
+              *ngIf="acthide"
+            >
+              <button
+                class="actbtn"
+                mat-button
+                [routerLink]="['/ActivateAccount']"
+              >
+                <u>{{ "activate_acnt" | translate }}</u>
+              </button>
+            </div>
+
+            <div style="margin-top: 15px"></div>
+
+            <div *ngIf="hideform">
+              <div class="row m-0 flex-fill">
+                <p class="sub_heading">
+                  {{ "enter_otp_recvd" | translate }}
+                </p>
+              </div>
+
+              <div
+                class="row m-0 flex-fill"
+                style="background-color: transparent"
+              >
+                <mat-form-field
+                  appearance="fill"
+                  [hideRequiredMarker]="hideRequired"
+                >
+                  <mat-label [style.color]="this.otperrorcolor">OTP</mat-label>
+                  <input
+                    matInput
+                    #OtpInput
+                    type="password"
+                    placeholder="{{ 'type_here' | translate }}"
+                    formControlName="otpFormControl"
+                    (keydown.enter)="login(OtpInput.value)"
+                  />
+                  <mat-error *ngIf="myFormLogin.invalid">
+                    {{ "req_field" | translate }}
+                  </mat-error>
+                </mat-form-field>
+                <mat-hint
+                  *ngIf="!this.otpstatus"
+                  [style.color]="this.otperrorcolor"
+                >
+                  {{ "wrong" | translate }} OTP
+                </mat-hint>
+              </div>
+
+              <div
+                class="row m-0 flex-fill"
+                style="background-color: transparent"
+              >
+                <button
+                  mat-flat-button
+                  type="button"
+                  (click)="login(OtpInput.value)"
+                  class="genbtn"
+                >
+                  {{ "login" | translate }}
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

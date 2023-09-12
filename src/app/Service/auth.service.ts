@@ -7,7 +7,8 @@ import { agentLoginReq, AgentActivateResp, GenerateOTPInfo, ValidateOtpReq, Vali
   providedIn: 'root'
 })
 export class AuthService {
-
+  bPaymentflag:boolean=false;
+  
   representativeAgentDetails: RepresentativeAgentDto = {
     id: 0,
     codedp: '',
@@ -19,9 +20,8 @@ export class AuthService {
     nomPS: '',
     codeAgency: ''
   };
+
   constructor(private http: HttpClient) { }
-
-
 
   async agentVerifyProfile(vlue: agentLoginReq) {
     let urls = environment.url + "api/Auth/agentVerifyProfile";
@@ -61,24 +61,7 @@ export class AuthService {
     return this.representativeAgentDetails;
   }
 
-  
-  // get serviceGuardPayment()
-  // {
-  //   this.representativeAgentDetails=JSON.parse(sessionStorage.getItem('agentdetails')||'');
-  //   if(this.representativeAgentDetails.paymentFlag)
-  //   {
-  //     console.log("guard",this.representativeAgentDetails.paymentFlag);
-  //     return true;
-  //   }
-  //   else{
-  //     console.log("guard",this.representativeAgentDetails.paymentFlag);
 
-  //     return false;
-  //   }
-   
-  // }
-
-  bPaymentflag:boolean=false;
   setGuardFlagPayment(data:boolean) {
     this.bPaymentflag = data;
   }
