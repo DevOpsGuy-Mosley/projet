@@ -1073,7 +1073,8 @@
 "sucess":"Success",
 "conclude_suces_msg1":"Thank you for choosing Allianz.For people suffering from",
 "conclude_suces_msg2":"a customer advisor will contact you shortly to finalize your subscription.",
-"conclude_suces_msg3":"More information"
+"conclude_suces_msg3":"More information",
 
-
+"dashboard_Path":"Dashboard",
+ "admin_path":"Admin"
 }

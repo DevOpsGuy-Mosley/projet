@@ -21,7 +21,7 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { ToastModule } from 'primeng/toast';
 import { HttpLoaderFactory } from '../app.module';
 import { TokenStorageService } from '../@core/services/token-service/token-storage.service';
-
+import { TranslationService } from '../@core/utils'
 
 @NgModule({
   declarations: [
@@ -52,6 +52,6 @@ import { TokenStorageService } from '../@core/services/token-service/token-stora
          }
        })
   ],
-  providers:[TokenStorageService]
+  providers:[TokenStorageService, TranslationService]
 })
 export class AuthModule { }

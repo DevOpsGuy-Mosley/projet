@@ -1,0 +1,66 @@
+<form [formGroup]="FGviewQuery">
+    <div style="margin-top: 15px;"></div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+        <h5 class="header">
+            {{'view_qry' | translate}} - {{reqid}}
+        </h5>
+
+    </div>
+
+
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label class="color">{{'cust_name' | translate}}</mat-label>
+            <input matInput placeholder="{{'type_here' | translate}}" type="text" class="color"
+                formControlName="txtCustomerName">
+
+        </mat-form-field>
+
+
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label class="color">{{'ph_no' | translate}}</mat-label>
+            <input matInput placeholder="{{'type_here' | translate}}" maxlength="10" class="color" type="text"
+                formControlName="numPhone">
+
+        </mat-form-field>
+
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label class="color">{{'mail' | translate}}</mat-label>
+            <input matInput placeholder="{{'type_here' | translate}}" type="email" class="color"
+                formControlName="txtEmail">
+
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label class="color">{{'status'|translate}}</mat-label>
+
+            <input matInput class="color" formControlName="txtStatus">
+
+        </mat-form-field>
+    </div>
+
+
+
+    <div class="row m-0 " style="background-color:transparent">
+
+
+        <label class="label_1">{{'ur_qury' | translate}}</label>
+
+        <div class="label_1" [innerHTML]="query"></div>
+
+
+
+    </div>
+
+
+
+    <div class="row m-0 flex-fill justify-content-end">
+        <button (click)="onCancel()" mat-flat-button class="cancelbtn">{{'cancel' | translate}}</button>
+
+    </div>
+</form>

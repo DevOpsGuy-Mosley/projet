@@ -1,0 +1,19 @@
+import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TranslationService {
+
+  constructor(public translationService: TranslateService) {}
+
+  handleTranslation() {
+    this.translationService.setDefaultLang("fr");
+    const lang = localStorage.getItem("lang") || "fr";
+    this.translationService.use(lang);
+    document.documentElement.lang = lang;
+     localStorage.getItem('agentdetails') || 'empty';
+     sessionStorage.getItem('agentdetails') || 'empty';
+  }
+}

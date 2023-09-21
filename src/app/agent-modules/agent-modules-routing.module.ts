@@ -6,9 +6,6 @@ import { AgentDashboardComponent } from './agent-dashboard/agent-dashboard.compo
 import { FaqComponent } from './faq/faq.component';
 import { AgentAdminComponent } from './agent-admin/agent-admin.component';
 import { ProductBrochureComponent } from './product-brochure/product-brochure.component';
-import { CstmzoneCustomerdtlsComponent } from './cstmzone-customerdtls/cstmzone-customerdtls.component';
-import { CstmzoneCstmqueriesComponent } from './cstmzone-cstmqueries/cstmzone-cstmqueries.component';
-import { CstmzoneCstmchngreqComponent } from './cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
 import { ProductBenefitsComponent } from './product-benefits/product-benefits.component';
 import { QuoteGetquoteComponent } from './quote-getquote/quote-getquote.component';
 import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
@@ -30,10 +27,8 @@ import { QuoteGetquoteAutoStepperComponent } from './quote-getquote-auto-stepper
 import { QuoteGetquoteEtudesStepperComponent } from './quote-getquote-etudes-stepper/quote-getquote-etudes-stepper.component';
 import { QuoteGetquoteProtectaStepperComponent } from './quote-getquote-protecta-stepper/quote-getquote-protecta-stepper.component';
 import { QuoteGetquoteApaStepperComponent } from './quote-getquote-apa-stepper/quote-getquote-apa-stepper.component';
-import { CstmzoneCstmpayatagentComponent } from './cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
 import { AgntcrnrConectreqComponent } from './agntcrnr-conectreq/agntcrnr-conectreq.component';
 import { AgntcrnrCstmrmtngsComponent } from './agntcrnr-cstmrmtngs/agntcrnr-cstmrmtngs.component';
-import { CstmzoneCstmgendocComponent } from './cstmzone-cstmgendoc/cstmzone-cstmgendoc.component';
 import { AgntcrnrPayclctComponent } from './agntcrnr-payclct/agntcrnr-payclct.component';
 import { AgntcrnrMngnotifyComponent } from './agntcrnr-mngnotify/agntcrnr-mngnotify.component';
 import { PolicyMngpolicyViewstprComponent } from './policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component';
@@ -67,6 +62,11 @@ import { PunctualpaySearchComponent } from './punctualpay-search/punctualpay-sea
 import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-stepper.component';
 import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
 import { AuthorizeGuardGuard } from '../@core/guards/authorize-guard.guard';
+import { CstmzoneCstmchngreqComponent } from './customer-zone/cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
+import { CstmzoneCstmgendocComponent } from './customer-zone/cstmzone-cstmgendoc/cstmzone-cstmgendoc.component';
+import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
+import { CstmzoneCstmqueriesComponent } from './customer-zone/cstmzone-cstmqueries/cstmzone-cstmqueries.component';
+import { CstmzoneCustomerdtlsComponent } from './customer-zone/cstmzone-customerdtls/cstmzone-customerdtls.component';
 
 const routes: Routes = [
   {

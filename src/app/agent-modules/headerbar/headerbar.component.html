@@ -1,72 +1,40 @@
-<!-- <mat-progress-bar *ngIf="loaderSrvice.isLoading | async" mode="indeterminate" class="green-progress"></mat-progress-bar>
-<div *ngIf="loaderSrvice.isHeadnavVisible | async" style="background-color: #f5f5f5;  padding: 4px;margin: 0px;"></div>
-
-<div class="flex-fill mat-elevation-z4" style="background-color: #f5f5f5;height: 4.5em;">
-    <div class="d-flex bd-highlight mb-3" style="background-color: transparent;height: 4.5em;">
-        <div class="me-auto p-2 bd-highlight sidenav-button" style="background-color: transparent">
-
-            <p-button styleClass="p-px-3" (click)="toggleSideBar()" >
-                <img src="assets/images/menu_icon.svg" />
-            </p-button>
-        </div>
-        <div class="p-2 bd-highlight menu-butn" style="background-color: transparent;margin-right:1em;">
-            <p-button styleClass="p-px-3"  [matMenuTriggerFor]="menulag">
-                <img src="assets/images/language.svg" style="width: 1.5rem"/>
-                <span class="p-ml-2 p-text-bold" style="font-family: AllianzNeo-SemiBold !important;color: #017D8C;margin-left: 2px;" [innerText]="languageSlected">
-
-                </span>
-            </p-button>
-
-            <mat-menu #menulag="matMenu">
-                <button mat-menu-item (click)="LangChange('fr')">French</button>
-                <button mat-menu-item (click)="LangChange('en')">English</button>
-            </mat-menu>
-        </div>
-        <div class="p-2 bd-highlight  vl"></div>
-        <div class="p-2 bd-highlight menu-butn" style="background-color: transparent;margin-right:20em;">
-            <p-button styleClass="p-px-3"  [matMenuTriggerFor]="menuUser">
-                <img src="assets/images/profile.svg" style="width: 1.5rem"/>
-            </p-button>
-            <mat-menu #menuUser="matMenu">
-                <button mat-menu-item routerLink="/Login" >{{'logout' | translate}}</button>
-            </mat-menu>
-        </div>
-      </div>
-</div>
-    -->
-
-<!-- <mat-progress-bar *ngIf="loaderSrvice.isLoading | async" mode="indeterminate" class="green-progress"></mat-progress-bar>
-    <div *ngIf="loaderSrvice.isHeadnavVisible | async" style="background-color: #f5f5f5;  padding: 4px;margin: 0px;"></div> -->
 <div *ngIf="loaderSrvice.isLoading | async" class="loader-container">
-  <mat-spinner style="top: 25%;left: 50%;" *ngIf="loaderSrvice.isLoading | async" mode="indeterminate"></mat-spinner>
+  <mat-spinner
+    style="top: 25%; left: 50%"
+    *ngIf="loaderSrvice.isLoading | async"
+    mode="indeterminate"
+  ></mat-spinner>
 </div>
 
-
-<div class="flex-fill mat-elevation-z4" style="background-color: #f5f5f5;height: 4.5em;">
-  <div class="d-flex bd-highlight mb-3" style="background-color: transparent;height: 4.5em;width:100%;">
-
-    <div class="me-auto p-2 bd-highlight sidenav-button" style="background-color: transparent;display:inline-flex;">
-      <!-- <button mat-icon-button (click)="toggleSideBar()"  >
-              <mat-icon>
-                  menu
-              </mat-icon>
-          </button> -->
-
-
-      <p-button styleClass="p-px-3" style="margin-right:0 ;padding-right: 0;" (click)="toggleSideBar()">
+<div
+  class="flex-fill mat-elevation-z4"
+  style="background-color: #f5f5f5; height: 4.5em"
+>
+  <div
+    class="d-flex bd-highlight mb-3"
+    style="background-color: transparent; height: 4.5em; width: 100%"
+  >
+    <div
+      class="me-auto p-2 bd-highlight sidenav-button"
+      style="background-color: transparent; display: inline-flex"
+    >
+      <p-button styleClass="p-px-3" (click)="toggleSideBar()">
         <img src="assets/images/menu_icon.svg" />
       </p-button>
-      <p-breadcrumb [model]="items" class="breadcrumb"
-        style="white-space: nowrap;text-overflow: ellipsis;width:90%;overflow: hidden;"></p-breadcrumb>
-
+      <p-breadcrumb [model]="items" class="breadcrumb"></p-breadcrumb>
     </div>
 
-    <div class="p-2 bd-highlight menu-butn" style="background-color: transparent">
+    <div
+      class="p-2 bd-highlight menu-butn"
+      style="background-color: transparent"
+    >
       <p-button styleClass="p-px-3" [matMenuTriggerFor]="menulag">
         <img src="assets/images/language.svg" style="width: 1.5rem" />
-        <span class="p-ml-2 p-text-bold" style="font-family: AllianzNeo-SemiBold !important;color: #017D8C;"
-          [innerText]="languageSlected">
-
+        <span
+          class="p-ml-2 p-text-bold"
+          style="font-family: AllianzNeo-SemiBold !important; color: #017d8c"
+          [innerText]="languageSlected"
+        >
         </span>
       </p-button>
 
@@ -75,13 +43,18 @@
         <button mat-menu-item (click)="LangChange('en')">English</button>
       </mat-menu>
     </div>
-    <div class="p-2 bd-highlight  vl"></div>
-    <div class="p-2 bd-highlight menu-butn" style="background-color: transparent">
+    <div class="p-2 bd-highlight vl"></div>
+    <div
+      class="p-2 bd-highlight menu-butn"
+      style="background-color: transparent"
+    >
       <p-button styleClass="p-px-3" [matMenuTriggerFor]="menuUser">
         <img src="assets/images/profile.svg" style="width: 1.5rem" />
       </p-button>
       <mat-menu #menuUser="matMenu">
-        <button mat-menu-item routerLink="/Login" (click)="btnLogout()">{{'logout' | translate}}</button>
+        <button mat-menu-item routerLink="/Login" (click)="btnLogout()">
+          {{ "logout" | translate }}
+        </button>
       </mat-menu>
     </div>
   </div>

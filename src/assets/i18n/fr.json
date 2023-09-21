@@ -1082,7 +1082,9 @@
 "reptn":"répartition",
 "mem_fee":"Frais d'adhésion (paiement unique)",
 
-"sucess":"Succès"
+"sucess":"Succès",
 
+"dashboard_Path":"Tableau-de-bord",
+"admin_path":"Administrateur"
 
 }

@@ -19,9 +19,6 @@ import { QuoteGetquoteComponent } from './quote-getquote/quote-getquote.componen
 import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
 import { PolicyMngpolicyComponent } from './policy-mngpolicy/policy-mngpolicy.component';
 import { ClaimMngclaimComponent } from './claim-mngclaim/claim-mngclaim.component';
-import { CstmzoneCustomerdtlsComponent } from './cstmzone-customerdtls/cstmzone-customerdtls.component';
-import { CstmzoneCstmqueriesComponent } from './cstmzone-cstmqueries/cstmzone-cstmqueries.component';
-import { CstmzoneCstmchngreqComponent } from './cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
 
 import { MatExpansionModule } from '@angular/material/expansion';
 import { TableModule } from 'primeng/table';
@@ -66,15 +63,10 @@ import { QuoteGetquoteApaStepperComponent } from './quote-getquote-apa-stepper/q
 
 import { QuoteGetquoteApaSubscriptionComponent } from './quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
 import { QuoteGetquoteApaViewquoteComponent } from './quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component';
-import { CstmzoneCstmqueriesCrtqueryComponent } from './cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component';
-import { CstmzoneCstmqueriesVieweditComponent } from './cstmzone-cstmqueries-viewedit/cstmzone-cstmqueries-viewedit.component';
-import { CstmzoneCstmpayatagentComponent } from './cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
-import { CstmzoneCstmpayatagentOtpComponent } from './cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component';
-import { CstmzoneCstmpayatagentSuccessmsgComponent } from './cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component';
-import { CstmzoneCustomerdtlsAddcustComponent } from './cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component';
+
 import { AgntcrnrConectreqComponent } from './agntcrnr-conectreq/agntcrnr-conectreq.component';
 import { AgntcrnrCstmrmtngsComponent } from './agntcrnr-cstmrmtngs/agntcrnr-cstmrmtngs.component';
-import { CstmzoneCstmgendocComponent } from './cstmzone-cstmgendoc/cstmzone-cstmgendoc.component';
+
 import { AgntcrnrPayclctComponent } from './agntcrnr-payclct/agntcrnr-payclct.component';
 import { AgntcrnrMngnotifyComponent } from './agntcrnr-mngnotify/agntcrnr-mngnotify.component';
 import { PolicyMngpolicyViewstprComponent } from './policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component';
@@ -148,13 +140,12 @@ import { PolicyValidateOtpPopupComponent } from './policy-validate-otp-popup/pol
 import { QuoteMngquoteBuyBenfdtlsAddpopupComponent } from './quote-mngquote-buy-benfdtls-addpopup/quote-mngquote-buy-benfdtls-addpopup.component';
 import { QuoteMngquoteBuyAutoPaysummaryComponent } from './quote-mngquote-buy-auto-paysummary/quote-mngquote-buy-auto-paysummary.component';
 import { QuoteMngquoteViewMotorComponent } from './quote-mngquote-view-motor/quote-mngquote-view-motor.component';
-import { CstmzoneCstmqueriesViewComponent } from './cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component';
+
 import { PaymenttabGuard } from './Guards/paymenttab.guard';
 import { LeadsComponent } from './leads/leads.component';
 import { LeadsAddleadComponent } from './leads-addlead/leads-addlead.component';
 import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
 import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.component';
-import { CstmzoneCustomerdtlsViewpopupComponent } from './cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component';
 import { QuoteMngquoteBuyBenfdtlsEditpopupComponent } from './quote-mngquote-buy-benfdtls-editpopup/quote-mngquote-buy-benfdtls-editpopup.component';
 import { QuoteMngquoteBuyApaTermsComponent } from './quote-mngquote-buy-apa-terms/quote-mngquote-buy-apa-terms.component';
 import { QuoteMngquoteBuyEtudesTermsComponent } from './quote-mngquote-buy-etudes-terms/quote-mngquote-buy-etudes-terms.component';
@@ -215,6 +206,18 @@ import { PuntualpayPaysummaryComponent } from './puntualpay-paysummary/puntualpa
 import { PunctalpaySummaryValidationComponent } from './punctalpay-summary-validation/punctalpay-summary-validation.component';
 import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
 import { QuoteMngquoteLifeconcludepopupComponent } from './quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component';
+import { CstmzoneCstmqueriesViewComponent } from './customer-zone/cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component';
+import { CstmzoneCustomerdtlsViewpopupComponent } from './customer-zone/cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component';
+import { CstmzoneCstmchngreqComponent } from './customer-zone/cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
+import { CstmzoneCstmgendocComponent } from './customer-zone/cstmzone-cstmgendoc/cstmzone-cstmgendoc.component';
+import { CstmzoneCstmpayatagentOtpComponent } from './customer-zone/cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component';
+import { CstmzoneCstmpayatagentSuccessmsgComponent } from './customer-zone/cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component';
+import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
+import { CstmzoneCstmqueriesCrtqueryComponent } from './customer-zone/cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component';
+import { CstmzoneCstmqueriesVieweditComponent } from './customer-zone/cstmzone-cstmqueries-viewedit/cstmzone-cstmqueries-viewedit.component';
+import { CstmzoneCstmqueriesComponent } from './customer-zone/cstmzone-cstmqueries/cstmzone-cstmqueries.component';
+import { CstmzoneCustomerdtlsAddcustComponent } from './customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component';
+import { CstmzoneCustomerdtlsComponent } from './customer-zone/cstmzone-customerdtls/cstmzone-customerdtls.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);

@@ -1,0 +1,132 @@
+import { ModuleWithProviders, NgModule } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ToastModule } from 'primeng/toast';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatGridListModule } from '@angular/material/grid-list';
+import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatTableModule } from '@angular/material/table';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { AngularSignaturePadModule } from '@almothafar/angular-signature-pad';
+import { ButtonModule } from 'primeng/button';
+import { ChartModule } from 'primeng/chart';
+import { RippleModule } from 'primeng/ripple';
+import {
+  HTTP_INTERCEPTORS,
+  HttpClient,
+  HttpClientModule,
+} from '@angular/common/http';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+// import { LoaderInterceptorService } from '../core/interceptor/loader/loader-interceptor.service';
+import { RouterModule } from '@angular/router';
+
+import { TableModule } from 'primeng/table';
+
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http);
+}
+
+const MAT_MODULES = [
+  MatFormFieldModule,
+  MatInputModule,
+  MatButtonModule,
+  MatMenuModule,
+  MatCardModule,
+  MatProgressSpinnerModule,
+  MatSelectModule,
+  MatToolbarModule,
+  MatDividerModule,
+  MatProgressBarModule,
+  MatStepperModule,
+  MatTabsModule,
+  MatTableModule,
+  TableModule,
+  MatPaginatorModule,
+  MatIconModule,
+  MatGridListModule,
+  MatNativeDateModule,
+  MatDatepickerModule,
+  MatCheckboxModule,
+  MatRadioModule,
+  MatDialogModule,
+  MatSidenavModule,
+  MatListModule,
+  MatExpansionModule,
+];
+
+const AUTHER_MODULES = [
+  FormsModule,
+  // DropdownModule,
+  ReactiveFormsModule,
+  ToastModule,
+  ButtonModule,
+  RippleModule,
+  ChartModule,
+  AngularSignaturePadModule,
+  CommonModule,
+  RouterModule,
+  HttpClientModule,
+  // BreadcrumbModule,
+];
+
+export const TRANSLATE_MODULES = [
+  TranslateModule.forRoot({
+    loader: {
+      provide: TranslateLoader,
+      useFactory: HttpLoaderFactory,
+      deps: [HttpClient],
+    },
+  }),
+];
+
+// const COMPONENTS_MODULES = [
+//   NavbarComponent,
+//   HeaderbarComponent,
+//   DlgCommonPaymentComponent,
+//   DlgCommonPaymentStatusComponent,
+//   DlgCommonPaymentFailerstatusComponent,
+// ];
+
+@NgModule({
+  declarations: [],
+  imports: [...MAT_MODULES, ...AUTHER_MODULES, ...TRANSLATE_MODULES],
+  exports: [...MAT_MODULES, ...AUTHER_MODULES],
+  providers: [DatePipe],
+})
+export class SharedModule {
+  static forRoot(): ModuleWithProviders<any> {
+    return {
+      ngModule: SharedModule,
+
+      // providers: [
+      //   {
+      //     provide: HTTP_INTERCEPTORS,
+      //     useClass: LoaderInterceptorService,
+      //     multi: true,
+      //   },
+      //   { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
+      // ],
+    };
+  }
+}

@@ -1,0 +1,97 @@
+<form [formGroup]="myFormEditViewQuery">
+    <div style="margin-top: 15px;"></div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+        <h5 class="header">
+            {{'view_edit_qry' | translate}}
+        </h5>
+
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+        <p class="header">
+            {{'search_select' | translate}}
+        </p>
+
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-md-2" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'chang_stats' | translate}}</mat-label>
+            <!-- <mat-error *ngIf="myFormCreateNewQuery.invalid">
+                Required field
+            </mat-error> -->
+            <!-- <mat-datepicker-toggle matSuffix [for]="dropdown">
+                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+            </mat-datepicker-toggle>
+            <mat-datepicker #dropdown></mat-datepicker> -->
+            <mat-select class="list_style" matNativeControl formControlName="">
+                <mat-option class="list_style" value="Processing">Processing
+                </mat-option>
+                <mat-option class="list_style" value="Completed">Completed</mat-option>
+
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="col-md-6" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'coment' | translate}}</mat-label>
+            <input matInput placeholder="{{'type_here' | translate}}" type="text">
+        </mat-form-field>
+
+
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-md-2" appearance="fill">
+            <mat-label>{{'fst_name' | translate}}</mat-label>
+            <input matInput class="color" formControlName="firstnameFormControl">
+
+        </mat-form-field>
+
+        <mat-form-field class="col-md-2" appearance="fill">
+            <mat-label>{{'lst_name' | translate}}</mat-label>
+            <input matInput class="color" formControlName="lastnameFormControl">
+
+        </mat-form-field>
+
+        <mat-form-field class="col-md-2" appearance="fill">
+            <mat-label>{{'ph_no' | translate}}</mat-label>
+            <input matInput class="color" formControlName="phoneFormControl">
+        </mat-form-field>
+
+
+        <mat-form-field class="col-md-2" appearance="fill">
+            <mat-label>{{'mail' | translate}}</mat-label>
+            <input matInput class="color" formControlName="mailFormControl">
+        </mat-form-field>
+
+        <mat-form-field class="col-md-2" appearance="fill">
+            <mat-label>{{'poli_no' | translate}}</mat-label>
+            <mat-select class="list_style" matNativeControl formControlName="">
+                <mat-option class="list_style" value="MR1171">MR1171
+                </mat-option>
+                <mat-option class="list_style" value="MR1172">MR1172</mat-option>
+
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-md-6" appearance="fill">
+            <mat-label>{{'ur_qury' | translate}}</mat-label>
+            <input matInput class="color" formControlName="queryFormControl">
+
+        </mat-form-field>
+
+    </div>
+
+
+
+    <div class="row m-0 flex-fill justify-content-end">
+        <button mat-flat-button class="cancelbtn">{{'cancel' | translate}}</button>
+        <button mat-flat-button type="submit" class="savebtn">{{'save' | translate}}</button>
+    </div>
+</form>

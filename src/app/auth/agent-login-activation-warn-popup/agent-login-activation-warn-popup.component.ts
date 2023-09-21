@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { TranslationService } from 'src/app/@core/utils';
 
 @Component({
   selector: 'app-agent-login-activation-warn-popup',
@@ -7,9 +8,10 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AgentLoginActivationWarnPopupComponent implements OnInit {
 
-  constructor() { }
+  constructor( private translationService: TranslationService) { }
 
   ngOnInit(): void {
+    this.translationService.handleTranslation();
   }
 
 }

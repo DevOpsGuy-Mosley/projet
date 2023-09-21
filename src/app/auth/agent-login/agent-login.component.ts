@@ -5,6 +5,7 @@ import { agentLoginReq, AgentLoginResp, ContactInfoType, ValidateOtpReq, Validat
 import { AuthService } from '../../Service/auth.service';
 import { MessageService } from 'primeng/api';
 import { TokenStorageService } from 'src/app/@core/services/token-service/token-storage.service';
+import { TranslationService } from 'src/app/@core/utils';
 
 @Component({
   selector: 'app-agent-login',
@@ -44,11 +45,13 @@ export class AgentLoginComponent implements OnInit {
     private authService: AuthService,
     private router: Router,
     private messageService: MessageService,
-    private tokenStorageService:TokenStorageService
-
+    private tokenStorageService:TokenStorageService,
+    private translationService: TranslationService
   ) {}
 
   ngOnInit(): void {
+    this.translationService.handleTranslation();
+
     this.myFormLogin.get('emailFormControl')?.setValidators([Validators.required, Validators.email]);
     this.myFormLogin.get('phoneFormControl')?.setValidators([Validators.required]);
     this.myFormLogin.get('otpFormControl')?.removeValidators([Validators.required]);
@@ -57,8 +60,6 @@ export class AgentLoginComponent implements OnInit {
   }
 
   async login(otp: string) {
-    this.router.navigate(['/Dashboard']);
-
     this.validateOtpReq.otp = otp;
     this.validateOtpReq.agentID = 0;
     this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
