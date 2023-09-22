@@ -1,0 +1,191 @@
+<form [formGroup]="myFormClaimInitClaimActiveAccident">
+
+    <div style="margin-top: 15px"></div>
+
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'typ_o_clm'|translate}}</mat-label>
+            <!-- <mat-datepicker-toggle matSuffix >
+                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+            </mat-datepicker-toggle> -->
+            <mat-error *ngIf="myFormClaimInitClaimActiveAccident.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+            <mat-select class="list_style" #exstpolcy matNativeControl formControlName="typeofclaimFormControl">
+                <mat-option class="list_style" value="Broken glas">Broken glass</mat-option>
+                <mat-option class="list_style" value="Collision with another vehicle">{{'colsn_vhcl'|translate}}
+                </mat-option>
+                <mat-option class="list_style" value="Collision with a fixed or moving object">Collision with a fixed or
+                    moving object</mat-option>
+                <mat-option class="list_style" value="Collision with a pedestrian">Collision with a pedestrian
+                </mat-option>
+                <mat-option class="list_style" value="Theft">Theft</mat-option>
+
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>Date</mat-label>
+            <input matInput (click)="pickerdob.open()" (keydown)="false" autocomplete="off" [matDatepicker]="pickerdob" formControlName="dateFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveAccident.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+            <mat-datepicker-toggle matSuffix [for]="pickerdob">
+                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+            </mat-datepicker-toggle>
+            <mat-datepicker #pickerdob></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'time'|translate}}</mat-label>
+            <input matInput type="time" formControlName="timeFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveAccident.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'locn'|translate}}</mat-label>
+            <input matInput formControlName="locationFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveAccident.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+        </mat-form-field>
+
+    </div>
+
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'crcmstnc'|translate}}</mat-label>
+            <input matInput formControlName="circumstanceFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveAccident.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'vsbl_dmg'|translate}}</mat-label>
+            <input matInput formControlName="visibledamageFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveAccident.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'r_thr_injrd_ppl'|translate}}</mat-label>
+            <!-- <mat-datepicker-toggle matSuffix >
+                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+            </mat-datepicker-toggle> -->
+            <mat-error *ngIf="myFormClaimInitClaimActiveAccident.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+            <mat-select class="list_style" #injured matNativeControl   [(ngModel)]='ngSelect'  formControlName="injuredpeopleFormControl"
+                (ngModelChange)="onInjured(injured.value)" >
+                <mat-option class="list_style" value="Yes">{{'yes'|translate}}</mat-option>
+                <mat-option class="list_style" value="No">{{'no'|translate}}</mat-option>
+
+            </mat-select>
+        </mat-form-field>
+
+
+    </div>
+
+    <div *ngIf="this.hidebutton">
+
+        <div style="margin-top: 15px"></div>
+        <div class="row m-0 flex-fill">
+            <button class="justify-content-start addbtn col-md-2" mat-stroked-button
+                (click)="onAddInjured()">{{'ad_injrd-dtls'|translate}}</button>
+        </div>
+
+        <div style="margin-top: 15px"></div>
+        <div class="row m-0" style="background-color:transparent; padding-left: 2.5em; padding-right: 1em;">
+            <div class="col-lg-12 table">
+                <p-table styleClass="p-datatable-customers" [rows]="10" [autoLayout]="true" [paginator]="true">
+                    <ng-template pTemplate="header">
+                        <tr class="head">
+
+                            <th>Name
+                            </th>
+                            <th>Address
+                            </th>
+
+
+                        </tr>
+                    </ng-template>
+
+
+
+                    <ng-template pTemplate="body">
+                        <tr>
+                            <td>
+                                <span class="p-column-title">Name</span>
+                                <span></span>
+                            </td>
+                            <td>
+                                <span class="p-column-title">Address</span>
+                                <span></span>
+                            </td>
+                        </tr>
+                    </ng-template>
+
+                </p-table>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="margin-top: 15px"></div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'pctrs_crsh_upld'|translate}}</mat-label>
+            <mat-toolbar>
+                <input matInput [value]="this.crash" readonly name="File" />
+                <img src="assets/images/upload.svg" />
+
+            </mat-toolbar>
+            <input type="file" #uploadControl id="fileControlInput" (change)="onChangeCrash($event)"
+                formControlName="crashpicFormControl" />
+
+
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'upld_tchnl_vst'|translate}}</mat-label>
+            <mat-toolbar>
+                <input matInput [value]="this.techvisit" readonly name="File" />
+                <img src="assets/images/upload.svg" />
+
+            </mat-toolbar>
+            <input type="file" #uploadControl id="fileControlInput" (change)="onChangeTechVisit($event)"
+                formControlName="techvisitFormControl" />
+
+
+        </mat-form-field>
+
+
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'upld_gry_crd'|translate}}</mat-label>
+            <mat-toolbar>
+                <input matInput [value]="this.greycard" readonly name="File" />
+                <img src="assets/images/upload.svg" />
+
+            </mat-toolbar>
+            <input type="file" #uploadControl id="fileControlInput" (change)="onChangeGreyCard($event)"
+                formControlName="greycardFormControl" />
+
+
+        </mat-form-field>
+
+    </div>
+
+
+</form>

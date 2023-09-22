@@ -1,0 +1,149 @@
+<div style="margin-top: 25px"></div>
+<div class="row m-0 flex-fill" style="background-color:transparent">
+    
+    <div style="margin-top: .5em;background-color:transparent;padding-left:2em;" class="col-lg-6">
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+            <h5 class="header">
+                {{'search_cust' | translate}}
+            </h5>
+    
+        </div>
+       
+        <mat-form-field class="search-form">
+            <mat-label>
+                {{'search_cust' | translate}}
+            </mat-label>
+            <input #inputSrch matInput placeholder="{{'search_pay_agent_placeholder' | translate}}">
+        </mat-form-field>
+        <span mat-fab style="margin-top: 1.5em; margin-left: 1.5em;" (click)="onClickSearch()">
+            <img src="assets/images/search.svg" width="50" height="50">
+        </span>
+    </div>
+
+    <div style="margin-top: .5em;" class="col-md-2">
+        <mat-card class="card">
+            <mat-card-title class="content">{{'today' | translate}}</mat-card-title>
+     
+            <mat-card-actions style="display:inline-flex;width: 100%;justify-content: space-between;">
+                <mat-card-content class="num count_four">
+                <p>2</p>
+            </mat-card-content> 
+                <button class="footer_view" mat-button >{{'views' | translate}}</button>
+            </mat-card-actions>
+
+        </mat-card>
+    </div>
+
+    <div style="margin-top: .5em;" class="col-md-2">
+        <mat-card class="card">
+            <mat-card-title class="content">{{'week' | translate}}</mat-card-title>
+            <mat-card-actions style="display:inline-flex;width: 100%;justify-content: space-between;">
+                <mat-card-content class="num count_one">
+                <p>44</p>
+            </mat-card-content> 
+                <button class="footer_view" mat-button >{{'views' | translate}}</button>
+            </mat-card-actions>
+
+        </mat-card>
+    </div>
+
+
+    <div style="margin-top: .5em;justify-content: end;" class="col-md-2">
+        <mat-card class="card">
+            <mat-card-title class="content">{{'missed' | translate}}</mat-card-title>
+            <mat-card-actions style="display:inline-flex;width: 100%;justify-content: space-between;">
+                <mat-card-content class="num">
+                <p>0</p>
+            </mat-card-content> 
+                <button class="footer_view" mat-button >{{'views' | translate}}</button>
+            </mat-card-actions>
+
+        </mat-card>
+    </div>
+
+
+</div>
+
+<div style="margin-top: 20px"></div>
+<div class="row m-0" style="background-color:transparent; padding-left: 2.5em; padding-right: 1em;">
+    <div class="col-lg-12">
+        <p-table styleClass="p-datatable-customers" [rows]="10" [autoLayout]="true" [paginator]="true">
+            <ng-template pTemplate="header">
+                <tr class="head">
+                    <th class="sr">{{'srno' | translate}}</th>
+                    
+                    <th pSortableColumn="">{{'cust_name' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'phno' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+
+                    <th pSortableColumn="">{{'mail' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'district' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'time_cont' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th pSortableColumn="">{{'date_cont' | translate}}<p-sortIcon  field="" ></p-sortIcon>
+                        <p-columnFilter type="text" field="" display="menu"></p-columnFilter>
+                    </th>
+                    <th>{{'coments' | translate}}
+                    </th>
+                 
+                   
+
+                </tr>
+            </ng-template>
+
+
+
+            <ng-template pTemplate="body">
+                <tr>
+                    <td>
+                        <span class="p-column-title">srno</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Customer Name</span>
+                        <span></span>
+                    </td>
+                    
+                    <td>
+                        <span class="p-column-title">Phone No</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Email ID</span>
+                        <span></span>
+                    </td>
+
+                    <td>
+                        <span class="p-column-title">District</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Time for Contact</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Date for Contact</span>
+                        <span></span>
+                    </td>
+                    <td>
+                        <span class="p-column-title">Comments</span>
+                        <span></span>
+                    </td>
+                   
+                    
+
+
+                </tr>
+            </ng-template>
+
+        </p-table>
+    </div>
+</div>

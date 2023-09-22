@@ -4,7 +4,6 @@ import { MatTableModule } from '@angular/material/table';
 import { AgentModulesRoutingModule } from './agent-modules-routing.module';
 import { AgentModulesComponent } from './agent-modules.component';
 
-import { AgentDashboardComponent } from './agent-dashboard/agent-dashboard.component';
 import { FaqComponent } from './faq/faq.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { ChartModule } from 'primeng/chart';
@@ -18,7 +17,7 @@ import { ProductBenefitsComponent } from './product-benefits/product-benefits.co
 import { QuoteGetquoteComponent } from './quote-getquote/quote-getquote.component';
 import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
 import { PolicyMngpolicyComponent } from './policy-mngpolicy/policy-mngpolicy.component';
-import { ClaimMngclaimComponent } from './claim-mngclaim/claim-mngclaim.component';
+import { ClaimMngclaimComponent } from './claims/claim-mngclaim/claim-mngclaim.component';
 
 import { MatExpansionModule } from '@angular/material/expansion';
 import { TableModule } from 'primeng/table';
@@ -64,11 +63,6 @@ import { QuoteGetquoteApaStepperComponent } from './quote-getquote-apa-stepper/q
 import { QuoteGetquoteApaSubscriptionComponent } from './quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
 import { QuoteGetquoteApaViewquoteComponent } from './quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component';
 
-import { AgntcrnrConectreqComponent } from './agntcrnr-conectreq/agntcrnr-conectreq.component';
-import { AgntcrnrCstmrmtngsComponent } from './agntcrnr-cstmrmtngs/agntcrnr-cstmrmtngs.component';
-
-import { AgntcrnrPayclctComponent } from './agntcrnr-payclct/agntcrnr-payclct.component';
-import { AgntcrnrMngnotifyComponent } from './agntcrnr-mngnotify/agntcrnr-mngnotify.component';
 import { PolicyMngpolicyViewstprComponent } from './policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component';
 import { PolicyMngpolicyShareComponent } from './policy-mngpolicy-share/policy-mngpolicy-share.component';
 import { PolicyMngpolicyViewcontComponent } from './policy-mngpolicy-viewcont/policy-mngpolicy-viewcont.component';
@@ -78,23 +72,16 @@ import { PolicyMngpolicyViewgaranModifyComponent } from './policy-mngpolicy-view
 import { PolicyMngpolicyViewvhclComponent } from './policy-mngpolicy-viewvhcl/policy-mngpolicy-viewvhcl.component';
 import { PolicyMngpolicyViewdocComponent } from './policy-mngpolicy-viewdoc/policy-mngpolicy-viewdoc.component';
 import { PolicyMngpolicyViewvhclModifyComponent } from './policy-mngpolicy-viewvhcl-modify/policy-mngpolicy-viewvhcl-modify.component';
-import { ClaimMngclaimViewComponent } from './claim-mngclaim-view/claim-mngclaim-view.component';
-import { ClaimMngclaimViewModifyComponent } from './claim-mngclaim-view-modify/claim-mngclaim-view-modify.component';
-import { ClaimMngclaimInitComponent } from './claim-mngclaim-init/claim-mngclaim-init.component';
+
 import { PolicyMngpolicyViewstprLifepolicyComponent } from './policy-mngpolicy-viewstpr-lifepolicy/policy-mngpolicy-viewstpr-lifepolicy.component';
 import { PolicyMngpolicyViewlifecontComponent } from './policy-mngpolicy-viewlifecont/policy-mngpolicy-viewlifecont.component';
 import { PolicyMngpolicyViewlifesubsComponent } from './policy-mngpolicy-viewlifesubs/policy-mngpolicy-viewlifesubs.component';
 import { PolicyMngpolicyViewlifeinsComponent } from './policy-mngpolicy-viewlifeins/policy-mngpolicy-viewlifeins.component';
 import { PolicyMngpolicyViewlifebenfComponent } from './policy-mngpolicy-viewlifebenf/policy-mngpolicy-viewlifebenf.component';
-import { ClaimMngclaimInitactiveStprComponent } from './claim-mngclaim-initactive-stpr/claim-mngclaim-initactive-stpr.component';
-import { ClaimMngclaimInitactiveContComponent } from './claim-mngclaim-initactive-cont/claim-mngclaim-initactive-cont.component';
-import { ClaimMngclaimInitactivePersonComponent } from './claim-mngclaim-initactive-person/claim-mngclaim-initactive-person.component';
-import { ClaimMngclaimInitactiveAccdntComponent } from './claim-mngclaim-initactive-accdnt/claim-mngclaim-initactive-accdnt.component';
+
 import { PolicyMngpolicyViewlifecontMdfyComponent } from './policy-mngpolicy-viewlifecont-mdfy/policy-mngpolicy-viewlifecont-mdfy.component';
 import { PolicyMngpolicyViewlifesubMdfyComponent } from './policy-mngpolicy-viewlifesub-mdfy/policy-mngpolicy-viewlifesub-mdfy.component';
 import { PolicyMngpolicyViewlifeinsMdfyComponent } from './policy-mngpolicy-viewlifeins-mdfy/policy-mngpolicy-viewlifeins-mdfy.component';
-import { ClaimMngclaimInitactiveAccdntAddinjuredComponent } from './claim-mngclaim-initactive-accdnt-addinjured/claim-mngclaim-initactive-accdnt-addinjured.component';
-import { ClaimMngclaimInitactiveAccdntAddphotosComponent } from './claim-mngclaim-initactive-accdnt-addphotos/claim-mngclaim-initactive-accdnt-addphotos.component';
 import { PolicyMngpolicyViewlifebenfAddpopupComponent } from './policy-mngpolicy-viewlifebenf-addpopup/policy-mngpolicy-viewlifebenf-addpopup.component';
 import { QuoteMngquoteBuystprComponent } from './quote-mngquote-buystpr/quote-mngquote-buystpr.component';
 import { QuoteMngquoteBuyAgentinfoComponent } from './quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component';
@@ -123,14 +110,6 @@ import { QuoteMngquoteViewRetraiteComponent } from './quote-mngquote-view-retrai
 import { QuoteMngquoteViewProtectaComponent } from './quote-mngquote-view-protecta/quote-mngquote-view-protecta.component';
 import { QuoteMngquoteViewApaComponent } from './quote-mngquote-view-apa/quote-mngquote-view-apa.component';
 import { QuoteMngquoteViewAutoComponent } from './quote-mngquote-view-auto/quote-mngquote-view-auto.component';
-import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa/claim-mngclaim-int-apa.component';
-
-import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life/claim-mngclaim-int-life.component';
-import { ClaimMngclaimIntAutostprComponent } from './claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component';
-import { ClaimMngclaimIntAutocontComponent } from './claim-mngclaim-int-autocont/claim-mngclaim-int-autocont.component';
-import { ClaimMngclaimIntAutopsnlComponent } from './claim-mngclaim-int-autopsnl/claim-mngclaim-int-autopsnl.component';
-import { ClaimMngclaimIntAutoacdntComponent } from './claim-mngclaim-int-autoacdnt/claim-mngclaim-int-autoacdnt.component';
-import { ClaimMngclaimIntAutoacdntAddinjuredComponent } from './claim-mngclaim-int-autoacdnt-addinjured/claim-mngclaim-int-autoacdnt-addinjured.component';
 import { QuoteMngquoteBuyPayComponent } from './quote-mngquote-buy-pay/quote-mngquote-buy-pay.component';
 import { QuoteMngquoteBuySummaryOthrsComponent } from './quote-mngquote-buy-summary-othrs/quote-mngquote-buy-summary-othrs.component';
 import { QuoteMngquoteBuySuccessmsgComponent } from './quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component';
@@ -206,18 +185,11 @@ import { PuntualpayPaysummaryComponent } from './puntualpay-paysummary/puntualpa
 import { PunctalpaySummaryValidationComponent } from './punctalpay-summary-validation/punctalpay-summary-validation.component';
 import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
 import { QuoteMngquoteLifeconcludepopupComponent } from './quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component';
-// import { CstmzoneCstmqueriesViewComponent } from './customer-zone/cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component';
-// import { CstmzoneCustomerdtlsViewpopupComponent } from './customer-zone/cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component';
-// import { CstmzoneCstmchngreqComponent } from './customer-zone/cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
-// import { CstmzoneCstmgendocComponent } from './customer-zone/cstmzone-cstmgendoc/cstmzone-cstmgendoc.component';
-// import { CstmzoneCstmpayatagentOtpComponent } from './customer-zone/cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component';
-// import { CstmzoneCstmpayatagentSuccessmsgComponent } from './customer-zone/cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component';
-// import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
-// import { CstmzoneCstmqueriesCrtqueryComponent } from './customer-zone/cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component';
-// import { CstmzoneCstmqueriesVieweditComponent } from './customer-zone/cstmzone-cstmqueries-viewedit/cstmzone-cstmqueries-viewedit.component';
-// import { CstmzoneCstmqueriesComponent } from './customer-zone/cstmzone-cstmqueries/cstmzone-cstmqueries.component';
-// import { CstmzoneCustomerdtlsAddcustComponent } from './customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component';
-// import { CstmzoneCustomerdtlsComponent } from './customer-zone/cstmzone-customerdtls/cstmzone-customerdtls.component';
+import { AgentCornerComponent } from './agent-corner/agent-corner.component';
+import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa/claim-mngclaim-int-apa.component';
+import { ClaimMngclaimIntAutostprComponent } from './claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component';
+import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life/claim-mngclaim-int-life.component';
+
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -235,9 +207,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     QuoteMngquoteComponent,
     PolicyMngpolicyComponent,
     ClaimMngclaimComponent,
-    // CstmzoneCustomerdtlsComponent,
-    // CstmzoneCstmqueriesComponent,
-    // CstmzoneCstmchngreqComponent,
     ProductBenefitsAzetudesComponent,
     ProductBenefitsAzsolidasComponent,
     ProductBenefitsAzretraiteComponent,
@@ -270,20 +239,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     QuoteGetquoteAutoSubscriptionComponent,
     QuoteGetquoteAutoViewquoteComponent,
     QuoteGetquoteApaStepperComponent,
-
     QuoteGetquoteApaSubscriptionComponent,
     QuoteGetquoteApaViewquoteComponent,
-    // CstmzoneCstmqueriesCrtqueryComponent,
-    // CstmzoneCstmqueriesVieweditComponent,
-    // CstmzoneCstmpayatagentComponent,
-    // CstmzoneCstmpayatagentOtpComponent,
-    // CstmzoneCstmpayatagentSuccessmsgComponent,
-    // CstmzoneCustomerdtlsAddcustComponent,
-    AgntcrnrConectreqComponent,
-    AgntcrnrCstmrmtngsComponent,
-    // CstmzoneCstmgendocComponent,
-    AgntcrnrPayclctComponent,
-    AgntcrnrMngnotifyComponent,
+
     PolicyMngpolicyViewstprComponent,
     PolicyMngpolicyShareComponent,
     PolicyMngpolicyViewcontComponent,
@@ -293,23 +251,16 @@ export function HttpLoaderFactory(http: HttpClient) {
     PolicyMngpolicyViewvhclComponent,
     PolicyMngpolicyViewdocComponent,
     PolicyMngpolicyViewvhclModifyComponent,
-    ClaimMngclaimViewComponent,
-    ClaimMngclaimViewModifyComponent,
-    ClaimMngclaimInitComponent,
     PolicyMngpolicyViewstprLifepolicyComponent,
     PolicyMngpolicyViewlifecontComponent,
     PolicyMngpolicyViewlifesubsComponent,
     PolicyMngpolicyViewlifeinsComponent,
     PolicyMngpolicyViewlifebenfComponent,
-    ClaimMngclaimInitactiveStprComponent,
-    ClaimMngclaimInitactiveContComponent,
-    ClaimMngclaimInitactivePersonComponent,
-    ClaimMngclaimInitactiveAccdntComponent,
+
     PolicyMngpolicyViewlifecontMdfyComponent,
     PolicyMngpolicyViewlifesubMdfyComponent,
     PolicyMngpolicyViewlifeinsMdfyComponent,
-    ClaimMngclaimInitactiveAccdntAddinjuredComponent,
-    ClaimMngclaimInitactiveAccdntAddphotosComponent,
+
     PolicyMngpolicyViewlifebenfAddpopupComponent,
     QuoteMngquoteBuystprComponent,
     QuoteMngquoteBuyAgentinfoComponent,
@@ -338,13 +289,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     QuoteMngquoteViewProtectaComponent,
     QuoteMngquoteViewApaComponent,
     QuoteMngquoteViewAutoComponent,
-    ClaimMngclaimIntApaComponent,
-    ClaimMngclaimIntLifeComponent,
-    ClaimMngclaimIntAutostprComponent,
-    ClaimMngclaimIntAutocontComponent,
-    ClaimMngclaimIntAutopsnlComponent,
-    ClaimMngclaimIntAutoacdntComponent,
-    ClaimMngclaimIntAutoacdntAddinjuredComponent,
     QuoteMngquoteBuyPayComponent,
     QuoteMngquoteBuySummaryOthrsComponent,
     QuoteMngquoteBuySuccessmsgComponent,
@@ -354,12 +298,15 @@ export function HttpLoaderFactory(http: HttpClient) {
     QuoteMngquoteBuyBenfdtlsAddpopupComponent,
     QuoteMngquoteBuyAutoPaysummaryComponent,
     QuoteMngquoteViewMotorComponent,
-    // CstmzoneCstmqueriesViewComponent,
     LeadsComponent,
+
+    ClaimMngclaimIntApaComponent,
+    ClaimMngclaimIntLifeComponent,
+    ClaimMngclaimIntAutostprComponent,
+
     LeadsAddleadComponent,
     LeadsViewleadComponent,
     LeadsUploadleadComponent,
-    // CstmzoneCustomerdtlsViewpopupComponent,
     QuoteMngquoteBuyBenfdtlsEditpopupComponent,
     QuoteMngquoteBuyApaTermsComponent,
     QuoteMngquoteBuyEtudesTermsComponent,
@@ -417,7 +364,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     PuntualpayPaysummaryComponent,
     PunctalpaySummaryValidationComponent,
     QuoteMngquoteBuystprEtudesComponent,
-    QuoteMngquoteLifeconcludepopupComponent
+    QuoteMngquoteLifeconcludepopupComponent,
+    AgentCornerComponent
   ],
   imports: [
     CommonModule,

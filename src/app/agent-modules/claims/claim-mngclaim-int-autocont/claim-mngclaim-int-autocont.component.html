@@ -1,0 +1,58 @@
+<form [formGroup]="myFormClaimInitClaimActiveCont">
+
+    <div style="margin-top: 15px"></div>
+
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired"> 
+            <mat-label>{{'pol_no'|translate}}</mat-label>
+            <input matInput formControlName="contractnumFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveCont.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'prdct_nme'|translate}}</mat-label>
+            <input matInput formControlName="productnameFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveCont.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'vhcl_mk'|translate}}</mat-label>
+            <input matInput formControlName="vehiclebrandFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveCont.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'rgstrn'|translate}}</mat-label>
+            <input matInput formControlName="regFormControl">
+            <mat-error *ngIf="myFormClaimInitClaimActiveCont.invalid">
+                {{'req_field' | translate}}
+            </mat-error>
+        </mat-form-field>
+    </div>
+
+    
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+        <mat-form-field class="col-lg-3" appearance="fill">
+            <mat-label>{{'drvng_lincs'|translate}}</mat-label>
+            <mat-toolbar>
+                <input matInput [value]="this.drivinglicense" readonly name="File" />
+                <img src="assets/images/upload.svg" />
+
+            </mat-toolbar>
+            <input type="file" #uploadControl id="fileControlInput" (change)="onChange($event)" formControlname="licenseFormControl" />
+
+
+        </mat-form-field>
+
+    </div>
+
+</form>

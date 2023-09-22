@@ -64,23 +64,52 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
     this.getcustomersreq.agentEmail = this.agentDtls.email;
-   this.getCustomer()
+    this.getCustomer();
   }
 
-  getCustomer(){
+  getCustomer() {
+    this.customernewdetails = [
+      {
+        birthdate: '1997-02-20',
+        email: 'Amy@Elsner.com',
+        firstname: 'Amy',
+        gender: 'M',
+        idDiapazon: '01',
+        lastname: 'Elsner',
+        phone: '0586574891',
+        creation: '2023-10-22',
+      },
+      {
+        birthdate: '1997-10-25',
+        email: 'plotou@gmail.com',
+        firstname: 'Plotou',
+        gender: 'M',
+        idDiapazon: '02',
+        lastname: 'Mabri',
+        phone: '088657457812',
+        creation: '2023-09-22',
+      },
+      {
+        birthdate: '2020-10-25',
+        email: 'yao@gmail.com',
+        firstname:'yao',
+        gender: 'M',
+        idDiapazon: '03',
+        lastname: 'Brice',
+        phone: '0586574891',
+        creation: '2023-09-22',
+      },
+    ];
+
     this.CustomerService.CustomerList(this.getcustomersreq)
-    .pipe(
-      take(1),
-      takeUntil(this.unsubscribe))
-    .subscribe(
-      async (data) => {
-        this.customerdetails = data;
-        this.customerdetails = this.customerdetails.sort((x) => {
-          return x.creation;
-        });
-        this.customerdetails = this.customerdetails.reverse();
-      }
-    );
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe(async (data) => {
+        //   this.customerdetails = data;
+        //   this.customerdetails = this.customerdetails.sort((x) => {
+        //     return x.creation;
+        //   });
+        //   // this.customerdetails = this.customerdetails.reverse();
+      });
   }
 
   onQuote(email: string, birthdate: string) {
@@ -108,11 +137,11 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
         this.CustomerService.CustomerList(this.getcustomersreq).subscribe(
           async (data) => {
             this.customerdetails = data;
-            this.customernewdetails = this.customerdetails;
+            // this.customernewdetails = this.customerdetails;
           }
         );
       } else {
-        this.customernewdetails = this.customerdetails;
+        // this.customernewdetails = this.customerdetails;
       }
     } else if (value.length == 0) {
       this.datavisibilty = false;
@@ -160,12 +189,12 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     if (d) {
       table.reset();
       this.visibility = d;
-      this.customernewdetails = this.customerdetails;
+      // this.customernewdetails = this.customerdetails;
       let succssmesage = this.customernewdetails.length + ' Records Found ';
       this.showTopCenter('success', 'Success', succssmesage);
     } else {
       this.visibility = d;
-      this.customernewdetails = [];
+      // this.customernewdetails = [];
     }
     this.datavisibilty = d;
   }
@@ -179,5 +208,5 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.unsubscribe.next(null);
     this.unsubscribe.complete();
-}
+  }
 }

@@ -202,7 +202,6 @@
     "brochure":"Fiches produit",
     "benefts":"Formules/Avantages",
     "quots":"Simulations/Souscription ",
-
     "get_quot":"Réaliser une simulation",
     "mnge_quot":"Souscrire un contrat",
     "policies":"Contrats",
@@ -836,7 +835,7 @@
 "clm_typ":"Type de réclamation",
 "frqntly_ask_que":"Questions fréquemment posées",
 "fst_lst_phn":"Prénom/Nom/Email/Téléphone",
-"sub_claims":"Suivre les Prestations/Sinistres",
+"sub_claims":"Suivre les Prestations",
 "srch_quot_prdct_crtedt":"Nom de recherche/Numéro de devis/Nom du produit/Date de création",
 "cnslt":"Consulter",
 

@@ -1,0 +1,139 @@
+<div style="margin-top: 15px"></div>
+<div>
+    <mat-accordion multi>
+        <mat-expansion-panel class="color">
+            <mat-expansion-panel-header>
+                <mat-panel-title class="heading">
+                    {{'claim' | translate}}#
+                </mat-panel-title>
+                <mat-panel-title class="heading2" (click)="onModify()">
+                    {{'mod_claim' | translate}}
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-label class="label">
+                <form [formGroup]="MyFormModify">
+                    <div style="margin-left: 1.5em;margin-right: 1.5em;">
+                        <!-- <div class="row m-0 flex-fill" style="background-color:transparent">
+                           
+                        </div> -->
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'lst_name' | translate}}
+                                </mat-label>
+
+                                <input matInput class="color" readonly formControlName="lastNameFormControl">
+                            </mat-form-field>
+
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'fst_name' | translate}}
+                                </mat-label>
+
+                                <input matInput class="color" readonly formControlName="firstNameFormControl">
+                            </mat-form-field>
+
+
+                            <button class="col-md-6 justify-content-end heading4" mat-flat-button>{{'gen_rept' |
+                                translate}}</button>
+                        </div>
+
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'claim_typ' | translate}}
+                                </mat-label>
+
+                                <input matInput class="color" readonly formControlName="claimTypeFormControl">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+                            <mat-form-field class="col-lg-5" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'reason_clm' | translate}}
+                                </mat-label>
+
+                                <input matInput class="color" readonly formControlName="reasonFormControl">
+                            </mat-form-field>
+                        </div>
+
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'ident_doc' | translate}}
+                                </mat-label>
+                                <!-- <img mat-card-image src="assets\images\view (2).svg"
+                                    style="padding-left: 20em;padding-top:1em;"> -->
+                                <input matInput class="color" readonly formControlName="identityFormControl">
+                            </mat-form-field>
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'mem_form' | translate}}
+                                </mat-label>
+                                <!-- <img mat-card-image src="assets\images\view (2).svg"
+                                    style="padding-left: 20em;padding-top:1em;"> -->
+                                <input matInput class="color" readonly formControlName="declarationFormControl">
+                            </mat-form-field>
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'clos_cert' | translate}}
+                                </mat-label>
+                                <!-- <img mat-card-image src="assets\images\view (2).svg"
+                                    style="padding-left: 20em;padding-top:1em;"> -->
+                                <input matInput class="color" readonly formControlName="closureFormControl">
+                            </mat-form-field>
+                        </div>
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+                            <label class="heading3"> {{'claim_dtls' | translate}}</label>
+                        </div>
+                        <div style="margin-top: 15px"></div>
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'clm_rvd_date' | translate}}
+                                </mat-label>
+
+                                <input matInput class="color" readonly formControlName="recvdDateFormControl">
+                            </mat-form-field>
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'clm_pcsd_date' | translate}}
+                                </mat-label>
+
+                                <input matInput class="color" readonly formControlName="procesdDateFormControl">
+                            </mat-form-field>
+                            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'clm_status' | translate}}
+                                </mat-label>
+
+                                <input matInput class="color" readonly formControlName="statusFormControl">
+                            </mat-form-field>
+                        </div>
+                        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+                            <mat-form-field class="col-lg-5" appearance="fill" [hideRequiredMarker]="hideRequired">
+                                <mat-label>
+                                    {{'coments' | translate}}
+                                </mat-label>
+                                <input matInput class="color" readonly formControlName="commentsFormControl">
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </form>
+            </mat-label>
+        </mat-expansion-panel>
+
+    </mat-accordion>
+</div>
+<div class="row m-0 flex-fill justify-content-end">
+    <button mat-flat-button class="backbtn " (click)="OnBack()">{{'back' | translate}}</button>
+
+</div>

@@ -7,7 +7,6 @@ import { ProductBenefitsComponent } from './product-benefits/product-benefits.co
 import { QuoteGetquoteComponent } from './quote-getquote/quote-getquote.component';
 import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
 import { PolicyMngpolicyComponent } from './policy-mngpolicy/policy-mngpolicy.component';
-import { ClaimMngclaimComponent } from './claim-mngclaim/claim-mngclaim.component';
 
 import { ProductBenefitsAzetudesComponent } from './product-benefits-azetudes/product-benefits-azetudes.component';
 import { ProductBrochureViewAzetudesComponent } from './product-brochure-view-azetudes/product-brochure-view-azetudes.component';
@@ -23,13 +22,7 @@ import { QuoteGetquoteAutoStepperComponent } from './quote-getquote-auto-stepper
 import { QuoteGetquoteEtudesStepperComponent } from './quote-getquote-etudes-stepper/quote-getquote-etudes-stepper.component';
 import { QuoteGetquoteProtectaStepperComponent } from './quote-getquote-protecta-stepper/quote-getquote-protecta-stepper.component';
 import { QuoteGetquoteApaStepperComponent } from './quote-getquote-apa-stepper/quote-getquote-apa-stepper.component';
-import { AgntcrnrConectreqComponent } from './agntcrnr-conectreq/agntcrnr-conectreq.component';
-import { AgntcrnrCstmrmtngsComponent } from './agntcrnr-cstmrmtngs/agntcrnr-cstmrmtngs.component';
-import { AgntcrnrPayclctComponent } from './agntcrnr-payclct/agntcrnr-payclct.component';
-import { AgntcrnrMngnotifyComponent } from './agntcrnr-mngnotify/agntcrnr-mngnotify.component';
 import { PolicyMngpolicyViewstprComponent } from './policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component';
-import { ClaimMngclaimViewComponent } from './claim-mngclaim-view/claim-mngclaim-view.component';
-import { ClaimMngclaimViewModifyComponent } from './claim-mngclaim-view-modify/claim-mngclaim-view-modify.component';
 import { PolicyMngpolicyViewstprLifepolicyComponent } from './policy-mngpolicy-viewstpr-lifepolicy/policy-mngpolicy-viewstpr-lifepolicy.component';
 import { QuoteMngquoteBuystprComponent } from './quote-mngquote-buystpr/quote-mngquote-buystpr.component';
 import { QuoteMngquoteBuyPaysummaryComponent } from './quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component';
@@ -42,9 +35,6 @@ import { QuoteMngquoteViewRetraiteComponent } from './quote-mngquote-view-retrai
 import { QuoteMngquoteViewProtectaComponent } from './quote-mngquote-view-protecta/quote-mngquote-view-protecta.component';
 import { QuoteMngquoteViewApaComponent } from './quote-mngquote-view-apa/quote-mngquote-view-apa.component';
 import { QuoteMngquoteViewAutoComponent } from './quote-mngquote-view-auto/quote-mngquote-view-auto.component';
-import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa/claim-mngclaim-int-apa.component';
-import { ClaimMngclaimIntAutostprComponent } from './claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component';
-import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life/claim-mngclaim-int-life.component';
 import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
 import { QuoteMngquoteViewMotorComponent } from './quote-mngquote-view-motor/quote-mngquote-view-motor.component';
 import { PaymenttabGuard } from './Guards/paymenttab.guard';
@@ -57,6 +47,9 @@ import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-s
 import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
 import { AuthorizeGuardGuard } from '../@core/guards/authorize-guard.guard';
 import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
+import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa/claim-mngclaim-int-apa.component';
+import { ClaimMngclaimIntAutostprComponent } from './claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component';
+import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life/claim-mngclaim-int-life.component';
 
 const routes: Routes = [
   {
@@ -68,63 +61,14 @@ const routes: Routes = [
       { path: 'Admin', loadChildren: () => import('./agent-admin/agent-admin.module').then(m => m.AgentAdminModule) },
       { path: 'Dashboard', loadChildren: () => import('./agent-dashboard/agent-dashboard.module').then(m => m.AgentDashboardModule) },
       { path: 'CustomerZone', loadChildren: () => import('./customer-zone/customer-zone.module').then(m => m.CustomerZoneModule) },
-
+      { path: 'AgentCorner', loadChildren: () => import('./agent-corner/agent-corner.module').then(m => m.AgentCornerModule) },
+      { path: 'Claims', loadChildren: () => import('./claims/claims.module').then(m => m.ClaimsModule) },
+      
       {
-        path: 'AgentCorner/ConnectionRequest',
-        component: AgntcrnrConectreqComponent
-      },
-      {
-        path: 'AgentCorner/PaymentCollection',
-        component: AgntcrnrPayclctComponent
-      },
-      {
-        path: 'AgentCorner/ManageNotifications',
-        component: AgntcrnrMngnotifyComponent
-      },
-      {
-        path: 'AgentCorner/CustomerMeetings',
-        component: AgntcrnrCstmrmtngsComponent
-      },
-
-      {
-        path: 'Claims/ManageClaims',
-        component: ClaimMngclaimComponent
-      },
-      {
-        path: 'Claims',
+        path: 'Policies',
         children: [
           {
-            path: '',
-            component: ClaimMngclaimComponent
-          },
-          {
-            path: 'ManageClaimsView',
-            component: ClaimMngclaimViewComponent
-          },
-          {
-            path: 'ManageClaimsViewModify',
-            component: ClaimMngclaimViewModifyComponent
-          }
-          // {
-          //   path:'ManageClaimsInitiateClaimMature',
-          //   component:ClaimMngclaimInitComponent
-          // },
-          // {
-          //   path:'ManageClaimsInitiateClaimActive',
-          //   component:ClaimMngclaimInitactiveStprComponent
-          // }
-        ]
-      },
-
-      // {
-      //   path: "Policies/ManagePolicies",
-      //   component: PolicyMngpolicyComponent,
-      // },
-      {
-        path: 'Policies/ManagePolicies',
-        children: [
-          {
-            path: '',
+            path: 'ManagePolicies',
             component: PolicyMngpolicyComponent
           },
           {
@@ -163,10 +107,10 @@ const routes: Routes = [
 
       //Products
       {
-        path: 'Products/Brochureware',
+        path: 'Products',
         children: [
           {
-            path: '',
+            path: 'Brochureware',
             component: ProductBrochureComponent
           },
 
@@ -198,10 +142,10 @@ const routes: Routes = [
       },
 
       {
-        path: 'Products/product-benefits',
+        path: 'Products',
         children: [
           {
-            path: '',
+            path: 'product-benefits',
             component: ProductBenefitsComponent
           },
           {
@@ -210,28 +154,22 @@ const routes: Routes = [
           }
         ]
       },
-
-      // {
-      //   path: 'Products', redirectTo: "/Products/Brochureware", pathMatch: "full"
-      // },
-      //CustomerZone
-
       {
         path: 'Payment/PayAtAgent',
         component: CstmzoneCstmpayatagentComponent,
         canActivate: [PaymenttabGuard]
       },
 
-      // {
-      //   path: 'CustomerZone', redirectTo: "/CustomerZone/Customer", pathMatch: "full"
-      // },
-      //Quote
       {
-        path: 'Quotes/GetQuote',
+        path: 'Quotes',
 
         children: [
           {
             path: '',
+            component: QuoteGetquoteComponent
+          },
+          {
+            path: 'GetQuote',
             component: QuoteGetquoteComponent
           },
           {
@@ -263,11 +201,11 @@ const routes: Routes = [
         ]
       },
       {
-        path: 'Quotes/ManageQuotes',
+        path: 'Quotes',
 
         children: [
           {
-            path: '',
+            path: 'ManageQuotes',
             component: QuoteMngquoteComponent
           },
           {
@@ -391,11 +329,11 @@ const routes: Routes = [
 
       //Punctual Payment
       {
-        path: 'PunctualPayment/PayforThirdParty',
+        path: 'PunctualPayment',
 
         children: [
           {
-            path: '',
+            path: 'PayforThirdParty',
             component: PunctualpaySearchComponent
           },
           {

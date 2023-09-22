@@ -1,0 +1,41 @@
+::ng-deep{
+
+    .mat-form-field .mat-form-field-flex {
+      background-color:transparent;       
+      font-family: 'AllianzNeo-Light';
+      font-weight:700; 
+      margin-top: .5em;
+      font-size: 13px;
+      
+    } 
+
+    .mat-form-field-appearance-fill .mat-form-field-flex {
+      border-radius: 4px 4px 0 0 !important;
+      padding: 0.75em 0.75em 0 0 !important;
+  }
+  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+    background-color: transparent;
+  }
+
+    
+}
+
+
+    
+.color{
+  color:#000000;
+}
+
+
+
+
+
+.header {
+    margin-top: 1em;
+    margin-bottom: 1em;
+    margin-left: 0.1em;
+    font-weight:700;
+    font-size: 14px;
+    font-family:'AllianzNeo-Bold';
+    color:#000000;
+      }

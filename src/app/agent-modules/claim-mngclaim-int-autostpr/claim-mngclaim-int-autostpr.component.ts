@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MessageService } from 'primeng/api';
-import { ClaimMngclaimIntAutoacdntComponent } from '../claim-mngclaim-int-autoacdnt/claim-mngclaim-int-autoacdnt.component';
-import { ClaimMngclaimIntAutocontComponent } from '../claim-mngclaim-int-autocont/claim-mngclaim-int-autocont.component';
-import { ClaimMngclaimIntAutopsnlComponent } from '../claim-mngclaim-int-autopsnl/claim-mngclaim-int-autopsnl.component';
+import { ClaimMngclaimIntAutoacdntComponent } from '../claims/claim-mngclaim-int-autoacdnt/claim-mngclaim-int-autoacdnt.component';
+import { ClaimMngclaimIntAutocontComponent } from '../claims/claim-mngclaim-int-autocont/claim-mngclaim-int-autocont.component';
+import { ClaimMngclaimIntAutopsnlComponent } from '../claims/claim-mngclaim-int-autopsnl/claim-mngclaim-int-autopsnl.component';
 import { BasicAutoClaimInfo, Files, SubmitAutoClaimInfo, SubmitClaimInfoResp } from '../models/InfoServiceDS';
 import { InfoserviceServiceService } from '../services/infoservice-service.service';
 
@@ -14,7 +14,6 @@ import { InfoserviceServiceService } from '../services/infoservice-service.servi
   providers: [MessageService]
 })
 export class ClaimMngclaimIntAutostprComponent implements OnInit {
-
   @ViewChild(ClaimMngclaimIntAutocontComponent) childClaimMngclaimIntAutocontComponent:ClaimMngclaimIntAutocontComponent;
   @ViewChild(ClaimMngclaimIntAutopsnlComponent) childClaimMngclaimIntAutopsnlComponent:ClaimMngclaimIntAutopsnlComponent;
   @ViewChild(ClaimMngclaimIntAutoacdntComponent) childClaimMngclaimIntAutoacdntComponent:ClaimMngclaimIntAutoacdntComponent;
