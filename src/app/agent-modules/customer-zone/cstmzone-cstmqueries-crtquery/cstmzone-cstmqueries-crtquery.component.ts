@@ -101,13 +101,11 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
       this.myFormCreateNewQuery.value.queryFormContol;
     this.submitQueryReq.sLACategory = SLAMasterCategoryType.Information;
 
-    console.log(JSON.stringify(this.submitQueryReq));
 
     // if(this.myFormCreateNewQuery.valid){
     (await this.queryService.SubmitQuery(this.submitQueryReq)).subscribe(
       async (data) => {
         this.submitaQueryResp = data;
-        console.log(this.submitaQueryResp);
         if (this.submitaQueryResp.apiStatus) {
           this.showTopCenter(
             'success',

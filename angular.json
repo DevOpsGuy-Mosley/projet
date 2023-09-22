@@ -48,6 +48,8 @@
           },
           "configurations": {
             "production": {
+              "aot": false,
+              "buildOptimizer": false,
               "budgets": [
                 {
                   "type": "initial",
@@ -73,10 +75,10 @@
               "outputHashing": "all",
               "sourceMap": false,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
-              "buildOptimizer": true,
+              "aot": false,
+              "buildOptimizer": false,
               "budgets": [
                 {
                   "type": "initial",
@@ -98,6 +100,7 @@
            },
 
             "development": {
+              "aot": false,
               "buildOptimizer": false,
               "optimization": false,
               "vendorChunk": true,

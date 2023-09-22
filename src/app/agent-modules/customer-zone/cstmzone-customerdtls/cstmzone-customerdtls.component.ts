@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { CstmzoneCustomerdtlsAddcustComponent } from '../cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component';
 
@@ -15,6 +15,7 @@ import {
   GetCustomersReq,
 } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
+import { Subject, take, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-cstmzone-customerdtls',
@@ -22,7 +23,7 @@ import { CustomerServiceService } from '&app/agent-modules/services/customer-ser
   styleUrls: ['./cstmzone-customerdtls.component.scss'],
   providers: [MessageService],
 })
-export class CstmzoneCustomerdtlsComponent implements OnInit {
+export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
   customernewdetails: CustomerDetails[] = [];
   getcustomersreq: GetCustomersReq = {
@@ -49,6 +50,8 @@ export class CstmzoneCustomerdtlsComponent implements OnInit {
     searchFormControl: new FormControl(''),
   });
 
+  private unsubscribe: Subject<any> = new Subject<any>();
+
   constructor(
     private dialog: MatDialog,
     http: HttpClient,
@@ -57,10 +60,19 @@ export class CstmzoneCustomerdtlsComponent implements OnInit {
     private formBuilder: FormBuilder,
     private messageService: MessageService
   ) {}
+
   ngOnInit(): void {
     this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
     this.getcustomersreq.agentEmail = this.agentDtls.email;
-    this.CustomerService.CustomerList(this.getcustomersreq).subscribe(
+   this.getCustomer()
+  }
+
+  getCustomer(){
+    this.CustomerService.CustomerList(this.getcustomersreq)
+    .pipe(
+      take(1),
+      takeUntil(this.unsubscribe))
+    .subscribe(
       async (data) => {
         this.customerdetails = data;
         this.customerdetails = this.customerdetails.sort((x) => {
@@ -123,6 +135,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit {
       life: 1000,
     });
   }
+
   onQuery(
     firstname: string,
     lastname: string,
@@ -162,4 +175,9 @@ export class CstmzoneCustomerdtlsComponent implements OnInit {
     this.CustomerService.setCustomerList(this.customernewdetails);
     this.dialog.open(CstmzoneCustomerdtlsViewpopupComponent);
   }
+
+  ngOnDestroy() {
+    this.unsubscribe.next(null);
+    this.unsubscribe.complete();
+}
 }

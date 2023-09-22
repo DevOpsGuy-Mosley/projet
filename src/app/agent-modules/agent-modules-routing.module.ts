@@ -1,10 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AgentModulesComponent } from './agent-modules.component';
-
-import { AgentDashboardComponent } from './agent-dashboard/agent-dashboard.component';
 import { FaqComponent } from './faq/faq.component';
-import { AgentAdminComponent } from './agent-admin/agent-admin.component';
 import { ProductBrochureComponent } from './product-brochure/product-brochure.component';
 import { ProductBenefitsComponent } from './product-benefits/product-benefits.component';
 import { QuoteGetquoteComponent } from './quote-getquote/quote-getquote.component';
@@ -13,7 +10,6 @@ import { PolicyMngpolicyComponent } from './policy-mngpolicy/policy-mngpolicy.co
 import { ClaimMngclaimComponent } from './claim-mngclaim/claim-mngclaim.component';
 
 import { ProductBenefitsAzetudesComponent } from './product-benefits-azetudes/product-benefits-azetudes.component';
-import { ProductBrochureShareComponent } from './product-brochure-share/product-brochure-share.component';
 import { ProductBrochureViewAzetudesComponent } from './product-brochure-view-azetudes/product-brochure-view-azetudes.component';
 import { ProductBrochureViewAzsolidasComponent } from './product-brochure-view-azsolidas/product-brochure-view-azsolidas.component';
 import { ProductBrochureViewAzretraiteComponent } from './product-brochure-view-azretraite/product-brochure-view-azretraite.component';
@@ -34,9 +30,7 @@ import { AgntcrnrMngnotifyComponent } from './agntcrnr-mngnotify/agntcrnr-mngnot
 import { PolicyMngpolicyViewstprComponent } from './policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component';
 import { ClaimMngclaimViewComponent } from './claim-mngclaim-view/claim-mngclaim-view.component';
 import { ClaimMngclaimViewModifyComponent } from './claim-mngclaim-view-modify/claim-mngclaim-view-modify.component';
-import { ClaimMngclaimInitComponent } from './claim-mngclaim-init/claim-mngclaim-init.component';
 import { PolicyMngpolicyViewstprLifepolicyComponent } from './policy-mngpolicy-viewstpr-lifepolicy/policy-mngpolicy-viewstpr-lifepolicy.component';
-import { ClaimMngclaimInitactiveStprComponent } from './claim-mngclaim-initactive-stpr/claim-mngclaim-initactive-stpr.component';
 import { QuoteMngquoteBuystprComponent } from './quote-mngquote-buystpr/quote-mngquote-buystpr.component';
 import { QuoteMngquoteBuyPaysummaryComponent } from './quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component';
 import { QuoteMngquoteBuystprOthrsComponent } from './quote-mngquote-buystpr-othrs/quote-mngquote-buystpr-othrs.component';
@@ -62,11 +56,7 @@ import { PunctualpaySearchComponent } from './punctualpay-search/punctualpay-sea
 import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-stepper.component';
 import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
 import { AuthorizeGuardGuard } from '../@core/guards/authorize-guard.guard';
-import { CstmzoneCstmchngreqComponent } from './customer-zone/cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
-import { CstmzoneCstmgendocComponent } from './customer-zone/cstmzone-cstmgendoc/cstmzone-cstmgendoc.component';
 import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
-import { CstmzoneCstmqueriesComponent } from './customer-zone/cstmzone-cstmqueries/cstmzone-cstmqueries.component';
-import { CstmzoneCustomerdtlsComponent } from './customer-zone/cstmzone-customerdtls/cstmzone-customerdtls.component';
 
 const routes: Routes = [
   {
@@ -74,10 +64,10 @@ const routes: Routes = [
     component: AgentModulesComponent,
     canActivate: [AuthorizeGuardGuard],
     children: [
-      {
-        path: 'Admin',
-        component: AgentAdminComponent
-      },
+      { path: '', redirectTo: '/Dashboard', pathMatch: 'full' },
+      { path: 'Admin', loadChildren: () => import('./agent-admin/agent-admin.module').then(m => m.AgentAdminModule) },
+      { path: 'Dashboard', loadChildren: () => import('./agent-dashboard/agent-dashboard.module').then(m => m.AgentDashboardModule) },
+      { path: 'CustomerZone', loadChildren: () => import('./customer-zone/customer-zone.module').then(m => m.CustomerZoneModule) },
 
       {
         path: 'AgentCorner/ConnectionRequest',
@@ -225,27 +215,6 @@ const routes: Routes = [
       //   path: 'Products', redirectTo: "/Products/Brochureware", pathMatch: "full"
       // },
       //CustomerZone
-      {
-        path: 'CustomerZone/Customer',
-        component: CstmzoneCustomerdtlsComponent
-      },
-      {
-        path: 'CustomerZone/Queries',
-        component: CstmzoneCstmqueriesComponent
-      },
-      {
-        path: 'CustomerZone/ChangeRequests',
-        component: CstmzoneCstmchngreqComponent
-      },
-      // {
-      //   path: "CustomerZone/PayAtAgent",
-      //   component: CstmzoneCstmpayatagentComponent,
-      //   canActivate:[PaymenttabGuard],
-      // },
-      {
-        path: 'CustomerZone/GenerateDocuments',
-        component: CstmzoneCstmgendocComponent
-      },
 
       {
         path: 'Payment/PayAtAgent',
@@ -445,19 +414,11 @@ const routes: Routes = [
         path: 'FAQDetails',
         component: FaqComponent
       },
-      //Dashboard
-      {
-        path: 'Dashboard',
-        component: AgentDashboardComponent
-      },
-      { path: '', redirectTo: '/Dashboard', pathMatch: 'full' },
-
       //Leads
       {
         path: 'Leads',
         component: LeadsComponent
-      },
-      { path: '', redirectTo: '/Leads', pathMatch: 'full' }
+      }
     ]
   }
 ];

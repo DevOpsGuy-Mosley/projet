@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule, CurrencyPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 import { CustomerZoneRoutingModule } from './customer-zone-routing.module';
 import { CstmzoneCstmchngreqComponent } from './cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
@@ -21,25 +21,29 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { HttpLoaderFactory, TranslationService } from '&app/@core/utils';
 import { MatTableModule } from '@angular/material/table';
 import { TableModule } from 'primeng/table';
+import { RouterModule } from '@angular/router';
+import { BrowserModule } from '@angular/platform-browser';
+import { CustomerZoneComponent } from './customer-zone.component';
 
 @NgModule({
   declarations: [
-    // CstmzoneCustomerdtlsComponent,
-    // CstmzoneCstmqueriesComponent,
-    // CstmzoneCstmchngreqComponent,
-    // CstmzoneCstmqueriesCrtqueryComponent,
-    // CstmzoneCstmqueriesVieweditComponent,
-    // CstmzoneCstmpayatagentComponent,
-    // CstmzoneCstmpayatagentOtpComponent,
-    // CstmzoneCstmpayatagentSuccessmsgComponent,
-    // CstmzoneCustomerdtlsAddcustComponent,
-    // CstmzoneCstmqueriesViewComponent,
-    // CstmzoneCustomerdtlsViewpopupComponent,
-    // CstmzoneCstmgendocComponent,
-    // CustomerZoneComponent,
+    CstmzoneCustomerdtlsComponent,
+    CstmzoneCstmqueriesComponent,
+    CstmzoneCstmchngreqComponent,
+    CstmzoneCstmqueriesCrtqueryComponent,
+    CstmzoneCstmqueriesVieweditComponent,
+    CstmzoneCstmpayatagentComponent,
+    CstmzoneCstmpayatagentOtpComponent,
+    CstmzoneCstmpayatagentSuccessmsgComponent,
+    CstmzoneCustomerdtlsAddcustComponent,
+    CstmzoneCstmqueriesViewComponent,
+    CstmzoneCustomerdtlsViewpopupComponent,
+    CstmzoneCstmgendocComponent,
+    CustomerZoneComponent,
   ],
   imports: [
     CommonModule, 
+    RouterModule,
     CustomerZoneRoutingModule,
     FormsModule,
     ReactiveFormsModule,

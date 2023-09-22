@@ -206,18 +206,18 @@ import { PuntualpayPaysummaryComponent } from './puntualpay-paysummary/puntualpa
 import { PunctalpaySummaryValidationComponent } from './punctalpay-summary-validation/punctalpay-summary-validation.component';
 import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
 import { QuoteMngquoteLifeconcludepopupComponent } from './quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component';
-import { CstmzoneCstmqueriesViewComponent } from './customer-zone/cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component';
-import { CstmzoneCustomerdtlsViewpopupComponent } from './customer-zone/cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component';
-import { CstmzoneCstmchngreqComponent } from './customer-zone/cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
-import { CstmzoneCstmgendocComponent } from './customer-zone/cstmzone-cstmgendoc/cstmzone-cstmgendoc.component';
-import { CstmzoneCstmpayatagentOtpComponent } from './customer-zone/cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component';
-import { CstmzoneCstmpayatagentSuccessmsgComponent } from './customer-zone/cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component';
-import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
-import { CstmzoneCstmqueriesCrtqueryComponent } from './customer-zone/cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component';
-import { CstmzoneCstmqueriesVieweditComponent } from './customer-zone/cstmzone-cstmqueries-viewedit/cstmzone-cstmqueries-viewedit.component';
-import { CstmzoneCstmqueriesComponent } from './customer-zone/cstmzone-cstmqueries/cstmzone-cstmqueries.component';
-import { CstmzoneCustomerdtlsAddcustComponent } from './customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component';
-import { CstmzoneCustomerdtlsComponent } from './customer-zone/cstmzone-customerdtls/cstmzone-customerdtls.component';
+// import { CstmzoneCstmqueriesViewComponent } from './customer-zone/cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component';
+// import { CstmzoneCustomerdtlsViewpopupComponent } from './customer-zone/cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component';
+// import { CstmzoneCstmchngreqComponent } from './customer-zone/cstmzone-cstmchngreq/cstmzone-cstmchngreq.component';
+// import { CstmzoneCstmgendocComponent } from './customer-zone/cstmzone-cstmgendoc/cstmzone-cstmgendoc.component';
+// import { CstmzoneCstmpayatagentOtpComponent } from './customer-zone/cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component';
+// import { CstmzoneCstmpayatagentSuccessmsgComponent } from './customer-zone/cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component';
+// import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
+// import { CstmzoneCstmqueriesCrtqueryComponent } from './customer-zone/cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component';
+// import { CstmzoneCstmqueriesVieweditComponent } from './customer-zone/cstmzone-cstmqueries-viewedit/cstmzone-cstmqueries-viewedit.component';
+// import { CstmzoneCstmqueriesComponent } from './customer-zone/cstmzone-cstmqueries/cstmzone-cstmqueries.component';
+// import { CstmzoneCustomerdtlsAddcustComponent } from './customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component';
+// import { CstmzoneCustomerdtlsComponent } from './customer-zone/cstmzone-customerdtls/cstmzone-customerdtls.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -226,20 +226,18 @@ export function HttpLoaderFactory(http: HttpClient) {
 @NgModule({
   declarations: [
     AgentModulesComponent,
-    AgentDashboardComponent,
     FaqComponent,
     NavbarComponent,
     HeaderbarComponent,
-    AgentAdminComponent,
     ProductBrochureComponent,
     ProductBenefitsComponent,
     QuoteGetquoteComponent,
     QuoteMngquoteComponent,
     PolicyMngpolicyComponent,
     ClaimMngclaimComponent,
-    CstmzoneCustomerdtlsComponent,
-    CstmzoneCstmqueriesComponent,
-    CstmzoneCstmchngreqComponent,
+    // CstmzoneCustomerdtlsComponent,
+    // CstmzoneCstmqueriesComponent,
+    // CstmzoneCstmchngreqComponent,
     ProductBenefitsAzetudesComponent,
     ProductBenefitsAzsolidasComponent,
     ProductBenefitsAzretraiteComponent,
@@ -275,15 +273,15 @@ export function HttpLoaderFactory(http: HttpClient) {
 
     QuoteGetquoteApaSubscriptionComponent,
     QuoteGetquoteApaViewquoteComponent,
-    CstmzoneCstmqueriesCrtqueryComponent,
-    CstmzoneCstmqueriesVieweditComponent,
-    CstmzoneCstmpayatagentComponent,
-    CstmzoneCstmpayatagentOtpComponent,
-    CstmzoneCstmpayatagentSuccessmsgComponent,
-    CstmzoneCustomerdtlsAddcustComponent,
+    // CstmzoneCstmqueriesCrtqueryComponent,
+    // CstmzoneCstmqueriesVieweditComponent,
+    // CstmzoneCstmpayatagentComponent,
+    // CstmzoneCstmpayatagentOtpComponent,
+    // CstmzoneCstmpayatagentSuccessmsgComponent,
+    // CstmzoneCustomerdtlsAddcustComponent,
     AgntcrnrConectreqComponent,
     AgntcrnrCstmrmtngsComponent,
-    CstmzoneCstmgendocComponent,
+    // CstmzoneCstmgendocComponent,
     AgntcrnrPayclctComponent,
     AgntcrnrMngnotifyComponent,
     PolicyMngpolicyViewstprComponent,
@@ -356,12 +354,12 @@ export function HttpLoaderFactory(http: HttpClient) {
     QuoteMngquoteBuyBenfdtlsAddpopupComponent,
     QuoteMngquoteBuyAutoPaysummaryComponent,
     QuoteMngquoteViewMotorComponent,
-    CstmzoneCstmqueriesViewComponent,
+    // CstmzoneCstmqueriesViewComponent,
     LeadsComponent,
     LeadsAddleadComponent,
     LeadsViewleadComponent,
     LeadsUploadleadComponent,
-    CstmzoneCustomerdtlsViewpopupComponent,
+    // CstmzoneCustomerdtlsViewpopupComponent,
     QuoteMngquoteBuyBenfdtlsEditpopupComponent,
     QuoteMngquoteBuyApaTermsComponent,
     QuoteMngquoteBuyEtudesTermsComponent,

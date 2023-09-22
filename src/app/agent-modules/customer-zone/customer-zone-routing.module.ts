@@ -6,10 +6,11 @@ import { CstmzoneCstmqueriesComponent } from './cstmzone-cstmqueries/cstmzone-cs
 import { CstmzoneCustomerdtlsComponent } from './cstmzone-customerdtls/cstmzone-customerdtls.component';
 import { CustomerZoneComponent } from './customer-zone.component';
 
+
 const routes: Routes = [
   {
     path: '',
-    component:CustomerZoneComponent,
+    component: CustomerZoneComponent,
     children:[
       {
          path: '', redirectTo: "Customer", pathMatch: "full"
