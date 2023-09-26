@@ -1,0 +1,44 @@
+<div style="margin-top: 15px"></div>
+
+<div>
+    <div>
+        <h4 class="otpheader">{{'enter_otp' | translate}}</h4>
+    </div>
+    <div>
+        <p class="otpsubheader">{{'otp_subhead' | translate}}</p>
+    </div>
+</div>
+
+<form [formGroup]="myFormOTP" (ngSubmit)="onClickConfirm()">
+    <div style="margin-left: 1.7em;">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+
+            <mat-form-field class="col-md-4" appearance="fill" [hideRequiredMarker]="hideRequired">
+
+                <mat-label>{{'enter_otp' | translate}}</mat-label>
+                <input #otp matInput placeholder="{{'type_here' | translate}}" type="password"
+                    formControlName="otpFormControl">
+                <mat-error *ngIf="myFormOTP.invalid">
+                    {{'req_field' | translate}}
+                </mat-error>
+                <!-- <mat-error *ngIf="this.wrongotp">
+                    Wrong OTP
+                </mat-error> -->
+            </mat-form-field>
+        </div>
+    </div>
+
+    <mat-label *ngIf="this.wrongotp"><p class="wrongotp">{{'wrong' | translate}} OTP</p></mat-label>
+
+    <!-- <div class="row m-0 flex-fill" >
+        <button mat-flat-button class="resendotpbtn">{{'resend_otp' | translate}}</button>
+    </div> -->
+
+    <div class="row m-0 flex-fill justify-content-end">
+        <a mat-flat-button class="cancelbtn" type="button" (click)="onCancel()">{{'cancel' | translate}}</a>
+        <button mat-flat-button class="confirmbtn" type="submit" [disabled]="disable">{{'confirm' | translate}}</button>
+    </div>
+
+</form>
+
+

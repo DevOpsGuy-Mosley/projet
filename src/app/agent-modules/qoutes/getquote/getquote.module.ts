@@ -1,0 +1,78 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { GetquoteRoutingModule } from './getquote-routing.module';
+import { GetquoteComponent } from './getquote.component';
+import { TranslationService } from '&app/@core/utils';
+import { HttpLoaderFactory } from '&app/app.module';
+import { CustomMaterialModule } from '&app/custom-material-ui/custom-material-ui.module';
+import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatTableModule } from '@angular/material/table';
+import { RouterModule } from '@angular/router';
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { TableModule } from 'primeng/table';
+import { QuoteGetquoteEtudesStepperComponent } from './quote-getquote-etudes-stepper/quote-getquote-etudes-stepper.component';
+import { QuoteGetquoteRetraiteStepperComponent } from './quote-getquote-retraite-stepper/quote-getquote-retraite-stepper.component';
+import { QuoteGetquoteSolidasStepperComponent } from './quote-getquote-solidas-stepper/quote-getquote-solidas-stepper.component';
+import { QuoteGetquoteComponent } from './quote-getquote/quote-getquote.component';
+import { QuoteGetquoteEtudesSubscriptionComponent } from './quote-getquote-etudes-subscription/quote-getquote-etudes-subscription.component';
+import { QuoteGetquoteEtudesViewquoteComponent } from './quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component';
+import { QuoteGetquoteProtectaStepperComponent } from './quote-getquote-protecta-stepper/quote-getquote-protecta-stepper.component';
+import { QuoteGetquoteProtectaSubscriptionComponent } from './quote-getquote-protecta-subscription/quote-getquote-protecta-subscription.component';
+import { QuoteGetquoteProtectaViewquoteComponent } from './quote-getquote-protecta-viewquote/quote-getquote-protecta-viewquote.component';
+import { QuoteGetquoteSolidasSubscriptionComponent } from './quote-getquote-solidas-subscription/quote-getquote-solidas-subscription.component';
+import { QuoteGetquoteSolidasViewquoteComponent } from './quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component';
+import { QuoteGetquoteRetraiteSubscriptionComponent } from './quote-getquote-retraite-subscription/quote-getquote-retraite-subscription.component';
+import { QuoteGetquoteRetraiteViewquoteComponent } from './quote-getquote-retraite-viewquote/quote-getquote-retraite-viewquote.component';
+import { QuoteGetquoteApaStepperComponent } from './quote-getquote-apa-stepper/quote-getquote-apa-stepper.component';
+import { QuoteGetquoteApaSubscriptionComponent } from './quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
+import { QuoteGetquoteApaViewquoteComponent } from './quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component';
+import { QuoteGetquoteAutoStepperComponent } from './quote-getquote-auto-stepper/quote-getquote-auto-stepper.component';
+import { QuoteGetquoteAutoSubscriptionComponent } from './quote-getquote-auto-subscription/quote-getquote-auto-subscription.component';
+import { QuoteGetquoteAutoViewquoteComponent } from './quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component';
+
+@NgModule({
+  declarations: [
+    GetquoteComponent,
+    QuoteGetquoteComponent,
+    QuoteGetquoteEtudesStepperComponent,
+    QuoteGetquoteProtectaStepperComponent,
+    QuoteGetquoteSolidasStepperComponent,
+    QuoteGetquoteRetraiteStepperComponent,
+    QuoteGetquoteAutoStepperComponent,
+    QuoteGetquoteEtudesSubscriptionComponent,
+    QuoteGetquoteSolidasSubscriptionComponent,
+    QuoteGetquoteSolidasViewquoteComponent,
+    QuoteGetquoteRetraiteSubscriptionComponent,
+    QuoteGetquoteRetraiteViewquoteComponent,
+    QuoteGetquoteApaSubscriptionComponent,
+    QuoteGetquoteApaViewquoteComponent,
+    QuoteGetquoteApaStepperComponent,
+    QuoteGetquoteAutoSubscriptionComponent,
+    QuoteGetquoteAutoViewquoteComponent,
+    QuoteGetquoteProtectaSubscriptionComponent,
+    QuoteGetquoteProtectaViewquoteComponent,
+    QuoteGetquoteEtudesViewquoteComponent,
+  ],
+  imports: [
+    CommonModule,
+    GetquoteRoutingModule,
+    RouterModule,
+    FormsModule,
+    ReactiveFormsModule,
+    HttpClientModule,
+    CustomMaterialModule,
+    TableModule,
+    MatTableModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient],
+      },
+    }),
+  ],
+  providers: [TranslationService],
+})
+export class GetquoteModule {}

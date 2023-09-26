@@ -1,0 +1,78 @@
+.nextbtn {
+    background-color: #017d8c;
+    color: white;
+    font-family: 'AllianzNeo-Light';
+    height:33px !important;
+    font-size: 12px;
+}
+
+.previousbtnsub {
+    background-color: #017d8c;
+    color: white;
+    margin-right: 1.5em;
+    font-family: 'AllianzNeo-Light';
+    height:33px !important;
+    font-size: 12px;
+}
+
+.previousbtnview {
+    background-color: #017d8c;
+    color: white;
+    font-family: 'AllianzNeo-Light';
+    height:33px !important;
+    font-size: 12px;
+    margin-right: 1.5em;
+}
+
+.savebtn {
+    background-color: #017d8c;
+    color: white;
+    font-family: 'AllianzNeo-Light';
+    height:33px !important;
+    font-size: 12px;
+    margin-right: 1.5em;
+}
+.savesharebtn {
+    background-color: #017d8c;
+    color: white;
+    font-family: 'AllianzNeo-Light';
+    height:33px !important;
+    font-size: 12px;
+    padding-left: 0.1em;
+    padding-right: 0.1em;
+}
+
+label {
+    font-family: 'AllianzNeo-Light' !important;
+    height:33px !important;
+    font-size: 12px;
+}
+
+::ng-deep {
+.mat-step-header .mat-step-icon-selected, .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
+    background-color: #017d8c;
+    color: #fff;
+}
+.mat-step-icon {
+        border-radius: 0% !important; 
+        height: 24px;
+        width: 24px;
+        flex-shrink: 0;
+        position: relative;
+    }
+    .mat-step-text-label {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        color: #017d8c;
+    }
+    .mat-stepper-vertical, .mat-stepper-horizontal {
+        font-family: 'AllianzNeo-Semibold' !important;
+        font-size:14px !important;
+    }
+    .mat-drawer-container {
+         background-color: transparent; 
+        color: rgba(0,0,0,.87);
+    }
+   
+
+}

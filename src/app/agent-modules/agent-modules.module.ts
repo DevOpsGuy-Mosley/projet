@@ -11,11 +11,8 @@ import { ChartModule } from 'primeng/chart';
 import { DropdownModule } from 'primeng/dropdown';
 import { CustomMaterialModule } from '../custom-material-ui/custom-material-ui.module';
 import { HeaderbarComponent } from './headerbar/headerbar.component';
-import { AgentAdminComponent } from './agent-admin/agent-admin.component';
 import { ProductBrochureComponent } from './product-brochure/product-brochure.component';
 import { ProductBenefitsComponent } from './product-benefits/product-benefits.component';
-import { QuoteGetquoteComponent } from './quote-getquote/quote-getquote.component';
-import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
 import { PolicyMngpolicyComponent } from './policy-mngpolicy/policy-mngpolicy.component';
 import { ClaimMngclaimComponent } from './claims/claim-mngclaim/claim-mngclaim.component';
 
@@ -40,28 +37,6 @@ import { ProductBrochureViewAzsolidasPopuponeComponent } from './product-brochur
 import { ProductBenefitsAzprotectaComponent } from './product-benefits-azprotecta/product-benefits-azprotecta.component';
 import { ProductBenefitsAzautoComponent } from './product-benefits-azauto/product-benefits-azauto.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { QuoteGetquoteEtudesStepperComponent } from './quote-getquote-etudes-stepper/quote-getquote-etudes-stepper.component';
-import { QuoteGetquoteEtudesSubscriptionComponent } from './quote-getquote-etudes-subscription/quote-getquote-etudes-subscription.component';
-import { QuoteGetquoteEtudesViewquoteComponent } from './quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component';
-import { QuoteGetquoteProtectaStepperComponent } from './quote-getquote-protecta-stepper/quote-getquote-protecta-stepper.component';
-import { QuoteGetquoteProtectaSubscriptionComponent } from './quote-getquote-protecta-subscription/quote-getquote-protecta-subscription.component';
-import { QuoteGetquoteProtectaViewquoteComponent } from './quote-getquote-protecta-viewquote/quote-getquote-protecta-viewquote.component';
-import { QuoteMngquoteShareComponent } from './quote-mngquote-share/quote-mngquote-share.component';
-import { QuoteGetquoteSolidasStepperComponent } from './quote-getquote-solidas-stepper/quote-getquote-solidas-stepper.component';
-
-import { QuoteGetquoteSolidasSubscriptionComponent } from './quote-getquote-solidas-subscription/quote-getquote-solidas-subscription.component';
-import { QuoteGetquoteSolidasViewquoteComponent } from './quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component';
-import { QuoteGetquoteRetraiteStepperComponent } from './quote-getquote-retraite-stepper/quote-getquote-retraite-stepper.component';
-
-import { QuoteGetquoteRetraiteSubscriptionComponent } from './quote-getquote-retraite-subscription/quote-getquote-retraite-subscription.component';
-import { QuoteGetquoteRetraiteViewquoteComponent } from './quote-getquote-retraite-viewquote/quote-getquote-retraite-viewquote.component';
-import { QuoteGetquoteAutoStepperComponent } from './quote-getquote-auto-stepper/quote-getquote-auto-stepper.component';
-import { QuoteGetquoteAutoSubscriptionComponent } from './quote-getquote-auto-subscription/quote-getquote-auto-subscription.component';
-import { QuoteGetquoteAutoViewquoteComponent } from './quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component';
-import { QuoteGetquoteApaStepperComponent } from './quote-getquote-apa-stepper/quote-getquote-apa-stepper.component';
-
-import { QuoteGetquoteApaSubscriptionComponent } from './quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
-import { QuoteGetquoteApaViewquoteComponent } from './quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component';
 
 import { PolicyMngpolicyViewstprComponent } from './policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component';
 import { PolicyMngpolicyShareComponent } from './policy-mngpolicy-share/policy-mngpolicy-share.component';
@@ -83,67 +58,14 @@ import { PolicyMngpolicyViewlifecontMdfyComponent } from './policy-mngpolicy-vie
 import { PolicyMngpolicyViewlifesubMdfyComponent } from './policy-mngpolicy-viewlifesub-mdfy/policy-mngpolicy-viewlifesub-mdfy.component';
 import { PolicyMngpolicyViewlifeinsMdfyComponent } from './policy-mngpolicy-viewlifeins-mdfy/policy-mngpolicy-viewlifeins-mdfy.component';
 import { PolicyMngpolicyViewlifebenfAddpopupComponent } from './policy-mngpolicy-viewlifebenf-addpopup/policy-mngpolicy-viewlifebenf-addpopup.component';
-import { QuoteMngquoteBuystprComponent } from './quote-mngquote-buystpr/quote-mngquote-buystpr.component';
-import { QuoteMngquoteBuyAgentinfoComponent } from './quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component';
-import { QuoteMngquoteBuyPrsnlinfoComponent } from './quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component';
-import { QuoteMngquoteBuyContinfoComponent } from './quote-mngquote-buy-continfo/quote-mngquote-buy-continfo.component';
-import { QuoteMngquoteBuyMedicdtlsComponent } from './quote-mngquote-buy-medicdtls/quote-mngquote-buy-medicdtls.component';
-import { QuoteMngquoteBuyBenfdtlsComponent } from './quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component';
-import { QuoteMngquoteBuySummaryComponent } from './quote-mngquote-buy-summary/quote-mngquote-buy-summary.component';
-import { QuoteMngquoteBuyPaysummaryComponent } from './quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component';
-import { QuoteMngquoteBuystprOthrsComponent } from './quote-mngquote-buystpr-othrs/quote-mngquote-buystpr-othrs.component';
-import { QuoteMngquoteBuystprApaComponent } from './quote-mngquote-buystpr-apa/quote-mngquote-buystpr-apa.component';
-import { QuoteMngquoteBuystprAutoComponent } from './quote-mngquote-buystpr-auto/quote-mngquote-buystpr-auto.component';
-import { QuoteMngquoteBuyApaAgentinfoComponent } from './quote-mngquote-buy-apa-agentinfo/quote-mngquote-buy-apa-agentinfo.component';
-import { QuoteMngquoteBuyApaPrsnlinfoComponent } from './quote-mngquote-buy-apa-prsnlinfo/quote-mngquote-buy-apa-prsnlinfo.component';
-import { QuoteMngquoteBuyApaContdtlsComponent } from './quote-mngquote-buy-apa-contdtls/quote-mngquote-buy-apa-contdtls.component';
-import { QuoteMngquoteBuyApaBenfdtlsComponent } from './quote-mngquote-buy-apa-benfdtls/quote-mngquote-buy-apa-benfdtls.component';
-import { QuoteMngquoteBuyApaSummaryComponent } from './quote-mngquote-buy-apa-summary/quote-mngquote-buy-apa-summary.component';
-import { QuoteMngquoteBuyAutoAgentinfoComponent } from './quote-mngquote-buy-auto-agentinfo/quote-mngquote-buy-auto-agentinfo.component';
-import { QuoteMngquoteBuyAutoOwnerinfoComponent } from './quote-mngquote-buy-auto-ownerinfo/quote-mngquote-buy-auto-ownerinfo.component';
-import { QuoteMngquoteBuyAutoVhclinfoComponent } from './quote-mngquote-buy-auto-vhclinfo/quote-mngquote-buy-auto-vhclinfo.component';
-import { QuoteMngquoteBuyAutoDrvrinfoComponent } from './quote-mngquote-buy-auto-drvrinfo/quote-mngquote-buy-auto-drvrinfo.component';
-import { QuoteMngquoteBuyAutoSummaryComponent } from './quote-mngquote-buy-auto-summary/quote-mngquote-buy-auto-summary.component';
-import { QuoteMngquoteViewEtudesComponent } from './quote-mngquote-view-etudes/quote-mngquote-view-etudes.component';
-import { QuoteMngquoteViewSolidasComponent } from './quote-mngquote-view-solidas/quote-mngquote-view-solidas.component';
-import { QuoteMngquoteViewRetraiteComponent } from './quote-mngquote-view-retraite/quote-mngquote-view-retraite.component';
-import { QuoteMngquoteViewProtectaComponent } from './quote-mngquote-view-protecta/quote-mngquote-view-protecta.component';
-import { QuoteMngquoteViewApaComponent } from './quote-mngquote-view-apa/quote-mngquote-view-apa.component';
-import { QuoteMngquoteViewAutoComponent } from './quote-mngquote-view-auto/quote-mngquote-view-auto.component';
-import { QuoteMngquoteBuyPayComponent } from './quote-mngquote-buy-pay/quote-mngquote-buy-pay.component';
-import { QuoteMngquoteBuySummaryOthrsComponent } from './quote-mngquote-buy-summary-othrs/quote-mngquote-buy-summary-othrs.component';
-import { QuoteMngquoteBuySuccessmsgComponent } from './quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component';
-import { QuoteMngquoteBuyPaysummaryLifeComponent } from './quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component';
 import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
 import { PolicyValidateOtpPopupComponent } from './policy-validate-otp-popup/policy-validate-otp-popup.component';
-import { QuoteMngquoteBuyBenfdtlsAddpopupComponent } from './quote-mngquote-buy-benfdtls-addpopup/quote-mngquote-buy-benfdtls-addpopup.component';
-import { QuoteMngquoteBuyAutoPaysummaryComponent } from './quote-mngquote-buy-auto-paysummary/quote-mngquote-buy-auto-paysummary.component';
-import { QuoteMngquoteViewMotorComponent } from './quote-mngquote-view-motor/quote-mngquote-view-motor.component';
 
-import { PaymenttabGuard } from './Guards/paymenttab.guard';
-import { LeadsComponent } from './leads/leads.component';
-import { LeadsAddleadComponent } from './leads-addlead/leads-addlead.component';
-import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
-import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.component';
-import { QuoteMngquoteBuyBenfdtlsEditpopupComponent } from './quote-mngquote-buy-benfdtls-editpopup/quote-mngquote-buy-benfdtls-editpopup.component';
-import { QuoteMngquoteBuyApaTermsComponent } from './quote-mngquote-buy-apa-terms/quote-mngquote-buy-apa-terms.component';
-import { QuoteMngquoteBuyEtudesTermsComponent } from './quote-mngquote-buy-etudes-terms/quote-mngquote-buy-etudes-terms.component';
-import { QuoteMngquoteBuySolidasTermsComponent } from './quote-mngquote-buy-solidas-terms/quote-mngquote-buy-solidas-terms.component';
-import { QuoteMngquoteBuyRetraiteTermsComponent } from './quote-mngquote-buy-retraite-terms/quote-mngquote-buy-retraite-terms.component';
-import { QuoteMngquoteBuyAutoTermsComponent } from './quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component';
-import { QuoteMngquoteBuyAutoCorrectinfoComponent } from './quote-mngquote-buy-auto-correctinfo/quote-mngquote-buy-auto-correctinfo.component';
-import { QuoteMngquoteBuyAutoDeclarationComponent } from './quote-mngquote-buy-auto-declaration/quote-mngquote-buy-auto-declaration.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { QuoteGetquoteProtectaConcludepopupComponent } from './quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component';
 import { DlgCommonPaymentComponent } from './dlg-common-payment/dlg-common-payment.component';
 import { DlgCommonPaymentStatusComponent } from './dlg-common-payment-status/dlg-common-payment-status.component';
 import { DlgCommonPaymentFailerstatusComponent } from './dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component';
-import { LeadsUploadleadSuccesspopupComponent } from './leads-uploadlead-successpopup/leads-uploadlead-successpopup.component';
-import { LeadsUploadleadFailurepopupComponent } from './leads-uploadlead-failurepopup/leads-uploadlead-failurepopup.component';
-import { LeadsOtpPopupComponent } from './leads-otp-popup/leads-otp-popup.component';
-import { LeadsOtpSuccesspopupComponent } from './leads-otp-successpopup/leads-otp-successpopup.component';
-import { LeadsOtpFailurepopupComponent } from './leads-otp-failurepopup/leads-otp-failurepopup.component';
-import { QuoteGetquoteSuccesspopupComponent } from './quote-getquote-successpopup/quote-getquote-successpopup.component';
+
 import { PolicyMngpolicyViewlifesummaryComponent } from './policy-mngpolicy-viewlifesummary/policy-mngpolicy-viewlifesummary.component';
 import { PolicyMngpolicyViewstprautoComponent } from './policy-mngpolicy-viewstprauto/policy-mngpolicy-viewstprauto.component';
 import { PolicyMngpolicyViewlifecontMdfyStatusComponent } from './policy-mngpolicy-viewlifecont-mdfy-status/policy-mngpolicy-viewlifecont-mdfy-status.component';
@@ -164,12 +86,6 @@ import { PolicyMngpolicyViewbenfEditpopupComponent } from './policy-mngpolicy-vi
 import { PolicyMngpolicyViewlifebenfEditpopupComponent } from './policy-mngpolicy-viewlifebenf-editpopup/policy-mngpolicy-viewlifebenf-editpopup.component';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { PolicyMngpolicyViewautoContModifyComponent } from './policy-mngpolicy-viewauto-cont-modify/policy-mngpolicy-viewauto-cont-modify.component';
-import { QuoteMngquoteBuystprProtectaComponent } from './quote-mngquote-buystpr-protecta/quote-mngquote-buystpr-protecta.component';
-import { QuoteMngquoteBuyProtectaContinfoComponent } from './quote-mngquote-buy-protecta-continfo/quote-mngquote-buy-protecta-continfo.component';
-import { QuoteMngquoteBuyProtectaMedicdtlsComponent } from './quote-mngquote-buy-protecta-medicdtls/quote-mngquote-buy-protecta-medicdtls.component';
-import { QuoteMngquoteBuyProtectaSummaryComponent } from './quote-mngquote-buy-protecta-summary/quote-mngquote-buy-protecta-summary.component';
-import { QuoteMngquoteBuyProtectaPaysumaryComponent } from './quote-mngquote-buy-protecta-paysumary/quote-mngquote-buy-protecta-paysumary.component';
-import { QuoteMngquoteBuyProtectaTermsComponent } from './quote-mngquote-buy-protecta-terms/quote-mngquote-buy-protecta-terms.component';
 import { PolicyMngpolicyViewstprProtectaComponent } from './policy-mngpolicy-viewstpr-protecta/policy-mngpolicy-viewstpr-protecta.component';
 import { PolicyMngpolicyViewprotectaContComponent } from './policy-mngpolicy-viewprotecta-cont/policy-mngpolicy-viewprotecta-cont.component';
 import { PolicyMngpolicyViewprotectaSubsComponent } from './policy-mngpolicy-viewprotecta-subs/policy-mngpolicy-viewprotecta-subs.component';
@@ -183,13 +99,10 @@ import { PuntualpayPayinfoComponent } from './puntualpay-payinfo/puntualpay-payi
 import { PuntualpaySummaryComponent } from './puntualpay-summary/puntualpay-summary.component';
 import { PuntualpayPaysummaryComponent } from './puntualpay-paysummary/puntualpay-paysummary.component';
 import { PunctalpaySummaryValidationComponent } from './punctalpay-summary-validation/punctalpay-summary-validation.component';
-import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
-import { QuoteMngquoteLifeconcludepopupComponent } from './quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component';
 import { AgentCornerComponent } from './agent-corner/agent-corner.component';
 import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa/claim-mngclaim-int-apa.component';
 import { ClaimMngclaimIntAutostprComponent } from './claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component';
 import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life/claim-mngclaim-int-life.component';
-
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -203,8 +116,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     HeaderbarComponent,
     ProductBrochureComponent,
     ProductBenefitsComponent,
-    QuoteGetquoteComponent,
-    QuoteMngquoteComponent,
+   
     PolicyMngpolicyComponent,
     ClaimMngclaimComponent,
     ProductBenefitsAzetudesComponent,
@@ -220,28 +132,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ProductBrochureViewAzsolidasPopuponeComponent,
     ProductBenefitsAzprotectaComponent,
     ProductBenefitsAzautoComponent,
-    QuoteGetquoteEtudesStepperComponent,
-    QuoteGetquoteEtudesSubscriptionComponent,
-    QuoteGetquoteEtudesViewquoteComponent,
-    QuoteGetquoteProtectaStepperComponent,
-    QuoteGetquoteProtectaSubscriptionComponent,
-    QuoteGetquoteProtectaViewquoteComponent,
-    QuoteMngquoteShareComponent,
-    QuoteGetquoteSolidasStepperComponent,
-
-    QuoteGetquoteSolidasSubscriptionComponent,
-    QuoteGetquoteSolidasViewquoteComponent,
-    QuoteGetquoteRetraiteStepperComponent,
-
-    QuoteGetquoteRetraiteSubscriptionComponent,
-    QuoteGetquoteRetraiteViewquoteComponent,
-    QuoteGetquoteAutoStepperComponent,
-    QuoteGetquoteAutoSubscriptionComponent,
-    QuoteGetquoteAutoViewquoteComponent,
-    QuoteGetquoteApaStepperComponent,
-    QuoteGetquoteApaSubscriptionComponent,
-    QuoteGetquoteApaViewquoteComponent,
-
+  
     PolicyMngpolicyViewstprComponent,
     PolicyMngpolicyShareComponent,
     PolicyMngpolicyViewcontComponent,
@@ -262,69 +153,16 @@ export function HttpLoaderFactory(http: HttpClient) {
     PolicyMngpolicyViewlifeinsMdfyComponent,
 
     PolicyMngpolicyViewlifebenfAddpopupComponent,
-    QuoteMngquoteBuystprComponent,
-    QuoteMngquoteBuyAgentinfoComponent,
-    QuoteMngquoteBuyPrsnlinfoComponent,
-    QuoteMngquoteBuyContinfoComponent,
-    QuoteMngquoteBuyMedicdtlsComponent,
-    QuoteMngquoteBuyBenfdtlsComponent,
-    QuoteMngquoteBuySummaryComponent,
-    QuoteMngquoteBuyPaysummaryComponent,
-    QuoteMngquoteBuystprOthrsComponent,
-    QuoteMngquoteBuystprApaComponent,
-    QuoteMngquoteBuystprAutoComponent,
-    QuoteMngquoteBuyApaAgentinfoComponent,
-    QuoteMngquoteBuyApaPrsnlinfoComponent,
-    QuoteMngquoteBuyApaContdtlsComponent,
-    QuoteMngquoteBuyApaBenfdtlsComponent,
-    QuoteMngquoteBuyApaSummaryComponent,
-    QuoteMngquoteBuyAutoAgentinfoComponent,
-    QuoteMngquoteBuyAutoOwnerinfoComponent,
-    QuoteMngquoteBuyAutoVhclinfoComponent,
-    QuoteMngquoteBuyAutoDrvrinfoComponent,
-    QuoteMngquoteBuyAutoSummaryComponent,
-    QuoteMngquoteViewEtudesComponent,
-    QuoteMngquoteViewSolidasComponent,
-    QuoteMngquoteViewRetraiteComponent,
-    QuoteMngquoteViewProtectaComponent,
-    QuoteMngquoteViewApaComponent,
-    QuoteMngquoteViewAutoComponent,
-    QuoteMngquoteBuyPayComponent,
-    QuoteMngquoteBuySummaryOthrsComponent,
-    QuoteMngquoteBuySuccessmsgComponent,
-    QuoteMngquoteBuyPaysummaryLifeComponent,
+ 
     FaqNameListComponent,
     PolicyValidateOtpPopupComponent,
-    QuoteMngquoteBuyBenfdtlsAddpopupComponent,
-    QuoteMngquoteBuyAutoPaysummaryComponent,
-    QuoteMngquoteViewMotorComponent,
-    LeadsComponent,
-
     ClaimMngclaimIntApaComponent,
     ClaimMngclaimIntLifeComponent,
     ClaimMngclaimIntAutostprComponent,
-
-    LeadsAddleadComponent,
-    LeadsViewleadComponent,
-    LeadsUploadleadComponent,
-    QuoteMngquoteBuyBenfdtlsEditpopupComponent,
-    QuoteMngquoteBuyApaTermsComponent,
-    QuoteMngquoteBuyEtudesTermsComponent,
-    QuoteMngquoteBuySolidasTermsComponent,
-    QuoteMngquoteBuyRetraiteTermsComponent,
-    QuoteMngquoteBuyAutoTermsComponent,
-    QuoteMngquoteBuyAutoCorrectinfoComponent,
-    QuoteMngquoteBuyAutoDeclarationComponent,
-    QuoteGetquoteProtectaConcludepopupComponent,
     DlgCommonPaymentComponent,
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
-    LeadsUploadleadSuccesspopupComponent,
-    LeadsUploadleadFailurepopupComponent,
-    LeadsOtpPopupComponent,
-    LeadsOtpSuccesspopupComponent,
-    LeadsOtpFailurepopupComponent,
-    QuoteGetquoteSuccesspopupComponent,
+   
     PolicyMngpolicyViewlifesummaryComponent,
     PolicyMngpolicyViewstprautoComponent,
     PolicyMngpolicyViewlifecontMdfyStatusComponent,
@@ -344,12 +182,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     PolicyMngpolicyViewbenfEditpopupComponent,
     PolicyMngpolicyViewlifebenfEditpopupComponent,
     PolicyMngpolicyViewautoContModifyComponent,
-    QuoteMngquoteBuystprProtectaComponent,
-    QuoteMngquoteBuyProtectaContinfoComponent,
-    QuoteMngquoteBuyProtectaMedicdtlsComponent,
-    QuoteMngquoteBuyProtectaSummaryComponent,
-    QuoteMngquoteBuyProtectaPaysumaryComponent,
-    QuoteMngquoteBuyProtectaTermsComponent,
+  
     PolicyMngpolicyViewstprProtectaComponent,
     PolicyMngpolicyViewprotectaContComponent,
     PolicyMngpolicyViewprotectaSubsComponent,
@@ -363,8 +196,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     PuntualpaySummaryComponent,
     PuntualpayPaysummaryComponent,
     PunctalpaySummaryValidationComponent,
-    QuoteMngquoteBuystprEtudesComponent,
-    QuoteMngquoteLifeconcludepopupComponent,
+
     AgentCornerComponent
   ],
   imports: [

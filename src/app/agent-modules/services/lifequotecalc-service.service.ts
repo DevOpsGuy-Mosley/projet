@@ -42,19 +42,15 @@ export class LifequotecalcServiceService {
 
   setSolidasSubDetails(value: LifeQuoteCalcResponseValues) {
     this.lifeQuoteCalcResponseValues = value;
-    console.log('hello',this.lifeQuoteCalcResponseValues);
   }
   getSolidasSubDetails() {
-    console.log('get',this.lifeQuoteCalcResponseValues);
     return this.lifeQuoteCalcResponseValues;
   }
 
   setRetraiteSubDetails(value: LifeQuoteCalcResponseValues) {
     this.lifeQuoteCalcResponseValues = value;
-    console.log('hello',this.lifeQuoteCalcResponseValues);
   }
   getRetraiteSubDetails() {
-    console.log('get',this.lifeQuoteCalcResponseValues);
     return this.lifeQuoteCalcResponseValues;
   }
 

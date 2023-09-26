@@ -1,0 +1,355 @@
+<form
+  [formGroup]="myFormAPASubscription"
+  (ngSubmit)="myFormAPASubscription.valid && onSubmit()"
+>
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label style="text-align: justify">{{
+        "primary_act" | translate
+      }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="primaryactFormControl"
+      />
+      <mat-error *ngIf="myFormAPASubscription.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "manual_work" | translate }}</mat-label>
+      <mat-error *ngIf="myFormAPASubscription.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="manualworkFormControl"
+      >
+        <mat-option class="list_style" value="None even occasional">{{
+          "none_occ" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Occasional">{{
+          "occ" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="With heavy mechanical tools">{{
+          "mech_tool" | translate
+        }}</mat-option>
+        <mat-option
+          class="list_style"
+          value="With heavy tools, explosives, scaffolding, crane"
+          >{{ "tool_expl" | translate }}</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "pro_sport" | translate }}</mat-label>
+      <mat-error *ngIf="myFormAPASubscription.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        #pro
+        [(ngModel)]="ngSelect"
+        matNativeControl
+        (ngModelChange)="onProChange(pro.value)"
+        formControlName="prosportFormControl"
+      >
+        <mat-option class="list_style" value="Yes">{{
+          "yes" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="No">{{
+          "no" | translate
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      *ngIf="this.professionalselection == 'No'"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "illness" | translate }}</mat-label>
+      <mat-error *ngIf="myFormAPASubscription.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        #ill
+        [(ngModel)]="ngSelect1"
+        matNativeControl
+        (ngModelChange)="onIllnessChange(ill.value)"
+        formControlName="illnessFormControl"
+      >
+        <mat-option class="list_style" value="Yes">{{
+          "yes" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="No">{{
+          "no" | translate
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      *ngIf="
+        this.professionalselection == 'No' && this.illnessselection == 'No'
+      "
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "death" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="deathFormControl"
+      />
+
+      <mat-error
+        *ngIf="
+          myFormAPASubscription.get('deathFormControl')?.hasError('required')
+        "
+      >
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-error
+        *ngIf="
+          myFormAPASubscription
+            .get('deathFormControl')
+            ?.hasError('greaterthantenlakh')
+        "
+      >
+        {{ "apa_death_disability_error_msg" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      *ngIf="
+        this.professionalselection == 'No' && this.illnessselection == 'No'
+      "
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "disability" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="disabilityFormControl"
+      />
+
+      <mat-error
+        *ngIf="
+          myFormAPASubscription
+            .get('disabilityFormControl')
+            ?.hasError('required')
+        "
+      >
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-error
+        *ngIf="
+          myFormAPASubscription
+            .get('disabilityFormControl')
+            ?.hasError('greaterthantenlakh')
+        "
+      >
+        {{ "apa_death_disability_error_msg" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      *ngIf="
+        this.professionalselection == 'No' && this.illnessselection == 'No'
+      "
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "med_exp" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="medexpFormControl"
+      />
+
+      <mat-error
+        *ngIf="
+          myFormAPASubscription.get('medexpFormControl')?.hasError('required')
+        "
+      >
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-error
+        *ngIf="
+          myFormAPASubscription
+            .get('medexpFormControl')
+            ?.hasError('greaterthanonelakh')
+        "
+      >
+        {{ "apa_medexp_error_msg" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      *ngIf="
+        this.professionalselection == 'No' && this.illnessselection == 'No'
+      "
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "efft_date" | translate }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob2.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        [matDatepicker]="pickerdob2"
+        formControlName="effdateFormControl"
+        [min]="minDate"
+      />
+      <mat-error *ngIf="myFormAPASubscription.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix [for]="pickerdob2">
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob2></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      *ngIf="
+        this.professionalselection == 'No' && this.illnessselection == 'No'
+      "
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "personal_acc_ins" | translate }}</mat-label>
+      <mat-error *ngIf="myFormAPASubscription.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        #ins
+        [(ngModel)]="ngSelect2"
+        matNativeControl
+        (ngModelChange)="onInsuranceChange(ins.value)"
+        formControlName="personalaccinsFormControl"
+      >
+        <mat-option class="list_style" value="Yes">{{
+          "yes" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="No">{{
+          "no" | translate
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      *ngIf="
+        this.professionalselection == 'No' &&
+        this.illnessselection == 'No' &&
+        this.insuranceselection == 'Yes'
+      "
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "termination" | translate }}</mat-label>
+      <mat-error *ngIf="myFormAPASubscription.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        #termination
+        [(ngModel)]="ngSelect3"
+        matNativeControl
+        (ngModelChange)="onTerminationChange(termination.value)"
+        formControlName="terminationFormControl"
+      >
+        <mat-option class="list_style" value="Yes">{{
+          "yes" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="No">{{
+          "no" | translate
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      *ngIf="
+        this.professionalselection == 'No' &&
+        this.illnessselection == 'No' &&
+        this.insuranceselection == 'Yes' &&
+        this.reasonselection == 'Yes'
+      "
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "reason" | translate }}</mat-label>
+
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="reasonFormControl"
+      >
+        <mat-option class="list_style" value="Significant loss experience">{{
+          "loss_exp" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Aggravation of risk">{{
+          "aggravation" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Change of domicile">{{
+          "domicile" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Change of activity">{{
+          "activity" | translate
+        }}</mat-option>
+        <mat-option
+          class="list_style"
+          value="Disappearance of the insured risk"
+          >{{ "disappearance" | translate }}</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
+  </div>
+</form>

@@ -4,8 +4,6 @@ import { AgentModulesComponent } from './agent-modules.component';
 import { FaqComponent } from './faq/faq.component';
 import { ProductBrochureComponent } from './product-brochure/product-brochure.component';
 import { ProductBenefitsComponent } from './product-benefits/product-benefits.component';
-import { QuoteGetquoteComponent } from './quote-getquote/quote-getquote.component';
-import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
 import { PolicyMngpolicyComponent } from './policy-mngpolicy/policy-mngpolicy.component';
 
 import { ProductBenefitsAzetudesComponent } from './product-benefits-azetudes/product-benefits-azetudes.component';
@@ -15,36 +13,16 @@ import { ProductBrochureViewAzretraiteComponent } from './product-brochure-view-
 import { ProductBrochureViewAzapaComponent } from './product-brochure-view-azapa/product-brochure-view-azapa.component';
 import { ProductBrochureViewAzprotectaComponent } from './product-brochure-view-azprotecta/product-brochure-view-azprotecta.component';
 import { ProductBrochureViewAzautoComponent } from './product-brochure-view-azauto/product-brochure-view-azauto.component';
-
-import { QuoteGetquoteSolidasStepperComponent } from './quote-getquote-solidas-stepper/quote-getquote-solidas-stepper.component';
-import { QuoteGetquoteRetraiteStepperComponent } from './quote-getquote-retraite-stepper/quote-getquote-retraite-stepper.component';
-import { QuoteGetquoteAutoStepperComponent } from './quote-getquote-auto-stepper/quote-getquote-auto-stepper.component';
-import { QuoteGetquoteEtudesStepperComponent } from './quote-getquote-etudes-stepper/quote-getquote-etudes-stepper.component';
-import { QuoteGetquoteProtectaStepperComponent } from './quote-getquote-protecta-stepper/quote-getquote-protecta-stepper.component';
-import { QuoteGetquoteApaStepperComponent } from './quote-getquote-apa-stepper/quote-getquote-apa-stepper.component';
 import { PolicyMngpolicyViewstprComponent } from './policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component';
 import { PolicyMngpolicyViewstprLifepolicyComponent } from './policy-mngpolicy-viewstpr-lifepolicy/policy-mngpolicy-viewstpr-lifepolicy.component';
-import { QuoteMngquoteBuystprComponent } from './quote-mngquote-buystpr/quote-mngquote-buystpr.component';
-import { QuoteMngquoteBuyPaysummaryComponent } from './quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component';
-import { QuoteMngquoteBuystprOthrsComponent } from './quote-mngquote-buystpr-othrs/quote-mngquote-buystpr-othrs.component';
-import { QuoteMngquoteBuystprAutoComponent } from './quote-mngquote-buystpr-auto/quote-mngquote-buystpr-auto.component';
-import { QuoteMngquoteBuystprApaComponent } from './quote-mngquote-buystpr-apa/quote-mngquote-buystpr-apa.component';
-import { QuoteMngquoteViewEtudesComponent } from './quote-mngquote-view-etudes/quote-mngquote-view-etudes.component';
-import { QuoteMngquoteViewSolidasComponent } from './quote-mngquote-view-solidas/quote-mngquote-view-solidas.component';
-import { QuoteMngquoteViewRetraiteComponent } from './quote-mngquote-view-retraite/quote-mngquote-view-retraite.component';
-import { QuoteMngquoteViewProtectaComponent } from './quote-mngquote-view-protecta/quote-mngquote-view-protecta.component';
-import { QuoteMngquoteViewApaComponent } from './quote-mngquote-view-apa/quote-mngquote-view-apa.component';
-import { QuoteMngquoteViewAutoComponent } from './quote-mngquote-view-auto/quote-mngquote-view-auto.component';
+
 import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
-import { QuoteMngquoteViewMotorComponent } from './quote-mngquote-view-motor/quote-mngquote-view-motor.component';
 import { PaymenttabGuard } from './Guards/paymenttab.guard';
 import { LeadsComponent } from './leads/leads.component';
 import { PolicyMngpolicyViewstprautoComponent } from './policy-mngpolicy-viewstprauto/policy-mngpolicy-viewstprauto.component';
-import { QuoteMngquoteBuystprProtectaComponent } from './quote-mngquote-buystpr-protecta/quote-mngquote-buystpr-protecta.component';
 import { PolicyMngpolicyViewstprProtectaComponent } from './policy-mngpolicy-viewstpr-protecta/policy-mngpolicy-viewstpr-protecta.component';
 import { PunctualpaySearchComponent } from './punctualpay-search/punctualpay-search.component';
 import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-stepper.component';
-import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
 import { AuthorizeGuardGuard } from '../@core/guards/authorize-guard.guard';
 import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
 import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa/claim-mngclaim-int-apa.component';
@@ -63,7 +41,11 @@ const routes: Routes = [
       { path: 'CustomerZone', loadChildren: () => import('./customer-zone/customer-zone.module').then(m => m.CustomerZoneModule) },
       { path: 'AgentCorner', loadChildren: () => import('./agent-corner/agent-corner.module').then(m => m.AgentCornerModule) },
       { path: 'Claims', loadChildren: () => import('./claims/claims.module').then(m => m.ClaimsModule) },
-      
+      { path: 'Quotes', loadChildren: () => import('./qoutes/qoutes.module').then(m => m.QoutesModule) },
+      {
+        path: 'Leads',
+        loadChildren: () => import('./leads/leads.module').then(m => m.LeadsModule) 
+      },
       {
         path: 'Policies',
         children: [
@@ -109,6 +91,7 @@ const routes: Routes = [
       {
         path: 'Products',
         children: [
+          { path: '',  component: ProductBrochureComponent },
           {
             path: 'Brochureware',
             component: ProductBrochureComponent
@@ -144,6 +127,7 @@ const routes: Routes = [
       {
         path: 'Products',
         children: [
+
           {
             path: 'product-benefits',
             component: ProductBenefitsComponent
@@ -160,169 +144,6 @@ const routes: Routes = [
         canActivate: [PaymenttabGuard]
       },
 
-      {
-        path: 'Quotes',
-
-        children: [
-          {
-            path: '',
-            component: QuoteGetquoteComponent
-          },
-          {
-            path: 'GetQuote',
-            component: QuoteGetquoteComponent
-          },
-          {
-            path: 'quote-getquote-etudes',
-            component: QuoteGetquoteEtudesStepperComponent
-          },
-          {
-            path: 'quote-getquote-protecta',
-            component: QuoteGetquoteProtectaStepperComponent
-          },
-
-          {
-            path: 'quote-getquote-solidas',
-            component: QuoteGetquoteSolidasStepperComponent
-          },
-          {
-            path: 'quote-getquote-retraite',
-            component: QuoteGetquoteRetraiteStepperComponent
-          },
-          {
-            path: 'quote-getquote-auto',
-            component: QuoteGetquoteAutoStepperComponent
-          },
-
-          {
-            path: 'quote-getquote-apa',
-            component: QuoteGetquoteApaStepperComponent
-          }
-        ]
-      },
-      {
-        path: 'Quotes',
-
-        children: [
-          {
-            path: 'ManageQuotes',
-            component: QuoteMngquoteComponent
-          },
-          {
-            path: 'ViewEtudes',
-            component: QuoteMngquoteViewEtudesComponent
-          },
-          {
-            path: 'ViewSolidas',
-            component: QuoteMngquoteViewSolidasComponent
-          },
-          {
-            path: 'ViewRetraite',
-            component: QuoteMngquoteViewRetraiteComponent
-          },
-          {
-            path: 'ViewProtecta',
-            component: QuoteMngquoteViewProtectaComponent
-          },
-          {
-            path: 'ViewApa',
-            component: QuoteMngquoteViewApaComponent
-          },
-          {
-            path: 'ViewAuto',
-            component: QuoteMngquoteViewAutoComponent
-          },
-          {
-            path: 'ViewMotor',
-            component: QuoteMngquoteViewMotorComponent
-          },
-          {
-            path: 'BuyQuotesSolidas',
-
-            children: [
-              {
-                path: '',
-                component: QuoteMngquoteBuystprComponent
-              },
-              {
-                path: 'PaymentSummary',
-                component: QuoteMngquoteBuyPaysummaryComponent
-              }
-            ]
-          },
-          {
-            path: 'BuyQuotesothrs',
-
-            children: [
-              {
-                path: '',
-                component: QuoteMngquoteBuystprOthrsComponent
-              },
-              {
-                path: 'PaymentSummary',
-                component: QuoteMngquoteBuyPaysummaryComponent
-              }
-            ]
-          },
-          {
-            path: 'BuyQuotesEtudes',
-
-            children: [
-              {
-                path: '',
-                component: QuoteMngquoteBuystprEtudesComponent
-              },
-              {
-                path: 'PaymentSummary',
-                component: QuoteMngquoteBuyPaysummaryComponent
-              }
-            ]
-          },
-          {
-            path: 'BuyQuoteApa',
-
-            children: [
-              {
-                path: '',
-                component: QuoteMngquoteBuystprApaComponent
-              },
-              {
-                path: 'PaymentSummary',
-                component: QuoteMngquoteBuyPaysummaryComponent
-              }
-            ]
-          },
-          {
-            path: 'BuyQuoteAuto',
-
-            children: [
-              {
-                path: '',
-                component: QuoteMngquoteBuystprAutoComponent
-              },
-              {
-                path: 'PaymentSummary',
-                component: QuoteMngquoteBuyPaysummaryComponent
-              }
-            ]
-          },
-
-          {
-            path: 'BuyQuoteProtecta',
-
-            children: [
-              {
-                path: '',
-                component: QuoteMngquoteBuystprProtectaComponent
-              },
-              {
-                path: 'PaymentSummary',
-                component: QuoteMngquoteBuyPaysummaryComponent
-              }
-            ]
-          }
-        ]
-      },
       // {
       //   path: 'Quotes', redirectTo: "/Quotes/GetQuote", pathMatch: "full"
       // },
@@ -353,10 +174,7 @@ const routes: Routes = [
         component: FaqComponent
       },
       //Leads
-      {
-        path: 'Leads',
-        component: LeadsComponent
-      }
+     
     ]
   }
 ];

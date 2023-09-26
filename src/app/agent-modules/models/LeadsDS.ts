@@ -1,5 +1,4 @@
-import { Errors } from "./commonDS";
-
+import { Errors } from './commonDS';
 
 export interface AddleadInfo {
   leadID: string;
@@ -37,6 +36,13 @@ export interface AddleadResp {
   apiErrorDtls: Errors;
 }
 
+export type LeadsSatus =
+  | 'Intéressé'
+  | 'En attente'
+  | 'Réflexion'
+  | 'Abandonné'
+  | 'Pas intéressé';
+
 export interface GetAllleadReq {
   agentCode: string;
   agentEmailID: string;
@@ -58,20 +64,18 @@ export interface AddleadUploadcsvResp {
   apiErrorDtls: Errors;
 }
 
-
 export interface leadConvertInfo {
   leadID: string;
   phoneNumber: string;
 }
 
 export interface leadConvertInforesp {
-  customerID:string;
+  customerID: string;
   apistatus: boolean;
   email: string;
   dob: string;
   apiErrorDtls: Errors;
 }
-
 
 export interface leadValidateOtpInfo {
   leadID: string;
@@ -93,4 +97,3 @@ export interface leadSendOtpresp {
   apistatus: boolean;
   apiErrorDtls: Errors;
 }
-

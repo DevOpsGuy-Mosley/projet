@@ -8,7 +8,7 @@ import { ClaimMngclaimInitactiveAccdntAddphotosComponent } from './claim-mngclai
 import { ClaimMngclaimInitactiveAccdntComponent } from './claim-mngclaim-initactive-accdnt/claim-mngclaim-initactive-accdnt.component';
 import { ClaimMngclaimInitactiveContComponent } from './claim-mngclaim-initactive-cont/claim-mngclaim-initactive-cont.component';
 import { ClaimMngclaimInitactivePersonComponent } from './claim-mngclaim-initactive-person/claim-mngclaim-initactive-person.component';
-import { ClaimMngclaimInitactiveStprComponent } from './claim-mngclaim-initactive-stpr/claim-mngclaim-initactive-stpr.component';
+import { ClaimMngclaimInitactiveStprComponent } from '../claim-mngclaim-initactive-stpr/claim-mngclaim-initactive-stpr.component';
 import { ClaimMngclaimViewModifyComponent } from './claim-mngclaim-view-modify/claim-mngclaim-view-modify.component';
 import { ClaimMngclaimViewComponent } from './claim-mngclaim-view/claim-mngclaim-view.component';
 import { ClaimMngclaimIntAutoacdntAddinjuredComponent } from './claim-mngclaim-int-autoacdnt-addinjured/claim-mngclaim-int-autoacdnt-addinjured.component';

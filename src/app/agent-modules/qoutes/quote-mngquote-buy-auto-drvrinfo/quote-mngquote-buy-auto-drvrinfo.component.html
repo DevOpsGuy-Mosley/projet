@@ -1,0 +1,212 @@
+<div style="margin-top: 15px"></div>
+
+<form [formGroup]="fgBuydriverInfo">
+
+
+    <div class="row m-0 flex-fill">
+        <mat-label class="label">{{'r_u_usl_drvr'|translate}}</mat-label>
+        <div style="margin-top: 15px"></div>
+        <mat-radio-group (change)="ddUsualDriver($event)">
+            <mat-radio-button class="radio-option" value="1" [checked]='true'>
+                {{'yes'|translate}}
+            </mat-radio-button>
+            <mat-radio-button class="radio-option" value="2">
+               {{'no'|translate}}
+            </mat-radio-button>
+
+        </mat-radio-group>
+    </div>
+    <div *ngIf="usualdriver=='1'">
+
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'ctgry'|translate}}</mat-label>
+                <mat-datepicker-toggle matSuffix [for]="pickerdob1">
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-datepicker #pickerdob1></mat-datepicker>
+                <mat-select class="list_style" matNativeControl formControlName="ddnCategoryyes">
+                    <mat-option class="list_style" value="A">A</mat-option>
+                    <mat-option class="list_style" value="B">B</mat-option>
+                    <mat-option class="list_style" value="ABCD">ABCD</mat-option>
+                    <mat-option class="list_style" value="ABCDE">ABCDE</mat-option>
+                    <mat-option class="list_style" value="BCD">BCD</mat-option>
+                    <mat-option class="list_style" value="BCDE">BCDE</mat-option>
+                    <mat-option class="list_style" value="E">E</mat-option>
+
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'num'|translate}}</mat-label>
+                <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                    formControlName="txtNumberyes">
+
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'dt_obtning'|translate}}</mat-label>
+                <input matInput (click)="pickerdob.open()" (keydown)="false" autocomplete="off" [matDatepicker]="pickerdob" formControlName="txtDateofobtainingyes">
+
+                <mat-datepicker-toggle matSuffix [for]="pickerdob">
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-datepicker #pickerdob></mat-datepicker>
+            </mat-form-field>
+
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'plc_obtning'|translate}}</mat-label>
+                <mat-datepicker-toggle matSuffix>
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-select class="list_style" matNativeControl formControlName="ddnPlaceofobtainingyes">
+                    <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
+                    <mat-option class="list_style" value="Bouake">Bouake</mat-option>
+                    <mat-option class="list_style" value="Yamoussoukro">Yamoussoukro</mat-option>
+                    <mat-option class="list_style" value="Korhogo">Korhogo</mat-option>
+                    <mat-option class="list_style" value="Daloa">Daloa</mat-option>
+                    <mat-option class="list_style" value="San Pedro">San Pedro</mat-option>
+                    <mat-option class="list_style" value="Autre">Autre</mat-option>
+                </mat-select>
+
+
+            </mat-form-field>
+
+
+
+        </div>
+
+        <!-- <div class="row m-0 flex-fill" style="background-color:transparent">
+
+            <mat-form-field class="col-lg-3" appearance="fill">
+                <mat-label>{{'upld_gry_crd'|translate}}</mat-label>
+                <mat-toolbar>
+                    <input matInput [value]="this.filename" readonly name="File" />
+                    <img src="assets/images/upload.svg" />
+
+                </mat-toolbar>
+                <input type="file" #uploadControl id="fileControlInput" (change)="onChange($event)" />
+
+
+            </mat-form-field>
+        </div> -->
+    </div>
+
+
+    <div *ngIf="usualdriver=='2'">
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-label>{{'usul_drvr_inf'|translate}}</mat-label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'ttl'|translate}}</mat-label>
+                <mat-datepicker-toggle matSuffix >
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-select class="list_style" matNativeControl formControlName="ddnTitle">
+                    <mat-option class="list_style" value="MISTER">{{'mstr'|translate}}</mat-option>
+                    <mat-option class="list_style" value="MISSES">{{'miss'|translate}}</mat-option>
+                    <mat-option class="list_style" value="MISS">{{'ms'|translate}}</mat-option>
+
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'lst_nme'|translate}}</mat-label>
+                <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                    formControlName="txtLastname">
+
+            </mat-form-field>
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'fst_name'|translate}}</mat-label>
+                <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                    formControlName="txtFirstname">
+
+            </mat-form-field>
+
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>Contact</mat-label>
+                <input matInput type="text" placeholder="{{'type_here' | translate}}" formControlName="txtContact">
+
+            </mat-form-field>
+
+
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'ctgry'|translate}}</mat-label>
+                <mat-datepicker-toggle matSuffix >
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-select class="list_style" matNativeControl formControlName="ddnCategoryno">
+                    <mat-option class="list_style" value="A">A</mat-option>
+                    <mat-option class="list_style" value="B">B</mat-option>
+                    <mat-option class="list_style" value="ABCD">ABCD</mat-option>
+                    <mat-option class="list_style" value="ABCDE">ABCDE</mat-option>
+                    <mat-option class="list_style" value="BCD">BCD</mat-option>
+                    <mat-option class="list_style" value="BCDE">BCDE</mat-option>
+                    <mat-option class="list_style" value="E">E</mat-option>
+
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'num'|translate}}</mat-label>
+                <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                    formControlName="txtNumberno">
+
+            </mat-form-field>
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'dt_obtning'|translate}}</mat-label>
+                <input matInput (click)="pickerdob.open()" (keydown)="false" autocomplete="off" [matDatepicker]="pickerdob" formControlName="txtDateofobtainingno">
+
+                <mat-datepicker-toggle matSuffix [for]="pickerdob">
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-datepicker #pickerdob></mat-datepicker>
+            </mat-form-field>
+
+
+            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'plc_obtning'|translate}}</mat-label>
+                <mat-datepicker-toggle matSuffix >
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                </mat-datepicker-toggle>
+                <mat-select class="list_style" matNativeControl formControlName="ddnPlaceofobtainingno">
+                    <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
+                    <mat-option class="list_style" value="Bouake">Bouake</mat-option>
+                    <mat-option class="list_style" value="Yamoussoukro">Yamoussoukro</mat-option>
+                    <mat-option class="list_style" value="Korhogo">Korhogo</mat-option>
+                    <mat-option class="list_style" value="Daloa">Daloa</mat-option>
+                    <mat-option class="list_style" value="San Pedro">San Pedro</mat-option>
+                    <mat-option class="list_style" value="Autre">Autre</mat-option>
+                </mat-select>
+
+
+            </mat-form-field>
+
+        </div>
+    </div>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+
+
+            <mat-form-field class="col-lg-3" appearance="fill">
+                <mat-label>{{'upld_gry_crd'|translate}}</mat-label>
+                <mat-toolbar>
+                    <input matInput [value]="this.filename" readonly name="File" />
+                    <img src="assets/images/upload.svg" />
+
+                </mat-toolbar>
+                <input type="file" #uploadControl id="fileControlInput" (change)="inpfileGreycard($event)" />
+
+
+            </mat-form-field>
+        </div>
+    
+</form>

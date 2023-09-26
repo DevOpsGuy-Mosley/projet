@@ -1,0 +1,319 @@
+<div style="margin-top: 15px"></div>
+<form [formGroup]="myFormBuySummary">
+  <div class="row m-0 flex-fill" style="background-color:transparent">
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ 'efft_date' | translate }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        [matDatepicker]="pickerdob"
+        formControlName="effdateFormControl"
+        [min]="minDate"
+        [max]="maxDate"
+      />
+
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-accordion multi>
+      <mat-expansion-panel class="color">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="question" style="justify-content: space-between;">
+            {{ 'agnt_inf' | translate }}
+            <button mat-flat-button class="heading2" (click)="btnEditAgntInfo()">
+              {{ 'edt' | translate }}
+            </button>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>Code agent</mat-label>
+            <input class="color" matInput formControlName="agentFormControl" />
+          </mat-form-field>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <hr class="accordion" />
+  <div style="margin-top:.5em;">
+    <mat-accordion multi>
+      <mat-expansion-panel class="color">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="question" style="justify-content: space-between;">
+            {{ 'info_gurnts' | translate }}
+            <!-- <button mat-flat-button class="heading2" (click)="btnEditGuruntInfo()">
+                        {{'edt'|translate}}
+                    </button>  -->
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <hr class="accordion" />
+  <div style="margin-top:.5em;">
+    <mat-accordion multi>
+      <mat-expansion-panel class="color">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="question" style="justify-content: space-between;">
+            {{ 'ownr_inf' | translate }}
+            <button mat-flat-button class="heading2" (click)="btnEditOwnrIfo()">
+              {{ 'edt' | translate }}
+            </button>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'gogrphc_addrs' | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtAddress" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'cty' | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtCity" />
+          </mat-form-field>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <hr class="accordion" />
+  <div style="margin-top:.5em;">
+    <mat-accordion multi>
+      <mat-expansion-panel class="color">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="question" style="justify-content: space-between;">
+            {{ 'vhcl_inf' | translate }}
+            <button mat-flat-button class="heading2" (click)="btnEditVhclInfo()">
+              {{ 'edt' | translate }}
+            </button>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'mke' | translate }}</mat-label>
+            <input class="color" matInput formControlName="ddnMake" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'mdl' | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtModel" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'rgstrn_no' | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtRegistrationno" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'chsis_no' | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtChassisno" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'crtfct_pruf' | translate }}</mat-label>
+            <input class="color" matInput formControlName="ddnCertificateProof" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'upld_crfct' | translate }}</mat-label>
+            <input class="color" matInput formControlName="fileName" />
+          </mat-form-field>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <hr class="accordion" />
+  <div style="margin-top:.5em;">
+    <mat-accordion multi>
+      <mat-expansion-panel class="color">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="question" style="justify-content: space-between;">
+            {{ 'drvr_inf' | translate }}
+            <button mat-flat-button class="heading2" (click)="btnEditDrvrInfo()">
+              {{ 'edt' | translate }}
+            </button>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div *ngIf="this.usualdrvryes == true">
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'ctgry' | translate }}</mat-label>
+              <input class="color" matInput formControlName="ddnCategoryyes" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'num' | translate }}</mat-label>
+              <input class="color" matInput formControlName="txtNumberyes" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'dt_obtning' | translate }}</mat-label>
+              <input class="color" matInput formControlName="txtDateofobtainingyes" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'plc_obtning' | translate }}</mat-label>
+              <input class="color" matInput formControlName="ddnPlaceofobtainingyes" />
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div *ngIf="this.usualdrvryes == false">
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'ttl' | translate }}</mat-label>
+              <input class="color" matInput formControlName="ddnTitle" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'lst_nme' | translate }}</mat-label>
+              <input class="color" matInput formControlName="txtLastname" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'fst_name' | translate }}</mat-label>
+              <input class="color" matInput formControlName="txtFirstname" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>Contact</mat-label>
+              <input class="color" matInput formControlName="txtContact" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'ctgry' | translate }}</mat-label>
+              <input class="color" matInput formControlName="ddnCategoryno" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'num' | translate }}</mat-label>
+              <input class="color" matInput formControlName="txtNumberno" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'dt_obtning' | translate }}</mat-label>
+              <input class="color" matInput formControlName="txtDateofobtainingno" />
+            </mat-form-field>
+          </div>
+          <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-form-field class="col-lg-12" appearance="fill">
+              <mat-label>{{ 'plc_obtning' | translate }}</mat-label>
+              <input class="color" matInput formControlName="ddnPlaceofobtainingno" />
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color:transparent">
+          <mat-form-field class="col-lg-12" appearance="fill">
+            <mat-label>{{ 'upld_gry_crd' | translate }}</mat-label>
+            <input class="color" matInput formControlName="fileNameGreyCard" />
+          </mat-form-field>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <hr class="accordion" />
+
+  <div style="margin-top: 15px"></div>
+  <div class="row m-0 flex-fill labelone">
+    <label>{{ 'ur_sign' | translate }}</label>
+  </div>
+  <div style="margin-top: 15px"></div>
+  <div class="row m-0 flex-fill">
+    <mat-radio-group (change)="onChange($event)">
+      <mat-radio-button class="radio-option" value="1" [checked]="true">
+        {{ 'sign_here' | translate }}
+      </mat-radio-button>
+      <mat-radio-button class="radio-option" value="2">
+        {{ 'upload_sign' | translate }}
+      </mat-radio-button>
+    </mat-radio-group>
+  </div>
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 flex-fill">
+    <div class="col-md-4" *ngIf="this.signselection == '1'">
+      <!-- <signature-pad  (change)="onSignChange($event)" #signature style="background-color: white;" [options]="this.signaturePadOptions" ></signature-pad> -->
+      <signature-pad
+        (drawStart)="signPadDraw(signature)"
+        #signature
+        style="background-color: white;"
+        [options]="this.signaturePadOptions"
+      ></signature-pad>
+      <button mat-flat-button class="nextbtn col-md-2" style="margin-top: 5%;" (click)="btnClearSign()">
+        {{ 'clear' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div style="margin-top: 15px"></div>
+
+  <div style="margin-left: 1em;margin-top: 2em;" *ngIf="this.signselection == '2'">
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+      <mat-form-field class="col-lg-3" appearance="fill">
+        <mat-label> {{ 'upload_sgn' | translate }}</mat-label>
+        <mat-toolbar>
+          <input matInput [value]="this.signfilename" readonly name="File" />
+          <img src="assets/images/upload.svg" />
+        </mat-toolbar>
+        <input type="file" #uploadControl id="fileControlInput" (change)="signuploadChange($event)" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div style="margin-left: 1em;margin-top: 2em;" *ngIf="this.sign || this.upload">
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+      <mat-checkbox
+        class="example-margin col-md-3"
+        formControlName="chkAcceptCorrectInfo"
+        (change)="chkaccept(checkaccept.checked)"
+      >
+        {{ 'hv_prvd' | translate
+        }}<a (click)="linkCorrectInfo()"
+          ><u class="terms"> {{ 'correct_info' | translate }}</u></a
+        >
+      </mat-checkbox>
+    </div>
+    <div style="margin-top: 15px"></div>
+    <!-- <div class="row m-0 flex-fill" style="background-color:transparent">
+            <mat-checkbox #checkaccept class="example-margin col-md-3" formControlName="chkAcceptTermsAndCondition" (change)="chkaccept(checkaccept.checked)">
+                {{'acpt_trms'|translate}}<a (click)="linkTerms()"><u class="terms"> {{'terms'| translate}}</u></a>
+            </mat-checkbox>
+        </div> -->
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+      <mat-checkbox
+        class="example-margin col-md-3"
+        #checkaccept
+        formControlName="accptFormControl"
+        (change)="chkaccept(checkaccept.checked)"
+      >
+        {{ 'acpt_trms' | translate
+        }}<a (click)="linkTerms()"
+          ><u class="terms"> {{ 'terms' | translate }}</u></a
+        >
+      </mat-checkbox>
+    </div>
+  </div>
+</form>
