@@ -56,7 +56,7 @@ import { QuoteMngquoteViewProtectaComponent } from './quote-mngquote-view-protec
 import { QuoteMngquoteViewRetraiteComponent } from './quote-mngquote-view-retraite/quote-mngquote-view-retraite.component';
 import { QuoteMngquoteViewSolidasComponent } from './quote-mngquote-view-solidas/quote-mngquote-view-solidas.component';
 import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
-import { TranslationService } from '&app/@core/utils';
+import { HttpLoaderFactory, TranslationService } from '&app/@core/utils';
 import { CustomMaterialModule } from '&app/custom-material-ui/custom-material-ui.module';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -64,7 +64,6 @@ import { MatTableModule } from '@angular/material/table';
 import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TableModule } from 'primeng/table';
-import { HttpLoaderFactory } from '../agent-modules.module';
 import { QoutesComponent } from './qoutes.component';
 import { QuoteGetquoteSuccesspopupComponent } from './getquote/quote-getquote-successpopup/quote-getquote-successpopup.component';
 

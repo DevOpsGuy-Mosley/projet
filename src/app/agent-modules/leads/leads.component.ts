@@ -48,7 +48,39 @@ export class LeadsComponent implements OnInit {
   getAllleadResp: GetAllleadResp;
   addleadInfo: AddleadInfo[] = [];
   leadsList: AddleadInfo[] = [];
-  leadsAllnewList: AddleadInfo[] = [];
+  leadsAllnewList: AddleadInfo[] = [
+    {
+      leadID: '10',
+      lastName: 'rolurty',
+      firstName: 'boris',
+      phoneNumber: '0156234510',
+      emailID: 'delored@gmail.com',
+      title: 'title',
+      dOB: 'erofg',
+      sex: 'M',
+      languagePreference: '01230',
+      dateforContact: '09-26-2023',
+      timeforContact: '09-26-2023',
+      status: 'Waiting',
+      productInterested: 'solee',
+      comments: 'de vlo des dses',
+      profession: 'dev',
+      companyName: 'Box',
+      maritalStatus: 'no marie',
+      numberChildrenCharge: '0',
+      estimatedMonthlyBudget: '300000000',
+      property: 'car',
+      otherInsurer: 'housse',
+      nameOtherInsurer: 'edroty',
+      productOtherInsurer: 'delotiruoty',
+      nextRenewal: 'selotrurit',
+      productInterested1: '01245',
+      productInterested2: '1200',
+      productInterested3: '01fhdd',
+      firstContactDate: '0487yy',
+      lastRecallDate: '0456132387edsertuyi',
+    },
+  ];
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(''),
@@ -93,12 +125,12 @@ export class LeadsComponent implements OnInit {
             this.getAllleadResp = data;
             if (this.getAllleadResp.apistatus) {
               this.leadsList = this.getAllleadResp.leadDetailslist;
-              // this.leadsAllnewList = this.leadsList;
+              this.leadsAllnewList = this.leadsList;
               this.totalLeads = this.leadsList.length;
             }
           });
       } else {
-        // this.leadsAllnewList = this.leadsList;
+        this.leadsAllnewList = this.leadsList;
       }
     } else if (value.length == 0) {
       this.datavisibilty = false;

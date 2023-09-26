@@ -287,8 +287,8 @@ export interface ProductModel {
     id: number
     label: string
     active: boolean
-    productType: ProductType
-    operationEntity: OperationEntity
+    productType?: ProductType
+    operationEntity?: OperationEntity
     adhesionFees: number
     acquisitionFees: number
     code: number

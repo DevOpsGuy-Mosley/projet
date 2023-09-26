@@ -1,0 +1,107 @@
+<form [formGroup]="formModifyStatus" (ngSubmit)="formModifyStatus.valid && btnUpdate()">
+
+  <div style="margin-top: 15px"></div>
+
+  <div>
+
+    <h4>{{'status' | translate}}</h4>
+
+  </div>
+
+  <div style="margin-top: 15px"></div>
+  <div class="row m-0 flex-fill">
+    <mat-radio-group (change)="onChange($event)">
+      <mat-radio-button class="radio-option" value="1" [checked]='true'>
+        {{'actvte' | translate}}
+      </mat-radio-button><br><br>
+      <mat-radio-button class="radio-option" value="2">
+        {{'suspend' | translate}}
+      </mat-radio-button>
+
+    </mat-radio-group>
+  </div>
+
+
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 " style="background-color:transparent">
+
+    <div *ngIf="this.statusselection=='1'">
+
+      <mat-form-field class="col-md-12" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'date_of_reprise' | translate}}</mat-label>
+        <input matInput (click)="picker1.open()" (keydown)="false" autocomplete="off" [matDatepicker]="picker1"
+          formControlName="txtDateOfResprise">
+        <mat-error *ngIf="formModifyStatus.invalid">
+          {{'req_field' | translate}}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix [for]="picker1">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #picker1></mat-datepicker>
+      </mat-form-field>
+
+    </div>
+  </div>
+
+  <div class="row m-0 " style="background-color:transparent" *ngIf="this.statusselection=='2'">
+  
+
+      <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'suspension_start_date' | translate}}</mat-label>
+        <input matInput (click)="picker2.open()" (keydown)="false" autocomplete="off" [matDatepicker]="picker2"
+          formControlName="txtSuspensionStartDate">
+        <mat-error *ngIf="formModifyStatus.invalid">
+          {{'req_field' | translate}}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix [for]="picker2">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #picker2></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'suspension_end_date' | translate}}</mat-label>
+        <input matInput (click)="picker3.open()" (keydown)="false" autocomplete="off" [matDatepicker]="picker3"
+          formControlName="txtSuspensionEndDate">
+        <mat-error *ngIf="formModifyStatus.invalid">
+          {{'req_field' | translate}}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix [for]="picker3">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #picker3></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'efft_date' | translate}}</mat-label>
+        <input matInput (click)="picker4.open()" (keydown)="false" autocomplete="off" [matDatepicker]="picker4"
+          formControlName="txtEffectiveDate">
+        <mat-error *ngIf="formModifyStatus.invalid">
+          {{'req_field' | translate}}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix [for]="picker4">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #picker4></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'reason_of_suspension' | translate}}</mat-label>
+        <input matInput placeholder="{{'type_here' | translate}}" formControlName="txtReasonOfSuspension">
+        <mat-error *ngIf="formModifyStatus.invalid">
+          {{'req_field' | translate}}
+        </mat-error>
+      </mat-form-field>
+
+   
+
+
+  </div>
+
+
+  <div class="row m-0 flex-fill justify-content-end">
+    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()">{{'cancel' | translate}}</a>
+    <button mat-flat-button class="confirmbtn" type="submit">{{'update' | translate}}</button>
+  </div>
+  </form>

@@ -15,7 +15,7 @@ import { ClaimMngclaimIntAutoacdntAddinjuredComponent } from './claim-mngclaim-i
 import { ClaimMngclaimIntAutoacdntComponent } from './claim-mngclaim-int-autoacdnt/claim-mngclaim-int-autoacdnt.component';
 import { ClaimMngclaimIntAutocontComponent } from './claim-mngclaim-int-autocont/claim-mngclaim-int-autocont.component';
 import { ClaimMngclaimIntAutopsnlComponent } from './claim-mngclaim-int-autopsnl/claim-mngclaim-int-autopsnl.component';
-import { TranslationService } from '&app/@core/utils';
+import { HttpLoaderFactory, TranslationService } from '&app/@core/utils';
 import { CustomMaterialModule } from '&app/custom-material-ui/custom-material-ui.module';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -24,7 +24,6 @@ import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TableModule } from 'primeng/table';
 import { AgentCornerRoutingModule } from '../agent-corner/agent-corner-routing.module';
-import { HttpLoaderFactory } from '../agent-modules.module';
 import { CustomerZoneRoutingModule } from '../customer-zone/customer-zone-routing.module';
 
 @NgModule({

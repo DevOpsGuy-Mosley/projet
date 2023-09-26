@@ -1,0 +1,251 @@
+<div style="margin-top: 15px"></div>
+<form [formGroup]="fgSummary">
+    <div>
+        <mat-accordion multi>
+            <mat-expansion-panel class="color">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="question" style="justify-content: space-between;">
+                        {{'cntct_info' | translate}}
+                        <button mat-flat-button class="heading2" (click)="btnEditContractInfo()">
+                            {{'edt'|translate}}
+                        </button>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'death_captl'| translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtDeathCapital">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">Capital IPT</mat-label>
+                        <input class="color" matInput formControlName="txtCapitalIPT">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'medical_fees' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtMedicalFees">
+                    </mat-form-field>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+    <hr class="accordion">
+
+    <div>
+        <mat-accordion multi>
+            <mat-expansion-panel class="color">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="question" style="justify-content: space-between;">
+                        {{'insured_info' | translate}}
+                        <button mat-flat-button class="heading2" (click)="btnEditInsurerInfo()">
+                            {{'edt'|translate}}
+                        </button>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'lst_nme'| translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtLastName2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'frst_nme' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtFirstName2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'dte_o_brth' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="dteDob2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'sex' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtSex2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'id_crd_natr' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtIdCardNature2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'id_no' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtIdCardNo2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color"> {{'ph_no' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="phnPhoneNo2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color"> {{'email_add' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="mailEmailId2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color"> {{'geogrphcal_add' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtGeographicalAddress2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'mtrmonal_stats' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtMatrimonialStatus2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'profesn' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtProfession2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'struct' |translate }}</mat-label>
+                        <input class="color" matInput formControlName="txtStructure2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color"> {{'bnk_nme' | translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtBankName2">
+                    </mat-form-field>
+                </div>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-2" appearance="fill">
+                        <mat-label class="color">{{'bnk_acc_idy'| translate}}</mat-label>
+                        <input class="color" matInput formControlName="txtAgency2">
+                    </mat-form-field>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+    <hr class="accordion">
+
+
+    <div style="margin-top:.5em;">
+        <mat-accordion multi>
+            <mat-expansion-panel class="color">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="question" style="justify-content: space-between;">
+                        {{'bnfishry_dtls'|translate}}
+                        <button mat-flat-button class="heading2" (click)="btnEditBenificiaryDetails()">
+                            {{'edt'|translate}}
+                        </button>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="row m-0 flex-fill" style="background-color:transparent">
+                    <mat-form-field class="col-lg-12" appearance="fill">
+                        <input class="color" matInput formControlName="benfFormControl">
+                    </mat-form-field>
+                </div>
+                <div style="margin-top: 15px"></div>
+                <div class="row m-0" style="background-color:transparent; padding-left: 2.5em; padding-right: 1em;">
+                    <div class="col-lg-12 table">
+                        <p-table  styleClass="p-datatable-customers" [rows]="10"
+                            [autoLayout]="true" [paginator]="true">
+                            <ng-template pTemplate="header">
+                                <tr class="head">
+                                    <th class="sr">{{'srno' | translate}}</th>
+
+                                    <th>{{'nme'|translate}}
+                                    </th>
+                                    <th>{{'gndr'|translate}}
+                                    </th>
+                                    <th>{{'d_o_b' | translate}}
+                                    </th>
+                                    <th>{{'rltnshp'|translate}}
+                                    </th>
+                                    <th>{{'benf_per'|translate}}
+                                    </th>
+
+                                    <th>{{'email'|translate}}
+                                    </th>
+                                    <th>{{'phn'|translate}}
+                                    </th>
+
+
+                                </tr>
+                            </ng-template>
+
+
+
+                            <ng-template pTemplate="body" let-rowIndex="rowIndex" let-Benificiary>
+                                <tr>
+                                    <td>
+                                        <span class="p-column-title">srno</span>
+                                        <span>{{rowIndex + 1}}</span>
+                                    </td>
+                                    <td>
+                                        <span class="p-column-title">Name</span>
+                                        <span></span>
+                                    </td>
+                                    <td>
+                                        <span class="p-column-title">Gender</span>
+                                        <span></span>
+                                    </td>
+                                    <td>
+                                        <span class="p-column-title">D.O.B</span>
+                                        <span></span>
+                                    </td>
+                                    <td>
+                                        <span class="p-column-title">Relationship</span>
+                                        <span></span>
+                                    </td>
+                                    <td>
+                                        <span class="p-column-title">Beneficiary Percentage</span>
+                                        <span></span>
+                                    </td>
+                                    <td>
+                                        <span class="p-column-title">Email</span>
+                                        <span></span>
+                                    </td>
+                                    <td>
+                                        <span class="p-column-title">Phone</span>
+                                        <span></span>
+
+                                </tr>
+                            </ng-template>
+
+                        </p-table>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div>
+    <hr class="accordion">
+
+
+
+    <div style="margin-top: 15px"></div>
+
+    <div class="row m-0 flex-fill labelone">
+        <label>{{'ur_sign' |translate}}</label>
+    </div>
+
+    <div style="margin-top: 15px"></div>
+
+
+
+    <div class="row m-0 flex-fill">
+        <div class="col-md-4" >
+
+          <signature-pad (drawStart)="signPadDraw(signature)"  #signature style="background-color: white;" [options]="this.signaturePadOptions" ></signature-pad>
+          <button mat-flat-button  class="nextbtn col-md-2" style="margin-top: 5%;" (click)="btnClearSign()">{{'clear' | translate}}</button>
+        </div>
+    </div>
+
+
+</form>

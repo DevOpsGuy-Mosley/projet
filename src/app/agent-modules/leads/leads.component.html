@@ -37,7 +37,7 @@
         #dt1
         dataKey="id"
         [rows]="25"
-        [value]="this.leadsAllnewList"
+        [value]="leadsAllnewList"
         [showCurrentPageReport]="true"
         [paginator]="true"
         [globalFilterFields]="[
@@ -160,8 +160,9 @@
           </tr>
         </ng-template>
 
-        <ng-template pTemplate="body" let-rowIndex="rowIndex"  let-leadsList>
-          <tr class="content" [hidden]="!this.datavisibilty" >
+        <ng-template pTemplate="body" let-rowIndex="rowIndex" let-leadsList>
+          <tr class="content">
+            <!-- <tr class="content" [hidden]="!this.datavisibilty"> -->
             <td>
               <span class="p-column-title">srno</span>
               <span> {{ rowIndex + 1 }}</span>

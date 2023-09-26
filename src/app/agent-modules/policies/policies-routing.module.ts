@@ -1,0 +1,65 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { ClaimMngclaimIntApaComponent } from '../claim-mngclaim-int-apa/claim-mngclaim-int-apa.component';
+import { ClaimMngclaimIntAutostprComponent } from '../claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component';
+import { ClaimMngclaimIntLifeComponent } from '../claim-mngclaim-int-life/claim-mngclaim-int-life.component';
+import { PolicyMngpolicyComponent } from './policy-mngpolicy/policy-mngpolicy.component';
+import { PoliciesComponent } from './policies.component';
+import { PolicyMngpolicyViewstprLifepolicyComponent } from './policy-mngpolicy-viewstpr-lifepolicy/policy-mngpolicy-viewstpr-lifepolicy.component';
+import { PolicyMngpolicyViewstprProtectaComponent } from './policy-mngpolicy-viewstpr-protecta/policy-mngpolicy-viewstpr-protecta.component';
+import { PolicyMngpolicyViewstprComponent } from './policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component';
+import { PolicyMngpolicyViewstprautoComponent } from './policy-mngpolicy-viewstprauto/policy-mngpolicy-viewstprauto.component';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: PoliciesComponent,
+    children: [
+      {
+        path: '', pathMatch: "full",
+        component: PolicyMngpolicyComponent
+      },
+      {
+        path: 'ManagePolicies',
+        component: PolicyMngpolicyComponent
+      },
+      {
+        path: 'ManagePolicyViewLife',
+        component: PolicyMngpolicyViewstprLifepolicyComponent
+      },
+      {
+        path: 'ManagePolicyViewAPA',
+        component: PolicyMngpolicyViewstprComponent
+      },
+
+      {
+        path: 'ManagePolicyViewAuto',
+        component: PolicyMngpolicyViewstprautoComponent
+      },
+
+      {
+        path: 'ManagePolicyViewProtecta',
+        component: PolicyMngpolicyViewstprProtectaComponent
+      },
+
+      {
+        path: 'ManagePolicyInitiateClaimApa',
+        component: ClaimMngclaimIntApaComponent
+      },
+      {
+        path: 'ManagePolicyInitiateClaimAuto',
+        component: ClaimMngclaimIntAutostprComponent
+      },
+      {
+        path: 'ManagePolicyInitiateClaimLife',
+        component: ClaimMngclaimIntLifeComponent
+      }
+    ]
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class PoliciesRoutingModule { }

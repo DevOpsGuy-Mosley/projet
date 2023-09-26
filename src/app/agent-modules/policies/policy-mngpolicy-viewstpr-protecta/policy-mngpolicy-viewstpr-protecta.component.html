@@ -1,0 +1,75 @@
+    <mat-horizontal-stepper #stepper [selectedIndex]="this.selectedIndex"
+      style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+
+      <mat-step label="{{ 'cntct_info' | translate }}">
+         <app-policy-mngpolicy-viewprotecta-cont></app-policy-mngpolicy-viewprotecta-cont>
+        <div class="row m-0 flex-fill justify-content-end">
+
+          <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%"
+            (click)="btnContractInfo()">
+            {{ "next" | translate }}
+          </button>
+
+        </div>
+      </mat-step>
+
+      <mat-step label="{{ 'subsriber_info' | translate }}">
+       <app-policy-mngpolicy-viewprotecta-subs></app-policy-mngpolicy-viewprotecta-subs>
+        <div class="row m-0 flex-fill justify-content-end">
+
+          <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%">
+            {{ "previs" | translate }}
+          </button>
+          <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%"
+            (click)="btnSubscriberInfo()">
+            {{ "next" | translate }}
+          </button>
+
+        </div>
+      </mat-step>
+
+      <mat-step label="{{ 'insurer_info' | translate }}">
+        <app-policy-mngpolicy-viewprotecta-ins></app-policy-mngpolicy-viewprotecta-ins>
+
+        <div class="row m-0 flex-fill justify-content-end">
+          <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%">
+            {{ "previs" | translate }}
+          </button>
+          <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%" (click)="btnInsurerInfo()">
+            {{ "next" | translate }}
+          </button>
+
+        </div>
+      </mat-step>
+
+      <mat-step label="{{ 'beneficiary_info' | translate }}">
+        <app-policy-mngpolicy-viewprotecta-benf (BeneficiaryEvent)="BeneficiaryValidation($event)" (SelectBeneficiaryEvent)="SelectBeneficiary($event)"></app-policy-mngpolicy-viewprotecta-benf>
+
+        <div class="row m-0 flex-fill justify-content-end">
+          <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%">
+            {{ "previs" | translate }}
+          </button>
+          <button mat-flat-button matStepperNext *ngIf="this.selectbeneficiary || this.benificiaryvalidation"
+            class="nextbtn col-md-1" style="margin-top: 5%" (click)="btnBeneficiaryInfo()">
+            {{ "next" | translate }}
+          </button>
+
+        </div>
+      </mat-step>
+
+      <mat-step label="{{ 'sumary' | translate }}">
+      <app-policy-mngpolicy-viewprotecta-sumry (EditEvent)="stepperIndexChange($event)"></app-policy-mngpolicy-viewprotecta-sumry>
+
+        <div class="row m-0 flex-fill justify-content-end">
+          <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%">
+            {{ "previs" | translate }}
+          </button>
+          <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%"
+            (click)="btnSummarySubmit()">
+            {{ "submit" | translate }}
+          </button>
+
+        </div>
+      </mat-step>
+
+    </mat-horizontal-stepper>

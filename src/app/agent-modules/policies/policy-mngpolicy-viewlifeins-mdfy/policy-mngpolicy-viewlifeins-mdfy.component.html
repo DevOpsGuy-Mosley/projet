@@ -1,0 +1,34 @@
+<div style="margin-top: 15px"></div>
+
+<div>
+    <div>
+        <h4>{{'change' | translate}} {{this.modifylabel | translate}}</h4>
+    </div>
+    <div>
+        <p>{{'subtitle' | translate}}</p>
+    </div>
+</div>
+
+<form [formGroup]="myFormModify">
+    <div style=" padding-left: 2.5em; padding-right: 2.5em;font-family:'Allianz Neo';">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+
+            <mat-form-field class="col-md-6 " appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{this.modifylabel | translate}}</mat-label>
+                <input matInput placeholder="{{'type_here' | translate}}" type="text"
+                formControlName="labelFormControl">
+            </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+            <mat-form-field class="col-md-12 " appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'reasn' | translate}}</mat-label>
+                <input matInput placeholder="{{'type_here' | translate}}" type="text"
+                    formControlName="reasonFormControl">
+            </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill justify-content-end">
+            <button mat-flat-button class="cancelbtn " (click)="OnCancel()">{{'cancel' | translate}}</button>
+            <button mat-flat-button class="updatebtn " (click)="btnUpdate()">{{'update' | translate}}</button>
+        </div>
+    </div>
+</form>

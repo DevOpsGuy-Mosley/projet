@@ -5,7 +5,7 @@ import { LeadsRoutingModule } from './leads-routing.module';
 import { LeadsAddleadComponent } from './leads-addlead/leads-addlead.component';
 import { LeadsComponent } from './leads.component';
 
-import { TranslationService } from '&app/@core/utils';
+import { HttpLoaderFactory, TranslationService } from '&app/@core/utils';
 import { CustomMaterialModule } from '&app/custom-material-ui/custom-material-ui.module';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -13,7 +13,6 @@ import { MatTableModule } from '@angular/material/table';
 import { RouterModule } from '@angular/router';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TableModule } from 'primeng/table';
-import { HttpLoaderFactory } from '../agent-modules.module';
 import { LeadsOtpFailurepopupComponent } from './leads-otp-failurepopup/leads-otp-failurepopup.component';
 import { LeadsOtpPopupComponent } from './leads-otp-popup/leads-otp-popup.component';
 import { LeadsOtpSuccesspopupComponent } from './leads-otp-successpopup/leads-otp-successpopup.component';
