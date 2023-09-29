@@ -13,8 +13,7 @@ export class AuthorizeGuardGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
       const accessToken =this.tokenStorageService.getAccessToken()
-    const agentdetails=  sessionStorage.getItem('agentdetails')
-      if (agentdetails !== null ) {
+      if (!!accessToken) {
         return true;
       }
       this.router.navigate(['/Login']); 

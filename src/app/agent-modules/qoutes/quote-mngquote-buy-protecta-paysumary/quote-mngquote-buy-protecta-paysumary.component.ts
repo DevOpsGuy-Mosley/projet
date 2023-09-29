@@ -228,7 +228,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   }
 
   async Submit() {
-    console.log('1');
     let customrId = sessionStorage.getItem('custmrid') || '';
     let quoteid = sessionStorage.getItem('quotid') || '';
     this.customerReq.customerId = Number(customrId);
@@ -297,7 +296,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
               this.quoteBuyService.g_fnSetprotectabuyreq(
                 JSON.stringify(this.getPolicyContractnoLifeReq)
               );
-              console.log(JSON.stringify(this.getPolicyContractnoLifeReq));
+            
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =
                 this.fGprotectaPaySummary.value.ddnPaymentMethod;
@@ -333,7 +332,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 this.getSycapaycontentReq.serializeContents = JSON.stringify(
                   this.getPolicyContractnoLifeReq
                 );
-                console.log('sycapay req', this.getSycapaycontentReq);
 
                 this.quoteBuyService.setSycapaycontentReqValue(
                   this.getSycapaycontentReq
@@ -349,10 +347,9 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                     this.quoteBuyService.setSycapaycontentRespValue(
                       this.getSycapaycontentResp
                     );
-
                     const str =
-                      sessionStorage.getItem('agentdetails') || 'empty';
-                    localStorage.setItem('agentdetails', str);
+                    sessionStorage.getItem('agentdetails') || 'empty';
+                  localStorage.setItem('agentdetails', str);
                     this.dialog.open(DlgCommonPaymentComponent, {
                       height: '60%',
                       width: '60%',
@@ -378,7 +375,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                       this.getPolicyContractNoResp.contractNumber
                     );
                   }
-                  console.log(this.getPolicyContractNoResp);
                 });
               }
             }

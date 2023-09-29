@@ -50,6 +50,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
     emailID: '',
     phoneNumber: '',
     otp: '',
+    agnetCode:''
   };
   phoneNumber: string = '';
   validateOtpResp: ValidateOtpResp;

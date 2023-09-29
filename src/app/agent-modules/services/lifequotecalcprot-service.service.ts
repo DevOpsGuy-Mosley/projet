@@ -15,14 +15,14 @@ export class LifequotecalcprotServiceService {
 
   LifeQuoteCalcProt(vlue: LifeQuoteProtectarespReq) {
 
-    let urls = environment.url + "api/Quote/CalcLifeQuoteProtecta";
+    let urls = environment.serverUrl + "api/Quote/CalcLifeQuoteProtecta";
     let response = this.http.post<LifeQuoteProtectaresp>(urls, vlue);
     return response;
   }
 
   LifeQuoteCalcProtSave(vlue: SaveProtectaQuoteValuesReq) {
 
-    let urls = environment.url + "api/Quote/SaveCustomerProtectaQuotes";
+    let urls = environment.serverUrl + "api/Quote/SaveCustomerProtectaQuotes";
     let response = this.http.post<SaveLifeQuoteValuesResp>(urls, vlue);
     return response;
   }

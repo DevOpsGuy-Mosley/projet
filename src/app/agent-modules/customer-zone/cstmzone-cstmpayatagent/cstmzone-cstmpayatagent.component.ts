@@ -86,18 +86,17 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.agentDetails = this.authService.getrepresentativeAgentDetails();
-
-    if (sessionStorage.getItem('agentdetails') != null) {
+    this.agentDetails = this.authService.getrepresentativeAgentDetails();
+    console.log('accessToken',!!localStorage.getItem('accessToken'))
+    if ( !!localStorage.getItem('accessToken')) {
       let str = sessionStorage.getItem('agentdetails') || '';
-      this.agentDetails = JSON.parse(str);
+      // this.agentDetails = JSON.parse(str);
     } else {
       this.router.navigate(['Login']);
     }
     this.myFormCstmPayAtAgent.patchValue({
       agencycodeFormControl: this.agentDetails.codeAgency,
     });
-    console.log(this.agentDetails);
   }
 
   async btnProceed() {

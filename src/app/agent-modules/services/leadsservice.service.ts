@@ -19,48 +19,48 @@ export class LeadsserviceService {
 
   LeadsList(vlue: GetAllleadReq) {
 
-    let urls = environment.url + "api/customer/GetAllLeads";
+    let urls = environment.serverUrl + "api/customer/GetAllLeads";
     let response = this.http.post<GetAllleadResp>(urls, vlue);
     return response;
   }
 
   AddLeads(vlue: AddleadInfo) {
 
-    let urls = environment.url + "api/customer/AddLeads";
+    let urls = environment.serverUrl + "api/customer/AddLeads";
     let response = this.http.post<AddleadResp>(urls, vlue);
     return response;
   }
   UpdateLeads(vlue: AddleadInfo) {
 
-    let urls = environment.url + "api/customer/UpdateLeadDetails";
+    let urls = environment.serverUrl + "api/customer/UpdateLeadDetails";
     let response = this.http.post<AddleadResp>(urls, vlue);
     return response;
   }
 
   UploadLeads(vlue: AddleadUploadcsvInfo) {
 
-    let urls = environment.url + "api/customer/UploadLeadCsv";
+    let urls = environment.serverUrl + "api/customer/UploadLeadCsv";
     let response = this.http.post<AddleadUploadcsvResp>(urls, vlue);
     return response;
   }
 
   SendLeadMobileOtp(vlue: leadSendOtpInfo) {
 
-    let urls = environment.url + "api/customer/SendLeadMobileOtp";
+    let urls = environment.serverUrl + "api/customer/SendLeadMobileOtp";
     let response = this.http.post<leadSendOtpresp>(urls, vlue);
     return response;
   }
 
   async ValidateLeadMobileOtp(vlue: leadValidateOtpInfo) {
 
-    let urls = environment.url + "api/customer/ValidateLeadMobileOtp";
+    let urls = environment.serverUrl + "api/customer/ValidateLeadMobileOtp";
     let response = await this.http.post<leadValidateOtpresp>(urls, vlue);
     return response;
   }
 
   async ConvertLead(vlue: leadConvertInfo) {
 
-    let urls = environment.url + "api/customer/ConvertLead";
+    let urls = environment.serverUrl + "api/customer/ConvertLead";
     let response =await this.http.post<leadConvertInforesp>(urls, vlue);
 
     return response;

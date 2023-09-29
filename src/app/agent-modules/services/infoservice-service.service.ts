@@ -12,49 +12,49 @@ export class InfoserviceServiceService {
 
   LifeClaimSubmit(vlue: SubmitClaimInfo) {
 
-    let urls = environment.url + "api/InfoService/SubmitClaimRequest";
+    let urls = environment.serverUrl + "api/InfoService/SubmitClaimRequest";
     let response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
     return response;
   }
 
   ApaClaimSubmit(vlue: SubmitAPAClaimInfo) {
 
-    let urls = environment.url + "api/InfoService/SubmitClaimAPARequest";
+    let urls = environment.serverUrl + "api/InfoService/SubmitClaimAPARequest";
     let response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
     return response;
   }
 
   AutoClaimSubmit(vlue: SubmitAutoClaimInfo) {
 
-    let urls = environment.url + "api/InfoService/SubmitAutoClaimRequest";
+    let urls = environment.serverUrl + "api/InfoService/SubmitAutoClaimRequest";
     let response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
     return response;
   }
 
   GetFaqInfo(vlue: FaqListParam ) {
 
-    let urls = environment.url + "api/InfoService/GetFaqList";
+    let urls = environment.serverUrl + "api/InfoService/GetFaqList";
     let response = this.http.post<FaqDetailsRep>(urls, vlue);
     return response;
   }
 
   QueriesList(vlue: QueriesListParam ) {
 
-    let urls = environment.url + "api/InfoService/GetQueriesList";
+    let urls = environment.serverUrl + "api/InfoService/GetQueriesList";
     let response = this.http.post<QueriesDetailsRep>(urls, vlue);
     return response;
   }
 
   ClaimsList(vlue: ClaimsListParam ) {
 
-    let urls = environment.url + "api/InfoService/GetClaimsList";
+    let urls = environment.serverUrl + "api/InfoService/GetClaimsList";
     let response = this.http.post<ClaimDetailsRep>(urls, vlue);
     return response;
   }
 
   VehicleList(vlue: GetVechDetailsParam ) {
 
-    let urls = environment.url + "api/InfoService/VechDetails";
+    let urls = environment.serverUrl + "api/InfoService/VechDetails";
     let response = this.http.post<VechDetails>(urls, vlue);
     return response;
   }

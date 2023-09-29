@@ -12,7 +12,7 @@ export class ProductdetailsServiceService {
 
   GetPdtDetails() {
 
-    let urls = environment.url + "api/InfoService/DMWAllProductDetails";
+    let urls = environment.serverUrl + "api/InfoService/DMWAllProductDetails";
     let response = this.http.get<DMWAllProductsDetailsResp>(urls);
     return response;
   }

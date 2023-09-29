@@ -57,7 +57,7 @@ export class QuoteBuyServiceService {
   constructor(private http: HttpClient) { }
 
   GetPurchasePolicyDetails(value: GetPurchasePolicyDetailsReq) {
-    let urls = environment.url + "api/Subscription/GetPurchasePolicyDetails";
+    let urls = environment.serverUrl + "api/Subscription/GetPurchasePolicyDetails";
     let response = this.http.post<GetPurchasePolicyDetailsResp>(urls, value);
     return response;
   }
@@ -68,7 +68,7 @@ export class QuoteBuyServiceService {
     return this.PurchasePolicyDetailsResp;
   }
   GetSycapaycontent(value: GetSycapaycontentReq) {
-    let urls = environment.url + "api/Subscription/GetSycapaycontent";
+    let urls = environment.serverUrl + "api/Subscription/GetSycapaycontent";
     let response = this.http.post<GetSycapaycontentResp>(urls, value);
     return response;
   }
@@ -88,20 +88,20 @@ export class QuoteBuyServiceService {
 
   BuyApa(vlue: GetPolicyContractnoApaReq) {
 
-    let urls = environment.url + "api/Subscription/GetPolicyContractnoAPA";
+    let urls = environment.serverUrl + "api/Subscription/GetPolicyContractnoAPA";
     let response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
     return response;
   }
 
   BuyLife(vlue: GetPolicyContractnoLifeReq) {
 
-    let urls = environment.url + "api/Subscription/GetPolicyContractnoLife";
+    let urls = environment.serverUrl + "api/Subscription/GetPolicyContractnoLife";
     let response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
     return response;
   }
   BuyAuto(vlue: GetPolicyContractnoautoNonLifeReq) {
 
-    let urls = environment.url + "api/Subscription/GetPolicyContractnoNonLife";
+    let urls = environment.serverUrl + "api/Subscription/GetPolicyContractnoNonLife";
     let response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
     return response;
   }

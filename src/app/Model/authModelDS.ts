@@ -38,12 +38,14 @@ export interface ValidateOtpReq {
     emailID: string;
     phoneNumber: string;
     otp: string;
+    agnetCode:string;
 }
 
 export interface ValidateOtpResp {
     otpStatus: boolean;
     apiStatus: boolean;
     apiErrorDtls: Errors;
+    token:string
 }
 
 export class RepresentativeAgentDto {

@@ -85,14 +85,14 @@ export class DlgCommonPaymentComponent implements OnInit {
       let urlok = document.createElement("input");
       urlok.type = "hidden";
       urlok.name = "urlok";
-      urlok.value = environment.url + this.sycapayHtmlDetealis.sucessurl;
+      urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
       //urlok.value = "https://localhost:44330/" + this.sycapayHtmlDetealis.sucessurl;
       f.appendChild(urlok);
 
       let urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlechec";
-     urlechec.value = environment.url + this.sycapayHtmlDetealis.failureurl;
+     urlechec.value = environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
      // urlechec.value = "https://localhost:44330/" + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
@@ -126,13 +126,13 @@ export class DlgCommonPaymentComponent implements OnInit {
       let urlok = document.createElement("input");
       urlok.type = "hidden";
       urlok.name = "urls";
-      urlok.value = environment.url + this.sycapayHtmlDetealis.sucessurl;
+      urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
       f.appendChild(urlok);
 
       let urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlc";
-      urlechec.value = environment.url + this.sycapayHtmlDetealis.failureurl;
+      urlechec.value = environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
       let numcommande = document.createElement("input");
@@ -159,13 +159,13 @@ export class DlgCommonPaymentComponent implements OnInit {
       let urlok = document.createElement("input");
       urlok.type = "hidden";
       urlok.name = "urls";
-      urlok.value = environment.url + this.sycapayHtmlDetealis.sucessurl;
+      urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
       f.appendChild(urlok);
 
       let urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlc";
-      urlechec.value = environment.url + this.sycapayHtmlDetealis.failureurl;
+      urlechec.value = environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
       let numcommande = document.createElement("input");
@@ -225,9 +225,6 @@ export class DlgCommonPaymentComponent implements OnInit {
     telephone.name = "telephone";
     telephone.value = this.sycapayHtmlDetealis.telephonno;
     f.appendChild(telephone);
-
-
-
     document.body.appendChild(f);//Add the form to the body
 
     //console.log(f);

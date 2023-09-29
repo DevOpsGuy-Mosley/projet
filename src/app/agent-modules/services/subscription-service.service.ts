@@ -17,21 +17,21 @@ export class SubscriptionServiceService {
 
   CheckingContractPaidAgency(vlue: CheckAgencyPolicyReq) {
 
-    let urls = environment.url + "api/Subscription/CheckingContractPaidAgency";
+    let urls = environment.serverUrl + "api/Subscription/CheckingContractPaidAgency";
     let response = this.http.post<CheckAgencyPolicyResp>(urls, vlue);
     return response;
   }
 
   ContractPaidAgencyValidateOTP(vlue:CheckAgencyPolicyValidateOTPReq) {
 
-    let urls = environment.url + "api/Subscription/ContractPaidAgencyValidateOTP";
+    let urls = environment.serverUrl + "api/Subscription/ContractPaidAgencyValidateOTP";
     let response = this.http.post<CheckAgencyPolicyValidateOTPResp>(urls, vlue);
     return response;
   }
 
   ContractPaidAgencyPayment(vlue:PaymentUpdateAgencyReq) {
 
-    let urls = environment.url + "api/Subscription/ContractPaidAgencyPayment";
+    let urls = environment.serverUrl + "api/Subscription/ContractPaidAgencyPayment";
     let response = this.http.post<PaymentUpdateAgencyResp>(urls, vlue);
     return response;
   }

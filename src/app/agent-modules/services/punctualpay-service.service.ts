@@ -14,7 +14,7 @@ export class PunctualpayServiceService {
 
   SearchContract(vlue: PonctualContractCheckingReq) {
 
-    let urls = environment.url + "api/PonctualPayment/SearchContract";
+    let urls = environment.serverUrl + "api/PonctualPayment/SearchContract";
     let response = this.http.post<PunctualSrchDtlsResp>(urls, vlue);
     return response;
   }

@@ -17,7 +17,7 @@ export class QueryServiceService {
 
   SubmitQuery(vlue: SubmitQueryReq) {
 
-    let urls = environment.url + "api/InfoService/SubmitaQuery";
+    let urls = environment.serverUrl + "api/InfoService/SubmitaQuery";
     let response = this.http.post<SubmitaQueryResp>(urls, vlue);
     return response;
   }

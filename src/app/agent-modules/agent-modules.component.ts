@@ -32,27 +32,12 @@ export class AgentModulesComponent implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    this.translationService.handleTranslation();
-
-    if (sessionStorage.getItem('agentdetails') != null) {
-     sessionStorage.getItem('agentdetails') || '';
+    this.translationService.handleTranslation();  
+  if (!!localStorage.getItem('accessToken')) {
       await this.productdetailsServiceService
         .GetPdtDetails()
         .subscribe(async (data) => {
           this.dMWAllProductsDetailsResp = data;
-
-          if (this.dMWAllProductsDetailsResp.apiStatus) {
-            sessionStorage.setItem(
-              'bankddndtls',
-              JSON.stringify(
-                this.dMWAllProductsDetailsResp.dMWAllProductsDetails
-              )
-            );
-            sessionStorage.setItem(
-              'pdtbnkdtls',
-              JSON.stringify(this.productCatalog)
-            );
-          }
         });
     } else {
       this.router.navigate(['Login']);

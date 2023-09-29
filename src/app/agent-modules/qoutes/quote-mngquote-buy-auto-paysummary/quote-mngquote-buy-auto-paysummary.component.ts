@@ -286,8 +286,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     }
 
     this.quoteBuyService.g_SetbuyAutoreq(this.getPolicyContractnoautoNonLifeReq);
-    console.log(JSON.stringify(this.getPolicyContractnoautoNonLifeReq));
-
     if (this.myFormPaySummary.value.paymentmethodFormControl == "MP001" ||
       this.myFormPaySummary.value.paymentmethodFormControl == "Master" || this.myFormPaySummary.value.paymentmethodFormControl == "VISA") {
       this.getSycapaycontentReq.amount = this.payment.amount;
@@ -321,14 +319,10 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
         this.getSycapaycontentResp = data;
         if (this.getSycapaycontentResp.apiStatus) {
           this.quoteBuyService.setSycapaycontentRespValue(this.getSycapaycontentResp);
-
-          const str = sessionStorage.getItem('agentdetails') || 'empty';
-          localStorage.setItem('agentdetails', str);
-
+         sessionStorage.getItem('agentdetails') || 'empty';
           this.dialog.open(DlgCommonPaymentComponent, { height: '60%', width: '60%' });
 
         }
-        console.log(this.getSycapaycontentResp);
       });
     }
     else {
@@ -340,7 +334,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
           sessionStorage.setItem('policynum', this.getPolicyContractNoResp.contractNumber);
 
         }
-        console.log(this.getPolicyContractNoResp);
       });
 
     }

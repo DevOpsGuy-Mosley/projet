@@ -26,56 +26,56 @@ export class QuoteServiceService {
 
   QuoteList(vlue: QuoteDetailsReq) {
 
-    let urls = environment.url + "api/Quote/GetAgentQuotes";
+    let urls = environment.serverUrl + "api/Quote/GetAgentQuotes";
     let response = this.http.post<QuoteDetailsResp>(urls, vlue);
     return response;
   }
 
   LifeQuotesView(vlue: ViewLifeQuotesReq) {
 
-    let urls = environment.url + "api/Quote/ViewLifeQuotes";
+    let urls = environment.serverUrl + "api/Quote/ViewLifeQuotes";
     let response = this.http.post<ViewLifeQuoteResp>(urls, vlue);
     return response;
   }
 
   ProtectaQuoteView(vlue: ViewLifeQuotesReq) {
 
-    let urls = environment.url + "api/Quote/ViewProtectaQuotes";
+    let urls = environment.serverUrl + "api/Quote/ViewProtectaQuotes";
     let response = this.http.post<ViewprotectaQuoteResp>(urls, vlue);
     return response;
   }
 
   APAQuoteView(vlue: ViewLifeQuotesReq) {
 
-    let urls = environment.url + "api/Quote/ViewAPAQuotes";
+    let urls = environment.serverUrl + "api/Quote/ViewAPAQuotes";
     let response = this.http.post<ViewapaQuoteResp>(urls, vlue);
     return response;
   }
 
   AutoQuoteView(vlue: ViewLifeQuotesReq) {
 
-    let urls = environment.url + "api/Quote/ViewAutoQuotes";
+    let urls = environment.serverUrl + "api/Quote/ViewAutoQuotes";
     let response = this.http.post<ViewAutoQuoteResp>(urls, vlue);
     return response;
   }
 
   MotorQuoteView(vlue: ViewLifeQuotesReq) {
 
-    let urls = environment.url + "api/Quote/ViewQuotesMotorCycle";
+    let urls = environment.serverUrl + "api/Quote/ViewQuotesMotorCycle";
     let response = this.http.post<ViewMotorcycleQuoteResp>(urls, vlue);
     return response;
   }
 
   ConcludeProtectaSubscription(vlue: AZProductSubConcludeReq) {
 
-    let urls = environment.url + "api/Quote/AzProtectaSubConclude";
+    let urls = environment.serverUrl + "api/Quote/AzProtectaSubConclude";
     let response = this.http.post<AZProductSubConcludeResp>(urls, vlue);
     return response;
   }
 
   async ConcludeLifeSubscription(vlue: ConcludSubsLife) {
 
-    let urls = environment.url + "api/Subscription/ConcludelifeSubscrption";
+    let urls = environment.serverUrl + "api/Subscription/ConcludelifeSubscrption";
     let response = this.http.post(urls, vlue);
     return response;
   }

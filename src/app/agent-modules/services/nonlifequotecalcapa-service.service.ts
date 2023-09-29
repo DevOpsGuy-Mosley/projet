@@ -17,13 +17,13 @@ export class NonlifequotecalcapaServiceService {
 
   NonLifeQuoteCalcApa(vlue: ApaQuoteCalcReq) {
 
-    let urls = environment.url + "api/Quote/CalcApaQuote";
+    let urls = environment.serverUrl + "api/Quote/CalcApaQuote";
     let response = this.http.post<ApaQuoteCalcResp>(urls, vlue);
     return response;
   }
   NonLifeQuoteCalcApaSave(vlue: SaveApaQuoteCalcValuesReq) {
 
-    let urls = environment.url + "api/Quote/SaveCustomerAPAQuotes";
+    let urls = environment.serverUrl + "api/Quote/SaveCustomerAPAQuotes";
     let response = this.http.post<SaveApaQuoteCalcValuesResp>(urls, vlue);
     return response;
   }

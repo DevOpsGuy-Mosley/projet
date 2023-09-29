@@ -24,7 +24,7 @@ constructor(private http: HttpClient) { }
     
   ShareBrochure(vlue: SharebrochureParam) {
 
-    let urls = environment.url + "api/InfoService/Sharebrochure";
+    let urls = environment.serverUrl + "api/InfoService/Sharebrochure";
     let response = this.http.post<SharebrochureResp>(urls, vlue);
     return response;
   }

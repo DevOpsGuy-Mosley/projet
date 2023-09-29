@@ -4,54 +4,29 @@ import { Observable } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 import { BasicLoaderService } from './basic-loader.service';
 import * as crypto from "crypto-js";
+import { TokenStorageService } from '&app/@core/services';
 @Injectable({
   providedIn: 'root'
 })
 export class LoaderInterceptorService implements HttpInterceptor {
-  // idtoken:string
-  // accesstoken:string
 
-  constructor(public loaderSrvice:BasicLoaderService) {
-  }
-
-  // intercept1(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-
-  //   this.loaderSrvice.isLoading.next(true);
-  //   this.loaderSrvice.isHeadnavVisible.next(false);
-  //   var  authReq = req.clone({
-  //     setHeaders:{ "Agent": sessionStorage.getItem('agentdetails') || '',
-    
-  //     }
-  //   });
-  //   return next.handle(authReq).pipe(
-  //     finalize(
-  //       ()=>{
-  //         this.loaderSrvice.isLoading.next(false);
-  //         this.loaderSrvice.isHeadnavVisible.next(true);
-  //       }
-  //     )
-  //   )
-  // }
-
-
-
-
-// use for Payload encryption
+  constructor(public loaderSrvice:BasicLoaderService,private tokenStorageService: TokenStorageService) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
+    const accessToken = this.tokenStorageService.getAccessToken();
 
     const myArray = req.url.split("/");
     if(myArray[3]=="api")
     {
-      var  authReq = req.clone({
-        headers: new HttpHeaders({
-          'Content-Type':  'application/json',
-          'Agent':  sessionStorage.getItem('agentdetails') || ''
-        }),
-       // body:this.encrypt(JSON.stringify(req.body),"12345"),
+      const  authReq = req.clone({
+        setHeaders: {  
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}` ,
+      },
+        withCredentials: true
       });
       return next.handle(authReq).pipe(
         finalize(

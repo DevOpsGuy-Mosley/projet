@@ -13,7 +13,7 @@ export class QuoteProtectaConcludeServiceService {
 
   ConcludeProtecta(vlue: AZProductSubConcludeReq) {
 
-    let urls = environment.url + "api/Quote/AzProtectaSubConclude";
+    let urls = environment.serverUrl + "api/Quote/AzProtectaSubConclude";
     let response = this.http.post<AZProductSubConcludeResp>(urls, vlue);
     return response;
   }

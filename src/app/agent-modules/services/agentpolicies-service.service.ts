@@ -21,7 +21,7 @@ export class AgentpoliciesServiceService {
 
   AgentPolicy(vlue: GetagentPolicyReq) {
 
-    let urls = environment.url + "api/Agent/GetagentPolicy";
+    let urls = environment.serverUrl + "api/Agent/GetagentPolicy";
     let response = this.http.post<PolicyDetails[]>(urls, vlue);
     return response;
   }
@@ -29,21 +29,21 @@ export class AgentpoliciesServiceService {
 
   CustomerPolicy(vlue: ProfilePolicyReq) {
 
-    let urls = environment.url + "api/Agent/GetCustomerPolicy";
+    let urls = environment.serverUrl + "api/Agent/GetCustomerPolicy";
     let response = this.http.post<ProfilePolicyResp>(urls, vlue);
     return response;
   }
 
   AgentDashboardDetails(vlue: AgentDashBoardReq) {
 
-    let urls = environment.url + "api/Agent/AgentDashBoardDetails";
+    let urls = environment.serverUrl + "api/Agent/AgentDashBoardDetails";
     let response = this.http.post<AgentDashBoardResp>(urls, vlue);
     return response;
   }
 
   DownloadCsv(vlue: csvstringDashboardReq) {
 
-    let urls = environment.url + "api/Agent/csvstringDashboard";
+    let urls = environment.serverUrl + "api/Agent/csvstringDashboard";
     let response = this.http.post<csvstringDashboardResp>(urls, vlue);
     return response;
   }
@@ -51,13 +51,13 @@ export class AgentpoliciesServiceService {
 
   GenerateOtpForPolicy(vlue: PolicyotpGenerateReq) {
 
-    let urls = environment.url + "api/Auth/GenerateCustomerotpPhone";
+    let urls = environment.serverUrl + "api/Auth/GenerateCustomerotpPhone";
     let response = this.http.post<ValidateOtpResp>(urls, vlue);
     return response;
   }
   async ValidateOtpForPolicy(vlue: PolicyotpvalidateReq) {
 
-    let urls = environment.url + "api/Auth/ValidateCustomerotpPhone";
+    let urls = environment.serverUrl + "api/Auth/ValidateCustomerotpPhone";
     let response = this.http.post<ValidateOtpResp>(urls, vlue);
     return response;
   }

@@ -21,14 +21,14 @@ export class CustomerServiceService {
 
   CustomerList(vlue: GetCustomersReq) {
 
-    let urls = environment.url + "api/Agent/GetCustomers";
+    let urls = environment.serverUrl + "api/Agent/GetCustomers";
     let response = this.http.post<CustomerDetails[]>(urls, vlue);
     return response;
   }
 
   CustomerDetails(vlue: CustomerReq) {
 
-    let urls = environment.url + "api/customer/GetCustomerDetails";
+    let urls = environment.serverUrl + "api/customer/GetCustomerDetails";
     let response = this.http.post<CustomerResp>(urls, vlue);
     return response;
   }

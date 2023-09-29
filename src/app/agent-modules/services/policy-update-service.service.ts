@@ -12,21 +12,21 @@ export class PolicyUpdateServiceService {
 
   UpdateLifePolicy(vlue: EditContractRequestInfo) {
 
-    let urls = environment.url + "api/InfoService/EditPolicyRequests";
+    let urls = environment.serverUrl + "api/InfoService/EditPolicyRequests";
     let response = this.http.post<EditContractResponseInfo>(urls, vlue);
     return response;
   }
 
   UpdateAutoPolicy(vlue: EditAutoContractRequestInfo) {
 
-    let urls = environment.url + "api/InfoService/EditAutoPolicyRequests";
+    let urls = environment.serverUrl + "api/InfoService/EditAutoPolicyRequests";
     let response = this.http.post<EditContractResponseInfo>(urls, vlue);
     return response;
   }
 
   UpdateApaPolicy(vlue: EditAPAContractRequestInfo) {
 
-    let urls = environment.url + "api/InfoService/EditAPAPolicyRequests";
+    let urls = environment.serverUrl + "api/InfoService/EditAPAPolicyRequests";
     let response = this.http.post<EditContractResponseInfo>(urls, vlue);
     return response;
   }

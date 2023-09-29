@@ -32,12 +32,14 @@ export class AgentLoginComponent implements OnInit {
   };
   loginResp: AgentLoginResp;
   phoneno: string = '';
+
   validateOtpReq: ValidateOtpReq = {
     otpType: ContactInfoType.Email,
     agentID: 0,
     emailID: '',
     phoneNumber: '',
-    otp: ''
+    otp: '',
+    agnetCode:''
   };
   validateOtpResp: ValidateOtpResp;
   constructor(
@@ -55,7 +57,6 @@ export class AgentLoginComponent implements OnInit {
     this.myFormLogin.get('emailFormControl')?.setValidators([Validators.required, Validators.email]);
     this.myFormLogin.get('phoneFormControl')?.setValidators([Validators.required]);
     this.myFormLogin.get('otpFormControl')?.removeValidators([Validators.required]);
-
     this.myFormLogin.updateValueAndValidity();
   }
 
@@ -64,16 +65,17 @@ export class AgentLoginComponent implements OnInit {
     this.validateOtpReq.agentID = 0;
     this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
     this.validateOtpReq.phoneNumber = this.phoneno.toString();
+    this.validateOtpReq.agnetCode = this.loginResp.agentDtls.codedp;
+
     (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe({
       next: (data: ValidateOtpResp) => {
         this.validateOtpResp = data;
         this.otpstatus = this.validateOtpResp.otpStatus;
-        if (this.validateOtpResp.otpStatus) {
+        if ( this.otpstatus) {
           this.otperrorcolor = 'black';
           this.authService.setGuardFlagPayment(this.loginResp.paymentFlag);
-          sessionStorage.setItem('agentdetails', JSON.stringify(this.loginResp.agentDtls));
-                      // this.tokenStorageService.saveAccessToken( this.validateOtpResp.token)
-
+          // sessionStorage.setItem('agentdetails', JSON.stringify(this.loginResp.agentDtls));
+          this.tokenStorageService.saveAccessToken(this.validateOtpResp.token)
           this.router.navigate(['/Dashboard']);
         } else {
           this.otperrorcolor = 'red';
@@ -96,6 +98,7 @@ export class AgentLoginComponent implements OnInit {
       this.phoneno = this.myFormLogin.value.phoneFormControl;
       this.agentLoginReq.phoneNumber = this.phoneno.toString();
       (await this.authService.agentLogin(this.agentLoginReq)).subscribe({
+
         next: (data: AgentLoginResp) => {
           this.loginResp = data;
           if (this.loginResp.registerd) {

@@ -258,7 +258,7 @@ export class NonlifeQuoteCalcAutoService {
 
   MotorCycleQuoteCalc(vlue: CalcInputsMotorcycle) {
     this.inputsMotorcycle = vlue.inputsMotorcycle;
-    let urls = environment.url + "api/Quote/CalcQuoteMotorcycles";
+    let urls = environment.serverUrl + "api/Quote/CalcQuoteMotorcycles";
     let response = this.http.post<Motorcyclequotation>(urls, vlue);
     return response;
   }
@@ -275,7 +275,7 @@ export class NonlifeQuoteCalcAutoService {
   }
 
   MotorcycleQuoteSave(vlue: SaveMotorcycleQutationReq) {
-    let urls = environment.url + "api/Quote/SaveCustomerQuotesMotor";
+    let urls = environment.serverUrl + "api/Quote/SaveCustomerQuotesMotor";
     let response = this.http.post<SaveAutoQuoteCalcValuesResp>(urls, vlue);
     return response;
   }
@@ -330,7 +330,7 @@ export class NonlifeQuoteCalcAutoService {
   AutoQuoteCalc(vlue: CalcInputsMotor) {
     this.inputsMotor = vlue.inputsMotor;
     this.autoCalculation = true;
-    let urls = environment.url + "api/Quote/CalcQuoteMotors";
+    let urls = environment.serverUrl + "api/Quote/CalcQuoteMotors";
     let response = this.http.post<UnderwriterMotor>(urls, vlue);
     return response;
   }
@@ -583,7 +583,7 @@ export class NonlifeQuoteCalcAutoService {
   }
 
   AutoQuoteSave(vlue: SaveMotorQutationReq) {
-    let urls = environment.url + "api/Quote/SaveCustomerAutoQuotes";
+    let urls = environment.serverUrl + "api/Quote/SaveCustomerAutoQuotes";
 
     let response = this.http.post<SaveAutoQuoteCalcValuesResp>(urls, vlue);
     return response;

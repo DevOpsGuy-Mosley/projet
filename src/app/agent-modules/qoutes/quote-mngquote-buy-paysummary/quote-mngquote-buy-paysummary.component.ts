@@ -261,14 +261,11 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
                 this.getSycapaycontentResp = data;
                 if (this.getSycapaycontentResp.apiStatus) {
                   this.quoteBuyServiceService.setSycapaycontentRespValue(this.getSycapaycontentResp);
-
                   const str = sessionStorage.getItem('agentdetails') || 'empty';
                   localStorage.setItem('agentdetails', str);
-
                   this.dialog.open(DlgCommonPaymentComponent, { height: '60%', width: '60%' });
 
                 }
-                console.log(this.getSycapaycontentResp);
               });
             }
             else {

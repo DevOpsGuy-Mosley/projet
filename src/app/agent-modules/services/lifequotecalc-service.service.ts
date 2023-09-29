@@ -19,7 +19,7 @@ export class LifequotecalcServiceService {
 
   LifeQuoteCalc(vlue: LifeQuoteCalcRequest) {
 
-    let urls = environment.url + "api/Quote/CalcLifeQuote";
+    let urls = environment.serverUrl + "api/Quote/CalcLifeQuote";
     let response = this.http.post<LifeQuoteCalcResponseValues>(urls, vlue);
     return response;
   }
@@ -27,7 +27,7 @@ export class LifequotecalcServiceService {
 
   LifeQuoteCalcSave(vlue: SaveLifeQuoteValuesReq) {
 
-    let urls = environment.url + "api/Quote/SaveCustomerQuotes";
+    let urls = environment.serverUrl + "api/Quote/SaveCustomerQuotes";
     let response = this.http.post<SaveLifeQuoteValuesResp>(urls, vlue);
     return response;
   }

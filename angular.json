@@ -115,17 +115,21 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
             "browserTarget": "diapazon-agentportal:build",
-            "port": 4055
+            "proxyConfig": "src/proxy.conf.json",
+                "port": 4055
           },
           "configurations": {
             "production": {
-              "browserTarget": "diapazon-agentportal:build:production"
+              "browserTarget": "diapazon-agentportal:build:production",
+              "proxyConfig": "src/proxy.conf.json"
             },
             "staging":{
-              "browserTarget":"diapazon-agentportal:build:staging"
+              "browserTarget":"diapazon-agentportal:build:staging",
+              "proxyConfig": "src/proxy.conf.json"
            },
             "development": {
-              "browserTarget": "diapazon-agentportal:build:development"
+              "browserTarget": "diapazon-agentportal:build:development",
+              "proxyConfig": "src/proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

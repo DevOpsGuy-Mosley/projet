@@ -11,13 +11,13 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { FormsModule } from '@angular/forms';
 
-import { LoaderInterceptorService } from './interceptor/loader-interceptor.service';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 
 import '@angular/common/locales/global/fr';
 import { AgentModulesModule } from './agent-modules/agent-modules.module';
 import { AuthModule } from './auth/auth.module';
+import { UniversalApiInterceptorService } from './@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -46,8 +46,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     })
   ],
   providers: [
-    { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptorService, multi: true },
-    { provide: MAT_DATE_LOCALE, useValue: 'en-CA' }
+    { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
+    { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
+    // { provide: HTTP_INTERCEPTORS, useClass: HandlerErrorInterceptorService, multi: true },
   ],
   bootstrap: [AppComponent]
 })

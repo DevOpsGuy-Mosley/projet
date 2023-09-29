@@ -49,11 +49,10 @@ onChangeAccClos(event:any) {
   this.filename3 =this.file3.name;
 }
 
-onClaimInfo(){
-
-}
+onClaimInfo(){}
 
 onClaimTypeChange(value:string){
   this.claimtypeselection= value;
 }
+
 }

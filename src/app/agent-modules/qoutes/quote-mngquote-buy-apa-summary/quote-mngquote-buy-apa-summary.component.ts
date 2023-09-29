@@ -1,7 +1,22 @@
-import { NgSignaturePadOptions, SignaturePadComponent } from '@almothafar/angular-signature-pad';
+import {
+  NgSignaturePadOptions,
+  SignaturePadComponent,
+} from '@almothafar/angular-signature-pad';
 import { CurrencyPipe } from '@angular/common';
-import { Component, EventEmitter, forwardRef, OnInit, Output, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
+import {
+  Component,
+  EventEmitter,
+  forwardRef,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import {
+  FormBuilder,
+  FormControl,
+  NG_VALUE_ACCESSOR,
+  Validators,
+} from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
@@ -10,10 +25,16 @@ import { CustomerResp, CustomerDS } from '&app/agent-modules/models/CustomerDS';
 import { DocType } from '&app/agent-modules/models/InfoServiceDS';
 import { ViewapaQuoteResp } from '&app/agent-modules/models/QuotesDS';
 import { Beneficiary } from '&app/agent-modules/models/commonDS';
-import { Files, BuypolicyDocuments, ApaUnderwriter, Payment, InputApa, GetPolicyContractnoApaReq } from '&app/agent-modules/models/subscriptionDS';
+import {
+  Files,
+  BuypolicyDocuments,
+  ApaUnderwriter,
+  Payment,
+  InputApa,
+  GetPolicyContractnoApaReq,
+} from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-
 
 @Component({
   selector: 'app-quote-mngquote-buy-apa-summary',
@@ -32,18 +53,17 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   @Output() AcceptEvent = new EventEmitter<boolean>();
   @ViewChild('signature')
   public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = { // passed through to szimek/signature_pad constructor
+  public signaturePadOptions: NgSignaturePadOptions = {
+    // passed through to szimek/signature_pad constructor
     minWidth: 5,
     canvasWidth: 500,
-    canvasHeight: 300
+    canvasHeight: 300,
   };
-
 
   public _signature: any = null;
 
   public propagateChange: Function;
-  signselection: string = "1";
-
+  signselection: string = '1';
 
   myFormBuySummary = this.formBuilder.group({
     agentFormControl: new FormControl({ value: '', disabled: true }),
@@ -73,18 +93,20 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     typeAgent: '',
     active: false,
     nomPS: '',
-    codeAgency: ''
+    codeAgency: '',
   };
-  file: Files[] = [{
-    content: '',
-    doctype: 0,
-    name: ''
-  }]
+  file: Files[] = [
+    {
+      content: '',
+      doctype: 0,
+      name: '',
+    },
+  ];
 
   buypolicyDocuments: BuypolicyDocuments = {
     files: this.file,
-    sign: ''
-  }
+    sign: '',
+  };
   apaUnderwriter: ApaUnderwriter = {
     categorySP: '',
     classSP: '',
@@ -101,15 +123,15 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     effectiveDate: '',
     endDate: '',
     cotationNumber: '',
-    ageSouscripteur: ''
-  }
+    ageSouscripteur: '',
+  };
   payment: Payment = {
     paymentID: '',
     amount: 0,
     date: '',
     status: '',
-    channelCode: ''
-  }
+    channelCode: '',
+  };
   inputApa: InputApa = {
     email: '',
     payment: this.payment,
@@ -117,8 +139,8 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     sign: '',
     typeBeneficiaire: '',
     beneficiaries: [],
-    codeAgent: ''
-  }
+    codeAgent: '',
+  };
 
   apinamerq: GetPolicyContractnoApaReq = {
     customerEmail: '',
@@ -126,25 +148,29 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     subscriptionProductType: 0,
     buypolicyDocuments: this.buypolicyDocuments,
     inputAPA: this.inputApa,
-    quoteid: ''
-  }
+    quoteid: '',
+  };
 
   customerResp: CustomerResp;
   customerDS: CustomerDS;
-  signfilename: string = "Sélectionnez le fichier";
+  signfilename: string = 'Sélectionnez le fichier';
   idfile: Files;
   artblBenificiary: Beneficiary[] = [];
 
   viewapaQuoteResp: ViewapaQuoteResp;
-  sign: boolean=false;
-  upload: boolean=false;
+  sign: boolean = false;
+  upload: boolean = false;
 
-  constructor(private currencypipe: CurrencyPipe, private formBuilder: FormBuilder, private router: Router, private quoteBuyServiceService: QuoteBuyServiceService, private quoteservice: QuoteServiceService, private dialog: MatDialog,) { }
+  constructor(
+    private currencypipe: CurrencyPipe,
+    private formBuilder: FormBuilder,
+    private router: Router,
+    private quoteBuyServiceService: QuoteBuyServiceService,
+    private quoteservice: QuoteServiceService,
+    private dialog: MatDialog
+  ) {}
 
-  ngOnInit(): void {
-
-
-  }
+  ngOnInit(): void {}
   btnEditAgntInfo() {
     this.EditEvent.emit(0);
   }
@@ -159,24 +185,25 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     this.signselection = value.value;
   }
   signuploadChange(event: any) {
-
     console.log(event);
     let tempfile: Files = {
       content: '',
       doctype: 0,
-      name: ''
-    }
+      name: '',
+    };
     const file = event.target.files[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
-
       if (reader.result != null) {
         tempfile.content = reader.result.toString() || '';
       }
     };
-    console.log(this.idfile, "idfile");
-    tempfile.doctype = this.getFileType((event.target.files[0].name.split('.').pop()).toUpperCase()) || 0;
+
+    tempfile.doctype =
+      this.getFileType(
+        event.target.files[0].name.split('.').pop().toUpperCase()
+      ) || 0;
     tempfile.name = event.target.files[0].name;
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
@@ -184,41 +211,38 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     this.upload = true;
 
     console.log(this.idfile);
-    console.log("kkk", this.upload);
+    console.log('kkk', this.upload);
   }
   getFileType(type: string) {
-    if (type == "CSV" || type == "XLS") {
-      return DocType.XLS
+    if (type == 'CSV' || type == 'XLS') {
+      return DocType.XLS;
     }
-    if (type == "XLSX") {
-      return DocType.XLSX
+    if (type == 'XLSX') {
+      return DocType.XLSX;
     }
-    if (type == "PDF") {
-      return DocType.PDF
+    if (type == 'PDF') {
+      return DocType.PDF;
     }
-    if (type == "JPG") {
-      return DocType.JPG
+    if (type == 'JPG') {
+      return DocType.JPG;
     }
-    if (type == "PNG") {
-      return DocType.PNG
+    if (type == 'PNG') {
+      return DocType.PNG;
     }
     return 0;
   }
   // && (this.sign==true || this.upload==true)
-  
+
   btnClearSign() {
     this.signaturePad.clear();
-    this.sign=false;
+    this.sign = false;
   }
   btnSumaryDtls() {
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
     if (this.signselection == '1') {
       this.apinamerq.inputAPA.sign = data;
-
-    }
-    else {
+    } else {
       this.apinamerq.inputAPA.sign = this.idfile.content;
-
     }
     this.apinamerq = JSON.parse(sessionStorage.getItem('apabuyreq') || '');
 
@@ -226,8 +250,10 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   }
 
   onsteppernext() {
-    if (sessionStorage.getItem('setornot') == "true") {
-      this.artblBenificiary = JSON.parse(sessionStorage.getItem('arbenificiary') || '');
+    if (sessionStorage.getItem('setornot') == 'true') {
+      this.artblBenificiary = JSON.parse(
+        sessionStorage.getItem('arbenificiary') || ''
+      );
     }
     if (sessionStorage.getItem('agentdetails') != null) {
       this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
@@ -240,31 +266,80 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
 
     let manualwork: string = '';
 
-    if (this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj.manualWork == false) {
-      manualwork = "No";
+    if (
+      this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj
+        .manualWork == false
+    ) {
+      manualwork = 'No';
     }
-    if (this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj.manualWork == true) {
-      manualwork = "Yes";
+    if (
+      this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj
+        .manualWork == true
+    ) {
+      manualwork = 'Yes';
     }
     let gender: string;
     gender = sessionStorage.getItem('gender') || '';
 
-    if (this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathCapital) {
-      this.myFormBuySummary.patchValue({
-        deathFormControl: this.currencypipe.transform((this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathCapital).toString().replace(/\D/g, '').replace(/^ +/, ''), 'CAD', '', '1.0-0', 'fr')
-      }, { emitEvent: false });
+    if (
+      this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathCapital
+    ) {
+      this.myFormBuySummary.patchValue(
+        {
+          deathFormControl: this.currencypipe.transform(
+            this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathCapital
+              .toString()
+              .replace(/\D/g, '')
+              .replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
     }
 
-    if (this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.disabilityCapital) {
-      this.myFormBuySummary.patchValue({
-        disabilityFormControl: this.currencypipe.transform((this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.disabilityCapital).toString().replace(/\D/g, '').replace(/^ +/, ''), 'CAD', '', '1.0-0', 'fr')
-      }, { emitEvent: false });
+    if (
+      this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj
+        .disabilityCapital
+    ) {
+      this.myFormBuySummary.patchValue(
+        {
+          disabilityFormControl: this.currencypipe.transform(
+            this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.disabilityCapital
+              .toString()
+              .replace(/\D/g, '')
+              .replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
     }
 
-    if (this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathPremium) {
-      this.myFormBuySummary.patchValue({
-        totcostFormControl: this.currencypipe.transform((this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathPremium).toString().replace(/\D/g, '').replace(/^ +/, ''), 'CAD', '', '1.0-0', 'fr')
-      }, { emitEvent: false });
+    if (
+      this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathPremium
+    ) {
+      this.myFormBuySummary.patchValue(
+        {
+          totcostFormControl: this.currencypipe.transform(
+            this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathPremium
+              .toString()
+              .replace(/\D/g, '')
+              .replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
     }
 
     this.myFormBuySummary.patchValue({
@@ -278,16 +353,19 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
       uploaddocFormControl: sessionStorage.getItem('uploaddoc') || '',
       benfFormControl: sessionStorage.getItem('benef'),
       // totcostFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathPremium,
-      actFormControl: this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj.mainActivity,
+      actFormControl:
+        this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj
+          .mainActivity,
       manualworkFormControl: manualwork,
       // deathFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathCapital,
       // disabilityFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.disabilityCapital,
-      effdateFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.effectiveDate,
-      duedateFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.endDate
-
+      effdateFormControl:
+        this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj
+          .effectiveDate,
+      duedateFormControl:
+        this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.endDate,
     });
   }
-
 
   get signature(): any {
     return this._signature;
@@ -320,41 +398,30 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     // console.log("ddd",this.sign);
   }
 
-  public drawBegin(): void {
-   
-    
-  }
+  public drawBegin(): void {}
 
-  public drawComplete(): void {
-
-  }
+  public drawComplete(): void {}
 
   public clear(): void {
     this.signature = '';
   }
-  
-  signPadDraw(sign:any){
-    console.log('Begin Drawing',sign);
+
+  signPadDraw(sign: any) {
     this.sign = true;
-    console.log( this.sign);
   }
   linkTerms() {
-    let dialogRef = this.dialog.open(
-      QuoteMngquoteBuyApaTermsComponent
-    );
-
+    let dialogRef = this.dialog.open(QuoteMngquoteBuyApaTermsComponent);
   }
-  chkaccept(checkaccept: boolean ) {
-   
-    console.log("chk",checkaccept);
-      if (checkaccept == true && (this.sign==true || this.upload==true)) {
-        console.log("emit");
-        this.AcceptEvent.emit(true);
-      }
-      else if(checkaccept == false && ( this.sign==false ||this.upload==false)) {
-        this.AcceptEvent.emit(false);
-      }
-
+  chkaccept(checkaccept: boolean) {
+    console.log('chk', checkaccept);
+    if (checkaccept == true && (this.sign == true || this.upload == true)) {
+      console.log('emit');
+      this.AcceptEvent.emit(true);
+    } else if (
+      checkaccept == false &&
+      (this.sign == false || this.upload == false)
+    ) {
+      this.AcceptEvent.emit(false);
+    }
   }
-
 }

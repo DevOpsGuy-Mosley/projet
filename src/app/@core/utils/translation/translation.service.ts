@@ -13,7 +13,5 @@ export class TranslationService {
     const lang = localStorage.getItem("lang") || "fr";
     this.translationService.use(lang);
     document.documentElement.lang = lang;
-     localStorage.getItem('agentdetails') || 'empty';
-     sessionStorage.getItem('agentdetails') || 'empty';
   }
 }
