@@ -24,6 +24,7 @@ import { PolicyMngpolicyShareComponent } from '../policy-mngpolicy-share/policy-
 
 import { AgentpoliciesServiceService } from '../../services/agentpolicies-service.service';
 import { Table } from 'primeng/table';
+import { POLICIES } from '&app/@shares/fakeData/policy-fake';
 
 @Component({
   selector: 'app-policy-mngpolicy',
@@ -36,8 +37,9 @@ export class PolicyMngpolicyComponent implements OnInit {
     agentEmail: '',
     agentID: 0,
   };
+
   customerDetails: CustomerDetails = {
-    birthdate: '',
+    birthdate: new Date(),
     email: '',
     firstname: '',
     gender: '',
@@ -63,6 +65,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     creation: '',
     lastUpdate: '',
   };
+
   operationEntity: OperationEntity = {
     id: 0,
     code: 0,
@@ -70,6 +73,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     active: false,
     creation: '',
   };
+  
   productModel: ProductModel = {
     id: 0,
     label: '',
@@ -87,9 +91,9 @@ export class PolicyMngpolicyComponent implements OnInit {
     contractNumber: '',
     contributorFees: 0,
     customer: this.customerDetails,
-    dateEndEffect: '',
-    dateOfEffect: '',
-    expiration: '',
+    dateEndEffect: new Date(),
+    dateOfEffect: new Date(),
+    expiration: new Date(),
     formula: '',
     id: 0,
     nonLifeProduct: false,
@@ -99,50 +103,9 @@ export class PolicyMngpolicyComponent implements OnInit {
     tax: 0,
     typeProduct: '',
     productModel: this.productModel,
+    email: '',
   };
-  policyDetailsNewList: PolicyDetails[] = [
-    {
-      accessoryFees: 10,
-    annualPremium:12,
-    contractNumber: "delofghete",
-    contributorFees: 40,
-    customer:{ birthdate: "09-26-23",
-      email: "desl@getMaxListeners.com",
-      firstname: "Solitureo",
-      gender: "string",
-      idDiapazon: "1205",
-      lastname: "cedol touyo",
-      phone: "0125487569",
-      creation: "any;"} ,
-    dateEndEffect: "09-26-23",
-    dateOfEffect: "02-26-23",
-    expiration: "09-26-23",
-    formula: "sojeoiu",
-    id: 3,
-    nonLifeProduct: true,
-    periodicity: "09-26-23",
-    policyStatus: {active: false,
-    code: 0,
-    codeAalis: "",
-    codeArchipel: "",
-    creation: "",
-    id: 0,
-    label: ""},
-    prime: 20,
-    tax: 45,
-    typeProduct: "secde",
-    productModel: {
-      id: 12,
-    label: "feyloi",
-    active: false,
-    productType: undefined,
-    operationEntity: undefined,
-    adhesionFees: 12,
-    acquisitionFees: 4,
-    code: 23
-    },
-    }
-  ];
+  policyDetailsNewList: PolicyDetails[] = POLICIES;
 
   activecount: number = 0;
   maturecount: number = 0;
@@ -203,6 +166,14 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.activecount = this.policyDetailsList.length;
       });
   }
+
+  ondisplaySpecificAcount(policyStatus:string) {
+   (this.policyDetailsNewList =
+      POLICIES.filter(
+        (policy) => policy.policyStatus.label === policyStatus
+      ));
+  }
+
   showTopCenter(severity: string = 'info', summary: string, detail: string) {
     this.messageService.add({
       key: 'tc',

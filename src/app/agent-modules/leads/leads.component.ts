@@ -12,9 +12,11 @@ import {
   LeadsSatus,
 } from '../models/LeadsDS';
 import { LeadsserviceService } from '../services/leadsservice.service';
-import { translationsStatus } from '&app/@core/utils';
+import { TranslationService, translationsStatus } from '&app/@core/utils';
 import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.component';
 import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 
 @Component({
   selector: 'app-leads',
@@ -26,17 +28,7 @@ export class LeadsComponent implements OnInit {
   datavisibilty: boolean = false;
   totalLeads: number;
 
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDtls: UserModels
 
   getAllleadReq: GetAllleadReq = {
     agentCode: '',
@@ -90,17 +82,29 @@ export class LeadsComponent implements OnInit {
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
     private leadsservice: LeadsserviceService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private jwtService:JwtService,
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
+    this.translationService.handleTranslation();
+    this.jwtService.decodeToken(localStorage.getItem('accessToken')||'')
+    this.getUserInfos();
+
     this.getAllleadReq.agentCode = this.agentDtls.codedp;
-    this.getAllleadReq.agentEmailID = this.agentDtls.email;
+    this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
 
     this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
       this.getAllleadResp = data;
       this.leadsList = this.getAllleadResp.leadDetailslist;
+    });
+  }
+  
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo
     });
   }
 
@@ -118,7 +122,7 @@ export class LeadsComponent implements OnInit {
           sessionStorage.getItem('agentdetails') || ''
         );
         this.getAllleadReq.agentCode = this.agentDtls.codedp;
-        this.getAllleadReq.agentEmailID = this.agentDtls.email;
+        this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
         this.leadsservice
           .LeadsList(this.getAllleadReq)
           .subscribe(async (data) => {

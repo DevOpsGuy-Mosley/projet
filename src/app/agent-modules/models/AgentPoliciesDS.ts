@@ -27,11 +27,12 @@ export interface PolicyDetails {
     contractNumber: string;
     contributorFees: number;
     customer: CustomerDetails;
-    dateEndEffect: string;
-    dateOfEffect: string;
-    expiration: string;
+    dateEndEffect: Date;
+    dateOfEffect: Date;
+    expiration: Date;
     formula: string;
     id: number;
+    email:string;
     nonLifeProduct: boolean;
     periodicity: string;
     policyStatus: Policystatus;
@@ -42,7 +43,7 @@ export interface PolicyDetails {
 }
 
 export interface CustomerDetails {
-    birthdate: string;
+    birthdate: Date;
     email: string;
     firstname: string;
     gender: string;
@@ -59,7 +60,7 @@ export interface Policystatus {
     codeArchipel: string;
     creation: any;
     id: number;
-    label: string;
+    label:string;
 }
 
 

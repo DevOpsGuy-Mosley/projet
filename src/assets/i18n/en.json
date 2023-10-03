@@ -1076,5 +1076,8 @@
 "conclude_suces_msg3":"More information",
 
 "dashboard_Path":"Dashboard",
- "admin_path":"Admin"
+ "admin_path":"Admin",
+ "PunctualPayment":"Punctual payment",
+ "PayforThirdParty":"Pay for third party",
+ "PayforThirdPartyStepper":"Pay for third party stepper"
 }

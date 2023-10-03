@@ -1,0 +1,120 @@
+<form [formGroup]="fgPayInfo" (ngSubmit)="fgPayInfo.valid && fnPayInfo()">
+  <div style="margin-top: 15px"></div>
+  <div class="row m-0 flex-fill">
+    <mat-radio-group (change)="onChange($event)">
+      <mat-radio-button class="radio-option" value="1" [checked]="true">
+        {{ "reg_contbn" | translate }}
+      </mat-radio-button>
+      <mat-radio-button class="radio-option" value="2">
+        {{ "exc_contbn" | translate }}
+      </mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <div style="margin-top: 15px"></div>
+
+  <div *ngIf="this.contributionselection == '1'">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+      >
+        <mat-label>{{ "monthly_contbn" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="numMonthContribution"
+        />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+      >
+        <mat-label>{{ "no_contr" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          #numcontbn
+          (change)="amountPaid(numcontbn.value)"
+          formControlName="numNoOfContribution"
+        />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+      >
+        <mat-label>{{ "amt_paid" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="numAmountPay"
+        />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div *ngIf="this.contributionselection == '2'">
+    <div style="margin-top: 15px"></div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+      >
+        <mat-label>{{ "monthly_contbn" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="numMonthContribution2"
+        />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+      >
+        <mat-label>{{ "miss_contbn" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="numMissContribution"
+        />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+      >
+        <mat-label>{{ "amt_paid" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="numAmountPay2"
+        />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+      >
+        <mat-label>{{ "confm_amt" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          #confmamt
+          (input)="confirmAmount(confmamt.value)"
+          formControlName="numConfirmAmount"
+        />
+      </mat-form-field>
+    </div>
+  </div>
+</form>

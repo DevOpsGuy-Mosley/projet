@@ -1,0 +1,24 @@
+export interface UserModels {
+    active: string;
+    codeAgency: string;
+    codedp: string;
+    exp:number;
+    iat:number;
+    nameagent: string;
+    nameid: string;
+    nbf: number;
+    nomPS: string;
+    phone:string;
+    typeAgent:string;
+  }
+  
+export interface  customer{
+    birthdate: Date,
+    firstname:string,
+    gender: string,
+    email: string,
+    idDiapazon:string,
+    lastname: string,
+    phone:string,
+    creation: Date,
+}

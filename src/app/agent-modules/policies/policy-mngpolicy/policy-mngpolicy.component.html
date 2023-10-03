@@ -6,7 +6,7 @@
     style="background-color: transparent; justify-content: end"
   >
     <div style="margin-top: 0.5em" class="col-md-2">
-      <mat-card class="card">
+      <mat-card class="card card-act-pol" (click)='ondisplaySpecificAcount("CONTRAT ACTIF")'>
         <mat-card-title class="content">{{
           "act_pol" | translate
         }}</mat-card-title>
@@ -17,7 +17,7 @@
     </div>
 
     <div style="margin-top: 0.5em" class="col-md-2">
-      <mat-card class="card">
+      <mat-card class="card  card-near-renew" (click)='ondisplaySpecificAcount("NEXT RENEWALS")'>
         <mat-card-title class="content">{{
           "near_renew" | translate
         }}</mat-card-title>
@@ -28,7 +28,7 @@
     </div>
 
     <div style="margin-top: 0.5em; justify-content: end" class="col-md-2">
-      <mat-card class="card">
+      <mat-card class="card card-mature-pol"  (click)='ondisplaySpecificAcount("CONTRAT UNDERWRITTEN")'>
         <mat-card-title class="content">{{
           "mature_pol" | translate
         }}</mat-card-title>

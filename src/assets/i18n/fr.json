@@ -328,7 +328,7 @@
     "act_quotes":"Simulations modifiées ",
     "quote_exp":"Simulations actives",
     "exp_quote":"Simulations expirées ",
-    "srno":"Numéro d’ordre",
+    "srno":"Numéro d'ordre",
     "quoteno":"ID de la simulation",
     "cust_name":"Nom du client",
     "d_o_b":"Date de naissance",
@@ -1084,6 +1084,8 @@
 "sucess":"Succès",
 
 "dashboard_Path":"Tableau-de-bord",
-"admin_path":"Administrateur"
-
+"admin_path":"Administrateur",
+"PunctualPayment":"Paiement ponctuel",
+"PayforThirdParty":"Paiement pour un tiers",
+"PayforThirdPartyStepper":"Détails du paiement"
 }

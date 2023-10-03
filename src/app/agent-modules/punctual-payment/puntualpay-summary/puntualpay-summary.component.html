@@ -1,0 +1,85 @@
+<!-- Regular Payment -->
+
+<div style="margin-top: 15px"></div>
+<form [formGroup]="fgSummary">
+  <div class="row m-0 flex-fill" style="background-color:transparent" *ngIf="this.contribution">
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'no_contbns'|translate}}</mat-label>
+      <input matInput placeholder="{{'type_here' | translate}}" readonly formControlName="numNoContribution">
+    </mat-form-field>
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'month_contbns'|translate}}</mat-label>
+      <input matInput placeholder="{{'type_here' | translate}}" readonly formControlName="numMonthContribution">
+    </mat-form-field>
+
+    <label>{{'amout_paid'|translate}}</label>
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'reg_contbns'|translate}}</mat-label>
+      <input matInput placeholder="{{'type_here' | translate}}" readonly formControlName="numRegularContribution">
+    </mat-form-field>
+  </div>
+
+<!-- exceptional contribution -->
+
+  <div class="row m-0 flex-fill" style="background-color:transparent" *ngIf="!this.contribution">
+
+    <div *ngIf="this.noconbn">
+      <label>{{'atlst_onecontbn'|translate}}</label>
+    </div>
+    <div style="margin-top: 15px"></div>
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'miss_contbns'|translate}}</mat-label>
+      <input matInput placeholder="{{'type_here' | translate}}" readonly formControlName="numNoMissContribution">
+    </mat-form-field>
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'month_contbns'|translate}}</mat-label>
+      <input matInput placeholder="{{'type_here' | translate}}" readonly formControlName="numMonthContribution2">
+    </mat-form-field>
+
+
+    <div style="margin-top: 15px"></div>
+    <label>{{'disbn_amt'|translate}}</label>
+    <div style="margin-top: 15px"></div>
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+      <mat-label>{{'reg_contbn'|translate}}</mat-label>
+      <input matInput placeholder="{{'type_here' | translate}}" readonly formControlName="numRegularContribution2">
+    </mat-form-field>
+
+    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="this.noconbn">
+      <mat-label>{{'exc_contbn'|translate}}</mat-label>
+      <input matInput placeholder="{{'type_here' | translate}}" readonly formControlName="numExceptnContribution">
+    </mat-form-field>
+
+    <div style="margin-top: 15px"></div>
+    <div class="row m-0 flex-fill" style="background-color:transparent" *ngIf="(this.noconbn && this.sign)">
+      <mat-checkbox class="example-margin col-md-3" #checkaccept formControlName="accptFormControl"
+        (change)="chkaccept(checkaccept.checked)">
+        {{'validte'|translate}}<a (click)="linkTerms()"><u class="terms"> {{'reptn'|translate}}</u></a>
+      </mat-checkbox>
+    </div>
+    <div style="margin-top: 15px"></div>
+    <div style="margin-top: 15px"></div>
+
+  </div>
+
+  <div class="row m-0 flex-fill">
+    <label>{{'sign_here'|translate}}</label>
+  </div>
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 flex-fill">
+    <div class="col-md-4" style="margin-left: 1em;">
+      <signature-pad (drawStart)="signPadDraw(signature)" #signature style="background-color: white;"
+        [options]="this.signaturePadOptions"></signature-pad>
+      <button mat-flat-button class="nextbtn col-md-2" style="margin-top: 5%;" (click)="btnClearSign()">{{'clear' |
+        translate}}</button>
+    </div>
+  </div>
+
+</form>

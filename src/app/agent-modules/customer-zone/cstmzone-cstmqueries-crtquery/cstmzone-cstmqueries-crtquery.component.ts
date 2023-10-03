@@ -33,7 +33,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
 
   customerdetails: CustomerDetails[] = [];
   customerDetails: CustomerDetails = {
-    birthdate: '',
+    birthdate: new Date(),
     email: '',
     firstname: '',
     gender: '',

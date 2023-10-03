@@ -1,0 +1,85 @@
+<div style="margin-top: 15px;"></div>
+<div style="overflow:hidden;margin-left: 1.5em;">
+  <form [formGroup]="fGpaySummary">
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+      <mat-form-field class="col-lg-3" appearance="fill">
+        <mat-label class="color">{{'name_of_offer'|translate}}</mat-label>
+        <input class="color" matInput  formControlName="txtOfferName">
+
+      </mat-form-field>
+
+      <mat-form-field class="col-lg-3" appearance="fill">
+        <mat-label class="color">{{'amt'|translate}}</mat-label>
+        <input class="color"  matInput formControlName="numAmount">
+
+      </mat-form-field>
+
+      <mat-form-field class="col-lg-3" appearance="fill">
+        <mat-label class="color">{{'mem_fee'|translate}}</mat-label>
+        <input class="color"  matInput formControlName="numMembershipfee">
+
+      </mat-form-field>
+
+      <mat-form-field class="col-lg-3" appearance="fill">
+        <mat-label class="color">{{'operator_fee'|translate}}</mat-label>
+        <input class="color"  matInput formControlName="numOperatorfee">
+
+      </mat-form-field>
+
+
+
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+      <mat-form-field class="col-lg-3" appearance="fill">
+        <mat-label class="color">{{'tot_pay_amt'|translate}}</mat-label>
+
+        <input class="color"  matInput formControlName="numTotalpayAmount">
+
+      </mat-form-field>
+
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+      <h5 class="header2">
+        {{'pay_methods'|translate}}
+      </h5>
+    </div>
+
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+
+      <mat-form-field class="col-lg-3" appearance="fill" style="margin-top:1em;" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'typ_o_pymnt'|translate}}</mat-label>
+
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-select class="list_style" matNativeControl formControlName="ddnPayMethod">
+          <mat-option value="MP001">MOBILE MONEY</mat-option>
+          <mat-option value="VISA">VISA</mat-option>
+          <mat-option value="Master">Master</mat-option>
+          <mat-option value="MP003">CHEQUE</mat-option>
+          <mat-option value="MP004">ESPECE</mat-option>
+          <mat-option value="MP005">TPE</mat-option>
+          <mat-option value="MP005">{{'bank_transfer'| translate}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="col-lg-3" appearance="fill" style="margin-top:1em;" [hideRequiredMarker]="hideRequired">
+        <mat-label>{{'mobl_paymnt'|translate}}</mat-label>
+        <input matInput type="text" placeholder="{{'type_here' | translate}}" formControlName="numPhoneNo"
+          maxlength="10" minlength="10">
+      </mat-form-field>
+    </div>
+
+
+
+
+  </form>
+
+</div>

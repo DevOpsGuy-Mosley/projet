@@ -27,17 +27,18 @@ export class AgentModulesComponent implements OnInit {
     private navService: NavbarServiceService,
     private translationService: TranslationService,
     private router: Router,
-    private productdetailsServiceService: ProductdetailsServiceService
-  ) {
-  }
+    private productdetailsServiceService: ProductdetailsServiceService,
+  ) {}
 
   async ngOnInit(): Promise<void> {
-    this.translationService.handleTranslation();  
+    this.translationService.handleTranslation(); 
+
   if (!!localStorage.getItem('accessToken')) {
       await this.productdetailsServiceService
         .GetPdtDetails()
         .subscribe(async (data) => {
           this.dMWAllProductsDetailsResp = data;
+          console.log("dMWAllProductsDetailsResp",this.dMWAllProductsDetailsResp)
         });
     } else {
       this.router.navigate(['Login']);
@@ -61,9 +62,11 @@ export class AgentModulesComponent implements OnInit {
       });
     }, 0);
   }
+
   sideBarToggle() {
     this.sideBarOpen = !this.sideBarOpen;
   }
+
   sideNavBarToggle() {
     this.sideBarOpen = !this.sideBarOpen;
   }

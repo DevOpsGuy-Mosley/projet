@@ -42,19 +42,14 @@ import { DlgCommonPaymentComponent } from './dlg-common-payment/dlg-common-payme
 import { DlgCommonPaymentStatusComponent } from './dlg-common-payment-status/dlg-common-payment-status.component';
 import { DlgCommonPaymentFailerstatusComponent } from './dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
-import { PunctualpaySearchComponent } from './punctualpay-search/punctualpay-search.component';
-import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-stepper.component';
-import { PunctualpayInfocontractComponent } from './punctualpay-infocontract/punctualpay-infocontract.component';
-import { PuntualpayPayinfoComponent } from './puntualpay-payinfo/puntualpay-payinfo.component';
-import { PuntualpaySummaryComponent } from './puntualpay-summary/puntualpay-summary.component';
-import { PuntualpayPaysummaryComponent } from './puntualpay-paysummary/puntualpay-paysummary.component';
-import { PunctalpaySummaryValidationComponent } from './punctalpay-summary-validation/punctalpay-summary-validation.component';
 import { AgentCornerComponent } from './agent-corner/agent-corner.component';
 import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa/claim-mngclaim-int-apa.component';
 import { ClaimMngclaimIntAutostprComponent } from './claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component';
 import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life/claim-mngclaim-int-life.component';
 import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
 import { HttpLoaderFactory } from '&app/@core/utils';
+import {MatChipsModule} from '@angular/material/chips';
+import { JwtService } from '&app/@core/services/jwt-service';
 
 
 @NgModule({
@@ -88,17 +83,7 @@ import { HttpLoaderFactory } from '&app/@core/utils';
     DlgCommonPaymentComponent,
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
-   
-  
-    PunctualpaySearchComponent,
-    PunctualpayStepperComponent,
-    PunctualpayInfocontractComponent,
-    PuntualpayPayinfoComponent,
-    PuntualpaySummaryComponent,
-    PuntualpayPaysummaryComponent,
-    PunctalpaySummaryValidationComponent,
-
-    AgentCornerComponent
+    AgentCornerComponent,
   ],
   imports: [
     CommonModule,
@@ -109,6 +94,7 @@ import { HttpLoaderFactory } from '&app/@core/utils';
     TableModule,
     MatTableModule,
     FormsModule,
+    MatChipsModule,
     ReactiveFormsModule,
     HttpClientModule,
     ChartModule,
@@ -122,6 +108,6 @@ import { HttpLoaderFactory } from '&app/@core/utils';
       }
     })
   ],
-  providers: [CurrencyPipe]
+  providers: [CurrencyPipe,JwtService]
 })
 export class AgentModulesModule {}

@@ -10,6 +10,7 @@ import { TokenStorageService } from '../../services/token-service/token-storage.
 import { EMPTY, Observable, catchError, finalize, throwError } from 'rxjs';
 import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
 import * as crypto from 'crypto-js';
+import { JwtService } from '&app/@core/services/jwt-service';
 
 @Injectable({
   providedIn: 'root',
@@ -17,7 +18,8 @@ import * as crypto from 'crypto-js';
 export class UniversalApiInterceptorService implements HttpInterceptor {
   constructor(
     public loaderSrvice: BasicLoaderService,
-    private tokenStorageService: TokenStorageService
+    private tokenStorageService: TokenStorageService,
+    private jwtService:JwtService
   ) {}
 
   intercept(
@@ -27,7 +29,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
     const accessToken = this.tokenStorageService.getAccessToken();
-
+    this.jwtService.decodeToken(accessToken)
     if (accessToken) {
       req = req.clone({
         setHeaders: {

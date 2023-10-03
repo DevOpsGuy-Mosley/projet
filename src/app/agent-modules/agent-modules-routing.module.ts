@@ -14,8 +14,6 @@ import { ProductBrochureViewAzprotectaComponent } from './product-brochure-view-
 import { ProductBrochureViewAzautoComponent } from './product-brochure-view-azauto/product-brochure-view-azauto.component';
 import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
 import { PaymenttabGuard } from './Guards/paymenttab.guard';
-import { PunctualpaySearchComponent } from './punctualpay-search/punctualpay-search.component';
-import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-stepper.component';
 import { AuthorizeGuardGuard } from '../@core/guards/authorize-guard.guard';
 import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
 
@@ -74,7 +72,11 @@ const routes: Routes = [
         loadChildren: () =>
           import('./policies/policies.module').then((m) => m.PoliciesModule),
       },
-
+      {
+        path: 'PunctualPayment',
+        loadChildren: () =>
+          import('./punctual-payment/punctual-payment.module').then((m) => m.PunctualPaymentModule),
+      },
       //Products
       {
         path: 'Products',
@@ -129,20 +131,20 @@ const routes: Routes = [
         component: CstmzoneCstmpayatagentComponent,
         canActivate: [PaymenttabGuard],
       },
-      {
-        path: 'PunctualPayment',
+      // {
+      //   path: 'PunctualPayment',
 
-        children: [
-          {
-            path: 'PayforThirdParty',
-            component: PunctualpaySearchComponent,
-          },
-          {
-            path: 'PayforThirdPartyStepper',
-            component: PunctualpayStepperComponent,
-          },
-        ],
-      },
+      //   children: [
+      //     {
+      //       path: 'PayforThirdParty',
+      //       component: PunctualpaySearchComponent,
+      //     },
+      //     {
+      //       path: 'PayforThirdPartyStepper',
+      //       component: PunctualpayStepperComponent,
+      //     },
+      //   ],
+      // },
 
       //FAQ
       {

@@ -68,38 +68,38 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   }
 
   getCustomer() {
-    this.customernewdetails = [
-      {
-        birthdate: '1997-02-20',
-        email: 'Amy@Elsner.com',
-        firstname: 'Amy',
-        gender: 'M',
-        idDiapazon: '01',
-        lastname: 'Elsner',
-        phone: '0586574891',
-        creation: '2023-10-22',
-      },
-      {
-        birthdate: '1997-10-25',
-        email: 'plotou@gmail.com',
-        firstname: 'Plotou',
-        gender: 'M',
-        idDiapazon: '02',
-        lastname: 'Mabri',
-        phone: '088657457812',
-        creation: '2023-09-22',
-      },
-      {
-        birthdate: '2020-10-25',
-        email: 'yao@gmail.com',
-        firstname:'yao',
-        gender: 'M',
-        idDiapazon: '03',
-        lastname: 'Brice',
-        phone: '0586574891',
-        creation: '2023-09-22',
-      },
-    ];
+    // this.customernewdetails = [
+    //   {
+    //     birthdate: '1997-02-20',
+    //     email: 'Amy@Elsner.com',
+    //     firstname: 'Amy',
+    //     gender: 'M',
+    //     idDiapazon: '01',
+    //     lastname: 'Elsner',
+    //     phone: '0586574891',
+    //     creation: '2023-10-22',
+    //   },
+    //   {
+    //     birthdate: '1997-10-25',
+    //     email: 'plotou@gmail.com',
+    //     firstname: 'Plotou',
+    //     gender: 'M',
+    //     idDiapazon: '02',
+    //     lastname: 'Mabri',
+    //     phone: '088657457812',
+    //     creation: '2023-09-22',
+    //   },
+    //   {
+    //     birthdate: '2020-10-25',
+    //     email: 'yao@gmail.com',
+    //     firstname:'yao',
+    //     gender: 'M',
+    //     idDiapazon: '03',
+    //     lastname: 'Brice',
+    //     phone: '0586574891',
+    //     creation: '2023-09-22',
+    //   },
+    // ];
 
     this.CustomerService.CustomerList(this.getcustomersreq)
       .pipe(take(1), takeUntil(this.unsubscribe))

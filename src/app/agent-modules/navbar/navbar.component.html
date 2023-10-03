@@ -290,12 +290,13 @@
             {{ "admin" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <a mat-list-item  class="inactive">
+        <a mat-list-item
+        routerLink="/Admin"
+        routerLinkActive="list-item-active"
+        class="inactive">
           {{ "admin" | translate }}
-        </a>
-        <!-- <a mat-list-item routerLink="/Admin" routerLinkActive="list-item-active">
-          {{'admin' | translate}}
-        </a> -->
+        </a>     
+        <!-- <mat-chip-option color="warn">Warn fish</mat-chip-option> -->
       </mat-expansion-panel>
       <!-- FAQ-->
       <a

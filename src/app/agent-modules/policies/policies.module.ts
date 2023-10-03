@@ -56,7 +56,6 @@ import { PolicyMngpolicyViewvhclModifyComponent } from './policy-mngpolicy-viewv
 import { PolicyMngpolicyViewvhclComponent } from './policy-mngpolicy-viewvhcl/policy-mngpolicy-viewvhcl.component';
 import { PolicyValidateOtpPopupComponent } from './policy-validate-otp-popup/policy-validate-otp-popup.component';
 
-
 @NgModule({
   declarations: [
     PoliciesComponent,
@@ -81,7 +80,7 @@ import { PolicyValidateOtpPopupComponent } from './policy-validate-otp-popup/pol
 
     PolicyMngpolicyViewlifebenfAddpopupComponent,
     PolicyValidateOtpPopupComponent,
- PolicyMngpolicyViewlifesummaryComponent,
+    PolicyMngpolicyViewlifesummaryComponent,
     PolicyMngpolicyViewstprautoComponent,
     PolicyMngpolicyViewlifecontMdfyStatusComponent,
     PolicyMngpolicyViewlifecontMdfyOthersComponent,
@@ -100,7 +99,7 @@ import { PolicyValidateOtpPopupComponent } from './policy-validate-otp-popup/pol
     PolicyMngpolicyViewbenfEditpopupComponent,
     PolicyMngpolicyViewlifebenfEditpopupComponent,
     PolicyMngpolicyViewautoContModifyComponent,
-  
+
     PolicyMngpolicyViewstprProtectaComponent,
     PolicyMngpolicyViewprotectaContComponent,
     PolicyMngpolicyViewprotectaSubsComponent,
@@ -128,4 +127,4 @@ import { PolicyValidateOtpPopupComponent } from './policy-validate-otp-popup/pol
   ],
   providers: [TranslationService],
 })
-export class PoliciesModule { }
+export class PoliciesModule {}

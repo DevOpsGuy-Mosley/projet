@@ -1,0 +1,175 @@
+<div style="margin-top: 15px">
+  <form [formGroup]="fGpunctualPaySearch"*ngIf="!isPunctualPay">
+    <div style="margin-top: 15px"></div>
+
+    <div class="row m-0 flex-fill">
+      <label class="label">{{ "3rd_pty_srch" | translate }}</label>
+
+      <div style="margin-top: 15px"></div>
+
+      <div class="row m-0 flex-fill" style="margin-left: 5em">
+        <mat-form-field
+          class="col-lg-4"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+        >
+          <mat-label>{{ "cont_bank" | translate }}</mat-label>
+          <mat-error *ngIf="fGpunctualPaySearch.invalid">
+            {{ "req_field" | translate }}
+          </mat-error>
+          <mat-datepicker-toggle matSuffix>
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+          </mat-datepicker-toggle>
+          <mat-select
+            class="list_style"
+            #bankvalue
+            matNativeControl
+            formControlName="ddnBank"
+            (selectionChange)="bankContractValue(bankvalue.value)"
+          >
+            <mat-option class="list_style" value="true">{{
+              "yes" | translate
+            }}</mat-option>
+            <mat-option class="list_style" value="false">{{
+              "no" | translate
+            }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-4"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+          *ngIf="valuebank == 'true'"
+        >
+          <mat-label>{{ "bank_name" | translate }}</mat-label>
+          <mat-error *ngIf="fGpunctualPaySearch.invalid">
+            {{ "req_field" | translate }}
+          </mat-error>
+          <mat-datepicker-toggle matSuffix>
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+          </mat-datepicker-toggle>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            #bankname
+            formControlName="ddnBankName"
+            (selectionChange)="bankNameValue(bankname.value)"
+          >
+            <mat-option
+              *ngFor="let dropdown of this.dMWAllProductsDetails.bancaProducts"
+              value="{{ dropdown.bankCode }}"
+              >{{ dropdown.bankName }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-4"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+          *ngIf="valuebank == 'true'"
+        >
+          <mat-label>{{ "ty_pdt" | translate }}</mat-label>
+          <mat-error *ngIf="fGpunctualPaySearch.invalid">
+            {{ "req_field" | translate }}
+          </mat-error>
+          <mat-datepicker-toggle matSuffix>
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+          </mat-datepicker-toggle>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            #typpdt
+            formControlName="ddnProductType"
+            (selectionChange)="typeProductValue(typpdt.value)"
+          >
+            <mat-option
+              *ngFor="let value of this.arrtypepdt"
+              value="{{ value }}"
+              >{{ value }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-4"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+          *ngIf="valuebank == 'true'"
+        >
+          <mat-label>{{ "prdct_nme" | translate }}</mat-label>
+          <mat-error *ngIf="fGpunctualPaySearch.invalid">
+            {{ "req_field" | translate }}
+          </mat-error>
+          <mat-datepicker-toggle matSuffix>
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+          </mat-datepicker-toggle>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="ddnProductNmae"
+          >
+            <mat-option
+              *ngFor="let value of this.arrnamepdt"
+              value="{{ value }}"
+              >{{ value }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-4"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+          *ngIf="valuebank == 'false'"
+        >
+          <mat-label>{{ "prdct_nme" | translate }}</mat-label>
+          <mat-error *ngIf="fGpunctualPaySearch.invalid">
+            {{ "req_field" | translate }}
+          </mat-error>
+          <mat-datepicker-toggle matSuffix>
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+          </mat-datepicker-toggle>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="ddnProductNmae2"
+            #typpdt
+            (selectionChange)="typeProductValue2(typpdt.value)"
+          >
+            <mat-option
+              *ngFor="let value of this.arrnamepdt2"
+              value="{{ value }}"
+              >{{ value }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-4"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+        >
+          <mat-label>{{ "cntrct_no" | translate }}</mat-label>
+          <input matInput formControlName="txtContractNo" />
+          <mat-error *ngIf="fGpunctualPaySearch.invalid">
+            {{ "req_field" | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <span class="searchBtn hover col-lg-4">
+          <img
+            src="assets/images/search.svg"
+            width="50"
+            (click)="fnSearch()"
+            height="50"
+          />
+        </span>
+      </div>
+    </div>
+  </form>
+  <div *ngIf="isPunctualPay">
+    <router-outlet></router-outlet>
+  </div>
+</div>

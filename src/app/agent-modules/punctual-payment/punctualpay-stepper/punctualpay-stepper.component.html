@@ -1,0 +1,71 @@
+<div style="margin-top: 15px"></div>
+
+<mat-horizontal-stepper #stepper class='stepper-container' >
+  <mat-step label="Infos Contract">
+    <app-punctualpay-infocontract></app-punctualpay-infocontract>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperNext
+        class="nextbtn col-md-1"
+        style="margin-top: 5%;"
+        (click)="btnContractInfo()"
+      >
+        {{ 'next' | translate }}
+      </button>
+    </div>
+  </mat-step>
+
+  <mat-step label="Payment Info">
+    <app-puntualpay-payinfo
+      (aftersubmit)="aftersubmit($event)"
+      (inputChanged)="CheckContribution($event)"
+    ></app-puntualpay-payinfo>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">
+        {{ 'previs' | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        *ngIf="this.contribution"
+        class="nextbtn col-md-1"
+        style="margin-top: 5%;"
+        (click)="btnPayInfo()"
+      >
+        {{ 'next' | translate }}
+      </button>
+    </div>
+  </mat-step>
+
+  <mat-step label="{{ 'sumary' | translate }}">
+    <app-puntualpay-summary (inputChanged)="CheckAcceptFlag($event)"></app-puntualpay-summary>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">
+        {{ 'previs' | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        *ngIf="this.chkflag"
+        class="nextbtn col-md-1"
+        style="margin-top: 5%;"
+        (click)="btnSummary()"
+      >
+        {{ 'next' | translate }}
+      </button>
+    </div>
+  </mat-step>
+
+  <mat-step label="{{ 'payment_summary' | translate }}">
+    <app-puntualpay-paysummary></app-puntualpay-paysummary>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">
+        {{ 'previs' | translate }}
+      </button>
+      <button mat-flat-button type="submit" class="savebtn col-md-1" style="margin-top: 5%;" (click)="btnPaySummary()">
+        {{ 'save' | translate }}
+      </button>
+    </div>
+  </mat-step>
+</mat-horizontal-stepper>

@@ -1,13 +1,31 @@
 import { Injectable } from '@angular/core';
 import { LocalStorageService } from '../localStorageService/local-storage.service';
 
+import { UserModels } from '&app/@shares';
+import { BehaviorSubject } from 'rxjs';
+import { JwtService } from '../jwt-service';
 @Injectable()
 export class TokenStorageService {
 
   private accessTokenKey: string ='accessToken';
   private refreshTokenKey: string ='refreshToken';
 
-  constructor(private localStorageService: LocalStorageService) { }
+  suject = new BehaviorSubject<UserModels>({
+    active :"",
+    codeAgency: "",
+    codedp: "",
+    exp: 0,
+    iat: 0,
+    nameagent: "",
+    nameid :"",
+    nbf: 0,
+    nomPS: "",
+    phone: "",
+    typeAgent: ""})
+
+    userInfos = this.suject.asObservable()
+
+  constructor(private localStorageService: LocalStorageService, private jwtService:JwtService) { }
 
   getAccessToken(): string {
     return this.localStorageService.getLocalStorage(this.accessTokenKey) as string;
@@ -15,9 +33,9 @@ export class TokenStorageService {
 
   saveAccessToken(token: string) {
     this.localStorageService.setLocalStorage(this.accessTokenKey, token);
+    this.jwtService.decodeToken(token)
   }
   
-
   getRefreshToken(): string {
     return this.localStorageService.getLocalStorage(this.refreshTokenKey) as string;
   }

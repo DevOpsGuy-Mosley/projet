@@ -14,6 +14,7 @@ import {
 } from '&app/agent-modules/models/LeadsDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.service';
+import { TranslationService } from '&app/@core/utils';
 
 @Component({
   selector: 'app-leads-viewlead',
@@ -106,15 +107,17 @@ export class LeadsViewleadComponent implements OnInit {
     private CustomerService: CustomerServiceService,
     public datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private translationService: TranslationService,
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
+    this.translationService.handleTranslation(); 
     this.idlead = this.leadsservice.getLeadID();
     this.getAllleadResp = this.leadsservice.getAllLeadsData();
-    this.leadsList = this.getAllleadResp.leadDetailslist;
+    this.leadsList = this.getAllleadResp?.leadDetailslist;
     this.leadsAllnewList = this.leadsList;
     let dob: any;
     dob = this.CustomerService.getDob();
@@ -123,9 +126,7 @@ export class LeadsViewleadComponent implements OnInit {
       datedob: dob,
     });
 
-    console.log('ddd', this.getAllleadResp);
-
-    this.leadsAllnewList.forEach((element) => {
+    this.leadsAllnewList?.forEach((element) => {
       if (element.leadID == this.idlead) {
         let datetime = this.commonService.stringToDate(
           element.dateforContact,
@@ -179,11 +180,8 @@ export class LeadsViewleadComponent implements OnInit {
           txtComent: element.comments,
         });
       }
-
-      console.log('hello', element);
     });
 
-    console.log('hiiii', this.leadsAllnewList);
   }
 
   btnCancel() {
@@ -201,8 +199,6 @@ export class LeadsViewleadComponent implements OnInit {
     this.leadSendOtpInfoReq.leadID = this.idlead;
     this.leadSendOtpInfoReq.phoneNumber = this.FGViewLead.value.txtPhoneNo;
 
-    console.log('hi', this.leadSendOtpInfoReq);
-
     this.leadsservice
       .SendLeadMobileOtp(this.leadSendOtpInfoReq)
       .subscribe(async (data) => {
@@ -212,7 +208,6 @@ export class LeadsViewleadComponent implements OnInit {
           this.dialog.open(LeadsOtpPopupComponent);
           this.dialogRef.close(LeadsViewleadComponent);
         }
-        console.log('hiiii', this.leadSendOtpResp);
       });
   }
   async btnUpdate() {
