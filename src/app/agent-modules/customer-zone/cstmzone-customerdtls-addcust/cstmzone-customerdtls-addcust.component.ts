@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
@@ -10,17 +10,23 @@ import { MatDialogRef } from '@angular/material/dialog';
 export class CstmzoneCustomerdtlsAddcustComponent implements OnInit {
 
   hideRequired="true";
-  myFormAddNewCustmr=this.formBuilder.group({
 
-  });
+  newCustomerForm:FormGroup
 
 
   constructor(private formBuilder: FormBuilder,public dialogRef: MatDialogRef<any>) { }
+ 
+  ngOnInit(): void {}
 
-  ngOnInit(): void {
-  }
   onCancel(){
-    this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+    this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent)
   }
+
+handleForm(){
+ this.newCustomerForm = this.formBuilder.group({
+  firstName: ['', Validators.required],
+  lastName: [''],
+  });
+}
 
 }

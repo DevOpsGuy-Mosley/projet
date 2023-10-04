@@ -36,6 +36,8 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 
 @Component({
   selector: 'app-quote-mngquote-buy-paysummary-life',
@@ -51,17 +53,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   };
   customerResp: CustomerResp;
   customerDS: CustomerDS;
-  agentDetails: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDetails: UserModels;
 
   payment: Payment = {
     paymentID: '',
@@ -199,21 +191,20 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     private customerservice: CustomerServiceService,
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
+    private jwtService: JwtService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
+    this.getUserInfos();
     this.date = new Date();
     this.myFormPaySummary.patchValue({
       paymntFormControl: this.date,
     });
 
     this.viewLifeQuoteResp = this.quoteservice.getLifeQuoteDetails();
-    this.agentDetails = JSON.parse(
-      sessionStorage.getItem('agentdetails') || ''
-    );
     this.productcode = sessionStorage.getItem('prodtcode') || '';
 
     if (
@@ -377,6 +368,12 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     this.minDate.setDate(this.minDate.getDate());
   }
 
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDetails = userInfo;
+    });
+  }
+
   async Submit() {
     console.log('1');
     let customrId = sessionStorage.getItem('custmrid') || '';
@@ -521,9 +518,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
                       this.getSycapaycontentResp
                     );
 
-                    const str =
-                      sessionStorage.getItem('agentdetails') || 'empty';
-                    localStorage.setItem('agentdetails', str);
                     this.dialog.open(DlgCommonPaymentComponent, {
                       height: '60%',
                       width: '60%',

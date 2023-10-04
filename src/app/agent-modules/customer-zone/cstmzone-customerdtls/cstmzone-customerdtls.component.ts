@@ -4,7 +4,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { CstmzoneCustomerdtlsAddcustComponent } from '../cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component';
 
 import { Router } from '@angular/router';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { CstmzoneCstmqueriesCrtqueryComponent } from '../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { MessageService } from 'primeng/api';
@@ -16,6 +15,10 @@ import {
 } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { Subject, take, takeUntil } from 'rxjs';
+import { CUSTOMER, QuotecustomerquryData, UserModels } from '&app/@shares';
+import { JwtService } from '&app/@core/services/jwt-service';
+
+
 
 @Component({
   selector: 'app-cstmzone-customerdtls',
@@ -25,23 +28,13 @@ import { Subject, take, takeUntil } from 'rxjs';
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = [];
+  customernewdetails: CustomerDetails[] = CUSTOMER;
   getcustomersreq: GetCustomersReq = {
     agentEmail: '',
     customerDiapazonId: '',
   };
   loading: boolean = true;
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDtls: UserModels;
 
   datavisibilty: boolean = false;
   searchinput: string = '';
@@ -54,61 +47,34 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
   constructor(
     private dialog: MatDialog,
-    http: HttpClient,
     private CustomerService: CustomerServiceService,
     private router: Router,
     private formBuilder: FormBuilder,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private jwtService: JwtService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
-    this.getcustomersreq.agentEmail = this.agentDtls.email;
+    this.getUserInfos();
+    this.getcustomersreq.agentEmail = this.agentDtls.nameid;
     this.getCustomer();
   }
 
-  getCustomer() {
-    // this.customernewdetails = [
-    //   {
-    //     birthdate: '1997-02-20',
-    //     email: 'Amy@Elsner.com',
-    //     firstname: 'Amy',
-    //     gender: 'M',
-    //     idDiapazon: '01',
-    //     lastname: 'Elsner',
-    //     phone: '0586574891',
-    //     creation: '2023-10-22',
-    //   },
-    //   {
-    //     birthdate: '1997-10-25',
-    //     email: 'plotou@gmail.com',
-    //     firstname: 'Plotou',
-    //     gender: 'M',
-    //     idDiapazon: '02',
-    //     lastname: 'Mabri',
-    //     phone: '088657457812',
-    //     creation: '2023-09-22',
-    //   },
-    //   {
-    //     birthdate: '2020-10-25',
-    //     email: 'yao@gmail.com',
-    //     firstname:'yao',
-    //     gender: 'M',
-    //     idDiapazon: '03',
-    //     lastname: 'Brice',
-    //     phone: '0586574891',
-    //     creation: '2023-09-22',
-    //   },
-    // ];
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
+    });
+  }
 
+  getCustomer() {
     this.CustomerService.CustomerList(this.getcustomersreq)
       .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
-        //   this.customerdetails = data;
-        //   this.customerdetails = this.customerdetails.sort((x) => {
-        //     return x.creation;
-        //   });
-        //   // this.customerdetails = this.customerdetails.reverse();
+        this.customerdetails = data;
+        this.customerdetails = this.customerdetails.sort((x) => {
+          return x.creation;
+        });
+        this.customerdetails = this.customerdetails.reverse();
       });
   }
 
@@ -121,7 +87,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.router.navigate(['Quotes/GetQuote']);
   }
 
-  onAddCustmr() {
+  onAddCustomer() {
     this.dialog.open(CstmzoneCustomerdtlsAddcustComponent);
   }
 
@@ -130,18 +96,15 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.customerdetails.length == 0) {
-        this.agentDtls = JSON.parse(
-          sessionStorage.getItem('agentdetails') || ''
-        );
-        this.getcustomersreq.agentEmail = this.agentDtls.email;
+        this.getcustomersreq.agentEmail = this.agentDtls.nameid;
         this.CustomerService.CustomerList(this.getcustomersreq).subscribe(
           async (data) => {
             this.customerdetails = data;
-            // this.customernewdetails = this.customerdetails;
+            this.customernewdetails = this.customerdetails;
           }
         );
       } else {
-        // this.customernewdetails = this.customerdetails;
+        this.customernewdetails = this.customerdetails;
       }
     } else if (value.length == 0) {
       this.datavisibilty = false;
@@ -165,22 +128,16 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     });
   }
 
-  onQuery(
-    firstname: string,
-    lastname: string,
-    phone: string,
-    email: string,
-    idDiapazon: string
-  ) {
-    sessionStorage.setItem('getquotecustomerfstname', firstname);
-    sessionStorage.setItem('getquotecustomerlastname', lastname);
-
-    sessionStorage.setItem('getquotecustomerphone', phone);
-    sessionStorage.setItem('getquotecustomeremail', email);
-
-    sessionStorage.setItem('getquotecustomeridDiapazon', idDiapazon);
-
-    this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent);
+  onQuery(quotecustomerquryData: QuotecustomerquryData) {
+    this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent, {
+      data: {
+        firstname: quotecustomerquryData.firstname,
+        lastname: quotecustomerquryData.lastname,
+        phone: quotecustomerquryData.phone,
+        email: quotecustomerquryData.email,
+        idDiapazon: quotecustomerquryData.idDiapazon,
+      },
+    });
   }
 
   visibility: boolean;

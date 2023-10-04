@@ -1,3 +1,5 @@
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 import {
   InputsAPA,
   ApaQuoteCalcReq,
@@ -61,17 +63,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
   };
 
   apaQuoteCalcResp: ApaQuoteCalcResp;
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDtls: UserModels;
   tarificateurAPA: TarificateurAPA = {
     categorySP: '',
     classSP: '',
@@ -117,12 +109,14 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
     private currencypipe: CurrencyPipe,
     private CustomerService: CustomerServiceService,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
+    private jwtService: JwtService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
+    this.getUserInfos();
     this.myFormAPASubscription
       .get('primaryactFormControl')
       ?.setValidators([Validators.required]);
@@ -218,6 +212,12 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           { emitEvent: false }
         );
       }
+    });
+  }
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
     });
   }
 
@@ -523,20 +523,16 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
   async onSubmit() {
     if (this.myFormAPASubscription.valid) {
-      this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
-
-      this.apaQuoteCalcReq.agentEmail = this.agentDtls.email;
+      this.apaQuoteCalcReq.agentEmail = this.agentDtls.nameid;
       if (sessionStorage.getItem('getquotecustomeremail') != null) {
         this.apaQuoteCalcReq.customerEmail =
           sessionStorage.getItem('getquotecustomeremail') || '';
         this.apaQuoteCalcReq.inputsAPAObj.email =
           sessionStorage.getItem('getquotecustomeremail') || '';
       } else if (sessionStorage.getItem('getquotecustomeremail') == null) {
-        this.agentDtls = JSON.parse(
-          sessionStorage.getItem('agentdetails') || ''
-        );
-        this.apaQuoteCalcReq.customerEmail = this.agentDtls.email;
-        this.apaQuoteCalcReq.inputsAPAObj.email = this.agentDtls.email;
+      
+        this.apaQuoteCalcReq.customerEmail = this.agentDtls.nameid;
+        this.apaQuoteCalcReq.inputsAPAObj.email = this.agentDtls.nameid;
       }
 
       this.apaQuoteCalcReq.inputsAPAObj.dateofBirth =

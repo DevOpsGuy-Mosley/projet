@@ -442,18 +442,4 @@ this.heartdiseasedata=data;
   getHeartDiseaseData(){
 return this.heartdiseasedata;
   }
-
-  // Certificate:Files={
-  //   content: '',
-  //   doctype: 0,
-  //   name: ''
-  // };
-  // g_GetFileCertificate()
-  // {
-  //   return this.quoteidbuy;
-  // }
-  // g_SetFileCertificate(data:string)
-  // {
-  //   this.quoteidbuy=data;
-  // }
 }

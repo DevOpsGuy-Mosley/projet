@@ -31,6 +31,8 @@ import {
   GetPolicyContractnoLifeReq,
   GetPolicyContractNoResp,
 } from '&app/agent-modules/models/subscriptionDS';
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 
 @Component({
   selector: 'app-quote-mngquote-buy-protecta-paysumary',
@@ -128,17 +130,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     representativeAgentCode: '',
   };
 
-  agentDetails: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDetails: UserModels;
   buypolicyDocuments: BuypolicyDocuments = {
     files: this.file,
     sign: '',
@@ -175,21 +167,20 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    private customerservice: CustomerServiceService
+    private customerservice: CustomerServiceService,
+    private jwtService: JwtService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
+    this.getUserInfos();
     this.date = new Date();
     this.fGprotectaPaySummary.patchValue({
       datePaymnt: this.date,
     });
 
     this.viewprotectaQuoteResp = this.quoteservice.getProtectaQuoteDetails();
-    this.agentDetails = JSON.parse(
-      sessionStorage.getItem('agentdetails') || ''
-    );
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     this.quoteDetailsResp = this.quoteservice.getQuoteDetails();
 
@@ -221,9 +212,14 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
       '1.0-0',
       'fr'
     );
-    console.log('2', this.totalamt);
     this.fGprotectaPaySummary.patchValue({
       numTotalAmount: this.totalamt,
+    });
+  }
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDetails = userInfo;
     });
   }
 
@@ -347,21 +343,13 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                     this.quoteBuyService.setSycapaycontentRespValue(
                       this.getSycapaycontentResp
                     );
-                    const str =
-                    sessionStorage.getItem('agentdetails') || 'empty';
-                  localStorage.setItem('agentdetails', str);
                     this.dialog.open(DlgCommonPaymentComponent, {
                       height: '60%',
                       width: '60%',
                     });
                   }
-                  console.log(this.getSycapaycontentResp);
                 });
               } else {
-                console.log(
-                  'req',
-                  JSON.stringify(this.getPolicyContractnoLifeReq)
-                );
                 (
                   await this.quoteBuyService.BuyLife(
                     this.getPolicyContractnoLifeReq

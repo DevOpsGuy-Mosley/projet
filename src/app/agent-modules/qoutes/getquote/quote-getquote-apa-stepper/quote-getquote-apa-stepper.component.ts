@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 
 import { QuoteGetquoteApaSubscriptionComponent } from '../quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
@@ -17,6 +17,8 @@ import {
 } from '&app/agent-modules/models/NonLifeQuoteDs';
 import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 
 @Component({
   selector: 'app-quote-getquote-apa-stepper',
@@ -86,31 +88,28 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   saveApaQuoteCalcValuesResp: SaveApaQuoteCalcValuesResp;
   apaQuoteCalcResp: ApaQuoteCalcResp;
 
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDtls:UserModels;
 
   constructor(
     private dialog: MatDialog,
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
-    private messageService: MessageService,
-    private router: Router
+    private jwtService: JwtService
   ) {}
 
   ngOnInit(): void {
+    this.getUserInfos();
+
     if (sessionStorage.getItem('getquotecustomeremail') != null) {
       this.quote = true;
     } else {
       this.quote = false;
     }
+  }
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
+    });
   }
 
   async ngOnDestroy() {
@@ -137,17 +136,16 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   }
 
   async saveQuote() {
-    this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
     this.saveApaQuoteCalcValuesReq = this.nonlifeapaservice.getSaveQuote();
     this.apaQuoteCalcResp = this.nonlifeapaservice.getAPASubDetails();
     this.saveApaQuoteCalcValuesReq.tarificateurAPAObj = this.apaQuoteCalcResp;
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.agentEmail =
-      this.agentDtls.email;
+      this.agentDtls.nameid;
+
     this.saveApaQuoteCalcValuesReq.customerEmail =
       sessionStorage.getItem('getquotecustomeremail') || '';
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail =
       sessionStorage.getItem('getquotecustomeremail') || '';
-
     (
       await this.nonlifeapaservice.NonLifeQuoteCalcApaSave(
         this.saveApaQuoteCalcValuesReq

@@ -3,8 +3,6 @@ import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { agentLoginReq, AgentActivateResp, GenerateOTPInfo, ValidateOtpReq, ValidateOtpResp, AgentLoginResp, RepresentativeAgentDto } from '../Model/authModelDS';
 import { TokenStorageService } from '&app/@core/services';
-import { BehaviorSubject } from 'rxjs';
-import { UserModels } from '&app/@shares';
 
 @Injectable({
   providedIn: 'root'

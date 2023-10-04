@@ -9,6 +9,7 @@ import { NavbarServiceService } from '../services/navbar-service.service';
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { Language } from '../models/user.models';
+import { TokenStorageService } from '&app/@core/services';
 
 @Component({
   selector: 'app-headerbar',
@@ -32,7 +33,8 @@ export class HeaderbarComponent implements OnInit {
     private observer: BreakpointObserver,
     private navService: NavbarServiceService,
     public loaderSrvice: BasicLoaderService,
-    private jwtService:JwtService
+    private jwtService:JwtService,
+    private tokenStorageService: TokenStorageService
   ) {}
 
   ngOnInit(): void {
@@ -72,6 +74,7 @@ export class HeaderbarComponent implements OnInit {
   }
 
   btnLogout() {
+    this.tokenStorageService.removeTokens()
     sessionStorage.removeItem('agentdetails');
   }
 

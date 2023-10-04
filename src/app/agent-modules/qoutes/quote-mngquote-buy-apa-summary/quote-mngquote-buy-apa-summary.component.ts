@@ -35,6 +35,8 @@ import {
 } from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
+import { UserModels } from '&app/@shares';
+import { JwtService } from '&app/@core/services/jwt-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-apa-summary',
@@ -84,17 +86,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     benfFormControl: new FormControl({ value: '', disabled: true }),
     accptFormControl: new FormControl(false, Validators.pattern('true')),
   });
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDtls: UserModels;
   file: Files[] = [
     {
       content: '',
@@ -167,10 +159,20 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     private router: Router,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private quoteservice: QuoteServiceService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private jwtService: JwtService
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.getUserInfos();
+  }
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
+    });
+  }
+
   btnEditAgntInfo() {
     this.EditEvent.emit(0);
   }
@@ -255,9 +257,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
         sessionStorage.getItem('arbenificiary') || ''
       );
     }
-    if (sessionStorage.getItem('agentdetails') != null) {
-      this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
-    }
+   
     if (sessionStorage.getItem('buyapa') != null) {
       this.customerResp = JSON.parse(sessionStorage.getItem('buyapa') || '');
     }
@@ -373,8 +373,6 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
 
   set signature(value: any) {
     this._signature = value;
-    console.log('set signature to ' + this._signature);
-    console.log('signature data :');
     this.propagateChange(this.signature);
   }
 
@@ -413,9 +411,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     let dialogRef = this.dialog.open(QuoteMngquoteBuyApaTermsComponent);
   }
   chkaccept(checkaccept: boolean) {
-    console.log('chk', checkaccept);
     if (checkaccept == true && (this.sign == true || this.upload == true)) {
-      console.log('emit');
       this.AcceptEvent.emit(true);
     } else if (
       checkaccept == false &&

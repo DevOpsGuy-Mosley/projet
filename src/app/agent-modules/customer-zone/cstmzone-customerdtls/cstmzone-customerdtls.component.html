@@ -9,7 +9,7 @@
       class="justify-content-end newquerybtn"
       type="button"
       mat-flat-button
-      (click)="onAddCustmr()"
+      (click)="onAddCustomer()"
     >
       {{ "ad_nw_cust" | translate }}
     </button>
@@ -131,19 +131,9 @@
               >
             </td>
             <td>
-              <a
-                class="view hover"
-                (click)="
-                  onQuery(
-                    customernewdetails.firstname,
-                    customernewdetails.lastname,
-                    customernewdetails.phone,
-                    customernewdetails.email,
-                    customernewdetails.idDiapazon
-                  )
-                "
-                >{{ "qry" | translate }}</a
-              >
+              <a class="view hover" (click)="onQuery(customernewdetails)">{{
+                "qry" | translate
+              }}</a>
             </td>
             <td>
               <a

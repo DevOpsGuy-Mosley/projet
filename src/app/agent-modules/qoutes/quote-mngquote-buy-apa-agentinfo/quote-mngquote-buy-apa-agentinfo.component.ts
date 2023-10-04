@@ -1,7 +1,8 @@
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 import { BuypolicyDocuments, ApaUnderwriter, Payment, InputApa, GetPolicyContractnoApaReq } from '&app/agent-modules/models/subscriptionDS';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 
 @Component({
   selector: 'app-quote-mngquote-buy-apa-agentinfo',
@@ -59,32 +60,28 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
     inputAPA: this.inputApa,
     quoteid: ''
   }
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: ''
-  };
+  agentDtls: UserModels
 
   myFormBuyAgentInfo=this.formBuilder.group({
     agentcodeFormControl: new FormControl (''),
   });
 
-  constructor(private formBuilder: FormBuilder) { }
+  constructor(private formBuilder: FormBuilder,private jwtService: JwtService) { }
 
   ngOnInit(): void {
-
-    this.agentDtls=JSON.parse(sessionStorage.getItem('agentdetails') || '' );
+    this.getUserInfos();
     this.myFormBuyAgentInfo.patchValue({
     agentcodeFormControl:this.agentDtls.codedp
    });
 
   }
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
+    });
+  }
+
   btnAgntInfo(){
     if(this.myFormBuyAgentInfo.valid){
     this.apinamerq.inputAPA.codeAgent=this.myFormBuyAgentInfo.value.agentcodeFormControl;

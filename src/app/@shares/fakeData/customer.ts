@@ -20,7 +20,3 @@ export function createRandomCustomer(): customer {
 export const CUSTOMER: customer[] = faker.helpers.multiple(createRandomCustomer, {
   count: 5,
 });
-
-
-//     phone: "0125487569",
-//     creation: "any;"

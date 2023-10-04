@@ -1,3 +1,5 @@
+import { JwtService } from '&app/@core/services/jwt-service';
+import { QuotecustomerquryData, UserModels } from '&app/@shares';
 import { CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
 import {
   SubmitQueryReq,
@@ -5,9 +7,9 @@ import {
   SLAMasterCategoryType,
 } from '&app/agent-modules/models/QueryDS';
 import { QueryServiceService } from '&app/agent-modules/services/query-service.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MessageService } from 'primeng/api';
 import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 
@@ -44,17 +46,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   };
   customernewdetails: CustomerDetails[] = [];
 
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDtls: UserModels
   submitQueryReq: SubmitQueryReq = {
     customerEmail: '',
     agentEmail: '',
@@ -69,20 +61,25 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     public dialogRef: MatDialogRef<any>,
     private formBuilder: FormBuilder,
     private queryService: QueryServiceService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private jwtService: JwtService,
+    @Inject(MAT_DIALOG_DATA) public data:QuotecustomerquryData
   ) {}
 
   ngOnInit(): void {
+    this.getUserInfos()
     this.myFormCreateNewQuery.patchValue({
-      firstNameFormControl:
-        sessionStorage.getItem('getquotecustomerfstname') || '',
-      lastNameFormControl:
-        sessionStorage.getItem('getquotecustomerlastname') || '',
-      phNoFormControl: sessionStorage.getItem('getquotecustomerphone') || '',
-      emailFormControl: sessionStorage.getItem('getquotecustomeremail') || '',
+      firstNameFormControl:this.data.firstname??'',
+      lastNameFormControl:this.data.lastname?? '',
+      phNoFormControl:this.data.phone?? '',
+      emailFormControl: this.data.email?? '',
+      policyNoFormContol:this.data.idDiapazon??  '',
+    });
+  }
 
-      policyNoFormContol:
-        sessionStorage.getItem('getquotecustomeridDiapazon') || '',
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
     });
   }
 
@@ -92,8 +89,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
 
   async onSubmit() {
     this.submitdisable = true;
-    this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
-    this.submitQueryReq.agentEmail = this.agentDtls.email;
+    this.submitQueryReq.agentEmail = this.agentDtls?.nameid;
     this.submitQueryReq.agentId = this.agentDtls.codedp;
     this.submitQueryReq.customerEmail =
       sessionStorage.getItem('getquotecustomeremail') || '';
@@ -101,8 +97,6 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
       this.myFormCreateNewQuery.value.queryFormContol;
     this.submitQueryReq.sLACategory = SLAMasterCategoryType.Information;
 
-
-    // if(this.myFormCreateNewQuery.valid){
     (await this.queryService.SubmitQuery(this.submitQueryReq)).subscribe(
       async (data) => {
         this.submitaQueryResp = data;
@@ -116,8 +110,6 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
         }
       }
     );
-
-    // }
   }
 
   showTopCenter(severity: string = 'info', summary: string, detail: string) {

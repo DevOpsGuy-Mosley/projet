@@ -4,7 +4,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import {
-  RepresentativeAgentDto,
   ValidateOtpResp,
 } from 'src/app/Model/authModelDS';
 import {
@@ -25,6 +24,8 @@ import { PolicyMngpolicyShareComponent } from '../policy-mngpolicy-share/policy-
 import { AgentpoliciesServiceService } from '../../services/agentpolicies-service.service';
 import { Table } from 'primeng/table';
 import { POLICIES } from '&app/@shares/fakeData/policy-fake';
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 
 @Component({
   selector: 'app-policy-mngpolicy',
@@ -48,6 +49,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     phone: '',
     creation: undefined,
   };
+
   policystatus: Policystatus = {
     active: false,
     code: 0,
@@ -57,6 +59,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     id: 0,
     label: '',
   };
+
   pdtType: ProductType = {
     id: 0,
     code: '',
@@ -84,6 +87,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     acquisitionFees: 0,
     code: 0,
   };
+
   policyDetailsList: PolicyDetails[] = [];
   policyDetails: PolicyDetails = {
     accessoryFees: 0,
@@ -105,8 +109,8 @@ export class PolicyMngpolicyComponent implements OnInit {
     productModel: this.productModel,
     email: '',
   };
-  policyDetailsNewList: PolicyDetails[] = POLICIES;
 
+  policyDetailsNewList: PolicyDetails[] = POLICIES;
   activecount: number = 0;
   maturecount: number = 0;
   renewalcount: number = 0;
@@ -116,27 +120,17 @@ export class PolicyMngpolicyComponent implements OnInit {
     customerEmail: '',
     contractNumber: '',
   };
+
   policyotpGenerateReq: PolicyotpGenerateReq = {
     agentcode: '',
     policyno: '',
     customerphone: '',
     customerEmail: '',
   };
+
   validateOtpResp: ValidateOtpResp;
   profilePolicyResp: ProfilePolicyResp;
-
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
-
+  agentDtls:UserModels;
   searchinput: string = '';
   datavisibilty: boolean = false;
   myFormCustomerSrch = this.formBuilder.group({
@@ -148,12 +142,13 @@ export class PolicyMngpolicyComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     private messageService: MessageService,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private jwtService: JwtService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
-    this.getagentPolicyReq.agentEmail = this.agentDtls.email;
+  this.getUserInfos()
+    this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
 
     this.agentpoliciesservice
       .AgentPolicy(this.getagentPolicyReq)
@@ -162,9 +157,16 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.policyDetailsList = this.policyDetailsList.sort((x) => {
           return x.policyStatus.creation;
         });
+
         this.policyDetailsList = this.policyDetailsList.reverse();
         this.activecount = this.policyDetailsList.length;
       });
+  }
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
+    });
   }
 
   ondisplaySpecificAcount(policyStatus:string) {
@@ -205,8 +207,8 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.profilePolicyReq.contractNumber = contractNum;
     this.profilePolicyReq.customerEmail = email;
 
-    this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
-    this.profilePolicyReq.agentemail = this.agentDtls.email;
+   
+    this.profilePolicyReq.agentemail = this.agentDtls.nameid;
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)
       .subscribe(async (data) => {
@@ -272,8 +274,7 @@ export class PolicyMngpolicyComponent implements OnInit {
 
     this.agentpoliciesservice.setContractNum(contractNumber);
 
-    this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
-    this.profilePolicyReq.agentemail = this.agentDtls.email;
+    this.profilePolicyReq.agentemail = this.agentDtls.nameid;
 
     this.profilePolicyReq.customerEmail = sessionStorage.getItem('mail') || '';
     this.profilePolicyReq.contractNumber =
@@ -283,7 +284,6 @@ export class PolicyMngpolicyComponent implements OnInit {
       .subscribe(async (data) => {
         this.profilePolicyResp = data;
         if (this.profilePolicyResp.apiStatus) {
-          console.log('hi', this.profilePolicyResp);
           this.agentpoliciesservice.setCustomerPolicyDetails(
             this.profilePolicyResp
           );
@@ -308,10 +308,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.policyDetailsList.length == 0) {
-        this.agentDtls = JSON.parse(
-          sessionStorage.getItem('agentdetails') || ''
-        );
-        this.getagentPolicyReq.agentEmail = this.agentDtls.email;
+        this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
         this.agentpoliciesservice
           .AgentPolicy(this.getagentPolicyReq)
           .subscribe(async (data) => {

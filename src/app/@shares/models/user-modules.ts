@@ -22,3 +22,11 @@ export interface  customer{
     phone:string,
     creation: Date,
 }
+
+export interface QuotecustomerquryData {
+  firstname: string;
+  lastname: string;
+  phone: string;
+  email: string;
+  idDiapazon: string;
+}

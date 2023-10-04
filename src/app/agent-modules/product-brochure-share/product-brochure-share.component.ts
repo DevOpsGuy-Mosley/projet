@@ -93,7 +93,6 @@ productShare:ProductShare;
       if(this.sharebrochureResp.apistatus)
       {
         this.showTopCenter('success', 'Success', 'Quote Saved Successfully');
-       
       }
       else{
         this.dialogRef.close(ProductBrochureShareComponent);

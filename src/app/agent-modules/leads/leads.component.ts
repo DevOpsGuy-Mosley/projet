@@ -118,9 +118,7 @@ export class LeadsComponent implements OnInit {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.leadsList.length == 0) {
-        this.agentDtls = JSON.parse(
-          sessionStorage.getItem('agentdetails') || ''
-        );
+        
         this.getAllleadReq.agentCode = this.agentDtls.codedp;
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
         this.leadsservice
@@ -185,7 +183,7 @@ export class LeadsComponent implements OnInit {
           this.getAllleadResp = data;
           if (this.getAllleadResp.apistatus) {
             this.leadsList = this.getAllleadResp.leadDetailslist;
-            // this.leadsAllnewList = this.leadsList;
+            this.leadsAllnewList = this.leadsList;
             this.totalLeads = this.leadsList.length;
           }
         });

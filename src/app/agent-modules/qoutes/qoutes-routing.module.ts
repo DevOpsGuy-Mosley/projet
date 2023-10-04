@@ -28,39 +28,6 @@ const routes: Routes = [
         path: '', redirectTo: "GetQuote", pathMatch: "full"
       },
       { path: 'GetQuote', loadChildren: () => import('./getquote/getquote.module').then(m => m.GetquoteModule) },
-      // {
-      //   path: 'GetQuote',
-      //   component: QuoteGetquoteComponent,
-      //   children:[
-      //     {
-      //       path: 'quote-getquote-etudes',
-      //       component: QuoteGetquoteEtudesStepperComponent
-      //     },
-      //     {
-      //       path: 'quote-getquote-protecta',
-      //       component: QuoteGetquoteProtectaStepperComponent
-      //     },
-    
-      //     {
-      //       path: 'quote-getquote-solidas',
-      //       component: QuoteGetquoteSolidasStepperComponent
-      //     },
-      //     {
-      //       path: 'quote-getquote-retraite',
-      //       component: QuoteGetquoteRetraiteStepperComponent
-      //     },
-      //     {
-      //       path: 'quote-getquote-auto',
-      //       component: QuoteGetquoteAutoStepperComponent
-      //     },
-    
-      //     {
-      //       path: 'quote-getquote-apa',
-      //       component: QuoteGetquoteApaStepperComponent
-      //     },
-      //   ]
-      // },
-     
       {
         path: 'ManageQuotes',
         component: QuoteMngquoteComponent

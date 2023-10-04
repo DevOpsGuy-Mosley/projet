@@ -25,7 +25,6 @@ export class ProductBrochureComponent implements OnInit {
   }
  
   onShare(name:string,code:string){
-    
     this.productShare.productName=name;
     this.productShare.ProductCode=code;
     this.brochureShareServiceService.setShareProduct(this.productShare)

@@ -26,7 +26,6 @@ export class LifequotecalcServiceService {
 
 
   LifeQuoteCalcSave(vlue: SaveLifeQuoteValuesReq) {
-
     let urls = environment.serverUrl + "api/Quote/SaveCustomerQuotes";
     let response = this.http.post<SaveLifeQuoteValuesResp>(urls, vlue);
     return response;

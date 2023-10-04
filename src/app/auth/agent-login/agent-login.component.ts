@@ -74,8 +74,6 @@ export class AgentLoginComponent implements OnInit {
         if ( this.otpstatus) {
           this.otperrorcolor = 'black';
           this.authService.setGuardFlagPayment(this.loginResp.paymentFlag);
-          // sessionStorage.setItem('agentdetails', JSON.stringify(this.loginResp.agentDtls));
-      
           this.tokenStorageService.saveAccessToken(this.validateOtpResp.token)
    
           this.router.navigate(['/Dashboard']);

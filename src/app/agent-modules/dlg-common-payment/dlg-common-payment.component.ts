@@ -1,81 +1,86 @@
-import { Component, ElementRef, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { environment } from 'src/environments/environment';
-import { Errors } from '../models/commonDS';
-import { GetSycapaycontentReq, GetSycapaycontentResp, SycapayHtmlDetealis } from '../models/subscriptionDS';
-import { QuoteBuyServiceService } from '../services/quote-buy-service.service';
+import { Component, ElementRef, OnInit } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
+import { environment } from "src/environments/environment";
+import { Errors } from "../models/commonDS";
+import {
+  GetSycapaycontentReq,
+  GetSycapaycontentResp,
+  SycapayHtmlDetealis,
+} from "../models/subscriptionDS";
+import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
+import { JwtService } from "&app/@core/services/jwt-service";
 
 @Component({
-  selector: 'app-dlg-common-payment',
-  templateUrl: './dlg-common-payment.component.html',
-  styleUrls: ['./dlg-common-payment.component.scss']
+  selector: "app-dlg-common-payment",
+  templateUrl: "./dlg-common-payment.component.html",
+  styleUrls: ["./dlg-common-payment.component.scss"],
 })
 export class DlgCommonPaymentComponent implements OnInit {
-
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: ''
-  }
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
+  };
   sycapayHtmlDetealis: SycapayHtmlDetealis = {
-    url: '',
-    amount: '',
-    token: '',
-    sucessurl: '',
-    failureurl: '',
-    telephonno: '',
-    lastname: '',
-    firstname: '',
-    numcommande: '',
-    marchandid: '',
-    email: ''
-  }
+    url: "",
+    amount: "",
+    token: "",
+    sucessurl: "",
+    failureurl: "",
+    telephonno: "",
+    lastname: "",
+    firstname: "",
+    numcommande: "",
+    marchandid: "",
+    email: "",
+  };
   getSycapaycontentResp: GetSycapaycontentResp = {
-    token: '',
+    token: "",
     apiStatus: false,
     apiErrorDtls: this.errors,
-    htmlDetealis: this.sycapayHtmlDetealis
+    htmlDetealis: this.sycapayHtmlDetealis,
   };
   getSycapaycontentReq: GetSycapaycontentReq = {
-    customerEmail: '',
-    productCode: '',
-    serializeContents: '',
+    customerEmail: "",
+    productCode: "",
+    serializeContents: "",
     amount: 0,
-    mobileNo: '',
+    mobileNo: "",
     subscriptionProductType: 0,
-    paymentMethodType: 0
-  }
-  Url: string = '';
-  SucessUrl: string = '';
-  FailuerUrl: string = '';
+    paymentMethodType: 0,
+  };
+  Url: string = "";
+  SucessUrl: string = "";
+  FailuerUrl: string = "";
   download: boolean = false;
-  constructor(private dialog: MatDialog, private quoteservice: QuoteBuyServiceService, private el: ElementRef) {
-
-  }
+  constructor(
+    private dialog: MatDialog,
+    private quoteservice: QuoteBuyServiceService,
+    private el: ElementRef,
+    private jwtService: JwtService
+  ) {}
 
   ngOnInit(): void {
+    this.getUserInfos();
     this.getSycapaycontentResp = this.quoteservice.getSycapaycontentRespValue();
     this.sycapayHtmlDetealis = this.getSycapaycontentResp.htmlDetealis;
     this.getSycapaycontentReq = this.quoteservice.getSycapaycontentReqValue();
   }
-  ngAfterViewInit(): void {
-    let url = document.location.href;
-    const str = sessionStorage.getItem('agentdetails') || 'empty';
-    localStorage.setItem('agentdetails', str);
 
-    // action URL
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+    });
+  }
+  ngAfterViewInit(): void {
     let f = document.createElement("form");
     f.setAttribute("method", "post");
-    f.setAttribute(
-      "action",
-      this.sycapayHtmlDetealis.url
-    );
+    f.setAttribute("action", this.sycapayHtmlDetealis.url);
 
     //create hidden input elements
 
-    if (this.getSycapaycontentReq.paymentMethodType == 0)//MobileSycaPay
-    {
+    if (this.getSycapaycontentReq.paymentMethodType == 0) {
+      //MobileSycaPay
       let montant = document.createElement("input");
       montant.type = "hidden";
       montant.name = "montant";
@@ -92,8 +97,9 @@ export class DlgCommonPaymentComponent implements OnInit {
       let urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlechec";
-     urlechec.value = environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
-     // urlechec.value = "https://localhost:44330/" + this.sycapayHtmlDetealis.failureurl;
+      urlechec.value =
+        environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
+      // urlechec.value = "https://localhost:44330/" + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
       let numcommande = document.createElement("input");
@@ -113,10 +119,8 @@ export class DlgCommonPaymentComponent implements OnInit {
       pname.name = "pname";
       pname.value = this.sycapayHtmlDetealis.lastname;
       f.appendChild(pname);
-
-    }
-    else if (this.getSycapaycontentReq.paymentMethodType == 1)//YUP
-    {
+    } else if (this.getSycapaycontentReq.paymentMethodType == 1) {
+      //YUP
       let montant = document.createElement("input");
       montant.type = "hidden";
       montant.name = "amount";
@@ -132,7 +136,8 @@ export class DlgCommonPaymentComponent implements OnInit {
       let urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlc";
-      urlechec.value = environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
+      urlechec.value =
+        environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
       let numcommande = document.createElement("input");
@@ -144,12 +149,13 @@ export class DlgCommonPaymentComponent implements OnInit {
       let name = document.createElement("input");
       name.type = "hidden";
       name.name = "name";
-      name.value = this.sycapayHtmlDetealis.firstname + " " + this.sycapayHtmlDetealis.lastname;
+      name.value =
+        this.sycapayHtmlDetealis.firstname +
+        " " +
+        this.sycapayHtmlDetealis.lastname;
       f.appendChild(name);
-
-    }
-    else//visa and master
-    {
+    } //visa and master
+    else {
       let montant = document.createElement("input");
       montant.type = "hidden";
       montant.name = "amount";
@@ -165,7 +171,8 @@ export class DlgCommonPaymentComponent implements OnInit {
       let urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlc";
-      urlechec.value = environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
+      urlechec.value =
+        environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
       let numcommande = document.createElement("input");
@@ -199,10 +206,8 @@ export class DlgCommonPaymentComponent implements OnInit {
       f.appendChild(typpaie);
     }
 
-
-
     let token = document.createElement("input");
-    token.id="paymentToken";
+    token.id = "paymentToken";
     token.type = "hidden";
     token.name = "token";
     token.value = this.sycapayHtmlDetealis.token;
@@ -225,7 +230,7 @@ export class DlgCommonPaymentComponent implements OnInit {
     telephone.name = "telephone";
     telephone.value = this.sycapayHtmlDetealis.telephonno;
     f.appendChild(telephone);
-    document.body.appendChild(f);//Add the form to the body
+    document.body.appendChild(f); //Add the form to the body
 
     //console.log(f);
     f.submit();

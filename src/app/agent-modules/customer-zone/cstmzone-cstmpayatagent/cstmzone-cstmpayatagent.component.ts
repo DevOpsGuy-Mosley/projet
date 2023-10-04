@@ -12,6 +12,8 @@ import { CstmzoneCstmpayatagentSuccessmsgComponent } from '../cstmzone-cstmpayat
 
 import { SubscriptionServiceService } from '&app/agent-modules/services/subscription-service.service';
 import { CheckAgencyPolicyReq, CheckAgencyPolicyResp, PaymentUpdateAgencyReq, PaymentUpdateAgencyResp } from '&app/agent-modules/models/subscriptionDS';
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 
 @Component({
   selector: 'app-cstmzone-cstmpayatagent',
@@ -33,17 +35,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     checkAgencyPolicyRespobj: new CheckAgencyPolicyResp(),
     date: '',
   };
-  agentDetails: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDetails:UserModels;
   paymentUpdateAgencyResp: PaymentUpdateAgencyResp;
 
   hideform: boolean = false;
@@ -80,22 +72,26 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private authService: AuthService,
     private router: Router,
     private datepipe: DatePipe,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
+    private jwtService: JwtService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    this.agentDetails = this.authService.getrepresentativeAgentDetails();
-    console.log('accessToken',!!localStorage.getItem('accessToken'))
     if ( !!localStorage.getItem('accessToken')) {
-      let str = sessionStorage.getItem('agentdetails') || '';
-      // this.agentDetails = JSON.parse(str);
+      this.getUserInfos();
     } else {
       this.router.navigate(['Login']);
     }
     this.myFormCstmPayAtAgent.patchValue({
       agencycodeFormControl: this.agentDetails.codeAgency,
+    });
+  }
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDetails = userInfo;
     });
   }
 

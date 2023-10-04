@@ -1,3 +1,5 @@
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
@@ -9,30 +11,24 @@ import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 })
 export class QuoteMngquoteBuyAutoAgentinfoComponent implements OnInit {
   hideRequired: boolean = true;
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: ''
-  };
+  agentDtls:UserModels
 
   fgrpBuyAgentInfo=this.formBuilder.group({
     txtAgentcode: new FormControl (''),
   });
-  constructor(private formBuilder: FormBuilder) { }
+  constructor(private formBuilder: FormBuilder,private jwtService: JwtService) { }
 
   ngOnInit(): void {
-
-    this.agentDtls=JSON.parse(sessionStorage.getItem('agentdetails') || '' );
+    this.getUserInfos();
     this.fgrpBuyAgentInfo.patchValue({
       txtAgentcode:this.agentDtls.codedp
   });
   
 }
 
+getUserInfos() {
+  this.jwtService.getUserInfos().subscribe((userInfo) => {
+    this.agentDtls = userInfo;
+  });
+}
 }

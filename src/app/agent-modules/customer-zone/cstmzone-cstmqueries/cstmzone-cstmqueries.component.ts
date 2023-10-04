@@ -13,6 +13,9 @@ import {
 } from '&app/agent-modules/models/InfoServiceDS';
 import { InfoserviceServiceService } from '&app/agent-modules/services/infoservice-service.service';
 import { QueryServiceService } from '&app/agent-modules/services/query-service.service';
+import { QUERISlIST } from '&app/@shares/fakeData/queriesList';
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
 
 @Component({
   selector: 'app-cstmzone-cstmqueries',
@@ -23,19 +26,9 @@ import { QueryServiceService } from '&app/agent-modules/services/query-service.s
 export class CstmzoneCstmqueriesComponent implements OnInit {
   maxDate: Date;
   hideRequired: boolean = false;
-  agentDtls: RepresentativeAgentDto = {
-    id: 0,
-    codedp: '',
-    nameagent: '',
-    phone: '',
-    email: '',
-    typeAgent: '',
-    active: false,
-    nomPS: '',
-    codeAgency: '',
-  };
+  agentDtls: UserModels;
   queriesDetails: QueriesDetails[] = [];
-  searchqueriesDetails: QueriesDetails[] = [];
+  searchqueriesDetails: QueriesDetails[] = QUERISlIST;
   queriesListParam: QueriesListParam = {
     date: '',
   };
@@ -51,12 +44,20 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     private datepipe: DatePipe,
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
-    private queryServiceService: QueryServiceService
+    private queryServiceService: QueryServiceService,
+    private jwtService: JwtService
   ) {}
 
   ngOnInit(): void {
+    this.getUserInfos();
     this.maxDate = new Date();
     this.maxDate.setDate(this.maxDate.getDate());
+  }
+
+  getUserInfos() {
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
+    });
   }
 
   onCreateQuery() {
@@ -64,8 +65,6 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
   }
 
   onClickSearch(value: string) {
-    console.log('input', value);
-
     let date: Date = this.myFormCustomerQueries.value.dateFormControl;
     this.queriesListParam.date =
       this.datepipe.transform(date, 'yyyy-MM-dd') || '';
@@ -86,7 +85,6 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
   }
   chkShowall(chkshowall: any) {
     if (chkshowall == true) {
-      this.agentDtls = JSON.parse(sessionStorage.getItem('agentdetails') || '');
       this.queriesListParam.date = '';
       this.infoservice
         .QueriesList(this.queriesListParam)
@@ -100,7 +98,6 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
           let succssmesage =
             this.searchqueriesDetails.length + ' Records Found ';
           this.showTopCenter('success', 'Success', succssmesage);
-          console.log(this.searchqueriesDetails);
           this.queryServiceService.setQueryDetails(this.queriesDetailsRep);
         });
     } else if (chkshowall == false) {
@@ -121,6 +118,5 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     this.dialog.open(CstmzoneCstmqueriesViewComponent, { width: '100%' });
     this.queryServiceService.setQueryDetails(this.queriesDetailsRep);
     this.queryServiceService.setReqId(requestID);
-    console.log(requestID);
   }
 }

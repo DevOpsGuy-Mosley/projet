@@ -38,7 +38,6 @@ export class AgentModulesComponent implements OnInit {
         .GetPdtDetails()
         .subscribe(async (data) => {
           this.dMWAllProductsDetailsResp = data;
-          console.log("dMWAllProductsDetailsResp",this.dMWAllProductsDetailsResp)
         });
     } else {
       this.router.navigate(['Login']);
