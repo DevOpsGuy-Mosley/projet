@@ -11,6 +11,7 @@ import { EMPTY, Observable, catchError, finalize, throwError } from 'rxjs';
 import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
 import * as crypto from 'crypto-js';
 import { JwtService } from '&app/@core/services/jwt-service';
+import { AuthService } from '&app/Service/auth.service';
 
 @Injectable({
   providedIn: 'root',
@@ -19,7 +20,8 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   constructor(
     public loaderSrvice: BasicLoaderService,
     private tokenStorageService: TokenStorageService,
-    private jwtService:JwtService
+    private jwtService:JwtService,
+    private authService:AuthService
   ) {}
 
   intercept(
@@ -28,18 +30,25 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
-    const accessToken = this.tokenStorageService.getAccessToken();
-    this.jwtService.decodeToken(accessToken)
-    if (accessToken) {
+
+     const hasAuth = localStorage.getItem("AUTH")
+ 
+    if (hasAuth==="IS_AUTHEN") {
       req = req.clone({
         setHeaders: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${accessToken}`,
         },
       });
+      return next.handle(req)
+      .pipe((s) => this.handleErrors(s, req.url))
+    }else{
+        return next.handle(req).pipe(
+        finalize(
+          ()=>{
+            this.loaderSrvice.isLoading.next(false);
+            this.loaderSrvice.isHeadnavVisible.next(true);
+          }))
     }
-    return next.handle(req)
-    .pipe((s) => this.handleErrors(s, req.url))
   }
 
   private handleErrors(
@@ -47,21 +56,21 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     urlPath: string
   ): Observable<HttpEvent<unknown>> {
     return source.pipe(
-      finalize(() => {
-        this.loaderSrvice.isLoading.next(false);
-        this.loaderSrvice.isHeadnavVisible.next(true);
-      }),
       catchError((error: HttpErrorResponse) => {
         if (error.status === 401 && !urlPath.includes('/Auth/')) {
           return this.handle401();
         }
         return throwError(() => error);
-      })
+      }),
+      finalize(() => {
+        this.loaderSrvice.isLoading.next(false);
+        this.loaderSrvice.isHeadnavVisible.next(true);
+      }),
     );
   }
 
   private handle401(): Observable<HttpEvent<unknown>> {
-    this.tokenStorageService.removeTokens();
+   this.authService.logout()
     return EMPTY;
   }
 

@@ -3,7 +3,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageService } from 'primeng/api';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { CstmzoneCstmqueriesCrtqueryComponent } from '../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component';
 import { CstmzoneCstmqueriesViewComponent } from '../cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component';
 import {
@@ -28,7 +27,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
   hideRequired: boolean = false;
   agentDtls: UserModels;
   queriesDetails: QueriesDetails[] = [];
-  searchqueriesDetails: QueriesDetails[] = QUERISlIST;
+  searchqueriesDetails: QueriesDetails[] = [];
   queriesListParam: QueriesListParam = {
     date: '',
   };
@@ -55,6 +54,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
   }
 
   getUserInfos() {
+    this.jwtService.decodeToken(localStorage.getItem("accessToken")!)
     this.jwtService.getUserInfos().subscribe((userInfo) => {
       this.agentDtls = userInfo;
     });
@@ -74,7 +74,6 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
       .subscribe(async (data) => {
         this.queriesDetailsRep = data;
         this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
-        this.searchqueriesDetails = [];
         this.searchqueriesDetails = this.queriesDetails;
 
         let succssmesage = this.searchqueriesDetails.length + ' Records Found ';
@@ -83,6 +82,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
         this.queryServiceService.setQueryDetails(this.queriesDetailsRep);
       });
   }
+
   chkShowall(chkshowall: any) {
     if (chkshowall == true) {
       this.queriesListParam.date = '';

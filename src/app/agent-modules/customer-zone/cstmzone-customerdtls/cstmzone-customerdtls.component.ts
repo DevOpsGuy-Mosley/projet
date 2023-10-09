@@ -28,7 +28,7 @@ import { JwtService } from '&app/@core/services/jwt-service';
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = CUSTOMER;
+  customernewdetails: CustomerDetails[] = [];
   getcustomersreq: GetCustomersReq = {
     agentEmail: '',
     customerDiapazonId: '',
@@ -61,6 +61,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   }
 
   getUserInfos() {
+    this.jwtService.decodeToken(localStorage.getItem("accessToken")!)
     this.jwtService.getUserInfos().subscribe((userInfo) => {
       this.agentDtls = userInfo;
     });

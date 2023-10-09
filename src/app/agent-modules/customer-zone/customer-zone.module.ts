@@ -22,9 +22,7 @@ import { HttpLoaderFactory, TranslationService } from '&app/@core/utils';
 import { MatTableModule } from '@angular/material/table';
 import { TableModule } from 'primeng/table';
 import { RouterModule } from '@angular/router';
-import { BrowserModule } from '@angular/platform-browser';
 import { CustomerZoneComponent } from './customer-zone.component';
-import { JwtService } from '&app/@core/services/jwt-service';
 
 @NgModule({
   declarations: [

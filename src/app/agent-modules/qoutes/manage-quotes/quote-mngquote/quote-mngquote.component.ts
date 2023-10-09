@@ -1,35 +1,32 @@
-import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
-import { ActivatedRoute, Params, Router } from "@angular/router";
-import { MessageService } from "primeng/api";
-import { Table } from "primeng/table";
-import { Subscription } from "rxjs";
-import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormControl } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Params, Router } from '@angular/router';
+import { MessageService } from 'primeng/api';
+import { Table } from 'primeng/table';
+import { Subscription } from 'rxjs';
 
-import { QuoteGetquoteProtectaConcludepopupComponent } from "../getquote/quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component";
-import { DlgCommonPaymentFailerstatusComponent } from "&app/agent-modules/dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
-import { DlgCommonPaymentStatusComponent } from "&app/agent-modules/dlg-common-payment-status/dlg-common-payment-status.component";
+import { QuoteGetquoteProtectaConcludepopupComponent } from '../../getquote/quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component';
+import { DlgCommonPaymentFailerstatusComponent } from '&app/agent-modules/dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component';
+import { DlgCommonPaymentStatusComponent } from '&app/agent-modules/dlg-common-payment-status/dlg-common-payment-status.component';
 import {
   CustomerReq,
   CustomerResp,
   CustomerDS,
-} from "&app/agent-modules/models/CustomerDS";
+} from '&app/agent-modules/models/CustomerDS';
 import {
   ApaQuoteCalcResp,
   ViewAutoQuoteResp,
   ViewMotorcycleQuoteResp,
-} from "&app/agent-modules/models/NonLifeQuoteDs";
+} from '&app/agent-modules/models/NonLifeQuoteDs';
 import {
   AZProductSubConcludeReq,
   AZProductSubConcludeResp,
-} from "&app/agent-modules/models/ProtectaConcludeDS";
-import { Errors } from "&app/agent-modules/models/commonDS";
-import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
-import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
-import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { QuoteProtectaConcludeServiceService } from "&app/agent-modules/services/quote-protecta-conclude-service.service";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+} from '&app/agent-modules/models/ProtectaConcludeDS';
+import { Errors } from '&app/agent-modules/models/commonDS';
+import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
+import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
+import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import {
   QuoteDetailsReq,
   QuoteDetailsResp,
@@ -38,7 +35,7 @@ import {
   ViewLifeQuoteResp,
   ViewprotectaQuoteResp,
   ViewapaQuoteResp,
-} from "&app/agent-modules/models/QuotesDS";
+} from '&app/agent-modules/models/QuotesDS';
 import {
   BuypolicyDocuments,
   Payment,
@@ -46,25 +43,37 @@ import {
   ConcludSubsLife,
   GetPurchasePolicyDetailsReq,
   GetPurchasePolicyDetailsResp,
-} from "&app/agent-modules/models/subscriptionDS";
-import { JwtService } from "&app/@core/services/jwt-service";
-import { UserModels } from "&app/@shares";
+} from '&app/agent-modules/models/subscriptionDS';
+import { JwtService } from '&app/@core/services/jwt-service';
+import { UserModels } from '&app/@shares';
+import { QUOTE_DETAILS } from '&app/@shares/fakeData/qoute-list';
+
+interface QuoteBuyData {
+  customerName: string;
+  productName: string;
+  quoteID: number;
+  customerID: number;
+  emailID: string;
+  pdtcode: number;
+  guaranteedCapital: string;
+}
 
 @Component({
-  selector: "app-quote-mngquote",
-  templateUrl: "./quote-mngquote.component.html",
-  styleUrls: ["./quote-mngquote.component.scss"],
+  selector: 'app-quote-mngquote',
+  templateUrl: './quote-mngquote.component.html',
+  styleUrls: ['./quote-mngquote.component.scss'],
   providers: [MessageService],
 })
 export class QuoteMngquoteComponent implements OnInit {
   customerReq: CustomerReq = {
     customerId: 0,
   };
+
   customerResp: CustomerResp;
   customerDS: CustomerDS;
 
   quoteDetailsReq: QuoteDetailsReq = {
-    agentCode: "",
+    agentCode: '',
   };
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
@@ -72,10 +81,10 @@ export class QuoteMngquoteComponent implements OnInit {
   quotenewDetailsList: QuoteDetails[] = [];
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
-    quoteid: "",
-    customerid: "",
-    customerEmail: "",
-    agentcode: "",
+    quoteid: '',
+    customerid: '',
+    customerEmail: '',
+    agentcode: '',
   };
   viewLifeQuoteResp: ViewLifeQuoteResp;
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
@@ -92,64 +101,67 @@ export class QuoteMngquoteComponent implements OnInit {
   expiringcount: number = 0;
   expiredcount: number = 0;
   myFormCustomerSrch = this.formBuilder.group({
-    searchFormControl: new FormControl(""),
+    searchFormControl: new FormControl(''),
   });
   datavisibilty: boolean = false;
   buypolicyDocuments: BuypolicyDocuments = {
     files: [],
-    sign: "",
+    sign: '',
   };
   payment: Payment = {
-    paymentID: "",
+    paymentID: '',
     amount: 0,
-    date: "",
-    status: "",
-    channelCode: "",
+    date: '',
+    status: '',
+    channelCode: '',
   };
+
   lifeSubscriptionRequest: LifeSubscriptionRequest = {
-    subscriberEmail: "",
+    subscriberEmail: '',
     planCode: 0,
-    bankCode: "",
-    bankBranchCode: "",
-    accountNumber: "",
+    bankCode: '',
+    bankBranchCode: '',
+    accountNumber: '',
     monthlyContribution: 0,
     annualDeathPremium: 0,
     guaranteedCapital: 0,
-    periodicity: "",
+    periodicity: '',
     durationOfContribution: 0,
     retirementAge: 0,
     insureds: [],
     beneficiaries: [],
     payment: this.payment,
-    representativeAgentCode: "",
+    representativeAgentCode: '',
   };
+
   concludSubsLife: ConcludSubsLife = {
-    cutomerEmailId: "",
-    quoteID: "",
-    docTypeName: "",
+    cutomerEmailId: '',
+    quoteID: '',
+    docTypeName: '',
     totalAmount: 0,
     productCode: 0,
     buypolicyDocuments: this.buypolicyDocuments,
     lifeSubscriptionRequestObj: this.lifeSubscriptionRequest,
   };
+
   errors: Errors = {
-    errorrCode: "",
-    actualError: "",
-    errorrTitle: "",
-    errorrMessage: "",
+    errorrCode: '',
+    actualError: '',
+    errorrTitle: '',
+    errorrMessage: '',
   };
   PurchasePolicyDetailsReq: GetPurchasePolicyDetailsReq = {
-    orderid: "",
+    orderid: '',
   };
   PurchasePolicyDetailsResp: GetPurchasePolicyDetailsResp = {
     paymentStatus: false,
-    contractNo: "",
+    contractNo: '',
     apiStatus: false,
     apiErrorDtls: this.errors,
   };
   aZProductSubConcludeReq: AZProductSubConcludeReq = {
-    customerEmail: "",
-    quoteID: "",
+    customerEmail: '',
+    quoteID: '',
   };
   aZProductSubConcludeResp: AZProductSubConcludeResp;
 
@@ -157,8 +169,8 @@ export class QuoteMngquoteComponent implements OnInit {
   page: number;
   sub: Subscription;
   oderID: string;
-  searchinput: string = "";
-  quoteid: string = "";
+  searchinput: string = '';
+  quoteid: string = '';
   protectavalidation: number;
 
   constructor(
@@ -168,9 +180,7 @@ export class QuoteMngquoteComponent implements OnInit {
     private router: Router,
     private messageService: MessageService,
     private customerservice: CustomerServiceService,
-    private nonlifeapaservice: NonlifequotecalcapaServiceService,
     private quoteBuyService: QuoteBuyServiceService,
-    private protectaService: QuoteProtectaConcludeServiceService,
     private route: ActivatedRoute,
     private jwtService: JwtService
   ) {}
@@ -179,15 +189,25 @@ export class QuoteMngquoteComponent implements OnInit {
     this.getUserInfos();
     this.quoteDetailsReq.agentCode = this.agentDtls.codedp;
 
-    let quoteDetailsLists: QuoteDetails[] = [];
+    this.getQoutesList();
 
+    this.sub = this.route.queryParams.subscribe((params: Params) => {
+      this.oderID = params['oderid'] || '';
+    });
+  }
+
+  getUserInfos() {
+    this.jwtService.decodeToken(localStorage.getItem('accessToken')!);
+    this.jwtService.getUserInfos().subscribe((userInfo) => {
+      this.agentDtls = userInfo;
+    });
+  }
+
+  getQoutesList() {
     this.quoteservice
       .QuoteList(this.quoteDetailsReq)
       .subscribe(async (data) => {
         this.quoteDetailsResp = data;
-        console.log(this.quoteDetailsResp.expiringquoteCount);
-        quoteDetailsLists = this.quoteDetailsResp.quoteDetails;
-
         this.activecount = this.quoteDetailsResp.activequoteCount;
         this.totalcount = this.quoteDetailsResp.totalquoteCount;
         this.expiredcount = this.quoteDetailsResp.expiredquoteCount;
@@ -196,20 +216,44 @@ export class QuoteMngquoteComponent implements OnInit {
 
         this.quoteservice.setQuoteDetails(this.quoteDetailsResp);
       });
-
-    this.sub = this.route.queryParams.subscribe((params: Params) => {
-      this.oderID = params["oderid"] || "";
-    });
   }
 
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
+ 
+
+  handleDisplayBuy(quoteDetailsList: {
+    productName: string;
+    guaranteedCapital: number;
+  }): string {
+    return this.handleBuyClickCondition(quoteDetailsList) ? 'conclude' : 'buy';
+  }
+
+
+
+  onBuy(quoteBuyData: QuoteBuyData) {
+    const conditionData = {
+      productName: quoteBuyData.productName,
+      guaranteedCapital: Number(quoteBuyData.guaranteedCapital),
+    };
+    if (this.handleBuyClickCondition(conditionData)) {
+      this.onConclude(quoteBuyData.quoteID);
+    } else {
+      this.onSubscribe(quoteBuyData);
+    }
+  }
+
+  handleBuyClickCondition(quoteDetailsList: {
+    productName: string;
+    guaranteedCapital: number;
+  }): boolean {
+    const { productName, guaranteedCapital } = quoteDetailsList;
+    const amountToClose: number = 3000000;
+    return (
+      productName === 'AZ Assur Protecta' && guaranteedCapital > amountToClose
+    );
   }
 
   async ngAfterViewInit(): Promise<void> {
-    if (this.oderID != "") {
+    if (this.oderID != '') {
       this.PurchasePolicyDetailsReq.orderid = this.oderID;
       (
         await this.quoteBuyService.GetPurchasePolicyDetails(
@@ -223,15 +267,15 @@ export class QuoteMngquoteComponent implements OnInit {
               this.PurchasePolicyDetailsResp
             );
             this.dialog.open(DlgCommonPaymentStatusComponent, {
-              height: "60%",
-              width: "60%",
+              height: '60%',
+              width: '60%',
             });
           }
         },
         error: () => {
           this.dialog.open(DlgCommonPaymentFailerstatusComponent, {
-            height: "60%",
-            width: "60%",
+            height: '60%',
+            width: '60%',
           });
         },
       });
@@ -249,7 +293,6 @@ export class QuoteMngquoteComponent implements OnInit {
           .QuoteList(this.quoteDetailsReq)
           .subscribe(async (data) => {
             this.quoteDetailsResp = data;
-
             if (this.quoteDetailsResp.apiStatus) {
               this.quoteDetailsList = this.quoteDetailsResp.quoteDetails;
               this.quotenewDetailsList = this.quoteDetailsList;
@@ -266,15 +309,15 @@ export class QuoteMngquoteComponent implements OnInit {
 
   fnTableRecord(event: any, dt1: Table) {
     if (this.searchinput.length > 0) {
-      let succssmesage = event.filteredValue.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage); // count of displayed rows
+      let succssmesage = event.filteredValue.length + ' Records Found ';
+      this.showTopCenter('success', 'Success', succssmesage); // count of displayed rows
     }
   }
 
-  showTopCenter(severity: string = "info", summary: string, detail: string) {
+  showTopCenter(severity: string = 'info', summary: string, detail: string) {
     this.messageService.add({
-      key: "tc",
-      severity: "success",
+      key: 'tc',
+      severity: 'success',
       summary: summary,
       detail: detail,
       life: 1000,
@@ -286,55 +329,50 @@ export class QuoteMngquoteComponent implements OnInit {
     if (d) {
       table.reset();
       this.visibility = d;
-      // table._sortField = 'quoteNumber';
-      // table._sortOrder = -1;
       this.quoteDetailsList = this.quoteDetailsResp.quoteDetails;
       this.quotenewDetailsList = this.quoteDetailsList;
-      console.log(this.quotenewDetailsList);
 
-      let succssmesage = this.quotenewDetailsList.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
+      let succssmesage = this.quotenewDetailsList.length + ' Records Found ';
+      this.showTopCenter('success', 'Success', succssmesage);
     } else {
       this.visibility = d;
       this.quotenewDetailsList = [];
-      console.log(this.quotenewDetailsList);
     }
     this.datavisibilty = d;
   }
 
-  async onBuyClick(
-    customerName: any,
-    productName: string,
-    quoteID: any,
-    customerID: any,
-    emailID: string,
-    pdtcode: number,
-    gurantdcaptl: string
-  ) {
+  async onSubscribe(quoteBuyData: QuoteBuyData) {
+    const {
+      customerName,
+      emailID,
+      customerID,
+      quoteID,
+      productName,
+      pdtcode,
+      guaranteedCapital,
+    } = quoteBuyData;
 
-    sessionStorage.setItem("custmrname", customerName);
-    sessionStorage.setItem("mail", emailID);
-    sessionStorage.setItem("custmrid", customerID);
-    sessionStorage.setItem("quotid", quoteID);
-    sessionStorage.setItem("prodtcode", pdtcode.toString());
+    sessionStorage.setItem('custmrname', customerName);
+    sessionStorage.setItem('mail', emailID);
+    sessionStorage.setItem('custmrid', customerID?.toString());
+    sessionStorage.setItem('quotid', quoteID?.toString());
+    sessionStorage.setItem('prodtcode', pdtcode?.toString());
     this.customerReq.customerId = customerID;
-    sessionStorage.setItem("pdtname", productName);
-    sessionStorage.setItem("guarancaptl", gurantdcaptl);
+    sessionStorage.setItem('pdtname', productName);
+    sessionStorage.setItem('guarancaptl', guaranteedCapital);
 
     if (pdtcode == 11) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerID.toString();
-      this.viewLifeQuotesReq.quoteid = quoteID.toString();
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerID?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteID?.toString();
       this.quoteservice.setQuoteId(this.viewLifeQuotesReq.quoteid);
-
-      console.log(JSON.stringify(this.customerReq));
 
       (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
         async (data) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
-              "buyprotecta",
+              'buyprotecta',
               JSON.stringify(this.customerResp)
             );
 
@@ -347,25 +385,23 @@ export class QuoteMngquoteComponent implements OnInit {
                   this.viewprotectaQuoteResp
                 );
 
-                this.router.navigate(["Quotes/ManageQuotes/BuyQuoteProtecta"]);
+                this.router.navigate(['Quotes/ManageQuotes/BuyQuoteProtecta']);
               }
             });
           }
         }
       );
     } else if (pdtcode == 92) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerID.toString();
-      this.viewLifeQuotesReq.quoteid = quoteID.toString();
-
-      console.log(JSON.stringify(this.customerReq));
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerID?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
       (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
         async (data) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
-              "buysolidas",
+              'buysolidas',
               JSON.stringify(this.customerResp)
             );
 
@@ -376,23 +412,22 @@ export class QuoteMngquoteComponent implements OnInit {
               if (this.viewLifeQuoteResp.apistatus) {
                 this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
 
-                this.router.navigate(["Quotes/ManageQuotes/BuyQuotesSolidas"]);
+                this.router.navigate(['Quotes/ManageQuotes/BuyQuotesSolidas']);
               }
             });
           }
         }
       );
     } else if (pdtcode == 91) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerID.toString();
-      this.viewLifeQuotesReq.quoteid = quoteID.toString();
-      console.log(JSON.stringify(this.customerReq));
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerID?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteID?.toString();
       (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
         async (data) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
-              "buyetudes",
+              'buyetudes',
               JSON.stringify(this.customerResp)
             );
             (
@@ -402,22 +437,22 @@ export class QuoteMngquoteComponent implements OnInit {
               if (this.viewLifeQuoteResp.apistatus) {
                 this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
 
-                this.router.navigate(["Quotes/ManageQuotes/BuyQuotesEtudes"]);
+                this.router.navigate(['Quotes/ManageQuotes/BuyQuotesEtudes']);
               }
             });
           }
         }
       );
     } else if (pdtcode == 510) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerID.toString();
-      this.viewLifeQuotesReq.quoteid = quoteID.toString();
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerID?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
       (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
         async (data) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
-            sessionStorage.setItem("buyapa", JSON.stringify(this.customerResp));
+            sessionStorage.setItem('buyapa', JSON.stringify(this.customerResp));
 
             (
               await this.quoteservice.APAQuoteView(this.viewLifeQuotesReq)
@@ -427,19 +462,16 @@ export class QuoteMngquoteComponent implements OnInit {
                 await this.quoteservice.setApaQuoteDetails(
                   this.viewapaQuoteResp
                 );
-                console.log("ggg");
-                this.router.navigate(["Quotes/ManageQuotes/BuyQuoteApa"]);
+                this.router.navigate(['Quotes/ManageQuotes/BuyQuoteApa']);
               }
             });
           }
         }
       );
     } else if (pdtcode == 12) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerID.toString();
-      this.viewLifeQuotesReq.quoteid = quoteID.toString();
-
-      console.log(JSON.stringify(this.customerReq));
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerID?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
       (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
         async (data) => {
@@ -451,20 +483,20 @@ export class QuoteMngquoteComponent implements OnInit {
               this.viewLifeQuoteResp = data;
               if (this.viewLifeQuoteResp.apistatus) {
                 sessionStorage.setItem(
-                  "buyretraite",
+                  'buyretraite',
                   JSON.stringify(this.customerResp)
                 );
                 this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
-                this.router.navigate(["Quotes/ManageQuotes/BuyQuotesothrs"]);
+                this.router.navigate(['Quotes/ManageQuotes/BuyQuotesothrs']);
               }
             });
           }
         }
       );
     } else if (pdtcode == 500) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerID.toString();
-      this.viewLifeQuotesReq.quoteid = quoteID.toString();
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerID?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
       (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
         async (data) => {
@@ -482,16 +514,16 @@ export class QuoteMngquoteComponent implements OnInit {
                   this.viewAutoQuoteResp
                 );
 
-                this.router.navigate(["Quotes/ManageQuotes/BuyQuoteAuto"]);
+                this.router.navigate(['Quotes/ManageQuotes/BuyQuoteAuto']);
               }
             });
           }
         }
       );
     } else if (pdtcode == 505) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerID.toString();
-      this.viewLifeQuotesReq.quoteid = quoteID.toString();
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerID?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
       (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
         async (data) => {
@@ -509,7 +541,7 @@ export class QuoteMngquoteComponent implements OnInit {
                   this.viewAutoQuoteResp
                 );
 
-                this.router.navigate(["Quotes/ManageQuotes/BuyQuoteAuto"]);
+                this.router.navigate(['Quotes/ManageQuotes/BuyQuoteAuto']);
               }
             });
           }
@@ -526,9 +558,9 @@ export class QuoteMngquoteComponent implements OnInit {
     pdtcode: number
   ) {
     if (pdtcode == 91) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerid.toString();
-      this.viewLifeQuotesReq.quoteid = quoteid.toString();
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerid?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteid?.toString();
 
       (
         await this.quoteservice.LifeQuotesView(this.viewLifeQuotesReq)
@@ -536,15 +568,13 @@ export class QuoteMngquoteComponent implements OnInit {
         this.viewLifeQuoteResp = data;
         if (this.viewLifeQuoteResp.apistatus) {
           this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
-          this.router.navigate(["Quotes/ManageQuotes/ViewEtudes"]);
+          this.router.navigate(['Quotes/ManageQuotes/ViewEtudes']);
         }
       });
     } else if (pdtcode == 92) {
-      this.viewLifeQuotesReq.customerEmail = "";
-      this.viewLifeQuotesReq.customerid = customerid.toString();
-      this.viewLifeQuotesReq.quoteid = quoteid.toString();
-
-      console.log(JSON.stringify(this.viewLifeQuotesReq));
+      this.viewLifeQuotesReq.customerEmail = '';
+      this.viewLifeQuotesReq.customerid = customerid?.toString();
+      this.viewLifeQuotesReq.quoteid = quoteid?.toString();
 
       (
         await this.quoteservice.LifeQuotesView(this.viewLifeQuotesReq)
@@ -552,15 +582,13 @@ export class QuoteMngquoteComponent implements OnInit {
         this.viewLifeQuoteResp = data;
         if (this.viewLifeQuoteResp.apistatus) {
           this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
-          this.router.navigate(["Quotes/ManageQuotes/ViewSolidas"]);
+          this.router.navigate(['Quotes/ManageQuotes/ViewSolidas']);
         }
       });
     } else if (pdtcode == 12) {
-      this.viewLifeQuotesReq.customerEmail = "";
+      this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
-
-      console.log(JSON.stringify(this.viewLifeQuotesReq));
 
       (
         await this.quoteservice.LifeQuotesView(this.viewLifeQuotesReq)
@@ -568,11 +596,11 @@ export class QuoteMngquoteComponent implements OnInit {
         this.viewLifeQuoteResp = data;
         if (this.viewLifeQuoteResp.apistatus) {
           this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
-          this.router.navigate(["Quotes/ManageQuotes/ViewRetraite"]);
+          this.router.navigate(['Quotes/ManageQuotes/ViewRetraite']);
         }
       });
     } else if (pdtcode == 11) {
-      this.viewLifeQuotesReq.customerEmail = "";
+      this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
 
@@ -582,12 +610,11 @@ export class QuoteMngquoteComponent implements OnInit {
         this.viewprotectaQuoteResp = data;
         if (this.viewprotectaQuoteResp.apistatus) {
           this.quoteservice.setProtectaQuoteDetails(this.viewprotectaQuoteResp);
-          this.router.navigate(["Quotes/ManageQuotes/ViewProtecta"]);
+          this.router.navigate(['Quotes/ManageQuotes/ViewProtecta']);
         }
       });
     } else if (pdtcode == 510) {
-      console.log("apacheck1");
-      this.viewLifeQuotesReq.customerEmail = "";
+      this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
 
@@ -595,30 +622,27 @@ export class QuoteMngquoteComponent implements OnInit {
         async (data) => {
           this.viewapaQuoteResp = data;
           if (this.viewapaQuoteResp.apistatus) {
-            console.log("apacheck2");
             this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
-            this.router.navigate(["Quotes/ManageQuotes/ViewApa"]);
+            this.router.navigate(['Quotes/ManageQuotes/ViewApa']);
           }
         }
       );
     } else if (pdtcode == 500) {
-      this.viewLifeQuotesReq.customerEmail = "";
+      this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
 
       (await this.quoteservice.AutoQuoteView(this.viewLifeQuotesReq)).subscribe(
         async (data) => {
           this.viewAutoQuoteResp = data;
-          console.log("auto", this.viewAutoQuoteResp);
           if (this.viewAutoQuoteResp.apistatus) {
-            console.log("apacheck2");
             this.quoteservice.setAutoQuoteDetails(this.viewAutoQuoteResp);
-            this.router.navigate(["Quotes/ManageQuotes/ViewAuto"]);
+            this.router.navigate(['Quotes/ManageQuotes/ViewAuto']);
           }
         }
       );
     } else if (pdtcode == 505) {
-      this.viewLifeQuotesReq.customerEmail = "";
+      this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
 
@@ -626,20 +650,17 @@ export class QuoteMngquoteComponent implements OnInit {
         await this.quoteservice.MotorQuoteView(this.viewLifeQuotesReq)
       ).subscribe(async (data) => {
         this.viewMotorcycleQuoteResp = data;
-        console.log("auto", this.viewMotorcycleQuoteResp);
         if (this.viewMotorcycleQuoteResp.apistatus) {
-          console.log("apacheck2");
           this.quoteservice.setMotorQuoteDetails(this.viewMotorcycleQuoteResp);
-          this.router.navigate(["Quotes/ManageQuotes/ViewMotor"]);
+          this.router.navigate(['Quotes/ManageQuotes/ViewMotor']);
         }
       });
     }
   }
 
-  async onConclude(quoteid: string) {
-    this.aZProductSubConcludeReq.quoteID = quoteid;
-    this.aZProductSubConcludeReq.customerEmail = "";
-
+  async onConclude(quoteid: number) {
+    this.aZProductSubConcludeReq.quoteID = quoteid?.toString();
+    this.aZProductSubConcludeReq.customerEmail = '';
 
     (
       await this.quoteservice.ConcludeProtectaSubscription(

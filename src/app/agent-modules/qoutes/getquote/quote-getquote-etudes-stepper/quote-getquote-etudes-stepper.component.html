@@ -35,7 +35,6 @@
       </button>
       <button
         mat-flat-button
-        *ngIf="this.quote == true"
         type="submit"
         class="savebtn col-md-1"
         style="margin-top: 5%"
@@ -43,14 +42,14 @@
       >
         {{ "save" | translate }}
       </button>
-      <button
+      <!-- <button
         mat-flat-button
         type="submit"
         class="savesharebtn col-md-1"
         style="margin-top: 5%"
       >
         {{ "save_share" | translate }}
-      </button>
+      </button> -->
     </div>
   </mat-step>
 </mat-horizontal-stepper>

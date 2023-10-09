@@ -3,12 +3,15 @@ import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { agentLoginReq, AgentActivateResp, GenerateOTPInfo, ValidateOtpReq, ValidateOtpResp, AgentLoginResp, RepresentativeAgentDto } from '../Model/authModelDS';
 import { TokenStorageService } from '&app/@core/services';
+import { BehaviorSubject, Observable, map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   bPaymentflag:boolean=false;
+
+  isLoginSubject  = new BehaviorSubject<boolean>(false)
   
   representativeAgentDetails: RepresentativeAgentDto = {
     id: 0,
@@ -44,7 +47,13 @@ export class AuthService {
 
   async ValidateOTP(vlue: ValidateOtpReq) {
     let urls = environment.serverUrl + "api/Auth/ValidateOTP";
-    let response = this.http.post<ValidateOtpResp>(urls, vlue);
+    let response = this.http.post<ValidateOtpResp>(urls, vlue).pipe(
+      map(validateOtpResp=>{
+         const {apiStatus,otpStatus} = validateOtpResp
+
+         this.isLoginSubject.next(apiStatus && otpStatus);
+      return validateOtpResp
+    }));
     return response;
   }
 
@@ -53,6 +62,11 @@ export class AuthService {
     let response = this.http.post<AgentLoginResp>(urls, vlue);
     return response;
   }
+
+  
+  public isLogin (): Observable<boolean> {
+    return this.isLoginSubject.asObservable()
+}
 
   setrepresentativeAgentDetails(representativeAgentDetails: RepresentativeAgentDto) {
     this.representativeAgentDetails = representativeAgentDetails;
@@ -71,9 +85,9 @@ export class AuthService {
     return this.bPaymentflag;
   }
 
- 
-
   logout(){
+    localStorage.removeItem("AUTH")
+    this.isLoginSubject.next(false);
     sessionStorage.removeItem('agentdetails');
     this.tokenStorageService.removeTokens()
   }

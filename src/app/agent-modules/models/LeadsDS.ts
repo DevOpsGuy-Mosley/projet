@@ -31,6 +31,38 @@ export interface AddleadInfo {
   firstContactDate: string;
   lastRecallDate: string;
 }
+
+export interface LeadsModels {
+  comments:string;
+  companyName: string;
+  dateforContact: string;
+  dob: string;
+  emailID: string;
+  estimatedMonthlyBudget: string;
+  firstContactDate: string;
+  firstName: string;
+  languagePreference:string;
+  lastName:string;
+  lastRecallDate:string;
+  leadID: string;
+  maritalStatus:string;
+  nameOtherInsurer: string;
+  nextRenewal: string;
+  numberChildrenCharge:string;
+  otherInsurer: '';
+  phoneNumber: string;
+  productInterested:string;
+  productInterested1:string;
+  productInterested2: string;
+  productInterested3: string;
+  productOtherInsurer: string;
+  profession: string;
+  property:string;
+  sex: string;
+  status: string;
+  timeforContact:string;
+  title: string;
+}
 export interface AddleadResp {
   apistatus: boolean;
   apiErrorDtls: Errors;
@@ -49,7 +81,7 @@ export interface GetAllleadReq {
 }
 
 export interface GetAllleadResp {
-  leadDetailslist: AddleadInfo[];
+  leadDetailslist: LeadsModels[];
   apistatus: boolean;
   apiErrorDtls: Errors;
 }

@@ -1,6 +1,6 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { AddleadInfo, AddleadResp } from '../../models/LeadsDS';
@@ -14,7 +14,53 @@ import { LeadsserviceService } from '../../services/leadsservice.service';
   providers: [DatePipe],
 })
 export class LeadsAddleadComponent implements OnInit {
-  // productList: string = ['AZ Assur Etudes', 'AZ Assur Solidas', 'AZ Assur Retraite', 'AZ Assur APA', 'AZ Assur Protecta', 'AZ Assurance Auto'];
+  productList: string[] = [
+    'AZ Assistance Voyage',
+    'AZ Assur Etudes',
+    'AZ Assur Solidas',
+    'AZ Assur Retraite',
+    'AZ Assur Santé',
+    'AZ Assurance Scolaire',
+    'AZ Bancassurance',
+    'AZ MR Pro',
+    'AZ Assur APA',
+    'AZ Assur Protecta',
+    'AZenLife',
+    'AZ Flotte Auto',
+    'AZ Tous Risques Chantier',
+    'AZ Multrisque Habitation',
+    'AZ Assur Homme Clé',
+    'AZ Assurance Transport',
+    'AZ Prévoyance Décès Entreprises',
+    'AZ Retraite Entreprise',
+    'AZ Assur IFC',
+    'AZ Assurance Auto',
+  ];
+
+  otherProductList: string[] = [
+    'Assistance Voyage',
+    'Assurance Etudes',
+    'Assurance Décès',
+    'Assurance Epargne',
+    'Assurance Santé',
+    'Assurance Scolaire',
+    'BancAssurance',
+    'Assurance Auto',
+    'Multirisque Habitation',
+    'Assurance Homme Clé',
+    'Assurance IFC',
+    'MR Pro',
+    'Flotte Auto',
+    'Tous Risques Chantier',
+    'Assurance Transport',
+    'Prévoyance Décès Entreprises',
+    'Retraite Entreprise',
+     'APA Entreprise',
+     'Santé Entreprise',
+     'Autre'
+  ];
+  
+  maritalStatus: string[] = ['single', 'married', 'divorced'];
   time: any;
   otherinsurerselection: string;
   addleadInfo: AddleadInfo = {
@@ -50,33 +96,7 @@ export class LeadsAddleadComponent implements OnInit {
   };
   addleadResp: AddleadResp;
 
-  FGAddLead = this.formBuilder.group({
-    txtFirstName: new FormControl('', [Validators.required]),
-    txtLastName: new FormControl('', [Validators.required]),
-    txtPhoneNo: new FormControl('', [Validators.required]),
-    ddnGender: new FormControl(''),
-    txtmail: new FormControl('', [Validators.required]),
-    txtProfession: new FormControl(''),
-    txtCompany: new FormControl(''),
-    ddnMaritalStatus: new FormControl(''),
-    txtNoOfChildren: new FormControl(''),
-    txtMonthBudget: new FormControl(''),
-    txtProperty: new FormControl(''),
-    txtOtherInsurer: new FormControl(''),
-    txtNameOtherInsurer: new FormControl(''),
-    ddnProductOtherInsurer: new FormControl(''),
-    dateNextRenewal: new FormControl(''),
-    ddnProduct1: new FormControl(''),
-    ddnProduct2: new FormControl(''),
-    ddnProduct3: new FormControl(''),
-    dateFirstContact: new FormControl(''),
-    dateLastRenewal: new FormControl(''),
-    timeContact: new FormControl(''),
-    ddnStatus: new FormControl(''),
-    dateNextContact: new FormControl(''),
-    datedob: new FormControl(''),
-    txtComent: new FormControl(''),
-  });
+  leadAddForm: FormGroup;
   hideRequired: boolean = true;
 
   constructor(
@@ -87,90 +107,118 @@ export class LeadsAddleadComponent implements OnInit {
     private formBuilder: FormBuilder,
     private leadsservice: LeadsserviceService
   ) {
+    this.handleLeadAddForm();
     this.dateAdapter.setLocale('en-GB');
   }
 
-  ngOnInit(): void {
-    //   this.FGAddLead.valueChanges.subscribe(form=>{
-    //     if(form.txtMonthBudget){
-    //       this.FGAddLead.patchValue({
-    //         txtMonthBudget: this.currencypipe.transform(form.txtMonthBudget.replace(/\D/g,''),'CAD','','1.0-0','fr')
-    //       },{emitEvent: false});
-    //   }
-    // });
-  }
+  ngOnInit(): void {}
 
   onCancel() {
     this.dialogRef.close(LeadsAddleadComponent);
   }
 
+  trackMaritalStatus(index: number) {
+    return index;
+  }
+
+  leadTrackBy(index: number) {
+    return index;
+  }
   otherInsurerSelection(value: any) {
     this.otherinsurerselection = value;
   }
+
   async btnAddLead() {
-    let dateNextContact: Date = this.FGAddLead.value.dateNextContact;
+    console.log('leadAddForm.value', this.leadAddForm.value);
+    let dateNextContact: Date = this.leadAddForm.value.dateNextContact;
     this.addleadInfo.dateforContact =
       this.datepipe.transform(dateNextContact, 'dd-MM-yyyy') || '';
 
-    let dateNextRenewal: Date = this.FGAddLead.value.dateNextRenewal;
+    let dateNextRenewal: Date = this.leadAddForm.value.dateNextRenewal;
     this.addleadInfo.nextRenewal =
       this.datepipe.transform(dateNextRenewal, 'dd-MM-yyyy') || '';
 
-    let dateFirstContact: Date = this.FGAddLead.value.dateFirstContact;
+    let dateFirstContact: Date = this.leadAddForm.value.dateFirstContact;
     this.addleadInfo.firstContactDate =
       this.datepipe.transform(dateFirstContact, 'dd-MM-yyyy') || '';
 
-    let dateLastRenewal: Date = this.FGAddLead.value.dateLastRenewal;
+    let dateLastRenewal: Date = this.leadAddForm.value.dateLastRenewal;
     this.addleadInfo.lastRecallDate =
       this.datepipe.transform(dateLastRenewal, 'dd-MM-yyyy') || '';
-    this.addleadInfo.firstName = this.FGAddLead.value.txtFirstName;
-    this.addleadInfo.lastName = this.FGAddLead.value.txtLastName;
-    this.addleadInfo.phoneNumber = this.FGAddLead.value.txtPhoneNo;
-    this.addleadInfo.emailID = this.FGAddLead.value.txtmail;
-    this.addleadInfo.timeforContact = this.FGAddLead.value.timeContact;
-    this.addleadInfo.status = this.FGAddLead.value.ddnStatus;
+    this.addleadInfo.firstName = this.leadAddForm.value.txtFirstName;
+    this.addleadInfo.lastName = this.leadAddForm.value.txtLastName;
+    this.addleadInfo.phoneNumber = this.leadAddForm.value.txtPhoneNo;
+    this.addleadInfo.emailID = this.leadAddForm.value.txtmail;
+    this.addleadInfo.timeforContact = this.leadAddForm.value.timeContact;
+    this.addleadInfo.status = this.leadAddForm.value.ddnStatus;
     // this.addleadInfo.productInterested=productselection.toString();
-    this.addleadInfo.comments = this.FGAddLead.value.txtComent;
+    this.addleadInfo.comments = this.leadAddForm.value.txtComent;
     this.addleadInfo.dOB = '';
     this.addleadInfo.languagePreference = '';
     this.addleadInfo.leadID = '';
-    this.addleadInfo.sex = this.FGAddLead.value.ddnGender;
+    this.addleadInfo.sex = this.leadAddForm.value.ddnGender;
     this.addleadInfo.title = '';
 
-    this.addleadInfo.profession = this.FGAddLead.value.txtProfession;
-    this.addleadInfo.companyName = this.FGAddLead.value.txtCompany;
-    this.addleadInfo.maritalStatus = this.FGAddLead.value.ddnMaritalStatus;
+    this.addleadInfo.profession = this.leadAddForm.value.txtProfession;
+    this.addleadInfo.companyName = this.leadAddForm.value.txtCompany;
+    this.addleadInfo.maritalStatus = this.leadAddForm.value.ddnMaritalStatus;
     this.addleadInfo.numberChildrenCharge =
-      this.FGAddLead.value.txtNoOfChildren;
+      this.leadAddForm.value.txtNoOfChildren.toString();
     this.addleadInfo.estimatedMonthlyBudget =
-      this.FGAddLead.value.txtMonthBudget;
-    this.addleadInfo.property = this.FGAddLead.value.txtProperty;
-    this.addleadInfo.otherInsurer = this.FGAddLead.value.txtOtherInsurer;
+      this.leadAddForm.value.txtMonthBudget.toString();
+    this.addleadInfo.property = this.leadAddForm.value.txtProperty;
+    this.addleadInfo.otherInsurer = this.leadAddForm.value.txtOtherInsurer;
     this.addleadInfo.nameOtherInsurer =
-      this.FGAddLead.value.txtNameOtherInsurer;
+      this.leadAddForm.value.txtNameOtherInsurer;
     this.addleadInfo.productOtherInsurer =
-      this.FGAddLead.value.ddnProductOtherInsurer;
+      this.leadAddForm.value.ddnProductOtherInsurer;
 
-    this.addleadInfo.productInterested1 = this.FGAddLead.value.ddnProduct1;
-    this.addleadInfo.productInterested2 = this.FGAddLead.value.ddnProduct2;
-    this.addleadInfo.productInterested3 = this.FGAddLead.value.ddnProduct3;
+    this.addleadInfo.productInterested1 = this.leadAddForm.value.ddnProduct1;
+    this.addleadInfo.productInterested2 = this.leadAddForm.value.ddnProduct2;
+    this.addleadInfo.productInterested3 = this.leadAddForm.value.ddnProduct3;
 
     let dob: any;
-    dob = this.datepipe.transform(this.FGAddLead.value.datedob, 'yyyy-MM-dd');
-    console.log('dob', dob);
+    dob = this.datepipe.transform(this.leadAddForm.value.datedob, 'yyyy-MM-dd');
     this.CustomerService.setDob(dob);
-
-    console.log('req', this.addleadInfo);
 
     (await this.leadsservice.AddLeads(this.addleadInfo)).subscribe(
       async (data) => {
         this.addleadResp = data;
-        console.log('resp', this.addleadResp);
         if (this.addleadResp.apistatus) {
           this.leadsservice.setLeadsData(this.addleadResp);
           this.dialogRef.close(LeadsAddleadComponent);
         }
       }
     );
+  }
+
+  handleLeadAddForm() {
+    this.leadAddForm = this.formBuilder.group({
+      txtFirstName: ['', Validators.required],
+      txtLastName: ['', Validators.required],
+      txtPhoneNo: ['', Validators.required],
+      ddnGender: ['', Validators.required],
+      txtmail: ['', Validators.required],
+      txtProfession: [''],
+      txtCompany: [''],
+      ddnMaritalStatus: [''],
+      txtNoOfChildren: [''],
+      txtMonthBudget: [''],
+      txtProperty: [''],
+      txtOtherInsurer: [''],
+      txtNameOtherInsurer: [''],
+      ddnProductOtherInsurer: [''],
+      dateNextRenewal: [''],
+      ddnProduct1: [''],
+      ddnProduct2: [''],
+      ddnProduct3: [''],
+      dateFirstContact: ['', Validators.required],
+      dateLastRenewal: ['', Validators.required],
+      timeContact: [''],
+      ddnStatus: [''],
+      dateNextContact: ['', Validators.required],
+      datedob: [''],
+      txtComent: [''],
+    });
   }
 }

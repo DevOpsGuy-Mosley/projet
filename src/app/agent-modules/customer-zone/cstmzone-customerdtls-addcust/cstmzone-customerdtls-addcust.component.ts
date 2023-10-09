@@ -13,8 +13,9 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit {
 
   newCustomerForm:FormGroup
 
-
-  constructor(private formBuilder: FormBuilder,public dialogRef: MatDialogRef<any>) { }
+  constructor(private formBuilder: FormBuilder,public dialogRef: MatDialogRef<any>) { 
+    this.handleForm()
+  }
  
   ngOnInit(): void {}
 
@@ -25,7 +26,18 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit {
 handleForm(){
  this.newCustomerForm = this.formBuilder.group({
   firstName: ['', Validators.required],
-  lastName: [''],
+  lastName: ['',Validators.required],
+  dob:['',Validators.required],
+  phoneNumber:['',Validators.required],
+  emailId:['',Validators.required],
+  address_ln1:[''],
+  address_ln2:[''],
+  region:[''],
+  country:[''],
+  coments:[''],
+  contract_no:[''],
+  productName: [''],
+  plan_name:['']
   });
 }
 

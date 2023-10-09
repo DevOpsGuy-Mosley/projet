@@ -50,6 +50,7 @@ import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
 import { HttpLoaderFactory } from '&app/@core/utils';
 import {MatChipsModule} from '@angular/material/chips';
 import { JwtService } from '&app/@core/services/jwt-service';
+import { CookieService } from 'ngx-cookie-service';
 
 
 @NgModule({
@@ -108,6 +109,6 @@ import { JwtService } from '&app/@core/services/jwt-service';
       }
     })
   ],
-  providers: [CurrencyPipe,JwtService]
+  providers: [CurrencyPipe,JwtService, CookieService]
 })
 export class AgentModulesModule {}

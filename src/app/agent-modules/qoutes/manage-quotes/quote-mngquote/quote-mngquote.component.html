@@ -139,11 +139,6 @@
                 display="menu"
               ></p-columnFilter>
             </th>
-            <!-- <th>{{'d_o_b' | translate}}
-                    </th> -->
-            <!--
-                    <th>{{'region' | translate}}
-                    </th> -->
             <th pSortableColumn="productName">
               {{ "product" | translate
               }}<p-sortIcon field="productName"> </p-sortIcon>
@@ -165,9 +160,7 @@
             <th>{{ "viewdtls" | translate }}</th>
             <th>{{ "sharee" | translate }}</th>
             <th>{{ "buy" | translate }}</th>
-
-            <!-- <th>{{'status' | translate}}
-                    </th> -->
+            <th>{{'status' | translate}}</th>
           </tr>
         </ng-template>
 
@@ -178,33 +171,20 @@
         >
           <tr class="content">
             <td>
-              <span class="p-column-title">srno</span>
               <span>{{ rowIndex + 1 }}</span>
             </td>
             <td>
-              <span class="p-column-title">Quote no</span>
               <span>{{ quoteDetailsList.quoteNumber }}</span>
             </td>
             <td>
-              <span class="p-column-title">Customer Name</span>
               <span>{{ quoteDetailsList.customerName }}</span>
             </td>
-            <!-- <td>
-                        <span class="p-column-title">D.O.B</span>
-                        <span></span>
-                    </td>
-                    <td>
-                        <span class="p-column-title">Region</span>
-                        <span></span>
-                    </td> -->
             <td>
-              <span class="p-column-title">Product</span>
               <span>{{ quoteDetailsList.productName }}</span>
             </td>
             <td>
-              <span class="p-column-title">Quote Generated</span>
-              <span>{{ quoteDetailsList.createdDate }}</span>
-              <!-- <span>{{quoteDetailsList.createdDate | date:'dd-MM-yyyy' }}</span> -->
+              <!-- <span>{{ quoteDetailsList.createdDate }}</span> -->
+              <span>{{quoteDetailsList.createdDate | date:'dd-MM-yyyy' }}</span>
             </td>
             <td>
               <a
@@ -226,38 +206,13 @@
             </td>
             <td>
               <a
-                class="view hover"
-                *ngIf="
-                  (quoteDetailsList.productName == 'AZ Assur Protecta' &&
-                    quoteDetailsList.guaranteedCapital <= 3000000) ||
-                  quoteDetailsList.productName == 'AZ Assurance Auto' ||
-                  quoteDetailsList.productName == 'AZ APA' ||
-                  quoteDetailsList.productName == 'AZ Assur Etudes' ||
-                  quoteDetailsList.productName == 'AZ Assur Retraite' ||
-                  quoteDetailsList.productName == 'AZ Assur Solidas'
-                "
-                (click)="
-                  onBuyClick(
-                    quoteDetailsList.customerName,
-                    quoteDetailsList.productName,
-                    quoteDetailsList.quoteID,
-                    quoteDetailsList.customerID,
-                    quoteDetailsList.customerEmail,
-                    quoteDetailsList.productCode,
-                    quoteDetailsList.guaranteedCapital
-                  )
-                "
-                >{{ "buy" | translate }}</a
-              >
-              <a
                 class="conclude hover"
-                *ngIf="
-                  quoteDetailsList.productName == 'AZ Assur Protecta' &&
-                  quoteDetailsList.guaranteedCapital > 3000000
-                "
-                (click)="onConclude(quoteDetailsList.quoteID)"
-                >{{ "conclude" | translate }}</a
+                (click)="onBuy(quoteDetailsList)"
+                >{{ handleDisplayBuy(quoteDetailsList) | translate }}</a
               >
+            </td>
+            <td>
+             <span>Status</span>
             </td>
           </tr>
         </ng-template>

@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LeadsOtpPopupComponent } from '../leads-otp-popup/leads-otp-popup.component';
@@ -9,6 +9,7 @@ import {
   AddleadInfo,
   AddleadResp,
   GetAllleadResp,
+  LeadsModels,
   leadSendOtpInfo,
   leadSendOtpresp,
 } from '&app/agent-modules/models/LeadsDS';
@@ -57,40 +58,14 @@ export class LeadsViewleadComponent implements OnInit {
   addleadResp: AddleadResp;
   getAllleadResp: GetAllleadResp;
   addleadInfo: AddleadInfo[] = [];
-  leadsList: AddleadInfo[] = [];
-  leadsAllnewList: AddleadInfo[] = [];
+  leadsList: LeadsModels[] = [];
+  leadsAllnewList: LeadsModels[] = [];
 
   idlead: string;
   hideRequired: boolean = true;
   otherinsurerselection: string;
 
-  FGViewLead = this.formBuilder.group({
-    txtFirstName: new FormControl('', [Validators.required]),
-    txtLastName: new FormControl('', [Validators.required]),
-    txtPhoneNo: new FormControl(''),
-    ddnGender: new FormControl(''),
-    txtmail: new FormControl(''),
-    txtProfession: new FormControl(''),
-    txtCompany: new FormControl(''),
-    ddnMaritalStatus: new FormControl(''),
-    txtNoOfChildren: new FormControl(''),
-    txtMonthBudget: new FormControl(''),
-    txtProperty: new FormControl(''),
-    txtOtherInsurer: new FormControl(''),
-    txtNameOtherInsurer: new FormControl(''),
-    ddnProductOtherInsurer: new FormControl(''),
-    dateNextRenewal: new FormControl(''),
-    ddnProduct1: new FormControl(''),
-    ddnProduct2: new FormControl(''),
-    ddnProduct3: new FormControl(''),
-    dateFirstContact: new FormControl(''),
-    dateLastRenewal: new FormControl(''),
-    timeContact: new FormControl(''),
-    ddnStatus: new FormControl(''),
-    dateNextContact: new FormControl(''),
-    datedob: new FormControl(''),
-    txtComent: new FormControl(''),
-  });
+  leadUpdateForm:FormGroup
 
   dateofContact: string = '';
   leadSendOtpInfoReq: leadSendOtpInfo = {
@@ -98,7 +73,7 @@ export class LeadsViewleadComponent implements OnInit {
     phoneNumber: '',
   };
   leadSendOtpResp: leadSendOtpresp;
-  // date:any;
+
   constructor(
     private formBuilder: FormBuilder,
     private commonService: CommonService,
@@ -110,6 +85,7 @@ export class LeadsViewleadComponent implements OnInit {
     private dialog: MatDialog,
     private translationService: TranslationService,
   ) {
+    this.handleLeadUpdateForm()
     this.dateAdapter.setLocale('en-GB');
   }
 
@@ -122,10 +98,14 @@ export class LeadsViewleadComponent implements OnInit {
     let dob: any;
     dob = this.CustomerService.getDob();
 
-    this.FGViewLead.patchValue({
+    this.leadUpdateForm.patchValue({
       datedob: dob,
     });
 
+    this.handleInitialFormData()
+  }
+
+  handleInitialFormData(){
     this.leadsAllnewList?.forEach((element) => {
       if (element.leadID == this.idlead) {
         let datetime = this.commonService.stringToDate(
@@ -152,7 +132,7 @@ export class LeadsViewleadComponent implements OnInit {
         let dob: any;
         dob = this.CustomerService.getDob();
 
-        this.FGViewLead.patchValue({
+        this.leadUpdateForm.patchValue({
           datedob: dob,
           txtFirstName: element.firstName,
           txtLastName: element.lastName,
@@ -181,7 +161,6 @@ export class LeadsViewleadComponent implements OnInit {
         });
       }
     });
-
   }
 
   btnCancel() {
@@ -194,10 +173,10 @@ export class LeadsViewleadComponent implements OnInit {
 
   btnCreateQuote() {
     this.leadsservice.setLeadID(this.idlead);
-    this.leadsservice.setphoneno(this.FGViewLead.value.txtPhoneNo);
-    this.leadsservice.setemail(this.FGViewLead.value.txtmail);
+    this.leadsservice.setphoneno(this.leadUpdateForm.value.txtPhoneNo);
+    this.leadsservice.setemail(this.leadUpdateForm.value.txtmail);
     this.leadSendOtpInfoReq.leadID = this.idlead;
-    this.leadSendOtpInfoReq.phoneNumber = this.FGViewLead.value.txtPhoneNo;
+    this.leadSendOtpInfoReq.phoneNumber = this.leadUpdateForm.value.txtPhoneNo;
 
     this.leadsservice
       .SendLeadMobileOtp(this.leadSendOtpInfoReq)
@@ -210,53 +189,54 @@ export class LeadsViewleadComponent implements OnInit {
         }
       });
   }
-  async btnUpdate() {
-    let contractDate: Date = this.FGViewLead.value.dateNextContact;
+  
+  async updateLead() {
+    let contractDate: Date = this.leadUpdateForm.value.dateNextContact;
     this.updateleadInfo.dateforContact =
-      this.datepipe.transform(contractDate, 'dd-MM-yyyy') || '';
+    this.datepipe.transform(contractDate, 'dd-MM-yyyy') || '';
 
-    let firstcontactdate: Date = this.FGViewLead.value.dateFirstContact;
+    let firstcontactdate: Date = this.leadUpdateForm.value.dateFirstContact;
     this.updateleadInfo.firstContactDate =
       this.datepipe.transform(firstcontactdate, 'dd-MM-yyyy') || '';
 
-    let lastrecalldate: Date = this.FGViewLead.value.dateLastRenewal;
+    let lastrecalldate: Date = this.leadUpdateForm.value.dateLastRenewal;
     this.updateleadInfo.lastRecallDate =
       this.datepipe.transform(lastrecalldate, 'dd-MM-yyyy') || '';
 
     if (this.otherinsurerselection == 'Yes') {
-      let nextrenewal: Date = this.FGViewLead.value.dateNextRenewal;
+      let nextrenewal: Date = this.leadUpdateForm.value.dateNextRenewal;
       this.updateleadInfo.nextRenewal =
         this.datepipe.transform(nextrenewal, 'dd-MM-yyyy') || '';
 
       this.updateleadInfo.nameOtherInsurer =
-        this.FGViewLead.value.txtNameOtherInsurer;
+        this.leadUpdateForm.value.txtNameOtherInsurer;
       this.updateleadInfo.productOtherInsurer =
-        this.FGViewLead.value.ddnProductOtherInsurer;
+        this.leadUpdateForm.value.ddnProductOtherInsurer;
     } else {
       this.updateleadInfo.nextRenewal = '';
     }
 
     this.updateleadInfo.leadID = this.leadsservice.getLeadID();
 
-    this.updateleadInfo.firstName = this.FGViewLead.value.txtFirstName;
-    this.updateleadInfo.lastName = this.FGViewLead.value.txtLastName;
-    (this.updateleadInfo.sex = this.FGViewLead.value.ddnGender),
-      (this.updateleadInfo.phoneNumber = this.FGViewLead.value.txtPhoneNo);
-    this.updateleadInfo.emailID = this.FGViewLead.value.txtmail;
-    this.updateleadInfo.profession = this.FGViewLead.value.txtProfession;
-    this.updateleadInfo.companyName = this.FGViewLead.value.txtCompany;
-    this.updateleadInfo.maritalStatus = this.FGViewLead.value.ddnMaritalStatus;
+    this.updateleadInfo.firstName = this.leadUpdateForm.value.txtFirstName;
+    this.updateleadInfo.lastName = this.leadUpdateForm.value.txtLastName;
+    (this.updateleadInfo.sex = this.leadUpdateForm.value.ddnGender),
+      (this.updateleadInfo.phoneNumber = this.leadUpdateForm.value.txtPhoneNo);
+    this.updateleadInfo.emailID = this.leadUpdateForm.value.txtmail;
+    this.updateleadInfo.profession = this.leadUpdateForm.value.txtProfession;
+    this.updateleadInfo.companyName = this.leadUpdateForm.value.txtCompany;
+    this.updateleadInfo.maritalStatus = this.leadUpdateForm.value.ddnMaritalStatus;
     this.updateleadInfo.numberChildrenCharge =
-      this.FGViewLead.value.txtNoOfChildren;
+      this.leadUpdateForm.value.txtNoOfChildren;
     this.updateleadInfo.estimatedMonthlyBudget =
-      this.FGViewLead.value.txtMonthBudget;
-    this.updateleadInfo.property = this.FGViewLead.value.txtProperty;
-    this.updateleadInfo.productInterested1 = this.FGViewLead.value.ddnProduct1;
-    this.updateleadInfo.productInterested2 = this.FGViewLead.value.ddnProduct2;
-    this.updateleadInfo.productInterested3 = this.FGViewLead.value.ddnProduct3;
-    this.updateleadInfo.status = this.FGViewLead.value.ddnStatus;
-    this.updateleadInfo.timeforContact = this.FGViewLead.value.timeContact;
-    this.updateleadInfo.comments = this.FGViewLead.value.txtComent;
+      this.leadUpdateForm.value.txtMonthBudget;
+    this.updateleadInfo.property = this.leadUpdateForm.value.txtProperty;
+    this.updateleadInfo.productInterested1 = this.leadUpdateForm.value.ddnProduct1;
+    this.updateleadInfo.productInterested2 = this.leadUpdateForm.value.ddnProduct2;
+    this.updateleadInfo.productInterested3 = this.leadUpdateForm.value.ddnProduct3;
+    this.updateleadInfo.status = this.leadUpdateForm.value.ddnStatus;
+    this.updateleadInfo.timeforContact = this.leadUpdateForm.value.timeContact;
+    this.updateleadInfo.comments = this.leadUpdateForm.value.txtComent;
     this.updateleadInfo.dOB = '';
     this.updateleadInfo.languagePreference = '';
     this.updateleadInfo.title = '';
@@ -270,5 +250,36 @@ export class LeadsViewleadComponent implements OnInit {
         }
       }
     );
+  }
+
+
+  handleLeadUpdateForm(){
+  this.leadUpdateForm = this.formBuilder.group({
+    txtFirstName:  ['',Validators.required],
+    txtLastName:  ['',Validators.required],
+    txtPhoneNo:['',Validators.required],
+    ddnGender: ['',Validators.required],
+    txtmail: ['',Validators.required],
+    txtProfession: [''],
+    txtCompany: [''],
+    ddnMaritalStatus:[''],
+    txtNoOfChildren:[''],
+    txtMonthBudget: [''],
+    txtProperty: [''],
+    txtOtherInsurer:[''],
+    txtNameOtherInsurer: [''],
+    ddnProductOtherInsurer:[''],
+    dateNextRenewal:[''],
+    ddnProduct1: [''],
+    ddnProduct2: [''],
+    ddnProduct3:[''],
+    dateFirstContact:['',Validators.required],
+    dateLastRenewal:['',Validators.required],
+    timeContact: [''],
+    ddnStatus: [''],
+    dateNextContact:['',Validators.required],
+    datedob: [''],
+    txtComent:[''],
+  });
   }
 }

@@ -50,6 +50,7 @@ export class TokenStorageService {
   }
 
   removeTokens() {
+    localStorage.removeItem("AUTH")
     this.localStorageService.removeLocalStorage(this.accessTokenKey);
     this.localStorageService.removeLocalStorage(this.accessTokenKey);
   }

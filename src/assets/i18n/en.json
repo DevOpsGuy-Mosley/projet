@@ -463,8 +463,8 @@
     "transfer":"Transfer",
 
     "add_nw_cust":"Add New Customer",
-    "add_ln1":"Address Line 1",
-    "add_ln2":"Address Line 2",
+    "address_ln1":"Address Line 1",
+    "address_ln2":"Address Line 2",
     "coments":"Comments",
     "plan_name":"Plan Name",
     "add":"ADD",
@@ -1079,5 +1079,6 @@
  "admin_path":"Admin",
  "PunctualPayment":"Punctual payment",
  "PayforThirdParty":"Pay for third party",
- "PayforThirdPartyStepper":"Pay for third party stepper"
+ "PayforThirdPartyStepper":"Pay for third party stepper",
+ "login_waring":"Please make sure your profile is activated before logging in."
 }

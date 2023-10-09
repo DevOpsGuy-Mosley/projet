@@ -3,12 +3,12 @@ import { FormBuilder, FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageService } from 'primeng/api';
 import { Table } from 'primeng/table';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { LeadsAddleadComponent } from './leads-addlead/leads-addlead.component';
 import {
   AddleadInfo,
   GetAllleadReq,
   GetAllleadResp,
+  LeadsModels,
   LeadsSatus,
 } from '../models/LeadsDS';
 import { LeadsserviceService } from '../services/leadsservice.service';
@@ -17,6 +17,7 @@ import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.co
 import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
+import { LEADS_LIST } from '&app/@shares/fakeData/leadsList';
 
 @Component({
   selector: 'app-leads',
@@ -39,40 +40,9 @@ export class LeadsComponent implements OnInit {
 
   getAllleadResp: GetAllleadResp;
   addleadInfo: AddleadInfo[] = [];
-  leadsList: AddleadInfo[] = [];
-  leadsAllnewList: AddleadInfo[] = [
-    {
-      leadID: '10',
-      lastName: 'rolurty',
-      firstName: 'boris',
-      phoneNumber: '0156234510',
-      emailID: 'delored@gmail.com',
-      title: 'title',
-      dOB: 'erofg',
-      sex: 'M',
-      languagePreference: '01230',
-      dateforContact: '09-26-2023',
-      timeforContact: '09-26-2023',
-      status: 'Waiting',
-      productInterested: 'solee',
-      comments: 'de vlo des dses',
-      profession: 'dev',
-      companyName: 'Box',
-      maritalStatus: 'no marie',
-      numberChildrenCharge: '0',
-      estimatedMonthlyBudget: '300000000',
-      property: 'car',
-      otherInsurer: 'housse',
-      nameOtherInsurer: 'edroty',
-      productOtherInsurer: 'delotiruoty',
-      nextRenewal: 'selotrurit',
-      productInterested1: '01245',
-      productInterested2: '1200',
-      productInterested3: '01fhdd',
-      firstContactDate: '0487yy',
-      lastRecallDate: '0456132387edsertuyi',
-    },
-  ];
+  leadsList: LeadsModels[] = [];
+
+  leadsAllnewList: LeadsModels[] = LEADS_LIST;
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(''),
@@ -89,22 +59,25 @@ export class LeadsComponent implements OnInit {
 
   ngOnInit(): void {
     this.translationService.handleTranslation();
-    this.jwtService.decodeToken(localStorage.getItem('accessToken')||'')
     this.getUserInfos();
-
-    this.getAllleadReq.agentCode = this.agentDtls.codedp;
-    this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
-
-    this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
-      this.getAllleadResp = data;
-      this.leadsList = this.getAllleadResp.leadDetailslist;
-    });
+    this.getLeadsList()
   }
   
 
   getUserInfos() {
+    this.jwtService.decodeToken(localStorage.getItem('accessToken')||'')
     this.jwtService.getUserInfos().subscribe((userInfo) => {
       this.agentDtls = userInfo
+    });
+  }
+
+  getLeadsList(){
+    this.getAllleadReq.agentCode = this.agentDtls.codedp;
+    this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
+    this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
+      this.getAllleadResp = data;
+      this.leadsList = this.getAllleadResp.leadDetailslist;
+      this.leadsAllnewList =  this.leadsList
     });
   }
 
@@ -118,7 +91,6 @@ export class LeadsComponent implements OnInit {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.leadsList.length == 0) {
-        
         this.getAllleadReq.agentCode = this.agentDtls.codedp;
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
         this.leadsservice
@@ -174,7 +146,7 @@ export class LeadsComponent implements OnInit {
     });
   }
 
-  btnAddLead() {
+  addLead() {
     let dialogRef = this.dialog.open(LeadsAddleadComponent);
     dialogRef.afterClosed().subscribe(() => {
       this.leadsservice
@@ -190,7 +162,7 @@ export class LeadsComponent implements OnInit {
     });
   }
 
-  btnUploaddLead() {
+  uploaddLead() {
     this.dialog.open(LeadsUploadleadComponent, {
       width: '40%',
     });

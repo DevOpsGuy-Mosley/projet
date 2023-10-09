@@ -14,4 +14,10 @@ export class TranslationService {
     this.translationService.use(lang);
     document.documentElement.lang = lang;
   }
+
+  getTranslateMessage(translateKey:string){
+   return this.translationService.get(['translateKey'])
+   .subscribe(translations => {
+   });
+  }
 }

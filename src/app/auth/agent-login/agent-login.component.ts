@@ -6,6 +6,7 @@ import { AuthService } from '../../Service/auth.service';
 import { MessageService } from 'primeng/api';
 import { TokenStorageService } from 'src/app/@core/services/token-service/token-storage.service';
 import { TranslationService } from 'src/app/@core/utils';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-agent-login',
@@ -48,10 +49,12 @@ export class AgentLoginComponent implements OnInit {
     private router: Router,
     private messageService: MessageService,
     private tokenStorageService:TokenStorageService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
+   
     this.translationService.handleTranslation();
 
     this.myFormLogin.get('emailFormControl')?.setValidators([Validators.required, Validators.email]);
@@ -68,14 +71,19 @@ export class AgentLoginComponent implements OnInit {
     this.validateOtpReq.agnetCode = this.loginResp.agentDtls.codedp;
 
     (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe({
-      next: (data: ValidateOtpResp) => {
-        this.validateOtpResp = data;
+      next: (validateOtpResp: ValidateOtpResp) => {
+        this.validateOtpResp = validateOtpResp;
+        
         this.otpstatus = this.validateOtpResp.otpStatus;
         if ( this.otpstatus) {
           this.otperrorcolor = 'black';
           this.authService.setGuardFlagPayment(this.loginResp.paymentFlag);
-          this.tokenStorageService.saveAccessToken(this.validateOtpResp.token)
-   
+          const {apiStatus ,otpStatus} =validateOtpResp
+          // this.tokenStorageService.saveAccessToken(this.validateOtpResp.token)
+          console.log('cookieService', this.cookieService.get('access_token'))
+          if(apiStatus && otpStatus){
+            localStorage.setItem('AUTH','IS_AUTHEN')
+           }
           this.router.navigate(['/Dashboard']);
         } else {
           this.otperrorcolor = 'red';
@@ -109,7 +117,8 @@ export class AgentLoginComponent implements OnInit {
         },
 
         error: () => {
-          this.showTopCenter('warn', 'Avertissement', 'Veuillez activer votre profil avant de vous connecter');
+
+          this.showTopCenter('warn', 'Avertissement', 'Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter');
         }
       });
     }

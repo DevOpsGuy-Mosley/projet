@@ -1,4 +1,4 @@
-<form [formGroup]="FGViewLead">
+<form [formGroup]="leadUpdateForm" (ngSubmit)="updateLead()">
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -19,12 +19,16 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "fst_name" | translate }}</mat-label>
+      <mat-label>
+        {{ "fst_name" | translate }} 
+        <span>*</span>
+      </mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
         type="text"
         formControlName="txtFirstName"
+        required
       />
     </mat-form-field>
 
@@ -33,12 +37,16 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "lst_name" | translate }}</mat-label>
+      <mat-label>
+        {{ "lst_name" | translate }} 
+        <span>*</span>
+      </mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
         type="text"
         formControlName="txtLastName"
+        required
       />
     </mat-form-field>
 
@@ -47,7 +55,10 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "gender" | translate }}</mat-label>
+      <mat-label>
+        {{ "gender" | translate }} 
+        <span>*</span>
+      </mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -55,6 +66,7 @@
         class="list_style"
         matNativeControl
         formControlName="ddnGender"
+        required
       >
         <mat-option class="list_style" value="Female">{{
           "female" | translate
@@ -70,37 +82,69 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label class="color">{{ "ph_no" | translate }}</mat-label>
+      <mat-label class="color">
+        {{ "ph_no" | translate }}
+        <span>*</span>
+      </mat-label>
       <input
         type="text"
         class="color"
         matInput
         formControlName="txtPhoneNo"
-        readonly
+        required
       />
     </mat-form-field>
   </div>
+
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "mail" | translate }}</mat-label>
+      <mat-label>
+        {{ "mail" | translate }} 
+        <span>*</span>
+      </mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
         type="email"
         formControlName="txtmail"
+        required
       />
     </mat-form-field>
+
+    <mat-form-field
+    class="col-lg-3"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+  >
+    <mat-label>{{ "dob" | translate }} *</mat-label>
+    <input
+      matInput
+      (click)="pickerdob.open()"
+      (keydown)="(false)"
+      autocomplete="off"
+      [matDatepicker]="pickerdob"
+      formControlName="datedob"
+      required
+    />
+    <mat-error *ngIf="leadUpdateForm.invalid">
+      {{ "req_field" | translate }}
+    </mat-error>
+    <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+    </mat-datepicker-toggle>
+    <mat-datepicker #pickerdob></mat-datepicker>
+  </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "profesion" | translate }}</mat-label>
+      <mat-label>{{ "profesion" | translate }} </mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
@@ -114,7 +158,7 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "company" | translate }}</mat-label>
+      <mat-label>{{ "company" | translate }} </mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
@@ -123,6 +167,8 @@
       />
     </mat-form-field>
 
+  </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
@@ -149,8 +195,7 @@
         }}</mat-option>
       </mat-select>
     </mat-form-field>
-  </div>
-  <div class="row m-0 flex-fill" style="background-color: transparent">
+    
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
@@ -593,12 +638,15 @@
         >
       </mat-select>
     </mat-form-field>
+
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "first_date_contact" | translate }}</mat-label>
+      <mat-label>{{ "first_date_contact" | translate }}
+        <span>*</span>
+      </mat-label>
       <!-- <input matInput formControlName="dateContact"> -->
       <input
         matInput
@@ -607,6 +655,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdate2"
         formControlName="dateFirstContact"
+        required
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate2">
@@ -620,7 +669,10 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "last_date_contact" | translate }}</mat-label>
+      <mat-label>
+        {{ "last_date_contact" | translate }}
+        <span>*</span>
+      </mat-label>
       <!-- <input matInput formControlName="dateContact"> -->
       <input
         matInput
@@ -629,6 +681,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdate3"
         formControlName="dateLastRenewal"
+        required
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate3">
@@ -674,8 +727,10 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
-      <mat-label>{{ "next_date_contact" | translate }}</mat-label>
-      <!-- <input matInput formControlName="dateContact"> -->
+      <mat-label>
+        {{ "next_date_contact" | translate }}
+        <span>*</span>
+      </mat-label>
       <input
         matInput
         (click)="pickerdate4.open()"
@@ -683,6 +738,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdate4"
         formControlName="dateNextContact"
+        required
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate4">
@@ -705,29 +761,6 @@
         id="session-time"
         formControlName="timeContact"
       />
-    </mat-form-field>
-
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-    >
-      <mat-label>{{ "dob" | translate }}</mat-label>
-      <input
-        matInput
-        (click)="pickerdob.open()"
-        (keydown)="(false)"
-        autocomplete="off"
-        [matDatepicker]="pickerdob"
-        formControlName="datedob"
-      />
-      <mat-error *ngIf="FGViewLead.invalid">
-        {{ "req_field" | translate }}
-      </mat-error>
-      <mat-datepicker-toggle matSuffix [for]="pickerdob">
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-      <mat-datepicker #pickerdob></mat-datepicker>
     </mat-form-field>
 
     <mat-form-field
@@ -754,6 +787,7 @@
       type="submit"
       class="submitbtn_1"
       (click)="btnCreateQuote()"
+      [disabled]="leadUpdateForm.invalid"
     >
       {{ "create_quot" | translate }}
     </button>
@@ -761,7 +795,7 @@
       mat-flat-button
       type="submit"
       class="submitbtn"
-      (click)="btnUpdate()"
+      [disabled]="leadUpdateForm.invalid"
     >
       {{ "update" | translate }}
     </button>

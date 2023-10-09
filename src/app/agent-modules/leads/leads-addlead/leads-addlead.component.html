@@ -1,93 +1,196 @@
-<form [formGroup]="FGAddLead">
-  <div style="margin-top: 15px;"></div>
+<form [formGroup]="leadAddForm" (ngSubmit)="btnAddLead()">
+  <div style="margin-top: 15px"></div>
 
-  <div class="row m-0 flex-fill" style="background-color:transparent">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
     <h5 class="header">
-      {{ 'ad_lead' | translate }}
+      {{ "ad_lead" | translate }}
     </h5>
   </div>
 
-  <div class="row m-0 flex-fill" style="background-color:transparent">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
     <h6 class="subheader">
-      {{ 'lead_dtls' | translate }}
+      {{ "lead_dtls" | translate }}
     </h6>
   </div>
 
-  <div class="row m-0 flex-fill" style="background-color:transparent">
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'fst_name' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="text" formControlName="txtFirstName" />
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-label>
+        {{ "fst_name" | translate }}
+      </mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="txtFirstName"
+        required
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'lst_name' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="text" formControlName="txtLastName" />
+    <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-label>
+        {{ "lst_name" | translate }}
+      </mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="txtLastName"
+        required
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'gender' | translate }}</mat-label>
+    <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-label>
+        {{ "gender" | translate }}
+      </mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <mat-select class="list_style" matNativeControl formControlName="ddnGender">
-        <mat-option class="list_style" value="Female">{{ 'female' | translate }}</mat-option>
-        <mat-option class="list_style" value="Male">{{ 'male' | translate }}</mat-option>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnGender"
+        required
+      >
+        <mat-option class="list_style" value="Female">{{
+          "female" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Male">{{
+          "male" | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label class="color">{{ 'ph_no' | translate }}</mat-label>
-      <input type="text" class="color" matInput formControlName="txtPhoneNo" maxlength="10" minlength="10" />
+    <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-label class="color">{{ "ph_no" | translate }}</mat-label>
+      <input
+        type="text"
+        class="color"
+        matInput
+        formControlName="txtPhoneNo"
+        maxlength="10"
+        minlength="10"
+        required
+      />
     </mat-form-field>
   </div>
-  <div class="row m-0 flex-fill" style="background-color:transparent">
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'mail' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="email" formControlName="txtmail" />
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-label>{{ "mail" | translate }} </mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="email"
+        formControlName="txtmail"
+        required
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'profesion' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="text" formControlName="txtProfession" />
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "profesion" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="txtProfession"
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'company' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="text" formControlName="txtCompany" />
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "company" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="txtCompany"
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'maritalstatus' | translate }}</mat-label>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "maritalstatus" | translate }}</mat-label>
 
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <mat-select class="list_style" matNativeControl formControlName="ddnMaritalStatus">
-        <mat-option class="list_style" value="Single">{{ 'single' | translate }}</mat-option>
-        <mat-option class="list_style" value="Married">{{ 'married' | translate }}</mat-option>
-        <mat-option class="list_style" value="Divorced">{{ 'divorced' | translate }}</mat-option>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnMaritalStatus"
+      >
+        <mat-option
+          class="list_style"
+          *ngFor="let status of maritalStatus; trackBy: trackMaritalStatus"
+          value="{{ status }}"
+        >
+          {{ status }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
-  <div class="row m-0 flex-fill" style="background-color:transparent">
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'no_children' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="text" formControlName="txtNoOfChildren" />
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "no_children" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="number"
+        min="0"
+        formControlName="txtNoOfChildren"
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'estmtd_monthbudgt' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" formControlName="txtMonthBudget" />
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "estmtd_monthbudgt" | translate }}</mat-label>
+      <input
+        matInput
+        type="number"
+        min="0"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="txtMonthBudget"
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'property' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="text" formControlName="txtProperty" />
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "property" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="txtProperty"
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'other_insurer' | translate }}</mat-label>
-      <!-- <input matInput placeholder="{{'type_here' | translate}}" type="txt" formControlName="txtOtherInsurer"> -->
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "other_insurer" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -98,8 +201,12 @@
         (ngModelChange)="otherInsurerSelection(otherinsurer.value)"
         formControlName="txtOtherInsurer"
       >
-        <mat-option class="list_style" value="Yes">{{ 'yes' | translate }}</mat-option>
-        <mat-option class="list_style" value="No">{{ 'no' | translate }}</mat-option>
+        <mat-option class="list_style" value="Yes">{{
+          "yes" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="No">{{
+          "no" | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -109,8 +216,13 @@
       [hideRequiredMarker]="hideRequired"
       *ngIf="this.otherinsurerselection == 'Yes'"
     >
-      <mat-label>{{ 'name_other_insr' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="txt" formControlName="txtNameOtherInsurer" />
+      <mat-label>{{ "name_other_insr" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="txt"
+        formControlName="txtNameOtherInsurer"
+      />
     </mat-form-field>
 
     <mat-form-field
@@ -119,39 +231,21 @@
       [hideRequiredMarker]="hideRequired"
       *ngIf="this.otherinsurerselection == 'Yes'"
     >
-      <mat-label>{{ 'pdt_other_insr' | translate }}</mat-label>
+      <mat-label>{{ "pdt_other_insr" | translate }}</mat-label>
 
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <!-- <input matInput formControlName="ddnProduct"> -->
       <mat-select class="list_style" formControlName="ddnProductOtherInsurer">
-        <mat-label style="margin-left: 1em;margin-top: 1em;">{{ 'individual' | translate }}</mat-label>
-        <mat-option class="list_style" value="Assistance Voyage">Assistance Voyage</mat-option>
-        <mat-option class="list_style" value="Assurance Etudes">Assurance Etudes</mat-option>
-        <mat-option class="list_style" value="Assurance Décès">Assurance Décès</mat-option>
-        <mat-option class="list_style" value="Assurance Epargne">Assurance Epargne</mat-option>
-        <mat-option class="list_style" value="Assurance Santé">Assurance Santé</mat-option>
-        <mat-option class="list_style" value="APA">APA</mat-option>
-        <mat-option class="list_style" value="Assurance Scolaire">Assurance Scolaire</mat-option>
-        <mat-option class="list_style" value="RCCF">RCCF</mat-option>
-        <mat-option class="list_style" value="BancAssurance">BancAssurance</mat-option>
-        <mat-option class="list_style" value="Assurance Auto">Assurance Auto</mat-option>
-        <mat-option class="list_style" value="Multirisque Habitation">Multirisque Habitation</mat-option>
-        <mat-option class="list_style" value="Autre">Autre</mat-option>
-
-        <mat-label style="margin-left: 1em;margin-top: 1em;">{{ 'enterprise_group' | translate }}</mat-label>
-        <mat-option class="list_style" value="Assurance Homme Clé">Assurance Homme Clé</mat-option>
-        <mat-option class="list_style" value="Assurance IFC">Assurance IFC</mat-option>
-        <mat-option class="list_style" value="Flotte Auto">MR Pro</mat-option>
-        <mat-option class="list_style" value="Flotte Auto">Flotte Auto</mat-option>
-        <mat-option class="list_style" value="Tous Risques Chantier">Tous Risques Chantier</mat-option>
-        <mat-option class="list_style" value="Assurance Transport">Assurance Transport</mat-option>
-        <mat-option class="list_style" value="Prévoyance Décès Entreprises">Prévoyance Décès Entreprises</mat-option>
-        <mat-option class="list_style" value="Retraite Entreprise">Retraite Entreprise</mat-option>
-        <mat-option class="list_style" value="APA Entreprise">APA Entreprise</mat-option>
-        <mat-option class="list_style" value="Santé Entreprise">Santé Entreprise</mat-option>
-        <mat-option class="list_style" value="Autre">Autre</mat-option>
+        <mat-label style="margin-left: 1em; margin-top: 1em">{{
+          "individual" | translate
+        }}</mat-label>
+        <mat-option
+          class="list_style"
+          *ngFor="let product of otherProductList; trackBy: leadTrackBy"
+          [value]="product"
+          >{{ product }}</mat-option
+        >
       </mat-select>
     </mat-form-field>
 
@@ -161,8 +255,7 @@
       [hideRequiredMarker]="hideRequired"
       *ngIf="this.otherinsurerselection == 'Yes'"
     >
-      <mat-label>{{ 'next_renewal' | translate }}</mat-label>
-      <!-- <input matInput formControlName="dateContact"> -->
+      <mat-label>{{ "next_renewal" | translate }} <span>*</span></mat-label>
       <input
         matInput
         (click)="pickerdate.open()"
@@ -170,6 +263,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdate"
         formControlName="dateNextRenewal"
+        required
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate">
@@ -178,123 +272,66 @@
       <mat-datepicker #pickerdate></mat-datepicker>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'pdt_intrstd' | translate }} 1</mat-label>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "pdt_intrstd" | translate }} 1</mat-label>
 
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <!-- <input matInput formControlName="ddnProduct"> -->
       <mat-select class="list_style" formControlName="ddnProduct1">
-        <!-- <mat-option class="list_style" *ngFor="let product of productList" [value]="product">{{product}}</mat-option> -->
-
-        <mat-option class="list_style" value="AZ Assistance Voyage">AZ Assistance Voyage</mat-option>
-        <mat-option class="list_style" value="AZ Assur Etudes">AZ Assur Etudes</mat-option>
-        <mat-option class="list_style" value="AZ Assur Protecta">AZ Assur Protecta</mat-option>
-        <mat-option class="list_style" value="AZ Assur Retraite">AZ Assur Retraite</mat-option>
-        <mat-option class="list_style" value="AZ Assur Santé">AZ Assur Santé</mat-option>
-        <mat-option class="list_style" value="AZ Assur Solidas">AZ Assur Solidas</mat-option>
-        <mat-option class="list_style" value="AZ APA">AZ APA</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Scolaire">AZ Assurance Scolaire</mat-option>
-        <mat-option class="list_style" value="AZ RCCF">AZ RCCF</mat-option>
-        <mat-option class="list_style" value="AZ Bancassurance">AZ Bancassurance</mat-option>
-        <mat-option class="list_style" value="AZenLife">AZenLife</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Auto">AZ Assurance Auto</mat-option>
-        <mat-option class="list_style" value="AZ Multrisque Habitation">AZ Multrisque Habitation</mat-option>
-
-        <mat-option class="list_style" value="AZ Assur Homme Clé">AZ Assur Homme Clé</mat-option>
-        <mat-option class="list_style" value="AZ Assur IFC">AZ Assur IFC</mat-option>
-        <mat-option class="list_style" value="AZ MR Pro">AZ MR Pro</mat-option>
-        <mat-option class="list_style" value="AZ Flotte Auto">AZ Flotte Auto</mat-option>
-        <mat-option class="list_style" value="AZ Tous Risques Chantier">AZ Tous Risques Chantier</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Transport">AZ Assurance Transport</mat-option>
-        <mat-option class="list_style" value="AZ Prévoyance Décès Entreprises"
-          >AZ Prévoyance Décès Entreprises</mat-option
+        <mat-option
+          class="list_style"
+          *ngFor="let product of productList; trackBy: leadTrackBy"
+          [value]="product"
+          >{{ product }}</mat-option
         >
-        <mat-option class="list_style" value="AZ Retraite Entreprise">AZ Retraite Entreprise</mat-option>
-        <mat-option class="list_style" value="AZ APA Entreprise">AZ APA Entreprise</mat-option>
-        <mat-option class="list_style" value="AZ Santé Entreprise">AZ Santé Entreprise</mat-option>
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'pdt_intrstd' | translate }} 2</mat-label>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "pdt_intrstd" | translate }} 2</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <!-- <input matInput formControlName="ddnProduct"> -->
       <mat-select class="list_style" formControlName="ddnProduct2">
-        <!-- <mat-option class="list_style" *ngFor="let product of productList" [value]="product">{{product}}</mat-option> -->
-
-        <mat-option class="list_style" value="AZ Assistance Voyage">AZ Assistance Voyage</mat-option>
-        <mat-option class="list_style" value="AZ Assur Etudes">AZ Assur Etudes</mat-option>
-        <mat-option class="list_style" value="AZ Assur Protecta">AZ Assur Protecta</mat-option>
-        <mat-option class="list_style" value="AZ Assur Retraite">AZ Assur Retraite</mat-option>
-        <mat-option class="list_style" value="AZ Assur Santé">AZ Assur Santé</mat-option>
-        <mat-option class="list_style" value="AZ Assur Solidas">AZ Assur Solidas</mat-option>
-        <mat-option class="list_style" value="AZ APA">AZ APA</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Scolaire">AZ Assurance Scolaire</mat-option>
-        <mat-option class="list_style" value="AZ RCCF">AZ RCCF</mat-option>
-        <mat-option class="list_style" value="AZ Bancassurance">AZ Bancassurance</mat-option>
-        <mat-option class="list_style" value="AZenLife">AZenLife</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Auto">AZ Assurance Auto</mat-option>
-        <mat-option class="list_style" value="AZ Multrisque Habitation">AZ Multrisque Habitation</mat-option>
-
-        <mat-option class="list_style" value="AZ Assur Homme Clé">AZ Assur Homme Clé</mat-option>
-        <mat-option class="list_style" value="AZ Assur IFC">AZ Assur IFC</mat-option>
-        <mat-option class="list_style" value="AZ MR Pro">AZ MR Pro</mat-option>
-        <mat-option class="list_style" value="AZ Flotte Auto">AZ Flotte Auto</mat-option>
-        <mat-option class="list_style" value="AZ Tous Risques Chantier">AZ Tous Risques Chantier</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Transport">AZ Assurance Transport</mat-option>
-        <mat-option class="list_style" value="AZ Prévoyance Décès Entreprises"
-          >AZ Prévoyance Décès Entreprises</mat-option
+        <mat-option
+          class="list_style"
+          *ngFor="let product of productList; trackBy: leadTrackBy"
+          [value]="product"
+          >{{ product }}</mat-option
         >
-        <mat-option class="list_style" value="AZ Retraite Entreprise">AZ Retraite Entreprise</mat-option>
-        <mat-option class="list_style" value="AZ APA Entreprise">AZ APA Entreprise</mat-option>
-        <mat-option class="list_style" value="AZ Santé Entreprise">AZ Santé Entreprise</mat-option>
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'pdt_intrstd' | translate }} 3</mat-label>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "pdt_intrstd" | translate }} 3</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <!-- <input matInput formControlName="ddnProduct"> -->
       <mat-select class="list_style" formControlName="ddnProduct3">
-        <!-- <mat-option class="list_style" *ngFor="let product of productList" [value]="product">{{product}}</mat-option> -->
-
-        <mat-option class="list_style" value="AZ Assistance Voyage">AZ Assistance Voyage</mat-option>
-        <mat-option class="list_style" value="AZ Assur Etudes">AZ Assur Etudes</mat-option>
-        <mat-option class="list_style" value="AZ Assur Protecta">AZ Assur Protecta</mat-option>
-        <mat-option class="list_style" value="AZ Assur Retraite">AZ Assur Retraite</mat-option>
-        <mat-option class="list_style" value="AZ Assur Santé">AZ Assur Santé</mat-option>
-        <mat-option class="list_style" value="AZ Assur Solidas">AZ Assur Solidas</mat-option>
-        <mat-option class="list_style" value="AZ APA">AZ APA</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Scolaire">AZ Assurance Scolaire</mat-option>
-        <mat-option class="list_style" value="AZ RCCF">AZ RCCF</mat-option>
-        <mat-option class="list_style" value="AZ Bancassurance">AZ Bancassurance</mat-option>
-        <mat-option class="list_style" value="AZenLife">AZenLife</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Auto">AZ Assurance Auto</mat-option>
-        <mat-option class="list_style" value="AZ Multrisque Habitation">AZ Multrisque Habitation</mat-option>
-
-        <mat-option class="list_style" value="AZ Assur Homme Clé">AZ Assur Homme Clé</mat-option>
-        <mat-option class="list_style" value="AZ Assur IFC">AZ Assur IFC</mat-option>
-        <mat-option class="list_style" value="AZ MR Pro">AZ MR Pro</mat-option>
-        <mat-option class="list_style" value="AZ Flotte Auto">AZ Flotte Auto</mat-option>
-        <mat-option class="list_style" value="AZ Tous Risques Chantier">AZ Tous Risques Chantier</mat-option>
-        <mat-option class="list_style" value="AZ Assurance Transport">AZ Assurance Transport</mat-option>
-        <mat-option class="list_style" value="AZ Prévoyance Décès Entreprises"
-          >AZ Prévoyance Décès Entreprises</mat-option
+        <mat-option
+          class="list_style"
+          *ngFor="let product of productList; trackBy: leadTrackBy"
+          [value]="product"
+          >{{ product }}</mat-option
         >
-        <mat-option class="list_style" value="AZ Retraite Entreprise">AZ Retraite Entreprise</mat-option>
-        <mat-option class="list_style" value="AZ APA Entreprise">AZ APA Entreprise</mat-option>
-        <mat-option class="list_style" value="AZ Santé Entreprise">AZ Santé Entreprise</mat-option>
       </mat-select>
     </mat-form-field>
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'first_date_contact' | translate }}</mat-label>
-      <!-- <input matInput formControlName="dateContact"> -->
+
+    <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-label>{{ "first_date_contact" | translate }}</mat-label>
       <input
         matInput
         (click)="pickerdate2.open()"
@@ -302,6 +339,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdate2"
         formControlName="dateFirstContact"
+        required
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate2">
@@ -310,9 +348,8 @@
       <mat-datepicker #pickerdate2></mat-datepicker>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'last_date_contact' | translate }}</mat-label>
-      <!-- <input matInput formControlName="dateContact"> -->
+    <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-label>{{ "last_date_contact" | translate }} </mat-label>
       <input
         matInput
         (click)="pickerdate3.open()"
@@ -320,6 +357,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdate3"
         formControlName="dateLastRenewal"
+        required
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate3">
@@ -328,23 +366,46 @@
       <mat-datepicker #pickerdate3></mat-datepicker>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'status' | translate }}</mat-label>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "status" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <mat-select class="list_style" matNativeControl formControlName="ddnStatus">
-        <mat-option class="list_style" value="Interested">{{ 'interestd' | translate }}</mat-option>
-        <mat-option class="list_style" value="Waiting">{{ 'waiting' | translate }}</mat-option>
-        <mat-option class="list_style" value="Reflecting">{{ 'reflectg' | translate }}</mat-option>
-        <mat-option class="list_style" value="Abandoned">{{ 'abanded' | translate }}</mat-option>
-        <mat-option class="list_style" value="Not Interested">{{ 'notinterest' | translate }}</mat-option>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnStatus"
+      >
+        <mat-option class="list_style" value="Interested">{{
+          "interestd" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Waiting">{{
+          "waiting" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Reflecting">{{
+          "reflectg" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Abandoned">{{
+          "abanded" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Not Interested">{{
+          "notinterest" | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'next_date_contact' | translate }}</mat-label>
-      <!-- <input matInput formControlName="dateContact"> -->
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label
+        >{{ "next_date_contact" | translate }} <span>*</span></mat-label
+      >
       <input
         matInput
         (click)="pickerdate4.open()"
@@ -352,6 +413,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdate4"
         formControlName="dateNextContact"
+        required
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate4">
@@ -360,14 +422,28 @@
       <mat-datepicker #pickerdate4></mat-datepicker>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'time_contact' | translate }}</mat-label>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "time_contact" | translate }}</mat-label>
 
-      <input matInput type="time" #time id="session-time" formControlName="timeContact" />
+      <input
+        matInput
+        type="time"
+        #time
+        id="session-time"
+        formControlName="timeContact"
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'dob' | translate }}</mat-label>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "dob" | translate }}</mat-label>
       <input
         matInput
         (click)="pickerdob.open()"
@@ -376,8 +452,8 @@
         [matDatepicker]="pickerdob"
         formControlName="datedob"
       />
-      <mat-error *ngIf="FGAddLead.invalid">
-        {{ 'req_field' | translate }}
+      <mat-error *ngIf="leadAddForm.invalid">
+        {{ "req_field" | translate }}
       </mat-error>
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -385,14 +461,32 @@
       <mat-datepicker #pickerdob></mat-datepicker>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-5" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ 'coments' | translate }}</mat-label>
-      <input matInput placeholder="{{ 'type_here' | translate }}" type="text" formControlName="txtComent" />
+    <mat-form-field
+      class="col-lg-5"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "coments" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="txtComent"
+      />
     </mat-form-field>
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <button (click)="onCancel()" mat-flat-button class="cancelbtn">{{ 'cancel' | translate }}</button>
-    <button mat-flat-button type="submit" class="submitbtn" (click)="btnAddLead()">{{ 'addd' | translate }}</button>
+    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+      {{ "cancel" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      [disabled]="leadAddForm.invalid"
+      class="submitbtn"
+    >
+      {{ "addd" | translate }}
+    </button>
   </div>
 </form>

@@ -110,7 +110,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     email: '',
   };
 
-  policyDetailsNewList: PolicyDetails[] = POLICIES;
+  policyDetailsNewList: PolicyDetails[] = [];
   activecount: number = 0;
   maturecount: number = 0;
   renewalcount: number = 0;
@@ -164,6 +164,7 @@ export class PolicyMngpolicyComponent implements OnInit {
   }
 
   getUserInfos() {
+    this.jwtService.decodeToken(localStorage.getItem('accessToken')||'')
     this.jwtService.getUserInfos().subscribe((userInfo) => {
       this.agentDtls = userInfo;
     });
@@ -203,11 +204,9 @@ export class PolicyMngpolicyComponent implements OnInit {
     sessionStorage.setItem('name', firstname);
 
     this.agentpoliciesservice.setContractNum(contractNum);
-
     this.profilePolicyReq.contractNumber = contractNum;
     this.profilePolicyReq.customerEmail = email;
 
-   
     this.profilePolicyReq.agentemail = this.agentDtls.nameid;
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)

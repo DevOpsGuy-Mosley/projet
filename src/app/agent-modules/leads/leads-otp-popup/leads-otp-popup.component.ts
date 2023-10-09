@@ -59,9 +59,6 @@ export class LeadsOtpPopupComponent implements OnInit {
     this.leadValidateOtpInfoReq.phoneNumber = this.leadsservice.getphoneno();
     this.leadValidateOtpInfoReq.oTP = this.myFormOTP.value.otpFormControl;
 
-    console.log('req', this.leadValidateOtpInfoReq);
-    console.log(JSON.stringify(this.leadValidateOtpInfoReq));
-
     (
       await this.leadsservice.ValidateLeadMobileOtp(this.leadValidateOtpInfoReq)
     ).subscribe({
@@ -70,9 +67,6 @@ export class LeadsOtpPopupComponent implements OnInit {
         if (this.leadValidateOtpResp.apistatus) {
           this.leadConvertInfoReq.leadID = this.leadsservice.getLeadID();
           this.leadConvertInfoReq.phoneNumber = this.leadsservice.getphoneno();
-
-          console.log('reqconvertlead', this.leadConvertInfoReq);
-          console.log(JSON.stringify(this.leadConvertInfoReq));
 
           (
             await this.leadsservice.ConvertLead(this.leadConvertInfoReq)

@@ -466,8 +466,8 @@
     "transfer":"Transfert",
 
     "add_nw_cust":"Ajouter un nouveau client",
-    "add_ln1":"Adresse 1",
-    "add_ln2":"Adresse Ligne 2",
+    "address_ln1":"Adresse 1",
+    "address_ln2":"Adresse Ligne 2",
     "coments":"commentaires",
     "plan_name":"Nom du régime",
     "add":"AJOUTER",
@@ -1087,5 +1087,6 @@
 "admin_path":"Administrateur",
 "PunctualPayment":"Paiement ponctuel",
 "PayforThirdParty":"Paiement pour un tiers",
-"PayforThirdPartyStepper":"Détails du paiement"
+"PayforThirdPartyStepper":"Détails du paiement",
+"login_waring":"Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter"
 }

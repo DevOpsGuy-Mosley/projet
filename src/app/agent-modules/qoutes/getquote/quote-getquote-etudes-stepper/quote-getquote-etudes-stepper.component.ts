@@ -28,8 +28,10 @@ import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpop
 })
 export class QuoteGetquoteEtudesStepperComponent implements OnInit {
   @ViewChild('stepper') myStepper: MatStepper;
+
   @ViewChild(QuoteGetquoteEtudesSubscriptionComponent)
   childquoteGetquoteEtudesSubscription: QuoteGetquoteEtudesSubscriptionComponent;
+
   @ViewChild(QuoteGetquoteEtudesViewquoteComponent)
   childquoteGetquoteEtudesViewquoteComponent: QuoteGetquoteEtudesViewquoteComponent;
 
@@ -162,12 +164,13 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    if (sessionStorage.getItem('getquotecustomeremail') != null) {
-      this.quote = true;
-    } else {
-      this.quote = false;
-    }
+    // if (sessionStorage.getItem('getquotecustomeremail') != null) {
+    //   this.quote = true;
+    // } else {
+    //   this.quote = false;
+    // }
   }
+  
   async ngOnDestroy() {
     sessionStorage.removeItem('getquotecustomeremail');
   }
@@ -190,13 +193,17 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit {
       await this.childquoteGetquoteEtudesSubscription.onSubmit();
     }
   }
+
   async SaveQuote() {
     this.lifeQuoteCalcResponseValues =
       await this.lifequotecalcservice.getEtudesSubDetails();
+
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
+
     this.saveLifeQuoteValuesReq.customerEmail =
       sessionStorage.getItem('getquotecustomeremail') || '';
+      
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq

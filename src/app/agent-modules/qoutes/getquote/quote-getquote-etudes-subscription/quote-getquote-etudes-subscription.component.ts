@@ -6,8 +6,8 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 
 @Component({
@@ -16,12 +16,14 @@ import { DateAdapter } from '@angular/material/core';
   styleUrls: ['./quote-getquote-etudes-subscription.component.scss'],
   providers: [DatePipe],
 })
-export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
+export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestroy {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
+
   @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
 
-  quotationselection: string = '1';
+
+  isTermSavings:boolean = false
   contractselection: string;
   hideRequired: boolean = true;
   ngSelect = 'No';
@@ -57,25 +59,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues;
   dobform: boolean;
 
-  myFormEtudesSubscription = this.formBuilder.group({
-    durationFormControl: new FormControl('5yr'),
-    amountFormControl: new FormControl('one'),
-    gender1FormControl: new FormControl(''),
-    initcontrbtn1FormControl: new FormControl('0'),
-    dob1FormControl: new FormControl(''),
-    contlength1FormControl: new FormControl('10'),
-    exstpolicyFormControl: new FormControl(''),
-    currentcontrbtnFormControl: new FormControl(''),
-    newcontrbtnFormControl: new FormControl('10000'),
-    monthlycontrbtnFormControl: new FormControl('10000'),
-    contrbtndate1FormControl: new FormControl(''),
-    gender2FormControl: new FormControl(''),
-    initcontrbtn2FormControl: new FormControl('0'),
-    dob2FormControl: new FormControl(''),
-    contlength2FormControl: new FormControl('10'),
-    contrbtndate2FormControl: new FormControl(''),
-    termamtFormControl: new FormControl(''),
-  });
+  myFormEtudesSubscription :FormGroup
+
   dobfounddob1formcontrol: boolean = false;
 
   constructor(
@@ -86,11 +71,12 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>
   ) {
+    this.handlethisEtudesSubscriptionForm()
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    if (this.CustomerService.getnavigation == 'lead') {
+    if (this.CustomerService.getnavigation === 'lead') {
       if (
         this.CustomerService.getLeadDob() == null ||
         this.CustomerService.getLeadDob() == ''
@@ -103,7 +89,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
           dob2FormControl: this.customdob,
         })
       }
-    } else if (this.CustomerService.getnavigation == 'czone') {
+    } else if (this.CustomerService.getnavigation === 'czone') {
       this.customerdob = this.CustomerService.getDob();
       if (this.customerdob != null) {
         this.customdob = this.datepipe.transform(
@@ -126,23 +112,113 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
       });
     }
 
-    this.myFormEtudesSubscription
-      .get('gender1FormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormEtudesSubscription
-      .get('dob1FormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormEtudesSubscription
-      .get('contlength1FormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormEtudesSubscription
-      .get('exstpolicyFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormEtudesSubscription
-      .get('contrbtndate1FormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormEtudesSubscription.updateValueAndValidity();
 
+    this.handleSetDate()
+
+    this.handleInitialFormValues()
+  }
+
+handleInitialFormValues(){
+  this.myFormEtudesSubscription.valueChanges.subscribe((form) => {
+    if (form.initcontrbtn1FormControl) {
+      this.myFormEtudesSubscription.patchValue(
+        {
+          initcontrbtn1FormControl: this.currencypipe.transform(
+            form.initcontrbtn1FormControl
+              .replace(/\D/g, '')
+              .replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
+    }
+
+    if (form.currentcontrbtnFormControl) {
+      this.myFormEtudesSubscription.patchValue(
+        {
+          currentcontrbtnFormControl: this.currencypipe.transform(
+            form.currentcontrbtnFormControl
+              .replace(/\D/g, '')
+              .replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
+    }
+
+    if (form.newcontrbtnFormControl) {
+      this.myFormEtudesSubscription.patchValue(
+        {
+          newcontrbtnFormControl: this.currencypipe.transform(
+            Number(form.newcontrbtnFormControl.replace(/\D/g, '')),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
+    }
+
+    if (form.monthlycontrbtnFormControl) {
+      this.myFormEtudesSubscription.patchValue(
+        {
+          monthlycontrbtnFormControl: this.currencypipe.transform(
+            Number(form.monthlycontrbtnFormControl.replace(/\D/g, '')),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
+    }
+
+    if (form.initcontrbtn2FormControl) {
+      this.myFormEtudesSubscription.patchValue(
+        {
+          initcontrbtn2FormControl: this.currencypipe.transform(
+            form.initcontrbtn2FormControl
+              .replace(/\D/g, '')
+              .replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
+    }
+
+    if (form.termamtFormControl) {
+      this.myFormEtudesSubscription.patchValue(
+        {
+          termamtFormControl: this.currencypipe.transform(
+            form.termamtFormControl.replace(/\D/g, '').replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        },
+        { emitEvent: false }
+      );
+    }
+  });
+}
+
+  handleSetDate(){
     this.minDate = new Date();
     this.maxDate = new Date();
     this.minDate.setDate(this.minDate.getDate() + 1);
@@ -150,113 +226,34 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
 
     let maxDate1 = new Date();
     this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
+  }
 
-    this.myFormEtudesSubscription.valueChanges.subscribe((form) => {
-      if (form.initcontrbtn1FormControl) {
-        this.myFormEtudesSubscription.patchValue(
-          {
-            initcontrbtn1FormControl: this.currencypipe.transform(
-              form.initcontrbtn1FormControl
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-
-      if (form.currentcontrbtnFormControl) {
-        this.myFormEtudesSubscription.patchValue(
-          {
-            currentcontrbtnFormControl: this.currencypipe.transform(
-              form.currentcontrbtnFormControl
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-
-      if (form.newcontrbtnFormControl) {
-        this.myFormEtudesSubscription.patchValue(
-          {
-            newcontrbtnFormControl: this.currencypipe.transform(
-              Number(form.newcontrbtnFormControl.replace(/\D/g, '')),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-
-      if (form.monthlycontrbtnFormControl) {
-        this.myFormEtudesSubscription.patchValue(
-          {
-            monthlycontrbtnFormControl: this.currencypipe.transform(
-              Number(form.monthlycontrbtnFormControl.replace(/\D/g, '')),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-
-      if (form.initcontrbtn2FormControl) {
-        this.myFormEtudesSubscription.patchValue(
-          {
-            initcontrbtn2FormControl: this.currencypipe.transform(
-              form.initcontrbtn2FormControl
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-
-      if (form.termamtFormControl) {
-        this.myFormEtudesSubscription.patchValue(
-          {
-            termamtFormControl: this.currencypipe.transform(
-              form.termamtFormControl.replace(/\D/g, '').replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
+  handlethisEtudesSubscriptionForm(){
+    this.myFormEtudesSubscription = this.formBuilder.group({
+      durationFormControl:  ['5yr', Validators.required],
+      amountFormControl: ['one'],
+      gender1FormControl: ['',Validators.required],
+      initcontrbtn1FormControl: new FormControl('0'),
+      dob1FormControl:['',Validators.required],
+      contlength1FormControl: ['10',Validators.required],
+      exstpolicyFormControl: ['',Validators.required],
+      currentcontrbtnFormControl:[''],
+      newcontrbtnFormControl:['10000'],
+      monthlycontrbtnFormControl:['10000'],
+      contrbtndate1FormControl:['',Validators.required],
+      gender2FormControl:[''],
+      initcontrbtn2FormControl: ['0'],
+      dob2FormControl: [''],
+      contlength2FormControl: ['10'],
+      contrbtndate2FormControl: [''],
+      termamtFormControl: [''],
     });
   }
 
-  ngOnDestroy() {
-    this.CustomerService.setnavigatio('getquote');
-  }
 
   onChange(value: any) {
-    this.quotationselection = value.value;
-
+    this.isTermSavings = value.value === '2'?true:false
+   
     if (this.myFormEtudesSubscription.valid) {
       this.inputChanged.emit(true);
     } else {
@@ -271,151 +268,158 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
       }
     });
 
-    if (this.quotationselection == '1') {
-      this.myFormEtudesSubscription
-        .get('gender1FormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('gender1FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('dob1FormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('dob1FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('contlength1FormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('contlength1FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('exstpolicyFormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('exstpolicyFormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('contrbtndate1FormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('contrbtndate1FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('gender2FormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('gender2FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('dob2FormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('dob2FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('contlength2FormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('contlength2FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('contrbtndate2FormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('contrbtndate2FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('termamtFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('termamtFormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription.updateValueAndValidity();
-    } else if (this.quotationselection == '2') {
-      this.myFormEtudesSubscription
-        .get('gender2FormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('gender2FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('dob2FormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('dob2FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('contlength2FormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('contlength2FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('contrbtndate2FormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('contrbtndate2FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('termamtFormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('termamtFormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('gender1FormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('gender1FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('dob1FormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('dob1FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('contlength1FormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('contlength1FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('exstpolicyFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('exstpolicyFormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription
-        .get('contrbtndate1FormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormEtudesSubscription
-        .get('contrbtndate1FormControl')
-        ?.updateValueAndValidity();
-
-      this.myFormEtudesSubscription.updateValueAndValidity();
+    if (!this.isTermSavings) {
+     this.handleChangeContributorIputRequred()
+    } else if ( this.isTermSavings) {
+     this.handleChangeTermSavingsIputRequred()
     }
+    this.myFormEtudesSubscription.updateValueAndValidity();
+  }
+
+  handleChangeContributorIputRequred(){
+    this.myFormEtudesSubscription
+    .get('gender1FormControl')
+    ?.setValidators([Validators.required]);
+
+  this.myFormEtudesSubscription
+    .get('gender1FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('dob1FormControl')
+    ?.setValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('dob1FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('contlength1FormControl')
+    ?.setValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('contlength1FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('exstpolicyFormControl')
+    ?.setValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('exstpolicyFormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('contrbtndate1FormControl')
+    ?.setValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('contrbtndate1FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('gender2FormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('gender2FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('dob2FormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('dob2FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('contlength2FormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('contlength2FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('contrbtndate2FormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('contrbtndate2FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('termamtFormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('termamtFormControl')
+    ?.updateValueAndValidity();
+  }
+
+  handleChangeTermSavingsIputRequred(){
+    this.myFormEtudesSubscription
+    .get('gender2FormControl')
+    ?.setValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('gender2FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('dob2FormControl')
+    ?.setValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('dob2FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('contlength2FormControl')
+    ?.setValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('contlength2FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('contrbtndate2FormControl')
+    ?.setValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('contrbtndate2FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('termamtFormControl')
+    ?.setValidators([Validators.required]);
+
+  this.myFormEtudesSubscription
+    .get('termamtFormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('gender1FormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('gender1FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('dob1FormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('dob1FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('contlength1FormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('contlength1FormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('exstpolicyFormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('exstpolicyFormControl')
+    ?.updateValueAndValidity();
+
+  this.myFormEtudesSubscription
+    .get('contrbtndate1FormControl')
+    ?.removeValidators([Validators.required]);
+  this.myFormEtudesSubscription
+    .get('contrbtndate1FormControl')
+    ?.updateValueAndValidity();
   }
 
   onPolicyChange(value: string) {
@@ -435,7 +439,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
       }
     });
 
-    if (this.quotationselection == '1' && this.contractselection == 'Yes') {
+    if ( !this.isTermSavings && this.contractselection == 'Yes') {
       this.myFormEtudesSubscription
         .get('currentcontrbtnFormControl')
         ?.setValidators([Validators.required]);
@@ -462,7 +466,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
         .get('monthlycontrbtnFormControl')
         ?.updateValueAndValidity();
     } else if (
-      this.quotationselection == '1' &&
+     ! this.isTermSavings &&
       this.contractselection == 'No'
     ) {
       this.myFormEtudesSubscription
@@ -494,7 +498,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
   }
 
   async onSubmit() {
-    if (this.myFormEtudesSubscription.valid && this.quotationselection == '1') {
+    if (this.myFormEtudesSubscription.valid && !this.isTermSavings) {
       this.lifeQuoteCalcinputsobj.subscriptionType = 0;
 
       if (this.myFormEtudesSubscription.value.gender1FormControl == 'Female') {
@@ -505,44 +509,48 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
         this.lifeQuoteCalcinputsobj.gender = 0;
       }
 
-      var number = Number(
+      const initcontrbtn1FormControlToNumber = Number(
         this.myFormEtudesSubscription.value.initcontrbtn1FormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
       );
-      this.lifeQuoteCalcinputsobj.initialContribution = number;
+      this.lifeQuoteCalcinputsobj.initialContribution = initcontrbtn1FormControlToNumber;
       this.lifeQuoteCalcinputsobj.dOB =
         this.myFormEtudesSubscription.value.dob1FormControl;
+
       let exstpolicyFormControl: boolean = false;
 
       if (this.myFormEtudesSubscription.value.exstpolicyFormControl == 'Yes') {
         exstpolicyFormControl = true;
-        var number = Number(
+
+        const currentcontrbtnFormControlToNumber = Number(
           this.myFormEtudesSubscription.value.currentcontrbtnFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
-        this.lifeQuoteCalcinputsobj.curntMonthContribution = number;
-        var number = Number(
+        this.lifeQuoteCalcinputsobj.curntMonthContribution = currentcontrbtnFormControlToNumber;
+
+        const newcontrbtnFormControlToNumber = Number(
           this.myFormEtudesSubscription.value.newcontrbtnFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
-        this.lifeQuoteCalcinputsobj.newMonthContribution = number;
+        this.lifeQuoteCalcinputsobj.newMonthContribution = newcontrbtnFormControlToNumber;
+
       } else if (
         this.myFormEtudesSubscription.value.exstpolicyFormControl == 'No'
       ) {
         exstpolicyFormControl = false;
-        var number = Number(
+        const monthlycontrbtnFormControlToNumber = Number(
           this.myFormEtudesSubscription.value.monthlycontrbtnFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
-        this.lifeQuoteCalcinputsobj.curntMonthContribution = number;
+        this.lifeQuoteCalcinputsobj.curntMonthContribution = monthlycontrbtnFormControlToNumber;
         this.lifeQuoteCalcinputsobj.newMonthContribution = 0;
       }
 
@@ -588,7 +596,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
         this.datepipe.transform(contributionStartDate, 'yyyy-MM-dd') || '';
     } else if (
       this.myFormEtudesSubscription.valid &&
-      this.quotationselection == '2'
+      this.isTermSavings
     ) {
       this.lifeQuoteCalcinputsobj.subscriptionType = 1;
       if (this.myFormEtudesSubscription.value.gender2FormControl == 'Female') {
@@ -598,26 +606,26 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
       ) {
         this.lifeQuoteCalcinputsobj.gender = 0;
       }
-      var number = Number(
+      const initcontrbtn2FormControlToNumber = Number(
         this.myFormEtudesSubscription.value.initcontrbtn2FormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
       );
-      this.lifeQuoteCalcinputsobj.initialContribution = number;
+      this.lifeQuoteCalcinputsobj.initialContribution = initcontrbtn2FormControlToNumber;
 
       this.lifeQuoteCalcinputsobj.dOB =
         this.myFormEtudesSubscription.value.dob2FormControl;
       this.lifeQuoteCalcinputsobj.contributionStartDate =
         this.myFormEtudesSubscription.value.contrbtndate2FormControl;
 
-      var number = Number(
+      const termamtFormControlToNumber = Number(
         this.myFormEtudesSubscription.value.termamtFormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
       );
-      this.lifeQuoteCalcinputsobj.benafitsAmount = number;
+      this.lifeQuoteCalcinputsobj.benafitsAmount = termamtFormControlToNumber;
 
       this.lifeQuoteCalcinputsobj.productcode = 91;
       if (
@@ -643,6 +651,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
       }
       this.lifeQuoteCalcinputsobj.retirementAge =
         this.myFormEtudesSubscription.value.contlength2FormControl;
+
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj =
         this.lifeQuoteCalcinputsobj;
 
@@ -666,5 +675,9 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit {
         this.aftersubmit.emit(true);
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.CustomerService.setnavigatio('getquote');
   }
 }

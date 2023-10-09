@@ -10,16 +10,27 @@
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field class="col-lg-3" appearance="fill">
       <mat-label>{{ "fst_name" | translate }}</mat-label>
-      <input matInput placeholder="type here" type="text"  formControlName='firstName'/>
+      <input
+        matInput
+        placeholder="type here"
+        type="text"
+        formControlName="firstName"
+        required
+      />
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
       <mat-label>{{ "lst_name" | translate }}</mat-label>
-      <input matInput placeholder="type here" type="text" formControlName='lastName'/>
+      <input
+        matInput
+        placeholder="type here"
+        type="text"
+        formControlName="lastName"
+        required
+      />
     </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-3"
+    <mat-form-field class="col-lg-3"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
@@ -30,6 +41,7 @@
         (keydown)="(false)"
         autocomplete="off"
         [matDatepicker]="pickerdob"
+        formControlName="dob"
       />
       <mat-error *ngIf="newCustomerForm.invalid">
         {{ "req_field" | translate }}
@@ -42,7 +54,14 @@
 
     <mat-form-field class="col-lg-3" appearance="fill">
       <mat-label>{{ "ph_no" | translate }}</mat-label>
-      <input matInput placeholder="type here" maxlength="10" type="text" />
+      <input
+        matInput
+        placeholder="type here"
+        maxlength="10"
+        type="text"
+        formControlName="phoneNumber"
+        required
+      />
       <mat-error *ngIf="newCustomerForm.invalid">
         {{ "phno_required" | translate }}
       </mat-error>
@@ -55,7 +74,7 @@
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field class="col-lg-3" appearance="fill">
       <mat-label>{{ "mail" | translate }}</mat-label>
-      <input matInput placeholder="type here" type="email" />
+      <input matInput placeholder="type here" type="email" formControlName='emailId' required/>
       <mat-error *ngIf="newCustomerForm.invalid">
         {{ "email_required" | translate }}
       </mat-error>
@@ -65,39 +84,15 @@
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
-      <mat-label>{{ "add_ln1" | translate }}</mat-label>
-      <input matInput placeholder="type here" type="text" />
+      <mat-label>{{ "address_ln1" | translate }}</mat-label>
+      <input matInput placeholder="type here" type="text" formControlName='address_ln1' required/>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
-      <mat-label>{{ "add_ln2" | translate }}</mat-label>
-      <input matInput placeholder="type here" type="text" />
+      <mat-label>{{ "address_ln2" | translate }}</mat-label>
+      <input matInput placeholder="type here" type="text" formControlName='address_ln2' />
     </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-    >
-      <mat-label>{{ "region" | translate }}</mat-label>
-      <mat-error *ngIf="newCustomerForm.invalid">
-        {{ "req_field" | translate }}
-      </mat-error>
-
-      <mat-select class="list_style" matNativeControl>
-        <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
-        <mat-option class="list_style" value="Bouaké">Bouaké</mat-option>
-        <mat-option class="list_style" value="Yamoussoukro"
-          >Yamoussoukro</mat-option
-        >
-        <mat-option class="list_style" value="Korhog">Korhog</mat-option>
-        <mat-option class="list_style" value="Daloa">Daloa</mat-option>
-        <mat-option class="list_style" value="San Pedro">San Pedro</mat-option>
-      </mat-select>
-    </mat-form-field>
-  </div>
-
-  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
@@ -108,14 +103,38 @@
         {{ "req_field" | translate }}
       </mat-error>
 
-      <mat-select class="list_style" matNativeControl>
+      <mat-select class="list_style" matNativeControl formControlName="country">
         <mat-option class="list_style" value="gg">gg</mat-option>
         <mat-option class="list_style" value="hh">hh</mat-option>
       </mat-select>
     </mat-form-field>
 
+</div>
+
+<div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-6"
+    class="col-lg-4"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+    >
+    <mat-label>{{ "region" | translate }}</mat-label>
+    <mat-error *ngIf="newCustomerForm.invalid">
+      {{ "req_field" | translate }}
+    </mat-error>
+    
+    <mat-select class="list_style" matNativeControl formControlName="region">
+      <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
+      <mat-option class="list_style" value="Bouaké">Bouaké</mat-option>
+      <mat-option class="list_style" value="Yamoussoukro"
+        >Yamoussoukro</mat-option
+      >
+      <mat-option class="list_style" value="Korhog">Korhog</mat-option>
+      <mat-option class="list_style" value="Daloa">Daloa</mat-option>
+      <mat-option class="list_style" value="San Pedro">San Pedro</mat-option>
+    </mat-select>
+    </mat-form-field>
+    <mat-form-field
+      class="col-lg-8"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
     >
@@ -135,7 +154,7 @@
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field class="col-lg-3" appearance="fill">
       <mat-label>{{ "contract_no" | translate }}</mat-label>
-      <input matInput placeholder="type here" maxlength="10" type="text" />
+      <input matInput placeholder="type here" maxlength="10" type="text" formControlName="contract_no" />
       <mat-error *ngIf="newCustomerForm.invalid">
         {{ "phno_required" | translate }}
       </mat-error>
@@ -154,7 +173,7 @@
         {{ "req_field" | translate }}
       </mat-error>
 
-      <mat-select class="list_style" matNativeControl>
+      <mat-select class="list_style" matNativeControl formControlName="productName">
         <mat-option class="list_style" value="aa">aa</mat-option>
         <mat-option class="list_style" value="bb">bb</mat-option>
       </mat-select>
@@ -170,7 +189,7 @@
         {{ "req_field" | translate }}
       </mat-error>
 
-      <mat-select class="list_style" matNativeControl>
+      <mat-select class="list_style" matNativeControl formControlName="plan_name">
         <mat-option class="list_style" value="gg">gg</mat-option>
         <mat-option class="list_style" value="hh">hh</mat-option>
       </mat-select>
