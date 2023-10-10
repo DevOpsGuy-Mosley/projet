@@ -6,12 +6,11 @@ import {
   HttpErrorResponse,
 } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { TokenStorageService } from '../../services/token-service/token-storage.service';
 import { EMPTY, Observable, catchError, finalize, throwError } from 'rxjs';
 import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
 import * as crypto from 'crypto-js';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { AuthService } from '&app/Service/auth.service';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -19,9 +18,8 @@ import { AuthService } from '&app/Service/auth.service';
 export class UniversalApiInterceptorService implements HttpInterceptor {
   constructor(
     public loaderSrvice: BasicLoaderService,
-    private tokenStorageService: TokenStorageService,
-    private jwtService:JwtService,
-    private authService:AuthService
+    private authService:AuthService,
+    private router:Router
   ) {}
 
   intercept(
@@ -57,7 +55,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     return source.pipe(
       catchError((error: HttpErrorResponse) => {
-        if (error.status === 401 && !urlPath.includes('/Auth/')) {
+        if (error.status === 401 && !urlPath.includes('/Auth/*')) {
           return this.handle401();
         }
         return throwError(() => error);
@@ -71,6 +69,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
 
   private handle401(): Observable<HttpEvent<unknown>> {
    this.authService.logout()
+   this.router.navigate(['Auth/Login'])
     return EMPTY;
   }
 

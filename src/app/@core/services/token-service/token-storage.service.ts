@@ -3,7 +3,7 @@ import { LocalStorageService } from '../localStorageService/local-storage.servic
 
 import { UserModels } from '&app/@shares';
 import { BehaviorSubject } from 'rxjs';
-import { JwtService } from '../jwt-service';
+import { UserService } from '../user-service';
 @Injectable()
 export class TokenStorageService {
 
@@ -25,7 +25,7 @@ export class TokenStorageService {
 
     userInfos = this.suject.asObservable()
 
-  constructor(private localStorageService: LocalStorageService, private jwtService:JwtService) { }
+  constructor(private localStorageService: LocalStorageService, private userService:UserService) { }
 
   getAccessToken(): string {
     return this.localStorageService.getLocalStorage(this.accessTokenKey) as string;
@@ -33,7 +33,7 @@ export class TokenStorageService {
 
   saveAccessToken(token: string) {
     this.localStorageService.setLocalStorage(this.accessTokenKey, token);
-    this.jwtService.decodeToken(token)
+    this.userService.decodeToken(token)
   }
   
   getRefreshToken(): string {

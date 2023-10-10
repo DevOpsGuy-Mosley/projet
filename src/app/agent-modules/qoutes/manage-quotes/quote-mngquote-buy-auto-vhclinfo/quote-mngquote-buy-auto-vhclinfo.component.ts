@@ -27,7 +27,6 @@ import {
 } from '&app/agent-modules/models/subscriptionDS';
 import { InfoserviceServiceService } from '&app/agent-modules/services/infoservice-service.service';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -180,7 +179,6 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quoteBuyService: QuoteBuyServiceService,
     private infoservice: InfoserviceServiceService,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {}
 

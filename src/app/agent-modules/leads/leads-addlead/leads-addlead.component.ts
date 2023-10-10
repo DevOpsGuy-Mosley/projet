@@ -6,61 +6,21 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { AddleadInfo, AddleadResp } from '../../models/LeadsDS';
 import { CustomerServiceService } from '../../services/customer-service.service';
 import { LeadsserviceService } from '../../services/leadsservice.service';
+import { PRODUCTS_LIST, OTHER_PRODUCT_LIST, MARITAL_STATUS } from '&app/agent-modules/constants';
+import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 
 @Component({
   selector: 'app-leads-addlead',
   templateUrl: './leads-addlead.component.html',
   styleUrls: ['./leads-addlead.component.scss'],
-  providers: [DatePipe],
+  providers: [DatePipe,ValidateDateOfBirthService],
 })
 export class LeadsAddleadComponent implements OnInit {
-  productList: string[] = [
-    'AZ Assistance Voyage',
-    'AZ Assur Etudes',
-    'AZ Assur Solidas',
-    'AZ Assur Retraite',
-    'AZ Assur Santé',
-    'AZ Assurance Scolaire',
-    'AZ Bancassurance',
-    'AZ MR Pro',
-    'AZ Assur APA',
-    'AZ Assur Protecta',
-    'AZenLife',
-    'AZ Flotte Auto',
-    'AZ Tous Risques Chantier',
-    'AZ Multrisque Habitation',
-    'AZ Assur Homme Clé',
-    'AZ Assurance Transport',
-    'AZ Prévoyance Décès Entreprises',
-    'AZ Retraite Entreprise',
-    'AZ Assur IFC',
-    'AZ Assurance Auto',
-  ];
+  productList: string[] = PRODUCTS_LIST
 
-  otherProductList: string[] = [
-    'Assistance Voyage',
-    'Assurance Etudes',
-    'Assurance Décès',
-    'Assurance Epargne',
-    'Assurance Santé',
-    'Assurance Scolaire',
-    'BancAssurance',
-    'Assurance Auto',
-    'Multirisque Habitation',
-    'Assurance Homme Clé',
-    'Assurance IFC',
-    'MR Pro',
-    'Flotte Auto',
-    'Tous Risques Chantier',
-    'Assurance Transport',
-    'Prévoyance Décès Entreprises',
-    'Retraite Entreprise',
-     'APA Entreprise',
-     'Santé Entreprise',
-     'Autre'
-  ];
-  
-  maritalStatus: string[] = ['single', 'married', 'divorced'];
+  otherProductList: string[] = OTHER_PRODUCT_LIST
+
+  maritalStatus: string[] = MARITAL_STATUS;
   time: any;
   otherinsurerselection: string;
   addleadInfo: AddleadInfo = {
@@ -105,7 +65,8 @@ export class LeadsAddleadComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
     public dialogRef: MatDialogRef<any>,
     private formBuilder: FormBuilder,
-    private leadsservice: LeadsserviceService
+    private leadsservice: LeadsserviceService,
+    public validateDateOfBirthService :ValidateDateOfBirthService
   ) {
     this.handleLeadAddForm();
     this.dateAdapter.setLocale('en-GB');
@@ -124,12 +85,12 @@ export class LeadsAddleadComponent implements OnInit {
   leadTrackBy(index: number) {
     return index;
   }
+
   otherInsurerSelection(value: any) {
     this.otherinsurerselection = value;
   }
 
   async btnAddLead() {
-    console.log('leadAddForm.value', this.leadAddForm.value);
     let dateNextContact: Date = this.leadAddForm.value.dateNextContact;
     this.addleadInfo.dateforContact =
       this.datepipe.transform(dateNextContact, 'dd-MM-yyyy') || '';
@@ -151,7 +112,6 @@ export class LeadsAddleadComponent implements OnInit {
     this.addleadInfo.emailID = this.leadAddForm.value.txtmail;
     this.addleadInfo.timeforContact = this.leadAddForm.value.timeContact;
     this.addleadInfo.status = this.leadAddForm.value.ddnStatus;
-    // this.addleadInfo.productInterested=productselection.toString();
     this.addleadInfo.comments = this.leadAddForm.value.txtComent;
     this.addleadInfo.dOB = '';
     this.addleadInfo.languagePreference = '';
@@ -221,4 +181,10 @@ export class LeadsAddleadComponent implements OnInit {
       txtComent: [''],
     });
   }
+
+
+  handleAgeValidations(dateOfBirth: Date){
+    this.validateDateOfBirthService.handleAgeValidations(dateOfBirth,this.leadAddForm,'datedob') 
+}
+
 }

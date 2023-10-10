@@ -15,7 +15,7 @@ import { LeadsserviceService } from '../services/leadsservice.service';
 import { TranslationService, translationsStatus } from '&app/@core/utils';
 import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.component';
 import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import { LEADS_LIST } from '&app/@shares/fakeData/leadsList';
 import { CookieService } from 'ngx-cookie-service';
@@ -43,7 +43,7 @@ export class LeadsComponent implements OnInit {
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
 
-  leadsAllnewList: LeadsModels[] = [];
+  leadsAllnewList: LeadsModels[] = LEADS_LIST;
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(''),
@@ -140,7 +140,9 @@ export class LeadsComponent implements OnInit {
   }
 
   addLead() {
-    let dialogRef = this.dialog.open(LeadsAddleadComponent);
+    let dialogRef = this.dialog.open(LeadsAddleadComponent,{
+      width: '100%',
+    });
     dialogRef.afterClosed().subscribe(() => {
       this.leadsservice
         .LeadsList(this.getAllleadReq)
@@ -164,7 +166,9 @@ export class LeadsComponent implements OnInit {
   fnView(leadID: any) {
     this.leadsservice.setAllLeadsData(this.getAllleadResp);
     this.leadsservice.setLeadID(leadID);
-    let dialogRef = this.dialog.open(LeadsViewleadComponent);
+    let dialogRef = this.dialog.open(LeadsViewleadComponent,{
+      width: '100%',
+    });
 
     dialogRef.afterClosed().subscribe(() => {
       this.leadsservice

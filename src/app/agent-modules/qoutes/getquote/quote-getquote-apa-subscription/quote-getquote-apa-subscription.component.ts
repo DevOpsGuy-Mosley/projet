@@ -1,4 +1,3 @@
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import {
   InputsAPA,
@@ -111,7 +110,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private CustomerService: CustomerServiceService,
     private dateAdapter: DateAdapter<Date>,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {
     this.dateAdapter.setLocale('en-GB');
@@ -119,7 +117,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
   ngOnInit(): void {
     this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
-    
+
     this.myFormAPASubscription
       .get('primaryactFormControl')
       ?.setValidators([Validators.required]);

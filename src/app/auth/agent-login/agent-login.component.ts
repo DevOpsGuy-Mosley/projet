@@ -5,7 +5,7 @@ import { agentLoginReq, AgentLoginResp, ContactInfoType, ValidateOtpReq, Validat
 import { AuthService } from '../../Service/auth.service';
 import { MessageService } from 'primeng/api';
 import { TranslationService } from 'src/app/@core/utils';
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-agent-login',
@@ -49,7 +49,7 @@ export class AgentLoginComponent implements OnInit {
     private router: Router,
     private messageService: MessageService,
     private translationService: TranslationService,
-    private jwtService:JwtService
+    private userService:UserService
   ) {}
 
   ngOnInit(): void {
@@ -76,7 +76,7 @@ export class AgentLoginComponent implements OnInit {
           this.otperrorcolor = 'black';
           this.authService.setGuardFlagPayment(this.loginResp.paymentFlag);
           const {apiStatus ,otpStatus,token} =validateOtpResp
-           this.jwtService.decodeToken(token)
+           this.userService.decodeToken(token)
           if(apiStatus && otpStatus){
             localStorage.setItem('AUTH','IS_AUTHEN')
            }
@@ -113,7 +113,6 @@ export class AgentLoginComponent implements OnInit {
         },
 
         error: () => {
-
           this.showTopCenter('warn', 'Avertissement', 'Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter');
         }
       });

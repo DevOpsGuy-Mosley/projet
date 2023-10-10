@@ -49,7 +49,7 @@ import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life/claim-m
 import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
 import { HttpLoaderFactory } from '&app/@core/utils';
 import {MatChipsModule} from '@angular/material/chips';
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 import { CookieService } from 'ngx-cookie-service';
 
 
@@ -109,6 +109,6 @@ import { CookieService } from 'ngx-cookie-service';
       }
     })
   ],
-  providers: [CurrencyPipe,JwtService, CookieService]
+  providers: [CurrencyPipe,UserService, CookieService]
 })
 export class AgentModulesModule {}

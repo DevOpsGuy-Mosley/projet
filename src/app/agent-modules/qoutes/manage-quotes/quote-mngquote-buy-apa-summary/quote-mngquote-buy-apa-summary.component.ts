@@ -19,7 +19,6 @@ import {
 } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { QuoteMngquoteBuyApaTermsComponent } from '../quote-mngquote-buy-apa-terms/quote-mngquote-buy-apa-terms.component';
 import { CustomerResp, CustomerDS } from '&app/agent-modules/models/CustomerDS';
 import { DocType } from '&app/agent-modules/models/InfoServiceDS';
@@ -36,7 +35,6 @@ import {
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModels } from '&app/@shares';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { CookieService } from 'ngx-cookie-service';
 
 @Component({
@@ -157,11 +155,8 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   constructor(
     private currencypipe: CurrencyPipe,
     private formBuilder: FormBuilder,
-    private router: Router,
-    private quoteBuyServiceService: QuoteBuyServiceService,
     private quoteservice: QuoteServiceService,
     private dialog: MatDialog,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {}
 

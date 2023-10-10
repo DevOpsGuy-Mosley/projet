@@ -9,6 +9,7 @@ import {
 } from "../models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "../services/agentpolicies-service.service";
 import { TranslationService } from "&app/@core/utils";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-agent-dashboard",
@@ -74,6 +75,7 @@ export class AgentDashboardComponent implements OnInit {
     private agentservice: AgentpoliciesServiceService,
     private authService: AuthService,
     private translationService: TranslationService,
+    private router:Router
   ) {}
 
   ngOnInit(): void {

@@ -20,7 +20,7 @@ import { LeadsUploadleadFailurepopupComponent } from './leads-uploadlead-failure
 import { LeadsUploadleadSuccesspopupComponent } from './leads-uploadlead-successpopup/leads-uploadlead-successpopup.component';
 import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.component';
 import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @NgModule({
   declarations: [
@@ -52,6 +52,6 @@ import { JwtService } from '&app/@core/services/jwt-service';
       },
     }),
   ],
-  providers: [TranslationService,JwtService],
+  providers: [TranslationService,UserService],
 })
 export class LeadsModule {}

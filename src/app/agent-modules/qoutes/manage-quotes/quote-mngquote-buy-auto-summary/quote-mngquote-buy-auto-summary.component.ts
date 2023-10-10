@@ -40,7 +40,6 @@ import {
 } from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { UserModels } from '&app/@shares';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { CookieService } from 'ngx-cookie-service';
 
 @Component({
@@ -247,7 +246,6 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quoteBuyService: QuoteBuyServiceService,
     private datepipe: DatePipe,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {}
 

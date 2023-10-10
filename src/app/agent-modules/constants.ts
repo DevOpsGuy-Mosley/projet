@@ -1,0 +1,47 @@
+export const PRODUCTS_LIST: string[] = [
+    'AZ Assistance Voyage',
+    'AZ Assur Etudes',
+    'AZ Assur Solidas',
+    'AZ Assur Retraite',
+    'AZ Assur Santé',
+    'AZ Assurance Scolaire',
+    'AZ Bancassurance',
+    'AZ MR Pro',
+    'AZ Assur APA',
+    'AZ Assur Protecta',
+    'AZenLife',
+    'AZ Flotte Auto',
+    'AZ Tous Risques Chantier',
+    'AZ Multrisque Habitation',
+    'AZ Assur Homme Clé',
+    'AZ Assurance Transport',
+    'AZ Prévoyance Décès Entreprises',
+    'AZ Retraite Entreprise',
+    'AZ Assur IFC',
+    'AZ Assurance Auto',
+  ];
+
+  export const OTHER_PRODUCT_LIST: string[] = [
+    'Assistance Voyage',
+    'Assurance Etudes',
+    'Assurance Décès',
+    'Assurance Epargne',
+    'Assurance Santé',
+    'Assurance Scolaire',
+    'BancAssurance',
+    'Assurance Auto',
+    'Multirisque Habitation',
+    'Assurance Homme Clé',
+    'Assurance IFC',
+    'MR Pro',
+    'Flotte Auto',
+    'Tous Risques Chantier',
+    'Assurance Transport',
+    'Prévoyance Décès Entreprises',
+    'Retraite Entreprise',
+     'APA Entreprise',
+     'Santé Entreprise',
+     'Autre'
+  ];
+  
+  export const MARITAL_STATUS: string[] = ['single', 'married', 'divorced'];

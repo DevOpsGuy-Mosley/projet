@@ -1080,5 +1080,6 @@
  "PunctualPayment":"Punctual payment",
  "PayforThirdParty":"Pay for third party",
  "PayforThirdPartyStepper":"Pay for third party stepper",
- "login_waring":"Please make sure your profile is activated before logging in."
+ "login_waring":"Please make sure your profile is activated before logging in.",
+   "birth_date_warning" :"Please enter a date greater than or equal to 18 years."
 }

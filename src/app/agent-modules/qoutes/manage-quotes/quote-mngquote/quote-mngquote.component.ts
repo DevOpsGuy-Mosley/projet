@@ -44,7 +44,7 @@ import {
   GetPurchasePolicyDetailsReq,
   GetPurchasePolicyDetailsResp,
 } from '&app/agent-modules/models/subscriptionDS';
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import { QUOTE_DETAILS } from '&app/@shares/fakeData/qoute-list';
 import { CookieService } from 'ngx-cookie-service';
@@ -183,7 +183,7 @@ export class QuoteMngquoteComponent implements OnInit {
     private customerservice: CustomerServiceService,
     private quoteBuyService: QuoteBuyServiceService,
     private route: ActivatedRoute,
-    private jwtService: JwtService,
+    private userService: UserService,
     private cookieService: CookieService
   ) {}
 

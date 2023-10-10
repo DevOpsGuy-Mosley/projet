@@ -40,7 +40,7 @@ import {
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModels } from '&app/@shares';
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 import { CookieService } from 'ngx-cookie-service';
 
 @Component({
@@ -196,7 +196,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private quoteservice: QuoteServiceService,
     private messageService: MessageService,
-    private jwtService: JwtService,
+    private userService: UserService,
     private cookieService: CookieService
   ) {}
 
@@ -273,10 +273,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   }
 
   chkaccept(checkaccept: boolean) {
-    console.log('chk', checkaccept);
-
     this.cancervalue = JSON.parse(sessionStorage.getItem('cancervalue') || '');
-    console.log('cancer', this.cancervalue);
 
     this.heartdiseasevalue = JSON.parse(
       sessionStorage.getItem('heartdiseasevalue') || ''
@@ -302,7 +299,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   }
   signPadDraw(sign: any) {
     this.sign = true;
-    console.log(this.sign);
   }
   btnClearSign() {
     this.sign = false;

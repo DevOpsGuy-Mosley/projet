@@ -36,7 +36,6 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -193,7 +192,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {
     this.dateAdapter.setLocale('en-GB');

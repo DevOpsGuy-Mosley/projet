@@ -9,7 +9,7 @@ import {
   AddleadUploadcsvResp,
 } from '&app/agent-modules/models/LeadsDS';
 import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.service';
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 

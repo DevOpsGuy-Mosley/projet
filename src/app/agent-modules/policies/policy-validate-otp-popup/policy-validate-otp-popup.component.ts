@@ -1,4 +1,4 @@
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import {
   PolicyotpvalidateReq,
@@ -55,7 +55,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
     private router: Router,
     private dialog: MatDialog,
-    private jwtService: JwtService,
+    private UserService: UserService,
     private cookieService: CookieService
   ) {}
 

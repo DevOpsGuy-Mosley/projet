@@ -1065,5 +1065,6 @@
   "PunctualPayment": "Paiement ponctuel",
   "PayforThirdParty": "Paiement pour un tiers",
   "PayforThirdPartyStepper": "Détails du paiement",
-  "login_waring": "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter"
+  "login_waring": "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter",
+  "birth_date_warning":"Veuillez saisir une date supérieure  ou egale à 18 ans"
 }

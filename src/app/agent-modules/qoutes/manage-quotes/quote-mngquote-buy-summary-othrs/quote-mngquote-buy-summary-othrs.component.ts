@@ -34,7 +34,7 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { UserModels } from "&app/@shares";
-import { JwtService } from "&app/@core/services/jwt-service";
+import { UserService } from "&app/@core/services/user-service";
 import { CookieService } from "ngx-cookie-service";
 
 @Component({
@@ -161,7 +161,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quotebuyService: QuoteBuyServiceService,
     private currencypipe: CurrencyPipe,
-    private jwtService: JwtService,
+    private UserService: UserService,
     private cookieService: CookieService
   ) {}
 

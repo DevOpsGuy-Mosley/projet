@@ -1,4 +1,4 @@
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 import { QuotecustomerquryData, UserModels } from '&app/@shares';
 import { CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
 import {
@@ -63,13 +63,12 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     private formBuilder: FormBuilder,
     private queryService: QueryServiceService,
     private messageService: MessageService,
-    private jwtService: JwtService,
-    private cookieService: CookieService,
+    private userService: UserService,
     @Inject(MAT_DIALOG_DATA) public data:QuotecustomerquryData
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.myFormCreateNewQuery.patchValue({
       firstNameFormControl:this.data.firstname??'',
       lastNameFormControl:this.data.lastname?? '',

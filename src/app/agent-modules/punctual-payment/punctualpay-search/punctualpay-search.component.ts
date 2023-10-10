@@ -1,4 +1,4 @@
-import { JwtService } from '&app/@core/services/jwt-service';
+import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import {
   DMWProductCatalog,
@@ -74,7 +74,7 @@ export class PunctualpaySearchComponent implements OnInit {
     private formBuilder: FormBuilder,
     private router: Router,
     private punctualservice: PunctualpayServiceService,
-    private jwtService: JwtService,
+    private UserService: UserService,
     private productdetailsServiceService: ProductdetailsServiceService,
     private cookieService: CookieService
   ) {}

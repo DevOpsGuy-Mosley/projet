@@ -1,4 +1,3 @@
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import {
   Payment,
@@ -77,7 +76,6 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private quotebuyService: QuoteBuyServiceService,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {}
 
@@ -89,22 +87,18 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
       this.myFormBuyAgentInfo.patchValue({
         agentcodeFormControl: this.agentDtls.codedp,
       });
-      console.log(this.agentDtls);
     } else if (this.productcode == 91) {
       this.myFormBuyAgentInfo.patchValue({
         agentcodeFormControl: this.agentDtls.codedp,
       });
-      console.log(this.agentDtls);
     } else if (this.productcode == 12) {
       this.myFormBuyAgentInfo.patchValue({
         agentcodeFormControl: this.agentDtls.codedp,
       });
-      console.log(this.agentDtls);
     } else if (this.productcode == 11) {
       this.myFormBuyAgentInfo.patchValue({
         agentcodeFormControl: this.agentDtls.codedp,
       });
-      console.log(this.agentDtls);
     }
   }
 

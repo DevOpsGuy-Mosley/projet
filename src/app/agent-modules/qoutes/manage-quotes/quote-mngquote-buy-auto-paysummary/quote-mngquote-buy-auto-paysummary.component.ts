@@ -33,7 +33,6 @@ import {
   SycapayHtmlDetealis,
   GetSycapaycontentResp,
 } from '&app/agent-modules/models/subscriptionDS';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -233,7 +232,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     private quoteservice: QuoteServiceService,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {
     this.dateAdapter.setLocale('en-GB');

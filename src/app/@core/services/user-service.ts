@@ -1,6 +1,6 @@
 import { UserModels } from "&app/@shares";
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, map } from "rxjs";
+import { BehaviorSubject } from "rxjs";
 import jwt_decode from "jwt-decode";
 import { CookieService } from "ngx-cookie-service";
 
@@ -8,7 +8,7 @@ import { CookieService } from "ngx-cookie-service";
 @Injectable({
   providedIn: 'root',
 })
-export class JwtService{
+export class UserService{
     sujectUserInfos = new BehaviorSubject<UserModels>({
         active :"",
         codeAgency: "",
@@ -39,13 +39,6 @@ export class JwtService{
      }
 
       getUserInfos(){
-        return this.sujectUserInfos.asObservable()
-        .pipe(
-            map(value=>value)
-        )
+        return  JSON.parse(this.cookieService.get('CURRENT_USER'))
       }    
-
-      getUser(){
-        this.cookieService.get('CURRENT_USER')
-      }
 }

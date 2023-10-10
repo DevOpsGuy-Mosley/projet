@@ -3,16 +3,12 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
-import { AuthService } from 'src/app/Service/auth.service';
 import { CstmzoneCstmpayatagentOtpComponent } from '../cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component';
 import { CstmzoneCstmpayatagentSuccessmsgComponent } from '../cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component';
 
 import { SubscriptionServiceService } from '&app/agent-modules/services/subscription-service.service';
 import { CheckAgencyPolicyReq, CheckAgencyPolicyResp, PaymentUpdateAgencyReq, PaymentUpdateAgencyResp } from '&app/agent-modules/models/subscriptionDS';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -70,11 +66,8 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private dialog: MatDialog,
     private subscriptionServiceService: SubscriptionServiceService,
     private messageService: MessageService,
-    private authService: AuthService,
-    private router: Router,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {
     this.dateAdapter.setLocale('en-GB');

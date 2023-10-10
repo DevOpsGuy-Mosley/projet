@@ -4,8 +4,6 @@ import { MatStepper } from '@angular/material/stepper';
 import { QuoteGetquoteApaSubscriptionComponent } from '../quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
 import { QuoteGetquoteApaViewquoteComponent } from '../quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component';
 import { MessageService } from 'primeng/api';
-import { Router } from '@angular/router';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { MatDialog } from '@angular/material/dialog';
 import {
   TarificateurAPA,
@@ -17,7 +15,6 @@ import {
 } from '&app/agent-modules/models/NonLifeQuoteDs';
 import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -94,7 +91,6 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   constructor(
     private dialog: MatDialog,
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {}
 

@@ -16,12 +16,14 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.service';
 import { TranslationService } from '&app/@core/utils';
+import { OTHER_PRODUCT_LIST, PRODUCTS_LIST } from '&app/agent-modules';
+import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 
 @Component({
   selector: 'app-leads-viewlead',
   templateUrl: './leads-viewlead.component.html',
   styleUrls: ['./leads-viewlead.component.scss'],
-  providers: [DatePipe],
+  providers: [DatePipe,ValidateDateOfBirthService],
 })
 export class LeadsViewleadComponent implements OnInit {
   updateleadInfo: AddleadInfo = {
@@ -74,6 +76,9 @@ export class LeadsViewleadComponent implements OnInit {
   };
   leadSendOtpResp: leadSendOtpresp;
 
+  productsList:string[]= PRODUCTS_LIST
+  otherProductList:string[]= OTHER_PRODUCT_LIST
+
   constructor(
     private formBuilder: FormBuilder,
     private commonService: CommonService,
@@ -84,6 +89,7 @@ export class LeadsViewleadComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
     private dialog: MatDialog,
     private translationService: TranslationService,
+    public validateDateOfBirthService :ValidateDateOfBirthService
   ) {
     this.handleLeadUpdateForm()
     this.dateAdapter.setLocale('en-GB');
@@ -103,6 +109,10 @@ export class LeadsViewleadComponent implements OnInit {
     });
 
     this.handleInitialFormData()
+  }
+
+  productListTrackBy(index: number) {
+    return index;
   }
 
   handleInitialFormData(){

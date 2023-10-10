@@ -31,7 +31,6 @@ import {
   GetPolicyContractnoLifeReq,
   GetPolicyContractNoResp,
 } from '&app/agent-modules/models/subscriptionDS';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -169,7 +168,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     private customerservice: CustomerServiceService,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {
     this.dateAdapter.setLocale('en-GB');

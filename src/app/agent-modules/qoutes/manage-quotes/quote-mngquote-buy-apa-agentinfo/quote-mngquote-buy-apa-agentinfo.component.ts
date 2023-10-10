@@ -1,4 +1,4 @@
-import { JwtService } from '&app/@core/services/jwt-service';
+
 import { UserModels } from '&app/@shares';
 import { BuypolicyDocuments, ApaUnderwriter, Payment, InputApa, GetPolicyContractnoApaReq } from '&app/agent-modules/models/subscriptionDS';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
@@ -67,7 +67,7 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
     agentcodeFormControl: new FormControl (''),
   });
 
-  constructor(private formBuilder: FormBuilder,private jwtService: JwtService,private cookieService: CookieService) { }
+  constructor(private formBuilder: FormBuilder,private cookieService: CookieService) { }
 
   ngOnInit(): void {
     this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))

@@ -5,14 +5,11 @@ import {
 import { CurrencyPipe } from '@angular/common';
 import {
   Component,
-  ElementRef,
   EventEmitter,
   forwardRef,
   OnInit,
   Output,
-  QueryList,
   ViewChild,
-  ViewChildren,
 } from '@angular/core';
 import {
   FormBuilder,
@@ -22,7 +19,6 @@ import {
 } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageService } from 'primeng/api';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { QuoteMngquoteBuyEtudesTermsComponent } from '../quote-mngquote-buy-etudes-terms/quote-mngquote-buy-etudes-terms.component';
 import { QuoteMngquoteBuySolidasTermsComponent } from '../quote-mngquote-buy-solidas-terms/quote-mngquote-buy-solidas-terms.component';
 import { QuoteMngquoteLifeconcludepopupComponent } from '../quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component';
@@ -47,11 +43,9 @@ import {
   Insured,
   GetPolicyContractnoLifeReq,
 } from '&app/agent-modules/models/subscriptionDS';
-import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModels } from '&app/@shares';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { CookieService } from 'ngx-cookie-service';
 
 @Component({
@@ -219,8 +213,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     private quotebuyService: QuoteBuyServiceService,
     private currencypipe: CurrencyPipe,
     private quoteservice: QuoteServiceService,
-    private customerservice: CustomerServiceService,
-    private jwtService: JwtService,
     private cookieService: CookieService
   ) {}
 
@@ -294,10 +286,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
   }
 
   chkaccept(checkaccept: boolean) {
-    console.log('chk', checkaccept);
-
     this.cancervalue = JSON.parse(sessionStorage.getItem('cancervalue') || '');
-
     this.heartdiseasevalue = JSON.parse(
       sessionStorage.getItem('heartdiseasevalue') || ''
     );
@@ -334,7 +323,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
 
     if (this.productcode == 91) {
-      // this.getPolicyContractnoLifeReq=JSON.parse(sessionStorage.getItem('etudesbuyreq')||'');
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
       );

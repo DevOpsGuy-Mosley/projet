@@ -12,8 +12,6 @@ import {
 } from '&app/agent-modules/models/InfoServiceDS';
 import { InfoserviceServiceService } from '&app/agent-modules/services/infoservice-service.service';
 import { QueryServiceService } from '&app/agent-modules/services/query-service.service';
-import { QUERISlIST } from '&app/@shares/fakeData/queriesList';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 
 @Component({
