@@ -6,10 +6,10 @@ import { MenuItem } from 'primeng/api';
 import { filter } from 'rxjs';
 import { BasicLoaderService } from 'src/app/interceptor/basic-loader.service';
 import { NavbarServiceService } from '../services/navbar-service.service';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { Language } from '../models/user.models';
 import { TokenStorageService } from '&app/@core/services';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-headerbar',
@@ -33,11 +33,13 @@ export class HeaderbarComponent implements OnInit {
     private observer: BreakpointObserver,
     private navService: NavbarServiceService,
     public loaderSrvice: BasicLoaderService,
-    private jwtService:JwtService,
-    private tokenStorageService: TokenStorageService
+    private tokenStorageService: TokenStorageService,
+    private cookieService: CookieService,
   ) {}
 
   ngOnInit(): void {
+    this.userInfos = JSON.parse(this.cookieService.get('CURRENT_USER'))
+
     const url = window.location.href;
     const arrurl = url.split('/');
     this.items = [{ label: this.translate.instant(arrurl[3]) }];
@@ -64,14 +66,9 @@ export class HeaderbarComponent implements OnInit {
     } else {
       this.languageSlected = 'FR';
     }
-    this.getUserInfos();
   }
 
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.userInfos = userInfo
-    });
-  }
+ 
 
   btnLogout() {
     this.tokenStorageService.removeTokens()

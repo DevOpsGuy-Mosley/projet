@@ -3,6 +3,7 @@ import { UserModels } from '&app/@shares';
 import { BuypolicyDocuments, ApaUnderwriter, Payment, InputApa, GetPolicyContractnoApaReq } from '&app/agent-modules/models/subscriptionDS';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-apa-agentinfo',
@@ -66,20 +67,14 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
     agentcodeFormControl: new FormControl (''),
   });
 
-  constructor(private formBuilder: FormBuilder,private jwtService: JwtService) { }
+  constructor(private formBuilder: FormBuilder,private jwtService: JwtService,private cookieService: CookieService) { }
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.myFormBuyAgentInfo.patchValue({
     agentcodeFormControl:this.agentDtls.codedp
    });
 
-  }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
   }
 
   btnAgntInfo(){
@@ -89,5 +84,4 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
 
   }
 }
-
 }

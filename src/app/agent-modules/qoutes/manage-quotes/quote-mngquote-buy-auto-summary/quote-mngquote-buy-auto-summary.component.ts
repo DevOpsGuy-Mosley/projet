@@ -41,6 +41,7 @@ import {
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { UserModels } from '&app/@shares';
 import { JwtService } from '&app/@core/services/jwt-service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-auto-summary',
@@ -246,22 +247,18 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quoteBuyService: QuoteBuyServiceService,
     private datepipe: DatePipe,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.minDate = new Date();
     this.maxDate = new Date();
     this.minDate.setDate(this.minDate.getDate() + 1);
     this.maxDate.setDate(this.minDate.getDate() + 90);
   }
 
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
-  }
 
   onView() {
     this.customerDS = this.quoteBuyService.g_GetCustomerRespForbuy();

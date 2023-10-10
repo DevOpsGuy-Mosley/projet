@@ -33,6 +33,7 @@ import {
 } from '&app/agent-modules/models/subscriptionDS';
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-protecta-paysumary',
@@ -168,13 +169,14 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     private customerservice: CustomerServiceService,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDetails = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.date = new Date();
     this.fGprotectaPaySummary.patchValue({
       datePaymnt: this.date,
@@ -214,12 +216,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     );
     this.fGprotectaPaySummary.patchValue({
       numTotalAmount: this.totalamt,
-    });
-  }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDetails = userInfo;
     });
   }
 

@@ -4,6 +4,7 @@ import { environment } from 'src/environments/environment';
 import { agentLoginReq, AgentActivateResp, GenerateOTPInfo, ValidateOtpReq, ValidateOtpResp, AgentLoginResp, RepresentativeAgentDto } from '../Model/authModelDS';
 import { TokenStorageService } from '&app/@core/services';
 import { BehaviorSubject, Observable, map } from 'rxjs';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +26,7 @@ export class AuthService {
     codeAgency: ''
   };
 
-  constructor(private http: HttpClient, private tokenStorageService:TokenStorageService) { }
+  constructor(private http: HttpClient, private tokenStorageService:TokenStorageService,private cookieService: CookieService) { }
 
   async agentVerifyProfile(vlue: agentLoginReq) {
     let urls = environment.serverUrl + "api/Auth/agentVerifyProfile";
@@ -45,12 +46,11 @@ export class AuthService {
     return response;
   }
 
-  async ValidateOTP(vlue: ValidateOtpReq) {
+   ValidateOTP(vlue: ValidateOtpReq) {
     let urls = environment.serverUrl + "api/Auth/ValidateOTP";
     let response = this.http.post<ValidateOtpResp>(urls, vlue).pipe(
       map(validateOtpResp=>{
          const {apiStatus,otpStatus} = validateOtpResp
-
          this.isLoginSubject.next(apiStatus && otpStatus);
       return validateOtpResp
     }));
@@ -86,7 +86,8 @@ export class AuthService {
   }
 
   logout(){
-    localStorage.removeItem("AUTH")
+    this.cookieService.delete('CURRENT_USER')
+      localStorage.removeItem("AUTH")
     this.isLoginSubject.next(false);
     sessionStorage.removeItem('agentdetails');
     this.tokenStorageService.removeTokens()

@@ -10,6 +10,7 @@ import {
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-agentinfo',
@@ -76,11 +77,12 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private quotebuyService: QuoteBuyServiceService,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.productcode = sessionStorage.getItem('prodtcode') || '';
 
     if (this.productcode == 92) {
@@ -104,12 +106,6 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
       });
       console.log(this.agentDtls);
     }
-  }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
   }
 
   fnAgentInfo() {

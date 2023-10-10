@@ -24,8 +24,8 @@ import { PolicyMngpolicyShareComponent } from '../policy-mngpolicy-share/policy-
 import { AgentpoliciesServiceService } from '../../services/agentpolicies-service.service';
 import { Table } from 'primeng/table';
 import { POLICIES } from '&app/@shares/fakeData/policy-fake';
-import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-policy-mngpolicy',
@@ -143,11 +143,11 @@ export class PolicyMngpolicyComponent implements OnInit {
     private dialog: MatDialog,
     private messageService: MessageService,
     private formBuilder: FormBuilder,
-    private jwtService: JwtService
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-  this.getUserInfos()
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
 
     this.agentpoliciesservice
@@ -163,12 +163,6 @@ export class PolicyMngpolicyComponent implements OnInit {
       });
   }
 
-  getUserInfos() {
-    this.jwtService.decodeToken(localStorage.getItem('accessToken')||'')
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
-  }
 
   ondisplaySpecificAcount(policyStatus:string) {
    (this.policyDetailsNewList =

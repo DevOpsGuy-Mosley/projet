@@ -52,6 +52,7 @@ import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModels } from '&app/@shares';
 import { JwtService } from '&app/@core/services/jwt-service';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-summary',
@@ -219,18 +220,14 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private quoteservice: QuoteServiceService,
     private customerservice: CustomerServiceService,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
   }
 
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
-  }
 
   public ngAfterViewInit() {}
 

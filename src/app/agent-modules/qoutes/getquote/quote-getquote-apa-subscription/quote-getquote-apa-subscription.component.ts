@@ -16,6 +16,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
 import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 
 @Component({
@@ -110,13 +111,15 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private CustomerService: CustomerServiceService,
     private dateAdapter: DateAdapter<Date>,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    
     this.myFormAPASubscription
       .get('primaryactFormControl')
       ?.setValidators([Validators.required]);
@@ -212,12 +215,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           { emitEvent: false }
         );
       }
-    });
-  }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
     });
   }
 

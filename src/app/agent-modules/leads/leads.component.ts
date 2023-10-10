@@ -18,6 +18,7 @@ import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.componen
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { LEADS_LIST } from '&app/@shares/fakeData/leadsList';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-leads',
@@ -42,7 +43,7 @@ export class LeadsComponent implements OnInit {
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
 
-  leadsAllnewList: LeadsModels[] = LEADS_LIST;
+  leadsAllnewList: LeadsModels[] = [];
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(''),
@@ -53,22 +54,14 @@ export class LeadsComponent implements OnInit {
     private dialog: MatDialog,
     private leadsservice: LeadsserviceService,
     private messageService: MessageService,
-    private jwtService:JwtService,
     private translationService: TranslationService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
     this.translationService.handleTranslation();
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.getLeadsList()
-  }
-  
-
-  getUserInfos() {
-    this.jwtService.decodeToken(localStorage.getItem('accessToken')||'')
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo
-    });
   }
 
   getLeadsList(){

@@ -29,6 +29,7 @@ import { InfoserviceServiceService } from '&app/agent-modules/services/infoservi
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-auto-vhclinfo',
@@ -179,11 +180,12 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quoteBuyService: QuoteBuyServiceService,
     private infoservice: InfoserviceServiceService,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files = [];
     this.encodedText = this.quoteBuyService.getEncodetext() || '';
   
@@ -194,13 +196,10 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     pdtcode = sessionStorage.getItem('prodtcode') || '';
     if (pdtcode == '500') {
       this.getVechDetailsParam.type = 0;
-      console.log('auto');
     } else if (pdtcode == '505') {
       this.getVechDetailsParam.type = 1;
-      console.log('moto');
-    }
 
-    console.log('req', this.getVechDetailsParam);
+    }
     this.infoservice
       .VehicleList(this.getVechDetailsParam)
       .subscribe(async (data) => {
@@ -212,11 +211,6 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       });
   }
 
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
-  }
 
   inpFileChange(event: any) {
     let tempfiles: Files = {

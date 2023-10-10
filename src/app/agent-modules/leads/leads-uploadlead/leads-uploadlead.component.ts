@@ -11,6 +11,7 @@ import {
 import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.service';
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-leads-uploadlead',
@@ -39,17 +40,11 @@ export class LeadsUploadleadComponent implements OnInit {
     public dialogRef: MatDialogRef<any>,
     private leadsservice: LeadsserviceService,
     public dialog: MatDialog,
-    private jwtService: JwtService
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-
-  }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
   }
 
   onCancel() {

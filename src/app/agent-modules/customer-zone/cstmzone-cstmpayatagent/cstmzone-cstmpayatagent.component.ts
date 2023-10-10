@@ -14,6 +14,7 @@ import { SubscriptionServiceService } from '&app/agent-modules/services/subscrip
 import { CheckAgencyPolicyReq, CheckAgencyPolicyResp, PaymentUpdateAgencyReq, PaymentUpdateAgencyResp } from '&app/agent-modules/models/subscriptionDS';
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-cstmzone-cstmpayatagent',
@@ -73,27 +74,21 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private router: Router,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    if ( !!localStorage.getItem('accessToken')) {
-      this.getUserInfos();
-    } else {
-      this.router.navigate(['Login']);
-    }
+    this.agentDetails = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    
     this.myFormCstmPayAtAgent.patchValue({
       agencycodeFormControl: this.agentDetails.codeAgency,
     });
   }
 
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDetails = userInfo;
-    });
-  }
+ 
 
   async btnProceed() {
     this.proceeddisable = true;

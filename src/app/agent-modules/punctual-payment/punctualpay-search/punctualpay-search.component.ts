@@ -15,6 +15,7 @@ import { PunctualpayServiceService } from '&app/agent-modules/services/punctualp
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-punctualpay-search',
@@ -74,20 +75,13 @@ export class PunctualpaySearchComponent implements OnInit {
     private router: Router,
     private punctualservice: PunctualpayServiceService,
     private jwtService: JwtService,
-    private productdetailsServiceService: ProductdetailsServiceService
+    private productdetailsServiceService: ProductdetailsServiceService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    // this.isPunctualPay=true;
-  console.log('isPunctualPay',this.isPunctualPay)
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.getDmwAllProductsDetails();
-  }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
   }
 
   getDmwAllProductsDetails() {

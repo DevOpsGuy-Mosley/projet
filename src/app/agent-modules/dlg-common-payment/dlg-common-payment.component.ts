@@ -8,7 +8,6 @@ import {
   SycapayHtmlDetealis,
 } from "../models/subscriptionDS";
 import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
-import { JwtService } from "&app/@core/services/jwt-service";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -58,21 +57,16 @@ export class DlgCommonPaymentComponent implements OnInit {
     private dialog: MatDialog,
     private quoteservice: QuoteBuyServiceService,
     private el: ElementRef,
-    private jwtService: JwtService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
     this.getSycapaycontentResp = this.quoteservice.getSycapaycontentRespValue();
     this.sycapayHtmlDetealis = this.getSycapaycontentResp.htmlDetealis;
     this.getSycapaycontentReq = this.quoteservice.getSycapaycontentReqValue();
   }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-    });
-  }
   ngAfterViewInit(): void {
+    let url = document.location.href;
+    // action URL
     let f = document.createElement("form");
     f.setAttribute("method", "post");
     f.setAttribute("action", this.sycapayHtmlDetealis.url);

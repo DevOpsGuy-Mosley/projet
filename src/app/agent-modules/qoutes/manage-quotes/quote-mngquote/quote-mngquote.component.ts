@@ -47,6 +47,7 @@ import {
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
 import { QUOTE_DETAILS } from '&app/@shares/fakeData/qoute-list';
+import { CookieService } from 'ngx-cookie-service';
 
 interface QuoteBuyData {
   customerName: string;
@@ -182,24 +183,18 @@ export class QuoteMngquoteComponent implements OnInit {
     private customerservice: CustomerServiceService,
     private quoteBuyService: QuoteBuyServiceService,
     private route: ActivatedRoute,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.quoteDetailsReq.agentCode = this.agentDtls.codedp;
 
     this.getQoutesList();
 
     this.sub = this.route.queryParams.subscribe((params: Params) => {
       this.oderID = params['oderid'] || '';
-    });
-  }
-
-  getUserInfos() {
-    this.jwtService.decodeToken(localStorage.getItem('accessToken')!);
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
     });
   }
 

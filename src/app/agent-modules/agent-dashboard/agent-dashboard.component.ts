@@ -73,7 +73,7 @@ export class AgentDashboardComponent implements OnInit {
   constructor(
     private agentservice: AgentpoliciesServiceService,
     private authService: AuthService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit(): void {

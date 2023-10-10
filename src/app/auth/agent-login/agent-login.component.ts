@@ -4,9 +4,8 @@ import { Router } from '@angular/router';
 import { agentLoginReq, AgentLoginResp, ContactInfoType, ValidateOtpReq, ValidateOtpResp } from '../../Model/authModelDS';
 import { AuthService } from '../../Service/auth.service';
 import { MessageService } from 'primeng/api';
-import { TokenStorageService } from 'src/app/@core/services/token-service/token-storage.service';
 import { TranslationService } from 'src/app/@core/utils';
-import { CookieService } from 'ngx-cookie-service';
+import { JwtService } from '&app/@core/services/jwt-service';
 
 @Component({
   selector: 'app-agent-login',
@@ -42,35 +41,33 @@ export class AgentLoginComponent implements OnInit {
     otp: '',
     agnetCode:''
   };
+
   validateOtpResp: ValidateOtpResp;
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthService,
     private router: Router,
     private messageService: MessageService,
-    private tokenStorageService:TokenStorageService,
     private translationService: TranslationService,
-    private cookieService: CookieService
+    private jwtService:JwtService
   ) {}
 
   ngOnInit(): void {
-   
     this.translationService.handleTranslation();
-
     this.myFormLogin.get('emailFormControl')?.setValidators([Validators.required, Validators.email]);
     this.myFormLogin.get('phoneFormControl')?.setValidators([Validators.required]);
     this.myFormLogin.get('otpFormControl')?.removeValidators([Validators.required]);
     this.myFormLogin.updateValueAndValidity();
   }
 
-  async login(otp: string) {
+   login(otp: string) {
     this.validateOtpReq.otp = otp;
     this.validateOtpReq.agentID = 0;
     this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
     this.validateOtpReq.phoneNumber = this.phoneno.toString();
     this.validateOtpReq.agnetCode = this.loginResp.agentDtls.codedp;
 
-    (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe({
+     this.authService.ValidateOTP(this.validateOtpReq).subscribe({
       next: (validateOtpResp: ValidateOtpResp) => {
         this.validateOtpResp = validateOtpResp;
         
@@ -78,9 +75,8 @@ export class AgentLoginComponent implements OnInit {
         if ( this.otpstatus) {
           this.otperrorcolor = 'black';
           this.authService.setGuardFlagPayment(this.loginResp.paymentFlag);
-          const {apiStatus ,otpStatus} =validateOtpResp
-          // this.tokenStorageService.saveAccessToken(this.validateOtpResp.token)
-          console.log('cookieService', this.cookieService.get('access_token'))
+          const {apiStatus ,otpStatus,token} =validateOtpResp
+           this.jwtService.decodeToken(token)
           if(apiStatus && otpStatus){
             localStorage.setItem('AUTH','IS_AUTHEN')
            }

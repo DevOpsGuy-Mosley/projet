@@ -15,9 +15,8 @@ import {
 } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { Subject, take, takeUntil } from 'rxjs';
-import { CUSTOMER, QuotecustomerquryData, UserModels } from '&app/@shares';
-import { JwtService } from '&app/@core/services/jwt-service';
-
+import { QuotecustomerquryData, UserModels } from '&app/@shares';
+import { CookieService } from 'ngx-cookie-service';
 
 
 @Component({
@@ -51,21 +50,15 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     private router: Router,
     private formBuilder: FormBuilder,
     private messageService: MessageService,
-    private jwtService: JwtService
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.getcustomersreq.agentEmail = this.agentDtls.nameid;
     this.getCustomer();
   }
 
-  getUserInfos() {
-    this.jwtService.decodeToken(localStorage.getItem("accessToken")!)
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
-  }
 
   getCustomer() {
     this.CustomerService.CustomerList(this.getcustomersreq)

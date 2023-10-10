@@ -12,6 +12,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
 import {
   RepresentativeAgentDto,
   ValidateOtpResp,
@@ -54,20 +55,16 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
     private router: Router,
     private dialog: MatDialog,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.policyotpGenerateReq = this.agentpoliciesservice.getOtpGenerateReq();
     this.agentpoliciesservice.getpolicytypefornavigate();
   }
 
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
-  }
   async btnValidate() {
     if (this.myFormOTP.valid) {
       this.policyotpvalidateReq.agentcode = this.policyotpGenerateReq.agentcode;

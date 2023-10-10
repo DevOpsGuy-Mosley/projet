@@ -10,6 +10,7 @@ import { QueryServiceService } from '&app/agent-modules/services/query-service.s
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { CookieService } from 'ngx-cookie-service';
 import { MessageService } from 'primeng/api';
 import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 
@@ -63,11 +64,12 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     private queryService: QueryServiceService,
     private messageService: MessageService,
     private jwtService: JwtService,
+    private cookieService: CookieService,
     @Inject(MAT_DIALOG_DATA) public data:QuotecustomerquryData
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos()
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
     this.myFormCreateNewQuery.patchValue({
       firstNameFormControl:this.data.firstname??'',
       lastNameFormControl:this.data.lastname?? '',
@@ -77,11 +79,6 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     });
   }
 
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
-  }
 
   onCancel() {
     this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);

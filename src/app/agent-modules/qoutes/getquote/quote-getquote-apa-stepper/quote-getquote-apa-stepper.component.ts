@@ -19,6 +19,7 @@ import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/n
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
 import { JwtService } from '&app/@core/services/jwt-service';
 import { UserModels } from '&app/@shares';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-quote-getquote-apa-stepper',
@@ -93,23 +94,18 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   constructor(
     private dialog: MatDialog,
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
 
     if (sessionStorage.getItem('getquotecustomeremail') != null) {
       this.quote = true;
     } else {
       this.quote = false;
     }
-  }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
   }
 
   async ngOnDestroy() {

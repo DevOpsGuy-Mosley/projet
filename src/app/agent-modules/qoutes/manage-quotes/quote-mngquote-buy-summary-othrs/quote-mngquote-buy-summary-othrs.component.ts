@@ -35,6 +35,7 @@ import {
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { UserModels } from "&app/@shares";
 import { JwtService } from "&app/@core/services/jwt-service";
+import { CookieService } from "ngx-cookie-service";
 
 @Component({
   selector: "app-quote-mngquote-buy-summary-othrs",
@@ -160,17 +161,12 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quotebuyService: QuoteBuyServiceService,
     private currencypipe: CurrencyPipe,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
-  }
-
-  getUserInfos() {
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
+    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
   }
 
   public ngAfterViewInit(): void {

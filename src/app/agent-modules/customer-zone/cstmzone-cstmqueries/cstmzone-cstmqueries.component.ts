@@ -44,21 +44,14 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
     private queryServiceService: QueryServiceService,
-    private jwtService: JwtService
   ) {}
 
   ngOnInit(): void {
-    this.getUserInfos();
     this.maxDate = new Date();
     this.maxDate.setDate(this.maxDate.getDate());
   }
 
-  getUserInfos() {
-    this.jwtService.decodeToken(localStorage.getItem("accessToken")!)
-    this.jwtService.getUserInfos().subscribe((userInfo) => {
-      this.agentDtls = userInfo;
-    });
-  }
+
 
   onCreateQuery() {
     this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent);

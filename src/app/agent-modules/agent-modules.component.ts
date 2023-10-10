@@ -35,21 +35,16 @@ export class AgentModulesComponent implements OnInit {
   ) {}
 
   async ngOnInit() {
-    console.log('cookieService', this.cookieService.get('access_token'))
     this.translationService.handleTranslation(); 
   this.getProducts()
   }
 
 getProducts(){
-// if (!!localStorage.getItem('accessToken')) {
   this.productdetailsServiceService
   .GetPdtDetails()
   .subscribe(async (data) => {
     this.dMWAllProductsDetailsResp = data;
   });
-// } else {
-//   this.router.navigate(['Login']);
-// }
 }
 
   ngAfterViewInit() {
