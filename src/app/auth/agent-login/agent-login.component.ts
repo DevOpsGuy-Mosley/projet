@@ -42,7 +42,7 @@ export class AgentLoginComponent implements OnInit {
     agnetCode:''
   };
 
-  validateOtpResp: ValidateOtpResp;
+
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthService,
@@ -69,18 +69,15 @@ export class AgentLoginComponent implements OnInit {
 
      this.authService.ValidateOTP(this.validateOtpReq).subscribe({
       next: (validateOtpResp: ValidateOtpResp) => {
-        this.validateOtpResp = validateOtpResp;
-        
-        this.otpstatus = this.validateOtpResp.otpStatus;
-        if ( this.otpstatus) {
-          this.otperrorcolor = 'black';
+          const {apiStatus ,otpStatus,token} = validateOtpResp
+
+          if(apiStatus && otpStatus && !!token){
+            this.otperrorcolor = 'black';
+
           this.authService.setGuardFlagPayment(this.loginResp.paymentFlag);
-          const {apiStatus ,otpStatus,token} =validateOtpResp
-           this.userService.decodeToken(token)
-          if(apiStatus && otpStatus){
+            this.userService.decodeToken(token)
             localStorage.setItem('AUTH','IS_AUTHEN')
-           }
-          this.router.navigate(['/Dashboard']);
+            this.router.navigate(['/Dashboard']);
         } else {
           this.otperrorcolor = 'red';
         }

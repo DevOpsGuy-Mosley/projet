@@ -11,53 +11,65 @@
 </div>
 
 <form
-  [formGroup]="myFormSolidasSubscription"
-  (ngSubmit)="myFormSolidasSubscription.valid && onSubmit()"
+  [formGroup]="formSolidasSubscription"
+  (ngSubmit)="formSolidasSubscription.valid && onSubmit()"
 >
   <div *ngIf="this.quotationselection == '1'">
     <div style="margin-top: 15px"></div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-      >
+      <mat-form-field class="col-lg-3" appearance="fill">
         <mat-label>{{ "gender" | translate }}</mat-label>
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
+
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
         </mat-datepicker-toggle>
+
         <mat-select
           class="list_style"
           matNativeControl
           formControlName="gender1FormControl"
+          required
         >
           <mat-option class="list_style" value="Female">{{
             "female" | translate
           }}</mat-option>
+
           <mat-option class="list_style" value="Male">{{
             "male" | translate
           }}</mat-option>
         </mat-select>
+
+        <mat-error
+          *ngIf="
+            formSolidasSubscription.get('gender1FormControl')?.touched &&
+            formSolidasSubscription.get('gender1FormControl')?.errors
+          "
+        >
+          {{ "form_gender_warning" | translate }}
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
       >
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtn1FormControl"
+          required
         />
-        <!-- <mat-error *ngIf="myFormSolidasSubscription.invalid">
-                    {{'req_field' | translate}}
-                </mat-error> -->
+       
+        <mat-error
+          *ngIf="
+            formSolidasSubscription.get('initcontrbtn1FormControl')?.touched &&
+            formSolidasSubscription.get('initcontrbtn1FormControl')?.errors
+          "
+        >
+          {{ "form_initial_contributor_warning" | translate }}
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field
@@ -67,8 +79,8 @@
         *ngIf="dobfounddob1formcontrol"
       >
         <mat-label>{{ "dob" | translate }}</mat-label>
-        <input matInput formControlName="dob1FormControl" readonly />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <input matInput formControlName="dob1FormControl" />
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
@@ -76,27 +88,42 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
         *ngIf="!dobfounddob1formcontrol"
       >
+
         <mat-label>{{ "dob" | translate }}</mat-label>
+         
         <input
           matInput
           (click)="pickerdob.open()"
-          (keydown)="(false)"
           autocomplete="off"
           [matDatepicker]="pickerdob"
           formControlName="dob1FormControl"
-          [max]="maxDate1"
-        />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
-          {{ "req_field" | translate }}
+          required
+          [max]="validateDateOfBirthService.dateOfBirthMax()"
+          (ngModelChange)="
+          validateDateOfBirthService.handleAgeValidations(
+            $event,
+            formSolidasSubscription,
+            'dob1FormControl'
+          )"/>
+
+          
+          <mat-datepicker-toggle matSuffix [for]="pickerdob">
+          </mat-datepicker-toggle>
+          
+          <mat-datepicker #pickerdob></mat-datepicker>
+          
+          <mat-error
+          *ngIf="
+          formSolidasSubscription.get('dob1FormControl')?.touched &&
+          formSolidasSubscription.get('dob1FormControl')?.errors
+          "
+        >
+          {{ "birth_date_warning" | translate }}
         </mat-error>
-        <mat-datepicker-toggle matSuffix [for]="pickerdob">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdob></mat-datepicker>
       </mat-form-field>
+
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
@@ -110,7 +137,7 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="contlength1FormControl"
         />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           {{ "solidas_cont_length_error_msg" | translate }}
         </mat-error>
       </mat-form-field>
@@ -121,7 +148,7 @@
         [hideRequiredMarker]="hideRequired"
       >
         <mat-label>{{ "anual_death" | translate }}</mat-label>
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -149,7 +176,7 @@
         [hideRequiredMarker]="hideRequired"
       >
         <mat-label>{{ "exst_soldas" | translate }}</mat-label>
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -184,7 +211,7 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="currentcontrbtnFormControl"
         />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
@@ -203,9 +230,6 @@
           formControlName="newcontrbtnFormControl"
           (blur)="onContbn(mincontbn.value)"
         />
-        <!-- <mat-error *ngIf="myFormSolidasSubscription.invalid">
-                    The value of the new monthly contribution less than 10,000 FCFA
-                </mat-error> -->
       </mat-form-field>
 
       <mat-form-field
@@ -222,34 +246,36 @@
           formControlName="monthlycontrbtnFormControl"
           (blur)="onContbn(mincontbn.value)"
         />
-        <!-- <mat-error *ngIf="myFormSolidasSubscription.invalid">
-                    The value of the minimum monthly contribution less than 10,000 FCFA
-                </mat-error> -->
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
       >
         <mat-label>{{ "contbn_date" | translate }}</mat-label>
         <input
           matInput
           (click)="pickerdob2.open()"
-          (keydown)="(false)"
           autocomplete="off"
           [matDatepicker]="pickerdob2"
           [min]="minDate"
           [max]="maxDate"
           formControlName="contrbtndate1FormControl"
+          required
         />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
+       
         <mat-datepicker-toggle matSuffix [for]="pickerdob2">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
         </mat-datepicker-toggle>
         <mat-datepicker #pickerdob2></mat-datepicker>
+
+        <mat-error
+        *ngIf="
+        formSolidasSubscription.get('contrbtndate1FormControl')?.touched &&
+        formSolidasSubscription.get('contrbtndate1FormControl')?.errors
+        "
+      >
+        {{ "form_date_warning" | translate }}
+      </mat-error>
       </mat-form-field>
     </div>
   </div>
@@ -261,12 +287,8 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
       >
         <mat-label>{{ "gender" | translate }}</mat-label>
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
         </mat-datepicker-toggle>
@@ -274,6 +296,7 @@
           class="list_style"
           matNativeControl
           formControlName="gender2FormControl"
+          required
         >
           <mat-option class="list_style" value="Female">{{
             "female" | translate
@@ -282,22 +305,38 @@
             "male" | translate
           }}</mat-option>
         </mat-select>
+
+        <mat-error
+        *ngIf="
+          formSolidasSubscription.get('gender2FormControl')?.touched &&
+          formSolidasSubscription.get('gender2FormControl')?.errors
+        "
+      >
+        {{ "form_gender_warning" | translate }}
+      </mat-error>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
       >
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtn2FormControl"
+          required
         />
-        <!-- <mat-error *ngIf="myFormSolidasSubscription.invalid">
-                    {{'req_field' | translate}}
-                </mat-error> -->
+
+        <mat-error
+        *ngIf="
+          formSolidasSubscription.get('initcontrbtn2FormControl')?.touched &&
+          formSolidasSubscription.get('initcontrbtn2FormControl')?.errors
+        "
+      >
+        {{ "form_initial_contributor_warning" | translate }}
+      </mat-error>
+
       </mat-form-field>
 
       <mat-form-field
@@ -308,34 +347,42 @@
       >
         <mat-label>{{ "dob" | translate }}</mat-label>
         <input matInput formControlName="dob2FormControl" readonly />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
         *ngIf="!dobfounddob1formcontrol"
       >
         <mat-label>{{ "dob" | translate }}</mat-label>
         <input
           matInput
           (click)="pickerdob.open()"
-          (keydown)="(false)"
           autocomplete="off"
           [matDatepicker]="pickerdob"
           formControlName="dob2FormControl"
-          [max]="maxDate1"
+          required
+          [max]="validateDateOfBirthService.dateOfBirthMax()"
+        (ngModelChange)="
+        validateDateOfBirthService.handleAgeValidations(
+          $event,
+          formSolidasSubscription,
+          'dob2FormControl'
+        )
+      "
         />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
         </mat-datepicker-toggle>
         <mat-datepicker #pickerdob></mat-datepicker>
+
+        <mat-error
+        *ngIf="
+        formSolidasSubscription.get('dob2FormControl')?.touched &&
+        formSolidasSubscription.get('dob2FormControl')?.errors
+        "
+      >
+        {{ "birth_date_warning" | translate }}
+      </mat-error>
       </mat-form-field>
 
       <mat-form-field
@@ -351,7 +398,7 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="contlength2FormControl"
         />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           Minimum duration for contract is 6 years.
         </mat-error>
       </mat-form-field>
@@ -362,7 +409,7 @@
         [hideRequiredMarker]="hideRequired"
       >
         <mat-label>{{ "anual_death" | translate }}</mat-label>
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -397,7 +444,7 @@
           [min]="minDate"
           [max]="maxDate"
         />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix [for]="pickerdob3">
@@ -417,7 +464,7 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="termsvgFormControl"
         />
-        <mat-error *ngIf="myFormSolidasSubscription.invalid">
+        <mat-error *ngIf="formSolidasSubscription.invalid">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>

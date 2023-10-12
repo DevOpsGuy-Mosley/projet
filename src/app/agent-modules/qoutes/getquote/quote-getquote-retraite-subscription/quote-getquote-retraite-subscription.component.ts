@@ -3,11 +3,12 @@ import {
   Component,
   EventEmitter,
   Input,
+  OnDestroy,
   OnInit,
   Output,
   ViewChild,
 } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDatepickerInputEvent } from '@angular/material/datepicker';
 import { QuoteGetquoteRetraiteViewquoteComponent } from '../quote-getquote-retraite-viewquote/quote-getquote-retraite-viewquote.component';
@@ -18,14 +19,15 @@ import {
 } from '&app/agent-modules/models/LifeQuoteCalcDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
+import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 
 @Component({
   selector: 'app-quote-getquote-retraite-subscription',
   templateUrl: './quote-getquote-retraite-subscription.component.html',
   styleUrls: ['./quote-getquote-retraite-subscription.component.scss'],
-  providers: [DatePipe],
+  providers: [DatePipe,ValidateDateOfBirthService],
 })
-export class QuoteGetquoteRetraiteSubscriptionComponent implements OnInit {
+export class QuoteGetquoteRetraiteSubscriptionComponent implements OnInit ,OnDestroy{
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @ViewChild(QuoteGetquoteRetraiteViewquoteComponent)
@@ -69,23 +71,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent implements OnInit {
   customdob: any;
   dobcustomer: boolean = false;
 
-  myFormRetraiteSubscription = this.formBuilder.group({
-    gender1FormControl: new FormControl(''),
-    initcontrbtn1FormControl: new FormControl('0'),
-    dob1FormControl: new FormControl(''),
-    age1FormControl: new FormControl('60'),
-    exstretFormControl: new FormControl(''),
-    currentcontrbtnFormControl: new FormControl(''),
-    newcontrbtnFormControl: new FormControl('10000'),
-    monthlycontrbtnFormControl: new FormControl('10000'),
-    contrbtndate1FormControl: new FormControl(''),
-    gender2FormControl: new FormControl(''),
-    initcontrbtn2FormControl: new FormControl('0'),
-    dob2FormControl: new FormControl(''),
-    age2FormControl: new FormControl('60'),
-    contrbtndate2FormControl: new FormControl(''),
-    defndbnftFormControl: new FormControl(''),
-  });
+  myFormRetraiteSubscription:FormGroup;
   dobfounddob1formcontrol: boolean = false;
   dobform: boolean;
 
@@ -98,9 +84,11 @@ export class QuoteGetquoteRetraiteSubscriptionComponent implements OnInit {
     private lifequotecalcservice: LifequotecalcServiceService,
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
+    public validateDateOfBirthService :ValidateDateOfBirthService
   ) {
     this.dateAdapter.setLocale('en-GB');
+    this.handleRetraiteSubscriptionForms()
   }
 
   ngOnInit(): void {
@@ -842,7 +830,25 @@ export class QuoteGetquoteRetraiteSubscriptionComponent implements OnInit {
         this.aftersubmit.emit(true);
       }
     });
+  }
 
-    console.log('lifeQuoteCalcRequest',this.lifeQuoteCalcRequest);
+  handleRetraiteSubscriptionForms(){
+ this.myFormRetraiteSubscription =   this.formBuilder.group({
+      gender1FormControl: [''],
+      initcontrbtn1FormControl: [''],
+      dob1FormControl: [''],
+      age1FormControl: ['60'],
+      exstretFormControl: [''],
+      currentcontrbtnFormControl: [''],
+      newcontrbtnFormControl:['10000'],
+      monthlycontrbtnFormControl: ['10000'],
+      contrbtndate1FormControl:[''],
+      gender2FormControl: [''],
+      initcontrbtn2FormControl: ['0'],
+      dob2FormControl:[''],
+      age2FormControl: ['60'],
+      contrbtndate2FormControl:[''],
+      defndbnftFormControl: [''],
+    });
   }
 }

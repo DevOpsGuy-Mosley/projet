@@ -25,6 +25,14 @@
         formControlName="txtFirstName"
         required
       />
+      <mat-error
+      *ngIf="
+      leadAddForm.get('txtFirstName')?.touched &&
+      leadAddForm.get('txtFirstName')?.errors
+      "
+    >
+      {{ "form_firstname_warning" | translate }}
+    </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
@@ -38,6 +46,14 @@
         formControlName="txtLastName"
         required
       />
+      <mat-error
+      *ngIf="
+      leadAddForm.get('txtLastName')?.touched &&
+      leadAddForm.get('txtLastName')?.errors
+      "
+    >
+      {{ "form_lastname_warning" | translate }}
+    </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
@@ -60,6 +76,14 @@
           "male" | translate
         }}</mat-option>
       </mat-select>
+      <mat-error
+      *ngIf="
+      leadAddForm.get('ddnGender')?.touched &&
+      leadAddForm.get('ddnGender')?.errors
+      "
+    >
+      {{ "form_gender_warning" | translate }}
+    </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
@@ -73,6 +97,14 @@
         minlength="10"
         required
       />
+      <mat-error
+      *ngIf="
+      leadAddForm.get('txtPhoneNo')?.touched &&
+      leadAddForm.get('txtPhoneNo')?.errors
+      "
+    >
+      {{ "phone_number_warning" | translate }}
+    </mat-error>
     </mat-form-field>
   </div>
 
@@ -85,7 +117,14 @@
         type="email"
         formControlName="txtmail"
         required
-      />
+      /> <mat-error
+      *ngIf="
+      leadAddForm.get('txtmail')?.touched &&
+      leadAddForm.get('txtmail')?.errors
+      "
+    >
+      {{ "emailvalide_warning" | translate }}
+    </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
@@ -97,6 +136,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdob"
         formControlName="datedob"
+        [max]="validateDateOfBirthService.dateOfBirthMax()"
         (ngModelChange)="
           validateDateOfBirthService.handleAgeValidations(
             $event,
@@ -124,7 +164,6 @@
       <input
         matInput
         (click)="pickerdate2.open()"
-        (keydown)="(false)"
         autocomplete="off"
         [matDatepicker]="pickerdate2"
         formControlName="dateFirstContact"
@@ -135,6 +174,15 @@
         <!-- <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon> -->
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate2></mat-datepicker>
+
+      <mat-error
+      *ngIf="
+        leadAddForm.get('dateFirstContact')?.touched &&
+        leadAddForm.get('dateFirstContact')?.errors
+      "
+    >
+      {{ "form_date_warning" | translate }}
+    </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
@@ -153,6 +201,14 @@
         <!-- <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon> -->
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate4></mat-datepicker>
+      
+      <mat-error
+      *ngIf="
+        leadAddForm.get('dateNextContact')?.touched &&
+        leadAddForm.get('dateNextContact')?.errors"
+    >
+      {{ "form_date_warning" | translate }}
+    </mat-error>
     </mat-form-field>
   </div>
 
@@ -173,6 +229,14 @@
         <!-- <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon> -->
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate3></mat-datepicker>
+
+      <mat-error
+      *ngIf="
+        leadAddForm.get('dateLastRenewal')?.touched &&
+        leadAddForm.get('dateLastRenewal')?.errors"
+    >
+      {{ "form_date_warning" | translate }}
+    </mat-error>
     </mat-form-field>
 
     <mat-form-field

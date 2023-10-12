@@ -1,56 +1,114 @@
-<form [formGroup]="myFormProtectaSubscription" (ngSubmit)="myFormProtectaSubscription.valid && onSubmit()">
+<form
+  [formGroup]="myFormProtectaSubscription"
+  (ngSubmit)="myFormProtectaSubscription.valid && onSubmit()"
+>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <p>{{ "captl_gurnte" | translate }}</p>
+  </div>
 
-    <div class="row m-0 flex-fill" style="background-color:transparent">
-        <p>{{'captl_gurnte' | translate}}</p>
-    </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-4 flex-fill"
+      appearance="fill"
+    >
+      <mat-label>{{ "gender" | translate }}</mat-label>
 
-    <div class="row m-0 flex-fill" style="background-color:transparent">
-
-        <mat-form-field class="col-lg-4 flex-fill" appearance="fill" [hideRequiredMarker]="hideRequired">
-            <mat-label>{{'gender' | translate}}</mat-label>
-            <mat-error *ngIf="myFormProtectaSubscription.invalid">
-                {{'req_field' | translate}}
-            </mat-error>
-            <mat-datepicker-toggle matSuffix >
-                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-            </mat-datepicker-toggle>
-            <mat-select class="list_style" matNativeControl formControlName="genderFormControl">
-                <mat-option class="list_style" value="Female">{{'female' | translate}}</mat-option>
-                <mat-option class="list_style" value="Male">{{'male' | translate}}</mat-option>
-
-            </mat-select>
-        </mat-form-field>
-
-        <mat-form-field class="col-lg-4 flex-fill" appearance="fill" [hideRequiredMarker]="hideRequired">
-            <mat-label>{{'intl_contbn' | translate}}</mat-label>
-            <input matInput   placeholder="{{'type_here' | translate}}" formControlName="initcontrbtnFormControl">
-
-            <mat-error *ngIf="myFormProtectaSubscription.get('initcontrbtnFormControl')?.hasError('required')">
-                {{'req_field' | translate}}
-            </mat-error>
-            <mat-error *ngIf="myFormProtectaSubscription.get('initcontrbtnFormControl')?.hasError('greaterthantenlakh')">
-                {{'value_between_10-7lakh' | translate}}
-            </mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="dobfounddob1formcontrol">
-          <mat-label>{{'dob' | translate}}</mat-label>
-          <input matInput  formControlName="dob1FormControl" readonly>
-          <mat-error *ngIf="myFormProtectaSubscription.invalid">
-              {{'req_field' | translate}}
-          </mat-error>
-      </mat-form-field>
-
-      <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="!dobfounddob1formcontrol">
-        <mat-label>{{'dob' | translate}}</mat-label>
-        <input matInput (click)="pickerdob.open()" (keydown)="false" autocomplete="off" [matDatepicker]="pickerdob"  formControlName="dob1FormControl" [max]="maxDate1">
-        <mat-error *ngIf="myFormProtectaSubscription.invalid">
-            {{'req_field' | translate}}
-        </mat-error>
-        <mat-datepicker-toggle matSuffix [for]="pickerdob">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <mat-datepicker #pickerdob></mat-datepicker>
+
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="genderFormControl"
+        required
+      >
+        <mat-option class="list_style" value="Female">{{
+          "female" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Male">{{
+          "male" | translate
+        }}</mat-option>
+      </mat-select>
+
+      <mat-error
+          *ngIf="
+          myFormProtectaSubscription.get('genderFormControl')?.touched &&
+          myFormProtectaSubscription.get('genderFormControl')?.errors
+          "
+        >
+          {{ "form_gender_warning" | translate }}
+        </mat-error>
     </mat-form-field>
-    </div>
+
+    <mat-form-field
+      class="col-lg-4 flex-fill"
+      appearance="fill"
+    >
+      <mat-label>{{ "intl_contbn" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="initcontrbtnFormControl"
+        required
+      />
+
+      <mat-error
+        *ngIf="
+          myFormProtectaSubscription
+            .get('initcontrbtnFormControl')
+            ?.hasError('greaterthantenlakh')
+        "
+      >
+        {{ "value_between_10-7lakh" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      *ngIf="dobfounddob1formcontrol"
+    >
+      <mat-label>{{ "dob" | translate }}</mat-label>
+      <input matInput formControlName="dob1FormControl" readonly />
+      <mat-error *ngIf="myFormProtectaSubscription.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      *ngIf="!dobfounddob1formcontrol"
+    >
+      <mat-label>{{ "dob" | translate }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob.open()"
+        autocomplete="off"
+        [matDatepicker]="pickerdob"
+        formControlName="dob1FormControl"
+        required
+          [max]="validateDateOfBirthService.dateOfBirthMax()"
+          (ngModelChange)="
+          validateDateOfBirthService.handleAgeValidations(
+            $event,
+            myFormProtectaSubscription,
+            'dob1FormControl'
+          )"/>
+
+          <mat-datepicker-toggle matSuffix [for]="pickerdob">
+              <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+            </mat-datepicker-toggle>
+            <mat-datepicker #pickerdob></mat-datepicker>
+            <mat-error
+            *ngIf="
+            myFormProtectaSubscription.get('dob1FormControl')?.touched &&
+            myFormProtectaSubscription.get('dob1FormControl')?.errors
+            "
+          >
+            {{ "birth_date_warning" | translate }}
+          </mat-error>
+    </mat-form-field>
+  </div>
 </form>

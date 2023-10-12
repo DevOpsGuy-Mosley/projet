@@ -1,3 +1,4 @@
+import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 import {
   LifeQuoteCalcinputs,
   LifeQuoteCalcRequest,
@@ -14,7 +15,7 @@ import { DateAdapter } from '@angular/material/core';
   selector: 'app-quote-getquote-etudes-subscription',
   templateUrl: './quote-getquote-etudes-subscription.component.html',
   styleUrls: ['./quote-getquote-etudes-subscription.component.scss'],
-  providers: [DatePipe],
+  providers: [DatePipe,ValidateDateOfBirthService],
 })
 export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestroy {
   @Output()
@@ -69,7 +70,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestr
     private lifequotecalcservice: LifequotecalcServiceService,
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
+    public validateDateOfBirthService:ValidateDateOfBirthService
   ) {
     this.handlethisEtudesSubscriptionForm()
     this.dateAdapter.setLocale('en-GB');
@@ -224,8 +226,8 @@ handleInitialFormValues(){
     this.minDate.setDate(this.minDate.getDate() + 1);
     this.maxDate.setDate(this.minDate.getDate() + 90);
 
-    let maxDate1 = new Date();
-    this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
+    let maxDate = new Date();
+    this.maxDate1.setFullYear(maxDate.getFullYear() - 18);
   }
 
   handlethisEtudesSubscriptionForm(){

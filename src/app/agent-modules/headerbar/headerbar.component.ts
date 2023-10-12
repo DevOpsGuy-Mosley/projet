@@ -38,7 +38,7 @@ export class HeaderbarComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userInfos = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.userInfos = JSON.parse(this.cookieService.get('CURRENT_USER')!)
 
     const url = window.location.href;
     const arrurl = url.split('/');

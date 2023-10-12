@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { LeadsOtpPopupComponent } from '../leads-otp-popup/leads-otp-popup.component';
@@ -23,7 +23,7 @@ import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBi
   selector: 'app-leads-viewlead',
   templateUrl: './leads-viewlead.component.html',
   styleUrls: ['./leads-viewlead.component.scss'],
-  providers: [DatePipe,ValidateDateOfBirthService],
+  providers: [DatePipe,ValidateDateOfBirthService,TranslationService],
 })
 export class LeadsViewleadComponent implements OnInit {
   updateleadInfo: AddleadInfo = {
@@ -269,7 +269,7 @@ export class LeadsViewleadComponent implements OnInit {
     txtLastName:  ['',Validators.required],
     txtPhoneNo:['',Validators.required],
     ddnGender: ['',Validators.required],
-    txtmail: ['',Validators.required],
+    txtmail: ['',[Validators.required, Validators.email]],
     txtProfession: [''],
     txtCompany: [''],
     ddnMaritalStatus:[''],

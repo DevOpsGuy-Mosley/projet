@@ -158,7 +158,7 @@ export class LeadsAddleadComponent implements OnInit {
       txtLastName: ['', Validators.required],
       txtPhoneNo: ['', Validators.required],
       ddnGender: ['', Validators.required],
-      txtmail: ['', Validators.required],
+      txtmail: ['', [Validators.required, Validators.email]],
       txtProfession: [''],
       txtCompany: [''],
       ddnMaritalStatus: [''],
@@ -181,7 +181,6 @@ export class LeadsAddleadComponent implements OnInit {
       txtComent: [''],
     });
   }
-
 
   handleAgeValidations(dateOfBirth: Date){
     this.validateDateOfBirthService.handleAgeValidations(dateOfBirth,this.leadAddForm,'datedob') 

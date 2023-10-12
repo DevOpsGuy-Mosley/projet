@@ -16,12 +16,13 @@ import {
 } from '&app/agent-modules/models/LifeQuoteCalcProtDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { LifequotecalcprotServiceService } from '&app/agent-modules/services/lifequotecalcprot-service.service';
+import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 
 @Component({
   selector: 'app-quote-getquote-protecta-subscription',
   templateUrl: './quote-getquote-protecta-subscription.component.html',
   styleUrls: ['./quote-getquote-protecta-subscription.component.scss'],
-  providers: [DatePipe],
+  providers: [DatePipe,ValidateDateOfBirthService],
 })
 export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
   hideRequired = 'true';
@@ -60,7 +61,8 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
+    public validateDateOfBirthService :ValidateDateOfBirthService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }

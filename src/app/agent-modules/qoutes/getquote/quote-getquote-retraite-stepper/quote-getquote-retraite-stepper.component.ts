@@ -159,7 +159,6 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    console.log("sessionStorage.getItem('getquotecustomeremail')",sessionStorage.getItem('getquotecustomeremail'))
     if (sessionStorage.getItem('getquotecustomeremail') != null) {
       this.quote = true;
     } else {

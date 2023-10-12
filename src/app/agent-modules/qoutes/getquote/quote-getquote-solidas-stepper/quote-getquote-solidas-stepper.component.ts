@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 import { Router } from '@angular/router';
 import { QuoteGetquoteSolidasSubscriptionComponent } from '../quote-getquote-solidas-subscription/quote-getquote-solidas-subscription.component';
@@ -23,7 +23,7 @@ import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpop
   styleUrls: ['./quote-getquote-solidas-stepper.component.scss'],
   providers: [MessageService],
 })
-export class QuoteGetquoteSolidasStepperComponent implements OnInit {
+export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   @ViewChild('stepper') myStepper: MatStepper;
   @ViewChild(QuoteGetquoteSolidasSubscriptionComponent)
   childquoteGetquoteSolidasSubscription: QuoteGetquoteSolidasSubscriptionComponent;
@@ -148,23 +148,22 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit {
     customerEmail: '',
     lifeQuoteCalcResponseValuesObj: this.lifeQuoteCalcResponseValues,
   };
+
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
 
   constructor(
     private dialog: MatDialog,
     private lifequotecalcservice: LifequotecalcServiceService,
-    private messageService: MessageService,
-    private router: Router
   ) {}
 
   ngOnInit(): void {
-    console.log('getquotecustomeremail',sessionStorage.getItem('getquotecustomeremail'))
     if (sessionStorage.getItem('getquotecustomeremail') != null) {
       this.quote = true;
     } else {
       this.quote = false;
     }
   }
+
   async ngOnDestroy() {
     sessionStorage.removeItem('getquotecustomeremail');
   }

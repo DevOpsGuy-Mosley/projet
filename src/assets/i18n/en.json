@@ -1080,6 +1080,20 @@
  "PunctualPayment":"Punctual payment",
  "PayforThirdParty":"Pay for third party",
  "PayforThirdPartyStepper":"Pay for third party stepper",
- "login_waring":"Please make sure your profile is activated before logging in.",
-   "birth_date_warning" :"Please enter a date greater than or equal to 18 years."
+ "login_warning":"Please make sure your profile is activated before logging in.",
+ "birth_date_warning":"Please enter a date greater than or equal to 18 years.",
+ "emailvalide_warning":"Please enter a valid e-mail address",
+ "phone_number_warning":"Please enter a 10-digit telephone number",
+ "form_gender_warning":"Please select gender",
+ "form_lastname_warning":"Please enter the last name",
+  "form_firstname_warning":"Please enter the first name",
+  "form_date_warning":"Please enter a valid date",
+  "form_initial_contributor_warning":"Please enter initial contribution",
+  "form_primary_act_warning":"Please enter the main activity",
+  "form_manual_work_warning":"Please describe the manual work in relation to your activity",
+  "form_rhetorical_question":"Please select an answer",
+  "from_employment_type":"Please select a job type",
+  "from_fuel_essence":"Please select an energy type",
+  "form_tax_warning":"Please select a tax rating",
+  "form_no_seat_warning":"Please select a number of places"
 }
