@@ -29,6 +29,7 @@ import { InfoserviceServiceService } from '&app/agent-modules/services/infoservi
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-auto-vhclinfo',
@@ -179,11 +180,11 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quoteBuyService: QuoteBuyServiceService,
     private infoservice: InfoserviceServiceService,
-    private cookieService: CookieService
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files = [];
     this.encodedText = this.quoteBuyService.getEncodetext() || '';
   

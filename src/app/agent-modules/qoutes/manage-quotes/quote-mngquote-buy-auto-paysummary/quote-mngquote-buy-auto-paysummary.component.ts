@@ -35,6 +35,7 @@ import {
 } from '&app/agent-modules/models/subscriptionDS';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-auto-paysummary',
@@ -232,13 +233,13 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     private quoteservice: QuoteServiceService,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    private cookieService: CookieService
+    private userService: UserService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit() {
-    this.agentDetails = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDetails = this.userService.getUserInfos()
     this.date = new Date();
     this.myFormPaySummary.patchValue({
       paymntFormControl: this.date,

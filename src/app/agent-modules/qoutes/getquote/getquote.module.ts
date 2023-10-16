@@ -31,6 +31,8 @@ import { QuoteGetquoteApaViewquoteComponent } from './quote-getquote-apa-viewquo
 import { QuoteGetquoteAutoStepperComponent } from './quote-getquote-auto-stepper/quote-getquote-auto-stepper.component';
 import { QuoteGetquoteAutoSubscriptionComponent } from './quote-getquote-auto-subscription/quote-getquote-auto-subscription.component';
 import { QuoteGetquoteAutoViewquoteComponent } from './quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component';
+import { QuoteCreatingConditionsDialogComponent } from './quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
+import { QuoteCustomerStepperComponent } from './quote-customer-stepper/quote-customer-stepper.component';
 
 @NgModule({
   declarations: [
@@ -54,6 +56,8 @@ import { QuoteGetquoteAutoViewquoteComponent } from './quote-getquote-auto-viewq
     QuoteGetquoteProtectaSubscriptionComponent,
     QuoteGetquoteProtectaViewquoteComponent,
     QuoteGetquoteEtudesViewquoteComponent,
+    QuoteCreatingConditionsDialogComponent,
+    QuoteCustomerStepperComponent,
   ],
   imports: [
     CommonModule,

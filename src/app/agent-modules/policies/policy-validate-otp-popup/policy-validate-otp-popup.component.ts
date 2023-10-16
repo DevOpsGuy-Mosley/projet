@@ -55,12 +55,11 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
     private router: Router,
     private dialog: MatDialog,
-    private UserService: UserService,
-    private cookieService: CookieService
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.policyotpGenerateReq = this.agentpoliciesservice.getOtpGenerateReq();
     this.agentpoliciesservice.getpolicytypefornavigate();
   }

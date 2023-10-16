@@ -89,7 +89,6 @@ export class AuthService {
     this.cookieService.delete('CURRENT_USER')
       localStorage.removeItem("AUTH")
     this.isLoginSubject.next(false);
-    sessionStorage.removeItem('agentdetails');
     this.tokenStorageService.removeTokens()
   }
 

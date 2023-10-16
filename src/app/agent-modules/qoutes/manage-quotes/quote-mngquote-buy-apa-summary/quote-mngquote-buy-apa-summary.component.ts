@@ -36,6 +36,7 @@ import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-apa-summary',
@@ -157,11 +158,11 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
     private dialog: MatDialog,
-    private cookieService: CookieService
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
   }
 
   btnEditAgntInfo() {

@@ -38,6 +38,7 @@ import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-paysummary-life',
@@ -192,13 +193,13 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    private cookieService: CookieService
+    private userService: UserService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    this.agentDetails = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDetails = this.userService.getUserInfos()
     this.date = new Date();
     this.myFormPaySummary.patchValue({
       paymntFormControl: this.date,

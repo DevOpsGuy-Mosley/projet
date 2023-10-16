@@ -17,6 +17,7 @@ import { CustomerServiceService } from '&app/agent-modules/services/customer-ser
 import { Subject, take, takeUntil } from 'rxjs';
 import { QuotecustomerquryData, UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 
 @Component({
@@ -50,11 +51,11 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     private router: Router,
     private formBuilder: FormBuilder,
     private messageService: MessageService,
-    private cookieService: CookieService
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.getcustomersreq.agentEmail = this.agentDtls.nameid;
     this.getCustomer();
   }

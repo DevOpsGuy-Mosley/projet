@@ -18,12 +18,17 @@ import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.se
 import { TranslationService } from '&app/@core/utils';
 import { OTHER_PRODUCT_LIST, PRODUCTS_LIST } from '&app/agent-modules';
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
+import { CustomerShareService } from '&app/@shares';
 
 @Component({
   selector: 'app-leads-viewlead',
   templateUrl: './leads-viewlead.component.html',
   styleUrls: ['./leads-viewlead.component.scss'],
-  providers: [DatePipe,ValidateDateOfBirthService,TranslationService],
+  providers: [
+    DatePipe,
+    ValidateDateOfBirthService,
+    TranslationService
+  ],
 })
 export class LeadsViewleadComponent implements OnInit {
   updateleadInfo: AddleadInfo = {
@@ -67,7 +72,7 @@ export class LeadsViewleadComponent implements OnInit {
   hideRequired: boolean = true;
   otherinsurerselection: string;
 
-  leadUpdateForm:FormGroup
+  leadUpdateForm: FormGroup;
 
   dateofContact: string = '';
   leadSendOtpInfoReq: leadSendOtpInfo = {
@@ -76,8 +81,8 @@ export class LeadsViewleadComponent implements OnInit {
   };
   leadSendOtpResp: leadSendOtpresp;
 
-  productsList:string[]= PRODUCTS_LIST
-  otherProductList:string[]= OTHER_PRODUCT_LIST
+  productsList: string[] = PRODUCTS_LIST;
+  otherProductList: string[] = OTHER_PRODUCT_LIST;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -89,14 +94,15 @@ export class LeadsViewleadComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
     private dialog: MatDialog,
     private translationService: TranslationService,
-    public validateDateOfBirthService :ValidateDateOfBirthService
+    private customerShareService: CustomerShareService,
+    public validateDateOfBirthService: ValidateDateOfBirthService
   ) {
-    this.handleLeadUpdateForm()
+    this.handleLeadUpdateForm();
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    this.translationService.handleTranslation(); 
+    this.translationService.handleTranslation();
     this.idlead = this.leadsservice.getLeadID();
     this.getAllleadResp = this.leadsservice.getAllLeadsData();
     this.leadsList = this.getAllleadResp?.leadDetailslist;
@@ -108,18 +114,24 @@ export class LeadsViewleadComponent implements OnInit {
       datedob: dob,
     });
 
-    this.handleInitialFormData()
+    this.handleInitialFormData();
   }
 
   productListTrackBy(index: number) {
     return index;
   }
 
-  handleInitialFormData(){
+  handleInitialFormData() {
     this.leadsAllnewList?.forEach((element) => {
       if (element.leadID == this.idlead) {
-        let datetime = this.commonService.stringToDate(
+        const datetime = this.commonService.stringToDate(
           element.dateforContact,
+          'dd-MM-yyyy',
+          '-'
+        );
+
+        const dateofBirth = this.commonService.stringToDate(
+          element.dob,
           'dd-MM-yyyy',
           '-'
         );
@@ -143,7 +155,7 @@ export class LeadsViewleadComponent implements OnInit {
         dob = this.CustomerService.getDob();
 
         this.leadUpdateForm.patchValue({
-          datedob: dob,
+          datedob: dateofBirth,
           txtFirstName: element.firstName,
           txtLastName: element.lastName,
           txtPhoneNo: element.phoneNumber,
@@ -182,6 +194,15 @@ export class LeadsViewleadComponent implements OnInit {
   }
 
   btnCreateQuote() {
+    const customerData = {
+      firstName: this.leadUpdateForm.value.txtFirstName,
+      lastName: this.leadUpdateForm.value.txtLastName,
+      phoneNumber: this.leadUpdateForm.value.txtPhoneNo,
+      emailID: this.leadUpdateForm.value.txtmail,
+    };
+    
+    this.customerShareService.setCustomer(customerData);
+
     this.leadsservice.setLeadID(this.idlead);
     this.leadsservice.setphoneno(this.leadUpdateForm.value.txtPhoneNo);
     this.leadsservice.setemail(this.leadUpdateForm.value.txtmail);
@@ -199,11 +220,11 @@ export class LeadsViewleadComponent implements OnInit {
         }
       });
   }
-  
+
   async updateLead() {
     let contractDate: Date = this.leadUpdateForm.value.dateNextContact;
     this.updateleadInfo.dateforContact =
-    this.datepipe.transform(contractDate, 'dd-MM-yyyy') || '';
+      this.datepipe.transform(contractDate, 'dd-MM-yyyy') || '';
 
     let firstcontactdate: Date = this.leadUpdateForm.value.dateFirstContact;
     this.updateleadInfo.firstContactDate =
@@ -235,15 +256,19 @@ export class LeadsViewleadComponent implements OnInit {
     this.updateleadInfo.emailID = this.leadUpdateForm.value.txtmail;
     this.updateleadInfo.profession = this.leadUpdateForm.value.txtProfession;
     this.updateleadInfo.companyName = this.leadUpdateForm.value.txtCompany;
-    this.updateleadInfo.maritalStatus = this.leadUpdateForm.value.ddnMaritalStatus;
+    this.updateleadInfo.maritalStatus =
+      this.leadUpdateForm.value.ddnMaritalStatus;
     this.updateleadInfo.numberChildrenCharge =
       this.leadUpdateForm.value.txtNoOfChildren;
     this.updateleadInfo.estimatedMonthlyBudget =
       this.leadUpdateForm.value.txtMonthBudget;
     this.updateleadInfo.property = this.leadUpdateForm.value.txtProperty;
-    this.updateleadInfo.productInterested1 = this.leadUpdateForm.value.ddnProduct1;
-    this.updateleadInfo.productInterested2 = this.leadUpdateForm.value.ddnProduct2;
-    this.updateleadInfo.productInterested3 = this.leadUpdateForm.value.ddnProduct3;
+    this.updateleadInfo.productInterested1 =
+      this.leadUpdateForm.value.ddnProduct1;
+    this.updateleadInfo.productInterested2 =
+      this.leadUpdateForm.value.ddnProduct2;
+    this.updateleadInfo.productInterested3 =
+      this.leadUpdateForm.value.ddnProduct3;
     this.updateleadInfo.status = this.leadUpdateForm.value.ddnStatus;
     this.updateleadInfo.timeforContact = this.leadUpdateForm.value.timeContact;
     this.updateleadInfo.comments = this.leadUpdateForm.value.txtComent;
@@ -262,34 +287,33 @@ export class LeadsViewleadComponent implements OnInit {
     );
   }
 
-
-  handleLeadUpdateForm(){
-  this.leadUpdateForm = this.formBuilder.group({
-    txtFirstName:  ['',Validators.required],
-    txtLastName:  ['',Validators.required],
-    txtPhoneNo:['',Validators.required],
-    ddnGender: ['',Validators.required],
-    txtmail: ['',[Validators.required, Validators.email]],
-    txtProfession: [''],
-    txtCompany: [''],
-    ddnMaritalStatus:[''],
-    txtNoOfChildren:[''],
-    txtMonthBudget: [''],
-    txtProperty: [''],
-    txtOtherInsurer:[''],
-    txtNameOtherInsurer: [''],
-    ddnProductOtherInsurer:[''],
-    dateNextRenewal:[''],
-    ddnProduct1: [''],
-    ddnProduct2: [''],
-    ddnProduct3:[''],
-    dateFirstContact:['',Validators.required],
-    dateLastRenewal:['',Validators.required],
-    timeContact: [''],
-    ddnStatus: [''],
-    dateNextContact:['',Validators.required],
-    datedob: [''],
-    txtComent:[''],
-  });
+  handleLeadUpdateForm() {
+    this.leadUpdateForm = this.formBuilder.group({
+      txtFirstName: ['', Validators.required],
+      txtLastName: ['', Validators.required],
+      txtPhoneNo: ['', Validators.required],
+      ddnGender: ['', Validators.required],
+      txtmail: ['', [Validators.required, Validators.email]],
+      txtProfession: [''],
+      txtCompany: [''],
+      ddnMaritalStatus: [''],
+      txtNoOfChildren: [''],
+      txtMonthBudget: [''],
+      txtProperty: [''],
+      txtOtherInsurer: [''],
+      txtNameOtherInsurer: [''],
+      ddnProductOtherInsurer: [''],
+      dateNextRenewal: [''],
+      ddnProduct1: [''],
+      ddnProduct2: [''],
+      ddnProduct3: [''],
+      dateFirstContact: ['', Validators.required],
+      dateLastRenewal: ['', Validators.required],
+      timeContact: [''],
+      ddnStatus: [''],
+      dateNextContact: ['', Validators.required],
+      datedob: [''],
+      txtComent: [''],
+    });
   }
 }

@@ -1,14 +1,16 @@
 <div *ngIf="lifeQuoteCalcResponseValues != null">
-  <form [formGroup]="myFormEtudesViewQuote">
+  <div [formGroup]="quoteEtudeForm"
+  class="row m-0 flex-fill"
+  style="background-color: transparent">
     <div style="margin-top: 15px"></div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill" formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "pdt" | translate }}</mat-label>
         <input matInput class="color" formControlName="productFormControl" />
       </mat-form-field>
 
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill" formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "plan" | translate }}</mat-label>
         <input class="color" matInput formControlName="planFormControl" />
       </mat-form-field>
@@ -22,7 +24,7 @@
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <div *ngIf="this.exstpolicy">
-        <mat-form-field class="col-md-3" appearance="fill">
+        <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "curnt_contbn" | translate }}</mat-label>
           <input
             class="color"
@@ -31,7 +33,7 @@
           />
         </mat-form-field>
 
-        <mat-form-field class="col-md-3" appearance="fill">
+        <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "new_contbn" | translate }}</mat-label>
           <input
             class="color"
@@ -40,7 +42,7 @@
           />
         </mat-form-field>
 
-        <mat-form-field class="col-md-3" appearance="fill">
+        <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "diff" | translate }}</mat-label>
           <input
             class="coloramount"
@@ -53,6 +55,7 @@
       <mat-form-field
         class="col-md-3"
         appearance="fill"
+        formGroupName="quoteEtudesViewForm"
         *ngIf="!this.exstpolicy"
       >
         <mat-label class="color">{{ "monthly_contbn" | translate }}</mat-label>
@@ -72,7 +75,7 @@
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <div *ngIf="this.exstpolicy">
-        <mat-form-field class="col-md-3" appearance="fill">
+        <mat-form-field class="col-md-3" appearance="fill" formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
           <input
             class="color"
@@ -81,7 +84,7 @@
           />
         </mat-form-field>
 
-        <mat-form-field class="col-md-3" appearance="fill">
+        <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "with_new" | translate }}</mat-label>
           <input
             class="color"
@@ -90,7 +93,7 @@
           />
         </mat-form-field>
 
-        <mat-form-field class="col-md-3" appearance="fill">
+        <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "diff" | translate }}</mat-label>
           <input
             class="coloramount"
@@ -104,6 +107,7 @@
         class="col-md-3"
         appearance="fill"
         *ngIf="!this.exstpolicy"
+        formGroupName="quoteEtudesViewForm"
       >
         <mat-label class="color">{{ "term_svg" | translate }}</mat-label>
         <input
@@ -123,7 +127,7 @@
 
       <div class="row m-0 flex-fill" style="background-color: transparent">
         <div *ngIf="this.exstpolicy">
-          <mat-form-field class="col-md-3" appearance="fill">
+          <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
             <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
             <input
               class="color"
@@ -132,7 +136,7 @@
             />
           </mat-form-field>
 
-          <mat-form-field class="col-md-3" appearance="fill">
+          <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
             <mat-label class="color">{{ "with_new" | translate }}</mat-label>
             <input
               class="color"
@@ -141,7 +145,7 @@
             />
           </mat-form-field>
 
-          <mat-form-field class="col-md-3" appearance="fill">
+          <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
             <mat-label class="color">{{ "diff" | translate }}</mat-label>
             <input
               class="coloramount"
@@ -154,6 +158,7 @@
         <mat-form-field
           class="col-md-3"
           appearance="fill"
+          formGroupName="quoteEtudesViewForm"
           *ngIf="!this.exstpolicy"
         >
           <mat-label class="color">{{ "total_contbn" | translate }}</mat-label>
@@ -173,39 +178,39 @@
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "gender" | translate }}</mat-label>
         <input class="color" matInput formControlName="genderFormControl" />
       </mat-form-field>
 
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "age" | translate }}</mat-label>
         <input class="color" matInput formControlName="ageFormControl" />
       </mat-form-field>
 
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "anual_death" | translate }}</mat-label>
         <input class="color" matInput formControlName="deathFormControl" />
       </mat-form-field>
 
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "term_cont" | translate }}</mat-label>
         <input class="color" matInput formControlName="termFormControl" />
       </mat-form-field>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "remn_mnth" | translate }}</mat-label>
         <input class="color" matInput formControlName="monthFormControl" />
       </mat-form-field>
 
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "ldg_rate" | translate }}</mat-label>
         <input class="color" matInput formControlName="loadingFormControl" />
       </mat-form-field>
 
-      <mat-form-field class="col-md-3" appearance="fill">
+      <mat-form-field class="col-md-3" appearance="fill"  formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "revln_rate" | translate }}</mat-label>
         <input
           class="color"
@@ -214,5 +219,37 @@
         />
       </mat-form-field>
     </div>
-  </form>
+  </div>
+
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="previousbtnview col-md-1"
+      style="margin-top: 5%"
+    >
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      class="savebtn col-md-1"
+      style="margin-top: 5%"
+      (click)="SaveQuote()"
+      disabled="{{quoteEtudesViewForm.invalid}}"
+    >
+      {{ "save" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      class="savesharebtn col-md-1"
+      style="margin-top: 5%"
+
+      (click)="shareQuote()"
+      disabled
+    >
+      {{ "save_share" | translate }}
+    </button>
+  </div>
 </div>

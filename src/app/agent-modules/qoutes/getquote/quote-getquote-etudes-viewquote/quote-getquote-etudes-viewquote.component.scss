@@ -34,8 +34,36 @@
     }
         .mat-select-arrow{
             border:none !important;
-        }  
-
-   
-        
+        }    
     }
+
+    .previousbtnview {
+      background-color: #017d8c;
+      color: white;
+      margin-right: 1.5em;
+      font-family: 'AllianzNeo-Light';
+      height:33px !important;
+      font-size: 12px;
+      overflow: hidden;
+  }
+
+    .savebtn {
+      background-color: #017d8c;
+      color: white;
+      font-family: 'AllianzNeo-Light';
+      height:33px !important;
+      font-size: 12px;
+      margin-right: 1.5em;
+      overflow: hidden;
+  }
+  .savesharebtn {
+      background-color: #017d8c;
+      color: white;
+      font-family: 'AllianzNeo-Light';
+      height:33px !important;
+      font-size: 12px;
+      padding-left: 0.1em;
+      padding-right: 0.1em;
+      overflow: hidden;
+  }
+  

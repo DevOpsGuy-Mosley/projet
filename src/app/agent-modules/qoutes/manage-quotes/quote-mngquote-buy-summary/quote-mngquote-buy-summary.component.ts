@@ -47,6 +47,7 @@ import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-summary',
@@ -213,11 +214,11 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     private quotebuyService: QuoteBuyServiceService,
     private currencypipe: CurrencyPipe,
     private quoteservice: QuoteServiceService,
-    private cookieService: CookieService
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
   }
 
 

@@ -74,13 +74,12 @@ export class PunctualpaySearchComponent implements OnInit {
     private formBuilder: FormBuilder,
     private router: Router,
     private punctualservice: PunctualpayServiceService,
-    private UserService: UserService,
+    private userService: UserService,
     private productdetailsServiceService: ProductdetailsServiceService,
-    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.getDmwAllProductsDetails();
   }
 

@@ -20,7 +20,6 @@ export class CustomerServiceService {
   constructor(private http: HttpClient) { }
 
   CustomerList(vlue: GetCustomersReq) {
-
     let urls = environment.serverUrl + "api/Agent/GetCustomers";
     let response = this.http.post<CustomerDetails[]>(urls, vlue);
     return response;

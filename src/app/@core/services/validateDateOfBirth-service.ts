@@ -14,9 +14,9 @@ export class ValidateDateOfBirthService {
     const minAge = 18;
 
     if (age < minAge) {
-      form.get(birthDateKey)?.setErrors([Validators.required]);
+      form?.get(birthDateKey)?.setErrors([Validators.required]);
     } else {
-      form.get(birthDateKey)?.updateValueAndValidity();
+      form?.get(birthDateKey)?.updateValueAndValidity();
     }
   }
 

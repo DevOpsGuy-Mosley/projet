@@ -161,12 +161,12 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     private formBuilder: FormBuilder,
     private quotebuyService: QuoteBuyServiceService,
     private currencypipe: CurrencyPipe,
-    private UserService: UserService,
+    private userService: UserService,
     private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
   }
 
   public ngAfterViewInit(): void {

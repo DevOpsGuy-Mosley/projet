@@ -1,5 +1,4 @@
 <form [formGroup]="leadUpdateForm" (ngSubmit)="updateLead()">
-
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <h5 class="header">
       {{ "view_lead" | translate }}
@@ -266,6 +265,28 @@
     </mat-form-field>
 
     <mat-form-field
+    class="col-lg-3"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+    *ngIf="this.otherinsurerselection == 'Yes'"
+  >
+    <mat-label>{{ "next_renewal" | translate }}</mat-label>
+    <input
+      matInput
+      (click)="pickerdate1.open()"
+      (keydown)="(false)"
+      autocomplete="off"
+      [matDatepicker]="pickerdate1"
+      formControlName="dateNextRenewal"
+    />
+
+    <mat-datepicker-toggle matSuffix [for]="pickerdate1">
+      <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+    </mat-datepicker-toggle>
+    <mat-datepicker #pickerdate1></mat-datepicker>
+  </mat-form-field>
+
+    <mat-form-field
       class="col-lg-3"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
@@ -293,35 +314,36 @@
       />
     </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-    >
-      <mat-label>{{ "maritalstatus" | translate }}</mat-label>
-
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-      <mat-select
-        class="list_style"
-        matNativeControl
-        formControlName="ddnMaritalStatus"
-      >
-        <mat-option class="list_style" value="Single">{{
-          "single" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Married">{{
-          "married" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Divorced">{{
-          "divorced" | translate
-        }}</mat-option>
-      </mat-select>
-    </mat-form-field>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+    class="col-lg-3"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+  >
+    <mat-label>{{ "maritalstatus" | translate }}</mat-label>
+
+    <mat-datepicker-toggle matSuffix>
+      <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+    </mat-datepicker-toggle>
+    <mat-select
+      class="list_style"
+      matNativeControl
+      formControlName="ddnMaritalStatus"
+    >
+      <mat-option class="list_style" value="Single">{{
+        "single" | translate
+      }}</mat-option>
+      <mat-option class="list_style" value="Married">{{
+        "married" | translate
+      }}</mat-option>
+      <mat-option class="list_style" value="Divorced">{{
+        "divorced" | translate
+      }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
@@ -363,7 +385,9 @@
         formControlName="txtProperty"
       />
     </mat-form-field>
+  </div>
 
+  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
@@ -388,9 +412,7 @@
         }}</mat-option>
       </mat-select>
     </mat-form-field>
-  </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
@@ -454,7 +476,9 @@
         >{{ product }}</mat-option>
       </mat-select>
     </mat-form-field>
+  </div>
 
+  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
     class="col-lg-3"
     appearance="fill"
@@ -486,9 +510,7 @@
       }}</mat-option>
     </mat-select>
   </mat-form-field>
-  </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
@@ -542,30 +564,7 @@
         >{{ otherProduct }}</mat-option>
       </mat-select>
     </mat-form-field>
-
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-      *ngIf="this.otherinsurerselection == 'Yes'"
-    >
-      <mat-label>{{ "next_renewal" | translate }}</mat-label>
-      <input
-        matInput
-        (click)="pickerdate1.open()"
-        (keydown)="(false)"
-        autocomplete="off"
-        [matDatepicker]="pickerdate1"
-        formControlName="dateNextRenewal"
-      />
-
-      <mat-datepicker-toggle matSuffix [for]="pickerdate1">
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-      <mat-datepicker #pickerdate1></mat-datepicker>
-    </mat-form-field>
-
-    <mat-form-field
+  <mat-form-field
       class="col-lg-5"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"

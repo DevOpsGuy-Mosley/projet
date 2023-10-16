@@ -36,8 +36,6 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit {
 
   CheckSubscpnValidity(data: any) {
     this.subscpnstatus = data;
-    console.log(data);
-
   }
 
   aftersubmit(data: any) {
@@ -56,7 +54,6 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit {
   }
   SaveQuote(){
     this.childQuoteGetquoteAutoViewquoteComponent.saveQuote();
-// this.saveAutoQuoteCalcValuesResp=this.childQuoteGetquoteAutoViewquoteComponent.saveQuote();
 
   }
 

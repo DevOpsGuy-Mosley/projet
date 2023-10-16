@@ -201,7 +201,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.viewprotectaQuoteResp = this.quoteservice.getProtectaQuoteDetails();
   }
 

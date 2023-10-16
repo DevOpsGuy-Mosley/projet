@@ -26,6 +26,7 @@ import { Table } from 'primeng/table';
 import { POLICIES } from '&app/@shares/fakeData/policy-fake';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-policy-mngpolicy',
@@ -143,11 +144,11 @@ export class PolicyMngpolicyComponent implements OnInit {
     private dialog: MatDialog,
     private messageService: MessageService,
     private formBuilder: FormBuilder,
-    private cookieService: CookieService
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
 
     this.agentpoliciesservice

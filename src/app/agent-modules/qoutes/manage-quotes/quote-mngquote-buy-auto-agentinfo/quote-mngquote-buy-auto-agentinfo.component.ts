@@ -1,3 +1,4 @@
+import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
@@ -15,10 +16,12 @@ export class QuoteMngquoteBuyAutoAgentinfoComponent implements OnInit {
   fgrpBuyAgentInfo=this.formBuilder.group({
     txtAgentcode: new FormControl (''),
   });
-  constructor(private formBuilder: FormBuilder,private cookieService: CookieService) { }
+  constructor(
+    private formBuilder: FormBuilder,
+    private userService: UserService) { }
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.fgrpBuyAgentInfo.patchValue({
       txtAgentcode:this.agentDtls.codedp
   });

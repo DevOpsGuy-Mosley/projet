@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 
 import { QuoteGetquoteApaSubscriptionComponent } from '../quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
@@ -15,8 +15,10 @@ import {
 } from '&app/agent-modules/models/NonLifeQuoteDs';
 import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
-import { UserModels } from '&app/@shares';
+import { CustomerInfos, CustomerShareService, UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-quote-getquote-apa-stepper',
@@ -24,7 +26,7 @@ import { CookieService } from 'ngx-cookie-service';
   styleUrls: ['./quote-getquote-apa-stepper.component.scss'],
   providers: [MessageService],
 })
-export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
+export class QuoteGetquoteApaStepperComponent implements OnInit {
   @ViewChild('stepper') myStepper: MatStepper;
 
   @ViewChild(QuoteGetquoteApaSubscriptionComponent)
@@ -88,24 +90,32 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
 
   agentDtls:UserModels;
 
+  customer:CustomerInfos;
+  
   constructor(
     private dialog: MatDialog,
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
-    private cookieService: CookieService
+    private userService: UserService,
+    private customerShareService: CustomerShareService,
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
 
-    if (sessionStorage.getItem('getquotecustomeremail') != null) {
-      this.quote = true;
-    } else {
-      this.quote = false;
-    }
+    this.getCustomerSubscript()
+    this.onQuoteCreating()
   }
 
-  async ngOnDestroy() {
-    sessionStorage.removeItem('getquotecustomeremail');
+  getCustomerSubscript(){
+    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
+      this.customer = currentCustomer
+    })
+  }
+
+  onQuoteCreating (){
+    if(this.customer.emailID ===''){
+     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+    }
   }
 
   CheckSubscpnValidity(data: any) {
@@ -134,10 +144,8 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.agentEmail =
       this.agentDtls.nameid;
 
-    this.saveApaQuoteCalcValuesReq.customerEmail =
-      sessionStorage.getItem('getquotecustomeremail') || '';
-    this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail =
-      sessionStorage.getItem('getquotecustomeremail') || '';
+    this.saveApaQuoteCalcValuesReq.customerEmail = this.customer.emailID || '';
+    this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail = this.customer.emailID || '';
     (
       await this.nonlifeapaservice.NonLifeQuoteCalcApaSave(
         this.saveApaQuoteCalcValuesReq

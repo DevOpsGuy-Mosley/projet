@@ -1,3 +1,4 @@
+import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import {
   InputsAPA,
@@ -110,13 +111,13 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private CustomerService: CustomerServiceService,
     private dateAdapter: DateAdapter<Date>,
-    private cookieService: CookieService
+    private userService: UserService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
 
     this.myFormAPASubscription
       .get('primaryactFormControl')

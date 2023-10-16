@@ -14,6 +14,7 @@ import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TableModule } from 'primeng/table';
 import { QoutesComponent } from './qoutes.component';
 import { QuoteGetquoteSuccesspopupComponent } from './getquote/quote-getquote-successpopup/quote-getquote-successpopup.component';
+import { CustomerShareService } from '&app/@shares';
 
 @NgModule({
   declarations: [
@@ -41,6 +42,6 @@ import { QuoteGetquoteSuccesspopupComponent } from './getquote/quote-getquote-su
       },
     }),
   ],
-  providers: [TranslationService],
+  providers: [TranslationService,],
 })
 export class QoutesModule {}

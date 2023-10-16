@@ -18,6 +18,8 @@ import {
 import { Errors } from '&app/agent-modules/models/commonDS';
 import { LifequotecalcprotServiceService } from '&app/agent-modules/services/lifequotecalcprot-service.service';
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
+import { CustomerInfos, CustomerShareService } from '&app/@shares';
+import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
 
 @Component({
   selector: 'app-quote-getquote-protecta-stepper',
@@ -91,23 +93,28 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit {
     lifeQuoteProtectarespObj: this.lifeQuoteProtectaresp,
   };
   subscpnstatus: boolean = false;
+  customer:CustomerInfos;
   constructor(
     private dialog: MatDialog,
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
-    private messageService: MessageService,
-    private router: Router
+    private customerShareService: CustomerShareService,
   ) {}
 
   ngOnInit(): void {
-    if (sessionStorage.getItem('getquotecustomeremail') != null) {
-      this.quote = true;
-    } else {
-      this.quote = false;
-    }
+    this.getCustomerSubscript()
+    this.onQuoteCreating()
   }
 
-  async ngOnDestroy() {
-    sessionStorage.removeItem('getquotecustomeremail');
+  getCustomerSubscript(){
+    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
+      this.customer = currentCustomer
+    })
+  }
+
+  onQuoteCreating (){
+    if(this.customer.emailID ===''){
+     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+    }
   }
 
   CheckSubscpnValidity(data: any) {
@@ -128,13 +135,13 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit {
       this.childquoteGetquoteProtectaSubscription.onSubmit();
     }
   }
+  
   async SaveQuote() {
     this.lifeQuoteProtectaresp =
       await this.lifequotecalcprotservice.getProtSubDetails();
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
-    this.saveProtectaQuoteValuesReq.customerEmail =
-      sessionStorage.getItem('getquotecustomeremail') || '';
+    this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || '';
     (
       await this.lifequotecalcprotservice.LifeQuoteCalcProtSave(
         this.saveProtectaQuoteValuesReq

@@ -1,0 +1,38 @@
+.dialog-container {
+    .dialog-header{
+        font-family: 'AllianzNeo-Semibold' !important;
+        margin: .4rem 0rem .5rem 0rem;
+        color: #05191b;
+    }
+    
+  .radio-group {
+    display: flex;
+    gap: 4rem;
+    margin-top: 2rem;
+  }
+
+  .button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+
+    .valide-btn {
+      background-color: #017d8c;
+      color: white;
+      font-family: 'AllianzNeo-Light';
+      height: 33px !important;
+      font-size: 12px;
+      overflow: hidden;
+    }
+
+    .black-btn {
+        background-color: #017d8c;
+        color: white;
+        margin-right: 1.5em;
+        font-family: 'AllianzNeo-Light';
+        height:33px !important;
+        font-size: 12px;
+        overflow: hidden;
+      }
+  }
+}

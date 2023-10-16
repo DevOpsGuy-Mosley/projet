@@ -52,7 +52,6 @@ import {MatChipsModule} from '@angular/material/chips';
 import { UserService } from '&app/@core/services/user-service';
 import { CookieService } from 'ngx-cookie-service';
 
-
 @NgModule({
   declarations: [
     AgentModulesComponent,
@@ -86,6 +85,7 @@ import { CookieService } from 'ngx-cookie-service';
     DlgCommonPaymentFailerstatusComponent,
     AgentCornerComponent,
   ],
+  
   imports: [
     CommonModule,
     CustomMaterialModule,

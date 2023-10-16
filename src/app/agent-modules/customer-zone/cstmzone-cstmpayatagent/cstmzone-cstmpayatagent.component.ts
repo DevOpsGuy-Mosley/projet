@@ -11,6 +11,7 @@ import { SubscriptionServiceService } from '&app/agent-modules/services/subscrip
 import { CheckAgencyPolicyReq, CheckAgencyPolicyResp, PaymentUpdateAgencyReq, PaymentUpdateAgencyResp } from '&app/agent-modules/models/subscriptionDS';
 import { UserModels } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-cstmzone-cstmpayatagent',
@@ -68,13 +69,13 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private messageService: MessageService,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private cookieService: CookieService
+    private userService: UserService
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
   ngOnInit(): void {
-    this.agentDetails = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDetails = this.userService.getUserInfos()
     
     this.myFormCstmPayAtAgent.patchValue({
       agencycodeFormControl: this.agentDetails.codeAgency,

@@ -1,3 +1,4 @@
+import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import {
   Payment,
@@ -76,11 +77,11 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private quotebuyService: QuoteBuyServiceService,
-    private cookieService: CookieService
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.productcode = sessionStorage.getItem('prodtcode') || '';
 
     if (this.productcode == 92) {

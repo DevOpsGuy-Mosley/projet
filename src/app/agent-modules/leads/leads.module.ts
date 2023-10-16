@@ -22,6 +22,7 @@ import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.co
 import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
 import { UserService } from '&app/@core/services/user-service';
 
+
 @NgModule({
   declarations: [
     LeadsComponent,
@@ -34,6 +35,7 @@ import { UserService } from '&app/@core/services/user-service';
     LeadsOtpSuccesspopupComponent,
     LeadsOtpFailurepopupComponent,
   ],
+  
   imports: [
     CommonModule,
     LeadsRoutingModule,
@@ -52,6 +54,6 @@ import { UserService } from '&app/@core/services/user-service';
       },
     }),
   ],
-  providers: [TranslationService,UserService],
+  providers: [TranslationService,UserService,],
 })
 export class LeadsModule {}

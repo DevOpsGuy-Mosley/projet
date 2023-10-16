@@ -9,7 +9,7 @@ import { NavbarServiceService } from '../services/navbar-service.service';
 import { UserModels } from '&app/@shares';
 import { Language } from '../models/user.models';
 import { TokenStorageService } from '&app/@core/services';
-import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-headerbar',
@@ -34,12 +34,11 @@ export class HeaderbarComponent implements OnInit {
     private navService: NavbarServiceService,
     public loaderSrvice: BasicLoaderService,
     private tokenStorageService: TokenStorageService,
-    private cookieService: CookieService,
+    private userService:UserService
   ) {}
 
-  ngOnInit(): void {
-    this.userInfos = JSON.parse(this.cookieService.get('CURRENT_USER')!)
-
+  ngOnInit(){
+      this.userInfos =this.userService.getUserInfos()
     const url = window.location.href;
     const arrurl = url.split('/');
     this.items = [{ label: this.translate.instant(arrurl[3]) }];
@@ -60,8 +59,8 @@ export class HeaderbarComponent implements OnInit {
     this.navService.currentMessage.subscribe(
       (message) => (this.viewnavBtn = message)
     );
-    this.slctdLang = localStorage.getItem('lang') || 'en';
-    if (this.slctdLang == 'en') {
+    this.slctdLang = localStorage.getItem('lang') || 'fr';
+    if (this.slctdLang === 'en') {
       this.languageSlected = 'EN';
     } else {
       this.languageSlected = 'FR';
@@ -80,6 +79,7 @@ export class HeaderbarComponent implements OnInit {
     localStorage.setItem('lang', lang);
     window.location.reload();
   }
+
   ngAfterViewInit() {
     setTimeout(() => {
       this.observer.observe(['(max-width:800px)']).subscribe((res) => {

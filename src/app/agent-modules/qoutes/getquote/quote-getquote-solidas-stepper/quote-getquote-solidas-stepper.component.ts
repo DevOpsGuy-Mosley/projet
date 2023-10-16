@@ -16,6 +16,8 @@ import {
 import { Errors } from '&app/agent-modules/models/commonDS';
 import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
+import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
+import { CustomerInfos, CustomerShareService } from '&app/@shares';
 
 @Component({
   selector: 'app-quote-getquote-solidas-stepper',
@@ -150,17 +152,28 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   };
 
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
+  customer:CustomerInfos;
 
   constructor(
     private dialog: MatDialog,
     private lifequotecalcservice: LifequotecalcServiceService,
+    private customerShareService: CustomerShareService,
   ) {}
 
   ngOnInit(): void {
-    if (sessionStorage.getItem('getquotecustomeremail') != null) {
-      this.quote = true;
-    } else {
-      this.quote = false;
+    this.getCustomerSubscript()
+   this.onQuoteCreating()
+  }
+
+  getCustomerSubscript(){
+    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
+      this.customer = currentCustomer
+    })
+  }
+
+  onQuoteCreating (){
+    if(this.customer.emailID ===''){
+     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
     }
   }
 
@@ -191,8 +204,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
       await this.lifequotecalcservice.getSolidasSubDetails();
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.customerEmail =
-      sessionStorage.getItem('getquotecustomeremail') || '';
+    this.saveLifeQuoteValuesReq.customerEmail =  this.customer.emailID?? '';
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq

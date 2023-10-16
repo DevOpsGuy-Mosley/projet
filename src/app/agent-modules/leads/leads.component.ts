@@ -43,7 +43,7 @@ export class LeadsComponent implements OnInit {
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
 
-  leadsAllnewList: LeadsModels[] = LEADS_LIST;
+  leadsAllnewList: LeadsModels[] = [] ;
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(''),
@@ -55,12 +55,12 @@ export class LeadsComponent implements OnInit {
     private leadsservice: LeadsserviceService,
     private messageService: MessageService,
     private translationService: TranslationService,
-    private cookieService: CookieService
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
     this.translationService.handleTranslation();
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.getLeadsList()
   }
 

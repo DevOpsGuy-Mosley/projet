@@ -1,0 +1,106 @@
+<div class="dialog-container">
+  <h5 class="dialog-header">{{ "simulation_message_required" | translate }}</h5>
+  <mat-radio-group
+    class="radio-group"
+    aria-label="Select an option"
+    (change)="onChange($event)"
+  >
+    <mat-radio-button [checked]="true" value="CUSTOMER">{{
+      "simulation_required_radio_customer_label" | translate
+    }}</mat-radio-button>
+    <mat-radio-button value="LEAD">{{
+      "simulation_required_radio_prospect_label" | translate
+    }}</mat-radio-button>
+  </mat-radio-group>
+
+  <div class="row m-0 flex-fill">
+    <mat-form-field class="col-lg-12" appearance="fill" *ngIf="!isLead">
+      <mat-label>{{ "customer_select" | translate }}</mat-label>
+
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        (selectionChange)="handleSelected($event)"
+      >
+        <ng-template #isCustomer>
+          <mat-option
+            class="list_style"
+            [value]="customer"
+            *ngFor="let customer of customerList; trackBy: trackByList"
+          >
+            {{ customer.firstname }} {{ customer.lastname }}
+            {{ customer.email }}</mat-option
+          >
+        </ng-template>
+
+        <ng-template #isLeadlist>
+          <mat-option
+            class="list_style"
+            [value]="lead"
+            *ngFor="let lead of leadDetailslist; trackBy: trackByList"
+          >
+            {{ lead.firstName }} {{ lead.lastName }}
+            {{ lead.emailID }}
+            </mat-option
+          >
+        </ng-template>
+
+        <ng-template #isAllEmpty>
+          <mat-option class="list_style" value="empty"> {{"emptyCustomerMessage" | translate }}</mat-option>
+        </ng-template>
+
+        <ng-container
+          *ngTemplateOutlet="
+            customerList.length !== 0 && !isLead
+              ? isCustomer
+              : leadDetailslist.length !== 0 && isLead
+              ? isLeadlist
+              : isAllEmpty
+          "
+        >
+        </ng-container>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="col-lg-12" appearance="fill" *ngIf="isLead">
+      <mat-label>{{ "prospect_select" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        (selectionChange)="handleSelected($event)"
+      >
+        <mat-option
+          class="list_style"
+          [value]="leadList"
+          *ngFor="let leadList of leadDetailslist; trackBy: trackByList"
+          >{{ leadList.emailID }}</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="button-group">
+    <button
+      class="black-btn col-md-1"
+      style="margin-top: 5%"
+      mat-flat-button
+      (click)="onDialogClose()"
+    >
+      {{ "btn_back" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      class="valide-btn col-md-1"
+      style="margin-top: 5%"
+      disabled="{{ !isSelected }}"
+      (click)="onValidate()"
+    >
+      {{ "btn_validate" | translate }}
+    </button>
+  </div>
+</div>

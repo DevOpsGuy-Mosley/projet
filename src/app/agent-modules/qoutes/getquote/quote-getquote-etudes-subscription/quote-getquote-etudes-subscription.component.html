@@ -1,26 +1,29 @@
-<form
-  [formGroup]="myFormEtudesSubscription"
-  (ngSubmit)="myFormEtudesSubscription.valid && onSubmit()"
+<div
+id="customer-etudes row m-0 flex-fill"
+[formGroup]="quoteEtudeForm"
+style="background-color: transparent"
 >
   <div style="margin-top: 15px"></div>
   <div class="row m-0 flex-fill">
-    <mat-radio-group (change)="onChange($event)">
-      <mat-radio-button class="radio-option" value="1" [checked]="true">
+    <mat-radio-group (change)="handleSimulationTyepCheckout($event)">
+      <mat-radio-button class="radio-option" value="CONTRIBUTION" [checked]="true">
         {{ "defnd_contrbn" | translate }}
       </mat-radio-button>
-      <mat-radio-button class="radio-option" value="2">
+      <mat-radio-button class="radio-option" value="SAVINGS">
         {{ "defnd_benft" | translate }}
       </mat-radio-button>
     </mat-radio-group>
   </div>
   <div style="margin-top: 15px"></div>
+
   <div class="row m-0 flex-fill" style="padding-left: 2em; padding-right: 2em">
     <div class="col-lg-2">
       <h1 class="heading" style="margin-left: 5px">
         {{ "selct_dutn_annuit" | translate }}
       </h1>
     </div>
-    <div class="col-lg-3" style="margin-top: 25px">
+
+    <div class="col-lg-3" style="margin-top: 25px" formGroupName="subscriptionEtudesForms">
       <mat-radio-group formControlName="durationFormControl">
         <mat-radio-button class="radio-option2" value="5yr" [checked]="true">
           5 {{ "years" | translate }}
@@ -39,7 +42,8 @@
         {{ "selct_amt_annuit" | translate }}
       </h1>
     </div>
-    <div class="col-lg-4" style="margin-top: 25px">
+
+    <div class="col-lg-4" style="margin-top: 25px"  formGroupName="subscriptionEtudesForms">
       <mat-radio-group formControlName="amountFormControl">
         <mat-radio-button class="radio-option2" value="one" [checked]="true">
           <!-- 250 000F CFA -->
@@ -56,24 +60,22 @@
 
   <div style="margin-top: 15px"></div>
 
-  <div *ngIf="!isTermSavings">
+  <div>
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "gender" | translate }}</mat-label>
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
         </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
-          formControlName="gender1FormControl"
+          formControlName="genderFormControl"
+          required
         >
           <mat-option class="list_style" value="Female">{{
             "female" | translate
@@ -87,34 +89,21 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="initcontrbtn1FormControl"
+          formControlName="initcontrbtnFormControl"
+          required
         />
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-        *ngIf="dobfounddob1formcontrol"
-      >
-        <mat-label>{{ "dob" | translate }}</mat-label>
-        <input matInput formControlName="dob1FormControl" readonly />
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-        *ngIf="!dobfounddob1formcontrol"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "dob" | translate }}</mat-label>
         <input
@@ -122,25 +111,19 @@
           (click)="pickerdob.open()"
           (keydown)="(false)"
           autocomplete="off"
+          required
           [matDatepicker]="pickerdob"
-          formControlName="dob1FormControl"
+          formControlName="dobFormControl"
           [max]="validateDateOfBirthService.dateOfBirthMax()"
           (ngModelChange)="
           validateDateOfBirthService.handleAgeValidations(
             $event,
-            myFormEtudesSubscription,
-            'dob1FormControl'
+            subscriptionEtudesForms,
+            'dobFormControl'
           )
         "
         />
-        <mat-error
-        *ngIf="
-        myFormEtudesSubscription.get('dob1FormControl')?.touched &&
-        myFormEtudesSubscription.get('dob1FormControl')?.errors
-        "
-      >
-        {{ "birth_date_warning" | translate }}
-      </mat-error>
+    
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
         </mat-datepicker-toggle>
         <mat-datepicker #pickerdob></mat-datepicker>
@@ -149,7 +132,7 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "cont_length" | translate }}</mat-label>
         <input
@@ -157,22 +140,18 @@
           type="number"
           min="5"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="contlength1FormControl"
+          formControlName="contlengthFormControl"
+          required
         />
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "cont_length_error" | translate }}
-        </mat-error>
       </mat-form-field>
 
       <mat-form-field
+      *ngIf="!isTermSavings"
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "exst_etudes" | translate }}</mat-label>
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
         </mat-datepicker-toggle>
@@ -196,8 +175,8 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        *ngIf="this.contractselection == 'Yes'"
-        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.contractselection === 'Yes' && !isTermSavings"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "curent_contbn" | translate }}</mat-label>
         <input
@@ -205,16 +184,13 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="currentcontrbtnFormControl"
         />
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        *ngIf="this.contractselection == 'Yes'"
-        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.contractselection === 'Yes' && !isTermSavings"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "nw_contbn" | translate }}</mat-label>
         <input
@@ -222,31 +198,13 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="newcontrbtnFormControl"
         />
-        <mat-error
-          *ngIf="
-            myFormEtudesSubscription
-              .get('newcontrbtnFormControl')
-              ?.hasError('required')
-          "
-        >
-          {{ "req_field" | translate }}
-        </mat-error>
-        <mat-error
-          *ngIf="
-            myFormEtudesSubscription
-              .get('newcontrbtnFormControl')
-              ?.hasError('greaterthantenthousand')
-          "
-        >
-          {{ "contbn_error" | translate }}
-        </mat-error>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        *ngIf="this.contractselection == 'No'"
-        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.contractselection == 'No' !isTermSavings"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "monthly_contbn" | translate }}</mat-label>
         <input
@@ -254,31 +212,12 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="monthlycontrbtnFormControl"
         />
-
-        <mat-error
-          *ngIf="
-            myFormEtudesSubscription
-              .get('monthlycontrbtnFormControl')
-              ?.hasError('required')
-          "
-        >
-          {{ "req_field" | translate }}
-        </mat-error>
-        <mat-error
-          *ngIf="
-            myFormEtudesSubscription
-              .get('monthlycontrbtnFormControl')
-              ?.hasError('greaterthantenthousand')
-          "
-        >
-          {{ "monthly_contbn_error" | translate }}
-        </mat-error>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
+        formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "contbn_date" | translate }}</mat-label>
         <input
@@ -289,168 +228,40 @@
           [matDatepicker]="pickerdob2"
           [min]="minDate"
           [max]="maxDate"
-          formControlName="contrbtndate1FormControl"
+          formControlName="contrbtndateFormControl"
         />
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
         <mat-datepicker-toggle matSuffix [for]="pickerdob2">
         </mat-datepicker-toggle>
         <mat-datepicker #pickerdob2></mat-datepicker>
       </mat-form-field>
+
+      <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="subscriptionEtudesForms"
+      *ngIf="isTermSavings"
+    >
+      <mat-label>{{ "term_amt" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="termamtFormControl"
+      />
+    </mat-form-field>
     </div>
   </div>
 
-  <div *ngIf="isTermSavings">
-    <div style="margin-top: 15px"></div>
-
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-      >
-        <mat-label>{{ "gender" | translate }}</mat-label>
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-select
-          class="list_style"
-          matNativeControl
-          formControlName="gender2FormControl"
-        >
-          <mat-option class="list_style" value="Female">{{
-            "female" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="Male">{{
-            "male" | translate
-          }}</mat-option>
-        </mat-select>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-      >
-        <mat-label>{{ "intl_contbn" | translate }}</mat-label>
-        <input
-          matInput
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="initcontrbtn2FormControl"
-        />
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-        *ngIf="dobfounddob1formcontrol"
-      >
-        <mat-label>{{ "dob" | translate }}</mat-label>
-        <input matInput formControlName="dob2FormControl" readonly />
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-        *ngIf="!dobfounddob1formcontrol"
-      >
-        <mat-label>{{ "dob" | translate }}</mat-label>
-        <input
-          matInput
-          (click)="pickerdob.open()"
-          (keydown)="(false)"
-          autocomplete="off"
-          [matDatepicker]="pickerdob"
-          formControlName="dob2FormControl"
-          [max]="validateDateOfBirthService.dateOfBirthMax()"
-          (ngModelChange)="
-          validateDateOfBirthService.handleAgeValidations(
-            $event,
-            myFormEtudesSubscription,
-            'dob2FormControl'
-          )
-        "
-        />
-        <mat-error
-        *ngIf="
-        myFormEtudesSubscription.get('dob2FormControl')?.touched &&
-        myFormEtudesSubscription.get('dob2FormControl')?.errors
-        "
-      >
-        {{ "birth_date_warning" | translate }}
-      </mat-error>
-        <mat-datepicker-toggle matSuffix [for]="pickerdob">
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdob></mat-datepicker>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-      >
-        <mat-label>{{ "cont_length" | translate }}</mat-label>
-        <input
-          matInput
-          type="number"
-          min="5"
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="contlength2FormControl"
-        />
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "cont_length_error" | translate }}
-        </mat-error>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-      >
-        <mat-label>{{ "contbn_date" | translate }}</mat-label>
-        <input
-          matInput
-          (click)="pickerdob3.open()"
-          (keydown)="(false)"
-          autocomplete="off"
-          [matDatepicker]="pickerdob3"
-          [min]="minDate"
-          [max]="maxDate"
-          formControlName="contrbtndate2FormControl"
-        />
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
-        <mat-datepicker-toggle matSuffix [for]="pickerdob3">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdob3></mat-datepicker>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-      >
-        <mat-label>{{ "term_amt" | translate }}</mat-label>
-        <input
-          matInput
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="termamtFormControl"
-        />
-        <mat-error *ngIf="myFormEtudesSubscription.invalid">
-          {{ "req_field" | translate }}
-        </mat-error>
-      </mat-form-field>
-    </div>
+  <div class="row m-0 flex-fill justify-content-end buttons-group ">
+    <button mat-flat-button matStepperPrevious class="previousbtnsub col-md-1"
+    style="margin-top: 5%">  {{ "previs" | translate }}</button>
+    <button
+      mat-flat-button
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      (click)="onSubmit()"
+      disabled="{{subscriptionEtudesForms.invalid}}"
+    >
+      {{ "next" | translate }}
+    </button>
   </div>
-</form>
+</div>

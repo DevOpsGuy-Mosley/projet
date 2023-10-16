@@ -11,6 +11,7 @@ import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
 import * as crypto from 'crypto-js';
 import { AuthService } from '&app/Service/auth.service';
 import { Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
 
 @Injectable({
   providedIn: 'root',
@@ -19,7 +20,8 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   constructor(
     public loaderSrvice: BasicLoaderService,
     private authService:AuthService,
-    private router:Router
+    private router:Router,
+    private cookieService:CookieService
   ) {}
 
   intercept(
@@ -30,8 +32,9 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     this.loaderSrvice.isHeadnavVisible.next(false);
 
      const hasAuth = localStorage.getItem("AUTH")
+     const token = this.cookieService.get('CURRENT_USER')
  
-    if (hasAuth==="IS_AUTHEN") {
+    if (hasAuth==="IS_AUTHENTICATED" && !!token) {
       req = req.clone({
         setHeaders: {
           'Content-Type': 'application/json',

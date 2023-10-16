@@ -40,11 +40,11 @@ export class LeadsUploadleadComponent implements OnInit {
     public dialogRef: MatDialogRef<any>,
     private leadsservice: LeadsserviceService,
     public dialog: MatDialog,
-    private cookieService: CookieService
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls =this.userService.getUserInfos()
   }
 
   onCancel() {

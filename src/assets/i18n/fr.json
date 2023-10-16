@@ -218,8 +218,8 @@
   "save": "Valider",
   "save_share": "Enregistrer et partager",
 
-  "fst_name": "Prénom",
-  "lst_name": "Nom de famille",
+  "lst_name": "Prénom",
+  "fst_name": "Nom de famille",
   "ph_no": "Numéro de téléphone",
   "mail": "Adresse e-mail",
 
@@ -1071,7 +1071,7 @@
   "phone_number_warning":"Veuillez saisir un téléphone à 10 chiffres",
   "form_gender_warning":"Veuillez sélectionner le sexe",
   "form_lastname_warning":"Veuillez saisir le prénom",
-  "form_firstname_warning":"Veuillez saisir le nom",
+  "form_firstname_warning":"Veuillez saisir le nom de famille",
   "form_date_warning":"Veuillez saisir une date valide",
   "form_initial_contributor_warning":"Veuillez saisir l'apport initial",
   "form_primary_act_warning":"Veuillez saisir l'activité principale",
@@ -1080,6 +1080,15 @@
   "from_employment_type":"Veuillez sélectionner un type d'emploi",
   "from_fuel_essence":"Veuillez sélectionner un type d'energie",
   "form_tax_warning":"Veuillez sélectionner une puissance fiscale",
-  "form_no_seat_warning":"Veuillez sélectionner un nombre de place"
+  "form_no_seat_warning":"Veuillez sélectionner un nombre de place",
+  "prospect_select":"Sélectionez un prospect",
+  "customer_select":"Sélectionez un client",
+  "btn_back":"Annuler",
+  "btn_validate":"Valider",
+   "simulation_message_required":"Faire une simulation pour un client ou un prospect",
+   "simulation_required_radio_customer_label":"Créer pour un client",
+   "simulation_required_radio_prospect_label":"Créer pour un prospect",
+   "custor_stepper":"Information du client",
+   "emptyCustomerMessage":"Aucune donées disponible"
 
 }

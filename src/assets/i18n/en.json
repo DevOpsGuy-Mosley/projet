@@ -1095,5 +1095,15 @@
   "from_employment_type":"Please select a job type",
   "from_fuel_essence":"Please select an energy type",
   "form_tax_warning":"Please select a tax rating",
-  "form_no_seat_warning":"Please select a number of places"
+  "form_no_seat_warning":"Please select a number of places",
+  "prospect_select":"Select a prospect",
+ "customer_select":"Select a customer",
+ "btn_back":"Back",
+ "btn_validate":"Validate",
+ "simulation_message_required":"Make a simulation for a customer or prospect",
+ "simulation_required_radio_customer_label":"Create for a customer",
+ "simulation_required_radio_prospect_label":"Create for a prospect",
+ "custor_stepper":"Customer infos",
+ "emptyCustomerMessage":"No data available"
+
 }

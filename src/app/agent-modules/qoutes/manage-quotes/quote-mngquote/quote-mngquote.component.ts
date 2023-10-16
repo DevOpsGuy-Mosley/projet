@@ -184,11 +184,10 @@ export class QuoteMngquoteComponent implements OnInit {
     private quoteBuyService: QuoteBuyServiceService,
     private route: ActivatedRoute,
     private userService: UserService,
-    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = JSON.parse(this.cookieService.get('CURRENT_USER'))
+    this.agentDtls = this.userService.getUserInfos()
     this.quoteDetailsReq.agentCode = this.agentDtls.codedp;
 
     this.getQoutesList();

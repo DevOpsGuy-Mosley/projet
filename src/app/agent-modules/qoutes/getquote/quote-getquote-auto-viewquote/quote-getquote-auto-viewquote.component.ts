@@ -1,9 +1,6 @@
-import { ThrowStmt } from '@angular/compiler';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { MatRadioChange } from '@angular/material/radio';
-import { Router } from '@angular/router';
 
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
 import {
@@ -31,6 +28,8 @@ import {
   SaveMotorcycleQutationReq,
 } from '&app/agent-modules/models/NonLifeQuoteDs';
 import { NonlifeQuoteCalcAutoService } from '&app/agent-modules/services/nonlife-quote-calc-auto.service';
+import { CustomerInfos, CustomerShareService } from '&app/@shares';
+import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
 
 @Component({
   selector: 'app-quote-getquote-auto-viewquote',
@@ -326,18 +325,34 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     motorcyclequotationObj: this.motorcyclequotation,
   };
   currentAddedAcessoryAmount: number = 0;
+  customer:CustomerInfos;
+
   constructor(
     private dialog: MatDialog,
     private formBuilder: FormBuilder,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
-    private router: Router
+    private customerShareService: CustomerShareService,
   ) {}
 
   ngOnInit(): void {
     this.onView();
+    this.getCustomerSubscript()
+   this.onQuoteCreating()
   }
 
-  async onView() {
+  onQuoteCreating (){
+    if(this.customer.emailID ===''){
+     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+    }
+  }
+
+  getCustomerSubscript(){
+    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
+      this.customer = currentCustomer
+    })
+  }
+
+   onView() {
     this.autoCalculation = this.QuoteCalcAutoService.autoCalculation;
     if (this.QuoteCalcAutoService.autoCalculation) {
       this.underwriterMotor = this.QuoteCalcAutoService.getAutoQuoteCalc();
@@ -642,8 +657,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       this.saveMotorQutationReq.selectedGaranties.fire =
         this.TotalValuseSlected.totalFireChecked;
 
-      this.saveMotorQutationReq.customerEmail =
-        sessionStorage.getItem('getquotecustomeremail') || '';
+      this.saveMotorQutationReq.customerEmail = this.customer.emailID || '';
       (
         await this.QuoteCalcAutoService.AutoQuoteSave(this.saveMotorQutationReq)
       ).subscribe(async (data) => {
@@ -655,8 +669,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       return this.saveAutoQuoteCalcValuesResp;
     } else {
       this.saveMotorcycleQutationReq.plancode = 506;
-      this.saveMotorcycleQutationReq.customerEmail =
-        sessionStorage.getItem('getquotecustomeremail') || '';
+      this.saveMotorcycleQutationReq.customerEmail = this.customer.emailID || '';
       this.saveMotorcycleQutationReq.inputsMotorcycle =
         this.QuoteCalcAutoService.inputsMotorcycle;
       this.saveMotorcycleQutationReq.motorcyclequotationObj =

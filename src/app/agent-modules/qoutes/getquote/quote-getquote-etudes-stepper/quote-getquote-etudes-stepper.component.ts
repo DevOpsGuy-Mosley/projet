@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnChanges, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
 import { MatStepper } from '@angular/material/stepper';
 
@@ -7,7 +7,7 @@ import { QuoteGetquoteEtudesViewquoteComponent } from '../quote-getquote-etudes-
 import { MessageService } from 'primeng/api';
 
 import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import {
   LifeQuoteCalcinputs,
   QuoteReferenceValues,
@@ -19,21 +19,27 @@ import {
 import { Errors } from '&app/agent-modules/models/commonDS';
 import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
+import { CustomerInfos, CustomerShareService } from '&app/@shares';
+import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 
 @Component({
   selector: 'app-quote-getquote-etudes-stepper',
   templateUrl: './quote-getquote-etudes-stepper.component.html',
   styleUrls: ['./quote-getquote-etudes-stepper.component.scss'],
-  providers: [MessageService],
+  providers: [{
+    provide: STEPPER_GLOBAL_OPTIONS, useValue: {showError: true}
+  },MessageService]
 })
-export class QuoteGetquoteEtudesStepperComponent implements OnInit {
+export class QuoteGetquoteEtudesStepperComponent implements OnInit,OnDestroy {
   @ViewChild('stepper') myStepper: MatStepper;
-
-  @ViewChild(QuoteGetquoteEtudesSubscriptionComponent)
-  childquoteGetquoteEtudesSubscription: QuoteGetquoteEtudesSubscriptionComponent;
 
   @ViewChild(QuoteGetquoteEtudesViewquoteComponent)
   childquoteGetquoteEtudesViewquoteComponent: QuoteGetquoteEtudesViewquoteComponent;
+
+  subscriptionEtudesForms:FormGroup;
+  ViewEtudesForms:FormGroup;
 
   subscpnstatus: boolean = false;
   quote: boolean = false;
@@ -155,66 +161,107 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit {
     lifeQuoteCalcResponseValuesObj: this.lifeQuoteCalcResponseValues,
   };
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
-
+customer:CustomerInfos;
+quoteEtudeForm: FormGroup;
   constructor(
     private dialog: MatDialog,
-    private lifequotecalcservice: LifequotecalcServiceService,
-    private messageService: MessageService,
-    private router: Router
-  ) {}
+    private customerShareService: CustomerShareService,
+    private fb: FormBuilder
+  ) {
+    this.handleQuoteEtudeForms()
+  }
 
   ngOnInit(): void {
-    // if (sessionStorage.getItem('getquotecustomeremail') != null) {
-    //   this.quote = true;
-    // } else {
-    //   this.quote = false;
-    // }
+   this.getCustomerSubscript()
+   this.onQuoteCreating()
   }
-  
-  async ngOnDestroy() {
-    sessionStorage.removeItem('getquotecustomeremail');
+
+
+  getCustomerSubscript(){
+    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
+      this.customer = currentCustomer
+    })
+  }
+
+  onQuoteCreating (){
+
+    if(this.customer.emailID ===''){
+      const dialogRef = this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+
+     dialogRef.afterClosed().subscribe(result => {
+      this.getCustomerSubscript()
+    });
+    }
   }
 
   CheckSubscpnValidity(data: any) {
     this.subscpnstatus = data;
   }
 
-  aftersubmit(data: any) {
-    if (data == true) {
+  aftersubmit(isSuccefullSubmited: boolean) {
+    if (isSuccefullSubmited) {
       this.childquoteGetquoteEtudesViewquoteComponent.onView();
       setTimeout(() => {
-        this.myStepper.selectedIndex = 1;
+        this.myStepper.selectedIndex = 2;
       }, 1);
     }
   }
 
-  async SubmitSubscptn() {
-    if (this.childquoteGetquoteEtudesSubscription) {
-      await this.childquoteGetquoteEtudesSubscription.onSubmit();
-    }
-  }
 
-  async SaveQuote() {
-    this.lifeQuoteCalcResponseValues =
-      await this.lifequotecalcservice.getEtudesSubDetails();
+  handleQuoteEtudeForms(){
+    this.quoteEtudeForm = this.fb.group({
+      'customerEtudesForms': this.fb.group({
+        'firstName': ["", Validators.required],
+        'lastName': ["", Validators.required],
+        'emailID': ["", [Validators.required,Validators.email]],
+        'phoneNumber': ["", Validators.required],
+      }),
 
-    this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
-      this.lifeQuoteCalcResponseValues;
+      'subscriptionEtudesForms': this.fb.group({
+        'genderFormControl': ['',Validators.required],
+        'dobFormControl':['',Validators.required],
+        'contlengthFormControl': ['10',Validators.required],
+        'exstpolicyFormControl': [''],
+        'contrbtndateFormControl':[''],
+        'termamtFormControl': [''],
 
-    this.saveLifeQuoteValuesReq.customerEmail =
-      sessionStorage.getItem('getquotecustomeremail') || '';
-      
-    (
-      await this.lifequotecalcservice.LifeQuoteCalcSave(
-        this.saveLifeQuoteValuesReq
-      )
-    ).subscribe(async (data) => {
-      this.saveLifeQuoteValuesResp = data;
+        'durationFormControl':  ['5yr', Validators.required],
+        'amountFormControl': ['one'],
+        'initcontrbtnFormControl': ['0'],
+        'currentcontrbtnFormControl':[''],
+        'newcontrbtnFormControl':['10000'],
+        'monthlycontrbtnFormControl':['10000'],
+      }),
 
-      if (this.saveLifeQuoteValuesResp.apiStatus) {
-        sessionStorage.removeItem('email');
-        this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-      }
+      'quoteEtudesViewForm':this.fb.group({
+        'productFormControl': [{ value: '', disabled: true }],
+        'planFormControl': [{ value: '', disabled: true }],
+        'currentcontrbnFormControl': [{ value: '', disabled: true }],
+        'newcontrbnFormControl': [{ value: '', disabled: true }],
+        'difference1FormControl': [{ value: '', disabled: true }],
+        'contrbnFormControl': [{ value: '', disabled: true }],
+        'withcurrentcontrbnFormControl': [{value: '',disabled: true,}],
+        'withnewcontrbnFormControl':[{ value: '', disabled: true }],
+        'difference2FormControl': [{ value: '', disabled: true }],
+        'termsavingsFormControl': [{ value: '', disabled: true }],
+        'withcurrentcontrbn2FormControl': [{value: '', disabled: true}],
+        'withnewcontrbn2FormControl': [{ value: '', disabled: true }],
+        'difference3FormControl': [{ value: '', disabled: true }],
+        'totalcontrbnFormControl':[{ value: '', disabled: true }],
+        'genderFormControl': [{ value: '', disabled: true }],
+        'ageFormControl': [{ value: '', disabled: true }],
+        'deathFormControl': [{ value: '', disabled: true }],
+        'termFormControl': [{ value: '', disabled: true }],
+        'monthFormControl': [{ value: '', disabled: true }],
+        'loadingFormControl': [{ value: '', disabled: true }],
+        'revaluationFormControl': [{ value: '', disabled: true }],
+      })
     });
+
+  }
+  
+
+  ngOnDestroy() {
+    sessionStorage.removeItem('getquotecustomeremail');
   }
 }

@@ -30,3 +30,10 @@ export interface QuotecustomerquryData {
   email: string;
   idDiapazon: string;
 }
+
+export interface CustomerInfos {
+  emailID: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+}
