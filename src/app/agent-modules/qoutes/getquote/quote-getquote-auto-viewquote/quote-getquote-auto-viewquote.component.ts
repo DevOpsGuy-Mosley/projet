@@ -329,7 +329,6 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private formBuilder: FormBuilder,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
   ) {}
@@ -663,6 +662,12 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       ).subscribe(async (data) => {
         this.saveAutoQuoteCalcValuesResp = data;
         if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
+          this.customerShareService.setCustomer({
+            emailID: '',
+            firstName: '',
+            lastName: '',
+            phoneNumber: '',
+          });
           this.dialog.open(QuoteGetquoteSuccesspopupComponent);
         }
       });

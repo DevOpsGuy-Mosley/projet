@@ -149,7 +149,12 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit {
     ).subscribe(async (data) => {
       this.saveLifeQuoteValuesResp = data;
       if (this.saveLifeQuoteValuesResp.apiStatus) {
-        sessionStorage.removeItem('email');
+        this.customerShareService.setCustomer({
+          emailID: '',
+          firstName: '',
+          lastName: '',
+          phoneNumber: '',
+        });
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });

@@ -1,0 +1,60 @@
+<form [formGroup]="customerTransferForm" class="form-container">
+  <div class="row m-0 flex-fill header-container">
+    <h5 class="header">
+      {{ "customer_transfer" | translate }}
+    </h5>
+  </div>
+
+  <div class="row m-0 flex-fill header-container">
+    <h6 class="header">
+      {{ "customer_transfer_label" | translate }}
+    </h6>
+  </div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field class="col-lg-6 form-fild" appearance="fill">
+      <mat-label>{{ "region" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="type here"
+        type="text"
+        formControlName="customerName"
+      />
+    </mat-form-field>
+  </div>
+  <div class="m-0 form-group">
+    <mat-form-field class="search-form col-lg-6 form-fild" appearance="fill">
+      <mat-label>
+        {{ "search" | translate }}
+      </mat-label>
+      <input
+        #inputSrch
+        matInput
+        placeholder="{{ 'fst_lst_phn' | translate }}"
+      />
+    </mat-form-field>
+    <span mat-fab style="margin-top: 1.5em; margin-left: 1.5em">
+      <img src="assets/images/search.svg" width="50" height="50" />
+    </span>
+  </div>
+
+  <div class="m-0 form-group check-box-container">
+    <mat-checkbox class="check-box" (change)="handleChecked($event)">{{
+      "customer_transfer_warning" | translate
+    }}</mat-checkbox>
+  </div>
+
+  <div class="row m-0 flex-fill button-group justify-content-end">
+    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+      {{ "cancel" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      (click)="handleSubmit()"
+      class="submitbtn"
+    >
+      {{ "btn_validate" | translate }}
+    </button>
+  </div>
+</form>

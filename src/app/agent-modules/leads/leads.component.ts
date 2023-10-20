@@ -18,7 +18,7 @@ import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.componen
 import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import { LEADS_LIST } from '&app/@shares/fakeData/leadsList';
-import { CookieService } from 'ngx-cookie-service';
+
 
 @Component({
   selector: 'app-leads',
@@ -43,7 +43,7 @@ export class LeadsComponent implements OnInit {
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
 
-  leadsAllnewList: LeadsModels[] = [] ;
+  leadsAllnewList: LeadsModels[] = LEADS_LIST ;
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(''),
@@ -55,7 +55,7 @@ export class LeadsComponent implements OnInit {
     private leadsservice: LeadsserviceService,
     private messageService: MessageService,
     private translationService: TranslationService,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
@@ -87,7 +87,7 @@ export class LeadsComponent implements OnInit {
         this.getAllleadReq.agentCode = this.agentDtls.codedp;
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
         this.leadsservice
-          .LeadsList(this.getAllleadReq)
+          .LeadsList()
           .subscribe(async (data) => {
             this.getAllleadResp = data;
             if (this.getAllleadResp.apistatus) {

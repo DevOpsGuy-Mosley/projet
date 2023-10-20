@@ -1,8 +1,9 @@
+import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 import { CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
@@ -15,35 +16,31 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   customerlist: CustomerDetails[] = [];
   idDiapazon: string = '';
 
-  FGviewCustomer = this.formBuilder.group({
-    txtFirstName: new FormControl({ value: '', disabled: true }),
-    txtLastName: new FormControl({ value: '', disabled: true }),
-    txtGender: new FormControl({ value: '', disabled: true }),
-    txtDob: new FormControl({ value: '', disabled: true }),
-    numPhone: new FormControl({ value: '', disabled: true }),
-    txtEmail: new FormControl({ value: '', disabled: true })
-  });
+  viewCustomerForm:FormGroup
 
   constructor(
     private CustomerService: CustomerServiceService,
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<any>,
-    public datepipe: DatePipe
-  ) {}
+    public datepipe: DatePipe,
+    public validateDateOfBirthService :ValidateDateOfBirthService,
+  ) {
+    this.handleViewCustomerForm()
+  }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.idDiapazon = this.CustomerService.getId();
     this.customerlist = this.CustomerService.getCustomerList();
 
     this.customerlist.forEach(element => {
       if (element.idDiapazon == this.idDiapazon) {
-        this.FGviewCustomer.patchValue({
-          txtFirstName: element.firstname,
-          txtLastName: element.lastname,
-          txtGender: element.gender,
-          numPhone: element.phone,
-          txtEmail: element.email,
-          txtDob: this.datepipe.transform(element.birthdate, 'dd-MM-yyyy')
+        this.viewCustomerForm.patchValue({
+          firstname: element.firstname,
+          lastname: element.lastname,
+          gender: element.gender,
+          phone: element.phone,
+          email: element.email,
+          birthdate: element.birthdate, 
         });
       }
     });
@@ -51,5 +48,20 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
 
   onCancel() {
     this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
+  }
+
+  handleSubmit(){
+    console.log("viewCustomerForm", this.viewCustomerForm.value)
+  }
+
+  handleViewCustomerForm(){
+    this.viewCustomerForm = this.formBuilder.group({
+      firstname:['',Validators.required],
+      lastname:['',Validators.required],
+      gender: ['',Validators.required],
+      birthdate: ['',Validators.required],
+      phone: ['',Validators.required],
+      email: ['',[Validators.required,Validators.email]]
+    });
   }
 }

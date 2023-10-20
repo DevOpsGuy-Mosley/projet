@@ -11,7 +11,6 @@ export class ProductdetailsServiceService {
   constructor(private http: HttpClient) { }
 
   GetPdtDetails() {
-
     let urls = environment.serverUrl + "api/InfoService/DMWAllProductDetails";
     let response = this.http.get<DMWAllProductsDetailsResp>(urls);
     return response;

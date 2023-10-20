@@ -153,7 +153,12 @@ export class QuoteGetquoteApaStepperComponent implements OnInit {
     ).subscribe(async (data) => {
       this.saveApaQuoteCalcValuesResp = data;
       if (this.saveApaQuoteCalcValuesResp.apiStatus) {
-        sessionStorage.removeItem('email');
+        this.customerShareService.setCustomer({
+          emailID: '',
+          firstName: '',
+          lastName: '',
+          phoneNumber: '',
+        });
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });

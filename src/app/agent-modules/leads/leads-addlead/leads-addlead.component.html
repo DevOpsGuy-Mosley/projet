@@ -1,4 +1,4 @@
-<form [formGroup]="leadAddForm" (ngSubmit)="btnAddLead()">
+<form [formGroup]="leadAddForm">
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -171,7 +171,6 @@
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate2">
-        <!-- <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon> -->
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate2></mat-datepicker>
 
@@ -377,7 +376,7 @@
       <mat-select class="list_style" formControlName="ddnProduct1">
         <mat-option
           class="list_style"
-          *ngFor="let product of productList; trackBy: leadTrackBy"
+          *ngFor="let product of productsList; trackBy: leadTrackBy"
           [value]="product"
           >{{ product }}</mat-option
         >
@@ -396,7 +395,7 @@
       <mat-select class="list_style" formControlName="ddnProduct2">
         <mat-option
           class="list_style"
-          *ngFor="let product of productList; trackBy: leadTrackBy"
+          *ngFor="let product of productsList; trackBy: leadTrackBy"
           [value]="product"
           >{{ product }}</mat-option
         >
@@ -415,7 +414,7 @@
       <mat-select class="list_style" formControlName="ddnProduct3">
         <mat-option
           class="list_style"
-          *ngFor="let product of productList; trackBy: leadTrackBy"
+          *ngFor="let product of productsList; trackBy: leadTrackBy"
           [value]="product"
           >{{ product }}</mat-option
         >
@@ -500,7 +499,7 @@
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+    <button (click)="onCancel()" type='reset' mat-flat-button class="cancelbtn">
       {{ "cancel" | translate }}
     </button>
     <button
@@ -508,6 +507,7 @@
       type="submit"
       [disabled]="leadAddForm.invalid"
       class="submitbtn"
+      (click)="btnAddLead()"
     >
       {{ "addd" | translate }}
     </button>

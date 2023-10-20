@@ -1,4 +1,4 @@
-<form [formGroup]="leadUpdateForm" (ngSubmit)="updateLead()">
+<form [formGroup]="leadUpdateForm">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <h5 class="header">
       {{ "view_lead" | translate }}
@@ -265,28 +265,6 @@
     </mat-form-field>
 
     <mat-form-field
-    class="col-lg-3"
-    appearance="fill"
-    [hideRequiredMarker]="hideRequired"
-    *ngIf="this.otherinsurerselection == 'Yes'"
-  >
-    <mat-label>{{ "next_renewal" | translate }}</mat-label>
-    <input
-      matInput
-      (click)="pickerdate1.open()"
-      (keydown)="(false)"
-      autocomplete="off"
-      [matDatepicker]="pickerdate1"
-      formControlName="dateNextRenewal"
-    />
-
-    <mat-datepicker-toggle matSuffix [for]="pickerdate1">
-      <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-    </mat-datepicker-toggle>
-    <mat-datepicker #pickerdate1></mat-datepicker>
-  </mat-form-field>
-
-    <mat-form-field
       class="col-lg-3"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
@@ -313,10 +291,7 @@
         formControlName="txtCompany"
       />
     </mat-form-field>
-
-  </div>
-
-  <div class="row m-0 flex-fill" style="background-color: transparent">
+    
     <mat-form-field
     class="col-lg-3"
     appearance="fill"
@@ -344,6 +319,9 @@
     </mat-select>
   </mat-form-field>
 
+  </div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
@@ -385,33 +363,34 @@
         formControlName="txtProperty"
       />
     </mat-form-field>
+
+    <mat-form-field
+    class="col-lg-3"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+  >
+    <mat-label>{{ "other_insurer" | translate }}</mat-label>
+    <mat-datepicker-toggle matSuffix>
+      <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+    </mat-datepicker-toggle>
+    <mat-select
+      class="list_style"
+      #otherinsurer
+      matNativeControl
+      (ngModelChange)="otherInsurerSelection(otherinsurer.value)"
+      formControlName="txtOtherInsurer"
+    >
+      <mat-option class="list_style" value="Yes">{{
+        "yes" | translate
+      }}</mat-option>
+      <mat-option class="list_style" value="No">{{
+        "no" | translate
+      }}</mat-option>
+    </mat-select>
+  </mat-form-field>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-    >
-      <mat-label>{{ "other_insurer" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-      <mat-select
-        class="list_style"
-        #otherinsurer
-        matNativeControl
-        (ngModelChange)="otherInsurerSelection(otherinsurer.value)"
-        formControlName="txtOtherInsurer"
-      >
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
-      </mat-select>
-    </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
@@ -476,9 +455,7 @@
         >{{ product }}</mat-option>
       </mat-select>
     </mat-form-field>
-  </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
     class="col-lg-3"
     appearance="fill"
@@ -509,6 +486,29 @@
         "notinterest" | translate
       }}</mat-option>
     </mat-select>
+  </mat-form-field>
+  </div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+    class="col-lg-3"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+    *ngIf="this.otherinsurerselection == 'Yes'"
+  >
+    <mat-label>{{ "next_renewal" | translate }}</mat-label>
+    <input
+      matInput
+      (click)="pickerdate1.open()"
+      (keydown)="(false)"
+      autocomplete="off"
+      [matDatepicker]="pickerdate1"
+      formControlName="dateNextRenewal"
+    />
+
+    <mat-datepicker-toggle matSuffix [for]="pickerdate1">
+    </mat-datepicker-toggle>
+    <mat-datepicker #pickerdate1></mat-datepicker>
   </mat-form-field>
 
     <mat-form-field
@@ -580,23 +580,22 @@
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <button mat-flat-button class="cancelbtn" (click)="btnCancel()">
+    <button mat-flat-button class="cancelbtn"  type="reset" (click)="cancel()">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
-      type="submit"
       class="submitbtn_1"
-      (click)="btnCreateQuote()"
+      (click)="handleCreateQuote()"
       [disabled]="leadUpdateForm.invalid"
     >
       {{ "create_quot" | translate }}
     </button>
     <button
       mat-flat-button
-      type="submit"
       class="submitbtn"
       [disabled]="leadUpdateForm.invalid"
+      (click)="handleUpdateLead()"
     >
       {{ "update" | translate }}
     </button>

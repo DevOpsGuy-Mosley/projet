@@ -16,13 +16,15 @@ import { CstmzoneCstmgendocComponent } from './cstmzone-cstmgendoc/cstmzone-cstm
 import { CstmzoneCustomerdtlsViewpopupComponent } from './cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component';
 import { CustomMaterialModule } from '&app/custom-material-ui/custom-material-ui.module';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { HttpLoaderFactory, TranslationService } from '&app/@core/utils';
 import { MatTableModule } from '@angular/material/table';
 import { TableModule } from 'primeng/table';
 import { RouterModule } from '@angular/router';
 import { CustomerZoneComponent } from './customer-zone.component';
+import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
+import { CustomerTransferComponent } from './customer-transfer/customer-transfer.component';
 
 @NgModule({
   declarations: [
@@ -39,12 +41,12 @@ import { CustomerZoneComponent } from './customer-zone.component';
     CstmzoneCustomerdtlsViewpopupComponent,
     CstmzoneCstmgendocComponent,
     CustomerZoneComponent,
+    CustomerTransferComponent,
   ],
   imports: [
     CommonModule, 
     RouterModule,
     CustomerZoneRoutingModule,
-    FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
     CustomMaterialModule,
@@ -56,8 +58,9 @@ import { CustomerZoneComponent } from './customer-zone.component';
         useFactory: HttpLoaderFactory,
         deps: [HttpClient]
       }
-    })
+    }),
+    
   ],
-  providers: [ TranslationService]
+  providers: [ TranslationService,ValidateDateOfBirthService]
 })
 export class CustomerZoneModule {}

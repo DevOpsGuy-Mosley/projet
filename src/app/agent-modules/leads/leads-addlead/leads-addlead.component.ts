@@ -6,8 +6,10 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { AddleadInfo, AddleadResp } from '../../models/LeadsDS';
 import { CustomerServiceService } from '../../services/customer-service.service';
 import { LeadsserviceService } from '../../services/leadsservice.service';
-import { PRODUCTS_LIST, OTHER_PRODUCT_LIST, MARITAL_STATUS } from '&app/agent-modules/constants';
+import { MARITAL_STATUS } from '&app/agent-modules/constants';
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
+import { ProductsService } from '&app/agent-modules/services/products.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-leads-addlead',
@@ -16,9 +18,9 @@ import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBi
   providers: [DatePipe,ValidateDateOfBirthService],
 })
 export class LeadsAddleadComponent implements OnInit {
-  productList: string[] = PRODUCTS_LIST
-
-  otherProductList: string[] = OTHER_PRODUCT_LIST
+  productsList: string[] = []
+  unsubscribe = new Subject();
+  otherProductList: string[] = []
 
   maritalStatus: string[] = MARITAL_STATUS;
   time: any;
@@ -66,13 +68,29 @@ export class LeadsAddleadComponent implements OnInit {
     public dialogRef: MatDialogRef<any>,
     private formBuilder: FormBuilder,
     private leadsservice: LeadsserviceService,
-    public validateDateOfBirthService :ValidateDateOfBirthService
+    public validateDateOfBirthService :ValidateDateOfBirthService,
+    private productsService: ProductsService,
   ) {
     this.handleLeadAddForm();
     this.dateAdapter.setLocale('en-GB');
   }
 
-  ngOnInit(): void {}
+  ngOnInit() {
+    this.getProducts()
+  }
+
+  getProducts() {
+    this.productsService
+      .getProductsByStore()
+      .pipe(
+        takeUntil(this.unsubscribe),
+      )
+      .subscribe((products) => {
+        this.otherProductList = products.otherProducts
+        this.productsList = products.primeProducts
+      });
+  }
+
 
   onCancel() {
     this.dialogRef.close(LeadsAddleadComponent);
@@ -90,7 +108,7 @@ export class LeadsAddleadComponent implements OnInit {
     this.otherinsurerselection = value;
   }
 
-  async btnAddLead() {
+   btnAddLead() {
     let dateNextContact: Date = this.leadAddForm.value.dateNextContact;
     this.addleadInfo.dateforContact =
       this.datepipe.transform(dateNextContact, 'dd-MM-yyyy') || '';
@@ -103,6 +121,9 @@ export class LeadsAddleadComponent implements OnInit {
     this.addleadInfo.firstContactDate =
       this.datepipe.transform(dateFirstContact, 'dd-MM-yyyy') || '';
 
+      const birthDate:Date =this.leadAddForm.value.datedob;
+      this.addleadInfo.dOB =  this.datepipe.transform(birthDate, 'dd-MM-yyyy') || '';
+
     let dateLastRenewal: Date = this.leadAddForm.value.dateLastRenewal;
     this.addleadInfo.lastRecallDate =
       this.datepipe.transform(dateLastRenewal, 'dd-MM-yyyy') || '';
@@ -113,7 +134,6 @@ export class LeadsAddleadComponent implements OnInit {
     this.addleadInfo.timeforContact = this.leadAddForm.value.timeContact;
     this.addleadInfo.status = this.leadAddForm.value.ddnStatus;
     this.addleadInfo.comments = this.leadAddForm.value.txtComent;
-    this.addleadInfo.dOB = '';
     this.addleadInfo.languagePreference = '';
     this.addleadInfo.leadID = '';
     this.addleadInfo.sex = this.leadAddForm.value.ddnGender;
@@ -137,11 +157,10 @@ export class LeadsAddleadComponent implements OnInit {
     this.addleadInfo.productInterested2 = this.leadAddForm.value.ddnProduct2;
     this.addleadInfo.productInterested3 = this.leadAddForm.value.ddnProduct3;
 
-    let dob: any;
-    dob = this.datepipe.transform(this.leadAddForm.value.datedob, 'yyyy-MM-dd');
+    const dob:string = this.datepipe.transform(this.leadAddForm.value.datedob, 'yyyy-MM-dd')??'';
     this.CustomerService.setDob(dob);
 
-    (await this.leadsservice.AddLeads(this.addleadInfo)).subscribe(
+    this.leadsservice.AddLeads(this.addleadInfo).subscribe(
       async (data) => {
         this.addleadResp = data;
         if (this.addleadResp.apistatus) {

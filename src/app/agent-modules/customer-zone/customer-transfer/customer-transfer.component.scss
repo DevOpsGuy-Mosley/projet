@@ -1,0 +1,56 @@
+.form-container{
+    .header-container{
+        background-color: transparent;
+        .header{
+            margin-bottom: 25px;
+        }
+    }
+
+.check-box-container{
+    margin-top: 10px;
+}
+    .button-group{
+        margin-top: 10px;
+        .cancelbtn {
+            color: white;
+            background-color: #017d8c;
+            // margin-left: 80em;
+            margin-top: 30px;
+            height: 33px !important;
+            font-size: 12px;
+            font-family: "AllianzNeo-Light";
+            overflow: hidden;
+            width: 12%;
+          }
+          
+          .submitbtn {
+            background-color: #017d8c;
+            color: white;
+            margin-left: 1.5em;
+            margin-top: 30px;
+            height: 33px !important;
+            font-size: 12px;
+            font-family: "AllianzNeo-Light";
+            overflow: hidden;
+            width: 12%;
+          }
+    }
+}
+
+::ng-deep {
+    .mat-form-field .mat-form-field-flex {
+      background-color: transparent;
+      font-family: "AllianzNeo-Light";
+      font-weight: 700;
+      margin-top: 0.5em;
+      font-size: 13px;
+    }
+    .mat-form-field-appearance-fill .mat-form-field-flex {
+      border-radius: 4px 4px 0 0 !important;
+      padding: 0.75em 0.75em 0 0 !important;
+    }
+
+    .mat-checkbox-frame {
+        border-color: #017d8c; 
+      }
+  }

@@ -1,4 +1,3 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { CstmzoneCustomerdtlsAddcustComponent } from '../cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component';
@@ -11,14 +10,14 @@ import { Table } from 'primeng/table';
 import { CstmzoneCustomerdtlsViewpopupComponent } from '../cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component';
 import {
   CustomerDetails,
-  GetCustomersReq,
 } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { Subject, take, takeUntil } from 'rxjs';
-import { QuotecustomerquryData, UserModels } from '&app/@shares';
-import { CookieService } from 'ngx-cookie-service';
+import { CUSTOMER, CustomerShareService, QuotecustomerquryData, UserModels } from '&app/@shares';
 import { UserService } from '&app/@core/services/user-service';
-
+import { CountriesService } from '&app/agent-modules/services/countries.service';
+import { CountryModel } from '&app/agent-modules/models/country.model';
+import { CustomerTransferComponent } from '../customer-transfer/customer-transfer.component';
 
 @Component({
   selector: 'app-cstmzone-customerdtls',
@@ -28,11 +27,8 @@ import { UserService } from '&app/@core/services/user-service';
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = [];
-  getcustomersreq: GetCustomersReq = {
-    agentEmail: '',
-    customerDiapazonId: '',
-  };
+  customernewdetails: CustomerDetails[] = CUSTOMER;
+
   loading: boolean = true;
   agentDtls: UserModels;
 
@@ -44,6 +40,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   });
 
   private unsubscribe: Subject<any> = new Subject<any>();
+  countries:CountryModel[];
 
   constructor(
     private dialog: MatDialog,
@@ -51,18 +48,19 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     private router: Router,
     private formBuilder: FormBuilder,
     private messageService: MessageService,
-    private userService: UserService
+    private userService: UserService,
+    private countriesService: CountriesService,
+    private customerShareService: CustomerShareService,
   ) {}
 
   ngOnInit(): void {
     this.agentDtls = this.userService.getUserInfos()
-    this.getcustomersreq.agentEmail = this.agentDtls.nameid;
     this.getCustomer();
+    this.getCountries();
   }
 
-
   getCustomer() {
-    this.CustomerService.CustomerList(this.getcustomersreq)
+    this.CustomerService.getCustomersByStore()
       .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
         this.customerdetails = data;
@@ -73,10 +71,28 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       });
   }
 
-  onQuote(email: string, birthdate: string) {
-    let dob: string;
-    dob = birthdate;
-    sessionStorage.setItem('getquotecustomeremail', email);
+  getCountries() {
+    this.countriesService
+      .getCountriesByStore()
+      .pipe(
+        takeUntil(this.unsubscribe),
+        )
+      .subscribe((countries) => {
+        this.countries = countries
+      });
+  }
+
+  onQuote(customer:CustomerDetails) {
+  
+   const dob = customer.birthdate.toDateString();
+    const customerData = {
+      firstName:customer.firstname,
+      lastName:customer.lastname,
+      phoneNumber: customer.phone,
+      emailID: customer.email,
+    };
+
+    this.customerShareService.setCustomer(customerData);
     this.CustomerService.setnavigatio('czone');
     this.CustomerService.setDob(dob);
     this.router.navigate(['Quotes/GetQuote']);
@@ -91,8 +107,8 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.customerdetails.length == 0) {
-        this.getcustomersreq.agentEmail = this.agentDtls.nameid;
-        this.CustomerService.CustomerList(this.getcustomersreq).subscribe(
+  
+        this.CustomerService.CustomerList().subscribe(
           async (data) => {
             this.customerdetails = data;
             this.customernewdetails = this.customerdetails;
@@ -154,7 +170,11 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   btnView(id: string) {
     this.CustomerService.setId(id);
     this.CustomerService.setCustomerList(this.customernewdetails);
-    this.dialog.open(CstmzoneCustomerdtlsViewpopupComponent);
+    this.dialog.open(CstmzoneCustomerdtlsViewpopupComponent,{width:"50%"});
+  }
+
+  handleTransfar(idDiapazon:string){
+    this.dialog.open(CustomerTransferComponent,{width:"35%"});
   }
 
   ngOnDestroy() {

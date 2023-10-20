@@ -30,8 +30,6 @@ export class UserService {
       nameagent: userInfos.nameagent,
       nameid: userInfos.nameid,
       typeAgent: userInfos.typeAgent,
-      codeAgency: userInfos.codeAgency,
-      codedp: userInfos.codedp,
     };
 
     this.cookieService.set('CURRENT_USER', JSON.stringify(user));

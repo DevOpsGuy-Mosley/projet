@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -19,18 +19,20 @@ import { TranslationService } from '&app/@core/utils';
 import { OTHER_PRODUCT_LIST, PRODUCTS_LIST } from '&app/agent-modules';
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 import { CustomerShareService } from '&app/@shares';
+import { ProductsService } from '&app/agent-modules/services/products.service';
+import { CountriesService } from '&app/agent-modules/services/countries.service';
+import { Subject, take, takeUntil } from 'rxjs';
+import { CountryModel } from '&app/agent-modules/models/country.model';
 
 @Component({
   selector: 'app-leads-viewlead',
   templateUrl: './leads-viewlead.component.html',
   styleUrls: ['./leads-viewlead.component.scss'],
-  providers: [
-    DatePipe,
-    ValidateDateOfBirthService,
-    TranslationService
-  ],
+  providers: [DatePipe, ValidateDateOfBirthService, TranslationService],
 })
-export class LeadsViewleadComponent implements OnInit {
+export class LeadsViewleadComponent implements OnInit, OnDestroy {
+  unsubscribe = new Subject();
+
   updateleadInfo: AddleadInfo = {
     leadID: '',
     lastName: '',
@@ -81,8 +83,9 @@ export class LeadsViewleadComponent implements OnInit {
   };
   leadSendOtpResp: leadSendOtpresp;
 
-  productsList: string[] = PRODUCTS_LIST;
-  otherProductList: string[] = OTHER_PRODUCT_LIST;
+  productsList: string[] = [];
+  otherProductList: string[] = [];
+  countries:CountryModel[] = []
 
   constructor(
     private formBuilder: FormBuilder,
@@ -95,7 +98,8 @@ export class LeadsViewleadComponent implements OnInit {
     private dialog: MatDialog,
     private translationService: TranslationService,
     private customerShareService: CustomerShareService,
-    public validateDateOfBirthService: ValidateDateOfBirthService
+    public validateDateOfBirthService: ValidateDateOfBirthService,
+    private productsService: ProductsService,
   ) {
     this.handleLeadUpdateForm();
     this.dateAdapter.setLocale('en-GB');
@@ -107,15 +111,24 @@ export class LeadsViewleadComponent implements OnInit {
     this.getAllleadResp = this.leadsservice.getAllLeadsData();
     this.leadsList = this.getAllleadResp?.leadDetailslist;
     this.leadsAllnewList = this.leadsList;
-    let dob: any;
-    dob = this.CustomerService.getDob();
-
-    this.leadUpdateForm.patchValue({
-      datedob: dob,
-    });
 
     this.handleInitialFormData();
+
+    this.getProducts();
   }
+
+  getProducts() {
+    this.productsService
+      .getProductsByStore()
+      .pipe(
+        takeUntil(this.unsubscribe),
+      )
+      .subscribe((products) => {
+        this.otherProductList = products.otherProducts
+        this.productsList = products.primeProducts
+      });
+  }
+
 
   productListTrackBy(index: number) {
     return index;
@@ -185,22 +198,18 @@ export class LeadsViewleadComponent implements OnInit {
     });
   }
 
-  btnCancel() {
-    this.dialogRef.close(LeadsViewleadComponent);
-  }
-
   otherInsurerSelection(value: any) {
     this.otherinsurerselection = value;
   }
 
-  btnCreateQuote() {
+  handleCreateQuote() {
     const customerData = {
       firstName: this.leadUpdateForm.value.txtFirstName,
       lastName: this.leadUpdateForm.value.txtLastName,
       phoneNumber: this.leadUpdateForm.value.txtPhoneNo,
       emailID: this.leadUpdateForm.value.txtmail,
     };
-    
+
     this.customerShareService.setCustomer(customerData);
 
     this.leadsservice.setLeadID(this.idlead);
@@ -221,7 +230,7 @@ export class LeadsViewleadComponent implements OnInit {
       });
   }
 
-  async updateLead() {
+   handleUpdateLead() {
     let contractDate: Date = this.leadUpdateForm.value.dateNextContact;
     this.updateleadInfo.dateforContact =
       this.datepipe.transform(contractDate, 'dd-MM-yyyy') || '';
@@ -233,6 +242,9 @@ export class LeadsViewleadComponent implements OnInit {
     let lastrecalldate: Date = this.leadUpdateForm.value.dateLastRenewal;
     this.updateleadInfo.lastRecallDate =
       this.datepipe.transform(lastrecalldate, 'dd-MM-yyyy') || '';
+      
+      const birthDate:Date =this.leadUpdateForm.value.datedob;
+      this.updateleadInfo.dOB =  this.datepipe.transform(birthDate, 'dd-MM-yyyy') || '';
 
     if (this.otherinsurerselection == 'Yes') {
       let nextrenewal: Date = this.leadUpdateForm.value.dateNextRenewal;
@@ -272,12 +284,11 @@ export class LeadsViewleadComponent implements OnInit {
     this.updateleadInfo.status = this.leadUpdateForm.value.ddnStatus;
     this.updateleadInfo.timeforContact = this.leadUpdateForm.value.timeContact;
     this.updateleadInfo.comments = this.leadUpdateForm.value.txtComent;
-    this.updateleadInfo.dOB = '';
     this.updateleadInfo.languagePreference = '';
     this.updateleadInfo.title = '';
 
-    (await this.leadsservice.UpdateLeads(this.updateleadInfo)).subscribe(
-      async (data) => {
+   this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe(
+       (data) => {
         this.addleadResp = data;
 
         if (this.addleadResp.apistatus) {
@@ -285,6 +296,10 @@ export class LeadsViewleadComponent implements OnInit {
         }
       }
     );
+  }
+
+  cancel() {
+    this.dialogRef.close(LeadsViewleadComponent);
   }
 
   handleLeadUpdateForm() {
@@ -311,9 +326,14 @@ export class LeadsViewleadComponent implements OnInit {
       dateLastRenewal: ['', Validators.required],
       timeContact: [''],
       ddnStatus: [''],
-      dateNextContact: ['', Validators.required],
+      dateNextContact: [''],
       datedob: [''],
       txtComent: [''],
     });
+  }
+
+  ngOnDestroy() {
+    this.unsubscribe.next(null);
+    this.unsubscribe.complete();
   }
 }

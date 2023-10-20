@@ -14,7 +14,7 @@ import {
 } from '&app/agent-modules/models/LifeQuoteCalcDS';
 import { Errors, Gender } from '&app/agent-modules/models/commonDS';
 import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
-import { CustomerInfos } from '&app/@shares';
+import { CustomerInfos, CustomerShareService } from '&app/@shares';
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -184,7 +184,8 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
     private dialog: MatDialog,
     private datePipe: DatePipe,
     private lifequotecalcservice: LifequotecalcServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
+    private customerShareService: CustomerShareService,
   ) {}
 
    ngOnInit() {
@@ -709,6 +710,12 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
 
       if (this.saveLifeQuoteValuesResp.apiStatus) {
         sessionStorage.removeItem('email');
+        this.customerShareService.setCustomer({
+          emailID: '',
+          firstName: '',
+          lastName: '',
+          phoneNumber: '',
+        });
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });

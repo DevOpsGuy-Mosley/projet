@@ -222,7 +222,12 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
       this.saveLifeQuoteValuesResp = data;
 
       if (this.saveLifeQuoteValuesResp.apiStatus) {
-        sessionStorage.removeItem('email');
+        this.customerShareService.setCustomer({
+          emailID: '',
+          firstName: '',
+          lastName: '',
+          phoneNumber: '',
+        });
         this.showTopCenter('success', 'Success', 'Quote Saved Successfully');
       }
     });

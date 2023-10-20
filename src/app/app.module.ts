@@ -43,7 +43,7 @@ export function HttpLoaderFactory(http: HttpClient) {
         useFactory: HttpLoaderFactory,
         deps: [HttpClient]
       }
-    })
+    }),
   ],
   providers: [
     { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },

@@ -1,75 +1,148 @@
-<form [formGroup]="FGviewCustomer">
-  <div style="margin-top: 15px;"></div>
+<form [formGroup]="viewCustomerForm">
 
-  <div class="row m-0 flex-fill" style="background-color:transparent">
-    <h5 class="header">{{ 'view_custmr' | translate }} - {{ idDiapazon }}</h5>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h5 class="header">{{ "view_custmr" | translate }} - {{ idDiapazon }}</h5>
   </div>
 
-  <div class="row m-0 flex-fill" style="background-color:transparent">
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label class="color">{{ 'fst_name' | translate }}</mat-label>
+  <div class="row form-group m-0 flex-fill">
+    <mat-form-field
+      class="col-lg-6"
+      appearance="fill"
+    >
+      <mat-label class="color">{{ "fst_name" | translate }}</mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
         type="text"
         class="color"
-        formControlName="txtFirstName"
+        formControlName="firstname"
+        required
       />
+      <mat-error *ngIf="viewCustomerForm.get('firstname')?.touched &&
+      viewCustomerForm.get('firstname')?.errors">
+        {{ "form_firstname_warning" | translate }}
+      </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label class="color">{{ 'lst_name' | translate }}</mat-label>
+    <mat-form-field
+      class="col-lg-6"
+      appearance="fill"
+    >
+      <mat-label class="color">{{ "lst_name" | translate }}</mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
         type="text"
         class="color"
-        formControlName="txtLastName"
+        formControlName="lastname"
       />
+      <mat-error *ngIf="viewCustomerForm.get('lastname')?.touched &&
+      viewCustomerForm.get('lastname')?.errors">
+        {{ "form_firstname_warning" | translate }}
+      </mat-error>
+    </mat-form-field>
+  </div>
+  
+  <div class="row m-0 form-group flex-fill">
+
+    <mat-form-field class="col-lg-6" appearance="fill">
+      <mat-label>
+        {{ "gender" | translate }}
+      </mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="gender"
+        required
+      >
+        <mat-option class="list_style" value="Female">{{
+          "female" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Male">{{
+          "male" | translate
+        }}</mat-option>
+      </mat-select>
+      
+      <mat-error
+      *ngIf="
+      viewCustomerForm.get('gender')?.touched &&
+      viewCustomerForm.get('gender')?.errors
+      "
+    >
+      {{ "form_gender_warning" | translate }}
+    </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label class="color">{{ 'gender' | translate }}</mat-label>
+    <mat-form-field class="col-lg-6" appearance="fill">
+      <mat-label>{{ "dob" | translate }}</mat-label>
       <input
         matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        class="color"
-        formControlName="txtGender"
+        (click)="pickerdob.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        [matDatepicker]="pickerdob"
+        formControlName="birthdate"
       />
+      <mat-error
+        *ngIf="
+        viewCustomerForm.get('birthdate')?.touched &&
+        viewCustomerForm.get('birthdate')?.errors
+        "
+      >
+        {{ "birth_date_warning" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob></mat-datepicker>
     </mat-form-field>
+  </div>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label class="color">{{ 'dob' | translate }}</mat-label>
-
-      <input matInput class="color" formControlName="txtDob" />
-    </mat-form-field>
-
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label class="color">{{ 'ph_no' | translate }}</mat-label>
+  <div class="row m-0 form-group flex-fill"> 
+    <mat-form-field
+      class="col-lg-6"
+      appearance="fill"
+    >
+      <mat-label class="color">{{ "ph_no" | translate }}</mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
         maxlength="10"
+        minlength="10"
         class="color"
         type="text"
-        formControlName="numPhone"
+        formControlName="phone"
       />
+      <mat-error *ngIf="viewCustomerForm.get('phone')?.touched &&
+      viewCustomerForm.get('phone')?.errors">
+        {{ "form_firstname_warning" | translate }}
+      </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label class="color">{{ 'mail' | translate }}</mat-label>
+    <mat-form-field class="col-lg-6" appearance="fill">
+      <mat-label>{{ "mail" | translate }} </mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
         type="email"
-        class="color"
-        formControlName="txtEmail"
-      />
+        formControlName="email"
+        required
+      /> <mat-error
+      *ngIf="
+      viewCustomerForm.get('email')?.touched &&
+      viewCustomerForm.get('email')?.errors
+      "
+    >
+      {{ "emailvalide_warning" | translate }}
+    </mat-error>
     </mat-form-field>
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <button (click)="onCancel()" mat-flat-button class="cancelbtn">{{ 'cancel' | translate }}</button>
+    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+      {{ "cancel" | translate }}
+    </button>
+    <button mat-flat-button type="submit" (click)="handleSubmit()" class="submitbtn">
+      {{ "btn_validate" | translate }}
+    </button>
   </div>
 </form>

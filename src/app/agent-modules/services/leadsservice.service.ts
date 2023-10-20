@@ -17,7 +17,7 @@ export class LeadsserviceService {
   email:string;
   constructor(private http: HttpClient) { }
 
-  LeadsList(vlue: GetAllleadReq) {
+  LeadsList(vlue?: GetAllleadReq) {
 
     let urls = environment.serverUrl + "api/customer/GetAllLeads";
     let response = this.http.post<GetAllleadResp>(urls, vlue);
