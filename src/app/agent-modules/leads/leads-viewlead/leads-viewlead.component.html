@@ -470,21 +470,9 @@
       matNativeControl
       formControlName="ddnStatus"
     >
-      <mat-option class="list_style" value="Interested">{{
-        "interestd" | translate
-      }}</mat-option>
-      <mat-option class="list_style" value="Waiting">{{
-        "waiting" | translate
-      }}</mat-option>
-      <mat-option class="list_style" value="Reflecting">{{
-        "reflectg" | translate
-      }}</mat-option>
-      <mat-option class="list_style" value="Abandoned">{{
-        "abanded" | translate
-      }}</mat-option>
-      <mat-option class="list_style" value="Not Interested">{{
-        "notinterest" | translate
-      }}</mat-option>
+      <mat-option class="list_style" *ngFor="let status of leadsStatus; trackBy:handleStatusTrackBy"
+      [value]="status.value">{{status.label | translate}}
+    </mat-option>
     </mat-select>
   </mat-form-field>
   </div>

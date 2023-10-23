@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, TrackByFunction } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -20,9 +20,9 @@ import { OTHER_PRODUCT_LIST, PRODUCTS_LIST } from '&app/agent-modules';
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 import { CustomerShareService } from '&app/@shares';
 import { ProductsService } from '&app/agent-modules/services/products.service';
-import { CountriesService } from '&app/agent-modules/services/countries.service';
 import { Subject, take, takeUntil } from 'rxjs';
 import { CountryModel } from '&app/agent-modules/models/country.model';
+import { customerStatus } from '&app/@core/utils/status';
 
 @Component({
   selector: 'app-leads-viewlead',
@@ -32,6 +32,8 @@ import { CountryModel } from '&app/agent-modules/models/country.model';
 })
 export class LeadsViewleadComponent implements OnInit, OnDestroy {
   unsubscribe = new Subject();
+
+  leadsStatus = customerStatus
 
   updateleadInfo: AddleadInfo = {
     leadID: '',
@@ -85,7 +87,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
 
   productsList: string[] = [];
   otherProductList: string[] = [];
-  countries:CountryModel[] = []
+  countries: CountryModel[] = [];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -99,7 +101,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     private translationService: TranslationService,
     private customerShareService: CustomerShareService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    private productsService: ProductsService,
+    private productsService: ProductsService
   ) {
     this.handleLeadUpdateForm();
     this.dateAdapter.setLocale('en-GB');
@@ -120,19 +122,18 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   getProducts() {
     this.productsService
       .getProductsByStore()
-      .pipe(
-        takeUntil(this.unsubscribe),
-      )
+      .pipe(takeUntil(this.unsubscribe))
       .subscribe((products) => {
-        this.otherProductList = products.otherProducts
-        this.productsList = products.primeProducts
+        this.otherProductList = products.otherProducts;
+        this.productsList = products.primeProducts;
       });
   }
-
 
   productListTrackBy(index: number) {
     return index;
   }
+  
+  handleStatusTrackBy: TrackByFunction<{label:string,value:string}> = (index, status) => status.value;
 
   handleInitialFormData() {
     this.leadsAllnewList?.forEach((element) => {
@@ -230,7 +231,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       });
   }
 
-   handleUpdateLead() {
+  handleUpdateLead() {
     let contractDate: Date = this.leadUpdateForm.value.dateNextContact;
     this.updateleadInfo.dateforContact =
       this.datepipe.transform(contractDate, 'dd-MM-yyyy') || '';
@@ -242,9 +243,10 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     let lastrecalldate: Date = this.leadUpdateForm.value.dateLastRenewal;
     this.updateleadInfo.lastRecallDate =
       this.datepipe.transform(lastrecalldate, 'dd-MM-yyyy') || '';
-      
-      const birthDate:Date =this.leadUpdateForm.value.datedob;
-      this.updateleadInfo.dOB =  this.datepipe.transform(birthDate, 'dd-MM-yyyy') || '';
+
+    const birthDate: Date = this.leadUpdateForm.value.datedob;
+    this.updateleadInfo.dOB =
+      this.datepipe.transform(birthDate, 'dd-MM-yyyy') || '';
 
     if (this.otherinsurerselection == 'Yes') {
       let nextrenewal: Date = this.leadUpdateForm.value.dateNextRenewal;
@@ -287,15 +289,13 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.updateleadInfo.languagePreference = '';
     this.updateleadInfo.title = '';
 
-   this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe(
-       (data) => {
-        this.addleadResp = data;
+    this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe((data) => {
+      this.addleadResp = data;
 
-        if (this.addleadResp.apistatus) {
-          this.dialogRef.close(LeadsViewleadComponent);
-        }
+      if (this.addleadResp.apistatus) {
+        this.dialogRef.close(LeadsViewleadComponent);
       }
-    );
+    });
   }
 
   cancel() {

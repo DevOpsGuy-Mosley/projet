@@ -47,12 +47,12 @@ style="background-color: transparent"
       <mat-radio-group formControlName="amountFormControl">
         <mat-radio-button class="radio-option2" value="one" [checked]="true">
           <!-- 250 000F CFA -->
-          {{ 250000 | currency : "CFA" : "symbol" : "3.0-0" : "fr" }}
+          {{ formateNumbeService.handleFormateCurrentNumber(250000)}}
         </mat-radio-button>
 
         <mat-radio-button class="radio-option2" value="two">
           <!-- 500 000F CFA -->
-          {{ 500000 | currency : "CFA" : "symbol" : "3.0-0" : "fr" }}
+          {{formateNumbeService.handleFormateCurrentNumber(500000)}}
         </mat-radio-button>
       </mat-radio-group>
     </div>
@@ -94,6 +94,7 @@ style="background-color: transparent"
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
+          thousands-separator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtnFormControl"
           required
@@ -181,6 +182,7 @@ style="background-color: transparent"
         <mat-label>{{ "curent_contbn" | translate }}</mat-label>
         <input
           matInput
+          thousands-separator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="currentcontrbtnFormControl"
         />
@@ -192,8 +194,9 @@ style="background-color: transparent"
         *ngIf="this.contractselection === 'Yes' && !isTermSavings"
         formGroupName="subscriptionEtudesForms"
       >
-        <mat-label>{{ "nw_contbn" | translate }}</mat-label>
+        <mat-label>{{"nw_contbn" | translate }}</mat-label>
         <input
+        thousands-separator
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="newcontrbtnFormControl"
@@ -244,6 +247,7 @@ style="background-color: transparent"
       <mat-label>{{ "term_amt" | translate }}</mat-label>
       <input
         matInput
+        thousands-separator
         placeholder="{{ 'type_here' | translate }}"
         formControlName="termamtFormControl"
       />

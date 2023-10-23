@@ -262,6 +262,11 @@ quoteEtudeForm: FormGroup;
   
 
   ngOnDestroy() {
-    sessionStorage.removeItem('getquotecustomeremail');
+    this.customerShareService.setCustomer({
+      emailID: '',
+      firstName: '',
+      lastName: '',
+      phoneNumber: '',
+    })
   }
 }

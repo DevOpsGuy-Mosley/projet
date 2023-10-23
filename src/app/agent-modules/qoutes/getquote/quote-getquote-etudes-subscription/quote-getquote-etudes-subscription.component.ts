@@ -1,3 +1,4 @@
+import { FormateNumbeService } from '&app/@core/services/formte-number.service';
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 import {
   LifeQuoteCalcinputs,
@@ -7,7 +8,7 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import {  FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 
@@ -17,7 +18,7 @@ import { DateAdapter } from '@angular/material/core';
   styleUrls: ['./quote-getquote-etudes-subscription.component.scss'],
   providers: [DatePipe,ValidateDateOfBirthService],
 })
-export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestroy {
+export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestroy,OnChanges {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -72,13 +73,22 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestr
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    public validateDateOfBirthService:ValidateDateOfBirthService
+    public validateDateOfBirthService:ValidateDateOfBirthService,
+    public formateNumbeService:FormateNumbeService
   ) {
     this.dateAdapter.setLocale('en-GB');
+    
   }
 
-  ngOnInit(): void {
+  ngOnChanges(changes: SimpleChanges) {
+   const dataChanges = changes
+   console.log("changes",dataChanges)
+  }
+
+  ngOnInit() {
     this.subscriptionEtudesForms = this.quoteEtudeForm.get('subscriptionEtudesForms') as FormGroup
+    const chiffre= 250000
+    console.log(new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'XOF' }).format(chiffre));
 
     if (this.CustomerService.getnavigation === 'lead') {
       if (
@@ -117,6 +127,11 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestr
 
     this.handleInitialFormValues()
   }
+
+  // handleFormateNumber(value:number){
+  //   const newValue = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'XOF' }).format(value)
+  //     return newValue
+  // }
 
 handleInitialFormValues(){
    this.subscriptionEtudesForms?.valueChanges.subscribe((form) => {

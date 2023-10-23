@@ -183,11 +183,11 @@ export class QuoteMngquoteComponent implements OnInit {
     private customerservice: CustomerServiceService,
     private quoteBuyService: QuoteBuyServiceService,
     private route: ActivatedRoute,
-    private userService: UserService,
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+    this.agentDtls = this.userService.getUserInfos();
     this.quoteDetailsReq.agentCode = this.agentDtls.codedp;
 
     this.getQoutesList();
@@ -212,16 +212,12 @@ export class QuoteMngquoteComponent implements OnInit {
       });
   }
 
- 
-
   handleDisplayBuy(quoteDetailsList: {
     productName: string;
     guaranteedCapital: number;
   }): string {
     return this.handleBuyClickCondition(quoteDetailsList) ? 'conclude' : 'buy';
   }
-
-
 
   onBuy(quoteBuyData: QuoteBuyData) {
     const conditionData = {
@@ -304,7 +300,7 @@ export class QuoteMngquoteComponent implements OnInit {
   fnTableRecord(event: any, dt1: Table) {
     if (this.searchinput.length > 0) {
       let succssmesage = event.filteredValue.length + ' Records Found ';
-      this.showTopCenter('success', 'Success', succssmesage); // count of displayed rows
+      this.showTopCenter('success', 'Success', succssmesage);
     }
   }
 
@@ -655,7 +651,6 @@ export class QuoteMngquoteComponent implements OnInit {
   async onConclude(quoteid: number) {
     this.aZProductSubConcludeReq.quoteID = quoteid?.toString();
     this.aZProductSubConcludeReq.customerEmail = '';
-
     (
       await this.quoteservice.ConcludeProtectaSubscription(
         this.aZProductSubConcludeReq

@@ -160,7 +160,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     private customerShareService: CustomerShareService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getCustomerSubscript()
    this.onQuoteCreating()
   }
@@ -177,9 +177,6 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     }
   }
 
-  async ngOnDestroy() {
-    sessionStorage.removeItem('getquotecustomeremail');
-  }
 
   CheckSubscpnValidity(data: any) {
     this.subscpnstatus = data;
@@ -221,5 +218,14 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.customerShareService.setCustomer({
+      emailID: '',
+      firstName: '',
+      lastName: '',
+      phoneNumber: '',
+    })
   }
 }

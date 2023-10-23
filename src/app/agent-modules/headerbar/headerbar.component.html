@@ -52,7 +52,7 @@
         <img src="assets/images/profile.svg" style="width: 1.5rem" />
       </p-button>
       <mat-menu #menuUser="matMenu">
-        <button mat-menu-item >{{userInfos.nameagent}}</button>
+        <button mat-menu-item >{{userInfos.nameagent}} {{userInfos.typeAgent}}</button>
         <button mat-menu-item routerLink="/Login" (click)="btnLogout()">
           {{ "logout" | translate }}
         </button>

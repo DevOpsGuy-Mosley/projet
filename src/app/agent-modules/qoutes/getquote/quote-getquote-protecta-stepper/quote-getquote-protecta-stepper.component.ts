@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
 import { Router } from '@angular/router';
@@ -27,7 +27,7 @@ import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-condit
   styleUrls: ['./quote-getquote-protecta-stepper.component.scss'],
   providers: [MessageService],
 })
-export class QuoteGetquoteProtectaStepperComponent implements OnInit {
+export class QuoteGetquoteProtectaStepperComponent implements OnInit, OnDestroy {
   @ViewChild('stepper') myStepper: MatStepper;
   @ViewChild(QuoteGetquoteProtectaSubscriptionComponent)
   childquoteGetquoteProtectaSubscription: QuoteGetquoteProtectaSubscriptionComponent;
@@ -158,5 +158,14 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit {
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.customerShareService.setCustomer({
+      emailID: '',
+      firstName: '',
+      lastName: '',
+      phoneNumber: '',
+    })
   }
 }

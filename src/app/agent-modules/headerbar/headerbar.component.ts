@@ -39,6 +39,7 @@ export class HeaderbarComponent implements OnInit {
 
   ngOnInit(){
       this.userInfos =this.userService.getUserInfos()
+      
     const url = window.location.href;
     const arrurl = url.split('/');
     this.items = [{ label: this.translate.instant(arrurl[3]) }];

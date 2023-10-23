@@ -31,7 +31,7 @@ export function createRandomLeadsList(): LeadsModels {
     profession: faker.person.jobType(),
     property: "",
     sex : faker.person.gender(),
-    status: "",
+    status: "Abandoned",
     timeforContact : "",
     title: ""
   };

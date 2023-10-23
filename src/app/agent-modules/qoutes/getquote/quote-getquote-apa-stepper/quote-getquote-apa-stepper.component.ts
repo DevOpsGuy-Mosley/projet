@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 
 import { QuoteGetquoteApaSubscriptionComponent } from '../quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
@@ -26,7 +26,7 @@ import { UserService } from '&app/@core/services/user-service';
   styleUrls: ['./quote-getquote-apa-stepper.component.scss'],
   providers: [MessageService],
 })
-export class QuoteGetquoteApaStepperComponent implements OnInit {
+export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
   @ViewChild('stepper') myStepper: MatStepper;
 
   @ViewChild(QuoteGetquoteApaSubscriptionComponent)
@@ -162,5 +162,14 @@ export class QuoteGetquoteApaStepperComponent implements OnInit {
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.customerShareService.setCustomer({
+      emailID: '',
+      firstName: '',
+      lastName: '',
+      phoneNumber: '',
+    })
   }
 }

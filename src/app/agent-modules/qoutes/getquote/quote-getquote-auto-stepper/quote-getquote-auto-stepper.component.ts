@@ -1,17 +1,20 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 import { Router } from '@angular/router';
 import { QuoteGetquoteAutoSubscriptionComponent } from '../quote-getquote-auto-subscription/quote-getquote-auto-subscription.component';
 import { SaveAutoQuoteCalcValuesResp } from '&app/agent-modules/models/NonLifeQuoteDs';
 import { Errors } from '&app/agent-modules/models/commonDS';
 import { QuoteGetquoteAutoViewquoteComponent } from '../quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component';
+import { CustomerInfos, CustomerShareService } from '&app/@shares';
+import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-quote-getquote-auto-stepper',
   templateUrl: './quote-getquote-auto-stepper.component.html',
   styleUrls: ['./quote-getquote-auto-stepper.component.scss']
 })
-export class QuoteGetquoteAutoStepperComponent implements OnInit {
+export class QuoteGetquoteAutoStepperComponent implements OnInit,OnDestroy {
   @ViewChild('stepper') myStepper: MatStepper;
   @ViewChild(QuoteGetquoteAutoSubscriptionComponent) childquoteGetquoteAutoSubscription: QuoteGetquoteAutoSubscriptionComponent;
   @ViewChild(QuoteGetquoteAutoViewquoteComponent) childQuoteGetquoteAutoViewquoteComponent: QuoteGetquoteAutoViewquoteComponent;
@@ -28,10 +31,26 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit {
     apiStatus: false,
     apiErrorDtls:this.errors
   }
-  
-  constructor(private router:Router) { }
 
-  ngOnInit(): void {
+  customer:CustomerInfos
+  
+  constructor( private customerShareService: CustomerShareService,  private dialog: MatDialog,) { }
+
+  ngOnInit() {
+    this.getCustomerSubscript()
+    this.onQuoteCreating ()
+  }
+
+  getCustomerSubscript(){
+    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
+      this.customer = currentCustomer
+    })
+  }
+
+  onQuoteCreating (){
+    if(this.customer.emailID ===''){
+     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+    }
   }
 
   CheckSubscpnValidity(data: any) {
@@ -44,17 +63,24 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit {
       setTimeout(() => { this.myStepper.selectedIndex = 1; }, 1);
     }
   }
+
   SubmitSubscptn(){
     if (this.subscpnstatus==true) {
       this.childquoteGetquoteAutoSubscription.onSubmit();
-    }
-    else{
-
     }
   }
   SaveQuote(){
     this.childQuoteGetquoteAutoViewquoteComponent.saveQuote();
 
+  }
+
+  ngOnDestroy() {
+    this.customerShareService.setCustomer({
+      emailID: '',
+      firstName: '',
+      lastName: '',
+      phoneNumber: '',
+    })
   }
 
 }

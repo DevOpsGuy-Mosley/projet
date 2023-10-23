@@ -197,7 +197,6 @@
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate4">
-        <!-- <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon> -->
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate4></mat-datepicker>
       
@@ -225,7 +224,6 @@
       />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdate3">
-        <!-- <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon> -->
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate3></mat-datepicker>
 
@@ -422,22 +420,43 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-      *ngIf="this.otherinsurerselection == 'Yes'"
+    class="col-lg-3"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+  >
+    <mat-label>{{ "status" | translate }}</mat-label>
+    <mat-datepicker-toggle matSuffix>
+      <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+    </mat-datepicker-toggle>
+    <mat-select
+      class="list_style"
+      matNativeControl
+      formControlName="ddnStatus"
     >
-      <mat-label>{{ "name_other_insr" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="txt"
-        formControlName="txtNameOtherInsurer"
-      />
-    </mat-form-field>
+     <mat-option class="list_style" *ngFor="let status of leadsStatus; trackBy:handleStatusTrackBy"
+      [value]="status.value">{{status.label | translate}}
+    </mat-option>
+    </mat-select>
+  </mat-form-field>
+   
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+    class="col-lg-3"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+    *ngIf="this.otherinsurerselection == 'Yes'"
+  >
+    <mat-label>{{ "name_other_insr" | translate }}</mat-label>
+    <input
+      matInput
+      placeholder="{{ 'type_here' | translate }}"
+      type="txt"
+      formControlName="txtNameOtherInsurer"
+    />
+  </mat-form-field>
+
     <mat-form-field
       class="col-lg-3"
       appearance="fill"

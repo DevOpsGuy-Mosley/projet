@@ -249,7 +249,12 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
   }
 
   ngOnDestroy() {
-    sessionStorage.removeItem('getquotecustomeremail');
+    this.customerShareService.setCustomer({
+      emailID: '',
+      firstName: '',
+      lastName: '',
+      phoneNumber: '',
+    })
   }
 }
 

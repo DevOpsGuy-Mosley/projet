@@ -206,50 +206,14 @@
             <td>
               <span class="p-column-title">Status</span>
               <span
-                *ngIf="leadsList.status == 'Interested'"
-                style="
-                  background-color: #459dd2;
-                  padding: 7px;
-                  border-radius: 20px;
-                "
-                >{{ displayingStatus(leadsList.status) }}</span
-              >
-              <span
-                *ngIf="leadsList.status == 'Waiting'"
-                style="
-                  background-color: #d9ebf7;
-                  padding: 7px;
-                  border-radius: 20px;
-                "
-                >{{ displayingStatus(leadsList.status) }}</span
-              >
-              <span
-                *ngIf="leadsList.status == 'Reflecting'"
-                style="
-                  background-color: #fff1c6;
-                  padding: 7px;
-                  border-radius: 20px;
-                "
-                >{{ displayingStatus(leadsList.status) }}</span
-              >
-              <span
-                *ngIf="leadsList.status == 'Abandoned'"
-                style="
-                  background-color: #ffbe00;
-                  padding: 7px;
-                  border-radius: 20px;
-                "
-                >{{ displayingStatus(leadsList.status) }}</span
-              >
-              <span
-                *ngIf="leadsList.status == 'Not Interested'"
-                style="
-                  background-color: #ff0000;
-                  padding: 7px;
-                  border-radius: 20px;
-                "
-                >{{ displayingStatus(leadsList.status) }}</span
-              >
+              [ngClass]="{
+                'interested-status':leadsList.status === 'Interested',
+                'waiting-status':leadsList.status === 'Waiting',
+                'reflecting-status':leadsList.status === 'Reflecting',
+                'abondoned-status':leadsList.status === 'Abandoned',
+                'not-interested-status':leadsList.status === 'Not Interested'
+              }"
+                >{{ displayingStatus(leadsList.status) }}</span>
             </td>
 
             <td>

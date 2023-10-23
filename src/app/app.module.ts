@@ -18,6 +18,7 @@ import '@angular/common/locales/global/fr';
 import { AgentModulesModule } from './agent-modules/agent-modules.module';
 import { AuthModule } from './auth/auth.module';
 import { UniversalApiInterceptorService } from './@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
+import { ThousandsSeparatorDirective } from './@core/directives/thousands-separator.directive';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -27,6 +28,7 @@ export function HttpLoaderFactory(http: HttpClient) {
   declarations: [
     AppComponent,
     NotFoundComponent,
+    ThousandsSeparatorDirective
   ],
   imports: [
     AgentModulesModule,
@@ -45,6 +47,9 @@ export function HttpLoaderFactory(http: HttpClient) {
       }
     }),
   ],
+  exports: [
+   ThousandsSeparatorDirective
+],
   providers: [
     { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
     { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
