@@ -47,7 +47,6 @@ import {
 import { UserService } from '&app/@core/services/user-service';
 import { UserModels } from '&app/@shares';
 import { QUOTE_DETAILS } from '&app/@shares/fakeData/qoute-list';
-import { CookieService } from 'ngx-cookie-service';
 
 interface QuoteBuyData {
   customerName: string;
@@ -72,10 +71,6 @@ export class QuoteMngquoteComponent implements OnInit {
 
   customerResp: CustomerResp;
   customerDS: CustomerDS;
-
-  quoteDetailsReq: QuoteDetailsReq = {
-    agentCode: '',
-  };
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
@@ -183,12 +178,9 @@ export class QuoteMngquoteComponent implements OnInit {
     private customerservice: CustomerServiceService,
     private quoteBuyService: QuoteBuyServiceService,
     private route: ActivatedRoute,
-    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos();
-    this.quoteDetailsReq.agentCode = this.agentDtls.codedp;
 
     this.getQoutesList();
 
@@ -198,8 +190,7 @@ export class QuoteMngquoteComponent implements OnInit {
   }
 
   getQoutesList() {
-    this.quoteservice
-      .QuoteList(this.quoteDetailsReq)
+    this.quoteservice.getAgentQuotesByStore()
       .subscribe(async (data) => {
         this.quoteDetailsResp = data;
         this.activecount = this.quoteDetailsResp.activequoteCount;
@@ -207,7 +198,7 @@ export class QuoteMngquoteComponent implements OnInit {
         this.expiredcount = this.quoteDetailsResp.expiredquoteCount;
         this.expiringcount = this.quoteDetailsResp.expiringquoteCount;
         this.convertedcount = this.quoteDetailsResp.convertedquoteCount;
-
+        this.quotenewDetailsList  = this.quoteDetailsResp.quoteDetails
         this.quoteservice.setQuoteDetails(this.quoteDetailsResp);
       });
   }
@@ -272,15 +263,13 @@ export class QuoteMngquoteComponent implements OnInit {
     }
   }
 
-  fnInputSerach(value: any, chkshowall: boolean, dt1: Table) {
+  fnInputSerach(value: string) {
     this.searchinput = value;
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.quoteDetailsList.length == 0) {
-        this.quoteDetailsReq.agentCode = this.agentDtls.codedp;
-
         this.quoteservice
-          .QuoteList(this.quoteDetailsReq)
+          .getAgentQuotesByStore()
           .subscribe(async (data) => {
             this.quoteDetailsResp = data;
             if (this.quoteDetailsResp.apiStatus) {
@@ -297,7 +286,7 @@ export class QuoteMngquoteComponent implements OnInit {
     }
   }
 
-  fnTableRecord(event: any, dt1: Table) {
+  fnTableRecord(event: any) {
     if (this.searchinput.length > 0) {
       let succssmesage = event.filteredValue.length + ' Records Found ';
       this.showTopCenter('success', 'Success', succssmesage);

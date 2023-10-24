@@ -184,7 +184,6 @@ quoteEtudeForm: FormGroup;
   }
 
   onQuoteCreating (){
-
     if(this.customer.emailID ===''){
       const dialogRef = this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
 
@@ -222,7 +221,7 @@ quoteEtudeForm: FormGroup;
         'dobFormControl':['',Validators.required],
         'contlengthFormControl': ['10',Validators.required],
         'exstpolicyFormControl': [''],
-        'contrbtndateFormControl':[''],
+        'contrbtndateFormControl':['',Validators.required],
         'termamtFormControl': [''],
 
         'durationFormControl':  ['5yr', Validators.required],

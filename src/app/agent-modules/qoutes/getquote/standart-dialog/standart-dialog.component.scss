@@ -1,0 +1,32 @@
+.diolog-container {
+  .header-messages {
+    font-family: "AllianzNeo-Semibold" !important;
+    color: #05191b;
+    gap: 4px !important;
+    margin-bottom: 20px;
+    h5 {
+      color: #017d8c;
+      margin-bottom: 25px;
+    }
+  }
+  .form-group {
+    .valide-btn {
+      background-color: #017d8c;
+      color: white;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+      overflow: hidden;
+    }
+
+    .black-btn {
+      background-color: #017d8c;
+      color: white;
+      margin-right: 1.5em;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+      overflow: hidden;
+    }
+  }
+}

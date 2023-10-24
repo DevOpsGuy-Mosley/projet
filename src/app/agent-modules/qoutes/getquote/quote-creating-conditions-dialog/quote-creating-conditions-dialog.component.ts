@@ -24,7 +24,7 @@ export class QuoteCreatingConditionsDialogComponent
   userInfos: UserModels;
   isSelected: boolean = false;
   leadDetailslist: LeadsModels[] = [];
-  customerList: CustomerDetails[] =CUSTOMER ;
+  customerList: CustomerDetails[] = [] ;
   unsubscribe = new Subject();
   customerSelected: CustomerInfos;
 

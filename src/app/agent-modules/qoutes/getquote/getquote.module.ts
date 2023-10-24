@@ -33,6 +33,7 @@ import { QuoteGetquoteAutoSubscriptionComponent } from './quote-getquote-auto-su
 import { QuoteGetquoteAutoViewquoteComponent } from './quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component';
 import { QuoteCreatingConditionsDialogComponent } from './quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
 import { QuoteCustomerStepperComponent } from './quote-customer-stepper/quote-customer-stepper.component';
+import { StandartDialogComponent } from './standart-dialog/standart-dialog.component';
 
 @NgModule({
   declarations: [
@@ -58,6 +59,7 @@ import { QuoteCustomerStepperComponent } from './quote-customer-stepper/quote-cu
     QuoteGetquoteEtudesViewquoteComponent,
     QuoteCreatingConditionsDialogComponent,
     QuoteCustomerStepperComponent,
+    StandartDialogComponent
   ],
   imports: [
     CommonModule,

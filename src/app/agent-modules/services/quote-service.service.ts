@@ -5,11 +5,14 @@ import { ViewAutoQuoteResp, ViewMotorcycleQuoteResp } from '../models/NonLifeQuo
 import { AZProductSubConcludeReq, AZProductSubConcludeResp } from '../models/ProtectaConcludeDS';
 import { QuoteDetailsReq, QuoteDetailsResp, ViewapaQuoteResp, ViewLifeQuoteResp, ViewLifeQuotesReq, ViewprotectaQuoteResp } from '../models/QuotesDS';
 import { ConcludSubsLife } from '../models/subscriptionDS';
+import { BehaviorSubject, Observable, catchError, map, tap, throwError } from 'rxjs';
+import { ApiService } from '&app/@core/services/api.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class QuoteServiceService {
+  quoteEndpoint = "api/Quote";
 
   viewLifeQuoteResp:ViewLifeQuoteResp;
   viewprotectaQuoteResp:ViewprotectaQuoteResp;
@@ -21,25 +24,50 @@ export class QuoteServiceService {
   agentcode:string;
   quoteid:string
 
+  defaultData = {
+    quoteDetails: [],
+    apiStatus: false,
+    totalquoteCount: 0,
+  activequoteCount: 0,
+  expiredquoteCount: 0,
+  expiringquoteCount: 0,
+  convertedquoteCount: 0,}
 
-  constructor(private http: HttpClient) { }
+  agentQuotesSuject = new BehaviorSubject<QuoteDetailsResp>(this.defaultData);
+  agentQuotes$: Observable<QuoteDetailsResp> =
+    this.agentQuotesSuject.asObservable();
 
-  QuoteList(vlue: QuoteDetailsReq) {
+   
 
-    let urls = environment.serverUrl + "api/Quote/GetAgentQuotes";
-    let response = this.http.post<QuoteDetailsResp>(urls, vlue);
-    return response;
+  constructor(private http: HttpClient, private apiService:ApiService) { 
+    this.getAgentQuotes().subscribe()
+  }
+
+  getAgentQuotes(params?: {
+    agentCode: string;
+}) {
+    // let urls = environment.serverUrl + "api/Quote/GetAgentQuotes";
+    // let response = this.http.post<QuoteDetailsResp>(urls, vlue);
+    // return response;
+
+    return this.apiService._post(`${this.quoteEndpoint}/GetAgentQuotes`, params).pipe(
+      map((response: any) => response),
+      catchError((error: any) => throwError(() => new Error(error))),
+      tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes))
+    )
+  }
+
+  getAgentQuotesByStore(): Observable<QuoteDetailsResp> {
+    return this.agentQuotes$.pipe(map((agentQuotes) => agentQuotes));
   }
 
   LifeQuotesView(vlue: ViewLifeQuotesReq) {
-
     let urls = environment.serverUrl + "api/Quote/ViewLifeQuotes";
     let response = this.http.post<ViewLifeQuoteResp>(urls, vlue);
     return response;
   }
 
   ProtectaQuoteView(vlue: ViewLifeQuotesReq) {
-
     let urls = environment.serverUrl + "api/Quote/ViewProtectaQuotes";
     let response = this.http.post<ViewprotectaQuoteResp>(urls, vlue);
     return response;

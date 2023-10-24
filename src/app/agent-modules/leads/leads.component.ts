@@ -43,7 +43,7 @@ export class LeadsComponent implements OnInit {
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
 
-  leadsAllnewList: LeadsModels[] = LEADS_LIST ;
+  leadsAllnewList: LeadsModels[] = [] ;
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(''),

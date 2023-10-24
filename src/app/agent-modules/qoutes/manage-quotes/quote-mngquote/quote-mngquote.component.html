@@ -86,7 +86,7 @@
           'productName',
           'createdDate'
         ]"
-        (onFilter)="fnTableRecord($event, dt1)"
+        (onFilter)="fnTableRecord($event)"
       >
         <ng-template pTemplate="caption">
           <div class="flex">
@@ -99,7 +99,7 @@
                   type="text"
                   [disabled]="visibility"
                   #txtname
-                  (input)="fnInputSerach(txtname.value, true, dt1)"
+                  (input)="fnInputSerach(txtname.value)"
                   (input)="dt1.filterGlobal(txtname.value, 'contains')"
                   placeholder="{{ 'srch_quot_prdct_crtedt' | translate }}"
                 />
@@ -183,7 +183,6 @@
               <span>{{ quoteDetailsList.productName }}</span>
             </td>
             <td>
-              <!-- <span>{{ quoteDetailsList.createdDate }}</span> -->
               <span>{{quoteDetailsList.createdDate | date:'dd-MM-yyyy' }}</span>
             </td>
             <td>

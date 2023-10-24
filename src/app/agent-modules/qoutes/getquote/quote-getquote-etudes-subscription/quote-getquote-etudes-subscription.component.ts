@@ -18,7 +18,7 @@ import { DateAdapter } from '@angular/material/core';
   styleUrls: ['./quote-getquote-etudes-subscription.component.scss'],
   providers: [DatePipe,ValidateDateOfBirthService],
 })
-export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestroy,OnChanges {
+export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestroy {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -78,11 +78,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestr
   ) {
     this.dateAdapter.setLocale('en-GB');
     
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-   const dataChanges = changes
-   console.log("changes",dataChanges)
   }
 
   ngOnInit() {

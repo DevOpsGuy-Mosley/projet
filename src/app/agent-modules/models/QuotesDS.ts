@@ -6,7 +6,7 @@ import { SaveApaQuoteCalcValuesReq } from "./NonLifeQuoteDs";
 export interface QuoteDetailsResp {
     quoteDetails: QuoteDetails[];
     apiStatus: boolean;
-    apiErrorDtls: Errors;
+    // apiErrorDtls: Errors;
     totalquoteCount: number,
   activequoteCount: number,
   expiredquoteCount: number,

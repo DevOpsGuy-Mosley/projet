@@ -1,14 +1,11 @@
 <form
-  [formGroup]="myFormAPASubscription"
-  (ngSubmit)="myFormAPASubscription.valid && onSubmit()"
+  [formGroup]="aPASubscriptionForms"
+  (ngSubmit)="aPASubscriptionForms.valid && onSubmit()"
 >
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-lg-4"
-      appearance="fill"
-    >
+    <mat-form-field class="col-lg-4" appearance="fill">
       <mat-label style="text-align: justify">{{
         "primary_act" | translate
       }}</mat-label>
@@ -19,17 +16,17 @@
         formControlName="primaryactFormControl"
         required
       />
-      <mat-error *ngIf="myFormAPASubscription.get('primaryactFormControl')?.touched &&
-      myFormAPASubscription.get('primaryactFormControl')?.errors">
+      <mat-error
+        *ngIf="
+          aPASubscriptionForms.get('primaryactFormControl')?.touched &&
+          aPASubscriptionForms.get('primaryactFormControl')?.errors
+        "
+      >
         {{ "form_primary_act_warning" | translate }}
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-4"
-      appearance="fill"
-      required
-    >
+    <mat-form-field class="col-lg-4" appearance="fill" required>
       <mat-label>{{ "manual_work" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -55,8 +52,12 @@
           >{{ "tool_expl" | translate }}</mat-option
         >
       </mat-select>
-      <mat-error *ngIf="myFormAPASubscription.get('manualworkFormControl')?.touched &&
-      myFormAPASubscription.get('manualworkFormControl')?.errors">
+      <mat-error
+        *ngIf="
+          aPASubscriptionForms.get('manualworkFormControl')?.touched &&
+          aPASubscriptionForms.get('manualworkFormControl')?.errors
+        "
+      >
         {{ "form_manual_work_warning" | translate }}
       </mat-error>
     </mat-form-field>
@@ -67,9 +68,6 @@
       [hideRequiredMarker]="hideRequired"
     >
       <mat-label>{{ "pro_sport" | translate }}</mat-label>
-      <mat-error *ngIf="myFormAPASubscription.invalid">
-        {{ "req_field" | translate }}
-      </mat-error>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -88,6 +86,15 @@
           "no" | translate
         }}</mat-option>
       </mat-select>
+
+      <mat-error
+        *ngIf="
+          aPASubscriptionForms.get('prosportFormControl')?.touched &&
+          aPASubscriptionForms.get('prosportFormControl')?.errors
+        "
+      >
+        {{ "form_rhetorical_question" | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field
@@ -97,7 +104,7 @@
       [hideRequiredMarker]="hideRequired"
     >
       <mat-label>{{ "illness" | translate }}</mat-label>
-      <mat-error *ngIf="myFormAPASubscription.invalid">
+      <mat-error *ngIf="aPASubscriptionForms.invalid">
         {{ "req_field" | translate }}
       </mat-error>
       <mat-datepicker-toggle matSuffix>
@@ -137,7 +144,7 @@
 
       <mat-error
         *ngIf="
-          myFormAPASubscription
+          aPASubscriptionForms
             .get('deathFormControl')
             ?.hasError('greaterthantenlakh')
         "
@@ -163,7 +170,7 @@
       />
       <mat-error
         *ngIf="
-          myFormAPASubscription
+          aPASubscriptionForms
             .get('disabilityFormControl')
             ?.hasError('greaterthantenlakh')
         "
@@ -189,7 +196,7 @@
       />
       <mat-error
         *ngIf="
-          myFormAPASubscription
+          aPASubscriptionForms
             .get('medexpFormControl')
             ?.hasError('greaterthanonelakh')
         "
@@ -222,8 +229,8 @@
 
       <mat-error
         *ngIf="
-        myFormAPASubscription.get('effdateFormControl')?.touched &&
-        myFormAPASubscription.get('effdateFormControl')?.errors
+          aPASubscriptionForms.get('effdateFormControl')?.touched &&
+          aPASubscriptionForms.get('effdateFormControl')?.errors
         "
       >
         {{ "form_date_warning" | translate }}
@@ -256,7 +263,7 @@
           "no" | translate
         }}</mat-option>
       </mat-select>
-      <mat-error *ngIf="myFormAPASubscription.invalid">
+      <mat-error *ngIf="aPASubscriptionForms.invalid">
         {{ "req_field" | translate }}
       </mat-error>
     </mat-form-field>
@@ -272,7 +279,7 @@
       [hideRequiredMarker]="hideRequired"
     >
       <mat-label>{{ "termination" | translate }}</mat-label>
-      <mat-error *ngIf="myFormAPASubscription.invalid">
+      <mat-error *ngIf="aPASubscriptionForms.invalid">
         {{ "req_field" | translate }}
       </mat-error>
       <mat-datepicker-toggle matSuffix>

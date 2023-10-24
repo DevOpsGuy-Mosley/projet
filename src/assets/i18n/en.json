@@ -1101,5 +1101,8 @@
   "address_warning":"Please enter the address",
   "customer_transfer":"Transfer customer",
   "customer_transfer_label":"Transfer customer to another agent.",
-  "customer_transfer_warning":"Are you sure yu want to transfer this customer ?"
+  "customer_transfer_warning":"Are you sure yu want to transfer this customer ?",
+  "message_infos":"Warning message",
+  "apa_alert_message":"Sports professionals are excluded",
+  "btn_confirm":"confirm"
 }

@@ -1097,5 +1097,8 @@
   "address_warning":"Veuillez saisir l'adresse" ,
    "customer_transfer": "Transférer le client",
    "customer_transfer_label":"Transférer le client à un agent.",
-   "customer_transfer_warning":"Êtes-vous sûr de vouloir transférer ce client ?"
+   "customer_transfer_warning":"Êtes-vous sûr de vouloir transférer ce client ?",
+   "message_infos":"Message d'avertissement",
+   "apa_alert_message":"Les professionnels de sport sont exclus",
+   "btn_confirm":"Confirmer"
 }

@@ -13,11 +13,15 @@ import { CustomerServiceService } from '&app/agent-modules/services/customer-ser
 import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
+import { StandartDialogComponent } from '../standart-dialog/standart-dialog.component';
 
 @Component({
   selector: 'app-quote-getquote-apa-subscription',
@@ -89,19 +93,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     apaQuoteCalcReqObj: this.apaQuoteCalcReq,
   };
 
-  myFormAPASubscription = this.formBuilder.group({
-    primaryactFormControl: new FormControl(''),
-    manualworkFormControl: new FormControl(''),
-    prosportFormControl: new FormControl(''),
-    illnessFormControl: new FormControl(''),
-    deathFormControl: new FormControl(''),
-    disabilityFormControl: new FormControl(''),
-    medexpFormControl: new FormControl(''),
-    effdateFormControl: new FormControl(''),
-    personalaccinsFormControl: new FormControl(''),
-    terminationFormControl: new FormControl(''),
-    reasonFormControl: new FormControl(''),
-  });
+  aPASubscriptionForms: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -111,67 +103,37 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private CustomerService: CustomerServiceService,
     private dateAdapter: DateAdapter<Date>,
-    private userService: UserService
+    private userService: UserService,
+    public dialog: MatDialog
   ) {
     this.dateAdapter.setLocale('en-GB');
   }
 
-  ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+  ngOnInit() {
+    this.handleFormAPASubscription();
+    this.agentDtls = this.userService.getUserInfos();
 
-    this.myFormAPASubscription
-      .get('primaryactFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('manualworkFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('prosportFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('illnessFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('deathFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('disabilityFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('medexpFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('effdateFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('personalaccinsFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('terminationFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription
-      .get('reasonFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormAPASubscription.updateValueAndValidity();
+    this.handeFormInitialisation();
+  }
 
+  handeFormInitialisation() {
     this.minDate = new Date();
-
     this.minDate.setDate(this.minDate.getDate() + 1);
-    this.myFormAPASubscription.patchValue({
+    this.aPASubscriptionForms.patchValue({
       effdateFormControl: this.minDate,
     });
 
-    this.myFormAPASubscription.valueChanges.subscribe((selectedValue) => {
-      if (this.myFormAPASubscription.valid) {
+    this.aPASubscriptionForms.valueChanges.subscribe((selectedValue) => {
+      if (this.aPASubscriptionForms.valid) {
         this.inputChanged.emit(true);
       } else {
         this.inputChanged.emit(false);
       }
     });
 
-    this.myFormAPASubscription.valueChanges.subscribe((form) => {
+    this.aPASubscriptionForms.valueChanges.subscribe((form) => {
       if (form.deathFormControl) {
-        this.myFormAPASubscription.patchValue(
+        this.aPASubscriptionForms.patchValue(
           {
             deathFormControl: this.currencypipe.transform(
               form.deathFormControl.replace(/\D/g, '').replace(/^ +/, ''),
@@ -186,7 +148,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       }
 
       if (form.disabilityFormControl) {
-        this.myFormAPASubscription.patchValue(
+        this.aPASubscriptionForms.patchValue(
           {
             disabilityFormControl: this.currencypipe.transform(
               form.disabilityFormControl.replace(/\D/g, '').replace(/^ +/, ''),
@@ -201,7 +163,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       }
 
       if (form.medexpFormControl) {
-        this.myFormAPASubscription.patchValue(
+        this.aPASubscriptionForms.patchValue(
           {
             medexpFormControl: this.currencypipe.transform(
               form.medexpFormControl.replace(/\D/g, '').replace(/^ +/, ''),
@@ -215,19 +177,33 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         );
       }
     });
+    this.aPASubscriptionForms.patchValue({
+      prosportFormControl:"No"
+    })
+  }
+
+  handleFormAPASubscription() {
+    this.aPASubscriptionForms = this.formBuilder.group({
+      primaryactFormControl: ['', Validators.required],
+      manualworkFormControl: ['', Validators.required],
+      prosportFormControl: ['' ],
+      illnessFormControl: [''],
+      deathFormControl: [''],
+      disabilityFormControl: [''],
+      medexpFormControl: [''],
+      effdateFormControl: [''],
+      personalaccinsFormControl: [''],
+      terminationFormControl: [''],
+      reasonFormControl: [''],
+    });
   }
 
   onProChange(value: string) {
     this.professionalselection = value;
 
-    if (this.professionalselection == 'No') {
-      this.myFormAPASubscription
-        .get('illnessFormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('illnessFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
+    if (this.professionalselection === 'No') {
+    
+      this.aPASubscriptionForms
         .get('deathFormControl')
         ?.setValidators(
           Validators.compose([
@@ -235,10 +211,11 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
             this.nonlifeapaservice.tenLakhFiveCroreValidator(),
           ])
         );
-      this.myFormAPASubscription
+
+      this.aPASubscriptionForms
         .get('deathFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('disabilityFormControl')
         ?.setValidators(
           Validators.compose([
@@ -246,10 +223,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
             this.nonlifeapaservice.tenLakhFiveCroreValidator(),
           ])
         );
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('disabilityFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('medexpFormControl')
         ?.setValidators(
           Validators.compose([
@@ -257,92 +234,30 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
             this.nonlifeapaservice.oneLakhTenLkahValidator(),
           ])
         );
-      this.myFormAPASubscription
-        .get('medexpFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('effdateFormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('effdateFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('personalaccinsFormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('personalaccinsFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('terminationFormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('terminationFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('reasonFormControl')
-        ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('reasonFormControl')
-        ?.updateValueAndValidity();
-    } else if (this.professionalselection == 'Yes') {
-      this.myFormAPASubscription
-        .get('illnessFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('illnessFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('deathFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('deathFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('disabilityFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('disabilityFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('medexpFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('medexpFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('effdateFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('effdateFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('personalaccinsFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('personalaccinsFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('terminationFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('terminationFormControl')
-        ?.updateValueAndValidity();
-      this.myFormAPASubscription
-        .get('reasonFormControl')
-        ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
-        .get('reasonFormControl')
-        ?.updateValueAndValidity();
-      alert('Professional sports are excluded');
-      this.router.navigate(['/Quotes/GetQuote']);
-    }
+    
+    } 
+    else if (this.professionalselection === 'Yes') {
+    
+      const dialogRef=  this.dialog.open(StandartDialogComponent,{ disableClose: true });
+      dialogRef.afterClosed().subscribe(result => {
+    
+        if(result){
+          this.router.navigate(['/Quotes/GetQuote']);
+        }else{
+          this.aPASubscriptionForms.patchValue({
+            prosportFormControl:"No"
+          })
+        }
+      });
+  
+    }     
   }
 
   onIllnessChange(value: string) {
     this.illnessselection = value;
 
     if (this.professionalselection == 'No' && this.illnessselection == 'No') {
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('deathFormControl')
         ?.setValidators(
           Validators.compose([
@@ -350,10 +265,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
             this.nonlifeapaservice.tenLakhFiveCroreValidator(),
           ])
         );
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('deathFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('disabilityFormControl')
         ?.setValidators(
           Validators.compose([
@@ -361,10 +276,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
             this.nonlifeapaservice.tenLakhFiveCroreValidator(),
           ])
         );
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('disabilityFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('medexpFormControl')
         ?.setValidators(
           Validators.compose([
@@ -372,84 +287,84 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
             this.nonlifeapaservice.oneLakhTenLkahValidator(),
           ])
         );
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('medexpFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('effdateFormControl')
         ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('effdateFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('personalaccinsFormControl')
         ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('personalaccinsFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('terminationFormControl')
         ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('terminationFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.updateValueAndValidity();
     } else if (
       this.professionalselection == 'No' &&
       this.illnessselection == 'Yes'
     ) {
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('deathFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('deathFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('disabilityFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('disabilityFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('medexpFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('medexpFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('effdateFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('effdateFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('personalaccinsFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('personalaccinsFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('terminationFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('terminationFormControl')
         ?.updateValueAndValidity();
 
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('illnessFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.updateValueAndValidity();
-      alert(
-        'For cases of serious or chronic illnesses or Permanent or Total Disability, a client advisor will contact you to finalize your request'
-      );
-      this.router.navigate(['/Quotes/GetQuote']);
+      // alert(
+      //   'For cases of serious or chronic illnesses or Permanent or Total Disability, a client advisor will contact you to finalize your request'
+      // );
+      // this.router.navigate(['/Quotes/GetQuote']);
     }
   }
 
@@ -461,16 +376,16 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.illnessselection == 'No' &&
       this.insuranceselection == 'Yes'
     ) {
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('terminationFormControl')
         ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('terminationFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.setValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.updateValueAndValidity();
     } else if (
@@ -478,16 +393,16 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.illnessselection == 'No' &&
       this.insuranceselection == 'No'
     ) {
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('terminationFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('terminationFormControl')
         ?.updateValueAndValidity();
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.updateValueAndValidity();
     }
@@ -508,17 +423,17 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.insuranceselection == 'Yes' &&
       this.reasonselection == 'No'
     ) {
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.removeValidators([Validators.required]);
-      this.myFormAPASubscription
+      this.aPASubscriptionForms
         .get('reasonFormControl')
         ?.updateValueAndValidity();
     }
   }
 
   async onSubmit() {
-    if (this.myFormAPASubscription.valid) {
+    if (this.aPASubscriptionForms.valid) {
       this.apaQuoteCalcReq.agentEmail = this.agentDtls.nameid;
       if (sessionStorage.getItem('getquotecustomeremail') != null) {
         this.apaQuoteCalcReq.customerEmail =
@@ -526,7 +441,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         this.apaQuoteCalcReq.inputsAPAObj.email =
           sessionStorage.getItem('getquotecustomeremail') || '';
       } else if (sessionStorage.getItem('getquotecustomeremail') == null) {
-      
         this.apaQuoteCalcReq.customerEmail = this.agentDtls.nameid;
         this.apaQuoteCalcReq.inputsAPAObj.email = this.agentDtls.nameid;
       }
@@ -535,27 +449,27 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         this.CustomerService.getDob();
 
       this.apaQuoteCalcReq.inputsAPAObj.mainActivity =
-        this.myFormAPASubscription.value.primaryactFormControl;
+        this.aPASubscriptionForms.value.primaryactFormControl;
 
       if (
-        this.myFormAPASubscription.value.manualworkFormControl ==
+        this.aPASubscriptionForms.value.manualworkFormControl ==
         'None even occasional'
       ) {
         this.apaQuoteCalcReq.inputsAPAObj.categorySP =
           SocioProfessionalCategory.CLASS1;
       } else if (
-        this.myFormAPASubscription.value.manualworkFormControl == 'Occasional'
+        this.aPASubscriptionForms.value.manualworkFormControl == 'Occasional'
       ) {
         this.apaQuoteCalcReq.inputsAPAObj.categorySP =
           SocioProfessionalCategory.CLASS2;
       } else if (
-        this.myFormAPASubscription.value.manualworkFormControl ==
+        this.aPASubscriptionForms.value.manualworkFormControl ==
         'With heavy mechanical tools'
       ) {
         this.apaQuoteCalcReq.inputsAPAObj.categorySP =
           SocioProfessionalCategory.CLASS3;
       } else if (
-        this.myFormAPASubscription.value.manualworkFormControl ==
+        this.aPASubscriptionForms.value.manualworkFormControl ==
         'With heavy tools, explosives, scaffolding, crane'
       ) {
         this.apaQuoteCalcReq.inputsAPAObj.categorySP =
@@ -563,38 +477,36 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       }
 
       let prosportFormControl: boolean = false;
-      if (this.myFormAPASubscription.value.prosportFormControl == 'No') {
+      if (this.aPASubscriptionForms.value.prosportFormControl == 'No') {
         prosportFormControl = false;
         this.apaQuoteCalcReq.inputsAPAObj.manualWork =
-          this.myFormAPASubscription.value.illnessFormControl;
+          this.aPASubscriptionForms.value.illnessFormControl;
         var number = Number(
-          this.myFormAPASubscription.value.deathFormControl.replace(
+          this.aPASubscriptionForms.value.deathFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
         this.apaQuoteCalcReq.inputsAPAObj.deathCapital = number;
         var number = Number(
-          this.myFormAPASubscription.value.disabilityFormControl.replace(
+          this.aPASubscriptionForms.value.disabilityFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
         this.apaQuoteCalcReq.inputsAPAObj.disabilityCapital = number;
         var number = Number(
-          this.myFormAPASubscription.value.medexpFormControl.replace(
+          this.aPASubscriptionForms.value.medexpFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
         this.apaQuoteCalcReq.inputsAPAObj.medicalFees = number;
         this.apaQuoteCalcReq.inputsAPAObj.effectiveDate =
-          this.myFormAPASubscription.value.effdateFormControl;
+          this.aPASubscriptionForms.value.effdateFormControl;
         this.apaQuoteCalcReq.inputsAPAObj.historiqueCouverture =
-          this.myFormAPASubscription.value.personalaccinsFormControl;
-      } else if (
-        this.myFormAPASubscription.value.prosportFormControl == 'Yes'
-      ) {
+          this.aPASubscriptionForms.value.personalaccinsFormControl;
+      } else if (this.aPASubscriptionForms.value.prosportFormControl == 'Yes') {
         prosportFormControl = true;
         this.apaQuoteCalcReq.inputsAPAObj.deathCapital = 0;
         this.apaQuoteCalcReq.inputsAPAObj.disabilityCapital = 0;
@@ -605,34 +517,34 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.apaQuoteCalcReq.inputsAPAObj.sportPratice = prosportFormControl;
 
       let illnessFormControl: boolean = false;
-      if (this.myFormAPASubscription.value.illnessFormControl == 'No') {
+      if (this.aPASubscriptionForms.value.illnessFormControl == 'No') {
         illnessFormControl = false;
         var number = Number(
-          this.myFormAPASubscription.value.deathFormControl.replace(
+          this.aPASubscriptionForms.value.deathFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
         this.apaQuoteCalcReq.inputsAPAObj.deathCapital = number;
         var number = Number(
-          this.myFormAPASubscription.value.disabilityFormControl.replace(
+          this.aPASubscriptionForms.value.disabilityFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
         this.apaQuoteCalcReq.inputsAPAObj.disabilityCapital = number;
         var number = Number(
-          this.myFormAPASubscription.value.medexpFormControl.replace(
+          this.aPASubscriptionForms.value.medexpFormControl.replace(
             /[^0-9\.]+/g,
             ''
           )
         );
         this.apaQuoteCalcReq.inputsAPAObj.medicalFees = number;
         this.apaQuoteCalcReq.inputsAPAObj.effectiveDate =
-          this.myFormAPASubscription.value.effdateFormControl;
+          this.aPASubscriptionForms.value.effdateFormControl;
         this.apaQuoteCalcReq.inputsAPAObj.historiqueCouverture =
-          this.myFormAPASubscription.value.personalaccinsFormControl;
-      } else if (this.myFormAPASubscription.value.illnessFormControl == 'Yes') {
+          this.aPASubscriptionForms.value.personalaccinsFormControl;
+      } else if (this.aPASubscriptionForms.value.illnessFormControl == 'Yes') {
         illnessFormControl = true;
         this.apaQuoteCalcReq.inputsAPAObj.deathCapital = 0;
         this.apaQuoteCalcReq.inputsAPAObj.disabilityCapital = 0;
@@ -643,12 +555,12 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.apaQuoteCalcReq.inputsAPAObj.manualWork = illnessFormControl;
 
       let personalaccinsFormControl: boolean = false;
-      if (this.myFormAPASubscription.value.personalaccinsFormControl == 'Yes') {
+      if (this.aPASubscriptionForms.value.personalaccinsFormControl == 'Yes') {
         personalaccinsFormControl = true;
         this.apaQuoteCalcReq.inputsAPAObj.resiliationContrat =
-          this.myFormAPASubscription.value.terminationFormControl;
+          this.aPASubscriptionForms.value.terminationFormControl;
       } else if (
-        this.myFormAPASubscription.value.personalaccinsFormControl == 'No'
+        this.aPASubscriptionForms.value.personalaccinsFormControl == 'No'
       ) {
         personalaccinsFormControl = false;
         this.apaQuoteCalcReq.inputsAPAObj.raisonresiliation =
@@ -658,41 +570,41 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         personalaccinsFormControl;
 
       let terminationFormControl: boolean = false;
-      if (this.myFormAPASubscription.value.terminationFormControl == 'Yes') {
+      if (this.aPASubscriptionForms.value.terminationFormControl == 'Yes') {
         terminationFormControl = true;
         if (
-          this.myFormAPASubscription.value.reasonFormControl ==
+          this.aPASubscriptionForms.value.reasonFormControl ==
           'Significant loss experience'
         ) {
           this.apaQuoteCalcReq.inputsAPAObj.raisonresiliation =
             ReasonForAPAInsuCancelation.RAISON1.toString();
         } else if (
-          this.myFormAPASubscription.value.reasonFormControl ==
+          this.aPASubscriptionForms.value.reasonFormControl ==
           'Aggravation of risk'
         ) {
           this.apaQuoteCalcReq.inputsAPAObj.raisonresiliation =
             ReasonForAPAInsuCancelation.RAISON2.toString();
         } else if (
-          this.myFormAPASubscription.value.reasonFormControl ==
+          this.aPASubscriptionForms.value.reasonFormControl ==
           'Change of domicile'
         ) {
           this.apaQuoteCalcReq.inputsAPAObj.raisonresiliation =
             ReasonForAPAInsuCancelation.RAISON3.toString();
         } else if (
-          this.myFormAPASubscription.value.reasonFormControl ==
+          this.aPASubscriptionForms.value.reasonFormControl ==
           'Change of activity'
         ) {
           this.apaQuoteCalcReq.inputsAPAObj.raisonresiliation =
             ReasonForAPAInsuCancelation.RAISON4.toString();
         } else if (
-          this.myFormAPASubscription.value.reasonFormControl ==
+          this.aPASubscriptionForms.value.reasonFormControl ==
           'Disappearance of the insured risk'
         ) {
           this.apaQuoteCalcReq.inputsAPAObj.raisonresiliation =
             ReasonForAPAInsuCancelation.RAISON5.toString();
         }
       } else if (
-        this.myFormAPASubscription.value.terminationFormControl == 'No'
+        this.aPASubscriptionForms.value.terminationFormControl == 'No'
       ) {
         terminationFormControl = false;
         this.apaQuoteCalcReq.inputsAPAObj.raisonresiliation =
@@ -702,7 +614,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.apaQuoteCalcReq.inputsAPAObj.resiliationContrat =
         terminationFormControl;
 
-      let effdt: Date = this.myFormAPASubscription.value.effdateFormControl;
+      let effdt: Date = this.aPASubscriptionForms.value.effdateFormControl;
       this.apaQuoteCalcReq.inputsAPAObj.effectiveDate =
         this.datepipe.transform(effdt, 'yyyy-MM-dd') || '';
     }
@@ -717,27 +629,27 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     });
 
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.mainActivity =
-      this.myFormAPASubscription.value.primaryactFormControl;
+      this.aPASubscriptionForms.value.primaryactFormControl;
 
     if (
-      this.myFormAPASubscription.value.manualworkFormControl ==
+      this.aPASubscriptionForms.value.manualworkFormControl ==
       'None even occasional'
     ) {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.categorySP =
         SocioProfessionalCategory.CLASS1;
     } else if (
-      this.myFormAPASubscription.value.manualworkFormControl == 'Occasional'
+      this.aPASubscriptionForms.value.manualworkFormControl == 'Occasional'
     ) {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.categorySP =
         SocioProfessionalCategory.CLASS2;
     } else if (
-      this.myFormAPASubscription.value.manualworkFormControl ==
+      this.aPASubscriptionForms.value.manualworkFormControl ==
       'With heavy mechanical tools'
     ) {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.categorySP =
         SocioProfessionalCategory.CLASS3;
     } else if (
-      this.myFormAPASubscription.value.manualworkFormControl ==
+      this.aPASubscriptionForms.value.manualworkFormControl ==
       'With heavy tools, explosives, scaffolding, crane'
     ) {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.categorySP =
@@ -745,12 +657,12 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     }
 
     let prosportFormControl: boolean = false;
-    if (this.myFormAPASubscription.value.prosportFormControl == 'No') {
+    if (this.aPASubscriptionForms.value.prosportFormControl == 'No') {
       prosportFormControl = false;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.manualWork =
-        this.myFormAPASubscription.value.illnessFormControl;
+        this.aPASubscriptionForms.value.illnessFormControl;
       var number = Number(
-        this.myFormAPASubscription.value.deathFormControl.replace(
+        this.aPASubscriptionForms.value.deathFormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
@@ -758,7 +670,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.deathCapital =
         number;
       var number = Number(
-        this.myFormAPASubscription.value.disabilityFormControl.replace(
+        this.aPASubscriptionForms.value.disabilityFormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
@@ -766,7 +678,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.disabilityCapital =
         number;
       var number = Number(
-        this.myFormAPASubscription.value.medexpFormControl.replace(
+        this.aPASubscriptionForms.value.medexpFormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
@@ -774,10 +686,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.medicalFees =
         number;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.effectiveDate =
-        this.myFormAPASubscription.value.effdateFormControl;
+        this.aPASubscriptionForms.value.effdateFormControl;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.historiqueCouverture =
-        this.myFormAPASubscription.value.personalaccinsFormControl;
-    } else if (this.myFormAPASubscription.value.prosportFormControl == 'Yes') {
+        this.aPASubscriptionForms.value.personalaccinsFormControl;
+    } else if (this.aPASubscriptionForms.value.prosportFormControl == 'Yes') {
       prosportFormControl = true;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.deathCapital = 0;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.disabilityCapital = 0;
@@ -792,10 +704,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       prosportFormControl;
 
     let illnessFormControl: boolean = false;
-    if (this.myFormAPASubscription.value.illnessFormControl == 'No') {
+    if (this.aPASubscriptionForms.value.illnessFormControl == 'No') {
       illnessFormControl = false;
       var number = Number(
-        this.myFormAPASubscription.value.deathFormControl.replace(
+        this.aPASubscriptionForms.value.deathFormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
@@ -803,7 +715,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.deathCapital =
         number;
       var number = Number(
-        this.myFormAPASubscription.value.disabilityFormControl.replace(
+        this.aPASubscriptionForms.value.disabilityFormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
@@ -811,7 +723,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.disabilityCapital =
         number;
       var number = Number(
-        this.myFormAPASubscription.value.medexpFormControl.replace(
+        this.aPASubscriptionForms.value.medexpFormControl.replace(
           /[^0-9\.]+/g,
           ''
         )
@@ -819,10 +731,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.medicalFees =
         number;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.effectiveDate =
-        this.myFormAPASubscription.value.effdateFormControl;
+        this.aPASubscriptionForms.value.effdateFormControl;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.historiqueCouverture =
-        this.myFormAPASubscription.value.personalaccinsFormControl;
-    } else if (this.myFormAPASubscription.value.illnessFormControl == 'Yes') {
+        this.aPASubscriptionForms.value.personalaccinsFormControl;
+    } else if (this.aPASubscriptionForms.value.illnessFormControl == 'Yes') {
       illnessFormControl = true;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.deathCapital = 0;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.disabilityCapital = 0;
@@ -836,12 +748,12 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       illnessFormControl;
 
     let personalaccinsFormControl: boolean = false;
-    if (this.myFormAPASubscription.value.personalaccinsFormControl == 'Yes') {
+    if (this.aPASubscriptionForms.value.personalaccinsFormControl == 'Yes') {
       personalaccinsFormControl = true;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.resiliationContrat =
-        this.myFormAPASubscription.value.terminationFormControl;
+        this.aPASubscriptionForms.value.terminationFormControl;
     } else if (
-      this.myFormAPASubscription.value.personalaccinsFormControl == 'No'
+      this.aPASubscriptionForms.value.personalaccinsFormControl == 'No'
     ) {
       personalaccinsFormControl = false;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.raisonresiliation =
@@ -851,42 +763,40 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       personalaccinsFormControl;
 
     let terminationFormControl: boolean = false;
-    if (this.myFormAPASubscription.value.terminationFormControl == 'Yes') {
+    if (this.aPASubscriptionForms.value.terminationFormControl == 'Yes') {
       terminationFormControl = true;
       if (
-        this.myFormAPASubscription.value.reasonFormControl ==
+        this.aPASubscriptionForms.value.reasonFormControl ==
         'Significant loss experience'
       ) {
         this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.raisonresiliation =
           ReasonForAPAInsuCancelation.RAISON1.toString();
       } else if (
-        this.myFormAPASubscription.value.reasonFormControl ==
+        this.aPASubscriptionForms.value.reasonFormControl ==
         'Aggravation of risk'
       ) {
         this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.raisonresiliation =
           ReasonForAPAInsuCancelation.RAISON2.toString();
       } else if (
-        this.myFormAPASubscription.value.reasonFormControl ==
+        this.aPASubscriptionForms.value.reasonFormControl ==
         'Change of domicile'
       ) {
         this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.raisonresiliation =
           ReasonForAPAInsuCancelation.RAISON3.toString();
       } else if (
-        this.myFormAPASubscription.value.reasonFormControl ==
+        this.aPASubscriptionForms.value.reasonFormControl ==
         'Change of activity'
       ) {
         this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.raisonresiliation =
           ReasonForAPAInsuCancelation.RAISON4.toString();
       } else if (
-        this.myFormAPASubscription.value.reasonFormControl ==
+        this.aPASubscriptionForms.value.reasonFormControl ==
         'Disappearance of the insured risk'
       ) {
         this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.raisonresiliation =
           ReasonForAPAInsuCancelation.RAISON5.toString();
       }
-    } else if (
-      this.myFormAPASubscription.value.terminationFormControl == 'No'
-    ) {
+    } else if (this.aPASubscriptionForms.value.terminationFormControl == 'No') {
       terminationFormControl = false;
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.raisonresiliation =
         ReasonForAPAInsuCancelation.DEFAULT.toString();
@@ -895,7 +805,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.resiliationContrat =
       terminationFormControl;
 
-    let effdt: Date = this.myFormAPASubscription.value.effdateFormControl;
+    let effdt: Date = this.aPASubscriptionForms.value.effdateFormControl;
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.effectiveDate =
       this.datepipe.transform(effdt, 'yyyy-MM-dd') || '';
     this.nonlifeapaservice.setSaveQuote(this.saveApaQuoteCalcValuesReq);
