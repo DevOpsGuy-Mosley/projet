@@ -20,7 +20,7 @@ import { OTHER_PRODUCT_LIST, PRODUCTS_LIST } from '&app/agent-modules';
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 import { CustomerShareService } from '&app/@shares';
 import { ProductsService } from '&app/agent-modules/services/products.service';
-import { Subject, take, takeUntil } from 'rxjs';
+import { Subject, takeUntil } from 'rxjs';
 import { CountryModel } from '&app/agent-modules/models/country.model';
 import { customerStatus } from '&app/@core/utils/status';
 
@@ -107,7 +107,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.dateAdapter.setLocale('en-GB');
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.translationService.handleTranslation();
     this.idlead = this.leadsservice.getLeadID();
     this.getAllleadResp = this.leadsservice.getAllLeadsData();

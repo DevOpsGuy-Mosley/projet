@@ -5,8 +5,8 @@ import { LeadsComponent } from './leads.component';
 const routes: Routes = [
   {
     path: '',
-    component: LeadsComponent
-  }
+    component: LeadsComponent,
+  },
 ];
 
 @NgModule({

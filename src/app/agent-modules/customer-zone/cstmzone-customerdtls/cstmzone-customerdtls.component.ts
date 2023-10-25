@@ -27,7 +27,7 @@ import { CustomerTransferComponent } from '../customer-transfer/customer-transfe
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = CUSTOMER;
+  customernewdetails: CustomerDetails[] = [];
 
   loading: boolean = true;
   agentDtls: UserModels;

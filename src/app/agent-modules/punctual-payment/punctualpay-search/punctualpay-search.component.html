@@ -57,7 +57,7 @@
             (selectionChange)="bankNameValue(bankname.value)"
           >
             <mat-option
-              *ngFor="let dropdown of this.dMWAllProductsDetails.bancaProducts"
+              *ngFor="let dropdown of this.dMWAllProductsDetails?.bancaProducts"
               value="{{ dropdown.bankCode }}"
               >{{ dropdown.bankName }}</mat-option
             >

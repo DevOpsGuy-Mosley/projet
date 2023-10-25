@@ -84,6 +84,7 @@ import { CookieService } from 'ngx-cookie-service';
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
     AgentCornerComponent,
+    
   ],
   
   imports: [

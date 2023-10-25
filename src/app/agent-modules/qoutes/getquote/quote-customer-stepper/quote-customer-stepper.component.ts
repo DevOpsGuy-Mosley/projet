@@ -16,7 +16,7 @@ export class QuoteCustomerStepperComponent implements OnInit, OnChanges {
   constructor() {}
 
   ngOnInit(){
-    this.initializeForm()
+    this.initializeForm();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -25,10 +25,10 @@ export class QuoteCustomerStepperComponent implements OnInit, OnChanges {
 
   initializeForm() {
     this.quoteEtudeForm.get('customerEtudesForms')?.setValue({
-      firstName: this.customer.firstName,
-      lastName: this.customer.lastName,
-      emailID:this.customer.emailID,
-      phoneNumber:this.customer.phoneNumber
+      firstName: this.customer?.firstName??"",
+      lastName: this.customer?.lastName??"",
+      emailID:this.customer?.emailID??"",
+      phoneNumber:this.customer?.phoneNumber??""
     })
 }
 

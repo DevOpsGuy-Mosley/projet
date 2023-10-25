@@ -41,6 +41,8 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { RouterModule } from '@angular/router';
 
 import { TableModule } from 'primeng/table';
+import { Error500PagesComponent } from '../components/error500-pages/error500-pages.component';
+import { UniversalApiInterceptorService } from '&app/@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -100,18 +102,19 @@ export const TRANSLATE_MODULES = [
   }),
 ];
 
-// const COMPONENTS_MODULES = [
-//   NavbarComponent,
-//   HeaderbarComponent,
-//   DlgCommonPaymentComponent,
-//   DlgCommonPaymentStatusComponent,
-//   DlgCommonPaymentFailerstatusComponent,
-// ];
+const COMPONENTS_MODULES = [
+  Error500PagesComponent
+  // NavbarComponent,
+  // HeaderbarComponent,
+  // DlgCommonPaymentComponent,
+  // DlgCommonPaymentStatusComponent,
+  // DlgCommonPaymentFailerstatusComponent,
+];
 
 @NgModule({
-  declarations: [],
+  declarations: [...COMPONENTS_MODULES],
   imports: [...MAT_MODULES, ...AUTHER_MODULES, ...TRANSLATE_MODULES],
-  exports: [...MAT_MODULES, ...AUTHER_MODULES],
+  exports: [...MAT_MODULES, ...AUTHER_MODULES, ...COMPONENTS_MODULES],
   providers: [DatePipe],
 })
 export class SharedModule {
@@ -119,14 +122,11 @@ export class SharedModule {
     return {
       ngModule: SharedModule,
 
-      // providers: [
-      //   {
-      //     provide: HTTP_INTERCEPTORS,
-      //     useClass: LoaderInterceptorService,
-      //     multi: true,
-      //   },
-      //   { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
-      // ],
+      providers: [
+        { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
+        { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
+        // { provide: HTTP_INTERCEPTORS, useClass: HandlerErrorInterceptorService, multi: true },
+      ],
     };
   }
 }

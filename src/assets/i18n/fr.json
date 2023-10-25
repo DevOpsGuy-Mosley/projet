@@ -1100,5 +1100,9 @@
    "customer_transfer_warning":"Êtes-vous sûr de vouloir transférer ce client ?",
    "message_infos":"Message d'avertissement",
    "apa_alert_message":"Les professionnels de sport sont exclus",
-   "btn_confirm":"Confirmer"
+   "btn_confirm":"Confirmer",
+   "error500_subtitle":"Vous pouvez contact le service technique",
+   "error500_title":"Erreur serveur.",
+   "Error500Pages":"Allianz"
+
 }

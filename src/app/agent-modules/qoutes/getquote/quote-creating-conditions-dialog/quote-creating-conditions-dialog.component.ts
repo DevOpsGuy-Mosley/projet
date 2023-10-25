@@ -17,14 +17,15 @@ import { Subject, takeUntil } from 'rxjs';
   templateUrl: './quote-creating-conditions-dialog.component.html',
   styleUrls: ['./quote-creating-conditions-dialog.component.scss'],
 })
+
 export class QuoteCreatingConditionsDialogComponent
   implements OnInit, OnDestroy
 {
   isLead: boolean = false;
   userInfos: UserModels;
   isSelected: boolean = false;
-  leadDetailslist: LeadsModels[] = [];
-  customerList: CustomerDetails[] = [] ;
+  leadDetailslist: LeadsModels[] =LEADS_LIST;
+  customerList: CustomerDetails[] = CUSTOMER ;
   unsubscribe = new Subject();
   customerSelected: CustomerInfos;
 
@@ -47,14 +48,15 @@ export class QuoteCreatingConditionsDialogComponent
 
   onChange(event: { value: string }) {
     this.isLead = event.value === 'LEAD';
+    this.isSelected = false
   }
 
   handleSelected(dataSelected: any) {
     this.customerSelected = {
-      firstName: dataSelected.value.firstname,
-      lastName: dataSelected.value.lastname,
-      phoneNumber: dataSelected.value.phone?? dataSelected.value.phoneNumber,
-      emailID: dataSelected.value.email?? dataSelected.value.emailID,
+      firstName: dataSelected.value?.firstname?? dataSelected.value?.firstName,
+      lastName: dataSelected.value?.lastname?? dataSelected.value?.lastName,
+      phoneNumber: dataSelected.value?.phone?? dataSelected.value?.phoneNumber,
+      emailID: dataSelected.value?.email?? dataSelected.value?.emailID,
     };
 
     this.isSelected = dataSelected.value?.email? !!dataSelected.value?.email: !!dataSelected.value?.emailID;

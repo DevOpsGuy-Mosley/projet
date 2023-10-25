@@ -39,17 +39,16 @@ export class PunctualpayStepperComponent implements OnInit {
     private punctualservice: PunctualpayServiceService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.punctualSrchDtlsResp = this.punctualservice.getPunctualPayResponse();
   }
 
   CheckContribution(data: any) {
     this.contribution = data;
-    console.log(data);
   }
 
-  aftersubmit(data: any) {
-    if (data == true) {
+  aftersubmit(data: boolean) {
+    if (data) {
       this.contributionvalue = this.service.fn_gGetContribution();
       this.service.fn_gSetContribution(this.contributionvalue);
 
@@ -69,7 +68,6 @@ export class PunctualpayStepperComponent implements OnInit {
 
   CheckAcceptFlag(data: any) {
     this.chkflag = data;
-    console.log(data);
   }
 
   btnContractInfo() {

@@ -19,6 +19,10 @@ import { AgentModulesModule } from './agent-modules/agent-modules.module';
 import { AuthModule } from './auth/auth.module';
 import { UniversalApiInterceptorService } from './@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
 import { ThousandsSeparatorDirective } from './@core/directives/thousands-separator.directive';
+import { ToastrModule } from 'ngx-toastr';
+import { Error500PagesComponent } from './@shares/components/error500-pages/error500-pages.component';
+import { SharedModule } from './@shares/share/share.module';
+
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -28,7 +32,7 @@ export function HttpLoaderFactory(http: HttpClient) {
   declarations: [
     AppComponent,
     NotFoundComponent,
-    ThousandsSeparatorDirective
+    ThousandsSeparatorDirective,
   ],
   imports: [
     AgentModulesModule,
@@ -39,6 +43,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     HttpClientModule,
     FormsModule,
     BreadcrumbModule,
+    SharedModule.forRoot(),
+    ToastrModule.forRoot(),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -50,11 +56,7 @@ export function HttpLoaderFactory(http: HttpClient) {
   exports: [
    ThousandsSeparatorDirective
 ],
-  providers: [
-    { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
-    { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
-    // { provide: HTTP_INTERCEPTORS, useClass: HandlerErrorInterceptorService, multi: true },
-  ],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule {}

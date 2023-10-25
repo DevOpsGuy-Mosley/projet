@@ -13,9 +13,8 @@ import {
 import { ProductdetailsServiceService } from '&app/agent-modules/services/productdetails-service.service';
 import { PunctualpayServiceService } from '&app/agent-modules/services/punctualpay-service.service';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-punctualpay-search',
@@ -33,7 +32,7 @@ export class PunctualpaySearchComponent implements OnInit {
   productType: string;
 
   agentDtls: UserModels;
-  isPunctualPay:boolean = false;
+  isPunctualPay: boolean = false;
 
   dMWProductCatalog: DMWProductCatalog[] = [];
 
@@ -61,25 +60,19 @@ export class PunctualpaySearchComponent implements OnInit {
   };
   punctualSrchDtlsResp: PunctualSrchDtlsResp;
 
-  fGpunctualPaySearch = this.formBuilder.group({
-    ddnBank: new FormControl(''),
-    ddnProductType: new FormControl(''),
-    ddnBankName: new FormControl(''),
-    ddnProductNmae: new FormControl(''),
-    ddnProductNmae2: new FormControl(''),
-    txtContractNo: new FormControl(''),
-  });
+  fGpunctualPaySearch: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
     private punctualservice: PunctualpayServiceService,
     private userService: UserService,
-    private productdetailsServiceService: ProductdetailsServiceService,
+    private productdetailsServiceService: ProductdetailsServiceService
   ) {}
 
-  ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+  ngOnInit() {
+    this.handleFGpunctualPaySearch();
+    this.agentDtls = this.userService.getUserInfos();
     this.getDmwAllProductsDetails();
   }
 
@@ -96,28 +89,28 @@ export class PunctualpaySearchComponent implements OnInit {
   bankNameValue(value: any) {
     const bankvalue = value;
     this.dMWAllProductsDetails.bancaProducts.forEach((element) => {
-      if (element.bankCode == bankvalue) {
+      if (element.bankCode === bankvalue) {
         this.arrtypepdt = [];
         this.arrnamepdt = [];
 
         this.productCatalog = element.catalog;
 
-        if (this.productCatalog.accident.length != 0) {
+        if (this.productCatalog.accident.length !== 0) {
           this.arrtypepdt.push('ACCIDENT');
         }
-        if (this.productCatalog.auto.length != 0) {
+        if (this.productCatalog.auto.length !== 0) {
           this.arrtypepdt.push('AUTO');
         }
-        if (this.productCatalog.funeral.length != 0) {
+        if (this.productCatalog.funeral.length !== 0) {
           this.arrtypepdt.push('FUNERAL');
         }
-        if (this.productCatalog.habitation.length != 0) {
+        if (this.productCatalog.habitation.length !== 0) {
           this.arrtypepdt.push('HABITATION');
         }
-        if (this.productCatalog.moto.length != 0) {
+        if (this.productCatalog.moto.length !== 0) {
           this.arrtypepdt.push('MOTO');
         }
-        if (this.productCatalog.saving.length != 0) {
+        if (this.productCatalog.saving.length !== 0) {
           this.arrtypepdt.push('SAVING');
         }
         this.setDropdownPdt(this.fGpunctualPaySearch.value.ddnProduct);
@@ -134,42 +127,42 @@ export class PunctualpaySearchComponent implements OnInit {
     this.arrnamepdt = [];
 
     this.productCatalog.accident.forEach((element) => {
-      if (element.category == pdttype) {
+      if (element.category === pdttype) {
         this.arrnamepdt.push(element.productName);
         this.pdtcode = element.productCode;
         sessionStorage.setItem('pdtcode', this.pdtcode.toString());
       }
     });
     this.productCatalog.auto.forEach((element) => {
-      if (element.category == pdttype) {
+      if (element.category === pdttype) {
         this.arrnamepdt.push(element.productName);
         this.pdtcode = element.productCode;
         sessionStorage.setItem('pdtcode', this.pdtcode.toString());
       }
     });
     this.productCatalog.funeral.forEach((element) => {
-      if (element.category == pdttype) {
+      if (element.category === pdttype) {
         this.arrnamepdt.push(element.productName);
         this.pdtcode = element.productCode;
         sessionStorage.setItem('pdtcode', this.pdtcode.toString());
       }
     });
     this.productCatalog.habitation.forEach((element) => {
-      if (element.category == pdttype) {
+      if (element.category === pdttype) {
         this.arrnamepdt.push(element.productName);
         this.pdtcode = element.productCode;
         sessionStorage.setItem('pdtcode', this.pdtcode.toString());
       }
     });
     this.productCatalog.moto.forEach((element) => {
-      if (element.category == pdttype) {
+      if (element.category === pdttype) {
         this.arrnamepdt.push(element.productName);
         this.pdtcode = element.productCode;
         sessionStorage.setItem('pdtcode', this.pdtcode.toString());
       }
     });
     this.productCatalog.saving.forEach((element) => {
-      if (element.category == pdttype) {
+      if (element.category === pdttype) {
         this.arrnamepdt.push(element.productName);
         this.pdtcode = element.productCode;
         sessionStorage.setItem('pdtcode', this.pdtcode.toString());
@@ -180,78 +173,81 @@ export class PunctualpaySearchComponent implements OnInit {
   bankContractValue(bankvalue: string) {
     this.valuebank = bankvalue;
 
-    if (this.valuebank == 'false') {
-      if (this.dMWAllProductsDetails.directProducts.accident.length != 0) {
-        this.dMWAllProductsDetails.directProducts.accident.forEach(
+    if (this.valuebank === 'false') {
+      if (this.dMWAllProductsDetails?.directProducts?.accident?.length !== 0) {
+        this.dMWAllProductsDetails?.directProducts?.accident?.forEach(
           (element) => {
-            this.arrnamepdt2.push(element.productName);
+            this.arrnamepdt2?.push(element?.productName);
           }
         );
       }
-      if (this.dMWAllProductsDetails.directProducts.auto.length != 0) {
-        this.dMWAllProductsDetails.directProducts.auto.forEach((element) => {
+
+      if (this.dMWAllProductsDetails?.directProducts?.auto?.length !== 0) {
+        this.dMWAllProductsDetails?.directProducts?.auto?.forEach((element) => {
           this.arrnamepdt2.push(element.productName);
         });
       }
-      if (this.dMWAllProductsDetails.directProducts.funeral.length != 0) {
-        this.dMWAllProductsDetails.directProducts.funeral.forEach((element) => {
+      if (this.dMWAllProductsDetails?.directProducts?.funeral?.length !== 0) {
+        this.dMWAllProductsDetails?.directProducts?.funeral?.forEach((element) => {
           this.arrnamepdt2.push(element.productName);
         });
       }
-      if (this.dMWAllProductsDetails.directProducts.habitation.length != 0) {
-        this.dMWAllProductsDetails.directProducts.habitation.forEach(
+      if (this.dMWAllProductsDetails?.directProducts?.habitation?.length !== 0) {
+        this.dMWAllProductsDetails?.directProducts?.habitation?.forEach(
           (element) => {
-            this.arrnamepdt2.push(element.productName);
+            this.arrnamepdt2?.push(element.productName);
           }
         );
       }
-      if (this.dMWAllProductsDetails.directProducts.moto.length != 0) {
-        this.dMWAllProductsDetails.directProducts.moto.forEach((element) => {
-          this.arrnamepdt2.push(element.productName);
+      if (this.dMWAllProductsDetails?.directProducts?.moto?.length !== 0) {
+        this.dMWAllProductsDetails?.directProducts?.moto?.forEach((element) => {
+          this.arrnamepdt2.push(element?.productName);
         });
       }
-      if (this.dMWAllProductsDetails.directProducts.saving.length != 0) {
-        this.dMWAllProductsDetails.directProducts.saving.forEach((element) => {
-          this.arrnamepdt2.push(element.productName);
+      if (this.dMWAllProductsDetails?.directProducts?.saving?.length !== 0) {
+        this.dMWAllProductsDetails?.directProducts?.saving?.forEach((element) => {
+          this.arrnamepdt2.push(element?.productName);
         });
       }
     }
+    
   }
+
   typeProductValue2(typpdt: string) {
     this.typepdt = typpdt;
 
-  this.dMWAllProductsDetails.directProducts.accident.forEach((element) => {
-      if (element.productName == this.typepdt) {
+    this.dMWAllProductsDetails?.directProducts?.accident?.forEach((element) => {
+      if (element.productName === this.typepdt) {
         this.productType = element.category;
         this.pdtcode = element.productCode;
       }
     });
-    this.dMWAllProductsDetails.directProducts.auto.forEach((element) => {
-      if (element.productName == this.typepdt) {
+    this.dMWAllProductsDetails?.directProducts?.auto.forEach((element) => {
+      if (element.productName === this.typepdt) {
         this.productType = element.category;
         this.pdtcode = element.productCode;
       }
     });
-    this.dMWAllProductsDetails.directProducts.funeral.forEach((element) => {
-      if (element.productName == this.typepdt) {
+    this.dMWAllProductsDetails?.directProducts?.funeral.forEach((element) => {
+      if (element.productName === this.typepdt) {
         this.productType = element.category;
         this.pdtcode = element.productCode;
       }
     });
-    this.dMWAllProductsDetails.directProducts.habitation.forEach((element) => {
-      if (element.productName == this.typepdt) {
+    this.dMWAllProductsDetails?.directProducts?.habitation.forEach((element) => {
+      if (element.productName === this.typepdt) {
         this.productType = element.category;
         this.pdtcode = element.productCode;
       }
     });
-    this.dMWAllProductsDetails.directProducts.moto.forEach((element) => {
-      if (element.productName == this.typepdt) {
+    this.dMWAllProductsDetails?.directProducts?.moto?.forEach((element) => {
+      if (element.productName === this.typepdt) {
         this.productType = element.category;
         this.pdtcode = element.productCode;
       }
     });
-    this.dMWAllProductsDetails.directProducts.saving.forEach((element) => {
-      if (element.productName == this.typepdt) {
+    this.dMWAllProductsDetails?.directProducts?.saving.forEach((element) => {
+      if (element.productName === this.typepdt) {
         this.productType = element.category;
         this.pdtcode = element.productCode;
       }
@@ -267,17 +263,16 @@ export class PunctualpaySearchComponent implements OnInit {
     this.ponctualContractCheckingReq.ponctualContractCheckingDtls.contractNumber =
       this.fGpunctualPaySearch.value.txtContractNo;
 
-    if (this.fGpunctualPaySearch.value.ddnBank == 'true') {
+    if (this.fGpunctualPaySearch.value.ddnBank === 'true') {
       this.ponctualContractCheckingReq.ponctualContractCheckingDtls.isBankSouscriptionContract =
         true;
 
       this.ponctualContractCheckingReq.ponctualContractCheckingDtls.productType =
-        this.fGpunctualPaySearch.value.ddnProductType;
+        this.fGpunctualPaySearch?.value?.ddnProductType;
 
       this.ponctualContractCheckingReq.ponctualContractCheckingDtls.productCode =
-        Number(sessionStorage.getItem('pdtcode'));
-
-    } else if (this.fGpunctualPaySearch.value.ddnBank == 'false') {
+        Number(sessionStorage?.getItem('pdtcode'));
+    } else if (this.fGpunctualPaySearch?.value?.ddnBank === 'false') {
       this.ponctualContractCheckingReq.ponctualContractCheckingDtls.isBankSouscriptionContract =
         false;
 
@@ -296,9 +291,22 @@ export class PunctualpaySearchComponent implements OnInit {
           this.punctualservice.setPunctualPayResponse(
             this.punctualSrchDtlsResp
           );
-          this.router.navigate(['PunctualPayment/PayforThirdParty/PayforThirdPartyStepper']);
-          this.isPunctualPay=true
+          this.router.navigate([
+            'PunctualPayment/PayforThirdParty/PayforThirdPartyStepper',
+          ]);
+          this.isPunctualPay = true;
         }
       });
+  }
+
+  handleFGpunctualPaySearch() {
+    this.fGpunctualPaySearch = this.formBuilder.group({
+      ddnBank: [''],
+      ddnProductType: [''],
+      ddnBankName: [''],
+      ddnProductNmae: [''],
+      ddnProductNmae2: [''],
+      txtContractNo: [''],
+    });
   }
 }

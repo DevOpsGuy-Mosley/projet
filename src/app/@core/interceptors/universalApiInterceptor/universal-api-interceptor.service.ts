@@ -12,6 +12,9 @@ import * as crypto from 'crypto-js';
 import { AuthService } from '&app/Service/auth.service';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
+import { ToastrService } from 'ngx-toastr';
+import { CommonToasterService } from '&app/@core/services/toaster/common-toaster.service';
+
 
 @Injectable({
   providedIn: 'root',
@@ -19,9 +22,11 @@ import { CookieService } from 'ngx-cookie-service';
 export class UniversalApiInterceptorService implements HttpInterceptor {
   constructor(
     public loaderSrvice: BasicLoaderService,
-    private authService:AuthService,
-    private router:Router,
-    private cookieService:CookieService
+    private authService: AuthService,
+    private router: Router,
+    private cookieService: CookieService,
+    private toaster: ToastrService,
+    private commonToasterService: CommonToasterService
   ) {}
 
   intercept(
@@ -31,24 +36,23 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
 
-     const hasAuth = localStorage.getItem("AUTH")
-     const token = this.cookieService.get('CURRENT_USER')
- 
-    if (hasAuth==="IS_AUTHENTICATED" && !!token) {
+    const hasAuth = localStorage.getItem('AUTH');
+    const token = this.cookieService.get('CURRENT_USER');
+
+    if (hasAuth === 'IS_AUTHENTICATED' && !!token) {
       req = req.clone({
         setHeaders: {
           'Content-Type': 'application/json',
         },
       });
-      return next.handle(req)
-      .pipe((s) => this.handleErrors(s, req.url))
-    }else{
-        return next.handle(req).pipe(
-        finalize(
-          ()=>{
-            this.loaderSrvice.isLoading.next(false);
-            this.loaderSrvice.isHeadnavVisible.next(true);
-          }))
+      return next.handle(req).pipe((s) => this.handleErrors(s, req.url));
+    } else {
+      return next.handle(req).pipe(
+        finalize(() => {
+          this.loaderSrvice.isLoading.next(false);
+          this.loaderSrvice.isHeadnavVisible.next(true);
+        })
+      );
     }
   }
 
@@ -58,21 +62,89 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     return source.pipe(
       catchError((error: HttpErrorResponse) => {
-        if (error.status === 401 && !urlPath.includes('/Auth/*')) {
-          return this.handle401();
+        switch (error.status) {
+          case 400:
+            this.commonToasterService.showToast({
+              message:"Mauvaise requête",
+              title: "Erreur: 400",
+              type:'warning',
+            });
+            break;
+            
+          case 401:
+            this.commonToasterService.showToast({
+              message:'Votre session a expiré ou votre token est invalide.',
+              title: "Erreur: 401",
+              type:'warning',
+            });
+            this.handle401();
+          break;
+
+          case 403:
+            this.commonToasterService.showToast({
+              message:"Vous n'êtes pas autorisé à accéder à cette ressource.",
+              title:"Erreur: 403",
+              type:'warning',
+            });
+
+            this.authService.logout();
+          break;
+
+        case 404:
+          this.commonToasterService.showToast({
+            message:"Reponse échec.",
+            title: "Erreur: 404",
+            type:'warning',
+          });
+          break;
+
+          case 422:
+            this.toaster.warning('Reponse échec');
+
+            this.commonToasterService.showToast({
+              message:'Reponse échec.',
+              title: "Erreur: 422",
+              type:'warning',
+            });
+            break;
+
+          case 500:
+            this.commonToasterService.showToast({
+              message:'Erreur serveur',
+              title: "Erreur: 500",
+              type:'warning',
+            });
+            this.router.navigate(['Error500Pages'])
+            break;
+
+          default:
+            this.commonToasterService.showToast({
+              message:'Reponse échec',
+              title: "Erreur",
+              type:'warning',
+            }); 
         }
         return throwError(() => error);
       }),
       finalize(() => {
         this.loaderSrvice.isLoading.next(false);
         this.loaderSrvice.isHeadnavVisible.next(true);
-      }),
+      })
     );
   }
 
+  handleMessage(message: string, type: string, title: string) {
+    const toastData = {
+      message,
+      title,
+      type,
+    };
+    return toastData;
+  }
+
   private handle401(): Observable<HttpEvent<unknown>> {
-   this.authService.logout()
-   this.router.navigate(['Auth/Login'])
+    this.authService.logout();
+    this.router.navigate(['Auth/Login']);
     return EMPTY;
   }
 

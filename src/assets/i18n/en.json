@@ -1104,5 +1104,8 @@
   "customer_transfer_warning":"Are you sure yu want to transfer this customer ?",
   "message_infos":"Warning message",
   "apa_alert_message":"Sports professionals are excluded",
-  "btn_confirm":"confirm"
+  "btn_confirm":"confirm",
+  "error500_subtitle":"You can contact the technical department",
+  "error500_title":"Something went wrong",
+  "Error500Pages":"Allianz"
 }

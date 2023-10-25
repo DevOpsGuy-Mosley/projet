@@ -8,7 +8,7 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import {  FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 
@@ -77,13 +77,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestr
     public formateNumbeService:FormateNumbeService
   ) {
     this.dateAdapter.setLocale('en-GB');
-    
   }
 
   ngOnInit() {
-    this.subscriptionEtudesForms = this.quoteEtudeForm.get('subscriptionEtudesForms') as FormGroup
-    const chiffre= 250000
-    console.log(new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'XOF' }).format(chiffre));
+    this.subscriptionEtudesForms = this.quoteEtudeForm.get('subscriptionEtudesForms') as FormGroup;
 
     if (this.CustomerService.getnavigation === 'lead') {
       if (
@@ -122,11 +119,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent implements OnInit, OnDestr
 
     this.handleInitialFormValues()
   }
-
-  // handleFormateNumber(value:number){
-  //   const newValue = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'XOF' }).format(value)
-  //     return newValue
-  // }
 
 handleInitialFormValues(){
    this.subscriptionEtudesForms?.valueChanges.subscribe((form) => {
