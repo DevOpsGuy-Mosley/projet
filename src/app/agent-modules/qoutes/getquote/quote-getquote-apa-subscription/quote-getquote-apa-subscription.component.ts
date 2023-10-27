@@ -1,5 +1,5 @@
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import {
   InputsAPA,
   ApaQuoteCalcReq,
@@ -68,7 +68,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
   };
 
   apaQuoteCalcResp: ApaQuoteCalcResp;
-  agentDtls: UserModels;
+  agentDtls: UserModule;
   tarificateurAPA: TarificateurAPA = {
     categorySP: '',
     classSP: '',

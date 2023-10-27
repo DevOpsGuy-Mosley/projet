@@ -27,7 +27,7 @@ import {
 } from '&app/agent-modules/models/subscriptionDS';
 import { InfoserviceServiceService } from '&app/agent-modules/services/infoservice-service.service';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -168,7 +168,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   vechDetails: VechDetails;
   vehicleDtls: Vehicle[] = [];
   
-  agentDtls: UserModels
+  agentDtls: UserModule
 
   tempfiles: Files;
   productcode: any;
@@ -189,7 +189,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     this.encodedText = this.quoteBuyService.getEncodetext() || '';
   
     
-    this.getVechDetailsParam.agentID = this.agentDtls.codedp;
+    // this.getVechDetailsParam.agentID = this.agentDtls.codedp;
     let pdtcode: string;
 
     pdtcode = sessionStorage.getItem('prodtcode') || '';

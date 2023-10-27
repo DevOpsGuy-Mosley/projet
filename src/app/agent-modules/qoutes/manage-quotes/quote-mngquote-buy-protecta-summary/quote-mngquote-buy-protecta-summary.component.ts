@@ -39,7 +39,7 @@ import {
 } from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { UserService } from '&app/@core/services/user-service';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -144,7 +144,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     buypolicyDocuments: this.buypolicyDocuments,
     lifeSubscriptionRequestObj: this.lifeSubscriptionRequest,
   };
-  agentDtls: UserModels
+  agentDtls: UserModule
   getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
     customerEmail: '',
     productCode: '',
@@ -338,7 +338,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     }
 
     this.fGprotectaSummary.patchValue({
-      txtAgent: this.agentDtls.codedp,
+      // txtAgent: this.agentDtls.codedp,
       txtTitle: sessionStorage.getItem('title') || '',
       txtFirstname: this.customerResp.customerdetails.firstName,
       txtLastname: this.customerResp.customerdetails.lastName,

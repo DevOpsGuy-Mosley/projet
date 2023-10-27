@@ -1,5 +1,5 @@
 import { UserService } from '&app/@core/services/user-service';
-import { QuotecustomerquryData, UserModels } from '&app/@shares';
+import { QuotecustomerquryData, UserModule } from '&app/@shares';
 import { CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
 import {
   SubmitQueryReq,
@@ -47,7 +47,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   };
   customernewdetails: CustomerDetails[] = [];
 
-  agentDtls: UserModels
+  agentDtls: UserModule
   submitQueryReq: SubmitQueryReq = {
     customerEmail: '',
     agentEmail: '',
@@ -86,7 +86,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   async onSubmit() {
     this.submitdisable = true;
     this.submitQueryReq.agentEmail = this.agentDtls?.nameid;
-    this.submitQueryReq.agentId = this.agentDtls.codedp;
+    // this.submitQueryReq.agentId = this.agentDtls.codedp;
     this.submitQueryReq.customerEmail =
       sessionStorage.getItem('getquotecustomeremail') || '';
     this.submitQueryReq.customerQuery =

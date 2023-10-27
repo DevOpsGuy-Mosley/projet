@@ -1,5 +1,5 @@
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import {
   Payment,
   LifeSubscriptionRequest,
@@ -22,7 +22,7 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   hideRequired: boolean = true;
 
-  agentDtls:UserModels;
+  agentDtls:UserModule;
 
   payment: Payment = {
     paymentID: '',
@@ -86,19 +86,19 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
 
     if (this.productcode == 92) {
       this.myFormBuyAgentInfo.patchValue({
-        agentcodeFormControl: this.agentDtls.codedp,
+        // agentcodeFormControl: this.agentDtls.codedp,
       });
     } else if (this.productcode == 91) {
       this.myFormBuyAgentInfo.patchValue({
-        agentcodeFormControl: this.agentDtls.codedp,
+        // agentcodeFormControl: this.agentDtls.codedp,
       });
     } else if (this.productcode == 12) {
       this.myFormBuyAgentInfo.patchValue({
-        agentcodeFormControl: this.agentDtls.codedp,
+        // agentcodeFormControl: this.agentDtls.codedp,
       });
     } else if (this.productcode == 11) {
       this.myFormBuyAgentInfo.patchValue({
-        agentcodeFormControl: this.agentDtls.codedp,
+        // agentcodeFormControl: this.agentDtls.codedp,
       });
     }
   }

@@ -1,6 +1,6 @@
 
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { BuypolicyDocuments, ApaUnderwriter, Payment, InputApa, GetPolicyContractnoApaReq } from '&app/agent-modules/models/subscriptionDS';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
@@ -62,7 +62,7 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
     inputAPA: this.inputApa,
     quoteid: ''
   }
-  agentDtls: UserModels
+  agentDtls: UserModule
 
   myFormBuyAgentInfo=this.formBuilder.group({
     agentcodeFormControl: new FormControl (''),
@@ -76,7 +76,7 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
   ngOnInit(): void {
     this.agentDtls = this.userService.getUserInfos()
     this.myFormBuyAgentInfo.patchValue({
-    agentcodeFormControl:this.agentDtls.codedp
+    // agentcodeFormControl:this.agentDtls.codedp
    });
 
   }

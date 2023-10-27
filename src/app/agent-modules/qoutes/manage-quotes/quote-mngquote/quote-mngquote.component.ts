@@ -45,7 +45,7 @@ import {
   GetPurchasePolicyDetailsResp,
 } from '&app/agent-modules/models/subscriptionDS';
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { QUOTE_DETAILS } from '&app/@shares/fakeData/qoute-list';
 
 interface QuoteBuyData {
@@ -86,7 +86,7 @@ export class QuoteMngquoteComponent implements OnInit {
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
   viewapaQuoteResp: ViewapaQuoteResp;
 
-  agentDtls: UserModels;
+  agentDtls: UserModule;
   apaQuoteCalcResp: ApaQuoteCalcResp;
   viewAutoQuoteResp: ViewAutoQuoteResp;
   viewMotorcycleQuoteResp: ViewMotorcycleQuoteResp;

@@ -16,7 +16,7 @@ import { TranslationService, translationsStatus } from '&app/@core/utils';
 import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.component';
 import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { LEADS_LIST } from '&app/@shares/fakeData/leadsList';
 
 
@@ -30,7 +30,7 @@ export class LeadsComponent implements OnInit {
   datavisibilty: boolean = false;
   totalLeads: number;
 
-  agentDtls: UserModels
+  agentDtls: UserModule
 
   getAllleadReq: GetAllleadReq = {
     agentCode: '',
@@ -65,7 +65,7 @@ export class LeadsComponent implements OnInit {
   }
 
   getLeadsList(){
-    this.getAllleadReq.agentCode = this.agentDtls.codedp;
+    // this.getAllleadReq.agentCode = this.agentDtls.codedp;
     this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
     this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
       this.getAllleadResp = data;
@@ -84,7 +84,7 @@ export class LeadsComponent implements OnInit {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.leadsList.length == 0) {
-        this.getAllleadReq.agentCode = this.agentDtls.codedp;
+        // this.getAllleadReq.agentCode = this.agentDtls.codedp;
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
         this.leadsservice
           .LeadsList()

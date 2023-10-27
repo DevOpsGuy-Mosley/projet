@@ -34,7 +34,7 @@ import {
 } from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -86,7 +86,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     benfFormControl: new FormControl({ value: '', disabled: true }),
     accptFormControl: new FormControl(false, Validators.pattern('true')),
   });
-  agentDtls: UserModels;
+  agentDtls: UserModule;
   file: Files[] = [
     {
       content: '',
@@ -335,7 +335,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     }
 
     this.myFormBuySummary.patchValue({
-      agentFormControl: this.agentDtls.codedp,
+      // agentFormControl: this.agentDtls.codedp,
       phoneFormControl: this.customerResp.customerdetails.phoneNumber,
       mailFormControl: this.customerResp.customerdetails.emailId,
       genderFormControl: gender,

@@ -20,6 +20,7 @@ import { CommonToasterService } from '&app/@core/services/toaster/common-toaster
   providedIn: 'root',
 })
 export class UniversalApiInterceptorService implements HttpInterceptor {
+  isAuthenticated:boolean= false
   constructor(
     public loaderSrvice: BasicLoaderService,
     private authService: AuthService,
@@ -36,10 +37,11 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
 
-    const hasAuth = localStorage.getItem('AUTH');
-    const token = this.cookieService.get('CURRENT_USER');
+    this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
+      this.isAuthenticated = isLogin;
+    });
 
-    if (hasAuth === 'IS_AUTHENTICATED' && !!token) {
+    if (this.isAuthenticated) {
       req = req.clone({
         setHeaders: {
           'Content-Type': 'application/json',
@@ -62,6 +64,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     return source.pipe(
       catchError((error: HttpErrorResponse) => {
+    
         switch (error.status) {
           case 400:
             this.commonToasterService.showToast({

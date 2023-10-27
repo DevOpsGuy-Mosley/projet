@@ -46,11 +46,8 @@ export class QuoteServiceService {
   getAgentQuotes(params?: {
     agentCode: string;
 }) {
-    // let urls = environment.serverUrl + "api/Quote/GetAgentQuotes";
-    // let response = this.http.post<QuoteDetailsResp>(urls, vlue);
-    // return response;
-
-    return this.apiService._post(`${this.quoteEndpoint}/GetAgentQuotes`, params).pipe(
+  
+    return this.apiService._get(`${this.quoteEndpoint}/GetAgentQuotes`, params).pipe(
       map((response: any) => response),
       catchError((error: any) => throwError(() => new Error(error))),
       tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes))

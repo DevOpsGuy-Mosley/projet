@@ -36,7 +36,7 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -54,7 +54,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   };
   customerResp: CustomerResp;
   customerDS: CustomerDS;
-  agentDetails: UserModels;
+  agentDetails: UserModule;
 
   payment: Payment = {
     paymentID: '',
@@ -347,21 +347,21 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         offernameFormControl: pdtname,
         memfeeFormControl: '10 000',
         operatorfeeFormControl: 0,
-        agencycodeFormControl: this.agentDetails.codeAgency,
+        // agencycodeFormControl: this.agentDetails.codeAgency,
       });
     } else if (this.productcode == 91) {
       this.myFormPaySummary.patchValue({
         offernameFormControl: pdtname,
         memfeeFormControl: '10 000',
         operatorfeeFormControl: 0,
-        agencycodeFormControl: this.agentDetails.codeAgency,
+        // agencycodeFormControl: this.agentDetails.codeAgency,
       });
     } else if (this.productcode == 12) {
       this.myFormPaySummary.patchValue({
         offernameFormControl: pdtname,
         memfeeFormControl: '10 000',
         operatorfeeFormControl: 0,
-        agencycodeFormControl: this.agentDetails.codeAgency,
+        // agencycodeFormControl: this.agentDetails.codeAgency,
       });
     }
 

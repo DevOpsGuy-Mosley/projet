@@ -13,7 +13,7 @@ import {
 } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { Subject, take, takeUntil } from 'rxjs';
-import { CUSTOMER, CustomerShareService, QuotecustomerquryData, UserModels } from '&app/@shares';
+import { CUSTOMER, CustomerShareService, QuotecustomerquryData, UserModule } from '&app/@shares';
 import { UserService } from '&app/@core/services/user-service';
 import { CountriesService } from '&app/agent-modules/services/countries.service';
 import { CountryModel } from '&app/agent-modules/models/country.model';
@@ -30,7 +30,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customernewdetails: CustomerDetails[] = [];
 
   loading: boolean = true;
-  agentDtls: UserModels;
+  agentDtls: UserModule;
 
   datavisibilty: boolean = false;
   searchinput: string = '';
@@ -108,7 +108,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       this.datavisibilty = true;
       if (this.customerdetails.length == 0) {
   
-        this.CustomerService.CustomerList().subscribe(
+        this.CustomerService.getCustomersByStore().subscribe(
           async (data) => {
             this.customerdetails = data;
             this.customernewdetails = this.customerdetails;

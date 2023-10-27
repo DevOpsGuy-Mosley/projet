@@ -6,10 +6,11 @@ import { MenuItem } from 'primeng/api';
 import { filter } from 'rxjs';
 import { BasicLoaderService } from 'src/app/interceptor/basic-loader.service';
 import { NavbarServiceService } from '../services/navbar-service.service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { Language } from '../models/user.models';
 import { TokenStorageService } from '&app/@core/services';
 import { UserService } from '&app/@core/services/user-service';
+import { AuthService } from '&app/Service/auth.service';
 
 @Component({
   selector: 'app-headerbar',
@@ -25,7 +26,7 @@ export class HeaderbarComponent implements OnInit {
   lag: Language[];
   slctdLang: string = '';
   languageSlected: string;
- userInfos:UserModels
+ userInfos:UserModule
 
   constructor(
     private translate: TranslateService,
@@ -34,7 +35,8 @@ export class HeaderbarComponent implements OnInit {
     private navService: NavbarServiceService,
     public loaderSrvice: BasicLoaderService,
     private tokenStorageService: TokenStorageService,
-    private userService:UserService
+    private userService:UserService,
+    private authService:AuthService
   ) {}
 
   ngOnInit(){
@@ -71,8 +73,9 @@ export class HeaderbarComponent implements OnInit {
  
 
   btnLogout() {
+    this.authService.logout()
     this.tokenStorageService.removeTokens()
-    sessionStorage.removeItem('agentdetails');
+    
   }
 
   LangChange(lang: string) {

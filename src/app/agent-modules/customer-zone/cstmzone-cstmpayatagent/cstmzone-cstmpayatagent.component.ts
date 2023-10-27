@@ -9,7 +9,7 @@ import { CstmzoneCstmpayatagentSuccessmsgComponent } from '../cstmzone-cstmpayat
 
 import { SubscriptionServiceService } from '&app/agent-modules/services/subscription-service.service';
 import { CheckAgencyPolicyReq, CheckAgencyPolicyResp, PaymentUpdateAgencyReq, PaymentUpdateAgencyResp } from '&app/agent-modules/models/subscriptionDS';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -33,7 +33,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     checkAgencyPolicyRespobj: new CheckAgencyPolicyResp(),
     date: '',
   };
-  agentDetails:UserModels;
+  agentDetails:UserModule;
   paymentUpdateAgencyResp: PaymentUpdateAgencyResp;
 
   hideform: boolean = false;
@@ -78,7 +78,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     this.agentDetails = this.userService.getUserInfos()
     
     this.myFormCstmPayAtAgent.patchValue({
-      agencycodeFormControl: this.agentDetails.codeAgency,
+      // agencycodeFormControl: this.agentDetails.codeAgency,
     });
   }
 
@@ -88,7 +88,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     this.proceeddisable = true;
     this.paymentUpdateAgencyReq.checkAgencyPolicyRespobj =
       this.checkAgencyPolicyResp;
-    this.paymentUpdateAgencyReq.codeAgency = this.agentDetails.codeAgency;
+    // this.paymentUpdateAgencyReq.codeAgency = this.agentDetails.codeAgency;
     this.paymentUpdateAgencyReq.reciptID =
       this.myFormCstmPayAtAgent.value.receiptidFormControl;
     this.paymentUpdateAgencyReq.methodePayment =
@@ -135,7 +135,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     this.myFormCstmPayAtAgent.reset();
 
     this.myFormCstmPayAtAgent.patchValue({
-      agencycodeFormControl: this.agentDetails.codeAgency,
+      // agencycodeFormControl: this.agentDetails.codeAgency,
     });
 
     this.checkAgencyPolicyReq.agentID = 0;

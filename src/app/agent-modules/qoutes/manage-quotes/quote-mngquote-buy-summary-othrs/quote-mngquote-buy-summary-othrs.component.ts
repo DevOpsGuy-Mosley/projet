@@ -33,7 +33,7 @@ import {
   Insured,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { UserModels } from "&app/@shares";
+import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { CookieService } from "ngx-cookie-service";
 
@@ -72,7 +72,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   signfilename: string = "Sélectionnez le fichier";
   idfile: Files;
   artblBenificiary: Beneficiary[] = [];
-  agentDtls:UserModels;
+  agentDtls:UserModule;
   payment: Payment = {
     paymentID: "",
     amount: 0,
@@ -313,7 +313,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
       }
 
       this.myFormBuySummary.patchValue({
-        agentFormControl: this.agentDtls.codedp,
+        // agentFormControl: this.agentDtls.codedp,
         titleFormControl: sessionStorage.getItem("title") || "",
         firstnameFormControl: this.customerResp.customerdetails.firstName,
         lastnameFormControl: this.customerResp.customerdetails.lastName,

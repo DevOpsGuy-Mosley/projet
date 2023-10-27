@@ -15,7 +15,7 @@ import {
 } from '&app/agent-modules/models/NonLifeQuoteDs';
 import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
-import { CustomerInfos, CustomerShareService, UserModels } from '&app/@shares';
+import { CustomerInfos, CustomerShareService, UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
 import { UserService } from '&app/@core/services/user-service';
@@ -88,7 +88,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
   saveApaQuoteCalcValuesResp: SaveApaQuoteCalcValuesResp;
   apaQuoteCalcResp: ApaQuoteCalcResp;
 
-  agentDtls:UserModels;
+  agentDtls:UserModule;
 
   customer:CustomerInfos;
   

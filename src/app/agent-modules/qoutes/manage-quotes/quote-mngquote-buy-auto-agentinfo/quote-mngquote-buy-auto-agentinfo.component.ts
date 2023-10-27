@@ -1,5 +1,5 @@
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 import { CookieService } from 'ngx-cookie-service';
@@ -11,7 +11,7 @@ import { CookieService } from 'ngx-cookie-service';
 })
 export class QuoteMngquoteBuyAutoAgentinfoComponent implements OnInit {
   hideRequired: boolean = true;
-  agentDtls:UserModels
+  agentDtls:UserModule
 
   fgrpBuyAgentInfo=this.formBuilder.group({
     txtAgentcode: new FormControl (''),
@@ -23,7 +23,7 @@ export class QuoteMngquoteBuyAutoAgentinfoComponent implements OnInit {
   ngOnInit(): void {
     this.agentDtls = this.userService.getUserInfos()
     this.fgrpBuyAgentInfo.patchValue({
-      txtAgentcode:this.agentDtls.codedp
+      // txtAgentcode:this.agentDtls.codedp
   });
   
 }

@@ -20,7 +20,7 @@ import { ApiService } from '&app/@core/services/api.service';
 })
 export class CustomerServiceService {
   navigfrom: string = 'getquote';
-  customersEndpoint = 'api/Agent/GetCustomers';
+  customersEndpoint = 'api/Agent';
 
   dob: string = '';
   id: string = '';
@@ -38,7 +38,7 @@ export class CustomerServiceService {
   }
 
   getCustomers(params?: any): Observable<CustomerDetails[]> {
-    return this.apiService._post(`${this.customersEndpoint}`, params).pipe(
+    return this.apiService._get(`${this.customersEndpoint}/GetCustomers`, params).pipe(
       map((response: any) => response),
       catchError((error: any) => throwError(() => new Error(error))),
       tap((customers) => this.customersSuject.next(customers))
@@ -56,13 +56,7 @@ export class CustomerServiceService {
       shareReplay()
     );
   }
-
-  CustomerList(params?: any) {
-    let urls = environment.serverUrl + 'api/Agent/GetCustomers';
-    let response = this.http.post<CustomerDetails[]>(urls, params);
-    return response;
-  }
-
+  
   CustomerDetails(vlue: CustomerReq) {
     let urls = environment.serverUrl + 'api/customer/GetCustomerDetails';
     let response = this.http.post<CustomerResp>(urls, vlue);

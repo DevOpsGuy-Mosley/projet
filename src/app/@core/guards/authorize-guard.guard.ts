@@ -1,27 +1,42 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  CanActivate,
+  Router,
+  RouterStateSnapshot,
+  UrlTree,
+} from '@angular/router';
 import { Observable } from 'rxjs';
-import { TokenStorageService } from '../services/token-service/token-storage.service';
 import { CookieService } from 'ngx-cookie-service';
+import { AuthService } from '&app/Service/auth.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-
 export class AuthorizeGuardGuard implements CanActivate {
-  constructor(private router: Router, private cookieService:CookieService,) {}
+  isAuthenticated: boolean = false;
+  constructor(
+    private router: Router,
+    private cookieService: CookieService,
+    private authService: AuthService
+  ) {
+    this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
+      this.isAuthenticated = isLogin;
+    });
+  }
   canActivate(
     route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-      
-      const hasAuth = localStorage.getItem("AUTH")
-       const token = this.cookieService.get('CURRENT_USER')
-      if (hasAuth ==="IS_AUTHENTICATED"&& !!token) {
-        return true;
-      }
-      this.router.navigate(['/Login']); 
-      return false;
-    }
-  }
-  
+    state: RouterStateSnapshot
+  ):
+    | Observable<boolean | UrlTree>
+    | Promise<boolean | UrlTree>
+    | boolean
+    | UrlTree {
 
+    if (this.isAuthenticated) {
+      return true;
+    }
+    this.router.navigate(['/Login']);
+    return false;
+  }
+}

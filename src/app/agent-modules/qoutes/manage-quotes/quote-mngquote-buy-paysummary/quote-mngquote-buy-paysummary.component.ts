@@ -35,7 +35,7 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -101,7 +101,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     inputAPA: this.inputApa,
     quoteid: '',
   };
-  agentDetails: UserModels;
+  agentDetails: UserModule;
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: '',
     customerid: '',
@@ -224,7 +224,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
       // amtFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.premiumPaid,
       memfeeFormControl: 0,
       // totamtFormControl:this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.premiumPaid,
-      agencycodeFormControl: this.agentDetails.codeAgency,
+      // agencycodeFormControl: this.agentDetails.codeAgency,
     });
 
     this.minDate = new Date();

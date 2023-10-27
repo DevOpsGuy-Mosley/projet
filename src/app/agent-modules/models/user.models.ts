@@ -1,4 +1,4 @@
-export interface UserModels {
+export interface UserModule {
   active: string;
   codeAgency: string;
   codedp: string;

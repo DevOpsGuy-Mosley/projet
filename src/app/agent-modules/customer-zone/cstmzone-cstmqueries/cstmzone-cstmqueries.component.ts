@@ -12,7 +12,7 @@ import {
 } from '&app/agent-modules/models/InfoServiceDS';
 import { InfoserviceServiceService } from '&app/agent-modules/services/infoservice-service.service';
 import { QueryServiceService } from '&app/agent-modules/services/query-service.service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 
 @Component({
   selector: 'app-cstmzone-cstmqueries',
@@ -23,7 +23,7 @@ import { UserModels } from '&app/@shares';
 export class CstmzoneCstmqueriesComponent implements OnInit {
   maxDate: Date;
   hideRequired: boolean = false;
-  agentDtls: UserModels;
+  agentDtls: UserModule;
   queriesDetails: QueriesDetails[] = [];
   searchqueriesDetails: QueriesDetails[] = [];
   queriesListParam: QueriesListParam = {

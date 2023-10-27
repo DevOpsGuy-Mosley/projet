@@ -75,8 +75,6 @@ export class AgentLoginComponent implements OnInit {
             this.otperrorcolor = 'black';
 
           this.authService.setGuardFlagPayment(this.loginResp.paymentFlag);
-            this.userService.decodeToken(token)
-            localStorage.setItem('AUTH','IS_AUTHENTICATED')
             this.router.navigate(['/Dashboard']);
         } else {
           this.otperrorcolor = 'red';

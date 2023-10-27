@@ -31,7 +31,7 @@ import {
   GetPolicyContractnoLifeReq,
   GetPolicyContractNoResp,
 } from '&app/agent-modules/models/subscriptionDS';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -131,7 +131,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     representativeAgentCode: '',
   };
 
-  agentDetails: UserModels;
+  agentDetails: UserModule;
   buypolicyDocuments: BuypolicyDocuments = {
     files: this.file,
     sign: '',
@@ -195,7 +195,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
       txtProductName: pdtname,
       numMembershipFee: '5 000',
       numOperatorFee: 0,
-      txtAgencyCode: this.agentDetails.codeAgency,
+      // txtAgencyCode: this.agentDetails.codeAgency,
       numAmount:
         this.viewprotectaQuoteResp.protectaCalcObjresp
           .lifeQuoteProtectaQouteCalcsobj.prime_annuelle,

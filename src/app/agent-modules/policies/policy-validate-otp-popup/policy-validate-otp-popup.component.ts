@@ -1,5 +1,5 @@
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import {
   PolicyotpvalidateReq,
   PolicyotpGenerateReq,
@@ -48,7 +48,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
     contractNumber: '',
   };
   profilePolicyResp: ProfilePolicyResp;
-  agentDtls:UserModels;
+  agentDtls:UserModule;
 
   constructor(
     private formBuilder: FormBuilder,

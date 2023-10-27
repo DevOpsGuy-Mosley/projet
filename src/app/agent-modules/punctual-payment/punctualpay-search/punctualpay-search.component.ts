@@ -1,5 +1,5 @@
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import {
   DMWProductCatalog,
   DirectProductDtls,
@@ -31,7 +31,7 @@ export class PunctualpaySearchComponent implements OnInit {
   pdtcode: number = 0;
   productType: string;
 
-  agentDtls: UserModels;
+  agentDtls: UserModule;
   isPunctualPay: boolean = false;
 
   dMWProductCatalog: DMWProductCatalog[] = [];
@@ -255,7 +255,7 @@ export class PunctualpaySearchComponent implements OnInit {
   }
 
   fnSearch() {
-    this.ponctualContractCheckingReq.agentID = this.agentDtls.codedp;
+    // this.ponctualContractCheckingReq.agentID = this.agentDtls.codedp;
 
     this.ponctualContractCheckingReq.ponctualContractCheckingDtls.bankCode =
       this.fGpunctualPaySearch.value.ddnBankName;

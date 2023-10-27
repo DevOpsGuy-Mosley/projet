@@ -33,7 +33,7 @@ import {
   SycapayHtmlDetealis,
   GetSycapaycontentResp,
 } from '&app/agent-modules/models/subscriptionDS';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -169,7 +169,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
   };
   getPolicyContractNoResp: GetPolicyContractNoResp;
 
-  agentDetails: UserModels
+  agentDetails: UserModule
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: '',
     customerid: '',
@@ -279,7 +279,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       // amtFormControl: this.viewAutoQuoteResp.totalPayPremium,
       memfeeFormControl: 0,
       // totamtFormControl: this.viewAutoQuoteResp.totalPayPremium,
-      agencycodeFormControl: this.agentDetails.codeAgency,
+      // agencycodeFormControl: this.agentDetails.codeAgency,
     });
   }
 

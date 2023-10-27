@@ -1,6 +1,10 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpClientModule,
+  HTTP_INTERCEPTORS,
+} from '@angular/common/http';
 
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -20,20 +24,13 @@ import { AuthModule } from './auth/auth.module';
 import { UniversalApiInterceptorService } from './@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
 import { ThousandsSeparatorDirective } from './@core/directives/thousands-separator.directive';
 import { ToastrModule } from 'ngx-toastr';
-import { Error500PagesComponent } from './@shares/components/error500-pages/error500-pages.component';
-import { SharedModule } from './@shares/share/share.module';
-
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
 }
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    NotFoundComponent,
-    ThousandsSeparatorDirective,
-  ],
+  declarations: [AppComponent, NotFoundComponent, ThousandsSeparatorDirective],
   imports: [
     AgentModulesModule,
     AuthModule,
@@ -43,20 +40,22 @@ export function HttpLoaderFactory(http: HttpClient) {
     HttpClientModule,
     FormsModule,
     BreadcrumbModule,
-    SharedModule.forRoot(),
     ToastrModule.forRoot(),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
+        deps: [HttpClient],
+      },
     }),
   ],
-  exports: [
-   ThousandsSeparatorDirective
-],
-  providers: [],
-  bootstrap: [AppComponent]
+  exports: [ThousandsSeparatorDirective],
+  providers: [
+    { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
+    { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
+    // { provide: HTTP_INTERCEPTORS, useClass: HandlerErrorInterceptorService, multi: true },
+  ],
+
+  bootstrap: [AppComponent],
 })
 export class AppModule {}

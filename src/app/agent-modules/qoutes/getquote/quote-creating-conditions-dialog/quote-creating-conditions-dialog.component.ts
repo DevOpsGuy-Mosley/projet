@@ -2,7 +2,7 @@ import { UserService } from '&app/@core/services/user-service';
 import { TranslationService } from '&app/@core/utils';
 import { CUSTOMER, CustomerShareService } from '&app/@shares';
 import { LEADS_LIST } from '&app/@shares/fakeData/leadsList';
-import { CustomerInfos, UserModels } from '&app/@shares/models/user-modules';
+import { CustomerInfos, UserModule } from '&app/@shares/models/user-modules';
 import { CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
 import { LeadsModels } from '&app/agent-modules/models/LeadsDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
@@ -22,7 +22,7 @@ export class QuoteCreatingConditionsDialogComponent
   implements OnInit, OnDestroy
 {
   isLead: boolean = false;
-  userInfos: UserModels;
+  userInfos: UserModule;
   isSelected: boolean = false;
   leadDetailslist: LeadsModels[] =LEADS_LIST;
   customerList: CustomerDetails[] = CUSTOMER ;
@@ -68,13 +68,9 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   getLeadsList() {
-    const leadParams = {
-      agentCode: this.userInfos.codedp,
-      agentEmailID: this.userInfos.nameid,
-    };
 
     this.leadsservice
-      .LeadsList(leadParams)
+      .LeadsList()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
         this.leadDetailslist = data.leadDetailslist;
@@ -82,13 +78,8 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   getCustomerList() {
-    const customersreq = {
-      agentEmail: this.userInfos.nameid,
-      customerDiapazonId: '',
-    };
-
     this.customerService
-      .CustomerList(customersreq)
+      .getCustomersByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
         this.customerList = data;

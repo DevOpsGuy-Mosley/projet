@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { LocalStorageService } from '../localStorageService/local-storage.service';
 
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { BehaviorSubject } from 'rxjs';
 import { UserService } from '../user-service';
 @Injectable()
@@ -10,17 +10,10 @@ export class TokenStorageService {
   private accessTokenKey: string ='accessToken';
   private refreshTokenKey: string ='refreshToken';
 
-  suject = new BehaviorSubject<UserModels>({
+  suject = new BehaviorSubject<UserModule>({
     active :"",
-    codeAgency: "",
-    codedp: "",
-    exp: 0,
-    iat: 0,
     nameagent: "",
     nameid :"",
-    nbf: 0,
-    nomPS: "",
-    phone: "",
     typeAgent: ""})
 
     userInfos = this.suject.asObservable()

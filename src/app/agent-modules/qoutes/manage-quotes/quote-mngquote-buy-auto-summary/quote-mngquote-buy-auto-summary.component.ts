@@ -39,7 +39,7 @@ import {
   GetPolicyContractnoautoNonLifeReq,
 } from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -223,7 +223,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     inputMotorcycleSubscriptionObj: this.InputMotorcycleSubscriptionObj,
   };
   
-  agentDtls: UserModels
+  agentDtls: UserModule
   
   customerDS: CustomerDS = {
     customerID: 0,
@@ -278,7 +278,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
       this.getPolicyContractnoautoNonLifeReq.customerEmail =
         this.customerDS.emailId;
       this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.codeAgent =
-        this.agentDtls.codedp;
+        // this.agentDtls.codedp;
       this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.email =
         this.customerDS.emailId;
     } else if (this.productcode == 505) {
@@ -292,7 +292,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
       this.getPolicyContractnoautoNonLifeReq.customerEmail =
         this.customerDS.emailId;
       this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.codeAgent =
-        this.agentDtls.codedp;
+        // this.agentDtls.codedp;
       this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.email =
         this.customerDS.emailId;
     }
@@ -311,7 +311,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
         this.datepipe.transform(dateyes, 'yyyy-MM-dd') || '';
 
       this.myFormBuySummary.patchValue({
-        agentFormControl: this.agentDtls.codedp,
+        // agentFormControl: this.agentDtls.codedp,
         txtAddress: this.quoteBuyService.getAddress(),
         txtCity: this.quoteBuyService.getcity(),
         ddnMake: this.quoteBuyService.getmake(),
@@ -331,7 +331,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
       let dateobtainingno = this.datepipe.transform(dateno, 'yyyy-MM-dd') || '';
 
       this.myFormBuySummary.patchValue({
-        agentFormControl: this.agentDtls.codedp,
+        // agentFormControl: this.agentDtls.codedp,
         txtAddress: this.quoteBuyService.getAddress(),
         txtCity: this.quoteBuyService.getcity(),
         ddnMake: this.quoteBuyService.getmake(),

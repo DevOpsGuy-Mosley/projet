@@ -1,19 +1,45 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { agentLoginReq, AgentActivateResp, GenerateOTPInfo, ValidateOtpReq, ValidateOtpResp, AgentLoginResp, RepresentativeAgentDto } from '../Model/authModelDS';
+import {
+  agentLoginReq,
+  AgentActivateResp,
+  GenerateOTPInfo,
+  ValidateOtpReq,
+  ValidateOtpResp,
+  AgentLoginResp,
+  RepresentativeAgentDto,
+} from '../Model/authModelDS';
 import { TokenStorageService } from '&app/@core/services';
-import { BehaviorSubject, Observable, map } from 'rxjs';
+import { BehaviorSubject, Observable, map, shareReplay, tap } from 'rxjs';
 import { CookieService } from 'ngx-cookie-service';
+import { UserModule } from '&app/@shares';
+import { ApiService } from '&app/@core/services/api.service';
+import { UserService } from '&app/@core/services/user-service';
+
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
-  bPaymentflag:boolean=false;
+ AUTH_DATA = "CURRENT_USER";
+authEndpoint ='api/Auth'
 
-  isLoginSubject  = new BehaviorSubject<boolean>(false)
-  
+defaultUserValue= {
+  active: '',
+  nameagent: '',
+  nameid: '',
+  typeAgent: ''
+}
+  private sujectUser = new BehaviorSubject<UserModule>(this.defaultUserValue);
+  user$: Observable<UserModule> = this.sujectUser.asObservable();
+  isLoggedIn$: Observable<boolean>;
+  isLoggedOut$: Observable<boolean>;
+
+
+  bPaymentflag: boolean = false;
+
+
   representativeAgentDetails: RepresentativeAgentDto = {
     id: 0,
     codedp: '',
@@ -23,52 +49,75 @@ export class AuthService {
     typeAgent: '',
     active: false,
     nomPS: '',
-    codeAgency: ''
+    codeAgency: '',
   };
 
-  constructor(private http: HttpClient, private tokenStorageService:TokenStorageService,private cookieService: CookieService) { }
+  constructor(
+    private http: HttpClient,
+    private apiService:ApiService,
+    private tokenStorageService: TokenStorageService,
+    private cookieService: CookieService,
+    private userService:UserService
+  ) {
+
+    this.isLoggedIn$ = this.user$.pipe(map((user) => {
+     const  islogin = user.active !=="" && user.nameid !=="" && user.nameagent !=="" 
+      return islogin
+    }));
+
+    this.isLoggedOut$ = this.isLoggedIn$.pipe(map((isLogin) => !isLogin));
+
+    const user = this.userService.getUserInfos()
+    
+    if ( user.active !=="" && user.nameid !=="" && user.nameagent !=="" ) {
+      this.sujectUser.next(user);
+    }
+  }
 
   async agentVerifyProfile(vlue: agentLoginReq) {
-    let urls = environment.serverUrl + "api/Auth/agentVerifyProfile";
+    let urls = environment.serverUrl + 'api/Auth/agentVerifyProfile';
     let response = this.http.post<AgentActivateResp>(urls, vlue);
     return response;
   }
 
   async agentActivateProfile(vlue: agentLoginReq) {
-    let urls = environment.serverUrl + "api/Auth/agentActivateProfile";
+    let urls = environment.serverUrl + 'api/Auth/agentActivateProfile';
     let response = this.http.post<AgentActivateResp>(urls, vlue);
     return response;
   }
 
   async generateOTP(vlue: GenerateOTPInfo) {
-    let urls = environment.serverUrl + "api/Auth/generateOTP";
+    let urls = environment.serverUrl + 'api/Auth/generateOTP';
     let response = this.http.post<AgentActivateResp>(urls, vlue);
     return response;
   }
 
-   ValidateOTP(vlue: ValidateOtpReq) {
-    let urls = environment.serverUrl + "api/Auth/ValidateOTP";
-    let response = this.http.post<ValidateOtpResp>(urls, vlue).pipe(
-      map(validateOtpResp=>{
-         const {apiStatus,otpStatus} = validateOtpResp
-         this.isLoginSubject.next(apiStatus && otpStatus);
-      return validateOtpResp
-    }));
-    return response;
+  ValidateOTP(value: ValidateOtpReq):Observable<ValidateOtpResp> {
+  return this.apiService._post(`${this.authEndpoint}/ValidateOTP`, value).pipe(
+      map((validateOtpResp:any) =>  validateOtpResp),
+      tap((response: ValidateOtpResp) => {
+        const {apiStatus ,otpStatus,token} = response
+
+        if(apiStatus && otpStatus && !!token){
+          this.userService.decodeToken(token)
+         const user =  this.userService.getUserInfos()
+          this.sujectUser.next(user);
+        }
+      }),
+      shareReplay()
+    );
   }
 
   async agentLogin(vlue: agentLoginReq) {
-    let urls = environment.serverUrl + "api/Auth/agentLogin";
+    let urls = environment.serverUrl + 'api/Auth/agentLogin';
     let response = this.http.post<AgentLoginResp>(urls, vlue);
     return response;
   }
 
-  
-  public isLogin (): Observable<boolean> {
-    return this.isLoginSubject.asObservable()
-}
 
-  setrepresentativeAgentDetails(representativeAgentDetails: RepresentativeAgentDto) {
+  setrepresentativeAgentDetails(
+    representativeAgentDetails: RepresentativeAgentDto
+  ) {
     this.representativeAgentDetails = representativeAgentDetails;
   }
 
@@ -76,8 +125,7 @@ export class AuthService {
     return this.representativeAgentDetails;
   }
 
-
-  setGuardFlagPayment(data:boolean) {
+  setGuardFlagPayment(data: boolean) {
     this.bPaymentflag = data;
   }
 
@@ -85,11 +133,9 @@ export class AuthService {
     return this.bPaymentflag;
   }
 
-  logout(){
-    this.cookieService.delete('CURRENT_USER')
-      localStorage.removeItem("AUTH")
-    this.isLoginSubject.next(false);
-    this.tokenStorageService.removeTokens()
+  logout() {
+    this.cookieService.delete('CURRENT_USER');
+    this.sujectUser.next(this.defaultUserValue);
+    this.tokenStorageService.removeTokens();
   }
-
 }

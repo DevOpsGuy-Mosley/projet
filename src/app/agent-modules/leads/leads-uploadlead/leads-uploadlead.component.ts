@@ -10,7 +10,7 @@ import {
 } from '&app/agent-modules/models/LeadsDS';
 import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.service';
 import { UserService } from '&app/@core/services/user-service';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 
 @Component({
@@ -20,7 +20,7 @@ import { CookieService } from 'ngx-cookie-service';
   // providers: [MessageService]
 })
 export class LeadsUploadleadComponent implements OnInit {
-  agentDtls: UserModels;
+  agentDtls: UserModule;
   uploadFlag: boolean;
   leadsdocname: string = 'Sélectionnez le fichier';
   leadsdoc: File;
@@ -77,7 +77,7 @@ export class LeadsUploadleadComponent implements OnInit {
     }
   }
   btnUploadLead() {
-    this.addleadUploadcsvInfo.agentCode = this.agentDtls.codedp;
+    // this.addleadUploadcsvInfo.agentCode = this.agentDtls.codedp;
     console.log(JSON.stringify(this.addleadUploadcsvInfo));
     this.leadsservice.UploadLeads(this.addleadUploadcsvInfo).subscribe({
       next: (data: AddleadUploadcsvResp) => {

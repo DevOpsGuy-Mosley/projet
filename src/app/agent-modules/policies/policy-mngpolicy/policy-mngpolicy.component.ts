@@ -24,7 +24,7 @@ import { PolicyMngpolicyShareComponent } from '../policy-mngpolicy-share/policy-
 import { AgentpoliciesServiceService } from '../../services/agentpolicies-service.service';
 import { Table } from 'primeng/table';
 import { POLICIES } from '&app/@shares/fakeData/policy-fake';
-import { UserModels } from '&app/@shares';
+import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
@@ -131,7 +131,7 @@ export class PolicyMngpolicyComponent implements OnInit {
 
   validateOtpResp: ValidateOtpResp;
   profilePolicyResp: ProfilePolicyResp;
-  agentDtls:UserModels;
+  agentDtls:UserModule;
   searchinput: string = '';
   datavisibilty: boolean = false;
   myFormCustomerSrch = this.formBuilder.group({

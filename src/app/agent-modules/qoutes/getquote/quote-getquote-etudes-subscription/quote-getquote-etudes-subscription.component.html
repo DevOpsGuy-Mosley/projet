@@ -202,7 +202,7 @@ style="background-color: transparent"
         *ngIf="this.contractselection === 'Yes' && !isTermSavings"
         formGroupName="subscriptionEtudesForms"
       >
-        <mat-label>{{ "curent_contbn" | translate }}</mat-label>
+        <mat-label>{{ "curent_contbn" | translate }}sssss</mat-label>
         <input
           matInput
           thousands-separator
@@ -229,7 +229,7 @@ style="background-color: transparent"
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        *ngIf="this.contractselection == 'No' !isTermSavings"
+        *ngIf="this.contractselection === 'No' && !isTermSavings"
         formGroupName="subscriptionEtudesForms"
       >
         <mat-label>{{ "monthly_contbn" | translate }}</mat-label>
