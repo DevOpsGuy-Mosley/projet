@@ -24,7 +24,6 @@ import { AuthModule } from './auth/auth.module';
 import { UniversalApiInterceptorService } from './@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
 import { ThousandsSeparatorDirective } from './@core/directives/thousands-separator.directive';
 import { ToastrModule } from 'ngx-toastr';
-import { SharedModule } from './@shares/share/share.module';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -42,7 +41,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     FormsModule,
     BreadcrumbModule,
     ToastrModule.forRoot(),
-    SharedModule.forRoot(),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -53,8 +51,8 @@ export function HttpLoaderFactory(http: HttpClient) {
   ],
   exports: [ThousandsSeparatorDirective],
   providers: [
-    // { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
-    // { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
+    { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
+    { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
     // { provide: HTTP_INTERCEPTORS, useClass: HandlerErrorInterceptorService, multi: true },
   ],
 
