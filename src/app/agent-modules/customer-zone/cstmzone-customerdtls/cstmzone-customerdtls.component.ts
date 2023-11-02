@@ -28,7 +28,7 @@ import { DatePipe } from '@angular/common';
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = CUSTOMER;
+  customernewdetails: CustomerDetails[] = [];
 
   loading: boolean = true;
   agentDtls: UserModule;
