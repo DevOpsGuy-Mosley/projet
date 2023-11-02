@@ -10,16 +10,11 @@ const routes: Routes = [
     component: QoutesComponent,
 
     children: [
-      {
-        path: '', redirectTo: "/Quotes/GetQuote", pathMatch: "full"
-      },
+      {path: '', redirectTo: "GetQuote", pathMatch: "full"},
       { path: 'GetQuote', loadChildren: () => import('./getquote/getquote.module').then(m => m.GetquoteModule) },
       {
         path: 'ManageQuotes',
         loadChildren: () => import('./manage-quotes/manage-quotes.module').then(m => m.ManageQuotesModule)
-      },
-      {
-        path: '**', redirectTo: "/Quotes/GetQuote", pathMatch: "full"
       },
     ]
   },

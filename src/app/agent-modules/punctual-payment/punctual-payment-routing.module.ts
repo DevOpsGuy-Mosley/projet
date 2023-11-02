@@ -11,8 +11,7 @@ const routes: Routes = [
     component: PunctualPaymentComponent,
     children: [
       {
-        path: '', redirectTo: "/PunctualPayment/PayforThirdParty", pathMatch: "full"
-      },
+        path: '', redirectTo: "PayforThirdParty", pathMatch: "full"},
       {
         path: 'PayforThirdParty',
         component: PunctualpaySearchComponent,
@@ -23,7 +22,6 @@ const routes: Routes = [
           },
         ]
       },
-      { path: '**', redirectTo: '/PunctualPayment/PayforThirdParty', pathMatch: 'full' }
     ],
   }
 ];

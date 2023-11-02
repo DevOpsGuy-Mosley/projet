@@ -12,8 +12,7 @@ const routes: Routes = [
     component:AgentCornerComponent,
     children:[
       {
-        path: '', redirectTo: "/AgentCorner/ConnectionRequest", pathMatch: "full"
-      },
+        path: '', redirectTo: "ConnectionRequest", pathMatch: "full"      },
       {
         path: 'ConnectionRequest',
         component: AgntcrnrConectreqComponent
@@ -30,7 +29,6 @@ const routes: Routes = [
         path: 'CustomerMeetings',
         component: AgntcrnrCstmrmtngsComponent
       },
-      { path: '**', component: AgntcrnrConectreqComponent}
     ]
   }
 ];
