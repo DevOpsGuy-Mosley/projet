@@ -1,6 +1,6 @@
 <div *ngIf="loaderSrvice.isLoading | async" class="loader-container">
   <mat-spinner
-    style="top: 25%; left: 50%"
+  class='spinner'
     *ngIf="loaderSrvice.isLoading | async"
     mode="indeterminate"
   ></mat-spinner>

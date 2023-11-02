@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { ValidateOtpResp } from 'src/app/Model/authModelDS';
 import { environment } from 'src/environments/environment';
 import { AgentDashBoardReq, AgentDashBoardResp, csvstringDashboardReq, csvstringDashboardResp, CustomerDetails, GetagentPolicyReq, GetCustomerPolicyReq, PolicyDetails, PolicyotpGenerateReq, PolicyotpvalidateReq, ProfilePolicyReq, ProfilePolicyResp } from '../models/AgentPoliciesDS';
+import { ApiService } from '&app/@core/services/api.service';
+import { catchError, map, Observable, shareReplay, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -14,10 +16,10 @@ export class AgentpoliciesServiceService {
   contractNumber: string;
   modifykey: string;
   contractduration:string;
+agentEndpoint = "api/Agent"
 
 
-
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private apiService: ApiService) { }
 
   AgentPolicy(vlue: GetagentPolicyReq) {
 
@@ -34,11 +36,12 @@ export class AgentpoliciesServiceService {
     return response;
   }
 
-  AgentDashboardDetails(vlue: AgentDashBoardReq) {
-
-    let urls = environment.serverUrl + "api/Agent/AgentDashBoardDetails";
-    let response = this.http.post<AgentDashBoardResp>(urls, vlue);
-    return response;
+  AgentDashboardDetails(params: AgentDashBoardReq):Observable<any> {
+    return this.apiService._post(`${this.agentEndpoint}/AgentDashBoardDetails`, params).pipe(
+      map((responses) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+      shareReplay()
+    );
   }
 
   DownloadCsv(vlue: csvstringDashboardReq) {

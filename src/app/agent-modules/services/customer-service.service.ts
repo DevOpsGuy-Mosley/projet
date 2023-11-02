@@ -14,13 +14,15 @@ import {
   throwError,
 } from 'rxjs';
 import { ApiService } from '&app/@core/services/api.service';
+import { CustomerDTO } from '&app/@shares/models/customer';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CustomerServiceService {
   navigfrom: string = 'getquote';
-  customersEndpoint = 'api/Agent';
+  agentEndpoint = 'api/Agent';
+  customerEndpoint ='api/customer'
 
   dob: string = '';
   id: string = '';
@@ -38,10 +40,11 @@ export class CustomerServiceService {
   }
 
   getCustomers(params?: any): Observable<CustomerDetails[]> {
-    return this.apiService._get(`${this.customersEndpoint}/GetCustomers`, params).pipe(
+    return this.apiService._get(`${this.agentEndpoint}/GetCustomers`, params).pipe(
       map((response: any) => response),
+      tap((customers) => this.customersSuject.next(customers)),
+      shareReplay(),
       catchError((error: any) => throwError(() => new Error(error))),
-      tap((customers) => this.customersSuject.next(customers))
     );
   }
 
@@ -49,18 +52,28 @@ export class CustomerServiceService {
     return this.customers$.pipe(map((customers) => customers));
   }
 
-  postCustomer(newCustomer: CustomerDS) {
-    return this.apiService._post('api-non-dipomble', newCustomer).pipe(
+  postCustomer(newCustomer: CustomerDTO) {
+    return this.apiService._post(`${this.customerEndpoint}/AddCustomer`, newCustomer).pipe(
       map((responses) => responses),
       catchError((error) => throwError(() => new Error(error))),
       shareReplay()
     );
   }
   
-  CustomerDetails(vlue: CustomerReq) {
-    let urls = environment.serverUrl + 'api/customer/GetCustomerDetails';
-    let response = this.http.post<CustomerResp>(urls, vlue);
-    return response;
+  updateCustomer(newCustomer: CustomerDTO) {
+    return this.apiService._put(`${this.customerEndpoint}/UpdateCustomer/${newCustomer.idDiapazon}`, newCustomer).pipe(
+      map((responses) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+      shareReplay()
+    );
+  }
+  
+  getCustomerDetails(params: CustomerReq) {
+    return this.apiService._post(`${this.customerEndpoint}/GetCustomerDetails`, params).pipe(
+      map((responses) => responses),
+      shareReplay(),
+      catchError((error) => throwError(() => new Error(error))),
+    );
   }
 
   setDob(data: string) {
@@ -76,9 +89,11 @@ export class CustomerServiceService {
   getId() {
     return this.id;
   }
+
   setCustomerList(value: CustomerDetails[]) {
     this.customernewdetails = value;
   }
+
   getCustomerList() {
     return this.customernewdetails;
   }
@@ -86,6 +101,7 @@ export class CustomerServiceService {
   setnavigatio(navivalue: string) {
     this.navigfrom = navivalue;
   }
+
   get getnavigation() {
     return this.navigfrom;
   }
@@ -93,6 +109,7 @@ export class CustomerServiceService {
   setLeadDob(data: string) {
     this.leaddob = data;
   }
+
   getLeadDob() {
     return this.leaddob;
   }

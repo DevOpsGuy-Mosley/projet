@@ -47,10 +47,11 @@ import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa/claim-mng
 import { ClaimMngclaimIntAutostprComponent } from './claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component';
 import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life/claim-mngclaim-int-life.component';
 import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
-import { HttpLoaderFactory } from '&app/@core/utils';
-import {MatChipsModule} from '@angular/material/chips';
+import { HttpLoaderFactory, TranslationService } from '&app/@core/utils';
 import { UserService } from '&app/@core/services/user-service';
 import { CookieService } from 'ngx-cookie-service';
+import { MatChipsModule } from '@angular/material/chips';
+
 
 @NgModule({
   declarations: [

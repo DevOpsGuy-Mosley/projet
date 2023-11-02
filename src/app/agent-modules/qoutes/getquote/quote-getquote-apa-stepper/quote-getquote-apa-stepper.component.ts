@@ -37,6 +37,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
 
   subscpnstatus: boolean = false;
   quote: boolean = false;
+  isSubmitedLoading:boolean = false
 
   tarificateurAPA: TarificateurAPA = {
     categorySP: '',
@@ -138,6 +139,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
   }
 
   async saveQuote() {
+    this.isSubmitedLoading = true
     this.saveApaQuoteCalcValuesReq = this.nonlifeapaservice.getSaveQuote();
     this.apaQuoteCalcResp = this.nonlifeapaservice.getAPASubDetails();
     this.saveApaQuoteCalcValuesReq.tarificateurAPAObj = this.apaQuoteCalcResp;
@@ -159,6 +161,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
           lastName: '',
           phoneNumber: '',
         });
+        this.isSubmitedLoading = false
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });

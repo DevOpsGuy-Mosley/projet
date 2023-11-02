@@ -1,42 +1,47 @@
 <!-- <p-toast position="top-center" key="tc"></p-toast> -->
 <form [formGroup]="FGUploadLead">
-    <div style="margin-top: 15px;"></div>
+  <div style="margin-top: 15px"></div>
 
-    <div class="row m-0 flex-fill" style="background-color:transparent">
-        <h5 class="header">
-         {{'upload_lead' | translate}} 
-        </h5>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h5 class="header">
+      {{ "upload_lead" | translate }}
+    </h5>
+  </div>
 
-    </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h6 class="subheader">
+      {{ "slct_file" | translate }}
+    </h6>
+  </div>
 
-    <div class="row m-0 flex-fill" style="background-color:transparent">
-        <h6 class="subheader">
-            {{'slct_file' | translate}} 
-        </h6>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field class="col-lg-6" appearance="fill">
+      <mat-label>{{ "upld_id_doc" | translate }}</mat-label>
+      <mat-toolbar>
+        <input matInput [value]="this.leadsdocname" readonly name="File" />
+        <img src="assets/images/upload.svg" />
+      </mat-toolbar>
+      <input
+        type="file"
+        #uploadControl
+        id="fileControlInput"
+        accept=".csv"
+        (change)="inpFileChange($event)"
+      />
+    </mat-form-field>
+  </div>
 
-    </div>
-
-
-    <div class="row m-0 flex-fill" style="background-color:transparent">
-
-        <mat-form-field class="col-lg-6" appearance="fill">
-            <mat-label>{{'upld_id_doc'|translate}}</mat-label>
-            <mat-toolbar>
-                <input matInput [value]="this.leadsdocname" readonly name="File" />
-                <img src="assets/images/upload.svg" />
-    
-            </mat-toolbar>
-            <input type="file" #uploadControl id="fileControlInput" accept=".csv" (change)="inpFileChange($event)" />
-    
-    
-        </mat-form-field>
-
-        </div>
-
-        <div class="row m-0 flex-fill justify-content-end">
-            <button (click)="onCancel()" mat-flat-button class="cancelbtn">{{'cancel' | translate}}</button>
-            <button mat-flat-button type="submit" class="submitbtn" (click)="btnUploadLead()">{{'upload' | translate}}</button>
-        </div>
-        </form>
-
-
+  <div class="row m-0 flex-fill justify-content-end">
+    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+      {{ "cancel" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      class="submitbtn"
+      (click)="btnUploadLead()"
+    >
+      {{ "upload" | translate }}
+    </button>
+  </div>
+</form>

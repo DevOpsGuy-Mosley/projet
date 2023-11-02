@@ -15,7 +15,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   hideRequired: boolean = true;
   customerlist: CustomerDetails[] = [];
   idDiapazon: string = '';
-
+  isSubmitedLoading: boolean = false;
   viewCustomerForm:FormGroup
 
   constructor(
@@ -50,8 +50,12 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
   }
 
-  handleSubmit(){
-    console.log("viewCustomerForm", this.viewCustomerForm.value)
+  handleSubmit(){ 
+    this.isSubmitedLoading = true;
+    this.CustomerService.updateCustomer(this.viewCustomerForm.value).subscribe((res)=>{
+      this.isSubmitedLoading = false;
+      this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
+    })
   }
 
   handleViewCustomerForm(){

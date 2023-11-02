@@ -24,8 +24,8 @@ export class QuoteCreatingConditionsDialogComponent
   isLead: boolean = false;
   userInfos: UserModule;
   isSelected: boolean = false;
-  leadDetailslist: LeadsModels[] =LEADS_LIST;
-  customerList: CustomerDetails[] = CUSTOMER ;
+  leadDetailslist: LeadsModels[] =[];
+  customerList: CustomerDetails[] = [] ;
   unsubscribe = new Subject();
   customerSelected: CustomerInfos;
 
@@ -43,7 +43,7 @@ export class QuoteCreatingConditionsDialogComponent
     this.translationService.handleTranslation();
     this.userInfos = this.userService.getUserInfos();
     this.getCustomerList();
-    this.getLeadsList();
+    this.getLeads();
   }
 
   onChange(event: { value: string }) {
@@ -67,10 +67,9 @@ export class QuoteCreatingConditionsDialogComponent
     this.dialogRef.close();
   }
 
-  getLeadsList() {
-
+  getLeads() {
     this.leadsservice
-      .LeadsList()
+      .getAllLeads()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
         this.leadDetailslist = data.leadDetailslist;

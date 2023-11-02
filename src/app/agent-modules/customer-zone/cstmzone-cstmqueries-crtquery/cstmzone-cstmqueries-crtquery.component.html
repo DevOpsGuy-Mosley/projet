@@ -85,12 +85,11 @@
       [hideRequiredMarker]="hideRequired"
     >
       <mat-label>{{ "ur_qury" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="queryFormContol"
-      />
+      <textarea  
+      matInput
+      placeholder="{{ 'type_here' | translate }}"
+      type="text"
+      formControlName="queryFormContol"></textarea>
     </mat-form-field>
   </div>
 

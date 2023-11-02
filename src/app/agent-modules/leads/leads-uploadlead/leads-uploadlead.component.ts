@@ -78,7 +78,6 @@ export class LeadsUploadleadComponent implements OnInit {
   }
   btnUploadLead() {
     // this.addleadUploadcsvInfo.agentCode = this.agentDtls.codedp;
-    console.log(JSON.stringify(this.addleadUploadcsvInfo));
     this.leadsservice.UploadLeads(this.addleadUploadcsvInfo).subscribe({
       next: (data: AddleadUploadcsvResp) => {
         this.addleadUploadcsvResp = data;

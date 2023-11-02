@@ -93,7 +93,9 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit, OnDestroy 
     lifeQuoteProtectarespObj: this.lifeQuoteProtectaresp,
   };
   subscpnstatus: boolean = false;
+  isSubmitedLoading:boolean = false
   customer:CustomerInfos;
+  
   constructor(
     private dialog: MatDialog,
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
@@ -137,6 +139,7 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit, OnDestroy 
   }
   
   async SaveQuote() {
+    this.isSubmitedLoading = true
     this.lifeQuoteProtectaresp =
       await this.lifequotecalcprotservice.getProtSubDetails();
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =

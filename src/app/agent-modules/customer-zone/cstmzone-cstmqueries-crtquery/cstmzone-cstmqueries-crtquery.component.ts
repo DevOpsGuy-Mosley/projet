@@ -78,7 +78,6 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     });
   }
 
-
   onCancel() {
     this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
   }
@@ -117,6 +116,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
       life: 5000,
     });
   }
+  
   clear() {
     this.messageService.clear();
   }

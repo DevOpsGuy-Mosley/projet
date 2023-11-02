@@ -8,7 +8,7 @@
       class="justify-content-end newquerybtn"
       type="button"
       mat-flat-button
-      (click)="onAddCustomer()"
+      (click)="onEditeCustomer()"
     >
       {{ "ad_nw_cust" | translate }}
     </button>
@@ -105,13 +105,11 @@
             </td>
 
             <td>
-              <span class="p-column-title">Name</span>
               <span>{{
                 customernewdetails.firstname + " " + customernewdetails.lastname
               }}</span>
             </td>
             <td>
-              <span class="p-column-title">D.O.B</span>
               <span>{{
                 customernewdetails.birthdate | date : "dd/MM/yyyy"
               }}</span>
@@ -133,7 +131,7 @@
             <td>
               <a
                 class="view hover"
-                (click)="btnView(customernewdetails.idDiapazon)"
+                (click)="onEditeCustomer(customernewdetails)"
                 >{{ "cnsltr" | translate }}</a
               >
             </td>

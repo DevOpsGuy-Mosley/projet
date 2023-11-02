@@ -13,7 +13,7 @@ const routes: Routes = [
     component: CustomerZoneComponent,
     children:[
       {
-         path: '', redirectTo: "Customer", pathMatch: "full"
+         path: '', redirectTo: "/CustomerZone/Customer", pathMatch: "full"
        },
      {
        path: 'Customer',
@@ -31,6 +31,7 @@ const routes: Routes = [
        path: 'GenerateDocuments',
        component: CstmzoneCstmgendocComponent
      },
+     { path: '**', redirectTo: '/CustomerZone/Customer', pathMatch: 'full' }
    ]
   }
 ];

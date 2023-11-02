@@ -43,14 +43,11 @@ export class QuoteServiceService {
     this.getAgentQuotes().subscribe()
   }
 
-  getAgentQuotes(params?: {
-    agentCode: string;
-}) {
-  
+  getAgentQuotes(params?:any) {
     return this.apiService._get(`${this.quoteEndpoint}/GetAgentQuotes`, params).pipe(
       map((response: any) => response),
+      tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes)),
       catchError((error: any) => throwError(() => new Error(error))),
-      tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes))
     )
   }
 

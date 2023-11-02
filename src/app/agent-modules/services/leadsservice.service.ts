@@ -1,67 +1,80 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { AddleadInfo, AddleadResp, AddleadUploadcsvInfo, AddleadUploadcsvResp, GetAllleadReq, GetAllleadResp, leadConvertInfo, leadConvertInforesp, leadSendOtpInfo, leadSendOtpresp, leadValidateOtpInfo, leadValidateOtpresp } from '../models/LeadsDS';
+import {
+  AddleadInfo,
+  AddleadResp,
+  AddleadUploadcsvInfo,
+  AddleadUploadcsvResp,
+  GetAllleadReq,
+  GetAllleadResp,
+  leadConvertInfo,
+  leadConvertInforesp,
+  leadSendOtpInfo,
+  leadSendOtpresp,
+  leadValidateOtpInfo,
+  leadValidateOtpresp,
+} from '../models/LeadsDS';
+import { ApiService } from '&app/@core/services/api.service';
+import { catchError, map, shareReplay, throwError } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LeadsserviceService {
+  customerEndpoint = 'api/customer';
 
-  addleadResp:AddleadResp;
-  getAllleadResp:GetAllleadResp;
-  leadID:string;
-  addleadUploadcsvResp:AddleadUploadcsvResp;
-  filecount:string;
-  phoneno:string;
-  email:string;
-  constructor(private http: HttpClient) { }
+  addleadResp: AddleadResp;
+  getAllleadResp: GetAllleadResp;
+  leadID: string;
+  addleadUploadcsvResp: AddleadUploadcsvResp;
+  filecount: string;
+  phoneno: string;
+  email: string;
+  constructor(private http: HttpClient, private apiService: ApiService) {}
 
-  LeadsList(vlue?: GetAllleadReq) {
-
-    let urls = environment.serverUrl + "api/customer/GetAllLeads";
-    let response = this.http.post<GetAllleadResp>(urls, vlue);
-    return response;
+  getAllLeads(params?: any) {
+    return this.apiService
+      ._get(`${this.customerEndpoint}/GetAllLeads`, params)
+      .pipe(
+        map((response: any) => response),
+        catchError((error: any) => throwError(() => new Error(error)))
+      );
   }
 
   AddLeads(vlue: AddleadInfo) {
-
-    let urls = environment.serverUrl + "api/customer/AddLeads";
+    let urls = environment.serverUrl + 'api/customer/AddLeads';
     let response = this.http.post<AddleadResp>(urls, vlue);
     return response;
   }
-  UpdateLeads(vlue: AddleadInfo) {
 
-    let urls = environment.serverUrl + "api/customer/UpdateLeadDetails";
+  UpdateLeads(vlue: AddleadInfo) {
+    let urls = environment.serverUrl + 'api/customer/UpdateLeadDetails';
     let response = this.http.post<AddleadResp>(urls, vlue);
     return response;
   }
 
   UploadLeads(vlue: AddleadUploadcsvInfo) {
-
-    let urls = environment.serverUrl + "api/customer/UploadLeadCsv";
+    let urls = environment.serverUrl + 'api/customer/UploadLeadCsv';
     let response = this.http.post<AddleadUploadcsvResp>(urls, vlue);
     return response;
   }
 
   SendLeadMobileOtp(vlue: leadSendOtpInfo) {
-
-    let urls = environment.serverUrl + "api/customer/SendLeadMobileOtp";
+    let urls = environment.serverUrl + 'api/customer/SendLeadMobileOtp';
     let response = this.http.post<leadSendOtpresp>(urls, vlue);
     return response;
   }
 
   async ValidateLeadMobileOtp(vlue: leadValidateOtpInfo) {
-
-    let urls = environment.serverUrl + "api/customer/ValidateLeadMobileOtp";
+    let urls = environment.serverUrl + 'api/customer/ValidateLeadMobileOtp';
     let response = await this.http.post<leadValidateOtpresp>(urls, vlue);
     return response;
   }
 
   async ConvertLead(vlue: leadConvertInfo) {
-
-    let urls = environment.serverUrl + "api/customer/ConvertLead";
-    let response =await this.http.post<leadConvertInforesp>(urls, vlue);
+    let urls = environment.serverUrl + 'api/customer/ConvertLead';
+    let response = await this.http.post<leadConvertInforesp>(urls, vlue);
 
     return response;
   }
@@ -69,50 +82,49 @@ export class LeadsserviceService {
   setLeadsData(value: AddleadResp) {
     this.addleadResp = value;
   }
-  getLeadsData(){
+  getLeadsData() {
     return this.addleadResp;
   }
 
   setAllLeadsData(value: GetAllleadResp) {
-    this.getAllleadResp= value;
+    this.getAllleadResp = value;
   }
-  getAllLeadsData(){
+  getAllLeadsData() {
     return this.getAllleadResp;
   }
 
-  setLeadID(data:string) {
-    this.leadID= data;
+  setLeadID(data: string) {
+    this.leadID = data;
   }
-  getLeadID(){
+  getLeadID() {
     return this.leadID;
   }
 
-  setphoneno(data:string){
-    this.phoneno=data;
+  setphoneno(data: string) {
+    this.phoneno = data;
   }
-  getphoneno(){
+  getphoneno() {
     return this.phoneno;
   }
 
-  setemail(data:string){
-    this.email=data;
+  setemail(data: string) {
+    this.email = data;
   }
-  getemail(){
+  getemail() {
     return this.email;
   }
 
   setAddleadUploadcsvResp(value: AddleadUploadcsvResp) {
-    this.addleadUploadcsvResp= value;
+    this.addleadUploadcsvResp = value;
   }
-  getAddleadUploadcsvResp(){
+  getAddleadUploadcsvResp() {
     return this.addleadUploadcsvResp;
   }
 
-  setfilecount(data:string) {
-    this.filecount= data;
+  setfilecount(data: string) {
+    this.filecount = data;
   }
-  getfilecount(){
+  getfilecount() {
     return this.filecount;
   }
-
 }

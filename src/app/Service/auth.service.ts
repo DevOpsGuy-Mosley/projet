@@ -16,6 +16,7 @@ import { CookieService } from 'ngx-cookie-service';
 import { UserModule } from '&app/@shares';
 import { ApiService } from '&app/@core/services/api.service';
 import { UserService } from '&app/@core/services/user-service';
+import { Router } from '@angular/router';
 
 
 @Injectable({
@@ -57,7 +58,8 @@ defaultUserValue= {
     private apiService:ApiService,
     private tokenStorageService: TokenStorageService,
     private cookieService: CookieService,
-    private userService:UserService
+    private userService:UserService,
+    private router: Router,
   ) {
 
     this.isLoggedIn$ = this.user$.pipe(map((user) => {
@@ -137,5 +139,6 @@ defaultUserValue= {
     this.cookieService.delete('CURRENT_USER');
     this.sujectUser.next(this.defaultUserValue);
     this.tokenStorageService.removeTokens();
+    this.router.navigate(['/Auth/Login']);
   }
 }

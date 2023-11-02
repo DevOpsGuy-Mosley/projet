@@ -13,7 +13,6 @@ export class LoaderInterceptorService implements HttpInterceptor {
   constructor(public loaderSrvice:BasicLoaderService,private tokenStorageService: TokenStorageService) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
     const accessToken = this.tokenStorageService.getAccessToken();

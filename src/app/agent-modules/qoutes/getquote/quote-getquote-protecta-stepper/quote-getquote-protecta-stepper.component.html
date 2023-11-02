@@ -39,6 +39,7 @@
         class="savebtn col-md-1"
         style="margin-top: 5%"
         (click)="SaveQuote()"
+        [class.spinner]="isSubmitedLoading"
       >
         {{ "save" | translate }}
       </button>

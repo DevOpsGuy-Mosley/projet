@@ -20,6 +20,7 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit,OnDestroy {
   @ViewChild(QuoteGetquoteAutoViewquoteComponent) childQuoteGetquoteAutoViewquoteComponent: QuoteGetquoteAutoViewquoteComponent;
 
   subscpnstatus:boolean=false;
+  isSubmitedLoading:boolean = false
   errors:Errors={
     errorrCode: '',
     actualError: '',
@@ -70,7 +71,11 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit,OnDestroy {
     }
   }
   SaveQuote(){
-    this.childQuoteGetquoteAutoViewquoteComponent.saveQuote();
+    this.isSubmitedLoading = true
+    this.childQuoteGetquoteAutoViewquoteComponent.saveQuote().then(()=>{
+      this.isSubmitedLoading = false
+
+    });
 
   }
 

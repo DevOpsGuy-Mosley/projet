@@ -36,6 +36,8 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
   retage: boolean = true;
   selectedTabIndex = 0;
   subscpnstatus: boolean = false;
+  isSubmitedLoading:boolean = false;
+
   lifeQuoteCalcinputs: LifeQuoteCalcinputs = {
     gender: 0,
     subscriptionType: 0,
@@ -176,7 +178,6 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
     })
   }
 
-
   onQuoteCreating (){
     if(this.customer.emailID ===''){
      this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
@@ -209,6 +210,7 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
   }
 
   async SaveQuote() {
+    this.isSubmitedLoading = true
     this.lifeQuoteCalcResponseValues =
       await this.lifequotecalcservice.getRetraiteSubDetails();
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
@@ -220,6 +222,7 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
       )
     ).subscribe(async (data) => {
       this.saveLifeQuoteValuesResp = data;
+      this.isSubmitedLoading = false
 
       if (this.saveLifeQuoteValuesResp.apiStatus) {
         this.customerShareService.setCustomer({

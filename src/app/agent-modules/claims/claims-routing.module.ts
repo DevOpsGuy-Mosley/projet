@@ -11,7 +11,7 @@ const routes: Routes = [
     component:ClaimsComponent,
     children: [
       {
-        path: '', redirectTo: "ManageClaims", pathMatch: "full"
+        path: '', redirectTo: "/Claims/ManageClaims", pathMatch: "full"
       },
       {
         path: 'ManageClaims',
@@ -24,7 +24,7 @@ const routes: Routes = [
       {
         path: 'ManageClaimsViewModify',
         component: ClaimMngclaimViewModifyComponent
-      }
+      },
       // {
       //   path:'ManageClaimsInitiateClaimMature',
       //   component:ClaimMngclaimInitComponent
@@ -33,6 +33,7 @@ const routes: Routes = [
       //   path:'ManageClaimsInitiateClaimActive',
       //   component:ClaimMngclaimInitactiveStprComponent
       // }
+      { path: '**', component: ClaimMngclaimComponent }
     ]
   },
 ];

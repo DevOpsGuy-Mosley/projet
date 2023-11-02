@@ -1,69 +1,85 @@
 .header {
-    margin-top: 1em;
-    margin-bottom: 1em;
-    font-weight:700;
-    font-size: 14px;
-    font-family:'AllianzNeo-Bold';
-    color:#000000;
- }
-      
-    
-    .color{
-        color:#000000;
-    }
+  margin-top: 1em;
+  margin-bottom: 1em;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: "AllianzNeo-Bold";
+  color: #000000;
+}
 
-    .coloramount {
-      color:#417505;
-      font-size: 16px;
-      font-family: AllianzNeo-Bold;
-    }
+.color {
+  color: #000000;
+}
 
+.coloramount {
+  color: #417505;
+  font-size: 16px;
+  font-family: AllianzNeo-Bold;
+}
 
-
-    ::ng-deep {
-        .mat-form-field .mat-form-field-flex {
-          background-color:transparent;       
-          font-family: 'AllianzNeo-Light';
-          font-weight:700; 
-          margin-top: .5em;
-          font-size: 13px;
-        } 
-        .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-          background-color: transparent; 
-         
-    }
-        .mat-select-arrow{
-            border:none !important;
-        }    
-    }
-
-    .previousbtnview {
-      background-color: #017d8c;
-      color: white;
-      margin-right: 1.5em;
-      font-family: 'AllianzNeo-Light';
-      height:33px !important;
-      font-size: 12px;
-      overflow: hidden;
+::ng-deep {
+  .mat-form-field .mat-form-field-flex {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
+    font-size: 13px;
   }
+  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+    background-color: transparent;
+  }
+  .mat-select-arrow {
+    border: none !important;
+  }
+}
 
-    .savebtn {
-      background-color: #017d8c;
-      color: white;
-      font-family: 'AllianzNeo-Light';
-      height:33px !important;
-      font-size: 12px;
-      margin-right: 1.5em;
-      overflow: hidden;
-  }
-  .savesharebtn {
-      background-color: #017d8c;
-      color: white;
-      font-family: 'AllianzNeo-Light';
-      height:33px !important;
-      font-size: 12px;
-      padding-left: 0.1em;
-      padding-right: 0.1em;
-      overflow: hidden;
-  }
-  
+.previousbtnview {
+  background-color: #017d8c;
+  color: white;
+  margin-right: 1.5em;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.savebtn {
+  background-color: #017d8c;
+  color: white;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+  margin-right: 1.5em;
+  overflow: hidden;
+}
+.savesharebtn {
+  background-color: #017d8c;
+  color: white;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+  padding-left: 0.1em;
+  padding-right: 0.1em;
+  overflow: hidden;
+}
+
+
+@keyframes spinner {
+  to {transform: rotate(360deg);}
+}
+
+.spinner:before {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  border-top-color: #000000;
+  animation: spinner .8s linear infinite;
+}

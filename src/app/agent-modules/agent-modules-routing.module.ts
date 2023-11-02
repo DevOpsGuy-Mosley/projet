@@ -112,6 +112,7 @@ const routes: Routes = [
             path: 'product-brochure-view-azauto',
             component: ProductBrochureViewAzautoComponent,
           },
+          { path: '**', component: ProductBrochureComponent }
         ],
       },
       {
@@ -148,6 +149,7 @@ const routes: Routes = [
         path: 'Error500Pages',
         component: Error500PagesComponent
       },
+      { path: '**', redirectTo: '/Dashboard', pathMatch: 'full' }
     ],
   },
 ];

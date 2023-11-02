@@ -1,14 +1,10 @@
 <form [formGroup]="viewCustomerForm">
-
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <h5 class="header">{{ "view_custmr" | translate }} - {{ idDiapazon }}</h5>
   </div>
 
   <div class="row form-group m-0 flex-fill">
-    <mat-form-field
-      class="col-lg-6"
-      appearance="fill"
-    >
+    <mat-form-field class="col-lg-6" appearance="fill">
       <mat-label class="color">{{ "fst_name" | translate }}</mat-label>
       <input
         matInput
@@ -18,16 +14,17 @@
         formControlName="firstname"
         required
       />
-      <mat-error *ngIf="viewCustomerForm.get('firstname')?.touched &&
-      viewCustomerForm.get('firstname')?.errors">
+      <mat-error
+        *ngIf="
+          viewCustomerForm.get('firstname')?.touched &&
+          viewCustomerForm.get('firstname')?.errors
+        "
+      >
         {{ "form_firstname_warning" | translate }}
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-6"
-      appearance="fill"
-    >
+    <mat-form-field class="col-lg-6" appearance="fill">
       <mat-label class="color">{{ "lst_name" | translate }}</mat-label>
       <input
         matInput
@@ -36,15 +33,18 @@
         class="color"
         formControlName="lastname"
       />
-      <mat-error *ngIf="viewCustomerForm.get('lastname')?.touched &&
-      viewCustomerForm.get('lastname')?.errors">
+      <mat-error
+        *ngIf="
+          viewCustomerForm.get('lastname')?.touched &&
+          viewCustomerForm.get('lastname')?.errors
+        "
+      >
         {{ "form_firstname_warning" | translate }}
       </mat-error>
     </mat-form-field>
   </div>
-  
-  <div class="row m-0 form-group flex-fill">
 
+  <div class="row m-0 form-group flex-fill">
     <mat-form-field class="col-lg-6" appearance="fill">
       <mat-label>
         {{ "gender" | translate }}
@@ -62,15 +62,15 @@
           "male" | translate
         }}</mat-option>
       </mat-select>
-      
+
       <mat-error
-      *ngIf="
-      viewCustomerForm.get('gender')?.touched &&
-      viewCustomerForm.get('gender')?.errors
-      "
-    >
-      {{ "form_gender_warning" | translate }}
-    </mat-error>
+        *ngIf="
+          viewCustomerForm.get('gender')?.touched &&
+          viewCustomerForm.get('gender')?.errors
+        "
+      >
+        {{ "form_gender_warning" | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-lg-6" appearance="fill">
@@ -85,8 +85,8 @@
       />
       <mat-error
         *ngIf="
-        viewCustomerForm.get('birthdate')?.touched &&
-        viewCustomerForm.get('birthdate')?.errors
+          viewCustomerForm.get('birthdate')?.touched &&
+          viewCustomerForm.get('birthdate')?.errors
         "
       >
         {{ "birth_date_warning" | translate }}
@@ -97,11 +97,8 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 form-group flex-fill"> 
-    <mat-form-field
-      class="col-lg-6"
-      appearance="fill"
-    >
+  <div class="row m-0 form-group flex-fill">
+    <mat-form-field class="col-lg-6" appearance="fill">
       <mat-label class="color">{{ "ph_no" | translate }}</mat-label>
       <input
         matInput
@@ -112,8 +109,12 @@
         type="text"
         formControlName="phone"
       />
-      <mat-error *ngIf="viewCustomerForm.get('phone')?.touched &&
-      viewCustomerForm.get('phone')?.errors">
+      <mat-error
+        *ngIf="
+          viewCustomerForm.get('phone')?.touched &&
+          viewCustomerForm.get('phone')?.errors
+        "
+      >
         {{ "form_firstname_warning" | translate }}
       </mat-error>
     </mat-form-field>
@@ -126,14 +127,15 @@
         type="email"
         formControlName="email"
         required
-      /> <mat-error
-      *ngIf="
-      viewCustomerForm.get('email')?.touched &&
-      viewCustomerForm.get('email')?.errors
-      "
-    >
-      {{ "emailvalide_warning" | translate }}
-    </mat-error>
+      />
+      <mat-error
+        *ngIf="
+          viewCustomerForm.get('email')?.touched &&
+          viewCustomerForm.get('email')?.errors
+        "
+      >
+        {{ "emailvalide_warning" | translate }}
+      </mat-error>
     </mat-form-field>
   </div>
 
@@ -141,7 +143,13 @@
     <button (click)="onCancel()" mat-flat-button class="cancelbtn">
       {{ "cancel" | translate }}
     </button>
-    <button mat-flat-button type="submit" (click)="handleSubmit()" class="submitbtn">
+    <button
+      mat-flat-button
+      type="submit"
+      [class.spinner]="isSubmitedLoading"
+      (click)="handleSubmit()"
+      class="submitbtn"
+    >
       {{ "btn_validate" | translate }}
     </button>
   </div>

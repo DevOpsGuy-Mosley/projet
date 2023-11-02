@@ -18,6 +18,7 @@ import { UserService } from '&app/@core/services/user-service';
 import { CountriesService } from '&app/agent-modules/services/countries.service';
 import { CountryModel } from '&app/agent-modules/models/country.model';
 import { CustomerTransferComponent } from '../customer-transfer/customer-transfer.component';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-cstmzone-customerdtls',
@@ -27,13 +28,14 @@ import { CustomerTransferComponent } from '../customer-transfer/customer-transfe
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = [];
+  customernewdetails: CustomerDetails[] = CUSTOMER;
 
   loading: boolean = true;
   agentDtls: UserModule;
 
   datavisibilty: boolean = false;
   searchinput: string = '';
+  visibility: boolean;
 
   myFormCustomerSrch = this.formBuilder.group({
     searchFormControl: new FormControl(''),
@@ -51,23 +53,26 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     private userService: UserService,
     private countriesService: CountriesService,
     private customerShareService: CustomerShareService,
+    private datepipe: DatePipe,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos()
     this.getCustomer();
     this.getCountries();
   }
 
   getCustomer() {
-    this.CustomerService.getCustomersByStore()
-      .pipe(take(1), takeUntil(this.unsubscribe))
+    this.CustomerService.getCustomers()
+      .pipe(take(1),
+       takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
         this.customerdetails = data;
         this.customerdetails = this.customerdetails.sort((x) => {
           return x.creation;
         });
         this.customerdetails = this.customerdetails.reverse();
+        this.customernewdetails = this.customerdetails
       });
   }
 
@@ -83,8 +88,12 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   }
 
   onQuote(customer:CustomerDetails) {
-  
-   const dob = customer.birthdate.toDateString();
+  const birthDate = customer?.birthdate?? "";
+  const dob = this.datepipe.transform(
+    birthDate,
+    'yyyy-MM-dd'
+  );
+           
     const customerData = {
       firstName:customer.firstname,
       lastName:customer.lastname,
@@ -94,20 +103,24 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
     this.customerShareService.setCustomer(customerData);
     this.CustomerService.setnavigatio('czone');
-    this.CustomerService.setDob(dob);
+    this.CustomerService.setDob(dob!);
     this.router.navigate(['Quotes/GetQuote']);
   }
 
-  onAddCustomer() {
-    this.dialog.open(CstmzoneCustomerdtlsAddcustComponent);
+  onEditeCustomer(customerData?:CustomerDetails) {
+    if(customerData?.idDiapazon){
+      this.dialog.open(CstmzoneCustomerdtlsAddcustComponent,{data:customerData})
+    }else{
+      this.dialog.open(CstmzoneCustomerdtlsAddcustComponent);
+    }
+   
   }
 
   fnInputSerach(value: any, chkshowall: boolean, dt1: Table) {
     this.searchinput = value;
     if (value.length > 0) {
       this.datavisibilty = true;
-      if (this.customerdetails.length == 0) {
-  
+      if (this.customerdetails.length === 0) {
         this.CustomerService.getCustomersByStore().subscribe(
           async (data) => {
             this.customerdetails = data;
@@ -117,7 +130,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       } else {
         this.customernewdetails = this.customerdetails;
       }
-    } else if (value.length == 0) {
+    } else if (value.length === 0) {
       this.datavisibilty = false;
     }
   }
@@ -151,7 +164,6 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     });
   }
 
-  visibility: boolean;
 
   fnCheckShowall(d: boolean, table: Table) {
     if (d) {
@@ -165,12 +177,6 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       // this.customernewdetails = [];
     }
     this.datavisibilty = d;
-  }
-
-  btnView(id: string) {
-    this.CustomerService.setId(id);
-    this.CustomerService.setCustomerList(this.customernewdetails);
-    this.dialog.open(CstmzoneCustomerdtlsViewpopupComponent,{width:"50%"});
   }
 
   handleTransfar(idDiapazon:string){

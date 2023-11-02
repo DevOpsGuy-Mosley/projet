@@ -53,7 +53,8 @@ const routes: Routes = [
       {
         path: 'ManagePolicyInitiateClaimLife',
         component: ClaimMngclaimIntLifeComponent
-      }
+      },
+      { path: '**', redirectTo: '/Policies/ManagePolicies', pathMatch: 'full' }
     ]
   },
 ];

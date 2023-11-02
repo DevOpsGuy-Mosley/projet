@@ -6,7 +6,7 @@ import {
   HttpErrorResponse,
 } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { EMPTY, Observable, catchError, finalize, throwError } from 'rxjs';
+import { EMPTY, Observable, catchError, finalize, tap, throwError } from 'rxjs';
 import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
 import * as crypto from 'crypto-js';
 import { AuthService } from '&app/Service/auth.service';
@@ -63,8 +63,11 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     urlPath: string
   ): Observable<HttpEvent<unknown>> {
     return source.pipe(
+      tap(()=>{
+        this.loaderSrvice.isLoading.next(true);
+        this.loaderSrvice.isHeadnavVisible.next(false);
+      }),
       catchError((error: HttpErrorResponse) => {
-    
         switch (error.status) {
           case 400:
             this.commonToasterService.showToast({
@@ -119,6 +122,15 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
             });
             this.router.navigate(['Error500Pages'])
             break;
+            
+          case 504:
+            this.commonToasterService.showToast({
+              message:'Erreur serveur',
+              title: "Erreur: 500",
+              type:'warning',
+            });
+            this.router.navigate(['Error500Pages'])
+            break;
 
           default:
             this.commonToasterService.showToast({
@@ -147,7 +159,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
 
   private handle401(): Observable<HttpEvent<unknown>> {
     this.authService.logout();
-    this.router.navigate(['Auth/Login']);
     return EMPTY;
   }
 

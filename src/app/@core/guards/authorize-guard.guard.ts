@@ -36,7 +36,7 @@ export class AuthorizeGuardGuard implements CanActivate {
     if (this.isAuthenticated) {
       return true;
     }
-    this.router.navigate(['/Login']);
+    this.authService.logout()
     return false;
   }
 }

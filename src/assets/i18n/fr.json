@@ -458,6 +458,8 @@
 
   "add_nw_cust": "Ajouter un client",
   "address_ln1": "Adresse 1",
+  "address":"Adresse",
+  "postal_address":"Adresse postale",
   "address_ln2": "Adresse Ligne 2",
   "coments": "commentaires",
   "plan_name": "Nom du régime",
@@ -1103,6 +1105,22 @@
    "btn_confirm":"Confirmer",
    "error500_subtitle":"Vous pouvez contact le service technique",
    "error500_title":"Erreur serveur.",
-   "Error500Pages":"Allianz"
+   "Error500Pages":"Allianz",
+    "birth_place":"Lieu de naissance",
+    "birth_place_warning":"Veuillez saisir le lieu de naissance",
+    "account_number":"Numéro de compte",
+    "account_number_required":"Peuillez saisir numéro de compte",
+     "employer":"Entreprise",
+     "profession":"Profession",
+    "id_card_type" :"Type de carte d'identité",
+    "id_card_type_warning":"Veuillez saisir le type de la cart d'identité",
+    "id_number":"Numéro d'identification",
+    "id_number_warning":"Veuillez saisir le numméro d'identité",
+    "rib":"Relevé d'identité bancaire (RIB)",
+    "maritalstatus_warning":"Veuillez selectionner un status",
+    "passeport":"Passeport",
+    "identification_certificate":"Attestation d'identité",
+    "cni":"CNI",
+    "page_No_available_message":"Non disponible"
 
 }

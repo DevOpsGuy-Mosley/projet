@@ -54,7 +54,7 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
 
   exstpolicy: boolean = false;
   radioselection: boolean = true;
-
+  isSubmitedLoading:boolean = false
 
 
   lifeQuoteCalcinputs: LifeQuoteCalcinputs = {
@@ -693,6 +693,7 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
   }
   
  async SaveQuote() {
+  this.isSubmitedLoading = true
     this.lifeQuoteCalcResponseValues =
       await this.lifequotecalcservice.getEtudesSubDetails();
 
@@ -707,15 +708,18 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
       )
     ).subscribe(async (data) => {
       this.saveLifeQuoteValuesResp = data;
-
+      this.isSubmitedLoading = true
+      
       if (this.saveLifeQuoteValuesResp.apiStatus) {
-        sessionStorage.removeItem('email');
+  
         this.customerShareService.setCustomer({
           emailID: '',
           firstName: '',
           lastName: '',
           phoneNumber: '',
         });
+
+        this.isSubmitedLoading = false
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });

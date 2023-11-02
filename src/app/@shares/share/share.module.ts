@@ -43,6 +43,8 @@ import { RouterModule } from '@angular/router';
 import { TableModule } from 'primeng/table';
 import { Error500PagesComponent } from '../components/error500-pages/error500-pages.component';
 import { UniversalApiInterceptorService } from '&app/@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
+import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
+import { MAT_CHIPS_DEFAULT_OPTIONS, MatChipsModule } from '@angular/material/chips';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -54,6 +56,7 @@ const MAT_MODULES = [
   MatInputModule,
   MatButtonModule,
   MatMenuModule,
+  MatChipsModule,
   MatCardModule,
   MatProgressSpinnerModule,
   MatSelectModule,
@@ -124,8 +127,8 @@ export class SharedModule {
 
       providers: [
         { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
-        { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
-        // { provide: HTTP_INTERCEPTORS, useClass: HandlerErrorInterceptorService, multi: true },
+        { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true},
+        BasicLoaderService
       ],
     };
   }

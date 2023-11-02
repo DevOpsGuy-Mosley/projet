@@ -65,9 +65,8 @@ export class LeadsComponent implements OnInit {
   }
 
   getLeadsList(){
-    // this.getAllleadReq.agentCode = this.agentDtls.codedp;
     this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
-    this.leadsservice.LeadsList(this.getAllleadReq).subscribe(async (data) => {
+    this.leadsservice.getAllLeads().subscribe(async (data) => {
       this.getAllleadResp = data;
       this.leadsList = this.getAllleadResp.leadDetailslist;
       this.leadsAllnewList =  this.leadsList
@@ -84,10 +83,9 @@ export class LeadsComponent implements OnInit {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.leadsList.length == 0) {
-        // this.getAllleadReq.agentCode = this.agentDtls.codedp;
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
         this.leadsservice
-          .LeadsList()
+          .getAllLeads()
           .subscribe(async (data) => {
             this.getAllleadResp = data;
             if (this.getAllleadResp.apistatus) {
@@ -143,9 +141,10 @@ export class LeadsComponent implements OnInit {
     let dialogRef = this.dialog.open(LeadsAddleadComponent,{
       width: '100%',
     });
+    
     dialogRef.afterClosed().subscribe(() => {
       this.leadsservice
-        .LeadsList(this.getAllleadReq)
+        .getAllLeads(this.getAllleadReq)
         .subscribe(async (data) => {
           this.getAllleadResp = data;
           if (this.getAllleadResp.apistatus) {
@@ -172,7 +171,7 @@ export class LeadsComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(() => {
       this.leadsservice
-        .LeadsList(this.getAllleadReq)
+        .getAllLeads(this.getAllleadReq)
         .subscribe(async (data) => {
           this.getAllleadResp = data;
           if (this.getAllleadResp.apistatus) {

@@ -70,8 +70,6 @@ export class HeaderbarComponent implements OnInit {
     }
   }
 
- 
-
   btnLogout() {
     this.authService.logout()
     this.tokenStorageService.removeTokens()

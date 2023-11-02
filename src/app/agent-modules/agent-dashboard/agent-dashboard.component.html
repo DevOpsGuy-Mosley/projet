@@ -30,13 +30,13 @@
       <mat-card style="margin-left: 0.7em; height: 280px; margin-top: 0.5em">
         <div class="qtncrtd">{{ "polcs_sld" | translate }}</div>
         <p-chart
-          type="bar"
-          width="95"
-          height="220"
-          [options]="barchartoptions"
-          [data]="PoliciessoldmonthlyStackedData"
-        >
-        </p-chart>
+        type="bar"
+        width="300"
+        height="215"
+        [data]="PoliciessoldmonthlyStackedData"
+        [options]="chartOptions"
+      >
+      </p-chart>
       </mat-card>
     </div>
 

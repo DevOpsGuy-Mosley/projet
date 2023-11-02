@@ -190,7 +190,7 @@ export class QuoteMngquoteComponent implements OnInit {
   }
 
   getQoutesList() {
-    this.quoteservice.getAgentQuotesByStore()
+    this.quoteservice.getAgentQuotes()
       .subscribe(async (data) => {
         this.quoteDetailsResp = data;
         this.activecount = this.quoteDetailsResp.activequoteCount;
@@ -346,8 +346,8 @@ export class QuoteMngquoteComponent implements OnInit {
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
       this.quoteservice.setQuoteId(this.viewLifeQuotesReq.quoteid);
 
-      (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
-        async (data) => {
+      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
+        async (data:any) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
@@ -375,8 +375,8 @@ export class QuoteMngquoteComponent implements OnInit {
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
-      (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
-        async (data) => {
+      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
+        async (data:any) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
@@ -401,8 +401,8 @@ export class QuoteMngquoteComponent implements OnInit {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
-      (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
-        async (data) => {
+      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
+        async (data:any) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
@@ -427,8 +427,8 @@ export class QuoteMngquoteComponent implements OnInit {
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
-      (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
-        async (data) => {
+      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
+        async (data:any) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem('buyapa', JSON.stringify(this.customerResp));
@@ -452,8 +452,8 @@ export class QuoteMngquoteComponent implements OnInit {
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
-      (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
-        async (data) => {
+      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
+        async (data:any) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             (
@@ -477,8 +477,8 @@ export class QuoteMngquoteComponent implements OnInit {
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
-      (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
-        async (data) => {
+      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
+        async (data:any) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             (
@@ -504,8 +504,8 @@ export class QuoteMngquoteComponent implements OnInit {
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
-      (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
-        async (data) => {
+      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
+        async (data:any) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             (

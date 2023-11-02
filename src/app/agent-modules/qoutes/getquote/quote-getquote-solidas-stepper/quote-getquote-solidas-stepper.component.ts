@@ -34,6 +34,8 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
 
   quote: boolean = false;
   subscpnstatus: boolean = false;
+  isSubmitedLoading:boolean = false
+
   lifeQuoteCalcinputs: LifeQuoteCalcinputs = {
     gender: 0,
     subscriptionType: 0,
@@ -197,6 +199,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     }
   }
   async SaveQuote() {
+    this.isSubmitedLoading = true
     this.lifeQuoteCalcResponseValues =
       await this.lifequotecalcservice.getSolidasSubDetails();
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
@@ -207,6 +210,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         this.saveLifeQuoteValuesReq
       )
     ).subscribe(async (data) => {
+      this.isSubmitedLoading = false
       this.saveLifeQuoteValuesResp = data;
       if (this.saveLifeQuoteValuesResp.apiStatus) {
         this.customerShareService.setCustomer({

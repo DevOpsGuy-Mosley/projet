@@ -239,8 +239,8 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     this.viewLifeQuotesReq.customerid = customrId.toString();
     this.viewLifeQuotesReq.quoteid = quoteid.toString();
 
-    (await this.customerservice.CustomerDetails(this.customerReq)).subscribe(
-      async (data) => {
+    (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
+      async (data:any) => {
         this.customerResp = data;
         if (this.customerResp.apistatus) {
           (
