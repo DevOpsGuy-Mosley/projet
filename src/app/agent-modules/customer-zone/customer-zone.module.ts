@@ -25,6 +25,7 @@ import { RouterModule } from '@angular/router';
 import { CustomerZoneComponent } from './customer-zone.component';
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 import { CustomerTransferComponent } from './customer-transfer/customer-transfer.component';
+import {MatAutocompleteModule} from '@angular/material/autocomplete';
 
 @NgModule({
   declarations: [
@@ -52,6 +53,7 @@ import { CustomerTransferComponent } from './customer-transfer/customer-transfer
     CustomMaterialModule,
     TableModule,
     MatTableModule,
+    MatAutocompleteModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

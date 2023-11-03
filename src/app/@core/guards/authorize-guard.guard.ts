@@ -32,7 +32,7 @@ export class AuthorizeGuardGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-
+console.log('isAuthenticated', this.isAuthenticated)
     if (this.isAuthenticated) {
       return true;
     }

@@ -10,28 +10,25 @@
       {{ "customer_transfer_label" | translate }}
     </h6>
   </div>
-
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-lg-6 form-fild" appearance="fill">
-      <mat-label>{{ "region" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="type here"
-        type="text"
-        formControlName="customerName"
-      />
-    </mat-form-field>
-  </div>
   <div class="m-0 form-group">
-    <mat-form-field class="search-form col-lg-6 form-fild" appearance="fill">
+    <mat-form-field class="example-full-width">
       <mat-label>
         {{ "search" | translate }}
       </mat-label>
-      <input
-        #inputSrch
-        matInput
-        placeholder="{{ 'fst_lst_phn' | translate }}"
-      />
+      <input type="text"
+             placeholder="Agent"
+             aria-label="Number"
+             matInput
+             autocomplete="off"
+             [defaultValue]="value"
+             formControlName="agentCode"
+             [matAutocomplete]="auto"
+             >
+      <mat-autocomplete #auto="matAutocomplete">
+        <mat-option *ngFor="let option of filteredOptions | async  trackBy:handleStatusTrackBy" [value]="option" >
+          {{option}}
+        </mat-option>
+      </mat-autocomplete>
     </mat-form-field>
     <span mat-fab style="margin-top: 1.5em; margin-left: 1.5em">
       <img src="assets/images/search.svg" width="50" height="50" />
@@ -39,7 +36,7 @@
   </div>
 
   <div class="m-0 form-group check-box-container">
-    <mat-checkbox class="check-box" (change)="handleChecked($event)">{{
+    <mat-checkbox class="check-box" (change)="handleChecked($event)" formControlName="degree">{{
       "customer_transfer_warning" | translate
     }}</mat-checkbox>
   </div>
@@ -51,6 +48,7 @@
     <button
       mat-flat-button
       type="submit"
+      [disabled]="customerTransferForm.invalid"
       (click)="handleSubmit()"
       class="submitbtn"
     >

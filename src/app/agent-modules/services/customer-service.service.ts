@@ -67,6 +67,14 @@ export class CustomerServiceService {
       shareReplay()
     );
   }
+
+  transfertCustomer(newCustomer: CustomerDTO) {
+    return this.apiService._put(`${this.customerEndpoint}/TransfertCustomer`, newCustomer).pipe(
+      map((responses) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+      shareReplay()
+    );
+  }
   
   getCustomerDetails(params: CustomerReq) {
     return this.apiService._post(`${this.customerEndpoint}/GetCustomerDetails`, params).pipe(

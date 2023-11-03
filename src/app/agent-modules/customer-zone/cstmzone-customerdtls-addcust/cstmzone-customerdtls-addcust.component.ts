@@ -47,7 +47,6 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.getProducts();
     this.getCounties();
-    console.log('customerData in dialog', this.customerData)
 
     if(this.customerData?.idDiapazon){
       this.labelButton = "btn_validate"

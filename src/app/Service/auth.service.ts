@@ -27,10 +27,10 @@ export class AuthService {
 authEndpoint ='api/Auth'
 
 defaultUserValue= {
-  active: '',
-  nameagent: '',
-  nameid: '',
-  typeAgent: ''
+  active: 'true',
+  nameagent: 'patrice',
+  nameid: 'kouk@gmail.com',
+  typeAgent: 'dev'
 }
   private sujectUser = new BehaviorSubject<UserModule>(this.defaultUserValue);
   user$: Observable<UserModule> = this.sujectUser.asObservable();

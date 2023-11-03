@@ -7,7 +7,6 @@ import { CstmzoneCstmqueriesCrtqueryComponent } from '../cstmzone-cstmqueries-cr
 import { FormBuilder, FormControl } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { Table } from 'primeng/table';
-import { CstmzoneCustomerdtlsViewpopupComponent } from '../cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component';
 import {
   CustomerDetails,
 } from '&app/agent-modules/models/AgentPoliciesDS';
@@ -28,7 +27,7 @@ import { DatePipe } from '@angular/common';
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = [];
+  customernewdetails: CustomerDetails[] = CUSTOMER;
 
   loading: boolean = true;
   agentDtls: UserModule;
@@ -179,8 +178,8 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.datavisibilty = d;
   }
 
-  handleTransfar(idDiapazon:string){
-    this.dialog.open(CustomerTransferComponent,{width:"35%"});
+  handleTransfar(customer:CustomerDetails){
+    this.dialog.open(CustomerTransferComponent,{data:customer,width:"35%"});
   }
 
   ngOnDestroy() {

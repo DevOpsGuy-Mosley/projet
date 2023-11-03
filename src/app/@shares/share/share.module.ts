@@ -45,6 +45,7 @@ import { Error500PagesComponent } from '../components/error500-pages/error500-pa
 import { UniversalApiInterceptorService } from '&app/@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
 import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
 import { MAT_CHIPS_DEFAULT_OPTIONS, MatChipsModule } from '@angular/material/chips';
+import {MatAutocompleteModule} from '@angular/material/autocomplete';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -78,6 +79,7 @@ const MAT_MODULES = [
   MatSidenavModule,
   MatListModule,
   MatExpansionModule,
+  MatAutocompleteModule
 ];
 
 const AUTHER_MODULES = [

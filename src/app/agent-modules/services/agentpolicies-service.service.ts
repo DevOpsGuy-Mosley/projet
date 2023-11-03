@@ -16,7 +16,7 @@ export class AgentpoliciesServiceService {
   contractNumber: string;
   modifykey: string;
   contractduration:string;
-agentEndpoint = "api/Agent"
+agentEndpoint = "api/Agent" 
 
 
   constructor(private http: HttpClient, private apiService: ApiService) { }
@@ -26,6 +26,14 @@ agentEndpoint = "api/Agent"
     let urls = environment.serverUrl + "api/Agent/GetagentPolicy";
     let response = this.http.post<PolicyDetails[]>(urls, vlue);
     return response;
+  }
+
+  getAgents(params?: any): Observable<any[]> {
+    return this.apiService._get(`${this.agentEndpoint}/getAgents`, params).pipe(
+      map((response: any) => response),
+      shareReplay(),
+      catchError((error: any) => throwError(() => new Error(error))),
+    );
   }
 
 
