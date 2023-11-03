@@ -74,7 +74,7 @@ export class QuoteMngquoteComponent implements OnInit {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = [];
+  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: '',

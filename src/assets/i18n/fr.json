@@ -1121,6 +1121,8 @@
     "passeport":"Passeport",
     "identification_certificate":"Attestation d'identité",
     "cni":"CNI",
-    "page_No_available_message":"Non disponible"
-
+    "page_No_available_message":"Non disponible",
+    "total_claims_submited":"Total des réclamations soumises",
+    "agent_total_claims_submited":"Total des demandes des agent soumises",
+    "agent_claims_submited":"Demandes des agent soumises"
 }

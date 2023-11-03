@@ -107,10 +107,10 @@ export class AgentDashboardComponent implements OnInit {
     this.date = new Date();
     this.agentDashBoardReq.month = JSON.stringify(this.date.getMonth() + 1);
     this.agentDashBoardReq.year = JSON.stringify(this.date.getFullYear());
-    // this.handleDoughnutChart(this.agentDashBoardResp);
-    // this.handleBArChart(this.agentDashBoardResp);
-    // this.handlePoliciessoldMultiAxisData(this.agentDashBoardResp);
-    // this.handleQueriesRespondedStackedData(this.agentDashBoardResp);
+    this.handleDoughnutChart(this.agentDashBoardResp);
+    this.handleBArChart(this.agentDashBoardResp);
+    this.handlePoliciessoldMultiAxisData(this.agentDashBoardResp);
+    this.handleQueriesRespondedStackedData(this.agentDashBoardResp);
     this.getAgentDashboardDetails();
     this.paymentGuard = this.authService.getGuardFlagPayment;
   }

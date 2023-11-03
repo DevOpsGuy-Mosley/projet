@@ -27,10 +27,10 @@ export class AuthService {
 authEndpoint ='api/Auth'
 
 defaultUserValue= {
-  active: 'true',
-  nameagent: 'patrice',
-  nameid: 'kouk@gmail.com',
-  typeAgent: 'dev'
+  active:'',
+  nameagent:'',
+  nameid: '',
+  typeAgent: ''
 }
   private sujectUser = new BehaviorSubject<UserModule>(this.defaultUserValue);
   user$: Observable<UserModule> = this.sujectUser.asObservable();
@@ -61,7 +61,6 @@ defaultUserValue= {
     private userService:UserService,
     private router: Router,
   ) {
-
     this.isLoggedIn$ = this.user$.pipe(map((user) => {
      const  islogin = user.active !=="" && user.nameid !=="" && user.nameagent !=="" 
       return islogin
@@ -70,7 +69,7 @@ defaultUserValue= {
     this.isLoggedOut$ = this.isLoggedIn$.pipe(map((isLogin) => !isLogin));
 
     const user = this.userService.getUserInfos()
-    
+
     if ( user.active !=="" && user.nameid !=="" && user.nameagent !=="" ) {
       this.sujectUser.next(user);
     }

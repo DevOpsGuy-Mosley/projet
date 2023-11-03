@@ -93,7 +93,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
               type:'warning',
             });
 
-            this.authService.logout();
+            this.handle401();
           break;
 
         case 404:

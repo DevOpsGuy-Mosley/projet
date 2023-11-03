@@ -1,7 +1,6 @@
-<div style="overflow: hidden">
-  <div class="row m-0 flex-fill">
-    <div class="col-lg-5 firstrow">
-      <mat-card style="height: 280px; margin-left: 1.3em; margin-top: 0.5em">
+<div class="container-fluid" style="overflow: hidden">
+  <div class="row flex-fill m-0 gap-4 container-row">
+      <mat-card class="col-4 cart-container" style="height: 280px;">
         <div class="row">
           <div class="col">
             <div class="qtncrtd">{{ "qtion_crtd" | translate }}</div>
@@ -24,10 +23,8 @@
         >
         </p-chart>
       </mat-card>
-    </div>
 
-    <div class="col-lg-5 firstrow">
-      <mat-card style="margin-left: 0.7em; height: 280px; margin-top: 0.5em">
+      <mat-card  class="col-5 cart-container" style="height: 280px; margin-left:10px;">
         <div class="qtncrtd">{{ "polcs_sld" | translate }}</div>
         <p-chart
         type="bar"
@@ -38,12 +35,9 @@
       >
       </p-chart>
       </mat-card>
-    </div>
 
-    <div class="col-lg-2 firstrow" *ngIf="this.paymentGuard">
-      <mat-card
-        class="firstrowlastcol"
-        style="height: 280px; margin-left: 0.7em"
+      <mat-card class="col-2 cart-container last-cart"
+        style="height: 280px"
       >
         <h6 class="title1" style="height: 40px; font-size: 18px">
           {{ "py_i_agncy" | translate }}
@@ -64,71 +58,26 @@
           >{{ "vu_dtls" | translate }}</a
         >
       </mat-card>
-    </div>
+   </div>
 
-    <div class="col-lg-2 firstrow" *ngIf="!this.paymentGuard">
-      <mat-card
-        class="firstrowlastcol"
-        style="height: 280px; margin-left: 0.7em"
-      >
-        <h6 class="title1" style="height: 40px; font-size: 18px">
-          {{ "gl_mngmnt" | translate }}
-        </h6>
-        <h2
-          class="matcardcount_2 matcrdtitle2"
-          style="margin-left: 1em; color: green; margin-top: 1em"
-        >
-          150
-        </h2>
-        <label class="subtitle2 matcrdsubtitle2" style="margin-top: 1em"
-          >{{ "plcs_st_for" | translate }}
-        </label>
-        <div
-          class="col"
-          style="padding-right: 0%; margin-right: 0%; margin-top: 1em"
-        >
-          <a
-            class="Viewbutton2"
-            style="position: relative; left: -5px; margin-top: 1em"
-            >{{ "edt_gol" | translate }}</a
-          >
-        </div>
-        <div
-          class="col"
-          style="padding-left: 0%; margin-left: 0%; margin-top: 1em"
-        >
-          <a
-            class="Viewbutton2"
-            style="position: relative; left: -5px; margin-top: 1em"
-            >{{ "rst_gol" | translate }}</a
-          >
-        </div>
-      </mat-card>
-    </div>
-  </div>
-  <div class="row m-0 flex-fill">
-    <div style="margin-top: 10px"></div>
-    <label class="title_1"
-      >{{ "agnt_chnl" | translate }} - {{ "quote_buy" | translate }}</label
-    >
-    <div class="col-lg-5 secondrow" style="flex-wrap: nowrap">
-      <mat-card style="height: 190px; margin-top: 0.5em; margin-left: 1.3em">
+  <div class="row flex-fill m-0 gap-4 container-row">
+      <mat-card class="col-2 cart-container" >
         <div class="qtncrtd1">{{ "polc_cnt" | translate }}</div>
-        <div class="row" style="margin-top: 2em">
+        <div class="row">
           <div class="col">
-            <mat-card-title class="matcardcount2">{{
+            <mat-card-title class="matcardcount">{{
               policysaved
-            }}</mat-card-title>
-            <mat-card-subtitle style="margin-top: 1em" class="subttle"
+            }} 
+        </mat-card-title>
+            <mat-card-subtitle class="subttle"
               >{{ "polcs_svd_mnth" | translate }}
             </mat-card-subtitle>
           </div>
           <div class="col">
-            <mat-card-title style="margin-left: 3em" class="matcardcount2">{{
+            <mat-card-title class="matcardcount">{{
               policymonth
             }}</mat-card-title>
             <mat-card-subtitle
-              style="margin-left: 6em; margin-top: 1em"
               class="subtitle"
             >
               {{ "polcs_pd_crnt_mnth" | translate }}</mat-card-subtitle
@@ -136,43 +85,34 @@
           </div>
         </div>
       </mat-card>
-    </div>
-
-    <div class="col-lg-5 secondrow">
-      <mat-card style="margin-top: 0.5em; margin-left: 0.7em; height: 190px">
+  
+      <mat-card class="col-3 cart-container">
         <div class="row">
           <div class="col">
             <div class="qtncrtd">{{ "amt" | translate }}</div>
           </div>
           <div class="col">
-            <a class="Viewbutton" style="margin-left: 5.5em">{{
+            <a class="Viewbutton">{{
               "vu_dtls" | translate
             }}</a>
           </div>
         </div>
-        <div class="row" style="margin-top: 2em">
+        <div class="row">
           <div class="col">
-            <mat-card-title class="matcardcount2"
+            <mat-card-title class="matcardcount"
               >{{ amountsaved }} F CFA
             </mat-card-title>
-            <mat-card-subtitle style="margin-top: 1em" class="subtitle1">
+            <mat-card-subtitle  class="subtitle1">
               {{ "amt_svd_crnt_mnth" | translate }}
             </mat-card-subtitle>
           </div>
           <div class="col">
             <mat-card-title
-              style="position: relative; left: 70px; overflow: hidden"
-              class="matcardcount2"
+              class="matcardcount"
             >
               {{ amountmonth }} F CFA</mat-card-title
             >
             <mat-card-subtitle
-              style="
-                position: relative;
-                left: 70px;
-                overflow: hidden;
-                margin-top: 1em;
-              "
               class="subtitle1"
             >
               {{ "amt_pd_mnth" | translate }}</mat-card-subtitle
@@ -180,14 +120,36 @@
           </div>
         </div>
       </mat-card>
-    </div>
 
-    <div class="col-lg-2 firstrow">
-      <mat-card
-        class="firstrowlastcol_1"
-        style="height: 190px; margin-left: 0.7em"
-      >
-        <h6 class="title1" style="height: 40px; font-size: 18px">
+      <mat-card class="col-4 cart-container">
+            <div class="qtncrtd">{{ "claims" | translate }}</div>
+        
+         <div class="row">
+        <div class="col">
+          <mat-card-title class="matcardcount"> 42 </mat-card-title>
+          <mat-card-subtitle class="subttle"
+            >{{ "total_claims_submited" | translate }}
+          </mat-card-subtitle>
+        </div>
+
+        <div class="col">
+          <mat-card-title class="matcardcount"> 40 </mat-card-title>
+          <mat-card-subtitle class="subttle"
+            >{{ "agent_total_claims_submited" | translate }}
+          </mat-card-subtitle>
+        </div>
+
+        <div class="col">
+          <mat-card-title class="matcardcount"> 24</mat-card-title>
+          <mat-card-subtitle class="subttle"
+            >{{ "agent_claims_submited" | translate }}
+          </mat-card-subtitle>
+        </div>
+      </div>
+      </mat-card>
+
+      <mat-card class="col-2 cart-container last-cart">
+        <h6 class="title1 cart-hearder">
           {{ "claims" | translate }}
         </h6>
         <h2 class="matcardcount_1 matcrdtitle">{{ totalClaims }}</h2>
@@ -206,8 +168,8 @@
           >{{ "vu_dtls" | translate }}</a
         >
       </mat-card>
-    </div>
   </div>
+  
   <div class="row m-0 flex-fill">
     <div class="col-lg-6 thirdrow">
       <mat-card style="margin-top: 0.5em; margin-left: 1.3em">

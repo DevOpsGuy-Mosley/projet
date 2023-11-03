@@ -16,8 +16,6 @@ import { AuthService } from '&app/Service/auth.service';
 export class AuthorizeGuardGuard implements CanActivate {
   isAuthenticated: boolean = false;
   constructor(
-    private router: Router,
-    private cookieService: CookieService,
     private authService: AuthService
   ) {
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
@@ -32,7 +30,7 @@ export class AuthorizeGuardGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-console.log('isAuthenticated', this.isAuthenticated)
+      
     if (this.isAuthenticated) {
       return true;
     }
