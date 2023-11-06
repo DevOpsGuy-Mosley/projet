@@ -1,19 +1,18 @@
-import { CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
+import { Agent } from '&app/@shares/models';
+import {
+  Customer,
+  TransfertCustomerDTO,
+} from '&app/agent-modules/models/AgentPoliciesDS';
 import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import {
-  AfterViewInit,
-  ChangeDetectorRef,
   Component,
   Inject,
-  OnChanges,
   OnInit,
-  SimpleChanges,
   TrackByFunction,
-  ViewChild,
+
 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatAutocomplete } from '@angular/material/autocomplete';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Observable, map, startWith } from 'rxjs';
 
@@ -22,70 +21,97 @@ import { Observable, map, startWith } from 'rxjs';
   templateUrl: './customer-transfer.component.html',
   styleUrls: ['./customer-transfer.component.scss'],
 })
-export class CustomerTransferComponent implements OnInit  {
+export class CustomerTransferComponent implements OnInit {
   customerTransferForm: FormGroup;
-  agentData: any[] = ['One', 'Two', 'Three'];
-  filteredOptions: Observable<any[]>
+  agentData: Agent[] = [];
 
-  value=["sz"]
+  filteredOptions: Observable<any[]>;
+  isSubmitedLoading:boolean= false
+
   constructor(
-    private cdref: ChangeDetectorRef ,
     private formBuilder: FormBuilder,
-    private customerService:CustomerServiceService,
+    private customerService: CustomerServiceService,
     private agentService: AgentpoliciesServiceService,
     public dialogRef: MatDialogRef<any>,
-    @Inject(MAT_DIALOG_DATA) public data:CustomerDetails
+    @Inject(MAT_DIALOG_DATA) public customer: Customer
   ) {
     this.handleForm();
   }
 
   ngOnInit() {
-
     this.getAgents();
     this.handleAgentSearch();
   }
 
   handleAgentSearch() {
-    console.log("handleAgentSearch")
-    this.filteredOptions = this.customerTransferForm!.get('agentCode')!
-      .valueChanges.pipe(
-        startWith(''),
-        map((value) => {
-          return this._filter(value);
-        })
-      );
+    this.filteredOptions = this.customerTransferForm!.get(
+      'agentFormName'
+    )!.valueChanges.pipe(
+      startWith(''),
+      map((value) => {
+        const nameagent = typeof value === 'string' ? value : value?.nameagent;
+        return nameagent
+          ? this._filter(nameagent as string)
+          : this.agentData.slice();
+      })
+    );
   }
 
   getAgents() {
     this.agentService.getAgents().subscribe((data) => {
-      console.log('agent data', data);
       this.agentData = data;
     });
   }
 
-  private _filter(value: string): string[] {
+  private _filter(value: string): Agent[] {
     const filterValue = value.toLowerCase();
-    const result = this.agentData.filter((option) =>
-      option.toLowerCase().includes(filterValue)
+    const result = this.agentData.filter((agent: { nameagent: string }) =>
+      agent.nameagent.toLowerCase().includes(filterValue)
     );
     return result;
+  }
+
+  displayFn(agent: Agent): string {
+    return agent && agent.nameagent ? agent.nameagent : '';
   }
 
   onCancel() {
     this.dialogRef.close(CustomerTransferComponent);
   }
 
-  handleChecked(value: any) {
-    console.log('value', value);
-  }
+  handleChecked(value: any) {}
 
   handleSubmit() {
     const formValues = this.customerTransferForm.value;
-    console.log('formValues', formValues);
-    const newCustomerData:any = this.data
-    this.customerService.transfertCustomer(newCustomerData).subscribe(response=>{
-      console.log('transfertCustomer respoense', response)
-    })
+  const agentCode = formValues.agentFormName?.codedp
+
+    const data: TransfertCustomerDTO = {
+      diapazonId: this.customer.idDiapazon,
+      idCardType: this.customer.idCardType,
+      idNumber: this.customer.idNumber,
+      firstname: this.customer.firstname,
+      gender: this.customer.gender,
+      lastname: this.customer.lastname,
+      birthdate: this.customer.birthdate,
+      birthplace: this.customer.birthplace,
+      phone: this.customer.phone,
+      email: this.customer.email,
+      accountNumber: this.customer.accountNumber,
+      agentCode: agentCode,
+      address: this.customer.address,
+      employer: this.customer.employer,
+      matrimonialstatus: this.customer.matrimonialstatus,
+      postalAddress: this.customer.postalAddress,
+      rib: this.customer.rib,
+    };
+
+    this.customerService.transfertCustomer(data).subscribe({
+      next: (response) => {
+         this.isSubmitedLoading = false;
+        this.dialogRef.close(CustomerTransferComponent);
+      },
+      error: (err) =>{this.isSubmitedLoading = false;}
+  });
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
@@ -95,7 +121,7 @@ export class CustomerTransferComponent implements OnInit  {
 
   handleForm() {
     this.customerTransferForm = this.formBuilder.group({
-      agentCode: [null, Validators.required],
+      agentFormName: [null, Validators.required],
       degree: [false, Validators.required],
     });
   }

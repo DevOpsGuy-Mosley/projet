@@ -320,63 +320,6 @@
     </mat-form-field>
   </div>
 
-  <!-- <div
-    class="row m-0 flex-fill header-container"
-    style="background-color: transparent"
-  >
-    <h5 class="header">
-      {{ "add_exst_pol" | translate }}
-    </h5>
-  </div>
-
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-lg-3" appearance="fill">
-      <mat-label>{{ "contract_no" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="type here"
-        maxlength="10"
-        type="text"
-        formControlName="contract_no"
-      />
-      <mat-error *ngIf="newCustomerForm.invalid">
-        {{ "phno_required" | translate }}
-      </mat-error>
-      <mat-error *ngIf="newCustomerForm.invalid">
-        {{ "phno_warn" | translate }}
-      </mat-error>
-    </mat-form-field>
-
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-    >
-      <mat-label>{{ "pdt_name" | translate }}</mat-label>
-      <mat-error *ngIf="newCustomerForm.invalid">
-        {{ "req_field" | translate }}
-      </mat-error>
-
-      <mat-select
-        class="list_style"
-        matNativeControl
-        formControlName="productName"
-      >
-        <mat-option
-          *ngFor="let product of productsList; trackBy: productsTrackBy"
-          [value]="product"
-          >{{ product }}</mat-option
-        >
-      </mat-select>
-    </mat-form-field>
-  </div>
-
-  <div class="row m-0 flex-fill">
-    <button class="justify-content-end addpolcybtn" mat-flat-button>
-      {{ "ad_pol" | translate }}
-    </button>
-  </div> -->
-
   <div class="row m-0 flex-fill justify-content-end">
     <button type="reset" (click)="onCancel()" mat-flat-button class="cancelbtn">
       {{ "cancel" | translate }}

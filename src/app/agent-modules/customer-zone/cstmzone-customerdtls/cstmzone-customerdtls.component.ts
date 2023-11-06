@@ -8,6 +8,7 @@ import { FormBuilder, FormControl } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { Table } from 'primeng/table';
 import {
+  Customer,
   CustomerDetails,
 } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
@@ -27,7 +28,7 @@ import { DatePipe } from '@angular/common';
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = CUSTOMER;
+  customernewdetails: CustomerDetails[] = [];
 
   loading: boolean = true;
   agentDtls: UserModule;
@@ -178,7 +179,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.datavisibilty = d;
   }
 
-  handleTransfar(customer:CustomerDetails){
+  handleTransfar(customer:Customer){
     this.dialog.open(CustomerTransferComponent,{data:customer,width:"35%"});
   }
 

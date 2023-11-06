@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { CustomerDetails } from '../models/AgentPoliciesDS';
+import { CustomerDetails, TransfertCustomerDTO } from '../models/AgentPoliciesDS';
 import { CustomerDS, CustomerReq, CustomerResp } from '../models/CustomerDS';
 import {
   BehaviorSubject,
@@ -61,14 +61,14 @@ export class CustomerServiceService {
   }
   
   updateCustomer(newCustomer: CustomerDTO) {
-    return this.apiService._put(`${this.customerEndpoint}/UpdateCustomer/${newCustomer.idDiapazon}`, newCustomer).pipe(
+    return this.apiService._put(`${this.customerEndpoint}/UpdateCustomer`, newCustomer).pipe(
       map((responses) => responses),
       catchError((error) => throwError(() => new Error(error))),
       shareReplay()
     );
   }
 
-  transfertCustomer(newCustomer: CustomerDTO) {
+  transfertCustomer(newCustomer: TransfertCustomerDTO) {
     return this.apiService._put(`${this.customerEndpoint}/TransfertCustomer`, newCustomer).pipe(
       map((responses) => responses),
       catchError((error) => throwError(() => new Error(error))),

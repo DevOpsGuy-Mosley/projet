@@ -1,7 +1,7 @@
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
 import { Country } from '&app/@shares/models/country';
 import { CustomerDTO } from '&app/@shares/models/customer';
-import { Customer, CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
+import { Customer } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CountryModel } from '&app/agent-modules/models/country.model';
 import { CountriesService } from '&app/agent-modules/services/countries.service';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
@@ -132,17 +132,22 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   handleCreateCustomer(formValue:CustomerDTO){
     this.customerService
     .postCustomer(formValue)
-    .subscribe((response) => {
-      this.isSubmitedLoading = false;
-      this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
-    });
+    .subscribe({
+      next: (response) => {
+         this.isSubmitedLoading = false;
+        this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+      },
+      error: (err) =>{this.isSubmitedLoading = false;}
+  })
   }
 
   handleUpdateCustomer(formValue:CustomerDTO){
-    this.customerService.updateCustomer(formValue).subscribe((res)=>{
+    this.customerService.updateCustomer(formValue).subscribe( 
+      {next: (response) => {
       this.isSubmitedLoading = false;
-      this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
-    })
+     this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+   },
+   error: (err) =>{this.isSubmitedLoading = false;}})
   }
 
   handleForm() {
@@ -159,8 +164,8 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
       gender: ['', Validators.required],
       address: [''],
       postalAddress: [''],
-      accountNumber: [null],
-      agentCode: [null],
+      accountNumber: [0],
+      agentCode: [''],
       profession: [''],
       employer: [''],
       rib: [''],

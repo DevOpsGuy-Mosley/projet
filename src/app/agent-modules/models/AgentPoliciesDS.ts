@@ -60,20 +60,20 @@ export interface CustomerDetails {
 }
 
 export interface Customer {
-  accountNumber: string;
+  accountNumber: number;
   address: string;
   birthdate: string;
   birthplace: string;
   creation: string;
   email: string;
   employer: string;
-  firstname:string;
+  firstname: string;
   gender: string;
   idCardType: string;
   idDiapazon: string;
   idNumber: string;
   lastUpdate: string;
-  lastname:string;
+  lastname: string;
   matrimonialstatus: string;
   oldCustomer: boolean;
   phone: string;
@@ -87,6 +87,26 @@ export interface Customer {
   roles: string;
   username: string;
   webDiapazonCustomer: boolean;
+}
+
+export interface TransfertCustomerDTO {
+  diapazonId: string;
+  idCardType: string;
+  idNumber: string;
+  firstname: string;
+  gender: string;
+  lastname: string;
+  birthdate: string;
+  birthplace: string;
+  phone: string;
+  email: string;
+  accountNumber: number;
+  agentCode: string;
+  address: string;
+  employer: string;
+  matrimonialstatus: string;
+  postalAddress: string;
+  rib: string;
 }
 
 export interface Policystatus {

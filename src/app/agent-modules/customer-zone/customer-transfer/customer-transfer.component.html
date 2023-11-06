@@ -20,13 +20,12 @@
              aria-label="Number"
              matInput
              autocomplete="off"
-             [defaultValue]="value"
-             formControlName="agentCode"
+             formControlName="agentFormName"
              [matAutocomplete]="auto"
              >
-      <mat-autocomplete #auto="matAutocomplete">
+      <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
         <mat-option *ngFor="let option of filteredOptions | async  trackBy:handleStatusTrackBy" [value]="option" >
-          {{option}}
+          {{option.nameagent}}
         </mat-option>
       </mat-autocomplete>
     </mat-form-field>
@@ -48,6 +47,7 @@
     <button
       mat-flat-button
       type="submit"
+      [class.spinner]="isSubmitedLoading"
       [disabled]="customerTransferForm.invalid"
       (click)="handleSubmit()"
       class="submitbtn"
