@@ -28,7 +28,7 @@ import { DatePipe } from '@angular/common';
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = [];
+  customernewdetails: CustomerDetails[] = CUSTOMER;
 
   loading: boolean = true;
   agentDtls: UserModule;
@@ -89,7 +89,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
   onQuote(customer:CustomerDetails) {
   const birthDate = customer?.birthdate?? "";
-  const dob = this.datepipe.transform(
+  const dateofBirth = this.datepipe.transform(
     birthDate,
     'yyyy-MM-dd'
   );
@@ -99,11 +99,13 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       lastName:customer.lastname,
       phoneNumber: customer.phone,
       emailID: customer.email,
+      dateofBirth: dateofBirth??''
+
     };
 
     this.customerShareService.setCustomer(customerData);
     this.CustomerService.setnavigatio('czone');
-    this.CustomerService.setDob(dob!);
+    this.CustomerService.setDob(dateofBirth!);
     this.router.navigate(['Quotes/GetQuote']);
   }
 

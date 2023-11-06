@@ -25,7 +25,7 @@
              >
       <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
         <mat-option *ngFor="let option of filteredOptions | async  trackBy:handleStatusTrackBy" [value]="option" >
-          {{option.nameagent}}
+          {{option.nameagent }}
         </mat-option>
       </mat-autocomplete>
     </mat-form-field>

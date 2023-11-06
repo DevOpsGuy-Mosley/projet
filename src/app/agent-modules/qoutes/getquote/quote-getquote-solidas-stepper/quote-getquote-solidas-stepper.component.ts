@@ -218,6 +218,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
           firstName: '',
           lastName: '',
           phoneNumber: '',
+          dateofBirth:''
         });
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
@@ -230,6 +231,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
       firstName: '',
       lastName: '',
       phoneNumber: '',
+      dateofBirth:''
     })
   }
 }

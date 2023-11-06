@@ -408,9 +408,9 @@
         }}</mat-label>
         <mat-option
         class="list_style"
-        *ngFor="let product of productsList; trackBy: productListTrackBy"
-        [value]="product"
-        >{{ product }}</mat-option>
+        *ngFor="let product of products; trackBy: productListTrackBy"
+        [value]="product.productName"
+        >{{ product.productName }}</mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -429,9 +429,9 @@
         }}</mat-label>
         <mat-option
         class="list_style"
-        *ngFor="let product of productsList; trackBy: productListTrackBy"
-        [value]="product"
-        >{{ product }}</mat-option>
+        *ngFor="let product of products; trackBy: productListTrackBy"
+        [value]="product.productName"
+        >{{ product.productName }}</mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -450,9 +450,9 @@
         }}</mat-label>
         <mat-option
         class="list_style"
-        *ngFor="let product of productsList; trackBy: productListTrackBy"
-        [value]="product"
-        >{{ product }}</mat-option>
+        *ngFor="let product of products; trackBy: productListTrackBy"
+        [value]="product.productName"
+        >{{ product.productName }}</mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -548,8 +548,8 @@
         <mat-option
         class="list_style"
         *ngFor="let otherProduct of otherProductList; trackBy: productListTrackBy"
-        [value]="otherProduct"
-        >{{ otherProduct }}</mat-option>
+        [value]="otherProduct.productName"
+        >{{ otherProduct.productName }}</mat-option>
       </mat-select>
     </mat-form-field>
   <mat-form-field

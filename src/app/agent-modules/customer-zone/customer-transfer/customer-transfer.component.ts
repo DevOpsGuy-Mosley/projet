@@ -5,13 +5,7 @@ import {
 } from '&app/agent-modules/models/AgentPoliciesDS';
 import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
-import {
-  Component,
-  Inject,
-  OnInit,
-  TrackByFunction,
-
-} from '@angular/core';
+import { Component, Inject, OnInit, TrackByFunction } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Observable, map, startWith } from 'rxjs';
@@ -26,7 +20,7 @@ export class CustomerTransferComponent implements OnInit {
   agentData: Agent[] = [];
 
   filteredOptions: Observable<any[]>;
-  isSubmitedLoading:boolean= false
+  isSubmitedLoading: boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -43,6 +37,18 @@ export class CustomerTransferComponent implements OnInit {
     this.handleAgentSearch();
   }
 
+  getAgents() {
+    this.agentService.getAgents().subscribe((data) => {
+      this.agentData = data;
+    });
+  }
+
+  displayFn(agent: Agent): string {
+    return agent && agent.nameagent && agent.codedp
+      ? agent.nameagent + agent.codedp
+      : '';
+  }
+
   handleAgentSearch() {
     this.filteredOptions = this.customerTransferForm!.get(
       'agentFormName'
@@ -57,22 +63,12 @@ export class CustomerTransferComponent implements OnInit {
     );
   }
 
-  getAgents() {
-    this.agentService.getAgents().subscribe((data) => {
-      this.agentData = data;
-    });
-  }
-
   private _filter(value: string): Agent[] {
     const filterValue = value.toLowerCase();
     const result = this.agentData.filter((agent: { nameagent: string }) =>
       agent.nameagent.toLowerCase().includes(filterValue)
     );
     return result;
-  }
-
-  displayFn(agent: Agent): string {
-    return agent && agent.nameagent ? agent.nameagent : '';
   }
 
   onCancel() {
@@ -83,35 +79,38 @@ export class CustomerTransferComponent implements OnInit {
 
   handleSubmit() {
     const formValues = this.customerTransferForm.value;
-  const agentCode = formValues.agentFormName?.codedp
+    const agentCode = formValues.agentFormName?.codedp;
+    this.isSubmitedLoading = true;
 
     const data: TransfertCustomerDTO = {
-      diapazonId: this.customer.idDiapazon,
-      idCardType: this.customer.idCardType,
-      idNumber: this.customer.idNumber,
-      firstname: this.customer.firstname,
-      gender: this.customer.gender,
-      lastname: this.customer.lastname,
-      birthdate: this.customer.birthdate,
-      birthplace: this.customer.birthplace,
-      phone: this.customer.phone,
-      email: this.customer.email,
-      accountNumber: this.customer.accountNumber,
-      agentCode: agentCode,
-      address: this.customer.address,
-      employer: this.customer.employer,
-      matrimonialstatus: this.customer.matrimonialstatus,
-      postalAddress: this.customer.postalAddress,
-      rib: this.customer.rib,
+      diapazonId: this.customer.idDiapazon ?? '',
+      idCardType: this.customer.idCardType ?? '',
+      idNumber: this.customer.idNumber ?? '',
+      firstname: this.customer.firstname ?? '',
+      gender: this.customer.gender ?? '',
+      lastname: this.customer.lastname ?? '',
+      birthdate: this.customer.birthdate ?? '',
+      birthplace: this.customer.birthplace ?? '',
+      phone: this.customer.phone ?? '',
+      email: this.customer.email ?? '',
+      accountNumber: this.customer.accountNumber ?? 0,
+      agentCode: agentCode ?? '',
+      address: this.customer.address ?? '',
+      employer: this.customer.employer ?? '',
+      matrimonialstatus: this.customer.matrimonialstatus ?? '',
+      postalAddress: this.customer.postalAddress ?? '',
+      rib: this.customer.rib ?? '',
     };
 
     this.customerService.transfertCustomer(data).subscribe({
       next: (response) => {
-         this.isSubmitedLoading = false;
+        this.isSubmitedLoading = false;
         this.dialogRef.close(CustomerTransferComponent);
       },
-      error: (err) =>{this.isSubmitedLoading = false;}
-  });
+      error: (err) => {
+        this.isSubmitedLoading = false;
+      },
+    });
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (

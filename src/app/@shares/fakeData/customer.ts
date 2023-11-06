@@ -8,7 +8,7 @@ export function createRandomCustomer(): customer {
   return {
     birthdate: faker.date.birthdate(),
     firstname:faker.person.firstName(),
-    gender: faker.person.sex(),
+    gender: "MALE",
     email: faker.internet.email(),
     idDiapazon:faker.string.numeric(),
     lastname: faker.person.lastName(),

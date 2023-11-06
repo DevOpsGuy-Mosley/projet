@@ -1,5 +1,5 @@
 import { UserService } from '&app/@core/services/user-service';
-import { UserModule } from '&app/@shares';
+import { CustomerInfos, CustomerShareService, UserModule } from '&app/@shares';
 import {
   InputsAPA,
   ApaQuoteCalcReq,
@@ -94,6 +94,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
   };
 
   aPASubscriptionForms: FormGroup;
+  customer:CustomerInfos;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -102,6 +103,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
     private currencypipe: CurrencyPipe,
     private CustomerService: CustomerServiceService,
+    private customerShareService: CustomerShareService,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     public dialog: MatDialog
@@ -114,6 +116,13 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     this.agentDtls = this.userService.getUserInfos();
 
     this.handeFormInitialisation();
+    this.getCustomerSubscript()
+  }
+
+  getCustomerSubscript(){
+    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
+      this.customer = currentCustomer
+    })
   }
 
   handeFormInitialisation() {
@@ -434,19 +443,11 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
   async onSubmit() {
     if (this.aPASubscriptionForms.valid) {
-      this.apaQuoteCalcReq.agentEmail = this.agentDtls.nameid;
-      if (sessionStorage.getItem('getquotecustomeremail') != null) {
-        this.apaQuoteCalcReq.customerEmail =
-          sessionStorage.getItem('getquotecustomeremail') || '';
-        this.apaQuoteCalcReq.inputsAPAObj.email =
-          sessionStorage.getItem('getquotecustomeremail') || '';
-      } else if (sessionStorage.getItem('getquotecustomeremail') == null) {
-        this.apaQuoteCalcReq.customerEmail = this.agentDtls.nameid;
-        this.apaQuoteCalcReq.inputsAPAObj.email = this.agentDtls.nameid;
-      }
 
-      this.apaQuoteCalcReq.inputsAPAObj.dateofBirth =
-        this.CustomerService.getDob();
+      this.apaQuoteCalcReq.customerEmail = this.customer.emailID;
+      this.apaQuoteCalcReq.agentEmail = this.agentDtls.nameid
+      this.apaQuoteCalcReq.inputsAPAObj.email =this.customer.emailID;
+      this.apaQuoteCalcReq.inputsAPAObj.dateofBirth = this.customer.dateofBirth
 
       this.apaQuoteCalcReq.inputsAPAObj.mainActivity =
         this.aPASubscriptionForms.value.primaryactFormControl;
@@ -620,7 +621,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     }
 
     (
-      await this.nonlifeapaservice.NonLifeQuoteCalcApa(this.apaQuoteCalcReq)
+      await this.nonlifeapaservice.subscribeQuoteCalcApa(this.apaQuoteCalcReq)
     ).subscribe(async (data) => {
       this.apaQuoteCalcResp = data;
 

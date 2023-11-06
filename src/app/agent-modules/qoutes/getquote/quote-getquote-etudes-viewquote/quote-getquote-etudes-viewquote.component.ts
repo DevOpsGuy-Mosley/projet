@@ -717,6 +717,7 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
           firstName: '',
           lastName: '',
           phoneNumber: '',
+          dateofBirth:''
         });
 
         this.isSubmitedLoading = false

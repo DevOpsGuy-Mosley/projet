@@ -8,7 +8,7 @@ export function createRandomLeadsList(): LeadsModels {
     comments:faker.company.catchPhraseDescriptor(),
     companyName: faker.company.name(),
     dateforContact: faker.phone.number(),
-    dob: faker.company.buzzVerb(),
+    dob:  "10-20-2002",
     emailID:faker.internet.email(),
     estimatedMonthlyBudget: faker.finance.accountNumber(7),
     firstContactDate: "10-20-2023",

@@ -230,6 +230,7 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
           firstName: '',
           lastName: '',
           phoneNumber: '',
+          dateofBirth:''
         });
         this.showTopCenter('success', 'Success', 'Quote Saved Successfully');
       }
@@ -257,6 +258,7 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
       firstName: '',
       lastName: '',
       phoneNumber: '',
+      dateofBirth:''
     })
   }
 }

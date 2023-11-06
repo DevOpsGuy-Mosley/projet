@@ -23,6 +23,7 @@ import { ProductsService } from '&app/agent-modules/services/products.service';
 import { Subject, takeUntil } from 'rxjs';
 import { CountryModel } from '&app/agent-modules/models/country.model';
 import { customerStatus } from '&app/@core/utils/status';
+import { ProductsItem } from '&app/agent-modules/models/products.model';
 
 @Component({
   selector: 'app-leads-viewlead',
@@ -85,8 +86,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   };
   leadSendOtpResp: leadSendOtpresp;
 
-  productsList: string[] = [];
-  otherProductList: string[] = [];
+  products: ProductsItem[] = [];
+  otherProductList: ProductsItem[] = [];
   countries: CountryModel[] = [];
 
   constructor(
@@ -124,8 +125,9 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe((products) => {
-        this.otherProductList = products.otherProducts;
-        this.productsList = products.primeProducts;
+        const {directProducts} = products
+        this.otherProductList = directProducts.funerale
+        this.products = directProducts.saving;
       });
   }
 
@@ -209,6 +211,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       lastName: this.leadUpdateForm.value.txtLastName,
       phoneNumber: this.leadUpdateForm.value.txtPhoneNo,
       emailID: this.leadUpdateForm.value.txtmail,
+      dateofBirth: this.leadUpdateForm.value.datedob
     };
 
     this.customerShareService.setCustomer(customerData);

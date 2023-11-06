@@ -24,7 +24,7 @@ export class QuoteCreatingConditionsDialogComponent
   isLead: boolean = false;
   userInfos: UserModule;
   isSelected: boolean = false;
-  leadDetailslist: LeadsModels[] =[];
+  leadDetailslist: LeadsModels[] = [];
   customerList: CustomerDetails[] = [] ;
   unsubscribe = new Subject();
   customerSelected: CustomerInfos;
@@ -57,6 +57,7 @@ export class QuoteCreatingConditionsDialogComponent
       lastName: dataSelected.value?.lastname?? dataSelected.value?.lastName,
       phoneNumber: dataSelected.value?.phone?? dataSelected.value?.phoneNumber,
       emailID: dataSelected.value?.email?? dataSelected.value?.emailID,
+      dateofBirth: dataSelected.value?.birthdate?? dataSelected.value?.dob
     };
 
     this.isSelected = dataSelected.value?.email? !!dataSelected.value?.email: !!dataSelected.value?.emailID;

@@ -3,6 +3,7 @@ import { Country } from '&app/@shares/models/country';
 import { CustomerDTO } from '&app/@shares/models/customer';
 import { Customer } from '&app/agent-modules/models/AgentPoliciesDS';
 import { CountryModel } from '&app/agent-modules/models/country.model';
+import { ProductsItem } from '&app/agent-modules/models/products.model';
 import { CountriesService } from '&app/agent-modules/services/countries.service';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { ProductsService } from '&app/agent-modules/services/products.service';
@@ -21,7 +22,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   hideRequired = 'true';
   newCustomerForm: FormGroup;
   unsubscribe = new Subject();
-  productsList: string[] = [];
+  productsList: ProductsItem[] = [];
   countries: CountryModel[];
 
   countrySelected: string = '';
@@ -55,6 +56,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   }
 
   handleInitialeValue(){
+    console.log("this.customerData.gender",this.customerData.gender)
     this.newCustomerForm.patchValue({
       firstname: this.customerData.firstname??"",
       lastname: this.customerData.lastname??"",
@@ -75,13 +77,13 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     })
   }
 
-
   getProducts() {
     this.productsService
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe((products) => {
-        this.productsList = products.primeProducts;
+        const {directProducts} = products
+        this.productsList = directProducts.saving;
       });
   }
 

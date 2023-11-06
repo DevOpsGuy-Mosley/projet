@@ -12,6 +12,7 @@ import { ProductsService } from '&app/agent-modules/services/products.service';
 import { Subject, takeUntil } from 'rxjs';
 import { customerStatus } from '&app/@core/utils/status';
 import { Status } from '&app/@shares';
+import { ProductsItem } from '&app/agent-modules/models/products.model';
 
 @Component({
   selector: 'app-leads-addlead',
@@ -20,9 +21,9 @@ import { Status } from '&app/@shares';
   providers: [DatePipe, ValidateDateOfBirthService],
 })
 export class LeadsAddleadComponent implements OnInit {
-  productsList: string[] = [];
+  productsList: ProductsItem[] = [];
   unsubscribe = new Subject();
-  otherProductList: string[] = [];
+  otherProductList: ProductsItem[] = [];
 
   maritalStatus: string[] = MARITAL_STATUS;
   time: any;
@@ -93,8 +94,9 @@ export class LeadsAddleadComponent implements OnInit {
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe((products) => {
-        this.otherProductList = products.otherProducts;
-        this.productsList = products.primeProducts;
+        const {directProducts} = products
+        this.otherProductList = directProducts.funerale;
+        this.productsList = directProducts.saving;
       });
   }
 

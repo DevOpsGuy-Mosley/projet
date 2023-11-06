@@ -667,6 +667,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
             firstName: '',
             lastName: '',
             phoneNumber: '',
+            dateofBirth:''
           });
           this.dialog.open(QuoteGetquoteSuccesspopupComponent);
         }

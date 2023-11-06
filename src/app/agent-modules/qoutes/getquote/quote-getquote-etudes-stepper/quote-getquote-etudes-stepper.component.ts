@@ -266,6 +266,7 @@ quoteEtudeForm: FormGroup;
       firstName: '',
       lastName: '',
       phoneNumber: '',
+      dateofBirth:''
     })
   }
 }

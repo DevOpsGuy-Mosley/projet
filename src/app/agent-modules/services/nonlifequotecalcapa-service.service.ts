@@ -3,24 +3,27 @@ import { Injectable } from '@angular/core';
 import { AbstractControl, ValidatorFn } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { ApaQuoteCalcReq, ApaQuoteCalcResp, SaveApaQuoteCalcValuesReq, SaveApaQuoteCalcValuesResp } from '../models/NonLifeQuoteDs';
+import { ApiService } from '&app/@core/services/api.service';
+import { Observable, catchError, map, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class NonlifequotecalcapaServiceService {
-
+quoteEndpoint ="api/Quote"
   apaQuoteCalcResp:ApaQuoteCalcResp;
     
   savequote:SaveApaQuoteCalcValuesReq;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private apiService: ApiService) { }
 
-  NonLifeQuoteCalcApa(vlue: ApaQuoteCalcReq) {
-
-    let urls = environment.serverUrl + "api/Quote/CalcApaQuote";
-    let response = this.http.post<ApaQuoteCalcResp>(urls, vlue);
-    return response;
+  subscribeQuoteCalcApa(apaQuoteValue: ApaQuoteCalcReq):Observable<any> {
+    return this.apiService._post(`${this.quoteEndpoint}/CalcApaQuote`, apaQuoteValue).pipe(
+      map((responses) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+    );
   }
+
   NonLifeQuoteCalcApaSave(vlue: SaveApaQuoteCalcValuesReq) {
 
     let urls = environment.serverUrl + "api/Quote/SaveCustomerAPAQuotes";

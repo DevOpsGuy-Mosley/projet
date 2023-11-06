@@ -12,6 +12,7 @@ export class CustomerShareService {
     firstName: '',
     lastName: '',
     phoneNumber: '',
+    dateofBirth:''
   });
 
 

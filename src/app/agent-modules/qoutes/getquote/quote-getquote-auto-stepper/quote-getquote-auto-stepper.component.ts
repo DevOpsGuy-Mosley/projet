@@ -74,7 +74,6 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit,OnDestroy {
     this.isSubmitedLoading = true
     this.childQuoteGetquoteAutoViewquoteComponent.saveQuote().then(()=>{
       this.isSubmitedLoading = false
-
     });
 
   }
@@ -85,6 +84,7 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit,OnDestroy {
       firstName: '',
       lastName: '',
       phoneNumber: '',
+      dateofBirth:''
     })
   }
 

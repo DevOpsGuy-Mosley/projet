@@ -29,6 +29,8 @@ export interface CustomerInfos {
   firstName: string;
   lastName: string;
   phoneNumber: string;
+ dateofBirth:string
+
 }
 
 export enum Status {

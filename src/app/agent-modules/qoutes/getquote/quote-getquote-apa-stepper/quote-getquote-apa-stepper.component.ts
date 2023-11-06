@@ -102,7 +102,6 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
 
   ngOnInit(): void {
     this.agentDtls = this.userService.getUserInfos()
-
     this.getCustomerSubscript()
     this.onQuoteCreating()
   }
@@ -124,7 +123,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
   }
 
   aftersubmit(data: any) {
-    if (data == true) {
+    if (data) {
       this.childquoteGetquoteApaViewquote.onView();
       setTimeout(() => {
         this.myStepper.selectedIndex = 1;
@@ -160,6 +159,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
           firstName: '',
           lastName: '',
           phoneNumber: '',
+          dateofBirth:''
         });
         this.isSubmitedLoading = false
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
@@ -173,6 +173,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
       firstName: '',
       lastName: '',
       phoneNumber: '',
+      dateofBirth:''
     })
   }
 }

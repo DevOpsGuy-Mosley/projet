@@ -9,14 +9,23 @@ import {
   tap,
   throwError,
 } from 'rxjs';
-import { ProductsModel } from '../models/products.model';
+import { Products, ProductsModel } from '../models/products.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductsService {
-  productSuject = new BehaviorSubject<ProductsModel>({primeProducts:[],otherProducts:[] });
-  products$: Observable<ProductsModel> = this.productSuject.asObservable();
+  productSuject = new BehaviorSubject<Products>({directProducts:{saving:[{
+    category: '',
+    productCode: 0,
+    productKey: '',
+    productName: ''
+  }],
+  funerale:[{category: '',
+  productCode: 0,
+  productKey: '',
+  productName: ''}] }});
+  products$: Observable<Products> = this.productSuject.asObservable();
 
   serviceInfosEndpoint = '/api/InfoService';
 
@@ -24,7 +33,7 @@ export class ProductsService {
     this.getProducts().subscribe();
   }
 
-  getProducts(): Observable<ProductsModel> {
+  getProducts(): Observable<Products> {
     return this.apiService
       ._get(`${this.serviceInfosEndpoint}/GetProducts`)
       .pipe(
@@ -33,11 +42,11 @@ export class ProductsService {
           return response;
         }),
         catchError((error) => throwError(() => new Error(error))),
-        tap((products:ProductsModel) => this.productSuject.next(products))
+        tap((products:Products) => this.productSuject.next(products))
       );
   }
 
-  getProductsByStore(): Observable<ProductsModel> {
+  getProductsByStore(): Observable<Products> {
     return this.products$.pipe(map((products) => products));
   }
 }
