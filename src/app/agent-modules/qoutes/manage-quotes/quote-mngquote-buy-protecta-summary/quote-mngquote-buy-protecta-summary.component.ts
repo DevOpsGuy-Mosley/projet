@@ -305,7 +305,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.signaturePad.clear();
   }
 
-  fnSumaryDtls() {
+  onSubmitSumary() {
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
     this.getPolicyContractnoLifeReq = JSON.parse(
       this.quotebuyService.g_fnGetprotectabuyreq()
@@ -313,7 +313,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.insureddata =
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
 
-    if (this.signselection == '1') {
+    if (this.signselection === '1') {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = data;
       this.insureddata.sign = data;
     } else {
@@ -418,7 +418,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.dialog.open(QuoteMngquoteBuyProtectaTermsComponent);
   }
 
-  async fnConclude() {
+  async onSubmitConclude() {
     let quoteid = sessionStorage.getItem('quotid') || '';
 
     this.concludSubsLife.quoteID = quoteid;

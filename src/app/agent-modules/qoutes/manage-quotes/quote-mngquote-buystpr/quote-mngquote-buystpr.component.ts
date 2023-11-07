@@ -156,45 +156,45 @@ showTopCenter(severity: string = 'info', summary: string, detail: string) {
 
   }
 }
-  btnPersnlInfo(){
+  handlePersonelInfo(){
     if(this.childQuoteMngquoteBuyPrsnlinfo){
 
-      this.childQuoteMngquoteBuyPrsnlinfo.fnPsnlInfo();
+      this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();
 
   }
   }
 
-  btnCntrctDtls(){
+  handleContratInfo(){
     if(this.childQuoteMngquoteBuyContinfo){
 
-      this.childQuoteMngquoteBuyContinfo.fnCntrctDtls();
+      this.childQuoteMngquoteBuyContinfo.onSubmitContratInfo();
 
   }
   }
-  btnMedDtls(){
+  handleHealthDetails(){
     if(this.childQuoteMngquoteBuyMedicdtls){
 
-      this.childQuoteMngquoteBuyMedicdtls.fnMedDtls();
+      this.childQuoteMngquoteBuyMedicdtls.onSubmitHealthDetails();
 
   }
   }
-  btnBenfDtls(){
+  handleBeneficiary(){
     if(this.childQuoteMngquoteBuyBenfdtls){
 
-      this.childQuoteMngquoteBuyBenfdtls.fnBenfDtls();
+      this.childQuoteMngquoteBuyBenfdtls.onSubmitBeneficiary();
 
   }
   this.childQuoteMngquoteBuySummary.onsteppernext();
   }
-  btnSumaryDtls(){
+  handleSumary(){
     if(this.childQuoteMngquoteBuySummary){
 
-      this.childQuoteMngquoteBuySummary.fnSumaryDtls();
+      this.childQuoteMngquoteBuySummary.onSubmitSumary();
 
   }
   }
 
-  async btnSave(){
+  async handleSave(){
 
     if(this.childQuoteMngquoteBuyPaysummaryLife){
 
@@ -206,11 +206,11 @@ showTopCenter(severity: string = 'info', summary: string, detail: string) {
 
 
 
-    btnConclude(){
+    handleConclude(){
 
     if(this.childQuoteMngquoteBuySummary){
 
-      this.childQuoteMngquoteBuySummary.fnConclude();
+      this.childQuoteMngquoteBuySummary.onSubmitConclude();
 
   }
 

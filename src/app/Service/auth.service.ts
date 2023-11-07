@@ -30,7 +30,8 @@ defaultUserValue= {
   active:'',
   nameagent:'',
   nameid: '',
-  typeAgent: ''
+  typeAgent: '',
+  codedp:''
 }
   private sujectUser = new BehaviorSubject<UserModule>(this.defaultUserValue);
   user$: Observable<UserModule> = this.sujectUser.asObservable();

@@ -1,39 +1,52 @@
 <div style="margin-top: 15px"></div>
 
 <form [formGroup]="FGBuyContInfo">
+  <mat-form-field
+    class="col-lg-3"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired"
+  >
+    <mat-label>{{ "pymnt_frncy" | translate }}</mat-label>
+    <mat-datepicker-toggle matSuffix>
+      <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+    </mat-datepicker-toggle>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>{{'pymnt_frncy'|translate}}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-    
-        <mat-select class="list_style" matNativeControl #payfreq (selectionChange)="onPaymentFreq(payfreq.value)"
-            formControlName="paymentfreqFormControl">
-            <mat-option class="list_style" value="MONTHLY">{{'mnthly'|translate}}</mat-option>
-            <mat-option class="list_style" value="QUARTERLY">{{'qrtrly'|translate}}</mat-option>
-            <mat-option class="list_style" value="BIANNUAL">{{'smstrly'|translate}}</mat-option>
-            <mat-option class="list_style" value="YEARLY">{{'yrly'|translate}}</mat-option>
+    <mat-select
+      class="list_style"
+      matNativeControl
+      #payfreq
+      (selectionChange)="onPaymentFreq(payfreq.value)"
+      formControlName="paymentfreqFormControl"
+    >
+      <mat-option class="list_style" value="MONTHLY">{{
+        "mnthly" | translate
+      }}</mat-option>
+      <mat-option class="list_style" value="QUARTERLY">{{
+        "qrtrly" | translate
+      }}</mat-option>
+      <mat-option class="list_style" value="BIANNUAL">{{
+        "smstrly" | translate
+      }}</mat-option>
+      <mat-option class="list_style" value="YEARLY">{{
+        "yrly" | translate
+      }}</mat-option>
+    </mat-select>
+  </mat-form-field>
 
-        </mat-select>
-    </mat-form-field>
+  <div
+    class="row m-0 flex-fill"
+    style="background-color: transparent; margin-top: 15px"
+  >
+    <h5 class="header">
+      {{ "total_pay_amount" | translate }}
+    </h5>
+  </div>
 
-        
-        <div class="row m-0 flex-fill" style="background-color:transparent;margin-top: 15px;">
-            <h5 class="header">
-                {{'total_pay_amount' | translate}}
-            </h5>
-        </div>
-
-
-        <div >
-
-        <div class="row m-0 flex-fill " style="background-color:transparent">
-            <h5 class="count" formControlName="numPayableAmount">
-                {{monthlyamt | currency:'CFA':'symbol':'1.0-0':'fr'}}
-            </h5>
-        </div>
+  <div>
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <h5 class="count" formControlName="numPayableAmount">
+        {{ monthlyamt | currency : "CFA" : "symbol" : "1.0-0" : "fr" }}
+      </h5>
     </div>
-
-
+  </div>
 </form>

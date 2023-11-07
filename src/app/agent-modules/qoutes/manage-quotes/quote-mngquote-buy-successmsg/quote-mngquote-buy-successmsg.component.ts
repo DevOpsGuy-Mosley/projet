@@ -17,7 +17,6 @@ export class QuoteMngquoteBuySuccessmsgComponent implements OnInit {
   ngOnInit(): void {
     this.policyNum = sessionStorage.getItem('policynum') || '';
     this.pdtname = sessionStorage.getItem('pdtname')|| '';
-    console.log("pdt",this.pdtname);
   }
 
   onDone() {

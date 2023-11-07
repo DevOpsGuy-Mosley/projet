@@ -11,7 +11,7 @@ export class QuoteGetquoteProtectaConcludepopupComponent implements OnInit {
 
   constructor(public dialogRef: MatDialogRef<any>,private router: Router) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
   }
 
 

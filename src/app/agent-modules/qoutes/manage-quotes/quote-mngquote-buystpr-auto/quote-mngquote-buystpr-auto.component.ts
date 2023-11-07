@@ -49,7 +49,7 @@ Checkaccept(event:any){
   btnNextSummary(){
     this.childQuoteMngquoteBuyAutoSummaryComponent.fnSummary();
   }
-  async btnSave(){
+  async handleSave(){
 
 
 

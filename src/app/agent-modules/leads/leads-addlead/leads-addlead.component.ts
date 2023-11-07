@@ -23,7 +23,6 @@ import { ProductsItem } from '&app/agent-modules/models/products.model';
 export class LeadsAddleadComponent implements OnInit {
   productsList: ProductsItem[] = [];
   unsubscribe = new Subject();
-  otherProductList: ProductsItem[] = [];
 
   maritalStatus: string[] = MARITAL_STATUS;
   time: any;
@@ -94,9 +93,8 @@ export class LeadsAddleadComponent implements OnInit {
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe((products) => {
-        const {directProducts} = products
-        this.otherProductList = directProducts.funerale;
-        this.productsList = directProducts.saving;
+        const {funerale,saving} = products.directProducts
+        this.productsList=  [...funerale,...saving]
       });
   }
 

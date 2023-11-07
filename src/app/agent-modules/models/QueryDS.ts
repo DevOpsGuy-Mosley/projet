@@ -9,6 +9,16 @@ export interface SubmitQueryReq {
     sLACategory: SLAMasterCategoryType;
 }
 
+export interface QuoteBuyData {
+    customerName: string;
+    productName: string;
+    quoteID: number;
+    customerID: number;
+    emailID: string;
+    productCode: number;
+    guaranteedCapital: string;
+  }
+
 export interface SubmitaQueryResp {
     apiStatus: boolean;
     querySubmittedStatus: boolean;

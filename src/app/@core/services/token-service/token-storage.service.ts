@@ -14,7 +14,9 @@ export class TokenStorageService {
     active :"",
     nameagent: "",
     nameid :"",
-    typeAgent: ""})
+    typeAgent: "",
+    codedp:''
+  })
 
     userInfos = this.suject.asObservable()
 

@@ -94,18 +94,11 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
 
     sessionStorage.setItem("effdate",this.effectiveDate);
     sessionStorage.setItem("duedate", this.dueDate);
-
   }
 
-  fnCntrctDtls(){
-
+  onSubmitContratInfo(){
     this.getPolicyContractnoLifeReq=JSON.parse(this.quotebuyService.g_fnGetprotectabuyreq());
-    // this.getPolicyContractnoLifeReq.
-
     this.quotebuyService.g_fnSetprotectabuyreq(JSON.stringify(this.getPolicyContractnoLifeReq));
-    console.log("1",JSON.stringify(this.getPolicyContractnoLifeReq));
-
-
   }
 
 }

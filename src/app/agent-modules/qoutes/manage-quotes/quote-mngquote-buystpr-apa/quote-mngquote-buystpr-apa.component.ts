@@ -127,7 +127,7 @@ SelectBeneficiary(event:any){
 
   }
 }
-  btnPersnlInfo(){
+  handlePersonelInfo(){
     if(this.childQuoteMngquoteBuyApaPrsnlinfo){
 
       this.childQuoteMngquoteBuyApaPrsnlinfo.btnPsnlInfo();
@@ -135,33 +135,33 @@ SelectBeneficiary(event:any){
   }
   }
 
-  btnCntrctDtls(){
+  handleContratInfo(){
     if(this.childQuoteMngquoteBuyApaContdtls){
 
-      this.childQuoteMngquoteBuyApaContdtls.btnCntrctDtls();
+      this.childQuoteMngquoteBuyApaContdtls.handleContratInfo();
 
   }
   }
 
-  btnBenfDtls(){
+  handleBeneficiary(){
 
     if(this.childQuoteMngquoteBuyApaBenfdtls){
 
-      this.childQuoteMngquoteBuyApaBenfdtls.btnBenfDtls();
+      this.childQuoteMngquoteBuyApaBenfdtls.handleBeneficiary();
 
   }
   this.childQuoteMngquoteBuyApaSummary.onsteppernext();
   }
-  btnSumaryDtls(){
+  handleSumary(){
     if(this.childQuoteMngquoteBuyApaSummary){
 
-      this.childQuoteMngquoteBuyApaSummary.btnSumaryDtls();
+      this.childQuoteMngquoteBuyApaSummary.handleSumary();
 
   }
   }
 
 
-  async btnSave(){
+  async handleSave(){
     if(this.childQuoteMngquoteBuyPaysummary){
 
       this.childQuoteMngquoteBuyPaysummary.Submit();

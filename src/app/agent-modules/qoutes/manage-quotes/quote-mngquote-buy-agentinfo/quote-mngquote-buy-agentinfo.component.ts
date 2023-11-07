@@ -1,5 +1,6 @@
 import { UserService } from '&app/@core/services/user-service';
 import { UserModule } from '&app/@shares';
+import { ProductCode } from '&app/agent-modules/models';
 import {
   Payment,
   LifeSubscriptionRequest,
@@ -60,6 +61,7 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
     files: this.file,
     sign: '',
   };
+  
   getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
     customerEmail: '',
     productCode: '',
@@ -80,62 +82,47 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
     private userService: UserService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos()
     this.productcode = sessionStorage.getItem('prodtcode') || '';
 
-    if (this.productcode == 92) {
       this.myFormBuyAgentInfo.patchValue({
-        // agentcodeFormControl: this.agentDtls.codedp,
+        agentcodeFormControl: this.agentDtls.codedp,
       });
-    } else if (this.productcode == 91) {
-      this.myFormBuyAgentInfo.patchValue({
-        // agentcodeFormControl: this.agentDtls.codedp,
-      });
-    } else if (this.productcode == 12) {
-      this.myFormBuyAgentInfo.patchValue({
-        // agentcodeFormControl: this.agentDtls.codedp,
-      });
-    } else if (this.productcode == 11) {
-      this.myFormBuyAgentInfo.patchValue({
-        // agentcodeFormControl: this.agentDtls.codedp,
-      });
-    }
   }
 
   fnAgentInfo() {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
 
-    if (this.productcode == 92) {
+    if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
       if (this.myFormBuyAgentInfo.valid) {
+
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode =
           this.myFormBuyAgentInfo.value.agentcodeFormControl;
+
         this.quotebuyService.g_fnSetsolidasbuyreq(
           JSON.stringify(this.getPolicyContractnoLifeReq)
         );
-        console.log(
-          'vij',
-          this.getPolicyContractnoLifeReq.lifeSubscriptionRequest
-            .representativeAgentCode
-        );
       }
-    } else if (this.productcode == 91) {
+    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
       if (this.myFormBuyAgentInfo.valid) {
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode =
           this.myFormBuyAgentInfo.value.agentcodeFormControl;
+
         this.quotebuyService.g_fnSetetudessbuyreq(
           JSON.stringify(this.getPolicyContractnoLifeReq)
         );
       }
-    } else if (this.productcode == 12) {
+    } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
       if (this.myFormBuyAgentInfo.valid) {
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode =
           this.myFormBuyAgentInfo.value.agentcodeFormControl;
+
         this.quotebuyService.g_fnSetretraitebuyreq(
           JSON.stringify(this.getPolicyContractnoLifeReq)
         );
       }
-    } else if (this.productcode == 11) {
+    } else if (this.productcode === ProductCode.AZ_ASSURE_PROTECT) {
       if (this.myFormBuyAgentInfo.valid) {
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode =
           this.myFormBuyAgentInfo.value.agentcodeFormControl;

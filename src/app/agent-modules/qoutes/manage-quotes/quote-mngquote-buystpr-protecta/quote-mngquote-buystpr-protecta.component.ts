@@ -17,138 +17,130 @@ import { QuoteMngquoteBuySummaryComponent } from '../quote-mngquote-buy-summary/
   selector: 'app-quote-mngquote-buystpr-protecta',
   templateUrl: './quote-mngquote-buystpr-protecta.component.html',
   styleUrls: ['./quote-mngquote-buystpr-protecta.component.scss'],
-  providers: [MessageService]
+  providers: [MessageService],
 })
 export class QuoteMngquoteBuystprProtectaComponent implements OnInit {
   @ViewChild('stepper') myStepper: MatStepper;
-  @ViewChild(QuoteMngquoteBuyAgentinfoComponent) childQuoteMngquoteBuyAgentinfo:QuoteMngquoteBuyAgentinfoComponent;
-  @ViewChild(QuoteMngquoteBuyPrsnlinfoComponent) childQuoteMngquoteBuyPrsnlinfo:QuoteMngquoteBuyPrsnlinfoComponent;
-  @ViewChild(QuoteMngquoteBuyProtectaContinfoComponent) childQuoteMngquoteBuyProtectaContinfo:QuoteMngquoteBuyProtectaContinfoComponent;
-  @ViewChild(QuoteMngquoteBuyProtectaMedicdtlsComponent) childQuoteMngquoteBuyProtectaMedicdtls:QuoteMngquoteBuyProtectaMedicdtlsComponent;
-  @ViewChild(QuoteMngquoteBuyBenfdtlsComponent) childQuoteMngquoteBuyBenfdtls:QuoteMngquoteBuyBenfdtlsComponent;
-  @ViewChild(QuoteMngquoteBuyProtectaSummaryComponent) childQuoteMngquoteBuyProtectaSummary:QuoteMngquoteBuyProtectaSummaryComponent;
-  @ViewChild(QuoteMngquoteBuyProtectaPaysumaryComponent) childQuoteMngquoteBuyProtectaPaysumary:QuoteMngquoteBuyProtectaPaysumaryComponent;
+  @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
+  childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
+  @ViewChild(QuoteMngquoteBuyPrsnlinfoComponent)
+  childQuoteMngquoteBuyPrsnlinfo: QuoteMngquoteBuyPrsnlinfoComponent;
+  @ViewChild(QuoteMngquoteBuyProtectaContinfoComponent)
+  childQuoteMngquoteBuyProtectaContinfo: QuoteMngquoteBuyProtectaContinfoComponent;
+  @ViewChild(QuoteMngquoteBuyProtectaMedicdtlsComponent)
+  childQuoteMngquoteBuyProtectaMedicdtls: QuoteMngquoteBuyProtectaMedicdtlsComponent;
+  @ViewChild(QuoteMngquoteBuyBenfdtlsComponent)
+  childQuoteMngquoteBuyBenfdtls: QuoteMngquoteBuyBenfdtlsComponent;
+  @ViewChild(QuoteMngquoteBuyProtectaSummaryComponent)
+  childQuoteMngquoteBuyProtectaSummary: QuoteMngquoteBuyProtectaSummaryComponent;
+  @ViewChild(QuoteMngquoteBuyProtectaPaysumaryComponent)
+  childQuoteMngquoteBuyProtectaPaysumary: QuoteMngquoteBuyProtectaPaysumaryComponent;
 
   selectedIndex = 0;
-  agentinfo:boolean=false;
-  checkaccpt:boolean=false;
-  cancervalue:boolean=false;
-  benificiaryvalidation:boolean=false;
-  selectbeneficiary:boolean=true;
-  cancerheartvalue:boolean=false;
+  agentinfo: boolean = false;
+  checkaccpt: boolean = false;
+  cancervalue: boolean = false;
+  benificiaryvalidation: boolean = false;
+  selectbeneficiary: boolean = true;
+  cancerheartvalue: boolean = false;
 
+  constructor(private messageService: MessageService) {}
 
-  constructor(private messageService: MessageService) { }
-
-  ngOnInit(): void {
-  }
-  ngOndestroy()
-  {
+  ngOnInit() {}
+  
+  ngOndestroy() {
     sessionStorage.removeItem('arbenificiarylife');
     sessionStorage.removeItem('buysolidas');
     sessionStorage.removeItem('setornot');
-
   }
-
 
   showTopCenter(severity: string = 'info', summary: string, detail: string) {
-    this.messageService.add({ key: 'tc', severity: 'success', summary: summary, detail: detail, life: 3000 });
-
+    this.messageService.add({
+      key: 'tc',
+      severity: 'success',
+      summary: summary,
+      detail: detail,
+      life: 3000,
+    });
   }
 
-
-  stepperIndexChange(event:any){
-    setTimeout(() => {this.myStepper.selectedIndex =event;}, 1);
+  stepperIndexChange(event: any) {
+    setTimeout(() => {
+      this.myStepper.selectedIndex = event;
+    }, 1);
     console.log(event);
-
-}
-  Checkaccept(event:any){
-  this.checkaccpt=event;
-  }
-  CancerValueChange(event:any){
-    this.cancervalue=event;
-    }
-
-  CancerHeartValueChange(event:any){
-    this.cancerheartvalue=event;
   }
 
-  BeneficiaryValidation(event:any){
-    this.benificiaryvalidation=event;
+  Checkaccept(event: any) {
+    this.checkaccpt = event;
   }
 
-  SelectBeneficiary(event:any){
-    this.selectbeneficiary=event;
+  CancerValueChange(event: any) {
+    this.cancervalue = event;
   }
 
-  agentInfoValidity(data:boolean){
-
-    this.agentinfo=data;
-
-
+  CancerHeartValueChange(event: any) {
+    this.cancerheartvalue = event;
   }
-  btnAgentInfo(){
-    if(this.childQuoteMngquoteBuyAgentinfo){
 
+  BeneficiaryValidation(event: any) {
+    this.benificiaryvalidation = event;
+  }
+
+  SelectBeneficiary(event: any) {
+    this.selectbeneficiary = event;
+  }
+
+  agentInfoValidity(data: boolean) {
+    this.agentinfo = data;
+  }
+
+  btnAgentInfo() {
+    if (this.childQuoteMngquoteBuyAgentinfo) {
       this.childQuoteMngquoteBuyAgentinfo.fnAgentInfo();
-
-  }
-}
-  btnPersnlInfo(){
-    if(this.childQuoteMngquoteBuyPrsnlinfo){
-
-      this.childQuoteMngquoteBuyPrsnlinfo.fnPsnlInfo();
-
-  }
+    }
   }
 
-  btnCntrctDtls(){
-    if(this.childQuoteMngquoteBuyProtectaContinfo){
-
-      this.childQuoteMngquoteBuyProtectaContinfo.fnCntrctDtls();
-
-  }
-  }
-  btnMedDtls(){
-    if(this.childQuoteMngquoteBuyProtectaMedicdtls){
-
-      this.childQuoteMngquoteBuyProtectaMedicdtls.fnMedDtls();
-
-  }
-  }
-  btnBenfDtls(){
-    if(this.childQuoteMngquoteBuyBenfdtls){
-
-      this.childQuoteMngquoteBuyBenfdtls.fnBenfDtls();
-
-  }
-  this.childQuoteMngquoteBuyProtectaSummary.onsteppernext();
-  }
-  btnSumaryDtls(){
-    if(this.childQuoteMngquoteBuyProtectaSummary){
-
-      this.childQuoteMngquoteBuyProtectaSummary.fnSumaryDtls();
-
-  }
+  handlePersonelInfo() {
+    if (this.childQuoteMngquoteBuyPrsnlinfo) {
+      this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();
+    }
   }
 
-
-  btnConclude(){
-    if(this.childQuoteMngquoteBuyProtectaSummary){
-
-      this.childQuoteMngquoteBuyProtectaSummary.fnConclude();
-
+  handleContratInfo() {
+    if (this.childQuoteMngquoteBuyProtectaContinfo) {
+      this.childQuoteMngquoteBuyProtectaContinfo.onSubmitContratInfo();
+    }
   }
+
+  handleHealthDetails() {
+    if (this.childQuoteMngquoteBuyProtectaMedicdtls) {
+      this.childQuoteMngquoteBuyProtectaMedicdtls.onSubmitHealthDetails();
+    }
   }
-  async btnSave(){
 
-    if(this.childQuoteMngquoteBuyProtectaPaysumary){
+  handleBeneficiary() {
+    if (this.childQuoteMngquoteBuyBenfdtls) {
+      this.childQuoteMngquoteBuyBenfdtls.onSubmitBeneficiary();
+    }
+    this.childQuoteMngquoteBuyProtectaSummary.onsteppernext();
+  }
 
+  handleSumary() {
+    if (this.childQuoteMngquoteBuyProtectaSummary) {
+      this.childQuoteMngquoteBuyProtectaSummary.onSubmitSumary();
+    }
+  }
+
+  handleConclude() {
+    if (this.childQuoteMngquoteBuyProtectaSummary) {
+      this.childQuoteMngquoteBuyProtectaSummary.onSubmitConclude();
+    }
+  }
+
+  async handleSave() {
+    if (this.childQuoteMngquoteBuyProtectaPaysumary) {
       this.childQuoteMngquoteBuyProtectaPaysumary.Submit();
-
+    }
   }
-
-  }
-
-
 }

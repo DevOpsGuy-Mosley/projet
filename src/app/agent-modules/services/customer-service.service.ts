@@ -79,7 +79,6 @@ export class CustomerServiceService {
   getCustomerDetails(params: CustomerReq) {
     return this.apiService._post(`${this.customerEndpoint}/GetCustomerDetails`, params).pipe(
       map((responses) => responses),
-      shareReplay(),
       catchError((error) => throwError(() => new Error(error))),
     );
   }

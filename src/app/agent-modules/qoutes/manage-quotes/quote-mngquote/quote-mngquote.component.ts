@@ -28,7 +28,6 @@ import { CustomerServiceService } from '&app/agent-modules/services/customer-ser
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import {
-  QuoteDetailsReq,
   QuoteDetailsResp,
   QuoteDetails,
   ViewLifeQuotesReq,
@@ -44,19 +43,11 @@ import {
   GetPurchasePolicyDetailsReq,
   GetPurchasePolicyDetailsResp,
 } from '&app/agent-modules/models/subscriptionDS';
-import { UserService } from '&app/@core/services/user-service';
 import { UserModule } from '&app/@shares';
 import { QUOTE_DETAILS } from '&app/@shares/fakeData/qoute-list';
+import { QuoteBuyData } from '&app/agent-modules/models/QueryDS';
+import { ProductCode, ProductName } from '&app/agent-modules/models';
 
-interface QuoteBuyData {
-  customerName: string;
-  productName: string;
-  quoteID: number;
-  customerID: number;
-  emailID: string;
-  pdtcode: number;
-  guaranteedCapital: string;
-}
 
 @Component({
   selector: 'app-quote-mngquote',
@@ -64,6 +55,7 @@ interface QuoteBuyData {
   styleUrls: ['./quote-mngquote.component.scss'],
   providers: [MessageService],
 })
+
 export class QuoteMngquoteComponent implements OnInit {
   customerReq: CustomerReq = {
     customerId: 0,
@@ -74,7 +66,7 @@ export class QuoteMngquoteComponent implements OnInit {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
+  quotenewDetailsList: QuoteDetails[] = [];
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: '',
@@ -146,6 +138,7 @@ export class QuoteMngquoteComponent implements OnInit {
     errorrTitle: '',
     errorrMessage: '',
   };
+
   PurchasePolicyDetailsReq: GetPurchasePolicyDetailsReq = {
     orderid: '',
   };
@@ -180,8 +173,7 @@ export class QuoteMngquoteComponent implements OnInit {
     private route: ActivatedRoute,
   ) {}
 
-  ngOnInit(): void {
-
+  ngOnInit() {
     this.getQoutesList();
 
     this.sub = this.route.queryParams.subscribe((params: Params) => {
@@ -215,6 +207,7 @@ export class QuoteMngquoteComponent implements OnInit {
       productName: quoteBuyData.productName,
       guaranteedCapital: Number(quoteBuyData.guaranteedCapital),
     };
+   
     if (this.handleBuyClickCondition(conditionData)) {
       this.onConclude(quoteBuyData.quoteID);
     } else {
@@ -228,8 +221,9 @@ export class QuoteMngquoteComponent implements OnInit {
   }): boolean {
     const { productName, guaranteedCapital } = quoteDetailsList;
     const amountToClose: number = 3000000;
+    const guaranteedCapitalToNumber = Number(guaranteedCapital) 
     return (
-      productName === 'AZ Assur Protecta' && guaranteedCapital > amountToClose
+      productName.toUpperCase() === ProductName.AZ_ASSURE_PROTECT && guaranteedCapitalToNumber > amountToClose
     );
   }
 
@@ -267,7 +261,7 @@ export class QuoteMngquoteComponent implements OnInit {
     this.searchinput = value;
     if (value.length > 0) {
       this.datavisibilty = true;
-      if (this.quoteDetailsList.length == 0) {
+      if (!this.quoteDetailsList.length) {
         this.quoteservice
           .getAgentQuotesByStore()
           .subscribe(async (data) => {
@@ -281,7 +275,7 @@ export class QuoteMngquoteComponent implements OnInit {
       } else {
         this.quotenewDetailsList = this.quoteDetailsList;
       }
-    } else if (value.length == 0) {
+    } else if (!value.length) {
       this.datavisibilty = false;
     }
   }
@@ -327,7 +321,7 @@ export class QuoteMngquoteComponent implements OnInit {
       customerID,
       quoteID,
       productName,
-      pdtcode,
+      productCode,
       guaranteedCapital,
     } = quoteBuyData;
 
@@ -335,42 +329,20 @@ export class QuoteMngquoteComponent implements OnInit {
     sessionStorage.setItem('mail', emailID);
     sessionStorage.setItem('custmrid', customerID?.toString());
     sessionStorage.setItem('quotid', quoteID?.toString());
-    sessionStorage.setItem('prodtcode', pdtcode?.toString());
+    sessionStorage.setItem('prodtcode', productCode?.toString());
     this.customerReq.customerId = customerID;
-    sessionStorage.setItem('pdtname', productName);
+    sessionStorage.setItem('pdtname', productName.toUpperCase());
     sessionStorage.setItem('guarancaptl', guaranteedCapital);
 
-    if (pdtcode == 11) {
+    if (productCode === ProductCode.AZ_ASSURE_PROTECT) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
       this.quoteservice.setQuoteId(this.viewLifeQuotesReq.quoteid);
 
-      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
-        async (data:any) => {
-          this.customerResp = data;
-          if (this.customerResp.apistatus) {
-            sessionStorage.setItem(
-              'buyprotecta',
-              JSON.stringify(this.customerResp)
-            );
+       this.getCustomerDetail()
 
-            (
-              await this.quoteservice.ProtectaQuoteView(this.viewLifeQuotesReq)
-            ).subscribe(async (data) => {
-              this.viewprotectaQuoteResp = data;
-              if (this.viewprotectaQuoteResp.apistatus) {
-                this.quoteservice.setProtectaQuoteDetails(
-                  this.viewprotectaQuoteResp
-                );
-
-                this.router.navigate(['Quotes/ManageQuotes/BuyQuoteProtecta']);
-              }
-            });
-          }
-        }
-      );
-    } else if (pdtcode == 92) {
+    } else if (productCode === ProductCode.AZ_ASSUR_SOLIDAS) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
@@ -397,21 +369,21 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (pdtcode == 91) {
+    } else if (productCode === ProductCode.AZ_ASSUR_ETUDES) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
-      (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
-        async (data:any) => {
+      
+      this.customerservice.getCustomerDetails(this.customerReq).subscribe(
+         (data:any) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
               'buyetudes',
               JSON.stringify(this.customerResp)
             );
-            (
-              await this.quoteservice.LifeQuotesView(this.viewLifeQuotesReq)
-            ).subscribe(async (data) => {
+             this.quoteservice.LifeQuotesView(this.viewLifeQuotesReq)
+            .subscribe( (data) => {
               this.viewLifeQuoteResp = data;
               if (this.viewLifeQuoteResp.apistatus) {
                 this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
@@ -422,7 +394,7 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (pdtcode == 510) {
+    } else if (productCode === ProductCode.AZ_ASSUR_APA) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
@@ -447,7 +419,7 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (pdtcode == 12) {
+    } else if (productCode ===ProductCode.AZ_ASSUR_RETRAITE) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
@@ -472,7 +444,7 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (pdtcode == 500) {
+    } else if (productCode ===ProductCode.AZ_ASSUR_AUTO) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
@@ -499,7 +471,7 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (pdtcode == 505) {
+    } else if (productCode ===ProductCode.AZ_ASSUR_MOTOR) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerID?.toString();
       this.viewLifeQuotesReq.quoteid = quoteID?.toString();
@@ -529,18 +501,54 @@ export class QuoteMngquoteComponent implements OnInit {
     }
   }
 
-  async viewrouterto(
-    productName: any,
+  getCustomerDetail(){
+    this.router.navigate(['Quotes/ManageQuotes/BuyQuoteProtecta']);
+    this.customerservice.getCustomerDetails(this.customerReq).subscribe(
+      (data:any) => {
+       this.customerResp = data;
+       console.log('customerResp',this.customerResp)
+       if (this.customerResp.apistatus) {
+         sessionStorage.setItem(
+           'buyprotecta',
+           JSON.stringify(this.customerResp)
+         );
+         this.handleViewProtectaQuotes();
+       }
+     }
+   );
+  }
+
+  handleViewProtectaQuotes(){
+    this.quoteservice.viewProtectaQuotes(this.viewLifeQuotesReq)
+    .subscribe( (data) => {
+        console.log('customerResp',this.customerResp)
+        this.viewprotectaQuoteResp = data;
+        if (this.viewprotectaQuoteResp.apistatus) {
+          this.quoteservice.setProtectaQuoteDetails(
+            this.viewprotectaQuoteResp
+          );
+  
+          this.router.navigate(['Quotes/ManageQuotes/BuyQuoteProtecta']);
+        }
+      });
+  
+  }
+
+  async viewrouterto(quoteDetailsList:{ 
     quoteid: string,
     customerid: string,
     customerEmail: string,
-    pdtcode: number
-  ) {
-    if (pdtcode == 91) {
+    productcode: number}) {
+      const {
+        quoteid,
+        customerid,
+        customerEmail,
+        productcode,} = quoteDetailsList
+
+    if (productcode === ProductCode.AZ_ASSUR_ETUDES) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid?.toString();
       this.viewLifeQuotesReq.quoteid = quoteid?.toString();
-
       (
         await this.quoteservice.LifeQuotesView(this.viewLifeQuotesReq)
       ).subscribe(async (data) => {
@@ -550,7 +558,7 @@ export class QuoteMngquoteComponent implements OnInit {
           this.router.navigate(['Quotes/ManageQuotes/ViewEtudes']);
         }
       });
-    } else if (pdtcode == 92) {
+    } else if (productcode == ProductCode.AZ_ASSUR_SOLIDAS) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid?.toString();
       this.viewLifeQuotesReq.quoteid = quoteid?.toString();
@@ -564,7 +572,7 @@ export class QuoteMngquoteComponent implements OnInit {
           this.router.navigate(['Quotes/ManageQuotes/ViewSolidas']);
         }
       });
-    } else if (pdtcode == 12) {
+    } else if (productcode === ProductCode.AZ_ASSUR_RETRAITE) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
@@ -578,13 +586,13 @@ export class QuoteMngquoteComponent implements OnInit {
           this.router.navigate(['Quotes/ManageQuotes/ViewRetraite']);
         }
       });
-    } else if (pdtcode == 11) {
+    } else if (productcode === ProductCode.AZ_ASSURE_PROTECT) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
 
       (
-        await this.quoteservice.ProtectaQuoteView(this.viewLifeQuotesReq)
+        await this.quoteservice.viewProtectaQuotes(this.viewLifeQuotesReq)
       ).subscribe(async (data) => {
         this.viewprotectaQuoteResp = data;
         if (this.viewprotectaQuoteResp.apistatus) {
@@ -592,7 +600,7 @@ export class QuoteMngquoteComponent implements OnInit {
           this.router.navigate(['Quotes/ManageQuotes/ViewProtecta']);
         }
       });
-    } else if (pdtcode == 510) {
+    } else if (productcode === ProductCode.AZ_ASSUR_APA) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
@@ -606,7 +614,7 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (pdtcode == 500) {
+    } else if (productcode === ProductCode.AZ_ASSUR_AUTO) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
@@ -620,7 +628,7 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (pdtcode == 505) {
+    } else if (productcode === ProductCode.AZ_ASSUR_MOTOR) {
       this.viewLifeQuotesReq.customerEmail = '';
       this.viewLifeQuotesReq.customerid = customerid.toString();
       this.viewLifeQuotesReq.quoteid = quoteid.toString();
@@ -637,14 +645,11 @@ export class QuoteMngquoteComponent implements OnInit {
     }
   }
 
-  async onConclude(quoteid: number) {
+   onConclude(quoteid: number) {
     this.aZProductSubConcludeReq.quoteID = quoteid?.toString();
     this.aZProductSubConcludeReq.customerEmail = '';
-    (
-      await this.quoteservice.ConcludeProtectaSubscription(
-        this.aZProductSubConcludeReq
-      )
-    ).subscribe(async (data) => {
+    this.quoteservice.ConcludeProtectaSubscription(this.aZProductSubConcludeReq)
+    .subscribe(async (data) => {
       this.aZProductSubConcludeResp = data;
       if (this.aZProductSubConcludeResp.apiStatus) {
         this.dialog.open(QuoteGetquoteProtectaConcludepopupComponent);

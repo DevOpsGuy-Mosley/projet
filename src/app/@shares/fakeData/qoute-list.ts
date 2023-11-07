@@ -8,11 +8,13 @@ export function createRandomQuoteDetails(): QuoteDetails {
     quoteID:faker.number.int(),
     customerID:faker.number.int(),
     customerName:faker.person.fullName(),
-    productName:"AZ Assur Protecta",
-    productCode:faker.number.int(),
+    productName:"AZ Assur Etudes",
+    productCode:91,
     quoteNumber: faker.string.numeric(),
     createdDate:  faker.string.numeric(),
-    guaranteedCapital:faker.finance.accountNumber(7),
+    // guaranteedCapital:faker.finance.accountNumber(7),
+    guaranteedCapital:(2000000).toString(),
+
   };
 }
 

@@ -17,6 +17,7 @@ export class UserService {
       nameagent: userInfos.nameagent,
       nameid: userInfos.nameid,
       typeAgent: userInfos.typeAgent,
+      codedp: userInfos.codedp
     };
 
     this.cookieService.set('CURRENT_USER', JSON.stringify(user));
@@ -27,7 +28,8 @@ export class UserService {
       active: '',
       nameagent: '',
       nameid: '',
-      typeAgent: ''
+      typeAgent: '',
+      codedp:''
     }
     const currentUser =this.cookieService.get('CURRENT_USER')
 

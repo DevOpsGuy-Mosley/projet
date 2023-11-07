@@ -1,83 +1,144 @@
 <div style="margin-top: 15px"></div>
 
 <form [formGroup]="myFormBuyPrsnlInfo">
-
-<div class="row m-0 flex-fill" style="background-color:transparent">
-
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>{{'ttl'| translate}}</mat-label>
-        <mat-datepicker-toggle matSuffix >
-            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-              <mat-select class="list_style" matNativeControl formControlName="titleFormControl">
-            <mat-option class="list_style" value="MISTER">{{'mstr'|translate}}</mat-option>
-            <mat-option class="list_style" value="MISSES">{{'miss'|translate}}</mat-option>
-            <mat-option class="list_style" value="MISS">{{'ms'|translate}}</mat-option>
-
-        </mat-select>
-    </mat-form-field> 
-    
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>{{'lst_name' | translate}}</mat-label>
-        <input matInput type="text" placeholder="{{'type_here' | translate}}"
-            formControlName="lastnameFormControl">
-        
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "ttl" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="titleFormControl"
+      >
+        <mat-option class="list_style" value="MISTER">{{
+          "mstr" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="MISSES">{{
+          "miss" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="MISS">{{
+          "ms" | translate
+        }}</mat-option>
+      </mat-select>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>{{'fst_name' | translate}}</mat-label>
-        <input matInput type="text" placeholder="{{'type_here' | translate}}"
-            formControlName="firstnameFormControl">
-        
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "lst_name" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="lastnameFormControl"
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>{{'gndr'|translate}}</mat-label>
-        <mat-datepicker-toggle matSuffix >
-            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-select class="list_style" matNativeControl formControlName="genderFormControl">
-            <mat-option class="list_style" value="Male">{{'ml'|translate}}</mat-option>
-            <mat-option class="list_style" value="Female">{{'fml'|translate}}</mat-option>
-        </mat-select>
-    </mat-form-field> 
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "fst_name" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="firstnameFormControl"
+      />
+    </mat-form-field>
 
-</div>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "gndr" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="genderFormControl"
+      >
+        <mat-option class="list_style" value="Male">{{
+          "ml" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Female">{{
+          "fml" | translate
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
 
-<div class="row m-0 flex-fill" style="background-color:transparent">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "id_docs" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="iddocFormControl"
+      >
+        <mat-option class="list_style" value="ID001">{{
+          "ntnl_id" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="ID002">{{
+          "id_ctfct" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="ID005">{{
+          "rsdnc_prmt" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="ID004">{{
+          "psprt" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="ID003">{{
+          "drvng_lincs" | translate
+        }}</mat-option>
+      </mat-select>
+    </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>{{'id_docs'|translate}}</mat-label>
-        <mat-datepicker-toggle matSuffix >
-            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-select class="list_style" matNativeControl formControlName="iddocFormControl">
-            <mat-option class="list_style" value="ID001">{{'ntnl_id'|translate}}</mat-option>
-            <mat-option class="list_style" value="ID002">{{'id_ctfct'|translate}}</mat-option>
-            <mat-option class="list_style" value="ID005">{{'rsdnc_prmt'|translate}}</mat-option>
-            <mat-option class="list_style" value="ID004">{{'psprt'|translate}}</mat-option>
-            <mat-option class="list_style" value="ID003">{{'drvng_lincs'|translate}}</mat-option>
-
-        </mat-select>
-    </mat-form-field> 
-    
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>{{'dcmnt_no'|translate}}</mat-label>
-        <input matInput type="text" placeholder="{{'type_here' | translate}}"
-            formControlName="docnoFormControl">
-        
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "dcmnt_no" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="docnoFormControl"
+      />
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
-        <mat-label>{{'upld_dcmt'|translate}}</mat-label>
-        <mat-toolbar>
-            <input matInput [value]="this.iddocfilename" readonly name="File" />
-            <img src="assets/images/upload.svg" />
-
-        </mat-toolbar>
-        <input type="file" #uploadControl id="fileControlInput" (change)="onChange($event)" />
-
-
+      <mat-label>{{ "upld_dcmt" | translate }}</mat-label>
+      <mat-toolbar>
+        <input matInput [value]="this.iddocfilename" readonly name="File" />
+        <img src="assets/images/upload.svg" />
+      </mat-toolbar>
+      <input
+        type="file"
+        #uploadControl
+        id="fileControlInput"
+        (change)="onChange($event)"
+      />
     </mat-form-field>
-    </div>
+  </div>
 </form>

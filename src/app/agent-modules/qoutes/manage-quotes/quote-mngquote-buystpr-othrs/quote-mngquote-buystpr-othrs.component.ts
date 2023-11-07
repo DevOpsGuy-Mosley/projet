@@ -74,41 +74,41 @@ Checkaccept(event:any){
      
   }
 }
-  btnPersnlInfo(){
+  handlePersonelInfo(){
     if(this.childQuoteMngquoteBuyPrsnlinfo){
 
-      this.childQuoteMngquoteBuyPrsnlinfo.fnPsnlInfo();
+      this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();
      
   }  
   }
 
-  btnCntrctDtls(){
+  handleContratInfo(){
     if(this.childQuoteMngquoteBuyContinfo){
 
-      this.childQuoteMngquoteBuyContinfo.fnCntrctDtls();
+      this.childQuoteMngquoteBuyContinfo.onSubmitContratInfo();
      
   }  
   }
   
-  btnBenfDtls(){
+  handleBeneficiary(){
     if(this.childQuoteMngquoteBuyBenfdtls){
 
-      this.childQuoteMngquoteBuyBenfdtls.fnBenfDtls();
+      this.childQuoteMngquoteBuyBenfdtls.onSubmitBeneficiary();
      
   } 
   
   this.childQuoteMngquoteBuySummaryOthrs.onsteppernext();
 
   }
-  btnSumaryDtls(){
+  handleSumary(){
     if(this.childQuoteMngquoteBuySummaryOthrs){
 
-      this.childQuoteMngquoteBuySummaryOthrs.fnSumaryDtls();
+      this.childQuoteMngquoteBuySummaryOthrs.onSubmitSumary();
      
   }   
   }
 
-  async btnSave(){
+  async handleSave(){
 
     if(this.childQuoteMngquoteBuyPaysummaryLife){
 

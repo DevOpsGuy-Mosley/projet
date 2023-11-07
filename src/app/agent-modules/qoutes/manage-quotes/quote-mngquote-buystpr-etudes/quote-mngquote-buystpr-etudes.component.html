@@ -1,60 +1,190 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
-    <mat-horizontal-stepper #stepper [selectedIndex]="this.selectedIndex"  style="margin-left: 2.5em;margin-right: 2.5em;margin-top:1em;">
-        <mat-step label="{{'agnt_inf' | translate}}">
-          <app-quote-mngquote-buy-agentinfo (inputChanged)="agentInfoValidity($event)"></app-quote-mngquote-buy-agentinfo>
-            <div class="row m-0 flex-fill justify-content-end">
-                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnAgentInfo()">{{'next' | translate}}</button>
-            </div>
-        </mat-step>
-        <mat-step label="{{'prsnl_inf' | translate}}">
-           <app-quote-mngquote-buy-prsnlinfo></app-quote-mngquote-buy-prsnlinfo>
-            <div class="row m-0 flex-fill justify-content-end">
-                <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
-                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnPersnlInfo()">{{'next' | translate}}</button>
-            </div>
-        </mat-step>
-        <mat-step label="{{'cntct_inf' | translate}}">
-            <app-quote-mngquote-buy-continfo></app-quote-mngquote-buy-continfo>
-            <div class="row m-0 flex-fill justify-content-end">
-                <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;" >{{'previs' | translate}}</button>
-                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;"(click)="btnCntrctDtls()">{{'next' | translate}}</button>
-            </div>
-        </mat-step>
+<mat-horizontal-stepper
+  #stepper
+  [selectedIndex]="this.selectedIndex"
+  style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
+>
+  <mat-step label="{{ 'agnt_inf' | translate }}">
+    <app-quote-mngquote-buy-agentinfo
+      (inputChanged)="agentInfoValidity($event)"
+    ></app-quote-mngquote-buy-agentinfo>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperNext
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="btnAgentInfo()"
+      >
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </mat-step>
+  <mat-step label="{{ 'prsnl_inf' | translate }}">
+    <app-quote-mngquote-buy-prsnlinfo></app-quote-mngquote-buy-prsnlinfo>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="handlePersonelInfo()"
+      >
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </mat-step>
+  <mat-step label="{{ 'cntct_inf' | translate }}">
+    <app-quote-mngquote-buy-continfo></app-quote-mngquote-buy-continfo>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="handleContratInfo()"
+      >
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </mat-step>
 
-        <mat-step label="{{'mdcl_dtls' | translate}}">
-          <app-quote-mngquote-buy-medicdtls (CancerHeartValueEvent)="CancerHeartValueChange($event)"></app-quote-mngquote-buy-medicdtls>
-          <div class="row m-0 flex-fill justify-content-end">
-              <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
-              <button mat-flat-button matStepperNext *ngIf="this.cancerheartvalue" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnMedDtls()">{{'next' | translate}}</button>
-          </div>
-      </mat-step>
+  <mat-step label="{{ 'mdcl_dtls' | translate }}">
+    <app-quote-mngquote-buy-medicdtls
+      (CancerHeartValueEvent)="CancerHeartValueChange($event)"
+    ></app-quote-mngquote-buy-medicdtls>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        *ngIf="this.cancerheartvalue"
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="handleHealthDetails()"
+      >
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </mat-step>
 
-        <mat-step label="{{'bnfishry_dtls' | translate}}">
-            <app-quote-mngquote-buy-benfdtls (BeneficiaryEvent)="BeneficiaryValidation($event)" (SelectBeneficiaryEvent)="SelectBeneficiary($event)"></app-quote-mngquote-buy-benfdtls>
-            <div class="row m-0 flex-fill justify-content-end">
-                <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
-                <button mat-flat-button matStepperNext *ngIf="this.benificiaryvalidation" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnBenfDtls()">{{'next' | translate}}</button>
-                <button mat-flat-button matStepperNext *ngIf="this.selectbeneficiary" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnBenfDtls()">{{'next' | translate}}</button>
-            </div>
-        </mat-step>
-        <mat-step label="{{'sumary' | translate}}">
-          <app-quote-mngquote-buy-summary (EditEvent)="stepperIndexChange($event)" (AcceptEvent)="Checkaccept($event)" (CancerValueEvent)="CancerValueChange($event)"></app-quote-mngquote-buy-summary>
-          <div class="row m-0 flex-fill justify-content-end">
-              <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
-              <button mat-flat-button matStepperNext *ngIf="this.checkaccpt" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnSumaryDtls()">{{'next' | translate}}</button>
-              <button mat-flat-button *ngIf="this.cancervalue" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnConclude()">Conclude</button>
-            </div>
-      </mat-step>
-        <mat-step label="{{'payment' | translate}}">
-            <app-quote-mngquote-buy-paysummary-life></app-quote-mngquote-buy-paysummary-life>
-            <div class="row m-0 flex-fill justify-content-end">
-                <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
+  <mat-step label="{{ 'bnfishry_dtls' | translate }}">
+    <app-quote-mngquote-buy-benfdtls
+      (BeneficiaryEvent)="BeneficiaryValidation($event)"
+      (SelectBeneficiaryEvent)="SelectBeneficiary($event)"
+    ></app-quote-mngquote-buy-benfdtls>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        *ngIf="this.benificiaryvalidation"
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="handleBeneficiary()"
+      >
+        {{ "next" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        *ngIf="this.selectbeneficiary"
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="handleBeneficiary()"
+      >
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </mat-step>
+  <mat-step label="{{ 'sumary' | translate }}">
+    <app-quote-mngquote-buy-summary
+      (EditEvent)="stepperIndexChange($event)"
+      (AcceptEvent)="Checkaccept($event)"
+      (CancerValueEvent)="CancerValueChange($event)"
+    ></app-quote-mngquote-buy-summary>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        *ngIf="this.checkaccpt"
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="handleSumary()"
+      >
+        {{ "next" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        *ngIf="this.cancervalue"
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="handleConclude()"
+      >
+        Conclude
+      </button>
+    </div>
+  </mat-step>
+  <mat-step label="{{ 'payment' | translate }}">
+    <app-quote-mngquote-buy-paysummary-life></app-quote-mngquote-buy-paysummary-life>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "previs" | translate }}
+      </button>
 
-                <button mat-flat-button type="submit" (click)="btnSave()" class="contbtn col-md-1" style="margin-top: 5%;">{{'contnu' | translate}}</button>
-            </div>
-        </mat-step>
-    </mat-horizontal-stepper>
-
-
-
+      <button
+        mat-flat-button
+        type="submit"
+        (click)="handleSave()"
+        class="contbtn col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "contnu" | translate }}
+      </button>
+    </div>
+  </mat-step>
+</mat-horizontal-stepper>

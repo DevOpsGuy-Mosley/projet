@@ -174,7 +174,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnInit {
 
  }
 
- btnBenfDtls(){
+ handleBeneficiary(){
 
 if(this.artblBenificiary.length>0)
 {

@@ -48,6 +48,7 @@ import { QuoteServiceService } from '&app/agent-modules/services/quote-service.s
 import { UserModule } from '&app/@shares';
 import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
+import { ProductCode } from '&app/agent-modules/models';
 
 @Component({
   selector: 'app-quote-mngquote-buy-summary',
@@ -218,9 +219,8 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+    this.agentDtls = this.userService.getUserInfos();
   }
-
 
   public ngAfterViewInit() {}
 
@@ -241,7 +241,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
   }
 
   signuploadChange(event: any) {
-    console.log(event);
+
     let tempfile: Files = {
       content: '',
       doctype: 0,
@@ -251,11 +251,11 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
-      if (reader.result != null) {
+      if (reader.result !== null) {
         tempfile.content = reader.result.toString() || '';
       }
     };
-    console.log(this.idfile, 'idfile');
+
     tempfile.doctype =
       this.getFileType(
         event.target.files[0].name.split('.').pop().toUpperCase()
@@ -263,24 +263,23 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     tempfile.name = event.target.files[0].name;
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
-    console.log(this.idfile);
     this.upload = true;
   }
 
   getFileType(type: string) {
-    if (type == 'CSV' || type == 'XLS') {
+    if (type === 'CSV' || type == 'XLS') {
       return DocType.XLS;
     }
-    if (type == 'XLSX') {
+    if (type === 'XLSX') {
       return DocType.XLSX;
     }
-    if (type == 'PDF') {
+    if (type === 'PDF') {
       return DocType.PDF;
     }
-    if (type == 'JPG') {
+    if (type === 'JPG') {
       return DocType.JPG;
     }
-    if (type == 'PNG') {
+    if (type === 'PNG') {
       return DocType.PNG;
     }
     return 0;
@@ -291,39 +290,36 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     this.heartdiseasevalue = JSON.parse(
       sessionStorage.getItem('heartdiseasevalue') || ''
     );
- ;
-
     if (
-      checkaccept == true &&
-      (this.sign == true || this.upload == true) &&
-      ((this.cancervalue == 'Yes' && this.heartdiseasevalue == 'Yes') ||
-        this.cancervalue == 'Yes' ||
-        this.heartdiseasevalue == 'Yes')
+      checkaccept &&
+      (this.sign || this.upload) &&
+      ((this.cancervalue === 'Yes' && this.heartdiseasevalue === 'Yes') ||
+        this.cancervalue === 'Yes' ||
+        this.heartdiseasevalue === 'Yes')
     ) {
-      console.log('ddd');
+
       this.CancerValueEvent.emit(true);
     } else if (
-      checkaccept == true &&
-      (this.sign == true || this.upload == true) &&
-      (this.cancervalue == 'No' || this.heartdiseasevalue == 'No')
+      checkaccept &&
+      (this.sign || this.upload) &&
+      (this.cancervalue === 'No' || this.heartdiseasevalue === 'No')
     ) {
       this.AcceptEvent.emit(true);
     }
   }
   signPadDraw(sign: any) {
     this.sign = true;
-    console.log(this.sign);
   }
   btnClearSign() {
     this.sign = false;
     this.signaturePad.clear();
   }
 
-  fnSumaryDtls() {
+  onSubmitSumary() {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
 
-    if (this.productcode == 91) {
+    if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
       );
@@ -338,8 +334,8 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (this.productcode == 91) {
-      if (this.signselection == '1') {
+    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+      if (this.signselection === '1') {
         this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = data;
         this.insureddata.sign = data;
       } else {
@@ -365,14 +361,14 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
   onsteppernext() {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
 
-    if (this.productcode == 92) {
-      if (sessionStorage.getItem('setornot') == 'true') {
+    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
+      if (sessionStorage.getItem('setornot') === 'true') {
         this.artblBenificiary = JSON.parse(
           sessionStorage.getItem('arbenificiarylife') || ''
         );
       }
-     
-      if (sessionStorage.getItem('buysolidas') != null) {
+
+      if (sessionStorage.getItem('buysolidas') !== null) {
         this.customerResp = JSON.parse(
           sessionStorage.getItem('buysolidas') || ''
         );
@@ -419,14 +415,14 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
       });
     }
 
-    if (this.productcode == 91) {
-      if (sessionStorage.getItem('setornot') == 'true') {
+    if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+      if (sessionStorage.getItem('setornot') === 'true') {
         this.artblBenificiary = JSON.parse(
           sessionStorage.getItem('arbenificiarylife') || ''
         );
       }
 
-      if (sessionStorage.getItem('buyetudes') != null) {
+      if (sessionStorage.getItem('buyetudes') !== null) {
         this.customerResp = JSON.parse(
           sessionStorage.getItem('buyetudes') || ''
         );
@@ -497,25 +493,26 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     // no-op
   }
 
-  public drawBegin(): void {
-  }
+  public drawBegin(): void {}
 
   public clear(): void {
     this.signature = '';
   }
+
   onChange(value: any) {
     this.signselection = value.value;
   }
+
   linkTerms() {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
-    if (this.productcode == 91) {
+    if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
       this.dialog.open(QuoteMngquoteBuyEtudesTermsComponent);
-    } else if (this.productcode == 92) {
+    } else if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
       this.dialog.open(QuoteMngquoteBuySolidasTermsComponent);
     }
   }
 
-  async fnConclude() {
+  async onSubmitConclude() {
     let quoteid = sessionStorage.getItem('quotid') || '';
 
     this.concludSubsLife.quoteID = quoteid;
@@ -526,21 +523,21 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     );
     this.quoteDetailsResp = this.quoteservice.getQuoteDetails();
 
-    if (this.signselection == '1') {
+    if (this.signselection === '1') {
       const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
       this.concludSubsLife.buypolicyDocuments.sign = data;
     } else {
       this.concludSubsLife.buypolicyDocuments.sign = this.idfile.content;
     }
 
-    if (this.productcode == 92) {
+    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
       this.customerResp = JSON.parse(
         sessionStorage.getItem('buysolidas') || ''
       );
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetsolidasbuyreq()
       );
-    } else if (this.productcode == 91) {
+    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
       this.customerResp = JSON.parse(sessionStorage.getItem('buyetudes') || '');
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
@@ -569,7 +566,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     this.concludSubsLife.lifeSubscriptionRequestObj.annualDeathPremium =
       this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium;
     this.quoteDetailsResp.quoteDetails.forEach((element) => {
-      if (Number(quoteid) == element.quoteID) {
+      if (Number(quoteid) === element.quoteID) {
         this.concludSubsLife.lifeSubscriptionRequestObj.guaranteedCapital =
           Number(element.guaranteedCapital);
       }

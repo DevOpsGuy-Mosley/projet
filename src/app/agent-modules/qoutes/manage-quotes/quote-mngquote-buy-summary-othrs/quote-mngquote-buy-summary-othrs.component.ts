@@ -253,7 +253,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     this.signaturePad.clear();
   }
 
-  fnSumaryDtls() {
+  onSubmitSumary() {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
 
     const daat = this.signaturePad.toDataURL("image/png", 0.5);

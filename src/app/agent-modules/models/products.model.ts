@@ -3,16 +3,47 @@ export interface ProductsModel {
   primeProducts: string[];
 }
 export interface ProductsItem {
-    category: string
-    productCode: number;
-    productKey: string;
-    productName: string;
-} 
+  category: string;
+  productCode: number;
+  productKey: string;
+  productName: string;
+}
 
 export interface Products {
-    directProducts:{
-        funerale:ProductsItem[]
-        saving: ProductsItem[]
-    }
-   
+  directProducts: {
+    funerale: ProductsItem[];
+    saving: ProductsItem[];
+  };
+}
+
+export enum ProductName {
+  AZ_ASSURE_PROTECT = 'AZ ASSUR PROTECTA',
+  AZ_EPARGNE_RETRAITE = 'AZ EPARGNE RETRAITE',
+  ALLIANZ_VIE = 'ALLIANZ VIE',
+  ALLIANZ_AF_SER = 'ALLIANZ AF.SER.',
+  MTN_RETRAITE_COMPLEMENTAIRE = 'MTN RETRAITE COMPLEMENTAIRE',
+  AVENIR_RETRAITE = 'AVENIR RETRAITE',
+  AZ_ASSUR_RETRAITE = 'AZ ASSUR RETRAITE',
+  AZENLIFE = 'AZENLIFE',
+  AZ_ASSUR_ETUDES = 'AZ ASSUR ETUDES',
+  AZ_ASSUR_SOLIDAS = 'AZ ASSUR SOLIDAS',
+  AZ_ASSUR_AUTO = 'AZ ASSUR AUTO',
+  AZ_ASSUR_MOTOR = 'AZ ASSUR MOTOR',
+  AZ_ASSUR_APA = 'AZ ASSUR APA',
+}
+
+export enum ProductCode {
+  AZ_ASSURE_PROTECT = 11,
+  AZ_EPARGNE_RETRAITE = 1,
+  ALLIANZ_VIE = 4,
+  ALLIANZ_AF_SER = 4,
+  MTN_RETRAITE_COMPLEMENTAIRE = 43,
+  AVENIR_RETRAITE = 1,
+  AZ_ASSUR_RETRAITE = 12,
+  AZENLIFE = 16,
+  AZ_ASSUR_ETUDES = 91,
+  AZ_ASSUR_SOLIDAS = 92,
+  AZ_ASSUR_AUTO = 500,
+  AZ_ASSUR_MOTOR = 505,
+  AZ_ASSUR_APA = 510,
 }

@@ -55,16 +55,18 @@ export class QuoteServiceService {
     return this.agentQuotes$.pipe(map((agentQuotes) => agentQuotes));
   }
 
-  LifeQuotesView(vlue: ViewLifeQuotesReq) {
-    let urls = environment.serverUrl + "api/Quote/ViewLifeQuotes";
-    let response = this.http.post<ViewLifeQuoteResp>(urls, vlue);
-    return response;
+  LifeQuotesView(values: ViewLifeQuotesReq):Observable<any> {
+    return this.apiService._post(`${this.quoteEndpoint}/ViewLifeQuotes`, values).pipe(
+      map((responses:any) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+    );
   }
 
-  ProtectaQuoteView(vlue: ViewLifeQuotesReq) {
-    let urls = environment.serverUrl + "api/Quote/ViewProtectaQuotes";
-    let response = this.http.post<ViewprotectaQuoteResp>(urls, vlue);
-    return response;
+  viewProtectaQuotes(values: ViewLifeQuotesReq):Observable<ViewprotectaQuoteResp> {
+    return this.apiService._post(`${this.quoteEndpoint}/ViewProtectaQuotes`, values).pipe(
+      map((responses:any) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+    );
   }
 
   APAQuoteView(vlue: ViewLifeQuotesReq) {

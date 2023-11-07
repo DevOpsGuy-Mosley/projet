@@ -231,7 +231,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     this.signaturePad.clear();
     this.sign = false;
   }
-  btnSumaryDtls() {
+  handleSumary() {
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
     if (this.signselection == '1') {
       this.apinamerq.inputAPA.sign = data;

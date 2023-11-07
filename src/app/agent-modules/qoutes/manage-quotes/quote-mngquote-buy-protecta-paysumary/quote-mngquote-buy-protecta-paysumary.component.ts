@@ -195,7 +195,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
       txtProductName: pdtname,
       numMembershipFee: '5 000',
       numOperatorFee: 0,
-      // txtAgencyCode: this.agentDetails.codeAgency,
+      txtAgencyCode: this.agentDetails.codedp,
       numAmount:
         this.viewprotectaQuoteResp.protectaCalcObjresp
           .lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
@@ -204,7 +204,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     this.numTotalAmount =
       this.viewprotectaQuoteResp.protectaCalcObjresp
         .lifeQuoteProtectaQouteCalcsobj.prime_annuelle + 5000;
-    console.log('1', this.numTotalAmount);
 
     this.totalamt = this.currencypipe.transform(
       this.numTotalAmount.toString().replace(/\D/g, '').replace(/^ +/, ''),
@@ -225,7 +224,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     this.viewLifeQuotesReq.customerEmail = '';
     this.viewLifeQuotesReq.customerid = customrId.toString();
     this.viewLifeQuotesReq.quoteid = quoteid.toString();
-
     this.productcode = sessionStorage.getItem('prodtcode') || '';
 
     (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
@@ -233,7 +231,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
         this.customerResp = data;
         if (this.customerResp.apistatus) {
           (
-            await this.quoteservice.ProtectaQuoteView(this.viewLifeQuotesReq)
+            await this.quoteservice.viewProtectaQuotes(this.viewLifeQuotesReq)
           ).subscribe(async (data) => {
             this.viewprotectaQuoteResp = data;
             if (this.viewprotectaQuoteResp.apistatus) {
@@ -245,6 +243,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.amount =
                 this.totalamount;
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.paymentID =
                 this.fGprotectaPaySummary.value.txtReciptId;
 
@@ -253,34 +252,50 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
 
               this.getPolicyContractnoLifeReq.customerEmail =
                 this.customerResp.customerdetails.emailId;
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.subscriberEmail =
                 this.customerResp.customerdetails.emailId;
+
               this.getPolicyContractnoLifeReq.productCode =
                 sessionStorage.getItem('prodtcode') || '';
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.planCode =
                 Number(this.viewprotectaQuoteResp.plancode);
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.bankCode =
                 'CI001';
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.bankBranchCode =
                 '10001';
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.accountNumber =
                 '01234567891234';
+
               this.getPolicyContractnoLifeReq.quoteid =
                 sessionStorage.getItem('quotid') || '';
+
               let payDate: Date = this.fGprotectaPaySummary.value.datePaymnt;
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.date =
                 this.datepipe.transform(payDate, 'yyyy-MM-dd') || '';
+                
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.guaranteedCapital =
                 Number(sessionStorage.getItem('guarancaptl') || '');
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.durationOfContribution = 12;
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.retirementAge =
                 this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.age_ret;
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.annualDeathPremium =
                 this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle;
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.monthlyContribution =
                 this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.duree_en_annee;
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.periodicity =
                 'YEARLY';
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.amount =
                 this.numTotalAmount;
 
@@ -293,9 +308,9 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 this.fGprotectaPaySummary.value.ddnPaymentMethod;
 
               if (
-                this.fGprotectaPaySummary.value.ddnPaymentMethod == 'MP001' ||
-                this.fGprotectaPaySummary.value.ddnPaymentMethod == 'Master' ||
-                this.fGprotectaPaySummary.value.ddnPaymentMethod == 'VISA'
+                this.fGprotectaPaySummary.value.ddnPaymentMethod === 'MP001' ||
+                this.fGprotectaPaySummary.value.ddnPaymentMethod === 'Master' ||
+                this.fGprotectaPaySummary.value.ddnPaymentMethod === 'VISA'
               ) {
                 this.getSycapaycontentReq.amount = this.totalamount;
                 this.getSycapaycontentReq.customerEmail =
@@ -304,11 +319,11 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                   this.fGprotectaPaySummary.value.phnPhoneNo;
 
                 if (
-                  this.fGprotectaPaySummary.value.ddnPaymentMethod == 'MP001'
+                  this.fGprotectaPaySummary.value.ddnPaymentMethod === 'MP001'
                 ) {
                   this.getSycapaycontentReq.paymentMethodType = 0;
                 } else if (
-                  this.fGprotectaPaySummary.value.ddnPaymentMethod == 'VISA'
+                  this.fGprotectaPaySummary.value.ddnPaymentMethod === 'VISA'
                 ) {
                   this.getSycapaycontentReq.paymentMethodType = 2;
                   this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =
@@ -320,6 +335,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 }
                 this.getSycapaycontentReq.subscriptionProductType = 0;
                 this.getSycapaycontentReq.productCode = this.productcode;
+
                 this.getSycapaycontentReq.serializeContents = JSON.stringify(
                   this.getPolicyContractnoLifeReq
                 );

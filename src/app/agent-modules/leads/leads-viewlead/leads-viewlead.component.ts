@@ -86,8 +86,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   };
   leadSendOtpResp: leadSendOtpresp;
 
-  products: ProductsItem[] = [];
-  otherProductList: ProductsItem[] = [];
+  productsList: ProductsItem[] = [];
   countries: CountryModel[] = [];
 
   constructor(
@@ -125,9 +124,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe((products) => {
-        const {directProducts} = products
-        this.otherProductList = directProducts.funerale
-        this.products = directProducts.saving;
+        const {funerale,saving} = products.directProducts
+        this.productsList=  [...funerale,...saving]
       });
   }
 

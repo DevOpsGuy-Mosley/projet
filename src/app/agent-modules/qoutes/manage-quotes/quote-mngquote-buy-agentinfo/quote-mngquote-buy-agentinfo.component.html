@@ -1,15 +1,20 @@
 <div style="margin-top: 15px"></div>
 
 <form [formGroup]="myFormBuyAgentInfo">
-
-    <div class="row m-0 flex-fill" style="background-color:transparent">
-
-
-        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-            <mat-label>{{'agnt_cde' | translate}}</mat-label>
-            <input matInput type="text" placeholder="{{'type_here' | translate}}"
-                formControlName="agentcodeFormControl" readonly>
-
-        </mat-form-field>
-    </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+    >
+      <mat-label>{{ "agnt_cde" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="agentcodeFormControl"
+        readonly
+      />
+    </mat-form-field>
+  </div>
 </form>

@@ -5,6 +5,8 @@ import { Errors } from '../models/commonDS';
 import { CustomerDS, CustomerResp } from '../models/CustomerDS';
 import { DocType, Files } from '../models/InfoServiceDS';
 import { GetPolicyContractnoApaReq, GetPolicyContractnoautoNonLifeReq, GetPolicyContractnoLifeReq, GetPolicyContractnoNonLifeReq, GetPolicyContractNoResp, GetPurchasePolicyDetailsReq, GetPurchasePolicyDetailsResp, GetSycapaycontentReq, GetSycapaycontentResp, HealthResponse, SycapayHtmlDetealis } from '../models/subscriptionDS';
+import { ApiService } from '&app/@core/services/api.service';
+import { Observable, catchError, map, shareReplay, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -54,7 +56,10 @@ export class QuoteBuyServiceService {
     apiStatus: false,
     apiErrorDtls: this.errors
   }
-  constructor(private http: HttpClient) { }
+
+  subscriptionEnpoint ='api/Subscription'
+
+  constructor(private http: HttpClient, private apiService:ApiService) { }
 
   GetPurchasePolicyDetails(value: GetPurchasePolicyDetailsReq) {
     let urls = environment.serverUrl + "api/Subscription/GetPurchasePolicyDetails";
@@ -67,10 +72,13 @@ export class QuoteBuyServiceService {
   getPurchasePolicyDetailsResp() {
     return this.PurchasePolicyDetailsResp;
   }
-  GetSycapaycontent(value: GetSycapaycontentReq) {
-    let urls = environment.serverUrl + "api/Subscription/GetSycapaycontent";
-    let response = this.http.post<GetSycapaycontentResp>(urls, value);
-    return response;
+
+  GetSycapaycontent(value: GetSycapaycontentReq):Observable<any> {
+    return this.apiService._post(`${this.subscriptionEnpoint}/GetSycapaycontent`, value).pipe(
+      map((responses) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+      shareReplay()
+    );
   }
 
   setSycapaycontentRespValue(getSycapaycontentResp: GetSycapaycontentResp) {
@@ -93,14 +101,15 @@ export class QuoteBuyServiceService {
     return response;
   }
 
-  BuyLife(vlue: GetPolicyContractnoLifeReq) {
-
-    let urls = environment.serverUrl + "api/Subscription/GetPolicyContractnoLife";
-    let response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
-    return response;
+  BuyLife(values: GetPolicyContractnoLifeReq):Observable<any> {
+    return this.apiService._post(`${this.subscriptionEnpoint}/GetPolicyContractnoLife`, values).pipe(
+      map((responses) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+      shareReplay()
+    );
   }
-  BuyAuto(vlue: GetPolicyContractnoautoNonLifeReq) {
 
+  BuyAuto(vlue: GetPolicyContractnoautoNonLifeReq) {
     let urls = environment.serverUrl + "api/Subscription/GetPolicyContractnoNonLife";
     let response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
     return response;

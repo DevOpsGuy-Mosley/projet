@@ -13,14 +13,14 @@
             <app-quote-mngquote-buy-apa-prsnlinfo ></app-quote-mngquote-buy-apa-prsnlinfo>
             <div class="row m-0 flex-fill justify-content-end">
                 <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
-                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnPersnlInfo()">{{'next' | translate}}</button>
+                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;" (click)="handlePersonelInfo()">{{'next' | translate}}</button>
             </div>
         </mat-step>
         <mat-step label="{{'cntrct_dtls' | translate}}">
             <app-quote-mngquote-buy-apa-contdtls ></app-quote-mngquote-buy-apa-contdtls>
             <div class="row m-0 flex-fill justify-content-end">
                 <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
-                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnCntrctDtls()">{{'next' | translate}}</button>
+                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;" (click)="handleContratInfo()">{{'next' | translate}}</button>
             </div>
         </mat-step>
       
@@ -28,15 +28,15 @@
             <app-quote-mngquote-buy-apa-benfdtls (BeneficiaryEvent)="BeneficiaryValidation($event)" (SelectBeneficiaryEvent)="SelectBeneficiary($event)"></app-quote-mngquote-buy-apa-benfdtls>
             <div class="row m-0 flex-fill justify-content-end">
                 <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
-                <button mat-flat-button matStepperNext *ngIf="this.benificiaryvalidation" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnBenfDtls()">{{'next' | translate}}</button>
-                <button mat-flat-button matStepperNext *ngIf="this.selectbeneficiary" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnBenfDtls()">{{'next' | translate}}</button>
+                <button mat-flat-button matStepperNext *ngIf="this.benificiaryvalidation" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="handleBeneficiary()">{{'next' | translate}}</button>
+                <button mat-flat-button matStepperNext *ngIf="this.selectbeneficiary" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="handleBeneficiary()">{{'next' | translate}}</button>
             </div>
         </mat-step>
         <mat-step label="{{'sumary' | translate}}">
             <app-quote-mngquote-buy-apa-summary (EditEvent)="stepperIndexChange($event)" (AcceptEvent)="Checkaccept($event)"></app-quote-mngquote-buy-apa-summary>
             <div class="row m-0 flex-fill justify-content-end">
                 <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
-                <button mat-flat-button  matStepperNext *ngIf="this.checkaccpt" class="nextbtn col-md-1"(click)="btnSumaryDtls()" style="margin-top: 5%;">{{'next' | translate}}</button>
+                <button mat-flat-button  matStepperNext *ngIf="this.checkaccpt" class="nextbtn col-md-1"(click)="handleSumary()" style="margin-top: 5%;">{{'next' | translate}}</button>
             </div>
         </mat-step>
         <mat-step label="{{'payment' | translate}}">
@@ -44,7 +44,7 @@
             <div class="row m-0 flex-fill justify-content-end">
                 <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1" style="margin-top: 5%;">{{'previs' | translate}}</button>
                 <button mat-flat-button  class="nextbtn col-md-1" style="margin-top: 5%;">{{'cncl' | translate}}</button>
-                <button mat-flat-button type="submit" class="contbtn col-md-1" style="margin-top: 5%;" (click)="btnSave()">{{'save' | translate}}</button>
+                <button mat-flat-button type="submit" class="contbtn col-md-1" style="margin-top: 5%;" (click)="handleSave()">{{'save' | translate}}</button>
             </div>
         </mat-step>
     </mat-horizontal-stepper>

@@ -3,6 +3,7 @@ export interface UserModule {
   nameagent: string;
   nameid: string;
   typeAgent: string;
+  codedp:string;
 }
 
 export interface customer {
