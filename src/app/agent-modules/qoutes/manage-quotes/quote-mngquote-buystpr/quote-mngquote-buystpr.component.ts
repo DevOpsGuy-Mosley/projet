@@ -13,32 +13,46 @@ import { QuoteMngquoteBuyPaysummaryComponent } from '../quote-mngquote-buy-paysu
 import { QuoteMngquoteBuyPrsnlinfoComponent } from '../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component';
 import { QuoteMngquoteBuySummaryComponent } from '../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component';
 import { CustomerResp, CustomerDS } from '&app/agent-modules/models/CustomerDS';
-import { Payment, LifeSubscriptionRequest, Files, BuypolicyDocuments, GetPolicyContractnoLifeReq } from '&app/agent-modules/models/subscriptionDS';
+import {
+  Payment,
+  LifeSubscriptionRequest,
+  Files,
+  BuypolicyDocuments,
+  GetPolicyContractnoLifeReq,
+} from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-quote-mngquote-buystpr',
   templateUrl: './quote-mngquote-buystpr.component.html',
   styleUrls: ['./quote-mngquote-buystpr.component.scss'],
-  providers: [MessageService]
+  providers: [MessageService],
 })
 export class QuoteMngquoteBuystprComponent implements OnInit {
-
   @ViewChild('stepper') myStepper: MatStepper;
-  @ViewChild(QuoteMngquoteBuyAgentinfoComponent) childQuoteMngquoteBuyAgentinfo:QuoteMngquoteBuyAgentinfoComponent;
-  @ViewChild(QuoteMngquoteBuyPrsnlinfoComponent) childQuoteMngquoteBuyPrsnlinfo:QuoteMngquoteBuyPrsnlinfoComponent;
-  @ViewChild(QuoteMngquoteBuyContinfoComponent) childQuoteMngquoteBuyContinfo:QuoteMngquoteBuyContinfoComponent;
-  @ViewChild(QuoteMngquoteBuyMedicdtlsComponent) childQuoteMngquoteBuyMedicdtls:QuoteMngquoteBuyMedicdtlsComponent;
-  @ViewChild(QuoteMngquoteBuyBenfdtlsComponent) childQuoteMngquoteBuyBenfdtls:QuoteMngquoteBuyBenfdtlsComponent;
-  @ViewChild(QuoteMngquoteBuySummaryComponent) childQuoteMngquoteBuySummary:QuoteMngquoteBuySummaryComponent;
-  @ViewChild(QuoteMngquoteBuyPaysummaryLifeComponent) childQuoteMngquoteBuyPaysummaryLife:QuoteMngquoteBuyPaysummaryLifeComponent;
+  @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
+  childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
+  @ViewChild(QuoteMngquoteBuyPrsnlinfoComponent)
+  childQuoteMngquoteBuyPrsnlinfo: QuoteMngquoteBuyPrsnlinfoComponent;
+  @ViewChild(QuoteMngquoteBuyContinfoComponent)
+  childQuoteMngquoteBuyContinfo: QuoteMngquoteBuyContinfoComponent;
+  @ViewChild(QuoteMngquoteBuyMedicdtlsComponent)
+  childQuoteMngquoteBuyMedicdtls: QuoteMngquoteBuyMedicdtlsComponent;
+  @ViewChild(QuoteMngquoteBuyBenfdtlsComponent)
+  childQuoteMngquoteBuyBenfdtls: QuoteMngquoteBuyBenfdtlsComponent;
+  @ViewChild(QuoteMngquoteBuySummaryComponent)
+  childQuoteMngquoteBuySummary: QuoteMngquoteBuySummaryComponent;
+  @ViewChild(QuoteMngquoteBuyPaysummaryLifeComponent)
+  childQuoteMngquoteBuyPaysummaryLife: QuoteMngquoteBuyPaysummaryLifeComponent;
   selectedIndex = 0;
-  agentinfo:boolean=false;
-  checkaccpt:boolean=false;
+  agentinfo: boolean = false;
+  checkaccpt: boolean = false;
 
-  customerResp:CustomerResp;
-  customerDS:CustomerDS;
+  customerResp: CustomerResp;
+  customerDS: CustomerDS;
+
+  quoteManagerSteperForms: FormGroup;
 
   agentDtls: RepresentativeAgentDto = {
     id: 0,
@@ -49,16 +63,16 @@ export class QuoteMngquoteBuystprComponent implements OnInit {
     typeAgent: '',
     active: false,
     nomPS: '',
-    codeAgency: ''
+    codeAgency: '',
   };
-  payment:Payment={
+  payment: Payment = {
     paymentID: '',
     amount: 0,
     date: '',
     status: '',
-    channelCode: ''
-  }
-  lifeSubscriptionRequest:LifeSubscriptionRequest={
+    channelCode: '',
+  };
+  lifeSubscriptionRequest: LifeSubscriptionRequest = {
     subscriberEmail: '',
     planCode: 0,
     bankCode: '',
@@ -73,147 +87,211 @@ export class QuoteMngquoteBuystprComponent implements OnInit {
     insureds: [],
     beneficiaries: [],
     payment: this.payment,
-    representativeAgentCode: ''
-  }
+    representativeAgentCode: '',
+  };
 
-  file:Files[]=[{
-    content: '',
-    doctype: 0,
-    name: ''
-  }]
+  file: Files[] = [
+    {
+      content: '',
+      doctype: 0,
+      name: '',
+    },
+  ];
 
-  buypolicyDocuments:BuypolicyDocuments={
+  buypolicyDocuments: BuypolicyDocuments = {
     files: this.file,
-    sign: ''
-  }
-  getPolicyContractnoLifeReq:GetPolicyContractnoLifeReq={
+    sign: '',
+  };
+  getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
     customerEmail: '',
     productCode: '',
     buypolicyDocuments: this.buypolicyDocuments,
     subscriptionProductType: 0,
     lifeSubscriptionRequest: this.lifeSubscriptionRequest,
-    quoteid: ''
+    quoteid: '',
+  };
+  benificiaryvalidation: boolean = false;
+  selectbeneficiary: boolean = true;
+  cancervalue: boolean = false;
+  cancerheartvalue: boolean = false;
+
+  constructor(
+    private router: Router,
+    private fb: FormBuilder,
+    private quoteBuyServiceService: QuoteBuyServiceService,
+    private messageService: MessageService
+  ) {
+    this.handleQuoteEtudeForms()
   }
-  benificiaryvalidation:boolean=false;
-  selectbeneficiary:boolean=true;
-  cancervalue:boolean=false;
-  cancerheartvalue:boolean=false;
 
-  constructor(private router: Router,private quoteBuyServiceService: QuoteBuyServiceService,private messageService: MessageService) { }
+  ngOnInit(): void {}
 
-  ngOnInit(): void {
-  }
-
-  ngOndestroy()
-  {
+  ngOndestroy() {
     sessionStorage.removeItem('arbenificiarylife');
     sessionStorage.removeItem('buysolidas');
     sessionStorage.removeItem('setornot');
-
   }
 
-showTopCenter(severity: string = 'info', summary: string, detail: string) {
-    this.messageService.add({ key: 'tc', severity: 'success', summary: summary, detail: detail, life: 3000 });
-
+  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+    this.messageService.add({
+      key: 'tc',
+      severity: 'success',
+      summary: summary,
+      detail: detail,
+      life: 3000,
+    });
   }
 
-
-  stepperIndexChange(event:any){
-    setTimeout(() => {this.myStepper.selectedIndex =event;}, 1);
+  stepperIndexChange(event: any) {
+    setTimeout(() => {
+      this.myStepper.selectedIndex = event;
+    }, 1);
     console.log(event);
-
-}
-  Checkaccept(event:any){
-    this.checkaccpt=event;
-    }
-
-  CancerValueChange(event:any){
-    this.cancervalue=event;
+  }
+  Checkaccept(event: any) {
+    this.checkaccpt = event;
   }
 
-  CancerHeartValueChange(event:any){
-    this.cancerheartvalue=event;
-    }
-
-  BeneficiaryValidation(event:any){
-    this.benificiaryvalidation=event;
+  CancerValueChange(event: any) {
+    this.cancervalue = event;
   }
 
-  SelectBeneficiary(event:any){
-    this.selectbeneficiary=event;
+  CancerHeartValueChange(event: any) {
+    this.cancerheartvalue = event;
   }
 
-  agentInfoValidity(data:boolean){
-
-    this.agentinfo=data;
-
-
+  BeneficiaryValidation(event: any) {
+    this.benificiaryvalidation = event;
   }
-  btnAgentInfo(){
-    if(this.childQuoteMngquoteBuyAgentinfo){
 
+  SelectBeneficiary(event: any) {
+    this.selectbeneficiary = event;
+  }
+
+  agentInfoValidity(data: boolean) {
+    this.agentinfo = data;
+  }
+  btnAgentInfo() {
+    if (this.childQuoteMngquoteBuyAgentinfo) {
       this.childQuoteMngquoteBuyAgentinfo.fnAgentInfo();
-
+    }
   }
-}
-  handlePersonelInfo(){
-    if(this.childQuoteMngquoteBuyPrsnlinfo){
-
+  handlePersonelInfo() {
+    if (this.childQuoteMngquoteBuyPrsnlinfo) {
       this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();
-
+    }
   }
-  }
 
-  handleContratInfo(){
-    if(this.childQuoteMngquoteBuyContinfo){
-
+  handleContratInfo() {
+    if (this.childQuoteMngquoteBuyContinfo) {
       this.childQuoteMngquoteBuyContinfo.onSubmitContratInfo();
-
+    }
   }
-  }
-  handleHealthDetails(){
-    if(this.childQuoteMngquoteBuyMedicdtls){
-
+  handleHealthDetails() {
+    if (this.childQuoteMngquoteBuyMedicdtls) {
       this.childQuoteMngquoteBuyMedicdtls.onSubmitHealthDetails();
-
+    }
   }
-  }
-  handleBeneficiary(){
-    if(this.childQuoteMngquoteBuyBenfdtls){
-
+  handleBeneficiary() {
+    if (this.childQuoteMngquoteBuyBenfdtls) {
       this.childQuoteMngquoteBuyBenfdtls.onSubmitBeneficiary();
-
+    }
+    this.childQuoteMngquoteBuySummary.onsteppernext();
   }
-  this.childQuoteMngquoteBuySummary.onsteppernext();
-  }
-  handleSumary(){
-    if(this.childQuoteMngquoteBuySummary){
-
+  handleSumary() {
+    if (this.childQuoteMngquoteBuySummary) {
       this.childQuoteMngquoteBuySummary.onSubmitSumary();
-
+    }
   }
-  }
 
-  async handleSave(){
-
-    if(this.childQuoteMngquoteBuyPaysummaryLife){
-
+  async handleSave() {
+    if (this.childQuoteMngquoteBuyPaysummaryLife) {
       this.childQuoteMngquoteBuyPaysummaryLife.Submit();
-
+    }
   }
 
-  }
-
-
-
-    handleConclude(){
-
-    if(this.childQuoteMngquoteBuySummary){
-
+  handleConclude() {
+    if (this.childQuoteMngquoteBuySummary) {
       this.childQuoteMngquoteBuySummary.onSubmitConclude();
-
+    }
   }
 
-  }
+  handleQuoteEtudeForms(){
+    this.quoteManagerSteperForms = this.fb.group({
+      'agentInfoForms': this.fb.group({
+        'agentcode': ["", Validators.required],
+      }),
 
+      'personalInfoForms': this.fb.group({
+        'title': ['',Validators.required],
+        'lastname':['',Validators.required],
+        'firstname': ['',Validators.required],
+        'gender': ['',Validators.required],
+        'iddoc':['',Validators.required],
+        'docno': ['',Validators.required],
+        'uploaddoc': [''],
+      }),
+
+      'contractInfoForms': this.fb.group({
+        'paymentfreq': ["", Validators.required],
+        'payableamt':['']
+      }),
+
+      'healthDetailsForms': this.fb.group({
+        'numHeight': ['',Validators.required],
+        'numWeight':['',Validators.required],
+        'numBP': ['',Validators.required],
+        'ddnCancer': ['',Validators.required],
+        'ddnHeartDisease':['',Validators.required],
+        'ddnHiv': ['',Validators.required],
+        'ddnSelectHeartDisease': [''],
+        'ddnCommonDisease': [''],
+        'commondisease': [''],
+        'ddnPulmonryDisease': [''],
+        'pulmonarydisease': [''],
+        
+      }),
+
+      'beneficiaryInfoForms': this.fb.group({
+        'beneficiary': ["", Validators.required],
+      }),
+
+      'buySummaryForms':this.fb.group({
+        'agentFormControl':[''],
+        'titleFormControl':[''],
+        'firstnameFormControl':[],
+        'lastnameFormControl':[''],
+        'genderFormControl': [''],
+        'iddocFormControl':[''],
+        'docnoFormControl':[''],
+        'uploaddocFormControl':[''],
+        'paymntfreqFormControl': [''],
+        'amountFormControl': [''],
+        'heightFormControl':[''],
+        'weightFormControl':[''],
+        'BPFormControl': [''],
+        'ddnCancer': [''],
+        'ddnHeartDisease': [''],
+        'ddnCommonDisease': [''],
+        'ddnPulmonaryDisease':[''],
+        'ddnHiv': [''],
+        'beneficiary': [''],
+        'accpt': [''],
+        'signatureField': [''],
+      }),
+
+      'paySummaryForms': this.fb.group({
+        'offername': ['',Validators.required],
+        'amt':['',Validators.required],
+        'memfee': ['',Validators.required],
+        'totamt': ['',Validators.required],
+        'agencycode':['',Validators.required],
+        'reeciptid': ['',Validators.required],
+        'paymnt': [''],
+        'paymentmethod': [''],
+        'phoneNo': [''],
+      }),
+    });
+
+  }
 }

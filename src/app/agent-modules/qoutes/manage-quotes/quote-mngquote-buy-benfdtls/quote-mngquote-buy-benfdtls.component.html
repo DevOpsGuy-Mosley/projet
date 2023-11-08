@@ -1,10 +1,10 @@
 <div style="margin-top: 15px"></div>
-<form [formGroup]="myFormBuyBenfDtls">
+<div [formGroup]="quoteManagerSteperForms">
   <div class="row m-0" style="background-color: transparent">
     <mat-form-field
       class="col-lg-2"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="beneficiaryInfoForms"
     >
       <mat-label>{{ "slct_benf_typ" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
@@ -16,7 +16,8 @@
         [(ngModel)]="ngSelect"
         #benf
         (ngModelChange)="onbenefchange(benf.value)"
-        formControlName="selctbenfFormControl"
+        formControlName="beneficiary"
+        required
       >
         <mat-option class="list_style" value="LEGAL">{{
           "lgl_bnfisr" | translate
@@ -34,7 +35,7 @@
     </button>
   </div>
 
-  <div *ngIf="this.legal">
+  <div *ngIf="isBeneficiaire">
     <!-- <div class="row m-0  justify-content-end">
       <button (click)="AddBenefy()" mat-flat-button class="add_btn col-md-2">{{'ad_bnfsry'|translate}}</button> -->
 
@@ -206,5 +207,33 @@
       </div>
     </div>
   </div>
-  <!-- </div> -->
-</form>
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="previousbtnview col-md-1"
+      style="margin-top: 5%"
+    >
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      matStepperNext
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      (click)="onSubmitBeneficiary()"
+    >
+      {{ "next" | translate }}
+    </button>
+    <!-- <button
+      mat-flat-button
+      matStepperNext
+    
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      (click)="handleBeneficiary()"
+    >
+      {{ "next" | translate }}
+    </button> -->
+  </div>
+</div>

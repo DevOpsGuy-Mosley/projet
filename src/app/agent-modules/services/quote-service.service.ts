@@ -13,6 +13,7 @@ import { ApiService } from '&app/@core/services/api.service';
 })
 export class QuoteServiceService {
   quoteEndpoint = "api/Quote";
+ subscriptionEndpoint =' api/Subscription'
 
   viewLifeQuoteResp:ViewLifeQuoteResp;
   viewprotectaQuoteResp:ViewprotectaQuoteResp;
@@ -97,11 +98,11 @@ export class QuoteServiceService {
     return response;
   }
 
-  async ConcludeLifeSubscription(vlue: ConcludSubsLife) {
-
-    let urls = environment.serverUrl + "api/Subscription/ConcludelifeSubscrption";
-    let response = this.http.post(urls, vlue);
-    return response;
+   ConcludeLifeSubscription(values: ConcludSubsLife) {
+    return this.apiService._post(`${this.subscriptionEndpoint}/ConcludelifeSubscrption`, values).pipe(
+      map((responses:any) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+    );
   }
 
 

@@ -8,9 +8,9 @@ import {
   GetPolicyContractnoLifeReq,
 } from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { CurrencyPipe } from '@angular/common';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-quote-mngquote-buy-continfo',
@@ -18,6 +18,8 @@ import { FormBuilder, FormControl } from '@angular/forms';
   styleUrls: ['./quote-mngquote-buy-continfo.component.scss'],
 })
 export class QuoteMngquoteBuyContinfoComponent implements OnInit {
+  @Input() quoteManagerSteperForms: FormGroup;
+
   payment: Payment = {
     paymentID: '',
     amount: 0,
@@ -69,24 +71,27 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   monthlyamt: number = 0;
   productcode: any;
 
-  FGBuyContInfo = this.formBuilder.group({
-    paymentfreqFormControl: new FormControl(''),
-    numPayableAmount: new FormControl(''),
-  });
-
   constructor(
-    private formBuilder: FormBuilder,
-    private quoteservice: QuoteServiceService,
-    private quotebuyService: QuoteBuyServiceService
+    private quotebuyService: QuoteBuyServiceService,
+    private currencypipe: CurrencyPipe
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit() {
+    this.initializeForm();
+  }
+
+  initializeForm() {
+    this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
+      paymentfreq: '',
+    });
+  }
 
   onPaymentFreq(value: any) {
-    this.viewLifeQuoteResp = this.quoteservice.getLifeQuoteDetails();
-    this.productcode = sessionStorage.getItem('prodtcode') || '';
+    this.viewLifeQuoteResp = JSON.parse(localStorage.getItem('QUOTE_DETAILS')!);
 
-    if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+    this.productcode = sessionStorage.getItem('prodtcode') || '';
+    const productcodeToNumber = Number(this.productcode);
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
         this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
@@ -149,7 +154,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       }
     }
 
-    if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
         this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
@@ -190,9 +195,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
             this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 12;
           this.monthlyamt = yearly;
         }
-      } else if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType
-      ) {
+      } else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType) {
         if (value === 'MONTHLY') {
           this.monthlyamt =
             this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav;
@@ -210,12 +213,11 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt = yearly;
         }
       }
-    } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE ) {
-      console.log('rrr');
+    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
       if (
         this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType 
+        !this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType
       ) {
         if (value === 'MONTHLY') {
           this.monthlyamt = this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr;
@@ -276,52 +278,92 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   }
 
   onSubmitContratInfo() {
+    console.log(
+      'this.quoteManagerSteperForms value',
+      this.quoteManagerSteperForms.value
+    );
     this.productcode = sessionStorage.getItem('prodtcode') || '';
+    const productcodeToNumber = Number(this.productcode);
+    this.quoteManagerSteperForms
+      .get('contractInfoForms')
+      ?.get('paymentfreq')
+      ?.markAsTouched();
 
-    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
+    this.quoteManagerSteperForms
+      .get('contractInfoForms')
+      ?.get('paymentfreq')
+      ?.updateValueAndValidity();
+
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetsolidasbuyreq()
       );
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.periodicity =
-        this.FGBuyContInfo.value.paymentfreqFormControl;
-      sessionStorage.setItem(
-        'paymentfreq',
-        JSON.stringify(this.FGBuyContInfo.value.paymentfreqFormControl)
-      );
-      sessionStorage.setItem('payableamt', JSON.stringify(this.monthlyamt));
+
+      const payableamt = this.monthlyamt.toString();
+
+      this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
+        payableamt: this.currencypipe.transform(
+          payableamt.replace(/\D/g, '').replace(/^ +/, ''),
+          'CAD',
+          '',
+          '1.0-0',
+          'fr'
+        ),
+      });
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
       );
-      // this.getPolicyContractnoLifeReq.lifeSubscriptionRequest=JSON.parse(sessionStorage.getItem('etudesbuyreq')||'');
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.periodicity =
-        this.FGBuyContInfo.value.paymentfreqFormControl;
-      sessionStorage.setItem(
-        'paymentfreq',
-        JSON.stringify(this.FGBuyContInfo.value.paymentfreqFormControl)
+      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest = JSON.parse(
+        sessionStorage.getItem('etudesbuyreq') || ''
       );
-      sessionStorage.setItem('payableamt', JSON.stringify(this.monthlyamt));
-      // sessionStorage.setItem('etudesbuyreq', JSON.stringify(this.getPolicyContractnoLifeReq));
+
+      const payableamt = this.monthlyamt.toString();
+
+      this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
+        payableamt: this.currencypipe.transform(
+          payableamt.replace(/\D/g, '').replace(/^ +/, ''),
+          'CAD',
+          '',
+          '1.0-0',
+          'fr'
+        ),
+      });
+      sessionStorage.setItem(
+        'etudesbuyreq',
+        JSON.stringify(this.getPolicyContractnoLifeReq)
+      );
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
-      // this.getPolicyContractnoLifeReq.lifeSubscriptionRequest=JSON.parse(sessionStorage.getItem('retraitebuyreq')||'');
+    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest = JSON.parse(
+        sessionStorage.getItem('retraitebuyreq') || ''
+      );
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetretraitebuyreq()
       );
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.periodicity =
-        this.FGBuyContInfo.value.paymentfreqFormControl;
+      const payableamt = this.monthlyamt.toString();
+
+      this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
+        payableamt: this.currencypipe.transform(
+          payableamt.replace(/\D/g, '').replace(/^ +/, ''),
+          'CAD',
+          '',
+          '1.0-0',
+          'fr'
+        ),
+      });
+
       sessionStorage.setItem(
-        'paymentfreq',
-        JSON.stringify(this.FGBuyContInfo.value.paymentfreqFormControl)
+        'retraitebuyreq',
+        JSON.stringify(this.getPolicyContractnoLifeReq)
       );
-      sessionStorage.setItem('payableamt', JSON.stringify(this.monthlyamt));
-      // sessionStorage.setItem('retraitebuyreq', JSON.stringify(this.getPolicyContractnoLifeReq));
+
       this.quotebuyService.g_fnSetretraitebuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );

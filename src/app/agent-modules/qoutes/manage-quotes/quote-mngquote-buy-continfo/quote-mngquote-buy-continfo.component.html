@@ -1,10 +1,10 @@
 <div style="margin-top: 15px"></div>
 
-<form [formGroup]="FGBuyContInfo">
+<div id="contract-info_forms"  [formGroup]="quoteManagerSteperForms">
   <mat-form-field
     class="col-lg-3"
     appearance="fill"
-    [hideRequiredMarker]="hideRequired"
+    formGroupName="contractInfoForms"
   >
     <mat-label>{{ "pymnt_frncy" | translate }}</mat-label>
     <mat-datepicker-toggle matSuffix>
@@ -16,7 +16,8 @@
       matNativeControl
       #payfreq
       (selectionChange)="onPaymentFreq(payfreq.value)"
-      formControlName="paymentfreqFormControl"
+      formControlName="paymentfreq"
+      required
     >
       <mat-option class="list_style" value="MONTHLY">{{
         "mnthly" | translate
@@ -49,4 +50,23 @@
       </h5>
     </div>
   </div>
-</form>
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="previousbtnview col-md-1"
+      style="margin-top: 5%"
+    >
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      matStepperNext
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      (click)="onSubmitContratInfo()"
+    >
+      {{ "next" | translate }}
+    </button>
+  </div>
+</div>

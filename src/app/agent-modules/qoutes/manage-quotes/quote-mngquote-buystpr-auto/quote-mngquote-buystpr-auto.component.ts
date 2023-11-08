@@ -56,7 +56,6 @@ Checkaccept(event:any){
       this.childQuoteMngquoteBuyAutoPaysummaryComponent.Submit();
      
 
-
   }
 
 }

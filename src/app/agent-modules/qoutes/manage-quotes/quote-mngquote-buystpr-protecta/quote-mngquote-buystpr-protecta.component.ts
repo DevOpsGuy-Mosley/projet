@@ -12,6 +12,7 @@ import { QuoteMngquoteBuyProtectaPaysumaryComponent } from '../quote-mngquote-bu
 import { QuoteMngquoteBuyProtectaSummaryComponent } from '../quote-mngquote-buy-protecta-summary/quote-mngquote-buy-protecta-summary.component';
 import { QuoteMngquoteBuyPrsnlinfoComponent } from '../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component';
 import { QuoteMngquoteBuySummaryComponent } from '../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-quote-mngquote-buystpr-protecta',
@@ -43,8 +44,9 @@ export class QuoteMngquoteBuystprProtectaComponent implements OnInit {
   benificiaryvalidation: boolean = false;
   selectbeneficiary: boolean = true;
   cancerheartvalue: boolean = false;
+  quoteManagerSteperForms: FormGroup;
 
-  constructor(private messageService: MessageService) {}
+  constructor(private messageService: MessageService, private fb: FormBuilder) {}
 
   ngOnInit() {}
   
@@ -142,5 +144,85 @@ export class QuoteMngquoteBuystprProtectaComponent implements OnInit {
     if (this.childQuoteMngquoteBuyProtectaPaysumary) {
       this.childQuoteMngquoteBuyProtectaPaysumary.Submit();
     }
+  }
+
+
+  handleQuoteEtudeForms(){
+    this.quoteManagerSteperForms = this.fb.group({
+      'agentInfoForms': this.fb.group({
+        'agentcode': ["", Validators.required],
+      }),
+
+      'personalInfoForms': this.fb.group({
+        'title': ['',Validators.required],
+        'lastname':['',Validators.required],
+        'firstname': ['',Validators.required],
+        'gender': ['',Validators.required],
+        'iddoc':['',Validators.required],
+        'docno': ['',Validators.required],
+        'uploaddoc': [''],
+      }),
+
+      'contractInfoForms': this.fb.group({
+        'paymentfreq': ["", Validators.required],
+        'payableamt':['']
+      }),
+
+      'healthDetailsForms': this.fb.group({
+        'numHeight': ['',Validators.required],
+        'numWeight':['',Validators.required],
+        'numBP': ['',Validators.required],
+        'ddnCancer': ['',Validators.required],
+        'ddnHeartDisease':['',Validators.required],
+        'ddnHiv': ['',Validators.required],
+        'ddnSelectHeartDisease': [''],
+        'ddnCommonDisease': [''],
+        'commondisease': [''],
+        'ddnPulmonryDisease': [''],
+        'pulmonarydisease': [''],
+        
+      }),
+
+      'beneficiaryInfoForms': this.fb.group({
+        'beneficiary': ["", Validators.required],
+      }),
+
+      'buySummaryForms':this.fb.group({
+        'agentFormControl':[''],
+        'titleFormControl':[''],
+        'firstnameFormControl':[],
+        'lastnameFormControl':[''],
+        'genderFormControl': [''],
+        'iddocFormControl':[''],
+        'docnoFormControl':[''],
+        'uploaddocFormControl':[''],
+        'paymntfreqFormControl': [''],
+        'amountFormControl': [''],
+        'heightFormControl':[''],
+        'weightFormControl':[''],
+        'BPFormControl': [''],
+        'ddnCancer': [''],
+        'ddnHeartDisease': [''],
+        'ddnCommonDisease': [''],
+        'ddnPulmonaryDisease':[''],
+        'ddnHiv': [''],
+        'beneficiary': [''],
+        'accpt': [''],
+        'signatureField': [''],
+      }),
+
+      'paySummaryForms': this.fb.group({
+        'offername': ['',Validators.required],
+        'amt':['',Validators.required],
+        'memfee': ['',Validators.required],
+        'totamt': ['',Validators.required],
+        'agencycode':['',Validators.required],
+        'reeciptid': ['',Validators.required],
+        'paymnt': [''],
+        'paymentmethod': [''],
+        'phoneNo': [''],
+      }),
+    });
+
   }
 }

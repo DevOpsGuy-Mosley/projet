@@ -1,7 +1,6 @@
-<!-- Solidas,Etudes -->
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
-<form [formGroup]="myFormBuySummary">
+<div [formGroup]="quoteManagerSteperForms">
   <div>
     <mat-accordion multi>
       <mat-expansion-panel class="color">
@@ -22,9 +21,9 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>Code agent</mat-label>
-            <input class="color" matInput formControlName="agentFormControl" />
+            <input class="color" matInput formControlName="agentFormControl" readonly />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -50,56 +49,59 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms" >
             <mat-label>{{ "ttl" | translate }}</mat-label>
-            <input class="color" matInput formControlName="titleFormControl" />
+            <input class="color" matInput formControlName="titleFormControl" readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms" >
             <mat-label>{{ "fst_name" | translate }}</mat-label>
             <input
               class="color"
               matInput
               formControlName="firstnameFormControl"
+              readonly
             />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms" >
             <mat-label>{{ "lst_nme" | translate }}</mat-label>
             <input
               class="color"
               matInput
               formControlName="lastnameFormControl"
+              readonly
             />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "gndr" | translate }}</mat-label>
-            <input class="color" matInput formControlName="genderFormControl" />
+            <input class="color" matInput formControlName="genderFormControl" readonly/>
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "id_docs" | translate }}</mat-label>
-            <input class="color" matInput formControlName="iddocFormControl" />
+            <input class="color" matInput formControlName="iddocFormControl" readonly/>
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "dcmnt_no" | translate }}</mat-label>
-            <input class="color" matInput formControlName="docnoFormControl" />
+            <input class="color" matInput formControlName="docnoFormControl" readonly/>
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "upld_dcmt" | translate }}</mat-label>
             <input
               class="color"
               matInput
               formControlName="uploaddocFormControl"
+              readonly
             />
           </mat-form-field>
         </div>
@@ -126,19 +128,20 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "pymnt_frncy" | translate }}</mat-label>
             <input
               class="color"
               matInput
               formControlName="paymntfreqFormControl"
+              readonly
             />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "tot_pay_amt" | translate }}</mat-label>
-            <input class="color" matInput formControlName="amountFormControl" />
+            <input class="color" matInput formControlName="amountFormControl" readonly />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -164,55 +167,56 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "heit" | translate }}</mat-label>
-            <input class="color" matInput formControlName="heightFormControl" />
+            <input class="color" matInput formControlName="heightFormControl"readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "weit" | translate }}</mat-label>
-            <input class="color" matInput formControlName="weightFormControl" />
+            <input class="color" matInput formControlName="weightFormControl" readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "B_P" | translate }}</mat-label>
-            <input class="color" matInput formControlName="BPFormControl" />
+            <input class="color" matInput formControlName="BPFormControl" readonly/>
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "cancer" | translate }}</mat-label>
-            <input class="color" matInput formControlName="ddnCancer" />
+            <input class="color" matInput formControlName="ddnCancer" readonly/>
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "heart_disease" | translate }}</mat-label>
-            <input class="color" matInput formControlName="ddnHeartDisease" />
+            <input class="color" matInput formControlName="ddnHeartDisease" readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "common_disease" | translate }}</mat-label>
-            <input class="color" matInput formControlName="ddnCommonDisease" />
+            <input class="color" matInput formControlName="ddnCommonDisease" readonly/>
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "pulmonary_disease" | translate }}</mat-label>
             <input
               class="color"
               matInput
               formControlName="ddnPulmonaryDisease"
+              readonly
             />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
             <mat-label>{{ "hiv" | translate }}</mat-label>
-            <input class="color" matInput formControlName="ddnHiv" />
+            <input class="color" matInput formControlName="ddnHiv" readonly/>
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -238,8 +242,8 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
-            <input class="color" matInput formControlName="benfFormControl" />
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
+            <input class="color" matInput formControlName="benfFormControl" readonly/>
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -252,8 +256,8 @@
     <label>{{ "ur_sign" | translate }}</label>
   </div>
   <div style="margin-top: 15px"></div>
-  <div class="row m-0 flex-fill">
-    <mat-radio-group (change)="onChange($event)">
+  <div class="row m-0 flex-fill" formGroupName="buySummaryForms">
+    <mat-radio-group (change)="onChange($event)" formControlName="accpt" readonly>
       <mat-radio-button class="radio-option" value="1" [checked]="true">
         {{ "sign_here" | translate }}
       </mat-radio-button>
@@ -265,9 +269,10 @@
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill">
-    <div class="col-md-4" *ngIf="this.signselection == '1'">
+    <div class="col-md-4" *ngIf="this.signselection == '1'"  formGroupName="buySummaryForms">
       <!-- <signature-pad  (change)="onSignChange($event)" #signature style="background-color: white;" [options]="this.signaturePadOptions" ></signature-pad> -->
       <signature-pad
+      formControlName="signatureField"
         (drawStart)="signPadDraw(signature)"
         #signature
         style="background-color: white"
@@ -306,7 +311,6 @@
       </mat-form-field>
     </div>
   </div>
-
   <div
     style="margin-left: 1em; margin-top: 2em"
     *ngIf="this.sign || this.upload"
@@ -325,4 +329,33 @@
       </mat-checkbox>
     </div>
   </div>
-</form>
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="previousbtnview col-md-1"
+      style="margin-top: 5%"
+    >
+      {{ "previs" | translate }}
+    </button>
+    <!-- *ngIf="this.checkaccpt" -->
+    <button
+      mat-flat-button
+      matStepperNext
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      (click)="onSubmitSumary()"
+    >
+      {{ "next" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      *ngIf="this.cancervalue"
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      (click)="onSubmitConclude()"
+    >
+      Conclude
+    </button>
+  </div>
+</div>

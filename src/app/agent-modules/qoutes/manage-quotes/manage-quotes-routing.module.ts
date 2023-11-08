@@ -23,128 +23,129 @@ const routes: Routes = [
     component: ManageQuotesComponent,
     children: [
       {
-        path: '',pathMatch: "full",
-        component: QuoteMngquoteComponent
+        path: '',
+        pathMatch: 'full',
+        component: QuoteMngquoteComponent,
       },
       {
         path: 'ViewEtudes',
-        component: QuoteMngquoteViewEtudesComponent
+        component: QuoteMngquoteViewEtudesComponent,
       },
       {
         path: 'ViewSolidas',
-        component: QuoteMngquoteViewSolidasComponent
+        component: QuoteMngquoteViewSolidasComponent,
       },
       {
         path: 'ViewRetraite',
-        component: QuoteMngquoteViewRetraiteComponent
+        component: QuoteMngquoteViewRetraiteComponent,
       },
       {
         path: 'ViewProtecta',
-        component: QuoteMngquoteViewProtectaComponent
+        component: QuoteMngquoteViewProtectaComponent,
       },
       {
         path: 'ViewApa',
-        component: QuoteMngquoteViewApaComponent
+        component: QuoteMngquoteViewApaComponent,
       },
       {
         path: 'ViewAuto',
-        component: QuoteMngquoteViewAutoComponent
+        component: QuoteMngquoteViewAutoComponent,
       },
       {
         path: 'ViewMotor',
-        component: QuoteMngquoteViewMotorComponent
+        component: QuoteMngquoteViewMotorComponent,
       },
       {
         path: 'BuyQuotesSolidas',
-    
+
         children: [
           {
             path: '',
-            component: QuoteMngquoteBuystprComponent
+            component: QuoteMngquoteBuystprComponent,
           },
           {
             path: 'PaymentSummary',
-            component: QuoteMngquoteBuyPaysummaryComponent
-          }
-        ]
+            component: QuoteMngquoteBuyPaysummaryComponent,
+          },
+        ],
       },
       {
         path: 'BuyQuotesothrs',
-    
+
         children: [
           {
             path: '',
-            component: QuoteMngquoteBuystprOthrsComponent
+            component: QuoteMngquoteBuystprOthrsComponent,
           },
           {
             path: 'PaymentSummary',
-            component: QuoteMngquoteBuyPaysummaryComponent
-          }
-        ]
+            component: QuoteMngquoteBuyPaysummaryComponent,
+          },
+        ],
       },
       {
         path: 'BuyQuotesEtudes',
-    
+
         children: [
           {
             path: '',
-            component: QuoteMngquoteBuystprEtudesComponent
+            component: QuoteMngquoteBuystprEtudesComponent,
           },
           {
             path: 'PaymentSummary',
-            component: QuoteMngquoteBuyPaysummaryComponent
-          }
-        ]
+            component: QuoteMngquoteBuyPaysummaryComponent,
+          },
+        ],
       },
       {
         path: 'BuyQuoteApa',
-    
+
         children: [
           {
             path: '',
-            component: QuoteMngquoteBuystprApaComponent
+            component: QuoteMngquoteBuystprApaComponent,
           },
           {
             path: 'PaymentSummary',
-            component: QuoteMngquoteBuyPaysummaryComponent
-          }
-        ]
+            component: QuoteMngquoteBuyPaysummaryComponent,
+          },
+        ],
       },
       {
         path: 'BuyQuoteAuto',
-    
+
         children: [
           {
             path: '',
-            component: QuoteMngquoteBuystprAutoComponent
+            component: QuoteMngquoteBuystprAutoComponent,
           },
           {
             path: 'PaymentSummary',
-            component: QuoteMngquoteBuyPaysummaryComponent
-          }
-        ]
+            component: QuoteMngquoteBuyPaysummaryComponent,
+          },
+        ],
       },
-    
+
       {
         path: 'BuyQuoteProtecta',
-    
+
         children: [
           {
             path: '',
-            component: QuoteMngquoteBuystprProtectaComponent
+            component: QuoteMngquoteBuystprProtectaComponent,
           },
           {
             path: 'PaymentSummary',
-            component: QuoteMngquoteBuyPaysummaryComponent
-          }
-        ]
-      }
-    ]},
-  
+            component: QuoteMngquoteBuyPaysummaryComponent,
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class ManageQuotesRoutingModule { }
+export class ManageQuotesRoutingModule {}

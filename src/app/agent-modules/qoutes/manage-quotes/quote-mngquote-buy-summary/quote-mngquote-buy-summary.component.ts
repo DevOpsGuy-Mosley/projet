@@ -2,20 +2,18 @@ import {
   NgSignaturePadOptions,
   SignaturePadComponent,
 } from '@almothafar/angular-signature-pad';
-import { CurrencyPipe } from '@angular/common';
 import {
   Component,
   EventEmitter,
   forwardRef,
+  Input,
   OnInit,
   Output,
   ViewChild,
 } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
+  FormGroup,
   NG_VALUE_ACCESSOR,
-  Validators,
 } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageService } from 'primeng/api';
@@ -46,9 +44,9 @@ import {
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModule } from '&app/@shares';
-import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 import { ProductCode } from '&app/agent-modules/models';
+
 
 @Component({
   selector: 'app-quote-mngquote-buy-summary',
@@ -67,6 +65,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
   @Output() EditEvent = new EventEmitter<number>();
   @Output() AcceptEvent = new EventEmitter<boolean>();
   @Output() CancerValueEvent = new EventEmitter<boolean>();
+
   @ViewChild('signature')
   public signaturePad: SignaturePadComponent;
 
@@ -178,48 +177,25 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     quoteid: '',
   };
 
-  myFormBuySummary = this.formBuilder.group({
-    agentFormControl: new FormControl({ value: '', disabled: true }),
-    titleFormControl: new FormControl({ value: '', disabled: true }),
-    firstnameFormControl: new FormControl({ value: '', disabled: true }),
-    lastnameFormControl: new FormControl({ value: '', disabled: true }),
-    genderFormControl: new FormControl({ value: '', disabled: true }),
-    iddocFormControl: new FormControl({ value: '', disabled: true }),
-    docnoFormControl: new FormControl({ value: '', disabled: true }),
-    uploaddocFormControl: new FormControl({ value: '', disabled: true }),
-    paymntfreqFormControl: new FormControl({ value: '', disabled: true }),
-    amountFormControl: new FormControl({ value: '', disabled: true }),
-    heightFormControl: new FormControl({ value: '', disabled: true }),
-    weightFormControl: new FormControl({ value: '', disabled: true }),
-    BPFormControl: new FormControl({ value: '', disabled: true }),
-    ddnCancer: new FormControl({ value: '', disabled: true }),
-    ddnHeartDisease: new FormControl({ value: '', disabled: true }),
-    ddnCommonDisease: new FormControl({ value: '', disabled: true }),
-    ddnPulmonaryDisease: new FormControl({ value: '', disabled: true }),
-    ddnHiv: new FormControl({ value: '', disabled: true }),
-    benfFormControl: new FormControl({ value: '', disabled: true }),
-    accptFormControl: new FormControl(false, Validators.pattern('true')),
-    signatureField: new FormControl({ value: '', Validators: true }),
-  });
-
   public _signature: any = null;
 
   public propagateChange: Function;
   sign: boolean = false;
   upload: boolean = false;
 
+  @Input() quoteManagerSteperForms: FormGroup;
+
   constructor(
     public dialog: MatDialog,
     private messageService: MessageService,
-    private formBuilder: FormBuilder,
     private quotebuyService: QuoteBuyServiceService,
-    private currencypipe: CurrencyPipe,
     private quoteservice: QuoteServiceService,
     private userService: UserService
   ) {}
 
   ngOnInit(): void {
     this.agentDtls = this.userService.getUserInfos();
+    this.onsteppernext();
   }
 
   public ngAfterViewInit() {}
@@ -241,7 +217,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
   }
 
   signuploadChange(event: any) {
-
     let tempfile: Files = {
       content: '',
       doctype: 0,
@@ -297,7 +272,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
         this.cancervalue === 'Yes' ||
         this.heartdiseasevalue === 'Yes')
     ) {
-
       this.CancerValueEvent.emit(true);
     } else if (
       checkaccept &&
@@ -318,8 +292,8 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
   onSubmitSumary() {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
-
-    if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+    const productcodeToNumber = Number(this.productcode);
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
       );
@@ -334,7 +308,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (this.signselection === '1') {
         this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = data;
         this.insureddata.sign = data;
@@ -360,8 +334,8 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
 
   onsteppernext() {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
-
-    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
+    const productcodeToNumber = Number(this.productcode);
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
       if (sessionStorage.getItem('setornot') === 'true') {
         this.artblBenificiary = JSON.parse(
           sessionStorage.getItem('arbenificiarylife') || ''
@@ -374,48 +348,9 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
         );
       }
 
-      this.amount = sessionStorage.getItem('payableamt') || '';
-
-      if (this.amount) {
-        this.myFormBuySummary.patchValue(
-          {
-            amountFormControl: this.currencypipe.transform(
-              this.amount.replace(/\D/g, '').replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-
-      this.myFormBuySummary.patchValue({
-        // agentFormControl: this.agentDtls.codedp,
-        titleFormControl: sessionStorage.getItem('title') || '',
-        firstnameFormControl: this.customerResp.customerdetails.firstName,
-        lastnameFormControl: this.customerResp.customerdetails.lastName,
-        genderFormControl: sessionStorage.getItem('gender') || '',
-        dobFormControl: sessionStorage.getItem('dob') || '',
-        iddocFormControl: sessionStorage.getItem('iddoc') || '',
-        docnoFormControl: sessionStorage.getItem('docno') || '',
-        uploaddocFormControl: sessionStorage.getItem('uploaddoc') || '',
-        paymntfreqFormControl: sessionStorage.getItem('paymentfreq') || '',
-        // amountFormControl: sessionStorage.getItem('payableamt') || '',
-        heightFormControl: sessionStorage.getItem('height') || '',
-        weightFormControl: sessionStorage.getItem('weight') || '',
-        BPFormControl: sessionStorage.getItem('BP') || '',
-        ddnCancer: sessionStorage.getItem('cancer') || '',
-        ddnHeartDisease: sessionStorage.getItem('heartdisease') || '',
-        ddnCommonDisease: sessionStorage.getItem('commondisease') || '',
-        ddnPulmonaryDisease: sessionStorage.getItem('pulmonarydisease') || '',
-        ddnHiv: sessionStorage.getItem('hiv') || '',
-        benfFormControl: sessionStorage.getItem('benef') || '',
-      });
     }
 
-    if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (sessionStorage.getItem('setornot') === 'true') {
         this.artblBenificiary = JSON.parse(
           sessionStorage.getItem('arbenificiarylife') || ''
@@ -428,44 +363,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
         );
       }
 
-      this.amount = sessionStorage.getItem('payableamt') || '';
-
-      if (this.amount) {
-        this.myFormBuySummary.patchValue(
-          {
-            amountFormControl: this.currencypipe.transform(
-              this.amount.replace(/\D/g, '').replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-
-      this.myFormBuySummary.patchValue({
-        // agentFormControl: this.agentDtls.codedp,
-        titleFormControl: sessionStorage.getItem('title') || '',
-        firstnameFormControl: this.customerResp.customerdetails.firstName,
-        lastnameFormControl: this.customerResp.customerdetails.lastName,
-        genderFormControl: sessionStorage.getItem('gender') || '',
-        dobFormControl: sessionStorage.getItem('dob') || '',
-        iddocFormControl: sessionStorage.getItem('iddoc') || '',
-        docnoFormControl: sessionStorage.getItem('docno') || '',
-        uploaddocFormControl: sessionStorage.getItem('uploaddoc') || '',
-        paymntfreqFormControl: sessionStorage.getItem('paymentfreq') || '',
-        heightFormControl: sessionStorage.getItem('height') || '',
-        weightFormControl: sessionStorage.getItem('weight') || '',
-        BPFormControl: sessionStorage.getItem('BP') || '',
-        ddnCancer: sessionStorage.getItem('cancer') || '',
-        ddnHeartDisease: sessionStorage.getItem('heartdisease') || '',
-        ddnCommonDisease: sessionStorage.getItem('commondisease') || '',
-        ddnPulmonaryDisease: sessionStorage.getItem('pulmonarydisease') || '',
-        ddnHiv: sessionStorage.getItem('hiv') || '',
-        benfFormControl: sessionStorage.getItem('benef') || '',
-      });
     }
   }
 
@@ -512,9 +409,10 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
     }
   }
 
-  async onSubmitConclude() {
+   onSubmitConclude() {
     let quoteid = sessionStorage.getItem('quotid') || '';
-
+    this.productcode = sessionStorage.getItem('prodtcode') || '';
+    const productcodeToNumber = Number(this.productcode);
     this.concludSubsLife.quoteID = quoteid;
     this.concludSubsLife.cutomerEmailId =
       this.customerResp.customerdetails.emailId;
@@ -530,14 +428,14 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
       this.concludSubsLife.buypolicyDocuments.sign = this.idfile.content;
     }
 
-    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
       this.customerResp = JSON.parse(
         sessionStorage.getItem('buysolidas') || ''
       );
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetsolidasbuyreq()
       );
-    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       this.customerResp = JSON.parse(sessionStorage.getItem('buyetudes') || '');
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
@@ -592,16 +490,15 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit {
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds;
     this.concludSubsLife.lifeSubscriptionRequestObj.beneficiaries =
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.beneficiaries;
-    (
-      await this.quoteservice.ConcludeLifeSubscription(this.concludSubsLife)
-    ).subscribe(
-      (data) => {
+   
+       this.quoteservice.ConcludeLifeSubscription(this.concludSubsLife).subscribe(
+       {next: (data) => {
         this.dialog.open(QuoteMngquoteLifeconcludepopupComponent);
       },
-      (error) => {
+      error:(error) => {
         this.showTopCenter('warn', 'Avertissement', 'Serveur non disponible');
       }
-    );
+      })
   }
 
   showTopCenter(severity: string = 'info', summary: string, detail: string) {

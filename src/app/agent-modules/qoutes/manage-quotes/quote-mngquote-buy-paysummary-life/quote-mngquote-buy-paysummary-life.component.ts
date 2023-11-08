@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { QuoteMngquoteBuySuccessmsgComponent } from '../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component';
@@ -36,7 +36,7 @@ import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModule } from '&app/@shares';
 import { UserService } from '&app/@core/services/user-service';
-import { ProductCode } from '&app/agent-modules/models';
+import { ProductCode, ProductName } from '&app/agent-modules/models';
 
 @Component({
   selector: 'app-quote-mngquote-buy-paysummary-life',
@@ -175,24 +175,12 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   getPolicyContractNoResp: GetPolicyContractNoResp;
   totalamount: number;
 
-  myFormPaySummary = this.formBuilder.group({
-    offernameFormControl: new FormControl({ value: '', disabled: true }),
-    amtFormControl: new FormControl({ value: '', disabled: true }),
-    memfeeFormControl: new FormControl({ value: '', disabled: true }),
-    operatorfeeFormControl: new FormControl({ value: '', disabled: true }),
-    totamtFormControl: new FormControl({ value: '', disabled: true }),
-    agencycodeFormControl: new FormControl('', [Validators.required]),
-    reeciptidFormControl: new FormControl('', [Validators.required]),
-    paymntFormControl: new FormControl('', [Validators.required]),
-    paymentmethodFormControl: new FormControl('', [Validators.required]),
-    phoneNoFormControl: new FormControl('', [Validators.required]),
-  });
-
-  productcode: any;
+  productcode: string;
+  productCodeToNumber: number;
   date: any;
+  @Input() quoteManagerSteperForms: FormGroup;
 
   constructor(
-    private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
@@ -208,13 +196,13 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   ngOnInit() {
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
-    this.myFormPaySummary.patchValue({
+    this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
       paymntFormControl: this.date,
     });
 
     this.viewLifeQuoteResp = this.quoteservice.getLifeQuoteDetails();
     this.productcode = sessionStorage.getItem('prodtcode') || '';
-
+    this.productCodeToNumber = Number(this.productcode);
     if (
       this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
         .haveExistingpolicy &&
@@ -224,7 +212,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr + 10000;
 
       if (this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr) {
-        this.myFormPaySummary.patchValue(
+        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             amtFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr
@@ -242,7 +230,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
       }
 
       if (this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr + 10000) {
-        this.myFormPaySummary.patchValue(
+        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             totamtFormControl: this.currencypipe.transform(
               (this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr + 10000)
@@ -267,7 +255,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr + 10000;
 
       if (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr) {
-        this.myFormPaySummary.patchValue(
+        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             amtFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr
@@ -284,7 +272,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         );
       }
       if (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr + 10000) {
-        this.myFormPaySummary.patchValue(
+        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             totamtFormControl: this.currencypipe.transform(
               (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr + 10000)
@@ -305,7 +293,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav + 10000;
 
       if (this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav) {
-        this.myFormPaySummary.patchValue(
+        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             amtFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav
@@ -322,7 +310,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         );
       }
       if (this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav + 10000) {
-        this.myFormPaySummary.patchValue(
+        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             totamtFormControl: this.currencypipe.transform(
               (this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav + 10000)
@@ -341,30 +329,30 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     }
 
     let pdtname: string = '';
-    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
-      pdtname = 'AZ Assur Solidas';
-    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
-      pdtname = 'AZ Assur Etudes';
-    } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
-      pdtname = 'AZ Assur Retraite';
+    if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+      pdtname = ProductName.AZ_ASSUR_SOLIDAS;
+    } else if (this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
+      pdtname = ProductName.AZ_ASSUR_ETUDES;
+    } else if (this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+      pdtname = ProductName.AZ_ASSUR_RETRAITE;
     }
 
-    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
-      this.myFormPaySummary.patchValue({
+    if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+      this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
         offernameFormControl: pdtname,
         memfeeFormControl: '10 000',
         operatorfeeFormControl: 0,
         agencycodeFormControl: this.agentDetails.codedp,
       });
-    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
-      this.myFormPaySummary.patchValue({
+    } else if (this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
+      this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
         offernameFormControl: pdtname,
         memfeeFormControl: '10 000',
         operatorfeeFormControl: 0,
         agencycodeFormControl: this.agentDetails.codedp,
       });
-    } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
-      this.myFormPaySummary.patchValue({
+    } else if (this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+      this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
         offernameFormControl: pdtname,
         memfeeFormControl: '10 000',
         operatorfeeFormControl: 0,
@@ -377,6 +365,96 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   }
 
   async Submit() {
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('offername')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('offername')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('amt')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('amt')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('memfee')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('memfee')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('totamt')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('totamt')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('agencycode')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('agencycode')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('reeciptid')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('reeciptid')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('paymnt')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('paymnt')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('paymentmethod')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('paymentmethod')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('phoneNo')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('phoneNo')
+      ?.updateValueAndValidity();
+
     let customrId = sessionStorage.getItem('custmrid') || '';
     let quoteid = sessionStorage.getItem('quotid') || '';
 
@@ -384,8 +462,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     this.viewLifeQuotesReq.customerEmail = '';
     this.viewLifeQuotesReq.customerid = customrId.toString();
     this.viewLifeQuotesReq.quoteid = quoteid.toString();
-
-    this.productcode = sessionStorage.getItem('prodtcode') || '';
 
     (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
       async (data: any) => {
@@ -396,15 +472,22 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
           ).subscribe(async (data) => {
             this.viewLifeQuoteResp = data;
             if (this.viewLifeQuoteResp.apistatus) {
-              if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
+              const formsValues =
+                this.quoteManagerSteperForms?.value?.buySummaryForms;
+
+              if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
                 this.getPolicyContractnoLifeReq = JSON.parse(
                   this.quoteBuyServiceService.g_fnGetsolidasbuyreq()
                 );
-              } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+              } else if (
+                this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES
+              ) {
                 this.getPolicyContractnoLifeReq = JSON.parse(
                   this.quoteBuyServiceService.g_fnGetetudessbuyreq()
                 );
-              } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
+              } else if (
+                this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE
+              ) {
                 this.getPolicyContractnoLifeReq = JSON.parse(
                   this.quoteBuyServiceService.g_fnGetretraitebuyreq()
                 );
@@ -413,9 +496,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.amount =
                 this.totalamount;
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.paymentID =
-                this.myFormPaySummary.value.reeciptidFormControl;
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.status =
                 'SUCCESS';
@@ -455,34 +535,34 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
                   this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr;
               }
 
-              let payDate: Date = this.myFormPaySummary.value.paymntFormControl;
+              let payDate: Date = formsValues?.paymntFormControl 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.date =
                 this.datepipe.transform(payDate, 'yyyy-MM-dd') || '';
 
-              if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
+              if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
                 this.quoteBuyServiceService.g_fnSetsolidasbuyreq(
                   JSON.stringify(this.getPolicyContractnoLifeReq)
                 );
-              } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
+              } else if (
+                this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES
+              ) {
                 this.quoteBuyServiceService.g_fnSetetudessbuyreq(
                   JSON.stringify(this.getPolicyContractnoLifeReq)
                 );
-              } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
+              } else if (
+                this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE
+              ) {
                 this.quoteBuyServiceService.g_fnSetretraitebuyreq(
                   JSON.stringify(this.getPolicyContractnoLifeReq)
                 );
               }
 
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =
-                this.myFormPaySummary.value.paymentmethodFormControl;
+              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode = formsValues?.paymentmethodFormControl
 
               if (
-                this.myFormPaySummary.value.paymentmethodFormControl ===
-                  'MP001' ||
-                this.myFormPaySummary.value.paymentmethodFormControl ===
-                  'Master' ||
-                this.myFormPaySummary.value.paymentmethodFormControl === 'VISA'
+                formsValues?.paymentmethodFormControl === 'MP001' ||
+                formsValues?.paymentmethodFormControl === 'Master' ||
+                formsValues?.paymentmethodFormControl === 'VISA'
               ) {
                 this.getSycapaycontentReq.amount = this.totalamount;
 
@@ -490,16 +570,14 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
                   this.customerResp.customerdetails.emailId;
 
                 this.getSycapaycontentReq.mobileNo =
-                  this.myFormPaySummary.value.phoneNoFormControl;
+                formsValues?.phoneNoFormControl
 
                 if (
-                  this.myFormPaySummary.value.paymentmethodFormControl ===
-                  'MP001'
+                  formsValues?.paymentmethodFormControl === 'MP001'
                 ) {
                   this.getSycapaycontentReq.paymentMethodType = 0;
                 } else if (
-                  this.myFormPaySummary.value.paymentmethodFormControl ===
-                  'VISA'
+                  formsValues?.paymentmethodFormControl  === 'VISA'
                 ) {
                   this.getSycapaycontentReq.paymentMethodType = 2;
                   this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =

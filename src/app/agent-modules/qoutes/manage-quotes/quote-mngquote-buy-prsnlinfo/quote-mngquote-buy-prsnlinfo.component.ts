@@ -15,9 +15,8 @@ import {
   Insured,
 } from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-import { DatePipe } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 
 @Component({
@@ -115,81 +114,57 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   idfile: Files;
   iddocfilename: string = 'Sélectionnez le fichier';
 
-  productcode: any;
+  productcode: string;
+  productcodeToNumber:number
   viewLifeQuoteResp: ViewLifeQuoteResp;
 
-  myFormBuyPrsnlInfo = this.formBuilder.group({
-    titleFormControl: new FormControl(''),
-    lastnameFormControl: new FormControl(''),
-    firstnameFormControl: new FormControl(''),
-    genderFormControl: new FormControl(''),
-    iddocFormControl: new FormControl(''),
-    docnoFormControl: new FormControl(''),
-  });
+  @Input() quoteManagerSteperForms: FormGroup;
+
   constructor(
-    private formBuilder: FormBuilder,
     private quotebuyService: QuoteBuyServiceService,
-    private datepipe: DatePipe
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
+     this.productcodeToNumber = Number(this.productcode)
 
-    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
-      this.customerResp = JSON.parse(
-        sessionStorage.getItem('buysolidas') || ''
-      );
-
-      this.myFormBuyPrsnlInfo.patchValue({
-        titleFormControl: this.customerResp.customerdetails.title,
-        lastnameFormControl: this.customerResp.customerdetails.lastName,
-        firstnameFormControl: this.customerResp.customerdetails.firstName,
-        // genderFormControl: this.customerResp.customerdetails
-        // iddocFormControl: this.customerResp.customerdetails
-      });
-    } else if (this.productcode == 91) {
-      this.customerResp = JSON.parse(sessionStorage.getItem('buyetudes') || '');
-
-      this.myFormBuyPrsnlInfo.patchValue({
-        titleFormControl: this.customerResp.customerdetails.title,
-        lastnameFormControl: this.customerResp.customerdetails.lastName,
-        firstnameFormControl: this.customerResp.customerdetails.firstName,
-        // genderFormControl: this.customerResp.customerdetails
-        // iddocFormControl: this.customerResp.customerdetails
-      });
-    } else if (this.productcode == 12) {
-      this.customerResp = JSON.parse(
-        sessionStorage.getItem('buyretraite') || ''
-      );
-
-      this.myFormBuyPrsnlInfo.patchValue({
-        titleFormControl: this.customerResp.customerdetails.title,
-        lastnameFormControl: this.customerResp.customerdetails.lastName,
-        firstnameFormControl: this.customerResp.customerdetails.firstName,
-        // genderFormControl: this.customerResp.customerdetails
-        // iddocFormControl: this.customerResp.customerdetails
-      });
-    } else if (this.productcode === 11) {
-      this.customerResp = JSON.parse(
-        sessionStorage.getItem('buyprotecta') || ''
-      );
-
-      this.myFormBuyPrsnlInfo.patchValue({
-        titleFormControl: this.customerResp.customerdetails.title,
-        lastnameFormControl: this.customerResp.customerdetails.lastName,
-        firstnameFormControl: this.customerResp.customerdetails.firstName,
-        // genderFormControl: this.customerResp.customerdetails.
-        // iddocFormControl: this.customerResp.customerdetails
-      });
-    }
+    this.initializeForm();
   }
+
+  initializeForm() {
+    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+      this.customerResp = JSON?.parse(
+        sessionStorage?.getItem('buysolidas') || ''
+      );
+
+    } else if (this.productcodeToNumber ===ProductCode.AZ_ASSUR_ETUDES) {
+      this.customerResp = JSON?.parse(sessionStorage?.getItem('buyetudes') || '');
+
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+      this.customerResp = JSON?.parse(
+        sessionStorage?.getItem('buyretraite') || ''
+      );
+
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT) {
+      this.customerResp = JSON?.parse(
+        sessionStorage?.getItem('buyprotecta') || ''
+      );
+    }
+
+    this.quoteManagerSteperForms.get('personalInfoForms')?.setValue({
+      title: this.customerResp?.customerdetails?.title ?? '',
+      lastname: this.customerResp?.customerdetails?.lastName ?? '',
+      firstname: this.customerResp?.customerdetails?.firstName ?? '',
+    });
+  }
+
   onChange(event: any) {
-    console.log(event);
     let tempfile: Files = {
       content: '',
       doctype: 0,
       name: '',
     };
+
     const file = event.target.files[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -198,7 +173,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         tempfile.content = reader.result.toString() || '';
       }
     };
-    console.log(this.idfile, 'idfile');
+
     tempfile.doctype =
       this.getFileType(
         event.target.files[0].name.split('.').pop().toUpperCase()
@@ -206,7 +181,12 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     tempfile.name = event.target.files[0].name;
     this.idfile = tempfile;
     this.iddocfilename = tempfile.name;
+
+    this.quoteManagerSteperForms.get('personalInfoForms')?.patchValue({
+      uploaddoc:this.iddocfilename
+    })
   }
+  
   getFileType(type: string) {
     if (type === 'CSV' || type === 'XLS') {
       return DocType.XLS;
@@ -225,28 +205,85 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     }
     return 0;
   }
-  
+
   onSubmitPersonelInfo() {
-    this.productcode = sessionStorage.getItem('prodtcode') || '';
+    console.log('this.quoteManagerSteperForms value',this.quoteManagerSteperForms.value)
+
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('titleFormControl')
+      ?.markAsTouched();
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('titleFormControl')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('lastnameFormControl')
+      ?.markAsTouched();
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('lastnameFormControl')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('firstnameFormControl')
+      ?.markAsTouched();
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('firstnameFormControl')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('genderFormControl')
+      ?.markAsTouched();
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('genderFormControl')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('iddocFormControl')
+      ?.markAsTouched();
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('iddocFormControl')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('docnoFormControl')
+      ?.markAsTouched();
+    this.quoteManagerSteperForms
+      .get('personalInfoForms')
+      ?.get('docnoFormControl')
+      ?.updateValueAndValidity();
 
     this.insureddata.birthdate = this.customerResp.customerdetails.dob;
 
-    this.insureddata.title = this.myFormBuyPrsnlInfo.value.titleFormControl;
-    this.insureddata.lastname =
-      this.myFormBuyPrsnlInfo.value.lastnameFormControl;
-    this.insureddata.firstname =
-      this.myFormBuyPrsnlInfo.value.firstnameFormControl;
-    this.insureddata.gender = this.myFormBuyPrsnlInfo.value.genderFormControl;
-    this.insureddata.identityDocumentNumber =
-      this.myFormBuyPrsnlInfo.value.docnoFormControl;
-    this.insureddata.identityDocumentCode =
-      this.myFormBuyPrsnlInfo.value.iddocFormControl;
-    this.insureddata.email = this.customerResp.customerdetails.emailId;
-    this.insureddata.phone = this.customerResp.customerdetails.phoneNumber;
+    this.insureddata.title = this.quoteManagerSteperForms
+      ?.get('personalInfoForms')
+      ?.get('titleFormControl')?.value;
+    this.insureddata.lastname = this.quoteManagerSteperForms
+      ?.get('personalInfoForms')
+      ?.get('lastnameFormControl')?.value;
+    this.insureddata.firstname = this.quoteManagerSteperForms
+      ?.get('personalInfoForms')
+      ?.get('firstnameFormControl')?.value;
+    this.insureddata.gender = this.quoteManagerSteperForms
+      ?.get('personalInfoForms')
+      ?.get('genderFormControl')?.value;
+    this.insureddata.identityDocumentNumber = this.quoteManagerSteperForms
+      ?.get('personalInfoForms')
+      ?.get('docnoFormControl')?.value;
 
-    if (this.productcode === ProductCode.AZ_ASSUR_SOLIDAS) {
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetsolidasbuyreq()
+    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+      this.getPolicyContractnoLifeReq = JSON?.parse(
+        this.quotebuyService?.g_fnGetsolidasbuyreq()
       );
 
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
@@ -254,40 +291,18 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.idfile
       );
 
-      // this.insureddata.=this.myFormBuyPrsnlInfo.value.dobFormControl;
-
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds.push(
         this.insureddata
       );
 
-      sessionStorage.setItem(
-        'title',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.titleFormControl)
-      );
-      sessionStorage.setItem(
-        'gender',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.genderFormControl)
-      );
-      sessionStorage.setItem(
-        'iddoc',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.iddocFormControl)
-      );
-      sessionStorage.setItem(
-        'docno',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.docnoFormControl)
-      );
-      sessionStorage.setItem(
-        'dob',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.dobFormControl)
-      );
-      sessionStorage.setItem('uploaddoc', JSON.stringify(this.iddocfilename));
+      sessionStorage.setItem('uploaddoc', JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
     }
 
-    if (this.productcode == ProductCode.AZ_ASSUR_ETUDES) {
+    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
       );
@@ -300,32 +315,12 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata
       );
 
-      sessionStorage.setItem(
-        'title',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.titleFormControl)
-      );
-      sessionStorage.setItem(
-        'gender',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.genderFormControl)
-      );
-      sessionStorage.setItem(
-        'iddoc',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.iddocFormControl)
-      );
-      sessionStorage.setItem(
-        'docno',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.docnoFormControl)
-      );
-      sessionStorage.setItem(
-        'dob',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.dobFormControl)
-      );
-      sessionStorage.setItem('uploaddoc', JSON.stringify(this.iddocfilename));
+      sessionStorage.setItem('uploaddoc', JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetretraitebuyreq()
       );
@@ -338,34 +333,14 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata
       );
 
-      sessionStorage.setItem(
-        'title',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.titleFormControl)
-      );
-      sessionStorage.setItem(
-        'gender',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.genderFormControl)
-      );
-      sessionStorage.setItem(
-        'iddoc',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.iddocFormControl)
-      );
-      sessionStorage.setItem(
-        'docno',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.docnoFormControl)
-      );
-      sessionStorage.setItem(
-        'dob',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.dobFormControl)
-      );
-      sessionStorage.setItem('uploaddoc', JSON.stringify(this.iddocfilename));
+      sessionStorage.setItem('uploaddoc', JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetretraitebuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON?.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (this.productcode === ProductCode.AZ_ASSURE_PROTECT) {
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetprotectabuyreq()
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT) {
+      this.getPolicyContractnoLifeReq = JSON?.parse(
+        this.quotebuyService?.g_fnGetprotectabuyreq()
       );
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
@@ -375,27 +350,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata
       );
 
-      sessionStorage.setItem(
-        'title',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.titleFormControl)
-      );
-      sessionStorage.setItem(
-        'gender',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.genderFormControl)
-      );
-      sessionStorage.setItem(
-        'iddoc',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.iddocFormControl)
-      );
-      sessionStorage.setItem(
-        'docno',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.docnoFormControl)
-      );
-      sessionStorage.setItem(
-        'dob',
-        JSON.stringify(this.myFormBuyPrsnlInfo.value.dobFormControl)
-      );
-      sessionStorage.setItem('uploaddoc', JSON.stringify(this.iddocfilename));
+      sessionStorage.setItem('uploaddoc', JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetprotectabuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)

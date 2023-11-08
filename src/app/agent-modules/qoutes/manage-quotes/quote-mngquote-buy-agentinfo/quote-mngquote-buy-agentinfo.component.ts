@@ -1,17 +1,7 @@
 import { UserService } from '&app/@core/services/user-service';
 import { UserModule } from '&app/@shares';
-import { ProductCode } from '&app/agent-modules/models';
-import {
-  Payment,
-  LifeSubscriptionRequest,
-  Files,
-  BuypolicyDocuments,
-  GetPolicyContractnoLifeReq,
-} from '&app/agent-modules/models/subscriptionDS';
-import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
-import { CookieService } from 'ngx-cookie-service';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-quote-mngquote-buy-agentinfo',
@@ -19,117 +9,35 @@ import { CookieService } from 'ngx-cookie-service';
   styleUrls: ['./quote-mngquote-buy-agentinfo.component.scss'],
 })
 export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
-  @Output()
-  inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
-  hideRequired: boolean = true;
+ 
+  @Input() quoteManagerSteperForms: FormGroup;
 
-  agentDtls:UserModule;
-
-  payment: Payment = {
-    paymentID: '',
-    amount: 0,
-    date: '',
-    status: '',
-    channelCode: '',
-  };
-  lifeSubscriptionRequest: LifeSubscriptionRequest = {
-    subscriberEmail: '',
-    planCode: 0,
-    bankCode: '',
-    bankBranchCode: '',
-    accountNumber: '',
-    monthlyContribution: 0,
-    annualDeathPremium: 0,
-    guaranteedCapital: 0,
-    periodicity: '',
-    durationOfContribution: 0,
-    retirementAge: 0,
-    insureds: [],
-    beneficiaries: [],
-    payment: this.payment,
-    representativeAgentCode: '',
-  };
-
-  file: Files[] = [
-    {
-      content: '',
-      doctype: 0,
-      name: '',
-    },
-  ];
-  buypolicyDocuments: BuypolicyDocuments = {
-    files: this.file,
-    sign: '',
-  };
-  
-  getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
-    customerEmail: '',
-    productCode: '',
-    buypolicyDocuments: this.buypolicyDocuments,
-    subscriptionProductType: 0,
-    lifeSubscriptionRequest: this.lifeSubscriptionRequest,
-    quoteid: '',
-  };
-  productcode: any;
-
-  myFormBuyAgentInfo = this.formBuilder.group({
-    agentcodeFormControl: new FormControl(''),
-  });
+  agentDtls: UserModule;
 
   constructor(
-    private formBuilder: FormBuilder,
-    private quotebuyService: QuoteBuyServiceService,
     private userService: UserService
   ) {}
 
   ngOnInit() {
-    this.agentDtls = this.userService.getUserInfos()
-    this.productcode = sessionStorage.getItem('prodtcode') || '';
+    this.agentDtls = this.userService.getUserInfos();
+    this.initializeForm();
+  }
 
-      this.myFormBuyAgentInfo.patchValue({
-        agentcodeFormControl: this.agentDtls.codedp,
-      });
+  initializeForm() {
+    this.quoteManagerSteperForms.get('agentInfoForms')?.setValue({
+      agentcode: this.agentDtls.codedp ?? '',
+    });
   }
 
   fnAgentInfo() {
-    this.productcode = sessionStorage.getItem('prodtcode') || '';
+    this.quoteManagerSteperForms
+      .get('agentInfoForms')
+      ?.get('agentcode')
+      ?.markAsTouched();
 
-    if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
-      if (this.myFormBuyAgentInfo.valid) {
-
-        this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode =
-          this.myFormBuyAgentInfo.value.agentcodeFormControl;
-
-        this.quotebuyService.g_fnSetsolidasbuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq)
-        );
-      }
-    } else if (this.productcode === ProductCode.AZ_ASSUR_ETUDES) {
-      if (this.myFormBuyAgentInfo.valid) {
-        this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode =
-          this.myFormBuyAgentInfo.value.agentcodeFormControl;
-
-        this.quotebuyService.g_fnSetetudessbuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq)
-        );
-      }
-    } else if (this.productcode === ProductCode.AZ_ASSUR_RETRAITE) {
-      if (this.myFormBuyAgentInfo.valid) {
-        this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode =
-          this.myFormBuyAgentInfo.value.agentcodeFormControl;
-
-        this.quotebuyService.g_fnSetretraitebuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq)
-        );
-      }
-    } else if (this.productcode === ProductCode.AZ_ASSURE_PROTECT) {
-      if (this.myFormBuyAgentInfo.valid) {
-        this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode =
-          this.myFormBuyAgentInfo.value.agentcodeFormControl;
-        this.quotebuyService.g_fnSetprotectabuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq)
-        );
-      }
-    }
+    this.quoteManagerSteperForms
+      .get('agentInfoForms')
+      ?.get('agentcode')
+      ?.updateValueAndValidity();
   }
 }

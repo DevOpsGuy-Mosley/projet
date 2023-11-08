@@ -39,4 +39,22 @@
         font-size: 24px;
         font-family:'AllianzNeo-Bold';
         color:#417505;
-      }  
+      } 
+       
+      .nextbtn {
+        background-color: #017d8c;
+        position: relative;
+        right: 10px;
+        color: white;
+        font-family: 'AllianzNeo-Light';
+        height:33px !important;
+        font-size: 12px;
+      }
+      .previousbtnview {
+        background-color: #017d8c;
+        color: white;
+        font-family: 'AllianzNeo-Light';
+        height:33px !important;
+        font-size: 12px;
+        margin-right: 1.5em;
+      }
