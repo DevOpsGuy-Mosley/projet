@@ -46,6 +46,8 @@ import { UniversalApiInterceptorService } from '&app/@core/interceptors/universa
 import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
 import { MAT_CHIPS_DEFAULT_OPTIONS, MatChipsModule } from '@angular/material/chips';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
+import { ThousandsSeparatorDirective } from '&app/@core/directives/thousands-separator.directive';
+import { ThousandsSeparatorModule } from '&app/@core/directives';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -85,6 +87,7 @@ const MAT_MODULES = [
 const AUTHER_MODULES = [
   FormsModule,
   // DropdownModule,
+  ThousandsSeparatorModule,
   ReactiveFormsModule,
   ToastModule,
   ButtonModule,
@@ -108,7 +111,8 @@ export const TRANSLATE_MODULES = [
 ];
 
 const COMPONENTS_MODULES = [
-  Error500PagesComponent
+  Error500PagesComponent,
+  ThousandsSeparatorDirective
   // NavbarComponent,
   // HeaderbarComponent,
   // DlgCommonPaymentComponent,

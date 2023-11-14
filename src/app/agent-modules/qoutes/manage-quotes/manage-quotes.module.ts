@@ -64,7 +64,8 @@ import { QuoteMngquoteViewProtectaComponent } from './quote-mngquote-view-protec
 import { QuoteMngquoteViewRetraiteComponent } from './quote-mngquote-view-retraite/quote-mngquote-view-retraite.component';
 import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
 import { QuoteMngquoteViewSolidasComponent } from './quote-mngquote-view-solidas/quote-mngquote-view-solidas.component';
-import { ThousandsSeparatorDirective } from '&app/@core/directives/thousands-separator.directive';
+import { ThousandsSeparatorModule } from '&app/@core/directives';
+
 
 @NgModule({
   declarations: [
@@ -125,6 +126,7 @@ import { ThousandsSeparatorDirective } from '&app/@core/directives/thousands-sep
   imports: [
     CommonModule,
     ManageQuotesRoutingModule,
+    ThousandsSeparatorModule,
     RouterModule,
     FormsModule,
     ReactiveFormsModule,

@@ -31,7 +31,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 }
 
 @NgModule({
-  declarations: [AppComponent, NotFoundComponent, ThousandsSeparatorDirective],
+  declarations: [AppComponent, NotFoundComponent],
   imports: [
     AgentModulesModule,
     AuthModule,
@@ -51,7 +51,6 @@ export function HttpLoaderFactory(http: HttpClient) {
       },
     }),
   ],
-  exports: [ThousandsSeparatorDirective],
   providers: [
     // { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
     // { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true },
