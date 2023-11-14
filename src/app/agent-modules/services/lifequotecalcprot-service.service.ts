@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { AbstractControl, ValidatorFn } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { LifeQuoteProtectaresp, LifeQuoteProtectarespReq, SaveLifeQuoteValuesResp, SaveProtectaQuoteValuesReq } from '../models/LifeQuoteCalcProtDS';
+import { Observable, catchError, map, shareReplay, throwError } from 'rxjs';
+import { ApiService } from '&app/@core/services/api.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,21 +12,25 @@ import { LifeQuoteProtectaresp, LifeQuoteProtectarespReq, SaveLifeQuoteValuesRes
 export class LifequotecalcprotServiceService {
 
   lifeQuoteProtectaresp:LifeQuoteProtectaresp
+qouteEndpoint:string = "api/Quote"
+  constructor(
+    private http: HttpClient,
+    private apiService: ApiService) { }
 
-  constructor(private http: HttpClient) { }
-
-  LifeQuoteCalcProt(vlue: LifeQuoteProtectarespReq) {
-
-    let urls = environment.serverUrl + "api/Quote/CalcLifeQuoteProtecta";
-    let response = this.http.post<LifeQuoteProtectaresp>(urls, vlue);
-    return response;
+  LifeQuoteCalcProt(value: LifeQuoteProtectarespReq):Observable<any> {
+    return this.apiService._post(`${this.qouteEndpoint}/CalcLifeQuoteProtecta`, value).pipe(
+      map((responses) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+      shareReplay()
+    )
   }
 
-  LifeQuoteCalcProtSave(vlue: SaveProtectaQuoteValuesReq) {
-
-    let urls = environment.serverUrl + "api/Quote/SaveCustomerProtectaQuotes";
-    let response = this.http.post<SaveLifeQuoteValuesResp>(urls, vlue);
-    return response;
+  LifeQuoteCalcProtSave(value: SaveProtectaQuoteValuesReq):Observable<any> {
+    return this.apiService._post(`${this.qouteEndpoint}/SaveCustomerProtectaQuotes`, value).pipe(
+      map((responses) => responses),
+      catchError((error) => throwError(() => new Error(error))),
+      shareReplay()
+    )
   }
 
   setProtSubDetails(value: LifeQuoteProtectaresp) {

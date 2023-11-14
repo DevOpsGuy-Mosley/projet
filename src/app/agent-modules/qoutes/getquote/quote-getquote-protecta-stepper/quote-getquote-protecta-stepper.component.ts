@@ -20,6 +20,7 @@ import { LifequotecalcprotServiceService } from '&app/agent-modules/services/lif
 import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
 import { CustomerInfos, CustomerShareService } from '&app/@shares';
 import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-quote-getquote-protecta-stepper',
@@ -82,25 +83,32 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit, OnDestroy 
     errorrTitle: '',
     errorrMessage: '',
   };
+  
   lifeQuoteProtectaresp: LifeQuoteProtectaresp = {
     apiStatus: false,
     lifeQuoteProtectaQouteCalcsobj: this.lifeQuoteProtectaQouteCalcs,
     lifeQuoteProtectarespReqObj: this.lifeQuoteProtectarespReq,
     apiErrorDtls: this.errors,
   };
+
   saveProtectaQuoteValuesReq: SaveProtectaQuoteValuesReq = {
     customerEmail: '',
     lifeQuoteProtectarespObj: this.lifeQuoteProtectaresp,
   };
+
   subscpnstatus: boolean = false;
   isSubmitedLoading:boolean = false
   customer:CustomerInfos;
-  
+  quoteProtectaForms:FormGroup
+
   constructor(
     private dialog: MatDialog,
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private customerShareService: CustomerShareService,
-  ) {}
+    private fb: FormBuilder
+  ) {
+    this.handleQuoteProtectaForms()
+  }
 
   ngOnInit(): void {
     this.getCustomerSubscript()
@@ -125,7 +133,7 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit, OnDestroy 
 
   aftersubmit(data: any) {
     if (data == true) {
-      this.childquoteGetquoteProtectaViewquote.onView();
+      this.childquoteGetquoteProtectaViewquote.saveQuote();
       setTimeout(() => {
         this.myStepper.selectedIndex = 1;
       }, 1);
@@ -138,18 +146,16 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit, OnDestroy 
     }
   }
   
-  async SaveQuote() {
+   SaveQuote() {
     this.isSubmitedLoading = true
     this.lifeQuoteProtectaresp =
-      await this.lifequotecalcprotservice.getProtSubDetails();
+       this.lifequotecalcprotservice.getProtSubDetails();
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || '';
-    (
-      await this.lifequotecalcprotservice.LifeQuoteCalcProtSave(
-        this.saveProtectaQuoteValuesReq
-      )
-    ).subscribe(async (data) => {
+    
+       this.lifequotecalcprotservice.LifeQuoteCalcProtSave(this.saveProtectaQuoteValuesReq)
+       .subscribe(async (data) => {
       this.saveLifeQuoteValuesResp = data;
       if (this.saveLifeQuoteValuesResp.apiStatus) {
         this.customerShareService.setCustomer({
@@ -172,5 +178,31 @@ export class QuoteGetquoteProtectaStepperComponent implements OnInit, OnDestroy 
       phoneNumber: '',
       dateofBirth:''
     })
+  }
+
+  handleQuoteProtectaForms(){
+    this.quoteProtectaForms = this.fb.group({
+      'customerEtudesForms': this.fb.group({
+        'firstName': ["", Validators.required],
+        'lastName': ["", Validators.required],
+        'emailID': ["", [Validators.required,Validators.email]],
+        'phoneNumber': ["", Validators.required],
+      }),
+
+      'protectaSubscriptionForms':this.fb.group({
+        'genderFormControl':  ["", Validators.required],
+        'initcontrbtnFormControl': ["", Validators.required],
+        'dob1FormControl': ["", Validators.required],
+      }),
+
+      'protectaViewQuoteForms': this.fb.group({
+        'productFormControl':["", Validators.required],
+        'genderFormControl': ["", Validators.required],
+        'ageFormControl':["", Validators.required],
+        'premiumFormControl':["", Validators.required],
+        'capitalFormControl': ["", Validators.required],
+      })
+    });
+
   }
 }

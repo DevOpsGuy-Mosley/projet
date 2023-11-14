@@ -1,49 +1,44 @@
 <!-- <div *ngIf="this.insurerDetailsResp!=null"> -->
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
-<mat-horizontal-stepper
-  #stepper
-  style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
->
-  <mat-step label="{{ 'Sub_modl' | translate }}">
-    <app-quote-getquote-protecta-subscription
-      (aftersubmit)="aftersubmit($event)"
-      (inputChanged)="CheckSubscpnValidity($event)"
-    ></app-quote-getquote-protecta-subscription>
-    <div class="row m-0 flex-fill justify-content-end">
-      <button
-        mat-flat-button
-        *ngIf="this.subscpnstatus === true"
-        class="nextbtn col-md-1"
-        style="margin-top: 5%"
-        (click)="SubmitSubscptn()"
-      >
-        {{ "next" | translate }}
-      </button>
-    </div>
-  </mat-step>
-  <mat-step label="{{ 'view_quot' | translate }}">
-    <app-quote-getquote-protecta-viewquote></app-quote-getquote-protecta-viewquote>
-    <div class="row m-0 flex-fill justify-content-end">
-      <button
-        mat-flat-button
-        matStepperPrevious
-        class="previousbtnview col-md-1"
-        style="margin-top: 5%"
-      >
-        {{ "previs" | translate }}
-      </button>
-      <button
-        mat-flat-button
-        type="submit"
-        class="savebtn col-md-1"
-        style="margin-top: 5%"
-        (click)="SaveQuote()"
-        [class.spinner]="isSubmitedLoading"
-      >
-        {{ "save" | translate }}
-      </button>
-    </div>
-  </mat-step>
-</mat-horizontal-stepper>
+<form class="form-container" id="regForm" [formGroup]="quoteProtectaForms">
+  <mat-horizontal-stepper
+  linear #stepper
+    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
+  >
+    <mat-step
+      formGroupName="customerEtudesForms"
+      [stepControl]="quoteProtectaForms.get('customerEtudesForms')!"
+    >
+      <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
+      <app-quote-customer-stepper
+        [quoteEtudeForm]="quoteProtectaForms"
+        [customer]="customer"
+      ></app-quote-customer-stepper>
+    </mat-step>
 
+    <mat-step 
+    formGroupName="protectaSubscriptionForms"
+    [stepControl]="quoteProtectaForms.get('protectaSubscriptionForms')!"
+    >
+      <ng-template matStepLabel>{{ 'Sub_modl' | translate }}</ng-template>
+
+      <app-quote-getquote-protecta-subscription
+      [quoteProtectaForms]="quoteProtectaForms"
+        (aftersubmit)="aftersubmit($event)"
+        (inputChanged)="CheckSubscpnValidity($event)"
+      ></app-quote-getquote-protecta-subscription>
+    </mat-step>
+
+    <mat-step
+    formGroupName="protectaViewQuoteForms"
+    [stepControl]="quoteProtectaForms.get('protectaViewQuoteForms')!"
+    >
+      <ng-template matStepLabel>{{ 'view_quot' | translate }}</ng-template>
+
+      <app-quote-getquote-protecta-viewquote
+      [quoteProtectaForms]="quoteProtectaForms"
+      ></app-quote-getquote-protecta-viewquote>
+    </mat-step>
+  </mat-horizontal-stepper>
+</form>

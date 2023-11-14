@@ -13,6 +13,7 @@ export class UserService {
 
   decodeToken(token: string) {
     const userInfos: UserModule = jwt_decode(token);
+ 
     const user = {
       nameagent: userInfos.nameagent,
       nameid: userInfos.nameid,

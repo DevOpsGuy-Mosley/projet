@@ -34,6 +34,7 @@ import { QuoteGetquoteAutoViewquoteComponent } from './quote-getquote-auto-viewq
 import { QuoteCreatingConditionsDialogComponent } from './quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
 import { QuoteCustomerStepperComponent } from './quote-customer-stepper/quote-customer-stepper.component';
 import { StandartDialogComponent } from './standart-dialog/standart-dialog.component';
+import { ThousandsSeparatorModule } from '&app/@core/directives';
 
 @NgModule({
   declarations: [
@@ -70,6 +71,7 @@ import { StandartDialogComponent } from './standart-dialog/standart-dialog.compo
     HttpClientModule,
     CustomMaterialModule,
     TableModule,
+    ThousandsSeparatorModule,
     MatTableModule,
     TranslateModule.forRoot({
       loader: {

@@ -7,7 +7,12 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { QuoteGetquoteProtectaViewquoteComponent } from '../quote-getquote-protecta-viewquote/quote-getquote-protecta-viewquote.component';
 import {
@@ -17,21 +22,17 @@ import {
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { LifequotecalcprotServiceService } from '&app/agent-modules/services/lifequotecalcprot-service.service';
 import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
+import { UserService } from '&app/@core/services/user-service';
 
 @Component({
   selector: 'app-quote-getquote-protecta-subscription',
   templateUrl: './quote-getquote-protecta-subscription.component.html',
   styleUrls: ['./quote-getquote-protecta-subscription.component.scss'],
-  providers: [DatePipe,ValidateDateOfBirthService],
+  providers: [DatePipe, ValidateDateOfBirthService],
 })
 export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
   hideRequired = 'true';
   maxDate1: Date = new Date();
-  myFormProtectaSubscription = this.formBuilder.group({
-    genderFormControl: new FormControl(''),
-    initcontrbtnFormControl: new FormControl(''),
-    dob1FormControl: new FormControl(''),
-  });
 
   lifeQuoteProtectarespReq: LifeQuoteProtectarespReq = {
     agentId: 0,
@@ -55,15 +56,20 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
   @Input()
   load: QuoteGetquoteProtectaViewquoteComponent;
 
+  @Input() quoteProtectaForms: FormGroup;
+  protectaSubscriptionFroms: FormGroup;
+
   constructor(
     private CustomerService: CustomerServiceService,
     private formBuilder: FormBuilder,
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private datepipe: DatePipe,
-    private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    public validateDateOfBirthService :ValidateDateOfBirthService
+    public validateDateOfBirthService: ValidateDateOfBirthService
   ) {
+    this.protectaSubscriptionFroms = this.quoteProtectaForms?.get(
+      'protectaSubscriptionFroms'
+    ) as FormGroup;
     this.dateAdapter.setLocale('en-GB');
   }
 
@@ -76,7 +82,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
         this.dobfounddob1formcontrol = false;
       } else {
         this.dobfounddob1formcontrol = true;
-        this.myFormProtectaSubscription.patchValue({
+        this.quoteProtectaForms?.get('protectaSubscriptionFroms')?.patchValue({
           dob1FormControl: this.customdob,
         });
       }
@@ -88,7 +94,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
           'dd-MM-yyyy'
         );
         this.dobfounddob1formcontrol = true;
-        this.myFormProtectaSubscription.patchValue({
+        this.quoteProtectaForms?.get('protectaSubscriptionFroms')?.patchValue({
           dob1FormControl: this.customdob,
         });
       } else {
@@ -96,93 +102,56 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
       }
     } else {
       this.dobfounddob1formcontrol = false;
-      this.myFormProtectaSubscription.patchValue({
+      this.quoteProtectaForms?.get('protectaSubscriptionFroms')?.patchValue({
         dob1FormControl: '',
       });
     }
 
     let maxDate1 = new Date();
     this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
-
-    this.myFormProtectaSubscription.valueChanges.subscribe((form) => {
-      if (form.initcontrbtnFormControl) {
-        this.myFormProtectaSubscription.patchValue(
-          {
-            initcontrbtnFormControl: this.currencypipe.transform(
-              form.initcontrbtnFormControl.replace(/\D/g, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-    });
-
-    this.myFormProtectaSubscription
-      .get('genderFormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormProtectaSubscription
-      .get('initcontrbtnFormControl')
-      ?.setValidators(
-        Validators.compose([
-          Validators.required,
-          this.lifequotecalcprotservice.greaterThanTenLakhValidator(),
-        ])
-      );
-    this.myFormProtectaSubscription
-      .get('dob1FormControl')
-      ?.setValidators([Validators.required]);
-    this.myFormProtectaSubscription.updateValueAndValidity();
-
-    this.myFormProtectaSubscription.valueChanges.subscribe((selectedValue) => {
-      if (this.myFormProtectaSubscription.valid) {
-        this.inputChanged.emit(true);
-      } else {
-        this.inputChanged.emit(false);
-      }
-    });
   }
 
   ngOnDestroy() {
     this.CustomerService.setnavigatio('getquote');
   }
 
-  async onSubmit() {
-    if (this.myFormProtectaSubscription.valid) {
-      if (
-        this.myFormProtectaSubscription.value.gender1FormControl == 'Female'
-      ) {
-        this.lifeQuoteProtectarespReq.genderType = 1;
-      } else if (
-        this.myFormProtectaSubscription.value.gender1FormControl == 'Male'
-      ) {
-        this.lifeQuoteProtectarespReq.genderType = 0;
-      }
+  onSubmit() {
+    const protectaSubscriptionFromsVAlue =
+      this.quoteProtectaForms.value.protectaSubscriptionForms;
+    const genderType =
+      protectaSubscriptionFromsVAlue.gender1FormControl === 'Male' ? 0 : 1;
 
-      const number = Number(
-        this.myFormProtectaSubscription.value.initcontrbtnFormControl.replace(
-          /[^0-9\.]+/g,
-          ''
-        )
-      );
+    const berthOfDate = protectaSubscriptionFromsVAlue.dob1FormControl;
 
-      this.lifeQuoteProtectarespReq.capital_garanti = number;
-      this.lifeQuoteProtectarespReq.dob =
-        this.myFormProtectaSubscription.value.dob1FormControl;
-      let dOB: Date = this.myFormProtectaSubscription.value.dob1FormControl;
-      this.lifeQuoteProtectarespReq.dob =
-        this.datepipe.transform(dOB, 'yyyy-MM-dd') || '';
+    const initcontrbtnFormControl =
+      protectaSubscriptionFromsVAlue.initcontrbtnFormControl;
+
+    if ( protectaSubscriptionFromsVAlue.gender1FormControl == 'Female') {
+      this.lifeQuoteProtectarespReq.genderType = 1;
+    } else if (
+      protectaSubscriptionFromsVAlue.gender1FormControl == 'Male'
+    ) {
+      this.lifeQuoteProtectarespReq.genderType = 0;
     }
+    this.lifeQuoteProtectarespReq.capital_garanti =
+      initcontrbtnFormControl.replace(/[^0-9\.]+/g, '');
 
-    await this.lifequotecalcprotservice
-      .LifeQuoteCalcProt(this.lifeQuoteProtectarespReq)
-      .subscribe(async (data) => {
+    this.lifeQuoteProtectarespReq.dob =
+      this.datepipe.transform(berthOfDate, 'yyyy-MM-dd') || '';
+
+    const protectaData = {
+      agentId: 0,
+      genderType: genderType,
+      capital_garanti: initcontrbtnFormControl.replace(/[^0-9\.]+/g, ''),
+      dob: this.datepipe.transform(berthOfDate, 'yyyy-MM-dd') || '',
+    };
+
+    this.lifequotecalcprotservice
+      .LifeQuoteCalcProt(protectaData)
+      .subscribe((data) => {
         this.lifeQuoteProtectaresp = data;
         if (this.lifeQuoteProtectaresp.apiStatus) {
-          await this.lifequotecalcprotservice.setProtSubDetails(
+          this.lifequotecalcprotservice.setProtSubDetails(
             this.lifeQuoteProtectaresp
           );
           this.aftersubmit.emit(true);

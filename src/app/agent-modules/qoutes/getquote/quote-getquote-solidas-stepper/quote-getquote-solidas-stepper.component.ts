@@ -184,8 +184,8 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     this.subscpnstatus = data;
   }
 
-  aftersubmit(data: any) {
-    if (data == true) {
+  aftersubmit(isSaved: boolean) {
+    if (isSaved) {
       this.childquoteGetquoteSolidasViewquote.onView();
       setTimeout(() => {
         this.myStepper.selectedIndex = 1;

@@ -58,15 +58,15 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit,OnDestroy {
     this.subscpnstatus = data;
   }
 
-  aftersubmit(data: any) {
-    if (data == true) {
+  aftersubmit(isSaved: boolean) {
+    if (isSaved) {
       this.childQuoteGetquoteAutoViewquoteComponent.onView();
       setTimeout(() => { this.myStepper.selectedIndex = 1; }, 1);
     }
   }
 
   SubmitSubscptn(){
-    if (this.subscpnstatus==true) {
+    if (this.subscpnstatus) {
       this.childquoteGetquoteAutoSubscription.onSubmit();
     }
   }

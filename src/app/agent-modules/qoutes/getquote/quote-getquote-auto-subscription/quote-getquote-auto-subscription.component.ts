@@ -631,7 +631,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     }
   }
   async onSubmit() {
-    console.warn('onsubmit');
     if (this.myFormAutoSubscription.valid && this.quotationselection == '1') {
       if (this.myFormAutoSubscription.value.ownershipFormControl == 'Yes') {
         this.inputsMotor.profession = 'COMPANY';
@@ -651,15 +650,13 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
       this.inputsMotor.energie =
         this.myFormAutoSubscription.value.fuelFormControl;
-      console.warn('input', this.inputsMotor);
-      if (this.inputsMotor.energie == 'FUEL') {
+      if (this.inputsMotor.energie === 'FUEL') {
         this.iselectedTaxidex = Number(
           this.myFormAutoSubscription.value.taxFormControl
         );
         let power = MotorPower[this.iselectedTaxidex];
         this.inputsMotor.motorPower = power.toString();
-        console.warn('power', power);
-        if (this.iselectedTaxidex == 11) {
+        if (this.iselectedTaxidex === 11) {
           this.inputsMotor.motorPower = MotorPower.P12_FUEL.toString();
         }
       } else {
@@ -736,19 +733,16 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       this.calcInputsMotor.inputsMotor = this.inputsMotor;
       this.calcInputsMotor.customerEmail =
         sessionStorage.getItem('getquotecustomeremail') || '';
-      console.warn('input', this.calcInputsMotor);
 
       (
         await this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor)
       ).subscribe(async (data) => {
-        console.warn('resp', data);
         this.underwriterMotor = data;
-
         await this.QuoteCalcAutoService.setAutoQuoteCalc(this.underwriterMotor);
         this.aftersubmit.emit(true);
       });
     } else {
-      if (this.myFormAutoSubscription.value.insured1FormControl == 'Yes') {
+      if (this.myFormAutoSubscription.value.insured1FormControl === 'Yes') {
         this.inputsMotorcycle.typeClient = 'LAST_CUSTOMER';
 
         this.inputsMotorcycle.seniority =
@@ -783,15 +777,14 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
           this.calcInputsMotorcycle
         )
       ).subscribe(async (data) => {
-        console.warn('resp', data);
         this.motorcyclequotation = data;
 
         await this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
           this.motorcyclequotation
         );
-        console.log(this.motorcyclequotation);
         this.aftersubmit.emit(true);
       });
+      
     }
   }
 }
