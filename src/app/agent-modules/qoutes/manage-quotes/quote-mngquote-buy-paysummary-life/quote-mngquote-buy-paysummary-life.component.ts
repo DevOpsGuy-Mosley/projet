@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, TrackByFunction } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -36,7 +36,10 @@ import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModule } from '&app/@shares';
 import { UserService } from '&app/@core/services/user-service';
-import { ProductCode, ProductName } from '&app/agent-modules/models';
+import {
+  ProductCode,
+  ProductName,
+} from '&app/agent-modules/models';
 
 @Component({
   selector: 'app-quote-mngquote-buy-paysummary-life',
@@ -180,6 +183,16 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   date: any;
   @Input() quoteManagerSteperForms: FormGroup;
 
+  paymentmethods = [
+    // { value: 'MP001', label: 'MOBILE MONEY' },
+    // { value: 'VISA', label: 'VISA' },
+    // { value: 'Master', label: 'MASTER' },
+    { value: 'MP003', label: 'CHEQUE' },
+    { value: 'MP004', label: 'ESPECE' },
+    // { value: 'MP005', label: 'TPE' },
+    // { value: 'MP005', label: 'bank_transfer' },
+  ];
+
   constructor(
     private quoteservice: QuoteServiceService,
     private dialog: MatDialog,
@@ -196,26 +209,73 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   ngOnInit() {
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
+    if (localStorage.getItem('QUOTE_DETAILS') !== null) {
+      this.viewLifeQuoteResp = JSON.parse(
+        localStorage.getItem('QUOTE_DETAILS')!
+      );
+    }
+
     this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
       paymntFormControl: this.date,
+      offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? '',
     });
 
-    this.viewLifeQuoteResp = this.quoteservice.getLifeQuoteDetails();
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     this.productCodeToNumber = Number(this.productcode);
+
     if (
-      this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
         .haveExistingpolicy &&
-      this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType === 0
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType === 0
     ) {
       this.totalamount =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr + 10000;
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr + 10000;
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr) {
+        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
+          amtFormControl: this.currencypipe.transform(
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr
+              .toString()
+              .replace(/\D/g, '')
+              .replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        });
+      }
+
+      if (
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+          .haveExistingpolicy
+      ) {
+        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
+          totamtFormControl: this.currencypipe.transform(
+            (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr + 10000)
+              .toString()
+              .replace(/\D/g, '')
+              .replace(/^ +/, ''),
+            'CAD',
+            '',
+            '1.0-0',
+            'fr'
+          ),
+        });
+      }
+    } else if (
+      !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+        .haveExistingpolicy &&
+      !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType
+    ) {
+      this.totalamount =
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr + 10000;
+
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr) {
         this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             amtFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -228,12 +288,11 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
           { emitEvent: false }
         );
       }
-
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr + 10000) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr + 10000) {
         this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             totamtFormControl: this.currencypipe.transform(
-              (this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr + 10000)
+              (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr + 10000)
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -247,18 +306,16 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         );
       }
     } else if (
-      !this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
-        .haveExistingpolicy &&
-      !this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType === 1
     ) {
       this.totalamount =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr + 10000;
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav + 10000;
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav) {
         this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             amtFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -271,49 +328,11 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
           { emitEvent: false }
         );
       }
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr + 10000) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav + 10000) {
         this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
           {
             totamtFormControl: this.currencypipe.transform(
-              (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr + 10000)
-                .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-    } else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType === 1) {
-      this.totalamount =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav + 10000;
-
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav) {
-        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
-          {
-            amtFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav
-                .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav + 10000) {
-        this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue(
-          {
-            totamtFormControl: this.currencypipe.transform(
-              (this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav + 10000)
+              (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav + 10000)
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -364,279 +383,269 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     this.minDate.setDate(this.minDate.getDate());
   }
 
-  async Submit() {
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('offername')
-      ?.markAsTouched();
+  paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
+    index,
+    payementMethod
+  ) => payementMethod.value;
 
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('offername')
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('amt')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('amt')
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('memfee')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('memfee')
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('totamt')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('totamt')
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('agencycode')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('agencycode')
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('reeciptid')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('reeciptid')
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('paymnt')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('paymnt')
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('paymentmethod')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('paymentmethod')
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('phoneNo')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('paySummaryForms')
-      ?.get('phoneNo')
-      ?.updateValueAndValidity();
+  handlePaymentSubmited() {
+    this.updateValueAndValidityForm();
 
     let customrId = sessionStorage.getItem('custmrid') || '';
     let quoteid = sessionStorage.getItem('quotid') || '';
+    const paySummaryForms =
+      this.quoteManagerSteperForms?.value?.paySummaryForms;
 
     this.customerReq.customerId = Number(customrId);
-    this.viewLifeQuotesReq.customerEmail = '';
-    this.viewLifeQuotesReq.customerid = customrId.toString();
-    this.viewLifeQuotesReq.quoteid = quoteid.toString();
 
-    (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
-      async (data: any) => {
+    this.viewLifeQuotesReq = {
+      quoteid: quoteid.toString() ?? '',
+      customerid: customrId.toString() ?? '',
+      customerEmail: '',
+      agentcode: '',
+    };
+
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .subscribe((data: CustomerResp) => {
         this.customerResp = data;
         if (this.customerResp.apistatus) {
-          (
-            await this.quoteservice.LifeQuotesView(this.viewLifeQuotesReq)
-          ).subscribe(async (data) => {
-            this.viewLifeQuoteResp = data;
-            if (this.viewLifeQuoteResp.apistatus) {
-              const formsValues =
-                this.quoteManagerSteperForms?.value?.buySummaryForms;
+          this.quoteservice
+            .LifeQuotesView(this.viewLifeQuotesReq)
+            .subscribe((data) => {
+              this.viewLifeQuoteResp = data;
 
-              if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
-                this.getPolicyContractnoLifeReq = JSON.parse(
-                  this.quoteBuyServiceService.g_fnGetsolidasbuyreq()
-                );
-              } else if (
-                this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES
-              ) {
-                this.getPolicyContractnoLifeReq = JSON.parse(
-                  this.quoteBuyServiceService.g_fnGetetudessbuyreq()
-                );
-              } else if (
-                this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE
-              ) {
-                this.getPolicyContractnoLifeReq = JSON.parse(
-                  this.quoteBuyServiceService.g_fnGetretraitebuyreq()
-                );
-              }
-              this.getPolicyContractnoLifeReq.subscriptionProductType = 0;
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.amount =
-                this.totalamount;
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.status =
-                'SUCCESS';
-
-              this.getPolicyContractnoLifeReq.customerEmail =
-                this.customerResp.customerdetails.emailId;
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.subscriberEmail =
-                this.customerResp.customerdetails.emailId;
-
-              this.getPolicyContractnoLifeReq.productCode =
-                sessionStorage.getItem('prodtcode') || '';
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.planCode =
-                Number(this.viewLifeQuoteResp.plancode);
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.bankCode =
-                'CI001';
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.bankBranchCode =
-                '10001';
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.accountNumber =
-                '01234567891234';
-
-              this.getPolicyContractnoLifeReq.quoteid =
-                sessionStorage.getItem('quotid') || '';
-
-              if (
-                this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
-                  .haveExistingpolicy
-              ) {
-                this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.monthlyContribution =
-                  this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr;
-              } else {
-                this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.monthlyContribution =
-                  this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr;
-              }
-
-              let payDate: Date = formsValues?.paymntFormControl 
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.date =
-                this.datepipe.transform(payDate, 'yyyy-MM-dd') || '';
-
-              if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
-                this.quoteBuyServiceService.g_fnSetsolidasbuyreq(
-                  JSON.stringify(this.getPolicyContractnoLifeReq)
-                );
-              } else if (
-                this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES
-              ) {
-                this.quoteBuyServiceService.g_fnSetetudessbuyreq(
-                  JSON.stringify(this.getPolicyContractnoLifeReq)
-                );
-              } else if (
-                this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE
-              ) {
-                this.quoteBuyServiceService.g_fnSetretraitebuyreq(
-                  JSON.stringify(this.getPolicyContractnoLifeReq)
-                );
-              }
-
-              this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode = formsValues?.paymentmethodFormControl
-
-              if (
-                formsValues?.paymentmethodFormControl === 'MP001' ||
-                formsValues?.paymentmethodFormControl === 'Master' ||
-                formsValues?.paymentmethodFormControl === 'VISA'
-              ) {
-                this.getSycapaycontentReq.amount = this.totalamount;
-
-                this.getSycapaycontentReq.customerEmail =
-                  this.customerResp.customerdetails.emailId;
-
-                this.getSycapaycontentReq.mobileNo =
-                formsValues?.phoneNoFormControl
-
+              if (this.viewLifeQuoteResp.apistatus) {
                 if (
-                  formsValues?.paymentmethodFormControl === 'MP001'
+                  paySummaryForms?.paymentmethod === 'MP001' ||
+                  paySummaryForms?.paymentmethod === 'Master' ||
+                  paySummaryForms?.paymentmethod === 'VISA'
                 ) {
-                  this.getSycapaycontentReq.paymentMethodType = 0;
-                } else if (
-                  formsValues?.paymentmethodFormControl  === 'VISA'
-                ) {
-                  this.getSycapaycontentReq.paymentMethodType = 2;
-                  this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =
-                    'MP002';
-                } else {
-                  this.getSycapaycontentReq.paymentMethodType = 3;
-                  this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =
-                    'MP002';
-                }
-                this.getSycapaycontentReq.subscriptionProductType = 0;
-                this.getSycapaycontentReq.productCode = this.productcode;
+                  this.quoteBuyServiceService
+                    .GetSycapaycontent(this.getSecapaycontentData())
+                    .subscribe((data) => {
+                      this.getSycapaycontentResp = data;
+                      if (this.getSycapaycontentResp.apiStatus) {
+                        this.quoteBuyServiceService.setSycapaycontentRespValue(
+                          this.getSycapaycontentResp
+                        );
 
-                this.getSycapaycontentReq.serializeContents = JSON.stringify(
-                  this.getPolicyContractnoLifeReq
-                );
-
-                this.quoteBuyServiceService.setSycapaycontentReqValue(
-                  this.getSycapaycontentReq
-                );
-
-                (
-                  await this.quoteBuyServiceService.GetSycapaycontent(
-                    this.getSycapaycontentReq
-                  )
-                ).subscribe(async (data) => {
-                  this.getSycapaycontentResp = data;
-
-                  if (this.getSycapaycontentResp.apiStatus) {
-                    this.quoteBuyServiceService.setSycapaycontentRespValue(
-                      this.getSycapaycontentResp
-                    );
-
-                    this.dialog.open(DlgCommonPaymentComponent, {
-                      height: '60%',
-                      width: '60%',
+                        this.dialog.open(DlgCommonPaymentComponent, {
+                          height: '60%',
+                          width: '60%',
+                        });
+                      }
                     });
-                  }
-                });
-              } else {
-                (
-                  await this.quoteBuyServiceService.BuyLife(
-                    this.getPolicyContractnoLifeReq
-                  )
-                ).subscribe(async (data) => {
-                  this.getPolicyContractNoResp = data;
-                  if (this.getPolicyContractNoResp.apiStatus) {
-                    this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
+                } else {
+                  this.quoteBuyServiceService
+                    .BuyLife(this.handleformatBuyLifeData())
+                    .subscribe(async (data) => {
+                      this.getPolicyContractNoResp = data;
+                      if (this.getPolicyContractNoResp.apiStatus) {
+                        this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
 
-                    sessionStorage.setItem(
-                      'policynum',
-                      this.getPolicyContractNoResp.contractNumber
-                    );
-                  }
-                });
+                        sessionStorage.setItem(
+                          'policynum',
+                          this.getPolicyContractNoResp.contractNumber
+                        );
+                      }
+                    });
+                }
               }
-            }
-          });
+            });
         }
-      }
-    );
+      });
+  }
+
+  updateValueAndValidityForm() {
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('offername')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('offername')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('amt')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('amt')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('memfee')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('memfee')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('totamt')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('totamt')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('agencycode')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('agencycode')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('reeciptid')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('reeciptid')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('paymnt')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('paymnt')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('paymentmethod')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('paymentmethod')
+      ?.updateValueAndValidity();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('phoneNo')
+      ?.markAsTouched();
+
+    this.quoteManagerSteperForms
+      .get('paySummaryForms')
+      ?.get('phoneNo')
+      ?.updateValueAndValidity();
+  }
+
+  getSecapaycontentData() {
+    const paySummaryForms =
+      this.quoteManagerSteperForms?.value?.paySummaryForms;
+
+    const data = {
+      customerEmail: this.customerResp?.customerdetails?.emailId || '',
+      productCode: this.productcode || '',
+      serializeContents: this.getSycapaycontentReq?.serializeContents ?? '',
+      amount: this.totalamount ?? 0,
+      mobileNo: paySummaryForms?.phoneNo ?? '',
+      subscriptionProductType: SubscriptionProductType.Life ?? 0,
+      paymentMethodType: paySummaryForms?.paymentmethod,
+    };
+    return data;
+  }
+
+  handleformatBuyLifeData() {
+    const formsValues = this.quoteManagerSteperForms?.value?.buySummaryForms;
+    const paySummaryForms =
+      this.quoteManagerSteperForms?.value?.paySummaryForms;
+
+    let artblBenificiary = [];
+    if (sessionStorage.getItem('arbenificiarylife')) {
+      artblBenificiary = JSON.parse(
+        sessionStorage.getItem('arbenificiarylife')!
+      );
+    }
+
+    const fromData = {
+      customerEmail: this.customerResp?.customerdetails?.emailId || '',
+      productCode: this.productcode || '',
+      quoteid: sessionStorage.getItem('quotid') || '',
+      buypolicyDocuments: {
+        files: [
+          this.quoteManagerSteperForms?.value?.personalInfoForms.uploaddoc,
+        ],
+        sign: formsValues.sign,
+      },
+      subscriptionProductType:
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+          .subscriptionType ?? 0,
+      lifeSubscriptionRequest: {
+        subscriberEmail: this.customerResp?.customerdetails?.emailId || '',
+        planCode:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+            .plancode ?? 0,
+        bankCode: 'CI001',
+        bankBranchCode: '10001',
+        accountNumber: '01234567891234',
+        monthlyContribution:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+            .curntMonthContribution ?? 0,
+        annualDeathPremium:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium ?? 0,
+        guaranteedCapital: Number(sessionStorage.getItem('guarancaptl')) ?? 0,
+        periodicity: formsValues.paymntfreqFormControl ?? '',
+        durationOfContribution:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalculatedValuesObj
+            .duree_garDC_restante ?? 0,
+        retirementAge:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+            .retirementAge ?? '',
+        insureds: [
+          {
+            identityDocumentCode: formsValues.docnoFormControl,
+            principal: true,
+            sign: formsValues.sing,
+            bloodPressure:
+              this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
+                ?.insureds?.[0]?.bloodPressure ?? '',
+            weight: formsValues.weightFormControl ?? 0,
+            height: formsValues.heightFormControl ?? 0,
+            birthdate: this.customerResp?.customerdetails?.dob,
+            email: this.customerResp?.customerdetails.emailId,
+            phone: this.customerResp?.customerdetails.phoneNumber,
+            lastname: formsValues?.lastnameFormControl,
+            firstname: formsValues?.firstnameFormControl,
+            title: formsValues?.titleFormControl,
+            gender: formsValues?.genderFormControl,
+            identityDocumentNumber: formsValues?.iddocFormControl,
+            healthResponses:
+              this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
+                ?.insureds?.[0]?.healthResponses,
+          },
+        ],
+        beneficiaries: artblBenificiary,
+        payment: {
+          paymentID: paySummaryForms?.reeciptid,
+          amount: this.totalamount ?? 0,
+          date:
+            this.datepipe.transform(paySummaryForms.paymnt, 'yyyy-MM-dd') ?? '',
+          status: 'SUCCESS',
+          channelCode: paySummaryForms.paymentmethod ?? '',
+        },
+        representativeAgentCode: paySummaryForms.agencycode ?? '',
+      },
+    };
+    return fromData;
   }
 }

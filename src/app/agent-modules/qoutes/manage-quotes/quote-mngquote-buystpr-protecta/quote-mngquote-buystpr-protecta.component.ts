@@ -3,15 +3,11 @@ import { MatStepper } from '@angular/material/stepper';
 import { MessageService } from 'primeng/api';
 import { QuoteMngquoteBuyAgentinfoComponent } from '../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component';
 import { QuoteMngquoteBuyBenfdtlsComponent } from '../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component';
-import { QuoteMngquoteBuyContinfoComponent } from '../quote-mngquote-buy-continfo/quote-mngquote-buy-continfo.component';
-import { QuoteMngquoteBuyMedicdtlsComponent } from '../quote-mngquote-buy-medicdtls/quote-mngquote-buy-medicdtls.component';
-import { QuoteMngquoteBuyPaysummaryLifeComponent } from '../quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component';
 import { QuoteMngquoteBuyProtectaContinfoComponent } from '../quote-mngquote-buy-protecta-continfo/quote-mngquote-buy-protecta-continfo.component';
 import { QuoteMngquoteBuyProtectaMedicdtlsComponent } from '../quote-mngquote-buy-protecta-medicdtls/quote-mngquote-buy-protecta-medicdtls.component';
 import { QuoteMngquoteBuyProtectaPaysumaryComponent } from '../quote-mngquote-buy-protecta-paysumary/quote-mngquote-buy-protecta-paysumary.component';
 import { QuoteMngquoteBuyProtectaSummaryComponent } from '../quote-mngquote-buy-protecta-summary/quote-mngquote-buy-protecta-summary.component';
 import { QuoteMngquoteBuyPrsnlinfoComponent } from '../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component';
-import { QuoteMngquoteBuySummaryComponent } from '../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
@@ -207,8 +203,9 @@ export class QuoteMngquoteBuystprProtectaComponent implements OnInit {
         'ddnPulmonaryDisease':[''],
         'ddnHiv': [''],
         'beneficiary': [''],
-        'accpt': [''],
-        'signatureField': [''],
+        'accptFormControl': [''],
+        'signatureField': [null],
+        'sing':['']
       }),
 
       'paySummaryForms': this.fb.group({

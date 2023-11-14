@@ -71,20 +71,20 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent implements OnInit {
   hideRequired: boolean = true;
 
   myFormAddBenef = this.formBuilder.group({
-    firstnameFormControl: new FormControl('', [Validators.required]),
-    lastnameFormControl: new FormControl('', [Validators.required]),
-    genderFormControl: new FormControl('', [Validators.required]),
-    dobFormControl: new FormControl('', [Validators.required]),
-    relationFormControl: new FormControl('', [Validators.required]),
-    beneficyFormControl: new FormControl('', [Validators.required]),
-    emailFormControl: new FormControl('', [
+    firstnameFormControl:['',Validators.required],
+    lastnameFormControl:['',Validators.required],
+    genderFormControl: ['',Validators.required],
+    dobFormControl:['',Validators.required],
+    relationFormControl: ['',Validators.required],
+    beneficyFormControl: ['',Validators.required],
+    emailFormControl:['', [
       Validators.required,
       Validators.email,
-    ]),
-    phoneFormControl: new FormControl('', [
+    ]],
+    phoneFormControl: ['', [
       Validators.required,
       Validators.pattern('[0-9]\\d{9}'),
-    ]),
+    ]],
   });
 
   constructor(

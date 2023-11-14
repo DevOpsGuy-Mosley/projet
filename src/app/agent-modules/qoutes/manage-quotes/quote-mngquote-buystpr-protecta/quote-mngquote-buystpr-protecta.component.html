@@ -1,6 +1,7 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
-<mat-horizontal-stepper
+<form id="quote-manager-steper-forms"  id="quote-manager-steper-forms" [formGroup]="quoteManagerSteperForms">
+  <mat-horizontal-stepper
   #stepper
   [selectedIndex]="this.selectedIndex"
   style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
@@ -45,3 +46,5 @@
     <app-quote-mngquote-buy-protecta-paysumary></app-quote-mngquote-buy-protecta-paysumary>
   </mat-step>
 </mat-horizontal-stepper>
+</form>
+

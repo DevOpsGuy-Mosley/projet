@@ -1,6 +1,6 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
-<div [formGroup]="quoteManagerSteperForms">
+<div id='buy-summary-forms' [formGroup]="quoteManagerSteperForms">
   <div>
     <mat-accordion multi>
       <mat-expansion-panel class="color">
@@ -21,7 +21,7 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="buySummaryForms">
+          <mat-form-field class="col-lg-12" appearance="fill" formGroupName="buySummaryForms">
             <mat-label>Code agent</mat-label>
             <input class="color" matInput formControlName="agentFormControl" readonly />
           </mat-form-field>
@@ -256,8 +256,9 @@
     <label>{{ "ur_sign" | translate }}</label>
   </div>
   <div style="margin-top: 15px"></div>
+
   <div class="row m-0 flex-fill" formGroupName="buySummaryForms">
-    <mat-radio-group (change)="onChange($event)" formControlName="accpt" readonly>
+    <mat-radio-group (change)="onChange($event)" formControlName="accptFormControl" readonly>
       <mat-radio-button class="radio-option" value="1" [checked]="true">
         {{ "sign_here" | translate }}
       </mat-radio-button>
@@ -269,14 +270,13 @@
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill">
-    <div class="col-md-4" *ngIf="this.signselection == '1'"  formGroupName="buySummaryForms">
-      <!-- <signature-pad  (change)="onSignChange($event)" #signature style="background-color: white;" [options]="this.signaturePadOptions" ></signature-pad> -->
+    <div class="col-md-4 " *ngIf="this.signselection == '1'">
       <signature-pad
-      formControlName="signatureField"
-        (drawStart)="signPadDraw(signature)"
-        #signature
+      #signature
         style="background-color: white"
         [options]="this.signaturePadOptions"
+         (drawStart)="drawStart($event)" 
+        (drawEnd)="drawComplete($event)"
       ></signature-pad>
       <button
         mat-flat-button
@@ -296,10 +296,10 @@
     *ngIf="this.signselection == '2'"
   >
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill"  formGroupName="buySummaryForms">
         <mat-label> {{ "upload_sgn" | translate }}</mat-label>
         <mat-toolbar>
-          <input matInput [value]="this.signfilename" readonly name="File" />
+          <input matInput [value]="this.signfilename" readonly name="File"  formControlName="signatureField"/>
           <img src="assets/images/upload.svg" />
         </mat-toolbar>
         <input
@@ -315,7 +315,7 @@
     style="margin-left: 1em; margin-top: 2em"
     *ngIf="this.sign || this.upload"
   >
-    <div class="row m-0 flex-fill" style="background-color: transparent">
+    <div class="row m-0 flex-fill" formGroupName="buySummaryForms" style="background-color: transparent">
       <mat-checkbox
         class="example-margin label2 col-md-3"
         #checkaccept
@@ -333,7 +333,7 @@
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview col-md-1"
+      class="previousbtn col-md-1"
       style="margin-top: 5%"
     >
       {{ "previs" | translate }}
@@ -344,18 +344,20 @@
       matStepperNext
       class="nextbtn col-md-1"
       style="margin-top: 5%"
+      [disabled]="!this.isAccepted"
       (click)="onSubmitSumary()"
     >
       {{ "next" | translate }}
     </button>
     <button
       mat-flat-button
-      *ngIf="this.cancervalue"
+      [disabled]="true"
+      *ngIf="this.isAccepted"
       class="nextbtn col-md-1"
       style="margin-top: 5%"
       (click)="onSubmitConclude()"
     >
-      Conclude
+    {{ "conclude" | translate }}
     </button>
   </div>
 </div>

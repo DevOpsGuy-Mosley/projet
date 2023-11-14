@@ -115,7 +115,7 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit {
 
   async handleSave() {
     if (this.childQuoteMngquoteBuyPaysummaryLife) {
-      this.childQuoteMngquoteBuyPaysummaryLife.Submit();
+      this.childQuoteMngquoteBuyPaysummaryLife.handlePaymentSubmited();
     }
   }
 
@@ -179,8 +179,9 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit {
         'ddnPulmonaryDisease':[''],
         'ddnHiv': [''],
         'beneficiary': [''],
-        'accpt': [''],
-        'signatureField': [''],
+        'accptFormControl': [''],
+        'signatureField': [null],
+        'sing':['']
       }),
 
       'paySummaryForms': this.fb.group({

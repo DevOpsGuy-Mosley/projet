@@ -195,4 +195,26 @@ else
 
  }
 
+ btnBenfDtls(){
+
+  if(this.artblBenificiary.length>0)
+  {
+    sessionStorage.setItem('setornot',"true");
+  
+  }
+  else
+  {  sessionStorage.setItem('setornot',"false");
+  
+  
+  }
+    this.apinamerq=JSON.parse( sessionStorage.getItem('apabuyreq')||'');
+    this.apinamerq.inputAPA.beneficiaries=this.artblBenificiary;
+    this.apinamerq.inputAPA.typeBeneficiaire=this.myFormBuyBenfDtls.value.selctbenfFormControl;
+  
+    sessionStorage.setItem('apabuyreq', JSON.stringify(this.apinamerq));
+    console.log("benfapareq",this.apinamerq);
+  
+   }
+  
+
 }

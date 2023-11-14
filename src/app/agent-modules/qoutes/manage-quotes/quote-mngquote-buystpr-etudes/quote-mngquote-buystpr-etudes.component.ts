@@ -1,7 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
-import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { QuoteMngquoteBuyAgentinfoComponent } from '../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component';
 import { QuoteMngquoteBuyBenfdtlsComponent } from '../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component';
@@ -58,23 +56,23 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.handleQuoteEtudeForms()
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     this.productcodeToNumber = Number(this.productcode)
 
-    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS && sessionStorage?.getItem('buysolidas')) {
       this.customer= JSON?.parse(
         sessionStorage?.getItem('buysolidas') || ''
       );
-
-    } else if (this.productcodeToNumber ===ProductCode.AZ_ASSUR_ETUDES) {
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES && sessionStorage?.getItem('buyetudes')) {
       this.customer = JSON?.parse(sessionStorage?.getItem('buyetudes') || '');
 
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&  sessionStorage?.getItem('buyretraite') ) {
       this.customer = JSON?.parse(
         sessionStorage?.getItem('buyretraite') || ''
       );
 
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT) {
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&  sessionStorage?.getItem('buyprotecta')) {
       this.customer = JSON?.parse(
         sessionStorage?.getItem('buyprotecta') || ''
       );
@@ -160,7 +158,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
 
   async handleSave() {
     if (this.childQuoteMngquoteBuyPaysummaryLife) {
-      this.childQuoteMngquoteBuyPaysummaryLife.Submit();
+      this.childQuoteMngquoteBuyPaysummaryLife.handlePaymentSubmited();
     }
   }
 
@@ -176,9 +174,8 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
     const personalInfoFormsValues = this.quoteManagerSteperForms?.value?.personalInfoForms
     const contractInfoFormsValues = this.quoteManagerSteperForms?.value?.contractInfoForms
     const healthDetailsFormsValues = this.quoteManagerSteperForms?.value?.healthDetailsForms
-    const beneficiaryInfoFormsValues = this.quoteManagerSteperForms?.value?.contractInfoForms
+    const beneficiaryInfoFormsValues = this.quoteManagerSteperForms?.value?.beneficiaryInfoForms
 
-   console.log('healthDetailsFormsValues',healthDetailsFormsValues)
     this.quoteManagerSteperForms.get('buySummaryForms')?.patchValue({
       agentFormControl:agentInfoFormsValues?.agentcode??"",
       titleFormControl: personalInfoFormsValues.title|| '',
@@ -188,7 +185,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
       dobFormControl: this.customer.dob || '',
       iddocFormControl: personalInfoFormsValues.iddoc || '',
       docnoFormControl: personalInfoFormsValues.docno || '',
-      uploaddocFormControl: personalInfoFormsValues.uploaddoc|| '',
+      uploaddocFormControl: personalInfoFormsValues.uploaddoc.name || '',
       paymntfreqFormControl: contractInfoFormsValues.paymentfreq|| '',
       amountFormControl:contractInfoFormsValues.payableamt|| '',
       heightFormControl: healthDetailsFormsValues.numHeight || '',
@@ -200,8 +197,9 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
       ddnPulmonaryDisease: healthDetailsFormsValues.pulmonarydisease|| '',
       ddnHiv: healthDetailsFormsValues.ddnHiv || '',
       benfFormControl: beneficiaryInfoFormsValues.beneficiary || '',
+      signatureField:[],
+      sign:''
     });
-    console.log('this.quoteManagerSteperForms.value ==>//',this.quoteManagerSteperForms.value)
   }
 
 
@@ -238,7 +236,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
         'commondisease': [''],
         'ddnPulmonryDisease': [''],
         'pulmonarydisease': [''],
-        
       }),
 
       'beneficiaryInfoForms': this.fb.group({
@@ -264,9 +261,10 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
         'ddnCommonDisease': [''],
         'ddnPulmonaryDisease':[''],
         'ddnHiv': [''],
-        'beneficiary': [''],
-        'accpt': [''],
-        'signatureField': [''],
+        'benfFormControl': [''],
+        'accptFormControl': [''],
+        'signatureField': [null],
+        'sign':['']
       }),
 
       'paySummaryForms': this.fb.group({
@@ -279,6 +277,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
         'paymnt': [''],
         'paymentmethod': [''],
         'phoneNo': [''],
+        'operatorfee':['']
       }),
     });
 

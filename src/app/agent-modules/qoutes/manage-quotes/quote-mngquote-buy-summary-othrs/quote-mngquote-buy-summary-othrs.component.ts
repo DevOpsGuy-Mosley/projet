@@ -315,8 +315,8 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
       this.myFormBuySummary.patchValue({
         // agentFormControl: this.agentDtls.codedp,
         titleFormControl: sessionStorage.getItem("title") || "",
-        firstnameFormControl: this.customerResp.customerdetails.firstName,
-        lastnameFormControl: this.customerResp.customerdetails.lastName,
+        firstnameFormControl: this.customerResp?.customerdetails.firstName,
+        lastnameFormControl: this.customerResp?.customerdetails.lastName,
         genderFormControl: sessionStorage.getItem("gender") || "",
         dobFormControl: sessionStorage.getItem("dob") || "",
         iddocFormControl: sessionStorage.getItem("iddoc") || "",

@@ -171,7 +171,9 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
 
 
 
+  btnCntrctDtls() {
+    this.apinamerq = JSON.parse(sessionStorage.getItem('apabuyreq') || '');
 
-
+  }
 
 }

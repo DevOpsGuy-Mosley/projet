@@ -112,31 +112,6 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
   pulmonarydiseasevalidation: boolean = false;
   hivdiseasevalidation: boolean = false;
 
-  fGmedicDtls = this.formBuilder.group({
-    numHeight: new FormControl(
-      '',
-      Validators.compose([
-        Validators.minLength(1),
-        Validators.maxLength(3),
-        Validators.pattern('^[0-9]*$'),
-      ])
-    ),
-    numWeight: new FormControl(
-      '',
-      Validators.compose([
-        Validators.minLength(1),
-        Validators.maxLength(3),
-        Validators.pattern('^[0-9]*$'),
-      ])
-    ),
-    numBP: new FormControl(''),
-    ddnCancer: new FormControl(''),
-    ddnHeartDisease: new FormControl(''),
-    ddnSelectHeartDisease: new FormControl(''),
-    ddnCommonDisease: new FormControl(''),
-    ddnPulmonryDisease: new FormControl(''),
-    ddnHiv: new FormControl(''),
-  });
 
   strCancer: string;
   strHeartDisease: string;
@@ -157,21 +132,21 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       numHeight: '',
       numWeight: '',
       numBP:  '',
-      ddnCancer:  '',
-      ddnHeartDisease:  '',
-      ddnSelectHeartDisease: '',
-      ddnCommonDisease:'',
-      commondisease:'',
-      ddnPulmonryDisease:'',
-      pulmonarydisease:'',
-      ddnHiv:'',
+      ddnCancer:  'No',
+      ddnHeartDisease:  'No',
+      ddnSelectHeartDisease: 'No',
+      ddnCommonDisease:'No',
+      commondisease:'No',
+      ddnPulmonryDisease:'No',
+      pulmonarydisease:'No',
+      ddnHiv:'No',
     });
   }
 
 
   ddnCancerChange(value: string) {
     this.cancervalue = value;
-    sessionStorage.setItem('cancervalue', JSON.stringify(this.cancervalue));
+    sessionStorage.setItem('cancervalue', JSON.stringify(this.cancervalue)??'');
     this.cancervalidation = true;
     if (
       this.cancervalidation  &&
@@ -211,7 +186,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
     }
   }
   heartDiseaseSelection() {
-    this.strHeartDisease = this.fGmedicDtls.value.ddnSelectHeartDisease;
+ 
 
     this.quotebuyService.setHeartDiseaseData(this.strHeartDisease);
   }
@@ -399,7 +374,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
 
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     const productcodeToNumber = Number(this.productcode)
-    if (productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&  this.quotebuyService.g_fnGetsolidasbuyreq()!==null) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetsolidasbuyreq()
       );
@@ -407,9 +382,6 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       this.insureddata =
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
 
-      this.insureddata.bloodPressure = this.fGmedicDtls.value.numBP;
-      this.insureddata.height = Number(this.fGmedicDtls.value.numHeight);
-      this.insureddata.weight = Number(this.fGmedicDtls.value.numWeight);
       this.insureddata.healthResponses = [];
       this.insureddata.healthResponses = this.arhealthresp;
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds = [];
@@ -419,7 +391,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       this.quotebuyService.g_fnSetsolidasbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
+    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&   this.quotebuyService.g_fnGetetudessbuyreq()!==null) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
       );
@@ -427,9 +399,6 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       this.insureddata =
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
 
-      this.insureddata.bloodPressure = this.fGmedicDtls.value.numBP;
-      this.insureddata.height = Number(this.fGmedicDtls.value.numHeight);
-      this.insureddata.weight = Number(this.fGmedicDtls.value.numWeight);
       this.insureddata.healthResponses = [];
       this.insureddata.healthResponses = this.arhealthresp;
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds = [];

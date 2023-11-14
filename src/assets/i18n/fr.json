@@ -1124,5 +1124,7 @@
     "page_No_available_message":"Non disponible",
     "total_claims_submited":"Total des réclamations soumises",
     "agent_total_claims_submited":"Total des demandes des agent soumises",
-    "agent_claims_submited":"Demandes des agent soumises"
+    "agent_claims_submited":"Demandes des agent soumises",
+    "consular_card":"Carte consulaire",
+    "BuyQuotesEtudes":"AZ ASSUR ETUDES"
 }

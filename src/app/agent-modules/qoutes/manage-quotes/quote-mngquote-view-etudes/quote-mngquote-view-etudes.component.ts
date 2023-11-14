@@ -179,16 +179,16 @@ console.log(this.viewLifeQuoteResp);
 
    
 
-    if(this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr!=0 && this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr !=0 && this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 0){
+    if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr!=0 && this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr !=0 && this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 0){
 
 
       this.exstpolicy = true;
 
         let gender: string = '';
-        if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Male) {
+        if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
           gender = "Masculin";
         }
-        else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Female) {
+        else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female) {
           gender = "Féminin";
         }
 
@@ -206,110 +206,110 @@ console.log(this.viewLifeQuoteResp);
           plan = "500 000 F par an sur 7 ans"
         }
 
-        let remaining: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingYears + " Ans " + this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingMonths + " Mois "
+        let remaining: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears + " Ans " + this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths + " Mois "
 
-        let loading: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.loadingrate * 100 + "%"
+        let loading: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + "%"
 
-        let revaluation: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.revaluationrate * 100 + "%"
+        let revaluation: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + "%"
 
         
-        if(this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr){
+        if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr){
           this.myFormEtudesViewQuote.patchValue({
-            currentcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+            currentcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
           },{emitEvent: false});
       }
 
-      if(this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr){
+      if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr){
         this.myFormEtudesViewQuote.patchValue({
-          newcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+          newcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
         },{emitEvent: false});
     }
 
-    if(this.viewLifeQuoteResp.lifeQuoteCalcObj.contrDifference){
+    if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference){
       this.myFormEtudesViewQuote.patchValue({
-        difference1FormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.contrDifference.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+        difference1FormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
       },{emitEvent: false});
   }
 
-  if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr){
+  if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr){
     this.myFormEtudesViewQuote.patchValue({
-      withcurrentcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+      withcurrentcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
     },{emitEvent: false});
 }
 
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthNewContr){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr){
   this.myFormEtudesViewQuote.patchValue({
-    withnewcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthNewContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+    withnewcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
   },{emitEvent: false});
 }
 
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavDifference){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference){
 this.myFormEtudesViewQuote.patchValue({
-  difference2FormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavDifference.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+  difference2FormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
 },{emitEvent: false});
 }
 
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr){
 this.myFormEtudesViewQuote.patchValue({
-withcurrentcontrbn2FormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+withcurrentcontrbn2FormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
 },{emitEvent: false});
 }
 
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthNewContr){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr){
 this.myFormEtudesViewQuote.patchValue({
-withnewcontrbn2FormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthNewContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+withnewcontrbn2FormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
 },{emitEvent: false});
 }
 
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationDifference){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference){
 this.myFormEtudesViewQuote.patchValue({
-difference3FormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationDifference.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+difference3FormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
 },{emitEvent: false});
 }
 
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium){
 this.myFormEtudesViewQuote.patchValue({
-deathFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+deathFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
 },{emitEvent: false});
 }
 
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract){
   this.myFormEtudesViewQuote.patchValue({
-    termFormControl: this.datePipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract, 'dd-MM-yyyy')})
+    termFormControl: this.datePipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract, 'dd-MM-yyyy')})
 }
 
 
         
       this.myFormEtudesViewQuote.patchValue({
-        productFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.product,
+        productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
         planFormControl: plan,
-        // currentcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr,
-        // newcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr,
-        // difference1FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.contrDifference,
-        // withcurrentcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr,
-        // withnewcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthNewContr,
-        // difference2FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavDifference,
-        // withcurrentcontrbn2FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr,
-        // withnewcontrbn2FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthNewContr,
-        // difference3FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationDifference,
+        // currentcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr,
+        // newcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr,
+        // difference1FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference,
+        // withcurrentcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
+        // withnewcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr,
+        // difference2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference,
+        // withcurrentcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
+        // withnewcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr,
+        // difference3FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.actualAge,
-        // deathFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium,
-        // termFormControl:new Date( this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract),
+        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
+        // termFormControl:new Date( this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract),
         monthFormControl: remaining,
         loadingFormControl: loading,
         revaluationFormControl: revaluation
       });
     }
-    else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr != 0 && this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 0) {
+    else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr != 0 && this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 0) {
 
       this.exstpolicy = false;
 
       let gender: string = '';
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Male) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
         gender = "Masculin";
       }
-      else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Female) {
+      else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female) {
         gender = "Féminin";
       }
 
@@ -327,38 +327,38 @@ if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract){
         plan = "500 000 F par an sur 7 ans"
       }
 
-      let remaining: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingYears + " Ans " + this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingMonths + " Mois "
+      let remaining: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears + " Ans " + this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths + " Mois "
 
-      let loading: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.loadingrate * 100 + "%"
+      let loading: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + "%"
 
-      let revaluation: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.revaluationrate * 100 + "%"
+      let revaluation: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + "%"
 
-      if(this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr){
+      if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr){
         this.myFormEtudesViewQuote.patchValue({
-          contrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+          contrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
         },{emitEvent: false});
     }
 
-    if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr){
+    if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr){
       this.myFormEtudesViewQuote.patchValue({
-        termsavingsFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+        termsavingsFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
       },{emitEvent: false});
   }
 
-  if(this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr){
+  if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr){
     this.myFormEtudesViewQuote.patchValue({
-      totalcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+      totalcontrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
     },{emitEvent: false});
 }
 
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium){
   this.myFormEtudesViewQuote.patchValue({
-    deathFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+    deathFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
   },{emitEvent: false});
 }
-if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract){
+if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract){
   this.myFormEtudesViewQuote.patchValue({
-    termFormControl: this.datePipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract, 'dd-MM-yyyy')})
+    termFormControl: this.datePipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract, 'dd-MM-yyyy')})
 }
 
 
@@ -366,15 +366,15 @@ if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract){
     this.myFormEtudesViewQuote.patchValue({
 
 
-      productFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.product,
+      productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
       planFormControl: plan,
-      // contrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr,
-      // termsavingsFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr,
-      // totalcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr,
+      // contrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr,
+      // termsavingsFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
+      // totalcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
       genderFormControl: gender,
-      ageFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.actualAge,
-      // deathFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium,
-      // termFormControl:new Date( this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract),
+      ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+      // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
+      // termFormControl:new Date( this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract),
       monthFormControl: remaining,
       loadingFormControl: loading,
       revaluationFormControl: revaluation
@@ -382,15 +382,15 @@ if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract){
 
     }
 
-    else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 1) {
+    else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 1) {
 
       this.exstpolicy = false;
       this.radioselection = false;
       let gender: string = '';
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Male) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
         gender = "Masculin";
       }
-      else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Female) {
+      else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female) {
         gender = "Féminin";
       }
 
@@ -408,33 +408,33 @@ if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract){
         plan = "500 000 F par an sur 7 ans"
       }
 
-      let remaining: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingYears + " Ans " + this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingMonths + " Mois "
+      let remaining: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears + " Ans " + this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths + " Mois "
 
-      let loading: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.loadingrate * 100 + "%"
+      let loading: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + "%"
 
-      let revaluation: string = this.viewLifeQuoteResp.lifeQuoteCalcObj.revaluationrate * 100 + "%"
+      let revaluation: string = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + "%"
 
       
-      if(this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitsContr){
+      if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr){
         this.myFormEtudesViewQuote.patchValue({
-          contrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitsContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+          contrbnFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
         },{emitEvent: false});
     }
 
-    if(this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav){
+    if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav){
       this.myFormEtudesViewQuote.patchValue({
-        termsavingsFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+        termsavingsFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
       },{emitEvent: false});
   }
 
-  if(this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium){
+  if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium){
     this.myFormEtudesViewQuote.patchValue({
-      deathFormControl: this.currencypipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
+      deathFormControl: this.currencypipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium.toString().replace(/\D/g,'').replace(/^ +/,''),'CAD','','1.0-0','fr')
     },{emitEvent: false});
   }
-  if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract){
+  if(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract){
     this.myFormEtudesViewQuote.patchValue({
-      termFormControl: this.datePipe.transform(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract, 'dd-MM-yyyy')})
+      termFormControl: this.datePipe.transform(this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract, 'dd-MM-yyyy')})
   }
   
 
@@ -442,14 +442,14 @@ if(this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract){
 
       this.myFormEtudesViewQuote.patchValue({
 
-        productFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.product,
+        productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
         planFormControl: plan,
-        // contrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitsContr,
-        // termsavingsFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav,
+        // contrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr,
+        // termsavingsFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.actualAge,
-        // deathFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.annualdeathpremium,
-        // termFormControl:new Date( this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract),
+        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
+        // termFormControl:new Date( this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract),
         monthFormControl: remaining,
         loadingFormControl: loading,
         revaluationFormControl: revaluation

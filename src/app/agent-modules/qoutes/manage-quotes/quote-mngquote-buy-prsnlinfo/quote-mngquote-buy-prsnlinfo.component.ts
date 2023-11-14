@@ -15,10 +15,21 @@ import {
   Insured,
 } from '&app/agent-modules/models/subscriptionDS';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  TrackByFunction,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 
+interface IdentityDocuments {
+  label: string;
+  value: string;
+}
 @Component({
   selector: 'app-quote-mngquote-buy-prsnlinfo',
   templateUrl: './quote-mngquote-buy-prsnlinfo.component.html',
@@ -115,37 +126,56 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   iddocfilename: string = 'Sélectionnez le fichier';
 
   productcode: string;
-  productcodeToNumber:number
+  productcodeToNumber: number;
   viewLifeQuoteResp: ViewLifeQuoteResp;
 
   @Input() quoteManagerSteperForms: FormGroup;
 
-  constructor(
-    private quotebuyService: QuoteBuyServiceService,
-  ) {}
+  identityDocuments: IdentityDocuments[] = [
+    { label: 'ntnl_id', value: 'ID001' },
+    { label: 'id_ctfct', value: 'ID002' },
+    { label: 'psprt', value: 'ID004' },
+    { label: 'drvng_lincs', value: 'ID003' },
+    { label: 'rsdnc_prmt', value: 'ID005' },
+    { label: 'rsdnc_prmt', value: 'ID006' },
+    { label: 'consular_card', value: 'ID006' },
+  ];
+
+  constructor(private quotebuyService: QuoteBuyServiceService) {}
 
   ngOnInit() {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
-     this.productcodeToNumber = Number(this.productcode)
+    this.productcodeToNumber = Number(this.productcode);
 
     this.initializeForm();
   }
 
   initializeForm() {
-    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+    if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
+      sessionStorage?.getItem('buysolidas') !== null
+    ) {
       this.customerResp = JSON?.parse(
         sessionStorage?.getItem('buysolidas') || ''
       );
-
-    } else if (this.productcodeToNumber ===ProductCode.AZ_ASSUR_ETUDES) {
-      this.customerResp = JSON?.parse(sessionStorage?.getItem('buyetudes') || '');
-
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+    } else if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
+      sessionStorage?.getItem('buyetudes') !== null
+    ) {
+      this.customerResp = JSON?.parse(
+        sessionStorage?.getItem('buyetudes') || ''
+      );
+    } else if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
+      sessionStorage?.getItem('buyretraite') !== null
+    ) {
       this.customerResp = JSON?.parse(
         sessionStorage?.getItem('buyretraite') || ''
       );
-
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT) {
+    } else if (
+      this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
+      sessionStorage?.getItem('buyprotecta') !== null
+    ) {
       this.customerResp = JSON?.parse(
         sessionStorage?.getItem('buyprotecta') || ''
       );
@@ -155,8 +185,17 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       title: this.customerResp?.customerdetails?.title ?? '',
       lastname: this.customerResp?.customerdetails?.lastName ?? '',
       firstname: this.customerResp?.customerdetails?.firstName ?? '',
+      gender: '',
+      iddoc: '',
+      docno: '',
+      uploaddoc: '',
     });
   }
+
+  identityDocumentsTrackBy: TrackByFunction<IdentityDocuments> = (
+    index,
+    dentityDocuments
+  ) => dentityDocuments.value;
 
   onChange(event: any) {
     let tempfile: Files = {
@@ -183,10 +222,10 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     this.iddocfilename = tempfile.name;
 
     this.quoteManagerSteperForms.get('personalInfoForms')?.patchValue({
-      uploaddoc:this.iddocfilename
-    })
+      uploaddoc:this.idfile,
+    });
   }
-  
+
   getFileType(type: string) {
     if (type === 'CSV' || type === 'XLS') {
       return DocType.XLS;
@@ -207,7 +246,10 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   }
 
   onSubmitPersonelInfo() {
-    console.log('this.quoteManagerSteperForms value',this.quoteManagerSteperForms.value)
+    console.log(
+      'this.quoteManagerSteperForms value',
+      this.quoteManagerSteperForms.value
+    );
 
     this.quoteManagerSteperForms
       .get('personalInfoForms')
@@ -262,26 +304,33 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       .get('personalInfoForms')
       ?.get('docnoFormControl')
       ?.updateValueAndValidity();
-
-    this.insureddata.birthdate = this.customerResp.customerdetails.dob;
 
     this.insureddata.title = this.quoteManagerSteperForms
       ?.get('personalInfoForms')
       ?.get('titleFormControl')?.value;
+
     this.insureddata.lastname = this.quoteManagerSteperForms
       ?.get('personalInfoForms')
       ?.get('lastnameFormControl')?.value;
+
     this.insureddata.firstname = this.quoteManagerSteperForms
       ?.get('personalInfoForms')
       ?.get('firstnameFormControl')?.value;
+
     this.insureddata.gender = this.quoteManagerSteperForms
       ?.get('personalInfoForms')
       ?.get('genderFormControl')?.value;
+
     this.insureddata.identityDocumentNumber = this.quoteManagerSteperForms
       ?.get('personalInfoForms')
       ?.get('docnoFormControl')?.value;
 
-    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+    this.insureddata.birthdate = this.customerResp?.customerdetails?.dob;
+
+    if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
+      this.quotebuyService?.g_fnGetsolidasbuyreq() !== null
+    ) {
       this.getPolicyContractnoLifeReq = JSON?.parse(
         this.quotebuyService?.g_fnGetsolidasbuyreq()
       );
@@ -302,7 +351,11 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       );
     }
 
-    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
+    if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
+      this.quotebuyService.g_fnGetetudessbuyreq() !== null
+    ) {
+      console.log(' this.quotebuyService.g_fnGetetudessbuyreq()', this.quotebuyService.g_fnGetetudessbuyreq())
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetetudessbuyreq()
       );
@@ -320,10 +373,14 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+    } else if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
+      this.quotebuyService.g_fnGetretraitebuyreq() !== null
+    ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetretraitebuyreq()
       );
+
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
         this.idfile
@@ -338,10 +395,14 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       this.quotebuyService.g_fnSetretraitebuyreq(
         JSON?.stringify(this.getPolicyContractnoLifeReq)
       );
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT) {
+    } else if (
+      this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
+      this.quotebuyService?.g_fnGetprotectabuyreq() !== null
+    ) {
       this.getPolicyContractnoLifeReq = JSON?.parse(
         this.quotebuyService?.g_fnGetprotectabuyreq()
       );
+
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
         this.idfile
@@ -351,10 +412,11 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       );
 
       sessionStorage.setItem('uploaddoc', JSON?.stringify(this.iddocfilename));
-
-      this.quotebuyService.g_fnSetprotectabuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
-      );
+      if (JSON.stringify(this.getPolicyContractnoLifeReq)) {
+        this.quotebuyService.g_fnSetprotectabuyreq(
+          JSON.stringify(this.getPolicyContractnoLifeReq)
+        );
+      }
     }
   }
 }

@@ -187,35 +187,35 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
     console.log(this.viewLifeQuoteResp);
 
     if (
-      this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr != 0 &&
-      this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr != 0 &&
-      this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 0
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr != 0 &&
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr != 0 &&
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 0
     ) {
       this.exstpolicy = true;
       let gender: string = '';
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Male) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
         gender = 'Masculin';
       } else if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Female
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female
       ) {
         gender = 'Féminin';
       }
 
       let remaining: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingYears +
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears +
         ' Ans ' +
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingMonths +
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths +
         ' Mois ';
       let loadingrate: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.loadingrate * 100 + ' % ';
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + ' % ';
       let revaluationrate: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.revaluationrate * 100 + ' % ';
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + ' % ';
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             currentcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -229,11 +229,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             newcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -247,11 +247,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.contrDifference) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             difference1FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.contrDifference
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -265,11 +265,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             withcurrentcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -283,11 +283,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthNewContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             withnewcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthNewContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -301,11 +301,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavDifference) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             difference2FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavDifference
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -319,11 +319,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             withcurrentcontrbn2FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -337,11 +337,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthNewContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             withnewcontrbn2FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthNewContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -355,11 +355,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationDifference) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             difference3FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationDifference
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -373,63 +373,63 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract) {
         this.myFormRetraiteViewQuote.patchValue({
           termcontFormControl: this.datePipe.transform(
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract,
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
             'dd-MM-yyyy'
           ),
         });
       }
 
       this.myFormRetraiteViewQuote.patchValue({
-        productFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.product,
-        // currentcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr,
-        // newcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr,
-        // difference1FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.contrDifference,
-        // withcurrentcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr,
-        // withnewcontrbnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthNewContr,
-        // difference2FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavDifference,
-        // withcurrentcontrbn2FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr,
-        // withnewcontrbn2FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthNewContr,
-        // difference3FormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationDifference,
+        productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
+        // currentcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr,
+        // newcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr,
+        // difference1FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference,
+        // withcurrentcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
+        // withnewcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr,
+        // difference2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference,
+        // withcurrentcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
+        // withnewcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr,
+        // difference3FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.actualAge,
-        // termcontFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract,
+        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
         loadingFormControl: loadingrate,
         revaluationFormControl: revaluationrate,
       });
     } else if (
-      this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr != 0 &&
-      this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 0
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr != 0 &&
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 0
     ) {
       this.exstpolicy = false;
 
       let gender: string = '';
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Male) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
         gender = 'Masculin';
       } else if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Female
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female
       ) {
         gender = 'Féminin';
       }
 
       let remaining: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingYears +
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears +
         ' Ans ' +
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingMonths +
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths +
         ' Mois ';
       let loadingrate: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.loadingrate * 100 + ' % ';
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + ' % ';
       let revaluationrate: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.revaluationrate * 100 + ' % ';
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + ' % ';
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             contribnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -443,11 +443,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             termFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -461,11 +461,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             accumulationFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -478,54 +478,54 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
           { emitEvent: false }
         );
       }
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract) {
         this.myFormRetraiteViewQuote.patchValue({
           termcontFormControl: this.datePipe.transform(
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract,
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
             'dd-MM-yyyy'
           ),
         });
       }
 
       this.myFormRetraiteViewQuote.patchValue({
-        productFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.product,
-        // contribnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr,
-        // termFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termSavWthCurntContr,
-        // accumulationFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.accumulationWthCurntContr,
+        productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
+        // contribnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr,
+        // termFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
+        // accumulationFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.actualAge,
-        // termcontFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract,
+        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
         loadingFormControl: loadingrate,
         revaluationFormControl: revaluationrate,
       });
-    } else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 1) {
+    } else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 1) {
       this.exstpolicy = false;
       this.radioselection = false;
       let gender: string = '';
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Male) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
         gender = 'Masculin';
       } else if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.gender == Gender.Female
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female
       ) {
         gender = 'Féminin';
       }
 
       let remaining: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingYears +
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears +
         ' Ans ' +
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.remainingMonths +
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths +
         ' Mois ';
       let loadingrate: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.loadingrate * 100 + ' % ';
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + ' % ';
       let revaluationrate: string =
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.revaluationrate * 100 + ' % ';
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + ' % ';
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitsContr) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             contribnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitsContr
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -539,11 +539,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         );
       }
 
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav) {
         this.myFormRetraiteViewQuote.patchValue(
           {
             termFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav
+              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav
                 .toString()
                 .replace(/\D/g, '')
                 .replace(/^ +/, ''),
@@ -556,22 +556,22 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
           { emitEvent: false }
         );
       }
-      if (this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract) {
+      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract) {
         this.myFormRetraiteViewQuote.patchValue({
           termcontFormControl: this.datePipe.transform(
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract,
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
             'dd-MM-yyyy'
           ),
         });
       }
 
       this.myFormRetraiteViewQuote.patchValue({
-        productFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.product,
-        // contribnFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitsContr,
-        // termFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav,
+        productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
+        // contribnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr,
+        // termFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.actualAge,
-        // termcontFormControl: this.viewLifeQuoteResp.lifeQuoteCalcObj.termofcontract,
+        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
         loadingFormControl: loadingrate,
         revaluationFormControl: revaluationrate,

@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnInit } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { environment } from "src/environments/environment";
 import { Errors } from "../models/commonDS";
@@ -14,7 +14,7 @@ import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
   templateUrl: "./dlg-common-payment.component.html",
   styleUrls: ["./dlg-common-payment.component.scss"],
 })
-export class DlgCommonPaymentComponent implements OnInit {
+export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -64,7 +64,11 @@ export class DlgCommonPaymentComponent implements OnInit {
     this.sycapayHtmlDetealis = this.getSycapaycontentResp.htmlDetealis;
     this.getSycapaycontentReq = this.quoteservice.getSycapaycontentReqValue();
   }
+
   ngAfterViewInit(): void {
+
+    // console.log(' this.sycapayHtmlDetealis in ngAfterViewInit', this.sycapayHtmlDetealis)
+    // console.log(' getSycapaycontentReq in ngAfterViewInit', this.getSycapaycontentReq)
     let url = document.location.href;
     // action URL
     let f = document.createElement("form");
@@ -73,7 +77,7 @@ export class DlgCommonPaymentComponent implements OnInit {
 
     //create hidden input elements
 
-    if (this.getSycapaycontentReq.paymentMethodType == 0) {
+    if (this.getSycapaycontentReq.paymentMethodType === 0) {
       //MobileSycaPay
       let montant = document.createElement("input");
       montant.type = "hidden";

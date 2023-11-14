@@ -12,7 +12,7 @@ export interface CustomerDS {
     applanguage: string;
     dob: string;
     diapazonID: string;
-    oSvrson: string;
+    oSvrson: string; 
 }
 
 

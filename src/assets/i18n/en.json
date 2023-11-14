@@ -1128,5 +1128,7 @@
  "page_No_available_message":"Not available",
  "total_claims_submited":"Total claims submited",
  "agent_total_claims_submited":"Total agent claims submitted",
- "agent_claims_submited":"agent claims submitted"
+ "agent_claims_submited":"agent claims submitted",
+ "consular_card":"Consular card",
+ "BuyQuotesEtudes":"AZ ASSUR ETUDES"
 }

@@ -251,10 +251,10 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 'SUCCESS';
 
               this.getPolicyContractnoLifeReq.customerEmail =
-                this.customerResp.customerdetails.emailId;
+                this.customerResp?.customerdetails.emailId;
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.subscriberEmail =
-                this.customerResp.customerdetails.emailId;
+                this.customerResp?.customerdetails.emailId;
 
               this.getPolicyContractnoLifeReq.productCode =
                 sessionStorage.getItem('prodtcode') || '';
@@ -314,7 +314,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
               ) {
                 this.getSycapaycontentReq.amount = this.totalamount;
                 this.getSycapaycontentReq.customerEmail =
-                  this.customerResp.customerdetails.emailId;
+                  this.customerResp?.customerdetails.emailId;
                 this.getSycapaycontentReq.mobileNo =
                   this.fGprotectaPaySummary.value.phnPhoneNo;
 

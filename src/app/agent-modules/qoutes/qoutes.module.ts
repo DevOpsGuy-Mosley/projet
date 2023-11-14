@@ -20,7 +20,6 @@ import { QuoteGetquoteSuccesspopupComponent } from './getquote/quote-getquote-su
     QoutesComponent,
     QuoteGetquoteProtectaConcludepopupComponent,
     QuoteGetquoteSuccesspopupComponent,
-    
   ],
 
   imports: [

@@ -115,7 +115,7 @@ customdob:any;
     this.customerResp = JSON.parse(sessionStorage.getItem('buyapa') || '');
     console.log("hi",this.customerResp);
 
-    this.customerdob=this.customerResp.customerdetails.dob
+    this.customerdob=this.customerResp?.customerdetails.dob
     this.customdob=this.datepipe.transform(this.customerdob, 'dd-MM-yyyy'),
 
     console.log("haii",this.customdob);
@@ -131,9 +131,9 @@ customdob:any;
 
     this.myFormBuyPrsnlInfo.patchValue({
 
-      phoneFormControl: this.customerResp.customerdetails.phoneNumber,
-      mailFormControl: this.customerResp.customerdetails.emailId,
-      // dobFormControl: this.customerResp.customerdetails.dob,
+      phoneFormControl: this.customerResp?.customerdetails.phoneNumber,
+      mailFormControl: this.customerResp?.customerdetails.emailId,
+      // dobFormControl: this.customerResp?.customerdetails.dob,
 
 
 

@@ -1,33 +1,15 @@
 <div style="margin-top: 15px"></div>
 
-<div [formGroup]="quoteManagerSteperForms">
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-      formGroupName="agentInfoForms"
-    >
-      <mat-label>{{ "agnt_cde" | translate }}</mat-label>
-      <input
-        matInput
-        type="text"
-        placeholder="{{ 'type_here' | translate }}"
-        formControlName="agentcode"
-        readonly
-        required
-      />
-    </mat-form-field>
-  </div>
-  <div class="row m-0 flex-fill justify-content-end">
-    <button
-      mat-button
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
-      matStepperNext
-      (click)="btnAgntInfo()"
-    >
-      {{ "next" | translate }}
-    </button>
-  </div>
-</div>
+<form [formGroup]="myFormBuyAgentInfo">
+
+    <div class="row m-0 flex-fill" style="background-color:transparent">
+
+
+        <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
+            <mat-label>{{'agnt_cde' | translate}}</mat-label>
+            <input matInput type="text" placeholder="{{'type_here' | translate}}"
+                formControlName="agentcodeFormControl" readonly>
+
+        </mat-form-field>
+    </div>
+</form>

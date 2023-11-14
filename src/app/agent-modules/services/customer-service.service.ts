@@ -76,9 +76,9 @@ export class CustomerServiceService {
     );
   }
   
-  getCustomerDetails(params: CustomerReq) {
+  getCustomerDetails(params: CustomerReq):Observable<CustomerResp> {
     return this.apiService._post(`${this.customerEndpoint}/GetCustomerDetails`, params).pipe(
-      map((responses) => responses),
+      map((responses:any) => responses),
       catchError((error) => throwError(() => new Error(error))),
     );
   }

@@ -78,77 +78,82 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
 
   ngOnInit() {
     this.initializeForm();
+    if (localStorage.getItem('QUOTE_DETAILS')) {
+      this.viewLifeQuoteResp = JSON.parse(
+        localStorage.getItem('QUOTE_DETAILS')!
+      );
+    }
   }
 
   initializeForm() {
     this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
       paymentfreq: '',
+      payableamt: '',
     });
   }
 
   onPaymentFreq(value: any) {
-    this.viewLifeQuoteResp = JSON.parse(localStorage.getItem('QUOTE_DETAILS')!);
-
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     const productcodeToNumber = Number(this.productcode);
     if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType
+        !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType
       ) {
         if (value === 'MONTHLY') {
-          this.monthlyamt = this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr;
+          this.monthlyamt = this.viewLifeQuoteResp?.lifeQuoteCalcObj.newContr;
         } else if (value === 'QUARTERLY') {
           let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 3;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
           let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 6;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
           let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 12;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12;
           this.monthlyamt = yearly;
         }
       } else if (
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
+        !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType
-      ) {
-        if (value === 'MONTHLY') {
-          this.monthlyamt = this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr;
-        } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 3;
-          this.monthlyamt = quarterly;
-        } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 6;
-          this.monthlyamt = semesterly;
-        } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 12;
-          this.monthlyamt = yearly;
-        }
-      } else if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 1
+        !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType
       ) {
         if (value === 'MONTHLY') {
           this.monthlyamt =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr;
         } else if (value === 'QUARTERLY') {
           let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 3;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
           let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 6;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
           let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 12;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12;
+          this.monthlyamt = yearly;
+        }
+      } else if (
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 1
+      ) {
+        if (value === 'MONTHLY') {
+          this.monthlyamt =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav;
+        } else if (value === 'QUARTERLY') {
+          let quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3;
+          this.monthlyamt = quarterly;
+        } else if (value === 'BIANNUAL') {
+          let semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6;
+          this.monthlyamt = semesterly;
+        } else if (value === 'YEARLY') {
+          let yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12;
           this.monthlyamt = yearly;
         }
       }
@@ -156,121 +161,123 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
 
     if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 0
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 0
       ) {
         if (value === 'MONTHLY') {
-          this.monthlyamt = this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr;
+          this.monthlyamt = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr;
         } else if (value === 'QUARTERLY') {
           let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 3;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
           let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 6;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
           let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 12;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12;
           this.monthlyamt = yearly;
         }
       } else if (
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
+        !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType
+        !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType
       ) {
         if (value === 'MONTHLY') {
-          this.monthlyamt = this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr;
+          this.monthlyamt =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr;
         } else if (value === 'QUARTERLY') {
           let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 3;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
           let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 6;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
           let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 12;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12;
           this.monthlyamt = yearly;
         }
-      } else if (this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType) {
+      } else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType) {
         if (value === 'MONTHLY') {
           this.monthlyamt =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav;
         } else if (value === 'QUARTERLY') {
           let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 3;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
           let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 6;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
           let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 12;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12;
           this.monthlyamt = yearly;
         }
       }
     } else if (productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
       if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType
+        !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType
       ) {
         if (value === 'MONTHLY') {
-          this.monthlyamt = this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr;
+          this.monthlyamt = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr;
         } else if (value === 'QUARTERLY') {
           let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 3;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
           let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 6;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
           let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.newContr * 12;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12;
           this.monthlyamt = yearly;
         }
       } else if (
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
+        !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
-        !this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType
-      ) {
-        if (value === 'MONTHLY') {
-          this.monthlyamt = this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr;
-        } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 3;
-          this.monthlyamt = quarterly;
-        } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 6;
-          this.monthlyamt = semesterly;
-        } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.curntContr * 12;
-          this.monthlyamt = yearly;
-        }
-      } else if (
-        this.viewLifeQuoteResp.lifeQuoteCalcObj.subscriptionType == 1
+        !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType
       ) {
         if (value === 'MONTHLY') {
           this.monthlyamt =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr;
         } else if (value === 'QUARTERLY') {
           let quarterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 3;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
           let semesterly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 6;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
           let yearly: number =
-            this.viewLifeQuoteResp.lifeQuoteCalcObj.benefitTermSav * 12;
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12;
+          this.monthlyamt = yearly;
+        }
+      } else if (
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 1
+      ) {
+        if (value === 'MONTHLY') {
+          this.monthlyamt =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav;
+        } else if (value === 'QUARTERLY') {
+          let quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3;
+          this.monthlyamt = quarterly;
+        } else if (value === 'BIANNUAL') {
+          let semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6;
+          this.monthlyamt = semesterly;
+        } else if (value === 'YEARLY') {
+          let yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12;
           this.monthlyamt = yearly;
         }
       }
@@ -278,10 +285,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   }
 
   onSubmitContratInfo() {
-    console.log(
-      'this.quoteManagerSteperForms value',
-      this.quoteManagerSteperForms.value
-    );
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     const productcodeToNumber = Number(this.productcode);
     this.quoteManagerSteperForms
@@ -294,7 +297,11 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       ?.get('paymentfreq')
       ?.updateValueAndValidity();
 
-    if (productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
+      this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
+        payableamt:this.monthlyamt,
+      });
+
+    if (productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&  this.quotebuyService.g_fnGetsolidasbuyreq()!==null) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetsolidasbuyreq()
       );
@@ -315,15 +322,20 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
     } else if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetetudessbuyreq()
-      );
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest = JSON.parse(
-        sessionStorage.getItem('etudesbuyreq') || ''
-      );
+      if (
+        sessionStorage.getItem('etudesbuyreq') !== null &&
+        this.quotebuyService.g_fnGetetudessbuyreq() !== null
+      ){
+        this.getPolicyContractnoLifeReq = JSON.parse(
+          this.quotebuyService.g_fnGetetudessbuyreq()
+        );
+        this.getPolicyContractnoLifeReq.lifeSubscriptionRequest = JSON.parse(
+          sessionStorage.getItem('etudesbuyreq') || ''
+        );
+      }
+      
 
       const payableamt = this.monthlyamt.toString();
-
       this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
         payableamt: this.currencypipe.transform(
           payableamt.replace(/\D/g, '').replace(/^ +/, ''),
@@ -341,12 +353,22 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
         JSON.stringify(this.getPolicyContractnoLifeReq)
       );
     } else if (productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest = JSON.parse(
-        sessionStorage.getItem('retraitebuyreq') || ''
-      );
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetretraitebuyreq()
-      );
+      if (
+        sessionStorage.getItem('retraitebuyreq') !== null &&
+        this.quotebuyService.g_fnGetretraitebuyreq() !== null
+      ) {
+        this.getPolicyContractnoLifeReq.lifeSubscriptionRequest = JSON.parse(
+          sessionStorage.getItem('retraitebuyreq')?? ''
+        );
+
+        if(this.quotebuyService.g_fnGetretraitebuyreq()!==null){
+          this.getPolicyContractnoLifeReq = JSON.parse(
+            this.quotebuyService.g_fnGetretraitebuyreq()??""
+          );
+        }
+       
+      }
+
       const payableamt = this.monthlyamt.toString();
 
       this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({

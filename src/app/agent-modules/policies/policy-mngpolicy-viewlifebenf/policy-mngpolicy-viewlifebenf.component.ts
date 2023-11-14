@@ -367,16 +367,12 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit {
   }
 
   fnBeneficiaryInfo() {
-
-
     this.editContractReq = JSON.parse(this.updateservice.g_fnGetViewLifeReq());
     this.editContractReq.beneficaryInfo.beneficaryInfoChangeList = this.benefInfo;
     this.editContractReq.beneficaryInfo.beneficaryChanged = this.benfchange;
     this.editContractReq.beneficaryInfo.leagalBeneficary=this.legalbenf;
     this.updateservice.g_fnSetViewLifeReq(JSON.stringify(this.editContractReq));
     console.log("req4", this.editContractReq);
-
-
   }
 
 }

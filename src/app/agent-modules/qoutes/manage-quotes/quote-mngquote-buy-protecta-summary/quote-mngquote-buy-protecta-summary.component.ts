@@ -340,8 +340,8 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.fGprotectaSummary.patchValue({
       // txtAgent: this.agentDtls.codedp,
       txtTitle: sessionStorage.getItem('title') || '',
-      txtFirstname: this.customerResp.customerdetails.firstName,
-      txtLastname: this.customerResp.customerdetails.lastName,
+      txtFirstname: this.customerResp?.customerdetails.firstName,
+      txtLastname: this.customerResp?.customerdetails.lastName,
       txtGender: sessionStorage.getItem('gender') || '',
       dobFormControl: sessionStorage.getItem('dob') || '',
       txtIddoc: sessionStorage.getItem('iddoc') || '',
@@ -423,7 +423,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
     this.concludSubsLife.quoteID = quoteid;
     this.concludSubsLife.cutomerEmailId =
-      this.customerResp.customerdetails.emailId;
+      this.customerResp?.customerdetails.emailId;
     this.concludSubsLife.productCode = Number(
       sessionStorage.getItem('prodtcode') || ''
     );
@@ -463,7 +463,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.concludSubsLife.lifeSubscriptionRequestObj.retirementAge =
       this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.age_ret;
     this.concludSubsLife.lifeSubscriptionRequestObj.subscriberEmail =
-      this.customerResp.customerdetails.emailId;
+      this.customerResp?.customerdetails.emailId;
     this.concludSubsLife.lifeSubscriptionRequestObj.planCode = Number(
       this.viewprotectaQuoteResp.plancode
     );

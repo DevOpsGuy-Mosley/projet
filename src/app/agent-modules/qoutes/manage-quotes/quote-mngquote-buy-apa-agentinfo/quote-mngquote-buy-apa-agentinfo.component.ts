@@ -1,32 +1,23 @@
-import { UserService } from '&app/@core/services/user-service';
-import { UserModule } from '&app/@shares';
-import {
-  BuypolicyDocuments,
-  ApaUnderwriter,
-  Payment,
-  InputApa,
-  GetPolicyContractnoApaReq,
-} from '&app/agent-modules/models/subscriptionDS';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { BuypolicyDocuments, ApaUnderwriter, Payment, InputApa, GetPolicyContractnoApaReq } from '&app/agent-modules/models/subscriptionDS';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormControl } from '@angular/forms';
+import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
+
 
 @Component({
   selector: 'app-quote-mngquote-buy-apa-agentinfo',
   templateUrl: './quote-mngquote-buy-apa-agentinfo.component.html',
-  styleUrls: ['./quote-mngquote-buy-apa-agentinfo.component.scss'],
+  styleUrls: ['./quote-mngquote-buy-apa-agentinfo.component.scss']
 })
-
 export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
-  @Input() quoteManagerSteperForms: FormGroup;
-
   hideRequired: boolean = true;
-  buypolicyDocuments: BuypolicyDocuments = {
+  buypolicyDocuments:BuypolicyDocuments={
     files: [],
-    sign: '',
-  };
-  apaUnderwriter: ApaUnderwriter = {
+    sign: ''
+  }
+  apaUnderwriter:ApaUnderwriter={
     categorySP: '',
     classSP: '',
     deathCapital: 0,
@@ -42,67 +33,65 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
     effectiveDate: '',
     endDate: '',
     cotationNumber: '',
-    ageSouscripteur: '',
-  };
-  payment: Payment = {
+    ageSouscripteur: ''
+  }
+  payment:Payment={
     paymentID: '',
     amount: 0,
     date: '',
     status: '',
-    channelCode: '',
-  };
-  inputApa: InputApa = {
+    channelCode: ''
+  }
+  inputApa:InputApa={
     email: '',
     payment: this.payment,
     apaUnderwriter: this.apaUnderwriter,
     sign: '',
     typeBeneficiaire: '',
     beneficiaries: [],
-    codeAgent: '',
-  };
+    codeAgent: ''
+  }
 
-  apinamerq: GetPolicyContractnoApaReq = {
+  apinamerq:GetPolicyContractnoApaReq={
     customerEmail: '',
     productCode: '',
     subscriptionProductType: 0,
     buypolicyDocuments: this.buypolicyDocuments,
     inputAPA: this.inputApa,
-    quoteid: '',
+    quoteid: ''
+  }
+  agentDtls: RepresentativeAgentDto = {
+    id: 0,
+    codedp: '',
+    nameagent: '',
+    phone: '',
+    email: '',
+    typeAgent: '',
+    active: false,
+    nomPS: '',
+    codeAgency: ''
   };
-  agentDtls: UserModule;
 
-  constructor(
-    private formBuilder: FormBuilder,
-    private userService: UserService
-  ) {}
+  myFormBuyAgentInfo=this.formBuilder.group({
+    agentcodeFormControl: new FormControl (''),
+  });
+
+  constructor(private formBuilder: FormBuilder) { }
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos();
 
-    this.initializeForm();
+    this.agentDtls=JSON.parse(sessionStorage.getItem('agentdetails') || '' );
+    this.myFormBuyAgentInfo.patchValue({
+    agentcodeFormControl:this.agentDtls.codedp
+   });
+
   }
-
-  initializeForm() {
-    this.quoteManagerSteperForms.get('agentInfoForms')?.setValue({
-      agentcode: this.agentDtls.codedp ?? '',
-    });
-  }
-
-  btnAgntInfo() {
-    this.quoteManagerSteperForms
-      .get('agentInfoForms')
-      ?.get('agentcode')
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get('agentInfoForms')
-      ?.get('agentcode')
-      ?.updateValueAndValidity();
-
-    this.apinamerq.inputAPA.codeAgent =
-    this.quoteManagerSteperForms
-    .get('agentInfoForms')
-    ?.get('agentcode')?.value;
+  btnAgntInfo(){
+    if(this.myFormBuyAgentInfo.valid){
+    this.apinamerq.inputAPA.codeAgent=this.myFormBuyAgentInfo.value.agentcodeFormControl;
     sessionStorage.setItem('apabuyreq', JSON.stringify(this.apinamerq));
+
   }
+}
+
 }

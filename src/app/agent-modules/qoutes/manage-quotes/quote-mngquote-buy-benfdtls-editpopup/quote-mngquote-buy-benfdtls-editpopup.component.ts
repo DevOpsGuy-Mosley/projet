@@ -65,8 +65,10 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
 
   btnUpdate(){
 
-
-    this.artblBenificiary = JSON.parse(sessionStorage.getItem('arbenificiarylife') || '');
+if(sessionStorage.getItem('arbenificiarylife')!==null){
+  this.artblBenificiary = JSON.parse(sessionStorage.getItem('arbenificiarylife') || '');
+}
+   
 
     this.artblBenificiary.forEach(element => {
       if(element.lastname==this.lastname && element.firstname==this.firstname){

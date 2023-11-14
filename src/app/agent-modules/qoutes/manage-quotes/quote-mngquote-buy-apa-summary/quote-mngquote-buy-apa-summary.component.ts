@@ -336,8 +336,8 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
 
     this.myFormBuySummary.patchValue({
       // agentFormControl: this.agentDtls.codedp,
-      phoneFormControl: this.customerResp.customerdetails.phoneNumber,
-      mailFormControl: this.customerResp.customerdetails.emailId,
+      phoneFormControl: this.customerResp?.customerdetails.phoneNumber,
+      mailFormControl: this.customerResp?.customerdetails.emailId,
       genderFormControl: gender,
       dobFormControl: sessionStorage.getItem('dob') || '',
       iddocFormControl: sessionStorage.getItem('iddoc') || '',
@@ -412,4 +412,20 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
       this.AcceptEvent.emit(false);
     }
   }
+
+  btnSumaryDtls() {
+    const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
+    if (this.signselection == '1') {
+      this.apinamerq.inputAPA.sign = data;
+
+    }
+    else {
+      this.apinamerq.inputAPA.sign = this.idfile.content;
+
+    }
+    this.apinamerq = JSON.parse(sessionStorage.getItem('apabuyreq') || '');
+
+    sessionStorage.setItem('apabuyreq', JSON.stringify(this.apinamerq));
+  }
+
 }
