@@ -77,7 +77,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.initializeForm();
     if (localStorage.getItem('QUOTE_DETAILS')) {
       this.viewLifeQuoteResp = JSON.parse(
         localStorage.getItem('QUOTE_DETAILS')!
@@ -85,12 +84,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
     }
   }
 
-  initializeForm() {
-    this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
-      paymentfreq: '',
-      payableamt: '',
-    });
-  }
 
   onPaymentFreq(value: any) {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
@@ -104,16 +97,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
         if (value === 'MONTHLY') {
           this.monthlyamt = this.viewLifeQuoteResp?.lifeQuoteCalcObj.newContr;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12;
+          const yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12??0;
           this.monthlyamt = yearly;
         }
       } else if (
@@ -125,16 +118,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt =
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3 ??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6 ??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12;
+          const yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12 ??0;
           this.monthlyamt = yearly;
         }
       } else if (
@@ -144,16 +137,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt =
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3 ??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6 ??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12;
+          const yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12 ??0;
           this.monthlyamt = yearly;
         }
       }
@@ -168,16 +161,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
         if (value === 'MONTHLY') {
           this.monthlyamt = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3 ??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6 ??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12;
+          const yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12 ??0;
           this.monthlyamt = yearly;
         }
       } else if (
@@ -189,16 +182,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt =
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3 ??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6 ??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12;
+          const yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12 ??0;
           this.monthlyamt = yearly;
         }
       } else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType) {
@@ -206,16 +199,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt =
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3 ??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6 ??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12;
+          const yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12 ??0;
           this.monthlyamt = yearly;
         }
       }
@@ -228,16 +221,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
         if (value === 'MONTHLY') {
           this.monthlyamt = this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 3 ??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 6 ??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12;
+          const yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr * 12 ??0;
           this.monthlyamt = yearly;
         }
       } else if (
@@ -249,16 +242,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt =
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 3 ??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 6 ??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12;
+          const  yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr * 12 ??0;
           this.monthlyamt = yearly;
         }
       } else if (
@@ -268,16 +261,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt =
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav;
         } else if (value === 'QUARTERLY') {
-          let quarterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3;
+          const quarterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 3 ??0;
           this.monthlyamt = quarterly;
         } else if (value === 'BIANNUAL') {
-          let semesterly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6;
+          const semesterly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 6 ??0;
           this.monthlyamt = semesterly;
         } else if (value === 'YEARLY') {
-          let yearly: number =
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12;
+          const yearly: number =
+            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav * 12 ??0;
           this.monthlyamt = yearly;
         }
       }
@@ -297,10 +290,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       ?.get('paymentfreq')
       ?.updateValueAndValidity();
 
-      this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
-        payableamt:this.monthlyamt,
-      });
-
     if (productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&  this.quotebuyService.g_fnGetsolidasbuyreq()!==null) {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetsolidasbuyreq()
@@ -308,7 +297,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
 
       const payableamt = this.monthlyamt.toString();
 
-      this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
+      this.quoteManagerSteperForms.get('contractInfoForms')?.patchValue({
         payableamt: this.currencypipe.transform(
           payableamt.replace(/\D/g, '').replace(/^ +/, ''),
           'CAD',
@@ -335,8 +324,8 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       }
       
 
-      const payableamt = this.monthlyamt.toString();
-      this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
+      const payableamt = this.monthlyamt?.toString();
+      this.quoteManagerSteperForms.get('contractInfoForms')?.patchValue({
         payableamt: this.currencypipe.transform(
           payableamt.replace(/\D/g, '').replace(/^ +/, ''),
           'CAD',
@@ -369,11 +358,11 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
        
       }
 
-      const payableamt = this.monthlyamt.toString();
+      const payableamt = this.monthlyamt?.toString();
 
-      this.quoteManagerSteperForms.get('contractInfoForms')?.setValue({
+      this.quoteManagerSteperForms.get('contractInfoForms')?.patchValue({
         payableamt: this.currencypipe.transform(
-          payableamt.replace(/\D/g, '').replace(/^ +/, ''),
+          payableamt?.replace(/\D/g, '').replace(/^ +/, ''),
           'CAD',
           '',
           '1.0-0',

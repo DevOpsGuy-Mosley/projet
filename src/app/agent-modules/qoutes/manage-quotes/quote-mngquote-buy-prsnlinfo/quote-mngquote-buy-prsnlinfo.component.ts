@@ -246,14 +246,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   }
 
   onSubmitPersonelInfo() {
-    const formStatus = this.quoteManagerSteperForms.get('personalInfoForms')?.invalid
-    console.log('formStatus', formStatus)
-
-    console.log(
-      'this.quoteManagerSteperForms value',
-      this.quoteManagerSteperForms.value
-    );
-
     this.quoteManagerSteperForms
       .get('personalInfoForms')
       ?.get('titleFormControl')
@@ -358,10 +350,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
       this.quotebuyService.g_fnGetetudessbuyreq() !== null
     ) {
-      console.log(' this.quotebuyService.g_fnGetetudessbuyreq()', this.quotebuyService.g_fnGetetudessbuyreq())
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetetudessbuyreq()
-      );
+
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
         this.idfile
@@ -380,9 +369,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
       this.quotebuyService.g_fnGetretraitebuyreq() !== null
     ) {
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetretraitebuyreq()
-      );
 
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
@@ -402,10 +388,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
       this.quotebuyService?.g_fnGetprotectabuyreq() !== null
     ) {
-      this.getPolicyContractnoLifeReq = JSON?.parse(
-        this.quotebuyService?.g_fnGetprotectabuyreq()
-      );
-
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
         this.idfile

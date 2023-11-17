@@ -2,7 +2,6 @@ import {
   NgSignaturePadOptions,
   SignaturePadComponent,
 } from "@almothafar/angular-signature-pad";
-import { CurrencyPipe } from "@angular/common";
 import {
   Component,
   EventEmitter,
@@ -29,7 +28,6 @@ import {
   GetPolicyContractnoLifeReq,
   Insured,
 } from "&app/agent-modules/models/subscriptionDS";
-import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 
@@ -49,7 +47,6 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   @ViewChild("signature") public signaturePad: SignaturePadComponent;
 
   public signaturePadOptions: NgSignaturePadOptions = {
-    // passed through to szimek/signature_pad constructor
     minWidth: 5,
     canvasWidth: 500,
     canvasHeight: 300,
@@ -141,8 +138,6 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private quotebuyService: QuoteBuyServiceService,
-    private currencypipe: CurrencyPipe,
     private userService: UserService,
   ) {}
 
@@ -151,7 +146,6 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   }
 
   public ngAfterViewInit(): void {
-    //this.secondSig = this.signatureFeilds.find((sig, index) => index === 1);
   }
   btnEditAgntInfo() {
     this.EditEvent.emit(0);
@@ -168,7 +162,6 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   }
 
   signuploadChange(event: any) {
-    console.log(event);
     let tempfile: Files = {
       content: "",
       doctype: 0,
@@ -212,9 +205,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     return 0;
   }
   chkaccept(checkaccept: boolean) {
-    console.log("chk", checkaccept);
     if (checkaccept === true && (this.sign === true || this.upload === true)) {
-      console.log("emit");
       this.AcceptEvent.emit(true);
     } else if (
       checkaccept === false &&
@@ -225,7 +216,6 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   }
   signPadDraw(sign: any) {
     this.sign = true;
-    console.log(this.sign);
   }
 
   btnClearSign() {
@@ -234,14 +224,12 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   }
 
   onSubmitSumary() {
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
     const signValue = this.signaturePad.toDataURL("image/png", 0.5);
     this.quoteManagerSteperForms.get('buySummaryForms')?.patchValue({
       signatureField: this.idfile,
       sign: signValue,
     });
 
-    console.log('quoteManagerSteperForms value', this.quoteManagerSteperForms.value)
    
     if (this.signselection === "1") {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = signValue;
@@ -250,70 +238,9 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = this.idfile.content;
       this.insureddata.sign = this.idfile.content;
     }
-
-    if (this.productcode === 12) {
-      // this.getPolicyContractnoLifeReq=JSON.parse(sessionStorage.getItem('retraitebuyreq')||'');
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetretraitebuyreq()
-      );
-
-      console.log("vjkkkk", this.getPolicyContractnoLifeReq);
-      // sessionStorage.setItem('retraitebuyreq', JSON.stringify(this.getPolicyContractnoLifeReq));
-      this.quotebuyService.g_fnSetretraitebuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
-      );
-    }
   }
 
-  onsteppernext() {
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
-
-    if (this.productcode === 12) {
-      if (sessionStorage.getItem("setornot") == "true") {
-        this.artblBenificiary = JSON.parse(
-          sessionStorage.getItem("arbenificiarylife") || ""
-        );
-      }
-     
-      if (sessionStorage.getItem("buyretraite") != null) {
-        this.customerResp = JSON.parse(
-          sessionStorage.getItem("buyretraite") || ""
-        );
-      }
-
-      this.amount = sessionStorage.getItem("payableamt") || "";
-
-      if (this.amount) {
-        this.quoteManagerSteperForms?.get('formBuySummaryOthers')?.patchValue(
-          {
-            amountFormControl: this.currencypipe.transform(
-              this.amount.replace(/\D/g, "").replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr"
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-
-      this.quoteManagerSteperForms?.get('formBuySummaryOthers')?.patchValue({
-        // agentFormControl: this.agentDtls.codedp,
-        titleFormControl: sessionStorage.getItem("title") || "",
-        firstnameFormControl: this.customerResp?.customerdetails.firstName,
-        lastnameFormControl: this.customerResp?.customerdetails.lastName,
-        genderFormControl: sessionStorage.getItem("gender") || "",
-        dobFormControl: sessionStorage.getItem("dob") || "",
-        iddocFormControl: sessionStorage.getItem("iddoc") || "",
-        docnoFormControl: sessionStorage.getItem("docno") || "",
-        uploaddocFormControl: sessionStorage.getItem("uploaddoc") || "",
-        paymntfreqFormControl: sessionStorage.getItem("paymentfreq") || "",
-        // amountFormControl: sessionStorage.getItem('payableamt') || '',
-        benfFormControl: sessionStorage.getItem("benef") || "",
-      });
-    }
-  }
+ 
 
   get signature(): any {
     return this._signature;

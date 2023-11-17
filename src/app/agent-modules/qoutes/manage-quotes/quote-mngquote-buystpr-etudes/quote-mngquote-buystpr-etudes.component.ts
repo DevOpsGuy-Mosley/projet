@@ -182,7 +182,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
       firstnameFormControl: personalInfoFormsValues.firstname,
       lastnameFormControl: personalInfoFormsValues.lastname,
       genderFormControl: personalInfoFormsValues.gender || '',
-      dobFormControl: this.customer.dob || '',
       iddocFormControl: personalInfoFormsValues.iddoc || '',
       docnoFormControl: personalInfoFormsValues.docno || '',
       uploaddocFormControl: personalInfoFormsValues.uploaddoc.name || '',

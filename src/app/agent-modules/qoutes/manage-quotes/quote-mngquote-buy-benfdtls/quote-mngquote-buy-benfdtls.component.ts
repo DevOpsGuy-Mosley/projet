@@ -6,7 +6,7 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { QuoteMngquoteBuyBenfdtlsAddpopupComponent } from '../quote-mngquote-buy-benfdtls-addpopup/quote-mngquote-buy-benfdtls-addpopup.component';
 import { QuoteMngquoteBuyBenfdtlsEditpopupComponent } from '../quote-mngquote-buy-benfdtls-editpopup/quote-mngquote-buy-benfdtls-editpopup.component';
@@ -141,10 +141,9 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
         if (sessionStorage.getItem('arbenificiarylife') !== null) {
           this.artblBenificiary = JSON.parse(
             sessionStorage.getItem('arbenificiarylife') || ''
-          );
-          console.log('this.artblBenificiary ',this.artblBenificiary )
+          ); 
         }
-        console.log('this.artblBenificiary ',this.artblBenificiary )
+
         let beneficiarypercentage: number = 0;
         this.artblBenificiary.forEach((element) => {
           beneficiarypercentage =
@@ -406,15 +405,15 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
   onSubmitBeneficiary() {
     this.handleSumaryInitialValue.emit();
 
-    // this.quoteManagerSteperForms
-    //   .get('beneficiaryInfoForms')
-    //   ?.get('beneficiary')
-    //   ?.markAsTouched();
+    this.quoteManagerSteperForms
+      .get('beneficiaryInfoForms')
+      ?.get('beneficiary')
+      ?.markAsTouched();
 
-    // this.quoteManagerSteperForms
-    //   .get('agentInfoForms')
-    //   ?.get('beneficiary')
-    //   ?.updateValueAndValidity();
+    this.quoteManagerSteperForms
+      .get('agentInfoForms')
+      ?.get('beneficiary')
+      ?.updateValueAndValidity();
     
 
     if (this.artblBenificiary.length > 0) {
@@ -422,7 +421,7 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
     } else {
       sessionStorage.setItem('setornot', 'false');
     }
-  // console.log("this.quoteManagerSteperForms.value", this.quoteManagerSteperForms.value)
+
     if (
       this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
       this.quotebuyService.g_fnGetsolidasbuyreq() !== null

@@ -240,7 +240,7 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
     );
 
     this.insureddata =
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
+      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest?.insureds[0];
 
     this.insureddata.bloodPressure = this.quoteManagerSteperForms.value.numBP;
     this.insureddata.height = Number(
@@ -255,38 +255,38 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
     this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0] =
       this.insureddata;
 
-    sessionStorage.setItem(
-      'height',
-      JSON.stringify(this.quoteManagerSteperForms.value.numHeight)
-    );
-    sessionStorage.setItem(
-      'weight',
-      JSON.stringify(this.quoteManagerSteperForms.value.numWeight)
-    );
-    sessionStorage.setItem(
-      'BP',
-      JSON.stringify(this.quoteManagerSteperForms.value.numBP)
-    );
-    sessionStorage.setItem(
-      'cancer',
-      JSON.stringify(this.quoteManagerSteperForms.value.ddnCancer)
-    );
-    sessionStorage.setItem(
-      'heartdisease',
-      JSON.stringify(this.quoteManagerSteperForms.value.ddnHeartDisease)
-    );
-    sessionStorage.setItem(
-      'commondisease',
-      JSON.stringify(this.quoteManagerSteperForms.value.ddnCommonDisease)
-    );
-    sessionStorage.setItem(
-      'pulmonarydisease',
-      JSON.stringify(this.quoteManagerSteperForms.value.ddnPulmonryDisease)
-    );
-    sessionStorage.setItem(
-      'hiv',
-      JSON.stringify(this.quoteManagerSteperForms.value.ddnHiv)
-    );
+    // sessionStorage.setItem(
+    //   'height',
+    //   JSON.stringify(this.quoteManagerSteperForms.value.numHeight)
+    // );
+    // sessionStorage.setItem(
+    //   'weight',
+    //   JSON.stringify(this.quoteManagerSteperForms.value.numWeight)
+    // );
+    // sessionStorage.setItem(
+    //   'BP',
+    //   JSON.stringify(this.quoteManagerSteperForms.value.numBP)
+    // );
+    // sessionStorage.setItem(
+    //   'cancer',
+    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnCancer)
+    // );
+    // sessionStorage.setItem(
+    //   'heartdisease',
+    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnHeartDisease)
+    // );
+    // sessionStorage.setItem(
+    //   'commondisease',
+    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnCommonDisease)
+    // );
+    // sessionStorage.setItem(
+    //   'pulmonarydisease',
+    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnPulmonryDisease)
+    // );
+    // sessionStorage.setItem(
+    //   'hiv',
+    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnHiv)
+    // );
 
     this.quotebuyService.g_fnSetprotectabuyreq(
       JSON.stringify(this.getPolicyContractnoLifeReq)

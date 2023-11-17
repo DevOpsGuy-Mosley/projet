@@ -390,8 +390,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
   handlePaymentSubmited() {
     this.updateValueAndValidityForm();
-    console.log('quoteManagerSteperForms value', this.quoteManagerSteperForms.value)
-
 
     let customrId = sessionStorage.getItem('custmrid') || '';
     let quoteid = sessionStorage.getItem('quotid') || '';

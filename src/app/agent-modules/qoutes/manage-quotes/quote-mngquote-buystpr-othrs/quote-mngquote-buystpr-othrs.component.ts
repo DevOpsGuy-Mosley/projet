@@ -1,17 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
-import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { QuoteMngquoteBuyAgentinfoComponent } from '../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component';
 import { QuoteMngquoteBuyBenfdtlsComponent } from '../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component';
 import { QuoteMngquoteBuyContinfoComponent } from '../quote-mngquote-buy-continfo/quote-mngquote-buy-continfo.component';
-import { QuoteMngquoteBuyPayComponent } from '../quote-mngquote-buy-pay/quote-mngquote-buy-pay.component';
 import { QuoteMngquoteBuyPaysummaryLifeComponent } from '../quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component';
-import { QuoteMngquoteBuyPaysummaryComponent } from '../quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component';
 import { QuoteMngquoteBuyPrsnlinfoComponent } from '../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component';
 import { QuoteMngquoteBuySummaryOthrsComponent } from '../quote-mngquote-buy-summary-othrs/quote-mngquote-buy-summary-othrs.component';
-import { QuoteMngquoteBuySummaryComponent } from '../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
@@ -43,12 +38,10 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit {
   quoteManagerSteperForms: FormGroup;
 
   constructor(
-    private router: Router,
-    private dialog: MatDialog,
     private messageService: MessageService,
     private fb: FormBuilder
   ) {
-    this.handleQuoteEtudeForms()
+    this.handleQuoteEtudeForms();
   }
 
   ngOnInit(): void {}
@@ -104,8 +97,6 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit {
     if (this.childQuoteMngquoteBuyBenfdtls) {
       this.childQuoteMngquoteBuyBenfdtls.onSubmitBeneficiary();
     }
-
-    this.childQuoteMngquoteBuySummaryOthrs.onsteppernext();
   }
   handleSumary() {
     if (this.childQuoteMngquoteBuySummaryOthrs) {
@@ -119,72 +110,81 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit {
     }
   }
 
-  handleQuoteEtudeForms(){
+  handleInitialSumaryForms() {
+    const {
+      agentInfoForms,
+      personalInfoForms,
+      contractInfoForms,
+      beneficiaryInfoForms,
+    } = this.quoteManagerSteperForms.value;
+
+      this.quoteManagerSteperForms?.get('formBuySummaryOthers')?.patchValue({
+        agentFormControl: agentInfoForms.agentcode,
+        titleFormControl: personalInfoForms.title|| "",
+        firstnameFormControl:personalInfoForms.firstname,
+        lastnameFormControl: personalInfoForms.lastname,
+        genderFormControl: personalInfoForms.gender || "",
+        iddocFormControl: personalInfoForms.iddoc|| "",
+        docnoFormControl: personalInfoForms.docno || "",
+        uploaddocFormControl: personalInfoForms.uploaddoc.name || "",
+        paymntfreqFormControl: contractInfoForms.paymentfreq || "",
+        amountFormControl: contractInfoForms.payableamt || '',
+        benfFormControl: beneficiaryInfoForms.beneficiary|| "",
+      });
+  }
+
+  handleQuoteEtudeForms() {
     this.quoteManagerSteperForms = this.fb.group({
-      'agentInfoForms': this.fb.group({
-        'agentcode': ["", Validators.required],
+      agentInfoForms: this.fb.group({
+        agentcode: ['', Validators.required],
       }),
 
-      'personalInfoForms': this.fb.group({
-        'title': ['',Validators.required],
-        'lastname':['',Validators.required],
-        'firstname': ['',Validators.required],
-        'gender': ['',Validators.required],
-        'iddoc':['',Validators.required],
-        'docno': ['',Validators.required],
-        'uploaddoc': [''],
+      personalInfoForms: this.fb.group({
+        title: ['', Validators.required],
+        lastname: ['', Validators.required],
+        firstname: ['', Validators.required],
+        gender: ['', Validators.required],
+        iddoc: ['', Validators.required],
+        docno: ['', Validators.required],
+        uploaddoc: [''],
       }),
 
-      'contractInfoForms': this.fb.group({
-        'paymentfreq': ["", Validators.required],
-        'payableamt':['']
+      contractInfoForms: this.fb.group({
+        paymentfreq: ['', Validators.required],
+        payableamt: [''],
       }),
 
-      'healthDetailsForms': this.fb.group({
-        'numHeight': ['',Validators.required],
-        'numWeight':['',Validators.required],
-        'numBP': ['',Validators.required],
-        'ddnCancer': ['',Validators.required],
-        'ddnHeartDisease':['',Validators.required],
-        'ddnHiv': ['',Validators.required],
-        'ddnSelectHeartDisease': [''],
-        'ddnCommonDisease': [''],
-        'commondisease': [''],
-        'ddnPulmonryDisease': [''],
-        'pulmonarydisease': [''],
+      beneficiaryInfoForms: this.fb.group({
+        beneficiary: ['', Validators.required],
       }),
 
-      'beneficiaryInfoForms': this.fb.group({
-        'beneficiary': ["", Validators.required],
+      formBuySummaryOthers: this.fb.group({
+        agentFormControl: [''],
+        titleFormControl: [''],
+        firstnameFormControl: [''],
+        lastnameFormControl: [''],
+        genderFormControl: [''],
+        iddocFormControl: [''],
+        docnoFormControl: [''],
+        uploaddocFormControl: [''],
+        paymntfreqFormControl: [''],
+        amountFormControl: [''],
+        benfFormControl: [''],
+        accptFormControl: ['', Validators.pattern],
+        signatureField: [''],
       }),
 
-      'formBuySummaryOthers':this.fb.group({
-        'agentFormControl': [''],
-        'titleFormControl':  [''],
-        'firstnameFormControl':  [''],
-        'lastnameFormControl': [''],
-        'genderFormControl':  [''],
-        'iddocFormControl':  [''],
-        'docnoFormControl':  [''],
-        'uploaddocFormControl':  [''],
-        'paymntfreqFormControl':  [''],
-        'amountFormControl':  [''],
-        'benfFormControl':  [''],
-        'accptFormControl':  ['', Validators.pattern("true")],
-        'signatureField': ["", Validators.required],
-      }),
-
-      'paySummaryForms': this.fb.group({
-        'offername': ['',Validators.required],
-        'amt':['',Validators.required],
-        'memfee': ['',Validators.required],
-        'totamt': ['',Validators.required],
-        'agencycode':['',Validators.required],
-        'reeciptid': ['',Validators.required],
-        'paymnt': [''],
-        'paymentmethod': [''],
-        'phoneNo': [''],
-        'operatorfee':['']
+      paySummaryForms: this.fb.group({
+        offername: ['', Validators.required],
+        amt: ['', Validators.required],
+        memfee: ['', Validators.required],
+        totamt: ['', Validators.required],
+        agencycode: ['', Validators.required],
+        reeciptid: ['', Validators.required],
+        paymnt: [''],
+        paymentmethod: [''],
+        phoneNo: [''],
+        operatorfee: [''],
       }),
     });
   }
