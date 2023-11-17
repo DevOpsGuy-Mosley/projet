@@ -56,7 +56,6 @@
           <ng-template pTemplate="header">
             <tr class="head">
               <th class="sr">{{ "srno" | translate }}</th>
-
               <th>{{ "nme" | translate }}</th>
               <th>{{ "gndr" | translate }}</th>
               <th>{{ "d_o_b" | translate }}</th>
@@ -217,6 +216,7 @@
       matStepperNext
       class="nextbtn col-md-1"
       style="margin-top: 5%"
+      [disabled]="quoteManagerSteperForms.get('beneficiaryInfoForms')?.invalid"
       (click)="onSubmitBeneficiary()"
     >
       {{ "next" | translate }}

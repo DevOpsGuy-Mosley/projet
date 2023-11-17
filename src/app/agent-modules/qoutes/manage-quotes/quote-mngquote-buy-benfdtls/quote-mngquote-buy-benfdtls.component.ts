@@ -404,24 +404,25 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
   }
 
   onSubmitBeneficiary() {
- 
-    this.quoteManagerSteperForms
-      .get('beneficiaryInfoForms')
-      ?.get('beneficiary')
-      ?.markAsTouched();
+    this.handleSumaryInitialValue.emit();
 
-    this.quoteManagerSteperForms
-      .get('agentInfoForms')
-      ?.get('beneficiary')
-      ?.updateValueAndValidity();
-      this.handleSumaryInitialValue.emit(true);
+    // this.quoteManagerSteperForms
+    //   .get('beneficiaryInfoForms')
+    //   ?.get('beneficiary')
+    //   ?.markAsTouched();
+
+    // this.quoteManagerSteperForms
+    //   .get('agentInfoForms')
+    //   ?.get('beneficiary')
+    //   ?.updateValueAndValidity();
+    
 
     if (this.artblBenificiary.length > 0) {
       sessionStorage.setItem('setornot', 'true');
     } else {
       sessionStorage.setItem('setornot', 'false');
     }
-  console.log("this.quoteManagerSteperForms.value", this.quoteManagerSteperForms.value)
+  // console.log("this.quoteManagerSteperForms.value", this.quoteManagerSteperForms.value)
     if (
       this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
       this.quotebuyService.g_fnGetsolidasbuyreq() !== null

@@ -246,6 +246,9 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   }
 
   onSubmitPersonelInfo() {
+    const formStatus = this.quoteManagerSteperForms.get('personalInfoForms')?.invalid
+    console.log('formStatus', formStatus)
+
     console.log(
       'this.quoteManagerSteperForms value',
       this.quoteManagerSteperForms.value

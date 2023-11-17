@@ -66,7 +66,7 @@ export class QuoteMngquoteComponent implements OnInit {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = [];
+  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: '',
@@ -367,8 +367,7 @@ export class QuoteMngquoteComponent implements OnInit {
         }
       );
     } else if (productCode === ProductCode.AZ_ASSUR_ETUDES) {
-  
-      this.router.navigate(['Quotes/ManageQuotes/BuyQuotesEtudes']);
+
       this.customerservice.getCustomerDetails(this.customerReq).subscribe(
          (data:any) => {
           this.customerResp = data;
@@ -459,7 +458,7 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (productCode ===ProductCode.AZ_ASSUR_MOTOR) {
+    } else if (productCode === ProductCode.AZ_ASSUR_MOTOR) {
 
        this.customerservice.getCustomerDetails(this.customerReq).subscribe(
         async (data:any) => {
@@ -489,6 +488,7 @@ export class QuoteMngquoteComponent implements OnInit {
   }
 
   getCustomerDetail(){
+    this.router.navigate(['Quotes/ManageQuotes/BuyQuoteProtecta']);
     this.customerservice.getCustomerDetails(this.customerReq).subscribe(
       (data:any) => {
        this.customerResp = data;

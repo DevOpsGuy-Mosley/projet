@@ -152,36 +152,26 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit {
         'commondisease': [''],
         'ddnPulmonryDisease': [''],
         'pulmonarydisease': [''],
-        
       }),
 
       'beneficiaryInfoForms': this.fb.group({
         'beneficiary': ["", Validators.required],
       }),
 
-      'buySummaryForms':this.fb.group({
-        'agentFormControl':[''],
-        'titleFormControl':[''],
-        'firstnameFormControl':[],
-        'lastnameFormControl':[''],
-        'genderFormControl': [''],
-        'iddocFormControl':[''],
-        'docnoFormControl':[''],
-        'uploaddocFormControl':[''],
-        'paymntfreqFormControl': [''],
-        'amountFormControl': [''],
-        'heightFormControl':[''],
-        'weightFormControl':[''],
-        'BPFormControl': [''],
-        'ddnCancer': [''],
-        'ddnHeartDisease': [''],
-        'ddnCommonDisease': [''],
-        'ddnPulmonaryDisease':[''],
-        'ddnHiv': [''],
-        'beneficiary': [''],
-        'accptFormControl': [''],
-        'signatureField': [null],
-        'sing':['']
+      'formBuySummaryOthers':this.fb.group({
+        'agentFormControl': [''],
+        'titleFormControl':  [''],
+        'firstnameFormControl':  [''],
+        'lastnameFormControl': [''],
+        'genderFormControl':  [''],
+        'iddocFormControl':  [''],
+        'docnoFormControl':  [''],
+        'uploaddocFormControl':  [''],
+        'paymntfreqFormControl':  [''],
+        'amountFormControl':  [''],
+        'benfFormControl':  [''],
+        'accptFormControl':  ['', Validators.pattern("true")],
+        'signatureField': ["", Validators.required],
       }),
 
       'paySummaryForms': this.fb.group({
@@ -194,8 +184,8 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit {
         'paymnt': [''],
         'paymentmethod': [''],
         'phoneNo': [''],
+        'operatorfee':['']
       }),
     });
-
   }
 }

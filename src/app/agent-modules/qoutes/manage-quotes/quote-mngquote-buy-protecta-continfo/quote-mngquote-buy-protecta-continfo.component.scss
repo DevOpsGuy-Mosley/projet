@@ -1,40 +1,58 @@
 ::ng-deep {
-  
-    .mat-form-field .mat-form-field-flex {
-      background-color: transparent;
-      font-family: "AllianzNeo-Light";
-      font-weight: 700;
-      margin-top: 0.5em;
-      font-size: 13px;
-    }
-  
-    .mat-form-field-appearance-fill .mat-form-field-flex {
-      border-radius: 4px 4px 0 0 !important;
-      padding: 0.75em 0.75em 0 0 !important;
-    }
-    .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-      background-color: transparent;
-    }
-  }
-
-  .list_style{
-    font-family: 'AllianzNeo-Light';
+  .mat-form-field .mat-form-field-flex {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
     font-weight: 700;
+    margin-top: 0.5em;
     font-size: 13px;
   }
 
-  .header {
-    margin-top: 1em;
-    margin-bottom: 1em;
-    font-weight:700;
-    font-size: 14px;
-    font-family:'AllianzNeo-Bold';
-    color:#000000;
-    }
-.count{
-    margin-bottom: 1em;
-    font-weight:700;
-    font-size: 24px;
-    font-family:'AllianzNeo-Bold';
-    color:#417505;
-    }  
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    padding: 0.75em 0.75em 0 0 !important;
+  }
+  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+    background-color: transparent;
+  }
+}
+
+.list_style {
+  font-family: "AllianzNeo-Light";
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.header {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: "AllianzNeo-Bold";
+  color: #000000;
+}
+.count {
+  margin-bottom: 1em;
+  font-weight: 700;
+  font-size: 24px;
+  font-family: "AllianzNeo-Bold";
+  color: #417505;
+}
+
+.nextbtn {
+  background-color: #017d8c;
+  color: white;
+  position: relative;
+  right: 10px;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+}
+
+.previousbtnview {
+  background-color: #017d8c;
+  color: white;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+  margin-right: 1.5em;
+}

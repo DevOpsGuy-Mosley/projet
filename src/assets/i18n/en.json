@@ -1130,5 +1130,6 @@
  "agent_total_claims_submited":"Total agent claims submitted",
  "agent_claims_submited":"agent claims submitted",
  "consular_card":"Consular card",
- "BuyQuotesEtudes":"AZ ASSUR ETUDES"
+ "BuyQuotesEtudes":"AZ ASSUR ETUDES",
+ "BuyQuotesSolidas":"AZ ASSUR SOLIDAS"
 }

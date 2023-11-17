@@ -249,7 +249,6 @@ export class QuoteMngquoteBuystprComponent implements OnInit {
         'commondisease': [''],
         'ddnPulmonryDisease': [''],
         'pulmonarydisease': [''],
-        
       }),
 
       'beneficiaryInfoForms': this.fb.group({
@@ -275,10 +274,10 @@ export class QuoteMngquoteBuystprComponent implements OnInit {
         'ddnCommonDisease': [''],
         'ddnPulmonaryDisease':[''],
         'ddnHiv': [''],
-        'beneficiary': [''],
+        'benfFormControl': [''],
         'accptFormControl': [''],
         'signatureField': [null],
-        'sing':['']
+        'sign':['']
       }),
 
       'paySummaryForms': this.fb.group({
@@ -291,6 +290,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit {
         'paymnt': [''],
         'paymentmethod': [''],
         'phoneNo': [''],
+        'operatorfee':['']
       }),
     });
   }

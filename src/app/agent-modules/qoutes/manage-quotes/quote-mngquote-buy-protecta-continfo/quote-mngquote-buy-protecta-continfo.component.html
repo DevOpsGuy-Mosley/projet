@@ -1,17 +1,26 @@
 <div style="margin-top: 15px"></div>
 
-<form [formGroup]="FGBuyContInfo">
+<div [formGroup]="quoteManagerSteperForms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-md-2 flex-fill" appearance="fill">
+    <mat-form-field
+      class="col-md-2 flex-fill"
+      appearance="fill"
+      formGroupName="contractInfoForms"
+    >
       <mat-label class="color">{{ "anual_prem" | translate }}</mat-label>
-      <input class="coloramount" matInput formControlName="numAnualPremium" />
+      <input class="coloramount" thousands-separator matInput formControlName="numAnualPremium" />
     </mat-form-field>
 
-    <mat-form-field class="col-md-2 flex-fill" appearance="fill">
+    <mat-form-field
+      class="col-md-2 flex-fill"
+      appearance="fill"
+      formGroupName="contractInfoForms"
+    >
       <mat-label class="color">{{ "gurant_captl" | translate }}</mat-label>
       <input
         class="coloramount"
         matInput
+        thousands-separator 
         formControlName="numGuranteedCapital"
       />
     </mat-form-field>
@@ -19,7 +28,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="contractInfoForms"
     >
       <mat-label>{{ "efft_date" | translate }}</mat-label>
       <input
@@ -32,27 +41,47 @@
         (dateChange)="dueDateSelection(effectivedate.value)"
         formControlName="ddnEffectiveDate"
       />
-      <mat-error *ngIf="FGBuyContInfo.invalid">
-        {{ "req_field" | translate }}
-      </mat-error>
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdob></mat-datepicker>
+      <mat-error *ngIf="quoteManagerSteperForms.get('contractInfoForms')?.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="contractInfoForms"
     >
       <mat-label>{{ "du_dte" | translate }}</mat-label>
       <input
         value="{{ dueDate }}"
         matInput
-        formControlName="ddnDueDate2"
+        formControlName="ddnDueDate"
         readonly
       />
     </mat-form-field>
+
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        [disabled]="quoteManagerSteperForms.get('contractInfoForms')?.invalid"
+        (click)="onSubmitContratInfo()"
+      >
+        {{ "next" | translate }}
+      </button>
+    </div>
   </div>
-</form>
+</div>

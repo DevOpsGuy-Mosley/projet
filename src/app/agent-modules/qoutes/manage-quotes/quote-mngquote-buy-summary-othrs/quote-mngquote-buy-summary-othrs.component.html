@@ -1,7 +1,5 @@
-<!-- retraite -->
-
 <div style="margin-top: 15px"></div>
-<form [formGroup]="myFormBuySummary">
+<div id='form-buy-summary-others' [formGroup]="quoteManagerSteperForms">
   <div>
     <mat-accordion multi>
       <mat-expansion-panel class="color">
@@ -22,7 +20,7 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill" formGroupName="formBuySummaryOthers">
             <mat-label>Code agent</mat-label>
             <input class="color" matInput formControlName="agentFormControl" />
           </mat-form-field>
@@ -50,13 +48,13 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <mat-label>{{ "ttl" | translate }}</mat-label>
             <input class="color" matInput formControlName="titleFormControl" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <mat-label>{{ "fst_name" | translate }}</mat-label>
             <input
               class="color"
@@ -66,7 +64,7 @@
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <mat-label>{{ "lst_nme" | translate }}</mat-label>
             <input
               class="color"
@@ -76,25 +74,25 @@
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <mat-label>{{ "gndr" | translate }}</mat-label>
             <input class="color" matInput formControlName="genderFormControl" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <mat-label>{{ "id_docs" | translate }}</mat-label>
             <input class="color" matInput formControlName="iddocFormControl" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill" formGroupName="formBuySummaryOthers">
             <mat-label>{{ "dcmnt_no" | translate }}</mat-label>
             <input class="color" matInput formControlName="docnoFormControl" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <mat-label>{{ "upld_dcmt" | translate }}</mat-label>
             <input
               class="color"
@@ -126,7 +124,7 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <mat-label>{{ "pymnt_frncy" | translate }}</mat-label>
             <input
               class="color"
@@ -136,7 +134,7 @@
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <mat-label>{{ "tot_pay_amt" | translate }}</mat-label>
             <input class="color" matInput formControlName="amountFormControl" />
           </mat-form-field>
@@ -164,7 +162,7 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
+          <mat-form-field class="col-lg-12" appearance="fill"  formGroupName="formBuySummaryOthers">
             <input class="color" matInput formControlName="benfFormControl" />
           </mat-form-field>
         </div>
@@ -216,7 +214,7 @@
     *ngIf="this.signselection == '2'"
   >
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill"  formGroupName="formBuySummaryOthers">
         <mat-label> {{ "upload_sgn" | translate }}</mat-label>
         <mat-toolbar>
           <input matInput [value]="this.signfilename" readonly name="File" />
@@ -250,4 +248,4 @@
       </mat-checkbox>
     </div>
   </div>
-</form>
+</div>

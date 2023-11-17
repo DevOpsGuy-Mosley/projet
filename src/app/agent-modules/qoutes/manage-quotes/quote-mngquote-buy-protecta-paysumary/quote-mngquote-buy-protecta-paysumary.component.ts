@@ -1,9 +1,10 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { Component, Input, OnInit, TrackByFunction } from '@angular/core';
+import {
+  FormGroup,
+} from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { QuoteMngquoteBuySuccessmsgComponent } from '../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component';
 import { DlgCommonPaymentComponent } from '&app/agent-modules/dlg-common-payment/dlg-common-payment.component';
 import {
@@ -32,7 +33,6 @@ import {
   GetPolicyContractNoResp,
 } from '&app/agent-modules/models/subscriptionDS';
 import { UserModule } from '&app/@shares';
-import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
 @Component({
@@ -86,6 +86,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     marchandid: '',
     email: '',
   };
+
   getSycapaycontentResp: GetSycapaycontentResp = {
     token: '',
     apiStatus: false,
@@ -113,6 +114,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     status: '',
     channelCode: '',
   };
+
   lifeSubscriptionRequest: LifeSubscriptionRequest = {
     subscriberEmail: '',
     planCode: 0,
@@ -147,21 +149,19 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   getPolicyContractNoResp: GetPolicyContractNoResp;
   quoteDetailsResp: QuoteDetailsResp;
 
-  fGprotectaPaySummary = this.formBuilder.group({
-    txtProductName: new FormControl({ value: '', disabled: true }),
-    numAmount: new FormControl({ value: '', disabled: true }),
-    numMembershipFee: new FormControl({ value: '', disabled: true }),
-    numOperatorFee: new FormControl({ value: '', disabled: true }),
-    numTotalAmount: new FormControl({ value: '', disabled: true }),
-    txtAgencyCode: new FormControl('', [Validators.required]),
-    txtReciptId: new FormControl('', [Validators.required]),
-    datePaymnt: new FormControl('', [Validators.required]),
-    ddnPaymentMethod: new FormControl('', [Validators.required]),
-    phnPhoneNo: new FormControl('', [Validators.required]),
-  });
+  @Input() quoteManagerSteperForms: FormGroup;
+
+  paymentmethods = [
+    // { value: 'MP001', label: 'MOBILE MONEY' },
+    // { value: 'VISA', label: 'VISA' },
+    // { value: 'Master', label: 'MASTER' },
+    { value: 'MP003', label: 'CHEQUE' },
+    { value: 'MP004', label: 'ESPECE' },
+    // { value: 'MP005', label: 'TPE' },
+    // { value: 'MP005', label: 'bank_transfer' },
+  ];
 
   constructor(
-    private formBuilder: FormBuilder,
     private dialog: MatDialog,
     private quoteBuyService: QuoteBuyServiceService,
     private quoteservice: QuoteServiceService,
@@ -175,49 +175,28 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.agentDetails = this.userService.getUserInfos()
+    this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
-    this.fGprotectaPaySummary.patchValue({
-      datePaymnt: this.date,
+    this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
+      datePaymnt: this.datepipe.transform(
+        this.date,
+        'yyyy-MM-dd'
+      ) || '',
     });
-
+ 
     this.viewprotectaQuoteResp = this.quoteservice.getProtectaQuoteDetails();
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     this.quoteDetailsResp = this.quoteservice.getQuoteDetails();
 
-    let pdtname: string = '';
-    if (this.productcode == 11) {
-      pdtname = 'AZ Assur Protecta';
-    } else {
-    }
-
-    this.fGprotectaPaySummary.patchValue({
-      txtProductName: pdtname,
-      numMembershipFee: '5 000',
-      numOperatorFee: 0,
-      txtAgencyCode: this.agentDetails.codedp,
-      numAmount:
-        this.viewprotectaQuoteResp.protectaCalcObjresp
-          .lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
-    });
-
-    this.numTotalAmount =
-      this.viewprotectaQuoteResp.protectaCalcObjresp
-        .lifeQuoteProtectaQouteCalcsobj.prime_annuelle + 5000;
-
-    this.totalamt = this.currencypipe.transform(
-      this.numTotalAmount.toString().replace(/\D/g, '').replace(/^ +/, ''),
-      'CAD',
-      '',
-      '1.0-0',
-      'fr'
-    );
-    this.fGprotectaPaySummary.patchValue({
-      numTotalAmount: this.totalamt,
-    });
   }
 
-  async Submit() {
+  paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
+    index,
+    payementMethod
+  ) => payementMethod.value;
+
+  async handleSubmit() {
+    this.handlePaySumaryUpdate()
     let customrId = sessionStorage.getItem('custmrid') || '';
     let quoteid = sessionStorage.getItem('quotid') || '';
     this.customerReq.customerId = Number(customrId);
@@ -227,7 +206,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     this.productcode = sessionStorage.getItem('prodtcode') || '';
 
     (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
-      async (data:any) => {
+      async (data: any) => {
         this.customerResp = data;
         if (this.customerResp.apistatus) {
           (
@@ -245,7 +224,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 this.totalamount;
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.paymentID =
-                this.fGprotectaPaySummary.value.txtReciptId;
+                this.quoteManagerSteperForms.value.txtReciptId;
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.status =
                 'SUCCESS';
@@ -274,11 +253,11 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
               this.getPolicyContractnoLifeReq.quoteid =
                 sessionStorage.getItem('quotid') || '';
 
-              let payDate: Date = this.fGprotectaPaySummary.value.datePaymnt;
+              let payDate: Date = this.quoteManagerSteperForms.value.datePaymnt;
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.date =
                 this.datepipe.transform(payDate, 'yyyy-MM-dd') || '';
-                
+
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.guaranteedCapital =
                 Number(sessionStorage.getItem('guarancaptl') || '');
 
@@ -302,28 +281,30 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
               this.quoteBuyService.g_fnSetprotectabuyreq(
                 JSON.stringify(this.getPolicyContractnoLifeReq)
               );
-            
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =
-                this.fGprotectaPaySummary.value.ddnPaymentMethod;
+                this.quoteManagerSteperForms.value.ddnPaymentMethod;
 
               if (
-                this.fGprotectaPaySummary.value.ddnPaymentMethod === 'MP001' ||
-                this.fGprotectaPaySummary.value.ddnPaymentMethod === 'Master' ||
-                this.fGprotectaPaySummary.value.ddnPaymentMethod === 'VISA'
+                this.quoteManagerSteperForms.value.ddnPaymentMethod ===
+                  'MP001' ||
+                this.quoteManagerSteperForms.value.ddnPaymentMethod ===
+                  'Master' ||
+                this.quoteManagerSteperForms.value.ddnPaymentMethod === 'VISA'
               ) {
                 this.getSycapaycontentReq.amount = this.totalamount;
                 this.getSycapaycontentReq.customerEmail =
                   this.customerResp?.customerdetails.emailId;
                 this.getSycapaycontentReq.mobileNo =
-                  this.fGprotectaPaySummary.value.phnPhoneNo;
+                  this.quoteManagerSteperForms.value.phnPhoneNo;
 
                 if (
-                  this.fGprotectaPaySummary.value.ddnPaymentMethod === 'MP001'
+                  this.quoteManagerSteperForms.value.ddnPaymentMethod ===
+                  'MP001'
                 ) {
                   this.getSycapaycontentReq.paymentMethodType = 0;
                 } else if (
-                  this.fGprotectaPaySummary.value.ddnPaymentMethod === 'VISA'
+                  this.quoteManagerSteperForms.value.ddnPaymentMethod === 'VISA'
                 ) {
                   this.getSycapaycontentReq.paymentMethodType = 2;
                   this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =
@@ -382,4 +363,44 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
       }
     );
   }
+
+  handlePaySumaryUpdate(){
+    const {
+      contractInfoForms,
+    } = this.quoteManagerSteperForms.value;
+    let pdtname: string = '';
+    if (this.productcode == 11) {
+      pdtname = 'AZ Assur Protecta';
+    }
+
+    this.numTotalAmount =
+    contractInfoForms.numAnualPremium + 5000;
+
+    this.totalamt = this.currencypipe.transform(
+      this.numTotalAmount?.toString().replace(/\D/g, '').replace(/^ +/, ''),
+      'CAD',
+      '',
+      '1.0-0',
+      'fr'
+    );
+    this.quoteManagerSteperForms.get('paySummaryForms')?.patchValue({
+      numTotalAmount: this.totalamt,
+      txtProductName: pdtname,
+      numMembershipFee: '5 000',
+      numOperatorFee: 0,
+      txtAgencyCode: this.agentDetails.codedp,
+      numAmount:
+      this.currencypipe.transform(
+        contractInfoForms.numAnualPremium
+          .toString()
+          .replace(/\D/g, '')
+          .replace(/^ +/, ''),
+        'CAD',
+        '',
+        '1.0-0',
+        'fr'
+      ),
+    });
+  }
+  
 }

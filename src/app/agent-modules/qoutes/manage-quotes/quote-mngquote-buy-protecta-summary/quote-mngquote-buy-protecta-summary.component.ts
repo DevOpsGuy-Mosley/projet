@@ -7,19 +7,17 @@ import {
   Component,
   EventEmitter,
   forwardRef,
+  Input,
   OnInit,
   Output,
   ViewChild,
 } from '@angular/core';
 import {
-  FormBuilder,
-  FormControl,
+  FormGroup,
   NG_VALUE_ACCESSOR,
-  Validators,
 } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageService } from 'primeng/api';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { QuoteMngquoteBuyProtectaTermsComponent } from '../quote-mngquote-buy-protecta-terms/quote-mngquote-buy-protecta-terms.component';
 import { QuoteMngquoteLifeconcludepopupComponent } from '../quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component';
 import { CustomerResp } from '&app/agent-modules/models/CustomerDS';
@@ -41,7 +39,6 @@ import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
 import { UserModule } from '&app/@shares';
 import { UserService } from '&app/@core/services/user-service';
-import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-quote-mngquote-buy-protecta-summary',
@@ -158,30 +155,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
 
-  fGprotectaSummary = this.formBuilder.group({
-    txtAgent: new FormControl({ value: '', disabled: true }),
-    txtTitle: new FormControl({ value: '', disabled: true }),
-    txtFirstname: new FormControl({ value: '', disabled: true }),
-    txtLastname: new FormControl({ value: '', disabled: true }),
-    txtGender: new FormControl({ value: '', disabled: true }),
-    txtIddoc: new FormControl({ value: '', disabled: true }),
-    txtDocno: new FormControl({ value: '', disabled: true }),
-    txtUploaddoc: new FormControl({ value: '', disabled: true }),
-    numAnualPremium: new FormControl({ value: '', disabled: true }),
-    numGuaranteedCapital: new FormControl({ value: '', disabled: true }),
-    dateEffective: new FormControl({ value: '', disabled: true }),
-    dateDue: new FormControl({ value: '', disabled: true }),
-    numHeight: new FormControl({ value: '', disabled: true }),
-    numWeight: new FormControl({ value: '', disabled: true }),
-    numBP: new FormControl({ value: '', disabled: true }),
-    txtCancer: new FormControl({ value: '', disabled: true }),
-    txtHeartDisease: new FormControl({ value: '', disabled: true }),
-    txtCommonDisease: new FormControl({ value: '', disabled: true }),
-    txtPulmonaryDisease: new FormControl({ value: '', disabled: true }),
-    txtHiv: new FormControl({ value: '', disabled: true }),
-    txtBenf: new FormControl({ value: '', disabled: true }),
-    txtAccpt: new FormControl(false, Validators.pattern('true')),
-  });
+ 
 
   public _signature: any = null;
 
@@ -189,15 +163,15 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   sign: boolean = false;
   upload: boolean = false;
 
+  @Input() quoteManagerSteperForms:FormGroup
+
   constructor(
     private dialog: MatDialog,
     private quotebuyService: QuoteBuyServiceService,
-    private formBuilder: FormBuilder,
     private currencypipe: CurrencyPipe,
     private quoteservice: QuoteServiceService,
     private messageService: MessageService,
     private userService: UserService,
-    private cookieService: CookieService
   ) {}
 
   ngOnInit(): void {
@@ -207,7 +181,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
 
   public ngAfterViewInit() {
-    // this.secondSig = this.sigs.find((sig, index) => index === 1);
   }
 
   btnEditAgntInfo() {
@@ -241,7 +214,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
         tempfile.content = reader.result.toString() || '';
       }
     };
-    console.log(this.idfile, 'idfile');
+
     tempfile.doctype =
       this.getFileType(
         event.target.files[0].name.split('.').pop().toUpperCase()
@@ -307,6 +280,8 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
   onSubmitSumary() {
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
+
+    
     this.getPolicyContractnoLifeReq = JSON.parse(
       this.quotebuyService.g_fnGetprotectabuyreq()
     );
@@ -328,57 +303,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.quotebuyService.g_fnSetprotectabuyreq(
       JSON.stringify(this.getPolicyContractnoLifeReq)
     );
-  }
-
-  onsteppernext() {
-    if (sessionStorage.getItem('buyprotecta') != null) {
-      this.customerResp = JSON.parse(
-        sessionStorage.getItem('buyprotecta') || ''
-      );
-    }
-
-    this.fGprotectaSummary.patchValue({
-      // txtAgent: this.agentDtls.codedp,
-      txtTitle: sessionStorage.getItem('title') || '',
-      txtFirstname: this.customerResp?.customerdetails.firstName,
-      txtLastname: this.customerResp?.customerdetails.lastName,
-      txtGender: sessionStorage.getItem('gender') || '',
-      dobFormControl: sessionStorage.getItem('dob') || '',
-      txtIddoc: sessionStorage.getItem('iddoc') || '',
-      txtDocno: sessionStorage.getItem('docno') || '',
-      txtUploaddoc: sessionStorage.getItem('uploaddoc') || '',
-      numAnualPremium: this.currencypipe.transform(
-        this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle
-          .toString()
-          .replace(/\D/g, '')
-          .replace(/^ +/, ''),
-        'CAD',
-        '',
-        '1.0-0',
-        'fr'
-      ),
-      numGuaranteedCapital: this.currencypipe.transform(
-        this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti
-          .toString()
-          .replace(/\D/g, '')
-          .replace(/^ +/, ''),
-        'CAD',
-        '',
-        '1.0-0',
-        'fr'
-      ),
-      dateEffective: sessionStorage.getItem('effdate') || '',
-      dateDue: sessionStorage.getItem('duedate') || '',
-      numHeight: sessionStorage.getItem('height') || '',
-      numWeight: sessionStorage.getItem('weight') || '',
-      numBP: sessionStorage.getItem('BP') || '',
-      txtCancer: sessionStorage.getItem('cancervalue') || '',
-      txtHeartDisease: sessionStorage.getItem('heartdiseasevalue') || '',
-      txtCommonDisease: sessionStorage.getItem('commondiseasevalue') || '',
-      txtPulmonaryDisease: sessionStorage.getItem('pulmnrydisease') || '',
-      txtHiv: sessionStorage.getItem('hivdisease') || '',
-      txtBenf: sessionStorage.getItem('benef') || '',
-    });
   }
 
   get signature(): any {
