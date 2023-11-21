@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe, DecimalPipe } from '@angular/common';
 
 import { QoutesRoutingModule } from './qoutes-routing.module';
 
@@ -40,6 +40,5 @@ import { QuoteGetquoteSuccesspopupComponent } from './getquote/quote-getquote-su
       },
     }),
   ],
-  providers: [TranslationService,],
 })
 export class QoutesModule {}

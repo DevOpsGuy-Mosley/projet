@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe, DecimalPipe } from '@angular/common';
 
 import { GetquoteRoutingModule } from './getquote-routing.module';
 import { GetquoteComponent } from './getquote.component';
@@ -34,7 +34,6 @@ import { QuoteGetquoteAutoViewquoteComponent } from './quote-getquote-auto-viewq
 import { QuoteCreatingConditionsDialogComponent } from './quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
 import { QuoteCustomerStepperComponent } from './quote-customer-stepper/quote-customer-stepper.component';
 import { StandartDialogComponent } from './standart-dialog/standart-dialog.component';
-import { ThousandsSeparatorModule } from '&app/@core/directives';
 
 @NgModule({
   declarations: [
@@ -71,7 +70,6 @@ import { ThousandsSeparatorModule } from '&app/@core/directives';
     HttpClientModule,
     CustomMaterialModule,
     TableModule,
-    ThousandsSeparatorModule,
     MatTableModule,
     TranslateModule.forRoot({
       loader: {
@@ -81,6 +79,7 @@ import { ThousandsSeparatorModule } from '&app/@core/directives';
       },
     }),
   ],
-  providers: [TranslationService],
+  providers: [TranslationService,CurrencyPipe, DecimalPipe],
 })
+
 export class GetquoteModule {}

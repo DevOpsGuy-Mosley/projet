@@ -154,6 +154,7 @@ SelectBeneficiary(event:any){
   }
   this.childQuoteMngquoteBuyApaSummary.onsteppernext();
   }
+  
   btnSumaryDtls(){
     if(this.childQuoteMngquoteBuyApaSummary){
 

@@ -28,9 +28,7 @@ import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
   selector: 'app-quote-getquote-etudes-stepper',
   templateUrl: './quote-getquote-etudes-stepper.component.html',
   styleUrls: ['./quote-getquote-etudes-stepper.component.scss'],
-  providers: [{
-    provide: STEPPER_GLOBAL_OPTIONS, useValue: {showError: true}
-  },MessageService]
+  providers: [MessageService]
 })
 export class QuoteGetquoteEtudesStepperComponent implements OnInit,OnDestroy {
   @ViewChild('stepper') myStepper: MatStepper;

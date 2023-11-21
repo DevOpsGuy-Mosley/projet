@@ -5,8 +5,6 @@
 export const environment = {
     production: true,
 	serverUrl:"https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/"
-       // serverUrl:"http://backend:8055/"
-     // url:"https://espace-agentdiapazon.allianz-ci.com/"
   };  
   
  

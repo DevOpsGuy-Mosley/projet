@@ -21,8 +21,6 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
 import '@angular/common/locales/global/fr';
 import { AgentModulesModule } from './agent-modules/agent-modules.module';
 import { AuthModule } from './auth/auth.module';
-import { UniversalApiInterceptorService } from './@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
-import { ThousandsSeparatorDirective } from './@core/directives/thousands-separator.directive';
 import { ToastrModule } from 'ngx-toastr';
 import { SharedModule } from './@shares/share/share.module';
 

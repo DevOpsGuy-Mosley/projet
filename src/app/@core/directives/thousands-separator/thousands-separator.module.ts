@@ -3,8 +3,9 @@ import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { ThousandsSeparatorDirective } from './thousands-separator.directive';
 
 @NgModule({
-  exports: [ThousandsSeparatorDirective],
   declarations: [ThousandsSeparatorDirective],
-  providers: [CurrencyPipe, DecimalPipe]
+  exports: [ThousandsSeparatorDirective],
+  providers: [CurrencyPipe, DecimalPipe,ThousandsSeparatorDirective],
 })
+
 export class ThousandsSeparatorModule {}

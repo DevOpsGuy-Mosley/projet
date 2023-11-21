@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe, DecimalPipe } from '@angular/common';
 
 import { ManageQuotesRoutingModule } from './manage-quotes-routing.module';
 import { ManageQuotesComponent } from './manage-quotes.component';
@@ -142,6 +142,7 @@ import { ThousandsSeparatorModule } from '&app/@core/directives';
       },
     }),
   ],
-  providers: [TranslationService],
+
+  providers: [TranslationService,CurrencyPipe, DecimalPipe],
 })
 export class ManageQuotesModule { }
