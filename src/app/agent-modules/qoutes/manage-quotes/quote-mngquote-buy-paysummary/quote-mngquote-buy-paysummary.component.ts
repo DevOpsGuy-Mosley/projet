@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { DateAdapter } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MessageService } from 'primeng/api';
@@ -46,6 +46,8 @@ import { UserService } from '&app/@core/services/user-service';
   providers: [MessageService],
 })
 export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
+   @Input() quoteApaSteperForms:FormGroup
+   
   minDate: Date;
   hideRequired = 'true';
   customerReq: CustomerReq = {
@@ -117,18 +119,19 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   checkAgencyPolicyResp: CheckAgencyPolicyResp;
   getPolicyContractNoResp: GetPolicyContractNoResp;
 
-  myFormPaySummary = this.formBuilder.group({
-    offernameFormControl: new FormControl({ value: '', disabled: true }),
-    amtFormControl: new FormControl({ value: '', disabled: true }),
-    memfeeFormControl: new FormControl({ value: '', disabled: true }),
-    // operatorfeeFormControl: new FormControl ({value: '', disabled: true}),
-    totamtFormControl: new FormControl({ value: '', disabled: true }),
-    agencycodeFormControl: new FormControl('', [Validators.required]),
-    reeciptidFormControl: new FormControl('', [Validators.required]),
-    paymntFormControl: new FormControl('', [Validators.required]),
-    paymentmethodFormControl: new FormControl('', [Validators.required]),
-    phoneNoFormControl: new FormControl('', [Validators.required]),
-  });
+  // quoteApaSteperForms.get('paySummaryForms')? = this.formBuilder.group({
+  //   offernameFormControl: new FormControl({ value: '', disabled: true }),
+  //   amtFormControl: new FormControl({ value: '', disabled: true }),
+  //   memfeeFormControl: new FormControl({ value: '', disabled: true }),
+  //   // operatorfeeFormControl: new FormControl ({value: '', disabled: true}),
+  //   totamtFormControl: new FormControl({ value: '', disabled: true }),
+  //   agencycodeFormControl: new FormControl('', [Validators.required]),
+  //   reeciptidFormControl: new FormControl('', [Validators.required]),
+  //   paymntFormControl: new FormControl('', [Validators.required]),
+  //   paymentmethodFormControl: new FormControl('', [Validators.required]),
+  //   phoneNoFormControl: new FormControl('', [Validators.required]),
+  // });
+  
   getSycapaycontentReq: GetSycapaycontentReq = {
     customerEmail: '',
     productCode: '',
@@ -183,7 +186,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   ngOnInit(): void {
     this.agentDetails =this.userService.getUserInfos()
     this.date = new Date();
-    this.myFormPaySummary.patchValue({
+    this.quoteApaSteperForms.get('paySummaryForms')?.patchValue({
       paymntFormControl: this.date,
     });
 
@@ -192,7 +195,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     if (
       this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.premiumPaid
     ) {
-      this.myFormPaySummary.patchValue(
+      this.quoteApaSteperForms.get('paySummaryForms')?.patchValue(
         {
           amtFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.premiumPaid
@@ -219,7 +222,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
       );
     }
 
-    this.myFormPaySummary.patchValue({
+    this.quoteApaSteperForms.get('paySummaryForms')?.patchValue({
       offernameFormControl: sessionStorage.getItem('pdtname') || '',
       // amtFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.premiumPaid,
       memfeeFormControl: 0,
@@ -254,7 +257,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
               this.apinamerq.inputAPA.apaUnderwriter =
                 this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj;
               this.apinamerq.inputAPA.payment.amount =
-                this.myFormPaySummary.value.amtFormControl;
+                this.quoteApaSteperForms.get('paySummaryForms')?.value.amtFormControl;
 
               this.apinamerq.quoteid = this.viewapaQuoteResp.quoteid;
               this.apinamerq.subscriptionProductType = 3;
@@ -271,11 +274,11 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
               this.apinamerq.inputAPA.payment.amount =
                 this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.premiumPaid;
               this.apinamerq.inputAPA.payment.paymentID =
-                this.myFormPaySummary.value.reeciptidFormControl;
+                this.quoteApaSteperForms.get('paySummaryForms')?.value.reeciptidFormControl;
               this.apinamerq.inputAPA.payment.channelCode =
-                this.myFormPaySummary.value.paymentmethodFormControl;
+                this.quoteApaSteperForms.get('paySummaryForms')?.value.paymentmethodFormControl;
 
-              let datepy: Date = this.myFormPaySummary.value.paymntFormControl;
+              let datepy: Date = this.quoteApaSteperForms.get('paySummaryForms')?.value.paymntFormControl;
               this.apinamerq.inputAPA.payment.date =
                 this.datepipe.transform(datepy, 'yyyy-MM-dd') || '';
               console.log(JSON.stringify(this.apinamerq));
@@ -286,26 +289,26 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
               );
 
               if (
-                this.myFormPaySummary.value.paymentmethodFormControl ==
+                this.quoteApaSteperForms.get('paySummaryForms')?.value.paymentmethodFormControl ==
                   'MP001' ||
-                this.myFormPaySummary.value.paymentmethodFormControl ==
+                this.quoteApaSteperForms.get('paySummaryForms')?.value.paymentmethodFormControl ==
                   'Master' ||
-                this.myFormPaySummary.value.paymentmethodFormControl == 'VISA'
+                this.quoteApaSteperForms.get('paySummaryForms')?.value.paymentmethodFormControl == 'VISA'
               ) {
                 this.getSycapaycontentReq.amount =
                   this.apinamerq.inputAPA.payment.amount;
                 this.getSycapaycontentReq.customerEmail =
                   this.customerResp.customerdetails.emailId;
                 this.getSycapaycontentReq.mobileNo =
-                  this.myFormPaySummary.value.phoneNoFormControl;
+                  this.quoteApaSteperForms.get('paySummaryForms')?.value.phoneNoFormControl;
 
                 if (
-                  this.myFormPaySummary.value.paymentmethodFormControl ==
+                  this.quoteApaSteperForms.get('paySummaryForms')?.value.paymentmethodFormControl ==
                   'MP001'
                 ) {
                   this.getSycapaycontentReq.paymentMethodType = 0;
                 } else if (
-                  this.myFormPaySummary.value.paymentmethodFormControl == 'VISA'
+                  this.quoteApaSteperForms.get('paySummaryForms')?.value.paymentmethodFormControl == 'VISA'
                 ) {
                   this.getSycapaycontentReq.paymentMethodType = 2;
                   this.apinamerq.inputAPA.payment.channelCode = 'MP002';
@@ -354,7 +357,6 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
                       this.getPolicyContractNoResp.contractNumber
                     );
                   }
-                  console.log(this.getPolicyContractNoResp);
                 });
               }
             }

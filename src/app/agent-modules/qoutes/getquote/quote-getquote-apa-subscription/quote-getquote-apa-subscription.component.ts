@@ -343,7 +343,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
   onInsuranceChange(value: string) {
     this.insuranceselection = value;
-
     if (
       !this.isProfessionnal() &&
       this.illnessselection == 'No' &&

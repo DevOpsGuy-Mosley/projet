@@ -98,6 +98,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     status: '',
     channelCode: '',
   };
+  
   lifeSubscriptionRequest: LifeSubscriptionRequest = {
     subscriberEmail: '',
     planCode: 0,

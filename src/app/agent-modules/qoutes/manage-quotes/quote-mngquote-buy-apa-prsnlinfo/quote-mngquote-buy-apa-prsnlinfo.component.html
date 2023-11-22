@@ -1,11 +1,11 @@
 <div style="margin-top: 15px"></div>
 
-<form [formGroup]="myFormBuyPrsnlInfo">
+<div id="personal-info-forms" [formGroup]="quoteApaSteperForms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="personalInfoForms"
     >
       <mat-label>{{ "pho_no" | translate }}</mat-label>
       <input
@@ -19,7 +19,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="personalInfoForms"
     >
       <mat-label>{{ "mail" | translate }}</mat-label>
       <input
@@ -33,7 +33,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="personalInfoForms"
     >
       <mat-label>{{ "gndr" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
@@ -56,7 +56,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="personalInfoForms"
       *ngIf="this.dobcustomer"
     >
       <mat-label>{{ "dob" | translate }}</mat-label>
@@ -66,7 +66,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="personalInfoForms"
       *ngIf="!this.dobcustomer"
     >
       <mat-label>{{ "dob" | translate }}</mat-label>
@@ -92,7 +92,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="personalInfoForms"
     >
       <mat-label>{{ "ntre_id_doc" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
@@ -124,7 +124,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="personalInfoForms"
     >
       <mat-label>{{ "id_no" | translate }}</mat-label>
       <input
@@ -135,7 +135,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field class="col-lg-3" appearance="fill" formGroupName="personalInfoForms">
       <mat-label>{{ "upld_id_doc" | translate }}</mat-label>
       <mat-toolbar>
         <input matInput [value]="this.iddocfilename" readonly name="File" />
@@ -148,5 +148,25 @@
         (change)="onChange($event)"
       />
     </mat-form-field>
+
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1"
+        style="margin-top: 5%"
+      >
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        class="nextbtn col-md-1"
+        style="margin-top: 5%"
+        (click)="handleSubmitPersonalInfos()"
+      >
+        {{ "next" | translate }}
+      </button>
+    </div>
   </div>
-</form>
+</div>
