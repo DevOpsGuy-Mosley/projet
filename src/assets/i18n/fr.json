@@ -1101,7 +1101,7 @@
    "customer_transfer_label":"Transférer le client à un agent.",
    "customer_transfer_warning":"Êtes-vous sûr de vouloir transférer ce client ?",
    "message_infos":"Message d'avertissement",
-   "apa_alert_message":"Les professionnels de sport sont exclus",
+   "apa_profectional_alert_message":"Les professionnels de sport sont exclus",
    "btn_confirm":"Confirmer",
    "error500_subtitle":"Vous pouvez contact le service technique",
    "error500_title":"Erreur serveur.",
@@ -1128,5 +1128,6 @@
     "consular_card":"Carte consulaire",
     "BuyQuotesEtudes":"AZ ASSUR ETUDES",
     "BuyQuotesSolidas":"AZ ASSUR SOLIDAS",
-    "BuyQuoteProtecta":"AZ ASSUR PROTECTA"
+    "BuyQuoteProtecta":"AZ ASSUR PROTECTA",
+    "apa_chronic_illnesses_alert_message":"Pour les cas de maladies graves ou chroniques ou d'invalidité permanente ou totale sont exclus"
 }

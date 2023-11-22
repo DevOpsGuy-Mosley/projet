@@ -52,10 +52,11 @@ quoteEndpoint ="api/Quote"
   tenLakhFiveCroreValidator(): ValidatorFn|null {
  
     return (control: AbstractControl): { [key: string]: any } => {
+
       let isInValid:boolean=true;
 
-      let amount:string=control.value;
-    let amountvalue=amount.replace(/\s/g, '');
+      const amount:string=control?.value;
+    const amountvalue=amount?.replace(/\s/g, '');
 
     if(Number(amountvalue)>=1000000 && Number(amountvalue)<=50000000){
       isInValid=false;
@@ -74,8 +75,8 @@ quoteEndpoint ="api/Quote"
     return (control: AbstractControl): { [key: string]: any } => {
       let isInValid:boolean=true;
 
-      let amount2:string=control.value;
-    let amountvalue2=amount2.replace(/\s/g, '');
+      const amount2:string=control?.value;
+    const amountvalue2=amount2?.replace(/\s/g, '');
 
     if(Number(amountvalue2)>=100000 && Number(amountvalue2)<=1000000){
       isInValid=false;

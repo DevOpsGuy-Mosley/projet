@@ -4,7 +4,7 @@
     color: #05191b;
     gap: 4px !important;
     margin-bottom: 20px;
-    h5 {
+    h6 {
       color: #017d8c;
       margin-bottom: 25px;
     }
@@ -29,4 +29,14 @@
       overflow: hidden;
     }
   }
+}
+
+.material-icons {
+  font-family: "Material Icons";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 77px;
+  color: orangered;
+ text-align: center;
+ margin-bottom:10px ;
 }

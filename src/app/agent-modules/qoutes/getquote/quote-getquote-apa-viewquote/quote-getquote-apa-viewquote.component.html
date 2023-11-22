@@ -1,48 +1,126 @@
-<form [formGroup]="myFormAPAViewQuote">
-  <div style="margin-top: 15px"></div>
-
+<div [formGroup]="quoteApaForms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      formGroupName="quoteApaViewFroms"
+    >
       <mat-label class="color">{{ "product" | translate }}</mat-label>
-      <input matInput class="color" formControlName="productFormControl" />
+      <input
+        matInput
+        class="color"
+        formControlName="productFormControl"
+        readonly
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      formGroupName="quoteApaViewFroms"
+    >
       <mat-label class="color">{{ "totl_premium_pay" | translate }}</mat-label>
       <input
         matInput
         class="coloramount"
         formControlName="premiumFormControl"
+        readonly
+      />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      formGroupName="quoteApaViewFroms"
+    >
+      <mat-label class="color">{{ "death_captl" | translate }}</mat-label>
+      <input
+        class="color"
+        matInput
+        formControlName="deathFormControl"
+        readonly
+      />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      formGroupName="quoteApaViewFroms"
+    >
+      <mat-label class="color">{{ "disability_captl" | translate }}</mat-label>
+      <input
+        class="color"
+        matInput
+        formControlName="disabilityFormControl"
+        readonly
       />
     </mat-form-field>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-md-3" appearance="fill">
-      <mat-label class="color">{{ "death_captl" | translate }}</mat-label>
-      <input class="color" matInput formControlName="deathFormControl" />
-    </mat-form-field>
-
-    <mat-form-field class="col-md-3" appearance="fill">
-      <mat-label class="color">{{ "disability_captl" | translate }}</mat-label>
-      <input class="color" matInput formControlName="disabilityFormControl" />
-    </mat-form-field>
-
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      formGroupName="quoteApaViewFroms"
+      readonly
+    >
       <mat-label class="color">{{ "medical_fees" | translate }}</mat-label>
-      <input class="color" matInput formControlName="medicalFormControl" />
+      <input
+        class="color"
+        matInput
+        formControlName="medicalFormControl"
+        readonly
+      />
     </mat-form-field>
 
-    <mat-form-field class="col-md-3 flex-fill" appearance="fill">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      formGroupName="quoteApaViewFroms"
+    >
       <mat-label class="color">{{ "efft_date" | translate }}</mat-label>
-      <input class="color" matInput formControlName="effdateFormControl" />
+      <input
+        class="color"
+        matInput
+        formControlName="effdateFormControl"
+        readonly
+      />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      formGroupName="quoteApaViewFroms"
+    >
+      <mat-label class="color">{{ "end_date" | translate }}</mat-label>
+      <input
+        class="color"
+        matInput
+        formControlName="enddateFormControl"
+        readonly
+      />
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-md-3" appearance="fill">
-      <mat-label class="color">{{ "end_date" | translate }}</mat-label>
-      <input class="color" matInput formControlName="enddateFormControl" />
-    </mat-form-field>
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="previousbuttonview col-md-1"
+      style="margin-top: 5%"
+    >
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      class="savebutton col-md-1"
+      [class.spinner]="isSubmitedLoading"
+      [disabled]="quoteApaForms.get('quoteApaViewFroms')?.invalid"
+      style="margin-top: 5%"
+      (click)="saveQuote()"
+    >
+      {{ "save" | translate }}
+    </button>
   </div>
-</form>
+</div>

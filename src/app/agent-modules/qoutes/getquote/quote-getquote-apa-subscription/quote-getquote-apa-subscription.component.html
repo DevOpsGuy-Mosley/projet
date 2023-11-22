@@ -1,11 +1,14 @@
-<form
-  [formGroup]="aPASubscriptionForms"
-  (ngSubmit)="aPASubscriptionForms.valid && onSubmit()"
+<div
+  id="aPa-subscription-forms "
+  style="background-color: transparent"
+  [formGroup]="quoteApaForms"
 >
-  <div style="margin-top: 15px"></div>
-
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-lg-4" appearance="fill">
+  <div class="row m-0 flex-fill">
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      formGroupName="aPASubscriptionForms"
+    >
       <mat-label style="text-align: justify">{{
         "primary_act" | translate
       }}</mat-label>
@@ -18,15 +21,24 @@
       />
       <mat-error
         *ngIf="
-          aPASubscriptionForms.get('primaryactFormControl')?.touched &&
-          aPASubscriptionForms.get('primaryactFormControl')?.errors
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('primaryactFormControl')?.touched &&
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('primaryactFormControl')?.errors
         "
       >
         {{ "form_primary_act_warning" | translate }}
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-4" appearance="fill" required>
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      formGroupName="aPASubscriptionForms"
+      required
+    >
       <mat-label>{{ "manual_work" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -54,8 +66,12 @@
       </mat-select>
       <mat-error
         *ngIf="
-          aPASubscriptionForms.get('manualworkFormControl')?.touched &&
-          aPASubscriptionForms.get('manualworkFormControl')?.errors
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('manualworkFormControl')?.touched &&
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('manualworkFormControl')?.errors
         "
       >
         {{ "form_manual_work_warning" | translate }}
@@ -65,7 +81,7 @@
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
+      formGroupName="aPASubscriptionForms"
     >
       <mat-label>{{ "pro_sport" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
@@ -73,10 +89,8 @@
       </mat-datepicker-toggle>
       <mat-select
         class="list_style"
-        #pro
-        [(ngModel)]="ngSelect"
         matNativeControl
-        (ngModelChange)="onProChange(pro.value)"
+        (ngModelChange)="onProChange($event)"
         formControlName="prosportFormControl"
       >
         <mat-option class="list_style" value="Yes">{{
@@ -89,8 +103,10 @@
 
       <mat-error
         *ngIf="
-          aPASubscriptionForms.get('prosportFormControl')?.touched &&
-          aPASubscriptionForms.get('prosportFormControl')?.errors
+          quoteApaForms.get('aPASubscriptionForms')?.get('prosportFormControl')
+            ?.touched &&
+          quoteApaForms.get('aPASubscriptionForms')?.get('prosportFormControl')
+            ?.errors
         "
       >
         {{ "form_rhetorical_question" | translate }}
@@ -100,11 +116,18 @@
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
-      *ngIf="this.professionalselection == 'No'"
-      [hideRequiredMarker]="hideRequired"
+      *ngIf="!this.isProfessionnal()"
+      formGroupName="aPASubscriptionForms"
     >
       <mat-label>{{ "illness" | translate }}</mat-label>
-      <mat-error *ngIf="aPASubscriptionForms.invalid">
+      <mat-error
+        *ngIf="
+          quoteApaForms.get('aPASubscriptionForms')?.get('illnessFormControl')
+            ?.touched &&
+          quoteApaForms.get('aPASubscriptionForms')?.get('illnessFormControl')
+            ?.errors
+        "
+      >
         {{ "req_field" | translate }}
       </mat-error>
       <mat-datepicker-toggle matSuffix>
@@ -130,22 +153,24 @@
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
-      *ngIf="
-        this.professionalselection == 'No' && this.illnessselection == 'No'
-      "
+      *ngIf="!this.isProfessionnal() && this.illnessselection == 'No'"
+      formGroupName="aPASubscriptionForms"
     >
       <mat-label>{{ "death" | translate }}</mat-label>
       <input
         matInput
+        (ngModelChange)="onDeathMontChange($event)"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="deathFormControl"
+        thousands-separator
         required
       />
 
       <mat-error
         *ngIf="
-          aPASubscriptionForms
-            .get('deathFormControl')
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('deathFormControl')
             ?.hasError('greaterthantenlakh')
         "
       >
@@ -156,9 +181,8 @@
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
-      *ngIf="
-        this.professionalselection == 'No' && this.illnessselection == 'No'
-      "
+      *ngIf="!this.isProfessionnal() && this.illnessselection == 'No'"
+      formGroupName="aPASubscriptionForms"
     >
       <mat-label>{{ "disability" | translate }}</mat-label>
       <input
@@ -166,12 +190,13 @@
         thousands-separator
         placeholder="{{ 'type_here' | translate }}"
         formControlName="disabilityFormControl"
-        required
+        readonly
       />
       <mat-error
         *ngIf="
-          aPASubscriptionForms
-            .get('disabilityFormControl')
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('disabilityFormControl')
             ?.hasError('greaterthantenlakh')
         "
       >
@@ -182,22 +207,23 @@
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
-      *ngIf="
-        this.professionalselection == 'No' && this.illnessselection == 'No'
-      "
+      formGroupName="aPASubscriptionForms"
+      *ngIf="!this.isProfessionnal() && this.illnessselection == 'No'"
     >
       <mat-label>{{ "med_exp" | translate }}</mat-label>
       <input
         matInput
         thousands-separator
+        type="text"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="medexpFormControl"
-        required
+        readonly
       />
       <mat-error
         *ngIf="
-          aPASubscriptionForms
-            .get('medexpFormControl')
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('medexpFormControl')
             ?.hasError('greaterthanonelakh')
         "
       >
@@ -208,9 +234,8 @@
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
-      *ngIf="
-        this.professionalselection == 'No' && this.illnessselection == 'No'
-      "
+      formGroupName="aPASubscriptionForms"
+      *ngIf="!this.isProfessionnal() && this.illnessselection == 'No'"
     >
       <mat-label>{{ "efft_date" | translate }}</mat-label>
       <input
@@ -229,8 +254,10 @@
 
       <mat-error
         *ngIf="
-          aPASubscriptionForms.get('effdateFormControl')?.touched &&
-          aPASubscriptionForms.get('effdateFormControl')?.errors
+          quoteApaForms.get('aPASubscriptionForms')?.get('effdateFormControl')
+            ?.touched &&
+          quoteApaForms.get('aPASubscriptionForms')?.get('effdateFormControl')
+            ?.errors
         "
       >
         {{ "form_date_warning" | translate }}
@@ -240,9 +267,8 @@
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
-      *ngIf="
-        this.professionalselection == 'No' && this.illnessselection == 'No'
-      "
+      formGroupName="aPASubscriptionForms"
+      *ngIf="!this.isProfessionnal() && this.illnessselection == 'No'"
     >
       <mat-label>{{ "personal_acc_ins" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
@@ -263,7 +289,13 @@
           "no" | translate
         }}</mat-option>
       </mat-select>
-      <mat-error *ngIf="aPASubscriptionForms.invalid">
+      <mat-error
+        *ngIf="
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('personalaccinsFormControl')
+        "
+      >
         {{ "req_field" | translate }}
       </mat-error>
     </mat-form-field>
@@ -271,17 +303,15 @@
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
+      formGroupName="aPASubscriptionForms"
       *ngIf="
-        this.professionalselection == 'No' &&
+        !this.isProfessionnal() &&
         this.illnessselection == 'No' &&
         this.insuranceselection == 'Yes'
       "
-      [hideRequiredMarker]="hideRequired"
     >
       <mat-label>{{ "termination" | translate }}</mat-label>
-      <mat-error *ngIf="aPASubscriptionForms.invalid">
-        {{ "req_field" | translate }}
-      </mat-error>
+      
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -300,13 +330,27 @@
           "no" | translate
         }}</mat-option>
       </mat-select>
+
+      <mat-error
+        *ngIf="
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('terminationFormControl')?.touched &&
+          quoteApaForms
+            .get('aPASubscriptionForms')
+            ?.get('terminationFormControl')?.errors
+        "
+      >
+        {{ "req_field" | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-4"
       appearance="fill"
+      formGroupName="aPASubscriptionForms"
       *ngIf="
-        this.professionalselection == 'No' &&
+        !this.isProfessionnal() &&
         this.illnessselection == 'No' &&
         this.insuranceselection == 'Yes' &&
         this.reasonselection == 'Yes'
@@ -343,4 +387,24 @@
       </mat-select>
     </mat-form-field>
   </div>
-</form>
+
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="previousbutton col-md-1"
+      style="margin-top: 5%"
+    >
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      [disabled]="quoteApaForms.get('aPASubscriptionForms')?.invalid"
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      (click)="onSubmit()"
+    >
+      {{ "next" | translate }}
+    </button>
+  </div>
+</div>

@@ -6,7 +6,7 @@ import { take } from 'rxjs/operators';
 @Directive({
   selector: '[thousands-separator]'
 })
-export class ThousandsSeparatorDirective implements OnInit {
+export class ThousandsSeparatorDirective implements OnInit  {
   // build the regex based on max pre decimal digits allowed
   private regexString(max?: number) {
     const maxStr = max ? `{0,${max}}` : `+`;
@@ -31,6 +31,7 @@ export class ThousandsSeparatorDirective implements OnInit {
     this.el = this.elementRef.nativeElement;
     this.setRegex();
   }
+ 
 
   ngOnInit() {
     const abstractControl = this.control.control;

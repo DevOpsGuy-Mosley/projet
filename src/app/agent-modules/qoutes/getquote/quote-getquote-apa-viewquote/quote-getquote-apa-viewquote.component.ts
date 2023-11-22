@@ -1,12 +1,19 @@
+import { UserService } from '&app/@core/services/user-service';
+import { CustomerInfos, CustomerShareService, UserModule } from '&app/@shares';
 import {
   InputsAPA,
   ApaQuoteCalcReq,
   ApaQuoteCalcResp,
+  TarificateurAPA,
+  SaveApaQuoteCalcValuesReq,
+  SaveApaQuoteCalcValuesResp,
 } from '&app/agent-modules/models/NonLifeQuoteDs';
 import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
 import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
 
 @Component({
   selector: 'app-quote-getquote-apa-viewquote',
@@ -36,31 +43,65 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     inputsAPAObj: this.inputsAPA,
   };
 
-  apaQuoteCalcResp: ApaQuoteCalcResp;
 
-  myFormAPAViewQuote = this.formBuilder.group({
-    productFormControl: new FormControl({ value: '', disabled: true }),
-    premiumFormControl: new FormControl({ value: '', disabled: true }),
-    deathFormControl: new FormControl({ value: '', disabled: true }),
-    disabilityFormControl: new FormControl({ value: '', disabled: true }),
-    medicalFormControl: new FormControl({ value: '', disabled: true }),
-    effdateFormControl: new FormControl({ value: '', disabled: true }),
-    enddateFormControl: new FormControl({ value: '', disabled: true }),
-  });
+  tarificateurAPA: TarificateurAPA = {
+    categorySP: '',
+    classSP: '',
+    deathCapital: 0,
+    disabilityCapital: 0,
+    medicalFees: 0,
+    deathPremium: 0,
+    permanentDisabilityPremium: 0,
+    medicalExpensesPremium: 0,
+    annualPremium: 0,
+    accessoryCompany: 0,
+    tax: 0,
+    premiumPaid: 0,
+    effectiveDate: '',
+    endDate: '',
+    cotationNumber: '',
+    ageSouscripteur: '',
+  };
+
+  saveApaQuoteCalcValuesReq: SaveApaQuoteCalcValuesReq = {
+    customerEmail: '',
+    tarificateurAPAObj: this.tarificateurAPA,
+    apaQuoteCalcReqObj: this.apaQuoteCalcReq,
+  };
+
+  saveApaQuoteCalcValuesResp: SaveApaQuoteCalcValuesResp;
+
+  agentDtls: UserModule;
+  customer: CustomerInfos;
+  apaQuoteCalcResp: ApaQuoteCalcResp;
+  @Input() quoteApaForms:FormGroup
+  isSubmitedLoading: boolean = false;
 
   constructor(
-    private formBuilder: FormBuilder,
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
+    private customerShareService: CustomerShareService,
+    private userService: UserService,
+    private dialog: MatDialog,
   ) {}
 
-  async ngOnInit(): Promise<void> {}
-  async onView() {
+   ngOnInit() {
+    this.agentDtls = this.userService.getUserInfos();
+    this.getCustomerSubscript();
+   }
+
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
+      this.customer = currentCustomer;
+    });
+  }
+
+   onView() {
     setTimeout(async () => {
       this.apaQuoteCalcResp = await this.nonlifeapaservice.getAPASubDetails();
 
       if (this.apaQuoteCalcResp.premiumPaid) {
-        this.myFormAPAViewQuote.patchValue(
+        this.quoteApaForms.get('quoteApaViewFroms')?.patchValue(
           {
             premiumFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.premiumPaid
@@ -78,7 +119,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.deathCapital) {
-        this.myFormAPAViewQuote.patchValue(
+        this.quoteApaForms.get('quoteApaViewFroms')?.patchValue(
           {
             deathFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.deathCapital
@@ -96,7 +137,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.disabilityCapital) {
-        this.myFormAPAViewQuote.patchValue(
+        this.quoteApaForms.get('quoteApaViewFroms')?.patchValue(
           {
             disabilityFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.disabilityCapital
@@ -114,7 +155,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.medicalFees) {
-        this.myFormAPAViewQuote.patchValue(
+        this.quoteApaForms.get('quoteApaViewFroms')?.patchValue(
           {
             medicalFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.medicalFees
@@ -131,11 +172,43 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
         );
       }
 
-      this.myFormAPAViewQuote.patchValue({
+      this.quoteApaForms.get('quoteApaViewFroms')?.patchValue({
         productFormControl: 'AZ APA',
         effdateFormControl: this.apaQuoteCalcResp.effectiveDate,
         enddateFormControl: this.apaQuoteCalcResp.endDate,
       });
     }, 1);
   }
+
+   saveQuote() {
+    this.isSubmitedLoading = true;
+    this.saveApaQuoteCalcValuesReq = this.nonlifeapaservice.getSaveQuote();
+    this.apaQuoteCalcResp = this.nonlifeapaservice.getAPASubDetails();
+    this.saveApaQuoteCalcValuesReq.tarificateurAPAObj = this.apaQuoteCalcResp;
+    this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.agentEmail =
+      this.agentDtls.nameid;
+
+    this.saveApaQuoteCalcValuesReq.customerEmail = this.customer.emailID || '';
+    this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail =
+      this.customer.emailID || '';
+    
+       this.nonlifeapaservice.NonLifeQuoteCalcApaSave(
+        this.saveApaQuoteCalcValuesReq
+      )
+    .subscribe( (data) => {
+      this.saveApaQuoteCalcValuesResp = data;
+      if (this.saveApaQuoteCalcValuesResp.apiStatus) {
+        this.customerShareService.setCustomer({
+          emailID: '',
+          firstName: '',
+          lastName: '',
+          phoneNumber: '',
+          dateofBirth: '',
+        });
+        this.isSubmitedLoading = false;
+        this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+      }
+    });
+  }
+
 }

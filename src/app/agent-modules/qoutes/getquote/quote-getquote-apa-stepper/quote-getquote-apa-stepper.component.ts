@@ -5,20 +5,10 @@ import { QuoteGetquoteApaSubscriptionComponent } from '../quote-getquote-apa-sub
 import { QuoteGetquoteApaViewquoteComponent } from '../quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component';
 import { MessageService } from 'primeng/api';
 import { MatDialog } from '@angular/material/dialog';
-import {
-  TarificateurAPA,
-  InputsAPA,
-  ApaQuoteCalcReq,
-  SaveApaQuoteCalcValuesReq,
-  SaveApaQuoteCalcValuesResp,
-  ApaQuoteCalcResp,
-} from '&app/agent-modules/models/NonLifeQuoteDs';
-import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
-import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
 import { CustomerInfos, CustomerShareService, UserModule } from '&app/@shares';
-import { CookieService } from 'ngx-cookie-service';
 import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
 import { UserService } from '&app/@core/services/user-service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-quote-getquote-apa-stepper',
@@ -26,7 +16,7 @@ import { UserService } from '&app/@core/services/user-service';
   styleUrls: ['./quote-getquote-apa-stepper.component.scss'],
   providers: [MessageService],
 })
-export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
+export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   @ViewChild('stepper') myStepper: MatStepper;
 
   @ViewChild(QuoteGetquoteApaSubscriptionComponent)
@@ -35,93 +25,42 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
   @ViewChild(QuoteGetquoteApaViewquoteComponent)
   childquoteGetquoteApaViewquote: QuoteGetquoteApaViewquoteComponent;
 
-  subscpnstatus: boolean = false;
-  quote: boolean = false;
-  isSubmitedLoading:boolean = false
 
-  tarificateurAPA: TarificateurAPA = {
-    categorySP: '',
-    classSP: '',
-    deathCapital: 0,
-    disabilityCapital: 0,
-    medicalFees: 0,
-    deathPremium: 0,
-    permanentDisabilityPremium: 0,
-    medicalExpensesPremium: 0,
-    annualPremium: 0,
-    accessoryCompany: 0,
-    tax: 0,
-    premiumPaid: 0,
-    effectiveDate: '',
-    endDate: '',
-    cotationNumber: '',
-    ageSouscripteur: '',
-  };
+  agentDtls: UserModule;
 
-  inputsAPA: InputsAPA = {
-    categorySP: 0,
-    deathCapital: 0,
-    disabilityCapital: 0,
-    medicalFees: 0,
-    email: '',
-    effectiveDate: '',
-    mainActivity: '',
-    sportPratice: false,
-    manualWork: false,
-    historiqueCouverture: false,
-    resiliationContrat: false,
-    raisonresiliation: '',
-    dateofBirth: '',
-  };
+  customer: CustomerInfos;
+  quoteApaForms: FormGroup;
 
-  apaQuoteCalcReq: ApaQuoteCalcReq = {
-    customerEmail: '',
-    agentEmail: '',
-    inputsAPAObj: this.inputsAPA,
-  };
-
-  saveApaQuoteCalcValuesReq: SaveApaQuoteCalcValuesReq = {
-    customerEmail: '',
-    tarificateurAPAObj: this.tarificateurAPA,
-    apaQuoteCalcReqObj: this.apaQuoteCalcReq,
-  };
-  
-  saveApaQuoteCalcValuesResp: SaveApaQuoteCalcValuesResp;
-  apaQuoteCalcResp: ApaQuoteCalcResp;
-
-  agentDtls:UserModule;
-
-  customer:CustomerInfos;
-  
   constructor(
     private dialog: MatDialog,
-    private nonlifeapaservice: NonlifequotecalcapaServiceService,
     private userService: UserService,
-    private customerShareService: CustomerShareService,
-  ) {}
-
-  ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
-    this.getCustomerSubscript()
-    this.onQuoteCreating()
+    private fb: FormBuilder,
+    private customerShareService: CustomerShareService
+  ) {
+    this.handleQuoteEtudeForms();
   }
 
-  getCustomerSubscript(){
-    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
-      this.customer = currentCustomer
-    })
+  ngOnInit() {
+    this.agentDtls = this.userService.getUserInfos();
+    this.getCustomerSubscript();
+    this.onQuoteCreating();
   }
 
-  onQuoteCreating (){
-    if(this.customer.emailID ===''){
-     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
+      this.customer = currentCustomer;
+    });
+  }
+
+  onQuoteCreating() {
+    if (this.customer.emailID === '') {
+      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
+        disableClose: true,
+      });
     }
   }
 
-  CheckSubscpnValidity(data: any) {
-    this.subscpnstatus = data;
-  }
-
+ 
   aftersubmit(data: any) {
     if (data) {
       this.childquoteGetquoteApaViewquote.onView();
@@ -137,33 +76,38 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
     }
   }
 
-  async saveQuote() {
-    this.isSubmitedLoading = true
-    this.saveApaQuoteCalcValuesReq = this.nonlifeapaservice.getSaveQuote();
-    this.apaQuoteCalcResp = this.nonlifeapaservice.getAPASubDetails();
-    this.saveApaQuoteCalcValuesReq.tarificateurAPAObj = this.apaQuoteCalcResp;
-    this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.agentEmail =
-      this.agentDtls.nameid;
+ 
+  handleQuoteEtudeForms() {
+    this.quoteApaForms = this.fb.group({
+      customerEtudesForms: this.fb.group({
+        firstName: ['', Validators.required],
+        lastName: ['', Validators.required],
+        emailID: ['', [Validators.required, Validators.email]],
+        phoneNumber: ['', Validators.required],
+      }),
 
-    this.saveApaQuoteCalcValuesReq.customerEmail = this.customer.emailID || '';
-    this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail = this.customer.emailID || '';
-    (
-      await this.nonlifeapaservice.NonLifeQuoteCalcApaSave(
-        this.saveApaQuoteCalcValuesReq
-      )
-    ).subscribe(async (data) => {
-      this.saveApaQuoteCalcValuesResp = data;
-      if (this.saveApaQuoteCalcValuesResp.apiStatus) {
-        this.customerShareService.setCustomer({
-          emailID: '',
-          firstName: '',
-          lastName: '',
-          phoneNumber: '',
-          dateofBirth:''
-        });
-        this.isSubmitedLoading = false
-        this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-      }
+      aPASubscriptionForms: this.fb.group({
+        primaryactFormControl: ['', Validators.required],
+        manualworkFormControl: ['', Validators.required],
+        prosportFormControl: ['No'],
+        illnessFormControl: [''],
+        deathFormControl: [''],
+        disabilityFormControl: [''],
+        medexpFormControl: [''],
+        effdateFormControl: [''],
+        personalaccinsFormControl: [''],
+        terminationFormControl: [''],
+        reasonFormControl: [''],
+      }),
+      quoteApaViewFroms: this.fb.group({
+        productFormControl: [''],
+        premiumFormControl: [''],
+        deathFormControl: [''],
+        disabilityFormControl: [''],
+        medicalFormControl: [''],
+        effdateFormControl: [''],
+        enddateFormControl: [''],
+      }),
     });
   }
 
@@ -173,7 +117,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit,OnDestroy {
       firstName: '',
       lastName: '',
       phoneNumber: '',
-      dateofBirth:''
-    })
+      dateofBirth: '',
+    });
   }
 }

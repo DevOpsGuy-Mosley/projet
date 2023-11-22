@@ -1,13 +1,23 @@
-<div class='diolog-container'>
-  <div mat-dialog-content class='header-messages'>
-    <h5>{{ "message_infos" | translate }}</h5>
-    <h6>{{ "apa_alert_message" | translate }}</h6>
+<div class="diolog-container">
+  <div mat-dialog-content class="header-messages">
+
+    <div class="row m-0 flex-fill justify-content-end">
+   <span class="material-icons"> warning </span> 
+    </div>
+    
+    <h6>{{ data.name | translate }}</h6>
   </div>
 
   <mat-dialog-actions align="end" class="form-group">
-    <button mat-button mat-dialog-close  class="black-btn"
-    >{{ "cancel" | translate }}</button>
-    <button mat-button [mat-dialog-close]="true" cdkFocusInitial  class="valide-btn">
+    <button mat-button mat-dialog-close class="black-btn">
+      {{ "cancel" | translate }}
+    </button>
+    <button
+      mat-button
+      [mat-dialog-close]="true"
+      cdkFocusInitial
+      class="valide-btn"
+    >
       {{ "btn_confirm" | translate }}
     </button>
   </mat-dialog-actions>
