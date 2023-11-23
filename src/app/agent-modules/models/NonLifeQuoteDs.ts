@@ -425,3 +425,9 @@ export interface ViewMotorcycleQuoteResp {
   apistatus: boolean;
   apiErrorDtls: Errors;
 }
+
+export enum MEDICAL_EXPENSE {
+ PERCENTAGE=10,
+ MAX_AMOUNT =1000000
+
+}

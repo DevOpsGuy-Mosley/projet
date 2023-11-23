@@ -105,9 +105,6 @@
             style="justify-content: space-between"
           >
             {{ "cntrct_dtls" | translate }}
-            <!-- <button mat-flat-button class="heading2" (click)="btnEditContInfo()">
-                      {{'edt'|translate}}
-                    </button>  -->
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -379,8 +376,9 @@
       mat-flat-button
       matStepperNext
       class="nextbtn col-md-1"
-      (click)="handleSumaryDetails()"
+      [disabled]="quoteApaSteperForms.get('buySummaryForms')?.invalid"
       style="margin-top: 5%"
+      (click)="handleSumaryDetails()"
     >
       {{ "next" | translate }}
     </button>

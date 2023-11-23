@@ -228,6 +228,15 @@ export interface GetPolicyContractnoApaReq {
     channelCode: string
   }
 
+  export interface PolicyContractnoApaData {
+    customerEmail:string,
+    productCode:string,
+    subscriptionProductType: number,
+    buypolicyDocuments: BuypolicyDocuments,
+    inputAPA: InputApa,
+    quoteid: string,
+  }
+
   export interface ApaUnderwriter {
     categorySP: string
     classSP: string
@@ -443,7 +452,7 @@ export interface GetPolicyContractnoNonLifeReq {
   export interface GetSycapaycontentReq {
     customerEmail: string;
     productCode: string;
-    serializeContents: string;
+    serializeContents: any;
     amount: number;
     mobileNo: string;
     subscriptionProductType: SubscriptionProductType;
@@ -490,6 +499,15 @@ export interface GetPolicyContractnoNonLifeReq {
     apiErrorDtls: Errors;
   }
 
+  export interface SycapaycontentData {
+    customerEmail: string,
+      productCode: string,
+      serializeContents: PolicyContractnoApaData,
+      amount: number,
+      mobileNo:string,
+      subscriptionProductType: number,
+      paymentMethodType: number,
+  }
 
 export interface GetPurchasePolicyDetailsReq {
   orderid: string;

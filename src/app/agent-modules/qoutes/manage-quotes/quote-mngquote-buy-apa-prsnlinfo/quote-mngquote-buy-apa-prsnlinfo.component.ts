@@ -107,11 +107,10 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
       this.customerResp = JSON.parse(sessionStorage.getItem('buyapa') || '');
     }
 
-
     this.customerdob = this.customerResp?.customerdetails.dob;
     this.customdob = this.datepipe.transform(this.customerdob, 'dd-MM-yyyy')
  
-    if (this.customerdob != '') {
+    if (this.customerdob !== '') {
       this.dobcustomer = true;
       this.quoteApaSteperForms.get('personalInfoForms')?.patchValue({
         dobFormControl: this.customdob,
@@ -147,25 +146,22 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
     tempfile.name = event.target.files[0].name;
     this.idfile = tempfile;
     this.iddocfilename = tempfile.name;
+    this.quoteApaSteperForms.get('personalInfoForms')?.patchValue({
+      uploaddoc: this.idfile ,
+    });
   }
 
-  getFileType(type: string) {
-    if (type == 'CSV' || type == 'XLS') {
-      return DocType.XLS;
-    }
-    if (type == 'XLSX') {
-      return DocType.XLSX;
-    }
-    if (type == 'PDF') {
-      return DocType.PDF;
-    }
-    if (type == 'JPG') {
-      return DocType.JPG;
-    }
-    if (type == 'PNG') {
-      return DocType.PNG;
-    }
-    return 0;
+  getFileType(type: string): DocType {
+    const fileTypeMap: { [key: string]: DocType } = {
+      'CSV': DocType.XLS,
+      'XLS': DocType.XLS,
+      'XLSX': DocType.XLSX,
+      'PDF': DocType.PDF,
+      'JPG': DocType.JPG,
+      'PNG': DocType.PNG,
+    };
+  
+    return fileTypeMap[type] || 0;
   }
 
   handleSubmitPersonalInfos() {

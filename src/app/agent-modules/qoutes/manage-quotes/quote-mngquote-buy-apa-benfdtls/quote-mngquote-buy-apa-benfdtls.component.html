@@ -199,6 +199,7 @@
       mat-flat-button
       matStepperNext
       class="nextbtn col-md-1"
+      [disabled]="quoteApaSteperForms.get('beneficiaryInfoForms')?.invalid"
       style="margin-top: 5%"
       (click)="handleBeneficiary()"
     >

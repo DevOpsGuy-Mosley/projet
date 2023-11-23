@@ -33,6 +33,7 @@
       [quoteApaSteperForms]="quoteApaSteperForms"
         (BeneficiaryEvent)="BeneficiaryValidation($event)"
         (SelectBeneficiaryEvent)="SelectBeneficiary($event)"
+        (handleSumaryInitialValue)="handleSumaryInitialValue()"
       ></app-quote-mngquote-buy-apa-benfdtls>
     </mat-step>
 
@@ -49,28 +50,6 @@
       <app-quote-mngquote-buy-paysummary
       [quoteApaSteperForms]="quoteApaSteperForms"
       ></app-quote-mngquote-buy-paysummary>
-      <div class="row m-0 flex-fill justify-content-end">
-        <button
-          mat-flat-button
-          matStepperPrevious
-          class="previousbtnview col-md-1"
-          style="margin-top: 5%"
-        >
-          {{ "previs" | translate }}
-        </button>
-        <button mat-flat-button class="nextbtn col-md-1" style="margin-top: 5%">
-          {{ "cncl" | translate }}
-        </button>
-        <button
-          mat-flat-button
-          type="submit"
-          class="contbtn col-md-1"
-          style="margin-top: 5%"
-          (click)="btnSave()"
-        >
-          {{ "save" | translate }}
-        </button>
-      </div>
     </mat-step>
   </mat-horizontal-stepper>
 </form>

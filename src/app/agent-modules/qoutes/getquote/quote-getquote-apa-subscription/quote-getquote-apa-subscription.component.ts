@@ -8,6 +8,7 @@ import {
   SaveApaQuoteCalcValuesReq,
   SocioProfessionalCategory,
   ReasonForAPAInsuCancelation,
+  MEDICAL_EXPENSE,
 } from '&app/agent-modules/models/NonLifeQuoteDs';
 import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
 import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
@@ -18,6 +19,7 @@ import { DateAdapter } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { StandartDialogComponent } from '../standart-dialog/standart-dialog.component';
+import { handleMedicalExpensesCaculate } from '&app/@core/utils/handleMedicalExpensesCaculate';
 
 @Component({
   selector: 'app-quote-getquote-apa-subscription',
@@ -88,8 +90,8 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
   customer: CustomerInfos;
   @Input() quoteApaForms: FormGroup;
-  medicalExpensesPourcentage  = 10;
-  medicalExpensesMontMax = 1000000;
+
+  
 
   constructor(
     private router: Router,
@@ -196,9 +198,9 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
   onDeathMontChange(deathMontValue:string) {
     const deathMontValueToNumber =Number(deathMontValue)
 
-    const medicalExpensesCaculateValue = this.handleMedicalExpensesCaculate(
+    const medicalExpensesCaculateValue = handleMedicalExpensesCaculate(
       deathMontValueToNumber,
-      this.medicalExpensesPourcentage
+     MEDICAL_EXPENSE.PERCENTAGE
     );
 
     this.quoteApaForms.get('aPASubscriptionForms')?.patchValue({
@@ -211,10 +213,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       ),
     });
 
-    if(deathMontValueToNumber >= this.medicalExpensesMontMax ){
+    if(deathMontValueToNumber >= MEDICAL_EXPENSE.MAX_AMOUNT){
       this.quoteApaForms.get('aPASubscriptionForms')?.patchValue({
         medexpFormControl: this.currencypipe.transform(
-          this.medicalExpensesMontMax
+          MEDICAL_EXPENSE.MAX_AMOUNT
             .toString()
             .replace(/\D/g, '')
             .replace(/^ +/, ''),
@@ -240,9 +242,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     }
   }
 
-  handleMedicalExpensesCaculate(deathMontValue: number, partialValue: number) {
-    return deathMontValue!==null?( (partialValue / 100) * deathMontValue):0;
-  }
 
   onIllnessChange(value: string) {
     this.illnessselection = value;

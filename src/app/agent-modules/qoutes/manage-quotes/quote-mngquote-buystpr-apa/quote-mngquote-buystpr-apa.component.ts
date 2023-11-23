@@ -87,6 +87,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
     inputAPA: this.inputApa,
     quoteid: '',
   };
+
   getPolicyContractNoResp: GetPolicyContractNoResp;
   agentinfo: boolean = false;
   checkaccpt: boolean = false;
@@ -98,10 +99,12 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
     private messageService: MessageService,
     private fb: FormBuilder
   ) {
-    this.handleQuoteEtudeForms();
+ 
   }
 
-  ngOnInit(): void {}
+  ngOnInit() {
+    this.handleQuoteEtudeForms();
+  }
   ngOndestroy() {
     sessionStorage.removeItem('arbenificiary');
     sessionStorage.removeItem('buyapa');
@@ -121,8 +124,8 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
-    console.log(event);
   }
+
   Checkaccept(event: any) {
     this.checkaccpt = event;
   }
@@ -138,13 +141,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
     this.agentinfo = data;
   }
 
- 
 
-  async btnSave() {
-    if (this.childQuoteMngquoteBuyPaysummary) {
-      this.childQuoteMngquoteBuyPaysummary.Submit();
-    }
-  }
 
   handleSumaryInitialValue() {
     const agentInfoFormsValues = this.quoteApaSteperForms?.value?.agentInfoForms
@@ -160,8 +157,9 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
         dobFormControl:personalInfoFormsValues.dobFormControl,
         iddocFormControl:personalInfoFormsValues.iddocFormControl,
         docnoFormControl:personalInfoFormsValues.docnoFormControl,
-        uploaddocFormControl:personalInfoFormsValues.uploaddoc.name,
+        uploaddocFormControl:personalInfoFormsValues.uploaddoc?.name,
         manualworkFormControl: contractInfoFormsValues.manualworkFormControl,
+        actFormControl:contractInfoFormsValues.actFormControl,
         deathFormControl:contractInfoFormsValues.deathFormControl,
         disabilityFormControl: contractInfoFormsValues.disabilityFormControl,
         totcostFormControl:contractInfoFormsValues.totcostFormControl,
@@ -181,12 +179,12 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
 
       personalInfoForms: this.fb.group({
         phoneFormControl: ['', Validators.required],
-        mailFormControl: ['', Validators.required],
+        mailFormControl: ['', [Validators.required, Validators.email]],
         genderFormControl: ['', Validators.required],
         dobFormControl: ['', Validators.required],
         iddocFormControl: ['', Validators.required],
         docnoFormControl: ['', Validators.required],
-        uploaddoc:['']
+        uploaddoc:['', Validators.required]
       }),
 
       contractInfoForms: this.fb.group({
@@ -222,7 +220,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
         duedateFormControl: [''],
         benfFormControl: [''],
         accptFormControl: ['',Validators.required],
-        sign:['',Validators.required]
+        sign:['',]
       }),
 
       paySummaryForms: this.fb.group({

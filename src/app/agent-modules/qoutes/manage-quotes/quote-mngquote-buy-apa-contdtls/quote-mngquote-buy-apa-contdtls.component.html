@@ -17,7 +17,7 @@
       formGroupName="contractInfoForms"
     >
       <mat-label class="color">{{ "premium_amt" | translate }}</mat-label>
-      <input matInput class="color" matInput formControlName="amtFormControl" />
+      <input matInput class="color" thousands-separator matInput formControlName="amtFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -44,7 +44,11 @@
       formGroupName="contractInfoForms"
     >
       <mat-label class="color">{{ "dths" | translate }}</mat-label>
-      <input matInput class="color" formControlName="deathFormControl" />
+      <input matInput class="color"
+      thousands-separator
+      (ngModelChange)="onDeathMontChange($event)"
+      formControlName="deathFormControl" 
+        />
     </mat-form-field>
 
     <mat-form-field
@@ -55,7 +59,11 @@
       <mat-label class="color">{{
         "prmnt_totl_disablty" | translate
       }}</mat-label>
-      <input matInput class="color" formControlName="disabilityFormControl" />
+      <input matInput class="color"
+       formControlName="disabilityFormControl" 
+       thousands-separator 
+       readonly
+       />
     </mat-form-field>
 
     <mat-form-field
@@ -64,33 +72,55 @@
       formGroupName="contractInfoForms"
     >
       <mat-label class="color">{{ "totl_cst" | translate }}</mat-label>
-      <input matInput class="color" formControlName="totcostFormControl" />
+      <input matInput class="color" 
+      formControlName="totcostFormControl" 
+      thousands-separator 
+      readonly
+      />
     </mat-form-field>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-md-4"
-      appearance="fill"
-      formGroupName="contractInfoForms"
-    >
-      <mat-label class="color">{{ "efectv_dte" | translate }}</mat-label>
-      <input matInput class="color" formControlName="effdateFormControl" />
-    </mat-form-field>
+    class="col-md-4"
+    appearance="fill"
+    formGroupName="contractInfoForms"
+  >
+    <mat-label>{{ "efectv_dte" | translate }}</mat-label>
+    <input
+      matInput
+      class="color"
+      (click)="pickereffdate.open()"
+      (keydown)="(false)"
+      autocomplete="off"
+      [matDatepicker]="pickereffdate"
+      formControlName="effdateFormControl"
+    />
+    <mat-datepicker-toggle matSuffix [for]="pickereffdate">
+    </mat-datepicker-toggle>
+    <mat-datepicker #pickereffdate></mat-datepicker>
+  </mat-form-field>
 
     <mat-form-field
-      class="col-md-4"
-      appearance="fill"
-      formGroupName="contractInfoForms"
-    >
-      <mat-label class="color">{{ "du_dte" | translate }}</mat-label>
-      <input
-        matInput
-        class="color"
-        matInput
-        formControlName="duedateFormControl"
-      />
-    </mat-form-field>
+    class="col-md-4"
+    appearance="fill"
+    formGroupName="contractInfoForms"
+  >
+    <mat-label>{{ "du_dte" | translate }}</mat-label>
+    <input
+      matInput
+      class="color"
+      (click)="pickerduedate.open()"
+      (keydown)="(false)"
+      autocomplete="off"
+      [matDatepicker]="pickerduedate"
+      formControlName="duedateFormControl"
+    />
+
+    <mat-datepicker-toggle matSuffix [for]="pickerduedate">
+    </mat-datepicker-toggle>
+    <mat-datepicker #pickerduedate></mat-datepicker>
+  </mat-form-field>
 
     <div class="row m-0 flex-fill justify-content-end">
       <button
@@ -105,6 +135,7 @@
         mat-flat-button
         matStepperNext
         class="nextbtn col-md-1"
+        [disabled]="quoteApaSteperForms.get('contractInfoForms')?.invalid"
         style="margin-top: 5%"
       >
         {{ "next" | translate }}

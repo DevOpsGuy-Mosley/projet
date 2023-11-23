@@ -115,15 +115,15 @@
           matNativeControl
           formControlName="paymentmethodFormControl"
         >
-          <mat-option value="MP001">MOBILE MONEY</mat-option>
-          <mat-option value="VISA">VISA</mat-option>
-          <mat-option value="Master">MASTER</mat-option>
-          <mat-option value="MP003">CHEQUE</mat-option>
-          <mat-option value="MP004">ESPECE</mat-option>
-          <mat-option value="MP005">TPE</mat-option>
-          <mat-option value="MP005">{{
-            "bank_transfer" | translate
-          }}</mat-option>
+        <mat-option
+        [value]="paymentMothod.value"
+        *ngFor="
+          let paymentMothod of paymentmethods;
+          trackBy: paymentMethodeTrackBy
+        "
+      >
+        {{ paymentMothod.label | translate }}
+      </mat-option>
         </mat-select>
       </mat-form-field>
     </div>
@@ -145,5 +145,25 @@
         />
       </mat-form-field>
     </div>
+  </div>
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="previousbtnview col-md-1"
+      style="margin-top: 5%"
+    >
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      class="contbtn col-md-1"
+      [disabled]="quoteApaSteperForms.invalid"
+      style="margin-top: 5%"
+      (click)="onSaveSubmited()"
+    >
+      {{ "save" | translate }}
+    </button>
   </div>
 </div>

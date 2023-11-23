@@ -182,160 +182,25 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
 
     this.upload = true;
 
-    console.log(this.idfile);
-    console.log('kkk', this.upload);
   }
-  getFileType(type: string) {
-    if (type == 'CSV' || type == 'XLS') {
-      return DocType.XLS;
-    }
-    if (type == 'XLSX') {
-      return DocType.XLSX;
-    }
-    if (type == 'PDF') {
-      return DocType.PDF;
-    }
-    if (type == 'JPG') {
-      return DocType.JPG;
-    }
-    if (type == 'PNG') {
-      return DocType.PNG;
-    }
-    return 0;
+
+  getFileType(type: string): DocType {
+    const fileTypeMap: { [key: string]: DocType } = {
+      'CSV': DocType.XLS,
+      'XLS': DocType.XLS,
+      'XLSX': DocType.XLSX,
+      'PDF': DocType.PDF,
+      'JPG': DocType.JPG,
+      'PNG': DocType.PNG,
+    };
+  
+    return fileTypeMap[type] || 0;
   }
-  // && (this.sign==true || this.upload==true)
 
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
   }
-  handleSumary() {
-    const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
-    if (this.signselection == '1') {
-      this.apinamerq.inputAPA.sign = data;
-    } else {
-      this.apinamerq.inputAPA.sign = this.idfile.content;
-    }
-    this.apinamerq = JSON.parse(sessionStorage.getItem('apabuyreq') || '');
-
-    sessionStorage.setItem('apabuyreq', JSON.stringify(this.apinamerq));
-  }
-
-  // onsteppernext() {
-  //   if (sessionStorage.getItem('setornot') == 'true') {
-  //     this.artblBenificiary = JSON.parse(
-  //       sessionStorage.getItem('arbenificiary') || ''
-  //     );
-  //   }
-   
-  //   if (sessionStorage.getItem('buyapa') != null) {
-  //     this.customerResp = JSON.parse(sessionStorage.getItem('buyapa') || '');
-  //   }
-
-  //   this.viewapaQuoteResp = this.quoteservice.getApaQuoteDetails();
-
-  //   let manualwork: string = '';
-
-  //   if (
-  //     this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj
-  //       .manualWork == false
-  //   ) {
-  //     manualwork = 'No';
-  //   }
-  //   if (
-  //     this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj
-  //       .manualWork == true
-  //   ) {
-  //     manualwork = 'Yes';
-  //   }
-  //   let gender: string;
-  //   gender = sessionStorage.getItem('gender') || '';
-
-  //   if (
-  //     this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathCapital
-  //   ) {
-  //     this.quoteApaSteperForms.get('buySummaryForms')?.patchValue(
-  //       {
-  //         deathFormControl: this.currencypipe.transform(
-  //           this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathCapital
-  //             .toString()
-  //             .replace(/\D/g, '')
-  //             .replace(/^ +/, ''),
-  //           'CAD',
-  //           '',
-  //           '1.0-0',
-  //           'fr'
-  //         ),
-  //       },
-  //       { emitEvent: false }
-  //     );
-  //   }
-
-  //   if (
-  //     this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj
-  //       .disabilityCapital
-  //   ) {
-  //     this.myFormBuySummary.patchValue(
-  //       {
-  //         disabilityFormControl: this.currencypipe.transform(
-  //           this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.disabilityCapital
-  //             .toString()
-  //             .replace(/\D/g, '')
-  //             .replace(/^ +/, ''),
-  //           'CAD',
-  //           '',
-  //           '1.0-0',
-  //           'fr'
-  //         ),
-  //       },
-  //       { emitEvent: false }
-  //     );
-  //   }
-
-  //   if (
-  //     this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathPremium
-  //   ) {
-  //     this.myFormBuySummary.patchValue(
-  //       {
-  //         totcostFormControl: this.currencypipe.transform(
-  //           this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathPremium
-  //             .toString()
-  //             .replace(/\D/g, '')
-  //             .replace(/^ +/, ''),
-  //           'CAD',
-  //           '',
-  //           '1.0-0',
-  //           'fr'
-  //         ),
-  //       },
-  //       { emitEvent: false }
-  //     );
-  //   }
-
-  //   this.myFormBuySummary.patchValue({
-  //     // agentFormControl: this.agentDtls.codedp,
-  //     phoneFormControl: this.customerResp?.customerdetails.phoneNumber,
-  //     mailFormControl: this.customerResp?.customerdetails.emailId,
-  //     genderFormControl: gender,
-  //     dobFormControl: sessionStorage.getItem('dob') || '',
-  //     iddocFormControl: sessionStorage.getItem('iddoc') || '',
-  //     docnoFormControl: sessionStorage.getItem('docno') || '',
-  //     uploaddocFormControl: sessionStorage.getItem('uploaddoc') || '',
-  //     benfFormControl: sessionStorage.getItem('benef'),
-  //     // totcostFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathPremium,
-  //     actFormControl:
-  //       this.viewapaQuoteResp.apaquoteValuesObj.apaQuoteCalcReqObj.inputsAPAObj
-  //         .mainActivity,
-  //     manualworkFormControl: manualwork,
-  //     // deathFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.deathCapital,
-  //     // disabilityFormControl: this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.disabilityCapital,
-  //     effdateFormControl:
-  //       this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj
-  //         .effectiveDate,
-  //     duedateFormControl:
-  //       this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.endDate,
-  //   });
-  // }
 
   get signature(): any {
     return this._signature;
@@ -377,15 +242,17 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   signPadDraw(sign: any) {
     this.sign = true;
   }
+
   linkTerms() {
     let dialogRef = this.dialog.open(QuoteMngquoteBuyApaTermsComponent);
   }
+
   chkaccept(checkaccept: boolean) {
-    if (checkaccept == true && (this.sign == true || this.upload == true)) {
+    if (checkaccept === true && (this.sign === true || this.upload === true)) {
       this.AcceptEvent.emit(true);
     } else if (
-      checkaccept == false &&
-      (this.sign == false || this.upload == false)
+      checkaccept === false &&
+      (this.sign === false || this.upload === false)
     ) {
       this.AcceptEvent.emit(false);
     }
@@ -393,13 +260,19 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
 
   handleSumaryDetails() {
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
-    if (this.signselection == '1') {
+    if (this.signselection === '1') {
       this.apinamerq.inputAPA.sign = data;
+      this.quoteApaSteperForms.get('buySummaryForms')?.patchValue({
+        sign:data
+      })
 
     }
+
     else {
       this.apinamerq.inputAPA.sign = this.idfile.content;
-
+      this.quoteApaSteperForms.get('buySummaryForms')?.patchValue({
+        sign:this.idfile.content
+      })
     }
     this.apinamerq = JSON.parse(sessionStorage.getItem('apabuyreq') || '');
 
