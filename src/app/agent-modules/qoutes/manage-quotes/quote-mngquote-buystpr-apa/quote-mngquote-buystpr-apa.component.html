@@ -6,29 +6,42 @@
   [formGroup]="quoteApaSteperForms"
 >
   <mat-horizontal-stepper
+  linear
     #stepper
     [selectedIndex]="this.selectedIndex"
     style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
   >
-    <mat-step label="{{ 'agnt_inf' | translate }}">
+    <mat-step
+    formGroupName="agentInfoForms"
+      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+    label="{{ 'agnt_inf' | translate }}">
       <app-quote-mngquote-buy-apa-agentinfo
         [quoteApaSteperForms]="quoteApaSteperForms"
       ></app-quote-mngquote-buy-apa-agentinfo>
     </mat-step>
 
-    <mat-step label="{{ 'prsnl_inf' | translate }}">
+    <mat-step 
+    formGroupName="agentInfoForms"
+      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+    label="{{ 'prsnl_inf' | translate }}">
       <app-quote-mngquote-buy-apa-prsnlinfo
       [quoteApaSteperForms]="quoteApaSteperForms"
       ></app-quote-mngquote-buy-apa-prsnlinfo>
     </mat-step>
 
-    <mat-step label="{{ 'cntrct_dtls' | translate }}">
+    <mat-step
+    formGroupName="agentInfoForms"
+      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+    label="{{ 'cntrct_dtls' | translate }}">
       <app-quote-mngquote-buy-apa-contdtls
       [quoteApaSteperForms]="quoteApaSteperForms"
       ></app-quote-mngquote-buy-apa-contdtls>
     </mat-step>
 
-    <mat-step label="{{ 'bnfishry_dtls' | translate }}">
+    <mat-step 
+    formGroupName="agentInfoForms"
+      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+    label="{{ 'bnfishry_dtls' | translate }}">
       <app-quote-mngquote-buy-apa-benfdtls
       [quoteApaSteperForms]="quoteApaSteperForms"
         (BeneficiaryEvent)="BeneficiaryValidation($event)"
@@ -37,7 +50,10 @@
       ></app-quote-mngquote-buy-apa-benfdtls>
     </mat-step>
 
-    <mat-step label="{{ 'sumary' | translate }}">
+    <mat-step 
+    formGroupName="agentInfoForms"
+      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+    label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-apa-summary
       [quoteApaSteperForms]="quoteApaSteperForms"
         (EditEvent)="stepperIndexChange($event)"
@@ -46,7 +62,10 @@
       ></app-quote-mngquote-buy-apa-summary>
     </mat-step>
     
-    <mat-step label="{{ 'payment' | translate }}">
+    <mat-step
+    formGroupName="agentInfoForms"
+    [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+    label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-paysummary
       [quoteApaSteperForms]="quoteApaSteperForms"
       ></app-quote-mngquote-buy-paysummary>

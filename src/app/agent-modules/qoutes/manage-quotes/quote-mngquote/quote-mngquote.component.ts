@@ -44,7 +44,6 @@ import {
   GetPurchasePolicyDetailsResp,
 } from '&app/agent-modules/models/subscriptionDS';
 import { UserModule } from '&app/@shares';
-import { QUOTE_DETAILS } from '&app/@shares/fakeData/qoute-list';
 import { QuoteBuyData } from '&app/agent-modules/models/QueryDS';
 import { ProductCode, ProductName } from '&app/agent-modules/models';
 
@@ -66,7 +65,7 @@ export class QuoteMngquoteComponent implements OnInit {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
+  quotenewDetailsList: QuoteDetails[] = [];
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: '',
@@ -431,8 +430,7 @@ export class QuoteMngquoteComponent implements OnInit {
           }
         }
       );
-    } else if (productCode ===ProductCode.AZ_ASSUR_AUTO) {
-      this.router.navigate(['Quotes/ManageQuotes/BuyQuoteAuto']);
+    } else if (productCode === ProductCode.AZ_ASSUR_AUTO) {
      this.customerservice.getCustomerDetails(this.customerReq).subscribe(
          (data:any) => {
           this.customerResp = data;
@@ -449,6 +447,7 @@ export class QuoteMngquoteComponent implements OnInit {
                  this.quoteservice.setAutoQuoteDetails(
                   this.viewAutoQuoteResp
                 );
+                localStorage.setItem('CUSTOMER_DETAILS', JSON.stringify(this.customerResp))
                 localStorage.setItem('QUOTE_DETAILS', JSON.stringify(this.viewAutoQuoteResp))
                 this.router.navigate(['Quotes/ManageQuotes/BuyQuoteAuto']);
               }
