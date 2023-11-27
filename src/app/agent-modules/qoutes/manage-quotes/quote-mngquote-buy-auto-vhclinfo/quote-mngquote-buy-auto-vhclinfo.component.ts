@@ -1,7 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { Component, Input, OnInit, TrackByFunction } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
 import { QuoteMngquoteBuyAutoDeclarationComponent } from '../quote-mngquote-buy-auto-declaration/quote-mngquote-buy-auto-declaration.component';
 import {
   GetVechDetailsParam,
@@ -28,7 +27,6 @@ import {
 import { InfoserviceServiceService } from '&app/agent-modules/services/infoservice-service.service';
 import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
 import { UserModule } from '&app/@shares';
-import { CookieService } from 'ngx-cookie-service';
 import { UserService } from '&app/@core/services/user-service';
 
 @Component({
@@ -37,18 +35,13 @@ import { UserService } from '&app/@core/services/user-service';
   styleUrls: ['./quote-mngquote-buy-auto-vhclinfo.component.scss'],
 })
 export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
+ @Input() quoteAutoSteperForms:FormGroup
+
   hideRequired: boolean = true;
 
   filename: string = 'Sélectionnez le fichier';
   file: Files;
 
-  fgBuyVehicleInfo = this.formBuilder.group({
-    ddnMake: new FormControl(''),
-    txtModel: new FormControl(''),
-    txtRegistrationno: new FormControl(''),
-    txtChassisno: new FormControl(''),
-    ddnCertificateProof: new FormControl(''),
-  });
   
   annexeQuotationMotor: InfoQuotationMotor = {
     profession: '',
@@ -177,7 +170,6 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   
   constructor(
     private dialog: MatDialog,
-    private formBuilder: FormBuilder,
     private quoteBuyService: QuoteBuyServiceService,
     private infoservice: InfoserviceServiceService,
     private userService: UserService
@@ -189,13 +181,13 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     this.encodedText = this.quoteBuyService.getEncodetext() || '';
   
     
-    // this.getVechDetailsParam.agentID = this.agentDtls.codedp;
+    this.getVechDetailsParam.agentID = this.agentDtls.codedp;
     let pdtcode: string;
 
     pdtcode = sessionStorage.getItem('prodtcode') || '';
-    if (pdtcode == '500') {
+    if (pdtcode === '500') {
       this.getVechDetailsParam.type = 0;
-    } else if (pdtcode == '505') {
+    } else if (pdtcode === '505') {
       this.getVechDetailsParam.type = 1;
 
     }
@@ -206,10 +198,13 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
         if (this.vechDetails.apistatus) {
           this.vehicleDtls = this.vechDetails.vehicleDtls;
         }
-        console.log('resp', this.vechDetails);
       });
   }
 
+ vehiculeDetailsTrackBy: TrackByFunction<{ value: string; label: string }> = (
+    index,
+    payementMethod
+  ) => payementMethod.value;
 
   inpFileChange(event: any) {
     let tempfiles: Files = {
@@ -218,21 +213,25 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       name: '',
     };
     const file: File = event.target.files[0];
+    tempfiles.name = file.name
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
-      console.log(reader.result);
       tempfiles.content = reader.result?.toString() || '';
     };
   }
 
   onCertificateSelection(value: any) {
-    if (value == 'File Upload') {
+    if (value === 'File Upload') {
       this.selectfile = true;
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
         this.tempfiles
       );
-    } else if (value == 'Declaration of Honour') {
+
+      this.quoteAutoSteperForms.get('vehicleInfoForms')?.patchValue({
+        fileUpload:  this.tempfiles
+       })
+    } else if (value === 'Declaration of Honour') {
       this.selectfile = false;
 
       let tempfiles2: Files = {
@@ -247,80 +246,14 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
         tempfiles2
       );
+ this.quoteAutoSteperForms.get('vehicleInfoForms')?.patchValue({
+  fileUpload:tempfiles2
+ })
     }
   }
 
-  fnSubmit_BuyVechlInfo() {
-    this.productcode = sessionStorage.getItem('prodtcode') || '';
-
-    if (this.productcode == 500) {
-      if (this.fgBuyVehicleInfo.valid) {
-        //this.getPolicyContractnoautoNonLifeReq=this.quoteBuyService.g_GetbuyAutoreq();
-
-        this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.markVehicle =
-          this.fgBuyVehicleInfo.value.ddnMake;
-        this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.modelVehicle =
-          this.fgBuyVehicleInfo.value.txtModel;
-        this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.registration =
-          this.fgBuyVehicleInfo.value.txtRegistrationno;
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj this.fgBuyVehicleInfo.value.txtChassisno
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj this.fgBuyVehicleInfo.value.ddnCertificateProof
-
-        // this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(this.tempfiles);
-
-        this.quoteBuyService.g_SetbuyAutoreq(
-          this.getPolicyContractnoautoNonLifeReq
-        );
-
-        this.quoteBuyService.setmake(this.fgBuyVehicleInfo.value.ddnMake);
-        this.quoteBuyService.setmodel(this.fgBuyVehicleInfo.value.txtModel);
-        this.quoteBuyService.setregno(
-          this.fgBuyVehicleInfo.value.txtRegistrationno
-        );
-        this.quoteBuyService.setchassis(
-          this.fgBuyVehicleInfo.value.txtChassisno
-        );
-        this.quoteBuyService.setcertproof(
-          this.fgBuyVehicleInfo.value.ddnCertificateProof
-        );
-        this.quoteBuyService.setuploadcert(this.filename);
-      }
-    } else if (this.productcode == 505) {
-      if (this.fgBuyVehicleInfo.valid) {
-        //this.getPolicyContractnoautoNonLifeReq=this.quoteBuyService.g_GetbuyAutoreq();
-
-        this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.markVehicle =
-          this.fgBuyVehicleInfo.value.ddnMake;
-        this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.modelVehicle =
-          this.fgBuyVehicleInfo.value.txtModel;
-        this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.registration =
-          this.fgBuyVehicleInfo.value.txtRegistrationno;
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj this.fgBuyVehicleInfo.value.txtChassisno
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj this.fgBuyVehicleInfo.value.ddnCertificateProof
-
-        // this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(this.tempfiles);
-
-        this.quoteBuyService.g_SetbuyAutoreq(
-          this.getPolicyContractnoautoNonLifeReq
-        );
-
-        this.quoteBuyService.setmake(this.fgBuyVehicleInfo.value.ddnMake);
-        this.quoteBuyService.setmodel(this.fgBuyVehicleInfo.value.txtModel);
-        this.quoteBuyService.setregno(
-          this.fgBuyVehicleInfo.value.txtRegistrationno
-        );
-        this.quoteBuyService.setchassis(
-          this.fgBuyVehicleInfo.value.txtChassisno
-        );
-        this.quoteBuyService.setcertproof(
-          this.fgBuyVehicleInfo.value.ddnCertificateProof
-        );
-        this.quoteBuyService.setuploadcert(this.filename);
-      }
-    }
-  }
   
   btnDeclaration() {
-    let dialogRef = this.dialog.open(QuoteMngquoteBuyAutoDeclarationComponent);
+    this.dialog.open(QuoteMngquoteBuyAutoDeclarationComponent);
   }
 }

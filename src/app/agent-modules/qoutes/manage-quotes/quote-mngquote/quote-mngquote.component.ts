@@ -389,8 +389,6 @@ export class QuoteMngquoteComponent implements OnInit {
         }
       );
     } else if (productCode === ProductCode.AZ_ASSUR_APA) {
-      this.router.navigate(['Quotes/ManageQuotes/BuyQuoteApa']);
-
       this.customerservice.getCustomerDetails(this.customerReq).subscribe(
         async (data:any) => {
           this.customerResp = data;
@@ -434,7 +432,7 @@ export class QuoteMngquoteComponent implements OnInit {
         }
       );
     } else if (productCode ===ProductCode.AZ_ASSUR_AUTO) {
- 
+      this.router.navigate(['Quotes/ManageQuotes/BuyQuoteAuto']);
      this.customerservice.getCustomerDetails(this.customerReq).subscribe(
          (data:any) => {
           this.customerResp = data;
@@ -476,6 +474,7 @@ export class QuoteMngquoteComponent implements OnInit {
                  this.quoteservice.setAutoQuoteDetails(
                   this.viewAutoQuoteResp
                 );
+                localStorage.setItem('CUSTOMER_DETAILS', JSON.stringify(this.customerResp))
 
                 localStorage.setItem('QUOTE_DETAILS', JSON.stringify(this.viewAutoQuoteResp))
                 this.router.navigate(['Quotes/ManageQuotes/BuyQuoteAuto']);

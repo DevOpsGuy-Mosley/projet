@@ -1,23 +1,21 @@
-import { Injectable } from '@angular/core';
+import { Injectable } from "@angular/core";
 import {
   ActivatedRouteSnapshot,
   CanActivate,
   Router,
   RouterStateSnapshot,
-  UrlTree,
-} from '@angular/router';
-import { Observable } from 'rxjs';
-import { CookieService } from 'ngx-cookie-service';
-import { AuthService } from '&app/Service/auth.service';
+  UrlTree
+} from "@angular/router";
+import { Observable } from "rxjs";
+import { CookieService } from "ngx-cookie-service";
+import { AuthService } from "&app/Service/auth.service";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root"
 })
 export class AuthorizeGuardGuard implements CanActivate {
   isAuthenticated: boolean = false;
-  constructor(
-    private authService: AuthService
-  ) {
+  constructor(private authService: AuthService) {
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;
     });
@@ -30,11 +28,10 @@ export class AuthorizeGuardGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-      
-    if (this.isAuthenticated) {
+    if (!this.isAuthenticated) {
       return true;
     }
-    this.authService.logout()
+    this.authService.logout();
     return false;
   }
 }

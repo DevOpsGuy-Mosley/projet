@@ -7,6 +7,7 @@ import {
   Component,
   EventEmitter,
   forwardRef,
+  Input,
   OnInit,
   Output,
   ViewChild,
@@ -14,6 +15,7 @@ import {
 import {
   FormBuilder,
   FormControl,
+  FormGroup,
   NG_VALUE_ACCESSOR,
   Validators,
 } from '@angular/forms';
@@ -65,6 +67,8 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     canvasHeight: 300,
   };
 
+  @Input() quoteAutoSteperForms:FormGroup
+
   usualdrvryes: boolean;
   usualdrvrno: boolean;
 
@@ -77,32 +81,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
   hideRequired: boolean = true;
   minDate: Date;
   maxDate: Date;
-  myFormBuySummary = this.formBuilder.group({
-    effdateFormControl: new FormControl(''),
-    agentFormControl: { value: '', disabled: true },
-    txtAddress: { value: '', disabled: true },
-    txtCity: { value: '', disabled: true },
-    ddnMake: { value: '', disabled: true },
-    txtModel: { value: '', disabled: true },
-    txtRegistrationno: { value: '', disabled: true },
-    txtChassisno: { value: '', disabled: true },
-    ddnCertificateProof: { value: '', disabled: true },
-    fileName: { value: '', disabled: true },
-    ddnCategoryyes: { value: '', disabled: true },
-    txtNumberyes: { value: '', disabled: true },
-    txtDateofobtainingyes: { value: '', disabled: true },
-    ddnPlaceofobtainingyes: { value: '', disabled: true },
-    ddnTitle: { value: '', disabled: true },
-    txtLastname: { value: '', disabled: true },
-    txtFirstname: { value: '', disabled: true },
-    txtContact: { value: '', disabled: true },
-    ddnCategoryno: { value: '', disabled: true },
-    txtNumberno: { value: '', disabled: true },
-    txtDateofobtainingno: { value: '', disabled: true },
-    ddnPlaceofobtainingno: { value: '', disabled: true },
-    fileNameGreyCard: { value: '', disabled: true },
-    accptFormControl: new FormControl(false, Validators.pattern('true')),
-  });
+ 
   @Output() EditEvent = new EventEmitter<number>();
 
   signfilename: string = 'Sélectionnez le fichier';
@@ -250,7 +229,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     private userService: UserService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos()
     this.minDate = new Date();
     this.maxDate = new Date();
@@ -259,99 +238,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
   }
 
 
-  onView() {
-    this.customerDS = this.quoteBuyService.g_GetCustomerRespForbuy();
-
-    this.getPolicyContractnoautoNonLifeReq =
-      this.quoteBuyService.g_GetbuyAutoreq();
-
-    this.productcode = sessionStorage.getItem('prodtcode') || '';
-
-    if (this.productcode == 500) {
-      this.getPolicyContractnoautoNonLifeReq.quoteid =
-        sessionStorage.getItem('quotid') || '';
-      this.getPolicyContractnoautoNonLifeReq.subscriptionProductType = 1;
-      this.getPolicyContractnoautoNonLifeReq.productCode =
-        sessionStorage.getItem('prodtcode') || '';
-
-      this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.subscriptionType = 1;
-      this.getPolicyContractnoautoNonLifeReq.customerEmail =
-        this.customerDS.emailId;
-      this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.codeAgent =
-        // this.agentDtls.codedp;
-      this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.email =
-        this.customerDS.emailId;
-    } else if (this.productcode == 505) {
-      this.getPolicyContractnoautoNonLifeReq.quoteid =
-        sessionStorage.getItem('quotid') || '';
-      this.getPolicyContractnoautoNonLifeReq.subscriptionProductType = 1;
-      this.getPolicyContractnoautoNonLifeReq.productCode =
-        sessionStorage.getItem('prodtcode') || '';
-
-      this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.subscriptionType = 1;
-      this.getPolicyContractnoautoNonLifeReq.customerEmail =
-        this.customerDS.emailId;
-      this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.codeAgent =
-        // this.agentDtls.codedp;
-      this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.email =
-        this.customerDS.emailId;
-    }
-
-    // console.log(JSON.stringify(this.getPolicyContractnoautoNonLifeReq));
-
-    this.quoteBuyService.g_SetbuyAutoreq(
-      this.getPolicyContractnoautoNonLifeReq
-    );
-
-    this.usualdrvryes = this.quoteBuyService.getusualdrvryes();
-
-    if (this.usualdrvryes == true) {
-      let dateyes: string = this.quoteBuyService.getdateObtainedyes();
-      let dateobtainingyes =
-        this.datepipe.transform(dateyes, 'yyyy-MM-dd') || '';
-
-      this.myFormBuySummary.patchValue({
-        // agentFormControl: this.agentDtls.codedp,
-        txtAddress: this.quoteBuyService.getAddress(),
-        txtCity: this.quoteBuyService.getcity(),
-        ddnMake: this.quoteBuyService.getmake(),
-        txtModel: this.quoteBuyService.getmodel(),
-        txtRegistrationno: this.quoteBuyService.getregno(),
-        txtChassisno: this.quoteBuyService.getchassis(),
-        ddnCertificateProof: this.quoteBuyService.getcertproof(),
-        fileName: this.quoteBuyService.getuploadcert(),
-        ddnCategoryyes: this.quoteBuyService.getcategoryyes(),
-        txtNumberyes: this.quoteBuyService.getnumberyes(),
-        txtDateofobtainingyes: dateobtainingyes,
-        ddnPlaceofobtainingyes: this.quoteBuyService.getplaceObtainedyes(),
-        fileNameGreyCard: this.quoteBuyService.getgreycard(),
-      });
-    } else if (this.usualdrvryes == false) {
-      let dateno: string = this.quoteBuyService.getdateObtainedno();
-      let dateobtainingno = this.datepipe.transform(dateno, 'yyyy-MM-dd') || '';
-
-      this.myFormBuySummary.patchValue({
-        // agentFormControl: this.agentDtls.codedp,
-        txtAddress: this.quoteBuyService.getAddress(),
-        txtCity: this.quoteBuyService.getcity(),
-        ddnMake: this.quoteBuyService.getmake(),
-        txtModel: this.quoteBuyService.getmodel(),
-        txtRegistrationno: this.quoteBuyService.getregno(),
-        txtChassisno: this.quoteBuyService.getchassis(),
-        ddnCertificateProof: this.quoteBuyService.getcertproof(),
-        fileName: this.quoteBuyService.getuploadcert(),
-        ddnTitle: this.quoteBuyService.gettitle(),
-        txtLastname: this.quoteBuyService.getlastname(),
-        txtFirstname: this.quoteBuyService.getfirstname(),
-        txtContact: this.quoteBuyService.getcontact(),
-        ddnCategoryno: this.quoteBuyService.getcategoryno(),
-        txtNumberno: this.quoteBuyService.getnumberno(),
-        txtDateofobtainingno: dateobtainingno,
-        ddnPlaceofobtainingno: this.quoteBuyService.getplaceObtainedno(),
-        fileNameGreyCard: this.quoteBuyService.getgreycard(),
-      });
-    }
-  }
+ 
 
   btnEditAgntInfo() {
     this.EditEvent.emit(0);
@@ -397,12 +284,12 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
 
   chkaccept(checkaccept: boolean) {
     console.log('chk', checkaccept);
-    if (checkaccept == true && (this.sign == true || this.upload == true)) {
+    if (checkaccept === true && (this.sign === true || this.upload === true)) {
       console.log('emit');
       this.AcceptEvent.emit(true);
     } else if (
-      checkaccept == false &&
-      (this.sign == false || this.upload == false)
+      checkaccept === false &&
+      (this.sign === false || this.upload === false)
     ) {
       this.AcceptEvent.emit(false);
     }
@@ -416,25 +303,34 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     this.sign = true;
     console.log(this.sign);
   }
-  fnSummary() {
+  
+  handleSummarySubmited() {
     this.getPolicyContractnoautoNonLifeReq =
       this.quoteBuyService.g_GetbuyAutoreq();
 
     this.productcode = sessionStorage.getItem('prodtcode') || '';
     const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
 
-    if (this.signselection == '1') {
+   
+
+    if (this.signselection === '1') {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign = data;
+      this.quoteAutoSteperForms.get('autoSummaryForms')?.patchValue({
+        sign:data
+      })
     } else {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign =
         this.idfile.content;
+        this.quoteAutoSteperForms.get('autoSummaryForms')?.patchValue({
+          sign: this.idfile.content
+        })
     }
 
-    if (this.productcode == 500) {
+    if (this.productcode === 500) {
       this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.sign =
         this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign;
       //  console.log(this.tempfile.content);
-    } else if (this.productcode == 505) {
+    } else if (this.productcode === 505) {
       this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.sign =
         this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign;
       //  console.log(this.tempfile.content);
@@ -444,6 +340,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
       this.getPolicyContractnoautoNonLifeReq
     );
   }
+
   get signature(): any {
     return this._signature;
   }
