@@ -1,159 +1,111 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { AgentModulesComponent } from './agent-modules.component';
-import { FaqComponent } from './faq/faq.component';
-import { ProductBrochureComponent } from './product-brochure/product-brochure.component';
-import { ProductBenefitsComponent } from './product-benefits/product-benefits.component';
+import { NgModule } from "@angular/core";
+import { RouterModule, Routes } from "@angular/router";
+import { AgentModulesComponent } from "./agent-modules.component";
+import { FaqComponent } from "./faq/faq.component";
 
-import { ProductBenefitsAzetudesComponent } from './product-benefits-azetudes/product-benefits-azetudes.component';
-import { ProductBrochureViewAzetudesComponent } from './product-brochure-view-azetudes/product-brochure-view-azetudes.component';
-import { ProductBrochureViewAzsolidasComponent } from './product-brochure-view-azsolidas/product-brochure-view-azsolidas.component';
-import { ProductBrochureViewAzretraiteComponent } from './product-brochure-view-azretraite/product-brochure-view-azretraite.component';
-import { ProductBrochureViewAzapaComponent } from './product-brochure-view-azapa/product-brochure-view-azapa.component';
-import { ProductBrochureViewAzprotectaComponent } from './product-brochure-view-azprotecta/product-brochure-view-azprotecta.component';
-import { ProductBrochureViewAzautoComponent } from './product-brochure-view-azauto/product-brochure-view-azauto.component';
-import { FaqNameListComponent } from './faq-name-list/faq-name-list.component';
-import { PaymenttabGuard } from './Guards/paymenttab.guard';
-import { AuthorizeGuardGuard } from '../@core/guards/authorize-guard.guard';
-import { CstmzoneCstmpayatagentComponent } from './customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component';
-import { Error500PagesComponent } from '&app/@shares/components/error500-pages/error500-pages.component';
+import { FaqNameListComponent } from "./faq-name-list/faq-name-list.component";
+import { PaymenttabGuard } from "./Guards/paymenttab.guard";
+import { AuthorizeGuardGuard } from "../@core/guards/authorize-guard.guard";
+import { CstmzoneCstmpayatagentComponent } from "./customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component";
+import { Error500PagesComponent } from "&app/@shares/components/error500-pages/error500-pages.component";
 
 const routes: Routes = [
   {
-    path: '',
+    path: "",
     component: AgentModulesComponent,
     canActivate: [AuthorizeGuardGuard],
     children: [
-      { path: '', redirectTo: '/Dashboard', pathMatch: 'full' },
+      { path: "", redirectTo: "/Dashboard", pathMatch: "full" },
       {
-        path: 'Admin',
+        path: "Admin",
         loadChildren: () =>
-          import('./agent-admin/agent-admin.module').then(
-            (m) => m.AgentAdminModule
-          ),
+          import("./agent-admin/agent-admin.module").then(
+            m => m.AgentAdminModule
+          )
       },
       {
-        path: 'Dashboard',
+        path: "Dashboard",
         loadChildren: () =>
-          import('./agent-dashboard/agent-dashboard.module').then(
-            (m) => m.AgentDashboardModule
-          ),
+          import("./agent-dashboard/agent-dashboard.module").then(
+            m => m.AgentDashboardModule
+          )
       },
       {
-        path: 'CustomerZone',
+        path: "CustomerZone",
         loadChildren: () =>
-          import('./customer-zone/customer-zone.module').then(
-            (m) => m.CustomerZoneModule
-          ),
+          import("./customer-zone/customer-zone.module").then(
+            m => m.CustomerZoneModule
+          )
       },
       {
-        path: 'AgentCorner',
+        path: "AgentCorner",
         loadChildren: () =>
-          import('./agent-corner/agent-corner.module').then(
-            (m) => m.AgentCornerModule
-          ),
+          import("./agent-corner/agent-corner.module").then(
+            m => m.AgentCornerModule
+          )
       },
       {
-        path: 'Claims',
+        path: "Claims",
         loadChildren: () =>
-          import('./claims/claims.module').then((m) => m.ClaimsModule),
+          import("./claims/claims.module").then(m => m.ClaimsModule)
       },
       {
-        path: 'Quotes',
+        path: "Quotes",
         loadChildren: () =>
-          import('./qoutes/qoutes.module').then((m) => m.QoutesModule),
+          import("./qoutes/qoutes.module").then(m => m.QoutesModule)
       },
       {
-        path: 'Leads',
+        path: "Leads",
         loadChildren: () =>
-          import('./leads/leads.module').then((m) => m.LeadsModule),
+          import("./leads/leads.module").then(m => m.LeadsModule)
       },
       {
-        path: 'Policies',
+        path: "Policies",
         loadChildren: () =>
-          import('./policies/policies.module').then((m) => m.PoliciesModule),
+          import("./policies/policies.module").then(m => m.PoliciesModule)
       },
       {
-        path: 'PunctualPayment',
+        path: "PunctualPayment",
         loadChildren: () =>
-          import('./punctual-payment/punctual-payment.module').then((m) => m.PunctualPaymentModule),
+          import("./punctual-payment/punctual-payment.module").then(
+            m => m.PunctualPaymentModule
+          )
       },
       //Products
       {
-        path: 'Products',
-        children: [
-          { path: '', component: ProductBrochureComponent },
-          {
-            path: 'Brochureware',
-            component: ProductBrochureComponent,
-          },
-
-          {
-            path: 'product-brochure-view-azetudes',
-            component: ProductBrochureViewAzetudesComponent,
-          },
-          {
-            path: 'product-brochure-view-azsolidas',
-            component: ProductBrochureViewAzsolidasComponent,
-          },
-          {
-            path: 'product-brochure-view-azretraite',
-            component: ProductBrochureViewAzretraiteComponent,
-          },
-          {
-            path: 'product-brochure-view-azapa',
-            component: ProductBrochureViewAzapaComponent,
-          },
-          {
-            path: 'product-brochure-view-azprotecta',
-            component: ProductBrochureViewAzprotectaComponent,
-          },
-          {
-            path: 'product-brochure-view-azauto',
-            component: ProductBrochureViewAzautoComponent,
-          },
-        ],
+        path: "Products",
+        loadChildren: () =>
+          import("../agent-modules/products/products.module").then(
+            m => m.ProductsModule
+          )
       },
       {
-        path: 'Products',
-        children: [
-          {
-            path: 'product-benefits',
-            component: ProductBenefitsComponent,
-          },
-          {
-            path: 'product-benefits-azetudes',
-            component: ProductBenefitsAzetudesComponent,
-          },
-        ],
-      },
-      {
-        path: 'Payment/PayAtAgent',
+        path: "Payment/PayAtAgent",
         component: CstmzoneCstmpayatagentComponent,
-        canActivate: [PaymenttabGuard],
+        canActivate: [PaymenttabGuard]
       },
-     
+
       //FAQ
       {
-        path: 'FAQ',
-        component: FaqNameListComponent,
+        path: "FAQ",
+        component: FaqNameListComponent
       },
       {
-        path: 'FAQDetails',
-        component: FaqComponent,
+        path: "FAQDetails",
+        component: FaqComponent
       },
       //Leads
 
       {
-        path: 'Error500Pages',
+        path: "Error500Pages",
         component: Error500PagesComponent
-      },
-    ],
-  },
+      }
+    ]
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class AgentModulesRoutingModule {}

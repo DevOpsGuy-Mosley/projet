@@ -1,0 +1,120 @@
+
+  <div style="margin-top: 15px"></div>
+
+<div class="row m-0 flex-fill heading">
+    <h3 class="col-md-6 protecta">AZ Assur Protecta</h3>
+    <button class="col-md-6 justify-content-end sharebtn" mat-flat-button (click)='onShare("AZ Assur Protecta","11")'>{{'share' | translate}}</button>
+    <button class="col-md-6 getquotebtn" mat-flat-button (click)="onGetQuote()">{{'get_quote' | translate}}</button>
+</div>
+<div class="row m-0 flex-fill heading" style="font-family:'AllianzNeo-Light';padding-left: 2.5em;">
+    <h6 class="protecta">
+       {{'protecta_subtitle' | translate}}
+    </h6>
+</div>
+<div class="row m-0 flex-fill heading" style="font-family:'AllianzNeo-Light';padding-left: 2.5em;">
+    <p style="margin-top:1.5em;">{{'protecta_description' | translate}}</p>
+</div>
+
+<div style="margin-top:2em;padding-left: 2.5em;padding-right: 2.5em;">
+    <div>
+        <mat-accordion multi>
+            <mat-expansion-panel class="color">
+                <mat-expansion-panel-header>
+                   <mat-panel-title class="question">
+                        {{'protecta_ques1' | translate}}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-label class="label">
+                    {{'protecta_ans1' | translate}}
+                </mat-label>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div><hr class="accordion">
+    <div style="margin-top:.5em;">
+        <mat-accordion multi>
+            <mat-expansion-panel class="color">
+                <mat-expansion-panel-header>
+                   <mat-panel-title class="question">
+                        {{'protecta_ques2' | translate}}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-label class="label">
+                    <ul>
+                        <li>{{'protecta_ans2' | translate}}</li>
+                    </ul>
+                </mat-label>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div><hr class="accordion">
+    <div style="margin-top:.5em;">
+        <mat-accordion multi>
+            <mat-expansion-panel class="color">
+                <mat-expansion-panel-header>
+                   <mat-panel-title class="question">
+                        {{'protecta_ques3' | translate}}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-label class="label">
+                    {{'protecta_ans3' | translate}}
+                </mat-label>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div><hr class="accordion">
+    <div style="margin-top:.5em;">
+        <mat-accordion multi>
+            <mat-expansion-panel class="color">
+                <mat-expansion-panel-header>
+                   <mat-panel-title class="question">
+                        {{'protecta_ques4' | translate}}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-label class="label">
+                    <div class="table_align">
+                        <p-table class="table" [value]="data">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th>{{'protecta_ans3.1' | translate}}</th>
+                                    <th>{{'protecta_ans3.4' | translate}}</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-data>
+                                <tr>
+                                    <td>{{'protecta_ans3.2' | translate}}</td>
+                                    <td>{{'protecta_ans3.5' | translate}}</td>
+                                </tr>
+                                <tr>
+                                    <td>{{'protecta_ans3.3' | translate}}</td>
+                                    <td>{{'protecta_ans3.6' | translate}}<br><br>
+                                    <ul>
+                                        <li>{{'protecta_ans3.6.1' | translate}}</li><br>
+                                        <li>{{'protecta_ans3.6.2' | translate}}</li><br>
+                                        <li>{{'protecta_ans3.6.3' | translate}}</li>
+                                    </ul>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div><br>
+                    <p>{{'protecta_ans3.7' | translate}}</p>
+                </mat-label>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div><hr class="accordion">
+    <div style="margin-top:.5em;">
+        <mat-accordion multi>
+            <mat-expansion-panel class="color">
+                <mat-expansion-panel-header>
+                   <mat-panel-title class="question">
+                       {{'protecta_ques5' | translate}}
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-label class="label">
+                    <ul>
+                        <li>{{'protecta_ans4.1' | translate}}</li><br>
+                        <li>{{'protecta_ans4.2' | translate}}</li>
+                    </ul>
+                </mat-label>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </div><hr class="accordion">
+</div>

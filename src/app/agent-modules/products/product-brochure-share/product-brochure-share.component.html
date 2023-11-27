@@ -1,0 +1,49 @@
+
+<div style="margin-top: 15px"></div>
+
+<div>
+    <div>
+        <h4>{{'share_heading' | translate}}{{this.shareitem}} </h4>
+    </div>
+    <div>
+        <p>{{'share_subheading' | translate}}</p>
+    </div>
+</div>
+
+<form [formGroup]="myFormProduct" (ngSubmit)="myFormProduct.valid && btnSendsubmitForm()">
+    <div style=" padding-left: 2.5em; padding-right: 2.5em;font-family:'Allianz Neo';">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+
+            <mat-form-field class="col-md-3 flex-fill" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'enter_mail' | translate}}</mat-label>
+                <input matInput placeholder="{{'type_here' | translate}}" type="text" formControlName="txtEmail">
+            </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+
+            <mat-form-field class="col-md-3 flex-fill" appearance="fill" [hideRequiredMarker]="hideRequired">
+                
+                <mat-label>{{'email_sub' | translate}}</mat-label>
+                <input matInput placeholder="{{'type_here' | translate}}" type="text" formControlName="txtemailSubject">
+            </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+
+            <mat-form-field class="col-md-3 flex-fill" appearance="fill" [hideRequiredMarker]="hideRequired">
+                <mat-label>{{'msg' | translate}}</mat-label>
+                <input matInput placeholder="{{'type_here' | translate}}" type="text" formControlName="txtEmailMessage">
+            </mat-form-field>
+        </div>
+
+
+
+
+        <div class="row m-0 flex-fill justify-content-end">
+            <button mat-flat-button class="cancelbtn " (click)="OnCancel()">{{'cancel' | translate}}</button>
+            <button mat-flat-button type="submit" class="sendbtn ">{{'send' | translate}}</button>
+        </div>
+    </div>
+
+</form>

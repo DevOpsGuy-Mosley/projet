@@ -39,6 +39,14 @@
 }
 .inactive {
   color: #dddddd;
+  .ship-conten {
+    background-color: #5402a0;
+    border-radius: 20px;
+    font-size: 0.8em;
+    padding: 0.3em;
+    border-radius: 20px;
+    size: 10px;
+  }
 }
 
 .mat-expansion-panel {

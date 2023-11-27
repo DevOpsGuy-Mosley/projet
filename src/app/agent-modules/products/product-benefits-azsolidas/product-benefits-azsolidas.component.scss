@@ -1,0 +1,45 @@
+.list_style{
+    font-family: 'AllianzNeo-Light'; 
+    font-weight: 700;
+    font-size: 13px;
+
+  }
+  .table{
+  
+    font-size: 13px;
+    font-family: 'AllianzNeo-Light'; 
+  }
+  .head{
+    font-family: 'AllianzNeo-Bold';
+  }
+  .data{
+    font-family: 'AllianzNeo-Light'; 
+  }
+  .common_margin{
+    margin-top: 15px;
+  }
+  .label2{
+    padding-left: 2.5em;
+  }
+  .table_align{
+    padding-left: 2.5em;
+    margin-top: 15px;
+    font-family: 'AllianzNeo-Light';
+  }
+  .label{
+    font-size: 13px;
+    font-family: 'AllianzNeo-Light'; 
+  }
+  div{
+    font-family:'AllianzNeo-Light';
+  }
+  ::ng-deep {
+    .mat-form-field .mat-form-field-flex{
+      background-color: transparent;       
+      font-family: 'AllianzNeo-Light';
+      font-weight:700; 
+      margin-top: .5em;
+      font-size: 13px;
+    
+    }  
+}

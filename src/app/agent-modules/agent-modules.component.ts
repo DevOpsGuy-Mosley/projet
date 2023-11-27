@@ -10,7 +10,6 @@ import { NavbarServiceService } from './services/navbar-service.service';
 import { ProductdetailsServiceService } from './services/productdetails-service.service';
 import { TranslationService } from '../@core/utils';
 import { CookieService } from 'ngx-cookie-service';
-// import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'app-agent-modules',
@@ -29,9 +28,7 @@ export class AgentModulesComponent implements OnInit {
     private observer: BreakpointObserver,
     private navService: NavbarServiceService,
     private translationService: TranslationService,
-    private router: Router,
     private productdetailsServiceService: ProductdetailsServiceService,
-    private cookieService: CookieService
   ) {}
 
   async ngOnInit() {

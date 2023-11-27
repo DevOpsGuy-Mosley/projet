@@ -49,10 +49,18 @@
         >
           {{ "queries" | translate }}
         </a>
-        <a mat-list-item routerLink="/CustomerZone/ChangeRequests" routerLinkActive="list-item-active">
-          {{'change_req' | translate}}
+        <a
+          mat-list-item
+          routerLink="/CustomerZone/ChangeRequests"
+          routerLinkActive="list-item-active"
+        >
+          {{ "change_req" | translate }}
         </a>
-        <a mat-list-item routerLink="/CustomerZone/GenerateDocuments" routerLinkActive="list-item-active">
+        <a
+          mat-list-item
+          routerLink="/CustomerZone/GenerateDocuments"
+          routerLinkActive="list-item-active"
+        >
           {{ "gen_doc" | translate }}
         </a>
       </mat-expansion-panel>
@@ -94,7 +102,11 @@
               src="assets/images/menu_products.svg"
               style="margin-right: 15px"
             />
-            <a routerLink="/Products" routerLinkActive="list-item-active" class="inactive">
+            <a
+              routerLink="/Products"
+              routerLinkActive="list-item-active"
+              class="inactive"
+            >
               {{ "prdt" | translate }}
             </a>
           </mat-panel-title>
@@ -128,7 +140,11 @@
               src="assets/images/menu_quotes.svg"
               style="margin-right: 15px"
             />
-            <a routerLink="/Quotes" routerLinkActive="list-item-active" class="inactive">
+            <a
+              routerLink="/Quotes"
+              routerLinkActive="list-item-active"
+              class="inactive"
+            >
               {{ "quots" | translate }}
             </a>
           </mat-panel-title>
@@ -159,7 +175,11 @@
               src="assets/images/menu_policies.svg"
               style="margin-right: 15px"
             />
-            <a routerLink="/Policies" routerLinkActive="list-item-active" class="inactive">
+            <a
+              routerLink="/Policies"
+              routerLinkActive="list-item-active"
+              class="inactive"
+            >
               {{ "policies" | translate }}
             </a>
           </mat-panel-title>
@@ -239,7 +259,11 @@
               src="assets/images/menu_agents_corner.svg"
               style="margin-right: 15px"
             />
-            <a routerLink="" routerLinkActive="list-item-active" class="inactive">
+            <a
+              routerLink=""
+              routerLinkActive="list-item-active"
+              class="inactive"
+            >
               {{ "agent_corner" | translate }}
             </a>
           </mat-panel-title>
@@ -279,22 +303,28 @@
       </mat-expansion-panel>
 
       <!-- Admin-->
-      <mat-expansion-panel class="mat-elevation-z0" >
+      <mat-expansion-panel class="mat-elevation-z0">
         <mat-expansion-panel-header>
           <mat-panel-title>
             <img
-              src="assets/images/menu_admin.svg"  
+              src="assets/images/menu_admin.svg"
               style="margin-right: 15px"
             />
             {{ "admin" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <a mat-list-item
-        routerLinkActive="list-item-active"
-        class="inactive">
+        <a mat-list-item routerLinkActive="list-item-active" class="inactive">
           {{ "admin" | translate }}
-          <mat-chip style='border-radius: 20px;' color="primary">Pas Disponible</mat-chip>
-        </a>     
+          <mat-chip
+            style="
+              border-radius: 20px;
+              font-size: 0.7em;
+              padding: 0.3em;
+            "
+            color="primary"
+            >Pas Disponible</mat-chip
+          >
+        </a>
       </mat-expansion-panel>
       <!-- FAQ-->
       <a

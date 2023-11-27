@@ -1,0 +1,39 @@
+.footer_share{
+
+    color:#017d8c;
+    font-family:'AllianzNeo-Light';
+    font-size: 14px;
+    font-weight:600;
+    // justify-content: end;
+}
+.footer_view{
+    color:#017d8c;
+    font-family:'AllianzNeo-Light';
+    font-size: 14px;
+    font-weight:600;
+}
+.title{
+   font-family:'AllianzNeo-Light';
+    font-size: 16px;
+    font-weight:600;
+    padding-left: .5em;
+
+}
+.subtitle{
+    font-size: 13px;
+    font-family:'AllianzNeo-Light';
+    font-weight:700;
+    padding-left: .5em;
+}
+.bodystyle{
+    background-color: transparent;
+    font-family:'AllianzNeo-Light';  
+}
+::ng-deep {
+.mat-card-actions {
+    margin-left: 0px;
+    margin-right: 0px;
+    padding: 0px 0;
+}
+}
+
