@@ -1,513 +1,505 @@
 import { Errors } from "./commonDS";
-import { DevisMotorcycle, Motorcyclequotation, UnderwriterMotor } from "./NonLifeQuoteDs";
+import {
+  DevisMotorcycle,
+  Motorcyclequotation,
+  UnderwriterMotor
+} from "./NonLifeQuoteDs";
 
 export interface SavedSubscriptionResponse {
-    contractNumber: string;
-    message: string;
+  contractNumber: string;
+  message: string;
 }
 
 export class PaymentUpdateAgencyResp {
-    policyNumber: string;
-    apiStatus: boolean;
-    apiErrorDtls: Errors;
+  policyNumber: string;
+  apiStatus: boolean;
+  apiErrorDtls: Errors;
 }
 
-
-
 export class PaymentUpdateAgencyReq {
-    codeAgency: string;
-    reciptID: string;
-    methodePayment: string;
-    date: string;
-    checkAgencyPolicyRespobj: CheckAgencyPolicyResp;
+  codeAgency: string;
+  reciptID: string;
+  methodePayment: string;
+  date: string;
+  checkAgencyPolicyRespobj: CheckAgencyPolicyResp;
 }
 
 export class PaymentUpdateAgency {
-    policyNumber: string;
-    codeAgency: string;
-    paymentID: string;
-    amount: number;
-    methodePayment: string;
-    date: string;
-    typeProduit: string;
+  policyNumber: string;
+  codeAgency: string;
+  paymentID: string;
+  amount: number;
+  methodePayment: string;
+  date: string;
+  typeProduit: string;
 }
 
 export class CheckAgencyPolicyResp {
-    customerName: string;
-    contractNumber: string;
-    productName: string;
-    email: string;
-    phoneNo: string;
-    dedlineDate: string;
-    effectiveDate: string;
-    primePayer: number;
-    typeProduit: string;
-    contractPaidAgencyObj: ContractPaidAgency;
-    apiStatus: boolean;
-    otpsend: boolean;
-    apiErrorDtls: Errors={
+  customerName: string;
+  contractNumber: string;
+  productName: string;
+  email: string;
+  phoneNo: string;
+  dedlineDate: string;
+  effectiveDate: string;
+  primePayer: number;
+  typeProduit: string;
+  contractPaidAgencyObj: ContractPaidAgency;
+  apiStatus: boolean;
+  otpsend: boolean;
+  apiErrorDtls: Errors = {
     errorrCode: "",
     actualError: "",
     errorrTitle: "",
     errorrMessage: ""
-};
+  };
 }
 
 export interface CheckAgencyPolicyReq {
-    agentID: number;
-    contractNumber: string;
+  agentID: number;
+  contractNumber: string;
 }
 
 export interface CheckAgencyPolicyValidateOTPResp {
-    apiStatus: boolean;
-    otpValidated: boolean;
-    apiErrorDtls: Errors;
+  apiStatus: boolean;
+  otpValidated: boolean;
+  apiErrorDtls: Errors;
 }
 
 export class CheckAgencyPolicyValidateOTPReq {
-    agentID: number=0;
-    contractNumber: string="";
-    phone: string="";
-    otp: string="";
-
+  agentID: number = 0;
+  contractNumber: string = "";
+  phone: string = "";
+  otp: string = "";
 }
 
 export class ContractPaidAgency {
-    contract: Contract;
-    customer: Customer;
-    mobilePhone: string;
+  contract: Contract;
+  customer: Customer;
+  mobilePhone: string;
 }
 
 export interface Contract {
-    agent: Agent;
-    deadLineDate: string;
-    effectiveDate: string;
-    policyNumber: string;
-    primePayer: number;
-    produit: string;
-    typeProduit: string;
+  agent: Agent;
+  deadLineDate: string;
+  effectiveDate: string;
+  policyNumber: string;
+  primePayer: number;
+  produit: string;
+  typeProduit: string;
 }
 
 export interface Agent {
-    active: boolean;
-    agence: Agence;
-    codeaalis: number;
-    codeabs: number;
-    codearchipel: number;
-    codedp: string;
-    creation: string;
-    email: string;
-    id: number;
-    lastUpdate: string;
-    nameagent: string;
-    nomPS: string;
-    phone: string;
-    synchronisation: string;
-    synchronisationStatus: boolean;
-    toSynchronise: boolean;
-    typeAgent: string;
+  active: boolean;
+  agence: Agence;
+  codeaalis: number;
+  codeabs: number;
+  codearchipel: number;
+  codedp: string;
+  creation: string;
+  email: string;
+  id: number;
+  lastUpdate: string;
+  nameagent: string;
+  nomPS: string;
+  phone: string;
+  synchronisation: string;
+  synchronisationStatus: boolean;
+  toSynchronise: boolean;
+  typeAgent: string;
 }
 
 export interface Agence {
-    active: boolean;
-    codePs: string;
-    creation: string;
-    id: number;
-    lastUpdate: string;
-    pointService: string;
-    synchronisationStatus: boolean;
+  active: boolean;
+  codePs: string;
+  creation: string;
+  id: number;
+  lastUpdate: string;
+  pointService: string;
+  synchronisationStatus: boolean;
 }
 
 export interface Customer {
-    active: boolean;
-    address: string;
-    agent: boolean;
-    birthplace: string;
-    creation: string;
-    email: string;
-    employer: string;
-    id: number;
-    idCardNumber: string;
-    idCardType: string;
-    lastUpdate: string;
-    matrimonialStatus: string;
-    postalAddress: string;
-    profession: string;
-    profile: Profile;
-    representativeAgent: Representativeagent;
-    rib: string;
-    telephone: string;
+  active: boolean;
+  address: string;
+  agent: boolean;
+  birthplace: string;
+  creation: string;
+  email: string;
+  employer: string;
+  id: number;
+  idCardNumber: string;
+  idCardType: string;
+  lastUpdate: string;
+  matrimonialStatus: string;
+  postalAddress: string;
+  profession: string;
+  profile: Profile;
+  representativeAgent: Representativeagent;
+  rib: string;
+  telephone: string;
 }
 
 export interface Profile {
-    accountNumber: string;
-    bankCode: string;
-    birthdate: string;
-    contractNumber: string;
-    creation: string;
-    email: string;
-    firstname: string;
-    gender: string;
-    idDiapazon: string;
-    lastUpdate: string;
-    lastname: string;
-    oldCustomer: boolean;
-    phone: string;
-    policyType: string;
-    productName: string;
-    profileType: string;
-    user: User;
-    webDiapazonCustomer: boolean;
+  accountNumber: string;
+  bankCode: string;
+  birthdate: string;
+  contractNumber: string;
+  creation: string;
+  email: string;
+  firstname: string;
+  gender: string;
+  idDiapazon: string;
+  lastUpdate: string;
+  lastname: string;
+  oldCustomer: boolean;
+  phone: string;
+  policyType: string;
+  productName: string;
+  profileType: string;
+  user: User;
+  webDiapazonCustomer: boolean;
 }
 
 export interface User {
-    active: boolean;
-    creation: string;
-    id: number;
-    lastUpdate: string;
-    password: string;
-    roles: string;
-    username: string;
+  active: boolean;
+  creation: string;
+  id: number;
+  lastUpdate: string;
+  password: string;
+  roles: string;
+  username: string;
 }
 
 export interface Representativeagent {
-    active: boolean;
-    agence: Agence;
-    codeaalis: number;
-    codeabs: number;
-    codearchipel: number;
-    codedp: string;
-    creation: string;
-    email: string;
-    id: number;
-    lastUpdate: string;
-    nameagent: string;
-    nomPS: string;
-    phone: string;
-    synchronisation: string;
-    synchronisationStatus: boolean;
-    toSynchronise: boolean;
-    typeAgent: string;
+  active: boolean;
+  agence: Agence;
+  codeaalis: number;
+  codeabs: number;
+  codearchipel: number;
+  codedp: string;
+  creation: string;
+  email: string;
+  id: number;
+  lastUpdate: string;
+  nameagent: string;
+  nomPS: string;
+  phone: string;
+  synchronisation: string;
+  synchronisationStatus: boolean;
+  toSynchronise: boolean;
+  typeAgent: string;
 }
 
 export interface GetPolicyContractnoApaReq {
-    customerEmail: string
-    productCode: string
-    quoteid: string
-    subscriptionProductType: number
-    buypolicyDocuments: BuypolicyDocuments
-    inputAPA: InputApa
-  }
+  customerEmail: string;
+  productCode: string;
+  quoteid: string;
+  subscriptionProductType: number;
+  buypolicyDocuments: BuypolicyDocuments;
+  inputAPA: InputApa;
+}
 
-  export interface BuypolicyDocuments {
-    files: Files[]
-    sign: string
-  }
+export interface BuypolicyDocuments {
+  files: Files[];
+  sign: string;
+}
 
-  export interface Files {
-    content: string
-    doctype: number
-    name: string
-  }
+export interface Files {
+  content: string;
+  doctype: number;
+  name: string;
+}
 
-  export interface InputApa {
-    email: string
-    payment: Payment
-    apaUnderwriter: ApaUnderwriter
-    sign: string
-    typeBeneficiaire: string
-    beneficiaries: Beneficiary[]
-    codeAgent: string
-  }
+export interface InputApa {
+  email: string;
+  payment: Payment;
+  apaUnderwriter: ApaUnderwriter;
+  sign: string;
+  typeBeneficiaire: string;
+  beneficiaries: Beneficiary[];
+  codeAgent: string;
+}
 
-  export interface Payment {
-    paymentID: string
-    amount: number
-    date: string
-    status: string
-    channelCode: string
-  }
+export interface Payment {
+  paymentID: string;
+  amount: number;
+  date: string;
+  status: string;
+  channelCode: string;
+}
 
-  export interface PolicyContractnoApaData {
-    customerEmail:string,
-    productCode:string,
-    subscriptionProductType: number,
-    buypolicyDocuments: BuypolicyDocuments,
-    inputAPA: InputApa,
-    quoteid: string,
-  }
+export interface PolicyContractnoApaData {
+  customerEmail: string;
+  productCode: string;
+  subscriptionProductType: number;
+  buypolicyDocuments: BuypolicyDocuments;
+  inputAPA: InputApa;
+  quoteid: string;
+}
 
-  export interface ApaUnderwriter {
-    categorySP: string
-    classSP: string
-    deathCapital: number
-    disabilityCapital: number
-    medicalFees: number
-    deathPremium: number
-    permanentDisabilityPremium: number
-    medicalExpensesPremium: number
-    annualPremium: number
-    accessoryCompany: number
-    tax: number
-    premiumPaid: number
-    effectiveDate: string
-    endDate: string
-    cotationNumber: string
-    ageSouscripteur: string
-  }
+export interface ApaUnderwriter {
+  categorySP: string;
+  classSP: string;
+  deathCapital: number;
+  disabilityCapital: number;
+  medicalFees: number;
+  deathPremium: number;
+  permanentDisabilityPremium: number;
+  medicalExpensesPremium: number;
+  annualPremium: number;
+  accessoryCompany: number;
+  tax: number;
+  premiumPaid: number;
+  effectiveDate: string;
+  endDate: string;
+  cotationNumber: string;
+  ageSouscripteur: string;
+}
 
-  export interface Beneficiary {
-    gender: string
-    firstname: string
-    lastname: string
-    phone: string
-    email: string
-    birthdate: string
-    percentageOfDistribution: number
-    relationshipCode: string
-  }
-  export interface GetPolicyContractNoResp {
-    apiStatus: boolean;
-    contractNumber: string;
-    apiErrorDtls: Errors;
+export interface Beneficiary {
+  gender: string;
+  firstname: string;
+  lastname: string;
+  phone: string;
+  email: string;
+  birthdate: string;
+  percentageOfDistribution: number;
+  relationshipCode: string;
+}
+export interface GetPolicyContractNoResp {
+  apiStatus: boolean;
+  contractNumber: string;
+  apiErrorDtls: Errors;
 }
 export enum PeriodicityLife {
-    MONTHLY,
-    QUARTERLY,
-    BIANNUAL,
-    YEARLY
+  MONTHLY,
+  QUARTERLY,
+  BIANNUAL,
+  YEARLY
 }
 
 export enum PeriodicityNonLife {
-    MONTHLY,
-    QUARTERLY,
-    SEMESTERLY,
-    YEARLY
+  MONTHLY,
+  QUARTERLY,
+  SEMESTERLY,
+  YEARLY
 }
 
-
-
 export interface GetPolicyContractnoLifeReq {
-    customerEmail: string
-    productCode: string
-    buypolicyDocuments: BuypolicyDocuments
-    subscriptionProductType: number
-    lifeSubscriptionRequest: LifeSubscriptionRequest
-    quoteid:string
-  }
+  customerEmail: string;
+  productCode: string;
+  buypolicyDocuments: BuypolicyDocuments;
+  subscriptionProductType: number;
+  lifeSubscriptionRequest: LifeSubscriptionRequest;
+  quoteid: string;
+}
 
-  export interface BuypolicyDocuments {
-    files: File[]
-    sign: string
-  }
+export interface BuypolicyDocuments {
+  files: File[];
+  sign: string;
+}
 
-  export interface File {
-    content: string
-    doctype: number
-    name: string
-  }
+export interface File {
+  content: string;
+  doctype: number;
+  name: string;
+}
 
-  export interface LifeSubscriptionRequest {
-    subscriberEmail: string
-    planCode: number
-    bankCode: string
-    bankBranchCode: string
-    accountNumber: string
-    monthlyContribution: number
-    annualDeathPremium: number
-    guaranteedCapital: number
-    periodicity: string
-    durationOfContribution: number
-    retirementAge: number
-    insureds: Insured[]
-    beneficiaries: Beneficiary[]
-    payment: Payment
-    representativeAgentCode: string
-  }
+export interface LifeSubscriptionRequest {
+  subscriberEmail: string;
+  planCode: number;
+  bankCode: string;
+  bankBranchCode: string;
+  accountNumber: string;
+  monthlyContribution: number;
+  annualDeathPremium: number;
+  guaranteedCapital: number;
+  periodicity: string;
+  durationOfContribution: number;
+  retirementAge: number;
+  insureds: Insured[];
+  beneficiaries: Beneficiary[];
+  payment: Payment;
+  representativeAgentCode: string;
+}
 
-  export interface Insured {
-    identityDocumentCode: string
-    principal: boolean
-    sign: string
-    bloodPressure: string
-    weight: number
-    height: number
-    birthdate: string
-    email: string
-    phone: string
-    lastname: string
-    firstname: string
-    title: string
-    gender: string
-    identityDocumentNumber: string
-    healthResponses: HealthResponse[]
+export interface Insured {
+  identityDocumentCode: string;
+  principal: boolean;
+  sign: string;
+  bloodPressure: string;
+  weight: number;
+  height: number;
+  birthdate: string;
+  email: string;
+  phone: string;
+  lastname: string;
+  firstname: string;
+  title: string;
+  gender: string;
+  identityDocumentNumber: string;
+  healthResponses: HealthResponse[];
+}
 
-  }
+export interface HealthResponse {
+  questionCode: string;
+  answer: boolean;
+  comment: string;
+}
 
-  export interface HealthResponse {
-    questionCode: string
-    answer: boolean
-    comment: string
-  }
+export interface Beneficiary {
+  gender: string;
+  firstname: string;
+  lastname: string;
+  phone: string;
+  email: string;
+  birthdate: string;
+  percentageOfDistribution: number;
+  relationshipCode: string;
+}
 
-  export interface Beneficiary {
-    gender: string
-    firstname: string
-    lastname: string
-    phone: string
-    email: string
-    birthdate: string
-    percentageOfDistribution: number
-    relationshipCode: string
-  }
+export interface Payment {
+  paymentID: string;
+  amount: number;
+  date: string;
+  status: string;
+  channelCode: string;
+}
 
-  export interface Payment {
-    paymentID: string
-    amount: number
-    date: string
-    status: string
-    channelCode: string
-  }
-
-
-
-  export interface GetPolicyContractnoautoNonLifeReq {
-    quoteid :string
-      customerEmail: string
-      productCode: string
-      subscriptionProductType: number
-      buypolicyDocuments: BuypolicyDocuments
-      inputMotorSubscriptionObj: InputMotorSubscriptionObj
-      inputMotorcycleSubscriptionObj: InputMotorcycleSubscriptionObj
-    }
+export interface GetPolicyContractnoautoNonLifeReq {
+  quoteid: string;
+  customerEmail: string;
+  productCode: string;
+  subscriptionProductType: number;
+  buypolicyDocuments: BuypolicyDocuments;
+  inputMotorSubscriptionObj: InputMotorSubscriptionObj;
+  inputMotorcycleSubscriptionObj: InputMotorcycleSubscriptionObj;
+}
 
 export interface GetPolicyContractnoNonLifeReq {
-    customerEmail: string
-    productCode: string
-    subscriptionProductType: number
-    buypolicyDocuments: BuypolicyDocuments
-    inputMotorSubscriptionObj: InputMotorSubscriptionObj
-    inputMotorcycleSubscriptionObj: InputMotorcycleSubscriptionObj
-  }
+  customerEmail: string;
+  productCode: string;
+  subscriptionProductType: number;
+  buypolicyDocuments: BuypolicyDocuments;
+  inputMotorSubscriptionObj: InputMotorSubscriptionObj;
+  inputMotorcycleSubscriptionObj: InputMotorcycleSubscriptionObj;
+}
 
-  export interface BuypolicyDocuments {
-    files: File[]
-    sign: string
-  }
+export interface BuypolicyDocuments {
+  files: File[];
+  sign: string;
+}
 
-  export interface File {
-    content: string
-    doctype: number
-    name: string
-  }
+export interface File {
+  content: string;
+  doctype: number;
+  name: string;
+}
 
-  export interface InputMotorSubscriptionObj {
-    registration: string
-    markVehicle: string
-    modelVehicle: string
-    dateEffective: string
-    email: string
-    payment: Payment
-    motorQuotationSelected: UnderwriterMotor
-    subscriptionType: number
-    codeAgent: string
-    driving: Driving
-    sign: string
-  }
+export interface InputMotorSubscriptionObj {
+  registration: string;
+  markVehicle: string;
+  modelVehicle: string;
+  dateEffective: string;
+  email: string;
+  payment: Payment;
+  motorQuotationSelected: UnderwriterMotor;
+  subscriptionType: number;
+  codeAgent: string;
+  driving: Driving;
+  sign: string;
+}
 
-  export interface Payment {
-    paymentID: string
-    amount: number
-    date: string
-    status: string
-    channelCode: string
-  }
+export interface Payment {
+  paymentID: string;
+  amount: number;
+  date: string;
+  status: string;
+  channelCode: string;
+}
 
+export interface Driving {
+  categorieDriving: string;
+  contact: string;
+  firstNameUserLicence: string;
+  lastNameUserLicence: string;
+  numberLicence: string;
+  palceReceived: string;
+  receivedDate: string;
+}
 
+export interface InputMotorcycleSubscriptionObj {
+  registration: string;
+  markVehicle: string;
+  modelVehicle: string;
+  dateEffective: string;
+  email: string;
+  payment: Payment;
+  motorcycleGuaranteeSelected: Motorcyclequotation;
+  subscriptionType: number;
+  codeAgent: string;
+  sign: string;
+}
 
-  export interface Driving {
-    categorieDriving: string
-    contact: string
-    firstNameUserLicence: string
-    lastNameUserLicence: string
-    numberLicence: string
-    palceReceived: string
-    receivedDate: string
-  }
+export interface GetSycapaycontentReq {
+  customerEmail: string;
+  productCode: string;
+  serializeContents: any;
+  amount: number;
+  mobileNo: string;
+  subscriptionProductType: SubscriptionProductType;
+  paymentMethodType: PaymentMethodType;
+}
+export enum SubscriptionProductType {
+  Life = 0,
+  Motor = 1,
+  MotorCycle = 2,
+  APA = 3,
+  AutoRenewal = 4,
+  SaveLife = 5,
+  SaveAuto = 6,
+  SaveAPA = 7,
+  PunctualPayThirdParty = 8,
+  PunctualPayMyContract = 9
+}
+export enum PaymentMethodType {
+  MobileSycaPay = 0,
+  YUP = 1,
+  VISA = 2,
+  MasterCard = 3
+}
 
-  export interface InputMotorcycleSubscriptionObj {
-    registration: string
-    markVehicle: string
-    modelVehicle: string
-    dateEffective: string
-    email: string
-    payment: Payment
-    motorcycleGuaranteeSelected: Motorcyclequotation
-    subscriptionType: number
-    codeAgent: string
-    sign: string
-  }
+export interface SycapayHtmlDetealis {
+  url: string;
+  amount: string;
+  token: string;
+  sucessurl: string;
+  failureurl: string;
+  telephonno: string;
+  lastname: string;
+  firstname: string;
+  numcommande: string;
+  marchandid: string;
+  email: string;
+}
 
+export interface GetSycapaycontentResp {
+  htmlDetealis: SycapayHtmlDetealis;
+  token: string;
+  apiStatus: boolean;
+  apiErrorDtls: Errors;
+}
 
-  export interface GetSycapaycontentReq {
-    customerEmail: string;
-    productCode: string;
-    serializeContents: any;
-    amount: number;
-    mobileNo: string;
-    subscriptionProductType: SubscriptionProductType;
-    paymentMethodType: PaymentMethodType;
-  }
-  export enum SubscriptionProductType {
-    Life = 0,
-    Motor = 1,
-    MotorCycle = 2,
-    APA = 3,
-    AutoRenewal = 4,
-    SaveLife = 5,
-    SaveAuto = 6,
-    SaveAPA = 7,
-    PunctualPayThirdParty = 8,
-    PunctualPayMyContract = 9
-  }
-  export enum PaymentMethodType {
-    MobileSycaPay = 0,
-    YUP = 1,
-    VISA = 2,
-    MasterCard = 3
-  }
-
-
-  export interface SycapayHtmlDetealis {
-    url: string;
-    amount: string;
-    token: string;
-    sucessurl: string;
-    failureurl: string;
-    telephonno: string;
-    lastname: string;
-    firstname: string;
-    numcommande: string;
-    marchandid: string;
-    email: string;
-  }
-
-  export interface GetSycapaycontentResp {
-    htmlDetealis: SycapayHtmlDetealis;
-    token: string;
-    apiStatus: boolean;
-    apiErrorDtls: Errors;
-  }
-
-  export interface SycapaycontentData {
-    customerEmail: string,
-      productCode: string,
-      serializeContents: PolicyContractnoApaData,
-      amount: number,
-      mobileNo:string,
-      subscriptionProductType: number,
-      paymentMethodType: number,
-  }
+export interface SycapaycontentData {
+  customerEmail: string;
+  productCode: string;
+  serializeContents: PolicyContractnoApaData;
+  amount: number;
+  mobileNo: string;
+  subscriptionProductType: number;
+  paymentMethodType: number;
+}
 
 export interface GetPurchasePolicyDetailsReq {
   orderid: string;
@@ -528,4 +520,9 @@ export interface ConcludSubsLife {
   productCode: number;
   buypolicyDocuments: BuypolicyDocuments;
   lifeSubscriptionRequestObj: LifeSubscriptionRequest;
+}
+
+export enum BeneficiaryType {
+  LEGAL = "LEGAL",
+  BENEFICIAIRE = "BENEFICIAIRE"
 }

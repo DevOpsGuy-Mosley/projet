@@ -1,8 +1,13 @@
-import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { DateAdapter } from '@angular/material/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { DatePipe } from "@angular/common";
+import { Component, OnInit, TrackByFunction } from "@angular/core";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators
+} from "@angular/forms";
+import { DateAdapter } from "@angular/material/core";
+import { MatDialogRef } from "@angular/material/dialog";
 
 import {
   Beneficiary,
@@ -10,82 +15,88 @@ import {
   Files,
   GetPolicyContractnoLifeReq,
   LifeSubscriptionRequest,
-  Payment,
-} from '&app/agent-modules/models/subscriptionDS';
+  Payment
+} from "&app/agent-modules/models/subscriptionDS";
 
 @Component({
-  selector: 'app-quote-mngquote-buy-benfdtls-addpopup',
-  templateUrl: './quote-mngquote-buy-benfdtls-addpopup.component.html',
-  styleUrls: ['./quote-mngquote-buy-benfdtls-addpopup.component.scss'],
+  selector: "app-quote-mngquote-buy-benfdtls-addpopup",
+  templateUrl: "./quote-mngquote-buy-benfdtls-addpopup.component.html",
+  styleUrls: ["./quote-mngquote-buy-benfdtls-addpopup.component.scss"]
 })
-export class QuoteMngquoteBuyBenfdtlsAddpopupComponent implements OnInit {
+export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
   payment: Payment = {
-    paymentID: '',
+    paymentID: "",
     amount: 0,
-    date: '',
-    status: '',
-    channelCode: '',
+    date: "",
+    status: "",
+    channelCode: ""
   };
   arbeneficiary: Beneficiary[] = [];
   lifeSubscriptionRequest: LifeSubscriptionRequest = {
-    subscriberEmail: '',
+    subscriberEmail: "",
     planCode: 0,
-    bankCode: '',
-    bankBranchCode: '',
-    accountNumber: '',
+    bankCode: "",
+    bankBranchCode: "",
+    accountNumber: "",
     monthlyContribution: 0,
     annualDeathPremium: 0,
     guaranteedCapital: 0,
-    periodicity: '',
+    periodicity: "",
     durationOfContribution: 0,
     retirementAge: 0,
     insureds: [],
     beneficiaries: this.arbeneficiary,
     payment: this.payment,
-    representativeAgentCode: '',
+    representativeAgentCode: ""
   };
 
   file: Files[] = [
     {
-      content: '',
+      content: "",
       doctype: 0,
-      name: '',
-    },
+      name: ""
+    }
   ];
 
   buypolicyDocuments: BuypolicyDocuments = {
     files: this.file,
-    sign: '',
+    sign: ""
   };
   getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
-    customerEmail: '',
-    productCode: '',
+    customerEmail: "",
+    productCode: "",
     buypolicyDocuments: this.buypolicyDocuments,
     subscriptionProductType: 0,
     lifeSubscriptionRequest: this.lifeSubscriptionRequest,
-    quoteid: '',
+    quoteid: ""
   };
 
-  productcode: any;
-
+  productcode: string;
   hideRequired: boolean = true;
+  beneficiaryForms: FormGroup;
+  maxDate: Date = new Date();
 
-  myFormAddBenef = this.formBuilder.group({
-    firstnameFormControl:['',Validators.required],
-    lastnameFormControl:['',Validators.required],
-    genderFormControl: ['',Validators.required],
-    dobFormControl:['',Validators.required],
-    relationFormControl: ['',Validators.required],
-    beneficyFormControl: ['',Validators.required],
-    emailFormControl:['', [
-      Validators.required,
-      Validators.email,
-    ]],
-    phoneFormControl: ['', [
-      Validators.required,
-      Validators.pattern('[0-9]\\d{9}'),
-    ]],
-  });
+  relationShips: { value: string; label: string }[] = [
+    { value: "R011", label: "wife" },
+    { value: "R012", label: "husband" },
+    { value: "R005", label: "aunt" },
+    { value: "R006", label: "uncle" },
+    { value: "R001", label: "mother" },
+    { value: "R002", label: "father" },
+    { value: "R003", label: "sister" },
+    { value: "R004", label: "brother" },
+    { value: "R007", label: "f_cousin" },
+    { value: "R008", label: "cousin" },
+    { value: "R009", label: "g_mother" },
+    { value: "R010", label: "g_father" },
+    { value: "R013", label: "daughter" },
+    { value: "R014", label: "son" },
+    { value: "R015", label: "niece" },
+    { value: "R016", label: "nephew" },
+    { value: "R017", label: "g_daughter" },
+    { value: "R018", label: "g_son" },
+    { value: "R019", label: "othr" }
+  ];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -93,52 +104,75 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent implements OnInit {
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>
   ) {
-    this.dateAdapter.setLocale('en-GB');
+    this.handleBenefiaryForms();
+    this.dateAdapter.setLocale("en-GB");
   }
 
-  ngOnInit(): void {}
+  relationshipTrackBy: TrackByFunction<{ value: string; label: string }> = (
+    index,
+    relationShip
+  ) => relationShip.value;
 
-  onAdd() {
-    let tempbeneficiary: Beneficiary = {
-      gender: '',
-      firstname: '',
-      lastname: '',
-      phone: '',
-      email: '',
-      birthdate: '',
-      percentageOfDistribution: 0,
-      relationshipCode: '',
+  onSubmited() {
+    const dobFormControl: Date = this.beneficiaryForms.value.dobFormControl;
+    const birthdate =
+      this.datepipe.transform(dobFormControl, "yyyy-MM-dd") || "";
+
+    const tempbeneficiary: Beneficiary = {
+      gender: this.beneficiaryForms.value.genderFormControl,
+      firstname: this.beneficiaryForms.value.firstnameFormControl,
+      lastname: this.beneficiaryForms.value.lastnameFormControl,
+      phone: this.beneficiaryForms.value.phoneFormControl,
+      email: this.beneficiaryForms.value.emailFormControl,
+      birthdate: birthdate,
+      percentageOfDistribution: this.beneficiaryForms.value
+        .percentageOfDistribution,
+      relationshipCode: this.beneficiaryForms.value.relationFormControl
     };
 
-    tempbeneficiary.firstname = this.myFormAddBenef.value.firstnameFormControl;
-    tempbeneficiary.lastname = this.myFormAddBenef.value.lastnameFormControl;
-    tempbeneficiary.gender = this.myFormAddBenef.value.genderFormControl;
-    tempbeneficiary.birthdate = this.myFormAddBenef.value.dobFormControl;
-    tempbeneficiary.relationshipCode =
-      this.myFormAddBenef.value.relationFormControl;
-    tempbeneficiary.percentageOfDistribution =
-      this.myFormAddBenef.value.beneficyFormControl;
-    tempbeneficiary.email = this.myFormAddBenef.value.emailFormControl;
-    tempbeneficiary.phone = this.myFormAddBenef.value.phoneFormControl;
-
-    let dOB: Date = this.myFormAddBenef.value.dobFormControl;
-    tempbeneficiary.birthdate =
-      this.datepipe.transform(dOB, 'yyyy-MM-dd') || '';
-    if (sessionStorage.getItem('arbenificiarylife') != null) {
+    if (sessionStorage.getItem("arbenificiarylife") != null) {
       this.arbeneficiary = JSON.parse(
-        sessionStorage.getItem('arbenificiarylife') || ''
+        sessionStorage.getItem("arbenificiarylife") || ""
       );
     }
 
     this.arbeneficiary.push(tempbeneficiary);
     sessionStorage.setItem(
-      'arbenificiarylife',
+      "arbenificiarylife",
       JSON.stringify(this.arbeneficiary)
     );
+
     this.dialogRef.close(QuoteMngquoteBuyBenfdtlsAddpopupComponent);
+  }
+
+  handlePercentValidations(event: number) {
+   const percentMax= 100
+    if (event > percentMax) {
+    this.beneficiaryForms?.get("percentageOfDistribution")?.setErrors([Validators.required]);
+  } else {
+    this.beneficiaryForms?.get("percentageOfDistribution")?.updateValueAndValidity();
+  }
   }
 
   OnCancel() {
     this.dialogRef.close(QuoteMngquoteBuyBenfdtlsAddpopupComponent);
+  }
+
+  handleBenefiaryForms() {
+    this.beneficiaryForms = this.formBuilder.group({
+      firstnameFormControl: ["", Validators.required],
+      lastnameFormControl: ["", Validators.required],
+      genderFormControl: ["", Validators.required],
+      dobFormControl: ["", Validators.required],
+      relationFormControl: ["", Validators.required],
+      percentageOfDistribution: [
+        "",Validators.required
+      ],
+      emailFormControl: ["", [Validators.required, Validators.email]],
+      phoneFormControl: [
+        "",
+        [Validators.required, Validators.pattern("[0-9]\\d{9}")]
+      ]
+    });
   }
 }

@@ -15,7 +15,7 @@
         matNativeControl
         [(ngModel)]="ngSelect"
         #benf
-        (ngModelChange)="onbenefchange(benf.value)"
+        (ngModelChange)="onBeneficiarySelected(benf.value)"
         formControlName="selctbenfFormControl"
       >
         <mat-option class="list_style" value="LEGAL">{{
@@ -28,14 +28,14 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 justify-content-end" *ngIf="this.add">
-    <button (click)="btnAddBenefy()" mat-flat-button class="add_btn col-md-2">
-      {{ "ad_bnfsry" | translate }}
-    </button>
-  </div>
 
-  <div *ngIf="this.legal">
-    <div style="margin-top: 15px"></div>
+  <div *ngIf="isBeneficiary">
+    <div class="row m-0 justify-content-end" *ngIf="isPercentageReached">
+      <button (click)="onBeneficiaryAdded()" mat-flat-button class="add_btn col-md-2">
+        {{ "ad_bnfsry" | translate }}
+      </button>
+    </div>
+
     <div
       class="row m-0"
       style="
@@ -83,8 +83,8 @@
               </td>
               <td>
                 <span class="p-column-title">Gender</span>
-                <span *ngIf="Benificiary.gender == 'MALE'">Masculin</span>
-                <span *ngIf="Benificiary.gender == 'FEMALE'">Féminin</span>
+                <span *ngIf="Benificiary.gender ==='MALE'">Masculin</span>
+                <span *ngIf="Benificiary.gender ==='FEMALE'">Féminin</span>
               </td>
               <td>
                 <span class="p-column-title">D.O.B</span>
@@ -92,53 +92,53 @@
               </td>
               <td>
                 <span class="p-column-title">Relationship</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R001'">Mére</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R002'">Pére</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R003'">Sœur</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R004'"
+                <span *ngIf="Benificiary.relationshipCode ==='R001'">Mére</span>
+                <span *ngIf="Benificiary.relationshipCode ==='R002'">Pére</span>
+                <span *ngIf="Benificiary.relationshipCode ==='R003'">Sœur</span>
+                <span *ngIf="Benificiary.relationshipCode ==='R004'"
                   >Frère</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R005'"
+                <span *ngIf="Benificiary.relationshipCode ==='R005'"
                   >Tante</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R006'"
+                <span *ngIf="Benificiary.relationshipCode ==='R006'"
                   >Oncle</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R007'"
+                <span *ngIf="Benificiary.relationshipCode ==='R007'"
                   >Cousine</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R008'"
+                <span *ngIf="Benificiary.relationshipCode ==='R008'"
                   >Cousin</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R009'"
+                <span *ngIf="Benificiary.relationshipCode ==='R009'"
                   >Grand Mére</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R010'"
+                <span *ngIf="Benificiary.relationshipCode ==='R010'"
                   >Grand Pére</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R011'"
+                <span *ngIf="Benificiary.relationshipCode ==='R011'"
                   >Epouse</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R012'"
+                <span *ngIf="Benificiary.relationshipCode ==='R012'"
                   >Epoux</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R013'"
+                <span *ngIf="Benificiary.relationshipCode ==='R013'"
                   >Fille</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R014'">Fils</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R015'"
+                <span *ngIf="Benificiary.relationshipCode ==='R014'">Fils</span>
+                <span *ngIf="Benificiary.relationshipCode ==='R015'"
                   >Niéce</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R016'"
+                <span *ngIf="Benificiary.relationshipCode ==='R016'"
                   >Neveu</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R017'"
+                <span *ngIf="Benificiary.relationshipCode ==='R017'"
                   >Petite Fille</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R018'"
+                <span *ngIf="Benificiary.relationshipCode ==='R018'"
                   >Petit Fils</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R019'"
+                <span *ngIf="Benificiary.relationshipCode ==='R019'"
                   >Autre</span
                 >
               </td>
@@ -199,20 +199,12 @@
       mat-flat-button
       matStepperNext
       class="nextbtn col-md-1"
-      [disabled]="quoteApaSteperForms.get('beneficiaryInfoForms')?.invalid"
+      [disabled]="isPercentageReached"
       style="margin-top: 5%"
       (click)="handleBeneficiary()"
     >
       {{ "next" | translate }}
     </button>
-    <!-- <button
-      mat-flat-button
-      matStepperNext
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
-      (click)="btnBenfDtls()"
-    >
-      {{ "next" | translate }}
-    </button> -->
+
   </div>
 </div>

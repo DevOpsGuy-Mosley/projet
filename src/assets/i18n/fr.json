@@ -1132,5 +1132,6 @@
     "BuyQuotesEtudes":"AZ ASSUR ETUDES",
     "BuyQuotesSolidas":"AZ ASSUR SOLIDAS",
     "BuyQuoteProtecta":"AZ ASSUR PROTECTA",
-    "apa_chronic_illnesses_alert_message":"Pour les cas de maladies graves ou chroniques ou d'invalidité permanente ou totale sont exclus"
+    "apa_chronic_illnesses_alert_message":"Pour les cas de maladies graves ou chroniques ou d'invalidité permanente ou totale sont exclus",
+    "percentage_warning": "Veuillez saisir un Pourcentage inférieur à 100"
 }

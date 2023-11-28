@@ -29,7 +29,7 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 justify-content-end" *ngIf="this.add">
+  <div class="row m-0 justify-content-end" *ngIf="this.isPercentageReached">
     <button (click)="AddBenefy()" mat-flat-button class="add_btn col-md-2">
       {{ "ad_bnfsry" | translate }}
     </button>
@@ -216,20 +216,10 @@
       matStepperNext
       class="nextbtn col-md-1"
       style="margin-top: 5%"
-      [disabled]="quoteManagerSteperForms.get('beneficiaryInfoForms')?.invalid"
+      [disabled]="isPercentageReached"
       (click)="onSubmitBeneficiary()"
     >
       {{ "next" | translate }}
     </button>
-    <!-- <button
-      mat-flat-button
-      matStepperNext
-    
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
-      (click)="handleBeneficiary()"
-    >
-      {{ "next" | translate }}
-    </button> -->
   </div>
 </div>

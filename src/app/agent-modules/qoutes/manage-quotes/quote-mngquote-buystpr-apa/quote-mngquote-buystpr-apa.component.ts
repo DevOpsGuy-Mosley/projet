@@ -2,12 +2,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 import { MessageService } from 'primeng/api';
 
-import { QuoteMngquoteBuyApaAgentinfoComponent } from '../quote-mngquote-buy-apa-agentinfo/quote-mngquote-buy-apa-agentinfo.component';
-import { QuoteMngquoteBuyApaBenfdtlsComponent } from '../quote-mngquote-buy-apa-benfdtls/quote-mngquote-buy-apa-benfdtls.component';
-import { QuoteMngquoteBuyApaContdtlsComponent } from '../quote-mngquote-buy-apa-contdtls/quote-mngquote-buy-apa-contdtls.component';
-import { QuoteMngquoteBuyApaPrsnlinfoComponent } from '../quote-mngquote-buy-apa-prsnlinfo/quote-mngquote-buy-apa-prsnlinfo.component';
-import { QuoteMngquoteBuyApaSummaryComponent } from '../quote-mngquote-buy-apa-summary/quote-mngquote-buy-apa-summary.component';
-import { QuoteMngquoteBuyPaysummaryComponent } from '../quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component';
 import {
   BuypolicyDocuments,
   ApaUnderwriter,
@@ -25,19 +19,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   providers: [MessageService],
 })
 export class QuoteMngquoteBuystprApaComponent implements OnInit {
-  @ViewChild('stepper') myStepper: MatStepper;
-  @ViewChild(QuoteMngquoteBuyApaAgentinfoComponent)
-  childQuoteMngquoteBuyApaAgentinfo: QuoteMngquoteBuyApaAgentinfoComponent;
-  @ViewChild(QuoteMngquoteBuyApaPrsnlinfoComponent)
-  childQuoteMngquoteBuyApaPrsnlinfo: QuoteMngquoteBuyApaPrsnlinfoComponent;
-  @ViewChild(QuoteMngquoteBuyApaContdtlsComponent)
-  childQuoteMngquoteBuyApaContdtls: QuoteMngquoteBuyApaContdtlsComponent;
-  @ViewChild(QuoteMngquoteBuyApaBenfdtlsComponent)
-  childQuoteMngquoteBuyApaBenfdtls: QuoteMngquoteBuyApaBenfdtlsComponent;
-  @ViewChild(QuoteMngquoteBuyApaSummaryComponent)
-  childQuoteMngquoteBuyApaSummary: QuoteMngquoteBuyApaSummaryComponent;
-  @ViewChild(QuoteMngquoteBuyPaysummaryComponent)
-  childQuoteMngquoteBuyPaysummary: QuoteMngquoteBuyPaysummaryComponent;
+
 
   selectedIndex = 0;
   buypolicyDocuments: BuypolicyDocuments = {
@@ -92,7 +74,6 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
   agentinfo: boolean = false;
   checkaccpt: boolean = false;
   benificiaryvalidation: boolean = false;
-  selectbeneficiary: boolean = true;
   quoteApaSteperForms: FormGroup;
 
   constructor(
@@ -120,11 +101,6 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
     });
   }
 
-  stepperIndexChange(event: any) {
-    setTimeout(() => {
-      this.myStepper.selectedIndex = event;
-    }, 1);
-  }
 
   Checkaccept(event: any) {
     this.checkaccpt = event;
@@ -134,9 +110,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
     this.benificiaryvalidation = event;
   }
 
-  SelectBeneficiary(event: any) {
-    this.selectbeneficiary = event;
-  }
+
   agentInfoValidity(data: boolean) {
     this.agentinfo = data;
   }
@@ -174,7 +148,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
   handleQuoteEtudeForms() {
     this.quoteApaSteperForms = this.fb.group({
       agentInfoForms: this.fb.group({
-        agentcodeFormControl: ['', Validators.required],
+        agentcodeFormControl: ['',Validators.required],
       }),
 
       personalInfoForms: this.fb.group({

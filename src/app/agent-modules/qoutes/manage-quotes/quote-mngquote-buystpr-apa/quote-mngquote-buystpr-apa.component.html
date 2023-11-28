@@ -44,8 +44,6 @@
     label="{{ 'bnfishry_dtls' | translate }}">
       <app-quote-mngquote-buy-apa-benfdtls
       [quoteApaSteperForms]="quoteApaSteperForms"
-        (BeneficiaryEvent)="BeneficiaryValidation($event)"
-        (SelectBeneficiaryEvent)="SelectBeneficiary($event)"
         (handleSumaryInitialValue)="handleSumaryInitialValue()"
       ></app-quote-mngquote-buy-apa-benfdtls>
     </mat-step>
@@ -56,7 +54,6 @@
     label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-apa-summary
       [quoteApaSteperForms]="quoteApaSteperForms"
-        (EditEvent)="stepperIndexChange($event)"
         (AcceptEvent)="Checkaccept($event)"
         (handleSumaryInitialValue)="handleSumaryInitialValue()"
       ></app-quote-mngquote-buy-apa-summary>

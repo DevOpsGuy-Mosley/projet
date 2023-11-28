@@ -133,8 +133,6 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   upload: boolean = false;
 
   constructor(
-    private currencypipe: CurrencyPipe,
-    private quoteservice: QuoteServiceService,
     private dialog: MatDialog,
     private userService: UserService
   ) {}
@@ -226,10 +224,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     // no-op
   }
 
-  public ngAfterViewInit(): void {
-    // this.sign=this.signaturePad.isEmpty();
-    // console.log("ddd",this.sign);
-  }
+ 
 
   public drawBegin(): void {}
 
@@ -244,7 +239,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   }
 
   linkTerms() {
-    let dialogRef = this.dialog.open(QuoteMngquoteBuyApaTermsComponent);
+    this.dialog.open(QuoteMngquoteBuyApaTermsComponent);
   }
 
   chkaccept(checkaccept: boolean) {
@@ -266,9 +261,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
         sign:data
       })
 
-    }
-
-    else {
+    }else {
       this.apinamerq.inputAPA.sign = this.idfile.content;
       this.quoteApaSteperForms.get('buySummaryForms')?.patchValue({
         sign:this.idfile.content

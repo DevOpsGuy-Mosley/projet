@@ -1136,5 +1136,6 @@
  "BuyQuotesEtudes":"AZ ASSUR ETUDES",
  "BuyQuotesSolidas":"AZ ASSUR SOLIDAS",
  "BuyQuoteProtecta":"AZ ASSUR PROTECTA",
- "apa_chronic_illnesses_alert_message":"In the event of serious or chronic illness or permanent or total disability, the following are excluded"
+ "apa_chronic_illnesses_alert_message":"In the event of serious or chronic illness or permanent or total disability, the following are excluded",
+ "percentage_warning": "Please enter a percentage greater than 100"
 }
