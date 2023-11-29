@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { CstmzoneCustomerdtlsAddcustComponent } from './cstmzone-customerdtls-addcust.component';
+import { CstmzoneCustomerdtlsAddcustComponent } from "./cstmzone-customerdtls-addcust.component";
 
-describe('CstmzoneCustomerdtlsAddcustComponent', () => {
+describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   let component: CstmzoneCustomerdtlsAddcustComponent;
   let fixture: ComponentFixture<CstmzoneCustomerdtlsAddcustComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CstmzoneCustomerdtlsAddcustComponent ]
-    })
-    .compileComponents();
+      declarations: [CstmzoneCustomerdtlsAddcustComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('CstmzoneCustomerdtlsAddcustComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

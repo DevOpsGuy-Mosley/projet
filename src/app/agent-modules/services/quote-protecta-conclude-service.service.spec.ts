@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { QuoteProtectaConcludeServiceService } from './quote-protecta-conclude-service.service';
+import { QuoteProtectaConcludeServiceService } from "./quote-protecta-conclude-service.service";
 
-describe('QuoteProtectaConcludeServiceService', () => {
+describe("QuoteProtectaConcludeServiceService", () => {
   let service: QuoteProtectaConcludeServiceService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('QuoteProtectaConcludeServiceService', () => {
     service = TestBed.inject(QuoteProtectaConcludeServiceService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

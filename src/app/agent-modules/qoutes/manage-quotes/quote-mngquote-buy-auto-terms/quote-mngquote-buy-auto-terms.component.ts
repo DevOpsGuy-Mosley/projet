@@ -1,24 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component } from "@angular/core";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-quote-mngquote-buy-auto-terms',
-  templateUrl: './quote-mngquote-buy-auto-terms.component.html',
-  styleUrls: ['./quote-mngquote-buy-auto-terms.component.scss']
+  selector: "app-quote-mngquote-buy-auto-terms",
+  templateUrl: "./quote-mngquote-buy-auto-terms.component.html",
+  styleUrls: ["./quote-mngquote-buy-auto-terms.component.scss"],
 })
-export class QuoteMngquoteBuyAutoTermsComponent implements OnInit {
+export class QuoteMngquoteBuyAutoTermsComponent {
+  data: any;
 
-  data:any;
-
-  constructor(public dialogRef: MatDialogRef<any>) { this.data = [
-    { },
-    ]; }
-
-  ngOnInit(): void {
+  constructor(public dialogRef: MatDialogRef<any>) {
+    this.data = [{}];
   }
 
-  btnClose(){
-    this.dialogRef.close(QuoteMngquoteBuyAutoTermsComponent);  
+  btnClose() {
+    this.dialogRef.close(QuoteMngquoteBuyAutoTermsComponent);
   }
-
 }

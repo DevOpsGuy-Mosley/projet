@@ -1,6 +1,5 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatStepper } from '@angular/material/stepper';
-import { MessageService } from 'primeng/api';
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { MessageService } from "primeng/api";
 
 import {
   BuypolicyDocuments,
@@ -9,26 +8,24 @@ import {
   InputApa,
   GetPolicyContractnoApaReq,
   GetPolicyContractNoResp,
-} from '&app/agent-modules/models/subscriptionDS';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+} from "&app/agent-modules/models/subscriptionDS";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 @Component({
-  selector: 'app-quote-mngquote-buystpr-apa',
-  templateUrl: './quote-mngquote-buystpr-apa.component.html',
-  styleUrls: ['./quote-mngquote-buystpr-apa.component.scss'],
+  selector: "app-quote-mngquote-buystpr-apa",
+  templateUrl: "./quote-mngquote-buystpr-apa.component.html",
+  styleUrls: ["./quote-mngquote-buystpr-apa.component.scss"],
   providers: [MessageService],
 })
-export class QuoteMngquoteBuystprApaComponent implements OnInit {
-
-
+export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   selectedIndex = 0;
   buypolicyDocuments: BuypolicyDocuments = {
     files: [],
-    sign: '',
+    sign: "",
   };
   apaUnderwriter: ApaUnderwriter = {
-    categorySP: '',
-    classSP: '',
+    categorySP: "",
+    classSP: "",
     deathCapital: 0,
     disabilityCapital: 0,
     medicalFees: 0,
@@ -39,68 +36,61 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
     accessoryCompany: 0,
     tax: 0,
     premiumPaid: 0,
-    effectiveDate: '',
-    endDate: '',
-    cotationNumber: '',
-    ageSouscripteur: '',
+    effectiveDate: "",
+    endDate: "",
+    cotationNumber: "",
+    ageSouscripteur: "",
   };
   payment: Payment = {
-    paymentID: '',
+    paymentID: "",
     amount: 0,
-    date: '',
-    status: '',
-    channelCode: '',
+    date: "",
+    status: "",
+    channelCode: "",
   };
   inputApa: InputApa = {
-    email: '',
+    email: "",
     payment: this.payment,
     apaUnderwriter: this.apaUnderwriter,
-    sign: '',
-    typeBeneficiaire: '',
+    sign: "",
+    typeBeneficiaire: "",
     beneficiaries: [],
-    codeAgent: '',
+    codeAgent: "",
   };
 
   apinamerq: GetPolicyContractnoApaReq = {
-    customerEmail: '',
-    productCode: '',
+    customerEmail: "",
+    productCode: "",
     subscriptionProductType: 0,
     buypolicyDocuments: this.buypolicyDocuments,
     inputAPA: this.inputApa,
-    quoteid: '',
+    quoteid: "",
   };
 
   getPolicyContractNoResp: GetPolicyContractNoResp;
-  agentinfo: boolean = false;
-  checkaccpt: boolean = false;
-  benificiaryvalidation: boolean = false;
+  agentinfo = false;
+  checkaccpt = false;
+  benificiaryvalidation = false;
   quoteApaSteperForms: FormGroup;
 
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder
-  ) {
- 
-  }
+  ) {}
 
   ngOnInit() {
     this.handleQuoteEtudeForms();
   }
-  ngOndestroy() {
-    sessionStorage.removeItem('arbenificiary');
-    sessionStorage.removeItem('buyapa');
-    sessionStorage.removeItem('setornot');
-  }
-  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
-      key: 'tc',
-      severity: 'success',
+      key: "tc",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 3000,
     });
   }
-
 
   Checkaccept(event: any) {
     this.checkaccpt = event;
@@ -110,104 +100,110 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit {
     this.benificiaryvalidation = event;
   }
 
-
   agentInfoValidity(data: boolean) {
     this.agentinfo = data;
   }
 
-
-
   handleSumaryInitialValue() {
-    const agentInfoFormsValues = this.quoteApaSteperForms?.value?.agentInfoForms
-    const personalInfoFormsValues = this.quoteApaSteperForms?.value?.personalInfoForms
-    const contractInfoFormsValues = this.quoteApaSteperForms?.value?.contractInfoForms
-    const beneficiaryInfoFormsValues = this.quoteApaSteperForms?.value?.beneficiaryInfoForms
+    const agentInfoFormsValues =
+      this.quoteApaSteperForms?.value?.agentInfoForms;
+    const personalInfoFormsValues =
+      this.quoteApaSteperForms?.value?.personalInfoForms;
+    const contractInfoFormsValues =
+      this.quoteApaSteperForms?.value?.contractInfoForms;
+    const beneficiaryInfoFormsValues =
+      this.quoteApaSteperForms?.value?.beneficiaryInfoForms;
 
-    this.quoteApaSteperForms.get('buySummaryForms')?.patchValue({
+    this.quoteApaSteperForms.get("buySummaryForms")?.patchValue({
       agentFormControl: agentInfoFormsValues.agentcodeFormControl,
-        phoneFormControl: personalInfoFormsValues.phoneFormControl,
-        mailFormControl:personalInfoFormsValues.mailFormControl,
-        genderFormControl: personalInfoFormsValues.genderFormControl,
-        dobFormControl:personalInfoFormsValues.dobFormControl,
-        iddocFormControl:personalInfoFormsValues.iddocFormControl,
-        docnoFormControl:personalInfoFormsValues.docnoFormControl,
-        uploaddocFormControl:personalInfoFormsValues.uploaddoc?.name,
-        manualworkFormControl: contractInfoFormsValues.manualworkFormControl,
-        actFormControl:contractInfoFormsValues.actFormControl,
-        deathFormControl:contractInfoFormsValues.deathFormControl,
-        disabilityFormControl: contractInfoFormsValues.disabilityFormControl,
-        totcostFormControl:contractInfoFormsValues.totcostFormControl,
-        effdateFormControl: contractInfoFormsValues.effdateFormControl,
-        duedateFormControl: contractInfoFormsValues.duedateFormControl,
-        benfFormControl: beneficiaryInfoFormsValues.selctbenfFormControl,
-        accptFormControl: [''],
-       sign:''
+      phoneFormControl: personalInfoFormsValues.phoneFormControl,
+      mailFormControl: personalInfoFormsValues.mailFormControl,
+      genderFormControl: personalInfoFormsValues.genderFormControl,
+      dobFormControl: personalInfoFormsValues.dobFormControl,
+      iddocFormControl: personalInfoFormsValues.iddocFormControl,
+      docnoFormControl: personalInfoFormsValues.docnoFormControl,
+      uploaddocFormControl: personalInfoFormsValues.uploaddoc?.name,
+      manualworkFormControl: contractInfoFormsValues.manualworkFormControl,
+      actFormControl: contractInfoFormsValues.actFormControl,
+      deathFormControl: contractInfoFormsValues.deathFormControl,
+      disabilityFormControl: contractInfoFormsValues.disabilityFormControl,
+      totcostFormControl: contractInfoFormsValues.totcostFormControl,
+      effdateFormControl: contractInfoFormsValues.effdateFormControl,
+      duedateFormControl: contractInfoFormsValues.duedateFormControl,
+      benfFormControl: beneficiaryInfoFormsValues.selctbenfFormControl,
+      accptFormControl: [""],
+      sign: "",
     });
   }
 
   handleQuoteEtudeForms() {
     this.quoteApaSteperForms = this.fb.group({
       agentInfoForms: this.fb.group({
-        agentcodeFormControl: ['',Validators.required],
+        agentcodeFormControl: ["", Validators.required],
       }),
 
       personalInfoForms: this.fb.group({
-        phoneFormControl: ['', Validators.required],
-        mailFormControl: ['', [Validators.required, Validators.email]],
-        genderFormControl: ['', Validators.required],
-        dobFormControl: ['', Validators.required],
-        iddocFormControl: ['', Validators.required],
-        docnoFormControl: ['', Validators.required],
-        uploaddoc:['', Validators.required]
+        phoneFormControl: ["", Validators.required],
+        mailFormControl: ["", [Validators.required, Validators.email]],
+        genderFormControl: ["", Validators.required],
+        dobFormControl: ["", Validators.required],
+        iddocFormControl: ["", Validators.required],
+        docnoFormControl: ["", Validators.required],
+        uploaddoc: ["", Validators.required],
       }),
 
       contractInfoForms: this.fb.group({
-        actFormControl: ['', Validators.required],
-        amtFormControl: ['', Validators.required],
-        manualworkFormControl: ['', Validators.required],
-        deathFormControl: ['', Validators.required],
-        disabilityFormControl: ['', Validators.required],
-        totcostFormControl: ['', Validators.required],
-        effdateFormControl: ['', Validators.required],
-        duedateFormControl: ['', Validators.required],
+        actFormControl: ["", Validators.required],
+        amtFormControl: ["", Validators.required],
+        manualworkFormControl: ["", Validators.required],
+        deathFormControl: ["", Validators.required],
+        disabilityFormControl: ["", Validators.required],
+        totcostFormControl: ["", Validators.required],
+        effdateFormControl: ["", Validators.required],
+        duedateFormControl: ["", Validators.required],
       }),
 
       beneficiaryInfoForms: this.fb.group({
-        selctbenfFormControl: ['', Validators.required],
+        selctbenfFormControl: ["", Validators.required],
       }),
 
       buySummaryForms: this.fb.group({
-        agentFormControl: [''],
-        phoneFormControl: [''],
-        mailFormControl: [''],
-        genderFormControl: [''],
-        dobFormControl: [''],
-        iddocFormControl: [''],
-        docnoFormControl: [''],
-        uploaddocFormControl: [''],
-        actFormControl: [''],
-        manualworkFormControl: [''],
-        deathFormControl: [''],
-        disabilityFormControl: [''],
-        totcostFormControl: [''],
-        effdateFormControl: [''],
-        duedateFormControl: [''],
-        benfFormControl: [''],
-        accptFormControl: ['',Validators.required],
-        sign:['',]
+        agentFormControl: [""],
+        phoneFormControl: [""],
+        mailFormControl: [""],
+        genderFormControl: [""],
+        dobFormControl: [""],
+        iddocFormControl: [""],
+        docnoFormControl: [""],
+        uploaddocFormControl: [""],
+        actFormControl: [""],
+        manualworkFormControl: [""],
+        deathFormControl: [""],
+        disabilityFormControl: [""],
+        totcostFormControl: [""],
+        effdateFormControl: [""],
+        duedateFormControl: [""],
+        benfFormControl: [""],
+        accptFormControl: ["", Validators.required],
+        sign: [""],
       }),
 
       paySummaryForms: this.fb.group({
-        offernameFormControl: [''],
-        amtFormControl: [''],
-        memfeeFormControl: [''],
-        totamtFormControl: ['', Validators.required],
-        agencycodeFormControl: ['', Validators.required],
-        reeciptidFormControl: ['', Validators.required],
-        paymntFormControl: ['', Validators.required],
-        paymentmethodFormControl: ['', Validators.required],
-        phoneNoFormControl: ['', Validators.required],
+        offernameFormControl: [""],
+        amtFormControl: [""],
+        memfeeFormControl: [""],
+        totamtFormControl: ["", Validators.required],
+        agencycodeFormControl: ["", Validators.required],
+        reeciptidFormControl: ["", Validators.required],
+        paymntFormControl: ["", Validators.required],
+        paymentmethodFormControl: ["", Validators.required],
+        phoneNoFormControl: ["", Validators.required],
       }),
     });
+  }
+  ngOnDestroy() {
+    sessionStorage.removeItem("arbenificiary");
+    sessionStorage.removeItem("buyapa");
+    sessionStorage.removeItem("setornot");
   }
 }

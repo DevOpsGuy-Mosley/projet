@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteMngquoteViewMotorComponent } from './quote-mngquote-view-motor.component';
+import { QuoteMngquoteViewMotorComponent } from "./quote-mngquote-view-motor.component";
 
-describe('QuoteMngquoteViewMotorComponent', () => {
+describe("QuoteMngquoteViewMotorComponent", () => {
   let component: QuoteMngquoteViewMotorComponent;
   let fixture: ComponentFixture<QuoteMngquoteViewMotorComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteMngquoteViewMotorComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteMngquoteViewMotorComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteMngquoteViewMotorComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

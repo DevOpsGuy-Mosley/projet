@@ -1,16 +1,16 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { LeadsComponent } from './leads.component';
+import { NgModule } from "@angular/core";
+import { RouterModule, Routes } from "@angular/router";
+import { LeadsComponent } from "./leads.component";
 
 const routes: Routes = [
   {
-    path: '',
+    path: "",
     component: LeadsComponent,
   },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class LeadsRoutingModule { }
+export class LeadsRoutingModule {}

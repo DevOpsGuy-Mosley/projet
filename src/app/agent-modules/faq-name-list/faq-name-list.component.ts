@@ -1,49 +1,46 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { FaqListParam, FaqDetailsRep, FaqTypeInfo } from '../models/InfoServiceDS';
-import { InfoserviceServiceService } from '../services/infoservice-service.service';
+import { Component, OnInit } from "@angular/core";
+import { Router } from "@angular/router";
+import {
+  FaqListParam,
+  FaqDetailsRep,
+  FaqTypeInfo,
+} from "../models/InfoServiceDS";
+import { InfoserviceServiceService } from "../services/infoservice-service.service";
 
 @Component({
-  selector: 'app-faq-name-list',
-  templateUrl: './faq-name-list.component.html',
-  styleUrls: ['./faq-name-list.component.scss']
+  selector: "app-faq-name-list",
+  templateUrl: "./faq-name-list.component.html",
+  styleUrls: ["./faq-name-list.component.scss"],
 })
 export class FaqNameListComponent implements OnInit {
-
-  faqListParam:FaqListParam={
-    agentCode: 0
+  faqListParam: FaqListParam = {
+    agentCode: 0,
   };
-  faqDetailsRep:FaqDetailsRep;
+  faqDetailsRep: FaqDetailsRep;
   faqTypeInfoList: FaqTypeInfo[];
 
-
- 
-  
-
-  onselect:boolean=false;
-  constructor(private infoservice:InfoserviceServiceService,private router:Router) { }
+  onselect = false;
+  constructor(
+    private infoservice: InfoserviceServiceService,
+    private router: Router
+  ) {}
 
   async ngOnInit(): Promise<void> {
-    (await this.infoservice.GetFaqInfo(this.faqListParam)).subscribe(async data=> {
-      this.faqDetailsRep = data;
-      if (this.faqDetailsRep.apistatus) {
+    (await this.infoservice.GetFaqInfo(this.faqListParam)).subscribe(
+      async data => {
+        this.faqDetailsRep = data;
+        if (this.faqDetailsRep.apistatus) {
+          this.faqTypeInfoList = this.faqDetailsRep.faqMaster.faqTypeInfoList;
 
-   
-     this.faqTypeInfoList=this.faqDetailsRep.faqMaster.faqTypeInfoList;
-      
-     this.infoservice.fn_gSetFaqItems(JSON.stringify(this.faqDetailsRep.faqMaster.faqTypeInfoList));
-    
-    
+          this.infoservice.fn_gSetFaqItems(
+            JSON.stringify(this.faqDetailsRep.faqMaster.faqTypeInfoList)
+          );
+        }
       }
-
-    });
- 
-   
+    );
   }
-  btnFaqname(faqName:string)
-  {
-
+  btnFaqname(faqName: string) {
     this.infoservice.fn_gSetFaqName(faqName);
-this.router.navigate(['FAQDetails']);
+    this.router.navigate(["FAQDetails"]);
   }
 }

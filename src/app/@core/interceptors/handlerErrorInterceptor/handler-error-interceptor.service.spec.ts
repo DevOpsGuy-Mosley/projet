@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { HandlerErrorInterceptorService } from './handler-error-interceptor.service';
+import { HandlerErrorInterceptorService } from "./handler-error-interceptor.service";
 
-describe('HandlerErrorInterceptorService', () => {
+describe("HandlerErrorInterceptorService", () => {
   let service: HandlerErrorInterceptorService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('HandlerErrorInterceptorService', () => {
     service = TestBed.inject(HandlerErrorInterceptorService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

@@ -1,14 +1,12 @@
 h4 {
-
-  font-family:'AllianzNeo-Light';
+  font-family: "AllianzNeo-Light";
   font-weight: 700;
   font-size: 16px;
 }
 
 .radio-option {
- 
-  font-family: 'AllianzNeo-Light';
-  font-weight :700 !important;
+  font-family: "AllianzNeo-Light";
+  font-weight: 700 !important;
   font-size: 16px;
 }
 
@@ -20,42 +18,39 @@ h4 {
     border-color: #017d8c;
   }
   .mat-radio-outer-circle {
-      border-color: #017d8c;
+    border-color: #017d8c;
   }
   .mat-form-field-appearance-fill .mat-form-field-flex {
     border-radius: 4px 4px 0 0 !important;
     padding: 0.75em 0.75em 0 0 !important;
-}
+  }
 
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
 
-input[type=number] {
-  -moz-appearance: textfield;
-}
+  .mat-form-field .mat-form-field-flex {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
+    font-size: 13px;
+    margin-left: 1em;
+  }
 
-.mat-form-field .mat-form-field-flex {
-  background-color:transparent;
-  font-family: 'AllianzNeo-Light';
-  font-weight:700;
-  margin-top: .5em;
-  font-size: 13px;
-  margin-left: 1em;
-
-}
-
-.mat-form-field-appearance-fill .mat-form-field-flex {
-  border-radius: 4px 4px 0 0 !important;
-  padding: 0.75em 0.75em 0 0 !important;
-}
-.mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-background-color: transparent;
-}
-
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    padding: 0.75em 0.75em 0 0 !important;
+  }
+  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+    background-color: transparent;
+  }
 }
 
 .cancelbtn {
@@ -63,22 +58,21 @@ background-color: transparent;
   background-color: #017d8c;
   // margin-left: 80em;
   margin-top: 30px;
-  height:33px !important;
+  height: 33px !important;
   font-size: 12px;
-  font-family:'AllianzNeo-Light';
+  font-family: "AllianzNeo-Light";
   overflow: hidden;
-  width:12%;
+  width: 12%;
 }
 
 .confirmbtn {
-    background-color: #017d8c;
-    color: white;
-    margin-left:2em;
-    margin-top: 30px;
-    height:33px !important;
-    font-size: 12px;
-    font-family:'AllianzNeo-Light';
-    overflow: hidden;
-    width:12%;
-
+  background-color: #017d8c;
+  color: white;
+  margin-left: 2em;
+  margin-top: 30px;
+  height: 33px !important;
+  font-size: 12px;
+  font-family: "AllianzNeo-Light";
+  overflow: hidden;
+  width: 12%;
 }

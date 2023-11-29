@@ -1,46 +1,57 @@
-<div id='protecta-view-quote' [formGroup]="quoteProtectaForms" >
+<div id="protecta-view-quote" [formGroup]="quoteProtectaForms">
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-md-2 flex-fill" appearance="fill"  formGroupName='protectaViewQuoteForms'>
+    <mat-form-field
+      class="col-md-2 flex-fill"
+      appearance="fill"
+      formGroupName="protectaViewQuoteForms">
       <mat-label class="color">{{ "pdt" | translate }}</mat-label>
       <input matInput class="color" formControlName="productFormControl" />
     </mat-form-field>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <h5 class="header">
-      {{ "details" | translate }}
-    </h5>
+    <h5 class="header">{{ "details" | translate }}</h5>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-md-2 flex-fill" appearance="fill" formGroupName='protectaViewQuoteForms'>
+    <mat-form-field
+      class="col-md-2 flex-fill"
+      appearance="fill"
+      formGroupName="protectaViewQuoteForms">
       <mat-label class="color">{{ "gender" | translate }}</mat-label>
       <input class="color" matInput formControlName="genderFormControl" />
     </mat-form-field>
 
-    <mat-form-field class="col-md-2 flex-fill" appearance="fill" formGroupName='protectaViewQuoteForms'>
+    <mat-form-field
+      class="col-md-2 flex-fill"
+      appearance="fill"
+      formGroupName="protectaViewQuoteForms">
       <mat-label class="color">{{ "age" | translate }}</mat-label>
       <input class="color" matInput formControlName="ageFormControl" />
     </mat-form-field>
 
-    <mat-form-field class="col-md-2 flex-fill" appearance="fill" formGroupName='protectaViewQuoteForms'>
+    <mat-form-field
+      class="col-md-2 flex-fill"
+      appearance="fill"
+      formGroupName="protectaViewQuoteForms">
       <mat-label class="color">{{ "anual_prem" | translate }}</mat-label>
       <input
         class="coloramount"
         matInput
-        formControlName="premiumFormControl"
-      />
+        formControlName="premiumFormControl" />
     </mat-form-field>
 
-    <mat-form-field class="col-md-2 flex-fill" appearance="fill" formGroupName='protectaViewQuoteForms'>
+    <mat-form-field
+      class="col-md-2 flex-fill"
+      appearance="fill"
+      formGroupName="protectaViewQuoteForms">
       <mat-label class="color">{{ "gurant_captl" | translate }}</mat-label>
       <input
         class="coloramount"
         matInput
-        formControlName="capitalFormControl"
-      />
+        formControlName="capitalFormControl" />
     </mat-form-field>
 
     <div class="row m-0 flex-fill justify-content-end">
@@ -48,8 +59,7 @@
         mat-flat-button
         matStepperPrevious
         class="previousbtnview col-md-1"
-        style="margin-top: 5%"
-      >
+        style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
@@ -58,8 +68,7 @@
         class="savebtn col-md-1"
         style="margin-top: 5%"
         (click)="saveQuote()"
-        [class.spinner]="isSubmitedLoading"
-      >
+        [class.spinner]="isSubmitedLoading">
         {{ "save" | translate }}
       </button>
     </div>

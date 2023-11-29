@@ -1,22 +1,21 @@
-import { Directive, HostListener, Input } from '@angular/core';
+import { Directive, HostListener, Input } from "@angular/core";
 
 @Directive({
-  selector: '[appDigiSeperator]'
+  selector: "[appDigiSeperator]",
 })
 export class DigiSeperatorDirective {
-
   @Input()
   detachableDigit: number;
+
   @Input()
   totalFigures: number;
 
-  @HostListener('keyup', ['$event'])
-  onKeyDown(event: { target: { value: string; }; }) {
-    let enteredNumber = 
-        this.check_number_not_longer_than_total_figure(
-            this.remove_space_from_numbers(event.target.value)
-        );
-       
+  @HostListener("keyup", ["$event"])
+  onKeyDown(event: { target: { value: string } }) {
+    const enteredNumber = this.check_number_not_longer_than_total_figure(
+      this.remove_space_from_numbers(event.target.value)
+    );
+
     const categorizedNumbers = [];
 
     for (
@@ -37,7 +36,7 @@ export class DigiSeperatorDirective {
   }
 
   private remove_space_from_numbers(numbers: string) {
-    return numbers.replace(/\s/g, '');
+    return numbers.replace(/\s/g, "");
   }
 
   private check_number_not_longer_than_total_figure = (numbers: string) => {
@@ -56,8 +55,6 @@ export class DigiSeperatorDirective {
   }
 
   private join_categorized_numbers(categorizedNumbers: any[]) {
-
-    return categorizedNumbers.join(' ');
+    return categorizedNumbers.join(" ");
   }
-
 }

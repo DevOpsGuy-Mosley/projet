@@ -1,33 +1,60 @@
 <div style="margin-top: 15px"></div>
 
 <form [formGroup]="fGinfoContract">
-  <div class="row m-0 flex-fill" style="margin-left: 5em;">
-
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{'cntrct_no'|translate}}</mat-label>
-      <input matInput placeholder="{{'type_here' | translate}}"  formControlName="numContractNo">
+  <div class="row m-0 flex-fill" style="margin-left: 5em">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "cntrct_no" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="numContractNo" />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{'prdct_nme'|translate}}</mat-label>
-      <input matInput placeholder="{{'type_here' | translate}}" formControlName="txtPdtName">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "prdct_nme" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="txtPdtName" />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{'ins_lst_name'|translate}}</mat-label>
-      <input matInput placeholder="{{'type_here' | translate}}"  formControlName="txtLastName">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "ins_lst_name" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="txtLastName" />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{'ins_fst_name'|translate}}</mat-label>
-      <input matInput placeholder="{{'type_here' | translate}}"  formControlName="txtFirstName">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "ins_fst_name" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="txtFirstName" />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{'monthly_contbn'|translate}}</mat-label>
-      <input matInput placeholder="{{'type_here' | translate}}"  formControlName="numMonthlyContribution">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "monthly_contbn" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="numMonthlyContribution" />
     </mat-form-field>
-
   </div>
-
 </form>

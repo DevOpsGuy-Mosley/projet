@@ -1,12 +1,11 @@
 <div style="margin-top: 15px"></div>
 
-<div  id="agent-info-ormscustomer"[formGroup]="quoteManagerSteperForms">
+<div id="agent-info-ormscustomer" [formGroup]="quoteManagerSteperForms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="agentInfoForms"
-    >
+      formGroupName="agentInfoForms">
       <mat-label>{{ "agnt_cde" | translate }}</mat-label>
       <input
         matInput
@@ -14,8 +13,7 @@
         placeholder="{{ 'type_here' | translate }}"
         formControlName="agentcode"
         readonly
-        required
-      />
+        required />
     </mat-form-field>
   </div>
   <div class="row m-0 flex-fill justify-content-end">
@@ -24,8 +22,7 @@
       matStepperNext
       class="nextbtn col-md-1"
       style="margin-top: 5%"
-      (click)="fnAgentInfo()"
-    >
+      (click)="fnAgentInfo()">
       {{ "next" | translate }}
     </button>
   </div>

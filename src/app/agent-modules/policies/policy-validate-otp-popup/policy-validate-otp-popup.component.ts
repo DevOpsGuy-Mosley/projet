@@ -1,65 +1,60 @@
-import { UserService } from '&app/@core/services/user-service';
-import { UserModule } from '&app/@shares';
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
 import {
   PolicyotpvalidateReq,
   PolicyotpGenerateReq,
   ProfilePolicyReq,
   ProfilePolicyResp,
   LifeNonlife,
-} from '&app/agent-modules/models/AgentPoliciesDS';
-import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
-import {
-  RepresentativeAgentDto,
-  ValidateOtpResp,
-} from 'src/app/Model/authModelDS';
+} from "&app/agent-modules/models/AgentPoliciesDS";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { Router } from "@angular/router";
+import { ValidateOtpResp } from "src/app/Model/authModelDS";
 
 @Component({
-  selector: 'app-policy-validate-otp-popup',
-  templateUrl: './policy-validate-otp-popup.component.html',
-  styleUrls: ['./policy-validate-otp-popup.component.scss'],
+  selector: "app-policy-validate-otp-popup",
+  templateUrl: "./policy-validate-otp-popup.component.html",
+  styleUrls: ["./policy-validate-otp-popup.component.scss"],
 })
 export class PolicyValidateOtpPopupComponent implements OnInit {
-  
   policyotpvalidateReq: PolicyotpvalidateReq = {
-    agentcode: '',
-    policyno: '',
-    customerphone: '',
-    customerEmail: '',
-    otp: '',
+    agentcode: "",
+    policyno: "",
+    customerphone: "",
+    customerEmail: "",
+    otp: "",
   };
   myFormOTP = this.formBuilder.group({
-    otpFormControl: new FormControl('', [Validators.required]),
+    otpFormControl: new FormControl("", [Validators.required]),
   });
-  
-  policytype: string = '';
+
+  policytype = "";
   policyotpGenerateReq: PolicyotpGenerateReq;
   validateOtpResp: ValidateOtpResp;
-  hideRequired: boolean = true;
-  wrongotp: number = 0;
-  
+  hideRequired = true;
+  wrongotp = 0;
+
   profilePolicyReq: ProfilePolicyReq = {
-    agentemail: '',
-    customerEmail: '',
-    contractNumber: '',
+    agentemail: "",
+    customerEmail: "",
+    contractNumber: "",
   };
   profilePolicyResp: ProfilePolicyResp;
-  agentDtls:UserModule;
+  agentDtls: UserModule;
 
   constructor(
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private router: Router,
     private dialog: MatDialog,
-    private userService: UserService,
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+    this.agentDtls = this.userService.getUserInfos();
     this.policyotpGenerateReq = this.agentpoliciesservice.getOtpGenerateReq();
     this.agentpoliciesservice.getpolicytypefornavigate();
   }
@@ -86,7 +81,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
           this.policyotpvalidateReq
         )
       ).subscribe(
-        async (data) => {
+        async data => {
           this.validateOtpResp = data;
           if (
             this.validateOtpResp.apiStatus &&
@@ -95,7 +90,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
             this.wrongotp = 2;
             this.agentpoliciesservice
               .CustomerPolicy(this.profilePolicyReq)
-              .subscribe(async (data) => {
+              .subscribe(async data => {
                 this.profilePolicyResp = data;
                 if (this.profilePolicyResp.apiStatus) {
                   this.agentpoliciesservice.setCustomerPolicyDetails(
@@ -106,16 +101,16 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
                   );
 
                   if (
-                    this.profilePolicyResp.policyType.toString() ==
+                    this.profilePolicyResp.policyType.toString() ===
                     LifeNonlife.life.toString()
                   ) {
-                    this.router.navigate(['/Policies/ManagePolicyViewLife']);
+                    this.router.navigate(["/Policies/ManagePolicyViewLife"]);
                     this.dialog.closeAll();
                   } else if (
-                    this.profilePolicyResp.policyType.toString() ==
+                    this.profilePolicyResp.policyType.toString() ===
                     LifeNonlife.nonlife.toString()
                   ) {
-                    this.router.navigate(['/Policies/ManagePolicyViewNonLife']);
+                    this.router.navigate(["/Policies/ManagePolicyViewNonLife"]);
                     this.dialog.closeAll();
                   }
                 }
@@ -124,7 +119,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
             this.wrongotp = 1;
           }
         },
-        (error) => {
+        error => {
           this.wrongotp = 1;
         }
       );

@@ -1,19 +1,19 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatStepper } from '@angular/material/stepper';
-import { PolicyMngpolicyViewbenfComponent } from '../policy-mngpolicy-viewbenf/policy-mngpolicy-viewbenf.component';
-import { PolicyMngpolicyViewcontComponent } from '../policy-mngpolicy-viewcont/policy-mngpolicy-viewcont.component';
-import { PolicyMngpolicyViewinsComponent } from '../policy-mngpolicy-viewins/policy-mngpolicy-viewins.component';
-import { PolicyMngpolicyViewsummaryComponent } from '../policy-mngpolicy-viewsummary/policy-mngpolicy-viewsummary.component';
-import { ProfilePolicyResp } from '&app/agent-modules/models/AgentPoliciesDS';
-import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { MatStepper } from "@angular/material/stepper";
+import { PolicyMngpolicyViewbenfComponent } from "../policy-mngpolicy-viewbenf/policy-mngpolicy-viewbenf.component";
+import { PolicyMngpolicyViewcontComponent } from "../policy-mngpolicy-viewcont/policy-mngpolicy-viewcont.component";
+import { PolicyMngpolicyViewinsComponent } from "../policy-mngpolicy-viewins/policy-mngpolicy-viewins.component";
+import { PolicyMngpolicyViewsummaryComponent } from "../policy-mngpolicy-viewsummary/policy-mngpolicy-viewsummary.component";
+import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 
 @Component({
-  selector: 'app-policy-mngpolicy-viewstpr',
-  templateUrl: './policy-mngpolicy-viewstpr.component.html',
-  styleUrls: ['./policy-mngpolicy-viewstpr.component.scss'],
+  selector: "app-policy-mngpolicy-viewstpr",
+  templateUrl: "./policy-mngpolicy-viewstpr.component.html",
+  styleUrls: ["./policy-mngpolicy-viewstpr.component.scss"],
 })
 export class PolicyMngpolicyViewstprComponent implements OnInit {
-  @ViewChild('stepper') myStepper: MatStepper;
+  @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(PolicyMngpolicyViewcontComponent)
   childPolicyMngpolicyViewcontComponent: PolicyMngpolicyViewcontComponent;
   @ViewChild(PolicyMngpolicyViewinsComponent)
@@ -24,8 +24,8 @@ export class PolicyMngpolicyViewstprComponent implements OnInit {
   childPolicyMngpolicyViewsummaryComponent: PolicyMngpolicyViewsummaryComponent;
 
   selectedIndex = 0;
-  benificiaryvalidation: boolean = false;
-  selectbeneficiary: boolean = true;
+  benificiaryvalidation = false;
+  selectbeneficiary = true;
 
   profilePolicyResp: ProfilePolicyResp;
   constructor(private agentpoliciesservice: AgentpoliciesServiceService) {}

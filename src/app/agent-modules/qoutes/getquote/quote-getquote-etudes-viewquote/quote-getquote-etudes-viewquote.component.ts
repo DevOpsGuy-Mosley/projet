@@ -1,8 +1,8 @@
-import { CurrencyPipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { CurrencyPipe } from "@angular/common";
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { FormGroup } from "@angular/forms";
 
-import { DatePipe } from '@angular/common';
+import { DatePipe } from "@angular/common";
 import {
   AZAssurProductQouteCalcs,
   LifeQuoteCalcinputs,
@@ -11,26 +11,26 @@ import {
   QuoteReferenceValues,
   SaveLifeQuoteValuesReq,
   SaveLifeQuoteValuesResp,
-} from '&app/agent-modules/models/LifeQuoteCalcDS';
-import { Errors, Gender } from '&app/agent-modules/models/commonDS';
-import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
-import { CustomerInfos, CustomerShareService } from '&app/@shares';
-import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
-import { MatDialog } from '@angular/material/dialog';
+} from "&app/agent-modules/models/LifeQuoteCalcDS";
+import { Errors, Gender } from "&app/agent-modules/models/commonDS";
+import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-quote-getquote-etudes-viewquote',
-  templateUrl: './quote-getquote-etudes-viewquote.component.html',
-  styleUrls: ['./quote-getquote-etudes-viewquote.component.scss'],
+  selector: "app-quote-getquote-etudes-viewquote",
+  templateUrl: "./quote-getquote-etudes-viewquote.component.html",
+  styleUrls: ["./quote-getquote-etudes-viewquote.component.scss"],
   providers: [DatePipe],
 })
 export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
-  @Input() quoteEtudeForm:FormGroup;
-  quoteEtudesViewForm:FormGroup;
-  @Input() customer:CustomerInfos
+  @Input() quoteEtudeForm: FormGroup;
+  quoteEtudesViewForm: FormGroup;
+  @Input() customer: CustomerInfos;
 
   lifeQuoteCalcinputsobj: LifeQuoteCalcinputs = {
     gender: 0,
@@ -42,9 +42,9 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
     benafitsAmount: 0,
     curntMonthContribution: 0,
     newMonthContribution: 0,
-    dOB: '',
+    dOB: "",
     retirementAge: 0,
-    contributionStartDate: '',
+    contributionStartDate: "",
   };
 
   lifeQuoteCalcRequest: LifeQuoteCalcRequest = {
@@ -52,10 +52,9 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
     lifeQuoteCalcinputsobj: this.lifeQuoteCalcinputsobj,
   };
 
-  exstpolicy: boolean = false;
-  radioselection: boolean = true;
-  isSubmitedLoading:boolean = false
-
+  exstpolicy = false;
+  radioselection = true;
+  isSubmitedLoading = false;
 
   lifeQuoteCalcinputs: LifeQuoteCalcinputs = {
     gender: 0,
@@ -67,16 +66,16 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
     benafitsAmount: 0,
     curntMonthContribution: 0,
     newMonthContribution: 0,
-    dOB: '',
+    dOB: "",
     retirementAge: 0,
-    contributionStartDate: '',
+    contributionStartDate: "",
   };
 
   quoteReferenceValues: QuoteReferenceValues = {
     autoKey: 0,
-    productName: '',
+    productName: "",
     nUM_PROD: 0,
-    planName: '',
+    planName: "",
     nUM_REGIME: 0,
     tX_GEST: 0,
     tX_ACQ: 0,
@@ -97,16 +96,16 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
     productCode: 0,
     plansCode: 0,
     subscriptionType: 0,
-    date_simulation: '',
+    date_simulation: "",
     age_ret: 0,
     age_act: 0,
-    date_naissance: '',
+    date_naissance: "",
     apport: 0,
     cot_old: 0,
     cot_deces: 0,
     cot_new: 0,
-    terme: '',
-    date_deb_cot: '',
+    terme: "",
+    date_deb_cot: "",
     tx_charg: 0,
     tx_reval: 0,
     i_an: 0,
@@ -134,16 +133,16 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
     quoteReferenceValuesObj: this.quoteReferenceValues,
   };
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: '',
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
   };
 
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues = {
     gender: 0,
     subscriptionType: 0,
-    product: '',
+    product: "",
     plan: 0,
     curntContr: 0,
     newContr: 0,
@@ -158,7 +157,7 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
     actualAge: 0,
     remainingYears: 0,
     remainingMonths: 0,
-    termofcontract: '',
+    termofcontract: "",
     loadingrate: 0,
     revaluationrate: 0,
     benefitsContr: 0,
@@ -174,7 +173,7 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
   };
 
   saveLifeQuoteValuesReq: SaveLifeQuoteValuesReq = {
-    customerEmail: '',
+    customerEmail: "",
     lifeQuoteCalcResponseValuesObj: this.lifeQuoteCalcResponseValues,
   };
 
@@ -185,76 +184,81 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
     private datePipe: DatePipe,
     private lifequotecalcservice: LifequotecalcServiceService,
     private currencypipe: CurrencyPipe,
-    private customerShareService: CustomerShareService,
+    private customerShareService: CustomerShareService
   ) {}
 
-   ngOnInit() {
-    this.quoteEtudesViewForm = this.quoteEtudeForm.get('quoteEtudesViewForm') as FormGroup
-   }
+  ngOnInit() {
+    this.quoteEtudesViewForm = this.quoteEtudeForm.get(
+      "quoteEtudesViewForm"
+    ) as FormGroup;
+  }
 
-
-   onView() {
-    setTimeout(async () => {
+  onView() {
+    setTimeout(() => {
       this.lifeQuoteCalcResponseValues =
-        await this.lifequotecalcservice.getEtudesSubDetails();
+        this.lifequotecalcservice.getEtudesSubDetails()!;
 
       if (
         this.lifeQuoteCalcResponseValues.curntContr != 0 &&
         this.lifeQuoteCalcResponseValues.newContr != 0 &&
-        this.lifeQuoteCalcResponseValues.subscriptionType == 0
+        this.lifeQuoteCalcResponseValues.subscriptionType === 0
       ) {
         this.exstpolicy = true;
 
-        let gender: string = '';
-        if (this.lifeQuoteCalcResponseValues.gender == Gender.Male) {
-          gender = 'Masculin';
-        } else if (this.lifeQuoteCalcResponseValues.gender == Gender.Female) {
-          gender = 'Féminin';
+        let gender = "";
+        if (this.lifeQuoteCalcResponseValues.gender === Gender.Male) {
+          gender = "Masculin";
+        } else if (this.lifeQuoteCalcResponseValues.gender === Gender.Female) {
+          gender = "Féminin";
         }
 
-        let plan: string = '';
+        let plan = "";
         if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 80
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          80
         ) {
-          plan = '250 000 F par an sur 5 ans';
+          plan = "250 000 F par an sur 5 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 81
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          81
         ) {
-          plan = '250 000 F par an sur 7 ans';
+          plan = "250 000 F par an sur 7 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 82
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          82
         ) {
-          plan = '500 000 F par an sur 5 ans';
+          plan = "500 000 F par an sur 5 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 83
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          83
         ) {
-          plan = '500 000 F par an sur 7 ans';
+          plan = "500 000 F par an sur 7 ans";
         }
 
-        let remaining: string =
+        const remaining: string =
           this.lifeQuoteCalcResponseValues.remainingYears +
-          ' Ans ' +
+          " Ans " +
           this.lifeQuoteCalcResponseValues.remainingMonths +
-          ' Mois ';
+          " Mois ";
 
-        let loading: string =
-          this.lifeQuoteCalcResponseValues.loadingrate * 100 + '%';
+        const loading: string =
+          this.lifeQuoteCalcResponseValues.loadingrate * 100 + "%";
 
-        let revaluation: string =
-          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + '%';
+        const revaluation: string =
+          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + "%";
 
         if (this.lifeQuoteCalcResponseValues.curntContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               currentcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.curntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -262,17 +266,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.newContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               newcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.newContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -280,17 +284,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.contrDifference) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               difference1FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.contrDifference
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -298,17 +302,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.termSavWthCurntContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               withcurrentcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthCurntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -316,17 +320,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.termSavWthNewContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               withnewcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthNewContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -334,17 +338,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.termSavDifference) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               difference2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavDifference
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -352,17 +356,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.accumulationWthCurntContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               withcurrentcontrbn2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthCurntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -370,17 +374,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.accumulationWthNewContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               withnewcontrbn2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthNewContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -388,17 +392,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.accumulationDifference) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               difference3FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationDifference
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -406,17 +410,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -424,80 +428,84 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.termofcontract) {
-         this.quoteEtudesViewForm?.patchValue({
+          this.quoteEtudesViewForm?.patchValue({
             termFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
-              'dd-MM-yyyy'
+              "dd-MM-yyyy"
             ),
           });
         }
 
-       this.quoteEtudesViewForm?.patchValue({
+        this.quoteEtudesViewForm?.patchValue({
           productFormControl: this.lifeQuoteCalcResponseValues.product,
           planFormControl: plan,
           genderFormControl: gender,
           ageFormControl: this.lifeQuoteCalcResponseValues.actualAge,
-        
+
           monthFormControl: remaining,
           loadingFormControl: loading,
           revaluationFormControl: revaluation,
         });
       } else if (
         this.lifeQuoteCalcResponseValues.curntContr != 0 &&
-        this.lifeQuoteCalcResponseValues.subscriptionType == 0
+        this.lifeQuoteCalcResponseValues.subscriptionType === 0
       ) {
         this.exstpolicy = false;
 
-        let gender: string = '';
-        if (this.lifeQuoteCalcResponseValues.gender == Gender.Male) {
-          gender = 'Masculin';
-        } else if (this.lifeQuoteCalcResponseValues.gender == Gender.Female) {
-          gender = 'Féminin';
+        let gender = "";
+        if (this.lifeQuoteCalcResponseValues.gender === Gender.Male) {
+          gender = "Masculin";
+        } else if (this.lifeQuoteCalcResponseValues.gender === Gender.Female) {
+          gender = "Féminin";
         }
 
-        let plan: string = '';
+        let plan = "";
         if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 80
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          80
         ) {
-          plan = '250 000 F par an sur 5 ans';
+          plan = "250 000 F par an sur 5 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 81
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          81
         ) {
-          plan = '250 000 F par an sur 7 ans';
+          plan = "250 000 F par an sur 7 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 82
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          82
         ) {
-          plan = '500 000 F par an sur 5 ans';
+          plan = "500 000 F par an sur 5 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 83
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          83
         ) {
-          plan = '500 000 F par an sur 7 ans';
+          plan = "500 000 F par an sur 7 ans";
         }
 
-        let remaining: string =
+        const remaining: string =
           this.lifeQuoteCalcResponseValues.remainingYears +
-          ' Ans ' +
+          " Ans " +
           this.lifeQuoteCalcResponseValues.remainingMonths +
-          ' Mois ';
+          " Mois ";
 
-        let loading: string =
-          this.lifeQuoteCalcResponseValues.loadingrate * 100 + '%';
+        const loading: string =
+          this.lifeQuoteCalcResponseValues.loadingrate * 100 + "%";
 
-        let revaluation: string =
-          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + '%';
+        const revaluation: string =
+          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + "%";
 
         if (this.lifeQuoteCalcResponseValues.curntContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               contrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.curntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -505,17 +513,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.termSavWthCurntContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               termsavingsFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthCurntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -523,17 +531,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.accumulationWthCurntContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               totalcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthCurntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -541,17 +549,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -559,15 +567,15 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.termofcontract) {
-         this.quoteEtudesViewForm?.patchValue({
+          this.quoteEtudesViewForm?.patchValue({
             termFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
-              'dd-MM-yyyy'
+              "dd-MM-yyyy"
             ),
           });
         }
 
-       this.quoteEtudesViewForm?.patchValue({
+        this.quoteEtudesViewForm?.patchValue({
           productFormControl: this.lifeQuoteCalcResponseValues.product,
           planFormControl: plan,
           genderFormControl: gender,
@@ -576,59 +584,63 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
           loadingFormControl: loading,
           revaluationFormControl: revaluation,
         });
-      } else if (this.lifeQuoteCalcResponseValues.subscriptionType == 1) {
+      } else if (this.lifeQuoteCalcResponseValues.subscriptionType === 1) {
         this.exstpolicy = false;
         this.radioselection = false;
-        let gender: string = '';
-        if (this.lifeQuoteCalcResponseValues.gender == Gender.Male) {
-          gender = 'Masculin';
-        } else if (this.lifeQuoteCalcResponseValues.gender == Gender.Female) {
-          gender = 'Féminin';
+        let gender = "";
+        if (this.lifeQuoteCalcResponseValues.gender === Gender.Male) {
+          gender = "Masculin";
+        } else if (this.lifeQuoteCalcResponseValues.gender === Gender.Female) {
+          gender = "Féminin";
         }
 
-        let plan: string = '';
+        let plan = "";
         if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 80
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          80
         ) {
-          plan = '250 000 F par an sur 5 ans';
+          plan = "250 000 F par an sur 5 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 81
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          81
         ) {
-          plan = '250 000 F par an sur 7 ans';
+          plan = "250 000 F par an sur 7 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 82
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          82
         ) {
-          plan = '500 000 F par an sur 5 ans';
+          plan = "500 000 F par an sur 5 ans";
         } else if (
-          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode == 83
+          this.lifeQuoteCalcResponseValues.lifeQuoteCalcinputsObj.plancode ===
+          83
         ) {
-          plan = '500 000 F par an sur 7 ans';
+          plan = "500 000 F par an sur 7 ans";
         }
 
-        let remaining: string =
+        const remaining: string =
           this.lifeQuoteCalcResponseValues.remainingYears +
-          ' Ans ' +
+          " Ans " +
           this.lifeQuoteCalcResponseValues.remainingMonths +
-          ' Mois ';
+          " Mois ";
 
-        let loading: string =
-          this.lifeQuoteCalcResponseValues.loadingrate * 100 + '%';
+        const loading: string =
+          this.lifeQuoteCalcResponseValues.loadingrate * 100 + "%";
 
-        let revaluation: string =
-          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + '%';
+        const revaluation: string =
+          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + "%";
 
         if (this.lifeQuoteCalcResponseValues.benefitsContr) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               contrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.benefitsContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -636,17 +648,17 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.benefitTermSav) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               termsavingsFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.benefitTermSav
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -654,32 +666,32 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
         }
 
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
-         this.quoteEtudesViewForm?.patchValue(
+          this.quoteEtudesViewForm?.patchValue(
             {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
           );
         }
         if (this.lifeQuoteCalcResponseValues.termofcontract) {
-         this.quoteEtudesViewForm?.patchValue({
+          this.quoteEtudesViewForm?.patchValue({
             termFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
-              'dd-MM-yyyy'
+              "dd-MM-yyyy"
             ),
           });
         }
 
-       this.quoteEtudesViewForm?.patchValue({
+        this.quoteEtudesViewForm?.patchValue({
           productFormControl: this.lifeQuoteCalcResponseValues.product,
           planFormControl: plan,
           genderFormControl: gender,
@@ -691,43 +703,37 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
       }
     }, 1);
   }
-  
- async SaveQuote() {
-  this.isSubmitedLoading = true
+
+  async SaveQuote() {
+    this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
-      await this.lifequotecalcservice.getEtudesSubDetails();
+      await this.lifequotecalcservice.getEtudesSubDetails()!;
 
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
 
-    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID || '';
-      
+    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID || "";
+
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq
       )
-    ).subscribe(async (data) => {
+    ).subscribe(async data => {
       this.saveLifeQuoteValuesResp = data;
-      this.isSubmitedLoading = true
-      
+      this.isSubmitedLoading = true;
+
       if (this.saveLifeQuoteValuesResp.apiStatus) {
-  
         this.customerShareService.setCustomer({
-          emailID: '',
-          firstName: '',
-          lastName: '',
-          phoneNumber: '',
-          dateofBirth:''
+          emailID: "",
+          firstName: "",
+          lastName: "",
+          phoneNumber: "",
+          dateofBirth: "",
         });
 
-        this.isSubmitedLoading = false
+        this.isSubmitedLoading = false;
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
     });
   }
-
-shareQuote(){
-  
-}
-
 }

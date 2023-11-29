@@ -1,33 +1,35 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { PunctualPaymentComponent } from './punctual-payment.component';
-import { PunctualpaySearchComponent } from './punctualpay-search/punctualpay-search.component';
-import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-stepper.component';
-
+import { NgModule } from "@angular/core";
+import { RouterModule, Routes } from "@angular/router";
+import { PunctualPaymentComponent } from "./punctual-payment.component";
+import { PunctualpaySearchComponent } from "./punctualpay-search/punctualpay-search.component";
+import { PunctualpayStepperComponent } from "./punctualpay-stepper/punctualpay-stepper.component";
 
 const routes: Routes = [
   {
-    path: '',
+    path: "",
     component: PunctualPaymentComponent,
     children: [
       {
-        path: '', redirectTo: "PayforThirdParty", pathMatch: "full"},
+        path: "",
+        redirectTo: "PayforThirdParty",
+        pathMatch: "full",
+      },
       {
-        path: 'PayforThirdParty',
+        path: "PayforThirdParty",
         component: PunctualpaySearchComponent,
-        children:[
+        children: [
           {
-            path: 'PayforThirdPartyStepper',
+            path: "PayforThirdPartyStepper",
             component: PunctualpayStepperComponent,
           },
-        ]
+        ],
       },
     ],
-  }
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class PunctualPaymentRoutingModule { }
+export class PunctualPaymentRoutingModule {}

@@ -1,102 +1,95 @@
-.footer_share{
+.footer_share {
+  color: #017d8c;
+  font-family: "AllianzNeo-Light";
+  font-size: 14px;
+  font-weight: 600;
+}
+.headng {
+  font-family: "AllianzNeo-Light";
+  font-size: 16px;
+  font-weight: 700;
+}
 
-    color:#017d8c;
-    font-family:'AllianzNeo-Light';
-    font-size: 14px;
-    font-weight:600;
-
+.color {
+  color: #000000;
 }
-.headng{
-   
-    font-family:'AllianzNeo-Light';
-    font-size: 16px;
-    font-weight:700;
-  
-}
-    
-.color{
-    color:#000000;
-}
-.hover{
+.hover {
   cursor: pointer;
 }
 
 ::ng-deep {
-    .mat-form-field .mat-form-field-flex {
-      background-color:transparent;       
-      font-family: 'AllianzNeo-Light';
-      font-weight:700; 
-      margin-top: .5em;
-      font-size: 13px;
-    } 
-    .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-      background-color: transparent; 
-     
-}
-    .mat-select-arrow{
-        border:none !important;
-    }  
+  .mat-form-field .mat-form-field-flex {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
+    font-size: 13px;
+  }
+  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+    background-color: transparent;
+  }
+  .mat-select-arrow {
+    border: none !important;
+  }
 
-
-  .mat-expansion-panel-header{
-    font-family: 'AllianzNeo-Light'; 
-
-}
-.mat-expansion-panel:not([class*='mat-elevation-z']) {
+  .mat-expansion-panel-header {
+    font-family: "AllianzNeo-Light";
+  }
+  .mat-expansion-panel:not([class*="mat-elevation-z"]) {
     box-shadow: none;
-   
-}
-.mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:not([aria-disabled='true']):hover { 
+  }
+  .mat-expansion-panel:not(.mat-expanded)
+    .mat-expansion-panel-header:not([aria-disabled="true"]):hover {
     background: transparent;
- }
- .mat-checkbox-checked.mat-accent .mat-checkbox-background,.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-  background-color: #017D8C;
+  }
+  .mat-checkbox-checked.mat-accent .mat-checkbox-background,
+  .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+    background-color: #017d8c;
+  }
 }
+
+.question {
+  font-weight: 600;
 }
-    
-.question{
-font-weight: 600;
+.label {
+  font-size: 16px;
+  font-family: "AllianzNeo-Light";
 }
-.label{
-font-size: 16px;
-font-family: 'AllianzNeo-Light'; 
+.color {
+  background-color: transparent;
 }
-.color{
-background-color: transparent;
+.accordion {
+  color: #017d8c;
+  height: 3px;
+  margin-left: 1.5em;
+  margin-right: 1.5em;
 }
-.accordion{
-color:#017D8C;
-height:3px;
-margin-left: 1.5em;
-margin-right: 1.5em;
-}
-.add_btn{
-    color:#017d8c;
-  border-color:#017d8c;
+.add_btn {
+  color: #017d8c;
+  border-color: #017d8c;
   margin-top: 1.5em;
-  font-family:'AllianzNeo-Semibold';
+  font-family: "AllianzNeo-Semibold";
   margin-left: 2em;
- 
-}  
-.list_style{
+}
+.list_style {
   padding-left: 1.5em;
   padding-right: 1.5em;
 }
 .header {
-margin-top: 1em;
-margin-bottom: 1em;
-font-weight:700;
-font-size: 14px;
-font-family:'AllianzNeo-Bold';
-color:#000000;
-  }
-  .answer{
-    font-size: 14px;
-    font-family:'AllianzNeo-Light'; 
-  }
+  margin-top: 1em;
+  margin-bottom: 1em;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: "AllianzNeo-Bold";
+  color: #000000;
+}
+.answer {
+  font-size: 14px;
+  font-family: "AllianzNeo-Light";
+}
 
-  .heading{
-    font-family: 'AllianzNeo-Light';
-    font-size: 14px;
-    font-weight: 600;
-  }
+.heading {
+  font-family: "AllianzNeo-Light";
+  font-size: 14px;
+  font-weight: 600;
+}

@@ -1,9 +1,5 @@
 import { Errors } from "./commonDS";
-import {
-  DevisMotorcycle,
-  Motorcyclequotation,
-  UnderwriterMotor
-} from "./NonLifeQuoteDs";
+import { Motorcyclequotation, UnderwriterMotor } from "./NonLifeQuoteDs";
 
 export interface SavedSubscriptionResponse {
   contractNumber: string;
@@ -51,7 +47,7 @@ export class CheckAgencyPolicyResp {
     errorrCode: "",
     actualError: "",
     errorrTitle: "",
-    errorrMessage: ""
+    errorrMessage: "",
   };
 }
 
@@ -67,10 +63,10 @@ export interface CheckAgencyPolicyValidateOTPResp {
 }
 
 export class CheckAgencyPolicyValidateOTPReq {
-  agentID: number = 0;
-  contractNumber: string = "";
-  phone: string = "";
-  otp: string = "";
+  agentID = 0;
+  contractNumber = "";
+  phone = "";
+  otp = "";
 }
 
 export class ContractPaidAgency {
@@ -276,14 +272,14 @@ export enum PeriodicityLife {
   MONTHLY,
   QUARTERLY,
   BIANNUAL,
-  YEARLY
+  YEARLY,
 }
 
 export enum PeriodicityNonLife {
   MONTHLY,
   QUARTERLY,
   SEMESTERLY,
-  YEARLY
+  YEARLY,
 }
 
 export interface GetPolicyContractnoLifeReq {
@@ -461,13 +457,13 @@ export enum SubscriptionProductType {
   SaveAuto = 6,
   SaveAPA = 7,
   PunctualPayThirdParty = 8,
-  PunctualPayMyContract = 9
+  PunctualPayMyContract = 9,
 }
 export enum PaymentMethodType {
   MobileSycaPay = 0,
   YUP = 1,
   VISA = 2,
-  MasterCard = 3
+  MasterCard = 3,
 }
 
 export interface SycapayHtmlDetealis {
@@ -524,5 +520,5 @@ export interface ConcludSubsLife {
 
 export enum BeneficiaryType {
   LEGAL = "LEGAL",
-  BENEFICIAIRE = "BENEFICIAIRE"
+  BENEFICIAIRE = "BENEFICIAIRE",
 }

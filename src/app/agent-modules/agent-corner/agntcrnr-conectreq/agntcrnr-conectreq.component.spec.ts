@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { AgntcrnrConectreqComponent } from './agntcrnr-conectreq.component';
+import { AgntcrnrConectreqComponent } from "./agntcrnr-conectreq.component";
 
-describe('AgntcrnrConectreqComponent', () => {
+describe("AgntcrnrConectreqComponent", () => {
   let component: AgntcrnrConectreqComponent;
   let fixture: ComponentFixture<AgntcrnrConectreqComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AgntcrnrConectreqComponent ]
-    })
-    .compileComponents();
+      declarations: [AgntcrnrConectreqComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('AgntcrnrConectreqComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

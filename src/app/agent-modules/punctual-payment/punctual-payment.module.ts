@@ -1,25 +1,24 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 
-import { PunctualPaymentRoutingModule } from './punctual-payment-routing.module';
-import { TranslationService } from '&app/@core/utils';
-import { HttpLoaderFactory } from '&app/app.module';
-import { CustomMaterialModule } from '&app/custom-material-ui/custom-material-ui.module';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatTableModule } from '@angular/material/table';
-import { RouterModule } from '@angular/router';
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import { TableModule } from 'primeng/table';
-import { PunctualPaymentComponent } from './punctual-payment.component';
-import { PunctalpaySummaryValidationComponent } from './punctalpay-summary-validation/punctalpay-summary-validation.component';
-import { PunctualpayInfocontractComponent } from './punctualpay-infocontract/punctualpay-infocontract.component';
-import { PunctualpaySearchComponent } from './punctualpay-search/punctualpay-search.component';
-import { PunctualpayStepperComponent } from './punctualpay-stepper/punctualpay-stepper.component';
-import { PuntualpayPayinfoComponent } from './puntualpay-payinfo/puntualpay-payinfo.component';
-import { PuntualpayPaysummaryComponent } from './puntualpay-paysummary/puntualpay-paysummary.component';
-import { PuntualpaySummaryComponent } from './puntualpay-summary/puntualpay-summary.component';
-
+import { PunctualPaymentRoutingModule } from "./punctual-payment-routing.module";
+import { TranslationService } from "&app/@core/utils";
+import { HttpLoaderFactory } from "&app/app.module";
+import { CustomMaterialModule } from "&app/custom-material-ui/custom-material-ui.module";
+import { HttpClientModule, HttpClient } from "@angular/common/http";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { MatTableModule } from "@angular/material/table";
+import { RouterModule } from "@angular/router";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
+import { TableModule } from "primeng/table";
+import { PunctualPaymentComponent } from "./punctual-payment.component";
+import { PunctalpaySummaryValidationComponent } from "./punctalpay-summary-validation/punctalpay-summary-validation.component";
+import { PunctualpayInfocontractComponent } from "./punctualpay-infocontract/punctualpay-infocontract.component";
+import { PunctualpaySearchComponent } from "./punctualpay-search/punctualpay-search.component";
+import { PunctualpayStepperComponent } from "./punctualpay-stepper/punctualpay-stepper.component";
+import { PuntualpayPayinfoComponent } from "./puntualpay-payinfo/puntualpay-payinfo.component";
+import { PuntualpayPaysummaryComponent } from "./puntualpay-paysummary/puntualpay-paysummary.component";
+import { PuntualpaySummaryComponent } from "./puntualpay-summary/puntualpay-summary.component";
 
 @NgModule({
   declarations: [
@@ -30,7 +29,8 @@ import { PuntualpaySummaryComponent } from './puntualpay-summary/puntualpay-summ
     PuntualpayPayinfoComponent,
     PuntualpaySummaryComponent,
     PuntualpayPaysummaryComponent,
-    PunctalpaySummaryValidationComponent],
+    PunctalpaySummaryValidationComponent,
+  ],
   imports: [
     CommonModule,
     PunctualPaymentRoutingModule,
@@ -45,10 +45,10 @@ import { PuntualpaySummaryComponent } from './puntualpay-summary/puntualpay-summ
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
-    })
+        deps: [HttpClient],
+      },
+    }),
   ],
-  providers: [ TranslationService]
+  providers: [TranslationService],
 })
-export class PunctualPaymentModule { }
+export class PunctualPaymentModule {}

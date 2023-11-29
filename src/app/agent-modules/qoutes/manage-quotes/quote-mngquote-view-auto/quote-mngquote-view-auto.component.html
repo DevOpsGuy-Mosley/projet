@@ -1,95 +1,144 @@
 <form [formGroup]="FGviewAutoQuote">
+  <div style="margin-top: 15px"></div>
+  <div class="bodystyle">
     <div style="margin-top: 15px"></div>
-    <div class="bodystyle">
-        <div style="margin-top: 15px;"></div>
-        <div class="row m-0 flex-fill">
-            <label class="label">{{'view_quot' | translate}}</label>
-        </div>
-
-        <div >
-
-            <mat-form-field class="col-md-3 " appearance="fill">
-                <mat-label class="header1"><h5>{{'Sub_modl' |translate}}</h5></mat-label>
-                <input class="color label1" matInput formControlName="radSubscriptionmodl">
-            </mat-form-field>
-
-        </div>
-
-
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-            <label class="label">
-                F.CFA
-            </label>
-        </div>
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-            <label class="label2">
-                {{totalAmount  | currency:'CFA':'symbol':'1.0-0':'fr'}}
-            </label>
-        </div>
-        <div style="margin-top: 15px"></div>
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-            <h5 class="header">{{'gurant_incld' |translate}}</h5>
-            <section class="example-section ">
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.publicliability"
-                    [disabled]="this.publicliability" *ngIf="this.publicliability">{{'public_liability' |translate}}
-                </mat-checkbox>
-
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.defenseandAppeals"
-                    [disabled]="this.defenseandAppeals" *ngIf="this.defenseandAppeals">{{'def_appeal' |translate}}
-                </mat-checkbox>
-
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.fire" [disabled]="this.fire"
-                    *ngIf="this.fire">{{'fire' |translate}}</mat-checkbox>
-
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.theft" [disabled]="this.theft"
-                    *ngIf="this.theft">{{'theft_robery' | translate}}</mat-checkbox>
-            </section>
-            <div style="margin-top: 15px"></div>
-            <section class="example-section">
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.damageFromAccidents"
-                    [disabled]="this.damageFromAccidents" *ngIf="this.damageFromAccidents">{{'damage_frm' | translate}}
-                </mat-checkbox>
-
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.brokenGlass" [disabled]="this.brokenGlass"
-                    *ngIf="this.brokenGlass">{{'glass' | translate}}</mat-checkbox>
-
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.anticipatedAppeal"
-                    [disabled]="this.anticipatedAppeal" *ngIf="this.anticipatedAppeal">{{'antcptd_apl' | translate}}
-                </mat-checkbox>
-
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.aFPTwin" [disabled]="this.aFPTwin"
-                    *ngIf="this.aFPTwin">AFP Twin</mat-checkbox>
-
-            </section>
-            <div style="margin-top: 15px"></div>
-            <section class="example-section">
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.sDAccessoryFlight"
-                    [disabled]="this.sDAccessoryFlight" *ngIf="this.sDAccessoryFlight">{{'sd_acesoris' | translate}}
-                </mat-checkbox>
-            </section>
-        </div>
-        <div style="margin-top: 15px"></div>
-        <div >
-
-            <mat-form-field class="col-md-3 " appearance="fill">
-                <mat-label class="header1"><h5>{{'assist_type' | translate}}</h5></mat-label>
-                <input class="color label1" matInput formControlName="radAssistanceType">
-            </mat-form-field>
-
-        </div>
-
-       
-        <div style="margin-top: 15px"></div>
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-            <h5 class="header">{{'opt' | translate}}</h5>
-            <section class="example-section">
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.conventionalValue"
-                    [disabled]="this.conventionalValue" *ngIf="this.conventionalValue">{{'replace_vehicle' | translate}}
-                </mat-checkbox>
-                <mat-checkbox class="example-margin col-md-2" [checked]="this.replacemnetVehicle"
-                    [disabled]="this.replacemnetVehicle" *ngIf="this.replacemnetVehicle"> {{'conventional_value' |
-                    translate}}</mat-checkbox>
-            </section>
-        </div>
+    <div class="row m-0 flex-fill">
+      <label class="label">{{ "view_quot" | translate }}</label>
     </div>
+
+    <div>
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label class="header1"
+          ><h5>{{ "Sub_modl" | translate }}</h5></mat-label
+        >
+        <input
+          class="color label1"
+          matInput
+          formControlName="radSubscriptionmodl" />
+      </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <label class="label"> F.CFA </label>
+    </div>
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <label class="label2">
+        {{ totalAmount | currency: "CFA" : "symbol" : "1.0-0" : "fr" }}
+      </label>
+    </div>
+    <div style="margin-top: 15px"></div>
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <h5 class="header">{{ "gurant_incld" | translate }}</h5>
+      <section class="example-section">
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.publicliability"
+          [disabled]="this.publicliability"
+          *ngIf="this.publicliability"
+          >{{ "public_liability" | translate }}
+        </mat-checkbox>
+
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.defenseandAppeals"
+          [disabled]="this.defenseandAppeals"
+          *ngIf="this.defenseandAppeals"
+          >{{ "def_appeal" | translate }}
+        </mat-checkbox>
+
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.fire"
+          [disabled]="this.fire"
+          *ngIf="this.fire"
+          >{{ "fire" | translate }}</mat-checkbox
+        >
+
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.theft"
+          [disabled]="this.theft"
+          *ngIf="this.theft"
+          >{{ "theft_robery" | translate }}</mat-checkbox
+        >
+      </section>
+      <div style="margin-top: 15px"></div>
+      <section class="example-section">
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.damageFromAccidents"
+          [disabled]="this.damageFromAccidents"
+          *ngIf="this.damageFromAccidents"
+          >{{ "damage_frm" | translate }}
+        </mat-checkbox>
+
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.brokenGlass"
+          [disabled]="this.brokenGlass"
+          *ngIf="this.brokenGlass"
+          >{{ "glass" | translate }}</mat-checkbox
+        >
+
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.anticipatedAppeal"
+          [disabled]="this.anticipatedAppeal"
+          *ngIf="this.anticipatedAppeal"
+          >{{ "antcptd_apl" | translate }}
+        </mat-checkbox>
+
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.aFPTwin"
+          [disabled]="this.aFPTwin"
+          *ngIf="this.aFPTwin"
+          >AFP Twin</mat-checkbox
+        >
+      </section>
+      <div style="margin-top: 15px"></div>
+      <section class="example-section">
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.sDAccessoryFlight"
+          [disabled]="this.sDAccessoryFlight"
+          *ngIf="this.sDAccessoryFlight"
+          >{{ "sd_acesoris" | translate }}
+        </mat-checkbox>
+      </section>
+    </div>
+    <div style="margin-top: 15px"></div>
+    <div>
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label class="header1"
+          ><h5>{{ "assist_type" | translate }}</h5></mat-label
+        >
+        <input
+          class="color label1"
+          matInput
+          formControlName="radAssistanceType" />
+      </mat-form-field>
+    </div>
+
+    <div style="margin-top: 15px"></div>
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <h5 class="header">{{ "opt" | translate }}</h5>
+      <section class="example-section">
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.conventionalValue"
+          [disabled]="this.conventionalValue"
+          *ngIf="this.conventionalValue"
+          >{{ "replace_vehicle" | translate }}
+        </mat-checkbox>
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="this.replacemnetVehicle"
+          [disabled]="this.replacemnetVehicle"
+          *ngIf="this.replacemnetVehicle">
+          {{ "conventional_value" | translate }}</mat-checkbox
+        >
+      </section>
+    </div>
+  </div>
 </form>

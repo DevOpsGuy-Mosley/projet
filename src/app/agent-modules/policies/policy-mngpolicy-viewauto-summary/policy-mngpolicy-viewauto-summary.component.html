@@ -1,233 +1,271 @@
 <div style="margin-top: 15px"></div>
 <form [formGroup]="fgSummary">
-    <div>
-        <mat-accordion multi>
-            <mat-expansion-panel class="color">
-                <mat-expansion-panel-header>
-                    <mat-panel-title class="question" style="justify-content: space-between;">
-                        {{'cntct_info' | translate}}
-                        <button mat-flat-button class="heading2" (click)="btnEditContractInfo()">
-                            {{'edt'|translate}}
-                        </button>
-                    </mat-panel-title>
-                </mat-expansion-panel-header>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'optn_subs' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtOptionSubscribed">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'durn_o_cntrct' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtDurationOfTheContract">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'guarantees' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtGuarantees">
-                    </mat-form-field>
-                </div>
-            </mat-expansion-panel>
-        </mat-accordion>
-    </div>
-    <hr class="accordion">
+  <div>
+    <mat-accordion multi>
+      <mat-expansion-panel class="color">
+        <mat-expansion-panel-header>
+          <mat-panel-title
+            class="question"
+            style="justify-content: space-between">
+            {{ "cntct_info" | translate }}
+            <button
+              mat-flat-button
+              class="heading2"
+              (click)="btnEditContractInfo()">
+              {{ "edt" | translate }}
+            </button>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "optn_subs" | translate }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="txtOptionSubscribed" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color"
+              >{{ "durn_o_cntrct" | translate }}</mat-label
+            >
+            <input
+              class="color"
+              matInput
+              formControlName="txtDurationOfTheContract" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "guarantees" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtGuarantees" />
+          </mat-form-field>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+  <hr class="accordion" />
 
+  <div>
+    <mat-accordion multi>
+      <mat-expansion-panel class="color">
+        <mat-expansion-panel-header>
+          <mat-panel-title
+            class="question"
+            style="justify-content: space-between">
+            {{ "subsriber_info" | translate }}
+            <button
+              mat-flat-button
+              class="heading2"
+              (click)="btnEditSubscriberInfo()">
+              {{ "edt" | translate }}
+            </button>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "lst_nme" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtLastName" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "frst_nme" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtFirstName" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "dte_o_brth" | translate }}</mat-label>
+            <input class="color" matInput formControlName="dteDob" />
+          </mat-form-field>
+        </div>
 
-    <div>
-        <mat-accordion multi>
-            <mat-expansion-panel class="color">
-                <mat-expansion-panel-header>
-                    <mat-panel-title class="question" style="justify-content: space-between;">
-                        {{'subsriber_info' | translate}}
-                        <button mat-flat-button class="heading2" (click)="btnEditSubscriberInfo()">
-                            {{'edt'|translate}}
-                        </button>
-                    </mat-panel-title>
-                </mat-expansion-panel-header>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'lst_nme'| translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtLastName">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'frst_nme' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtFirstName">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'dte_o_brth' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="dteDob">
-                    </mat-form-field>
-                </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "sex" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtSex" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "id_crd_natr" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtIdCardNature" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "id_no" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtIdCardNo" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color"> {{ "ph_no" | translate }}</mat-label>
+            <input class="color" matInput formControlName="phnPhoneNo" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color"> {{ "email_add" | translate }}</mat-label>
+            <input class="color" matInput formControlName="mailEmailId" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">
+              {{ "geogrphcal_add" | translate }}</mat-label
+            >
+            <input
+              class="color"
+              matInput
+              formControlName="txtGeographicalAddress" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color"
+              >{{ "mtrmonal_stats" | translate }}</mat-label
+            >
+            <input
+              class="color"
+              matInput
+              formControlName="txtMatrimonialStatus" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "profesn" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtProfession" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "struct" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtStructure" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color"> {{ "bnk_nme" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtBankName" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "agncy" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtAgency" />
+          </mat-form-field>
+        </div>
 
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'sex' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtSex">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'id_crd_natr' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtIdCardNature">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'id_no' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtIdCardNo">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color"> {{'ph_no' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="phnPhoneNo">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color"> {{'email_add' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="mailEmailId">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color"> {{'geogrphcal_add' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtGeographicalAddress">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'mtrmonal_stats' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtMatrimonialStatus">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'profesn' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtProfession">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'struct' |translate }}</mat-label>
-                        <input class="color" matInput formControlName="txtStructure">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color"> {{'bnk_nme' | translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtBankName">
-                    </mat-form-field>
-                </div>
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                    <mat-form-field class="col-lg-2" appearance="fill">
-                        <mat-label class="color">{{'agncy'| translate}}</mat-label>
-                        <input class="color" matInput formControlName="txtAgency">
-                    </mat-form-field>
-                </div>
-
-                <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color">{{'bnk_acc_idy'|translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtBankAccountID">
-                  </mat-form-field>
-              </div>
-            </mat-expansion-panel>
-        </mat-accordion>
-    </div>
-
-    <hr class="accordion">
-
-
-    <div>
-      <mat-accordion multi>
-          <mat-expansion-panel class="color">
-              <mat-expansion-panel-header>
-                  <mat-panel-title class="question" style="justify-content: space-between;">
-                      {{'vehicle_info' | translate}}
-                      <button mat-flat-button class="heading2" (click)="btnEditVehicleInfo()">
-                          {{'edt'|translate}}
-                      </button>
-                  </mat-panel-title>
-              </mat-expansion-panel-header>
-              <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color">{{'mke'| translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtMake">
-                  </mat-form-field>
-              </div>
-              <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color">{{'mdl' | translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtModel">
-                  </mat-form-field>
-              </div>
-              <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color">{{'rgstrn_no' | translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtRegistrationNo">
-                  </mat-form-field>
-              </div>
-
-              <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color">{{'tax' | translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtTax">
-                  </mat-form-field>
-              </div>
-              <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color">{{'fuel_energie' | translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtFuel">
-                  </mat-form-field>
-              </div>
-              <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color">{{'no_seat' | translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtNoOfSeats">
-                  </mat-form-field>
-              </div>
-              <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color"> {{'new_val' | translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtNewValue">
-                  </mat-form-field>
-              </div>
-              <div class="row m-0 flex-fill" style="background-color:transparent">
-                  <mat-form-field class="col-lg-2" appearance="fill">
-                      <mat-label class="color"> {{'markt_val' | translate}}</mat-label>
-                      <input class="color" matInput formControlName="txtMarketvalue">
-                  </mat-form-field>
-              </div>
-          </mat-expansion-panel>
-      </mat-accordion>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "bnk_acc_idy" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtBankAccountID" />
+          </mat-form-field>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
   </div>
 
-  <hr class="accordion">
+  <hr class="accordion" />
 
-    <div style="margin-top: 15px"></div>
-
-    <div class="row m-0 flex-fill labelone">
-        <label>{{'ur_sign' |translate}}</label>
-    </div>
-
-    <div style="margin-top: 15px"></div>
-
-
-
-    <div class="row m-0 flex-fill">
-        <div class="col-md-4" >
-
-          <signature-pad (drawStart)="signPadDraw(signature)"  #signature style="background-color: white;" [options]="this.signaturePadOptions" ></signature-pad>
-          <button mat-flat-button  class="nextbtn col-md-2" style="margin-top: 5%;" (click)="btnClearSign()">{{'clear' | translate}}</button>
+  <div>
+    <mat-accordion multi>
+      <mat-expansion-panel class="color">
+        <mat-expansion-panel-header>
+          <mat-panel-title
+            class="question"
+            style="justify-content: space-between">
+            {{ "vehicle_info" | translate }}
+            <button
+              mat-flat-button
+              class="heading2"
+              (click)="btnEditVehicleInfo()">
+              {{ "edt" | translate }}
+            </button>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "mke" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtMake" />
+          </mat-form-field>
         </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "mdl" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtModel" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "rgstrn_no" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtRegistrationNo" />
+          </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "tax" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtTax" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color"
+              >{{ "fuel_energie" | translate }}</mat-label
+            >
+            <input class="color" matInput formControlName="txtFuel" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color">{{ "no_seat" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtNoOfSeats" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color"> {{ "new_val" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtNewValue" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field class="col-lg-2" appearance="fill">
+            <mat-label class="color"> {{ "markt_val" | translate }}</mat-label>
+            <input class="color" matInput formControlName="txtMarketvalue" />
+          </mat-form-field>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+
+  <hr class="accordion" />
+
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 flex-fill labelone">
+    <label>{{ "ur_sign" | translate }}</label>
+  </div>
+
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 flex-fill">
+    <div class="col-md-4">
+      <signature-pad
+        (drawStart)="signPadDraw(signature)"
+        #signature
+        style="background-color: white"
+        [options]="this.signaturePadOptions"></signature-pad>
+      <button
+        mat-flat-button
+        class="nextbtn col-md-2"
+        style="margin-top: 5%"
+        (click)="btnClearSign()">
+        {{ "clear" | translate }}
+      </button>
     </div>
-
-
+  </div>
 </form>

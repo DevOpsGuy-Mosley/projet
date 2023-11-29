@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PolicyMngpolicyViewlifesubMdfyComponent } from './policy-mngpolicy-viewlifesub-mdfy.component';
+import { PolicyMngpolicyViewlifesubMdfyComponent } from "./policy-mngpolicy-viewlifesub-mdfy.component";
 
-describe('PolicyMngpolicyViewlifesubMdfyComponent', () => {
+describe("PolicyMngpolicyViewlifesubMdfyComponent", () => {
   let component: PolicyMngpolicyViewlifesubMdfyComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewlifesubMdfyComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PolicyMngpolicyViewlifesubMdfyComponent ]
-    })
-    .compileComponents();
+      declarations: [PolicyMngpolicyViewlifesubMdfyComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PolicyMngpolicyViewlifesubMdfyComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

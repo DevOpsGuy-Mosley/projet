@@ -3,14 +3,15 @@
   <mat-radio-group
     class="radio-group"
     aria-label="Select an option"
-    (change)="onChange($event)"
-  >
-    <mat-radio-button [checked]="true" value="CUSTOMER">{{
-      "simulation_required_radio_customer_label" | translate
-    }}</mat-radio-button>
-    <mat-radio-button value="LEAD">{{
-      "simulation_required_radio_prospect_label" | translate
-    }}</mat-radio-button>
+    (change)="onChange($event)">
+    <mat-radio-button [checked]="true" value="CUSTOMER"
+      >{{ "simulation_required_radio_customer_label" | translate
+      }}</mat-radio-button
+    >
+    <mat-radio-button value="LEAD"
+      >{{ "simulation_required_radio_prospect_label" | translate
+      }}</mat-radio-button
+    >
   </mat-radio-group>
 
   <div class="row m-0 flex-fill">
@@ -23,16 +24,14 @@
       <mat-select
         class="list_style"
         matNativeControl
-        (selectionChange)="handleSelected($event)"
-      >
+        (selectionChange)="handleSelected($event)">
         <ng-template #isCustomer>
           <mat-option
             class="list_style"
             [value]="customer"
-            *ngFor="let customer of customerList; trackBy: trackByList"
-          >
-            {{ customer.firstname }} {{ customer.lastname }}
-            {{ customer.email }}</mat-option
+            *ngFor="let customer of customerList; trackBy: trackByList">
+            {{ customer.firstname }} {{ customer.lastname }} {{ customer.email
+            }}</mat-option
           >
         </ng-template>
 
@@ -40,16 +39,15 @@
           <mat-option
             class="list_style"
             [value]="lead"
-            *ngFor="let lead of leadDetailslist; trackBy: trackByList"
-          >
-            {{ lead.firstName }} {{ lead.lastName }}
-            {{ lead.emailID }}
-            </mat-option
-          >
+            *ngFor="let lead of leadDetailslist; trackBy: trackByList">
+            {{ lead.firstName }} {{ lead.lastName }} {{ lead.emailID }}
+          </mat-option>
         </ng-template>
 
         <ng-template #isAllEmpty>
-          <mat-option class="list_style" value="empty"> {{"emptyCustomerMessage" | translate }}</mat-option>
+          <mat-option class="list_style" value="empty">
+            {{ "emptyCustomerMessage" | translate }}</mat-option
+          >
         </ng-template>
 
         <ng-container
@@ -57,10 +55,9 @@
             customerList.length !== 0 && !isLead
               ? isCustomer
               : leadDetailslist.length !== 0 && isLead
-              ? isLeadlist
-              : isAllEmpty
-          "
-        >
+                ? isLeadlist
+                : isAllEmpty
+          ">
         </ng-container>
       </mat-select>
     </mat-form-field>
@@ -73,8 +70,7 @@
       <mat-select
         class="list_style"
         matNativeControl
-        (selectionChange)="handleSelected($event)"
-      >
+        (selectionChange)="handleSelected($event)">
         <mat-option
           class="list_style"
           [value]="leadList"
@@ -89,8 +85,7 @@
       class="black-btn col-md-1"
       style="margin-top: 5%"
       mat-flat-button
-      (click)="onDialogClose()"
-    >
+      (click)="onDialogClose()">
       {{ "btn_back" | translate }}
     </button>
     <button
@@ -98,8 +93,7 @@
       class="valide-btn col-md-1"
       style="margin-top: 5%"
       disabled="{{ !isSelected }}"
-      (click)="onValidate()"
-    >
+      (click)="onValidate()">
       {{ "btn_validate" | translate }}
     </button>
   </div>

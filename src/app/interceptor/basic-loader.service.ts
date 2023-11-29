@@ -1,11 +1,13 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable } from "@angular/core";
+import { BehaviorSubject } from "rxjs";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class BasicLoaderService {
-  public isLoading:BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  public isHeadnavVisible:BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
-  constructor() { }
+  isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+
+  isHeadnavVisible: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(
+    true
+  );
 }

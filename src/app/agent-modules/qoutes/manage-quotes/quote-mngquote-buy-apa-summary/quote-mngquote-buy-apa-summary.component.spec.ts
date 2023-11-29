@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteMngquoteBuyApaSummaryComponent } from './quote-mngquote-buy-apa-summary.component';
+import { QuoteMngquoteBuyApaSummaryComponent } from "./quote-mngquote-buy-apa-summary.component";
 
-describe('QuoteMngquoteBuyApaSummaryComponent', () => {
+describe("QuoteMngquoteBuyApaSummaryComponent", () => {
   let component: QuoteMngquoteBuyApaSummaryComponent;
   let fixture: ComponentFixture<QuoteMngquoteBuyApaSummaryComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteMngquoteBuyApaSummaryComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteMngquoteBuyApaSummaryComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteMngquoteBuyApaSummaryComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

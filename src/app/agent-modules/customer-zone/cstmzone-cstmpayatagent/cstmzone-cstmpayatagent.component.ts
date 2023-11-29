@@ -1,63 +1,67 @@
-import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { DateAdapter } from '@angular/material/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MessageService } from 'primeng/api';
-import { CstmzoneCstmpayatagentOtpComponent } from '../cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component';
-import { CstmzoneCstmpayatagentSuccessmsgComponent } from '../cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component';
+import { DatePipe } from "@angular/common";
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { DateAdapter } from "@angular/material/core";
+import { MatDialog } from "@angular/material/dialog";
+import { MessageService } from "primeng/api";
+import { CstmzoneCstmpayatagentOtpComponent } from "../cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component";
+import { CstmzoneCstmpayatagentSuccessmsgComponent } from "../cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component";
 
-import { SubscriptionServiceService } from '&app/agent-modules/services/subscription-service.service';
-import { CheckAgencyPolicyReq, CheckAgencyPolicyResp, PaymentUpdateAgencyReq, PaymentUpdateAgencyResp } from '&app/agent-modules/models/subscriptionDS';
-import { UserModule } from '&app/@shares';
-import { CookieService } from 'ngx-cookie-service';
-import { UserService } from '&app/@core/services/user-service';
+import { SubscriptionServiceService } from "&app/agent-modules/services/subscription-service.service";
+import {
+  CheckAgencyPolicyReq,
+  CheckAgencyPolicyResp,
+  PaymentUpdateAgencyReq,
+  PaymentUpdateAgencyResp,
+} from "&app/agent-modules/models/subscriptionDS";
+import { UserModule } from "&app/@shares";
+import { UserService } from "&app/@core/services/user-service";
 
 @Component({
-  selector: 'app-cstmzone-cstmpayatagent',
-  templateUrl: './cstmzone-cstmpayatagent.component.html',
-  styleUrls: ['./cstmzone-cstmpayatagent.component.scss'],
+  selector: "app-cstmzone-cstmpayatagent",
+  templateUrl: "./cstmzone-cstmpayatagent.component.html",
+  styleUrls: ["./cstmzone-cstmpayatagent.component.scss"],
   providers: [MessageService],
 })
 export class CstmzoneCstmpayatagentComponent implements OnInit {
-  proceeddisable: boolean = false;
+  proceeddisable = false;
   checkAgencyPolicyReq: CheckAgencyPolicyReq = {
     agentID: 0,
-    contractNumber: '',
+    contractNumber: "",
   };
   checkAgencyPolicyResp: CheckAgencyPolicyResp;
   paymentUpdateAgencyReq: PaymentUpdateAgencyReq = {
-    codeAgency: '',
-    reciptID: '',
-    methodePayment: '',
+    codeAgency: "",
+    reciptID: "",
+    methodePayment: "",
     checkAgencyPolicyRespobj: new CheckAgencyPolicyResp(),
-    date: '',
+    date: "",
   };
-  agentDetails:UserModule;
+  agentDetails: UserModule;
   paymentUpdateAgencyResp: PaymentUpdateAgencyResp;
 
-  hideform: boolean = false;
-  amount: string = '';
-  hideRequired: boolean = true;
-  hcontracNoValid: boolean = true;
-  MembershipFees: number = 0;
-  TotalAmount: number = 0;
+  hideform = false;
+  amount = "";
+  hideRequired = true;
+  hcontracNoValid = true;
+  MembershipFees = 0;
+  TotalAmount = 0;
 
   myFormCstmPayAtAgent = this.formBuilder.group({
-    customernameFormControl: new FormControl({ value: '', disabled: true }),
-    contactnoFormControl: new FormControl({ value: '', disabled: true }),
-    productnameFormControl: new FormControl({ value: '', disabled: true }),
-    emailFormControl: new FormControl({ value: '', disabled: true }),
-    phonenoFormControl: new FormControl({ value: '', disabled: true }),
-    deadlinedateFormControl: new FormControl({ value: '', disabled: true }),
-    effectivedateFormControl: new FormControl({ value: '', disabled: true }),
-    agencycodeFormControl: new FormControl('', [Validators.required]),
+    customernameFormControl: new FormControl({ value: "", disabled: true }),
+    contactnoFormControl: new FormControl({ value: "", disabled: true }),
+    productnameFormControl: new FormControl({ value: "", disabled: true }),
+    emailFormControl: new FormControl({ value: "", disabled: true }),
+    phonenoFormControl: new FormControl({ value: "", disabled: true }),
+    deadlinedateFormControl: new FormControl({ value: "", disabled: true }),
+    effectivedateFormControl: new FormControl({ value: "", disabled: true }),
+    agencycodeFormControl: new FormControl("", [Validators.required]),
     dateofpaymentFormControl: new FormControl(new Date(), [
       Validators.required,
     ]),
-    receiptidFormControl: new FormControl('', [Validators.required]),
-    paymentmethodFormControl: new FormControl('', [Validators.required]),
-    amtreceivedFormControl: new FormControl(false, Validators.pattern('true')),
+    receiptidFormControl: new FormControl("", [Validators.required]),
+    paymentmethodFormControl: new FormControl("", [Validators.required]),
+    amtreceivedFormControl: new FormControl(false, Validators.pattern("true")),
   });
 
   CheckAgencyPolicyResp: CheckAgencyPolicyResp;
@@ -71,18 +75,16 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService
   ) {
-    this.dateAdapter.setLocale('en-GB');
+    this.dateAdapter.setLocale("en-GB");
   }
 
   ngOnInit(): void {
-    this.agentDetails = this.userService.getUserInfos()
-    
+    this.agentDetails = this.userService.getUserInfos();
+
     this.myFormCstmPayAtAgent.patchValue({
       // agencycodeFormControl: this.agentDetails.codeAgency,
     });
   }
-
- 
 
   async btnProceed() {
     this.proceeddisable = true;
@@ -94,26 +96,23 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     this.paymentUpdateAgencyReq.methodePayment =
       this.myFormCstmPayAtAgent.value.paymentmethodFormControl;
 
-    let date: Date = this.myFormCstmPayAtAgent.value.dateofpaymentFormControl;
+    const date: Date = this.myFormCstmPayAtAgent.value.dateofpaymentFormControl;
     this.paymentUpdateAgencyReq.date =
-      this.datepipe.transform(date, 'yyyy-MM-dd') || '';
-
-    console.log(this.paymentUpdateAgencyReq);
-    console.log(JSON.stringify(this.paymentUpdateAgencyReq));
+      this.datepipe.transform(date, "yyyy-MM-dd") || "";
 
     (
       await this.subscriptionServiceService.ContractPaidAgencyPayment(
         this.paymentUpdateAgencyReq
       )
     ).subscribe(
-      async (data:any) => {
+      async (data: any) => {
         this.paymentUpdateAgencyResp = data;
         if (this.paymentUpdateAgencyResp.apiStatus) {
           this.subscriptionServiceService.paymentUpdateAgencyResp =
             this.paymentUpdateAgencyResp;
           this.hideform = false;
           sessionStorage.setItem(
-            'PaidPolicyNumber',
+            "PaidPolicyNumber",
             JSON.stringify(this.paymentUpdateAgencyResp.policyNumber)
           );
           this.dialog.open(CstmzoneCstmpayatagentSuccessmsgComponent);
@@ -121,15 +120,15 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
       },
       () => {
         this.showTopCenter(
-          'error',
-          'Error',
-          'Impossible de mettre à jour les détails de paiement'
+          "error",
+          "Error",
+          "Impossible de mettre à jour les détails de paiement"
         );
       }
     );
   }
 
-  searchInput = new FormControl('', [Validators.required]);
+  searchInput = new FormControl("", [Validators.required]);
 
   async btnSearch(value: string) {
     this.myFormCstmPayAtAgent.reset();
@@ -146,24 +145,26 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
         this.checkAgencyPolicyReq
       )
     ).subscribe(
-      async (data:any) => {
+      async (data: any) => {
         this.checkAgencyPolicyResp = data;
 
         if (this.checkAgencyPolicyResp.apiStatus) {
           this.subscriptionServiceService.checkAgencyPolicyResp =
             this.checkAgencyPolicyResp;
           sessionStorage.setItem(
-            'ProductName',
+            "ProductName",
             JSON.stringify(this.checkAgencyPolicyResp.productName)
           );
-          let dialogRef = this.dialog.open(CstmzoneCstmpayatagentOtpComponent);
+          const dialogRef = this.dialog.open(
+            CstmzoneCstmpayatagentOtpComponent
+          );
           dialogRef.afterClosed().subscribe(() => {
             console.log(this.checkAgencyPolicyResp);
             this.hideform = this.subscriptionServiceService.otpValidated;
             if (this.subscriptionServiceService.otpValidated) {
               if (
-                this.checkAgencyPolicyResp.typeProduit == 'SAVING' ||
-                this.checkAgencyPolicyResp.typeProduit == 'SAVING'
+                this.checkAgencyPolicyResp.typeProduit === "SAVING" ||
+                this.checkAgencyPolicyResp.typeProduit === "SAVING"
               ) {
                 this.MembershipFees = 10000;
               }
@@ -175,7 +176,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
                 this.myFormCstmPayAtAgent.patchValue({
                   deadlinedateFormControl: this.datepipe.transform(
                     this.checkAgencyPolicyResp.dedlineDate,
-                    'dd-MM-yyyy'
+                    "dd-MM-yyyy"
                   ),
                 });
               }
@@ -184,14 +185,14 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
                 this.myFormCstmPayAtAgent.patchValue({
                   effectivedateFormControl: this.datepipe.transform(
                     this.checkAgencyPolicyResp.effectiveDate,
-                    'dd-MM-yyyy'
+                    "dd-MM-yyyy"
                   ),
                 });
               }
 
-              if (this.checkAgencyPolicyResp.productName == 'TIERS SIMPLES') {
+              if (this.checkAgencyPolicyResp.productName === "TIERS SIMPLES") {
                 this.myFormCstmPayAtAgent.patchValue({
-                  productnameFormControl: 'AUTO/MOTO',
+                  productnameFormControl: "AUTO/MOTO",
                 });
               } else {
                 this.myFormCstmPayAtAgent.patchValue({
@@ -214,15 +215,14 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
         }
       },
       () => {
-        this.showTopCenter('error', 'Error', 'Mauvais numéro de contrat');
+        this.showTopCenter("error", "Error", "Mauvais numéro de contrat");
       }
     );
   }
 
-  onSubmit() {}
-  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+  showTopCenter(severity = "info", summary: string, detail: string) {
     this.messageService.add({
-      key: 'tc',
+      key: "tc",
       severity: severity,
       summary: summary,
       detail: detail,

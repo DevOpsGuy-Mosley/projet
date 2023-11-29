@@ -1,38 +1,35 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
-import { LeadsUploadleadFailurepopupComponent } from '../leads-uploadlead-failurepopup/leads-uploadlead-failurepopup.component';
-import { LeadsUploadleadSuccesspopupComponent } from '../leads-uploadlead-successpopup/leads-uploadlead-successpopup.component';
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { LeadsUploadleadFailurepopupComponent } from "../leads-uploadlead-failurepopup/leads-uploadlead-failurepopup.component";
+import { LeadsUploadleadSuccesspopupComponent } from "../leads-uploadlead-successpopup/leads-uploadlead-successpopup.component";
 import {
   AddleadUploadcsvInfo,
   AddleadUploadcsvResp,
-} from '&app/agent-modules/models/LeadsDS';
-import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.service';
-import { UserService } from '&app/@core/services/user-service';
-import { UserModule } from '&app/@shares';
-import { CookieService } from 'ngx-cookie-service';
+} from "&app/agent-modules/models/LeadsDS";
+import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
 
 @Component({
-  selector: 'app-leads-uploadlead',
-  templateUrl: './leads-uploadlead.component.html',
-  styleUrls: ['./leads-uploadlead.component.scss'],
-  // providers: [MessageService]
+  selector: "app-leads-uploadlead",
+  templateUrl: "./leads-uploadlead.component.html",
+  styleUrls: ["./leads-uploadlead.component.scss"],
 })
 export class LeadsUploadleadComponent implements OnInit {
   agentDtls: UserModule;
   uploadFlag: boolean;
-  leadsdocname: string = 'Sélectionnez le fichier';
+  leadsdocname = "Sélectionnez le fichier";
   leadsdoc: File;
 
   addleadUploadcsvInfo: AddleadUploadcsvInfo = {
-    agentCode: '',
-    base64CsvString: '',
+    agentCode: "",
+    base64CsvString: "",
   };
   addleadUploadcsvResp: AddleadUploadcsvResp;
 
   FGUploadLead = this.formBuilder.group({
-    txtComent: new FormControl('', [Validators.required]),
+    txtComent: new FormControl("", [Validators.required]),
   });
 
   constructor(
@@ -44,7 +41,7 @@ export class LeadsUploadleadComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls =this.userService.getUserInfos()
+    this.agentDtls = this.userService.getUserInfos();
   }
 
   onCancel() {
@@ -55,25 +52,25 @@ export class LeadsUploadleadComponent implements OnInit {
     this.leadsdoc = event.target.files[0];
 
     this.leadsdocname = this.leadsdoc.name;
-    let fileext = this.leadsdoc.name.split('.').pop();
+    const fileext = this.leadsdoc.name.split(".").pop();
 
-    if (fileext == 'csv') {
+    if (fileext === "csv") {
       this.uploadFlag = true;
     } else {
       this.uploadFlag = false;
-      confirm('Select csv file');
-      this.leadsdocname = '';
+      confirm("Select csv file");
+      this.leadsdocname = "";
     }
-    if (fileext == 'csv' && this.uploadFlag == true) {
+    if (fileext === "csv" && this.uploadFlag === true) {
       const reader = new FileReader();
       reader.readAsDataURL(this.leadsdoc);
       reader.onload = () => {
         console.log(reader.result);
         this.addleadUploadcsvInfo.base64CsvString =
-          reader.result?.toString() || '';
+          reader.result?.toString() || "";
       };
     } else {
-      this.addleadUploadcsvInfo.base64CsvString = '';
+      this.addleadUploadcsvInfo.base64CsvString = "";
     }
   }
   btnUploadLead() {

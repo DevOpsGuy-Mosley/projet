@@ -1,23 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { Component } from "@angular/core";
+import { MatDialogRef } from "@angular/material/dialog";
+import { Router } from "@angular/router";
 
 @Component({
-  selector: 'app-quote-getquote-protecta-concludepopup',
-  templateUrl: './quote-getquote-protecta-concludepopup.component.html',
-  styleUrls: ['./quote-getquote-protecta-concludepopup.component.scss']
+  selector: "app-quote-getquote-protecta-concludepopup",
+  templateUrl: "./quote-getquote-protecta-concludepopup.component.html",
+  styleUrls: ["./quote-getquote-protecta-concludepopup.component.scss"],
 })
-export class QuoteGetquoteProtectaConcludepopupComponent implements OnInit {
-
-  constructor(public dialogRef: MatDialogRef<any>,private router: Router) { }
-
-  ngOnInit() {
-  }
-
+export class QuoteGetquoteProtectaConcludepopupComponent {
+  constructor(
+    public dialogRef: MatDialogRef<any>,
+    private router: Router
+  ) {}
 
   onDone() {
     this.dialogRef.close(QuoteGetquoteProtectaConcludepopupComponent);
-    this.router.navigate(['Quotes/ManageQuotes']);
-
+    this.router.navigate(["Quotes/ManageQuotes"]);
   }
 }

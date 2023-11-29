@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { LeadsOtpPopupComponent } from './leads-otp-popup.component';
+import { LeadsOtpPopupComponent } from "./leads-otp-popup.component";
 
-describe('LeadsOtpPopupComponent', () => {
+describe("LeadsOtpPopupComponent", () => {
   let component: LeadsOtpPopupComponent;
   let fixture: ComponentFixture<LeadsOtpPopupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LeadsOtpPopupComponent ]
-    })
-    .compileComponents();
+      declarations: [LeadsOtpPopupComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('LeadsOtpPopupComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

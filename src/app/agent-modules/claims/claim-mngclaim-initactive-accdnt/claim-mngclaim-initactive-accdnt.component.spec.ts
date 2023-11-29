@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ClaimMngclaimInitactiveAccdntComponent } from './claim-mngclaim-initactive-accdnt.component';
+import { ClaimMngclaimInitactiveAccdntComponent } from "./claim-mngclaim-initactive-accdnt.component";
 
-describe('ClaimMngclaimInitactiveAccdntComponent', () => {
+describe("ClaimMngclaimInitactiveAccdntComponent", () => {
   let component: ClaimMngclaimInitactiveAccdntComponent;
   let fixture: ComponentFixture<ClaimMngclaimInitactiveAccdntComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ClaimMngclaimInitactiveAccdntComponent ]
-    })
-    .compileComponents();
+      declarations: [ClaimMngclaimInitactiveAccdntComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('ClaimMngclaimInitactiveAccdntComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

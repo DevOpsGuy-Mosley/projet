@@ -1,26 +1,26 @@
-import { Agent } from '&app/@shares/models';
+import { Agent } from "&app/@shares/models";
 import {
   Customer,
   TransfertCustomerDTO,
-} from '&app/agent-modules/models/AgentPoliciesDS';
-import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
-import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
-import { Component, Inject, OnInit, TrackByFunction } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { Observable, map, startWith } from 'rxjs';
+} from "&app/agent-modules/models/AgentPoliciesDS";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { Observable, map, startWith } from "rxjs";
 
 @Component({
-  selector: 'app-customer-transfer',
-  templateUrl: './customer-transfer.component.html',
-  styleUrls: ['./customer-transfer.component.scss'],
+  selector: "app-customer-transfer",
+  templateUrl: "./customer-transfer.component.html",
+  styleUrls: ["./customer-transfer.component.scss"],
 })
 export class CustomerTransferComponent implements OnInit {
   customerTransferForm: FormGroup;
   agentData: Agent[] = [];
 
   filteredOptions: Observable<any[]>;
-  isSubmitedLoading: boolean = false;
+  isSubmitedLoading = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -38,7 +38,7 @@ export class CustomerTransferComponent implements OnInit {
   }
 
   getAgents() {
-    this.agentService.getAgents().subscribe((data) => {
+    this.agentService.getAgents().subscribe(data => {
       this.agentData = data;
     });
   }
@@ -46,16 +46,16 @@ export class CustomerTransferComponent implements OnInit {
   displayFn(agent: Agent): string {
     return agent && agent.nameagent && agent.codedp
       ? agent.nameagent + agent.codedp
-      : '';
+      : "";
   }
 
   handleAgentSearch() {
     this.filteredOptions = this.customerTransferForm!.get(
-      'agentFormName'
+      "agentFormName"
     )!.valueChanges.pipe(
-      startWith(''),
-      map((value) => {
-        const nameagent = typeof value === 'string' ? value : value?.nameagent;
+      startWith(""),
+      map(value => {
+        const nameagent = typeof value === "string" ? value : value?.nameagent;
         return nameagent
           ? this._filter(nameagent as string)
           : this.agentData.slice();
@@ -75,39 +75,37 @@ export class CustomerTransferComponent implements OnInit {
     this.dialogRef.close(CustomerTransferComponent);
   }
 
-  handleChecked(value: any) {}
-
   handleSubmit() {
     const formValues = this.customerTransferForm.value;
     const agentCode = formValues.agentFormName?.codedp;
     this.isSubmitedLoading = true;
 
     const data: TransfertCustomerDTO = {
-      diapazonId: this.customer.idDiapazon ?? '',
-      idCardType: this.customer.idCardType ?? '',
-      idNumber: this.customer.idNumber ?? '',
-      firstname: this.customer.firstname ?? '',
-      gender: this.customer.gender ?? '',
-      lastname: this.customer.lastname ?? '',
-      birthdate: this.customer.birthdate ?? '',
-      birthplace: this.customer.birthplace ?? '',
-      phone: this.customer.phone ?? '',
-      email: this.customer.email ?? '',
+      diapazonId: this.customer.idDiapazon ?? "",
+      idCardType: this.customer.idCardType ?? "",
+      idNumber: this.customer.idNumber ?? "",
+      firstname: this.customer.firstname ?? "",
+      gender: this.customer.gender ?? "",
+      lastname: this.customer.lastname ?? "",
+      birthdate: this.customer.birthdate ?? "",
+      birthplace: this.customer.birthplace ?? "",
+      phone: this.customer.phone ?? "",
+      email: this.customer.email ?? "",
       accountNumber: this.customer.accountNumber ?? 0,
-      agentCode: agentCode ?? '',
-      address: this.customer.address ?? '',
-      employer: this.customer.employer ?? '',
-      matrimonialstatus: this.customer.matrimonialstatus ?? '',
-      postalAddress: this.customer.postalAddress ?? '',
-      rib: this.customer.rib ?? '',
+      agentCode: agentCode ?? "",
+      address: this.customer.address ?? "",
+      employer: this.customer.employer ?? "",
+      matrimonialstatus: this.customer.matrimonialstatus ?? "",
+      postalAddress: this.customer.postalAddress ?? "",
+      rib: this.customer.rib ?? "",
     };
 
     this.customerService.transfertCustomer(data).subscribe({
-      next: (response) => {
+      next: response => {
         this.isSubmitedLoading = false;
         this.dialogRef.close(CustomerTransferComponent);
       },
-      error: (err) => {
+      error: err => {
         this.isSubmitedLoading = false;
       },
     });

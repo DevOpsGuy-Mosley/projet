@@ -1,1 +1,1 @@
-export * from './thousands-separator'
+export * from "./thousands-separator";

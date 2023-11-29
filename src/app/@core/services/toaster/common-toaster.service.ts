@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { IndividualConfig, ToastrService } from "ngx-toastr";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class CommonToasterService {
   constructor(private toastr: ToastrService) {}
@@ -11,7 +11,7 @@ export class CommonToasterService {
   showToast(toast: toastPayload) {
     const timeIc = {
       timeOut: 5000,
-      closeButton: true
+      closeButton: true,
     } as IndividualConfig;
 
     this.toastr.show(toast.message, toast.title, timeIc, "toast-" + toast.type);

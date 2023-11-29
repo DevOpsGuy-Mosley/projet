@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { PaymenttabGuard } from './paymenttab.guard';
+import { PaymenttabGuard } from "./paymenttab.guard";
 
-describe('PaymenttabGuard', () => {
+describe("PaymenttabGuard", () => {
   let guard: PaymenttabGuard;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('PaymenttabGuard', () => {
     guard = TestBed.inject(PaymenttabGuard);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(guard).toBeTruthy();
   });
 });

@@ -1,38 +1,44 @@
-import { Injectable } from '@angular/core';
-import { LocalStorageService } from '../localStorageService/local-storage.service';
+import { Injectable } from "@angular/core";
+import { LocalStorageService } from "../localStorageService/local-storage.service";
 
-import { UserModule } from '&app/@shares';
-import { BehaviorSubject } from 'rxjs';
-import { UserService } from '../user-service';
+import { UserModule } from "&app/@shares";
+import { BehaviorSubject } from "rxjs";
+import { UserService } from "../user-service";
 @Injectable()
 export class TokenStorageService {
-
-  private accessTokenKey: string ='accessToken';
-  private refreshTokenKey: string ='refreshToken';
+  private accessTokenKey = "accessToken";
+  private refreshTokenKey = "refreshToken";
 
   suject = new BehaviorSubject<UserModule>({
-    active :"",
+    active: "",
     nameagent: "",
-    nameid :"",
+    nameid: "",
     typeAgent: "",
-    codedp:''
-  })
+    codedp: "",
+  });
 
-    userInfos = this.suject.asObservable()
+  userInfos = this.suject.asObservable();
 
-  constructor(private localStorageService: LocalStorageService, private userService:UserService) { }
+  constructor(
+    private localStorageService: LocalStorageService,
+    private userService: UserService
+  ) {}
 
   getAccessToken(): string {
-    return this.localStorageService.getLocalStorage(this.accessTokenKey) as string;
+    return this.localStorageService.getLocalStorage(
+      this.accessTokenKey
+    ) as string;
   }
 
   saveAccessToken(token: string) {
     this.localStorageService.setLocalStorage(this.accessTokenKey, token);
-    this.userService.decodeToken(token)
+    this.userService.decodeToken(token);
   }
-  
+
   getRefreshToken(): string {
-    return this.localStorageService.getLocalStorage(this.refreshTokenKey) as string;
+    return this.localStorageService.getLocalStorage(
+      this.refreshTokenKey
+    ) as string;
   }
 
   saveRefreshToken(token: string) {
@@ -45,7 +51,7 @@ export class TokenStorageService {
   }
 
   removeTokens() {
-    localStorage.removeItem("AUTH")
+    localStorage.removeItem("AUTH");
     this.localStorageService.removeLocalStorage(this.accessTokenKey);
     this.localStorageService.removeLocalStorage(this.accessTokenKey);
   }

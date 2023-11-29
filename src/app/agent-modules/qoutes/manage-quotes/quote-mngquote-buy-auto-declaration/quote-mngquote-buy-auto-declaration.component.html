@@ -1,94 +1,105 @@
 <div style="margin-top: 15px"></div>
 
 <form [formGroup]="fgDeclaration">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "name_insured" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="txtName" />
+    </mat-form-field>
 
-    <div class="row m-0 flex-fill" style="background-color:transparent">
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "insurance_company" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnCompany">
+        <mat-option class="list_style" value="ALLIANZ">ALLIANZ</mat-option>
+        <mat-option class="list_style" value="2 A CI">2 A CI</mat-option>
+        <mat-option class="list_style" value="ACTIVA">ACTIVA</mat-option>
+        <mat-option class="list_style" value="AMSA">AMSA</mat-option>
+        <mat-option class="list_style" value="ATLANTA">ATLANTA</mat-option>
+        <mat-option class="list_style" value="ATLANTIQUE"
+          >ATLANTIQUE</mat-option
+        >
+        <mat-option class="list_style" value="ATLAS">ATLAS</mat-option>
+        <mat-option class="list_style" value="AXA">AXA</mat-option>
+        <mat-option class="list_style" value="COMAR">COMAR</mat-option>
+        <mat-option class="list_style" value="GNA">GNA</mat-option>
+        <mat-option class="list_style" value="LA LOYALE">LA LOYALE</mat-option>
+        <mat-option class="list_style" value="GNA">GNA</mat-option>
+        <mat-option class="list_style" value="LA LOYALE">LA LOYALE</mat-option>
+        <mat-option class="list_style" value="MATCA">MATCA</mat-option>
+        <mat-option class="list_style" value="NSIA">NSIA</mat-option>
+        <mat-option class="list_style" value="SAAR">SAAR</mat-option>
+        <mat-option class="list_style" value="SAHAM">SAHM</mat-option>
+        <mat-option class="list_style" value="SERENITY">SERENITY</mat-option>
+        <mat-option class="list_style" value="SIDAM S.A">SIDAM S.A</mat-option>
+        <mat-option class="list_style" value="SMA BTP">SMA BTP</mat-option>
+        <mat-option class="list_style" value="SONAM">SONAM</mat-option>
+        <mat-option class="list_style" value="SUNU">SUNU</mat-option>
+        <mat-option class="list_style" value="SUNU">WAFA</mat-option>
+        <mat-option class="list_style" value="WAFA">WAFA</mat-option>
+        <mat-option class="list_style" value="LEADWAY">LEADWAY</mat-option>
+        <mat-option class="list_style" value="PRUDENTIAL BELIFE"
+          >PRUDENTIAL BELIFE</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
 
+    <mat-form-field
+      class="col-lg-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "bonus_percentage" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        #bonuspercentage
+        matNativeControl
+        (selectionChange)="bonusPercent(bonuspercentage.value)"
+        formControlName="ddnPercentage">
+        <mat-option class="list_style" value="0">0</mat-option>
+        <mat-option class="list_style" value="10">10</mat-option>
+        <mat-option class="list_style" value="19">19</mat-option>
+        <mat-option class="list_style" value="25">25</mat-option>
+        <mat-option class="list_style" value="30">30</mat-option>
+        <mat-option class="list_style" value="35">35</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field appearance="fill">
+      <!-- <input matInput #Encode formControlName="Encode">Je, soussigné,{{this.customerName}} atteste avoir bénéficié d'une couverture d'assurance Automobile via la compagine avec un bonus de {{bonuspercentage.value}}.Durant les 12 derniers mis,je déclare sur l'honneur n'avoir enregistré aucun sinstre responsable.A défaut de certificat d'antériorité,la présente attestation est établie pour servir et valoir ce que de driot.  -->
+      <!-- <input matInput #encode formControlName="Encode">Je -->
 
+      <textarea matInput #encode formControlName="Encode"></textarea>
+    </mat-form-field>
+  </div>
 
-        <mat-form-field class="col-lg-4" appearance="fill" [hideRequiredMarker]="hideRequired">
-            <mat-label>{{'name_insured'|translate}}</mat-label>
-            <input matInput type="text" placeholder="{{'type_here' | translate}}" formControlName="txtName">
-
-        </mat-form-field>
-
-        
-        <mat-form-field class="col-lg-4" appearance="fill" [hideRequiredMarker]="hideRequired">
-            <mat-label>{{'insurance_company'|translate}}</mat-label>
-            <mat-datepicker-toggle matSuffix >
-                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-            </mat-datepicker-toggle>
-            <mat-select class="list_style" matNativeControl formControlName="ddnCompany">
-                <mat-option class="list_style" value="ALLIANZ">ALLIANZ</mat-option>
-                <mat-option class="list_style" value="2 A CI">2 A CI</mat-option>
-                <mat-option class="list_style" value="ACTIVA">ACTIVA</mat-option>
-                <mat-option class="list_style" value="AMSA">AMSA</mat-option>
-                <mat-option class="list_style" value="ATLANTA">ATLANTA</mat-option>
-                <mat-option class="list_style" value="ATLANTIQUE">ATLANTIQUE</mat-option>
-                <mat-option class="list_style" value="ATLAS">ATLAS</mat-option>
-                <mat-option class="list_style" value="AXA">AXA</mat-option>
-                <mat-option class="list_style" value="COMAR">COMAR</mat-option>
-                <mat-option class="list_style" value="GNA">GNA</mat-option>
-                <mat-option class="list_style" value="LA LOYALE">LA LOYALE</mat-option>
-                <mat-option class="list_style" value="GNA">GNA</mat-option>
-                <mat-option class="list_style" value="LA LOYALE">LA LOYALE</mat-option>
-                <mat-option class="list_style" value="MATCA">MATCA</mat-option>
-                <mat-option class="list_style" value="NSIA">NSIA</mat-option>
-                <mat-option class="list_style" value="SAAR">SAAR</mat-option>
-                <mat-option class="list_style" value="SAHAM">SAHM</mat-option>
-                <mat-option class="list_style" value="SERENITY">SERENITY</mat-option>
-                <mat-option class="list_style" value="SIDAM S.A">SIDAM S.A</mat-option>
-                <mat-option class="list_style" value="SMA BTP">SMA BTP</mat-option>
-                <mat-option class="list_style" value="SONAM">SONAM</mat-option>
-                <mat-option class="list_style" value="SUNU">SUNU</mat-option>
-                <mat-option class="list_style" value="SUNU">WAFA</mat-option>
-                <mat-option class="list_style" value="WAFA">WAFA</mat-option>
-                <mat-option class="list_style" value="LEADWAY">LEADWAY</mat-option>
-                <mat-option class="list_style" value="PRUDENTIAL BELIFE">PRUDENTIAL BELIFE</mat-option>
-    
-                
-            </mat-select>
-        </mat-form-field>
-
-        <mat-form-field class="col-lg-4" appearance="fill" [hideRequiredMarker]="hideRequired">
-            <mat-label>{{'bonus_percentage'|translate}}</mat-label>
-            <mat-datepicker-toggle matSuffix >
-                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-            </mat-datepicker-toggle>
-            <mat-select class="list_style" #bonuspercentage matNativeControl  (selectionChange)="bonusPercent(bonuspercentage.value)" formControlName="ddnPercentage">
-
-                <mat-option class="list_style" value="0">0</mat-option>
-                <mat-option class="list_style" value="10">10</mat-option>
-                <mat-option class="list_style" value="19">19</mat-option>
-                <mat-option class="list_style" value="25">25</mat-option>
-                <mat-option class="list_style" value="30">30</mat-option>
-                <mat-option class="list_style" value="35">35</mat-option>
-               
-            </mat-select>
-        </mat-form-field>
-    </div>
-    <div class="row m-0 flex-fill" style="background-color:transparent">
-        <mat-form-field  appearance="fill">
-    <!-- <input matInput #Encode formControlName="Encode">Je, soussigné,{{this.customerName}} atteste avoir bénéficié d'une couverture d'assurance Automobile via la compagine avec un bonus de {{bonuspercentage.value}}.Durant les 12 derniers mis,je déclare sur l'honneur n'avoir enregistré aucun sinstre responsable.A défaut de certificat d'antériorité,la présente attestation est établie pour servir et valoir ce que de driot.  -->
-    <!-- <input matInput #encode formControlName="Encode">Je -->
-
-   
-
-        <textarea matInput #encode formControlName="Encode"></textarea>
-          </mat-form-field>
-
-          
-          </div>
-
-          <div class="row m-0 flex-fill justify-content-end">
-            <button mat-flat-button class="Cancel col-md-2"  (click)="btnCancel()">{{'cancel'|
-                translate}}
-            </button>
-            <button mat-flat-button class="Cancel col-md-2"  (click)="btnConfirm(encode.value)">{{'confirm'|
-                translate}}
-            </button>
-    
-    
-        </div>
-
+  <div class="row m-0 flex-fill justify-content-end">
+    <button mat-flat-button class="Cancel col-md-2" (click)="btnCancel()">
+      {{ "cancel" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      class="Cancel col-md-2"
+      (click)="btnConfirm(encode.value)">
+      {{ "confirm" | translate }}
+    </button>
+  </div>
 </form>

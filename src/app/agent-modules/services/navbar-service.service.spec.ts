@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { NavbarServiceService } from './navbar-service.service';
+import { NavbarServiceService } from "./navbar-service.service";
 
-describe('NavbarServiceService', () => {
+describe("NavbarServiceService", () => {
   let service: NavbarServiceService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('NavbarServiceService', () => {
     service = TestBed.inject(NavbarServiceService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

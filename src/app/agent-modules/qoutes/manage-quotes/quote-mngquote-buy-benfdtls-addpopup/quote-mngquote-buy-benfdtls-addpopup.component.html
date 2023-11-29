@@ -11,8 +11,7 @@
         *ngIf="
           beneficiaryForms.get('firstnameFormControl')?.touched &&
           beneficiaryForms.get('firstnameFormControl')?.errors
-        "
-      >
+        ">
         {{ "form_firstname_warning" | translate }}
       </mat-error>
     </mat-form-field>
@@ -25,8 +24,7 @@
         *ngIf="
           beneficiaryForms.get('lastnameFormControl')?.touched &&
           beneficiaryForms.get('lastnameFormControl')?.errors
-        "
-      >
+        ">
         {{ "form_lastname_warning" | translate }}
       </mat-error>
     </mat-form-field>
@@ -39,22 +37,20 @@
       <mat-select
         class="list_style"
         matNativeControl
-        formControlName="genderFormControl"
-      >
-        <mat-option class="list_style" value="FEMALE">{{
-          "female" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="MALE">{{
-          "male" | translate
-        }}</mat-option>
+        formControlName="genderFormControl">
+        <mat-option class="list_style" value="FEMALE"
+          >{{ "female" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="MALE"
+          >{{ "male" | translate }}</mat-option
+        >
       </mat-select>
 
       <mat-error
         *ngIf="
           beneficiaryForms.get('genderFormControl')?.touched &&
           beneficiaryForms.get('genderFormControl')?.errors
-        "
-      >
+        ">
         {{ "form_gender_warning" | translate }}
       </mat-error>
     </mat-form-field>
@@ -68,8 +64,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdob1"
         [max]="maxDate"
-        formControlName="dobFormControl"
-      />
+        formControlName="dobFormControl" />
       <mat-datepicker-toggle matSuffix [for]="pickerdob1">
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdob1></mat-datepicker>
@@ -78,8 +73,7 @@
         *ngIf="
           beneficiaryForms.get('dobFormControl')?.touched &&
           beneficiaryForms.get('dobFormControl')?.errors
-        "
-      >
+        ">
         {{ "form_date_warning" | translate }}
       </mat-error>
     </mat-form-field>
@@ -98,61 +92,47 @@
       <mat-select
         class="list_style"
         matNativeControl
-        formControlName="relationFormControl"
-      >
+        formControlName="relationFormControl">
         <mat-option
           *ngFor="
             let relationship of relationShips;
             trackBy: relationshipTrackBy
           "
           class="list_style"
-          [value]="relationship.value"
-        >
+          [value]="relationship.value">
           {{ relationship.label | translate }}
         </mat-option>
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field
-      class="col-md-3"
-      appearance="fill"
-    >
+    <mat-form-field class="col-md-3" appearance="fill">
       <mat-label>{{ "benf_per" | translate }}</mat-label>
       <input
         matInput
         [maxlength]="3"
         (ngModelChange)="handlePercentValidations($event)"
         formControlName="percentageOfDistribution"
-        type="number"
-      />
+        type="number" />
       <mat-error
         *ngIf="
           beneficiaryForms.get('percentageOfDistribution')?.touched &&
           beneficiaryForms.get('percentageOfDistribution')?.errors
-        "
-      >
+        ">
         {{ "percentage_warning" | translate }}
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field
-      class="col-md-3 flex-fill"
-      appearance="fill"
-    >
+    <mat-form-field class="col-md-3 flex-fill" appearance="fill">
       <mat-label>{{ "email" | translate }}</mat-label>
       <input
         #txtEmail
         class="field"
         matInput
         type="email"
-        formControlName="emailFormControl"
-      />
+        formControlName="emailFormControl" />
     </mat-form-field>
 
-    <mat-form-field
-      class="col-md-3 flex-fill"
-      appearance="fill"
-    >
+    <mat-form-field class="col-md-3 flex-fill" appearance="fill">
       <mat-label>{{ "phno" | translate }}</mat-label>
       <input
         #txtPhoneNumber
@@ -161,14 +141,12 @@
         matInput
         maxlength="10"
         minlength="10"
-        type="text"
-      />
+        type="text" />
       <mat-error
         *ngIf="
           beneficiaryForms.get('phoneFormControl')?.touched &&
           beneficiaryForms.get('phoneFormControl')?.errors
-        "
-      >
+        ">
         {{ "phone_number_warning" | translate }}
       </mat-error>
     </mat-form-field>
@@ -179,19 +157,16 @@
       mat-flat-button
       class="Cancel col-md-1"
       style="margin-top: 5%"
-      (click)="OnCancel()"
-    >
-    {{ "cancel" | translate }}
+      (click)="OnCancel()">
+      {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
       class="add col-md-1"
       style="margin-top: 5%"
       [disabled]="beneficiaryForms.invalid"
-      (click)="onSubmited()"
-    >
-    {{ "add" | translate }}
-      
+      (click)="onSubmited()">
+      {{ "add" | translate }}
     </button>
   </div>
 </form>

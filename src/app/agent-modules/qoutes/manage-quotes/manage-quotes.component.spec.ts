@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ManageQuotesComponent } from './manage-quotes.component';
+import { ManageQuotesComponent } from "./manage-quotes.component";
 
-describe('ManageQuotesComponent', () => {
+describe("ManageQuotesComponent", () => {
   let component: ManageQuotesComponent;
   let fixture: ComponentFixture<ManageQuotesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ManageQuotesComponent ]
-    })
-    .compileComponents();
+      declarations: [ManageQuotesComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('ManageQuotesComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

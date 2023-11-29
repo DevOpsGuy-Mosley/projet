@@ -21,55 +21,55 @@ const routes: Routes = [
         loadChildren: () =>
           import("./agent-admin/agent-admin.module").then(
             m => m.AgentAdminModule
-          )
+          ),
       },
       {
         path: "Dashboard",
         loadChildren: () =>
           import("./agent-dashboard/agent-dashboard.module").then(
             m => m.AgentDashboardModule
-          )
+          ),
       },
       {
         path: "CustomerZone",
         loadChildren: () =>
           import("./customer-zone/customer-zone.module").then(
             m => m.CustomerZoneModule
-          )
+          ),
       },
       {
         path: "AgentCorner",
         loadChildren: () =>
           import("./agent-corner/agent-corner.module").then(
             m => m.AgentCornerModule
-          )
+          ),
       },
       {
         path: "Claims",
         loadChildren: () =>
-          import("./claims/claims.module").then(m => m.ClaimsModule)
+          import("./claims/claims.module").then(m => m.ClaimsModule),
       },
       {
         path: "Quotes",
         loadChildren: () =>
-          import("./qoutes/qoutes.module").then(m => m.QoutesModule)
+          import("./qoutes/qoutes.module").then(m => m.QoutesModule),
       },
       {
         path: "Leads",
         loadChildren: () =>
-          import("./leads/leads.module").then(m => m.LeadsModule)
+          import("./leads/leads.module").then(m => m.LeadsModule),
       },
       {
         path: "Policies",
         loadChildren: () =>
-          import("./policies/policies.module").then(m => m.PoliciesModule)
+          import("./policies/policies.module").then(m => m.PoliciesModule),
       },
       {
         path: "PunctualPayment",
         loadChildren: () =>
           import("./punctual-payment/punctual-payment.module").then(
             m => m.PunctualPaymentModule
-          )
+          ),
       },
       //Products
       {
@@ -77,35 +77,35 @@ const routes: Routes = [
         loadChildren: () =>
           import("../agent-modules/products/products.module").then(
             m => m.ProductsModule
-          )
+          ),
       },
       {
         path: "Payment/PayAtAgent",
         component: CstmzoneCstmpayatagentComponent,
-        canActivate: [PaymenttabGuard]
+        canActivate: [PaymenttabGuard],
       },
 
       //FAQ
       {
         path: "FAQ",
-        component: FaqNameListComponent
+        component: FaqNameListComponent,
       },
       {
         path: "FAQDetails",
-        component: FaqComponent
+        component: FaqComponent,
       },
       //Leads
 
       {
         path: "Error500Pages",
-        component: Error500PagesComponent
-      }
-    ]
-  }
+        component: Error500PagesComponent,
+      },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AgentModulesRoutingModule {}

@@ -1,11 +1,6 @@
 import { DatePipe } from "@angular/common";
-import { Component, OnInit, TrackByFunction } from "@angular/core";
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators
-} from "@angular/forms";
+import { Component, TrackByFunction } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -15,13 +10,13 @@ import {
   Files,
   GetPolicyContractnoLifeReq,
   LifeSubscriptionRequest,
-  Payment
+  Payment,
 } from "&app/agent-modules/models/subscriptionDS";
 
 @Component({
   selector: "app-quote-mngquote-buy-benfdtls-addpopup",
   templateUrl: "./quote-mngquote-buy-benfdtls-addpopup.component.html",
-  styleUrls: ["./quote-mngquote-buy-benfdtls-addpopup.component.scss"]
+  styleUrls: ["./quote-mngquote-buy-benfdtls-addpopup.component.scss"],
 })
 export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
   payment: Payment = {
@@ -29,7 +24,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     amount: 0,
     date: "",
     status: "",
-    channelCode: ""
+    channelCode: "",
   };
   arbeneficiary: Beneficiary[] = [];
   lifeSubscriptionRequest: LifeSubscriptionRequest = {
@@ -47,20 +42,20 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     insureds: [],
     beneficiaries: this.arbeneficiary,
     payment: this.payment,
-    representativeAgentCode: ""
+    representativeAgentCode: "",
   };
 
   file: Files[] = [
     {
       content: "",
       doctype: 0,
-      name: ""
-    }
+      name: "",
+    },
   ];
 
   buypolicyDocuments: BuypolicyDocuments = {
     files: this.file,
-    sign: ""
+    sign: "",
   };
   getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
     customerEmail: "",
@@ -68,11 +63,11 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     buypolicyDocuments: this.buypolicyDocuments,
     subscriptionProductType: 0,
     lifeSubscriptionRequest: this.lifeSubscriptionRequest,
-    quoteid: ""
+    quoteid: "",
   };
 
   productcode: string;
-  hideRequired: boolean = true;
+  hideRequired = true;
   beneficiaryForms: FormGroup;
   maxDate: Date = new Date();
 
@@ -95,7 +90,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     { value: "R016", label: "nephew" },
     { value: "R017", label: "g_daughter" },
     { value: "R018", label: "g_son" },
-    { value: "R019", label: "othr" }
+    { value: "R019", label: "othr" },
   ];
 
   constructor(
@@ -125,9 +120,9 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
       phone: this.beneficiaryForms.value.phoneFormControl,
       email: this.beneficiaryForms.value.emailFormControl,
       birthdate: birthdate,
-      percentageOfDistribution: this.beneficiaryForms.value
-        .percentageOfDistribution,
-      relationshipCode: this.beneficiaryForms.value.relationFormControl
+      percentageOfDistribution:
+        this.beneficiaryForms.value.percentageOfDistribution,
+      relationshipCode: this.beneficiaryForms.value.relationFormControl,
     };
 
     if (sessionStorage.getItem("arbenificiarylife") != null) {
@@ -146,12 +141,16 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
   }
 
   handlePercentValidations(event: number) {
-   const percentMax= 100
+    const percentMax = 100;
     if (event > percentMax) {
-    this.beneficiaryForms?.get("percentageOfDistribution")?.setErrors([Validators.required]);
-  } else {
-    this.beneficiaryForms?.get("percentageOfDistribution")?.updateValueAndValidity();
-  }
+      this.beneficiaryForms
+        ?.get("percentageOfDistribution")
+        ?.setErrors([Validators.required]);
+    } else {
+      this.beneficiaryForms
+        ?.get("percentageOfDistribution")
+        ?.updateValueAndValidity();
+    }
   }
 
   OnCancel() {
@@ -165,14 +164,12 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
       genderFormControl: ["", Validators.required],
       dobFormControl: ["", Validators.required],
       relationFormControl: ["", Validators.required],
-      percentageOfDistribution: [
-        "",Validators.required
-      ],
+      percentageOfDistribution: ["", Validators.required],
       emailFormControl: ["", [Validators.required, Validators.email]],
       phoneFormControl: [
         "",
-        [Validators.required, Validators.pattern("[0-9]\\d{9}")]
-      ]
+        [Validators.required, Validators.pattern("[0-9]\\d{9}")],
+      ],
     });
   }
 }

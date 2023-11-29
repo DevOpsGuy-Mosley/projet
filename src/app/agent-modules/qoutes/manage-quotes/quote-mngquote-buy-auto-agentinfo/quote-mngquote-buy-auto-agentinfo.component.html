@@ -5,16 +5,14 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="agentInfoForms"
-    >
+      formGroupName="agentInfoForms">
       <mat-label>{{ "agnt_cde" | translate }}</mat-label>
       <input
         matInput
         readonly
         type="text"
         placeholder="{{ 'type_here' | translate }}"
-        formControlName="txtAgentcode"
-      />
+        formControlName="txtAgentcode" />
     </mat-form-field>
   </div>
 
@@ -24,9 +22,7 @@
       matStepperNext
       class="nextbtn col-md-1"
       style="margin-top: 5%"
-      [disabled]="quoteAutoSteperForms.get('agentInfoForms')?.invalid"
-
-    >
+      [disabled]="quoteAutoSteperForms.get('agentInfoForms')?.invalid">
       {{ "next" | translate }}
     </button>
   </div>

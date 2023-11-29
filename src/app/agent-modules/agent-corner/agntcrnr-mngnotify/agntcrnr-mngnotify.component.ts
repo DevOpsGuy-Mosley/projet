@@ -1,32 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
 
 @Component({
-  selector: 'app-agntcrnr-mngnotify',
-  templateUrl: './agntcrnr-mngnotify.component.html',
-  styleUrls: ['./agntcrnr-mngnotify.component.scss']
+  selector: "app-agntcrnr-mngnotify",
+  templateUrl: "./agntcrnr-mngnotify.component.html",
+  styleUrls: ["./agntcrnr-mngnotify.component.scss"],
 })
 export class AgntcrnrMngnotifyComponent implements OnInit {
+  constructor() {}
 
- 
+  ngOnInit(): void {}
 
-  constructor() { }
+  onClickSearch() {}
 
-  ngOnInit(): void {
-  }
+  SelectUnselectAll() {}
 
-  onClickSearch(){
-    
- 
-  }
-
-
-
-  SelectUnselectAll(){
-
-  }
-
-  checkingCheckboxValues(){
-
-  }
-
+  checkingCheckboxValues() {}
 }

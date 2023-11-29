@@ -1,31 +1,31 @@
-import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
-import { CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
-import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
-import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { DatePipe } from "@angular/common";
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-cstmzone-customerdtls-viewpopup',
-  templateUrl: './cstmzone-customerdtls-viewpopup.component.html',
-  styleUrls: ['./cstmzone-customerdtls-viewpopup.component.scss']
+  selector: "app-cstmzone-customerdtls-viewpopup",
+  templateUrl: "./cstmzone-customerdtls-viewpopup.component.html",
+  styleUrls: ["./cstmzone-customerdtls-viewpopup.component.scss"],
 })
 export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
-  hideRequired: boolean = true;
+  hideRequired = true;
   customerlist: CustomerDetails[] = [];
-  idDiapazon: string = '';
-  isSubmitedLoading: boolean = false;
-  viewCustomerForm:FormGroup
+  idDiapazon = "";
+  isSubmitedLoading = false;
+  viewCustomerForm: FormGroup;
 
   constructor(
     private CustomerService: CustomerServiceService,
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<any>,
     public datepipe: DatePipe,
-    public validateDateOfBirthService :ValidateDateOfBirthService,
+    public validateDateOfBirthService: ValidateDateOfBirthService
   ) {
-    this.handleViewCustomerForm()
+    this.handleViewCustomerForm();
   }
 
   ngOnInit() {
@@ -40,7 +40,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
           gender: element.gender,
           phone: element.phone,
           email: element.email,
-          birthdate: element.birthdate, 
+          birthdate: element.birthdate,
         });
       }
     });
@@ -50,22 +50,24 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
   }
 
-  handleSubmit(){ 
+  handleSubmit() {
     this.isSubmitedLoading = true;
-    this.CustomerService.updateCustomer(this.viewCustomerForm.value).subscribe((res)=>{
-      this.isSubmitedLoading = false;
-      this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
-    })
+    this.CustomerService.updateCustomer(this.viewCustomerForm.value).subscribe(
+      res => {
+        this.isSubmitedLoading = false;
+        this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
+      }
+    );
   }
 
-  handleViewCustomerForm(){
+  handleViewCustomerForm() {
     this.viewCustomerForm = this.formBuilder.group({
-      firstname:['',Validators.required],
-      lastname:['',Validators.required],
-      gender: ['',Validators.required],
-      birthdate: ['',Validators.required],
-      phone: ['',Validators.required],
-      email: ['',[Validators.required,Validators.email]]
+      firstname: ["", Validators.required],
+      lastname: ["", Validators.required],
+      gender: ["", Validators.required],
+      birthdate: ["", Validators.required],
+      phone: ["", Validators.required],
+      email: ["", [Validators.required, Validators.email]],
     });
   }
 }

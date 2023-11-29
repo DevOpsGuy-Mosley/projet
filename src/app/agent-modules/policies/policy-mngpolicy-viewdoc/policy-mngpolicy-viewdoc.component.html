@@ -1,62 +1,59 @@
 <div style="margin-top: 15px"></div>
 
 <div>
-    <div class="row m-0 flex-fill">
-        <h4 class="header">{{'fl_upld' | translate}}</h4>
+  <div class="row m-0 flex-fill">
+    <h4 class="header">{{ "fl_upld" | translate }}</h4>
+  </div>
+
+  <div class="row m-0 flex-fill">
+    <p class="description">{{ "file_upload_description" | translate }}</p>
+  </div>
+
+  <form [formGroup]="myFormViewDoc">
+    <div style="margin-left: 1.5em; margin-right: 1.5em">
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field class="col-lg-3" appearance="fill">
+          <mat-label>{{ "vehicle_reg_doc" | translate }}</mat-label>
+          <mat-toolbar>
+            <input matInput [value]="this.filename1" readonly name="File" />
+            <img src="assets/images/upload.svg" />
+          </mat-toolbar>
+          <input
+            type="file"
+            #uploadControl
+            id="fileControlInput"
+            (change)="onChangeVehicleDoc($event)"
+            formControlName="regdocFormControl" />
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill">
+          <mat-label>{{ "tax_certificate" | translate }}</mat-label>
+          <mat-toolbar>
+            <input matInput [value]="this.filename2" readonly name="File" />
+            <img src="assets/images/upload.svg" />
+          </mat-toolbar>
+          <input
+            type="file"
+            #uploadControl
+            id="fileControlInput"
+            (change)="onChangeTaxCert($event)"
+            formControlName="taxcertFormControl" />
+        </mat-form-field>
+
+        <mat-form-field class="col-lg-3" appearance="fill">
+          <mat-label>{{ "address_proof" | translate }}</mat-label>
+          <mat-toolbar>
+            <input matInput [value]="this.filename3" readonly name="File" />
+            <img src="assets/images/upload.svg" />
+          </mat-toolbar>
+          <input
+            type="file"
+            #uploadControl
+            id="fileControlInput"
+            (change)="onChangeAddressProof($event)"
+            formControlName="addressproofFormControl" />
+        </mat-form-field>
+      </div>
     </div>
-
-    <div class="row m-0 flex-fill">
-        <p class="description">{{'file_upload_description' | translate}}</p>
-    </div>
-
-    <form [formGroup]="myFormViewDoc">
-        <div style="margin-left: 1.5em;margin-right: 1.5em;">
-
-            <div class="row m-0 flex-fill" style="background-color:transparent">
-
-                <mat-form-field class="col-lg-3" appearance="fill">
-                    <mat-label>{{'vehicle_reg_doc' | translate}}</mat-label>
-                    <mat-toolbar>
-                        <input matInput [value]="this.filename1" readonly name="File" />
-                        <img src="assets/images/upload.svg" />
-
-                    </mat-toolbar>
-                    <input type="file" #uploadControl id="fileControlInput" (change)="onChangeVehicleDoc($event)"
-                        formControlName="regdocFormControl" />
-
-
-                </mat-form-field>
-
-                <mat-form-field class="col-lg-3" appearance="fill">
-                    <mat-label>{{'tax_certificate' | translate}}</mat-label>
-                    <mat-toolbar>
-                        <input matInput [value]="this.filename2" readonly name="File" />
-                        <img src="assets/images/upload.svg" />
-
-                    </mat-toolbar>
-                    <input type="file" #uploadControl id="fileControlInput" (change)="onChangeTaxCert($event)"
-                        formControlName="taxcertFormControl" />
-
-
-                </mat-form-field>
-
-
-                <mat-form-field class="col-lg-3" appearance="fill">
-                    <mat-label>{{'address_proof' | translate}}</mat-label>
-                    <mat-toolbar>
-                        <input matInput [value]="this.filename3" readonly name="File" />
-                        <img src="assets/images/upload.svg" />
-
-                    </mat-toolbar>
-                    <input type="file" #uploadControl id="fileControlInput" (change)="onChangeAddressProof($event)"
-                        formControlName="addressproofFormControl" />
-
-
-                </mat-form-field>
-
-            </div>
-
-        </div>
-
-    </form>
+  </form>
 </div>

@@ -1,10 +1,8 @@
 import { Errors } from "./commonDS";
 
-
 export interface AZProductSubConcludeReq {
-
-  customerEmail: string,
-  quoteID: string
+  customerEmail: string;
+  quoteID: string;
 }
 
 export interface AZProductSubConcludeResp {

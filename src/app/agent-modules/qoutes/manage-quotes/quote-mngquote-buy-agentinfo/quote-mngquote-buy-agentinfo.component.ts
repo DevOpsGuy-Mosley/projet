@@ -1,22 +1,19 @@
-import { UserService } from '&app/@core/services/user-service';
-import { UserModule } from '&app/@shares';
-import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
+import { Component, Input, OnInit } from "@angular/core";
+import { FormGroup } from "@angular/forms";
 
 @Component({
-  selector: 'app-quote-mngquote-buy-agentinfo',
-  templateUrl: './quote-mngquote-buy-agentinfo.component.html',
-  styleUrls: ['./quote-mngquote-buy-agentinfo.component.scss'],
+  selector: "app-quote-mngquote-buy-agentinfo",
+  templateUrl: "./quote-mngquote-buy-agentinfo.component.html",
+  styleUrls: ["./quote-mngquote-buy-agentinfo.component.scss"],
 })
 export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
- 
   @Input() quoteManagerSteperForms: FormGroup;
 
   agentDtls: UserModule;
 
-  constructor(
-    private userService: UserService
-  ) {}
+  constructor(private userService: UserService) {}
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
@@ -24,20 +21,20 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
   }
 
   initializeForm() {
-    this.quoteManagerSteperForms.get('agentInfoForms')?.setValue({
-      agentcode: this.agentDtls.codedp ?? '',
+    this.quoteManagerSteperForms.get("agentInfoForms")?.setValue({
+      agentcode: this.agentDtls.codedp ?? "",
     });
   }
 
   fnAgentInfo() {
     this.quoteManagerSteperForms
-      .get('agentInfoForms')
-      ?.get('agentcode')
+      .get("agentInfoForms")
+      ?.get("agentcode")
       ?.markAsTouched();
 
     this.quoteManagerSteperForms
-      .get('agentInfoForms')
-      ?.get('agentcode')
+      .get("agentInfoForms")
+      ?.get("agentcode")
       ?.updateValueAndValidity();
   }
 }

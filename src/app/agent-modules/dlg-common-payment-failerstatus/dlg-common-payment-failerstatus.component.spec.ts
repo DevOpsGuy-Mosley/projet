@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { DlgCommonPaymentFailerstatusComponent } from './dlg-common-payment-failerstatus.component';
+import { DlgCommonPaymentFailerstatusComponent } from "./dlg-common-payment-failerstatus.component";
 
-describe('DlgCommonPaymentFailerstatusComponent', () => {
+describe("DlgCommonPaymentFailerstatusComponent", () => {
   let component: DlgCommonPaymentFailerstatusComponent;
   let fixture: ComponentFixture<DlgCommonPaymentFailerstatusComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DlgCommonPaymentFailerstatusComponent ]
-    })
-    .compileComponents();
+      declarations: [DlgCommonPaymentFailerstatusComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('DlgCommonPaymentFailerstatusComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

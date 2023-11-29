@@ -3,38 +3,38 @@ import {
   GarantiesSelected,
   AsstandEqSelected,
   ViewAutoQuoteResp,
-} from '&app/agent-modules/models/NonLifeQuoteDs';
-import { Errors } from '&app/agent-modules/models/commonDS';
-import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+} from "&app/agent-modules/models/NonLifeQuoteDs";
+import { Errors } from "&app/agent-modules/models/commonDS";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl } from "@angular/forms";
 
 @Component({
-  selector: 'app-quote-mngquote-view-auto',
-  templateUrl: './quote-mngquote-view-auto.component.html',
-  styleUrls: ['./quote-mngquote-view-auto.component.scss'],
+  selector: "app-quote-mngquote-view-auto",
+  templateUrl: "./quote-mngquote-view-auto.component.html",
+  styleUrls: ["./quote-mngquote-view-auto.component.scss"],
 })
 export class QuoteMngquoteViewAutoComponent implements OnInit {
-  autoCalculation: boolean = false;
-  totalAmount: number = 0;
+  autoCalculation = false;
+  totalAmount = 0;
 
   slctedSubscrptionRadioBtn: string;
   slctedAssitanceRadioBtn: string;
 
   inptsMotor: InputsMotor = {
-    profession: '',
-    energie: '',
-    motorPower: '',
-    legalQuality: '',
-    dmc: '',
+    profession: "",
+    energie: "",
+    motorPower: "",
+    legalQuality: "",
+    dmc: "",
     valeurNeuve: 0,
     valeurVenale: 0,
     numberSeats: 0,
-    typeClient: '',
-    seniority: '',
+    typeClient: "",
+    seniority: "",
     periodicity: 0,
-    effectiveDate: '',
-    authorClaim: '',
+    effectiveDate: "",
+    authorClaim: "",
   };
   garantiesSelected: GarantiesSelected = {
     publicliability: false,
@@ -54,10 +54,10 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
     asstnceSelectedType: 0,
   };
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: '',
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
   };
 
   viewAutoQuoteResp: ViewAutoQuoteResp = {
@@ -85,8 +85,8 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
   replacemnetVehicle: boolean;
 
   FGviewAutoQuote = this.formBuilder.group({
-    radSubscriptionmodl: new FormControl({ value: '', disabled: true }),
-    radAssistanceType: new FormControl({ value: '', disabled: true }),
+    radSubscriptionmodl: new FormControl({ value: "", disabled: true }),
+    radAssistanceType: new FormControl({ value: "", disabled: true }),
   });
 
   constructor(
@@ -95,18 +95,18 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.viewAutoQuoteResp = this.quoteservice.getAutoQuoteDetails();
+    this.viewAutoQuoteResp = this.quoteservice.getAutoQuoteDetails()!;
     if (this.viewAutoQuoteResp.formulatype == 0) {
       this.FGviewAutoQuote.patchValue({
-        radSubscriptionmodl: 'All Risk',
+        radSubscriptionmodl: "All Risk",
       });
     } else if (this.viewAutoQuoteResp.formulatype == 1) {
       this.FGviewAutoQuote.patchValue({
-        radSubscriptionmodl: 'Simple Third Party',
+        radSubscriptionmodl: "Simple Third Party",
       });
     } else if (this.viewAutoQuoteResp.formulatype == 2) {
       this.FGviewAutoQuote.patchValue({
-        radSubscriptionmodl: 'Third Party Full',
+        radSubscriptionmodl: "Third Party Full",
       });
     }
     this.totalAmount = this.viewAutoQuoteResp.totalPayPremium;
@@ -131,25 +131,25 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
 
     if (this.viewAutoQuoteResp.selectedAsstandEq.asstnceSelectedType == 0) {
       this.FGviewAutoQuote.patchValue({
-        radAssistanceType: 'Rescue',
+        radAssistanceType: "Rescue",
       });
     } else if (
       this.viewAutoQuoteResp.selectedAsstandEq.asstnceSelectedType == 1
     ) {
       this.FGviewAutoQuote.patchValue({
-        radAssistanceType: 'Oxygen',
+        radAssistanceType: "Oxygen",
       });
     } else if (
       this.viewAutoQuoteResp.selectedAsstandEq.asstnceSelectedType == 2
     ) {
       this.FGviewAutoQuote.patchValue({
-        radAssistanceType: 'Zen',
+        radAssistanceType: "Zen",
       });
     } else if (
       this.viewAutoQuoteResp.selectedAsstandEq.asstnceSelectedType == 3
     ) {
       this.FGviewAutoQuote.patchValue({
-        radAssistanceType: 'Relax',
+        radAssistanceType: "Relax",
       });
     }
   }

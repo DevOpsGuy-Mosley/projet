@@ -1,76 +1,78 @@
-.form-container{
-    .header-container{
-        background-color: transparent;
-        .header{
-            margin-bottom: 25px;
-        }
+.form-container {
+  .header-container {
+    background-color: transparent;
+    .header {
+      margin-bottom: 25px;
+    }
+  }
+
+  .check-box-container {
+    margin-top: 30px !important;
+  }
+  .button-group {
+    margin-top: 10px;
+    .cancelbtn {
+      color: white;
+      background-color: #017d8c;
+      // margin-left: 80em;
+      margin-top: 30px;
+      height: 33px !important;
+      font-size: 12px;
+      font-family: "AllianzNeo-Light";
+      overflow: hidden;
+      width: 12%;
     }
 
-.check-box-container{
-  margin-top: 30px !important;
-}
-    .button-group{
-        margin-top: 10px;
-        .cancelbtn {
-            color: white;
-            background-color: #017d8c;
-            // margin-left: 80em;
-            margin-top: 30px;
-            height: 33px !important;
-            font-size: 12px;
-            font-family: "AllianzNeo-Light";
-            overflow: hidden;
-            width: 12%;
-          }
-          
-          .submitbtn {
-            background-color: #017d8c;
-            color: white;
-            margin-left: 1.5em;
-            margin-top: 30px;
-            height: 33px !important;
-            font-size: 12px;
-            font-family: "AllianzNeo-Light";
-            overflow: hidden;
-            width: 12%;
-          }
+    .submitbtn {
+      background-color: #017d8c;
+      color: white;
+      margin-left: 1.5em;
+      margin-top: 30px;
+      height: 33px !important;
+      font-size: 12px;
+      font-family: "AllianzNeo-Light";
+      overflow: hidden;
+      width: 12%;
     }
+  }
 }
 
 ::ng-deep {
-    .mat-form-field .mat-form-field-flex {
-      background-color: transparent;
-      font-family: "AllianzNeo-Light";
-      font-weight: 700;
-      margin-top: 0.5em;
-      font-size: 13px;
-    }
-    .mat-form-field-appearance-fill .mat-form-field-flex {
-      border-radius: 4px 4px 0 0 !important;
-      padding: 0.75em 0.75em 0 0 !important;
-    }
-
-    .mat-checkbox-frame {
-        border-color: #017d8c; 
-      }
+  .mat-form-field .mat-form-field-flex {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
+    font-size: 13px;
+  }
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    padding: 0.75em 0.75em 0 0 !important;
   }
 
-  @keyframes spinner {
-    to {transform: rotate(360deg);}
+  .mat-checkbox-frame {
+    border-color: #017d8c;
   }
-  
-  .spinner:before {
-    content: '';
-    box-sizing: border-box;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 20px;
-    height: 20px;
-    margin-top: -10px;
-    margin-left: -10px;
-    border-radius: 50%;
-    border: 2px solid #ffffff;
-    border-top-color: #000000;
-    animation: spinner .8s linear infinite;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
   }
+}
+
+.spinner:before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  border-top-color: #000000;
+  animation: spinner 0.8s linear infinite;
+}

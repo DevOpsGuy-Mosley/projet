@@ -1,39 +1,39 @@
-import { CurrencyPipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
-import { DatePipe } from '@angular/common';
-import { Errors, Gender } from '&app/agent-modules/models/commonDS';
+import { CurrencyPipe } from "@angular/common";
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl } from "@angular/forms";
+import { DatePipe } from "@angular/common";
+import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import {
   QuoteReferenceValues,
   AZAssurProductQouteCalcs,
   LifeQuoteCalcinputs,
   LifeQuoteCalcResponseValues,
-} from '&app/agent-modules/models/LifeQuoteCalcDS';
-import { ViewLifeQuoteResp } from '&app/agent-modules/models/QuotesDS';
-import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
+} from "&app/agent-modules/models/LifeQuoteCalcDS";
+import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 @Component({
-  selector: 'app-quote-mngquote-view-retraite',
-  templateUrl: './quote-mngquote-view-retraite.component.html',
-  styleUrls: ['./quote-mngquote-view-retraite.component.scss'],
+  selector: "app-quote-mngquote-view-retraite",
+  templateUrl: "./quote-mngquote-view-retraite.component.html",
+  styleUrls: ["./quote-mngquote-view-retraite.component.scss"],
   providers: [DatePipe],
 })
 export class QuoteMngquoteViewRetraiteComponent implements OnInit {
-  exstpolicy: boolean = false;
+  exstpolicy = false;
 
-  radioselection: boolean = true;
+  radioselection = true;
 
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: '',
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
   };
   quoteReferenceValues: QuoteReferenceValues = {
     autoKey: 0,
-    productName: '',
+    productName: "",
     nUM_PROD: 0,
-    planName: '',
+    planName: "",
     nUM_REGIME: 0,
     tX_GEST: 0,
     tX_ACQ: 0,
@@ -54,16 +54,16 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
     productCode: 0,
     plansCode: 0,
     subscriptionType: 0,
-    date_simulation: '',
+    date_simulation: "",
     age_ret: 0,
     age_act: 0,
-    date_naissance: '',
+    date_naissance: "",
     apport: 0,
     cot_old: 0,
     cot_deces: 0,
     cot_new: 0,
-    terme: '',
-    date_deb_cot: '',
+    terme: "",
+    date_deb_cot: "",
     tx_charg: 0,
     tx_reval: 0,
     i_an: 0,
@@ -100,14 +100,14 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
     benafitsAmount: 0,
     curntMonthContribution: 0,
     newMonthContribution: 0,
-    dOB: '',
+    dOB: "",
     retirementAge: 0,
-    contributionStartDate: '',
+    contributionStartDate: "",
   };
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues = {
     gender: 0,
     subscriptionType: 0,
-    product: '',
+    product: "",
     plan: 0,
     curntContr: 0,
     newContr: 0,
@@ -122,7 +122,7 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
     actualAge: 0,
     remainingYears: 0,
     remainingMonths: 0,
-    termofcontract: '',
+    termofcontract: "",
     loadingrate: 0,
     revaluationrate: 0,
     benefitsContr: 0,
@@ -138,39 +138,39 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
   };
 
   viewLifeQuoteResp: ViewLifeQuoteResp = {
-    productcode: '',
-    plancode: '',
+    productcode: "",
+    plancode: "",
     lifeQuoteCalcObj: this.lifeQuoteCalcResponseValues,
     apistatus: false,
     apiErrorDtls: this.errors,
   };
 
   myFormRetraiteViewQuote = this.formBuilder.group({
-    productFormControl: new FormControl({ value: '', disabled: true }),
-    currentcontrbnFormControl: new FormControl({ value: '', disabled: true }),
-    newcontrbnFormControl: new FormControl({ value: '', disabled: true }),
-    difference1FormControl: new FormControl({ value: '', disabled: true }),
+    productFormControl: new FormControl({ value: "", disabled: true }),
+    currentcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+    newcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+    difference1FormControl: new FormControl({ value: "", disabled: true }),
     withcurrentcontrbnFormControl: new FormControl({
-      value: '',
+      value: "",
       disabled: true,
     }),
-    withnewcontrbnFormControl: new FormControl({ value: '', disabled: true }),
-    difference2FormControl: new FormControl({ value: '', disabled: true }),
+    withnewcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+    difference2FormControl: new FormControl({ value: "", disabled: true }),
     withcurrentcontrbn2FormControl: new FormControl({
-      value: '',
+      value: "",
       disabled: true,
     }),
-    withnewcontrbn2FormControl: new FormControl({ value: '', disabled: true }),
-    difference3FormControl: new FormControl({ value: '', disabled: true }),
-    genderFormControl: new FormControl({ value: '', disabled: true }),
-    ageFormControl: new FormControl({ value: '', disabled: true }),
-    termFormControl: new FormControl({ value: '', disabled: true }),
-    monthFormControl: new FormControl({ value: '', disabled: true }),
-    loadingFormControl: new FormControl({ value: '', disabled: true }),
-    revaluationFormControl: new FormControl({ value: '', disabled: true }),
-    contribnFormControl: new FormControl({ value: '', disabled: true }),
-    termcontFormControl: new FormControl({ value: '', disabled: true }),
-    accumulationFormControl: new FormControl({ value: '', disabled: true }),
+    withnewcontrbn2FormControl: new FormControl({ value: "", disabled: true }),
+    difference3FormControl: new FormControl({ value: "", disabled: true }),
+    genderFormControl: new FormControl({ value: "", disabled: true }),
+    ageFormControl: new FormControl({ value: "", disabled: true }),
+    termFormControl: new FormControl({ value: "", disabled: true }),
+    monthFormControl: new FormControl({ value: "", disabled: true }),
+    loadingFormControl: new FormControl({ value: "", disabled: true }),
+    revaluationFormControl: new FormControl({ value: "", disabled: true }),
+    contribnFormControl: new FormControl({ value: "", disabled: true }),
+    termcontFormControl: new FormControl({ value: "", disabled: true }),
+    accumulationFormControl: new FormControl({ value: "", disabled: true }),
   });
 
   constructor(
@@ -182,7 +182,7 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.viewLifeQuoteResp = this.quoteservice.getLifeQuoteDetails();
+    this.viewLifeQuoteResp = this.quoteservice.getLifeQuoteDetails()!;
 
     console.log(this.viewLifeQuoteResp);
 
@@ -192,24 +192,24 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 0
     ) {
       this.exstpolicy = true;
-      let gender: string = '';
+      let gender = "";
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
-        gender = 'Masculin';
+        gender = "Masculin";
       } else if (
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female
       ) {
-        gender = 'Féminin';
+        gender = "Féminin";
       }
 
-      let remaining: string =
+      const remaining: string =
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears +
-        ' Ans ' +
+        " Ans " +
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths +
-        ' Mois ';
-      let loadingrate: string =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + ' % ';
-      let revaluationrate: string =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + ' % ';
+        " Mois ";
+      const loadingrate: string =
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + " % ";
+      const revaluationrate: string =
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + " % ";
 
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr) {
         this.myFormRetraiteViewQuote.patchValue(
@@ -217,12 +217,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             currentcontrbnFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -235,12 +235,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             newcontrbnFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -253,12 +253,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             difference1FormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -271,12 +271,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             withcurrentcontrbnFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -289,12 +289,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             withnewcontrbnFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -307,12 +307,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             difference2FormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -325,12 +325,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             withcurrentcontrbn2FormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -343,12 +343,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             withnewcontrbn2FormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -361,12 +361,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             difference3FormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -377,7 +377,7 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         this.myFormRetraiteViewQuote.patchValue({
           termcontFormControl: this.datePipe.transform(
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
-            'dd-MM-yyyy'
+            "dd-MM-yyyy"
           ),
         });
       }
@@ -406,24 +406,24 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
     ) {
       this.exstpolicy = false;
 
-      let gender: string = '';
+      let gender = "";
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
-        gender = 'Masculin';
+        gender = "Masculin";
       } else if (
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female
       ) {
-        gender = 'Féminin';
+        gender = "Féminin";
       }
 
-      let remaining: string =
+      const remaining: string =
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears +
-        ' Ans ' +
+        " Ans " +
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths +
-        ' Mois ';
-      let loadingrate: string =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + ' % ';
-      let revaluationrate: string =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + ' % ';
+        " Mois ";
+      const loadingrate: string =
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + " % ";
+      const revaluationrate: string =
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + " % ";
 
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr) {
         this.myFormRetraiteViewQuote.patchValue(
@@ -431,12 +431,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             contribnFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -449,12 +449,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             termFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -467,12 +467,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             accumulationFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -482,7 +482,7 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         this.myFormRetraiteViewQuote.patchValue({
           termcontFormControl: this.datePipe.transform(
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
-            'dd-MM-yyyy'
+            "dd-MM-yyyy"
           ),
         });
       }
@@ -499,27 +499,29 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         loadingFormControl: loadingrate,
         revaluationFormControl: revaluationrate,
       });
-    } else if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 1) {
+    } else if (
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 1
+    ) {
       this.exstpolicy = false;
       this.radioselection = false;
-      let gender: string = '';
+      let gender = "";
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
-        gender = 'Masculin';
+        gender = "Masculin";
       } else if (
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Female
       ) {
-        gender = 'Féminin';
+        gender = "Féminin";
       }
 
-      let remaining: string =
+      const remaining: string =
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears +
-        ' Ans ' +
+        " Ans " +
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingMonths +
-        ' Mois ';
-      let loadingrate: string =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + ' % ';
-      let revaluationrate: string =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + ' % ';
+        " Mois ";
+      const loadingrate: string =
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.loadingrate * 100 + " % ";
+      const revaluationrate: string =
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.revaluationrate * 100 + " % ";
 
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr) {
         this.myFormRetraiteViewQuote.patchValue(
@@ -527,12 +529,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             contribnFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -545,12 +547,12 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
             termFormControl: this.currencypipe.transform(
               this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -560,7 +562,7 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         this.myFormRetraiteViewQuote.patchValue({
           termcontFormControl: this.datePipe.transform(
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
-            'dd-MM-yyyy'
+            "dd-MM-yyyy"
           ),
         });
       }

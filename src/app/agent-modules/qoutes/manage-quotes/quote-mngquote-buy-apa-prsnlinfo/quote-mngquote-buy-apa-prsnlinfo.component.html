@@ -5,36 +5,31 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "pho_no" | translate }}</mat-label>
       <input
         matInput
         type="text"
         placeholder="{{ 'type_here' | translate }}"
-        formControlName="phoneFormControl"
-      />
+        formControlName="phoneFormControl" />
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "mail" | translate }}</mat-label>
       <input
         matInput
         type="text"
         placeholder="{{ 'type_here' | translate }}"
-        formControlName="mailFormControl"
-      />
+        formControlName="mailFormControl" />
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "gndr" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -42,22 +37,20 @@
       <mat-select
         class="list_style"
         matNativeControl
-        formControlName="genderFormControl"
-      >
-        <mat-option class="list_style" value="Male">{{
-          "ml" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Female">{{
-          "fml" | translate
-        }}</mat-option>
+        formControlName="genderFormControl">
+        <mat-option class="list_style" value="Male"
+          >{{ "ml" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Female"
+          >{{ "fml" | translate }}</mat-option
+        >
       </mat-select>
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "dob" | translate }}</mat-label>
       <input
         matInput
@@ -66,22 +59,19 @@
         autocomplete="off"
         [matDatepicker]="pickerdob"
         formControlName="dobFormControl"
-        [max]="maxDate"
-      />
+        [max]="maxDate" />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdob></mat-datepicker>
     </mat-form-field>
-
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "ntre_id_doc" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -89,41 +79,41 @@
       <mat-select
         class="list_style"
         matNativeControl
-        formControlName="iddocFormControl"
-      >
-        <mat-option class="list_style" value="National Identity">{{
-          "ntnl_id" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Identity certificate">{{
-          "id_ctfct" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Residence permit">{{
-          "rsdnc_prmt" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Passport">{{
-          "psprt" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Driving License">{{
-          "drvng_lincs" | translate
-        }}</mat-option>
+        formControlName="iddocFormControl">
+        <mat-option class="list_style" value="National Identity"
+          >{{ "ntnl_id" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Identity certificate"
+          >{{ "id_ctfct" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Residence permit"
+          >{{ "rsdnc_prmt" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Passport"
+          >{{ "psprt" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Driving License"
+          >{{ "drvng_lincs" | translate }}</mat-option
+        >
       </mat-select>
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "id_no" | translate }}</mat-label>
       <input
         matInput
         type="text"
         placeholder="{{ 'type_here' | translate }}"
-        formControlName="docnoFormControl"
-      />
+        formControlName="docnoFormControl" />
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" formGroupName="personalInfoForms">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="personalInfoForms">
       <mat-label>{{ "upld_id_doc" | translate }}</mat-label>
       <mat-toolbar>
         <input matInput [value]="this.iddocfilename" readonly name="File" />
@@ -133,8 +123,7 @@
         type="file"
         #uploadControl
         id="fileControlInput"
-        (change)="onChange($event)"
-      />
+        (change)="onChange($event)" />
     </mat-form-field>
 
     <div class="row m-0 flex-fill justify-content-end">
@@ -142,8 +131,7 @@
         mat-flat-button
         matStepperPrevious
         class="previousbtnview col-md-1"
-        style="margin-top: 5%"
-      >
+        style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
@@ -152,8 +140,7 @@
         class="nextbtn col-md-1"
         [disabled]="quoteApaSteperForms.get('personalInfoForms')?.invalid"
         style="margin-top: 5%"
-        (click)="handleSubmitPersonalInfos()"
-      >
+        (click)="handleSubmitPersonalInfos()">
         {{ "next" | translate }}
       </button>
     </div>

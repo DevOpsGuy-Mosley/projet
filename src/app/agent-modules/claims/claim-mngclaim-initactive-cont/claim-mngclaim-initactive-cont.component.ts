@@ -1,39 +1,28 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { Component } from "@angular/core";
+import { FormBuilder, FormControl } from "@angular/forms";
 
 @Component({
-  selector: 'app-claim-mngclaim-initactive-cont',
-  templateUrl: './claim-mngclaim-initactive-cont.component.html',
-  styleUrls: ['./claim-mngclaim-initactive-cont.component.scss']
+  selector: "app-claim-mngclaim-initactive-cont",
+  templateUrl: "./claim-mngclaim-initactive-cont.component.html",
+  styleUrls: ["./claim-mngclaim-initactive-cont.component.scss"],
 })
-export class ClaimMngclaimInitactiveContComponent implements OnInit {
+export class ClaimMngclaimInitactiveContComponent {
+  hideRequired = true;
 
-  hideRequired: boolean = true;
-
-  filename:string="Sélectionnez le fichier";
-  file: File; 
+  filename = "Sélectionnez le fichier";
+  file: File;
 
   myFormClaimInitClaimActiveCont = this.formBuilder.group({
-
-    contractnumFormControl: new FormControl(''),
-    productnameFormControl: new FormControl(''),
-    regFormControl: new FormControl(''),
-    vehiclebrandFormControl: new FormControl(''),
-   
-
+    contractnumFormControl: new FormControl(""),
+    productnameFormControl: new FormControl(""),
+    regFormControl: new FormControl(""),
+    vehiclebrandFormControl: new FormControl(""),
   });
 
-  constructor(private formBuilder: FormBuilder, private dialog: MatDialog) { }
+  constructor(private formBuilder: FormBuilder) {}
 
-  ngOnInit(): void {
-  }
-
-  
-  onChange(event:any) {
+  onChange(event: any) {
     this.file = event.target.files[0];
-    this.filename=this.file.name;
-}
-
-
+    this.filename = this.file.name;
+  }
 }

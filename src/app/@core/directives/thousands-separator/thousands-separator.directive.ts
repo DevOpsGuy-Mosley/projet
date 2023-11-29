@@ -1,12 +1,18 @@
-import { Directive, OnInit, ElementRef, HostListener, Input } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
-import { NgControl } from '@angular/forms';
-import { take } from 'rxjs/operators';
+import {
+  Directive,
+  OnInit,
+  ElementRef,
+  HostListener,
+  Input,
+} from "@angular/core";
+import { CurrencyPipe } from "@angular/common";
+import { NgControl } from "@angular/forms";
+import { take } from "rxjs/operators";
 
 @Directive({
-  selector: '[thousands-separator]'
+  selector: "[appThousandsSeparator]",
 })
-export class ThousandsSeparatorDirective implements OnInit  {
+export class ThousandsSeparatorDirective implements OnInit {
   // build the regex based on max pre decimal digits allowed
   private regexString(max?: number) {
     const maxStr = max ? `{0,${max}}` : `+`;
@@ -14,7 +20,7 @@ export class ThousandsSeparatorDirective implements OnInit  {
   }
   private digitRegex: RegExp;
   private setRegex(maxDigits?: number) {
-    this.digitRegex = new RegExp(this.regexString(maxDigits), 'g');
+    this.digitRegex = new RegExp(this.regexString(maxDigits), "g");
   }
   @Input()
   set maxDigits(maxDigits: number) {
@@ -31,23 +37,22 @@ export class ThousandsSeparatorDirective implements OnInit  {
     this.el = this.elementRef.nativeElement;
     this.setRegex();
   }
- 
 
   ngOnInit() {
     const abstractControl = this.control.control;
-    if (!!abstractControl) {
-      abstractControl.valueChanges.pipe(take(1)).subscribe((x) => {
+    if (abstractControl) {
+      abstractControl.valueChanges.pipe(take(1)).subscribe(x => {
         this.el.value = this.formatOnBlur(this.el.value, x);
       });
     }
   }
 
-  @HostListener('focus', ['$event.target.value'])
+  @HostListener("focus", ["$event.target.value"])
   onFocus(value: string) {
     this.el.value = this.formatOnFocus(value);
   }
 
-  @HostListener('blur', ['$event.target.value'])
+  @HostListener("blur", ["$event.target.value"])
   onBlur(value: string) {
     this.el.value = this.formatOnBlur(this.el.value, value);
   }
@@ -58,14 +63,14 @@ export class ThousandsSeparatorDirective implements OnInit  {
    * @returns
    */
   private formatOnFocus(value: string): string {
-    if (!value) return '';
-    let arrNumber = value.split(',');
+    if (!value) return "";
+    const arrNumber = value.split(",");
 
     if (arrNumber.length > 1) {
-      let decimal = Number(arrNumber[1]) > 0 ? `.${arrNumber[1]}` : ``;
-      value = `${arrNumber[0].replace(/\./g, '')}${decimal}`;
+      const decimal = Number(arrNumber[1]) > 0 ? `.${arrNumber[1]}` : ``;
+      value = `${arrNumber[0].replace(/\./g, "")}${decimal}`;
     } else {
-      value = `${arrNumber[0].replace(/\./g, '')}`;
+      value = `${arrNumber[0].replace(/\./g, "")}`;
     }
 
     return value;
@@ -78,25 +83,27 @@ export class ThousandsSeparatorDirective implements OnInit  {
    * @returns
    */
   private formatOnBlur(value: string, incognitValue: string): string {
-    if (!value) return '';
-    value = this.currencyPipe.transform(incognitValue, '', '') as string;
-    let arrNumber = value.split('.');
+    if (!value) return "";
+    value = this.currencyPipe.transform(incognitValue, "", "") as string;
+    const arrNumber = value.split(".");
 
     if (arrNumber.length > 1) {
-      value = `${arrNumber[0].replace(/,/g, '.')},${arrNumber[1]}`;
+      value = `${arrNumber[0].replace(/,/g, ".")},${arrNumber[1]}`;
     } else {
-      value = `${arrNumber[0].replace(/,/g, '.')}`;
+      value = `${arrNumber[0].replace(/,/g, ".")}`;
     }
 
     return value;
   }
 
   // variable to store last valid input
-  private lastValid = '';
-  @HostListener('input', ['$event'])
+  private lastValid = "";
+  @HostListener("input", ["$event"])
   onInput(event: any) {
     // on input, run regex to only allow certain characters and format
-    const cleanValue = (event.target.value.match(this.digitRegex) || []).join('');
+    const cleanValue = (event.target.value.match(this.digitRegex) || []).join(
+      ""
+    );
     if (cleanValue || !event.target.value) this.lastValid = cleanValue;
     this.el.value = cleanValue || this.lastValid;
   }

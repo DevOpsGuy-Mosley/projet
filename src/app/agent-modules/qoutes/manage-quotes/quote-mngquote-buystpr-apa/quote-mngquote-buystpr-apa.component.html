@@ -3,69 +3,73 @@
 <form
   class="form-container"
   id="quote-manager-steper-forms"
-  [formGroup]="quoteApaSteperForms"
->
+  [formGroup]="quoteApaSteperForms">
   <mat-horizontal-stepper
-  linear
+    linear
     #stepper
     [selectedIndex]="this.selectedIndex"
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
-  >
+    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
     <mat-step
-    formGroupName="agentInfoForms"
+      formGroupName="agentInfoForms"
       [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
-    label="{{ 'agnt_inf' | translate }}">
+      label="{{ 'agnt_inf' | translate }}">
       <app-quote-mngquote-buy-apa-agentinfo
-        [quoteApaSteperForms]="quoteApaSteperForms"
-      ></app-quote-mngquote-buy-apa-agentinfo>
+        [quoteApaSteperForms]="
+          quoteApaSteperForms
+        "></app-quote-mngquote-buy-apa-agentinfo>
     </mat-step>
 
-    <mat-step 
-    formGroupName="agentInfoForms"
+    <mat-step
+      formGroupName="agentInfoForms"
       [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
-    label="{{ 'prsnl_inf' | translate }}">
+      label="{{ 'prsnl_inf' | translate }}">
       <app-quote-mngquote-buy-apa-prsnlinfo
-      [quoteApaSteperForms]="quoteApaSteperForms"
-      ></app-quote-mngquote-buy-apa-prsnlinfo>
+        [quoteApaSteperForms]="
+          quoteApaSteperForms
+        "></app-quote-mngquote-buy-apa-prsnlinfo>
     </mat-step>
 
     <mat-step
-    formGroupName="agentInfoForms"
+      formGroupName="agentInfoForms"
       [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
-    label="{{ 'cntrct_dtls' | translate }}">
+      label="{{ 'cntrct_dtls' | translate }}">
       <app-quote-mngquote-buy-apa-contdtls
-      [quoteApaSteperForms]="quoteApaSteperForms"
-      ></app-quote-mngquote-buy-apa-contdtls>
+        [quoteApaSteperForms]="
+          quoteApaSteperForms
+        "></app-quote-mngquote-buy-apa-contdtls>
     </mat-step>
 
-    <mat-step 
-    formGroupName="agentInfoForms"
-      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
-    label="{{ 'bnfishry_dtls' | translate }}">
-      <app-quote-mngquote-buy-apa-benfdtls
-      [quoteApaSteperForms]="quoteApaSteperForms"
-        (handleSumaryInitialValue)="handleSumaryInitialValue()"
-      ></app-quote-mngquote-buy-apa-benfdtls>
-    </mat-step>
-
-    <mat-step 
-    formGroupName="agentInfoForms"
-      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
-    label="{{ 'sumary' | translate }}">
-      <app-quote-mngquote-buy-apa-summary
-      [quoteApaSteperForms]="quoteApaSteperForms"
-        (AcceptEvent)="Checkaccept($event)"
-        (handleSumaryInitialValue)="handleSumaryInitialValue()"
-      ></app-quote-mngquote-buy-apa-summary>
-    </mat-step>
-    
     <mat-step
-    formGroupName="agentInfoForms"
-    [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
-    label="{{ 'payment' | translate }}">
+      formGroupName="agentInfoForms"
+      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+      label="{{ 'bnfishry_dtls' | translate }}">
+      <app-quote-mngquote-buy-apa-benfdtls
+        [quoteApaSteperForms]="quoteApaSteperForms"
+        (handleSumaryInitialValue)="
+          handleSumaryInitialValue()
+        "></app-quote-mngquote-buy-apa-benfdtls>
+    </mat-step>
+
+    <mat-step
+      formGroupName="agentInfoForms"
+      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+      label="{{ 'sumary' | translate }}">
+      <app-quote-mngquote-buy-apa-summary
+        [quoteApaSteperForms]="quoteApaSteperForms"
+        (AcceptEvent)="Checkaccept($event)"
+        (handleSumaryInitialValue)="
+          handleSumaryInitialValue()
+        "></app-quote-mngquote-buy-apa-summary>
+    </mat-step>
+
+    <mat-step
+      formGroupName="agentInfoForms"
+      [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
+      label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-paysummary
-      [quoteApaSteperForms]="quoteApaSteperForms"
-      ></app-quote-mngquote-buy-paysummary>
+        [quoteApaSteperForms]="
+          quoteApaSteperForms
+        "></app-quote-mngquote-buy-paysummary>
     </mat-step>
   </mat-horizontal-stepper>
 </form>

@@ -5,17 +5,17 @@ import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class ApiService {
   url: string = environment.serverUrl;
 
   constructor(private http: HttpClient) {}
 
-  _get(endpoint: string, params?: any, reqOpts?: any):Observable<any> {
+  _get(endpoint: string, params?: any, reqOpts?: any): Observable<any> {
     if (!reqOpts) {
       reqOpts = {
-        params: new HttpParams()
+        params: new HttpParams(),
       };
     }
 

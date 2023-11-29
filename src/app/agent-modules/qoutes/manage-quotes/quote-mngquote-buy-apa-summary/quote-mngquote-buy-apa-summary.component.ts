@@ -1,8 +1,7 @@
 import {
   NgSignaturePadOptions,
   SignaturePadComponent,
-} from '@almothafar/angular-signature-pad';
-import { CurrencyPipe } from '@angular/common';
+} from "@almothafar/angular-signature-pad";
 import {
   Component,
   EventEmitter,
@@ -11,16 +10,14 @@ import {
   OnInit,
   Output,
   ViewChild,
-} from '@angular/core';
-import {  FormGroup,
-  NG_VALUE_ACCESSOR,
-} from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { QuoteMngquoteBuyApaTermsComponent } from '../quote-mngquote-buy-apa-terms/quote-mngquote-buy-apa-terms.component';
-import { CustomerResp, CustomerDS } from '&app/agent-modules/models/CustomerDS';
-import { DocType } from '&app/agent-modules/models/InfoServiceDS';
-import { ViewapaQuoteResp } from '&app/agent-modules/models/QuotesDS';
-import { Beneficiary } from '&app/agent-modules/models/commonDS';
+} from "@angular/core";
+import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { QuoteMngquoteBuyApaTermsComponent } from "../quote-mngquote-buy-apa-terms/quote-mngquote-buy-apa-terms.component";
+import { CustomerResp, CustomerDS } from "&app/agent-modules/models/CustomerDS";
+import { DocType } from "&app/agent-modules/models/InfoServiceDS";
+import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
+import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import {
   Files,
   BuypolicyDocuments,
@@ -28,15 +25,14 @@ import {
   Payment,
   InputApa,
   GetPolicyContractnoApaReq,
-} from '&app/agent-modules/models/subscriptionDS';
-import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { UserModule } from '&app/@shares';
-import { UserService } from '&app/@core/services/user-service';
+} from "&app/agent-modules/models/subscriptionDS";
+import { UserModule } from "&app/@shares";
+import { UserService } from "&app/@core/services/user-service";
 
 @Component({
-  selector: 'app-quote-mngquote-buy-apa-summary',
-  templateUrl: './quote-mngquote-buy-apa-summary.component.html',
-  styleUrls: ['./quote-mngquote-buy-apa-summary.component.scss'],
+  selector: "app-quote-mngquote-buy-apa-summary",
+  templateUrl: "./quote-mngquote-buy-apa-summary.component.html",
+  styleUrls: ["./quote-mngquote-buy-apa-summary.component.scss"],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -46,12 +42,11 @@ import { UserService } from '&app/@core/services/user-service';
   ],
 })
 export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
-  @Input() quoteApaSteperForms:FormGroup
+  @Input() quoteApaSteperForms: FormGroup;
 
   @Output() EditEvent = new EventEmitter<number>();
   @Output() AcceptEvent = new EventEmitter<boolean>();
-  @ViewChild('signature')
-
+  @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
   public signaturePadOptions: NgSignaturePadOptions = {
     minWidth: 5,
@@ -61,26 +56,25 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
 
   public _signature: any = null;
 
-  public propagateChange: Function;
-  signselection: string = '1';
-
+  public propagateChange: any;
+  signselection = "1";
 
   agentDtls: UserModule;
   file: Files[] = [
     {
-      content: '',
+      content: "",
       doctype: 0,
-      name: '',
+      name: "",
     },
   ];
 
   buypolicyDocuments: BuypolicyDocuments = {
     files: this.file,
-    sign: '',
+    sign: "",
   };
   apaUnderwriter: ApaUnderwriter = {
-    categorySP: '',
-    classSP: '',
+    categorySP: "",
+    classSP: "",
     deathCapital: 0,
     disabilityCapital: 0,
     medicalFees: 0,
@@ -91,46 +85,46 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     accessoryCompany: 0,
     tax: 0,
     premiumPaid: 0,
-    effectiveDate: '',
-    endDate: '',
-    cotationNumber: '',
-    ageSouscripteur: '',
+    effectiveDate: "",
+    endDate: "",
+    cotationNumber: "",
+    ageSouscripteur: "",
   };
   payment: Payment = {
-    paymentID: '',
+    paymentID: "",
     amount: 0,
-    date: '',
-    status: '',
-    channelCode: '',
+    date: "",
+    status: "",
+    channelCode: "",
   };
   inputApa: InputApa = {
-    email: '',
+    email: "",
     payment: this.payment,
     apaUnderwriter: this.apaUnderwriter,
-    sign: '',
-    typeBeneficiaire: '',
+    sign: "",
+    typeBeneficiaire: "",
     beneficiaries: [],
-    codeAgent: '',
+    codeAgent: "",
   };
 
   apinamerq: GetPolicyContractnoApaReq = {
-    customerEmail: '',
-    productCode: '',
+    customerEmail: "",
+    productCode: "",
     subscriptionProductType: 0,
     buypolicyDocuments: this.buypolicyDocuments,
     inputAPA: this.inputApa,
-    quoteid: '',
+    quoteid: "",
   };
 
   customerResp: CustomerResp;
   customerDS: CustomerDS;
-  signfilename: string = 'Sélectionnez le fichier';
+  signfilename = "Sélectionnez le fichier";
   idfile: Files;
   artblBenificiary: Beneficiary[] = [];
 
   viewapaQuoteResp: ViewapaQuoteResp;
-  sign: boolean = false;
-  upload: boolean = false;
+  sign = false;
+  upload = false;
 
   constructor(
     private dialog: MatDialog,
@@ -138,7 +132,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+    this.agentDtls = this.userService.getUserInfos();
   }
 
   btnEditAgntInfo() {
@@ -156,42 +150,41 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   }
 
   signuploadChange(event: any) {
-    let tempfile: Files = {
-      content: '',
+    const tempfile: Files = {
+      content: "",
       doctype: 0,
-      name: '',
+      name: "",
     };
     const file = event.target.files[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
       if (reader.result != null) {
-        tempfile.content = reader.result.toString() || '';
+        tempfile.content = reader.result.toString() || "";
       }
     };
 
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split('.').pop().toUpperCase()
+        event.target.files[0].name.split(".").pop().toUpperCase()
       ) || 0;
     tempfile.name = event.target.files[0].name;
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
 
     this.upload = true;
-
   }
 
   getFileType(type: string): DocType {
     const fileTypeMap: { [key: string]: DocType } = {
-      'CSV': DocType.XLS,
-      'XLS': DocType.XLS,
-      'XLSX': DocType.XLSX,
-      'PDF': DocType.PDF,
-      'JPG': DocType.JPG,
-      'PNG': DocType.PNG,
+      CSV: DocType.XLS,
+      XLS: DocType.XLS,
+      XLSX: DocType.XLSX,
+      PDF: DocType.PDF,
+      JPG: DocType.JPG,
+      PNG: DocType.PNG,
     };
-  
+
     return fileTypeMap[type] || 0;
   }
 
@@ -220,18 +213,8 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     this.propagateChange = fn;
   }
 
-  public registerOnTouched(): void {
-    // no-op
-  }
-
- 
-
-  public drawBegin(): void {}
-
-  public drawComplete(): void {}
-
-  public clear(): void {
-    this.signature = '';
+  public clear() {
+    this.signature = "";
   }
 
   signPadDraw(sign: any) {
@@ -254,22 +237,20 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   }
 
   handleSumaryDetails() {
-    const data = this.signaturePad.toDataURL('image/jpeg', 0.5);
-    if (this.signselection === '1') {
+    const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
+    if (this.signselection === "1") {
       this.apinamerq.inputAPA.sign = data;
-      this.quoteApaSteperForms.get('buySummaryForms')?.patchValue({
-        sign:data
-      })
-
-    }else {
+      this.quoteApaSteperForms.get("buySummaryForms")?.patchValue({
+        sign: data,
+      });
+    } else {
       this.apinamerq.inputAPA.sign = this.idfile.content;
-      this.quoteApaSteperForms.get('buySummaryForms')?.patchValue({
-        sign:this.idfile.content
-      })
+      this.quoteApaSteperForms.get("buySummaryForms")?.patchValue({
+        sign: this.idfile.content,
+      });
     }
-    this.apinamerq = JSON.parse(sessionStorage.getItem('apabuyreq') || '');
+    this.apinamerq = JSON.parse(sessionStorage.getItem("apabuyreq") || "");
 
-    sessionStorage.setItem('apabuyreq', JSON.stringify(this.apinamerq));
+    sessionStorage.setItem("apabuyreq", JSON.stringify(this.apinamerq));
   }
-
 }

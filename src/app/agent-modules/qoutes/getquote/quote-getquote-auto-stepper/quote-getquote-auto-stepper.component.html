@@ -2,21 +2,20 @@
 <div style="margin-top: 15px"></div>
 <mat-horizontal-stepper
   #stepper
-  style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
->
+  style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
   <mat-step label="{{ 'Sub_modl' | translate }}">
     <app-quote-getquote-auto-subscription
       (aftersubmit)="aftersubmit($event)"
-      (inputChanged)="CheckSubscpnValidity($event)"
-    ></app-quote-getquote-auto-subscription>
+      (inputChanged)="
+        CheckSubscpnValidity($event)
+      "></app-quote-getquote-auto-subscription>
     <div class="row m-0 flex-fill justify-content-end">
       <button
         mat-flat-button
-        *ngIf="this.subscpnstatus == true"
+        *ngIf="this.subscpnstatus === true"
         class="nextbtn col-md-1"
         style="margin-top: 5%"
-        (click)="SubmitSubscptn()"
-      >
+        (click)="SubmitSubscptn()">
         {{ "next" | translate }}
       </button>
       <button
@@ -24,8 +23,7 @@
         *ngIf="!this.subscpnstatus"
         class="nextbtn col-md-1"
         style="margin-top: 5%"
-        (click)="SubmitSubscptn()"
-      >
+        (click)="SubmitSubscptn()">
         {{ "next" | translate }}
       </button>
     </div>
@@ -37,8 +35,7 @@
         mat-flat-button
         matStepperPrevious
         class="previousbtnview col-md-1"
-        style="margin-top: 5%"
-      >
+        style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
@@ -47,8 +44,7 @@
         class="savebtn col-md-1"
         style="margin-top: 5%"
         [class.spinner]="isSubmitedLoading"
-        (click)="SaveQuote()"
-      >
+        (click)="SaveQuote()">
         {{ "save" | translate }}
       </button>
       <!-- <button mat-flat-button type="submit" class="savesharebtn col-md-1" style="margin-top: 5%;">{{'save_share' | translate}}</button> -->

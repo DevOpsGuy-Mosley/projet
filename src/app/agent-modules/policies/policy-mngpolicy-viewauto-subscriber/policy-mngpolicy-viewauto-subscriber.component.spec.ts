@@ -1,25 +1,26 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PolicyMngpolicyViewautoSubscriberComponent } from './policy-mngpolicy-viewauto-subscriber.component';
+import { PolicyMngpolicyViewautoSubscriberComponent } from "./policy-mngpolicy-viewauto-subscriber.component";
 
-describe('PolicyMngpolicyViewautoSubscriberComponent', () => {
+describe("PolicyMngpolicyViewautoSubscriberComponent", () => {
   let component: PolicyMngpolicyViewautoSubscriberComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewautoSubscriberComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PolicyMngpolicyViewautoSubscriberComponent ]
-    })
-    .compileComponents();
+      declarations: [PolicyMngpolicyViewautoSubscriberComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PolicyMngpolicyViewautoSubscriberComponent);
+    fixture = TestBed.createComponent(
+      PolicyMngpolicyViewautoSubscriberComponent
+    );
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

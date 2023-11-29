@@ -3,7 +3,7 @@ import {
   EventEmitter,
   Input,
   OnDestroy,
-  Output
+  Output,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
@@ -16,7 +16,7 @@ import {
   Payment,
   InputApa,
   GetPolicyContractnoApaReq,
-  BeneficiaryType
+  BeneficiaryType,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
@@ -24,18 +24,18 @@ import { CommonToasterService } from "&app/@core/services/toaster/common-toaster
 @Component({
   selector: "app-quote-mngquote-buy-apa-benfdtls",
   templateUrl: "./quote-mngquote-buy-apa-benfdtls.component.html",
-  styleUrls: ["./quote-mngquote-buy-apa-benfdtls.component.scss"]
+  styleUrls: ["./quote-mngquote-buy-apa-benfdtls.component.scss"],
 })
 export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
   @Output() handleSumaryInitialValue = new EventEmitter<boolean>();
   @Input() quoteApaSteperForms: FormGroup;
 
-  isBeneficiary: boolean = false;
+  isBeneficiary = false;
 
-  hideRequired: boolean = true;
+  hideRequired = true;
   buypolicyDocuments: BuypolicyDocuments = {
     files: [],
-    sign: ""
+    sign: "",
   };
   apaUnderwriter: ApaUnderwriter = {
     categorySP: "",
@@ -53,14 +53,14 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     effectiveDate: "",
     endDate: "",
     cotationNumber: "",
-    ageSouscripteur: ""
+    ageSouscripteur: "",
   };
   payment: Payment = {
     paymentID: "",
     amount: 0,
     date: "",
     status: "",
-    channelCode: ""
+    channelCode: "",
   };
   artblBenificiary: Beneficiary[] = [];
 
@@ -71,7 +71,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     sign: "",
     typeBeneficiaire: "",
     beneficiaries: [],
-    codeAgent: ""
+    codeAgent: "",
   };
 
   apinamerq: GetPolicyContractnoApaReq = {
@@ -80,7 +80,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     subscriptionProductType: 0,
     buypolicyDocuments: this.buypolicyDocuments,
     inputAPA: this.inputApa,
-    quoteid: ""
+    quoteid: "",
   };
   ngSelect = BeneficiaryType.LEGAL;
   isPercentageReached = false;
@@ -105,14 +105,16 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
   }
 
   onBeneficiaryAdded() {
-    let dialogRef = this.dialog.open(QuoteMngquoteBuyBenfdtlsAddpopupComponent);
+    const dialogRef = this.dialog.open(
+      QuoteMngquoteBuyBenfdtlsAddpopupComponent
+    );
 
     dialogRef.afterClosed().subscribe(() => {
       this.artblBenificiary = JSON.parse(
         sessionStorage.getItem("arbenificiarylife") || ""
       );
 
-      let beneficiarypercentage: number = 0;
+      let beneficiarypercentage = 0;
       this.artblBenificiary.forEach(element => {
         beneficiarypercentage += element.percentageOfDistribution;
       });
@@ -133,7 +135,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
       message:
         "Le Pourcentage du capitale à verser doit etre inferieur ou égale à 100 ",
       title: "Infos!",
-      type: "warning"
+      type: "warning",
     });
   }
 
@@ -141,7 +143,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     this.quoteBuyServiceService.setemail(email);
     this.quoteBuyServiceService.setfirstname(firstname);
     this.quoteBuyServiceService.setlastname(lastname);
-    let dialogRef = this.dialog.open(
+    const dialogRef = this.dialog.open(
       QuoteMngquoteBuyBenfdtlsEditpopupComponent
     );
 
@@ -149,7 +151,11 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
       this.artblBenificiary = JSON.parse(
         sessionStorage.getItem("arbenificiarylife") || ""
       );
-      let beneficiarypercentage: number = 0;
+      let beneficiarypercentage = 0;
+      this.artblBenificiary.forEach(element => {
+        beneficiarypercentage += element.percentageOfDistribution;
+      });
+
       if (beneficiarypercentage === 100) {
         this.isPercentageReached = false;
       } else {
@@ -168,7 +174,11 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
         this.artblBenificiary.splice(index, 1);
     });
 
-    let beneficiarypercentage: number = 0;
+    let beneficiarypercentage = 0;
+    this.artblBenificiary.forEach(element => {
+      beneficiarypercentage += element.percentageOfDistribution;
+    });
+
     if (beneficiarypercentage === 100) {
       this.isPercentageReached = false;
     } else {
@@ -193,7 +203,8 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     }
 
     this.apinamerq.inputAPA.beneficiaries = this.artblBenificiary;
-    this.apinamerq.inputAPA.typeBeneficiaire = this.quoteApaSteperForms.value.beneficiaryInfoForms.selctbenfFormControl;
+    this.apinamerq.inputAPA.typeBeneficiaire =
+      this.quoteApaSteperForms.value.beneficiaryInfoForms.selctbenfFormControl;
 
     sessionStorage.setItem("apabuyreq", JSON.stringify(this.apinamerq));
   }
@@ -206,7 +217,8 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     }
     this.apinamerq = JSON.parse(sessionStorage.getItem("apabuyreq") || "");
     this.apinamerq.inputAPA.beneficiaries = this.artblBenificiary;
-    this.apinamerq.inputAPA.typeBeneficiaire = this.quoteApaSteperForms.value.beneficiaryInfoForm.selctbenfFormControl;
+    this.apinamerq.inputAPA.typeBeneficiaire =
+      this.quoteApaSteperForms.value.beneficiaryInfoForm.selctbenfFormControl;
 
     sessionStorage.setItem("apabuyreq", JSON.stringify(this.apinamerq));
   }

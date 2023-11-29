@@ -1,5 +1,5 @@
-import { ApiService } from '&app/@core/services/api.service';
-import { Injectable } from '@angular/core';
+import { ApiService } from "&app/@core/services/api.service";
+import { Injectable } from "@angular/core";
 import {
   BehaviorSubject,
   Observable,
@@ -8,18 +8,17 @@ import {
   take,
   tap,
   throwError,
-} from 'rxjs';
-import { CountryModel } from '../models/country.model';
-import { CustomerDS } from '../models/CustomerDS';
+} from "rxjs";
+import { CountryModel } from "../models/country.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class CountriesService {
   countriesSuject = new BehaviorSubject<CountryModel[]>([]);
   countries$: Observable<CountryModel[]> = this.countriesSuject.asObservable();
 
-  serviceInfosEndpoint = '/api/InfoService';
+  serviceInfosEndpoint = "/api/InfoService";
 
   constructor(private apiService: ApiService) {
     this.getCountries().subscribe();
@@ -33,12 +32,12 @@ export class CountriesService {
         map(response => {
           return response;
         }),
-        catchError((error) => throwError(() => new Error(error))),
-        tap((products) => this.countriesSuject.next(products))
+        catchError(error => throwError(() => new Error(error))),
+        tap(products => this.countriesSuject.next(products))
       );
   }
 
   getCountriesByStore(): Observable<CountryModel[]> {
-    return this.countries$.pipe(map((countries) => countries));
+    return this.countries$.pipe(map(countries => countries));
   }
 }

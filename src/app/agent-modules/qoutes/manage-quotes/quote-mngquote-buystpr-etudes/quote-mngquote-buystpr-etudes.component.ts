@@ -1,25 +1,24 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatStepper } from '@angular/material/stepper';
-import { MessageService } from 'primeng/api';
-import { QuoteMngquoteBuyAgentinfoComponent } from '../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component';
-import { QuoteMngquoteBuyBenfdtlsComponent } from '../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component';
-import { QuoteMngquoteBuyContinfoComponent } from '../quote-mngquote-buy-continfo/quote-mngquote-buy-continfo.component';
-import { QuoteMngquoteBuyMedicdtlsComponent } from '../quote-mngquote-buy-medicdtls/quote-mngquote-buy-medicdtls.component';
-import { QuoteMngquoteBuyPaysummaryLifeComponent } from '../quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component';
-import { QuoteMngquoteBuyPrsnlinfoComponent } from '../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component';
-import { QuoteMngquoteBuySummaryComponent } from '../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ProductCode } from '&app/agent-modules/models';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { MatStepper } from "@angular/material/stepper";
+import { MessageService } from "primeng/api";
+import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
+import { QuoteMngquoteBuyBenfdtlsComponent } from "../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component";
+import { QuoteMngquoteBuyContinfoComponent } from "../quote-mngquote-buy-continfo/quote-mngquote-buy-continfo.component";
+import { QuoteMngquoteBuyMedicdtlsComponent } from "../quote-mngquote-buy-medicdtls/quote-mngquote-buy-medicdtls.component";
+import { QuoteMngquoteBuyPaysummaryLifeComponent } from "../quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component";
+import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component";
+import { QuoteMngquoteBuySummaryComponent } from "../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { ProductCode } from "&app/agent-modules/models";
 
 @Component({
-  selector: 'app-quote-mngquote-buystpr-etudes',
-  templateUrl: './quote-mngquote-buystpr-etudes.component.html',
-  styleUrls: ['./quote-mngquote-buystpr-etudes.component.scss'],
+  selector: "app-quote-mngquote-buystpr-etudes",
+  templateUrl: "./quote-mngquote-buystpr-etudes.component.html",
+  styleUrls: ["./quote-mngquote-buystpr-etudes.component.scss"],
   providers: [MessageService],
 })
-
 export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
-  @ViewChild('stepper') myStepper: MatStepper;
+  @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
   childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
   @ViewChild(QuoteMngquoteBuyPrsnlinfoComponent)
@@ -36,53 +35,57 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
   childQuoteMngquoteBuyPaysummaryLife: QuoteMngquoteBuyPaysummaryLifeComponent;
 
   selectedIndex = 0;
-  agentinfo: boolean = false;
-  checkaccpt: boolean = false;
-  benificiaryvalidation: boolean = false;
-  selectbeneficiary: boolean = true;
-  cancervalue: boolean = false;
-  cancerheartvalue: boolean = false;
+  agentinfo = false;
+  checkaccpt = false;
+  benificiaryvalidation = false;
+  selectbeneficiary = true;
+  cancervalue = false;
+  cancerheartvalue = false;
 
   quoteManagerSteperForms: FormGroup;
-  customer:any
-  productcodeToNumber:number
-  productcode:string
+  customer: any;
+  productcodeToNumber: number;
+  productcode: string;
 
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder
   ) {
-    this.handleQuoteEtudeForms()
+    this.handleQuoteEtudeForms();
   }
 
   ngOnInit() {
-    this.handleQuoteEtudeForms()
-    this.productcode = sessionStorage.getItem('prodtcode') || '';
-    this.productcodeToNumber = Number(this.productcode)
+    this.handleQuoteEtudeForms();
+    this.productcode = sessionStorage.getItem("prodtcode") || "";
+    this.productcodeToNumber = Number(this.productcode);
 
-    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS && sessionStorage?.getItem('buysolidas')) {
-      this.customer= JSON?.parse(
-        sessionStorage?.getItem('buysolidas') || ''
-      );
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES && sessionStorage?.getItem('buyetudes')) {
-      this.customer = JSON?.parse(sessionStorage?.getItem('buyetudes') || '');
-
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&  sessionStorage?.getItem('buyretraite') ) {
-      this.customer = JSON?.parse(
-        sessionStorage?.getItem('buyretraite') || ''
-      );
-
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&  sessionStorage?.getItem('buyprotecta')) {
-      this.customer = JSON?.parse(
-        sessionStorage?.getItem('buyprotecta') || ''
-      );
+    if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
+      sessionStorage?.getItem("buysolidas")
+    ) {
+      this.customer = JSON?.parse(sessionStorage?.getItem("buysolidas") || "");
+    } else if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
+      sessionStorage?.getItem("buyetudes")
+    ) {
+      this.customer = JSON?.parse(sessionStorage?.getItem("buyetudes") || "");
+    } else if (
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
+      sessionStorage?.getItem("buyretraite")
+    ) {
+      this.customer = JSON?.parse(sessionStorage?.getItem("buyretraite") || "");
+    } else if (
+      this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
+      sessionStorage?.getItem("buyprotecta")
+    ) {
+      this.customer = JSON?.parse(sessionStorage?.getItem("buyprotecta") || "");
     }
   }
 
-  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+  showTopCenter(severity = "info", summary: string, detail: string) {
     this.messageService.add({
-      key: 'tc',
-      severity: 'success',
+      key: "tc",
+      severity: "success",
       summary: summary,
       detail: detail,
       life: 3000,
@@ -118,7 +121,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
   agentInfoValidity(data: boolean) {
     this.agentinfo = data;
   }
-  
+
   btnAgentInfo() {
     if (this.childQuoteMngquoteBuyAgentinfo) {
       this.childQuoteMngquoteBuyAgentinfo.fnAgentInfo();
@@ -168,118 +171,119 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
     }
   }
 
-
   handleSumaryInitialValue(event: any) {
-    const agentInfoFormsValues = this.quoteManagerSteperForms?.value?.agentInfoForms
-    const personalInfoFormsValues = this.quoteManagerSteperForms?.value?.personalInfoForms
-    const contractInfoFormsValues = this.quoteManagerSteperForms?.value?.contractInfoForms
-    const healthDetailsFormsValues = this.quoteManagerSteperForms?.value?.healthDetailsForms
-    const beneficiaryInfoFormsValues = this.quoteManagerSteperForms?.value?.beneficiaryInfoForms
+    const agentInfoFormsValues =
+      this.quoteManagerSteperForms?.value?.agentInfoForms;
+    const personalInfoFormsValues =
+      this.quoteManagerSteperForms?.value?.personalInfoForms;
+    const contractInfoFormsValues =
+      this.quoteManagerSteperForms?.value?.contractInfoForms;
+    const healthDetailsFormsValues =
+      this.quoteManagerSteperForms?.value?.healthDetailsForms;
+    const beneficiaryInfoFormsValues =
+      this.quoteManagerSteperForms?.value?.beneficiaryInfoForms;
 
-    this.quoteManagerSteperForms.get('buySummaryForms')?.patchValue({
-      agentFormControl:agentInfoFormsValues?.agentcode??"",
-      titleFormControl: personalInfoFormsValues.title|| '',
+    this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
+      agentFormControl: agentInfoFormsValues?.agentcode ?? "",
+      titleFormControl: personalInfoFormsValues.title || "",
       firstnameFormControl: personalInfoFormsValues.firstname,
       lastnameFormControl: personalInfoFormsValues.lastname,
-      genderFormControl: personalInfoFormsValues.gender || '',
-      iddocFormControl: personalInfoFormsValues.iddoc || '',
-      docnoFormControl: personalInfoFormsValues.docno || '',
-      uploaddocFormControl: personalInfoFormsValues.uploaddoc.name || '',
-      paymntfreqFormControl: contractInfoFormsValues.paymentfreq|| '',
-      amountFormControl:contractInfoFormsValues.payableamt|| '',
-      heightFormControl: healthDetailsFormsValues.numHeight || '',
-      weightFormControl: healthDetailsFormsValues.numWeight || '',
-      BPFormControl: healthDetailsFormsValues.numBP || '',
-      ddnCancer: healthDetailsFormsValues.ddnCancer || '',
-      ddnHeartDisease: healthDetailsFormsValues.ddnHeartDisease || '',
-      ddnCommonDisease: healthDetailsFormsValues.commondisease || '',
-      ddnPulmonaryDisease: healthDetailsFormsValues.pulmonarydisease|| '',
-      ddnHiv: healthDetailsFormsValues.ddnHiv || '',
-      benfFormControl: beneficiaryInfoFormsValues.beneficiary || '',
-      signatureField:[],
-      sign:''
+      genderFormControl: personalInfoFormsValues.gender || "",
+      iddocFormControl: personalInfoFormsValues.iddoc || "",
+      docnoFormControl: personalInfoFormsValues.docno || "",
+      uploaddocFormControl: personalInfoFormsValues.uploaddoc.name || "",
+      paymntfreqFormControl: contractInfoFormsValues.paymentfreq || "",
+      amountFormControl: contractInfoFormsValues.payableamt || "",
+      heightFormControl: healthDetailsFormsValues.numHeight || "",
+      weightFormControl: healthDetailsFormsValues.numWeight || "",
+      BPFormControl: healthDetailsFormsValues.numBP || "",
+      ddnCancer: healthDetailsFormsValues.ddnCancer || "",
+      ddnHeartDisease: healthDetailsFormsValues.ddnHeartDisease || "",
+      ddnCommonDisease: healthDetailsFormsValues.commondisease || "",
+      ddnPulmonaryDisease: healthDetailsFormsValues.pulmonarydisease || "",
+      ddnHiv: healthDetailsFormsValues.ddnHiv || "",
+      benfFormControl: beneficiaryInfoFormsValues.beneficiary || "",
+      signatureField: [],
+      sign: "",
     });
   }
 
-
-  handleQuoteEtudeForms(){
+  handleQuoteEtudeForms() {
     this.quoteManagerSteperForms = this.fb.group({
-      'agentInfoForms': this.fb.group({
-        'agentcode': ["", Validators.required],
+      agentInfoForms: this.fb.group({
+        agentcode: ["", Validators.required],
       }),
 
-      'personalInfoForms': this.fb.group({
-        'title': ['',Validators.required],
-        'lastname':['',Validators.required],
-        'firstname': ['',Validators.required],
-        'gender': ['',Validators.required],
-        'iddoc':['',Validators.required],
-        'docno': ['',Validators.required],
-        'uploaddoc': [''],
+      personalInfoForms: this.fb.group({
+        title: ["", Validators.required],
+        lastname: ["", Validators.required],
+        firstname: ["", Validators.required],
+        gender: ["", Validators.required],
+        iddoc: ["", Validators.required],
+        docno: ["", Validators.required],
+        uploaddoc: [""],
       }),
 
-      'contractInfoForms': this.fb.group({
-        'paymentfreq': ["", Validators.required],
-        'payableamt':['']
+      contractInfoForms: this.fb.group({
+        paymentfreq: ["", Validators.required],
+        payableamt: [""],
       }),
 
-      'healthDetailsForms': this.fb.group({
-        'numHeight': ['',Validators.required],
-        'numWeight':['',Validators.required],
-        'numBP': ['',Validators.required],
-        'ddnCancer': ['',Validators.required],
-        'ddnHeartDisease':['',Validators.required],
-        'ddnHiv': ['',Validators.required],
-        'ddnSelectHeartDisease': [''],
-        'ddnCommonDisease': [''],
-        'commondisease': [''],
-        'ddnPulmonryDisease': [''],
-        'pulmonarydisease': [''],
+      healthDetailsForms: this.fb.group({
+        numHeight: ["", Validators.required],
+        numWeight: ["", Validators.required],
+        numBP: ["", Validators.required],
+        ddnCancer: ["", Validators.required],
+        ddnHeartDisease: ["", Validators.required],
+        ddnHiv: ["", Validators.required],
+        ddnSelectHeartDisease: [""],
+        ddnCommonDisease: [""],
+        commondisease: [""],
+        ddnPulmonryDisease: [""],
+        pulmonarydisease: [""],
       }),
 
-      'beneficiaryInfoForms': this.fb.group({
-        'beneficiary': ["", Validators.required],
+      beneficiaryInfoForms: this.fb.group({
+        beneficiary: ["", Validators.required],
       }),
 
-      'buySummaryForms':this.fb.group({
-        'agentFormControl':[''],
-        'titleFormControl':[''],
-        'firstnameFormControl':[],
-        'lastnameFormControl':[''],
-        'genderFormControl': [''],
-        'iddocFormControl':[''],
-        'docnoFormControl':[''],
-        'uploaddocFormControl':[''],
-        'paymntfreqFormControl': [''],
-        'amountFormControl': [''],
-        'heightFormControl':[''],
-        'weightFormControl':[''],
-        'BPFormControl': [''],
-        'ddnCancer': [''],
-        'ddnHeartDisease': [''],
-        'ddnCommonDisease': [''],
-        'ddnPulmonaryDisease':[''],
-        'ddnHiv': [''],
-        'benfFormControl': [''],
-        'accptFormControl': [''],
-        'signatureField': [null],
-        'sign':['']
+      buySummaryForms: this.fb.group({
+        agentFormControl: [""],
+        titleFormControl: [""],
+        firstnameFormControl: [],
+        lastnameFormControl: [""],
+        genderFormControl: [""],
+        iddocFormControl: [""],
+        docnoFormControl: [""],
+        uploaddocFormControl: [""],
+        paymntfreqFormControl: [""],
+        amountFormControl: [""],
+        heightFormControl: [""],
+        weightFormControl: [""],
+        BPFormControl: [""],
+        ddnCancer: [""],
+        ddnHeartDisease: [""],
+        ddnCommonDisease: [""],
+        ddnPulmonaryDisease: [""],
+        ddnHiv: [""],
+        benfFormControl: [""],
+        accptFormControl: [""],
+        signatureField: [null],
+        sign: [""],
       }),
 
-      'paySummaryForms': this.fb.group({
-        'offername': ['',Validators.required],
-        'amt':['',Validators.required],
-        'memfee': ['',Validators.required],
-        'totamt': ['',Validators.required],
-        'agencycode':['',Validators.required],
-        'reeciptid': ['',Validators.required],
-        'paymnt': [''],
-        'paymentmethod': [''],
-        'phoneNo': [''],
-        'operatorfee':['']
+      paySummaryForms: this.fb.group({
+        offername: ["", Validators.required],
+        amt: ["", Validators.required],
+        memfee: ["", Validators.required],
+        totamt: ["", Validators.required],
+        agencycode: ["", Validators.required],
+        reeciptid: ["", Validators.required],
+        paymnt: [""],
+        paymentmethod: [""],
+        phoneNo: [""],
+        operatorfee: [""],
       }),
     });
-
   }
-  
 }

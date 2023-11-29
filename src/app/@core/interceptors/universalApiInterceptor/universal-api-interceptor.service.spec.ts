@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { UniversalApiInterceptorService } from './universal-api-interceptor.service';
+import { UniversalApiInterceptorService } from "./universal-api-interceptor.service";
 
-describe('UniversalApiInterceptorService', () => {
+describe("UniversalApiInterceptorService", () => {
   let service: UniversalApiInterceptorService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('UniversalApiInterceptorService', () => {
     service = TestBed.inject(UniversalApiInterceptorService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

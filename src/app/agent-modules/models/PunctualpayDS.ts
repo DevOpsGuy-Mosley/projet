@@ -42,5 +42,5 @@ export interface PonctualLifePolicyDtls {
 
 export enum PolicyProductType {
   SAVING,
-  FUNERAL
+  FUNERAL,
 }

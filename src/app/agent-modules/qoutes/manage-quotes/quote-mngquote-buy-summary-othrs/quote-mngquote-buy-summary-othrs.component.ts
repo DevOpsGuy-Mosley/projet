@@ -8,13 +8,10 @@ import {
   forwardRef,
   Input,
   OnInit,
-  Output,   
+  Output,
   ViewChild,
 } from "@angular/core";
-import {
-  FormGroup,
-  NG_VALUE_ACCESSOR,
-} from "@angular/forms";
+import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyRetraiteTermsComponent } from "../quote-mngquote-buy-retraite-terms/quote-mngquote-buy-retraite-terms.component";
 import { CustomerResp, CustomerDS } from "&app/agent-modules/models/CustomerDS";
@@ -57,16 +54,16 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
 
   public _signature: any = null;
 
-  public propagateChange: Function;
+  public propagateChange: any;
 
-  amount: string = "";
-  signselection: string = "1";
+  amount = "";
+  signselection = "1";
   customerResp: CustomerResp;
   customerDS: CustomerDS;
-  signfilename: string = "Sélectionnez le fichier";
+  signfilename = "Sélectionnez le fichier";
   idfile: Files;
   artblBenificiary: Beneficiary[] = [];
-  agentDtls:UserModule;
+  agentDtls: UserModule;
   payment: Payment = {
     paymentID: "",
     amount: 0,
@@ -131,22 +128,18 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     healthResponses: [],
   };
   productcode: any;
-  sign: boolean = false;
-  upload: boolean = false;
-
-  
+  sign = false;
+  upload = false;
 
   constructor(
     private dialog: MatDialog,
-    private userService: UserService,
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+    this.agentDtls = this.userService.getUserInfos();
   }
 
-  public ngAfterViewInit(): void {
-  }
   btnEditAgntInfo() {
     this.EditEvent.emit(0);
   }
@@ -162,7 +155,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   }
 
   signuploadChange(event: any) {
-    let tempfile: Files = {
+    const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
@@ -225,22 +218,20 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
 
   onSubmitSumary() {
     const signValue = this.signaturePad.toDataURL("image/png", 0.5);
-    this.quoteManagerSteperForms.get('buySummaryForms')?.patchValue({
+    this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
       signatureField: this.idfile,
       sign: signValue,
     });
 
-   
     if (this.signselection === "1") {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = signValue;
       this.insureddata.sign = signValue;
     } else {
-      this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = this.idfile.content;
+      this.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
+        this.idfile.content;
       this.insureddata.sign = this.idfile.content;
     }
   }
-
- 
 
   get signature(): any {
     return this._signature;
@@ -261,12 +252,6 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   public registerOnChange(fn: any): void {
     this.propagateChange = fn;
   }
-
-  public registerOnTouched(): void {
-    // no-op
-  }
-
-  public drawBegin(): void {}
 
   public clear(): void {
     this.signature = "";

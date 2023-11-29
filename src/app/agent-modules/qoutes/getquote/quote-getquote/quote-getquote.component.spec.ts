@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteGetquoteComponent } from './quote-getquote.component';
+import { QuoteGetquoteComponent } from "./quote-getquote.component";
 
-describe('QuoteGetquoteComponent', () => {
+describe("QuoteGetquoteComponent", () => {
   let component: QuoteGetquoteComponent;
   let fixture: ComponentFixture<QuoteGetquoteComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteGetquoteComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteGetquoteComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteGetquoteComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

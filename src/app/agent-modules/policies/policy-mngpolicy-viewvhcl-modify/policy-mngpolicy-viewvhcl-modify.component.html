@@ -1,45 +1,48 @@
 <div class="row m-0 flex-fill">
-    <h4 class="header">{{'change_reg_num' | translate}}</h4>
+  <h4 class="header">{{ "change_reg_num" | translate }}</h4>
 </div>
 
 <div class="row m-0 flex-fill">
-    <p class="description">{{'subtitle' | translate}}</p>
+  <p class="description">{{ "subtitle" | translate }}</p>
 </div>
 
 <div class="row m-0 flex-fill">
+  <mat-form-field
+    class="col-md-6"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired">
+    <mat-label> {{ "rgstrn_no" | translate }} </mat-label>
+    <input matInput formControlName="regnumFormControl" />
+  </mat-form-field>
 
-    <mat-form-field class="col-md-6" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>
-            {{'rgstrn_no' | translate}}
-        </mat-label>
-        <input matInput formControlName="regnumFormControl">
-    </mat-form-field>
-
-    <mat-form-field class="col-md-6" appearance="fill">
-        <mat-label>{{'upload_vehicle_reg_doc' | translate}}</mat-label>
-        <mat-toolbar>
-            <input matInput [value]="this.filename" readonly name="File" />
-            <img src="assets/images/upload.svg" />
-
-        </mat-toolbar>
-        <input type="file" #uploadControl id="fileControlInput" (change)="onChange($event)"
-            formControlName="regdocFormControl" />
-
-
-    </mat-form-field>
-
+  <mat-form-field class="col-md-6" appearance="fill">
+    <mat-label>{{ "upload_vehicle_reg_doc" | translate }}</mat-label>
+    <mat-toolbar>
+      <input matInput [value]="this.filename" readonly name="File" />
+      <img src="assets/images/upload.svg" />
+    </mat-toolbar>
+    <input
+      type="file"
+      #uploadControl
+      id="fileControlInput"
+      (change)="onChange($event)"
+      formControlName="regdocFormControl" />
+  </mat-form-field>
 </div>
 
 <div class="row m-0 flex-fill">
-    <mat-form-field class="col-md-12" appearance="fill" [hideRequiredMarker]="hideRequired">
-        <mat-label>
-            {{'reasn' | translate}}
-        </mat-label>
-        <input matInput formControlName="reasonFormControl">
-    </mat-form-field>
+  <mat-form-field
+    class="col-md-12"
+    appearance="fill"
+    [hideRequiredMarker]="hideRequired">
+    <mat-label> {{ "reasn" | translate }} </mat-label>
+    <input matInput formControlName="reasonFormControl" />
+  </mat-form-field>
 </div>
 
 <div class="row m-0 flex-fill justify-content-end">
-    <button mat-flat-button class="cancelbtn" (click)="OnCancel()">{{'cancel' | translate}}</button>
-    <button mat-flat-button class="updatebtn">{{'update' | translate}}</button>
+  <button mat-flat-button class="cancelbtn" (click)="OnCancel()">
+    {{ "cancel" | translate }}
+  </button>
+  <button mat-flat-button class="updatebtn">{{ "update" | translate }}</button>
 </div>

@@ -1,10 +1,10 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MatStepper } from '@angular/material/stepper';
-import { Router } from '@angular/router';
-import { QuoteGetquoteSolidasSubscriptionComponent } from '../quote-getquote-solidas-subscription/quote-getquote-solidas-subscription.component';
-import { QuoteGetquoteSolidasViewquoteComponent } from '../quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component';
-import { MessageService } from 'primeng/api';
-import { MatDialog } from '@angular/material/dialog';
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { MatStepper } from "@angular/material/stepper";
+import { Router } from "@angular/router";
+import { QuoteGetquoteSolidasSubscriptionComponent } from "../quote-getquote-solidas-subscription/quote-getquote-solidas-subscription.component";
+import { QuoteGetquoteSolidasViewquoteComponent } from "../quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component";
+import { MessageService } from "primeng/api";
+import { MatDialog } from "@angular/material/dialog";
 import {
   LifeQuoteCalcinputs,
   QuoteReferenceValues,
@@ -12,29 +12,29 @@ import {
   LifeQuoteCalcResponseValues,
   SaveLifeQuoteValuesReq,
   SaveLifeQuoteValuesResp,
-} from '&app/agent-modules/models/LifeQuoteCalcDS';
-import { Errors } from '&app/agent-modules/models/commonDS';
-import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
-import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
-import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
-import { CustomerInfos, CustomerShareService } from '&app/@shares';
+} from "&app/agent-modules/models/LifeQuoteCalcDS";
+import { Errors } from "&app/agent-modules/models/commonDS";
+import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
+import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
+import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
 
 @Component({
-  selector: 'app-quote-getquote-solidas-stepper',
-  templateUrl: './quote-getquote-solidas-stepper.component.html',
-  styleUrls: ['./quote-getquote-solidas-stepper.component.scss'],
+  selector: "app-quote-getquote-solidas-stepper",
+  templateUrl: "./quote-getquote-solidas-stepper.component.html",
+  styleUrls: ["./quote-getquote-solidas-stepper.component.scss"],
   providers: [MessageService],
 })
 export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
-  @ViewChild('stepper') myStepper: MatStepper;
+  @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteGetquoteSolidasSubscriptionComponent)
   childquoteGetquoteSolidasSubscription: QuoteGetquoteSolidasSubscriptionComponent;
   @ViewChild(QuoteGetquoteSolidasViewquoteComponent)
   childquoteGetquoteSolidasViewquote: QuoteGetquoteSolidasViewquoteComponent;
 
-  quote: boolean = false;
-  subscpnstatus: boolean = false;
-  isSubmitedLoading:boolean = false
+  quote = false;
+  subscpnstatus = false;
+  isSubmitedLoading = false;
 
   lifeQuoteCalcinputs: LifeQuoteCalcinputs = {
     gender: 0,
@@ -46,15 +46,15 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     benafitsAmount: 0,
     curntMonthContribution: 0,
     newMonthContribution: 0,
-    dOB: '',
+    dOB: "",
     retirementAge: 0,
-    contributionStartDate: '',
+    contributionStartDate: "",
   };
   quoteReferenceValues: QuoteReferenceValues = {
     autoKey: 0,
-    productName: '',
+    productName: "",
     nUM_PROD: 0,
-    planName: '',
+    planName: "",
     nUM_REGIME: 0,
     tX_GEST: 0,
     tX_ACQ: 0,
@@ -74,16 +74,16 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     productCode: 0,
     plansCode: 0,
     subscriptionType: 0,
-    date_simulation: '',
+    date_simulation: "",
     age_ret: 0,
     age_act: 0,
-    date_naissance: '',
+    date_naissance: "",
     apport: 0,
     cot_old: 0,
     cot_deces: 0,
     cot_new: 0,
-    terme: '',
-    date_deb_cot: '',
+    terme: "",
+    date_deb_cot: "",
     tx_charg: 0,
     tx_reval: 0,
     i_an: 0,
@@ -111,15 +111,15 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     quoteReferenceValuesObj: this.quoteReferenceValues,
   };
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: '',
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
   };
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues = {
     gender: 0,
     subscriptionType: 0,
-    product: '',
+    product: "",
     plan: 0,
     curntContr: 0,
     newContr: 0,
@@ -134,7 +134,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     actualAge: 0,
     remainingYears: 0,
     remainingMonths: 0,
-    termofcontract: '',
+    termofcontract: "",
     loadingrate: 0,
     revaluationrate: 0,
     benefitsContr: 0,
@@ -149,36 +149,37 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     apiErrorDtls: this.errors,
   };
   saveLifeQuoteValuesReq: SaveLifeQuoteValuesReq = {
-    customerEmail: '',
+    customerEmail: "",
     lifeQuoteCalcResponseValuesObj: this.lifeQuoteCalcResponseValues,
   };
 
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
-  customer:CustomerInfos;
+  customer: CustomerInfos;
 
   constructor(
     private dialog: MatDialog,
     private lifequotecalcservice: LifequotecalcServiceService,
-    private customerShareService: CustomerShareService,
+    private customerShareService: CustomerShareService
   ) {}
 
   ngOnInit() {
-    this.getCustomerSubscript()
-   this.onQuoteCreating()
+    this.getCustomerSubscript();
+    this.onQuoteCreating();
   }
 
-  getCustomerSubscript(){
-    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
-      this.customer = currentCustomer
-    })
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+      this.customer = currentCustomer;
+    });
   }
 
-  onQuoteCreating (){
-    if(this.customer.emailID ===''){
-     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+  onQuoteCreating() {
+    if (this.customer.emailID === "") {
+      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
+        disableClose: true,
+      });
     }
   }
-
 
   CheckSubscpnValidity(data: any) {
     this.subscpnstatus = data;
@@ -199,26 +200,26 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     }
   }
   async SaveQuote() {
-    this.isSubmitedLoading = true
+    this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
-      await this.lifequotecalcservice.getSolidasSubDetails();
+      await this.lifequotecalcservice.getSolidasSubDetails()!;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.customerEmail =  this.customer.emailID?? '';
+    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID ?? "";
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq
       )
-    ).subscribe(async (data) => {
-      this.isSubmitedLoading = false
+    ).subscribe(async data => {
+      this.isSubmitedLoading = false;
       this.saveLifeQuoteValuesResp = data;
       if (this.saveLifeQuoteValuesResp.apiStatus) {
         this.customerShareService.setCustomer({
-          emailID: '',
-          firstName: '',
-          lastName: '',
-          phoneNumber: '',
-          dateofBirth:''
+          emailID: "",
+          firstName: "",
+          lastName: "",
+          phoneNumber: "",
+          dateofBirth: "",
         });
         this.dialog.open(QuoteGetquoteSuccesspopupComponent);
       }
@@ -227,11 +228,11 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.customerShareService.setCustomer({
-      emailID: '',
-      firstName: '',
-      lastName: '',
-      phoneNumber: '',
-      dateofBirth:''
-    })
+      emailID: "",
+      firstName: "",
+      lastName: "",
+      phoneNumber: "",
+      dateofBirth: "",
+    });
   }
 }

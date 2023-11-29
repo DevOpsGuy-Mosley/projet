@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteMngquoteShareComponent } from './quote-mngquote-share.component';
+import { QuoteMngquoteShareComponent } from "./quote-mngquote-share.component";
 
-describe('QuoteMngquoteShareComponent', () => {
+describe("QuoteMngquoteShareComponent", () => {
   let component: QuoteMngquoteShareComponent;
   let fixture: ComponentFixture<QuoteMngquoteShareComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteMngquoteShareComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteMngquoteShareComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteMngquoteShareComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

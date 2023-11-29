@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { NonlifeQuoteCalcAutoService } from './nonlife-quote-calc-auto.service';
+import { NonlifeQuoteCalcAutoService } from "./nonlife-quote-calc-auto.service";
 
-describe('NonlifeQuoteCalcAutoService', () => {
+describe("NonlifeQuoteCalcAutoService", () => {
   let service: NonlifeQuoteCalcAutoService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('NonlifeQuoteCalcAutoService', () => {
     service = TestBed.inject(NonlifeQuoteCalcAutoService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

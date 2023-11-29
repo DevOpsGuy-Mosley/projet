@@ -1,54 +1,54 @@
 import {
   PonctualLifePolicyDtls,
   PunctualSrchDtlsResp,
-} from '&app/agent-modules/models/PunctualpayDS';
-import { InfoserviceServiceService } from '&app/agent-modules/services/infoservice-service.service';
-import { PunctualpayServiceService } from '&app/agent-modules/services/punctualpay-service.service';
-import { CurrencyPipe } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
+} from "&app/agent-modules/models/PunctualpayDS";
+import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
+import { PunctualpayServiceService } from "&app/agent-modules/services/punctualpay-service.service";
+import { CurrencyPipe } from "@angular/common";
+import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
 
 @Component({
-  selector: 'app-puntualpay-payinfo',
-  templateUrl: './puntualpay-payinfo.component.html',
-  styleUrls: ['./puntualpay-payinfo.component.scss'],
+  selector: "app-puntualpay-payinfo",
+  templateUrl: "./puntualpay-payinfo.component.html",
+  styleUrls: ["./puntualpay-payinfo.component.scss"],
 })
 export class PuntualpayPayinfoComponent implements OnInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
 
-  hideRequired: boolean = true;
-  contributionselection: string = '1';
+  hideRequired = true;
+  contributionselection = "1";
   amount: number;
-  confmamt: boolean = false;
+  confmamt = false;
   nocontribution: number;
   amt: number;
 
   data: PonctualLifePolicyDtls = {
-    bankName: '',
-    cir: '',
-    contractNumber: '',
+    bankName: "",
+    cir: "",
+    contractNumber: "",
     countOfContribution: 0,
-    firstname: '',
+    firstname: "",
     funeralPremium: 0,
     guaranteedCapital: 0,
     isBankSouscriptionContract: false,
     isMissingContribution: null,
-    lastDateUpdatedCir: '',
-    lastname: '',
+    lastDateUpdatedCir: "",
+    lastname: "",
     missingContributionNumber: 0,
     monthlyContribution: 0,
     periodicity: 0,
-    productName: '',
+    productName: "",
     productType: 0,
     subscriberNumber: 0,
-    subscriptionDate: '',
+    subscriptionDate: "",
   };
   punctualSrchDtlsResp: PunctualSrchDtlsResp = {
     status: false,
-    message: '',
-    error: '',
+    message: "",
+    error: "",
     data: this.data,
   };
 
@@ -71,30 +71,30 @@ export class PuntualpayPayinfoComponent implements OnInit {
 
   ngOnInit(): void {
     this.fgPayInfo
-      .get('numMonthContribution')
+      .get("numMonthContribution")
       ?.setValidators([Validators.required]);
-    this.fgPayInfo.get('numMonthContribution')?.updateValueAndValidity();
+    this.fgPayInfo.get("numMonthContribution")?.updateValueAndValidity();
 
     this.fgPayInfo
-      .get('numNoOfContribution')
+      .get("numNoOfContribution")
       ?.setValidators([Validators.required]);
-    this.fgPayInfo.get('numNoOfContribution')?.updateValueAndValidity();
+    this.fgPayInfo.get("numNoOfContribution")?.updateValueAndValidity();
 
-    this.fgPayInfo.get('numAmountPay')?.setValidators([Validators.required]);
-    this.fgPayInfo.get('numAmountPay')?.updateValueAndValidity();
+    this.fgPayInfo.get("numAmountPay")?.setValidators([Validators.required]);
+    this.fgPayInfo.get("numAmountPay")?.updateValueAndValidity();
 
     this.fgPayInfo.updateValueAndValidity();
 
-    this.fgPayInfo.valueChanges.subscribe((form) => {
+    this.fgPayInfo.valueChanges.subscribe(form => {
       if (form.numNoOfContribution) {
         this.fgPayInfo.patchValue(
           {
             numNoOfContribution: this.currencypipe.transform(
-              form.numNoOfContribution.replace(/\D/g, '').replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+              form.numNoOfContribution.replace(/\D/g, "").replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -105,11 +105,11 @@ export class PuntualpayPayinfoComponent implements OnInit {
         this.fgPayInfo.patchValue(
           {
             numAmountPay2: this.currencypipe.transform(
-              form.numAmountPay2.replace(/\D/g, '').replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+              form.numAmountPay2.replace(/\D/g, "").replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -122,11 +122,11 @@ export class PuntualpayPayinfoComponent implements OnInit {
         this.fgPayInfo.patchValue(
           {
             numConfirmAmount: this.currencypipe.transform(
-              form.numConfirmAmount.replace(/\D/g, '').replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+              form.numConfirmAmount.replace(/\D/g, "").replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -137,46 +137,47 @@ export class PuntualpayPayinfoComponent implements OnInit {
     this.punctualSrchDtlsResp = this.punctualservice.getPunctualPayResponse();
 
     this.fgPayInfo.patchValue({
-      numMonthContribution: this.punctualSrchDtlsResp?.data?.monthlyContribution,
+      numMonthContribution:
+        this.punctualSrchDtlsResp?.data?.monthlyContribution,
     });
   }
 
   onChange(value: any) {
     this.contributionselection = value.value;
 
-    if (this.contributionselection == '1') {
+    if (this.contributionselection === "1") {
       this.fgPayInfo
-        .get('numMonthContribution')
+        .get("numMonthContribution")
         ?.setValidators([Validators.required]);
-      this.fgPayInfo.get('numMonthContribution')?.updateValueAndValidity();
+      this.fgPayInfo.get("numMonthContribution")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numNoOfContribution')
+        .get("numNoOfContribution")
         ?.setValidators([Validators.required]);
-      this.fgPayInfo.get('numNoOfContribution')?.updateValueAndValidity();
+      this.fgPayInfo.get("numNoOfContribution")?.updateValueAndValidity();
 
-      this.fgPayInfo.get('numAmountPay')?.setValidators([Validators.required]);
-      this.fgPayInfo.get('numAmountPay')?.updateValueAndValidity();
-
-      this.fgPayInfo
-        .get('numMonthContribution2')
-        ?.removeValidators([Validators.required]);
-      this.fgPayInfo.get('numMonthContribution2')?.updateValueAndValidity();
+      this.fgPayInfo.get("numAmountPay")?.setValidators([Validators.required]);
+      this.fgPayInfo.get("numAmountPay")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numMissContribution')
+        .get("numMonthContribution2")
         ?.removeValidators([Validators.required]);
-      this.fgPayInfo.get('numMissContribution')?.updateValueAndValidity();
+      this.fgPayInfo.get("numMonthContribution2")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numAmountPay2')
+        .get("numMissContribution")
         ?.removeValidators([Validators.required]);
-      this.fgPayInfo.get('numAmountPay2')?.updateValueAndValidity();
+      this.fgPayInfo.get("numMissContribution")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numConfirmAmount')
+        .get("numAmountPay2")
         ?.removeValidators([Validators.required]);
-      this.fgPayInfo.get('numConfirmAmount')?.updateValueAndValidity();
+      this.fgPayInfo.get("numAmountPay2")?.updateValueAndValidity();
+
+      this.fgPayInfo
+        .get("numConfirmAmount")
+        ?.removeValidators([Validators.required]);
+      this.fgPayInfo.get("numConfirmAmount")?.updateValueAndValidity();
 
       this.fgPayInfo.updateValueAndValidity();
 
@@ -190,7 +191,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
         this.inputChanged.emit(false);
       }
 
-      this.fgPayInfo.valueChanges.subscribe((selectedValue) => {
+      this.fgPayInfo.valueChanges.subscribe(() => {
         if (this.fgPayInfo.valid) {
           this.inputChanged.emit(true);
           this.service.fn_gSetContribution(this.contributionselection);
@@ -201,40 +202,40 @@ export class PuntualpayPayinfoComponent implements OnInit {
           this.inputChanged.emit(false);
         }
       });
-    } else if (this.contributionselection == '2') {
+    } else if (this.contributionselection === "2") {
       this.fgPayInfo
-        .get('numMonthContribution2')
+        .get("numMonthContribution2")
         ?.setValidators([Validators.required]);
-      this.fgPayInfo.get('numMonthContribution2')?.updateValueAndValidity();
+      this.fgPayInfo.get("numMonthContribution2")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numMissContribution')
+        .get("numMissContribution")
         ?.setValidators([Validators.required]);
-      this.fgPayInfo.get('numMissContribution')?.updateValueAndValidity();
+      this.fgPayInfo.get("numMissContribution")?.updateValueAndValidity();
 
-      this.fgPayInfo.get('numAmountPay2')?.setValidators([Validators.required]);
-      this.fgPayInfo.get('numAmountPay2')?.updateValueAndValidity();
+      this.fgPayInfo.get("numAmountPay2")?.setValidators([Validators.required]);
+      this.fgPayInfo.get("numAmountPay2")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numConfirmAmount')
+        .get("numConfirmAmount")
         ?.setValidators([Validators.required]);
-      this.fgPayInfo.get('numConfirmAmount')?.updateValueAndValidity();
+      this.fgPayInfo.get("numConfirmAmount")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numMonthContribution')
+        .get("numMonthContribution")
         ?.removeValidators([Validators.required]);
-      this.fgPayInfo.get('numMonthContribution')?.updateValueAndValidity();
+      this.fgPayInfo.get("numMonthContribution")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numNoOfContribution')
+        .get("numNoOfContribution")
         ?.removeValidators([Validators.required]);
-      this.fgPayInfo.get('numNoOfContribution')?.updateValueAndValidity();
+      this.fgPayInfo.get("numNoOfContribution")?.updateValueAndValidity();
 
       this.fgPayInfo
-        .get('numAmountPay')
+        .get("numAmountPay")
         ?.removeValidators([Validators.required]);
 
-      this.fgPayInfo.get('numAmountPay')?.updateValueAndValidity();
+      this.fgPayInfo.get("numAmountPay")?.updateValueAndValidity();
 
       this.fgPayInfo.updateValueAndValidity();
 
@@ -245,7 +246,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
           this.punctualSrchDtlsResp?.data?.missingContributionNumber,
       });
 
-      if (this.fgPayInfo.valid && this.confmamt == true) {
+      if (this.fgPayInfo.valid && this.confmamt === true) {
         this.inputChanged.emit(true);
         this.service.fn_gSetContribution(this.contributionselection);
         this.aftersubmit.emit(true);
@@ -253,8 +254,8 @@ export class PuntualpayPayinfoComponent implements OnInit {
         this.inputChanged.emit(false);
       }
 
-      this.fgPayInfo.valueChanges.subscribe((selectedValue) => {
-        if (this.fgPayInfo.valid && this.confmamt == true) {
+      this.fgPayInfo.valueChanges.subscribe(() => {
+        if (this.fgPayInfo.valid && this.confmamt === true) {
           this.inputChanged.emit(true);
           this.service.fn_gSetContribution(this.contributionselection);
           this.aftersubmit.emit(true);
@@ -268,7 +269,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
   confirmAmount(confmamt: any) {
     this.amt = confmamt;
 
-    if (this.fgPayInfo.value.numAmountPay2 == this.amt) {
+    if (this.fgPayInfo.value.numAmountPay2 === this.amt) {
       this.confmamt = true;
       this.inputChanged.emit(true);
       this.service.fn_gSetContribution(this.contributionselection);
@@ -279,8 +280,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
   }
 
   amountPaid(conbnno: any) {
-    let numcontbn: number;
-    numcontbn = conbnno;
+    const numcontbn = conbnno;
 
     this.service.fn_gSetNoContribution(numcontbn);
 
@@ -291,10 +291,5 @@ export class PuntualpayPayinfoComponent implements OnInit {
     });
     this.inputChanged.emit(true);
     this.aftersubmit.emit(true);
-  }
-
-  fnPayInfo() {
-    console.log("in fnPayInfo")
-    console.log("fgPayInfo",this.fgPayInfo.value)
   }
 }

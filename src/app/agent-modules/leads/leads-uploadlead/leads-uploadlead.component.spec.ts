@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { LeadsUploadleadComponent } from './leads-uploadlead.component';
+import { LeadsUploadleadComponent } from "./leads-uploadlead.component";
 
-describe('LeadsUploadleadComponent', () => {
+describe("LeadsUploadleadComponent", () => {
   let component: LeadsUploadleadComponent;
   let fixture: ComponentFixture<LeadsUploadleadComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LeadsUploadleadComponent ]
-    })
-    .compileComponents();
+      declarations: [LeadsUploadleadComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('LeadsUploadleadComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -1,30 +1,26 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-policy-mngpolicy-viewcont-modify',
-  templateUrl: './policy-mngpolicy-viewcont-modify.component.html',
-  styleUrls: ['./policy-mngpolicy-viewcont-modify.component.scss']
+  selector: "app-policy-mngpolicy-viewcont-modify",
+  templateUrl: "./policy-mngpolicy-viewcont-modify.component.html",
+  styleUrls: ["./policy-mngpolicy-viewcont-modify.component.scss"],
 })
-export class PolicyMngpolicyViewcontModifyComponent implements OnInit {
+export class PolicyMngpolicyViewcontModifyComponent {
+  hideRequired = true;
 
-  hideRequired: boolean = true;
-  
   myFormModifyFormula = this.formBuilder.group({
+    reasonFormControl: new FormControl("", [Validators.required]),
+    FormulaFormControl: new FormControl("", [Validators.required]),
+  });
 
-    reasonFormControl: new FormControl('', [Validators.required],),
-      FormulaFormControl: new FormControl('', [Validators.required],),
-      
-    });
+  constructor(
+    private formBuilder: FormBuilder,
+    public dialogRef: MatDialogRef<any>
+  ) {}
 
-  constructor(private formBuilder: FormBuilder,public dialogRef: MatDialogRef<any>,) { }
-
-
-  ngOnInit(): void {
-  }
-  OnCancel(){
+  OnCancel() {
     this.dialogRef.close(PolicyMngpolicyViewcontModifyComponent);
   }
-
 }

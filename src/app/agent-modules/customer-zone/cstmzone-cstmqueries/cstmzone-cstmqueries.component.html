@@ -7,8 +7,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-    >
+      [hideRequiredMarker]="hideRequired">
       <mat-label>Date</mat-label>
       <input
         matInput
@@ -19,8 +18,7 @@
         formControlName="dateFormControl"
         [max]="maxDate"
         #txtDate
-        (dateChange)="onClickSearch(txtDate.value)"
-      />
+        (dateChange)="onClickSearch(txtDate.value)" />
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -32,8 +30,7 @@
         class="show"
         formControlName="searchFormControl"
         #chkshowall
-        (change)="chkShowall(chkshowall.checked)"
-      >
+        (change)="chkShowall(chkshowall.checked)">
         {{ "shw_al" | translate }}
       </mat-checkbox>
     </div>
@@ -43,8 +40,11 @@
 <div style="margin-top: 15px"></div>
 <div
   class="row m-0"
-  style="background-color: transparent; padding-left: 2.5em; padding-right: 1em"
->
+  style="
+    background-color: transparent;
+    padding-left: 2.5em;
+    padding-right: 1em;
+  ">
   <div class="col-lg-12">
     <p-table
       styleClass="p-datatable-customers"
@@ -53,67 +53,60 @@
       [autoLayout]="true"
       [paginator]="true"
       sortField="requestID"
-      [sortOrder]="-1"
-    >
+      [sortOrder]="-1">
       <ng-template pTemplate="header">
         <tr class="head">
           <th class="sr">{{ "srno" | translate }}</th>
 
           <th pSortableColumn="requestID">
-            {{ "rqst_id" | translate
-            }}<p-sortIcon field="requestID"></p-sortIcon>
+            {{ "rqst_id" | translate }}<p-sortIcon
+              field="requestID"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="requestID"
-              display="menu"
-            ></p-columnFilter>
+              display="menu"></p-columnFilter>
           </th>
           <th pSortableColumn="customerName">
-            {{ "name" | translate
-            }}<p-sortIcon field="customerName"></p-sortIcon>
+            {{ "name" | translate }}<p-sortIcon
+              field="customerName"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="customerName"
-              display="menu"
-            ></p-columnFilter>
+              display="menu"></p-columnFilter>
           </th>
 
           <th pSortableColumn="requestDate">
-            {{ "rqst_dt" | translate
-            }}<p-sortIcon field="requestDate"></p-sortIcon>
+            {{ "rqst_dt" | translate }}<p-sortIcon
+              field="requestDate"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="requestDate"
-              display="menu"
-            ></p-columnFilter>
+              display="menu"></p-columnFilter>
           </th>
 
           <th pSortableColumn="phoneNumber">
-            {{ "pho_no" | translate
-            }}<p-sortIcon field="phoneNumber"></p-sortIcon>
+            {{ "pho_no" | translate }}<p-sortIcon
+              field="phoneNumber"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="phoneNumber"
-              display="menu"
-            ></p-columnFilter>
+              display="menu"></p-columnFilter>
           </th>
           <th pSortableColumn="customerEmail">
-            {{ "mail" | translate
-            }}<p-sortIcon field="customerEmail"></p-sortIcon>
+            {{ "mail" | translate }}<p-sortIcon
+              field="customerEmail"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="customerEmail"
-              display="menu"
-            ></p-columnFilter>
+              display="menu"></p-columnFilter>
           </th>
           <th pSortableColumn="category">
-            {{ "rqst_typ" | translate
-            }}<p-sortIcon field="category"></p-sortIcon>
+            {{ "rqst_typ" | translate }}<p-sortIcon
+              field="category"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="category"
-              display="menu"
-            ></p-columnFilter>
+              display="menu"></p-columnFilter>
           </th>
           <th>{{ "view" | translate }}</th>
           <th>{{ "status" | translate }}</th>
@@ -151,9 +144,7 @@
             <span>{{ queriesDetails.category }}</span>
           </td>
           <td>
-            <a
-              class="view hover"
-              (click)="viewQuery(queriesDetails.requestID)"
+            <a class="view hover" (click)="viewQuery(queriesDetails.requestID)"
               >{{ "view" | translate }}</a
             >
           </td>

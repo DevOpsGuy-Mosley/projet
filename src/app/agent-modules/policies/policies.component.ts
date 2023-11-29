@@ -1,17 +1,15 @@
-import { TranslationService } from '&app/@core/utils';
-import { Component, OnInit } from '@angular/core';
+import { TranslationService } from "&app/@core/utils";
+import { Component, OnInit } from "@angular/core";
 
 @Component({
-  selector: 'app-policies',
-  template:`<router-outlet></router-outlet>`,
-  styleUrls: ['./policies.component.scss']
+  selector: "app-policies",
+  template: `<router-outlet></router-outlet>`,
+  styleUrls: ["./policies.component.scss"],
 })
 export class PoliciesComponent implements OnInit {
+  constructor(private translationService: TranslationService) {}
 
-  constructor( private translationService: TranslationService) { }
-
-  ngOnInit(): void {
+  ngOnInit() {
     this.translationService.handleTranslation();
   }
-
 }

@@ -17,34 +17,34 @@ const routes: Routes = [
       { path: "", component: ProductBrochureComponent, pathMatch: "full" },
       {
         path: "product-brochure-view-azetudes",
-        component: ProductBrochureViewAzetudesComponent
+        component: ProductBrochureViewAzetudesComponent,
       },
       {
         path: "product-brochure-view-azsolidas",
-        component: ProductBrochureViewAzsolidasComponent
+        component: ProductBrochureViewAzsolidasComponent,
       },
       {
         path: "product-brochure-view-azretraite",
-        component: ProductBrochureViewAzretraiteComponent
+        component: ProductBrochureViewAzretraiteComponent,
       },
       {
         path: "product-brochure-view-azapa",
-        component: ProductBrochureViewAzapaComponent
+        component: ProductBrochureViewAzapaComponent,
       },
       {
         path: "product-brochure-view-azprotecta",
-        component: ProductBrochureViewAzprotectaComponent
+        component: ProductBrochureViewAzprotectaComponent,
       },
       {
         path: "product-brochure-view-azauto",
-        component: ProductBrochureViewAzautoComponent
-      }
-    ]
-  }
+        component: ProductBrochureViewAzautoComponent,
+      },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class BrochurewareModulesRoutingModule {}

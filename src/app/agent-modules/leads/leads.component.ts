@@ -1,52 +1,51 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { MessageService } from 'primeng/api';
-import { Table } from 'primeng/table';
-import { LeadsAddleadComponent } from './leads-addlead/leads-addlead.component';
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { MessageService } from "primeng/api";
+import { Table } from "primeng/table";
+import { LeadsAddleadComponent } from "./leads-addlead/leads-addlead.component";
 import {
   AddleadInfo,
   GetAllleadReq,
   GetAllleadResp,
   LeadsModels,
   LeadsSatus,
-} from '../models/LeadsDS';
-import { LeadsserviceService } from '../services/leadsservice.service';
-import { TranslationService, translationsStatus } from '&app/@core/utils';
-import { LeadsUploadleadComponent } from './leads-uploadlead/leads-uploadlead.component';
-import { LeadsViewleadComponent } from './leads-viewlead/leads-viewlead.component';
-import { UserService } from '&app/@core/services/user-service';
-import { UserModule } from '&app/@shares';
-import { LEADS_LIST } from '&app/@shares/fakeData/leadsList';
-
+} from "../models/LeadsDS";
+import { LeadsserviceService } from "../services/leadsservice.service";
+import { TranslationService, translationsStatus } from "&app/@core/utils";
+import { LeadsUploadleadComponent } from "./leads-uploadlead/leads-uploadlead.component";
+import { LeadsViewleadComponent } from "./leads-viewlead/leads-viewlead.component";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
+import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
 
 @Component({
-  selector: 'app-leads',
-  templateUrl: './leads.component.html',
-  styleUrls: ['./leads.component.scss'],
+  selector: "app-leads",
+  templateUrl: "./leads.component.html",
+  styleUrls: ["./leads.component.scss"],
   providers: [MessageService],
 })
 export class LeadsComponent implements OnInit {
-  datavisibilty: boolean = false;
+  datavisibilty = false;
   totalLeads: number;
 
-  agentDtls: UserModule
+  agentDtls: UserModule;
 
   getAllleadReq: GetAllleadReq = {
-    agentCode: '',
-    agentEmailID: '',
+    agentCode: "",
+    agentEmailID: "",
   };
-  searchinput: string = '';
+  searchinput = "";
   satus: LeadsSatus;
 
   getAllleadResp: GetAllleadResp;
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
 
-  leadsAllnewList: LeadsModels[] =[] ;
+  leadsAllnewList: LeadsModels[] = [];
 
   FGleads = this.formBuilder.group({
-    searchFormControl: new FormControl(''),
+    searchFormControl: new FormControl(""),
   });
 
   constructor(
@@ -55,57 +54,55 @@ export class LeadsComponent implements OnInit {
     private leadsservice: LeadsserviceService,
     private messageService: MessageService,
     private translationService: TranslationService,
-    private userService: UserService,
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
     this.translationService.handleTranslation();
-    this.agentDtls = this.userService.getUserInfos()
-    this.getLeadsList()
+    this.agentDtls = this.userService.getUserInfos();
+    this.getLeadsList();
   }
 
-  getLeadsList(){
+  getLeadsList() {
     this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
-    this.leadsservice.getAllLeads().subscribe(async (data) => {
+    this.leadsservice.getAllLeads().subscribe(async data => {
       this.getAllleadResp = data;
       this.leadsList = this.getAllleadResp.leadDetailslist;
-      this.leadsAllnewList =  this.leadsList
+      this.leadsAllnewList = this.leadsList;
     });
   }
 
   displayingStatus(status: string): string {
-    const langage = localStorage.getItem('lang') || 'fr';
-    return translationsStatus[langage][status] || '';
+    const langage = localStorage.getItem("lang") || "fr";
+    return translationsStatus[langage][status] || "";
   }
 
-  fnInputSerach(value: any, chkshowall: boolean, dt1: Table) {
+  fnInputSerach(value: any) {
     this.searchinput = value;
     if (value.length > 0) {
       this.datavisibilty = true;
-      if (this.leadsList.length == 0) {
+      if (this.leadsList.length === 0) {
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
-        this.leadsservice
-          .getAllLeads()
-          .subscribe(async (data) => {
-            this.getAllleadResp = data;
-            if (this.getAllleadResp.apistatus) {
-              this.leadsList = this.getAllleadResp.leadDetailslist;
-              this.leadsAllnewList = this.leadsList;
-              this.totalLeads = this.leadsList.length;
-            }
-          });
+        this.leadsservice.getAllLeads().subscribe(async data => {
+          this.getAllleadResp = data;
+          if (this.getAllleadResp.apistatus) {
+            this.leadsList = this.getAllleadResp.leadDetailslist;
+            this.leadsAllnewList = this.leadsList;
+            this.totalLeads = this.leadsList.length;
+          }
+        });
       } else {
         this.leadsAllnewList = this.leadsList;
       }
-    } else if (value.length == 0) {
+    } else if (value.length === 0) {
       this.datavisibilty = false;
     }
   }
 
-  fnTableRecord(event: any, dt1: Table) {
+  fnTableRecord(event: any) {
     if (this.searchinput.length > 0) {
-      let succssmesage = event.filteredValue.length + ' Records Found ';
-      this.showTopCenter('success', 'Success', succssmesage); // count of displayed rows
+      const succssmesage = event.filteredValue.length + " Records Found ";
+      this.showTopCenter("success", "Success", succssmesage); // count of displayed rows
     }
   }
   visibility: boolean;
@@ -113,13 +110,13 @@ export class LeadsComponent implements OnInit {
     if (d) {
       table.reset();
       this.visibility = d;
-      table._sortField = 'leadID';
+      table._sortField = "leadID";
       table._sortOrder = -1;
       this.leadsList = this.getAllleadResp.leadDetailslist;
       this.leadsAllnewList = this.leadsList;
 
-      let succssmesage = this.leadsAllnewList.length + ' Records Found ';
-      this.showTopCenter('success', 'Success', succssmesage);
+      const succssmesage = this.leadsAllnewList.length + " Records Found ";
+      this.showTopCenter("success", "Success", succssmesage);
     } else {
       this.visibility = d;
       this.leadsAllnewList = [];
@@ -127,10 +124,10 @@ export class LeadsComponent implements OnInit {
     this.datavisibilty = d;
   }
 
-  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+  showTopCenter(severity = "info", summary: string, detail: string) {
     this.messageService.add({
-      key: 'tc',
-      severity: 'success',
+      key: "tc",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 1000,
@@ -138,14 +135,14 @@ export class LeadsComponent implements OnInit {
   }
 
   addLead() {
-    let dialogRef = this.dialog.open(LeadsAddleadComponent,{
-      width: '100%',
+    const dialogRef = this.dialog.open(LeadsAddleadComponent, {
+      width: "100%",
     });
-    
+
     dialogRef.afterClosed().subscribe(() => {
       this.leadsservice
         .getAllLeads(this.getAllleadReq)
-        .subscribe(async (data) => {
+        .subscribe(async data => {
           this.getAllleadResp = data;
           if (this.getAllleadResp.apistatus) {
             this.leadsList = this.getAllleadResp.leadDetailslist;
@@ -158,21 +155,21 @@ export class LeadsComponent implements OnInit {
 
   uploaddLead() {
     this.dialog.open(LeadsUploadleadComponent, {
-      width: '40%',
+      width: "40%",
     });
   }
 
   fnView(leadID: any) {
     this.leadsservice.setAllLeadsData(this.getAllleadResp);
     this.leadsservice.setLeadID(leadID);
-    let dialogRef = this.dialog.open(LeadsViewleadComponent,{
-      width: '100%',
+    const dialogRef = this.dialog.open(LeadsViewleadComponent, {
+      width: "100%",
     });
 
     dialogRef.afterClosed().subscribe(() => {
       this.leadsservice
         .getAllLeads(this.getAllleadReq)
-        .subscribe(async (data) => {
+        .subscribe(async data => {
           this.getAllleadResp = data;
           if (this.getAllleadResp.apistatus) {
             this.leadsList = this.getAllleadResp.leadDetailslist;

@@ -4,23 +4,18 @@
 <div style="overflow: hidden; margin-left: 1.5em">
   <div [formGroup]="quoteManagerSteperForms">
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <h5 class="header1">
-        {{ "prpsl_frm" | translate }}
-      </h5>
+      <h5 class="header1">{{ "prpsl_frm" | translate }}</h5>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <h5 class="header2">
-        {{ "payment_summary" | translate }}
-      </h5>
+      <h5 class="header2">{{ "payment_summary" | translate }}</h5>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label class="color">{{ "pdt_name" | translate }}</mat-label>
         <input class="color" matInput formControlName="txtProductName" />
       </mat-form-field>
@@ -28,28 +23,37 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label class="color">{{ "amt" | translate }}</mat-label>
-        <input class="color" thousands-separator matInput formControlName="numAmount" />
+        <input
+          class="color"
+          thousands-separator
+          matInput
+          formControlName="numAmount" />
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label class="color">{{ "mem_fees" | translate }}</mat-label>
-        <input class="color" thousands-separator matInput formControlName="numMembershipFee" />
+        <input
+          class="color"
+          thousands-separator
+          matInput
+          formControlName="numMembershipFee" />
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label class="color">{{ "operator_fee" | translate }}</mat-label>
-        <input class="color" thousands-separator matInput formControlName="numOperatorFee" />
+        <input
+          class="color"
+          thousands-separator
+          matInput
+          formControlName="numOperatorFee" />
       </mat-form-field>
     </div>
 
@@ -57,18 +61,19 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label class="color">{{ "tot_pay_amt" | translate }}</mat-label>
 
-        <input class="color" thousands-separator matInput formControlName="numTotalAmount" />
+        <input
+          class="color"
+          thousands-separator
+          matInput
+          formControlName="numTotalAmount" />
       </mat-form-field>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <h5 class="header2">
-        {{ "pymnt_dtls" | translate }}
-      </h5>
+      <h5 class="header2">{{ "pymnt_dtls" | translate }}</h5>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -76,38 +81,33 @@
         class="col-lg-3"
         appearance="fill"
         style="margin-top: 1em"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label>{{ "agncy_cde" | translate }}</mat-label>
         <input
           matInput
           type="text"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtAgencyCode"
-        />
+          formControlName="txtAgencyCode" />
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
         style="margin-top: 1em"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label>{{ "rcpt_id" | translate }}</mat-label>
         <input
           matInput
           type="text"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtReciptId"
-        />
+          formControlName="txtReciptId" />
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
         style="margin-top: 1em"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label>{{ "dt_o_pymnt" | translate }}</mat-label>
         <input
           matInput
@@ -116,8 +116,7 @@
           autocomplete="off"
           [matDatepicker]="pickerdob"
           formControlName="datePaymnt"
-          [min]="minDate"
-        />
+          [min]="minDate" />
 
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -129,8 +128,7 @@
         class="col-lg-3"
         appearance="fill"
         style="margin-top: 1em"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label>{{ "typ_o_pymnt" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -139,17 +137,15 @@
         <mat-select
           class="list_style"
           matNativeControl
-          formControlName="ddnPaymentMethod"
-        >
-        <mat-option
-        [value]="paymentMothod.value"
-        *ngFor="
-          let paymentMothod of paymentmethods;
-          trackBy: paymentMethodeTrackBy
-        "
-      >
-        {{ paymentMothod.label | translate }}
-      </mat-option>
+          formControlName="ddnPaymentMethod">
+          <mat-option
+            [value]="paymentMothod.value"
+            *ngFor="
+              let paymentMothod of paymentmethods;
+              trackBy: paymentMethodeTrackBy
+            ">
+            {{ paymentMothod.label | translate }}
+          </mat-option>
         </mat-select>
       </mat-form-field>
     </div>
@@ -159,8 +155,7 @@
         class="col-lg-3"
         appearance="fill"
         style="margin-top: 1em"
-        formGroupName="paySummaryForms"
-      >
+        formGroupName="paySummaryForms">
         <mat-label>{{ "phn" | translate }}</mat-label>
         <input
           matInput
@@ -168,8 +163,7 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="phnPhoneNo"
           maxlength="10"
-          minlength="10"
-        />
+          minlength="10" />
       </mat-form-field>
 
       <div class="row m-0 flex-fill justify-content-end">
@@ -177,16 +171,14 @@
           mat-flat-button
           matStepperPrevious
           class="previousbtnview col-md-1"
-          style="margin-top: 5%"
-        >
+          style="margin-top: 5%">
           {{ "previs" | translate }}
         </button>
         <button
           mat-flat-button
           type="submit"
           class="nextbtn col-md-1"
-          style="margin-top: 5%"
-        >
+          style="margin-top: 5%">
           {{ "cncl" | translate }}
         </button>
         <button
@@ -195,8 +187,7 @@
           class="contbtn col-md-1"
           [disabled]="quoteManagerSteperForms.get('paySummaryForms')?.invalid"
           style="margin-top: 5%"
-          (click)="handleSubmit()"
-        >
+          (click)="handleSubmit()">
           {{ "save" | translate }}
         </button>
       </div>

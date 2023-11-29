@@ -1,30 +1,32 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder,FormControl, FormGroup, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component, OnInit } from "@angular/core";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-quote-mngquote-share',
-  templateUrl: './quote-mngquote-share.component.html',
-  styleUrls: ['./quote-mngquote-share.component.scss']
+  selector: "app-quote-mngquote-share",
+  templateUrl: "./quote-mngquote-share.component.html",
+  styleUrls: ["./quote-mngquote-share.component.scss"],
 })
-export class QuoteMngquoteShareComponent implements OnInit {
-  hide:'';
-  product:string;
-  shareitem:string;
-  
+export class QuoteMngquoteShareComponent {
+  hide: "";
+  product: string;
+  shareitem: string;
+
   myFormProduct = new FormGroup({
-    emailFormControl: new FormControl('', [Validators.required,Validators.email,],),
-   
+    emailFormControl: new FormControl("", [
+      Validators.required,
+      Validators.email,
+    ]),
   });
 
-  constructor(private formBuilder: FormBuilder,public dialogRef: MatDialogRef<any>,) { }
+  constructor(public dialogRef: MatDialogRef<any>) {}
 
-  ngOnInit(): void {
-
-  }
-
-  OnCancel(){
+  OnCancel() {
     this.dialogRef.close(QuoteMngquoteShareComponent);
   }
-
 }

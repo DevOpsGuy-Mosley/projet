@@ -1,19 +1,19 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, OnInit } from '@angular/core';
-import { NavbarServiceService } from '../../agent-modules/services/navbar-service.service';
-import { BasicLoaderService } from '../../interceptor/basic-loader.service';
-import { TranslationService } from 'src/app/@core/utils';
+import { BreakpointObserver } from "@angular/cdk/layout";
+import { AfterViewInit, Component, OnInit } from "@angular/core";
+import { NavbarServiceService } from "../../agent-modules/services/navbar-service.service";
+import { BasicLoaderService } from "../../interceptor/basic-loader.service";
+import { TranslationService } from "src/app/@core/utils";
 
 @Component({
-  selector: 'app-agent-login-headerbar',
-  templateUrl: './agent-login-headerbar.component.html',
-  styleUrls: ['./agent-login-headerbar.component.scss'],
+  selector: "app-agent-login-headerbar",
+  templateUrl: "./agent-login-headerbar.component.html",
+  styleUrls: ["./agent-login-headerbar.component.scss"],
 })
-export class AgentLoginHeaderbarComponent implements OnInit {
-  viewnavBtn: string;
-  lag: Language[];
-  slctdLang: string = '';
-  languageSlected: string;
+export class AgentLoginHeaderbarComponent implements OnInit, AfterViewInit {
+  viewnavBtn: string | undefined;
+  lag: Language[] | undefined;
+  slctdLang = "";
+  languageSlected: string | undefined;
 
   constructor(
     private navService: NavbarServiceService,
@@ -25,28 +25,26 @@ export class AgentLoginHeaderbarComponent implements OnInit {
   ngOnInit(): void {
     this.translationService.handleTranslation();
     this.navService.currentMessage.subscribe(
-      (message) => (this.viewnavBtn = message)
+      message => (this.viewnavBtn = message)
     );
-    this.slctdLang = localStorage.getItem('lang') || 'en';
-    if (this.slctdLang == 'en') {
-      this.languageSlected = 'EN';
+    this.slctdLang = localStorage.getItem("lang") || "en";
+    if (this.slctdLang == "en") {
+      this.languageSlected = "EN";
     } else {
-      this.languageSlected = 'FR';
+      this.languageSlected = "FR";
     }
   }
 
   LangChange(lang: string) {
     console.warn(this.slctdLang);
-    localStorage.setItem('lang', lang);
+    localStorage.setItem("lang", lang);
     window.location.reload();
   }
   ngAfterViewInit() {
     setTimeout(() => {
-      this.observer.observe(['(max-width:800px)']).subscribe((res) => {
+      this.observer.observe(["(max-width:800px)"]).subscribe(res => {
         if (res.matches) {
-          //  this.viewnavBtn = 'visible';
-          this.navService.changeMessage('visible');
-        } else {
+          this.navService.changeMessage("visible");
         }
       });
     }, 0);

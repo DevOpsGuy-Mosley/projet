@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ClaimMngclaimIntApaComponent } from './claim-mngclaim-int-apa.component';
+import { ClaimMngclaimIntApaComponent } from "./claim-mngclaim-int-apa.component";
 
-describe('ClaimMngclaimIntApaComponent', () => {
+describe("ClaimMngclaimIntApaComponent", () => {
   let component: ClaimMngclaimIntApaComponent;
   let fixture: ComponentFixture<ClaimMngclaimIntApaComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ClaimMngclaimIntApaComponent ]
-    })
-    .compileComponents();
+      declarations: [ClaimMngclaimIntApaComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('ClaimMngclaimIntApaComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

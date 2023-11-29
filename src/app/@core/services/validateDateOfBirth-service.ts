@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { FormGroup, Validators } from '@angular/forms';
+import { Injectable } from "@angular/core";
+import { FormGroup, Validators } from "@angular/forms";
 
 @Injectable()
 export class ValidateDateOfBirthService {
@@ -21,9 +21,9 @@ export class ValidateDateOfBirthService {
   }
 
   dateOfBirthMax() {
-   const  maxDate: Date = new Date();
+    const maxDate: Date = new Date();
     const currentDate = new Date();
-     maxDate.setFullYear(maxDate.getFullYear() - 18);
-  return maxDate
+    maxDate.setFullYear(maxDate.getFullYear() - 18);
+    return maxDate;
   }
 }

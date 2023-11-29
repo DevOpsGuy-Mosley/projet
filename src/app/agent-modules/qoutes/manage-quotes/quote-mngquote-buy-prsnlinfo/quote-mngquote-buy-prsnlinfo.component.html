@@ -1,80 +1,72 @@
 <div style="margin-top: 15px"></div>
 
-<div id='personal-info-forms' [formGroup]="quoteManagerSteperForms">
+<div id="personal-info-forms" [formGroup]="quoteManagerSteperForms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "ttl" | translate }}</mat-label>
 
       <mat-select
         class="list_style"
         matNativeControl
         formControlName="title"
-        required
-      >
-        <mat-option class="list_style" value="MISTER">{{
-          "mstr" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="MISSES">{{
-          "miss" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="MISS">{{
-          "ms" | translate
-        }}</mat-option>
+        required>
+        <mat-option class="list_style" value="MISTER"
+          >{{ "mstr" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="MISSES"
+          >{{ "miss" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="MISS"
+          >{{ "ms" | translate }}</mat-option
+        >
       </mat-select>
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "fst_name" | translate }}</mat-label>
       <input
         matInput
         type="text"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="firstname"
-        required
-      />
+        required />
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "lst_name" | translate }}</mat-label>
       <input
         matInput
         type="text"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="lastname"
-        required
-      />
+        required />
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "gndr" | translate }}</mat-label>
       <mat-select
         class="list_style"
         matNativeControl
         formControlName="gender"
-        required
-      >
-        <mat-option class="list_style" value="Male">{{
-          "ml" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Female">{{
-          "fml" | translate
-        }}</mat-option>
+        required>
+        <mat-option class="list_style" value="Male"
+          >{{ "ml" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Female"
+          >{{ "fml" | translate }}</mat-option
+        >
       </mat-select>
     </mat-form-field>
   </div>
@@ -83,15 +75,13 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "id_docs" | translate }}</mat-label>
       <mat-select
         class="list_style"
         matNativeControl
         formControlName="iddoc"
-        required
-      >
+        required>
         <mat-option
           class="list_style"
           *ngFor="
@@ -107,23 +97,20 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "dcmnt_no" | translate }}</mat-label>
       <input
         matInput
         type="text"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="docno"
-        required
-      />
+        required />
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="personalInfoForms"
-    >
+      formGroupName="personalInfoForms">
       <mat-label>{{ "upld_dcmt" | translate }}</mat-label>
       <mat-toolbar>
         <input
@@ -131,16 +118,14 @@
           [value]="this.iddocfilename"
           readonly
           name="File"
-          formControlName="uploaddoc"
-        />
+          formControlName="uploaddoc" />
         <img src="assets/images/upload.svg" />
       </mat-toolbar>
       <input
         type="file"
         #uploadControl
         id="fileControlInput"
-        (change)="onChange($event)"
-      />
+        (change)="onChange($event)" />
     </mat-form-field>
   </div>
   <div class="row m-0 flex-fill justify-content-end">
@@ -148,8 +133,7 @@
       mat-flat-button
       matStepperPrevious
       class="previousbtn col-md-1"
-      style="margin-top: 5%"
-    >
+      style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
     <button
@@ -158,8 +142,7 @@
       [disabled]="quoteManagerSteperForms.get('personalInfoForms')?.invalid"
       class="nextbtn col-md-1"
       style="margin-top: 5%"
-      (click)="onSubmitPersonelInfo()"
-    >
+      (click)="onSubmitPersonelInfo()">
       {{ "next" | translate }}
     </button>
   </div>

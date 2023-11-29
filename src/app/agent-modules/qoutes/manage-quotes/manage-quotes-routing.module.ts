@@ -1,141 +1,141 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { QuoteMngquoteBuyPaysummaryComponent } from './quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component';
-import { QuoteMngquoteBuystprApaComponent } from './quote-mngquote-buystpr-apa/quote-mngquote-buystpr-apa.component';
-import { QuoteMngquoteBuystprAutoComponent } from './quote-mngquote-buystpr-auto/quote-mngquote-buystpr-auto.component';
-import { QuoteMngquoteBuystprEtudesComponent } from './quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component';
-import { QuoteMngquoteBuystprOthrsComponent } from './quote-mngquote-buystpr-othrs/quote-mngquote-buystpr-othrs.component';
-import { QuoteMngquoteBuystprProtectaComponent } from './quote-mngquote-buystpr-protecta/quote-mngquote-buystpr-protecta.component';
-import { QuoteMngquoteBuystprComponent } from './quote-mngquote-buystpr/quote-mngquote-buystpr.component';
-import { QuoteMngquoteViewApaComponent } from './quote-mngquote-view-apa/quote-mngquote-view-apa.component';
-import { QuoteMngquoteViewAutoComponent } from './quote-mngquote-view-auto/quote-mngquote-view-auto.component';
-import { QuoteMngquoteViewEtudesComponent } from './quote-mngquote-view-etudes/quote-mngquote-view-etudes.component';
-import { QuoteMngquoteViewMotorComponent } from './quote-mngquote-view-motor/quote-mngquote-view-motor.component';
-import { QuoteMngquoteViewProtectaComponent } from './quote-mngquote-view-protecta/quote-mngquote-view-protecta.component';
-import { QuoteMngquoteViewRetraiteComponent } from './quote-mngquote-view-retraite/quote-mngquote-view-retraite.component';
-import { QuoteMngquoteViewSolidasComponent } from './quote-mngquote-view-solidas/quote-mngquote-view-solidas.component';
-import { ManageQuotesComponent } from './manage-quotes.component';
-import { QuoteMngquoteComponent } from './quote-mngquote/quote-mngquote.component';
+import { NgModule } from "@angular/core";
+import { RouterModule, Routes } from "@angular/router";
+import { QuoteMngquoteBuyPaysummaryComponent } from "./quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component";
+import { QuoteMngquoteBuystprApaComponent } from "./quote-mngquote-buystpr-apa/quote-mngquote-buystpr-apa.component";
+import { QuoteMngquoteBuystprAutoComponent } from "./quote-mngquote-buystpr-auto/quote-mngquote-buystpr-auto.component";
+import { QuoteMngquoteBuystprEtudesComponent } from "./quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component";
+import { QuoteMngquoteBuystprOthrsComponent } from "./quote-mngquote-buystpr-othrs/quote-mngquote-buystpr-othrs.component";
+import { QuoteMngquoteBuystprProtectaComponent } from "./quote-mngquote-buystpr-protecta/quote-mngquote-buystpr-protecta.component";
+import { QuoteMngquoteBuystprComponent } from "./quote-mngquote-buystpr/quote-mngquote-buystpr.component";
+import { QuoteMngquoteViewApaComponent } from "./quote-mngquote-view-apa/quote-mngquote-view-apa.component";
+import { QuoteMngquoteViewAutoComponent } from "./quote-mngquote-view-auto/quote-mngquote-view-auto.component";
+import { QuoteMngquoteViewEtudesComponent } from "./quote-mngquote-view-etudes/quote-mngquote-view-etudes.component";
+import { QuoteMngquoteViewMotorComponent } from "./quote-mngquote-view-motor/quote-mngquote-view-motor.component";
+import { QuoteMngquoteViewProtectaComponent } from "./quote-mngquote-view-protecta/quote-mngquote-view-protecta.component";
+import { QuoteMngquoteViewRetraiteComponent } from "./quote-mngquote-view-retraite/quote-mngquote-view-retraite.component";
+import { QuoteMngquoteViewSolidasComponent } from "./quote-mngquote-view-solidas/quote-mngquote-view-solidas.component";
+import { ManageQuotesComponent } from "./manage-quotes.component";
+import { QuoteMngquoteComponent } from "./quote-mngquote/quote-mngquote.component";
 
 const routes: Routes = [
   {
-    path: '',
+    path: "",
     component: ManageQuotesComponent,
     children: [
       {
-        path: '',
-        pathMatch: 'full',
+        path: "",
+        pathMatch: "full",
         component: QuoteMngquoteComponent,
       },
       {
-        path: 'ViewEtudes',
+        path: "ViewEtudes",
         component: QuoteMngquoteViewEtudesComponent,
       },
       {
-        path: 'ViewSolidas',
+        path: "ViewSolidas",
         component: QuoteMngquoteViewSolidasComponent,
       },
       {
-        path: 'ViewRetraite',
+        path: "ViewRetraite",
         component: QuoteMngquoteViewRetraiteComponent,
       },
       {
-        path: 'ViewProtecta',
+        path: "ViewProtecta",
         component: QuoteMngquoteViewProtectaComponent,
       },
       {
-        path: 'ViewApa',
+        path: "ViewApa",
         component: QuoteMngquoteViewApaComponent,
       },
       {
-        path: 'ViewAuto',
+        path: "ViewAuto",
         component: QuoteMngquoteViewAutoComponent,
       },
       {
-        path: 'ViewMotor',
+        path: "ViewMotor",
         component: QuoteMngquoteViewMotorComponent,
       },
       {
-        path: 'BuyQuotesSolidas',
+        path: "BuyQuotesSolidas",
 
         children: [
           {
-            path: '',
+            path: "",
             component: QuoteMngquoteBuystprComponent,
           },
           {
-            path: 'PaymentSummary',
+            path: "PaymentSummary",
             component: QuoteMngquoteBuyPaysummaryComponent,
           },
         ],
       },
       {
-        path: 'BuyQuotesothrs',
+        path: "BuyQuotesothrs",
 
         children: [
           {
-            path: '',
+            path: "",
             component: QuoteMngquoteBuystprOthrsComponent,
           },
           {
-            path: 'PaymentSummary',
+            path: "PaymentSummary",
             component: QuoteMngquoteBuyPaysummaryComponent,
           },
         ],
       },
       {
-        path: 'BuyQuotesEtudes',
+        path: "BuyQuotesEtudes",
 
         children: [
           {
-            path: '',
+            path: "",
             component: QuoteMngquoteBuystprEtudesComponent,
           },
           {
-            path: 'PaymentSummary',
+            path: "PaymentSummary",
             component: QuoteMngquoteBuyPaysummaryComponent,
           },
         ],
       },
       {
-        path: 'BuyQuoteApa',
+        path: "BuyQuoteApa",
 
         children: [
           {
-            path: '',
+            path: "",
             component: QuoteMngquoteBuystprApaComponent,
           },
           {
-            path: 'PaymentSummary',
+            path: "PaymentSummary",
             component: QuoteMngquoteBuyPaysummaryComponent,
           },
         ],
       },
       {
-        path: 'BuyQuoteAuto',
+        path: "BuyQuoteAuto",
 
         children: [
           {
-            path: '',
+            path: "",
             component: QuoteMngquoteBuystprAutoComponent,
           },
           {
-            path: 'PaymentSummary',
+            path: "PaymentSummary",
             component: QuoteMngquoteBuyPaysummaryComponent,
           },
         ],
       },
 
       {
-        path: 'BuyQuoteProtecta',
+        path: "BuyQuoteProtecta",
 
         children: [
           {
-            path: '',
+            path: "",
             component: QuoteMngquoteBuystprProtectaComponent,
           },
           {
-            path: 'PaymentSummary',
+            path: "PaymentSummary",
             component: QuoteMngquoteBuyPaysummaryComponent,
           },
         ],

@@ -4,38 +4,33 @@
   <mat-horizontal-stepper
     linear
     #stepper
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
-  >
+    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
     <mat-step
       formGroupName="customerEtudesForms"
-      [stepControl]="quoteApaForms.get('customerEtudesForms')!"
-    >
+      [stepControl]="quoteApaForms.get('customerEtudesForms')!">
       <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
       <app-quote-customer-stepper
         [quoteEtudeForm]="quoteApaForms"
-        [customer]="customer"
-      ></app-quote-customer-stepper>
+        [customer]="customer"></app-quote-customer-stepper>
     </mat-step>
 
     <mat-step
       label="{{ 'Sub_modl' | translate }}"
       formGroupName="aPASubscriptionForms"
-      [stepControl]="quoteApaForms.get('aPASubscriptionForms')!"
-    >
+      [stepControl]="quoteApaForms.get('aPASubscriptionForms')!">
       <app-quote-getquote-apa-subscription
         [quoteApaForms]="quoteApaForms"
-        (aftersubmit)="aftersubmit($event)"
-      ></app-quote-getquote-apa-subscription>
+        (aftersubmit)="
+          aftersubmit($event)
+        "></app-quote-getquote-apa-subscription>
     </mat-step>
 
     <mat-step
       label="{{ 'view_quot' | translate }}"
       formGroupName="quoteApaViewFroms"
-      [stepControl]="quoteApaForms.get('quoteApaViewFroms')!"
-    >
+      [stepControl]="quoteApaForms.get('quoteApaViewFroms')!">
       <app-quote-getquote-apa-viewquote
-        [quoteApaForms]="quoteApaForms"
-      ></app-quote-getquote-apa-viewquote>
+        [quoteApaForms]="quoteApaForms"></app-quote-getquote-apa-viewquote>
     </mat-step>
   </mat-horizontal-stepper>
 </form>

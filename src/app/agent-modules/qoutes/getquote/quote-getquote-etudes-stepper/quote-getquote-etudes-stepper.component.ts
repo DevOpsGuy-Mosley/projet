@@ -1,13 +1,11 @@
-import { Component, OnChanges, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 
-import { MatStepper } from '@angular/material/stepper';
+import { MatStepper } from "@angular/material/stepper";
 
-import { QuoteGetquoteEtudesSubscriptionComponent } from '../quote-getquote-etudes-subscription/quote-getquote-etudes-subscription.component';
-import { QuoteGetquoteEtudesViewquoteComponent } from '../quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component';
-import { MessageService } from 'primeng/api';
+import { QuoteGetquoteEtudesViewquoteComponent } from "../quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component";
+import { MessageService } from "primeng/api";
 
-import { Router } from '@angular/router';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog } from "@angular/material/dialog";
 import {
   LifeQuoteCalcinputs,
   QuoteReferenceValues,
@@ -15,32 +13,30 @@ import {
   LifeQuoteCalcResponseValues,
   SaveLifeQuoteValuesReq,
   SaveLifeQuoteValuesResp,
-} from '&app/agent-modules/models/LifeQuoteCalcDS';
-import { Errors } from '&app/agent-modules/models/commonDS';
-import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
-import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
-import { CustomerInfos, CustomerShareService } from '&app/@shares';
-import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
+} from "&app/agent-modules/models/LifeQuoteCalcDS";
+import { Errors } from "&app/agent-modules/models/commonDS";
+
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 @Component({
-  selector: 'app-quote-getquote-etudes-stepper',
-  templateUrl: './quote-getquote-etudes-stepper.component.html',
-  styleUrls: ['./quote-getquote-etudes-stepper.component.scss'],
-  providers: [MessageService]
+  selector: "app-quote-getquote-etudes-stepper",
+  templateUrl: "./quote-getquote-etudes-stepper.component.html",
+  styleUrls: ["./quote-getquote-etudes-stepper.component.scss"],
+  providers: [MessageService],
 })
-export class QuoteGetquoteEtudesStepperComponent implements OnInit,OnDestroy {
-  @ViewChild('stepper') myStepper: MatStepper;
+export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
+  @ViewChild("stepper") myStepper: MatStepper;
 
   @ViewChild(QuoteGetquoteEtudesViewquoteComponent)
   childquoteGetquoteEtudesViewquoteComponent: QuoteGetquoteEtudesViewquoteComponent;
 
-  subscriptionEtudesForms:FormGroup;
-  ViewEtudesForms:FormGroup;
+  subscriptionEtudesForms: FormGroup;
+  ViewEtudesForms: FormGroup;
 
-  subscpnstatus: boolean = false;
-  quote: boolean = false;
+  subscpnstatus = false;
+  quote = false;
   lifeQuoteCalcinputs: LifeQuoteCalcinputs = {
     gender: 0,
     subscriptionType: 0,
@@ -51,15 +47,15 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit,OnDestroy {
     benafitsAmount: 0,
     curntMonthContribution: 0,
     newMonthContribution: 0,
-    dOB: '',
+    dOB: "",
     retirementAge: 0,
-    contributionStartDate: '',
+    contributionStartDate: "",
   };
   quoteReferenceValues: QuoteReferenceValues = {
     autoKey: 0,
-    productName: '',
+    productName: "",
     nUM_PROD: 0,
-    planName: '',
+    planName: "",
     nUM_REGIME: 0,
     tX_GEST: 0,
     tX_ACQ: 0,
@@ -79,16 +75,16 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit,OnDestroy {
     productCode: 0,
     plansCode: 0,
     subscriptionType: 0,
-    date_simulation: '',
+    date_simulation: "",
     age_ret: 0,
     age_act: 0,
-    date_naissance: '',
+    date_naissance: "",
     apport: 0,
     cot_old: 0,
     cot_deces: 0,
     cot_new: 0,
-    terme: '',
-    date_deb_cot: '',
+    terme: "",
+    date_deb_cot: "",
     tx_charg: 0,
     tx_reval: 0,
     i_an: 0,
@@ -116,16 +112,16 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit,OnDestroy {
     quoteReferenceValuesObj: this.quoteReferenceValues,
   };
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: '',
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
   };
 
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues = {
     gender: 0,
     subscriptionType: 0,
-    product: '',
+    product: "",
     plan: 0,
     curntContr: 0,
     newContr: 0,
@@ -140,7 +136,7 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit,OnDestroy {
     actualAge: 0,
     remainingYears: 0,
     remainingMonths: 0,
-    termofcontract: '',
+    termofcontract: "",
     loadingrate: 0,
     revaluationrate: 0,
     benefitsContr: 0,
@@ -155,39 +151,41 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit,OnDestroy {
     apiErrorDtls: this.errors,
   };
   saveLifeQuoteValuesReq: SaveLifeQuoteValuesReq = {
-    customerEmail: '',
+    customerEmail: "",
     lifeQuoteCalcResponseValuesObj: this.lifeQuoteCalcResponseValues,
   };
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
-customer:CustomerInfos;
-quoteEtudeForm: FormGroup;
+  customer: CustomerInfos;
+  quoteEtudeForm: FormGroup;
   constructor(
     private dialog: MatDialog,
     private customerShareService: CustomerShareService,
     private fb: FormBuilder
   ) {
-    this.handleQuoteEtudeForms()
+    this.handleQuoteEtudeForms();
   }
 
   ngOnInit(): void {
-   this.getCustomerSubscript()
-   this.onQuoteCreating()
+    this.getCustomerSubscript();
+    this.onQuoteCreating();
   }
 
-
-  getCustomerSubscript(){
-    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
-      this.customer = currentCustomer
-    })
-  }
-
-  onQuoteCreating (){
-    if(this.customer.emailID ===''){
-      const dialogRef = this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
-
-     dialogRef.afterClosed().subscribe(result => {
-      this.getCustomerSubscript()
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+      this.customer = currentCustomer;
     });
+  }
+
+  onQuoteCreating() {
+    if (this.customer.emailID === "") {
+      const dialogRef = this.dialog.open(
+        QuoteCreatingConditionsDialogComponent,
+        { disableClose: true }
+      );
+
+      dialogRef.afterClosed().subscribe(result => {
+        this.getCustomerSubscript();
+      });
     }
   }
 
@@ -204,67 +202,64 @@ quoteEtudeForm: FormGroup;
     }
   }
 
-
-  handleQuoteEtudeForms(){
+  handleQuoteEtudeForms() {
     this.quoteEtudeForm = this.fb.group({
-      'customerEtudesForms': this.fb.group({
-        'firstName': ["", Validators.required],
-        'lastName': ["", Validators.required],
-        'emailID': ["", [Validators.required,Validators.email]],
-        'phoneNumber': ["", Validators.required],
+      customerEtudesForms: this.fb.group({
+        firstName: ["", Validators.required],
+        lastName: ["", Validators.required],
+        emailID: ["", [Validators.required, Validators.email]],
+        phoneNumber: ["", Validators.required],
       }),
 
-      'subscriptionEtudesForms': this.fb.group({
-        'genderFormControl': ['',Validators.required],
-        'dobFormControl':['',Validators.required],
-        'contlengthFormControl': ['10',Validators.required],
-        'exstpolicyFormControl': [''],
-        'contrbtndateFormControl':['',Validators.required],
-        'termamtFormControl': [''],
+      subscriptionEtudesForms: this.fb.group({
+        genderFormControl: ["", Validators.required],
+        dobFormControl: ["", Validators.required],
+        contlengthFormControl: ["10", Validators.required],
+        exstpolicyFormControl: [""],
+        contrbtndateFormControl: ["", Validators.required],
+        termamtFormControl: [""],
 
-        'durationFormControl':  ['5yr', Validators.required],
-        'amountFormControl': ['one'],
-        'initcontrbtnFormControl': ['0'],
-        'currentcontrbtnFormControl':[''],
-        'newcontrbtnFormControl':['10000'],
-        'monthlycontrbtnFormControl':['10000'],
+        durationFormControl: ["5yr", Validators.required],
+        amountFormControl: ["one"],
+        initcontrbtnFormControl: ["0"],
+        currentcontrbtnFormControl: [""],
+        newcontrbtnFormControl: ["10000"],
+        monthlycontrbtnFormControl: ["10000"],
       }),
 
-      'quoteEtudesViewForm':this.fb.group({
-        'productFormControl': [{ value: '', disabled: true }],
-        'planFormControl': [{ value: '', disabled: true }],
-        'currentcontrbnFormControl': [{ value: '', disabled: true }],
-        'newcontrbnFormControl': [{ value: '', disabled: true }],
-        'difference1FormControl': [{ value: '', disabled: true }],
-        'contrbnFormControl': [{ value: '', disabled: true }],
-        'withcurrentcontrbnFormControl': [{value: '',disabled: true,}],
-        'withnewcontrbnFormControl':[{ value: '', disabled: true }],
-        'difference2FormControl': [{ value: '', disabled: true }],
-        'termsavingsFormControl': [{ value: '', disabled: true }],
-        'withcurrentcontrbn2FormControl': [{value: '', disabled: true}],
-        'withnewcontrbn2FormControl': [{ value: '', disabled: true }],
-        'difference3FormControl': [{ value: '', disabled: true }],
-        'totalcontrbnFormControl':[{ value: '', disabled: true }],
-        'genderFormControl': [{ value: '', disabled: true }],
-        'ageFormControl': [{ value: '', disabled: true }],
-        'deathFormControl': [{ value: '', disabled: true }],
-        'termFormControl': [{ value: '', disabled: true }],
-        'monthFormControl': [{ value: '', disabled: true }],
-        'loadingFormControl': [{ value: '', disabled: true }],
-        'revaluationFormControl': [{ value: '', disabled: true }],
-      })
+      quoteEtudesViewForm: this.fb.group({
+        productFormControl: [{ value: "", disabled: true }],
+        planFormControl: [{ value: "", disabled: true }],
+        currentcontrbnFormControl: [{ value: "", disabled: true }],
+        newcontrbnFormControl: [{ value: "", disabled: true }],
+        difference1FormControl: [{ value: "", disabled: true }],
+        contrbnFormControl: [{ value: "", disabled: true }],
+        withcurrentcontrbnFormControl: [{ value: "", disabled: true }],
+        withnewcontrbnFormControl: [{ value: "", disabled: true }],
+        difference2FormControl: [{ value: "", disabled: true }],
+        termsavingsFormControl: [{ value: "", disabled: true }],
+        withcurrentcontrbn2FormControl: [{ value: "", disabled: true }],
+        withnewcontrbn2FormControl: [{ value: "", disabled: true }],
+        difference3FormControl: [{ value: "", disabled: true }],
+        totalcontrbnFormControl: [{ value: "", disabled: true }],
+        genderFormControl: [{ value: "", disabled: true }],
+        ageFormControl: [{ value: "", disabled: true }],
+        deathFormControl: [{ value: "", disabled: true }],
+        termFormControl: [{ value: "", disabled: true }],
+        monthFormControl: [{ value: "", disabled: true }],
+        loadingFormControl: [{ value: "", disabled: true }],
+        revaluationFormControl: [{ value: "", disabled: true }],
+      }),
     });
-
   }
-  
 
   ngOnDestroy() {
     this.customerShareService.setCustomer({
-      emailID: '',
-      firstName: '',
-      lastName: '',
-      phoneNumber: '',
-      dateofBirth:''
-    })
+      emailID: "",
+      firstName: "",
+      lastName: "",
+      phoneNumber: "",
+      dateofBirth: "",
+    });
   }
 }

@@ -14,16 +14,14 @@
       <mat-form-field
         class="col-md-4"
         appearance="fill"
-        [hideRequiredMarker]="hideRequired"
-      >
+        [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "enter_otp" | translate }}</mat-label>
         <input
           #otp
           matInput
           placeholder="{{ 'type_here' | translate }}"
           type="password"
-          formControlName="otpFormControl"
-        />
+          formControlName="otpFormControl" />
         <mat-error *ngIf="myFormOTP.invalid">
           {{ "req_field" | translate }}
         </mat-error>
@@ -36,15 +34,14 @@
   >
 
   <div class="row m-0 flex-fill justify-content-end">
-    <a mat-flat-button class="cancelbtn" type="button" (click)="onCancel()">{{
-      "cancel" | translate
-    }}</a>
+    <a mat-flat-button class="cancelbtn" type="button" (click)="onCancel()"
+      >{{ "cancel" | translate }}</a
+    >
     <button
       mat-flat-button
       class="confirmbtn"
       type="submit"
-      [disabled]="disable"
-    >
+      [disabled]="disable">
       {{ "confirm" | translate }}
     </button>
   </div>

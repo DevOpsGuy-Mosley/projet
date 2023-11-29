@@ -1,8 +1,7 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { MatDialog } from "@angular/material/dialog";
 
-import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
+import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import {
   EquivalentMotor,
   AssistanceMotor,
@@ -26,15 +25,15 @@ import {
   DevisMotorcycle,
   Motorcyclequotation,
   SaveMotorcycleQutationReq,
-} from '&app/agent-modules/models/NonLifeQuoteDs';
-import { NonlifeQuoteCalcAutoService } from '&app/agent-modules/services/nonlife-quote-calc-auto.service';
-import { CustomerInfos, CustomerShareService } from '&app/@shares';
-import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
+} from "&app/agent-modules/models/NonLifeQuoteDs";
+import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 
 @Component({
-  selector: 'app-quote-getquote-auto-viewquote',
-  templateUrl: './quote-getquote-auto-viewquote.component.html',
-  styleUrls: ['./quote-getquote-auto-viewquote.component.scss'],
+  selector: "app-quote-getquote-auto-viewquote",
+  templateUrl: "./quote-getquote-auto-viewquote.component.html",
+  styleUrls: ["./quote-getquote-auto-viewquote.component.scss"],
 })
 export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
   @Output()
@@ -45,37 +44,37 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
   equivalentMotor: EquivalentMotor = {
     id: 0,
     indexVE: false,
-    libelle: '',
+    libelle: "",
     amount: 0,
     selectable: 0,
-    refs: '',
+    refs: "",
     mttc: 0,
     mtax: 0,
   };
   assistanceMotor: AssistanceMotor = {
     id: 0,
     indexAA: false,
-    assistance: '',
+    assistance: "",
     montant: 0,
     selectionnable: 0,
-    refs: '',
+    refs: "",
     mttc: 0,
     mtax: 0,
   };
   warrantyMotor: WarrantyMotor = {
     id: 0,
-    garantie: '',
+    garantie: "",
     montant: 0,
     obligatoire: 0,
     indexGarOP: false,
-    refs: '',
+    refs: "",
     mttc: 0,
     mtax: 0,
   };
 
   formulesMotor: FormulesMotor = {
     positionId: 0,
-    formula: '',
+    formula: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -86,7 +85,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     premiumTotalPayer: 0,
     primeRC: 0,
     soucrivableId: 0,
-    soucrivable: '',
+    soucrivable: "",
     garanties: [],
     assistance: [],
     vehiculeOption: [],
@@ -95,20 +94,20 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     formules: [],
   };
   infoQuotationMotor: InfoQuotationMotor = {
-    profession: '',
-    motorPower: '',
-    energy: '',
-    dmc: '',
+    profession: "",
+    motorPower: "",
+    energy: "",
+    dmc: "",
     valeurNeuve: 0,
     valeurVenale: 0,
-    numberSeats: '',
-    bonus: '',
-    redComm: '',
+    numberSeats: "",
+    bonus: "",
+    redComm: "",
     periodicity: 0,
     motorType: 0,
-    categorie: '',
-    nbrFormule: '',
-    cotationNumber: '',
+    categorie: "",
+    nbrFormule: "",
+    cotationNumber: "",
   };
   underwriterMotor: UnderwriterMotor = {
     periodicity: 0,
@@ -119,7 +118,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
 
   formulesMotorSimpleThirdParty: FormulesMotor = {
     positionId: 0,
-    formula: '',
+    formula: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -130,14 +129,14 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     premiumTotalPayer: 0,
     primeRC: 0,
     soucrivableId: 0,
-    soucrivable: '',
+    soucrivable: "",
     garanties: [],
     assistance: [],
     vehiculeOption: [],
   };
   formulesMotorThirdPartyFull: FormulesMotor = {
     positionId: 0,
-    formula: '',
+    formula: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -148,14 +147,14 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     premiumTotalPayer: 0,
     primeRC: 0,
     soucrivableId: 0,
-    soucrivable: '',
+    soucrivable: "",
     garanties: [],
     assistance: [],
     vehiculeOption: [],
   };
   formulesMotorAllRisk: FormulesMotor = {
     positionId: 0,
-    formula: '',
+    formula: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -166,7 +165,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     premiumTotalPayer: 0,
     primeRC: 0,
     soucrivableId: 0,
-    soucrivable: '',
+    soucrivable: "",
     garanties: [],
     assistance: [],
     vehiculeOption: [],
@@ -247,31 +246,31 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     asstnceSelectedType: this.motorAssistanceType,
   };
   inputsMotor: InputsMotor = {
-    profession: '',
-    energie: '',
-    motorPower: '',
-    legalQuality: '',
-    dmc: '',
+    profession: "",
+    energie: "",
+    motorPower: "",
+    legalQuality: "",
+    dmc: "",
     valeurNeuve: 0,
     valeurVenale: 0,
     numberSeats: 0,
-    typeClient: '',
-    seniority: '',
+    typeClient: "",
+    seniority: "",
     periodicity: 0,
-    effectiveDate: '',
-    authorClaim: '',
+    effectiveDate: "",
+    authorClaim: "",
   };
   inputsMotorcycle: InputsMotorcycle = {
-    profession: '',
-    cylinder: '',
-    typeClient: '',
+    profession: "",
+    cylinder: "",
+    typeClient: "",
     periodicity: 0,
-    seniority: '',
-    effectiveDate: '',
-    authorClaim: '',
+    seniority: "",
+    effectiveDate: "",
+    authorClaim: "",
   };
   saveMotorQutationReq: SaveMotorQutationReq = {
-    customerEmail: '',
+    customerEmail: "",
     producttype: this.motorProductType,
     formulatype: this.slectdMotorFormulaType,
     plancode: 0,
@@ -284,22 +283,22 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
   };
   saveAutoQuoteCalcValuesResp: SaveAutoQuoteCalcValuesResp;
 
-  totalAmount: number = 0;
-  currentPremiumTotalPayer: number = 0;
-  slctedSubscrptionRadioBtn: string = '2';
+  totalAmount = 0;
+  currentPremiumTotalPayer = 0;
+  slctedSubscrptionRadioBtn = "2";
   slctedAssitanceRadioBtn: any;
-  autoCalculation: boolean = false;
+  autoCalculation = false;
   devisMotorcycle: DevisMotorcycle = {
-    bonus: '',
-    cylinder: '',
-    profession: '',
-    redComm: '',
+    bonus: "",
+    cylinder: "",
+    profession: "",
+    redComm: "",
   };
   motorcyclequotation: Motorcyclequotation = {
     garantie2roues: [],
     annexeQuotationMotorcycle: this.devisMotorcycle,
-    formula: '',
-    typeClient: '',
+    formula: "",
+    typeClient: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -307,8 +306,8 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     totalPremium: 0,
     amountFGA: 0,
     premiumTotalPayer: 0,
-    cotationNumber: '',
-    nombreMois: '',
+    cotationNumber: "",
+    nombreMois: "",
     primeRC: 0,
     periodicity: 0,
   };
@@ -316,7 +315,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
   bSimpleThirdpartyVisble: boolean;
   bThirdpartyFullVisble: boolean;
   saveMotorcycleQutationReq: SaveMotorcycleQutationReq = {
-    customerEmail: '',
+    customerEmail: "",
     producttype: 1,
     formulatype: 2,
     plancode: 0,
@@ -324,34 +323,36 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     inputsMotorcycle: this.inputsMotorcycle,
     motorcyclequotationObj: this.motorcyclequotation,
   };
-  currentAddedAcessoryAmount: number = 0;
-  customer:CustomerInfos;
+  currentAddedAcessoryAmount = 0;
+  customer: CustomerInfos;
 
   constructor(
     private dialog: MatDialog,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
-    private customerShareService: CustomerShareService,
+    private customerShareService: CustomerShareService
   ) {}
 
   ngOnInit(): void {
     this.onView();
-    this.getCustomerSubscript()
-   this.onQuoteCreating()
+    this.getCustomerSubscript();
+    this.onQuoteCreating();
   }
 
-  onQuoteCreating (){
-    if(this.customer.emailID ===''){
-     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+  onQuoteCreating() {
+    if (this.customer.emailID === "") {
+      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
+        disableClose: true,
+      });
     }
   }
 
-  getCustomerSubscript(){
-    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
-      this.customer = currentCustomer
-    })
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+      this.customer = currentCustomer;
+    });
   }
 
-   onView() {
+  onView() {
     this.autoCalculation = this.QuoteCalcAutoService.autoCalculation;
     if (this.QuoteCalcAutoService.autoCalculation) {
       this.underwriterMotor = this.QuoteCalcAutoService.getAutoQuoteCalc();
@@ -376,7 +377,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
           this.QuoteCalcAutoService.formulesMotorAllRisk.premiumTotalPayer;
         this.currentPremiumTotalPayer =
           this.QuoteCalcAutoService.formulesMotorAllRisk.premiumTotalPayer;
-        this.slctedSubscrptionRadioBtn = '1';
+        this.slctedSubscrptionRadioBtn = "1";
       } else if (this.QuoteCalcAutoService.bThirdpartyFull) {
         this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
           this.QuoteCalcAutoService.formulesMotorThirdPartyFull
@@ -393,7 +394,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
           this.QuoteCalcAutoService.formulesMotorThirdPartyFull.premiumTotalPayer;
         this.currentPremiumTotalPayer =
           this.QuoteCalcAutoService.formulesMotorThirdPartyFull.premiumTotalPayer;
-        this.slctedSubscrptionRadioBtn = '3';
+        this.slctedSubscrptionRadioBtn = "3";
       } else if (this.QuoteCalcAutoService.bSimpleThirdparty) {
         this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
           this.QuoteCalcAutoService.formulesMotorSimpleThirdParty
@@ -411,9 +412,9 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
           this.QuoteCalcAutoService.formulesMotorSimpleThirdParty.premiumTotalPayer;
         this.currentPremiumTotalPayer =
           this.QuoteCalcAutoService.formulesMotorSimpleThirdParty.premiumTotalPayer;
-        this.slctedSubscrptionRadioBtn = '2';
+        this.slctedSubscrptionRadioBtn = "2";
       }
-      this.slctedAssitanceRadioBtn = '1';
+      this.slctedAssitanceRadioBtn = "1";
     } else {
       this.TotalValuseSlected =
         this.QuoteCalcAutoService.setmotorcycleGranties();
@@ -433,10 +434,10 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     this.TotalValuseSlected.totalTheftobligatoire = false;
     this.TotalValuseSlected.totalSDAcesobligatoire = false;
     this.TotalValuseSlected.totalFireobligatoire = false;
-    this.slctedAssitanceRadioBtn = '1';
+    this.slctedAssitanceRadioBtn = "1";
 
-    if (event.value === '1') {
-      this.slctedSubscrptionRadioBtn = '1';
+    if (event.value === "1") {
+      this.slctedSubscrptionRadioBtn = "1";
       this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
         this.QuoteCalcAutoService.formulesMotorAllRisk
       );
@@ -452,8 +453,8 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
         this.QuoteCalcAutoService.formulesMotorAllRisk.premiumTotalPayer;
       this.currentPremiumTotalPayer =
         this.QuoteCalcAutoService.formulesMotorAllRisk.premiumTotalPayer;
-    } else if (event.value === '3') {
-      this.slctedSubscrptionRadioBtn = '3';
+    } else if (event.value === "3") {
+      this.slctedSubscrptionRadioBtn = "3";
       this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
         this.QuoteCalcAutoService.formulesMotorThirdPartyFull
       );
@@ -469,8 +470,8 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
         this.QuoteCalcAutoService.formulesMotorThirdPartyFull.premiumTotalPayer;
       this.currentPremiumTotalPayer =
         this.QuoteCalcAutoService.formulesMotorThirdPartyFull.premiumTotalPayer;
-    } else if (event.value === '2') {
-      this.slctedSubscrptionRadioBtn = '2';
+    } else if (event.value === "2") {
+      this.slctedSubscrptionRadioBtn = "2";
       this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
         this.QuoteCalcAutoService.formulesMotorSimpleThirdParty
       );
@@ -491,33 +492,33 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
 
   SubcrptionFormulaAssitanceChange(event: any) {
     this.slctedAssitanceRadioBtn = event.value;
-    if (event.value == '1') {
+    if (event.value === "1") {
       this.asstandEqSelected.asstnceSelectedType = MotorAssistanceType.Rescue;
-    } else if (event.value == '2') {
+    } else if (event.value === "2") {
       this.asstandEqSelected.asstnceSelectedType = MotorAssistanceType.Oxygen;
-    } else if (event.value == '3') {
+    } else if (event.value === "3") {
       this.asstandEqSelected.asstnceSelectedType = MotorAssistanceType.Zen;
-    } else if (event.value == '4') {
+    } else if (event.value === "4") {
       this.asstandEqSelected.asstnceSelectedType = MotorAssistanceType.Relax;
     }
     this.CalculateTotalAmount();
   }
   CalculateTotalAmount() {
-    let Garanty = this.CalculateTotalGaranty();
-    let Assitance = this.CalculateTotalAssitance();
+    const Garanty = this.CalculateTotalGaranty();
+    const Assitance = this.CalculateTotalAssitance();
     this.totalAmount = Garanty + Assitance;
   }
   CalculateTotalAssitance() {
     if (
-      this.asstandEqSelected.asstnceSelectedType == MotorAssistanceType.Oxygen
+      this.asstandEqSelected.asstnceSelectedType === MotorAssistanceType.Oxygen
     ) {
       return this.totalValueAssitance.totalOxygenamount;
     } else if (
-      this.asstandEqSelected.asstnceSelectedType == MotorAssistanceType.Zen
+      this.asstandEqSelected.asstnceSelectedType === MotorAssistanceType.Zen
     ) {
       return this.totalValueAssitance.totalZenamount;
     } else if (
-      this.asstandEqSelected.asstnceSelectedType == MotorAssistanceType.Relax
+      this.asstandEqSelected.asstnceSelectedType === MotorAssistanceType.Relax
     ) {
       return this.totalValueAssitance.totalRelaxamount;
     } else {
@@ -556,57 +557,57 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     let totalAmount = this.currentPremiumTotalPayer;
 
     if (
-      this.TotalValuseSlected.totalFireChecked == true &&
+      this.TotalValuseSlected.totalFireChecked === true &&
       this.TotalValuseSlected.totalFireobligatoire != true
     ) {
       totalAmount = totalAmount + this.TotalValuseSlected.totalFire;
     }
     if (
-      this.TotalValuseSlected.totalTheftChecked == true &&
+      this.TotalValuseSlected.totalTheftChecked === true &&
       this.TotalValuseSlected.totalTheftobligatoire != true
     ) {
       totalAmount = totalAmount + this.TotalValuseSlected.totalTheft;
     }
     if (
-      this.TotalValuseSlected.totalBrokenGlassChecked == true &&
+      this.TotalValuseSlected.totalBrokenGlassChecked === true &&
       this.TotalValuseSlected.totalBrokenGlassobligatoire != true
     ) {
       totalAmount = totalAmount + this.TotalValuseSlected.totalBrokenGlass;
     }
     if (
-      this.TotalValuseSlected.totalDamageAccidentChecked == true &&
+      this.TotalValuseSlected.totalDamageAccidentChecked === true &&
       this.TotalValuseSlected.totalDamageAccidentobligatoire != true
     ) {
       totalAmount = totalAmount + this.TotalValuseSlected.totalDamageAccident;
     }
     if (
-      this.TotalValuseSlected.totalAnticipatedAppealChecked == true &&
+      this.TotalValuseSlected.totalAnticipatedAppealChecked === true &&
       this.TotalValuseSlected.totalAnticipatedAppealobligatoire != true
     ) {
       totalAmount =
         totalAmount + this.TotalValuseSlected.totalAnticipatedAppeal;
     }
     if (
-      this.TotalValuseSlected.totalAFPChecked == true &&
+      this.TotalValuseSlected.totalAFPChecked === true &&
       this.TotalValuseSlected.totalAFPobligatoire != true
     ) {
       totalAmount = totalAmount + this.TotalValuseSlected.totalAFP;
     }
     if (
-      this.TotalValuseSlected.totalSDAcesChecked == true &&
+      this.TotalValuseSlected.totalSDAcesChecked === true &&
       this.TotalValuseSlected.totalSDAcesobligatoire != true
     ) {
       totalAmount = totalAmount + this.TotalValuseSlected.totalSDAces;
     }
     if (totalAmount != this.currentPremiumTotalPayer) {
-      let AddedAcessoryAmount = this.getAcessorys(totalAmount);
+      const AddedAcessoryAmount = this.getAcessorys(totalAmount);
       totalAmount = totalAmount + AddedAcessoryAmount;
     }
     return totalAmount;
   }
 
   getAcessorys(total: number) {
-    for (let obj of this.QuoteCalcAutoService.motorAccessory) {
+    for (const obj of this.QuoteCalcAutoService.motorAccessory) {
       if (total >= obj.begin && total <= obj.end) {
         return obj.fees;
       }
@@ -622,13 +623,13 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
   async saveQuote() {
     if (this.autoCalculation) {
       this.saveMotorQutationReq.underwriterMotorObj = this.underwriterMotor;
-      if (this.slctedSubscrptionRadioBtn === '1') {
+      if (this.slctedSubscrptionRadioBtn === "1") {
         this.saveMotorQutationReq.formulatype = MotorFormulaType.AllRisk;
         this.saveMotorQutationReq.plancode = 501;
-      } else if (this.slctedSubscrptionRadioBtn === '3') {
+      } else if (this.slctedSubscrptionRadioBtn === "3") {
         this.saveMotorQutationReq.formulatype = MotorFormulaType.FullThird;
         this.saveMotorQutationReq.plancode = 503;
-      } else if (this.slctedSubscrptionRadioBtn === '2') {
+      } else if (this.slctedSubscrptionRadioBtn === "2") {
         this.saveMotorQutationReq.formulatype = MotorFormulaType.SimpleThird;
         this.saveMotorQutationReq.plancode = 502;
       }
@@ -656,18 +657,18 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       this.saveMotorQutationReq.selectedGaranties.fire =
         this.TotalValuseSlected.totalFireChecked;
 
-      this.saveMotorQutationReq.customerEmail = this.customer.emailID || '';
+      this.saveMotorQutationReq.customerEmail = this.customer.emailID || "";
       (
         await this.QuoteCalcAutoService.AutoQuoteSave(this.saveMotorQutationReq)
-      ).subscribe(async (data) => {
+      ).subscribe(async data => {
         this.saveAutoQuoteCalcValuesResp = data;
         if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
           this.customerShareService.setCustomer({
-            emailID: '',
-            firstName: '',
-            lastName: '',
-            phoneNumber: '',
-            dateofBirth:''
+            emailID: "",
+            firstName: "",
+            lastName: "",
+            phoneNumber: "",
+            dateofBirth: "",
           });
           this.dialog.open(QuoteGetquoteSuccesspopupComponent);
         }
@@ -675,7 +676,8 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       return this.saveAutoQuoteCalcValuesResp;
     } else {
       this.saveMotorcycleQutationReq.plancode = 506;
-      this.saveMotorcycleQutationReq.customerEmail = this.customer.emailID || '';
+      this.saveMotorcycleQutationReq.customerEmail =
+        this.customer.emailID || "";
       this.saveMotorcycleQutationReq.inputsMotorcycle =
         this.QuoteCalcAutoService.inputsMotorcycle;
       this.saveMotorcycleQutationReq.motorcyclequotationObj =
@@ -685,7 +687,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
         await this.QuoteCalcAutoService.MotorcycleQuoteSave(
           this.saveMotorcycleQutationReq
         )
-      ).subscribe(async (data) => {
+      ).subscribe(async data => {
         this.saveAutoQuoteCalcValuesResp = data;
         if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
           this.dialog.open(QuoteGetquoteSuccesspopupComponent);

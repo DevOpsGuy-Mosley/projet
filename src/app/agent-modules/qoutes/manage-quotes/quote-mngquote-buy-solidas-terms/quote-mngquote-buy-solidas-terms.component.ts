@@ -1,22 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
 
 @Component({
-  selector: 'app-quote-mngquote-buy-solidas-terms',
-  templateUrl: './quote-mngquote-buy-solidas-terms.component.html',
-  styleUrls: ['./quote-mngquote-buy-solidas-terms.component.scss']
+  selector: "app-quote-mngquote-buy-solidas-terms",
+  templateUrl: "./quote-mngquote-buy-solidas-terms.component.html",
+  styleUrls: ["./quote-mngquote-buy-solidas-terms.component.scss"],
 })
-export class QuoteMngquoteBuySolidasTermsComponent implements OnInit {
+export class QuoteMngquoteBuySolidasTermsComponent {
+  data: any;
 
-  data:any;
-
-
-  constructor() { 
-    this.data = [
-      { },
-      ]; 
+  constructor() {
+    this.data = [{}];
   }
-
-  ngOnInit(): void {
-  }
-
 }

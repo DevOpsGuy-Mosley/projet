@@ -1,11 +1,10 @@
-import { Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Injectable } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class TranslationService {
-
   constructor(public translationService: TranslateService) {}
 
   handleTranslation() {
@@ -15,9 +14,9 @@ export class TranslationService {
     document.documentElement.lang = lang;
   }
 
-  getTranslateMessage(translateKey:string){
-   return this.translationService.get(['translateKey'])
-   .subscribe(translations => {
-   });
+  getTranslateMessage(translateKey: string) {
+    return this.translationService
+      .get(["translateKey"])
+      .subscribe(translations => {});
   }
 }

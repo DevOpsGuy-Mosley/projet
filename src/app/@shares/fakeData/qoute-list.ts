@@ -11,13 +11,13 @@ export function createRandomQuoteDetails(): QuoteDetails {
     quoteNumber: faker.string.numeric(),
     createdDate: faker.string.numeric(),
     // guaranteedCapital:faker.finance.accountNumber(7),
-    guaranteedCapital: (2000000).toString()
+    guaranteedCapital: (2000000).toString(),
   };
 }
 
 export const QUOTE_DETAILS: QuoteDetails[] = faker.helpers.multiple(
   createRandomQuoteDetails,
   {
-    count: 5
+    count: 5,
   }
 );

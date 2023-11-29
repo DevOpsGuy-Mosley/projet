@@ -3,15 +3,11 @@
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <h5 class="header">
-      {{ "upload_lead" | translate }}
-    </h5>
+    <h5 class="header">{{ "upload_lead" | translate }}</h5>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <h6 class="subheader">
-      {{ "slct_file" | translate }}
-    </h6>
+    <h6 class="subheader">{{ "slct_file" | translate }}</h6>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -26,8 +22,7 @@
         #uploadControl
         id="fileControlInput"
         accept=".csv"
-        (change)="inpFileChange($event)"
-      />
+        (change)="inpFileChange($event)" />
     </mat-form-field>
   </div>
 
@@ -39,8 +34,7 @@
       mat-flat-button
       type="submit"
       class="submitbtn"
-      (click)="btnUploadLead()"
-    >
+      (click)="btnUploadLead()">
       {{ "upload" | translate }}
     </button>
   </div>

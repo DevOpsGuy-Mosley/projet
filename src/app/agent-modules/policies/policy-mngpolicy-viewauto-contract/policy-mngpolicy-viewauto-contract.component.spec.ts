@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PolicyMngpolicyViewautoContractComponent } from './policy-mngpolicy-viewauto-contract.component';
+import { PolicyMngpolicyViewautoContractComponent } from "./policy-mngpolicy-viewauto-contract.component";
 
-describe('PolicyMngpolicyViewautoContractComponent', () => {
+describe("PolicyMngpolicyViewautoContractComponent", () => {
   let component: PolicyMngpolicyViewautoContractComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewautoContractComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PolicyMngpolicyViewautoContractComponent ]
-    })
-    .compileComponents();
+      declarations: [PolicyMngpolicyViewautoContractComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PolicyMngpolicyViewautoContractComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

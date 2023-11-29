@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { FaqNameListComponent } from './faq-name-list.component';
+import { FaqNameListComponent } from "./faq-name-list.component";
 
-describe('FaqNameListComponent', () => {
+describe("FaqNameListComponent", () => {
   let component: FaqNameListComponent;
   let fixture: ComponentFixture<FaqNameListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FaqNameListComponent ]
-    })
-    .compileComponents();
+      declarations: [FaqNameListComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('FaqNameListComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

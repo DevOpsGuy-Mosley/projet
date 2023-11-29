@@ -9,16 +9,14 @@
       class="col-md-3 uploadbtn"
       type="button"
       mat-flat-button
-      (click)="uploaddLead()"
-    >
+      (click)="uploaddLead()">
       <img src="assets/images/upload.svg" /> {{ "uplod_lead" | translate }}
     </button>
     <button
       class="col-md-3 addbtn"
       type="button"
       mat-flat-button
-      (click)="addLead()"
-    >
+      (click)="addLead()">
       + {{ "add_lead" | translate }}
     </button>
   </div>
@@ -30,8 +28,7 @@
       background-color: transparent;
       padding-left: 2.5em;
       padding-right: 1em;
-    "
-  >
+    ">
     <div class="col-lg-12">
       <p-table
         #dt1
@@ -50,8 +47,7 @@
         ]"
         sortField="leadID"
         [sortOrder]="-1"
-        (onFilter)="fnTableRecord($event, dt1)"
-      >
+        (onFilter)="fnTableRecord($event)">
         <ng-template pTemplate="caption">
           <div class="flex">
             <span class="p-input-icon-left ml-auto">
@@ -63,10 +59,9 @@
                   type="text"
                   [disabled]="visibility"
                   #txtname
-                  (input)="fnInputSerach(txtname.value, true, dt1)"
+                  (input)="fnInputSerach(txtname.value)"
                   (input)="dt1.filterGlobal(txtname.value, 'contains')"
-                  placeholder="{{ 'fst_lst_phn_email_pdt' | translate }}"
-                />
+                  placeholder="{{ 'fst_lst_phn_email_pdt' | translate }}" />
               </mat-form-field>
             </span>
 
@@ -75,8 +70,7 @@
               formControlName="searchFormControl"
               #chkshowall
               (change)="fnCheckShowall(chkshowall.checked, dt1)"
-              (change)="visibility == true && (txtname.value = '')"
-            >
+              (change)="visibility === true && (txtname.value = '')">
               {{ "shw_al" | translate }}
             </mat-checkbox>
           </div>
@@ -86,33 +80,30 @@
             <th>{{ "srno" | translate }}</th>
 
             <th pSortableColumn="firstName">
-              {{ "fst_name" | translate
-              }}<p-sortIcon field="firstName"> </p-sortIcon>
+              {{ "fst_name" | translate }}<p-sortIcon field="firstName">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="firstName"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th pSortableColumn="lastName">
-              {{ "lst_name" | translate
-              }}<p-sortIcon field="lastName"> </p-sortIcon>
+              {{ "lst_name" | translate }}<p-sortIcon field="lastName">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="lastName"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th pSortableColumn="phoneNumber">
-              {{ "phno" | translate
-              }}<p-sortIcon field="phoneNumber"> </p-sortIcon>
+              {{ "phno" | translate }}<p-sortIcon field="phoneNumber">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="phoneNumber"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th pSortableColumn="emailID">
@@ -120,38 +111,37 @@
               <p-columnFilter
                 type="text"
                 field="emailID"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th pSortableColumn="dateforContact">
-              {{ "date_contact" | translate
-              }}<p-sortIcon field="dateforContact"> </p-sortIcon>
+              {{ "date_contact" | translate }}<p-sortIcon
+                field="dateforContact">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="dateforContact"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th pSortableColumn="timeforContact">
-              {{ "time_contact" | translate
-              }}<p-sortIcon field="timeforContact"> </p-sortIcon>
+              {{ "time_contact" | translate }}<p-sortIcon
+                field="timeforContact">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="timeforContact"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th pSortableColumn="productInterested">
-              {{ "pdt_intrstd" | translate
-              }}<p-sortIcon field="productInterested"> </p-sortIcon>
+              {{ "pdt_intrstd" | translate }}<p-sortIcon
+                field="productInterested">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="productInterested"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th>{{ "status" | translate }}</th>
@@ -206,20 +196,21 @@
             <td>
               <span class="p-column-title">Status</span>
               <span
-              [ngClass]="{
-                'interested-status':leadsList.status === 'Interested',
-                'waiting-status':leadsList.status === 'Waiting',
-                'reflecting-status':leadsList.status === 'Reflecting',
-                'abondoned-status':leadsList.status === 'Abandoned',
-                'not-interested-status':leadsList.status === 'Not Interested'
-              }"
-                >{{ displayingStatus(leadsList.status) }}</span>
+                [ngClass]="{
+                  'interested-status': leadsList.status === 'Interested',
+                  'waiting-status': leadsList.status === 'Waiting',
+                  'reflecting-status': leadsList.status === 'Reflecting',
+                  'abondoned-status': leadsList.status === 'Abandoned',
+                  'not-interested-status': leadsList.status === 'Not Interested'
+                }"
+                >{{ displayingStatus(leadsList.status) }}</span
+              >
             </td>
 
             <td>
-              <a class="view hover" (click)="fnView(leadsList.leadID)">{{
-                "view" | translate
-              }}</a>
+              <a class="view hover" (click)="fnView(leadsList.leadID)"
+                >{{ "view" | translate }}</a
+              >
             </td>
           </tr>
         </ng-template>

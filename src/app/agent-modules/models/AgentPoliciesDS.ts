@@ -1,11 +1,5 @@
-import {
-  Beneficiary,
-  Errors,
-  Gender,
-  Periodicity,
-  PolicyPeriodicity,
-} from './commonDS';
-import { LifePolicy, NonLifeMotorPolicy } from './diapazonmwPoliciesDS';
+import { Errors } from "./commonDS";
+import { LifePolicy, NonLifeMotorPolicy } from "./diapazonmwPoliciesDS";
 
 export interface GetagentPolicyReq {
   agentEmail: string;
@@ -22,10 +16,6 @@ export interface GetCustomersReq {
   agentEmail: string;
   customerDiapazonId: string;
 }
-
-// export interface GetagentPolicyResp {
-//     details: PolicyDetails[];
-// }
 
 export interface PolicyDetails {
   accessoryFees: number;

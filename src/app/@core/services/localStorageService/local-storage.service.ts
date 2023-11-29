@@ -1,23 +1,22 @@
-import { Injectable } from '@angular/core';
+import { Injectable } from "@angular/core";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class LocalStorageService {
+  constructor() {}
 
-  constructor() { }
-
-  setLocalStorage(storageKey:string,storageValues: string) {
+  setLocalStorage(storageKey: string, storageValues: string) {
     if (storageValues) {
-      localStorage.setItem(storageKey,storageValues);
+      localStorage.setItem(storageKey, storageValues);
     }
   }
 
-  getLocalStorage(storageKey:string): string {
-      return localStorage.getItem(storageKey)!;
+  getLocalStorage(storageKey: string): string {
+    return localStorage.getItem(storageKey)!;
   }
 
-  removeLocalStorage(key:string) {
+  removeLocalStorage(key: string) {
     localStorage.removeItem(key);
   }
 }
