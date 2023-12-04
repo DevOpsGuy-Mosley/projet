@@ -1,20 +1,19 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatSidenav } from '@angular/material/sidenav';
-import { Router } from '@angular/router';
+import { BreakpointObserver } from "@angular/cdk/layout";
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { MatSidenav } from "@angular/material/sidenav";
 import {
   DMWAllProductsDetailsResp,
   DMWProductCatalog,
-} from './models/InfoServiceDS';
-import { NavbarServiceService } from './services/navbar-service.service';
-import { ProductdetailsServiceService } from './services/productdetails-service.service';
-import { TranslationService } from '../@core/utils';
-import { CookieService } from 'ngx-cookie-service';
+} from "./models/InfoServiceDS";
+import { NavbarServiceService } from "./services/navbar-service.service";
+import { ProductdetailsServiceService } from "./services/productdetails-service.service";
+import { TranslationService } from "../@core/utils";
+import { CookieService } from "ngx-cookie-service";
 
 @Component({
-  selector: 'app-agent-modules',
-  templateUrl: './agent-modules.component.html',
-  styleUrls: ['./agent-modules.component.scss'],
+  selector: "app-agent-modules",
+  templateUrl: "./agent-modules.component.html",
+  styleUrls: ["./agent-modules.component.scss"],
   providers: [CookieService],
 })
 export class AgentModulesComponent implements OnInit {
@@ -23,40 +22,38 @@ export class AgentModulesComponent implements OnInit {
   sideBarOpen = true;
   productCatalog: DMWProductCatalog[] = [];
   dMWAllProductsDetailsResp: DMWAllProductsDetailsResp;
-  
+
   constructor(
     private observer: BreakpointObserver,
     private navService: NavbarServiceService,
     private translationService: TranslationService,
-    private productdetailsServiceService: ProductdetailsServiceService,
+    private productdetailsServiceService: ProductdetailsServiceService
   ) {}
 
-  async ngOnInit() {
-    this.translationService.handleTranslation(); 
-  this.getProducts()
+  ngOnInit() {
+    this.translationService.handleTranslation();
+    this.getProducts();
   }
 
-getProducts(){
-  this.productdetailsServiceService
-  .GetPdtDetails()
-  .subscribe(async (data) => {
-    this.dMWAllProductsDetailsResp = data;
-  });
-}
+  getProducts() {
+    this.productdetailsServiceService.GetPdtDetails().subscribe(async data => {
+      this.dMWAllProductsDetailsResp = data;
+    });
+  }
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.observer.observe(['(max-width:800px)']).subscribe((res) => {
+      this.observer.observe(["(max-width:800px)"]).subscribe(res => {
         if (res.matches) {
-          this.sidenav.mode = 'over';
+          this.sidenav.mode = "over";
           this.sidenav.close();
           this.sideBarOpen = false;
-          this.navService.CurrentNavType = 'over';
+          this.navService.CurrentNavType = "over";
         } else {
-          this.sidenav.mode = 'side';
+          this.sidenav.mode = "side";
           this.sidenav.open();
           this.sideBarOpen = true;
-          this.navService.CurrentNavType = 'side';
+          this.navService.CurrentNavType = "side";
         }
       });
     }, 0);

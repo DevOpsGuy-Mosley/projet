@@ -3,13 +3,17 @@ export enum LogLevel {
   Error,
   Warning,
   Info,
-  Debug
+  Debug,
 }
 
 /**
  * Log output handler function.
  */
-export type LogOutput = (source: string, level: LogLevel, ...objects: any[]) => void;
+export type LogOutput = (
+  source: string,
+  level: LogLevel,
+  ...objects: any[]
+) => void;
 
 export class Logger {
   /**
@@ -31,7 +35,7 @@ export class Logger {
     Logger.level = LogLevel.Warning;
   }
 
-  constructor(private source?: string) { }
+  constructor(private source?: string) {}
 
   /**
    * Logs messages or objects  with the debug level.
@@ -65,11 +69,15 @@ export class Logger {
     this.log(console.error, LogLevel.Error, objects);
   }
 
-  private log(func: Function, level: LogLevel, objects: any[]) {
+  private log(func: any, level: LogLevel, objects: any[]) {
     if (level <= Logger.level) {
-      const log = this.source ? ['[' + this.source + ']'].concat(objects) : objects;
+      const log = this.source
+        ? ["[" + this.source + "]"].concat(objects)
+        : objects;
       func.apply(console, log);
-      Logger.outputs.forEach(output => output.apply(output, [this.source, level].concat(objects) as any));
+      Logger.outputs.forEach(output =>
+        output.apply(output, [this.source, level].concat(objects) as any)
+      );
     }
   }
 }

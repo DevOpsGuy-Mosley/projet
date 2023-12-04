@@ -1,10 +1,10 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MatStepper } from '@angular/material/stepper';
-import { QuoteGetquoteRetraiteSubscriptionComponent } from '../quote-getquote-retraite-subscription/quote-getquote-retraite-subscription.component';
-import { QuoteGetquoteRetraiteViewquoteComponent } from '../quote-getquote-retraite-viewquote/quote-getquote-retraite-viewquote.component';
-import { MessageService } from 'primeng/api';
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { MatStepper } from "@angular/material/stepper";
+import { QuoteGetquoteRetraiteSubscriptionComponent } from "../quote-getquote-retraite-subscription/quote-getquote-retraite-subscription.component";
+import { QuoteGetquoteRetraiteViewquoteComponent } from "../quote-getquote-retraite-viewquote/quote-getquote-retraite-viewquote.component";
+import { MessageService } from "primeng/api";
 
-import { Router } from '@angular/router';
+import { Router } from "@angular/router";
 import {
   LifeQuoteCalcinputs,
   QuoteReferenceValues,
@@ -12,31 +12,33 @@ import {
   LifeQuoteCalcResponseValues,
   SaveLifeQuoteValuesReq,
   SaveLifeQuoteValuesResp,
-} from '&app/agent-modules/models/LifeQuoteCalcDS';
-import { Errors } from '&app/agent-modules/models/commonDS';
-import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
-import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
-import { CustomerInfos, CustomerShareService } from '&app/@shares';
-import { MatDialog } from '@angular/material/dialog';
+} from "&app/agent-modules/models/LifeQuoteCalcDS";
+import { Errors } from "&app/agent-modules/models/commonDS";
+import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
+import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-quote-getquote-retraite-stepper',
-  templateUrl: './quote-getquote-retraite-stepper.component.html',
-  styleUrls: ['./quote-getquote-retraite-stepper.component.scss'],
+  selector: "app-quote-getquote-retraite-stepper",
+  templateUrl: "./quote-getquote-retraite-stepper.component.html",
+  styleUrls: ["./quote-getquote-retraite-stepper.component.scss"],
   providers: [MessageService],
 })
-export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
-  @ViewChild('stepper') myStepper: MatStepper;
+export class QuoteGetquoteRetraiteStepperComponent
+  implements OnInit, OnDestroy
+{
+  @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteGetquoteRetraiteSubscriptionComponent)
   childquoteGetquoteRetraiteSubscription: QuoteGetquoteRetraiteSubscriptionComponent;
   @ViewChild(QuoteGetquoteRetraiteViewquoteComponent)
   childquoteGetquoteRetraiteViewquote: QuoteGetquoteRetraiteViewquoteComponent;
 
-  quote: boolean = false;
-  retage: boolean = true;
+  quote = false;
+  retage = true;
   selectedTabIndex = 0;
-  subscpnstatus: boolean = false;
-  isSubmitedLoading:boolean = false;
+  subscpnstatus = false;
+  isSubmitedLoading = false;
 
   lifeQuoteCalcinputs: LifeQuoteCalcinputs = {
     gender: 0,
@@ -48,15 +50,15 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
     benafitsAmount: 0,
     curntMonthContribution: 0,
     newMonthContribution: 0,
-    dOB: '',
+    dOB: "",
     retirementAge: 0,
-    contributionStartDate: '',
+    contributionStartDate: "",
   };
   quoteReferenceValues: QuoteReferenceValues = {
     autoKey: 0,
-    productName: '',
+    productName: "",
     nUM_PROD: 0,
-    planName: '',
+    planName: "",
     nUM_REGIME: 0,
     tX_GEST: 0,
     tX_ACQ: 0,
@@ -76,16 +78,16 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
     productCode: 0,
     plansCode: 0,
     subscriptionType: 0,
-    date_simulation: '',
+    date_simulation: "",
     age_ret: 0,
     age_act: 0,
-    date_naissance: '',
+    date_naissance: "",
     apport: 0,
     cot_old: 0,
     cot_deces: 0,
     cot_new: 0,
-    terme: '',
-    date_deb_cot: '',
+    terme: "",
+    date_deb_cot: "",
     tx_charg: 0,
     tx_reval: 0,
     i_an: 0,
@@ -113,16 +115,16 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
     quoteReferenceValuesObj: this.quoteReferenceValues,
   };
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: '',
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
   };
 
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues = {
     gender: 0,
     subscriptionType: 0,
-    product: '',
+    product: "",
     plan: 0,
     curntContr: 0,
     newContr: 0,
@@ -137,7 +139,7 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
     actualAge: 0,
     remainingYears: 0,
     remainingMonths: 0,
-    termofcontract: '',
+    termofcontract: "",
     loadingrate: 0,
     revaluationrate: 0,
     benefitsContr: 0,
@@ -153,34 +155,36 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
   };
 
   saveLifeQuoteValuesReq: SaveLifeQuoteValuesReq = {
-    customerEmail: '',
+    customerEmail: "",
     lifeQuoteCalcResponseValuesObj: this.lifeQuoteCalcResponseValues,
   };
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
-  customer:CustomerInfos;
+  customer: CustomerInfos;
 
   constructor(
     private lifequotecalcservice: LifequotecalcServiceService,
     private messageService: MessageService,
     private router: Router,
     private customerShareService: CustomerShareService,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
-    this.getCustomerSubscript()
-    this.onQuoteCreating()
+    this.getCustomerSubscript();
+    this.onQuoteCreating();
   }
 
-  getCustomerSubscript(){
-    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
-      this.customer = currentCustomer
-    })
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+      this.customer = currentCustomer;
+    });
   }
 
-  onQuoteCreating (){
-    if(this.customer.emailID ===''){
-     this.dialog.open(QuoteCreatingConditionsDialogComponent,{ disableClose: true })
+  onQuoteCreating() {
+    if (this.customer.emailID === "") {
+      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
+        disableClose: true,
+      });
     }
   }
 
@@ -195,7 +199,7 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
 
   async submitsubscription() {
     if (this.retage == false) {
-      alert('Minimum duration of the contract is 5 years');
+      alert("Minimum duration of the contract is 5 years");
     } else if (this.childquoteGetquoteRetraiteSubscription) {
       await this.childquoteGetquoteRetraiteSubscription.onSubmit();
     }
@@ -210,42 +214,42 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
   }
 
   async SaveQuote() {
-    this.isSubmitedLoading = true
+    this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
-      await this.lifequotecalcservice.getRetraiteSubDetails();
+      await this.lifequotecalcservice.getRetraiteSubDetails()!;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID??'';
+    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID ?? "";
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq
       )
-    ).subscribe(async (data) => {
+    ).subscribe(async data => {
       this.saveLifeQuoteValuesResp = data;
-      this.isSubmitedLoading = false
+      this.isSubmitedLoading = false;
 
       if (this.saveLifeQuoteValuesResp.apiStatus) {
         this.customerShareService.setCustomer({
-          emailID: '',
-          firstName: '',
-          lastName: '',
-          phoneNumber: '',
-          dateofBirth:''
+          emailID: "",
+          firstName: "",
+          lastName: "",
+          phoneNumber: "",
+          dateofBirth: "",
         });
-        this.showTopCenter('success', 'Success', 'Quote Saved Successfully');
+        this.showTopCenter("success", "Success", "Quote Saved Successfully");
       }
     });
   }
 
-  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+  showTopCenter(severity = "info", summary: string, detail: string) {
     this.messageService.add({
-      key: 'tc',
-      severity: 'success',
+      key: "tc",
+      severity: "success",
       summary: summary,
       detail: detail,
       life: 3000,
     });
-    this.router.navigate(['Quotes/ManageQuotes']);
+    this.router.navigate(["Quotes/ManageQuotes"]);
   }
 
   clear() {
@@ -254,13 +258,11 @@ export class QuoteGetquoteRetraiteStepperComponent implements OnInit,OnDestroy {
 
   ngOnDestroy() {
     this.customerShareService.setCustomer({
-      emailID: '',
-      firstName: '',
-      lastName: '',
-      phoneNumber: '',
-      dateofBirth:''
-    })
+      emailID: "",
+      firstName: "",
+      lastName: "",
+      phoneNumber: "",
+      dateofBirth: "",
+    });
   }
 }
-
-

@@ -1,24 +1,29 @@
 /* You can add global styles to this file, and also import other style files */
 // regular style toast
-@import '~ngx-toastr/toastr';
-@import 'material-icons/iconfont/material-icons.css';
+@import "~ngx-toastr/toastr";
+@import "material-icons/iconfont/material-icons.css";
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
 @font-face {
-    font-family: AllianzNeo-Bold;
-    src: url(assets/fonts/AllianzNeo-Bold.ttf) format('truetype');
+  font-family: AllianzNeo-Bold;
+  src: url(assets/fonts/AllianzNeo-Bold.ttf) format("truetype");
 }
 @font-face {
-    font-family: AllianzNeo-Light;
-    src: url(assets/fonts/AllianzNeo-Light.ttf) format('truetype');
+  font-family: AllianzNeo-Light;
+  src: url(assets/fonts/AllianzNeo-Light.ttf) format("truetype");
 }
 @font-face {
-    font-family: AllianzNeo-SemiBold;
-    src: url(assets/fonts/AllianzNeo-SemiBold.ttf) format('truetype');
+  font-family: AllianzNeo-SemiBold;
+  src: url(assets/fonts/AllianzNeo-SemiBold.ttf) format("truetype");
 }
-.AllianzNeo-Bold
-{
-    font-family: AllianzNeo-Bold;
+.AllianzNeo-Bold {
+  font-family: AllianzNeo-Bold;
 }

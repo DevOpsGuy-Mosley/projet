@@ -1,68 +1,60 @@
-.sharebtn{
-    font-size:14px ;
-    height: 33px !important;
-    width:20%;
-    margin-left:19.5em;
-    text-align-last: left;
-    background-color: transparent;
-    font-family: AllianzNeo-SemiBold !important;
-    color: #017D8C;
+.sharebtn {
+  font-size: 14px;
+  height: 33px !important;
+  width: 20%;
+  margin-left: 19.5em;
+  text-align-last: left;
+  background-color: transparent;
+  font-family: AllianzNeo-SemiBold !important;
+  color: #017d8c;
 }
-.getquotebtn{
-    font-size: 14px;
-   position: relative;
-   width:5%;
-   right: 230px;
+.getquotebtn {
+  font-size: 14px;
+  position: relative;
+  width: 5%;
+  right: 230px;
   bottom: 3px;
-    background-color: transparent;
-    font-family: AllianzNeo-SemiBold !important;
-    color: #017D8C;
-  
+  background-color: transparent;
+  font-family: AllianzNeo-SemiBold !important;
+  color: #017d8c;
+}
+.bodystyle {
+  font-family: "AllianzNeo-Light";
+}
+.heading {
+  font-family: "AllianzNeo-Light";
+  padding-left: 2.5em;
+}
+.auto {
+  font-weight: 600;
+}
+.question {
+  font-weight: 600;
+}
+.label {
+  font-size: 16px;
+  font-family: "AllianzNeo-Light";
+}
+.row > * {
+  margin-bottom: 0.5em;
+}
+.color {
+  background-color: transparent;
+}
+.accordion {
+  color: #017d8c;
+  height: 3px;
+}
+::ng-deep {
+  .mat-expansion-panel-header {
+    font-family: "AllianzNeo-Light";
+    //  background-color: white !important; ;
   }
-.bodystyle{
- font-family:'AllianzNeo-Light';
- 
-}
-.heading{
-    font-family:'AllianzNeo-Light';
-    padding-left: 2.5em;
-}
-.auto{
-   font-weight: 600;
-}
-.question{
-    font-weight: 600;
-}
-.label{
-    font-size: 16px;
-    font-family: 'AllianzNeo-Light'; 
+  .mat-expansion-panel:not([class*="mat-elevation-z"]) {
+    box-shadow: none;
   }
-  .row>* {
-      margin-bottom: .5em;
+  .mat-expansion-panel:not(.mat-expanded)
+    .mat-expansion-panel-header:not([aria-disabled="true"]):hover {
+    background: transparent;
   }
-  .color{
-    background-color: transparent;
 }
-.accordion{
-    color:#017D8C;
-    height:3px;
-  }
-  ::ng-deep{
-    .mat-expansion-panel-header{
-        font-family: 'AllianzNeo-Light'; 
-        //  background-color: white !important; ;
-    }
-    .mat-expansion-panel:not([class*='mat-elevation-z']) {
-        box-shadow: none;
-       
-    }
-    .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:not([aria-disabled='true']):hover { 
-        background: transparent; }
-    
-    
-   
-}
-   
-
-
-

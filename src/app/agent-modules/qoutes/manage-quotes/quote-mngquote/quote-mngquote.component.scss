@@ -1,105 +1,97 @@
 ::ng-deep {
+  // .p-datatable .p-datatable-thead > tr > th {
 
-    // .p-datatable .p-datatable-thead > tr > th {
+  //     padding: 1rem 0 0 1rem !important;
+  //     font-family:  'AllianzNeo-Light';
+  //     font-size: 14px;
 
-    //     padding: 1rem 0 0 1rem !important;
-    //     font-family:  'AllianzNeo-Light';
-    //     font-size: 14px;
-
-    // }
-    .mat-checkbox-checked.mat-accent .mat-checkbox-background,.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-      background-color: #017D8C;
-    }
+  // }
+  .mat-checkbox-checked.mat-accent .mat-checkbox-background,
+  .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+    background-color: #017d8c;
+  }
   //   .p-datatable .p-datatable-tbody > tr > td {
   //     font-family: "AllianzNeo-Light";
   //     font-size: 12px;
   // }
-
-
 }
 
 .card {
-
-  font-family:'AllianzNeo-Light';
+  font-family: "AllianzNeo-Light";
   border-radius: 4%;
-  margin-top:.5em;
-
+  margin-top: 0.5em;
 }
-.content{
-  font-size:14px;
+.content {
+  font-size: 14px;
   font-weight: 700;
-  font-family:  'AllianzNeo-Light';
+  font-family: "AllianzNeo-Light";
 }
-.num{
-
+.num {
   font-size: 25px;
   font-weight: 700;
-  font-family:  'AllianzNeo-Bold';
+  font-family: "AllianzNeo-Bold";
 }
 
-.count_total_quotes{
-  color:#017D8C;
+.count_total_quotes {
+  color: #017d8c;
 }
-.count_converted_quotes{
-  color:#00ab38;
+.count_converted_quotes {
+  color: #00ab38;
 }
-.count_active_quotes{
+.count_active_quotes {
   color: rgb(0, 132, 255);
 }
 
-.count_quote_expired{
-  color: #F5A623
+.count_quote_expired {
+  color: #f5a623;
 }
-.count_expired_quotes{
-  color:red;
+.count_expired_quotes {
+  color: red;
 }
-
 
 img {
-    margin-top:2.7em;
-    margin-left: 3em;
+  margin-top: 2.7em;
+  margin-left: 3em;
 }
 
-  .sr{
-    margin-top:1%;
-
-  }
-
-  .head{
-    font-size:14px ;
-    font-weight: 700;
-    font-family: 'AllianzNeo-Bold' ;
-
-  }
-  .content{
-    font-size:13px ;
-    font-weight: 600;
-    font-family: 'AllianzNeo-Light' ;
-  }
-  .show{
-    margin-left:8em;
-    font-size:14px ;
-    font-family: 'AllianzNeo-Light';
-    }
-    .search-form{
-      width: 150%;
-      font-weight: 500;
-      font-family: 'AllianzNeo-Light';
-      color:#ABABAB;
-      font-size: 13px;
-
-      margin-top:1.5em;
-    }
-
-  .view {
-    color:#173e7e;
-  }
-
-  .hover{
-    cursor: pointer;
+.sr {
+  margin-top: 1%;
 }
-.conclude{
-  font-family: 'AllianzNeo-Light';
+
+.head {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: "AllianzNeo-Bold";
+}
+.content {
   font-size: 13px;
-  color:#00ab38;
+  font-weight: 600;
+  font-family: "AllianzNeo-Light";
+}
+.show {
+  margin-left: 8em;
+  font-size: 14px;
+  font-family: "AllianzNeo-Light";
+}
+.search-form {
+  width: 150%;
+  font-weight: 500;
+  font-family: "AllianzNeo-Light";
+  color: #ababab;
+  font-size: 13px;
+
+  margin-top: 1.5em;
+}
+
+.view {
+  color: #173e7e;
+}
+
+.hover {
+  cursor: pointer;
+}
+.conclude {
+  font-family: "AllianzNeo-Light";
+  font-size: 13px;
+  color: #00ab38;
 }

@@ -1,20 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
 
 @Component({
-  selector: 'app-agntcrnr-payclct',
-  templateUrl: './agntcrnr-payclct.component.html',
-  styleUrls: ['./agntcrnr-payclct.component.scss']
+  selector: "app-agntcrnr-payclct",
+  templateUrl: "./agntcrnr-payclct.component.html",
+  styleUrls: ["./agntcrnr-payclct.component.scss"],
 })
 export class AgntcrnrPayclctComponent implements OnInit {
+  constructor() {}
 
-  constructor() { }
+  ngOnInit(): void {}
 
-  ngOnInit(): void {
-  }
-
-  onClickSearch(){
-    
- 
-  }
-  
+  onClickSearch() {}
 }

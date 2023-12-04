@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { AgentModulesComponent } from './agent-modules.component';
+import { AgentModulesComponent } from "./agent-modules.component";
 
-describe('AgentModulesComponent', () => {
+describe("AgentModulesComponent", () => {
   let component: AgentModulesComponent;
   let fixture: ComponentFixture<AgentModulesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AgentModulesComponent ]
-    })
-    .compileComponents();
+      declarations: [AgentModulesComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('AgentModulesComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

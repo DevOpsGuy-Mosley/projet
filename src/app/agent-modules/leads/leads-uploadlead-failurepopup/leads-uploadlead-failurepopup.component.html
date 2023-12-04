@@ -1,19 +1,23 @@
-<div class="row" style="margin: 0;width: 100%;height: 100%;">
-
-    <div class="d-flex justify-content-center" style="margin-top: 15px;">
-      <h2 class="successheaderno">Erreur</h2>
-    </div>
-    <div class="d-flex justify-content-center">
-      <img src="assets\images\payment_failed.svg" class="img-fluid">
-    </div>
-    <div class="d-flex justify-content-center">
-        <p style="margin-top: 20px;" class="successsubheadercontent">
-            Le téléchargement a échoué
-        </p>
-      </div>
-    <div class="d-flex justify-content-end">
-      <button style="margin-top: 20px;" mat-flat-button type="submit" class="donebtn" (click)="onDone()">{{'close' | translate}}</button>
-  
-    </div>
+<div class="row" style="margin: 0; width: 100%; height: 100%">
+  <div class="d-flex justify-content-center" style="margin-top: 15px">
+    <h2 class="successheaderno">Erreur</h2>
   </div>
-  
+  <div class="d-flex justify-content-center">
+    <img src="assets\images\payment_failed.svg" class="img-fluid" />
+  </div>
+  <div class="d-flex justify-content-center">
+    <p style="margin-top: 20px" class="successsubheadercontent">
+      Le téléchargement a échoué
+    </p>
+  </div>
+  <div class="d-flex justify-content-end">
+    <button
+      style="margin-top: 20px"
+      mat-flat-button
+      type="submit"
+      class="donebtn"
+      (click)="onDone()">
+      {{ "close" | translate }}
+    </button>
+  </div>
+</div>

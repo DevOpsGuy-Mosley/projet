@@ -6,26 +6,21 @@ import { FormGroup } from "@angular/forms";
 @Component({
   selector: "app-quote-mngquote-buy-auto-agentinfo",
   templateUrl: "./quote-mngquote-buy-auto-agentinfo.component.html",
-  styleUrls: ["./quote-mngquote-buy-auto-agentinfo.component.scss"]
+  styleUrls: ["./quote-mngquote-buy-auto-agentinfo.component.scss"],
 })
 export class QuoteMngquoteBuyAutoAgentinfoComponent implements OnInit {
-  hideRequired: boolean = true;
+  hideRequired = true;
   agentDtls: UserModule;
 
- 
   @Input() quoteAutoSteperForms: FormGroup;
 
-  constructor(
-    private userService: UserService
-  ) {}
+  constructor(private userService: UserService) {}
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    
-    this.quoteAutoSteperForms.get('agentInfoForms')?.patchValue(
-      {
-        txtAgentcode:this.agentDtls.codedp
-      }
-    );
+
+    this.quoteAutoSteperForms.get("agentInfoForms")?.patchValue({
+      txtAgentcode: this.agentDtls.codedp,
+    });
   }
 }

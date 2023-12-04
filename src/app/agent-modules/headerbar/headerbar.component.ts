@@ -1,32 +1,32 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { MenuItem } from 'primeng/api';
-import { filter } from 'rxjs';
-import { BasicLoaderService } from 'src/app/interceptor/basic-loader.service';
-import { NavbarServiceService } from '../services/navbar-service.service';
-import { UserModule } from '&app/@shares';
-import { Language } from '../models/user.models';
-import { TokenStorageService } from '&app/@core/services';
-import { UserService } from '&app/@core/services/user-service';
-import { AuthService } from '&app/Service/auth.service';
+import { BreakpointObserver } from "@angular/cdk/layout";
+import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { NavigationEnd, Router } from "@angular/router";
+import { TranslateService } from "@ngx-translate/core";
+import { MenuItem } from "primeng/api";
+import { filter } from "rxjs";
+import { BasicLoaderService } from "src/app/interceptor/basic-loader.service";
+import { NavbarServiceService } from "../services/navbar-service.service";
+import { UserModule } from "&app/@shares";
+import { Language } from "../models/user.models";
+import { TokenStorageService } from "&app/@core/services";
+import { UserService } from "&app/@core/services/user-service";
+import { AuthService } from "&app/Service/auth.service";
 
 @Component({
-  selector: 'app-headerbar',
-  templateUrl: './headerbar.component.html',
-  styleUrls: ['./headerbar.component.scss'],
+  selector: "app-headerbar",
+  templateUrl: "./headerbar.component.html",
+  styleUrls: ["./headerbar.component.scss"],
 })
 export class HeaderbarComponent implements OnInit {
   @Output() toggleSideBarEvt: EventEmitter<any> = new EventEmitter();
-  
+
   items: MenuItem[];
   home: MenuItem;
   viewnavBtn: string;
   lag: Language[];
-  slctdLang: string = '';
+  slctdLang = "";
   languageSlected: string;
- userInfos:UserModule
+  userInfos: UserModule;
 
   constructor(
     private translate: TranslateService,
@@ -35,24 +35,24 @@ export class HeaderbarComponent implements OnInit {
     private navService: NavbarServiceService,
     public loaderSrvice: BasicLoaderService,
     private tokenStorageService: TokenStorageService,
-    private userService:UserService,
-    private authService:AuthService
+    private userService: UserService,
+    private authService: AuthService
   ) {}
 
-  ngOnInit(){
-      this.userInfos =this.userService.getUserInfos()
-      
+  ngOnInit() {
+    this.userInfos = this.userService.getUserInfos();
+
     const url = window.location.href;
-    const arrurl = url.split('/');
+    const arrurl = url.split("/");
     this.items = [{ label: this.translate.instant(arrurl[3]) }];
-    for (var i = 4; i < arrurl.length; i++) {
+    for (let i = 4; i < arrurl.length; i++) {
       this.items.push({ label: this.translate.instant(arrurl[i]) });
     }
     this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
+      .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
         const url = window.location.href;
-        const arrurl = url.split('/');
+        const arrurl = url.split("/");
         this.items = [{ label: this.translate.instant(arrurl[3]) }];
         for (let i = 4; i < arrurl.length; i++) {
           this.items.push({ label: this.translate.instant(arrurl[i]) });
@@ -60,34 +60,32 @@ export class HeaderbarComponent implements OnInit {
       });
 
     this.navService.currentMessage.subscribe(
-      (message) => (this.viewnavBtn = message)
+      message => (this.viewnavBtn = message)
     );
-    this.slctdLang = localStorage.getItem('lang') || 'fr';
-    if (this.slctdLang === 'en') {
-      this.languageSlected = 'EN';
+    this.slctdLang = localStorage.getItem("lang") || "fr";
+    if (this.slctdLang === "en") {
+      this.languageSlected = "EN";
     } else {
-      this.languageSlected = 'FR';
+      this.languageSlected = "FR";
     }
   }
 
   btnLogout() {
-    this.authService.logout()
-    this.tokenStorageService.removeTokens()
-    
+    this.authService.logout();
+    this.tokenStorageService.removeTokens();
   }
 
   LangChange(lang: string) {
     console.warn(this.slctdLang);
-    localStorage.setItem('lang', lang);
+    localStorage.setItem("lang", lang);
     window.location.reload();
   }
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.observer.observe(['(max-width:800px)']).subscribe((res) => {
+      this.observer.observe(["(max-width:800px)"]).subscribe(res => {
         if (res.matches) {
-          this.navService.changeMessage('visible');
-        } else {
+          this.navService.changeMessage("visible");
         }
       });
     }, 0);
@@ -95,16 +93,14 @@ export class HeaderbarComponent implements OnInit {
 
   toggleSideBar() {
     this.toggleSideBarEvt.emit();
-    if (this.navService.CurrentNavType == 'over') {
-      this.navService.changeMessage('visible');
+    if (this.navService.CurrentNavType === "over") {
+      this.navService.changeMessage("visible");
     } else {
-      if (this.navService.currentBtn == 'hidden') {
-        this.navService.changeMessage('visible');
+      if (this.navService.currentBtn === "hidden") {
+        this.navService.changeMessage("visible");
       } else {
-        this.navService.changeMessage('hidden');
+        this.navService.changeMessage("hidden");
       }
     }
   }
 }
-
-

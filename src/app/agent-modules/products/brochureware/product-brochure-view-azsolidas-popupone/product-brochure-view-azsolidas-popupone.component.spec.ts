@@ -1,25 +1,26 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ProductBrochureViewAzsolidasPopuponeComponent } from './product-brochure-view-azsolidas-popupone.component';
+import { ProductBrochureViewAzsolidasPopuponeComponent } from "./product-brochure-view-azsolidas-popupone.component";
 
-describe('ProductBrochureViewAzsolidasPopuponeComponent', () => {
+describe("ProductBrochureViewAzsolidasPopuponeComponent", () => {
   let component: ProductBrochureViewAzsolidasPopuponeComponent;
   let fixture: ComponentFixture<ProductBrochureViewAzsolidasPopuponeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProductBrochureViewAzsolidasPopuponeComponent ]
-    })
-    .compileComponents();
+      declarations: [ProductBrochureViewAzsolidasPopuponeComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ProductBrochureViewAzsolidasPopuponeComponent);
+    fixture = TestBed.createComponent(
+      ProductBrochureViewAzsolidasPopuponeComponent
+    );
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

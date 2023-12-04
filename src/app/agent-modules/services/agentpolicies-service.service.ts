@@ -1,30 +1,40 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { ValidateOtpResp } from 'src/app/Model/authModelDS';
-import { environment } from 'src/environments/environment';
-import { AgentDashBoardReq, AgentDashBoardResp, csvstringDashboardReq, csvstringDashboardResp, CustomerDetails, GetagentPolicyReq, GetCustomerPolicyReq, PolicyDetails, PolicyotpGenerateReq, PolicyotpvalidateReq, ProfilePolicyReq, ProfilePolicyResp } from '../models/AgentPoliciesDS';
-import { ApiService } from '&app/@core/services/api.service';
-import { catchError, map, Observable, shareReplay, throwError } from 'rxjs';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { ValidateOtpResp } from "src/app/Model/authModelDS";
+import { environment } from "src/environments/environment";
+import {
+  AgentDashBoardReq,
+  csvstringDashboardReq,
+  csvstringDashboardResp,
+  GetagentPolicyReq,
+  PolicyDetails,
+  PolicyotpGenerateReq,
+  PolicyotpvalidateReq,
+  ProfilePolicyReq,
+  ProfilePolicyResp,
+} from "../models/AgentPoliciesDS";
+import { ApiService } from "&app/@core/services/api.service";
+import { catchError, map, Observable, shareReplay, throwError } from "rxjs";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class AgentpoliciesServiceService {
-
   policyDetails: PolicyDetails;
   profilePolicyResp: ProfilePolicyResp;
   contractNumber: string;
   modifykey: string;
-  contractduration:string;
-agentEndpoint = "api/Agent" 
+  contractduration: string;
+  agentEndpoint = "api/Agent";
 
-
-  constructor(private http: HttpClient, private apiService: ApiService) { }
+  constructor(
+    private http: HttpClient,
+    private apiService: ApiService
+  ) {}
 
   AgentPolicy(vlue: GetagentPolicyReq) {
-
-    let urls = environment.serverUrl + "api/Agent/GetagentPolicy";
-    let response = this.http.post<PolicyDetails[]>(urls, vlue);
+    const urls = environment.serverUrl + "api/Agent/GetagentPolicy";
+    const response = this.http.post<PolicyDetails[]>(urls, vlue);
     return response;
   }
 
@@ -32,54 +42,47 @@ agentEndpoint = "api/Agent"
     return this.apiService._get(`${this.agentEndpoint}/getAgents`, params).pipe(
       map((response: any) => response),
       shareReplay(),
-      catchError((error: any) => throwError(() => new Error(error))),
+      catchError((error: any) => throwError(() => new Error(error)))
     );
   }
 
-
   CustomerPolicy(vlue: ProfilePolicyReq) {
-
-    let urls = environment.serverUrl + "api/Agent/GetCustomerPolicy";
-    let response = this.http.post<ProfilePolicyResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/Agent/GetCustomerPolicy";
+    const response = this.http.post<ProfilePolicyResp>(urls, vlue);
     return response;
   }
 
-  AgentDashboardDetails(params: AgentDashBoardReq):Observable<any> {
-    return this.apiService._post(`${this.agentEndpoint}/AgentDashBoardDetails`, params).pipe(
-      map((responses) => responses),
-      catchError((error) => throwError(() => new Error(error))),
-      shareReplay()
-    );
+  AgentDashboardDetails(params: AgentDashBoardReq): Observable<any> {
+    return this.apiService
+      ._post(`${this.agentEndpoint}/AgentDashBoardDetails`, params)
+      .pipe(
+        map(responses => responses),
+        catchError(error => throwError(() => new Error(error))),
+        shareReplay()
+      );
   }
 
   DownloadCsv(vlue: csvstringDashboardReq) {
-
-    let urls = environment.serverUrl + "api/Agent/csvstringDashboard";
-    let response = this.http.post<csvstringDashboardResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/Agent/csvstringDashboard";
+    const response = this.http.post<csvstringDashboardResp>(urls, vlue);
     return response;
   }
 
-
   GenerateOtpForPolicy(vlue: PolicyotpGenerateReq) {
-
-    let urls = environment.serverUrl + "api/Auth/GenerateCustomerotpPhone";
-    let response = this.http.post<ValidateOtpResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/Auth/GenerateCustomerotpPhone";
+    const response = this.http.post<ValidateOtpResp>(urls, vlue);
     return response;
   }
   async ValidateOtpForPolicy(vlue: PolicyotpvalidateReq) {
-
-    let urls = environment.serverUrl + "api/Auth/ValidateCustomerotpPhone";
-    let response = this.http.post<ValidateOtpResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/Auth/ValidateCustomerotpPhone";
+    const response = this.http.post<ValidateOtpResp>(urls, vlue);
     return response;
   }
   setCustomerPolicyDetails(value: ProfilePolicyResp) {
-
     this.profilePolicyResp = value;
     console.log("set", this.profilePolicyResp);
-
   }
   getCustomerPolicyDetails() {
-
     return this.profilePolicyResp;
   }
 
@@ -95,7 +98,7 @@ agentEndpoint = "api/Agent"
   getContractduration() {
     return this.contractduration;
   }
-  
+
   setModifyId(data: string) {
     this.modifykey = data;
   }
@@ -104,7 +107,6 @@ agentEndpoint = "api/Agent"
     return this.modifykey;
   }
 
-
   generateotpdata: PolicyotpGenerateReq;
   setOtpGenerateReq(data: PolicyotpGenerateReq) {
     this.generateotpdata = data;
@@ -112,7 +114,6 @@ agentEndpoint = "api/Agent"
   getOtpGenerateReq() {
     return this.generateotpdata;
   }
-
 
   policytype: string;
   setpolicytypefornavigate(data: string) {
@@ -145,8 +146,6 @@ agentEndpoint = "api/Agent"
   getguarantee() {
     return this.guarantee;
   }
-
-
 
   status: string;
   setStatus(data: string) {
@@ -269,7 +268,6 @@ agentEndpoint = "api/Agent"
     return this.PlaceOfBirth;
   }
 
-
   IdCardNo: string;
   setIdCardNo(data: string) {
     this.IdCardNo = data;
@@ -336,7 +334,6 @@ agentEndpoint = "api/Agent"
     return this.BankAccID2;
   }
 
-
   gender2: string;
   setGender2(data: string) {
     this.gender2 = data;
@@ -396,7 +393,6 @@ agentEndpoint = "api/Agent"
   getPlaceOfBirth2() {
     return this.PlaceOfBirth2;
   }
-
 
   IdCardNo2: string;
   setIdCardNo2(data: string) {
@@ -463,7 +459,6 @@ agentEndpoint = "api/Agent"
   getBankAccID22() {
     return this.BankAccID22;
   }
-
 
   capitalipt: string;
   setcapitalipt(data: string) {
@@ -540,7 +535,7 @@ agentEndpoint = "api/Agent"
     return this.marketvalue;
   }
 
-  editmail: string = '';
+  editmail = "";
   setEditMail(data: string) {
     this.editmail = data;
   }
@@ -548,7 +543,7 @@ agentEndpoint = "api/Agent"
     return this.editmail;
   }
 
-  editfirstname: string = '';
+  editfirstname = "";
   setEditFirstName(data: string) {
     this.editfirstname = data;
   }
@@ -556,12 +551,11 @@ agentEndpoint = "api/Agent"
     return this.editfirstname;
   }
 
-  editlastname: string = '';
+  editlastname = "";
   setEditLastName(data: string) {
     this.editlastname = data;
   }
   getEditLastName() {
     return this.editlastname;
   }
-
 }

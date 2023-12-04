@@ -4,23 +4,22 @@ import {
   HttpRequest,
   HttpEvent,
   HttpErrorResponse,
-} from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { EMPTY, Observable, catchError, finalize, tap, throwError } from 'rxjs';
-import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
-import * as crypto from 'crypto-js';
-import { AuthService } from '&app/Service/auth.service';
-import { Router } from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
-import { ToastrService } from 'ngx-toastr';
-import { CommonToasterService } from '&app/@core/services/toaster/common-toaster.service';
-
+} from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { EMPTY, Observable, catchError, finalize, tap, throwError } from "rxjs";
+import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
+import * as crypto from "crypto-js";
+import { AuthService } from "&app/Service/auth.service";
+import { Router } from "@angular/router";
+import { CookieService } from "ngx-cookie-service";
+import { ToastrService } from "ngx-toastr";
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class UniversalApiInterceptorService implements HttpInterceptor {
-  isAuthenticated:boolean= false
+  isAuthenticated = false;
   constructor(
     public loaderSrvice: BasicLoaderService,
     private authService: AuthService,
@@ -44,10 +43,10 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     if (this.isAuthenticated) {
       req = req.clone({
         setHeaders: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
       });
-      return next.handle(req).pipe((s) => this.handleErrors(s, req.url));
+      return next.handle(req).pipe(s => this.handleErrors(s, req.url));
     } else {
       return next.handle(req).pipe(
         finalize(() => {
@@ -63,7 +62,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     urlPath: string
   ): Observable<HttpEvent<unknown>> {
     return source.pipe(
-      tap(()=>{
+      tap(() => {
         this.loaderSrvice.isLoading.next(true);
         this.loaderSrvice.isHeadnavVisible.next(false);
       }),
@@ -71,73 +70,73 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         switch (error.status) {
           case 400:
             this.commonToasterService.showToast({
-              message:"Mauvaise requête",
+              message: "Mauvaise requête",
               title: "Erreur: 400",
-              type:'warning',
+              type: "warning",
             });
             break;
-            
+
           case 401:
             this.commonToasterService.showToast({
-              message:'Votre session a expiré ou votre token est invalide.',
+              message: "Votre session a expiré ou votre token est invalide.",
               title: "Erreur: 401",
-              type:'warning',
+              type: "warning",
             });
             this.handle401();
-          break;
+            break;
 
           case 403:
             this.commonToasterService.showToast({
-              message:"Vous n'êtes pas autorisé à accéder à cette ressource.",
-              title:"Erreur: 403",
-              type:'warning',
+              message: "Vous n'êtes pas autorisé à accéder à cette ressource.",
+              title: "Erreur: 403",
+              type: "warning",
             });
 
             this.handle401();
-          break;
+            break;
 
-        case 404:
-          this.commonToasterService.showToast({
-            message:"Reponse échec.",
-            title: "Erreur: 404",
-            type:'warning',
-          });
-          break;
+          case 404:
+            this.commonToasterService.showToast({
+              message: "Reponse échec.",
+              title: "Erreur: 404",
+              type: "warning",
+            });
+            break;
 
           case 422:
-            this.toaster.warning('Reponse échec');
+            this.toaster.warning("Reponse échec");
 
             this.commonToasterService.showToast({
-              message:'Reponse échec.',
+              message: "Reponse échec.",
               title: "Erreur: 422",
-              type:'warning',
+              type: "warning",
             });
             break;
 
           case 500:
             this.commonToasterService.showToast({
-              message:'Erreur serveur',
+              message: "Erreur serveur",
               title: "Erreur: 500",
-              type:'warning',
+              type: "warning",
             });
-            this.router.navigate(['Error500Pages'])
+            this.router.navigate(["Error500Pages"]);
             break;
-            
+
           case 504:
             this.commonToasterService.showToast({
-              message:'Erreur serveur',
+              message: "Erreur serveur",
               title: "Erreur: 500",
-              type:'warning',
+              type: "warning",
             });
-            this.router.navigate(['Error500Pages'])
+            this.router.navigate(["Error500Pages"]);
             break;
 
           default:
             this.commonToasterService.showToast({
-              message:'Reponse échec',
+              message: "Reponse échec",
               title: "Erreur",
-              type:'warning',
-            }); 
+              type: "warning",
+            });
         }
         return throwError(() => error);
       }),
@@ -164,23 +163,23 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
 
   encrypt(msg: string, pass: string): string {
     // random salt for derivation
-    var keySize = 256;
-    var salt = CryptoJS.lib.WordArray.random(16);
+    const keySize = 256;
+    const salt = CryptoJS.lib.WordArray.random(16);
     // well known algorithm to generate key
-    var key = CryptoJS.PBKDF2(pass, salt, {
+    const key = CryptoJS.PBKDF2(pass, salt, {
       keySize: keySize / 32,
       iterations: 100,
     });
     // random IV
-    var iv = CryptoJS.lib.WordArray.random(128 / 8);
+    const iv = CryptoJS.lib.WordArray.random(128 / 8);
     // specify everything explicitly
-    var encrypted = CryptoJS.AES.encrypt(msg, key, {
+    const encrypted = CryptoJS.AES.encrypt(msg, key, {
       iv: iv,
       padding: CryptoJS.pad.Pkcs7,
       mode: CryptoJS.mode.CBC,
     });
     // combine everything together in base64 string
-    var result = CryptoJS.enc.Base64.stringify(
+    const result = CryptoJS.enc.Base64.stringify(
       salt.concat(iv).concat(encrypted.ciphertext)
     );
     return result;

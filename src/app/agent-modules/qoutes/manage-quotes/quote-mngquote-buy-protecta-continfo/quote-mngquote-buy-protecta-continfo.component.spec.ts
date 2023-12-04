@@ -1,25 +1,26 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteMngquoteBuyProtectaContinfoComponent } from './quote-mngquote-buy-protecta-continfo.component';
+import { QuoteMngquoteBuyProtectaContinfoComponent } from "./quote-mngquote-buy-protecta-continfo.component";
 
-describe('QuoteMngquoteBuyProtectaContinfoComponent', () => {
+describe("QuoteMngquoteBuyProtectaContinfoComponent", () => {
   let component: QuoteMngquoteBuyProtectaContinfoComponent;
   let fixture: ComponentFixture<QuoteMngquoteBuyProtectaContinfoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteMngquoteBuyProtectaContinfoComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteMngquoteBuyProtectaContinfoComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(QuoteMngquoteBuyProtectaContinfoComponent);
+    fixture = TestBed.createComponent(
+      QuoteMngquoteBuyProtectaContinfoComponent
+    );
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

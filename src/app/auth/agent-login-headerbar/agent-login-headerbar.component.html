@@ -1,25 +1,20 @@
-
 <div *ngIf="loaderSrvice.isLoading | async" class="loader-container">
   <mat-spinner
     style="top: 50%; left: 50%"
     *ngIf="loaderSrvice.isLoading | async"
     mode="indeterminate"
-    class="green-progress"
-  ></mat-spinner>
+    class="green-progress"></mat-spinner>
 </div>
 
 <div
   class="flex-fill mat-elevation-z4"
-  style="background-color: #f5f5f5; height: 4.5em"
->
+  style="background-color: #f5f5f5; height: 4.5em">
   <div
     class="d-flex bd-highlight mb-3"
-    style="background-color: transparent; height: 4.5em"
-  >
+    style="background-color: transparent; height: 4.5em">
     <div
       class="me-auto p-2 bd-highlight sidenav-button"
-      style="background-color: transparent"
-    >
+      style="background-color: transparent">
       <div class="logo">
         <img src="assets/images/diapazon_logo_grn.svg" />
       </div>
@@ -27,8 +22,7 @@
 
     <div
       class="p-2 bd-highlight menu-butn"
-      style="background-color: transparent"
-    >
+      style="background-color: transparent">
       <p-button styleClass="p-px-3" [matMenuTriggerFor]="menulag">
         <img src="assets/images/language.svg" style="width: 1.5rem" />
         <span
@@ -38,8 +32,7 @@
             color: #017d8c;
             margin-left: 2px;
           "
-          [innerText]="languageSlected"
-        >
+          [innerText]="languageSlected">
         </span>
       </p-button>
 

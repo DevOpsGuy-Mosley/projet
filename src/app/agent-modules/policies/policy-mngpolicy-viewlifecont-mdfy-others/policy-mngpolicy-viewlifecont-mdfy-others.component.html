@@ -1,109 +1,157 @@
-<form [formGroup]="formModifyOthers" (ngSubmit)="formModifyOthers.valid && btnUpdate()">
-
+<form
+  [formGroup]="formModifyOthers"
+  (ngSubmit)="formModifyOthers.valid && btnUpdate()">
   <div style="margin-top: 15px"></div>
 
   <div>
-
-      <h4>Modification {{'cntrbn' | translate}} | {{'periodcty' | translate}} | {{'death_bnft' | translate}}</h4>
+    <h4>
+      Modification {{ "cntrbn" | translate }} | {{ "periodcty" | translate }} |
+      {{ "death_bnft" | translate }}
+    </h4>
 
     <div>
-      <p>{{'subtitle' | translate}}</p>
+      <p>{{ "subtitle" | translate }}</p>
     </div>
   </div>
 
-
   <div style="margin-top: 15px"></div>
 
-  <div class="row m-0 flex-fill" style="background-color:transparent">
-
-    <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{'option_name' | translate}}</mat-label>
-      <input matInput readonly  formControlName="txtOptionName">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "option_name" | translate }}</mat-label>
+      <input matInput readonly formControlName="txtOptionName" />
       <mat-error *ngIf="formModifyOthers.invalid">
-        {{'req_field' | translate}}
+        {{ "req_field" | translate }}
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill"  [hideRequiredMarker]="hideRequired" *ngIf="this.deathcap==true">
-      <mat-label>{{'death_captl' | translate}}</mat-label>
-      <input matInput readonly formControlName="txtDeathCapital">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.deathcap === true">
+      <mat-label>{{ "death_captl" | translate }}</mat-label>
+      <input matInput readonly formControlName="txtDeathCapital" />
       <mat-error *ngIf="formModifyOthers.invalid">
-        {{'req_field' | translate}}
+        {{ "req_field" | translate }}
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill"  [hideRequiredMarker]="hideRequired" *ngIf="this.deathcap==false">
-      <mat-label>{{'death_captl' | translate}}</mat-label>
-      <input matInput placeholder="{{'type_here' | translate}}" formControlName="txtDeathCapital">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.deathcap === false">
+      <mat-label>{{ "death_captl" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="txtDeathCapital" />
       <mat-error *ngIf="formModifyOthers.invalid">
-        {{'req_field' | translate}}
+        {{ "req_field" | translate }}
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-      <mat-label>{{'cntrbn' | translate}}</mat-label>
-      <input matInput readonly  formControlName="txtContribution">
-
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "cntrbn" | translate }}</mat-label>
+      <input matInput readonly formControlName="txtContribution" />
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="this.contribution==true">
-      <mat-label>{{'new_contbn' | translate}}</mat-label>
-      <input matInput readonly formControlName="txtNewContribution">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.contribution === true">
+      <mat-label>{{ "new_contbn" | translate }}</mat-label>
+      <input matInput readonly formControlName="txtNewContribution" />
       <mat-error *ngIf="formModifyOthers.invalid">
-        {{'req_field' | translate}}
+        {{ "req_field" | translate }}
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="this.contribution==false">
-      <mat-label>{{'new_contbn' | translate}}</mat-label>
-      <input matInput placeholder="{{'type_here' | translate}}" formControlName="txtNewContribution">
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.contribution === false">
+      <mat-label>{{ "new_contbn" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="txtNewContribution" />
       <mat-error *ngIf="formModifyOthers.invalid">
-        {{'req_field' | translate}}
+        {{ "req_field" | translate }}
       </mat-error>
     </mat-form-field>
-
   </div>
 
-  <div class="row m-0 flex-fill" style="background-color:transparent">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.periodicityy === true">
+      <mat-label>{{ "periodcty" | translate }}</mat-label>
+      <input matInput readonly formControlName="ddnPeriodicity" />
+    </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="this.periodicityy==true">
-      <mat-label>{{'periodcty' | translate}}</mat-label>
-      <input matInput readonly formControlName="ddnPeriodicity">
-  </mat-form-field>
-
-
-  <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="this.periodicityy==false">
-    <mat-label>{{'periodcty' | translate}}</mat-label>
-    <mat-error *ngIf="formModifyOthers.invalid">
-        {{'req_field' | translate}}
-    </mat-error>
-    <mat-datepicker-toggle matSuffix>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.periodicityy === false">
+      <mat-label>{{ "periodcty" | translate }}</mat-label>
+      <mat-error *ngIf="formModifyOthers.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-    </mat-datepicker-toggle>
-    <mat-select class="list_style" matNativeControl formControlName="ddnPeriodicity">
-        <mat-option class="list_style" value="MONTHLY">{{'mnthly' | translate}}</mat-option>
-        <mat-option class="list_style" value="QUARTERLY">{{'qrtrly' | translate}}</mat-option>
-        <mat-option class="list_style" value="BIANNUAL">{{'smstrly' | translate}}</mat-option>
-        <mat-option class="list_style" value="YEARLY">{{'yrly' | translate}}</mat-option>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnPeriodicity">
+        <mat-option class="list_style" value="MONTHLY"
+          >{{ "mnthly" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="QUARTERLY"
+          >{{ "qrtrly" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="BIANNUAL"
+          >{{ "smstrly" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="YEARLY"
+          >{{ "yrly" | translate }}</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
 
-    </mat-select>
-</mat-form-field>
-
-<mat-form-field class="col-md-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-  <mat-label>{{'efft_date' | translate}}</mat-label>
-  <input matInput  readonly formControlName="txtEffectiveDate">
-<!--
+    <mat-form-field
+      class="col-md-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "efft_date" | translate }}</mat-label>
+      <input matInput readonly formControlName="txtEffectiveDate" />
+      <!--
   <mat-datepicker-toggle matSuffix [for]="picker4">
     <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
   </mat-datepicker-toggle>
   <mat-datepicker #picker4></mat-datepicker> -->
-</mat-form-field>
+    </mat-form-field>
+  </div>
 
-</div>
-
-<div class="row m-0 flex-fill justify-content-end">
-  <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()">{{'cancel' | translate}}</a>
-  <button mat-flat-button class="confirmbtn" type="submit">{{'update' | translate}}</button>
-</div>
-
+  <div class="row m-0 flex-fill justify-content-end">
+    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()"
+      >{{ "cancel" | translate }}</a
+    >
+    <button mat-flat-button class="confirmbtn" type="submit">
+      {{ "update" | translate }}
+    </button>
+  </div>
 </form>

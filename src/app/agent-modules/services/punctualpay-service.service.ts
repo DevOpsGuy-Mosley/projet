@@ -1,28 +1,29 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { environment } from 'src/environments/environment';
-import { PonctualContractCheckingReq, PunctualSrchDtlsResp } from '../models/PunctualpayDS';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
+import {
+  PonctualContractCheckingReq,
+  PunctualSrchDtlsResp,
+} from "../models/PunctualpayDS";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class PunctualpayServiceService {
+  punctualSrchDtlsResp: PunctualSrchDtlsResp;
 
-  punctualSrchDtlsResp:PunctualSrchDtlsResp;
-
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   SearchContract(vlue: PonctualContractCheckingReq) {
-
-    let urls = environment.serverUrl + "api/PonctualPayment/SearchContract";
-    let response = this.http.post<PunctualSrchDtlsResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/PonctualPayment/SearchContract";
+    const response = this.http.post<PunctualSrchDtlsResp>(urls, vlue);
     return response;
   }
 
   setPunctualPayResponse(value: PunctualSrchDtlsResp) {
     this.punctualSrchDtlsResp = value;
   }
-  getPunctualPayResponse(){
+  getPunctualPayResponse() {
     return this.punctualSrchDtlsResp;
   }
 }

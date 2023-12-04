@@ -1,40 +1,40 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { CurrencyPipe, DatePipe } from "@angular/common";
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
 
-import { PolicyMngpolicyViewlifecontMdfyOthersComponent } from '../policy-mngpolicy-viewlifecont-mdfy-others/policy-mngpolicy-viewlifecont-mdfy-others.component';
-import { PolicyMngpolicyViewlifecontMdfyStatusComponent } from '../policy-mngpolicy-viewlifecont-mdfy-status/policy-mngpolicy-viewlifecont-mdfy-status.component';
-import { ProfilePolicyResp } from '&app/agent-modules/models/AgentPoliciesDS';
+import { PolicyMngpolicyViewlifecontMdfyOthersComponent } from "../policy-mngpolicy-viewlifecont-mdfy-others/policy-mngpolicy-viewlifecont-mdfy-others.component";
+import { PolicyMngpolicyViewlifecontMdfyStatusComponent } from "../policy-mngpolicy-viewlifecont-mdfy-status/policy-mngpolicy-viewlifecont-mdfy-status.component";
+import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
   BeneficaryChangeInfo,
   EditContactChangeInfo,
   EditContractCustDtls,
   EditContractRequestInfo,
-} from '&app/agent-modules/models/PolicyUpate';
-import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
-import { PolicyUpdateServiceService } from '&app/agent-modules/services/policy-update-service.service';
+} from "&app/agent-modules/models/PolicyUpate";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 
 @Component({
-  selector: 'app-policy-mngpolicy-viewlifecont',
-  templateUrl: './policy-mngpolicy-viewlifecont.component.html',
-  styleUrls: ['./policy-mngpolicy-viewlifecont.component.scss'],
+  selector: "app-policy-mngpolicy-viewlifecont",
+  templateUrl: "./policy-mngpolicy-viewlifecont.component.html",
+  styleUrls: ["./policy-mngpolicy-viewlifecont.component.scss"],
 })
 export class PolicyMngpolicyViewlifecontComponent implements OnInit {
-  hideRequired: boolean = true;
+  hideRequired = true;
   date: string;
   profilePolicyResp: ProfilePolicyResp;
-  statusvalue: string = '';
+  statusvalue = "";
   deathcapital: number;
-  periodicity: string = '';
+  periodicity = "";
   newcontribution: number;
-  status: boolean = true;
-  deathmodify: boolean = true;
-  modify: boolean = true;
+  status = true;
+  deathmodify = true;
+  modify = true;
   modifycontribn: any;
-  periodicitymodify: boolean = true;
-  statusbind: string = '';
-  periodicitybind: string = '';
+  periodicitymodify = true;
+  statusbind = "";
+  periodicitybind = "";
   deathcapbind: number;
   contrbtnbind: number;
 
@@ -46,15 +46,15 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
   statusInfo: EditContactChangeInfo[] = [];
   contributionInfo: EditContactChangeInfo[] = [];
   editContractCustDtls: EditContractCustDtls = {
-    eMail: '',
-    name: '',
-    phoneNumber: '',
+    eMail: "",
+    name: "",
+    phoneNumber: "",
   };
   editContractReq: EditContractRequestInfo = {
-    custemerMail: '',
+    custemerMail: "",
     customerDtls: this.editContractCustDtls,
-    policyNo: '',
-    productType: '',
+    policyNo: "",
+    productType: "",
     sLACategory: 6,
     beneficaryInfo: this.beneficaryChangeInfo,
     files: [],
@@ -65,18 +65,18 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
   };
 
   myFormViewLifeContract = this.formBuilder.group({
-    amountFormControl: new FormControl(''),
-    numofcontrbtnFormControl: new FormControl(''),
-    contractnumFormControl: new FormControl(''),
-    productnameFormControl: new FormControl(''),
-    statusFormControl: new FormControl(''),
-    optsubFormControl: new FormControl(''),
-    deathcapFormControl: new FormControl(''),
-    annualpremiumFormControl: new FormControl(''),
-    contrbtnFormControl: new FormControl(''),
-    periodicityFormControl: new FormControl(''),
-    dateofsubFormControl: new FormControl(''),
-    durationofcontractFormControl: new FormControl(''),
+    amountFormControl: new FormControl(""),
+    numofcontrbtnFormControl: new FormControl(""),
+    contractnumFormControl: new FormControl(""),
+    productnameFormControl: new FormControl(""),
+    statusFormControl: new FormControl(""),
+    optsubFormControl: new FormControl(""),
+    deathcapFormControl: new FormControl(""),
+    annualpremiumFormControl: new FormControl(""),
+    contrbtnFormControl: new FormControl(""),
+    periodicityFormControl: new FormControl(""),
+    dateofsubFormControl: new FormControl(""),
+    durationofcontractFormControl: new FormControl(""),
   });
 
   constructor(
@@ -94,22 +94,22 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
 
     this.date = this.profilePolicyResp.lifePolicies.cir_of_date;
 
-    let periodicity: string = '';
+    let periodicity = "";
     if (this.profilePolicyResp.lifePolicies.periodicity == 0) {
-      periodicity = 'MONTHLY';
+      periodicity = "MONTHLY";
     } else if (this.profilePolicyResp.lifePolicies.periodicity == 1) {
-      periodicity = 'QUARTERLY';
+      periodicity = "QUARTERLY";
     } else if (this.profilePolicyResp.lifePolicies.periodicity == 2) {
-      periodicity = 'BIANNUAL';
+      periodicity = "BIANNUAL";
     } else if (this.profilePolicyResp.lifePolicies.periodicity == 3) {
-      periodicity = 'YEARLY';
+      periodicity = "YEARLY";
     }
 
     if (this.profilePolicyResp.lifePolicies.subscriber.creation) {
       this.myFormViewLifeContract.patchValue({
         dateofsubFormControl: this.datepipe.transform(
           this.profilePolicyResp.lifePolicies.subscriber.creation,
-          'dd-MM-yyyy'
+          "dd-MM-yyyy"
         ),
       });
     }
@@ -120,12 +120,12 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
           amountFormControl: this.currencypipe.transform(
             this.profilePolicyResp.lifePolicies.cir
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -138,12 +138,12 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
           deathcapFormControl: this.currencypipe.transform(
             this.profilePolicyResp.lifePolicies.guaranteedCapital
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -156,12 +156,12 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
           contrbtnFormControl: this.currencypipe.transform(
             this.profilePolicyResp.lifePolicies.premium
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -191,30 +191,30 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
   btnModifyStatus(data: boolean) {
     this.status = !data;
 
-    let editStatus: EditContactChangeInfo = {
-      changeHead: '',
-      oldValue: '',
-      newValue: '',
+    const editStatus: EditContactChangeInfo = {
+      changeHead: "",
+      oldValue: "",
+      newValue: "",
     };
-    editStatus.changeHead = 'Status';
+    editStatus.changeHead = "Status";
     editStatus.oldValue = this.myFormViewLifeContract.value.statusFormControl;
 
-    let dialogbox = this.dialog.open(
+    const dialogbox = this.dialog.open(
       PolicyMngpolicyViewlifecontMdfyStatusComponent
     );
-    dialogbox.afterClosed().subscribe((data) => {
+    dialogbox.afterClosed().subscribe(() => {
       this.statusvalue = this.agentpoliciesservice.getStatus();
-      if (this.statusvalue == '1') {
+      if (this.statusvalue == "1") {
         this.myFormViewLifeContract.patchValue({
-          statusFormControl: 'CONTRAT ACTIF',
+          statusFormControl: "CONTRAT ACTIF",
         });
 
-        this.statusbind = 'CONTRAT ACTIF';
-      } else if (this.statusvalue == '2') {
+        this.statusbind = "CONTRAT ACTIF";
+      } else if (this.statusvalue == "2") {
         this.myFormViewLifeContract.patchValue({
-          statusFormControl: 'CONTRAT INACTIF',
+          statusFormControl: "CONTRAT INACTIF",
         });
-        this.statusbind = 'CONTRAT INACTIF';
+        this.statusbind = "CONTRAT INACTIF";
       }
       editStatus.newValue = this.myFormViewLifeContract.value.statusFormControl;
       this.statusInfo.push(editStatus);
@@ -226,36 +226,36 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     this.modify = true;
     this.periodicitymodify = true;
 
-    sessionStorage.setItem('deathcap', JSON.stringify(this.deathmodify));
-    sessionStorage.setItem('contribution', JSON.stringify(this.modify));
+    sessionStorage.setItem("deathcap", JSON.stringify(this.deathmodify));
+    sessionStorage.setItem("contribution", JSON.stringify(this.modify));
     sessionStorage.setItem(
-      'periodicity',
+      "periodicity",
       JSON.stringify(this.periodicitymodify)
     );
 
-    let editDeathCapital: EditContactChangeInfo = {
-      changeHead: '',
-      oldValue: '',
-      newValue: '',
+    const editDeathCapital: EditContactChangeInfo = {
+      changeHead: "",
+      oldValue: "",
+      newValue: "",
     };
 
-    editDeathCapital.changeHead = 'Death Capital';
-    if (this.myFormViewLifeContract.value.deathcapFormControl == '') {
-      editDeathCapital.oldValue = '0';
+    editDeathCapital.changeHead = "Death Capital";
+    if (this.myFormViewLifeContract.value.deathcapFormControl == "") {
+      editDeathCapital.oldValue = "0";
     } else {
       editDeathCapital.oldValue =
         this.myFormViewLifeContract.value.deathcapFormControl;
     }
 
-    let dialogbox = this.dialog.open(
+    const dialogbox = this.dialog.open(
       PolicyMngpolicyViewlifecontMdfyOthersComponent,
       {
-        height: '40%',
-        width: '60%',
+        height: "40%",
+        width: "60%",
       }
     );
 
-    dialogbox.afterClosed().subscribe((data) => {
+    dialogbox.afterClosed().subscribe(() => {
       this.deathcapital = this.agentpoliciesservice.getDeathcapital();
 
       this.myFormViewLifeContract.patchValue({
@@ -273,36 +273,36 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     this.deathmodify = true;
     this.periodicitymodify = true;
 
-    sessionStorage.setItem('contribution', JSON.stringify(this.modify));
-    sessionStorage.setItem('deathcap', JSON.stringify(this.deathmodify));
+    sessionStorage.setItem("contribution", JSON.stringify(this.modify));
+    sessionStorage.setItem("deathcap", JSON.stringify(this.deathmodify));
     sessionStorage.setItem(
-      'periodicity',
+      "periodicity",
       JSON.stringify(this.periodicitymodify)
     );
 
-    let editCotrinution: EditContactChangeInfo = {
-      changeHead: '',
-      oldValue: '',
-      newValue: '',
+    const editCotrinution: EditContactChangeInfo = {
+      changeHead: "",
+      oldValue: "",
+      newValue: "",
     };
 
-    editCotrinution.changeHead = 'Contribution';
+    editCotrinution.changeHead = "Contribution";
 
-    if (this.myFormViewLifeContract.value.contrbtnFormControl == '') {
-      editCotrinution.oldValue = '0';
+    if (this.myFormViewLifeContract.value.contrbtnFormControl == "") {
+      editCotrinution.oldValue = "0";
     } else {
       editCotrinution.oldValue =
         this.myFormViewLifeContract.value.contrbtnFormControl;
     }
 
-    let dialogbox = this.dialog.open(
+    const dialogbox = this.dialog.open(
       PolicyMngpolicyViewlifecontMdfyOthersComponent,
       {
-        height: '40%',
-        width: '60%',
+        height: "40%",
+        width: "60%",
       }
     );
-    dialogbox.afterClosed().subscribe((data) => {
+    dialogbox.afterClosed().subscribe(() => {
       this.newcontribution = this.agentpoliciesservice.getNewcontribution();
 
       this.myFormViewLifeContract.patchValue({
@@ -321,42 +321,42 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     this.modify = true;
 
     sessionStorage.setItem(
-      'periodicity',
+      "periodicity",
       JSON.stringify(this.periodicitymodify)
     );
-    sessionStorage.setItem('deathcap', JSON.stringify(this.deathmodify));
-    sessionStorage.setItem('contribution', JSON.stringify(this.modify));
-    let editPeriodicity: EditContactChangeInfo = {
-      changeHead: '',
-      oldValue: '',
-      newValue: '',
+    sessionStorage.setItem("deathcap", JSON.stringify(this.deathmodify));
+    sessionStorage.setItem("contribution", JSON.stringify(this.modify));
+    const editPeriodicity: EditContactChangeInfo = {
+      changeHead: "",
+      oldValue: "",
+      newValue: "",
     };
 
-    editPeriodicity.changeHead = 'Periodicity';
+    editPeriodicity.changeHead = "Periodicity";
 
-    let dialogbox = this.dialog.open(
+    const dialogbox = this.dialog.open(
       PolicyMngpolicyViewlifecontMdfyOthersComponent,
       {
-        height: '40%',
-        width: '60%',
+        height: "40%",
+        width: "60%",
       }
     );
-    dialogbox.afterClosed().subscribe((data) => {
+    dialogbox.afterClosed().subscribe(() => {
       this.periodicity = this.agentpoliciesservice.getPeriodicity();
 
-      let periodicity: string = '';
-      if (this.periodicity == 'MONTHLY') {
-        periodicity = 'MONTHLY';
-        this.periodicitybind = 'MONTHLY';
-      } else if (this.periodicity == 'QUARTERLY') {
-        periodicity = 'QUARTERLY';
-        this.periodicitybind = 'QUARTERLY';
-      } else if (this.periodicity == 'BIANNUAL') {
-        periodicity = 'BIANNUAL';
-        this.periodicitybind = 'BIANNUAL';
-      } else if (this.periodicity == 'YEARLY') {
-        periodicity = 'YEARLY';
-        this.periodicitybind = 'YEARLY';
+      let periodicity = "";
+      if (this.periodicity == "MONTHLY") {
+        periodicity = "MONTHLY";
+        this.periodicitybind = "MONTHLY";
+      } else if (this.periodicity == "QUARTERLY") {
+        periodicity = "QUARTERLY";
+        this.periodicitybind = "QUARTERLY";
+      } else if (this.periodicity == "BIANNUAL") {
+        periodicity = "BIANNUAL";
+        this.periodicitybind = "BIANNUAL";
+      } else if (this.periodicity == "YEARLY") {
+        periodicity = "YEARLY";
+        this.periodicitybind = "YEARLY";
       }
 
       this.myFormViewLifeContract.patchValue({

@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PuntualpayPayinfoComponent } from './puntualpay-payinfo.component';
+import { PuntualpayPayinfoComponent } from "./puntualpay-payinfo.component";
 
-describe('PuntualpayPayinfoComponent', () => {
+describe("PuntualpayPayinfoComponent", () => {
   let component: PuntualpayPayinfoComponent;
   let fixture: ComponentFixture<PuntualpayPayinfoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PuntualpayPayinfoComponent ]
-    })
-    .compileComponents();
+      declarations: [PuntualpayPayinfoComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PuntualpayPayinfoComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

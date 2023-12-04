@@ -1,80 +1,78 @@
-import { UserService } from '&app/@core/services/user-service';
-import { QuotecustomerquryData, UserModule } from '&app/@shares';
-import { CustomerDetails } from '&app/agent-modules/models/AgentPoliciesDS';
+import { UserService } from "&app/@core/services/user-service";
+import { QuotecustomerquryData, UserModule } from "&app/@shares";
+import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
   SubmitQueryReq,
   SubmitaQueryResp,
   SLAMasterCategoryType,
-} from '&app/agent-modules/models/QueryDS';
-import { QueryServiceService } from '&app/agent-modules/services/query-service.service';
-import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { CookieService } from 'ngx-cookie-service';
-import { MessageService } from 'primeng/api';
-import { RepresentativeAgentDto } from 'src/app/Model/authModelDS';
+} from "&app/agent-modules/models/QueryDS";
+import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { MessageService } from "primeng/api";
 
 @Component({
-  selector: 'app-cstmzone-cstmqueries-crtquery',
-  templateUrl: './cstmzone-cstmqueries-crtquery.component.html',
-  styleUrls: ['./cstmzone-cstmqueries-crtquery.component.scss'],
+  selector: "app-cstmzone-cstmqueries-crtquery",
+  templateUrl: "./cstmzone-cstmqueries-crtquery.component.html",
+  styleUrls: ["./cstmzone-cstmqueries-crtquery.component.scss"],
   providers: [MessageService],
 })
 export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
-  submitdisable: boolean = false;
+  submitdisable = false;
 
-  searchInput = new FormControl('', [Validators.required]);
+  searchInput = new FormControl("", [Validators.required]);
   myFormCreateNewQuery = this.formBuilder.group({
-    queryTypFormControl: new FormControl('', [Validators.required]),
-    firstNameFormControl: new FormControl('', [Validators.required]),
-    lastNameFormControl: new FormControl('', [Validators.required]),
-    phNoFormControl: new FormControl('', [Validators.required]),
-    emailFormControl: new FormControl('', [Validators.required]),
-    policyNoFormContol: new FormControl('', [Validators.required]),
-    queryFormContol: new FormControl('', [Validators.required]),
+    queryTypFormControl: new FormControl("", [Validators.required]),
+    firstNameFormControl: new FormControl("", [Validators.required]),
+    lastNameFormControl: new FormControl("", [Validators.required]),
+    phNoFormControl: new FormControl("", [Validators.required]),
+    emailFormControl: new FormControl("", [Validators.required]),
+    policyNoFormContol: new FormControl("", [Validators.required]),
+    queryFormContol: new FormControl("", [Validators.required]),
   });
 
   customerdetails: CustomerDetails[] = [];
   customerDetails: CustomerDetails = {
     birthdate: new Date(),
-    email: '',
-    firstname: '',
-    gender: '',
-    idDiapazon: '',
-    lastname: '',
-    phone: '',
-    creation: '',
+    email: "",
+    firstname: "",
+    gender: "",
+    idDiapazon: "",
+    lastname: "",
+    phone: "",
+    creation: "",
   };
   customernewdetails: CustomerDetails[] = [];
 
-  agentDtls: UserModule
+  agentDtls: UserModule;
   submitQueryReq: SubmitQueryReq = {
-    customerEmail: '',
-    agentEmail: '',
-    agentId: '',
-    customerQuery: '',
+    customerEmail: "",
+    agentEmail: "",
+    agentId: "",
+    customerQuery: "",
     queriesType: 0,
     sLACategory: 0,
   };
   submitaQueryResp: SubmitaQueryResp;
-  hideRequired: boolean = true;
+  hideRequired = true;
   constructor(
     public dialogRef: MatDialogRef<any>,
     private formBuilder: FormBuilder,
     private queryService: QueryServiceService,
     private messageService: MessageService,
     private userService: UserService,
-    @Inject(MAT_DIALOG_DATA) public data:QuotecustomerquryData
+    @Inject(MAT_DIALOG_DATA) public data: QuotecustomerquryData
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+    this.agentDtls = this.userService.getUserInfos();
     this.myFormCreateNewQuery.patchValue({
-      firstNameFormControl:this.data.firstname??'',
-      lastNameFormControl:this.data.lastname?? '',
-      phNoFormControl:this.data.phone?? '',
-      emailFormControl: this.data.email?? '',
-      policyNoFormContol:this.data.idDiapazon??  '',
+      firstNameFormControl: this.data.firstname ?? "",
+      lastNameFormControl: this.data.lastname ?? "",
+      phNoFormControl: this.data.phone ?? "",
+      emailFormControl: this.data.email ?? "",
+      policyNoFormContol: this.data.idDiapazon ?? "",
     });
   }
 
@@ -87,19 +85,19 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     this.submitQueryReq.agentEmail = this.agentDtls?.nameid;
     // this.submitQueryReq.agentId = this.agentDtls.codedp;
     this.submitQueryReq.customerEmail =
-      sessionStorage.getItem('getquotecustomeremail') || '';
+      sessionStorage.getItem("getquotecustomeremail") || "";
     this.submitQueryReq.customerQuery =
       this.myFormCreateNewQuery.value.queryFormContol;
     this.submitQueryReq.sLACategory = SLAMasterCategoryType.Information;
 
     (await this.queryService.SubmitQuery(this.submitQueryReq)).subscribe(
-      async (data) => {
+      async data => {
         this.submitaQueryResp = data;
         if (this.submitaQueryResp.apiStatus) {
           this.showTopCenter(
-            'success',
-            'Success',
-            'Query Submitted Successfully'
+            "success",
+            "Success",
+            "Query Submitted Successfully"
           );
           this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
         }
@@ -107,16 +105,16 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     );
   }
 
-  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
-      key: 'tc',
-      severity: 'success',
+      key: "tc",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 5000,
     });
   }
-  
+
   clear() {
     this.messageService.clear();
   }

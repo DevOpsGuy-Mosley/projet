@@ -1,51 +1,72 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { environment } from 'src/environments/environment';
-import { CommonService } from '../commonutilservices/common.service';
-import { AssistanceMotor, CalcInputsMotor, CalcInputsMotorcycle, DevisMotorcycle, EquivalentMotor, FormulesMotor, InfoQuotationMotor, InputsMotor, InputsMotorcycle, MotorAccessory, Motorcyclequotation, MotorFormulaType, MotorTotalValuse, MotorTotalValuseAssistance, MotorTotalValuseVechleoptions, MotorType, OfferMotor, SaveAutoQuoteCalcValuesResp, SaveMotorcycleQutationReq, SaveMotorQutationReq, UnderwriterMotor, WarrantyMotor } from '../models/NonLifeQuoteDs';
-import { PeriodicityNonLife } from '../models/subscriptionDS';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
+import { CommonService } from "../commonutilservices/common.service";
+import {
+  AssistanceMotor,
+  CalcInputsMotor,
+  CalcInputsMotorcycle,
+  DevisMotorcycle,
+  EquivalentMotor,
+  FormulesMotor,
+  InfoQuotationMotor,
+  InputsMotor,
+  InputsMotorcycle,
+  MotorAccessory,
+  Motorcyclequotation,
+  MotorFormulaType,
+  MotorTotalValuse,
+  MotorTotalValuseAssistance,
+  MotorTotalValuseVechleoptions,
+  MotorType,
+  OfferMotor,
+  SaveAutoQuoteCalcValuesResp,
+  SaveMotorcycleQutationReq,
+  SaveMotorQutationReq,
+  UnderwriterMotor,
+  WarrantyMotor,
+} from "../models/NonLifeQuoteDs";
+import { PeriodicityNonLife } from "../models/subscriptionDS";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class NonlifeQuoteCalcAutoService {
-
-
   equivalentMotor: EquivalentMotor = {
     id: 0,
     indexVE: false,
-    libelle: '',
+    libelle: "",
     amount: 0,
     selectable: 0,
-    refs: '',
+    refs: "",
     mttc: 0,
-    mtax: 0
-  }
+    mtax: 0,
+  };
   assistanceMotor: AssistanceMotor = {
     id: 0,
     indexAA: false,
-    assistance: '',
+    assistance: "",
     montant: 0,
     selectionnable: 0,
-    refs: '',
+    refs: "",
     mttc: 0,
-    mtax: 0
-  }
+    mtax: 0,
+  };
   motorAccessory: MotorAccessory[] = [];
   warrantyMotor: WarrantyMotor = {
     id: 0,
-    garantie: '',
+    garantie: "",
     montant: 0,
     obligatoire: 0,
     indexGarOP: false,
-    refs: '',
+    refs: "",
     mttc: 0,
-    mtax: 0
-  }
+    mtax: 0,
+  };
 
   formulesMotor: FormulesMotor = {
     positionId: 0,
-    formula: '',
+    formula: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -56,40 +77,40 @@ export class NonlifeQuoteCalcAutoService {
     premiumTotalPayer: 0,
     primeRC: 0,
     soucrivableId: 0,
-    soucrivable: '',
+    soucrivable: "",
     garanties: [],
     assistance: [],
-    vehiculeOption: []
-  }
+    vehiculeOption: [],
+  };
   offerMotor: OfferMotor = {
-    formules: []
-  }
+    formules: [],
+  };
   infoQuotationMotor: InfoQuotationMotor = {
-    profession: '',
-    motorPower: '',
-    energy: '',
-    dmc: '',
+    profession: "",
+    motorPower: "",
+    energy: "",
+    dmc: "",
     valeurNeuve: 0,
     valeurVenale: 0,
-    numberSeats: '',
-    bonus: '',
-    redComm: '',
+    numberSeats: "",
+    bonus: "",
+    redComm: "",
     periodicity: PeriodicityNonLife.MONTHLY,
     motorType: MotorType.PHYSIQUE,
-    categorie: '',
-    nbrFormule: '',
-    cotationNumber: ''
-  }
+    categorie: "",
+    nbrFormule: "",
+    cotationNumber: "",
+  };
   underwriterMotor: UnderwriterMotor = {
     periodicity: PeriodicityNonLife.MONTHLY,
     annexeQuotationMotor: this.infoQuotationMotor,
     offer: this.offerMotor,
-    accessory: []
-  }
+    accessory: [],
+  };
 
   formulesMotorSimpleThirdParty: FormulesMotor = {
     positionId: 0,
-    formula: '',
+    formula: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -100,14 +121,14 @@ export class NonlifeQuoteCalcAutoService {
     premiumTotalPayer: 0,
     primeRC: 0,
     soucrivableId: 0,
-    soucrivable: '',
+    soucrivable: "",
     garanties: [],
     assistance: [],
-    vehiculeOption: []
-  }
+    vehiculeOption: [],
+  };
   formulesMotorThirdPartyFull: FormulesMotor = {
     positionId: 0,
-    formula: '',
+    formula: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -118,14 +139,14 @@ export class NonlifeQuoteCalcAutoService {
     premiumTotalPayer: 0,
     primeRC: 0,
     soucrivableId: 0,
-    soucrivable: '',
+    soucrivable: "",
     garanties: [],
     assistance: [],
-    vehiculeOption: []
-  }
+    vehiculeOption: [],
+  };
   formulesMotorAllRisk: FormulesMotor = {
     positionId: 0,
-    formula: '',
+    formula: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -136,16 +157,15 @@ export class NonlifeQuoteCalcAutoService {
     premiumTotalPayer: 0,
     primeRC: 0,
     soucrivableId: 0,
-    soucrivable: '',
+    soucrivable: "",
     garanties: [],
     assistance: [],
-    vehiculeOption: []
-  }
+    vehiculeOption: [],
+  };
 
   bAllrisk: boolean;
   bSimpleThirdparty: boolean;
   bThirdpartyFull: boolean;
-
 
   totalValueAssitance: MotorTotalValuseAssistance = {
     totalRescue: true,
@@ -155,14 +175,14 @@ export class NonlifeQuoteCalcAutoService {
     totalRescueamount: 0,
     totalOxygenamount: 0,
     totalZenamount: 0,
-    totalRelaxamount: 0
-  }
+    totalRelaxamount: 0,
+  };
 
   totalValuseVechleoptions: MotorTotalValuseVechleoptions = {
     replacevehicle: false,
     ConventionalValue: false,
-    eqlvalent: false
-  }
+    eqlvalent: false,
+  };
 
   TotalValuse: MotorTotalValuse = {
     totalPayPremium: 0,
@@ -201,43 +221,43 @@ export class NonlifeQuoteCalcAutoService {
     totalDamageAccidentChecked: false,
     totalAnticipatedAppealChecked: false,
     totalAFPChecked: false,
-    totalSDAcesChecked: false
-  }
+    totalSDAcesChecked: false,
+  };
   inputsMotor: InputsMotor = {
-    profession: '',
-    energie: '',
-    motorPower: '',
-    legalQuality: '',
-    dmc: '',
+    profession: "",
+    energie: "",
+    motorPower: "",
+    legalQuality: "",
+    dmc: "",
     valeurNeuve: 0,
     valeurVenale: 0,
     numberSeats: 0,
-    typeClient: '',
-    seniority: '',
+    typeClient: "",
+    seniority: "",
     periodicity: 0,
-    effectiveDate: '',
-    authorClaim: ''
+    effectiveDate: "",
+    authorClaim: "",
   };
   inputsMotorcycle: InputsMotorcycle = {
-    profession: '',
-    cylinder: '',
-    typeClient: '',
+    profession: "",
+    cylinder: "",
+    typeClient: "",
     periodicity: 0,
-    seniority: '',
-    effectiveDate: '',
-    authorClaim: ''
+    seniority: "",
+    effectiveDate: "",
+    authorClaim: "",
   };
   devisMotorcycle: DevisMotorcycle = {
-    bonus: '',
-    cylinder: '',
-    profession: '',
-    redComm: ''
+    bonus: "",
+    cylinder: "",
+    profession: "",
+    redComm: "",
   };
   motorcyclequotation: Motorcyclequotation = {
     garantie2roues: [],
     annexeQuotationMotorcycle: this.devisMotorcycle,
-    formula: '',
-    typeClient: '',
+    formula: "",
+    typeClient: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -245,42 +265,47 @@ export class NonlifeQuoteCalcAutoService {
     totalPremium: 0,
     amountFGA: 0,
     premiumTotalPayer: 0,
-    cotationNumber: '',
-    nombreMois: '',
+    cotationNumber: "",
+    nombreMois: "",
     primeRC: 0,
-    periodicity: 0
-  }
+    periodicity: 0,
+  };
   autoCalculation: boolean;
   SlectdMotorFormulaType: MotorFormulaType;
 
-  constructor(private http: HttpClient, private commonService: CommonService) { }
-
+  constructor(
+    private http: HttpClient,
+    private commonService: CommonService
+  ) {}
 
   MotorCycleQuoteCalc(vlue: CalcInputsMotorcycle) {
     this.inputsMotorcycle = vlue.inputsMotorcycle;
-    let urls = environment.serverUrl + "api/Quote/CalcQuoteMotorcycles";
-    let response = this.http.post<Motorcyclequotation>(urls, vlue);
+    const urls = environment.serverUrl + "api/Quote/CalcQuoteMotorcycles";
+    const response = this.http.post<Motorcyclequotation>(urls, vlue);
     return response;
   }
   setMotorCycleQuoteCalc(value: Motorcyclequotation) {
     this.motorcyclequotation = value;
     this.autoCalculation = false;
-    sessionStorage.setItem('Motorcyclequotation', JSON.stringify(this.motorcyclequotation));
+    sessionStorage.setItem(
+      "Motorcyclequotation",
+      JSON.stringify(this.motorcyclequotation)
+    );
   }
   getMotorCycleQuoteCalc() {
-    let strUndrm = sessionStorage.getItem('Motorcyclequotation') || '';
+    const strUndrm = sessionStorage.getItem("Motorcyclequotation") || "";
     this.motorcyclequotation = JSON.parse(strUndrm);
     this.autoCalculation = false;
     return this.motorcyclequotation;
   }
 
   MotorcycleQuoteSave(vlue: SaveMotorcycleQutationReq) {
-    let urls = environment.serverUrl + "api/Quote/SaveCustomerQuotesMotor";
-    let response = this.http.post<SaveAutoQuoteCalcValuesResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/Quote/SaveCustomerQuotesMotor";
+    const response = this.http.post<SaveAutoQuoteCalcValuesResp>(urls, vlue);
     return response;
   }
   setmotorcycleGranties() {
-    let tempTotalValuseformules: MotorTotalValuse = {
+    const tempTotalValuseformules: MotorTotalValuse = {
       totalPayPremium: 0,
       totalPublicLiabality: 0,
       totalPublicLiabalityobligatoire: false,
@@ -317,11 +342,11 @@ export class NonlifeQuoteCalcAutoService {
       totalDamageAccidentChecked: false,
       totalAnticipatedAppealChecked: false,
       totalAFPChecked: false,
-      totalSDAcesChecked: false
-    }
+      totalSDAcesChecked: false,
+    };
     tempTotalValuseformules.totalPublicLiabalityVisible = true;
     tempTotalValuseformules.totalPublicLiabalityobligatoire = true;
-    tempTotalValuseformules.totalPublicLiabalityChecked= true;
+    tempTotalValuseformules.totalPublicLiabalityChecked = true;
     tempTotalValuseformules.totalDefenceVisible = true;
     tempTotalValuseformules.totalDefenceobligatoire = true;
     tempTotalValuseformules.totalDefenceChecked = true;
@@ -330,29 +355,29 @@ export class NonlifeQuoteCalcAutoService {
   AutoQuoteCalc(vlue: CalcInputsMotor) {
     this.inputsMotor = vlue.inputsMotor;
     this.autoCalculation = true;
-    let urls = environment.serverUrl + "api/Quote/CalcQuoteMotors";
-    let response = this.http.post<UnderwriterMotor>(urls, vlue);
+    const urls = environment.serverUrl + "api/Quote/CalcQuoteMotors";
+    const response = this.http.post<UnderwriterMotor>(urls, vlue);
     return response;
   }
 
   setAutoQuoteCalc(value: UnderwriterMotor) {
     this.underwriterMotor = value;
     this.autoCalculation = true;
-    sessionStorage.setItem('underwriterMotor', JSON.stringify(this.underwriterMotor));
+    sessionStorage.setItem(
+      "underwriterMotor",
+      JSON.stringify(this.underwriterMotor)
+    );
   }
 
   getAutoQuoteCalc() {
-    let strUndrm = sessionStorage.getItem('underwriterMotor') || '';
+    const strUndrm = sessionStorage.getItem("underwriterMotor") || "";
     this.underwriterMotor = JSON.parse(strUndrm);
     this.autoCalculation = true;
     return this.underwriterMotor;
   }
 
-
-
-
   setAutoQuoteCalcFormulaValues() {
-    for (let item of this.underwriterMotor.offer.formules) {
+    for (const item of this.underwriterMotor.offer.formules) {
       if (item.formula == "TIERS SIMPLES") {
         this.formulesMotorSimpleThirdParty = item;
         this.bSimpleThirdparty = true;
@@ -367,26 +392,24 @@ export class NonlifeQuoteCalcAutoService {
       }
     }
     this.motorAccessory = this.underwriterMotor.accessory;
-    console.log("this.QuoteCalcAutoService", this.motorAccessory)
+    console.log("this.QuoteCalcAutoService", this.motorAccessory);
   }
   setVechleoptions(formules: FormulesMotor) {
-    let teptotalValuseVechleoptions: MotorTotalValuseVechleoptions = {
+    const teptotalValuseVechleoptions: MotorTotalValuseVechleoptions = {
       replacevehicle: false,
       ConventionalValue: false,
-      eqlvalent: false
-    }
+      eqlvalent: false,
+    };
     if (formules.vehiculeOption.length != 0) {
-      for (let objInfo of formules.vehiculeOption) {
-        if (objInfo.refs == "VR-010" || objInfo.refs == "VQ-010") // "VÉHICULE DE REMPLACEMENT")
-        {
+      for (const objInfo of formules.vehiculeOption) {
+        if (objInfo.refs == "VR-010" || objInfo.refs == "VQ-010") {
+          // "VÉHICULE DE REMPLACEMENT")
           teptotalValuseVechleoptions.replacevehicle = true;
-        }
-        else if (objInfo.refs == "VR-011" || objInfo.refs == "VQ-011") // "VÉHICULE ÉQUIVALENT");
-        {
+        } else if (objInfo.refs == "VR-011" || objInfo.refs == "VQ-011") {
+          // "VÉHICULE ÉQUIVALENT");
           teptotalValuseVechleoptions.eqlvalent = true;
-        }
-        else if (objInfo.refs == "VR-012" || objInfo.refs == "VQ-012") //"VALEUR CONVENTIONNELLES")
-        {
+        } else if (objInfo.refs == "VR-012" || objInfo.refs == "VQ-012") {
+          //"VALEUR CONVENTIONNELLES")
           teptotalValuseVechleoptions.ConventionalValue = true;
         }
       }
@@ -395,17 +418,22 @@ export class NonlifeQuoteCalcAutoService {
     return this.totalValuseVechleoptions;
   }
   hideZenBbtn(dmcValue: string) {
-    let dmcValuedatetime = this.commonService.stringToDate(dmcValue, 'yyyy-MM-dd', '-');
-    let currentdateTime = new Date()
-    var time = currentdateTime.getTime() - dmcValuedatetime.getTime();
-    let iDatedifference = Math.ceil(time / (1000 * 3600 * 24));
-    if (iDatedifference > 1825) {//1825=5 years
+    const dmcValuedatetime = this.commonService.stringToDate(
+      dmcValue,
+      "yyyy-MM-dd",
+      "-"
+    );
+    const currentdateTime = new Date();
+    const time = currentdateTime.getTime() - dmcValuedatetime.getTime();
+    const iDatedifference = Math.ceil(time / (1000 * 3600 * 24));
+    if (iDatedifference > 1825) {
+      //1825=5 years
       return false;
     }
     return true;
   }
-  setAssistance(formules: FormulesMotor,dmcValue: string) {
-    let temptotalValueAssitance: MotorTotalValuseAssistance = {
+  setAssistance(formules: FormulesMotor, dmcValue: string) {
+    const temptotalValueAssitance: MotorTotalValuseAssistance = {
       totalRescue: true,
       totalOxygen: false,
       totalZen: false,
@@ -413,28 +441,36 @@ export class NonlifeQuoteCalcAutoService {
       totalRescueamount: 0,
       totalOxygenamount: 0,
       totalZenamount: 0,
-      totalRelaxamount: 0
-    }
+      totalRelaxamount: 0,
+    };
     if (formules.assistance.length != 0) {
-      for (let objInfo of formules.assistance) {
-        if (objInfo.refs == "ASSIST-001" || objInfo.assistance == "ASSISTANCE SECOURS") //"ASSISTANCE SECOURS")
-        {
+      for (const objInfo of formules.assistance) {
+        if (
+          objInfo.refs == "ASSIST-001" ||
+          objInfo.assistance == "ASSISTANCE SECOURS"
+        ) {
+          //"ASSISTANCE SECOURS")
           temptotalValueAssitance.totalRescue = true;
           temptotalValueAssitance.totalRescueamount = objInfo.mttc;
-
-        }
-        else if (objInfo.refs == "ASSIST-002" || objInfo.assistance == "ASSISTANCE OXYGÈNE") // "ASSISTANCE OXYGÈNE")
-        {
+        } else if (
+          objInfo.refs == "ASSIST-002" ||
+          objInfo.assistance == "ASSISTANCE OXYGÈNE"
+        ) {
+          // "ASSISTANCE OXYGÈNE")
           temptotalValueAssitance.totalOxygen = true;
           temptotalValueAssitance.totalOxygenamount = objInfo.mttc;
-        }
-        else if (objInfo.refs == "ASSIST-003" || objInfo.assistance == "ASSISTANCE ZEN") // "ASSISTANCE ZEN")
-        {
+        } else if (
+          objInfo.refs == "ASSIST-003" ||
+          objInfo.assistance == "ASSISTANCE ZEN"
+        ) {
+          // "ASSISTANCE ZEN")
           temptotalValueAssitance.totalZen = this.hideZenBbtn(dmcValue);
           temptotalValueAssitance.totalZenamount = objInfo.mttc;
-        }
-        else if (objInfo.refs == "ASSIST-004" || objInfo.assistance == "ASSISTANCE RELAX") //"ASSISTANCE RELAX")
-        {
+        } else if (
+          objInfo.refs == "ASSIST-004" ||
+          objInfo.assistance == "ASSISTANCE RELAX"
+        ) {
+          //"ASSISTANCE RELAX")
           temptotalValueAssitance.totalRelax = true;
           temptotalValueAssitance.totalRelaxamount = objInfo.mttc;
         }
@@ -444,8 +480,7 @@ export class NonlifeQuoteCalcAutoService {
     return this.totalValueAssitance;
   }
   setGarenties(formules: FormulesMotor) {
-
-    let tempTotalValuseformules: MotorTotalValuse = {
+    const tempTotalValuseformules: MotorTotalValuse = {
       totalPayPremium: 0,
       totalPublicLiabality: 0,
       totalPublicLiabalityobligatoire: false,
@@ -484,97 +519,98 @@ export class NonlifeQuoteCalcAutoService {
       totalBrokenGlassChecked: false,
       totalDamageAccidentChecked: false,
       totalAFPChecked: false,
-      totalSDAcesChecked: false
-    }
+      totalSDAcesChecked: false,
+    };
 
     if (formules.garanties.length != 0) {
-      for (let objInfo of formules.garanties) {
-        if (objInfo.refs == "G-001")//"RESPONSABILITÉ CIVILE"
-        {
+      for (const objInfo of formules.garanties) {
+        if (objInfo.refs == "G-001") {
+          //"RESPONSABILITÉ CIVILE"
           tempTotalValuseformules.totalPublicLiabalityVisible = true;
           tempTotalValuseformules.totalPublicLiabality = objInfo.mttc;
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalPublicLiabalityobligatoire = true;
           }
-          tempTotalValuseformules.totalPublicLiabalityChecked = tempTotalValuseformules.totalPublicLiabalityobligatoire;
-        }
-        else if (objInfo.refs == "G-002")//"DÉFENSE ET RECOURS"
-        {
+          tempTotalValuseformules.totalPublicLiabalityChecked =
+            tempTotalValuseformules.totalPublicLiabalityobligatoire;
+        } else if (objInfo.refs == "G-002") {
+          //"DÉFENSE ET RECOURS"
           tempTotalValuseformules.totalDefenceVisible = true;
           tempTotalValuseformules.totalDefence = objInfo.mttc;
 
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalDefenceobligatoire = true;
           }
-          tempTotalValuseformules.totalDefenceChecked = tempTotalValuseformules.totalDefenceobligatoire;
-        }
-        else if (objInfo.refs == "G-003") {
+          tempTotalValuseformules.totalDefenceChecked =
+            tempTotalValuseformules.totalDefenceobligatoire;
+        } else if (objInfo.refs == "G-003") {
           tempTotalValuseformules.totalAnticipatedAppealVisible = true;
           tempTotalValuseformules.totalAnticipatedAppeal = objInfo.mttc;
 
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalAnticipatedAppealobligatoire = true;
           }
-          tempTotalValuseformules.totalAnticipatedAppealChecked = tempTotalValuseformules.totalAnticipatedAppealobligatoire;
-        }
-        else if (objInfo.refs == "G-007")// "VOL(VOL + VOL À MAIN ARMÉE)"
-        {
+          tempTotalValuseformules.totalAnticipatedAppealChecked =
+            tempTotalValuseformules.totalAnticipatedAppealobligatoire;
+        } else if (objInfo.refs == "G-007") {
+          // "VOL(VOL + VOL À MAIN ARMÉE)"
           tempTotalValuseformules.totalTheftVisible = true;
           tempTotalValuseformules.totalTheft = objInfo.mttc;
 
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalTheftobligatoire = true;
           }
-          tempTotalValuseformules.totalTheftChecked = tempTotalValuseformules.totalTheftobligatoire;
-        }
-        else if (objInfo.refs == "G-008") //"INCENDIE"
-        {
+          tempTotalValuseformules.totalTheftChecked =
+            tempTotalValuseformules.totalTheftobligatoire;
+        } else if (objInfo.refs == "G-008") {
+          //"INCENDIE"
           tempTotalValuseformules.totalFireVisible = true;
           tempTotalValuseformules.totalFire = objInfo.mttc;
 
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalFireobligatoire = true;
           }
-          tempTotalValuseformules.totalFireChecked = tempTotalValuseformules.totalFireobligatoire;
-        }
-        else if (objInfo.refs == "G-005")// "BRIS DE GLACES"
-        {
+          tempTotalValuseformules.totalFireChecked =
+            tempTotalValuseformules.totalFireobligatoire;
+        } else if (objInfo.refs == "G-005") {
+          // "BRIS DE GLACES"
           tempTotalValuseformules.totalBrokenGlassVisible = true;
           tempTotalValuseformules.totalBrokenGlass = objInfo.mttc;
 
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalBrokenGlassobligatoire = true;
           }
-          tempTotalValuseformules.totalBrokenGlassChecked = tempTotalValuseformules.totalBrokenGlassobligatoire;
-        }
-        else if (objInfo.refs == "G-009") // "DOMMAGES TOUS ACCIDENTS"
-        {
+          tempTotalValuseformules.totalBrokenGlassChecked =
+            tempTotalValuseformules.totalBrokenGlassobligatoire;
+        } else if (objInfo.refs == "G-009") {
+          // "DOMMAGES TOUS ACCIDENTS"
           tempTotalValuseformules.totalDamageAccidentVisible = true;
           tempTotalValuseformules.totalDamageAccident = objInfo.mttc;
 
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalDamageAccidentobligatoire = true;
           }
-          tempTotalValuseformules.totalDamageAccidentChecked = tempTotalValuseformules.totalDamageAccidentobligatoire;
-        }
-        else if (objInfo.refs == "G-004")// "AFP JUMELÉE"
-        {
+          tempTotalValuseformules.totalDamageAccidentChecked =
+            tempTotalValuseformules.totalDamageAccidentobligatoire;
+        } else if (objInfo.refs == "G-004") {
+          // "AFP JUMELÉE"
           tempTotalValuseformules.totalAFPVisible = true;
           tempTotalValuseformules.totalAFP = objInfo.mttc;
 
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalAFPobligatoire = true;
           }
-          tempTotalValuseformules.totalAFPChecked = tempTotalValuseformules.totalAFPobligatoire;
-        }
-        else if (objInfo.refs == "G-006")// "VOL ACCESSOIRES SD"
-        {
+          tempTotalValuseformules.totalAFPChecked =
+            tempTotalValuseformules.totalAFPobligatoire;
+        } else if (objInfo.refs == "G-006") {
+          // "VOL ACCESSOIRES SD"
           tempTotalValuseformules.totalSDAcesVisible = true;
           tempTotalValuseformules.totalSDAces = objInfo.mttc;
           if (objInfo.obligatoire == 1) {
             tempTotalValuseformules.totalSDAcesobligatoire = true;
           }
-          tempTotalValuseformules.totalSDAcesChecked = tempTotalValuseformules.totalSDAcesobligatoire;
+          tempTotalValuseformules.totalSDAcesChecked =
+            tempTotalValuseformules.totalSDAcesobligatoire;
         }
       }
     }
@@ -583,10 +619,9 @@ export class NonlifeQuoteCalcAutoService {
   }
 
   AutoQuoteSave(vlue: SaveMotorQutationReq) {
-    let urls = environment.serverUrl + "api/Quote/SaveCustomerAutoQuotes";
+    const urls = environment.serverUrl + "api/Quote/SaveCustomerAutoQuotes";
 
-    let response = this.http.post<SaveAutoQuoteCalcValuesResp>(urls, vlue);
+    const response = this.http.post<SaveAutoQuoteCalcValuesResp>(urls, vlue);
     return response;
   }
-
 }

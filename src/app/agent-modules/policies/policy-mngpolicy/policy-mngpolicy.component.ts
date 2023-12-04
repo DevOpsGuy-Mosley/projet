@@ -1,11 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
-import { MessageService } from 'primeng/api';
-import {
-  ValidateOtpResp,
-} from 'src/app/Model/authModelDS';
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { Router } from "@angular/router";
+import { MessageService } from "primeng/api";
+import { ValidateOtpResp } from "src/app/Model/authModelDS";
 import {
   CustomerDetails,
   GetagentPolicyReq,
@@ -18,69 +16,68 @@ import {
   ProductType,
   ProfilePolicyReq,
   ProfilePolicyResp,
-} from '../../models/AgentPoliciesDS';
-import { PolicyMngpolicyShareComponent } from '../policy-mngpolicy-share/policy-mngpolicy-share.component';
+} from "../../models/AgentPoliciesDS";
+import { PolicyMngpolicyShareComponent } from "../policy-mngpolicy-share/policy-mngpolicy-share.component";
 
-import { AgentpoliciesServiceService } from '../../services/agentpolicies-service.service';
-import { Table } from 'primeng/table';
-import { POLICIES } from '&app/@shares/fakeData/policy-fake';
-import { UserModule } from '&app/@shares';
-import { CookieService } from 'ngx-cookie-service';
-import { UserService } from '&app/@core/services/user-service';
+import { AgentpoliciesServiceService } from "../../services/agentpolicies-service.service";
+import { Table } from "primeng/table";
+import { POLICIES } from "&app/@shares/fakeData/policy-fake";
+import { UserModule } from "&app/@shares";
+import { UserService } from "&app/@core/services/user-service";
 
 @Component({
-  selector: 'app-policy-mngpolicy',
-  templateUrl: './policy-mngpolicy.component.html',
-  styleUrls: ['./policy-mngpolicy.component.scss'],
+  selector: "app-policy-mngpolicy",
+  templateUrl: "./policy-mngpolicy.component.html",
+  styleUrls: ["./policy-mngpolicy.component.scss"],
   providers: [MessageService],
 })
 export class PolicyMngpolicyComponent implements OnInit {
   getagentPolicyReq: GetagentPolicyReq = {
-    agentEmail: '',
+    agentEmail: "",
     agentID: 0,
   };
 
   customerDetails: CustomerDetails = {
     birthdate: new Date(),
-    email: '',
-    firstname: '',
-    gender: '',
-    idDiapazon: '',
-    lastname: '',
-    phone: '',
+    email: "",
+    firstname: "",
+    gender: "",
+    idDiapazon: "",
+    lastname: "",
+    phone: "",
     creation: undefined,
   };
 
   policystatus: Policystatus = {
     active: false,
     code: 0,
-    codeAalis: '',
-    codeArchipel: '',
-    creation: '',
+    codeAalis: "",
+    codeArchipel: "",
+    creation: "",
     id: 0,
-    label: '',
+    label: "",
   };
 
   pdtType: ProductType = {
     id: 0,
-    code: '',
-    label: '',
+    code: "",
+    label: "",
     active: false,
-    creation: '',
-    lastUpdate: '',
+    creation: "",
+    lastUpdate: "",
   };
 
   operationEntity: OperationEntity = {
     id: 0,
     code: 0,
-    label: '',
+    label: "",
     active: false,
-    creation: '',
+    creation: "",
   };
-  
+
   productModel: ProductModel = {
     id: 0,
-    label: '',
+    label: "",
     active: false,
     productType: this.pdtType,
     operationEntity: this.operationEntity,
@@ -93,49 +90,49 @@ export class PolicyMngpolicyComponent implements OnInit {
   policyDetails: PolicyDetails = {
     accessoryFees: 0,
     annualPremium: 0,
-    contractNumber: '',
+    contractNumber: "",
     contributorFees: 0,
     customer: this.customerDetails,
     dateEndEffect: new Date(),
     dateOfEffect: new Date(),
     expiration: new Date(),
-    formula: '',
+    formula: "",
     id: 0,
     nonLifeProduct: false,
-    periodicity: '',
+    periodicity: "",
     policyStatus: this.policystatus,
     prime: 0,
     tax: 0,
-    typeProduct: '',
+    typeProduct: "",
     productModel: this.productModel,
-    email: '',
+    email: "",
   };
 
   policyDetailsNewList: PolicyDetails[] = [];
-  activecount: number = 0;
-  maturecount: number = 0;
-  renewalcount: number = 0;
+  activecount = 0;
+  maturecount = 0;
+  renewalcount = 0;
 
   profilePolicyReq: ProfilePolicyReq = {
-    agentemail: '',
-    customerEmail: '',
-    contractNumber: '',
+    agentemail: "",
+    customerEmail: "",
+    contractNumber: "",
   };
 
   policyotpGenerateReq: PolicyotpGenerateReq = {
-    agentcode: '',
-    policyno: '',
-    customerphone: '',
-    customerEmail: '',
+    agentcode: "",
+    policyno: "",
+    customerphone: "",
+    customerEmail: "",
   };
 
   validateOtpResp: ValidateOtpResp;
   profilePolicyResp: ProfilePolicyResp;
-  agentDtls:UserModule;
-  searchinput: string = '';
-  datavisibilty: boolean = false;
+  agentDtls: UserModule;
+  searchinput = "";
+  datavisibilty = false;
   myFormCustomerSrch = this.formBuilder.group({
-    searchFormControl: new FormControl(''),
+    searchFormControl: new FormControl(""),
   });
 
   constructor(
@@ -148,14 +145,14 @@ export class PolicyMngpolicyComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.agentDtls = this.userService.getUserInfos()
+    this.agentDtls = this.userService.getUserInfos();
     this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
 
     this.agentpoliciesservice
       .AgentPolicy(this.getagentPolicyReq)
-      .subscribe(async (data) => {
+      .subscribe(async data => {
         this.policyDetailsList = data;
-        this.policyDetailsList = this.policyDetailsList.sort((x) => {
+        this.policyDetailsList = this.policyDetailsList.sort(x => {
           return x.policyStatus.creation;
         });
 
@@ -164,18 +161,16 @@ export class PolicyMngpolicyComponent implements OnInit {
       });
   }
 
-
-  ondisplaySpecificAcount(policyStatus:string) {
-   (this.policyDetailsNewList =
-      POLICIES.filter(
-        (policy) => policy.policyStatus.label === policyStatus
-      ));
+  ondisplaySpecificAcount(policyStatus: string) {
+    this.policyDetailsNewList = POLICIES.filter(
+      policy => policy.policyStatus.label === policyStatus
+    );
   }
 
-  showTopCenter(severity: string = 'info', summary: string, detail: string) {
+  showTopCenter(severity = "info", summary: string, detail: string) {
     this.messageService.add({
-      key: 'tc',
-      severity: 'success',
+      key: "tc",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 1000,
@@ -191,12 +186,12 @@ export class PolicyMngpolicyComponent implements OnInit {
     pdtcode: any,
     firstname: string
   ) {
-    sessionStorage.setItem('viewdiapazonid', idDiapazon);
-    sessionStorage.setItem('viewemail', email);
-    sessionStorage.setItem('productName', productname);
-    sessionStorage.setItem('productcode', pdtcode);
-    sessionStorage.setItem('phone', phone);
-    sessionStorage.setItem('name', firstname);
+    sessionStorage.setItem("viewdiapazonid", idDiapazon);
+    sessionStorage.setItem("viewemail", email);
+    sessionStorage.setItem("productName", productname);
+    sessionStorage.setItem("productcode", pdtcode);
+    sessionStorage.setItem("phone", phone);
+    sessionStorage.setItem("name", firstname);
 
     this.agentpoliciesservice.setContractNum(contractNum);
     this.profilePolicyReq.contractNumber = contractNum;
@@ -205,7 +200,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.profilePolicyReq.agentemail = this.agentDtls.nameid;
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)
-      .subscribe(async (data) => {
+      .subscribe(async data => {
         this.profilePolicyResp = data;
         if (this.profilePolicyResp.apiStatus) {
           this.agentpoliciesservice.setCustomerPolicyDetails(
@@ -216,28 +211,28 @@ export class PolicyMngpolicyComponent implements OnInit {
           );
 
           if (
-            this.profilePolicyResp.policyType.toString() ==
+            this.profilePolicyResp.policyType.toString() ===
             LifeNonlife.life.toString()
           ) {
             this.router.navigate([
-              '/Policies/ManagePolicies/ManagePolicyViewLife',
+              "/Policies/ManagePolicies/ManagePolicyViewLife",
             ]);
           } else if (
-            this.profilePolicyResp.policyType.toString() ==
+            this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
-            productname == 'AZ APA'
+            productname === "AZ APA"
           ) {
             this.router.navigate([
-              '/Policies/ManagePolicies/ManagePolicyViewAPA',
+              "/Policies/ManagePolicies/ManagePolicyViewAPA",
             ]);
             // this.router.navigate(['/Policies/ManagePolicies/ManagePolicyViewProtecta']);
           } else if (
-            this.profilePolicyResp.policyType.toString() ==
+            this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
-            productname == 'AZ Assurance Auto'
+            productname === "AZ Assurance Auto"
           ) {
             this.router.navigate([
-              '/Policies/ManagePolicies/ManagePolicyViewAuto',
+              "/Policies/ManagePolicies/ManagePolicyViewAuto",
             ]);
           }
         }
@@ -246,7 +241,7 @@ export class PolicyMngpolicyComponent implements OnInit {
 
   onShare(contractNumber: string) {
     this.agentpoliciesservice.setContractNum(contractNumber);
-    let dialogRef = this.dialog.open(PolicyMngpolicyShareComponent);
+    this.dialog.open(PolicyMngpolicyShareComponent);
   }
 
   onClaim(
@@ -258,69 +253,70 @@ export class PolicyMngpolicyComponent implements OnInit {
     customeremail: string,
     label: string
   ) {
-    sessionStorage.setItem('contno', contractNumber);
-    sessionStorage.setItem('fstnam', firstname);
-    sessionStorage.setItem('lstnam', lastname);
-    sessionStorage.setItem('codepdt', code);
-    sessionStorage.setItem('pdt', product);
-    sessionStorage.setItem('mail', customeremail);
-    sessionStorage.setItem('pdtlbl', label);
+    sessionStorage.setItem("contno", contractNumber);
+    sessionStorage.setItem("fstnam", firstname);
+    sessionStorage.setItem("lstnam", lastname);
+    sessionStorage.setItem("codepdt", code);
+    sessionStorage.setItem("pdt", product);
+    sessionStorage.setItem("mail", customeremail);
+    sessionStorage.setItem("pdtlbl", label);
 
     this.agentpoliciesservice.setContractNum(contractNumber);
 
     this.profilePolicyReq.agentemail = this.agentDtls.nameid;
 
-    this.profilePolicyReq.customerEmail = sessionStorage.getItem('mail') || '';
+    this.profilePolicyReq.customerEmail = sessionStorage.getItem("mail") || "";
     this.profilePolicyReq.contractNumber =
       this.agentpoliciesservice.getContractNum();
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)
-      .subscribe(async (data) => {
+      .subscribe(async data => {
         this.profilePolicyResp = data;
         if (this.profilePolicyResp.apiStatus) {
           this.agentpoliciesservice.setCustomerPolicyDetails(
             this.profilePolicyResp
           );
-          if (this.profilePolicyResp.policyType == LifeNonlife.life) {
-            if (code == '91' || code == '12' || code == '92') {
-              this.router.navigate(['Policies/ManagePolicyInitiateClaimLife']);
-            } else {
+          if (this.profilePolicyResp.policyType === LifeNonlife.life) {
+            if (code === "91" || code === "12" || code === "92") {
+              this.router.navigate(["Policies/ManagePolicyInitiateClaimLife"]);
             }
-          } else if (this.profilePolicyResp.policyType == LifeNonlife.nonlife) {
-            if (product == 'AZ APA') {
-              this.router.navigate(['Policies/ManagePolicyInitiateClaimApa']);
-            } else if (product == 'AZ Assurance Auto') {
-              this.router.navigate(['Policies/ManagePolicyInitiateClaimAuto']);
+          } else if (
+            this.profilePolicyResp.policyType === LifeNonlife.nonlife
+          ) {
+            if (product === "AZ APA") {
+              this.router.navigate(["Policies/ManagePolicyInitiateClaimApa"]);
+            } else if (product === "AZ Assurance Auto") {
+              this.router.navigate(["Policies/ManagePolicyInitiateClaimAuto"]);
             }
           }
         }
       });
   }
 
-  fnInputSerach(value: any, chkshowall: boolean, dt1: Table) {
+  fnInputSerach(value: any) {
     this.searchinput = value;
     if (value.length > 0) {
       this.datavisibilty = true;
-      if (this.policyDetailsList.length == 0) {
+      if (this.policyDetailsList.length === 0) {
         this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
         this.agentpoliciesservice
           .AgentPolicy(this.getagentPolicyReq)
-          .subscribe(async (data) => {
+          .subscribe(async data => {
             this.policyDetailsList = data;
             this.policyDetailsNewList = this.policyDetailsList;
           });
       } else {
         this.policyDetailsNewList = this.policyDetailsList;
       }
-    } else if (value.length == 0) {
+    } else if (value.length === 0) {
       this.datavisibilty = false;
     }
   }
 
-  fnTableRecord(event: any, dt1: Table) {
+  fnTableRecord(event: any) {
     if (this.searchinput.length > 0) {
-      let succssmesage = event.filteredValue.length + ' Records Found ';
-      this.showTopCenter('success', 'Success', succssmesage); // count of displayed rows
+      const succssmesage = event.filteredValue.length + " Records Found ";
+      this.showTopCenter("success", "Success", succssmesage); // count of displayed rows
     }
   }
 
@@ -329,14 +325,12 @@ export class PolicyMngpolicyComponent implements OnInit {
   fnCheckShowall(d: boolean, table: Table) {
     if (d) {
       table.reset();
-      // table._sortField='dateOfEffect';
-      // table._sortOrder=-1;
       this.visibility = d;
 
       this.policyDetailsNewList = this.policyDetailsList;
 
-      let succssmesage = this.policyDetailsNewList.length + ' Records Found ';
-      this.showTopCenter('success', 'Success', succssmesage);
+      const succssmesage = this.policyDetailsNewList.length + " Records Found ";
+      this.showTopCenter("success", "Success", succssmesage);
     } else {
       this.visibility = d;
       this.policyDetailsNewList = [];

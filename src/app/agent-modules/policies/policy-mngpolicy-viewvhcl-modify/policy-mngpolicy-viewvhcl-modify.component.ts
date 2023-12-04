@@ -1,28 +1,23 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { Component } from "@angular/core";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-policy-mngpolicy-viewvhcl-modify',
-  templateUrl: './policy-mngpolicy-viewvhcl-modify.component.html',
-  styleUrls: ['./policy-mngpolicy-viewvhcl-modify.component.scss']
+  selector: "app-policy-mngpolicy-viewvhcl-modify",
+  templateUrl: "./policy-mngpolicy-viewvhcl-modify.component.html",
+  styleUrls: ["./policy-mngpolicy-viewvhcl-modify.component.scss"],
 })
-export class PolicyMngpolicyViewvhclModifyComponent implements OnInit {
+export class PolicyMngpolicyViewvhclModifyComponent {
+  filename = "Sélectionnez le fichier";
+  file: File;
+  hideRequired = true;
+  constructor(private dialog: MatDialogRef<any>) {}
 
-  filename:string="Sélectionnez le fichier";
-  file: File; 
-  hideRequired: boolean = true;
-  constructor(private dialog: MatDialogRef<any>) { }
-
-  ngOnInit(): void {
+  onChange(event: any) {
+    this.file = event.target.files[0];
+    this.filename = this.file.name;
   }
 
-  onChange(event:any) {
-    this.file = event.target.files[0];
-    this.filename=this.file.name;
-}
-
-OnCancel(){
-  this.dialog.close(PolicyMngpolicyViewvhclModifyComponent)
-}
-
+  OnCancel() {
+    this.dialog.close(PolicyMngpolicyViewvhclModifyComponent);
+  }
 }

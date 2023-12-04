@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteCreatingConditionsDialogComponent } from './quote-creating-conditions-dialog.component';
+import { QuoteCreatingConditionsDialogComponent } from "./quote-creating-conditions-dialog.component";
 
-describe('QuoteCreatingConditionsDialogComponent', () => {
+describe("QuoteCreatingConditionsDialogComponent", () => {
   let component: QuoteCreatingConditionsDialogComponent;
   let fixture: ComponentFixture<QuoteCreatingConditionsDialogComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteCreatingConditionsDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteCreatingConditionsDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteCreatingConditionsDialogComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

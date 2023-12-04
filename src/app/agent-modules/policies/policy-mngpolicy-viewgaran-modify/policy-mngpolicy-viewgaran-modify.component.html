@@ -1,55 +1,84 @@
 <div style="margin-top: 15px"></div>
 
 <div>
-    <div>
-        <h4>{{'change_guarantees' | translate}} </h4>
+  <div>
+    <h4>{{ "change_guarantees" | translate }}</h4>
+  </div>
+  <div>
+    <p>{{ "select_guarantee" | translate }}</p>
+  </div>
+  <form [formGroup]="myFormModifyFormula">
+    <div style="padding-left: 1.5em">
+      <div style="margin-top: 15px">
+        <label>Responsabilité civile</label>
+        <mat-checkbox
+          class="example-margin"
+          formControlName="RespFormControl"
+          style="padding-left: 4.9em">
+        </mat-checkbox>
+      </div>
+
+      <div style="margin-top: 15px">
+        <label>Défense et recours</label>
+        <mat-checkbox
+          class="example-margin"
+          formControlName="DefenseFormControl"
+          style="padding-left: 5.6em">
+        </mat-checkbox>
+      </div>
+
+      <div style="margin-top: 15px">
+        <label>Incendie</label>
+        <mat-checkbox
+          class="example-margin"
+          formControlName="IncenFormControl"
+          style="padding-left: 9.9em">
+        </mat-checkbox>
+      </div>
+
+      <div style="margin-top: 15px">
+        <label>Assurance Famille passagers</label>
+        <mat-checkbox
+          class="example-margin"
+          formControlName="AssurFormControl"
+          style="padding-left: 1.4em">
+        </mat-checkbox>
+      </div>
+
+      <div style="margin-top: 15px">
+        <label>Vol d’accessoires</label>
+        <mat-checkbox
+          class="example-margin"
+          formControlName="AcessFormControl"
+          style="padding-left: 6.6em">
+        </mat-checkbox>
+      </div>
     </div>
-    <div>
-        <p>{{'select_guarantee' | translate}}</p>
+    <div
+      class="row m-0 flex-fill"
+      style="background-color: transparent; padding-left: 2.3em">
+      <mat-form-field
+        class="col-md-12"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "reasn" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          formControlName="reasonFormControl" />
+      </mat-form-field>
     </div>
-    <form [formGroup]="myFormModifyFormula">
-        <div style="padding-left:1.5em;">
-            <div style="margin-top: 15px">
-                <label>Responsabilité civile</label>
-                <mat-checkbox class="example-margin" formControlName="RespFormControl" style="padding-left:4.9em;">
-                </mat-checkbox>
-            </div>
 
-            <div style="margin-top: 15px">
-                <label>Défense et recours</label>
-                <mat-checkbox class="example-margin" formControlName="DefenseFormControl" style="padding-left:5.6em;">
-                </mat-checkbox>
-            </div>
-
-            <div style="margin-top: 15px">
-                <label>Incendie</label>
-                <mat-checkbox class="example-margin" formControlName="IncenFormControl" style="padding-left:9.9em;">
-                </mat-checkbox>
-            </div>
-
-            <div style="margin-top: 15px">
-                <label>Assurance Famille passagers</label>
-                <mat-checkbox class="example-margin" formControlName="AssurFormControl" style="padding-left:1.4em;">
-                </mat-checkbox>
-            </div>
-
-            <div style="margin-top: 15px">
-                <label>Vol d’accessoires</label>
-                <mat-checkbox class="example-margin" formControlName="AcessFormControl" style="padding-left:6.6em;">
-                </mat-checkbox>
-            </div>
-        </div>
-        <div class="row m-0 flex-fill" style="background-color: transparent; padding-left: 2.3em;">
-            <mat-form-field class="col-md-12 " appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label>{{'reasn' | translate}}</mat-label>
-                <input matInput placeholder="{{'type_here' | translate}}" type="text"
-                    formControlName="reasonFormControl">
-            </mat-form-field>
-        </div>
-
-        <div class="row m-0 flex-fill justify-content-end" style="padding-left: 22em;">
-            <button mat-flat-button class="cancelbtn " (click)="OnCancel()">{{'cancel' | translate}}</button>
-            <button mat-flat-button class="updatebtn ">{{'update' | translate}}</button>
-        </div>
-    </form>
+    <div
+      class="row m-0 flex-fill justify-content-end"
+      style="padding-left: 22em">
+      <button mat-flat-button class="cancelbtn" (click)="OnCancel()">
+        {{ "cancel" | translate }}
+      </button>
+      <button mat-flat-button class="updatebtn">
+        {{ "update" | translate }}
+      </button>
+    </div>
+  </form>
 </div>

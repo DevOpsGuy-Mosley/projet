@@ -1,2 +1,2 @@
-export * from './localStorageService/local-storage.service'
-export * from './token-service/token-storage.service'
+export * from "./localStorageService/local-storage.service";
+export * from "./token-service/token-storage.service";

@@ -1,39 +1,39 @@
-.heading{
-    font-weight: 600;
-    font-size: 14px;
-    font-family: 'AllianzNeo-Light'; 
-    margin-left: 1.5em;
+.heading {
+  font-weight: 600;
+  font-size: 14px;
+  font-family: "AllianzNeo-Light";
+  margin-left: 1.5em;
 }
-.heading2{
-    font-weight: 700;
-    font-size: 14px;
-    font-family: 'AllianzNeo-Light'; 
-    justify-content: end;
-    color: #017d8c;
-    padding-right: 2em;
+.heading2 {
+  font-weight: 700;
+  font-size: 14px;
+  font-family: "AllianzNeo-Light";
+  justify-content: end;
+  color: #017d8c;
+  padding-right: 2em;
 }
-.heading4{
-  font-size:14px ;
+.heading4 {
+  font-size: 14px;
   height: 33px !important;
-  width:20%;
-margin-left:32em;
-  
+  width: 20%;
+  margin-left: 32em;
+
   background-color: transparent;
-  font-family: 'AllianzNeo-Light'; 
-  color: #017D8C;
+  font-family: "AllianzNeo-Light";
+  color: #017d8c;
   font-weight: 700;
 }
-.heading3{
-    font-weight: 700;
-    font-size: 14px;
-    font-family: 'AllianzNeo-Light'; 
+.heading3 {
+  font-weight: 700;
+  font-size: 14px;
+  font-family: "AllianzNeo-Light";
 }
-.label{
-    font-size: 16px;
-    font-family: 'AllianzNeo-Light'; 
-  }
-  .color{
-    background-color: transparent;
+.label {
+  font-size: 16px;
+  font-family: "AllianzNeo-Light";
+}
+.color {
+  background-color: transparent;
 }
 
 .backbtn {
@@ -48,22 +48,19 @@ margin-left:32em;
   width: 12%;
 }
 ::ng-deep {
-    .mat-form-field .mat-form-field-flex {
-      background-color:transparent;       
-      font-family: 'AllianzNeo-Light';
-      font-weight:700; 
-      margin-top: .5em;
-      font-size: 13px;
-      
-    } 
+  .mat-form-field .mat-form-field-flex {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
+    font-size: 13px;
+  }
 
-    .mat-form-field-appearance-fill .mat-form-field-flex {
-      border-radius: 4px 4px 0 0 !important;
-      padding: 0.75em 0.75em 0 0 !important;
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    padding: 0.75em 0.75em 0 0 !important;
   }
   .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
     background-color: transparent;
   }
-
-    
 }

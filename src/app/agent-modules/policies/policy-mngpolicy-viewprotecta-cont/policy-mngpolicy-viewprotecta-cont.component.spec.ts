@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PolicyMngpolicyViewprotectaContComponent } from './policy-mngpolicy-viewprotecta-cont.component';
+import { PolicyMngpolicyViewprotectaContComponent } from "./policy-mngpolicy-viewprotecta-cont.component";
 
-describe('PolicyMngpolicyViewprotectaContComponent', () => {
+describe("PolicyMngpolicyViewprotectaContComponent", () => {
   let component: PolicyMngpolicyViewprotectaContComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewprotectaContComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PolicyMngpolicyViewprotectaContComponent ]
-    })
-    .compileComponents();
+      declarations: [PolicyMngpolicyViewprotectaContComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PolicyMngpolicyViewprotectaContComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

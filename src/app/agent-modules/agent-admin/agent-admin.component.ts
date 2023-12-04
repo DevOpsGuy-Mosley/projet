@@ -1,14 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
 
 @Component({
-  selector: 'app-agent-admin',
-  templateUrl: './agent-admin.component.html',
-  styleUrls: ['./agent-admin.component.scss']
+  selector: "app-agent-admin",
+  templateUrl: "./agent-admin.component.html",
+  styleUrls: ["./agent-admin.component.scss"],
 })
 export class AgentAdminComponent implements OnInit {
-
-  constructor() { }
+  constructor() {}
 
   ngOnInit(): void {}
-
 }

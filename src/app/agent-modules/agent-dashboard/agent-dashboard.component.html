@@ -1,130 +1,118 @@
 <div class="container-fluid" style="overflow: hidden">
   <div class="row flex-fill m-0 gap-4 container-row">
-      <mat-card class="col-4 cart-container" style="height: 280px;">
-        <div class="row">
-          <div class="col">
-            <div class="qtncrtd">{{ "qtion_crtd" | translate }}</div>
-          </div>
-          <div class="col" style="justify-items: end">
-            <a
-              class="Viewbutton"
-              style="margin-left: 9.5em"
-              (click)="btnQuoteCreateDownload()"
-              >{{ "vu_dtls" | translate }}</a
-            >
-          </div>
+    <mat-card class="col-4 cart-container" style="height: 280px">
+      <div class="row">
+        <div class="col">
+          <div class="qtncrtd">{{ "qtion_crtd" | translate }}</div>
         </div>
-        <p-chart
-          type="doughnut"
-          width="300"
-          height="215"
-          [data]="QuotationsCreatedData"
-          [options]="chartOptions"
-        >
-        </p-chart>
-      </mat-card>
+        <div class="col" style="justify-items: end">
+          <a
+            class="Viewbutton"
+            style="margin-left: 9.5em"
+            (click)="btnQuoteCreateDownload()"
+            >{{ "vu_dtls" | translate }}</a
+          >
+        </div>
+      </div>
+      <p-chart
+        type="doughnut"
+        width="300"
+        height="215"
+        [data]="QuotationsCreatedData"
+        [options]="chartOptions">
+      </p-chart>
+    </mat-card>
 
-      <mat-card  class="col-5 cart-container" style="height: 280px; margin-left:10px;">
-        <div class="qtncrtd">{{ "polcs_sld" | translate }}</div>
-        <p-chart
+    <mat-card
+      class="col-5 cart-container"
+      style="height: 280px; margin-left: 10px">
+      <div class="qtncrtd">{{ "polcs_sld" | translate }}</div>
+      <p-chart
         type="bar"
         width="300"
         height="215"
         [data]="PoliciessoldmonthlyStackedData"
-        [options]="barchartoptions"
-      >
+        [options]="barchartoptions">
       </p-chart>
-      </mat-card>
+    </mat-card>
 
-      <mat-card class="col-2 cart-container last-cart"
-        style="height: 280px"
+    <mat-card class="col-2 cart-container last-cart" style="height: 280px">
+      <h6 class="title1" style="height: 40px; font-size: 18px">
+        {{ "py_i_agncy" | translate }}
+      </h6>
+      <h2 class="matcardcount_2 matcrdtitle2">{{ unpaid }}</h2>
+      <label class="subtitle2 matcrdsubtitle2"
+        >{{ "totl_svd_p_agncy" | translate }}
+      </label>
+      <h2 class="matcardcount_3 matcrdtitle3">{{ paid }}</h2>
+      <label class="subtitle2 matcrdsubtitle2" style="margin-bottom: 2em"
+        >{{ "pd_agncy" | translate }}</label
+      ><br />
+      <a
+        class="Viewbutton2"
+        style="position: relative; left: -5px"
+        (click)="btnPayInAgencyDownload()"
+        >{{ "vu_dtls" | translate }}</a
       >
-        <h6 class="title1" style="height: 40px; font-size: 18px">
-          {{ "py_i_agncy" | translate }}
-        </h6>
-        <h2 class="matcardcount_2 matcrdtitle2">{{ unpaid }}</h2>
-        <label class="subtitle2 matcrdsubtitle2"
-          >{{ "totl_svd_p_agncy" | translate }}
-        </label>
-        <h2 class="matcardcount_3 matcrdtitle3">{{ paid }}</h2>
-        <label class="subtitle2 matcrdsubtitle2" style="margin-bottom: 2em">{{
-          "pd_agncy" | translate
-        }}</label
-        ><br />
-        <a
-          class="Viewbutton2"
-          style="position: relative; left: -5px"
-          (click)="btnPayInAgencyDownload()"
-          >{{ "vu_dtls" | translate }}</a
-        >
-      </mat-card>
-   </div>
+    </mat-card>
+  </div>
 
   <div class="row flex-fill m-0 gap-4 container-row">
-      <mat-card class="col-2 cart-container" >
-        <div class="qtncrtd1">{{ "polc_cnt" | translate }}</div>
-        <div class="row">
-          <div class="col">
-            <mat-card-title class="matcardcount">{{
-              policysaved
-            }} 
-        </mat-card-title>
-            <mat-card-subtitle class="subttle"
-              >{{ "polcs_svd_mnth" | translate }}
-            </mat-card-subtitle>
-          </div>
-          <div class="col">
-            <mat-card-title class="matcardcount">{{
-              policymonth
-            }}</mat-card-title>
-            <mat-card-subtitle
-              class="subtitle"
-            >
-              {{ "polcs_pd_crnt_mnth" | translate }}</mat-card-subtitle
-            >
-          </div>
+    <mat-card class="col-2 cart-container">
+      <div class="qtncrtd1">{{ "polc_cnt" | translate }}</div>
+      <div class="row">
+        <div class="col">
+          <mat-card-title class="matcardcount"
+            >{{ policysaved }}
+          </mat-card-title>
+          <mat-card-subtitle class="subttle"
+            >{{ "polcs_svd_mnth" | translate }}
+          </mat-card-subtitle>
         </div>
-      </mat-card>
-  
-      <mat-card class="col-3 cart-container">
-        <div class="row">
-          <div class="col">
-            <div class="qtncrtd">{{ "amt" | translate }}</div>
-          </div>
-          <div class="col">
-            <a class="Viewbutton">{{
-              "vu_dtls" | translate
-            }}</a>
-          </div>
+        <div class="col">
+          <mat-card-title class="matcardcount"
+            >{{ policymonth }}</mat-card-title
+          >
+          <mat-card-subtitle class="subtitle">
+            {{ "polcs_pd_crnt_mnth" | translate }}</mat-card-subtitle
+          >
         </div>
-        <div class="row">
-          <div class="col">
-            <mat-card-title class="matcardcount"
-              >{{ amountsaved }} F CFA
-            </mat-card-title>
-            <mat-card-subtitle  class="subtitle1">
-              {{ "amt_svd_crnt_mnth" | translate }}
-            </mat-card-subtitle>
-          </div>
-          <div class="col">
-            <mat-card-title
-              class="matcardcount"
-            >
-              {{ amountmonth }} F CFA</mat-card-title
-            >
-            <mat-card-subtitle
-              class="subtitle1"
-            >
-              {{ "amt_pd_mnth" | translate }}</mat-card-subtitle
-            >
-          </div>
-        </div>
-      </mat-card>
+      </div>
+    </mat-card>
 
-      <mat-card class="col-4 cart-container">
-            <div class="qtncrtd">{{ "claims" | translate }}</div>
-        
-         <div class="row">
+    <mat-card class="col-3 cart-container">
+      <div class="row">
+        <div class="col">
+          <div class="qtncrtd">{{ "amt" | translate }}</div>
+        </div>
+        <div class="col">
+          <a class="Viewbutton">{{ "vu_dtls" | translate }}</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <mat-card-title class="matcardcount"
+            >{{ amountsaved }} F CFA
+          </mat-card-title>
+          <mat-card-subtitle class="subtitle1">
+            {{ "amt_svd_crnt_mnth" | translate }}
+          </mat-card-subtitle>
+        </div>
+        <div class="col">
+          <mat-card-title class="matcardcount">
+            {{ amountmonth }} F CFA</mat-card-title
+          >
+          <mat-card-subtitle class="subtitle1">
+            {{ "amt_pd_mnth" | translate }}</mat-card-subtitle
+          >
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="col-4 cart-container">
+      <div class="qtncrtd">{{ "claims" | translate }}</div>
+
+      <div class="row">
         <div class="col">
           <mat-card-title class="matcardcount"> 42 </mat-card-title>
           <mat-card-subtitle class="subttle"
@@ -146,59 +134,54 @@
           </mat-card-subtitle>
         </div>
       </div>
-      </mat-card>
+    </mat-card>
 
-      <mat-card class="col-2 cart-container last-cart">
-        <h6 class="title1 cart-hearder">
-          {{ "claims" | translate }}
-        </h6>
-        <h2 class="matcardcount_1 matcrdtitle">{{ totalClaims }}</h2>
-        <label class="subtitle matcrdsubtitle1"
-          >{{ "tot_clm_sbmtd" | translate }}
-        </label>
-        <h2 class="matcardcount_1 matcrdtitle">{{ agentPeriodClaims }}</h2>
-        <label class="subtitle matcrdsubtitle1">{{
-          "agnt_prd_clm_sbmtd" | translate
-        }}</label
-        ><br />
-        <a
-          class="Viewbutton matcrdsubtitle1"
-          style="position: relative; left: -5px"
-          (click)="btnClaimDataDownload()"
-          >{{ "vu_dtls" | translate }}</a
-        >
-      </mat-card>
+    <mat-card class="col-2 cart-container last-cart">
+      <h6 class="title1 cart-hearder">{{ "claims" | translate }}</h6>
+      <h2 class="matcardcount_1 matcrdtitle">{{ totalClaims }}</h2>
+      <label class="subtitle matcrdsubtitle1"
+        >{{ "tot_clm_sbmtd" | translate }}
+      </label>
+      <h2 class="matcardcount_1 matcrdtitle">{{ agentPeriodClaims }}</h2>
+      <label class="subtitle matcrdsubtitle1"
+        >{{ "agnt_prd_clm_sbmtd" | translate }}</label
+      ><br />
+      <a
+        class="Viewbutton matcrdsubtitle1"
+        style="position: relative; left: -5px"
+        (click)="btnClaimDataDownload()"
+        >{{ "vu_dtls" | translate }}</a
+      >
+    </mat-card>
   </div>
-  
+
   <div class="row m-0 flex-fill">
     <div class="col-lg-6 thirdrow">
       <mat-card style="margin-top: 0.5em; margin-left: 1.3em">
         <h6 class="qtncrtd">{{ "pd_agncy" | translate }}</h6>
 
-        <a class="Viewbutton" (click)="btnPayInAgencyDownload()">{{
-          "vu_dtls" | translate
-        }}</a>
+        <a class="Viewbutton" (click)="btnPayInAgencyDownload()"
+          >{{ "vu_dtls" | translate }}</a
+        >
         <p-chart
           type="line"
           width="320"
           height="245"
-          [data]="PoliciessoldMultiAxisData"
-        ></p-chart>
+          [data]="PoliciessoldMultiAxisData"></p-chart>
       </mat-card>
     </div>
 
     <div class="col-lg-6 thirdrow">
       <mat-card style="margin-top: 0.5em; margin-left: 0.7em">
         <h6 class="qtncrtd">{{ "sbmtd_qres" | translate }}</h6>
-        <a class="Viewbutton" (click)="btnSubmittedQueriesDownload()">{{
-          "vu_dtls" | translate
-        }}</a>
+        <a class="Viewbutton" (click)="btnSubmittedQueriesDownload()"
+          >{{ "vu_dtls" | translate }}</a
+        >
         <p-chart
           type="bar"
           width="320"
           height="245"
-          [data]="QueriesRespondedStackedData"
-        ></p-chart>
+          [data]="QueriesRespondedStackedData"></p-chart>
       </mat-card>
     </div>
   </div>

@@ -1,27 +1,26 @@
-import { ProfilePolicyResp } from '&app/agent-modules/models/AgentPoliciesDS';
+import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
   EditContactChangeInfo,
   BeneficaryChangeInfo,
   EditContractCustDtls,
   EditAPAContractRequestInfo,
-} from '&app/agent-modules/models/PolicyUpate';
-import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
-import { PolicyUpdateServiceService } from '&app/agent-modules/services/policy-update-service.service';
-import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+} from "&app/agent-modules/models/PolicyUpate";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
+import { CurrencyPipe, DatePipe } from "@angular/common";
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
 
 @Component({
-  selector: 'app-policy-mngpolicy-viewcont',
-  templateUrl: './policy-mngpolicy-viewcont.component.html',
-  styleUrls: ['./policy-mngpolicy-viewcont.component.scss'],
+  selector: "app-policy-mngpolicy-viewcont",
+  templateUrl: "./policy-mngpolicy-viewcont.component.html",
+  styleUrls: ["./policy-mngpolicy-viewcont.component.scss"],
 })
 export class PolicyMngpolicyViewcontComponent implements OnInit {
-  hideRequired: boolean = true;
-  deathcapital: boolean = true;
-  capitalipt: boolean = true;
-  medicalfee: boolean = true;
+  hideRequired = true;
+  deathcapital = true;
+  capitalipt = true;
+  medicalfee = true;
 
   profilePolicyResp: ProfilePolicyResp;
 
@@ -34,15 +33,15 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
   };
 
   editContractCustDtls: EditContractCustDtls = {
-    eMail: '',
-    name: '',
-    phoneNumber: '',
+    eMail: "",
+    name: "",
+    phoneNumber: "",
   };
   editApaReq: EditAPAContractRequestInfo = {
-    custemerMail: '',
+    custemerMail: "",
     customerDtls: this.editContractCustDtls,
-    policyNo: '',
-    productType: '',
+    policyNo: "",
+    productType: "",
     sLACategory: 0,
     files: [],
     beneficaryInfo: this.benfInfo,
@@ -54,41 +53,40 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
     public datepipe: DatePipe,
     private updateservice: PolicyUpdateServiceService,
     private formBuilder: FormBuilder,
-    private dialog: MatDialog,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private currencypipe: CurrencyPipe
   ) {}
 
   myFormViewContract = this.formBuilder.group({
-    InsurerFormControl: new FormControl('', [Validators.required]),
-    ContractnoFormControl: new FormControl('', [Validators.required]),
-    ProductFormControl: new FormControl('', [Validators.required]),
-    EffectiveDateFormControl: new FormControl('', [Validators.required]),
-    DueDateFormControl: new FormControl('', [Validators.required]),
-    PremiumFormControl: new FormControl('', [Validators.required]),
-    DeathCapitalFormControl: new FormControl('', [Validators.required]),
-    CapitalIPTFormControl: new FormControl('', [Validators.required]),
-    MedicalFeesFormControl: new FormControl('', [Validators.required]),
+    InsurerFormControl: new FormControl("", [Validators.required]),
+    ContractnoFormControl: new FormControl("", [Validators.required]),
+    ProductFormControl: new FormControl("", [Validators.required]),
+    EffectiveDateFormControl: new FormControl("", [Validators.required]),
+    DueDateFormControl: new FormControl("", [Validators.required]),
+    PremiumFormControl: new FormControl("", [Validators.required]),
+    DeathCapitalFormControl: new FormControl("", [Validators.required]),
+    CapitalIPTFormControl: new FormControl("", [Validators.required]),
+    MedicalFeesFormControl: new FormControl("", [Validators.required]),
   });
   ngOnInit(): void {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    console.log('gg', this.profilePolicyResp);
+    console.log("gg", this.profilePolicyResp);
 
-    this.myFormViewContract.valueChanges.subscribe((form) => {
+    this.myFormViewContract.valueChanges.subscribe(form => {
       if (form.DeathCapitalFormControl) {
         this.myFormViewContract.patchValue(
           {
             DeathCapitalFormControl: this.currencypipe.transform(
-              form.DeathCapitalFormControl.replace(/\D/g, '').replace(
+              form.DeathCapitalFormControl.replace(/\D/g, "").replace(
                 /^ +/,
-                ''
+                ""
               ),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -99,11 +97,11 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
         this.myFormViewContract.patchValue(
           {
             CapitalIPTFormControl: this.currencypipe.transform(
-              form.CapitalIPTFormControl.replace(/\D/g, '').replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+              form.CapitalIPTFormControl.replace(/\D/g, "").replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -114,11 +112,11 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
         this.myFormViewContract.patchValue(
           {
             MedicalFeesFormControl: this.currencypipe.transform(
-              form.MedicalFeesFormControl.replace(/\D/g, '').replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+              form.MedicalFeesFormControl.replace(/\D/g, "").replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -132,12 +130,12 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
           PremiumFormControl: this.currencypipe.transform(
             this.profilePolicyResp.nonLifeMotorPolicies.totalPremiumTobePaid
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -148,7 +146,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
       this.myFormViewContract.patchValue({
         EffectiveDateFormControl: this.datepipe.transform(
           this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect,
-          'dd-MM-yyyy'
+          "dd-MM-yyyy"
         ),
       });
     }
@@ -156,13 +154,13 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
       this.myFormViewContract.patchValue({
         DueDateFormControl: this.datepipe.transform(
           this.profilePolicyResp.nonLifeMotorPolicies.dateEndEffect,
-          'dd-MM-yyyy'
+          "dd-MM-yyyy"
         ),
       });
     }
 
     this.myFormViewContract.patchValue({
-      InsurerFormControl: 'Allianz',
+      InsurerFormControl: "Allianz",
       ContractnoFormControl:
         this.profilePolicyResp.nonLifeMotorPolicies.contractNumber,
       ProductFormControl:
@@ -175,12 +173,12 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
           DeathCapitalFormControl: this.currencypipe.transform(
             this.profilePolicyResp.nonLifeMotorPolicies.annexe.deathCapital
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -192,12 +190,12 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
           CapitalIPTFormControl: this.currencypipe.transform(
             this.profilePolicyResp.nonLifeMotorPolicies.annexe.disabilityCapital
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -209,12 +207,12 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
           MedicalFeesFormControl: this.currencypipe.transform(
             this.profilePolicyResp.nonLifeMotorPolicies.annexe.medicalFees
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -224,32 +222,31 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
   onDeathCapitalModify(data: boolean) {
     this.deathcapital = !data;
-    if (this.contactinfo.some((x) => x.changeHead == 'Death Capital')) {
-    } else {
+    if (this.contactinfo.some(x => x.changeHead == "Death Capital")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
-        let editDeathCapital: EditContactChangeInfo = {
-          changeHead: 'Death Capital',
+        const editDeathCapital: EditContactChangeInfo = {
+          changeHead: "Death Capital",
           oldValue: JSON.stringify(
             this.profilePolicyResp.nonLifeMotorPolicies.annexe.deathCapital
           ),
-          newValue: '',
+          newValue: "",
         };
         this.contactinfo.push(editDeathCapital);
       } else {
-        let editDeathCapital: EditContactChangeInfo = {
-          changeHead: 'Death Capital',
-          oldValue: '',
-          newValue: '',
+        const editDeathCapital: EditContactChangeInfo = {
+          changeHead: "Death Capital",
+          oldValue: "",
+          newValue: "",
         };
         this.contactinfo.push(editDeathCapital);
       }
     }
 
     this.myFormViewContract
-      .get('DeathCapitalFormControl')
-      ?.valueChanges.subscribe((selectedValue) => {
-        this.contactinfo.forEach((x) => {
-          if (x.changeHead == 'Death Capital') {
+      .get("DeathCapitalFormControl")
+      ?.valueChanges.subscribe(selectedValue => {
+        this.contactinfo.forEach(x => {
+          if (x.changeHead == "Death Capital") {
             x.newValue = selectedValue;
           }
         });
@@ -258,32 +255,31 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
   onCapitaliptModify(capital: boolean) {
     this.capitalipt = !capital;
-    if (this.contactinfo.some((x) => x.changeHead == 'Capital ipt')) {
-    } else {
+    if (this.contactinfo.some(x => x.changeHead == "Capital ipt")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
-        let editDeathCapital: EditContactChangeInfo = {
-          changeHead: 'Capital ipt',
+        const editDeathCapital: EditContactChangeInfo = {
+          changeHead: "Capital ipt",
           oldValue: JSON.stringify(
             this.profilePolicyResp.nonLifeMotorPolicies.annexe.disabilityCapital
           ),
-          newValue: '',
+          newValue: "",
         };
         this.contactinfo.push(editDeathCapital);
       } else {
-        let editDeathCapital: EditContactChangeInfo = {
-          changeHead: 'Capital ipt',
-          oldValue: '',
-          newValue: '',
+        const editDeathCapital: EditContactChangeInfo = {
+          changeHead: "Capital ipt",
+          oldValue: "",
+          newValue: "",
         };
         this.contactinfo.push(editDeathCapital);
       }
     }
 
     this.myFormViewContract
-      .get('CapitalIPTFormControl')
-      ?.valueChanges.subscribe((selectedValue) => {
-        this.contactinfo.forEach((x) => {
-          if (x.changeHead == 'Capital ipt') {
+      .get("CapitalIPTFormControl")
+      ?.valueChanges.subscribe(selectedValue => {
+        this.contactinfo.forEach(x => {
+          if (x.changeHead == "Capital ipt") {
             x.newValue = selectedValue;
           }
         });
@@ -292,32 +288,31 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
   onMedicalFeeModify(medical: boolean) {
     this.medicalfee = !medical;
-    if (this.contactinfo.some((x) => x.changeHead == 'Medical Fees')) {
-    } else {
+    if (this.contactinfo.some(x => x.changeHead == "Medical Fees")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
-        let editDeathCapital: EditContactChangeInfo = {
-          changeHead: 'Medical Fees',
+        const editDeathCapital: EditContactChangeInfo = {
+          changeHead: "Medical Fees",
           oldValue: JSON.stringify(
             this.profilePolicyResp.nonLifeMotorPolicies.annexe.medicalFees
           ),
-          newValue: '',
+          newValue: "",
         };
         this.contactinfo.push(editDeathCapital);
       } else {
-        let editDeathCapital: EditContactChangeInfo = {
-          changeHead: 'Medical Fees',
-          oldValue: '',
-          newValue: '',
+        const editDeathCapital: EditContactChangeInfo = {
+          changeHead: "Medical Fees",
+          oldValue: "",
+          newValue: "",
         };
         this.contactinfo.push(editDeathCapital);
       }
     }
 
     this.myFormViewContract
-      .get('MedicalFeesFormControl')
-      ?.valueChanges.subscribe((selectedValue) => {
-        this.contactinfo.forEach((x) => {
-          if (x.changeHead == 'Medical Fees') {
+      .get("MedicalFeesFormControl")
+      ?.valueChanges.subscribe(selectedValue => {
+        this.contactinfo.forEach(x => {
+          if (x.changeHead == "Medical Fees") {
             x.newValue = selectedValue;
           }
         });
@@ -336,7 +331,6 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
     );
 
     this.editApaReq.contractChangeInfoList = this.contactinfo;
-    console.log('req1', this.editApaReq);
     this.updateservice.g_fnSetViewApaReq(JSON.stringify(this.editApaReq));
   }
 }

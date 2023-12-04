@@ -1,68 +1,63 @@
-.sharebtn{
-    font-size:14px ;
-    height: 33px !important;
-    width:5%;
-    margin-left:20em;
-    text-align-last: left;
-    background-color: transparent;
-    font-family: AllianzNeo-SemiBold !important;
-    color: #017D8C;
+.sharebtn {
+  font-size: 14px;
+  height: 33px !important;
+  width: 5%;
+  margin-left: 20em;
+  text-align-last: left;
+  background-color: transparent;
+  font-family: AllianzNeo-SemiBold !important;
+  color: #017d8c;
 }
-.getquotebtn{
-    font-size: 14px;
-   position: relative;
-   width:5%;
- 
+.getquotebtn {
+  font-size: 14px;
+  position: relative;
+  width: 5%;
+
   bottom: 3px;
-    background-color: transparent;
-    font-family: AllianzNeo-SemiBold !important;
-    color: #017D8C;
-  
-  }
-.bodystyle{
- font-family:'AllianzNeo-Light';
- 
+  background-color: transparent;
+  font-family: AllianzNeo-SemiBold !important;
+  color: #017d8c;
 }
-.heading{
-    font-family:'AllianzNeo-Light';
-    padding-left: 2.5em;
+.bodystyle {
+  font-family: "AllianzNeo-Light";
 }
-.retraite{
-   font-weight: 600;
+.heading {
+  font-family: "AllianzNeo-Light";
+  padding-left: 2.5em;
 }
-.question{
-    font-weight: 600;
+.retraite {
+  font-weight: 600;
 }
-.label{
-    font-size: 16px;
-    font-family: 'AllianzNeo-Light'; 
-  }
-  .color{
-    background-color: transparent;
+.question {
+  font-weight: 600;
 }
-.accordion{
-    color:#017D8C;
-    height:3px;
-  }
+.label {
+  font-size: 16px;
+  font-family: "AllianzNeo-Light";
+}
+.color {
+  background-color: transparent;
+}
+.accordion {
+  color: #017d8c;
+  height: 3px;
+}
 
-.list_style{
-    font-family: 'AllianzNeo-Light'; 
-    font-weight: 700;
-    font-size: 13px;
-
+.list_style {
+  font-family: "AllianzNeo-Light";
+  font-weight: 700;
+  font-size: 13px;
+}
+::ng-deep {
+  .mat-expansion-panel-header {
+    font-family: "AllianzNeo-Light";
+    //  background-color: white !important; ;
   }
-  ::ng-deep{
-    .mat-expansion-panel-header{
-        font-family: 'AllianzNeo-Light'; 
-        //  background-color: white !important; ;
-    }
-    .mat-expansion-panel:not([class*='mat-elevation-z']) {
-        box-shadow: none;
-       
-    }
-    .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:not([aria-disabled='true']):hover { 
-        background: transparent; }
-    
-    
-   
+  .mat-expansion-panel:not([class*="mat-elevation-z"]) {
+    box-shadow: none;
+  }
+  .mat-expansion-panel:not(.mat-expanded)
+    .mat-expansion-panel-header:not([aria-disabled="true"]):hover {
+    background: transparent;
+  }
 }

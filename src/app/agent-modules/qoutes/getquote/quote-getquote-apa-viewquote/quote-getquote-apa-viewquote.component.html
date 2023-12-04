@@ -3,57 +3,49 @@
     <mat-form-field
       class="col-md-3"
       appearance="fill"
-      formGroupName="quoteApaViewFroms"
-    >
+      formGroupName="quoteApaViewFroms">
       <mat-label class="color">{{ "product" | translate }}</mat-label>
       <input
         matInput
         class="color"
         formControlName="productFormControl"
-        readonly
-      />
+        readonly />
     </mat-form-field>
 
     <mat-form-field
       class="col-md-3"
       appearance="fill"
-      formGroupName="quoteApaViewFroms"
-    >
+      formGroupName="quoteApaViewFroms">
       <mat-label class="color">{{ "totl_premium_pay" | translate }}</mat-label>
       <input
         matInput
         class="coloramount"
         formControlName="premiumFormControl"
-        readonly
-      />
+        readonly />
     </mat-form-field>
 
     <mat-form-field
       class="col-md-3"
       appearance="fill"
-      formGroupName="quoteApaViewFroms"
-    >
+      formGroupName="quoteApaViewFroms">
       <mat-label class="color">{{ "death_captl" | translate }}</mat-label>
       <input
         class="color"
         matInput
         formControlName="deathFormControl"
-        readonly
-      />
+        readonly />
     </mat-form-field>
 
     <mat-form-field
       class="col-md-3"
       appearance="fill"
-      formGroupName="quoteApaViewFroms"
-    >
+      formGroupName="quoteApaViewFroms">
       <mat-label class="color">{{ "disability_captl" | translate }}</mat-label>
       <input
         class="color"
         matInput
         formControlName="disabilityFormControl"
-        readonly
-      />
+        readonly />
     </mat-form-field>
   </div>
 
@@ -62,43 +54,37 @@
       class="col-md-3"
       appearance="fill"
       formGroupName="quoteApaViewFroms"
-      readonly
-    >
+      readonly>
       <mat-label class="color">{{ "medical_fees" | translate }}</mat-label>
       <input
         class="color"
         matInput
         formControlName="medicalFormControl"
-        readonly
-      />
+        readonly />
     </mat-form-field>
 
     <mat-form-field
       class="col-md-3"
       appearance="fill"
-      formGroupName="quoteApaViewFroms"
-    >
+      formGroupName="quoteApaViewFroms">
       <mat-label class="color">{{ "efft_date" | translate }}</mat-label>
       <input
         class="color"
         matInput
         formControlName="effdateFormControl"
-        readonly
-      />
+        readonly />
     </mat-form-field>
 
     <mat-form-field
       class="col-md-3"
       appearance="fill"
-      formGroupName="quoteApaViewFroms"
-    >
+      formGroupName="quoteApaViewFroms">
       <mat-label class="color">{{ "end_date" | translate }}</mat-label>
       <input
         class="color"
         matInput
         formControlName="enddateFormControl"
-        readonly
-      />
+        readonly />
     </mat-form-field>
   </div>
 
@@ -107,8 +93,7 @@
       mat-flat-button
       matStepperPrevious
       class="previousbuttonview col-md-1"
-      style="margin-top: 5%"
-    >
+      style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
     <button
@@ -118,8 +103,7 @@
       [class.spinner]="isSubmitedLoading"
       [disabled]="quoteApaForms.get('quoteApaViewFroms')?.invalid"
       style="margin-top: 5%"
-      (click)="saveQuote()"
-    >
+      (click)="saveQuote()">
       {{ "save" | translate }}
     </button>
   </div>

@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteMngquoteViewAutoComponent } from './quote-mngquote-view-auto.component';
+import { QuoteMngquoteViewAutoComponent } from "./quote-mngquote-view-auto.component";
 
-describe('QuoteMngquoteViewAutoComponent', () => {
+describe("QuoteMngquoteViewAutoComponent", () => {
   let component: QuoteMngquoteViewAutoComponent;
   let fixture: ComponentFixture<QuoteMngquoteViewAutoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteMngquoteViewAutoComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteMngquoteViewAutoComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteMngquoteViewAutoComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

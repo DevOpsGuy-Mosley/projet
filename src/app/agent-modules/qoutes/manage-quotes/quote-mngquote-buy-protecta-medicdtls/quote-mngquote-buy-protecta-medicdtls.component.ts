@@ -6,95 +6,95 @@ import {
   Files,
   BuypolicyDocuments,
   GetPolicyContractnoLifeReq,
-} from '&app/agent-modules/models/subscriptionDS';
-import { QuoteBuyServiceService } from '&app/agent-modules/services/quote-buy-service.service';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+} from "&app/agent-modules/models/subscriptionDS";
+import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { FormGroup } from "@angular/forms";
 
 @Component({
-  selector: 'app-quote-mngquote-buy-protecta-medicdtls',
-  templateUrl: './quote-mngquote-buy-protecta-medicdtls.component.html',
-  styleUrls: ['./quote-mngquote-buy-protecta-medicdtls.component.scss'],
+  selector: "app-quote-mngquote-buy-protecta-medicdtls",
+  templateUrl: "./quote-mngquote-buy-protecta-medicdtls.component.html",
+  styleUrls: ["./quote-mngquote-buy-protecta-medicdtls.component.scss"],
 })
-export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
+export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
   @Output() CancerHeartValueEvent = new EventEmitter<boolean>();
 
-  hideRequired: boolean = true;
-  cancervalue: string = '';
-  heartdiseasevalue: string = '';
-  cancervalidation: boolean = false;
-  heartvalidation: boolean = false;
-  commondiseasevalidation: boolean = false;
-  pulmonarydiseasevalidation: boolean = false;
-  hivdiseasevalidation: boolean = false;
+  hideRequired = true;
+  cancervalue = "";
+  heartdiseasevalue = "";
+  cancervalidation = false;
+  heartvalidation = false;
+  commondiseasevalidation = false;
+  pulmonarydiseasevalidation = false;
+  hivdiseasevalidation = false;
 
   insureddata: Insured = {
-    identityDocumentCode: '',
+    identityDocumentCode: "",
     principal: false,
-    sign: '',
-    bloodPressure: '',
+    sign: "",
+    bloodPressure: "",
     weight: 0,
     height: 0,
-    birthdate: '',
-    email: '',
-    phone: '',
-    lastname: '',
-    firstname: '',
-    title: '',
-    gender: '',
-    identityDocumentNumber: '',
+    birthdate: "",
+    email: "",
+    phone: "",
+    lastname: "",
+    firstname: "",
+    title: "",
+    gender: "",
+    identityDocumentNumber: "",
     healthResponses: [],
   };
   healthresp: HealthResponse = {
-    questionCode: '',
+    questionCode: "",
     answer: false,
-    comment: '',
+    comment: "",
   };
   arhealthresp: HealthResponse[] = [];
   payment: Payment = {
-    paymentID: '',
+    paymentID: "",
     amount: 0,
-    date: '',
-    status: '',
-    channelCode: '',
+    date: "",
+    status: "",
+    channelCode: "",
   };
   lifeSubscriptionRequest: LifeSubscriptionRequest = {
-    subscriberEmail: '',
+    subscriberEmail: "",
     planCode: 0,
-    bankCode: '',
-    bankBranchCode: '',
-    accountNumber: '',
+    bankCode: "",
+    bankBranchCode: "",
+    accountNumber: "",
     monthlyContribution: 0,
     annualDeathPremium: 0,
     guaranteedCapital: 0,
-    periodicity: '',
+    periodicity: "",
     durationOfContribution: 0,
     retirementAge: 0,
     insureds: [],
     beneficiaries: [],
     payment: this.payment,
-    representativeAgentCode: '',
+    representativeAgentCode: "",
   };
 
   file: Files[] = [
     {
-      content: '',
+      content: "",
       doctype: 0,
-      name: '',
+      name: "",
     },
   ];
 
   buypolicyDocuments: BuypolicyDocuments = {
     files: this.file,
-    sign: '',
+    sign: "",
   };
   getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
-    customerEmail: '',
-    productCode: '',
+    customerEmail: "",
+    productCode: "",
     buypolicyDocuments: this.buypolicyDocuments,
     subscriptionProductType: 0,
     lifeSubscriptionRequest: this.lifeSubscriptionRequest,
-    quoteid: '',
+    quoteid: "",
   };
 
   strCancer: string;
@@ -104,11 +104,9 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
 
   constructor(private quotebuyService: QuoteBuyServiceService) {}
 
-  ngOnInit(): void {}
-
   ddnCancerChange(value: string) {
     this.cancervalue = value;
-    sessionStorage.setItem('cancervalue', JSON.stringify(this.cancervalue));
+    sessionStorage.setItem("cancervalue", JSON.stringify(this.cancervalue));
     this.cancervalidation = true;
     if (
       this.cancervalidation &&
@@ -118,21 +116,19 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
       this.hivdiseasevalidation
     ) {
       this.CancerHeartValueEvent.emit(true);
-    } else {
     }
 
-    if (this.cancervalue === 'Yes') {
-      this.strCancer = 'Cancer';
-      console.log('cancer', this.strCancer);
+    if (this.cancervalue === "Yes") {
+      this.strCancer = "Cancer";
       this.quotebuyService.setCancerData(this.strCancer);
     }
   }
 
   ddnHeartDiseaseChange(value: string) {
     this.heartdiseasevalue = value;
-    console.log('12', this.heartdiseasevalue);
+    console.log("12", this.heartdiseasevalue);
     sessionStorage.setItem(
-      'heartdiseasevalue',
+      "heartdiseasevalue",
       JSON.stringify(this.heartdiseasevalue)
     );
     this.heartvalidation = true;
@@ -145,7 +141,6 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
       this.hivdiseasevalidation
     ) {
       this.CancerHeartValueEvent.emit(true);
-    } else {
     }
   }
 
@@ -156,9 +151,8 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
   }
 
   ddnCommonDiseaseChange(value: boolean) {
-    let comndisease: boolean;
-    comndisease = value;
-    sessionStorage.setItem('commondiseasevalue', JSON.stringify(comndisease));
+    const comndisease = value;
+    sessionStorage.setItem("commondiseasevalue", JSON.stringify(comndisease));
     this.commondiseasevalidation = true;
     if (
       this.cancervalidation &&
@@ -168,14 +162,12 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
       this.hivdiseasevalidation
     ) {
       this.CancerHeartValueEvent.emit(true);
-    } else {
     }
   }
   ddnPulmonaryDiseaseChange(value: boolean) {
-    let pulmnrydisease: boolean;
-    pulmnrydisease = value;
+    const pulmnrydisease = value;
     sessionStorage.setItem(
-      'commondiseasevalue',
+      "commondiseasevalue",
       JSON.stringify(pulmnrydisease)
     );
     this.pulmonarydiseasevalidation = true;
@@ -187,13 +179,11 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
       this.hivdiseasevalidation
     ) {
       this.CancerHeartValueEvent.emit(true);
-    } else {
     }
   }
   ddnHivDiseaseChange(value: boolean) {
-    let hivdisease: boolean;
-    hivdisease = value;
-    sessionStorage.setItem('commondiseasevalue', JSON.stringify(hivdisease));
+    const hivdisease = value;
+    sessionStorage.setItem("commondiseasevalue", JSON.stringify(hivdisease));
     this.hivdiseasevalidation = true;
     if (
       this.cancervalidation &&
@@ -203,27 +193,25 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
       this.hivdiseasevalidation
     ) {
       this.CancerHeartValueEvent.emit(true);
-    } else {
     }
   }
-  chkaccept(checkaccept: boolean) {}
 
   ddnQuestionAnswer(answer: string, questioncode: string) {
-    let temphealthresp: HealthResponse = {
-      questionCode: '',
+    const temphealthresp: HealthResponse = {
+      questionCode: "",
       answer: false,
-      comment: '',
+      comment: "",
     };
 
-    if (answer === 'Yes') {
+    if (answer === "Yes") {
       temphealthresp.answer = true;
-    } else if (answer === 'No') {
+    } else if (answer === "No") {
       temphealthresp.answer = false;
     }
 
     temphealthresp.questionCode = questioncode;
     let flag = 0;
-    this.arhealthresp.forEach((element) => {
+    this.arhealthresp.forEach(element => {
       if (element.questionCode === questioncode) {
         element.answer = temphealthresp.answer;
         flag = 1;
@@ -254,39 +242,6 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent implements OnInit {
     this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds = [];
     this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0] =
       this.insureddata;
-
-    // sessionStorage.setItem(
-    //   'height',
-    //   JSON.stringify(this.quoteManagerSteperForms.value.numHeight)
-    // );
-    // sessionStorage.setItem(
-    //   'weight',
-    //   JSON.stringify(this.quoteManagerSteperForms.value.numWeight)
-    // );
-    // sessionStorage.setItem(
-    //   'BP',
-    //   JSON.stringify(this.quoteManagerSteperForms.value.numBP)
-    // );
-    // sessionStorage.setItem(
-    //   'cancer',
-    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnCancer)
-    // );
-    // sessionStorage.setItem(
-    //   'heartdisease',
-    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnHeartDisease)
-    // );
-    // sessionStorage.setItem(
-    //   'commondisease',
-    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnCommonDisease)
-    // );
-    // sessionStorage.setItem(
-    //   'pulmonarydisease',
-    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnPulmonryDisease)
-    // );
-    // sessionStorage.setItem(
-    //   'hiv',
-    //   JSON.stringify(this.quoteManagerSteperForms.value.ddnHiv)
-    // );
 
     this.quotebuyService.g_fnSetprotectabuyreq(
       JSON.stringify(this.getPolicyContractnoLifeReq)

@@ -1,4 +1,4 @@
-import { Errors } from './commonDS';
+import { Errors } from "./commonDS";
 
 export interface AddleadInfo {
   leadID: string;
@@ -33,7 +33,7 @@ export interface AddleadInfo {
 }
 
 export interface LeadsModels {
-  comments:string;
+  comments: string;
   companyName: string;
   dateforContact: string;
   dob: string;
@@ -41,26 +41,26 @@ export interface LeadsModels {
   estimatedMonthlyBudget: string;
   firstContactDate: string;
   firstName: string;
-  languagePreference:string;
-  lastName:string;
-  lastRecallDate:string;
+  languagePreference: string;
+  lastName: string;
+  lastRecallDate: string;
   leadID: string;
-  maritalStatus:string;
+  maritalStatus: string;
   nameOtherInsurer: string;
   nextRenewal: string;
-  numberChildrenCharge:string;
-  otherInsurer: '';
+  numberChildrenCharge: string;
+  otherInsurer: "";
   phoneNumber: string;
-  productInterested:string;
-  productInterested1:string;
+  productInterested: string;
+  productInterested1: string;
   productInterested2: string;
   productInterested3: string;
   productOtherInsurer: string;
   profession: string;
-  property:string;
+  property: string;
   sex: string;
   status: string;
-  timeforContact:string;
+  timeforContact: string;
   title: string;
 }
 export interface AddleadResp {
@@ -69,11 +69,11 @@ export interface AddleadResp {
 }
 
 export type LeadsSatus =
-  | 'Intéressé'
-  | 'En attente'
-  | 'Réflexion'
-  | 'Abandonné'
-  | 'Pas intéressé';
+  | "Intéressé"
+  | "En attente"
+  | "Réflexion"
+  | "Abandonné"
+  | "Pas intéressé";
 
 export interface GetAllleadReq {
   agentCode: string;

@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ClaimMngclaimIntLifeComponent } from './claim-mngclaim-int-life.component';
+import { ClaimMngclaimIntLifeComponent } from "./claim-mngclaim-int-life.component";
 
-describe('ClaimMngclaimIntLifeComponent', () => {
+describe("ClaimMngclaimIntLifeComponent", () => {
   let component: ClaimMngclaimIntLifeComponent;
   let fixture: ComponentFixture<ClaimMngclaimIntLifeComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ClaimMngclaimIntLifeComponent ]
-    })
-    .compileComponents();
+      declarations: [ClaimMngclaimIntLifeComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('ClaimMngclaimIntLifeComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

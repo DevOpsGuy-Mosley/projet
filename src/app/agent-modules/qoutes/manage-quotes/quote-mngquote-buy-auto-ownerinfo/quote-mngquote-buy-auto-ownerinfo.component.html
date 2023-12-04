@@ -5,22 +5,19 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-     formGroupName="ownerInfoForms"
-    >
+      formGroupName="ownerInfoForms">
       <mat-label>{{ "gogrphc_addrs" | translate }}</mat-label>
       <input
         matInput
         type="text"
         placeholder="{{ 'type_here' | translate }}"
-        formControlName="txtAddress"
-      />
+        formControlName="txtAddress" />
     </mat-form-field>
 
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="ownerInfoForms"
-    >
+      formGroupName="ownerInfoForms">
       <mat-label>{{ "cty" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -44,17 +41,15 @@
       mat-flat-button
       matStepperPrevious
       class="previousbtnview col-md-1"
-      style="margin-top: 5%"
-    >
+      style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
     <button
-    [disabled]="quoteAutoSteperForms.get('ownerInfoForms')?.invalid"
+      [disabled]="quoteAutoSteperForms.get('ownerInfoForms')?.invalid"
       mat-flat-button
       matStepperNext
       class="nextbtn col-md-1"
-      style="margin-top: 5%"
-    >
+      style="margin-top: 5%">
       {{ "next" | translate }}
     </button>
   </div>

@@ -1,16 +1,16 @@
-import { Logger } from '&app/@core/services/logger/logger.service';
-import { AuthService } from '&app/Service/auth.service';
+import { Logger } from "&app/@core/services/logger/logger.service";
+import { AuthService } from "&app/Service/auth.service";
 import {
   HttpErrorResponse,
   HttpEvent,
   HttpHandler,
   HttpRequest,
-} from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { ToastrService } from 'ngx-toastr';
-import { Observable, catchError, throwError } from 'rxjs';
+} from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { ToastrService } from "ngx-toastr";
+import { Observable, catchError, throwError } from "rxjs";
 
-const log = new Logger('AGENT-PORTAL-LOG-ERR');
+const log = new Logger("AGENT-PORTAL-LOG-ERR");
 
 interface HttpErrorInterface {
   reason?: string;
@@ -39,7 +39,7 @@ export class HandlerErrorInterceptorService {
           actionError: error.message,
           status: error.status,
         };
-        console.log('error', error);
+        console.log("error", error);
         switch (error.status) {
           case 500:
             /**
@@ -61,8 +61,8 @@ export class HandlerErrorInterceptorService {
             break;
           case 403:
             if (
-              data.message === 'Token was not send' ||
-              data.message === 'Invalid Token'
+              data.message === "Token was not send" ||
+              data.message === "Invalid Token"
             ) {
               this.toaster.warning(
                 data.message
@@ -94,7 +94,7 @@ export class HandlerErrorInterceptorService {
           default:
             data = {
               ...data,
-              reason: error && error.error.reason ? error.error.reason : '',
+              reason: error && error.error.reason ? error.error.reason : "",
             };
         }
 

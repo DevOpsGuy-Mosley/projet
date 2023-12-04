@@ -1,42 +1,42 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl } from "@angular/forms";
 
-import { Errors } from '&app/agent-modules/models/commonDS';
-import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
+import { Errors } from "&app/agent-modules/models/commonDS";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import {
   DevisMotorcycle,
   Motorcyclequotation,
   InputsMotorcycle,
   SaveMotorcycleQutationReq,
   ViewMotorcycleQuoteResp,
-} from '&app/agent-modules/models/NonLifeQuoteDs';
+} from "&app/agent-modules/models/NonLifeQuoteDs";
 
 @Component({
-  selector: 'app-quote-mngquote-view-motor',
-  templateUrl: './quote-mngquote-view-motor.component.html',
-  styleUrls: ['./quote-mngquote-view-motor.component.scss'],
+  selector: "app-quote-mngquote-view-motor",
+  templateUrl: "./quote-mngquote-view-motor.component.html",
+  styleUrls: ["./quote-mngquote-view-motor.component.scss"],
 })
 export class QuoteMngquoteViewMotorComponent implements OnInit {
-  totalAmount: number = 0;
+  totalAmount = 0;
 
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: '',
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
   };
 
   devisMotorcycle: DevisMotorcycle = {
-    bonus: '',
-    cylinder: '',
-    profession: '',
-    redComm: '',
+    bonus: "",
+    cylinder: "",
+    profession: "",
+    redComm: "",
   };
   motorcylequotation: Motorcyclequotation = {
     garantie2roues: [],
     annexeQuotationMotorcycle: this.devisMotorcycle,
-    formula: '',
-    typeClient: '',
+    formula: "",
+    typeClient: "",
     premiumAnnualHT: 0,
     feesAccessory: 0,
     contributingAccessory: 0,
@@ -44,23 +44,23 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
     totalPremium: 0,
     amountFGA: 0,
     premiumTotalPayer: 0,
-    cotationNumber: '',
-    nombreMois: '',
+    cotationNumber: "",
+    nombreMois: "",
     primeRC: 0,
     periodicity: 0,
   };
 
   inputsMotorcycle: InputsMotorcycle = {
-    profession: '',
-    cylinder: '',
-    typeClient: '',
+    profession: "",
+    cylinder: "",
+    typeClient: "",
     periodicity: 0,
-    seniority: '',
-    effectiveDate: '',
-    authorClaim: '',
+    seniority: "",
+    effectiveDate: "",
+    authorClaim: "",
   };
   SaveMotorcycleQutationReq: SaveMotorcycleQutationReq = {
-    customerEmail: '',
+    customerEmail: "",
     producttype: 0,
     formulatype: 0,
     plancode: 0,
@@ -75,8 +75,8 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
   };
 
   FGviewMotoQuote = this.formBuilder.group({
-    radSubscriptionmodl: new FormControl({ value: '', disabled: true }),
-    radAssistanceType: new FormControl({ value: '', disabled: true }),
+    radSubscriptionmodl: new FormControl({ value: "", disabled: true }),
+    radAssistanceType: new FormControl({ value: "", disabled: true }),
   });
   viewAutoQuoteResp: ViewMotorcycleQuoteResp;
 
@@ -86,7 +86,7 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.viewMotorcycleQuoteResp = this.quoteservice.getMotorQuoteDetails();
+    this.viewMotorcycleQuoteResp = this.quoteservice.getMotorQuoteDetails()!;
     this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj.totalPayPremium =
       this.totalAmount;
   }

@@ -1,28 +1,28 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { Component, OnInit } from "@angular/core";
+import { MatDialogRef } from "@angular/material/dialog";
+import { Router } from "@angular/router";
 
 @Component({
-  selector: 'app-quote-mngquote-buy-successmsg',
-  templateUrl: './quote-mngquote-buy-successmsg.component.html',
-  styleUrls: ['./quote-mngquote-buy-successmsg.component.scss']
+  selector: "app-quote-mngquote-buy-successmsg",
+  templateUrl: "./quote-mngquote-buy-successmsg.component.html",
+  styleUrls: ["./quote-mngquote-buy-successmsg.component.scss"],
 })
 export class QuoteMngquoteBuySuccessmsgComponent implements OnInit {
+  policyNum = "";
+  pdtname = "";
 
-  policyNum: string = "";
-  pdtname:string="";
-
-  constructor(public dialogRef: MatDialogRef<any>, private router: Router) { }
+  constructor(
+    public dialogRef: MatDialogRef<any>,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-    this.policyNum = sessionStorage.getItem('policynum') || '';
-    this.pdtname = sessionStorage.getItem('pdtname')|| '';
+    this.policyNum = sessionStorage.getItem("policynum") || "";
+    this.pdtname = sessionStorage.getItem("pdtname") || "";
   }
 
   onDone() {
     this.dialogRef.close(QuoteMngquoteBuySuccessmsgComponent);
-    this.router.navigate(['Quotes/ManageQuotes']);
-
+    this.router.navigate(["Quotes/ManageQuotes"]);
   }
-
 }

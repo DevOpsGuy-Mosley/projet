@@ -1,31 +1,64 @@
 <p-toast position="top-center" key="tc"></p-toast>
-<div style="overflow:hidden">
-    <div style="margin-top: 15px"></div>
+<div style="overflow: hidden">
+  <div style="margin-top: 15px"></div>
 
-    <mat-horizontal-stepper style="margin-left: 2.5em;margin-right: 2.5em;margin-top:1em;">
-        <mat-step label="{{'cntct_info' | translate}}">
-            <app-claim-mngclaim-int-autocont (inputChanged)="stepperfn($event)"></app-claim-mngclaim-int-autocont>
-            <div class="row m-0 flex-fill justify-content-end">
-                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnSubmitContractInfo()">{{'next' |
-                    translate}}</button>
-            </div>
-        </mat-step>
-        <mat-step label="{{'prsnl_inf'|translate}}">
-            <app-claim-mngclaim-int-autopsnl (inputChanged)="stepperfn($event)"></app-claim-mngclaim-int-autopsnl>
-            <div class="row m-0 flex-fill justify-content-end">
-                <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1"
-                    style="margin-top: 5%;">{{'previs' | translate}}</button>
-                <button mat-flat-button matStepperNext class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnSubmitPersonalInfo()">{{'next' |
-                    translate}}</button>
-            </div>
-        </mat-step>
-        <mat-step label="{{'acdnt_inf'|translate}}">
-            <app-claim-mngclaim-int-autoacdnt></app-claim-mngclaim-int-autoacdnt>
-            <div class="row m-0 flex-fill justify-content-end">
-                <button mat-flat-button matStepperPrevious class="previousbtnview col-md-1"
-                    style="margin-top: 5%;">{{'previs' | translate}}</button>
-                <button mat-flat-button matStepperNext class="nextbtn col-md-1" type="submit" (click)="btnSubmitAccidentInfo()" style="margin-top: 5%;">{{'snd'|translate}}</button>
-            </div>
-        </mat-step>
-    </mat-horizontal-stepper>
+  <mat-horizontal-stepper
+    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+    <mat-step label="{{ 'cntct_info' | translate }}">
+      <app-claim-mngclaim-int-autocont
+        (inputChanged)="stepperfn($event)"></app-claim-mngclaim-int-autocont>
+      <div class="row m-0 flex-fill justify-content-end">
+        <button
+          mat-flat-button
+          matStepperNext
+          class="nextbtn col-md-1"
+          style="margin-top: 5%"
+          (click)="btnSubmitContractInfo()">
+          {{ "next" | translate }}
+        </button>
+      </div>
+    </mat-step>
+    <mat-step label="{{ 'prsnl_inf' | translate }}">
+      <app-claim-mngclaim-int-autopsnl
+        (inputChanged)="stepperfn($event)"></app-claim-mngclaim-int-autopsnl>
+      <div class="row m-0 flex-fill justify-content-end">
+        <button
+          mat-flat-button
+          matStepperPrevious
+          class="previousbtnview col-md-1"
+          style="margin-top: 5%">
+          {{ "previs" | translate }}
+        </button>
+        <button
+          mat-flat-button
+          matStepperNext
+          class="nextbtn col-md-1"
+          style="margin-top: 5%"
+          (click)="btnSubmitPersonalInfo()">
+          {{ "next" | translate }}
+        </button>
+      </div>
+    </mat-step>
+    <mat-step label="{{ 'acdnt_inf' | translate }}">
+      <app-claim-mngclaim-int-autoacdnt></app-claim-mngclaim-int-autoacdnt>
+      <div class="row m-0 flex-fill justify-content-end">
+        <button
+          mat-flat-button
+          matStepperPrevious
+          class="previousbtnview col-md-1"
+          style="margin-top: 5%">
+          {{ "previs" | translate }}
+        </button>
+        <button
+          mat-flat-button
+          matStepperNext
+          class="nextbtn col-md-1"
+          type="submit"
+          (click)="btnSubmitAccidentInfo()"
+          style="margin-top: 5%">
+          {{ "snd" | translate }}
+        </button>
+      </div>
+    </mat-step>
+  </mat-horizontal-stepper>
 </div>

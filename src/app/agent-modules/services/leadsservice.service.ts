@@ -1,12 +1,11 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { environment } from 'src/environments/environment';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
 import {
   AddleadInfo,
   AddleadResp,
   AddleadUploadcsvInfo,
   AddleadUploadcsvResp,
-  GetAllleadReq,
   GetAllleadResp,
   leadConvertInfo,
   leadConvertInforesp,
@@ -14,15 +13,15 @@ import {
   leadSendOtpresp,
   leadValidateOtpInfo,
   leadValidateOtpresp,
-} from '../models/LeadsDS';
-import { ApiService } from '&app/@core/services/api.service';
-import { catchError, map, shareReplay, throwError } from 'rxjs';
+} from "../models/LeadsDS";
+import { ApiService } from "&app/@core/services/api.service";
+import { catchError, map, throwError } from "rxjs";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class LeadsserviceService {
-  customerEndpoint = 'api/customer';
+  customerEndpoint = "api/customer";
 
   addleadResp: AddleadResp;
   getAllleadResp: GetAllleadResp;
@@ -31,7 +30,10 @@ export class LeadsserviceService {
   filecount: string;
   phoneno: string;
   email: string;
-  constructor(private http: HttpClient, private apiService: ApiService) {}
+  constructor(
+    private http: HttpClient,
+    private apiService: ApiService
+  ) {}
 
   getAllLeads(params?: any) {
     return this.apiService
@@ -43,38 +45,38 @@ export class LeadsserviceService {
   }
 
   AddLeads(vlue: AddleadInfo) {
-    let urls = environment.serverUrl + 'api/customer/AddLeads';
-    let response = this.http.post<AddleadResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/customer/AddLeads";
+    const response = this.http.post<AddleadResp>(urls, vlue);
     return response;
   }
 
   UpdateLeads(vlue: AddleadInfo) {
-    let urls = environment.serverUrl + 'api/customer/UpdateLeadDetails';
-    let response = this.http.post<AddleadResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/customer/UpdateLeadDetails";
+    const response = this.http.post<AddleadResp>(urls, vlue);
     return response;
   }
 
   UploadLeads(vlue: AddleadUploadcsvInfo) {
-    let urls = environment.serverUrl + 'api/customer/UploadLeadCsv';
-    let response = this.http.post<AddleadUploadcsvResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/customer/UploadLeadCsv";
+    const response = this.http.post<AddleadUploadcsvResp>(urls, vlue);
     return response;
   }
 
   SendLeadMobileOtp(vlue: leadSendOtpInfo) {
-    let urls = environment.serverUrl + 'api/customer/SendLeadMobileOtp';
-    let response = this.http.post<leadSendOtpresp>(urls, vlue);
+    const urls = environment.serverUrl + "api/customer/SendLeadMobileOtp";
+    const response = this.http.post<leadSendOtpresp>(urls, vlue);
     return response;
   }
 
   async ValidateLeadMobileOtp(vlue: leadValidateOtpInfo) {
-    let urls = environment.serverUrl + 'api/customer/ValidateLeadMobileOtp';
-    let response = await this.http.post<leadValidateOtpresp>(urls, vlue);
+    const urls = environment.serverUrl + "api/customer/ValidateLeadMobileOtp";
+    const response = await this.http.post<leadValidateOtpresp>(urls, vlue);
     return response;
   }
 
   async ConvertLead(vlue: leadConvertInfo) {
-    let urls = environment.serverUrl + 'api/customer/ConvertLead';
-    let response = await this.http.post<leadConvertInforesp>(urls, vlue);
+    const urls = environment.serverUrl + "api/customer/ConvertLead";
+    const response = await this.http.post<leadConvertInforesp>(urls, vlue);
 
     return response;
   }

@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit, TrackByFunction } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { DateAdapter } from '@angular/material/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { LeadsOtpPopupComponent } from '../leads-otp-popup/leads-otp-popup.component';
-import { CommonService } from '&app/agent-modules/commonutilservices/common.service';
+import { DatePipe } from "@angular/common";
+import { Component, OnDestroy, OnInit, TrackByFunction } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { DateAdapter } from "@angular/material/core";
+import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { LeadsOtpPopupComponent } from "../leads-otp-popup/leads-otp-popup.component";
+import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import {
   AddleadInfo,
   AddleadResp,
@@ -12,60 +12,59 @@ import {
   LeadsModels,
   leadSendOtpInfo,
   leadSendOtpresp,
-} from '&app/agent-modules/models/LeadsDS';
-import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
-import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.service';
-import { TranslationService } from '&app/@core/utils';
-import { OTHER_PRODUCT_LIST, PRODUCTS_LIST } from '&app/agent-modules';
-import { ValidateDateOfBirthService } from '&app/@core/services/validateDateOfBirth-service';
-import { CustomerShareService } from '&app/@shares';
-import { ProductsService } from '&app/agent-modules/services/products.service';
-import { Subject, takeUntil } from 'rxjs';
-import { CountryModel } from '&app/agent-modules/models/country.model';
-import { customerStatus } from '&app/@core/utils/status';
-import { ProductsItem } from '&app/agent-modules/models/products.model';
+} from "&app/agent-modules/models/LeadsDS";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
+import { TranslationService } from "&app/@core/utils";
+import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { CustomerShareService } from "&app/@shares";
+import { ProductsService } from "&app/agent-modules/services/products.service";
+import { Subject, takeUntil } from "rxjs";
+import { CountryModel } from "&app/agent-modules/models/country.model";
+import { customerStatus } from "&app/@core/utils/status";
+import { ProductsItem } from "&app/agent-modules/models/products.model";
 
 @Component({
-  selector: 'app-leads-viewlead',
-  templateUrl: './leads-viewlead.component.html',
-  styleUrls: ['./leads-viewlead.component.scss'],
+  selector: "app-leads-viewlead",
+  templateUrl: "./leads-viewlead.component.html",
+  styleUrls: ["./leads-viewlead.component.scss"],
   providers: [DatePipe, ValidateDateOfBirthService, TranslationService],
 })
 export class LeadsViewleadComponent implements OnInit, OnDestroy {
   unsubscribe = new Subject();
 
-  leadsStatus = customerStatus
+  leadsStatus = customerStatus;
 
   updateleadInfo: AddleadInfo = {
-    leadID: '',
-    lastName: '',
-    firstName: '',
-    phoneNumber: '',
-    emailID: '',
-    title: '',
-    dOB: '',
-    sex: '',
-    languagePreference: '',
-    dateforContact: '',
-    timeforContact: '',
-    status: '',
-    productInterested: '',
-    comments: '',
-    profession: '',
-    companyName: '',
-    maritalStatus: '',
-    numberChildrenCharge: '',
-    estimatedMonthlyBudget: '',
-    property: '',
-    otherInsurer: '',
-    nameOtherInsurer: '',
-    productOtherInsurer: '',
-    nextRenewal: '',
-    productInterested1: '',
-    productInterested2: '',
-    productInterested3: '',
-    firstContactDate: '',
-    lastRecallDate: '',
+    leadID: "",
+    lastName: "",
+    firstName: "",
+    phoneNumber: "",
+    emailID: "",
+    title: "",
+    dOB: "",
+    sex: "",
+    languagePreference: "",
+    dateforContact: "",
+    timeforContact: "",
+    status: "",
+    productInterested: "",
+    comments: "",
+    profession: "",
+    companyName: "",
+    maritalStatus: "",
+    numberChildrenCharge: "",
+    estimatedMonthlyBudget: "",
+    property: "",
+    otherInsurer: "",
+    nameOtherInsurer: "",
+    productOtherInsurer: "",
+    nextRenewal: "",
+    productInterested1: "",
+    productInterested2: "",
+    productInterested3: "",
+    firstContactDate: "",
+    lastRecallDate: "",
   };
   addleadResp: AddleadResp;
   getAllleadResp: GetAllleadResp;
@@ -74,15 +73,15 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   leadsAllnewList: LeadsModels[] = [];
 
   idlead: string;
-  hideRequired: boolean = true;
+  hideRequired = true;
   otherinsurerselection: string;
 
   leadUpdateForm: FormGroup;
 
-  dateofContact: string = '';
+  dateofContact = "";
   leadSendOtpInfoReq: leadSendOtpInfo = {
-    leadID: '',
-    phoneNumber: '',
+    leadID: "",
+    phoneNumber: "",
   };
   leadSendOtpResp: leadSendOtpresp;
 
@@ -104,7 +103,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     private productsService: ProductsService
   ) {
     this.handleLeadUpdateForm();
-    this.dateAdapter.setLocale('en-GB');
+    this.dateAdapter.setLocale("en-GB");
   }
 
   ngOnInit() {
@@ -123,50 +122,53 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.productsService
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe((products) => {
-        const {funerale,saving} = products.directProducts
-        this.productsList=  [...funerale,...saving]
+      .subscribe(products => {
+        const { funerale, saving } = products.directProducts;
+        this.productsList = [...funerale, ...saving];
       });
   }
 
   productListTrackBy(index: number) {
     return index;
   }
-  
-  handleStatusTrackBy: TrackByFunction<{label:string,value:string}> = (index, status) => status.value;
+
+  handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
+    index,
+    status
+  ) => status.value;
 
   handleInitialFormData() {
-    this.leadsAllnewList?.forEach((element) => {
-      if (element.leadID == this.idlead) {
+    this.leadsAllnewList?.forEach(element => {
+      if (element.leadID === this.idlead) {
         const datetime = this.commonService.stringToDate(
           element.dateforContact,
-          'dd-MM-yyyy',
-          '-'
+          "dd-MM-yyyy",
+          "-"
         );
 
         const dateofBirth = this.commonService.stringToDate(
           element.dob,
-          'dd-MM-yyyy',
-          '-'
+          "dd-MM-yyyy",
+          "-"
         );
 
-        let datetimenextRenewal = this.commonService.stringToDate(
+        const datetimenextRenewal = this.commonService.stringToDate(
           element.nextRenewal,
-          'dd-MM-yyyy',
-          '-'
+          "dd-MM-yyyy",
+          "-"
         );
-        let datetimefirstContactDate = this.commonService.stringToDate(
+        const datetimefirstContactDate = this.commonService.stringToDate(
           element.firstContactDate,
-          'dd-MM-yyyy',
-          '-'
+          "dd-MM-yyyy",
+          "-"
         );
-        let datetimelastRecallDate = this.commonService.stringToDate(
+        const datetimelastRecallDate = this.commonService.stringToDate(
           element.lastRecallDate,
-          'dd-MM-yyyy',
-          '-'
+          "dd-MM-yyyy",
+          "-"
         );
-        let dob: any;
-        dob = this.CustomerService.getDob();
+
+        this.CustomerService.getDob();
 
         this.leadUpdateForm.patchValue({
           datedob: dateofBirth,
@@ -209,7 +211,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       lastName: this.leadUpdateForm.value.txtLastName,
       phoneNumber: this.leadUpdateForm.value.txtPhoneNo,
       emailID: this.leadUpdateForm.value.txtmail,
-      dateofBirth: this.leadUpdateForm.value.datedob
+      dateofBirth: this.leadUpdateForm.value.datedob,
     };
 
     this.customerShareService.setCustomer(customerData);
@@ -222,7 +224,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
 
     this.leadsservice
       .SendLeadMobileOtp(this.leadSendOtpInfoReq)
-      .subscribe(async (data) => {
+      .subscribe(async data => {
         this.leadSendOtpResp = data;
 
         if (this.leadSendOtpResp.apistatus) {
@@ -233,33 +235,33 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   }
 
   handleUpdateLead() {
-    let contractDate: Date = this.leadUpdateForm.value.dateNextContact;
+    const contractDate: Date = this.leadUpdateForm.value.dateNextContact;
     this.updateleadInfo.dateforContact =
-      this.datepipe.transform(contractDate, 'dd-MM-yyyy') || '';
+      this.datepipe.transform(contractDate, "dd-MM-yyyy") || "";
 
-    let firstcontactdate: Date = this.leadUpdateForm.value.dateFirstContact;
+    const firstcontactdate: Date = this.leadUpdateForm.value.dateFirstContact;
     this.updateleadInfo.firstContactDate =
-      this.datepipe.transform(firstcontactdate, 'dd-MM-yyyy') || '';
+      this.datepipe.transform(firstcontactdate, "dd-MM-yyyy") || "";
 
-    let lastrecalldate: Date = this.leadUpdateForm.value.dateLastRenewal;
+    const lastrecalldate: Date = this.leadUpdateForm.value.dateLastRenewal;
     this.updateleadInfo.lastRecallDate =
-      this.datepipe.transform(lastrecalldate, 'dd-MM-yyyy') || '';
+      this.datepipe.transform(lastrecalldate, "dd-MM-yyyy") || "";
 
     const birthDate: Date = this.leadUpdateForm.value.datedob;
     this.updateleadInfo.dOB =
-      this.datepipe.transform(birthDate, 'dd-MM-yyyy') || '';
+      this.datepipe.transform(birthDate, "dd-MM-yyyy") || "";
 
-    if (this.otherinsurerselection == 'Yes') {
-      let nextrenewal: Date = this.leadUpdateForm.value.dateNextRenewal;
+    if (this.otherinsurerselection === "Yes") {
+      const nextrenewal: Date = this.leadUpdateForm.value.dateNextRenewal;
       this.updateleadInfo.nextRenewal =
-        this.datepipe.transform(nextrenewal, 'dd-MM-yyyy') || '';
+        this.datepipe.transform(nextrenewal, "dd-MM-yyyy") || "";
 
       this.updateleadInfo.nameOtherInsurer =
         this.leadUpdateForm.value.txtNameOtherInsurer;
       this.updateleadInfo.productOtherInsurer =
         this.leadUpdateForm.value.ddnProductOtherInsurer;
     } else {
-      this.updateleadInfo.nextRenewal = '';
+      this.updateleadInfo.nextRenewal = "";
     }
 
     this.updateleadInfo.leadID = this.leadsservice.getLeadID();
@@ -287,10 +289,10 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.updateleadInfo.status = this.leadUpdateForm.value.ddnStatus;
     this.updateleadInfo.timeforContact = this.leadUpdateForm.value.timeContact;
     this.updateleadInfo.comments = this.leadUpdateForm.value.txtComent;
-    this.updateleadInfo.languagePreference = '';
-    this.updateleadInfo.title = '';
+    this.updateleadInfo.languagePreference = "";
+    this.updateleadInfo.title = "";
 
-    this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe((data) => {
+    this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe(data => {
       this.addleadResp = data;
 
       if (this.addleadResp.apistatus) {
@@ -305,31 +307,31 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
 
   handleLeadUpdateForm() {
     this.leadUpdateForm = this.formBuilder.group({
-      txtFirstName: ['', Validators.required],
-      txtLastName: ['', Validators.required],
-      txtPhoneNo: ['', Validators.required],
-      ddnGender: ['', Validators.required],
-      txtmail: ['', [Validators.required, Validators.email]],
-      txtProfession: [''],
-      txtCompany: [''],
-      ddnMaritalStatus: [''],
-      txtNoOfChildren: [''],
-      txtMonthBudget: [''],
-      txtProperty: [''],
-      txtOtherInsurer: [''],
-      txtNameOtherInsurer: [''],
-      ddnProductOtherInsurer: [''],
-      dateNextRenewal: [''],
-      ddnProduct1: [''],
-      ddnProduct2: [''],
-      ddnProduct3: [''],
-      dateFirstContact: ['', Validators.required],
-      dateLastRenewal: ['', Validators.required],
-      timeContact: [''],
-      ddnStatus: [''],
-      dateNextContact: [''],
-      datedob: [''],
-      txtComent: [''],
+      txtFirstName: ["", Validators.required],
+      txtLastName: ["", Validators.required],
+      txtPhoneNo: ["", Validators.required],
+      ddnGender: ["", Validators.required],
+      txtmail: ["", [Validators.required, Validators.email]],
+      txtProfession: [""],
+      txtCompany: [""],
+      ddnMaritalStatus: [""],
+      txtNoOfChildren: [""],
+      txtMonthBudget: [""],
+      txtProperty: [""],
+      txtOtherInsurer: [""],
+      txtNameOtherInsurer: [""],
+      ddnProductOtherInsurer: [""],
+      dateNextRenewal: [""],
+      ddnProduct1: [""],
+      ddnProduct2: [""],
+      ddnProduct3: [""],
+      dateFirstContact: ["", Validators.required],
+      dateLastRenewal: ["", Validators.required],
+      timeContact: [""],
+      ddnStatus: [""],
+      dateNextContact: [""],
+      datedob: [""],
+      txtComent: [""],
     });
   }
 

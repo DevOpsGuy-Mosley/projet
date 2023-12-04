@@ -1,23 +1,23 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatStepper } from '@angular/material/stepper';
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { MatStepper } from "@angular/material/stepper";
 
-import { QuoteMngquoteBuyAutoDrvrinfoComponent } from '../quote-mngquote-buy-auto-drvrinfo/quote-mngquote-buy-auto-drvrinfo.component';
-import { QuoteMngquoteBuyAutoOwnerinfoComponent } from '../quote-mngquote-buy-auto-ownerinfo/quote-mngquote-buy-auto-ownerinfo.component';
-import { QuoteMngquoteBuyAutoPaysummaryComponent } from '../quote-mngquote-buy-auto-paysummary/quote-mngquote-buy-auto-paysummary.component';
-import { QuoteMngquoteBuyAutoSummaryComponent } from '../quote-mngquote-buy-auto-summary/quote-mngquote-buy-auto-summary.component';
-import { QuoteMngquoteBuyAutoVhclinfoComponent } from '../quote-mngquote-buy-auto-vhclinfo/quote-mngquote-buy-auto-vhclinfo.component';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { DatePipe } from '@angular/common';
-import { UserModule } from '&app/@shares';
-import { UserService } from '&app/@core/services/user-service';
+import { QuoteMngquoteBuyAutoDrvrinfoComponent } from "../quote-mngquote-buy-auto-drvrinfo/quote-mngquote-buy-auto-drvrinfo.component";
+import { QuoteMngquoteBuyAutoOwnerinfoComponent } from "../quote-mngquote-buy-auto-ownerinfo/quote-mngquote-buy-auto-ownerinfo.component";
+import { QuoteMngquoteBuyAutoPaysummaryComponent } from "../quote-mngquote-buy-auto-paysummary/quote-mngquote-buy-auto-paysummary.component";
+import { QuoteMngquoteBuyAutoSummaryComponent } from "../quote-mngquote-buy-auto-summary/quote-mngquote-buy-auto-summary.component";
+import { QuoteMngquoteBuyAutoVhclinfoComponent } from "../quote-mngquote-buy-auto-vhclinfo/quote-mngquote-buy-auto-vhclinfo.component";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { DatePipe } from "@angular/common";
+import { UserModule } from "&app/@shares";
+import { UserService } from "&app/@core/services/user-service";
 
 @Component({
-  selector: 'app-quote-mngquote-buystpr-auto',
-  templateUrl: './quote-mngquote-buystpr-auto.component.html',
-  styleUrls: ['./quote-mngquote-buystpr-auto.component.scss'],
+  selector: "app-quote-mngquote-buystpr-auto",
+  templateUrl: "./quote-mngquote-buystpr-auto.component.html",
+  styleUrls: ["./quote-mngquote-buystpr-auto.component.scss"],
 })
 export class QuoteMngquoteBuystprAutoComponent implements OnInit {
-  @ViewChild('stepper') myStepper: MatStepper;
+  @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteMngquoteBuyAutoOwnerinfoComponent)
   childQuoteMngquoteBuyAutoOwnerinfoComponent: QuoteMngquoteBuyAutoOwnerinfoComponent;
   @ViewChild(QuoteMngquoteBuyAutoVhclinfoComponent)
@@ -29,7 +29,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   @ViewChild(QuoteMngquoteBuyAutoPaysummaryComponent)
   childQuoteMngquoteBuyAutoPaysummaryComponent: QuoteMngquoteBuyAutoPaysummaryComponent;
 
-  checkaccpt: boolean = false;
+  checkaccpt = false;
 
   quoteAutoSteperForms: FormGroup;
   agentDtls: UserModule;
@@ -67,10 +67,10 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
 
     if (driverInfoForms.isUsualdriver) {
       const dateOfObtenir: string = driverInfoForms.txtDateofobtainingyes;
-      let dateobtainingyes =
-        this.datepipe.transform(dateOfObtenir, 'yyyy-MM-dd') || '';
+      const dateobtainingyes =
+        this.datepipe.transform(dateOfObtenir, "yyyy-MM-dd") || "";
 
-      this.quoteAutoSteperForms.get('autoSummaryForms')?.patchValue({
+      this.quoteAutoSteperForms.get("autoSummaryForms")?.patchValue({
         agentFormControl: agentInfoForms.txtAgentcode,
 
         txtAddress: ownerInfoForms.txtAddress,
@@ -90,10 +90,11 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         fileNameGreyCard: driverInfoForms.fileNameGreyCard?.name,
       });
     } else if (!driverInfoForms.isUsualdriver) {
-      let dateno: string = driverInfoForms.txtDateofobtainingno;
-      let dateobtainingno = this.datepipe.transform(dateno, 'yyyy-MM-dd') || '';
+      const dateno: string = driverInfoForms.txtDateofobtainingno;
+      const dateobtainingno =
+        this.datepipe.transform(dateno, "yyyy-MM-dd") || "";
 
-      this.quoteAutoSteperForms.get('autoSummaryForms')?.patchValue({
+      this.quoteAutoSteperForms.get("autoSummaryForms")?.patchValue({
         agentFormControl: agentInfoForms.txtAgentcode,
 
         txtAddress: ownerInfoForms.txtAddress,
@@ -115,12 +116,12 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         txtDateofobtainingno: dateobtainingno,
         ddnPlaceofobtainingno: driverInfoForms.ddnPlaceofobtainingno,
         fileNameGreyCard: driverInfoForms.fileNameGreyCard?.name,
-        sign:''
+        sign: "",
       });
     }
 
     console.log(
-      'this.quoteAutoSteperForms.value',
+      "this.quoteAutoSteperForms.value",
       this.quoteAutoSteperForms.value
     );
   }
@@ -128,79 +129,79 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   handleQuoteAutoForms() {
     this.quoteAutoSteperForms = this.fb.group({
       agentInfoForms: this.fb.group({
-        txtAgentcode: [''],
+        txtAgentcode: [""],
       }),
 
       ownerInfoForms: this.fb.group({
-        txtAddress: ['', Validators.required],
-        txtCity: ['', Validators.required],
+        txtAddress: ["", Validators.required],
+        txtCity: ["", Validators.required],
       }),
 
       vehicleInfoForms: this.fb.group({
-        ddnMake: [''],
-        txtModel: ['', Validators.required],
-        txtRegistrationno: ['', Validators.required],
-        txtChassisno: ['', [Validators.required]],
-        ddnCertificateProof: ['', Validators.required],
-        fileUpload: [''],
+        ddnMake: [""],
+        txtModel: ["", Validators.required],
+        txtRegistrationno: ["", Validators.required],
+        txtChassisno: ["", [Validators.required]],
+        ddnCertificateProof: ["", Validators.required],
+        fileUpload: [""],
       }),
 
       driverInfoForms: this.fb.group({
-        ddnCategoryyes: ['', Validators.required],
-        txtNumberyes: ['', Validators.required],
-        txtDateofobtainingyes: ['', Validators.required],
-        ddnPlaceofobtainingyes: ['', Validators.required],
+        ddnCategoryyes: ["", Validators.required],
+        txtNumberyes: ["", Validators.required],
+        txtDateofobtainingyes: ["", Validators.required],
+        ddnPlaceofobtainingyes: ["", Validators.required],
 
-        ddnTitle: [''],
-        txtLastname: [''],
-        txtFirstname: [''],
-        txtContact: [''],
-        fileNameGreyCard: [''],
-        ddnCategoryno: [''],
-        txtNumberno: [''],
-        txtDateofobtainingno: [''],
-        ddnPlaceofobtainingno: [''],
+        ddnTitle: [""],
+        txtLastname: [""],
+        txtFirstname: [""],
+        txtContact: [""],
+        fileNameGreyCard: [""],
+        ddnCategoryno: [""],
+        txtNumberno: [""],
+        txtDateofobtainingno: [""],
+        ddnPlaceofobtainingno: [""],
         isUsualdriver: [true],
       }),
 
       autoSummaryForms: this.fb.group({
-        effdateFormControl: [''],
-        agentFormControl: [''],
-        txtAddress: [''],
-        txtCity: [''],
-        ddnMake: [''],
-        txtModel: [''],
-        txtRegistrationno: [''],
-        txtChassisno: [''],
-        ddnCertificateProof: [''],
-        fileName: [''],
-        ddnCategoryyes: [''],
-        txtNumberyes: [''],
-        txtDateofobtainingyes: [''],
-        ddnPlaceofobtainingyes: [''],
-        ddnTitle: [''],
-        txtLastname: [''],
-        txtFirstname: [''],
-        txtContact: [''],
-        ddnCategoryno: [''],
-        txtNumberno: [''],
-        txtDateofobtainingno: [''],
-        ddnPlaceofobtainingno: [''],
-        fileNameGreyCard: [''],
-        accptFormControl: ['', Validators.required],
-        sign:['']
+        effdateFormControl: [""],
+        agentFormControl: [""],
+        txtAddress: [""],
+        txtCity: [""],
+        ddnMake: [""],
+        txtModel: [""],
+        txtRegistrationno: [""],
+        txtChassisno: [""],
+        ddnCertificateProof: [""],
+        fileName: [""],
+        ddnCategoryyes: [""],
+        txtNumberyes: [""],
+        txtDateofobtainingyes: [""],
+        ddnPlaceofobtainingyes: [""],
+        ddnTitle: [""],
+        txtLastname: [""],
+        txtFirstname: [""],
+        txtContact: [""],
+        ddnCategoryno: [""],
+        txtNumberno: [""],
+        txtDateofobtainingno: [""],
+        ddnPlaceofobtainingno: [""],
+        fileNameGreyCard: [""],
+        accptFormControl: ["", Validators.required],
+        sign: [""],
       }),
 
       autopaySummaryForms: this.fb.group({
-        offernameFormControl: [''],
-        amtFormControl: [''],
-        memfeeFormControl: [''],
-        totamtFormControl: [''],
-        agencycodeFormControl: [''],
-        reeciptidFormControl: ['', Validators.required],
-        paymntFormControl: ['', Validators.required],
-        paymentmethodFormControl: ['', Validators.required],
-        phoneNoFormControl: ['', Validators.required],
+        offernameFormControl: [""],
+        amtFormControl: [""],
+        memfeeFormControl: [""],
+        totamtFormControl: [""],
+        agencycodeFormControl: [""],
+        reeciptidFormControl: ["", Validators.required],
+        paymntFormControl: ["", Validators.required],
+        paymentmethodFormControl: ["", Validators.required],
+        phoneNoFormControl: ["", Validators.required],
       }),
     });
   }

@@ -3,13 +3,12 @@
   <div style="margin-top: 15px"></div>
   <div
     class="row m-0"
-    style="background-color: transparent; justify-content: end"
-  >
+    style="background-color: transparent; justify-content: end">
     <div class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content">{{
-          "total_quot" | translate
-        }}</mat-card-title>
+        <mat-card-title class="content"
+          >{{ "total_quot" | translate }}</mat-card-title
+        >
         <mat-card-content class="num count_total_quotes">
           <p>{{ totalcount }}</p>
         </mat-card-content>
@@ -18,9 +17,9 @@
 
     <div class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content">{{
-          "convertd_quot" | translate
-        }}</mat-card-title>
+        <mat-card-title class="content"
+          >{{ "convertd_quot" | translate }}</mat-card-title
+        >
         <mat-card-content class="num count_converted_quotes">
           <p>{{ convertedcount }}</p>
         </mat-card-content>
@@ -29,9 +28,9 @@
 
     <div class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content">{{
-          "act_quotes" | translate
-        }}</mat-card-title>
+        <mat-card-title class="content"
+          >{{ "act_quotes" | translate }}</mat-card-title
+        >
         <mat-card-content class="num count_active_quotes">
           <p>{{ activecount }}</p>
         </mat-card-content>
@@ -40,9 +39,9 @@
 
     <div class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content">{{
-          "quote_exp" | translate
-        }}</mat-card-title>
+        <mat-card-title class="content"
+          >{{ "quote_exp" | translate }}</mat-card-title
+        >
         <mat-card-content class="num count_quote_expired">
           <p>{{ expiringcount }}</p>
         </mat-card-content>
@@ -51,9 +50,9 @@
 
     <div style="justify-content: end" class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content">{{
-          "exp_quote" | translate
-        }}</mat-card-title>
+        <mat-card-title class="content"
+          >{{ "exp_quote" | translate }}</mat-card-title
+        >
         <mat-card-content class="num count_expired_quotes">
           <p>{{ expiredcount }}</p>
         </mat-card-content>
@@ -69,8 +68,7 @@
       background-color: transparent;
       padding-left: 2.5em;
       padding-right: 1em;
-    "
-  >
+    ">
     <div class="col-lg-12">
       <p-table
         #dt1
@@ -86,8 +84,7 @@
           'productName',
           'createdDate'
         ]"
-        (onFilter)="fnTableRecord($event)"
-      >
+        (onFilter)="fnTableRecord($event)">
         <ng-template pTemplate="caption">
           <div class="flex">
             <span class="p-input-icon-left ml-auto">
@@ -101,8 +98,7 @@
                   #txtname
                   (input)="fnInputSerach(txtname.value)"
                   (input)="dt1.filterGlobal(txtname.value, 'contains')"
-                  placeholder="{{ 'srch_quot_prdct_crtedt' | translate }}"
-                />
+                  placeholder="{{ 'srch_quot_prdct_crtedt' | translate }}" />
               </mat-form-field>
             </span>
 
@@ -111,8 +107,7 @@
               formControlName="searchFormControl"
               #chkshowall
               (change)="fnCheckShowall(chkshowall.checked, dt1)"
-              (change)="visibility == true && (txtname.value = '')"
-            >
+              (change)="visibility === true && (txtname.value = '')">
               {{ "shw_al" | translate }}
             </mat-checkbox>
           </div>
@@ -122,53 +117,48 @@
             <th class="sr">{{ "srno" | translate }}</th>
 
             <th pSortableColumn="quoteNumber">
-              {{ "quoteno" | translate
-              }}<p-sortIcon field="quoteNumber"> </p-sortIcon>
+              {{ "quoteno" | translate }}<p-sortIcon field="quoteNumber">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="quoteNumber"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="customerName">
-              {{ "cust_name" | translate
-              }}<p-sortIcon field="customerName"> </p-sortIcon>
+              {{ "cust_name" | translate }}<p-sortIcon field="customerName">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="customerName"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="productName">
-              {{ "product" | translate
-              }}<p-sortIcon field="productName"> </p-sortIcon>
+              {{ "product" | translate }}<p-sortIcon field="productName">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="productName"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="createdDate">
-              {{ "quote_gen" | translate
-              }}<p-sortIcon field="createdDate"> </p-sortIcon>
+              {{ "quote_gen" | translate }}<p-sortIcon field="createdDate">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="createdDate"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
             <th>{{ "viewdtls" | translate }}</th>
             <th>{{ "sharee" | translate }}</th>
             <th>{{ "buy" | translate }}</th>
-            <th>{{'status' | translate}}</th>
+            <th>{{ "status" | translate }}</th>
           </tr>
         </ng-template>
 
         <ng-template
           pTemplate="body"
           let-rowIndex="rowIndex"
-          let-quoteDetailsList
-        >
+          let-quoteDetailsList>
           <tr class="content">
             <td>
               <span>{{ rowIndex + 1 }}</span>
@@ -183,13 +173,12 @@
               <span>{{ quoteDetailsList.productName }}</span>
             </td>
             <td>
-              <span>{{quoteDetailsList.createdDate | date:'yyyy-MM-dd' }}</span>
+              <span
+                >{{ quoteDetailsList.createdDate | date: "yyyy-MM-dd" }}</span
+              >
             </td>
             <td>
-              <a
-                class="view hover"
-                (click)="
-                  viewrouterto(quoteDetailsList)"
+              <a class="view hover" (click)="viewrouterto(quoteDetailsList)"
                 >{{ "viewcnslt" | translate }}</a
               >
             </td>
@@ -197,14 +186,12 @@
               <a class="view hover">{{ "sharee" | translate }}</a>
             </td>
             <td>
-              <a
-                class="conclude hover"
-                (click)="onBuy(quoteDetailsList)"
+              <a class="conclude hover" (click)="onBuy(quoteDetailsList)"
                 >{{ handleDisplayBuy(quoteDetailsList) | translate }}</a
               >
             </td>
             <td>
-             <span>Status</span>
+              <span>Status</span>
             </td>
           </tr>
         </ng-template>

@@ -1,16 +1,13 @@
-
-import { DatePipe } from "@angular/common"
-import { Inject, Injectable } from "@angular/core"
+import { DatePipe } from "@angular/common";
+import { Inject, Injectable } from "@angular/core";
 
 @Injectable({
-    providedIn: "root"
-  })
+  providedIn: "root",
+})
 export class DatePipeTransformService {
-  
-  constructor( private datepipe: DatePipe,) {}
+  constructor(private datepipe: DatePipe) {}
 
-  dateTransfom(dataToFormate:Date,FormatDate:string){
- return this.datepipe.transform(dataToFormate,FormatDate) ?? ''
-}
-  
+  dateTransfom(dataToFormate: Date, FormatDate: string) {
+    return this.datepipe.transform(dataToFormate, FormatDate) ?? "";
+  }
 }

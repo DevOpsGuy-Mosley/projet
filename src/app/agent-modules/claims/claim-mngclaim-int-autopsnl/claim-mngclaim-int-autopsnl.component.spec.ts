@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ClaimMngclaimIntAutopsnlComponent } from './claim-mngclaim-int-autopsnl.component';
+import { ClaimMngclaimIntAutopsnlComponent } from "./claim-mngclaim-int-autopsnl.component";
 
-describe('ClaimMngclaimIntAutopsnlComponent', () => {
+describe("ClaimMngclaimIntAutopsnlComponent", () => {
   let component: ClaimMngclaimIntAutopsnlComponent;
   let fixture: ComponentFixture<ClaimMngclaimIntAutopsnlComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ClaimMngclaimIntAutopsnlComponent ]
-    })
-    .compileComponents();
+      declarations: [ClaimMngclaimIntAutopsnlComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('ClaimMngclaimIntAutopsnlComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

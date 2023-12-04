@@ -4,17 +4,17 @@ import {
   CanActivate,
   Router,
   RouterStateSnapshot,
-  UrlTree
+  UrlTree,
 } from "@angular/router";
 import { Observable } from "rxjs";
 import { CookieService } from "ngx-cookie-service";
 import { AuthService } from "&app/Service/auth.service";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class AuthorizeGuardGuard implements CanActivate {
-  isAuthenticated: boolean = false;
+  isAuthenticated = false;
   constructor(private authService: AuthService) {
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;

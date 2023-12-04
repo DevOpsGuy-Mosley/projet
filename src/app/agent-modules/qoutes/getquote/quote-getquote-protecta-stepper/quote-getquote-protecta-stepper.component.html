@@ -3,42 +3,40 @@
 <div style="margin-top: 15px"></div>
 <form class="form-container" id="regForm" [formGroup]="quoteProtectaForms">
   <mat-horizontal-stepper
-  linear #stepper
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
-  >
+    linear
+    #stepper
+    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
     <mat-step
       formGroupName="customerEtudesForms"
-      [stepControl]="quoteProtectaForms.get('customerEtudesForms')!"
-    >
+      [stepControl]="quoteProtectaForms.get('customerEtudesForms')!">
       <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
       <app-quote-customer-stepper
         [quoteEtudeForm]="quoteProtectaForms"
-        [customer]="customer"
-      ></app-quote-customer-stepper>
-    </mat-step>
-
-    <mat-step 
-    formGroupName="protectaSubscriptionForms"
-    [stepControl]="quoteProtectaForms.get('protectaSubscriptionForms')!"
-    >
-      <ng-template matStepLabel>{{ 'Sub_modl' | translate }}</ng-template>
-
-      <app-quote-getquote-protecta-subscription
-      [quoteProtectaForms]="quoteProtectaForms"
-        (aftersubmit)="aftersubmit($event)"
-        (inputChanged)="CheckSubscpnValidity($event)"
-      ></app-quote-getquote-protecta-subscription>
+        [customer]="customer"></app-quote-customer-stepper>
     </mat-step>
 
     <mat-step
-    formGroupName="protectaViewQuoteForms"
-    [stepControl]="quoteProtectaForms.get('protectaViewQuoteForms')!"
-    >
-      <ng-template matStepLabel>{{ 'view_quot' | translate }}</ng-template>
+      formGroupName="protectaSubscriptionForms"
+      [stepControl]="quoteProtectaForms.get('protectaSubscriptionForms')!">
+      <ng-template matStepLabel>{{ "Sub_modl" | translate }}</ng-template>
+
+      <app-quote-getquote-protecta-subscription
+        [quoteProtectaForms]="quoteProtectaForms"
+        (aftersubmit)="aftersubmit($event)"
+        (inputChanged)="
+          CheckSubscpnValidity($event)
+        "></app-quote-getquote-protecta-subscription>
+    </mat-step>
+
+    <mat-step
+      formGroupName="protectaViewQuoteForms"
+      [stepControl]="quoteProtectaForms.get('protectaViewQuoteForms')!">
+      <ng-template matStepLabel>{{ "view_quot" | translate }}</ng-template>
 
       <app-quote-getquote-protecta-viewquote
-      [quoteProtectaForms]="quoteProtectaForms"
-      ></app-quote-getquote-protecta-viewquote>
+        [quoteProtectaForms]="
+          quoteProtectaForms
+        "></app-quote-getquote-protecta-viewquote>
     </mat-step>
   </mat-horizontal-stepper>
 </form>

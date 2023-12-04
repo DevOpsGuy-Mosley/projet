@@ -1,65 +1,56 @@
 <form [formGroup]="myFormAPAViewQuote">
-    <div style="margin-top: 15px"></div>
-    <div class="row m-0 flex-fill">
-        <label class="label">{{'view_quot' | translate}}</label>
-    </div>
-    <div style="margin-top: 15px;"></div>
-    <div style="margin-left: 2em;margin-right: 2em;">
-        <div class="row m-0 flex-fill" style="background-color:transparent">
+  <div style="margin-top: 15px"></div>
+  <div class="row m-0 flex-fill">
+    <label class="label">{{ "view_quot" | translate }}</label>
+  </div>
+  <div style="margin-top: 15px"></div>
+  <div style="margin-left: 2em; margin-right: 2em">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label class="color">{{ "product" | translate }}</mat-label>
+        <input matInput class="color" formControlName="productFormControl" />
+      </mat-form-field>
 
-            <mat-form-field class="col-md-3" appearance="fill">
-                <mat-label class="color">{{'product' | translate}}</mat-label>
-                <input matInput class="color" formControlName="productFormControl">
-            </mat-form-field>
-
-            <mat-form-field class="col-md-3" appearance="fill">
-                <mat-label class="color">{{'totl_premium_pay' | translate}}</mat-label>
-                <input matInput class="coloramount" formControlName="premiumFormControl">
-            </mat-form-field>
-
-        </div>
-
-
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-
-            <mat-form-field class="col-md-3 " appearance="fill">
-                <mat-label class="color">{{'death_captl' | translate}}</mat-label>
-                <input class="color" matInput formControlName="deathFormControl">
-            </mat-form-field>
-
-
-            <mat-form-field class="col-md-3 " appearance="fill">
-                <mat-label class="color">{{'disability_captl' | translate}}</mat-label>
-                <input class="color" matInput formControlName="disabilityFormControl">
-            </mat-form-field>
-
-
-            <mat-form-field class="col-md-3 " appearance="fill">
-                <mat-label class="color">{{'medical_fees' | translate}}</mat-label>
-                <input class="color" matInput formControlName="medicalFormControl">
-            </mat-form-field>
-
-
-            <mat-form-field class="col-md-3 flex-fill" appearance="fill">
-                <mat-label class="color">{{'efft_date' | translate}}</mat-label>
-                <input class="color" matInput formControlName="effdateFormControl">
-            </mat-form-field>
-
-        </div>
-
-
-
-
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-
-            <mat-form-field class="col-md-3 " appearance="fill">
-                <mat-label class="color">{{'end_date' | translate}}</mat-label>
-                <input class="color" matInput formControlName="enddateFormControl">
-            </mat-form-field>
-
-
-        </div>
-
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label class="color"
+          >{{ "totl_premium_pay" | translate }}</mat-label
+        >
+        <input
+          matInput
+          class="coloramount"
+          formControlName="premiumFormControl" />
+      </mat-form-field>
     </div>
 
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label class="color">{{ "death_captl" | translate }}</mat-label>
+        <input class="color" matInput formControlName="deathFormControl" />
+      </mat-form-field>
+
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label class="color"
+          >{{ "disability_captl" | translate }}</mat-label
+        >
+        <input class="color" matInput formControlName="disabilityFormControl" />
+      </mat-form-field>
+
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label class="color">{{ "medical_fees" | translate }}</mat-label>
+        <input class="color" matInput formControlName="medicalFormControl" />
+      </mat-form-field>
+
+      <mat-form-field class="col-md-3 flex-fill" appearance="fill">
+        <mat-label class="color">{{ "efft_date" | translate }}</mat-label>
+        <input class="color" matInput formControlName="effdateFormControl" />
+      </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label class="color">{{ "end_date" | translate }}</mat-label>
+        <input class="color" matInput formControlName="enddateFormControl" />
+      </mat-form-field>
+    </div>
+  </div>
 </form>

@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PunctalpaySummaryValidationComponent } from './punctalpay-summary-validation.component';
+import { PunctalpaySummaryValidationComponent } from "./punctalpay-summary-validation.component";
 
-describe('PunctalpaySummaryValidationComponent', () => {
+describe("PunctalpaySummaryValidationComponent", () => {
   let component: PunctalpaySummaryValidationComponent;
   let fixture: ComponentFixture<PunctalpaySummaryValidationComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PunctalpaySummaryValidationComponent ]
-    })
-    .compileComponents();
+      declarations: [PunctalpaySummaryValidationComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PunctalpaySummaryValidationComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

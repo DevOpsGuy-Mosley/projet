@@ -3,9 +3,6 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-    production: true,
-	serverUrl:"https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/"
-  };  
-  
- 
-  
+  production: true,
+  serverUrl: "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
+};

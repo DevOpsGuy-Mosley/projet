@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { LoaderInterceptorService } from './loader-interceptor.service';
+import { LoaderInterceptorService } from "./loader-interceptor.service";
 
-describe('LoaderInterceptorService', () => {
+describe("LoaderInterceptorService", () => {
   let service: LoaderInterceptorService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('LoaderInterceptorService', () => {
     service = TestBed.inject(LoaderInterceptorService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

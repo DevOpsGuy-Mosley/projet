@@ -1,5 +1,5 @@
-import { Errors } from './commonDS';
-import { PeriodicityNonLife } from './subscriptionDS';
+import { Errors } from "./commonDS";
+import { PeriodicityNonLife } from "./subscriptionDS";
 
 export interface ApaQuoteCalcReq {
   customerEmail: string;
@@ -94,19 +94,19 @@ export interface SaveApaQuoteCalcValuesResp {
 export class CalcInputsMotor {
   customerEmail: string;
   inputsMotor: InputsMotor = {
-    profession: '',
-    energie: '',
-    motorPower: '',
-    legalQuality: '',
-    dmc: '',
+    profession: "",
+    energie: "",
+    motorPower: "",
+    legalQuality: "",
+    dmc: "",
     valeurNeuve: 0,
     valeurVenale: 0,
     numberSeats: 0,
-    typeClient: '',
-    seniority: '',
+    typeClient: "",
+    seniority: "",
     periodicity: 0,
-    effectiveDate: '',
-    authorClaim: '',
+    effectiveDate: "",
+    authorClaim: "",
   };
 }
 
@@ -272,16 +272,15 @@ export interface MotorTotalValuse {
   totalSDAcesobligatoire: boolean;
   totalSDAcesVisible: boolean;
 
-  totalPublicLiabalityChecked: boolean,
-  totalDefenceChecked: boolean,
-  totalFireChecked: boolean,
-  totalTheftChecked: boolean,
-  totalBrokenGlassChecked: boolean,
-  totalDamageAccidentChecked: boolean,
-  totalAnticipatedAppealChecked: boolean,
-  totalAFPChecked: boolean,
-  totalSDAcesChecked: boolean
-
+  totalPublicLiabalityChecked: boolean;
+  totalDefenceChecked: boolean;
+  totalFireChecked: boolean;
+  totalTheftChecked: boolean;
+  totalBrokenGlassChecked: boolean;
+  totalDamageAccidentChecked: boolean;
+  totalAnticipatedAppealChecked: boolean;
+  totalAFPChecked: boolean;
+  totalSDAcesChecked: boolean;
 }
 export interface MotorTotalValuseAssistance {
   totalRescue: boolean;
@@ -329,19 +328,19 @@ export interface AsstandEqSelected {
 export enum MotorFormulaType {
   AllRisk,
   SimpleThird,
-  FullThird
+  FullThird,
 }
 
 export enum MotorAssistanceType {
   Rescue,
   Oxygen,
   Zen,
-  Relax
+  Relax,
 }
 
 export enum MotorProductType {
   Motor,
-  Motorcycle
+  Motorcycle,
 }
 
 export interface GarantiesSelected {
@@ -427,7 +426,6 @@ export interface ViewMotorcycleQuoteResp {
 }
 
 export enum MEDICAL_EXPENSE {
- PERCENTAGE=10,
- MAX_AMOUNT =1000000
-
+  PERCENTAGE = 10,
+  MAX_AMOUNT = 1000000,
 }

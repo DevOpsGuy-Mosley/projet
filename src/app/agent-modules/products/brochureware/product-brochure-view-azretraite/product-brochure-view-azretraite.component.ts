@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { ProductShare } from "../../../models/commonDS";
@@ -8,13 +8,13 @@ import { BrochureShareServiceService } from "../../../services/brochure-share-se
 @Component({
   selector: "app-product-brochure-view-azretraite",
   templateUrl: "./product-brochure-view-azretraite.component.html",
-  styleUrls: ["./product-brochure-view-azretraite.component.scss"]
+  styleUrls: ["./product-brochure-view-azretraite.component.scss"],
 })
-export class ProductBrochureViewAzretraiteComponent implements OnInit {
+export class ProductBrochureViewAzretraiteComponent {
   selected = "";
   productShare: ProductShare = {
     productName: "",
-    ProductCode: ""
+    ProductCode: "",
   };
 
   constructor(
@@ -23,7 +23,6 @@ export class ProductBrochureViewAzretraiteComponent implements OnInit {
     private brochureShareServiceService: BrochureShareServiceService
   ) {}
 
-  ngOnInit(): void {}
   onGetQuote() {
     this.router.navigate(["Quotes/GetQuote/quote-getquote-retraite"]);
   }
@@ -32,6 +31,6 @@ export class ProductBrochureViewAzretraiteComponent implements OnInit {
     this.productShare.productName = name;
     this.productShare.ProductCode = code;
     this.brochureShareServiceService.setShareProduct(this.productShare);
-    let dialogRef = this.dialog.open(ProductBrochureShareComponent);
+    this.dialog.open(ProductBrochureShareComponent);
   }
 }

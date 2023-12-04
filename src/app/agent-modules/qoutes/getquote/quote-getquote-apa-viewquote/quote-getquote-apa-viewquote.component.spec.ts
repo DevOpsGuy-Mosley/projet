@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteGetquoteApaViewquoteComponent } from './quote-getquote-apa-viewquote.component';
+import { QuoteGetquoteApaViewquoteComponent } from "./quote-getquote-apa-viewquote.component";
 
-describe('QuoteGetquoteApaViewquoteComponent', () => {
+describe("QuoteGetquoteApaViewquoteComponent", () => {
   let component: QuoteGetquoteApaViewquoteComponent;
   let fixture: ComponentFixture<QuoteGetquoteApaViewquoteComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteGetquoteApaViewquoteComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteGetquoteApaViewquoteComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteGetquoteApaViewquoteComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

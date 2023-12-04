@@ -1,15 +1,15 @@
-import { Component, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs';
-import { AuthService } from 'src/app/Service/auth.service';
+import { Component, OnInit } from "@angular/core";
+import { Subscription } from "rxjs";
+import { AuthService } from "src/app/Service/auth.service";
 import {
   AgentDashBoardReq,
   AgentDashBoardResp,
   csvstringDashboardReq,
   csvstringDashboardResp,
-} from '../models/AgentPoliciesDS';
-import { AgentpoliciesServiceService } from '../services/agentpolicies-service.service';
-import { TranslationService } from '&app/@core/utils';
-import { Router } from '@angular/router';
+} from "../models/AgentPoliciesDS";
+import { AgentpoliciesServiceService } from "../services/agentpolicies-service.service";
+import { TranslationService } from "&app/@core/utils";
+import { Router } from "@angular/router";
 
 interface Barchartoptions {
   barPercentage: number;
@@ -31,9 +31,9 @@ interface Barchartoptions {
 }
 
 @Component({
-  selector: 'app-agent-dashboard',
-  templateUrl: './agent-dashboard.component.html',
-  styleUrls: ['./agent-dashboard.component.scss'],
+  selector: "app-agent-dashboard",
+  templateUrl: "./agent-dashboard.component.html",
+  styleUrls: ["./agent-dashboard.component.scss"],
 })
 export class AgentDashboardComponent implements OnInit {
   QuotationsCreatedData: any;
@@ -53,47 +53,47 @@ export class AgentDashboardComponent implements OnInit {
   PoliciessoldMultiAxisData: any;
 
   agentDashBoardReq: AgentDashBoardReq = {
-    year: '',
-    month: '',
+    year: "",
+    month: "",
   };
   agentDashBoardResp: AgentDashBoardResp;
-  totalQuotesEtudes: string = '';
-  totalQuotesRetraite: string = '';
-  totalQuotesSolidas: string = '';
-  totalQuotesAuto: string = '';
-  totalQuotesProtecta: string = '';
-  totalQuotesAPA: string = '';
+  totalQuotesEtudes = "";
+  totalQuotesRetraite = "";
+  totalQuotesSolidas = "";
+  totalQuotesAuto = "";
+  totalQuotesProtecta = "";
+  totalQuotesAPA = "";
 
-  etudesPolicy: string = '';
-  retraitePolicy: string = '';
-  solidasPolicy: string = '';
-  protectaPolicy: string = '';
-  apaPolicy: string = '';
-  autoPolicy: string = '';
+  etudesPolicy = "";
+  retraitePolicy = "";
+  solidasPolicy = "";
+  protectaPolicy = "";
+  apaPolicy = "";
+  autoPolicy = "";
 
-  unpaid: string = '';
-  paid: string = '';
-  policysaved: string = '';
-  policyoverall: string = '';
-  policymonth: string = '';
-  amountsaved: string = '';
-  amountoverall: string = '';
-  amountmonth: string = '';
+  unpaid = "";
+  paid = "";
+  policysaved = "";
+  policyoverall = "";
+  policymonth = "";
+  amountsaved = "";
+  amountoverall = "";
+  amountmonth = "";
 
-  totalClaims: string = '';
-  agentTotalClaims: string = '';
-  agentPeriodClaims: string = '';
+  totalClaims = "";
+  agentTotalClaims = "";
+  agentPeriodClaims = "";
 
   CsvstringDashboardReq: csvstringDashboardReq = {
-    agentCode: '',
-    agencyCode: '',
-    methodName: '',
-    year: '',
-    month: '',
+    agentCode: "",
+    agencyCode: "",
+    methodName: "",
+    year: "",
+    month: "",
   };
 
   csvstringResp: csvstringDashboardResp;
-  paymentGuard: boolean = false;
+  paymentGuard = false;
   date: any;
 
   constructor(
@@ -118,7 +118,7 @@ export class AgentDashboardComponent implements OnInit {
   getAgentDashboardDetails() {
     this.agentservice
       .AgentDashboardDetails(this.agentDashBoardReq)
-      .subscribe(async (data) => {
+      .subscribe(async data => {
         this.agentDashBoardResp = data;
         if (this.agentDashBoardResp.apiStatus) {
           this.unpaid = this.agentDashBoardResp.agentTotalSavedPayInAgency;
@@ -126,22 +126,22 @@ export class AgentDashboardComponent implements OnInit {
           this.policysaved = this.agentDashBoardResp.totalSavedPayInAgency;
           this.policymonth = this.agentDashBoardResp.totalPaidinAgency;
 
-          if (this.agentDashBoardResp.totalAmtSaveLater == '') {
-            this.amountsaved = '0';
-          } else if (this.agentDashBoardResp.totalAmtSaveLater != '') {
+          if (this.agentDashBoardResp.totalAmtSaveLater == "") {
+            this.amountsaved = "0";
+          } else if (this.agentDashBoardResp.totalAmtSaveLater != "") {
             this.amountsaved =
               this.agentDashBoardResp.totalAmtSaveLater.replace(
                 /.{1,3}(?=(.{3})+$)/g,
-                '$&  '
+                "$&  "
               );
           }
-          if (this.agentDashBoardResp.totalAmtSaveLaterPaid == '') {
-            this.amountmonth = '0';
-          } else if (this.agentDashBoardResp.totalAmtSaveLaterPaid != '') {
+          if (this.agentDashBoardResp.totalAmtSaveLaterPaid == "") {
+            this.amountmonth = "0";
+          } else if (this.agentDashBoardResp.totalAmtSaveLaterPaid != "") {
             this.amountmonth =
               this.agentDashBoardResp.totalAmtSaveLaterPaid.replace(
                 /.{1,3}(?=(.{3})+$)/g,
-                '$&  '
+                "$&  "
               );
           }
 
@@ -182,38 +182,43 @@ export class AgentDashboardComponent implements OnInit {
   handleDoughnutChart(agentDashboarData: AgentDashBoardResp) {
     this.QuotationsCreatedData = {
       labels: [
-        parseInt(agentDashboarData?.totalQuotesEtudes??0) + ' AZ Assur Etudes',
-        parseInt(agentDashboarData?.totalQuotesRetire??0) + ' AZ Assur Retraite',
-        parseInt(agentDashboarData?.totalQuotesSolidas??0) + ' AZ Assur Solidas',
-        parseInt(agentDashboarData?.totalQuotesAutoOnly??0) + ' AZ Assurance Auto',
-        parseInt(agentDashboarData?.totalQuotesProtecta??0) + ' AZ Assur Protecta',
-        parseInt(agentDashboarData?.totalQuotesAPA??0) + ' AZ APA',
+        parseInt(agentDashboarData?.totalQuotesEtudes ?? 0) +
+          " AZ Assur Etudes",
+        parseInt(agentDashboarData?.totalQuotesRetire ?? 0) +
+          " AZ Assur Retraite",
+        parseInt(agentDashboarData?.totalQuotesSolidas ?? 0) +
+          " AZ Assur Solidas",
+        parseInt(agentDashboarData?.totalQuotesAutoOnly ?? 0) +
+          " AZ Assurance Auto",
+        parseInt(agentDashboarData?.totalQuotesProtecta ?? 0) +
+          " AZ Assur Protecta",
+        parseInt(agentDashboarData?.totalQuotesAPA ?? 0) + " AZ APA",
       ],
       datasets: [
         {
-          data:[
-            parseInt(agentDashboarData?.totalQuotesEtudes??0),
-            parseInt(agentDashboarData?.totalQuotesRetire??0),
-            parseInt(agentDashboarData?.totalQuotesSolidas??0),
-            parseInt(agentDashboarData?.totalQuotesAutoOnly??0),
-            parseInt(agentDashboarData?.totalQuotesProtecta??0),
-            parseInt(agentDashboarData?.totalQuotesAPA??0),
+          data: [
+            parseInt(agentDashboarData?.totalQuotesEtudes ?? 0),
+            parseInt(agentDashboarData?.totalQuotesRetire ?? 0),
+            parseInt(agentDashboarData?.totalQuotesSolidas ?? 0),
+            parseInt(agentDashboarData?.totalQuotesAutoOnly ?? 0),
+            parseInt(agentDashboarData?.totalQuotesProtecta ?? 0),
+            parseInt(agentDashboarData?.totalQuotesAPA ?? 0),
           ],
           backgroundColor: [
-            '#FF6284',
-            '#8D8D8D',
-            '#48DBED',
-            '#FFCE56',
-            '#3582EB',
-            '#FF6700',
+            "#FF6284",
+            "#8D8D8D",
+            "#48DBED",
+            "#FFCE56",
+            "#3582EB",
+            "#FF6700",
           ],
           hoverBackgroundColor: [
-            '#FF6284',
-            '#8D8D8D',
-            '#48DBED',
-            '#FFCE56',
-            '#3582EB',
-            '#FF6700',
+            "#FF6284",
+            "#8D8D8D",
+            "#48DBED",
+            "#FFCE56",
+            "#3582EB",
+            "#FF6700",
           ],
         },
       ],
@@ -221,7 +226,7 @@ export class AgentDashboardComponent implements OnInit {
     this.chartOptions = {
       plugins: {
         legend: {
-          position: 'right',
+          position: "right",
         },
       },
     };
@@ -242,19 +247,19 @@ export class AgentDashboardComponent implements OnInit {
       },
       plugins: {
         legend: {
-          position: 'right',
+          position: "right",
         },
       },
     };
 
     this.PoliciessoldmonthlyStackedData = {
-      labels: ['Etudes', 'Retraite', 'Solidas', 'Auto', 'Protecta', 'APA'],
+      labels: ["Etudes", "Retraite", "Solidas", "Auto", "Protecta", "APA"],
       datasets: [
         {
           label:
             parseInt(agentDashBoardData?.totalSubscriptionEtudes ?? 0) +
-            ' Etudes',
-          backgroundColor: ['#FF6284'],
+            " Etudes",
+          backgroundColor: ["#FF6284"],
           data: [
             parseInt(agentDashBoardData?.totalSubscriptionEtudes ?? 0),
             0,
@@ -268,8 +273,8 @@ export class AgentDashboardComponent implements OnInit {
         {
           label:
             parseInt(agentDashBoardData?.totalSubscriptionRetire ?? 0) +
-            ' Retraite',
-          backgroundColor: ['#8D8D8D'],
+            " Retraite",
+          backgroundColor: ["#8D8D8D"],
           data: [
             0,
             parseInt(agentDashBoardData?.totalSubscriptionRetire ?? 0),
@@ -282,8 +287,8 @@ export class AgentDashboardComponent implements OnInit {
         {
           label:
             parseInt(agentDashBoardData?.totalSubscriptionSolidas ?? 0) +
-            ' Solidas',
-          backgroundColor: ['#48DBED'],
+            " Solidas",
+          backgroundColor: ["#48DBED"],
           data: [
             0,
             0,
@@ -296,7 +301,7 @@ export class AgentDashboardComponent implements OnInit {
         {
           label:
             parseInt(agentDashBoardData?.totalSubscriptionMotorAuto ?? 0) +
-            ' Auto',
+            " Auto",
           data: [
             0,
             0,
@@ -305,13 +310,13 @@ export class AgentDashboardComponent implements OnInit {
             0,
             0,
           ],
-          backgroundColor: ['#FFCE56'],
+          backgroundColor: ["#FFCE56"],
         },
         {
           label:
             parseInt(agentDashBoardData?.totalSubscriptionProtecta ?? 0) +
-            ' Protecta',
-          backgroundColor: ['#3582EB'],
+            " Protecta",
+          backgroundColor: ["#3582EB"],
           data: [
             0,
             0,
@@ -323,8 +328,8 @@ export class AgentDashboardComponent implements OnInit {
         },
         {
           label:
-            parseInt(agentDashBoardData?.totalSubscriptionAPA ?? 0) + ' APA',
-          backgroundColor: ['#FF6700'],
+            parseInt(agentDashBoardData?.totalSubscriptionAPA ?? 0) + " APA",
+          backgroundColor: ["#FF6700"],
           data: [
             0,
             0,
@@ -341,25 +346,25 @@ export class AgentDashboardComponent implements OnInit {
   handlePoliciessoldMultiAxisData(agentDashBoardDAta: AgentDashBoardResp) {
     this.PoliciessoldMultiAxisData = {
       labels: [
-        'Jan',
-        'Feb',
-        'Mar',
-        'Apr',
-        'May',
-        'Jun',
-        'Jul',
-        'Aug',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dec',
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
       ],
       datasets: [
         {
-          label: '',
+          label: "",
           fill: false,
-          borderColor: '#00AB38',
-          yAxisID: 'y',
+          borderColor: "#00AB38",
+          yAxisID: "y",
           tension: 0.4,
           data: [
             parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyJan ?? 0),
@@ -383,25 +388,25 @@ export class AgentDashboardComponent implements OnInit {
   handleQueriesRespondedStackedData(agentDashBoardDAta: AgentDashBoardResp) {
     this.QueriesRespondedStackedData = {
       labels: [
-        'Jan',
-        'Feb',
-        'Mar',
-        'Apr',
-        'May',
-        'Jun',
-        'Jul',
-        'Aug',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dec',
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
       ],
 
       datasets: [
         {
-          type: 'bar',
-          label: '',
-          backgroundColor: ['#0075B7'],
+          type: "bar",
+          label: "",
+          backgroundColor: ["#0075B7"],
           data: [
             parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryJan ?? 0),
             parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryFeb ?? 0),
@@ -425,20 +430,20 @@ export class AgentDashboardComponent implements OnInit {
     this.date = new Date();
     this.CsvstringDashboardReq.month = JSON.stringify(this.date.getMonth() + 1);
     this.CsvstringDashboardReq.year = JSON.stringify(this.date.getFullYear());
-    this.CsvstringDashboardReq.methodName = 'SaveCustomerQuotes';
+    this.CsvstringDashboardReq.methodName = "SaveCustomerQuotes";
 
     this.agentservice
       .DownloadCsv(this.CsvstringDashboardReq)
-      .subscribe(async (data) => {
+      .subscribe(async data => {
         this.csvstringResp = data;
         if (this.csvstringResp.apiStatus) {
           const blob = new Blob([this.csvstringResp.csvstring], {
-            type: 'text/csv',
+            type: "text/csv",
           });
           const url = window.URL.createObjectURL(blob);
 
-          var anchor = document.createElement('a');
-          anchor.download = 'QuotesCreated.csv';
+          const anchor = document.createElement("a");
+          anchor.download = "QuotesCreated.csv";
           anchor.href = url;
           anchor.click();
         }
@@ -449,20 +454,20 @@ export class AgentDashboardComponent implements OnInit {
     this.date = new Date();
     this.CsvstringDashboardReq.month = JSON.stringify(this.date.getMonth() + 1);
     this.CsvstringDashboardReq.year = JSON.stringify(this.date.getFullYear());
-    this.CsvstringDashboardReq.methodName = 'ContractPaidAgencyPayment';
+    this.CsvstringDashboardReq.methodName = "ContractPaidAgencyPayment";
 
     this.agentservice
       .DownloadCsv(this.CsvstringDashboardReq)
-      .subscribe(async (data) => {
+      .subscribe(async data => {
         this.csvstringResp = data;
         if (this.csvstringResp.apiStatus) {
           const blob = new Blob([this.csvstringResp.csvstring], {
-            type: 'text/csv',
+            type: "text/csv",
           });
           const url = window.URL.createObjectURL(blob);
 
-          var anchor = document.createElement('a');
-          anchor.download = 'PayInAgency.csv';
+          const anchor = document.createElement("a");
+          anchor.download = "PayInAgency.csv";
           anchor.href = url;
           anchor.click();
         }
@@ -475,20 +480,20 @@ export class AgentDashboardComponent implements OnInit {
       new Date().getMonth() + 1
     );
     this.CsvstringDashboardReq.year = JSON.stringify(new Date().getFullYear());
-    this.CsvstringDashboardReq.methodName = 'SubmitaQuery';
+    this.CsvstringDashboardReq.methodName = "SubmitaQuery";
 
     this.agentservice
       .DownloadCsv(this.CsvstringDashboardReq)
-      .subscribe(async (data) => {
+      .subscribe(async data => {
         this.csvstringResp = data;
         if (this.csvstringResp.apiStatus) {
           const blob = new Blob([this.csvstringResp.csvstring], {
-            type: 'text/csv',
+            type: "text/csv",
           });
           const url = window.URL.createObjectURL(blob);
 
-          const anchor = document.createElement('a');
-          anchor.download = 'SubmittedQueries.csv';
+          const anchor = document.createElement("a");
+          anchor.download = "SubmittedQueries.csv";
           anchor.href = url;
           anchor.click();
         }

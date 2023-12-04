@@ -5,37 +5,33 @@
   <mat-horizontal-stepper linear #stepper class="form-stepper-container">
     <mat-step
       formGroupName="customerEtudesForms"
-      [stepControl]="quoteEtudeForm.get('customerEtudesForms')!"
-    >
+      [stepControl]="quoteEtudeForm.get('customerEtudesForms')!">
       <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
       <app-quote-customer-stepper
         [quoteEtudeForm]="quoteEtudeForm"
-        [customer]="customer"
-      ></app-quote-customer-stepper>
+        [customer]="customer"></app-quote-customer-stepper>
     </mat-step>
 
     <mat-step
       formGroupName="subscriptionEtudesForms"
-      [stepControl]="quoteEtudeForm.get('subscriptionEtudesForms')!"
-    >
+      [stepControl]="quoteEtudeForm.get('subscriptionEtudesForms')!">
       <ng-template matStepLabel>"{{ "Sub_modl" | translate }}"</ng-template>
 
       <app-quote-getquote-etudes-subscription
         [quoteEtudeForm]="quoteEtudeForm"
         (aftersubmit)="aftersubmit($event)"
-        (inputChanged)="CheckSubscpnValidity($event)"
-      ></app-quote-getquote-etudes-subscription>
+        (inputChanged)="
+          CheckSubscpnValidity($event)
+        "></app-quote-getquote-etudes-subscription>
     </mat-step>
 
     <mat-step
       formGroupName="quoteEtudesViewForm"
-      [stepControl]="quoteEtudeForm.get('quoteEtudesViewForm')!"
-    >
+      [stepControl]="quoteEtudeForm.get('quoteEtudesViewForm')!">
       <ng-template matStepLabel>{{ "view_quot" | translate }}</ng-template>
       <app-quote-getquote-etudes-viewquote
         [quoteEtudeForm]="quoteEtudeForm"
-        [customer]="customer"
-      ></app-quote-getquote-etudes-viewquote>
+        [customer]="customer"></app-quote-getquote-etudes-viewquote>
     </mat-step>
   </mat-horizontal-stepper>
 </form>

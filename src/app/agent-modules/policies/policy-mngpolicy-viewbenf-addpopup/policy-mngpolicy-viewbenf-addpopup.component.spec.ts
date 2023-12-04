@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PolicyMngpolicyViewbenfAddpopupComponent } from './policy-mngpolicy-viewbenf-addpopup.component';
+import { PolicyMngpolicyViewbenfAddpopupComponent } from "./policy-mngpolicy-viewbenf-addpopup.component";
 
-describe('PolicyMngpolicyViewbenfAddpopupComponent', () => {
+describe("PolicyMngpolicyViewbenfAddpopupComponent", () => {
   let component: PolicyMngpolicyViewbenfAddpopupComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewbenfAddpopupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PolicyMngpolicyViewbenfAddpopupComponent ]
-    })
-    .compileComponents();
+      declarations: [PolicyMngpolicyViewbenfAddpopupComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PolicyMngpolicyViewbenfAddpopupComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

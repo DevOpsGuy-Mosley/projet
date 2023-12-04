@@ -1,14 +1,18 @@
 <div style="margin-top: 15px"></div>
-<div style="overflow: hidden;">
+<div style="overflow: hidden">
   <div class="row m-0 flex-fill headng">
-    <label style=" margin-left:1em;">Frequently Asked Questions</label>
+    <label style="margin-left: 1em">Frequently Asked Questions</label>
   </div>
   <div style="margin-top: 15px"></div>
 
-  <div style="margin-left:1em;margin-right:1em;" *ngFor="let faqdetail of faqSectionInfoList">
-    <div style="margin-top: 15px ;margin-left:1em;font-weight:900;">{{ faqdetail.sectionName }}</div>
+  <div
+    style="margin-left: 1em; margin-right: 1em"
+    *ngFor="let faqdetail of faqSectionInfoList">
+    <div style="margin-top: 15px; margin-left: 1em; font-weight: 900">
+      {{ faqdetail.sectionName }}
+    </div>
 
-    <div style="font-weight: 700;" *ngFor="let faqinfo of faqdetail.faqList">
+    <div style="font-weight: 700" *ngFor="let faqinfo of faqdetail.faqList">
       <mat-accordion multi>
         <hr class="accordion" />
         <mat-expansion-panel class="color answer">

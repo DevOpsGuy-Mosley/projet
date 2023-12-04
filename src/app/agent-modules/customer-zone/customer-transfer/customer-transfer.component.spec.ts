@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { CustomerTransferComponent } from './customer-transfer.component';
+import { CustomerTransferComponent } from "./customer-transfer.component";
 
-describe('CustomerTransferComponent', () => {
+describe("CustomerTransferComponent", () => {
   let component: CustomerTransferComponent;
   let fixture: ComponentFixture<CustomerTransferComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CustomerTransferComponent ]
-    })
-    .compileComponents();
+      declarations: [CustomerTransferComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('CustomerTransferComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

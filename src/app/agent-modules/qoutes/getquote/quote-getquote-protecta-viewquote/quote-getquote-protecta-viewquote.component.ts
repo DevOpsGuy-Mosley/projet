@@ -1,34 +1,40 @@
-import { CustomerInfos, CustomerShareService } from '&app/@shares';
-import { LifeQuoteProtectaQouteCalcs, LifeQuoteProtectaresp, LifeQuoteProtectarespReq, QuoteReferenceValues, SaveLifeQuoteValuesResp, SaveProtectaQuoteValuesReq } from '&app/agent-modules/models/LifeQuoteCalcProtDS';
-import { Errors, Gender } from '&app/agent-modules/models/commonDS';
-import { LifequotecalcprotServiceService } from '&app/agent-modules/services/lifequotecalcprot-service.service';
-import { CurrencyPipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
-import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
-import { MatDialog } from '@angular/material/dialog';
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import {
+  LifeQuoteProtectaQouteCalcs,
+  LifeQuoteProtectaresp,
+  LifeQuoteProtectarespReq,
+  QuoteReferenceValues,
+  SaveLifeQuoteValuesResp,
+  SaveProtectaQuoteValuesReq,
+} from "&app/agent-modules/models/LifeQuoteCalcProtDS";
+import { Errors, Gender } from "&app/agent-modules/models/commonDS";
+import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
+import { CurrencyPipe } from "@angular/common";
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { FormGroup } from "@angular/forms";
+import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-quote-getquote-protecta-viewquote',
-  templateUrl: './quote-getquote-protecta-viewquote.component.html',
-  styleUrls: ['./quote-getquote-protecta-viewquote.component.scss'],
+  selector: "app-quote-getquote-protecta-viewquote",
+  templateUrl: "./quote-getquote-protecta-viewquote.component.html",
+  styleUrls: ["./quote-getquote-protecta-viewquote.component.scss"],
 })
 export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
- 
-  isSubmitedLoading:boolean = false
-  
-  @Input() quoteProtectaForms:FormGroup;
+  isSubmitedLoading = false;
+
+  @Input() quoteProtectaForms: FormGroup;
 
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
-  quote: boolean = false;
+  quote = false;
   quoteReferenceValues: QuoteReferenceValues = {
     autoKey: 0,
-    productName: '',
+    productName: "",
     nUM_PROD: 0,
-    planName: '',
+    planName: "",
     nUM_REGIME: 0,
     tX_GEST: 0,
     tX_ACQ: 0,
@@ -47,10 +53,10 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     productcode: 0,
     planCode: 0,
     subscriptionType: 0,
-    date_simulation: '',
+    date_simulation: "",
     age_ret: 0,
     age_act: 0,
-    date_naissance: '',
+    date_naissance: "",
     capital_garanti: 0,
     duree_en_annee: 0,
     prime_annuelle: 0,
@@ -62,15 +68,15 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     agentId: 0,
     genderType: 0,
     capital_garanti: 0,
-    dob: '',
+    dob: "",
   };
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: '',
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
   };
-  
+
   lifeQuoteProtectaresp: LifeQuoteProtectaresp = {
     apiStatus: false,
     lifeQuoteProtectaQouteCalcsobj: this.lifeQuoteProtectaQouteCalcs,
@@ -79,67 +85,67 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
   };
 
   saveProtectaQuoteValuesReq: SaveProtectaQuoteValuesReq = {
-    customerEmail: '',
+    customerEmail: "",
     lifeQuoteProtectarespObj: this.lifeQuoteProtectaresp,
   };
 
-  customer:CustomerInfos;
+  customer: CustomerInfos;
 
   constructor(
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit() {
-    this.getCustomerSubscript()
+    this.getCustomerSubscript();
   }
-  getCustomerSubscript(){
-    this.customerShareService.getCustomer().subscribe(currentCustomer=>{
-      this.customer = currentCustomer
-    })
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+      this.customer = currentCustomer;
+    });
   }
 
   saveQuote() {
     setTimeout(async () => {
       this.lifeQuoteProtectaresp =
-        await this.lifequotecalcprotservice.getProtSubDetails();
-      let gender: string = '';
+        await this.lifequotecalcprotservice.getProtSubDetails()!;
+      let gender = "";
       if (
         this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.genderType ==
         Gender.Male
       ) {
-        gender = 'Masculin';
+        gender = "Masculin";
       } else if (
         this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.genderType ==
         Gender.Female
       ) {
-        gender = 'Féminin';
+        gender = "Féminin";
       }
 
-      let pdtcode: string = '';
+      let pdtcode = "";
       if (
         this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.productcode ==
         11
       ) {
-        pdtcode = 'AZ Assur Protecta';
+        pdtcode = "AZ Assur Protecta";
       }
 
       if (
         this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle
       ) {
-        this.quoteProtectaForms?.get('protectaViewQuoteForms')?.patchValue(
+        this.quoteProtectaForms?.get("protectaViewQuoteForms")?.patchValue(
           {
             premiumFormControl: this.currencypipe.transform(
               this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -150,24 +156,24 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
         this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj
           .capital_garanti
       ) {
-        this.quoteProtectaForms?.get('protectaViewQuoteForms')?.patchValue(
+        this.quoteProtectaForms?.get("protectaViewQuoteForms")?.patchValue(
           {
             capitalFormControl: this.currencypipe.transform(
               this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
         );
       }
 
-      this.quoteProtectaForms?.get('protectaViewQuoteForms')?.patchValue({
+      this.quoteProtectaForms?.get("protectaViewQuoteForms")?.patchValue({
         productFormControl: pdtcode,
         genderFormControl: gender,
         ageFormControl:
@@ -175,42 +181,40 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       });
     }, 1);
 
+    this.isSubmitedLoading = true;
+    this.lifeQuoteProtectaresp =
+      this.lifequotecalcprotservice.getProtSubDetails()!;
+    this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
+      this.lifeQuoteProtectaresp;
+    this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || "";
 
-      this.isSubmitedLoading = true
-      this.lifeQuoteProtectaresp =
-         this.lifequotecalcprotservice.getProtSubDetails();
-      this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
-        this.lifeQuoteProtectaresp;
-      this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || '';
- 
-        this.isSubmitedLoading = true
-        this.lifeQuoteProtectaresp =
-           this.lifequotecalcprotservice.getProtSubDetails();
-        this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
-          this.lifeQuoteProtectaresp;
-        this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || '';
-        
-           this.lifequotecalcprotservice.LifeQuoteCalcProtSave(
-            this.saveProtectaQuoteValuesReq
-          
-        ).subscribe(
-          {
-            next: (data) => {
-              this.saveLifeQuoteValuesResp = data;
-              if (this.saveLifeQuoteValuesResp.apiStatus) {
-                this.customerShareService.setCustomer({
-                  emailID: '',
-                  firstName: '',
-                  lastName: '',
-                  phoneNumber: '',
-                  dateofBirth:''
-                });
-                this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-                this.isSubmitedLoading = false
-              }
-            },
-            error: (e) => { this.isSubmitedLoading = false},
-        }
-        );
+    this.isSubmitedLoading = true;
+    this.lifeQuoteProtectaresp =
+      this.lifequotecalcprotservice.getProtSubDetails()!;
+    this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
+      this.lifeQuoteProtectaresp;
+    this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || "";
+
+    this.lifequotecalcprotservice
+      .LifeQuoteCalcProtSave(this.saveProtectaQuoteValuesReq)
+      .subscribe({
+        next: data => {
+          this.saveLifeQuoteValuesResp = data;
+          if (this.saveLifeQuoteValuesResp.apiStatus) {
+            this.customerShareService.setCustomer({
+              emailID: "",
+              firstName: "",
+              lastName: "",
+              phoneNumber: "",
+              dateofBirth: "",
+            });
+            this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+            this.isSubmitedLoading = false;
+          }
+        },
+        error: e => {
+          this.isSubmitedLoading = false;
+        },
+      });
   }
 }

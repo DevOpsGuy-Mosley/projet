@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { CstmzoneCstmqueriesVieweditComponent } from './cstmzone-cstmqueries-viewedit.component';
+import { CstmzoneCstmqueriesVieweditComponent } from "./cstmzone-cstmqueries-viewedit.component";
 
-describe('CstmzoneCstmqueriesVieweditComponent', () => {
+describe("CstmzoneCstmqueriesVieweditComponent", () => {
   let component: CstmzoneCstmqueriesVieweditComponent;
   let fixture: ComponentFixture<CstmzoneCstmqueriesVieweditComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CstmzoneCstmqueriesVieweditComponent ]
-    })
-    .compileComponents();
+      declarations: [CstmzoneCstmqueriesVieweditComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('CstmzoneCstmqueriesVieweditComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

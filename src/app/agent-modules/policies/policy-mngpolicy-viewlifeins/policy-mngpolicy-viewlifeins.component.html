@@ -1,264 +1,302 @@
-
 <form [formGroup]="myFormLifeViewInsured">
-    <div style="margin-top: 15px"></div>
-    <div style="margin-left: 1.5em;margin-right: 1.5em;">
-
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'lst_nme'| translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.lastname" formControlName="lastnameFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyLastName(this.lastname)">
-                {{'modify' |translate }}
-            </label>
-
-
-
-
-           <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'frst_nme' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.firstname" formControlName="firstnameFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyFirstName(this.firstname)">
-                {{'modify' |translate }}
-            </label>
-
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="this.dobmodify==false">
-              <mat-label class="color">
-                {{'dte_o_brth' | translate}}
-              </mat-label>
-              <input class="color" readonly matInput formControlName="dobFormControl">
-            </mat-form-field>
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" *ngIf="this.dobmodify==true">
-              <mat-label class="color">
-                {{'dte_o_brth' | translate}}
-              </mat-label>
-              <input class="color" matInput (click)="pickerdob.open()" (keydown)="false"
-                autocomplete="off" [matDatepicker]="pickerdob" formControlName="dobFormControl">
-              <mat-error *ngIf="myFormLifeViewInsured.invalid">
-                {{'req_field' | translate}}
-              </mat-error>
-              <mat-datepicker-toggle matSuffix [for]="pickerdob">
-                <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-              </mat-datepicker-toggle>
-              <mat-datepicker #pickerdob></mat-datepicker>
-            </mat-form-field>
-
-            <label class="col-lg-1"
-              style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-              (click)="btnModifyDob()">
-              {{'modify' |translate }}
-            </label>
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'plc_o_brth' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.placebirth" formControlName="placeofbirthFormControl" >
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyPlaceBirth(this.placebirth)">
-                {{'modify' |translate }}
-            </label>
-
-
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'sex' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.sex" formControlName="sexFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifySex(this.sex)">
-                {{'modify' |translate }}
-            </label>
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'id_crd_natr' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.idnature" formControlName="idnatureFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyIDCardNature(this.idnature)">
-                {{'modify' |translate }}
-            </label>
-
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'id_no' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.idnum" formControlName="idnumFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyIdNum(this.idnum)">
-                {{'modify' |translate }}
-            </label>
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'ph_no' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.phone" formControlName="phoneFormControl" minlength="10" maxlength="10">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyPhone(this.phone)">
-                {{'modify' |translate }}
-            </label>
-
-
-
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'email_add' | translate}}
-                </mat-label>
-                <input class="color" matInput type="email" [readonly]="this.email" formControlName="emailFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyEmail(this.email)">
-                {{'modify' |translate }}
-            </label>
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'geogrphcal_add' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.geoaddress" formControlName="geoaddressFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyGeoAddress(this.geoaddress)">
-                {{'modify' |translate }}
-            </label>
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'pstl_add' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.postaddress" formControlName="postaladdressFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyPostAddress(this.postaddress)">
-                {{'modify' |translate }}
-            </label>
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'mtrmonal_stats' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.matrimonialstatus" formControlName="matrimonialFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyMatrimonialStatus(this.matrimonialstatus)">
-                {{'modify' |translate }}
-            </label>
-
-
-        </div>
-
-         <div class="row m-0 flex-fill" style="background-color:transparent">
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'profesn' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.profession" formControlName="professionFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyProfession(this.profession)">
-                {{'modify' |translate }}
-            </label>
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                   {{'struct' |translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.structure" formControlName="structureFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyStructure(this.structure)">
-                {{'modify' |translate }}
-            </label>
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'bnk_nme' | translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.bankname" formControlName="banknameFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyBank(this.bankname)">
-                {{'modify' |translate }}
-            </label>
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                    {{'agncy'| translate}}
-                </mat-label>
-                <input matInput [readonly]="this.agency" formControlName="agencyFormControl">
-
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyAgency(this.agency)">
-                {{'modify' |translate }}
-            </label>
-
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired" >
-                <mat-label class="color">
-                   {{'bnk_acc_idy'|translate}}
-                </mat-label>
-                <input class="color" matInput [readonly]="this.bankaccid" formControlName="bankaccidFormControl" minlength="24" maxlength="24">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyBankAccId(this.bankaccid)">
-                {{'modify' |translate }}
-            </label>
-
-
-        </div>
-
+  <div style="margin-top: 15px"></div>
+  <div style="margin-left: 1.5em; margin-right: 1.5em">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "lst_nme" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.lastname"
+          formControlName="lastnameFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyLastName(this.lastname)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "frst_nme" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.firstname"
+          formControlName="firstnameFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyFirstName(this.firstname)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.dobmodify === false">
+        <mat-label class="color"> {{ "dte_o_brth" | translate }} </mat-label>
+        <input
+          class="color"
+          readonly
+          matInput
+          formControlName="dobFormControl" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.dobmodify === true">
+        <mat-label class="color"> {{ "dte_o_brth" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          (click)="pickerdob.open()"
+          (keydown)="(false)"
+          autocomplete="off"
+          [matDatepicker]="pickerdob"
+          formControlName="dobFormControl" />
+        <mat-error *ngIf="myFormLifeViewInsured.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix [for]="pickerdob">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #pickerdob></mat-datepicker>
+      </mat-form-field>
+
+      <label class="col-lg-1" (click)="btnModifyDob()">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "plc_o_brth" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.placebirth"
+          formControlName="placeofbirthFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyPlaceBirth(this.placebirth)">
+        {{ "modify" | translate }}
+      </label>
     </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "sex" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.sex"
+          formControlName="sexFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifySex(this.sex)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "id_crd_natr" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.idnature"
+          formControlName="idnatureFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyIDCardNature(this.idnature)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "id_no" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.idnum"
+          formControlName="idnumFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyIdNum(this.idnum)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "ph_no" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.phone"
+          formControlName="phoneFormControl"
+          minlength="10"
+          maxlength="10" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyPhone(this.phone)">
+        {{ "modify" | translate }}
+      </label>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "email_add" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          type="email"
+          [readonly]="this.email"
+          formControlName="emailFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyEmail(this.email)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color">
+          {{ "geogrphcal_add" | translate }}
+        </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.geoaddress"
+          formControlName="geoaddressFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyGeoAddress(this.geoaddress)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "pstl_add" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.postaddress"
+          formControlName="postaladdressFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyPostAddress(this.postaddress)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color">
+          {{ "mtrmonal_stats" | translate }}
+        </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.matrimonialstatus"
+          formControlName="matrimonialFormControl" />
+      </mat-form-field>
+      <label
+        class="col-lg-1"
+        (click)="btnModifyMatrimonialStatus(this.matrimonialstatus)">
+        {{ "modify" | translate }}
+      </label>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "profesn" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.profession"
+          formControlName="professionFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyProfession(this.profession)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "struct" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.structure"
+          formControlName="structureFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyStructure(this.structure)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "bnk_nme" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.bankname"
+          formControlName="banknameFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyBank(this.bankname)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "agncy" | translate }} </mat-label>
+        <input
+          matInput
+          [readonly]="this.agency"
+          formControlName="agencyFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyAgency(this.agency)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "bnk_acc_idy" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.bankaccid"
+          formControlName="bankaccidFormControl"
+          minlength="24"
+          maxlength="24" />
+      </mat-form-field>
+      <label class="col-lg-1" (click)="btnModifyBankAccId(this.bankaccid)">
+        {{ "modify" | translate }}
+      </label>
+    </div>
+  </div>
 </form>

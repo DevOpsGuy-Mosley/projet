@@ -38,7 +38,7 @@ import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-a
     ProductBrochureViewAzapaComponent,
     ProductBrochureViewAzprotectaComponent,
     ProductBrochureViewAzautoComponent,
-    ProductBrochureViewAzsolidasPopuponeComponent
+    ProductBrochureViewAzsolidasPopuponeComponent,
   ],
 
   imports: [
@@ -60,10 +60,10 @@ import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-a
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
-    })
+        deps: [HttpClient],
+      },
+    }),
   ],
-  providers: [CurrencyPipe, TranslationService]
+  providers: [CurrencyPipe, TranslationService],
 })
 export class BrochurewareModule {}

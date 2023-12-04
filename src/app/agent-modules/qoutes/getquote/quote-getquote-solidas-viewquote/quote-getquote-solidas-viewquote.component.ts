@@ -1,52 +1,52 @@
-import { CurrencyPipe } from '@angular/common';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormControl } from '@angular/forms';
-import { DatePipe } from '@angular/common';
-import { LifeQuoteCalcResponseValues } from '&app/agent-modules/models/LifeQuoteCalcDS';
-import { Gender } from '&app/agent-modules/models/commonDS';
-import { LifequotecalcServiceService } from '&app/agent-modules/services/lifequotecalc-service.service';
+import { CurrencyPipe } from "@angular/common";
+import { Component, EventEmitter, Output } from "@angular/core";
+import { FormBuilder, FormControl } from "@angular/forms";
+import { DatePipe } from "@angular/common";
+import { LifeQuoteCalcResponseValues } from "&app/agent-modules/models/LifeQuoteCalcDS";
+import { Gender } from "&app/agent-modules/models/commonDS";
+import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 
 @Component({
-  selector: 'app-quote-getquote-solidas-viewquote',
-  templateUrl: './quote-getquote-solidas-viewquote.component.html',
-  styleUrls: ['./quote-getquote-solidas-viewquote.component.scss'],
+  selector: "app-quote-getquote-solidas-viewquote",
+  templateUrl: "./quote-getquote-solidas-viewquote.component.html",
+  styleUrls: ["./quote-getquote-solidas-viewquote.component.scss"],
   providers: [DatePipe],
 })
-export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
+export class QuoteGetquoteSolidasViewquoteComponent {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
-  radiosecnd: boolean = true;
-  exstpolicy: boolean = false;
+  radiosecnd = true;
+  exstpolicy = false;
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues;
 
   myFormSolidasViewQuote = this.formBuilder.group({
-    productFormControl: new FormControl({ value: '', disabled: true }),
-    deathbenefitFormControl: new FormControl({ value: '', disabled: true }),
-    currentcontrbnFormControl: new FormControl({ value: '', disabled: true }),
-    newcontrbnFormControl: new FormControl({ value: '', disabled: true }),
-    difference1FormControl: new FormControl({ value: '', disabled: true }),
-    contribnFormControl: new FormControl({ value: '', disabled: true }),
+    productFormControl: new FormControl({ value: "", disabled: true }),
+    deathbenefitFormControl: new FormControl({ value: "", disabled: true }),
+    currentcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+    newcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+    difference1FormControl: new FormControl({ value: "", disabled: true }),
+    contribnFormControl: new FormControl({ value: "", disabled: true }),
     withcurrentcontrbnFormControl: new FormControl({
-      value: '',
+      value: "",
       disabled: true,
     }),
-    withnewcontrbnFormControl: new FormControl({ value: '', disabled: true }),
-    difference2FormControl: new FormControl({ value: '', disabled: true }),
-    termFormControl: new FormControl({ value: '', disabled: true }),
+    withnewcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+    difference2FormControl: new FormControl({ value: "", disabled: true }),
+    termFormControl: new FormControl({ value: "", disabled: true }),
     withcurrentcontrbn2FormControl: new FormControl({
-      value: '',
+      value: "",
       disabled: true,
     }),
-    withnewcontrbn2FormControl: new FormControl({ value: '', disabled: true }),
-    difference3FormControl: new FormControl({ value: '', disabled: true }),
-    accumulationFormControl: new FormControl({ value: '', disabled: true }),
-    genderFormControl: new FormControl({ value: '', disabled: true }),
-    ageFormControl: new FormControl({ value: '', disabled: true }),
-    deathFormControl: new FormControl({ value: '', disabled: true }),
-    termcontFormControl: new FormControl({ value: '', disabled: true }),
-    monthFormControl: new FormControl({ value: '', disabled: true }),
-    loadingFormControl: new FormControl({ value: '', disabled: true }),
-    revaluationFormControl: new FormControl({ value: '', disabled: true }),
+    withnewcontrbn2FormControl: new FormControl({ value: "", disabled: true }),
+    difference3FormControl: new FormControl({ value: "", disabled: true }),
+    accumulationFormControl: new FormControl({ value: "", disabled: true }),
+    genderFormControl: new FormControl({ value: "", disabled: true }),
+    ageFormControl: new FormControl({ value: "", disabled: true }),
+    deathFormControl: new FormControl({ value: "", disabled: true }),
+    termcontFormControl: new FormControl({ value: "", disabled: true }),
+    monthFormControl: new FormControl({ value: "", disabled: true }),
+    loadingFormControl: new FormControl({ value: "", disabled: true }),
+    revaluationFormControl: new FormControl({ value: "", disabled: true }),
   });
 
   constructor(
@@ -56,34 +56,32 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
     private currencypipe: CurrencyPipe
   ) {}
 
-  async ngOnInit(): Promise<void> {}
-
   async onView() {
     setTimeout(async () => {
       this.lifeQuoteCalcResponseValues =
-        await this.lifequotecalcservice.getSolidasSubDetails();
+        await this.lifequotecalcservice.getSolidasSubDetails()!;
       if (
         this.lifeQuoteCalcResponseValues.curntContr != 0 &&
         this.lifeQuoteCalcResponseValues.newContr != 0 &&
         this.lifeQuoteCalcResponseValues.subscriptionType == 0
       ) {
         this.exstpolicy = true;
-        let gender: string = '';
+        let gender = "";
         if (this.lifeQuoteCalcResponseValues.gender == Gender.Male) {
-          gender = 'Masculin';
+          gender = "Masculin";
         } else if (this.lifeQuoteCalcResponseValues.gender == Gender.Female) {
-          gender = 'Féminin';
+          gender = "Féminin";
         }
 
-        let remaining: string =
+        const remaining: string =
           this.lifeQuoteCalcResponseValues.remainingYears +
-          'Ans ' +
+          "Ans " +
           this.lifeQuoteCalcResponseValues.remainingMonths +
-          'Mois ';
-        let loadingrate: string =
-          this.lifeQuoteCalcResponseValues.loadingrate * 100 + ' % ';
-        let revaluationrate: string =
-          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + ' % ';
+          "Mois ";
+        const loadingrate: string =
+          this.lifeQuoteCalcResponseValues.loadingrate * 100 + " % ";
+        const revaluationrate: string =
+          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + " % ";
 
         if (this.lifeQuoteCalcResponseValues.curntContr) {
           this.myFormSolidasViewQuote.patchValue(
@@ -91,12 +89,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               currentcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.curntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -109,12 +107,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               newcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.newContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -127,12 +125,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               difference1FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.contrDifference
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -145,12 +143,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               withcurrentcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthCurntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -163,12 +161,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               withnewcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthNewContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -181,12 +179,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               difference2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavDifference
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -199,12 +197,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               withcurrentcontrbn2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthCurntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -217,12 +215,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               withnewcontrbn2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthNewContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -235,12 +233,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               difference3FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationDifference
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -253,12 +251,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -269,7 +267,7 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
           this.myFormSolidasViewQuote.patchValue({
             termcontFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
-              'dd-MM-yyyy'
+              "dd-MM-yyyy"
             ),
           });
         }
@@ -288,21 +286,21 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
         this.lifeQuoteCalcResponseValues.subscriptionType == 0
       ) {
         this.exstpolicy = false;
-        let gender: string = '';
+        let gender = "";
         if (this.lifeQuoteCalcResponseValues.gender == Gender.Male) {
-          gender = 'Masculin';
+          gender = "Masculin";
         } else if (this.lifeQuoteCalcResponseValues.gender == Gender.Female) {
-          gender = 'Féminin';
+          gender = "Féminin";
         }
-        let remaining: string =
+        const remaining: string =
           this.lifeQuoteCalcResponseValues.remainingYears +
-          ' Ans ' +
+          " Ans " +
           this.lifeQuoteCalcResponseValues.remainingMonths +
-          ' Mois ';
-        let loadingrate: string =
-          this.lifeQuoteCalcResponseValues.loadingrate * 100 + ' % ';
-        let revaluationrate: string =
-          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + ' % ';
+          " Mois ";
+        const loadingrate: string =
+          this.lifeQuoteCalcResponseValues.loadingrate * 100 + " % ";
+        const revaluationrate: string =
+          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + " % ";
 
         if (this.lifeQuoteCalcResponseValues.curntContr) {
           this.myFormSolidasViewQuote.patchValue(
@@ -310,12 +308,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               contribnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.curntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -328,12 +326,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               termFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthCurntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -346,12 +344,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               accumulationFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthCurntContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -364,12 +362,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -382,12 +380,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               deathbenefitFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.plan
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -398,7 +396,7 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
           this.myFormSolidasViewQuote.patchValue({
             termcontFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
-              'dd-MM-yyyy'
+              "dd-MM-yyyy"
             ),
           });
         }
@@ -420,21 +418,21 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
       } else if (this.lifeQuoteCalcResponseValues.subscriptionType == 1) {
         this.exstpolicy = false;
         this.radiosecnd = false;
-        let gender: string = '';
+        let gender = "";
         if (this.lifeQuoteCalcResponseValues.gender == Gender.Male) {
-          gender = 'Masculin';
+          gender = "Masculin";
         } else if (this.lifeQuoteCalcResponseValues.gender == Gender.Female) {
-          gender = 'Féminin';
+          gender = "Féminin";
         }
-        let remaining: string =
+        const remaining: string =
           this.lifeQuoteCalcResponseValues.remainingYears +
-          ' Ans ' +
+          " Ans " +
           this.lifeQuoteCalcResponseValues.remainingMonths +
-          ' Mois ';
-        let loadingrate: string =
-          this.lifeQuoteCalcResponseValues.loadingrate * 100 + ' % ';
-        let revaluationrate: string =
-          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + ' % ';
+          " Mois ";
+        const loadingrate: string =
+          this.lifeQuoteCalcResponseValues.loadingrate * 100 + " % ";
+        const revaluationrate: string =
+          this.lifeQuoteCalcResponseValues.revaluationrate * 100 + " % ";
 
         if (this.lifeQuoteCalcResponseValues.benefitTermSav) {
           this.myFormSolidasViewQuote.patchValue(
@@ -442,12 +440,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               termFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.benefitTermSav
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -460,12 +458,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               contribnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.benefitsContr
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -478,12 +476,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -496,12 +494,12 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
               deathbenefitFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.plan
                   .toString()
-                  .replace(/\D/g, '')
-                  .replace(/^ +/, ''),
-                'CAD',
-                '',
-                '1.0-0',
-                'fr'
+                  .replace(/\D/g, "")
+                  .replace(/^ +/, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr"
               ),
             },
             { emitEvent: false }
@@ -511,7 +509,7 @@ export class QuoteGetquoteSolidasViewquoteComponent implements OnInit {
           this.myFormSolidasViewQuote.patchValue({
             termcontFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
-              'dd-MM-yyyy'
+              "dd-MM-yyyy"
             ),
           });
         }

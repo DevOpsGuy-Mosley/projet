@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { CstmzoneCstmpayatagentComponent } from './cstmzone-cstmpayatagent.component';
+import { CstmzoneCstmpayatagentComponent } from "./cstmzone-cstmpayatagent.component";
 
-describe('CstmzoneCstmpayatagentComponent', () => {
+describe("CstmzoneCstmpayatagentComponent", () => {
   let component: CstmzoneCstmpayatagentComponent;
   let fixture: ComponentFixture<CstmzoneCstmpayatagentComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CstmzoneCstmpayatagentComponent ]
-    })
-    .compileComponents();
+      declarations: [CstmzoneCstmpayatagentComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('CstmzoneCstmpayatagentComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

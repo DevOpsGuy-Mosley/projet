@@ -1,48 +1,46 @@
-
 <div class="common_margin"></div>
 
 <div class="table_align">
-    <p-table  class="table" [value]="data">
-        <ng-template pTemplate="header" >
-            <tr class="head">
-                <th></th>
-                <th>{{'solidas_ans5.1' | translate}}</th>
-                <th>{{'solidas_ans5.2' | translate}}</th>
-                <th>{{'solidas_ans5.3' | translate}}</th>
-                
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-data >
-            <tr class="data">
-                <td>VIP</td>
-                <td>3 00 000 frs F CFA</td>
-                <td>50 000 frs F CFA</td>
-                <td>30 000 frs F CFA</td>
-            </tr>
-            <tr class="data">
-                <td>MEDIUM</td>
-                <td>2 000 000 frs F CFA</td>
-                <td>35 000 frs F CFA</td>
-                <td>20 000 frs F CFA</td>
-            </tr>
-            <tr class="data">
-                <td>ECO PLUS</td>
-                <td>1 500 000 frs F CFA</td>
-                <td>25 000 frs F CFA</td>
-                <td>15 000 frs F CFA</td>
-            </tr>
-            <tr class="data">
-                <td>ECO </td>
-                <td>1 000 000 frs F CFA</td>
-                <td>15 000 frs F CFA</td>
-                <td>10 000 frs F CFA</td>
-            </tr>
-            <tr class="data">
-                <td>SOCIAL</td>
-                <td>500 000 frs F CFA</td>
-                <td>10 000 frs F CFA</td>
-                <td>5 000 frs F CFA</td>
-            </tr>
-        </ng-template>
-    </p-table>
+  <p-table class="table" [value]="data">
+    <ng-template pTemplate="header">
+      <tr class="head">
+        <th></th>
+        <th>{{ "solidas_ans5.1" | translate }}</th>
+        <th>{{ "solidas_ans5.2" | translate }}</th>
+        <th>{{ "solidas_ans5.3" | translate }}</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data>
+      <tr class="data">
+        <td>VIP</td>
+        <td>3 00 000 frs F CFA</td>
+        <td>50 000 frs F CFA</td>
+        <td>30 000 frs F CFA</td>
+      </tr>
+      <tr class="data">
+        <td>MEDIUM</td>
+        <td>2 000 000 frs F CFA</td>
+        <td>35 000 frs F CFA</td>
+        <td>20 000 frs F CFA</td>
+      </tr>
+      <tr class="data">
+        <td>ECO PLUS</td>
+        <td>1 500 000 frs F CFA</td>
+        <td>25 000 frs F CFA</td>
+        <td>15 000 frs F CFA</td>
+      </tr>
+      <tr class="data">
+        <td>ECO</td>
+        <td>1 000 000 frs F CFA</td>
+        <td>15 000 frs F CFA</td>
+        <td>10 000 frs F CFA</td>
+      </tr>
+      <tr class="data">
+        <td>SOCIAL</td>
+        <td>500 000 frs F CFA</td>
+        <td>10 000 frs F CFA</td>
+        <td>5 000 frs F CFA</td>
+      </tr>
+    </ng-template>
+  </p-table>
 </div>

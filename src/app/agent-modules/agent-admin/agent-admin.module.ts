@@ -1,15 +1,11 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
 
-import { AgentAdminRoutingModule } from './agent-admin-routing.module';
-import { AgentAdminComponent } from './agent-admin.component';
-
+import { AgentAdminRoutingModule } from "./agent-admin-routing.module";
+import { AgentAdminComponent } from "./agent-admin.component";
 
 @NgModule({
   declarations: [AgentAdminComponent],
-  imports: [
-    CommonModule,
-    AgentAdminRoutingModule
-  ]
+  imports: [CommonModule, AgentAdminRoutingModule],
 })
-export class AgentAdminModule { }
+export class AgentAdminModule {}

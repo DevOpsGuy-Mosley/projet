@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ProductBrochureViewAzprotectaComponent } from './product-brochure-view-azprotecta.component';
+import { ProductBrochureViewAzprotectaComponent } from "./product-brochure-view-azprotecta.component";
 
-describe('ProductBrochureViewAzprotectaComponent', () => {
+describe("ProductBrochureViewAzprotectaComponent", () => {
   let component: ProductBrochureViewAzprotectaComponent;
   let fixture: ComponentFixture<ProductBrochureViewAzprotectaComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProductBrochureViewAzprotectaComponent ]
-    })
-    .compileComponents();
+      declarations: [ProductBrochureViewAzprotectaComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('ProductBrochureViewAzprotectaComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

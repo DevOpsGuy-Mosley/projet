@@ -1,40 +1,40 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { Router } from '@angular/router';
-import { LeadsOtpFailurepopupComponent } from '../leads-otp-failurepopup/leads-otp-failurepopup.component';
+import { Component } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { Router } from "@angular/router";
+import { LeadsOtpFailurepopupComponent } from "../leads-otp-failurepopup/leads-otp-failurepopup.component";
 import {
   leadValidateOtpInfo,
   leadValidateOtpresp,
   leadConvertInfo,
   leadConvertInforesp,
-} from '&app/agent-modules/models/LeadsDS';
-import { CustomerServiceService } from '&app/agent-modules/services/customer-service.service';
-import { LeadsserviceService } from '&app/agent-modules/services/leadsservice.service';
+} from "&app/agent-modules/models/LeadsDS";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 
 @Component({
-  selector: 'app-leads-otp-popup',
-  templateUrl: './leads-otp-popup.component.html',
-  styleUrls: ['./leads-otp-popup.component.scss'],
+  selector: "app-leads-otp-popup",
+  templateUrl: "./leads-otp-popup.component.html",
+  styleUrls: ["./leads-otp-popup.component.scss"],
 })
-export class LeadsOtpPopupComponent implements OnInit {
-  disable: boolean = false;
-  hideRequired: boolean = true;
-  wrongotp: boolean = false;
-  email: string = '';
+export class LeadsOtpPopupComponent {
+  disable = false;
+  hideRequired = true;
+  wrongotp = false;
+  email = "";
   leadValidateOtpInfoReq: leadValidateOtpInfo = {
-    leadID: '',
-    phoneNumber: '',
-    oTP: '',
+    leadID: "",
+    phoneNumber: "",
+    oTP: "",
   };
   leadValidateOtpResp: leadValidateOtpresp;
   leadConvertInfoReq: leadConvertInfo = {
-    leadID: '',
-    phoneNumber: '',
+    leadID: "",
+    phoneNumber: "",
   };
   leadConvertInfoResp: leadConvertInforesp;
   myFormOTP = this.formBuilder.group({
-    otpFormControl: new FormControl('', [Validators.required]),
+    otpFormControl: new FormControl("", [Validators.required]),
   });
 
   constructor(
@@ -45,8 +45,6 @@ export class LeadsOtpPopupComponent implements OnInit {
     private router: Router,
     private leadsservice: LeadsserviceService
   ) {}
-
-  ngOnInit(): void {}
 
   onCancel() {
     this.dialogRef.close(LeadsOtpPopupComponent);
@@ -71,19 +69,19 @@ export class LeadsOtpPopupComponent implements OnInit {
           (
             await this.leadsservice.ConvertLead(this.leadConvertInfoReq)
           ).subscribe({
-            next: async (data) => {
+            next: async data => {
               this.leadConvertInfoResp = data;
 
               if (this.leadConvertInfoResp.apistatus) {
-                sessionStorage.setItem('getquotecustomeremail', this.email);
-                this.CustomerService.setnavigatio('lead');
+                sessionStorage.setItem("getquotecustomeremail", this.email);
+                this.CustomerService.setnavigatio("lead");
                 this.CustomerService.setLeadDob(this.leadConvertInfoResp.dob);
                 this.dialogRef.close(LeadsOtpPopupComponent);
-                this.router.navigate(['Quotes/GetQuote']);
+                this.router.navigate(["Quotes/GetQuote"]);
               }
             },
-            error: (err) => {
-              console.warn('convetleadresp', JSON.stringify(err));
+            error: err => {
+              console.warn("convetleadresp", JSON.stringify(err));
               this.disable = false;
             },
           });

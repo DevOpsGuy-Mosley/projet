@@ -1,54 +1,56 @@
-import { ModuleWithProviders, NgModule } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatSelectModule } from '@angular/material/select';
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ToastModule } from 'primeng/toast';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDialogModule } from '@angular/material/dialog';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatExpansionModule } from '@angular/material/expansion';
-import { MatGridListModule } from '@angular/material/grid-list';
-import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatStepperModule } from '@angular/material/stepper';
-import { MatTableModule } from '@angular/material/table';
-import { MatTabsModule } from '@angular/material/tabs';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { AngularSignaturePadModule } from '@almothafar/angular-signature-pad';
-import { ButtonModule } from 'primeng/button';
-import { ChartModule } from 'primeng/chart';
-import { RippleModule } from 'primeng/ripple';
+import { ModuleWithProviders, NgModule } from "@angular/core";
+import { CommonModule, DatePipe } from "@angular/common";
+import { MatButtonModule } from "@angular/material/button";
+import { MatCardModule } from "@angular/material/card";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatMenuModule } from "@angular/material/menu";
+import { MatProgressBarModule } from "@angular/material/progress-bar";
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { MatSelectModule } from "@angular/material/select";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { ToastModule } from "primeng/toast";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatDialogModule } from "@angular/material/dialog";
+import { MatDividerModule } from "@angular/material/divider";
+import { MatExpansionModule } from "@angular/material/expansion";
+import { MatGridListModule } from "@angular/material/grid-list";
+import { MatIconModule } from "@angular/material/icon";
+import { MatListModule } from "@angular/material/list";
+import { MatPaginatorModule } from "@angular/material/paginator";
+import { MatRadioModule } from "@angular/material/radio";
+import { MatSidenavModule } from "@angular/material/sidenav";
+import { MatStepperModule } from "@angular/material/stepper";
+import { MatTableModule } from "@angular/material/table";
+import { MatTabsModule } from "@angular/material/tabs";
+import { MatToolbarModule } from "@angular/material/toolbar";
+import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
+import { ButtonModule } from "primeng/button";
+import { ChartModule } from "primeng/chart";
+import { RippleModule } from "primeng/ripple";
 import {
   HTTP_INTERCEPTORS,
   HttpClient,
   HttpClientModule,
-} from '@angular/common/http';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+} from "@angular/common/http";
+import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 // import { LoaderInterceptorService } from '../core/interceptor/loader/loader-interceptor.service';
-import { RouterModule } from '@angular/router';
+import { RouterModule } from "@angular/router";
 
-import { TableModule } from 'primeng/table';
-import { Error500PagesComponent } from '../components/error500-pages/error500-pages.component';
-import { UniversalApiInterceptorService } from '&app/@core/interceptors/universalApiInterceptor/universal-api-interceptor.service';
-import { BasicLoaderService } from '&app/interceptor/basic-loader.service';
-import { MAT_CHIPS_DEFAULT_OPTIONS, MatChipsModule } from '@angular/material/chips';
-import {MatAutocompleteModule} from '@angular/material/autocomplete';
-import { ThousandsSeparatorDirective } from '&app/@core/directives/thousands-separator.directive';
-import { ThousandsSeparatorModule } from '&app/@core/directives';
-
+import { TableModule } from "primeng/table";
+import { Error500PagesComponent } from "../components/error500-pages/error500-pages.component";
+import { UniversalApiInterceptorService } from "&app/@core/interceptors/universalApiInterceptor/universal-api-interceptor.service";
+import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
+import {
+  MAT_CHIPS_DEFAULT_OPTIONS,
+  MatChipsModule,
+} from "@angular/material/chips";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { ThousandsSeparatorDirective } from "&app/@core/directives/thousands-separator.directive";
+import { ThousandsSeparatorModule } from "&app/@core/directives";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -81,7 +83,7 @@ const MAT_MODULES = [
   MatSidenavModule,
   MatListModule,
   MatExpansionModule,
-  MatAutocompleteModule
+  MatAutocompleteModule,
 ];
 
 const AUTHER_MODULES = [
@@ -112,7 +114,7 @@ export const TRANSLATE_MODULES = [
 
 const COMPONENTS_MODULES = [
   Error500PagesComponent,
-  ThousandsSeparatorDirective
+  ThousandsSeparatorDirective,
   // NavbarComponent,
   // HeaderbarComponent,
   // DlgCommonPaymentComponent,
@@ -132,9 +134,13 @@ export class SharedModule {
       ngModule: SharedModule,
 
       providers: [
-        { provide: MAT_DATE_LOCALE, useValue: 'en-CA' },
-        { provide: HTTP_INTERCEPTORS, useClass: UniversalApiInterceptorService, multi: true},
-        BasicLoaderService
+        { provide: MAT_DATE_LOCALE, useValue: "en-CA" },
+        {
+          provide: HTTP_INTERCEPTORS,
+          useClass: UniversalApiInterceptorService,
+          multi: true,
+        },
+        BasicLoaderService,
       ],
     };
   }

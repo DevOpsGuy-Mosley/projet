@@ -1,30 +1,29 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MatStepper } from '@angular/material/stepper';
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { MatStepper } from "@angular/material/stepper";
 
-import { QuoteGetquoteApaSubscriptionComponent } from '../quote-getquote-apa-subscription/quote-getquote-apa-subscription.component';
-import { QuoteGetquoteApaViewquoteComponent } from '../quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component';
-import { MessageService } from 'primeng/api';
-import { MatDialog } from '@angular/material/dialog';
-import { CustomerInfos, CustomerShareService, UserModule } from '&app/@shares';
-import { QuoteCreatingConditionsDialogComponent } from '../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component';
-import { UserService } from '&app/@core/services/user-service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { QuoteGetquoteApaSubscriptionComponent } from "../quote-getquote-apa-subscription/quote-getquote-apa-subscription.component";
+import { QuoteGetquoteApaViewquoteComponent } from "../quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component";
+import { MessageService } from "primeng/api";
+import { MatDialog } from "@angular/material/dialog";
+import { CustomerInfos, CustomerShareService, UserModule } from "&app/@shares";
+import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+import { UserService } from "&app/@core/services/user-service";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 @Component({
-  selector: 'app-quote-getquote-apa-stepper',
-  templateUrl: './quote-getquote-apa-stepper.component.html',
-  styleUrls: ['./quote-getquote-apa-stepper.component.scss'],
+  selector: "app-quote-getquote-apa-stepper",
+  templateUrl: "./quote-getquote-apa-stepper.component.html",
+  styleUrls: ["./quote-getquote-apa-stepper.component.scss"],
   providers: [MessageService],
 })
 export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
-  @ViewChild('stepper') myStepper: MatStepper;
+  @ViewChild("stepper") myStepper: MatStepper;
 
   @ViewChild(QuoteGetquoteApaSubscriptionComponent)
   childquoteGetquoteApaSubscription: QuoteGetquoteApaSubscriptionComponent;
 
   @ViewChild(QuoteGetquoteApaViewquoteComponent)
   childquoteGetquoteApaViewquote: QuoteGetquoteApaViewquoteComponent;
-
 
   agentDtls: UserModule;
 
@@ -47,20 +46,19 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
+    this.customerShareService.getCustomer().subscribe(currentCustomer => {
       this.customer = currentCustomer;
     });
   }
 
   onQuoteCreating() {
-    if (this.customer.emailID === '') {
+    if (this.customer.emailID === "") {
       this.dialog.open(QuoteCreatingConditionsDialogComponent, {
         disableClose: true,
       });
     }
   }
 
- 
   aftersubmit(data: any) {
     if (data) {
       this.childquoteGetquoteApaViewquote.onView();
@@ -76,48 +74,47 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     }
   }
 
- 
   handleQuoteEtudeForms() {
     this.quoteApaForms = this.fb.group({
       customerEtudesForms: this.fb.group({
-        firstName: ['', Validators.required],
-        lastName: ['', Validators.required],
-        emailID: ['', [Validators.required, Validators.email]],
-        phoneNumber: ['', Validators.required],
+        firstName: ["", Validators.required],
+        lastName: ["", Validators.required],
+        emailID: ["", [Validators.required, Validators.email]],
+        phoneNumber: ["", Validators.required],
       }),
 
       aPASubscriptionForms: this.fb.group({
-        primaryactFormControl: ['', Validators.required],
-        manualworkFormControl: ['', Validators.required],
-        prosportFormControl: ['No'],
-        illnessFormControl: [''],
-        deathFormControl: [''],
-        disabilityFormControl: [''],
-        medexpFormControl: [''],
-        effdateFormControl: [''],
-        personalaccinsFormControl: [''],
-        terminationFormControl: [''],
-        reasonFormControl: [''],
+        primaryactFormControl: ["", Validators.required],
+        manualworkFormControl: ["", Validators.required],
+        prosportFormControl: ["No"],
+        illnessFormControl: [""],
+        deathFormControl: [""],
+        disabilityFormControl: [""],
+        medexpFormControl: [""],
+        effdateFormControl: [""],
+        personalaccinsFormControl: [""],
+        terminationFormControl: [""],
+        reasonFormControl: [""],
       }),
       quoteApaViewFroms: this.fb.group({
-        productFormControl: [''],
-        premiumFormControl: [''],
-        deathFormControl: [''],
-        disabilityFormControl: [''],
-        medicalFormControl: [''],
-        effdateFormControl: [''],
-        enddateFormControl: [''],
+        productFormControl: [""],
+        premiumFormControl: [""],
+        deathFormControl: [""],
+        disabilityFormControl: [""],
+        medicalFormControl: [""],
+        effdateFormControl: [""],
+        enddateFormControl: [""],
       }),
     });
   }
 
   ngOnDestroy() {
     this.customerShareService.setCustomer({
-      emailID: '',
-      firstName: '',
-      lastName: '',
-      phoneNumber: '',
-      dateofBirth: '',
+      emailID: "",
+      firstName: "",
+      lastName: "",
+      phoneNumber: "",
+      dateofBirth: "",
     });
   }
 }

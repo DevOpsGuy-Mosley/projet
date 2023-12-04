@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { HeaderbarComponent } from './headerbar.component';
+import { HeaderbarComponent } from "./headerbar.component";
 
-describe('HeaderbarComponent', () => {
+describe("HeaderbarComponent", () => {
   let component: HeaderbarComponent;
   let fixture: ComponentFixture<HeaderbarComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ HeaderbarComponent ]
-    })
-    .compileComponents();
+      declarations: [HeaderbarComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('HeaderbarComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

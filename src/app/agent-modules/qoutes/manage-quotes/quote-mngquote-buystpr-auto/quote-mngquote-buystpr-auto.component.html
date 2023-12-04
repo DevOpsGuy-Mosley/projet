@@ -2,74 +2,72 @@
 <form
   class="form-container"
   id="quote-manager-steper-forms"
-  [formGroup]="quoteAutoSteperForms"
->
+  [formGroup]="quoteAutoSteperForms">
   <mat-horizontal-stepper
     linear
     #stepper
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em"
-  >
+    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
     <mat-step
       formGroupName="agentInfoForms"
       [stepControl]="quoteAutoSteperForms.get('agentInfoForms')!"
-      label="{{ 'agnt_inf' | translate }}"
-    >
+      label="{{ 'agnt_inf' | translate }}">
       <app-quote-mngquote-buy-auto-agentinfo
-        [quoteAutoSteperForms]="quoteAutoSteperForms"
-      ></app-quote-mngquote-buy-auto-agentinfo>
+        [quoteAutoSteperForms]="
+          quoteAutoSteperForms
+        "></app-quote-mngquote-buy-auto-agentinfo>
     </mat-step>
 
     <mat-step
       formGroupName="ownerInfoForms"
       [stepControl]="quoteAutoSteperForms.get('ownerInfoForms')!"
-      label="{{ 'ownr_inf' | translate }}"
-    >
+      label="{{ 'ownr_inf' | translate }}">
       <app-quote-mngquote-buy-auto-ownerinfo
-        [quoteAutoSteperForms]="quoteAutoSteperForms"
-      ></app-quote-mngquote-buy-auto-ownerinfo>
+        [quoteAutoSteperForms]="
+          quoteAutoSteperForms
+        "></app-quote-mngquote-buy-auto-ownerinfo>
     </mat-step>
 
     <mat-step
       formGroupName="vehicleInfoForms"
       [stepControl]="quoteAutoSteperForms.get('vehicleInfoForms')!"
-      label="{{ 'vhcl_inf' | translate }}"
-    >
+      label="{{ 'vhcl_inf' | translate }}">
       <app-quote-mngquote-buy-auto-vhclinfo
-        [quoteAutoSteperForms]="quoteAutoSteperForms"
-      ></app-quote-mngquote-buy-auto-vhclinfo>
+        [quoteAutoSteperForms]="
+          quoteAutoSteperForms
+        "></app-quote-mngquote-buy-auto-vhclinfo>
     </mat-step>
 
     <mat-step
       formGroupName="driverInfoForms"
       [stepControl]="quoteAutoSteperForms.get('driverInfoForms')!"
-      label="{{ 'drvr_inf' | translate }}"
-    >
+      label="{{ 'drvr_inf' | translate }}">
       <app-quote-mngquote-buy-auto-drvrinfo
         [quoteAutoSteperForms]="quoteAutoSteperForms"
-        (handleUpdateSummaryForms)="handleUpdateSummaryForms()"
-      ></app-quote-mngquote-buy-auto-drvrinfo>
+        (handleUpdateSummaryForms)="
+          handleUpdateSummaryForms()
+        "></app-quote-mngquote-buy-auto-drvrinfo>
     </mat-step>
 
     <mat-step
       formGroupName="autoSummaryForms"
       [stepControl]="quoteAutoSteperForms.get('autoSummaryForms')!"
-      label="{{ 'sumary' | translate }}"
-    >
+      label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-auto-summary
         [quoteAutoSteperForms]="quoteAutoSteperForms"
         (EditEvent)="stepperIndexChange($event)"
-        (AcceptEvent)="Checkaccept($event)"
-      ></app-quote-mngquote-buy-auto-summary>
+        (AcceptEvent)="
+          Checkaccept($event)
+        "></app-quote-mngquote-buy-auto-summary>
     </mat-step>
 
     <mat-step
       formGroupName="autopaySummaryForms"
       [stepControl]="quoteAutoSteperForms.get('autopaySummaryForms')!"
-      label="{{ 'payment' | translate }}"
-    >
+      label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-auto-paysummary
-        [quoteAutoSteperForms]="quoteAutoSteperForms"
-      ></app-quote-mngquote-buy-auto-paysummary>
+        [quoteAutoSteperForms]="
+          quoteAutoSteperForms
+        "></app-quote-mngquote-buy-auto-paysummary>
     </mat-step>
   </mat-horizontal-stepper>
 </form>

@@ -1,25 +1,26 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PolicyMngpolicyViewbenfEditpopupComponent } from './policy-mngpolicy-viewbenf-editpopup.component';
+import { PolicyMngpolicyViewbenfEditpopupComponent } from "./policy-mngpolicy-viewbenf-editpopup.component";
 
-describe('PolicyMngpolicyViewbenfEditpopupComponent', () => {
+describe("PolicyMngpolicyViewbenfEditpopupComponent", () => {
   let component: PolicyMngpolicyViewbenfEditpopupComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewbenfEditpopupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PolicyMngpolicyViewbenfEditpopupComponent ]
-    })
-    .compileComponents();
+      declarations: [PolicyMngpolicyViewbenfEditpopupComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PolicyMngpolicyViewbenfEditpopupComponent);
+    fixture = TestBed.createComponent(
+      PolicyMngpolicyViewbenfEditpopupComponent
+    );
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

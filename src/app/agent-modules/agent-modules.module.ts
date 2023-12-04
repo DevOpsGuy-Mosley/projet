@@ -50,7 +50,7 @@ import { MatChipsModule } from "@angular/material/chips";
     DlgCommonPaymentComponent,
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
-    AgentCornerComponent
+    AgentCornerComponent,
   ],
 
   imports: [
@@ -72,10 +72,10 @@ import { MatChipsModule } from "@angular/material/chips";
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
-    })
+        deps: [HttpClient],
+      },
+    }),
   ],
-  providers: [CurrencyPipe, UserService, CookieService]
+  providers: [CurrencyPipe, UserService, CookieService],
 })
 export class AgentModulesModule {}

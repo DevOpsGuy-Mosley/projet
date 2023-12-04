@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteGetquoteProtectaStepperComponent } from './quote-getquote-protecta-stepper.component';
+import { QuoteGetquoteProtectaStepperComponent } from "./quote-getquote-protecta-stepper.component";
 
-describe('QuoteGetquoteProtectaStepperComponent', () => {
+describe("QuoteGetquoteProtectaStepperComponent", () => {
   let component: QuoteGetquoteProtectaStepperComponent;
   let fixture: ComponentFixture<QuoteGetquoteProtectaStepperComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteGetquoteProtectaStepperComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteGetquoteProtectaStepperComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteGetquoteProtectaStepperComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

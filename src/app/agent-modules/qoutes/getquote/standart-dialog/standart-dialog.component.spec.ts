@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { StandartDialogComponent } from './standart-dialog.component';
+import { StandartDialogComponent } from "./standart-dialog.component";
 
-describe('StandartDialogComponent', () => {
+describe("StandartDialogComponent", () => {
   let component: StandartDialogComponent;
   let fixture: ComponentFixture<StandartDialogComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ StandartDialogComponent ]
-    })
-    .compileComponents();
+      declarations: [StandartDialogComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('StandartDialogComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

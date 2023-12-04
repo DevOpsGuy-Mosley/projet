@@ -1,70 +1,63 @@
-.heading{
-    margin-top:0.2em;
-     font-family:'AllianzNeo-Semibold';
-     font-weight: 700;
-     font-size:25px;
-     text-align: center;
-   }
-   .sub_heading{
-     margin-top:1em;
-     margin-bottom:1em;
-     font-family:'AllianzNeo-Semibold';
-     font-weight: 700;
-     font-size: 14px;
-     text-align: center;
-   }
-   .genbtn {
-     color: white;
-     background-color: #017d8c;
-     margin-left: 7em;
-     margin-top: 30px;
-     height:33px !important;
-     font-size: 12px;
-     font-family:'AllianzNeo-Light';
-     overflow: hidden;
-     width:50%;
-     border-radius: .2em;
-  
-     
-   }
-  
-   ::ng-deep {
-     .mat-form-field .mat-form-field-flex {
-       background-color:transparent;       
-       font-family: 'AllianzNeo-Light';
-       font-weight:700; 
-       margin-top: .5em;
-       font-size: 13px;
-     } 
-     .mat-form-field-appearance-fill .mat-form-field-flex {
-       border-radius: 4px 4px 0 0 !important;
-       padding: 0.75em 0.75em 0 0 !important;
-   }
-  
-  
-  
-  
-  }
-  
-  .header {
-    color:#017d8c;
-    font-family: 'AllianzNeo-Semibold';
-    font-size:25px;
+.heading {
+  margin-top: 0.2em;
+  font-family: "AllianzNeo-Semibold";
+  font-weight: 700;
+  font-size: 25px;
+  text-align: center;
+}
+.sub_heading {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  font-family: "AllianzNeo-Semibold";
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+}
+.genbtn {
+  color: white;
+  background-color: #017d8c;
+  margin-left: 7em;
+  margin-top: 30px;
+  height: 33px !important;
+  font-size: 12px;
+  font-family: "AllianzNeo-Light";
+  overflow: hidden;
+  width: 50%;
+  border-radius: 0.2em;
+}
+
+::ng-deep {
+  .mat-form-field .mat-form-field-flex {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
     margin-top: 0.5em;
+    font-size: 13px;
   }
-  
-  .login-form {
-    max-width: 450px;
-    border-radius: 1em;
-    margin-bottom: 5em;
-    margin-top: 2em;
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    padding: 0.75em 0.75em 0 0 !important;
   }
- 
-  .sub_hdng{
-    margin-top:1em;
-     margin-bottom:1em;
-     font-family:'AllianzNeo-Light';
-     font-weight: 700;
-     font-size: 14px;
-     
-  }
+}
+
+.header {
+  color: #017d8c;
+  font-family: "AllianzNeo-Semibold";
+  font-size: 25px;
+  margin-top: 0.5em;
+}
+
+.login-form {
+  max-width: 450px;
+  border-radius: 1em;
+  margin-bottom: 5em;
+  margin-top: 2em;
+}
+
+.sub_hdng {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  font-family: "AllianzNeo-Light";
+  font-weight: 700;
+  font-size: 14px;
+}

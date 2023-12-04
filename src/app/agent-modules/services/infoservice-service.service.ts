@@ -13,66 +13,74 @@ import {
   SubmitAutoClaimInfo,
   SubmitClaimInfo,
   SubmitClaimInfoResp,
-  VechDetails
+  VechDetails,
 } from "../models/InfoServiceDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { Observable, map, shareReplay, tap } from "rxjs";
+import { Observable, map, shareReplay } from "rxjs";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class InfoserviceServiceService {
   infoServiceEndpoint = "api/InfoService";
 
-  constructor(private http: HttpClient, private apiService: ApiService) {}
+  constructor(
+    private http: HttpClient,
+    private apiService: ApiService
+  ) {}
 
   LifeClaimSubmit(vlue: SubmitClaimInfo) {
-    let urls = environment.serverUrl + "api/InfoService/SubmitClaimRequest";
-    let response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
+    const urls = environment.serverUrl + "api/InfoService/SubmitClaimRequest";
+    const response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
     return response;
   }
 
   ApaClaimSubmit(vlue: SubmitAPAClaimInfo) {
-    let urls = environment.serverUrl + "api/InfoService/SubmitClaimAPARequest";
-    let response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
+    const urls =
+      environment.serverUrl + "api/InfoService/SubmitClaimAPARequest";
+    const response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
     return response;
   }
 
   AutoClaimSubmit(vlue: SubmitAutoClaimInfo) {
-    let urls = environment.serverUrl + "api/InfoService/SubmitAutoClaimRequest";
-    let response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
+    const urls =
+      environment.serverUrl + "api/InfoService/SubmitAutoClaimRequest";
+    const response = this.http.post<SubmitClaimInfoResp>(urls, vlue);
     return response;
   }
 
   GetFaqInfo(vlue: FaqListParam) {
-    let urls = environment.serverUrl + "api/InfoService/GetFaqList";
-    let response = this.http.post<FaqDetailsRep>(urls, vlue);
+    const urls = environment.serverUrl + "api/InfoService/GetFaqList";
+    const response = this.http.post<FaqDetailsRep>(urls, vlue);
     return response;
   }
 
   QueriesList(vlue: QueriesListParam) {
-    let urls = environment.serverUrl + "api/InfoService/GetQueriesList";
-    let response = this.http.post<QueriesDetailsRep>(urls, vlue);
+    const urls = environment.serverUrl + "api/InfoService/GetQueriesList";
+    const response = this.http.post<QueriesDetailsRep>(urls, vlue);
     return response;
   }
 
   ClaimsList(vlue: ClaimsListParam) {
-    let urls = environment.serverUrl + "api/InfoService/GetClaimsList";
-    let response = this.http.post<ClaimDetailsRep>(urls, vlue);
+    const urls = environment.serverUrl + "api/InfoService/GetClaimsList";
+    const response = this.http.post<ClaimDetailsRep>(urls, vlue);
     return response;
   }
 
   VehicleList(value: GetVechDetailsParam): Observable<VechDetails> {
     return this.apiService
       ._post(`${this.infoServiceEndpoint}/VechDetails`, value)
-      .pipe(map((response: any) => response), shareReplay());
+      .pipe(
+        map((response: any) => response),
+        shareReplay()
+      );
   }
 
-  faqItems: string = "";
-  faqName: string = "";
-  contribution: string = "";
-  nocontribution: number;
-  amount: string;
+  faqItems = "";
+  faqName = "";
+  contribution = "";
+  nocontribution = 0;
+  amount = "";
 
   fn_gSetFaqItems(data: string) {
     this.faqItems = data;

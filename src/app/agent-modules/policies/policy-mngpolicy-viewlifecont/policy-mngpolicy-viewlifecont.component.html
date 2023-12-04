@@ -1,136 +1,205 @@
 <form [formGroup]="myFormViewLifeContract">
-    <div style="margin-left: 1.5em;margin-right: 1.5em;">
+  <div style="margin-left: 1.5em; margin-right: 1.5em">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color">
+          {{ "amt_at" | translate }} {{ this.date }}
+        </mat-label>
 
-        <div class="row m-0 flex-fill" style="background-color:transparent">
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="amountFormControl" />
+      </mat-form-field>
 
-            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'amt_at' | translate}} {{this.date}}
-                </mat-label>
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "no_contr" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="numofcontrbtnFormControl" />
+      </mat-form-field>
 
-                <input matInput class="color" readonly formControlName="amountFormControl">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "cont_no" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="contractnumFormControl" />
+      </mat-form-field>
 
-            </mat-form-field>
-
-            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-
-                   {{'no_contr' | translate}}
-                </mat-label>
-                <input matInput class="color" readonly formControlName="numofcontrbtnFormControl">
-
-            </mat-form-field>
-
-            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'cont_no' | translate}}
-                </mat-label>
-                <input matInput class="color" readonly formControlName="contractnumFormControl">
-
-            </mat-form-field>
-
-            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color" >
-                   {{'prdct_nme' | translate}}
-                </mat-label>
-                <input matInput class="color" readonly formControlName="productnameFormControl">
-
-            </mat-form-field>
-
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'status'| translate}}
-                </mat-label>
-                <input matInput class="color" [readonly]="this.status" formControlName="statusFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyStatus(this.status)">
-                {{'modify' |translate }}
-            </label>
-
-            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'optn_subs' | translate}}
-                </mat-label>
-                <input matInput class="color" readonly formControlName="optsubFormControl">
-
-            </mat-form-field>
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'deth_captl' | translate}}
-                </mat-label>
-                <input matInput class="color" [readonly]="this.deathmodify" formControlName="deathcapFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyDeathCapital(this.deathmodify)">
-                {{'modify' |translate }}
-            </label>
-
-            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                {{'annul_prem' | translate}}
-                </mat-label>
-                <input matInput class="color" readonly formControlName="annualpremiumFormControl">
-
-            </mat-form-field>
-
-
-
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color:transparent">
-
-
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                   {{'cntrbn' | translate}}
-                </mat-label>
-                <input matInput class="color" [readonly]="this.modify" #modifycontribn formControlName="contrbtnFormControl">
-
-            </mat-form-field>
-            <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyContribution(this.modify)">
-                {{'modify' |translate }}
-            </label>
-
-            <mat-form-field class="col-lg-2" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                    {{'periodcty' | translate}}
-                </mat-label>
-                <input matInput class="color" [readonly]="this.periodicitymodify" formControlName="periodicityFormControl">
-
-           </mat-form-field>
-             <label class="col-lg-1" style="color:#017d8c; font-family:'AllianzNeo-Light';font-size: 14px;font-weight:600;margin-top:2em;"
-            (click)="btnModifyPeriodicity(this.periodicitymodify)">
-                {{'modify' |translate }}
-            </label>
-
-            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-            {{'dt_o_subn' | translate }}
-                </mat-label>
-                <input matInput class="color" readonly formControlName="dateofsubFormControl">
-
-            </mat-form-field>
-
-            <mat-form-field class="col-lg-3" appearance="fill" [hideRequiredMarker]="hideRequired">
-                <mat-label class="color">
-                   {{'durn_o_cntrct' | translate}}
-                </mat-label>
-                <input matInput class="color" readonly formControlName="durationofcontractFormControl">
-
-            </mat-form-field>
-
-
-        </div>
-
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "prdct_nme" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="productnameFormControl" />
+      </mat-form-field>
     </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "status" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          [readonly]="this.status"
+          formControlName="statusFormControl" />
+      </mat-form-field>
+      <label
+        class="col-lg-1"
+        style="
+          color: #017d8c;
+          font-family: &quot;AllianzNeo-Light&quot;;
+          font-size: 14px;
+          font-weight: 600;
+          margin-top: 2em;
+        "
+        (click)="btnModifyStatus(this.status)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "optn_subs" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="optsubFormControl" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "deth_captl" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          [readonly]="this.deathmodify"
+          formControlName="deathcapFormControl" />
+      </mat-form-field>
+      <label
+        class="col-lg-1"
+        style="
+          color: #017d8c;
+          font-family: &quot;AllianzNeo-Light&quot;;
+          font-size: 14px;
+          font-weight: 600;
+          margin-top: 2em;
+        "
+        (click)="btnModifyDeathCapital(this.deathmodify)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "annul_prem" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="annualpremiumFormControl" />
+      </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "cntrbn" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          [readonly]="this.modify"
+          #modifycontribn
+          formControlName="contrbtnFormControl" />
+      </mat-form-field>
+      <label
+        class="col-lg-1"
+        style="
+          color: #017d8c;
+          font-family: &quot;AllianzNeo-Light&quot;;
+          font-size: 14px;
+          font-weight: 600;
+          margin-top: 2em;
+        "
+        (click)="btnModifyContribution(this.modify)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "periodcty" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          [readonly]="this.periodicitymodify"
+          formControlName="periodicityFormControl" />
+      </mat-form-field>
+      <label
+        class="col-lg-1"
+        style="
+          color: #017d8c;
+          font-family: &quot;AllianzNeo-Light&quot;;
+          font-size: 14px;
+          font-weight: 600;
+          margin-top: 2em;
+        "
+        (click)="btnModifyPeriodicity(this.periodicitymodify)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "dt_o_subn" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="dateofsubFormControl" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "durn_o_cntrct" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="durationofcontractFormControl" />
+      </mat-form-field>
+    </div>
+  </div>
 </form>

@@ -1,41 +1,41 @@
-import { handleMedicalExpensesCaculate } from '&app/@core/utils/handleMedicalExpensesCaculate';
+import { handleMedicalExpensesCaculate } from "&app/@core/utils/handleMedicalExpensesCaculate";
 import {
   InputsAPA,
   ApaQuoteCalcReq,
   ApaQuoteCalcResp,
   MEDICAL_EXPENSE,
-} from '&app/agent-modules/models/NonLifeQuoteDs';
-import { ViewapaQuoteResp } from '&app/agent-modules/models/QuotesDS';
+} from "&app/agent-modules/models/NonLifeQuoteDs";
+import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import {
   BuypolicyDocuments,
   ApaUnderwriter,
   Payment,
   InputApa,
   GetPolicyContractnoApaReq,
-} from '&app/agent-modules/models/subscriptionDS';
-import { QuoteServiceService } from '&app/agent-modules/services/quote-service.service';
-import { CurrencyPipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+} from "&app/agent-modules/models/subscriptionDS";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { CurrencyPipe } from "@angular/common";
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { FormGroup } from "@angular/forms";
 
 @Component({
-  selector: 'app-quote-mngquote-buy-apa-contdtls',
-  templateUrl: './quote-mngquote-buy-apa-contdtls.component.html',
-  styleUrls: ['./quote-mngquote-buy-apa-contdtls.component.scss'],
+  selector: "app-quote-mngquote-buy-apa-contdtls",
+  templateUrl: "./quote-mngquote-buy-apa-contdtls.component.html",
+  styleUrls: ["./quote-mngquote-buy-apa-contdtls.component.scss"],
 })
 export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() quoteApaSteperForms: FormGroup;
 
-  hideRequired: boolean = true;
+  hideRequired = true;
   buypolicyDocuments: BuypolicyDocuments = {
     files: [],
-    sign: '',
+    sign: "",
   };
   apaUnderwriter: ApaUnderwriter = {
-    categorySP: '',
-    classSP: '',
+    categorySP: "",
+    classSP: "",
     deathCapital: 0,
     disabilityCapital: 0,
     medicalFees: 0,
@@ -46,37 +46,37 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     accessoryCompany: 0,
     tax: 0,
     premiumPaid: 0,
-    effectiveDate: '',
-    endDate: '',
-    cotationNumber: '',
-    ageSouscripteur: '',
+    effectiveDate: "",
+    endDate: "",
+    cotationNumber: "",
+    ageSouscripteur: "",
   };
 
   payment: Payment = {
-    paymentID: '',
+    paymentID: "",
     amount: 0,
-    date: '',
-    status: '',
-    channelCode: '',
+    date: "",
+    status: "",
+    channelCode: "",
   };
 
   inputApa: InputApa = {
-    email: '',
+    email: "",
     payment: this.payment,
     apaUnderwriter: this.apaUnderwriter,
-    sign: '',
-    typeBeneficiaire: '',
+    sign: "",
+    typeBeneficiaire: "",
     beneficiaries: [],
-    codeAgent: '',
+    codeAgent: "",
   };
 
   apinamerq: GetPolicyContractnoApaReq = {
-    customerEmail: '',
-    productCode: '',
+    customerEmail: "",
+    productCode: "",
     subscriptionProductType: 0,
     buypolicyDocuments: this.buypolicyDocuments,
     inputAPA: this.inputApa,
-    quoteid: '',
+    quoteid: "",
   };
 
   inputsAPA: InputsAPA = {
@@ -84,20 +84,20 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     deathCapital: 0,
     disabilityCapital: 0,
     medicalFees: 0,
-    email: '',
-    effectiveDate: '',
-    mainActivity: '',
+    email: "",
+    effectiveDate: "",
+    mainActivity: "",
     sportPratice: false,
     manualWork: false,
     historiqueCouverture: false,
     resiliationContrat: false,
-    raisonresiliation: '',
-    dateofBirth: '',
+    raisonresiliation: "",
+    dateofBirth: "",
   };
 
   apaQuoteCalcReq: ApaQuoteCalcReq = {
-    customerEmail: '',
-    agentEmail: '',
+    customerEmail: "",
+    agentEmail: "",
     inputsAPAObj: this.inputsAPA,
   };
 
@@ -111,40 +111,39 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.viewapaQuoteResp = this.quoteservice.getApaQuoteDetails();
-   this.handleInitialContractInfoForms()
-
+    this.viewapaQuoteResp = this.quoteservice.getApaQuoteDetails()!;
+    this.handleInitialContractInfoForms();
   }
 
-  handleInitialContractInfoForms(){
-    let manualwork: string = '';
+  handleInitialContractInfoForms() {
+    let manualwork = "";
     if (
       this.viewapaQuoteResp?.apaquoteValuesObj?.apaQuoteCalcReqObj?.inputsAPAObj
         .manualWork == false
     ) {
-      manualwork = 'No';
+      manualwork = "No";
     }
     if (
       this.viewapaQuoteResp?.apaquoteValuesObj?.apaQuoteCalcReqObj?.inputsAPAObj
         .manualWork == true
     ) {
-      manualwork = 'Yes';
+      manualwork = "Yes";
     }
 
     if (
       this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
     ) {
-      this.quoteApaSteperForms.get('contractInfoForms')?.patchValue(
+      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue(
         {
           amtFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -154,17 +153,17 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     if (
       this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathCapital
     ) {
-      this.quoteApaSteperForms.get('contractInfoForms')?.patchValue(
+      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue(
         {
           deathFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathCapital
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -175,17 +174,17 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
       this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
         .disabilityCapital
     ) {
-      this.quoteApaSteperForms.get('contractInfoForms')?.patchValue(
+      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue(
         {
           disabilityFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.disabilityCapital
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
@@ -195,27 +194,27 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     if (
       this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathPremium
     ) {
-      this.quoteApaSteperForms.get('contractInfoForms')?.patchValue(
+      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue(
         {
           totcostFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathPremium
               .toString()
-              .replace(/\D/g, '')
-              .replace(/^ +/, ''),
-            'CAD',
-            '',
-            '1.0-0',
-            'fr'
+              .replace(/\D/g, "")
+              .replace(/^ +/, ""),
+            "CAD",
+            "",
+            "1.0-0",
+            "fr"
           ),
         },
         { emitEvent: false }
       );
     }
 
-    this.quoteApaSteperForms.get('contractInfoForms')?.patchValue({
+    this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
       actFormControl:
-        this.viewapaQuoteResp?.apaquoteValuesObj?.apaQuoteCalcReqObj?.inputsAPAObj
-          .mainActivity,
+        this.viewapaQuoteResp?.apaquoteValuesObj?.apaQuoteCalcReqObj
+          ?.inputsAPAObj.mainActivity,
       manualworkFormControl: manualwork,
       effdateFormControl:
         this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
@@ -225,48 +224,47 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     });
   }
 
-  onDeathMontChange(deathMontValue:string) {
-    const deathMontValueToNumber =Number(deathMontValue)
+  onDeathMontChange(deathMontValue: string) {
+    const deathMontValueToNumber = Number(deathMontValue);
 
     const medicalExpensesCaculateValue = handleMedicalExpensesCaculate(
       deathMontValueToNumber,
-     MEDICAL_EXPENSE.PERCENTAGE
+      MEDICAL_EXPENSE.PERCENTAGE
     );
 
-    this.quoteApaSteperForms.get('contractInfoForms')?.patchValue({
+    this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
       disabilityFormControl: this.currencypipe.transform(
-        deathMontValue.toString().replace(/\D/g, '').replace(/^ +/, ''),
-        'CAD',
-        '',
-        '1.0-0',
-        'fr'
+        deathMontValue.toString().replace(/\D/g, "").replace(/^ +/, ""),
+        "CAD",
+        "",
+        "1.0-0",
+        "fr"
       ),
     });
 
-    if(deathMontValueToNumber >= MEDICAL_EXPENSE.MAX_AMOUNT){
-      this.quoteApaSteperForms.get('contractInfoForms')?.patchValue({
+    if (deathMontValueToNumber >= MEDICAL_EXPENSE.MAX_AMOUNT) {
+      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
         totcostFormControl: this.currencypipe.transform(
-          MEDICAL_EXPENSE.MAX_AMOUNT
-            .toString()
-            .replace(/\D/g, '')
-            .replace(/^ +/, ''),
-          'CAD',
-          '',
-          '1.0-0',
-          'fr'
+          MEDICAL_EXPENSE.MAX_AMOUNT.toString()
+            .replace(/\D/g, "")
+            .replace(/^ +/, ""),
+          "CAD",
+          "",
+          "1.0-0",
+          "fr"
         ),
       });
-    }else{
-      this.quoteApaSteperForms.get('contractInfoForms')?.patchValue({
+    } else {
+      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
         totcostFormControl: this.currencypipe.transform(
           medicalExpensesCaculateValue
             .toString()
-            .replace(/\D/g, '')
-            .replace(/^ +/, ''),
-          'CAD',
-          '',
-          '1.0-0',
-          'fr'
+            .replace(/\D/g, "")
+            .replace(/^ +/, ""),
+          "CAD",
+          "",
+          "1.0-0",
+          "fr"
         ),
       });
     }

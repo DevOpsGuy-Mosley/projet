@@ -1,45 +1,41 @@
 h4 {
+  font-family: "AllianzNeo-Light";
+  font-weight: 700;
+  font-size: 16px;
+}
 
-    font-family:'AllianzNeo-Light';
-    font-weight: 700;
-    font-size: 16px;
-  }
+p {
+  font-family: "AllianzNeo-Light";
+  font-weight: 700;
+  font-size: 14px;
+}
 
-  p{
+.cancelbtn {
+  color: white;
+  background-color: #017d8c;
+  // margin-left: 80em;
+  margin-top: 30px;
+  height: 33px !important;
+  font-size: 12px;
+  font-family: "AllianzNeo-Light";
+  overflow: hidden;
+  width: 12%;
+}
 
-    font-family:'AllianzNeo-Light';
-    font-weight: 700;
-    font-size: 14px;
-  }
+.confirmbtn {
+  background-color: #017d8c;
+  color: white;
+  margin-left: 2em;
+  margin-top: 30px;
+  height: 33px !important;
+  font-size: 12px;
+  font-family: "AllianzNeo-Light";
+  overflow: hidden;
+  width: 12%;
+}
 
-  .cancelbtn {
-    color: white;
-    background-color: #017d8c;
-    // margin-left: 80em;
-    margin-top: 30px;
-    height:33px !important;
-    font-size: 12px;
-    font-family:'AllianzNeo-Light';
-    overflow: hidden;
-    width:12%;
-  }
-
-  .confirmbtn {
-      background-color: #017d8c;
-      color: white;
-      margin-left:2em;
-      margin-top: 30px;
-      height:33px !important;
-      font-size: 12px;
-      font-family:'AllianzNeo-Light';
-      overflow: hidden;
-      width:12%;
-
-  }
-
-  .list_style{
-    font-family: 'AllianzNeo-Light';
-    font-weight: 700;
-    font-size: 13px;
-
-  }
+.list_style {
+  font-family: "AllianzNeo-Light";
+  font-weight: 700;
+  font-size: 13px;
+}

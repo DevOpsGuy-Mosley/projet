@@ -1,20 +1,15 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component } from "@angular/core";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-product-brochure-view-azsolidas-popupone',
-  templateUrl: './product-brochure-view-azsolidas-popupone.component.html',
-  styleUrls: ['./product-brochure-view-azsolidas-popupone.component.scss']
+  selector: "app-product-brochure-view-azsolidas-popupone",
+  templateUrl: "./product-brochure-view-azsolidas-popupone.component.html",
+  styleUrls: ["./product-brochure-view-azsolidas-popupone.component.scss"],
 })
-export class ProductBrochureViewAzsolidasPopuponeComponent implements OnInit {
+export class ProductBrochureViewAzsolidasPopuponeComponent {
+  constructor(private dialog: MatDialogRef<any>) {}
 
-  constructor(private dialog:MatDialogRef<any>) { }
-
-  ngOnInit(): void {
-  }
-  onClose(){
-    this.dialog.close(ProductBrochureViewAzsolidasPopuponeComponent)
+  onClose() {
+    this.dialog.close(ProductBrochureViewAzsolidasPopuponeComponent);
   }
 }
-
-

@@ -1,69 +1,62 @@
+.header {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: 1em;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: "AllianzNeo-Bold";
+  color: #000000;
+}
 
-
-  .header {
-    margin-top: 1em;
-    margin-bottom: 1em;
-    margin-left: 1em;
-    font-weight:700;
-    font-size: 14px;
-    font-family:'AllianzNeo-Bold';
-    color:#000000;
-      }
-
-  .list_style{
-    font-family: 'AllianzNeo-Light';
-    font-weight: 700;
-    font-size: 13px;
-
-
-  }
-  ::ng-deep{
-    .mat-form-field-appearance-fill .mat-form-field-flex {
-      border-radius: 4px 4px 0 0 !important;
-      padding: 0.75em 0.75em 0 0 !important;
+.list_style {
+  font-family: "AllianzNeo-Light";
+  font-weight: 700;
+  font-size: 13px;
+}
+::ng-deep {
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    padding: 0.75em 0.75em 0 0 !important;
   }
 
   .mat-form-field .mat-form-field-flex {
-    background-color:transparent;  
-  
-    font-family: 'AllianzNeo-Light';
-    font-weight:700; 
-    margin-top: .5em;
+    background-color: transparent;
+
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
     font-size: 13px;
-  } 
+  }
   .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-    background-color: transparent; 
-   
-}
-  .mat-select-arrow{
-      border:none !important;
-  }  
+    background-color: transparent;
+  }
+  .mat-select-arrow {
+    border: none !important;
+  }
   .mat-toolbar-single-row {
-    background-color:transparent;       
-    font-family: 'AllianzNeo-Light';
-    font-weight:700; 
-    margin-top: .5em;
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
     font-size: 13px;
     height: 0.5em;
   }
-
-  }
-  #fileControlInput {
-    position: absolute;
-    cursor: pointer;
-    z-index: 10;
-    opacity: 0;
-    height: 100%;
-    width: 100%;
-    left: 0px;
-    top: 0px;
+}
+#fileControlInput {
+  position: absolute;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+  left: 0px;
+  top: 0px;
 }
 
 .submitbtn {
   background-color: #017d8c;
   color: white;
-  font-family: 'AllianzNeo-Light';
-  height:33px !important;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
   font-size: 12px;
 }
-

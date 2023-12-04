@@ -1,50 +1,43 @@
 .header {
-    margin-top: 1em;
-    margin-bottom: 1em;
-    font-weight:700;
-    font-size: 14px;
-    font-family:'AllianzNeo-Bold';
-    color:#000000;
-      }
-      
-    
-    .color{
-        color:#000000;
-    }
+  margin-top: 1em;
+  margin-bottom: 1em;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: "AllianzNeo-Bold";
+  color: #000000;
+}
 
-    .coloramount {
-      color:#417505;
-      font-size: 16px;
-      font-family: AllianzNeo-Bold;
-    }
+.color {
+  color: #000000;
+}
 
-    .label{
-      margin-top: 1em;
-      font-weight:700;
-      font-size: 14px;
-      padding-left: 2em;
-      font-family:'AllianzNeo-Bold';
-      color: #017d8c;  
+.coloramount {
+  color: #417505;
+  font-size: 16px;
+  font-family: AllianzNeo-Bold;
+}
+
+.label {
+  margin-top: 1em;
+  font-weight: 700;
+  font-size: 14px;
+  padding-left: 2em;
+  font-family: "AllianzNeo-Bold";
+  color: #017d8c;
+}
+
+::ng-deep {
+  .mat-form-field .mat-form-field-flex {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
+    font-size: 13px;
   }
-    
-
-
-    ::ng-deep {
-        .mat-form-field .mat-form-field-flex {
-          background-color:transparent;       
-          font-family: 'AllianzNeo-Light';
-          font-weight:700; 
-          margin-top: .5em;
-          font-size: 13px;
-        } 
-        .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-          background-color: transparent; 
-         
-    }
-        .mat-select-arrow{
-            border:none !important;
-        }  
-
-   
-        
-    }
+  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+    background-color: transparent;
+  }
+  .mat-select-arrow {
+    border: none !important;
+  }
+}

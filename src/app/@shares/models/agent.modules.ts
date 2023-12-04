@@ -1,21 +1,21 @@
 export interface Agent {
-active:boolean
-agence:Agence
-codeaalis: string
-codeabs:number 
-codearchipel:string 
-codedp: string
-creation: string
-email:string 
-id:number
-lastUpdate: string
-nameagent:string
-nomPS: string
-phone:string 
-synchronisation: string
-synchronisationStatus: boolean
-toSynchronise: boolean
-typeAgent:string 
+  active: boolean;
+  agence: Agence;
+  codeaalis: string;
+  codeabs: number;
+  codearchipel: string;
+  codedp: string;
+  creation: string;
+  email: string;
+  id: number;
+  lastUpdate: string;
+  nameagent: string;
+  nomPS: string;
+  phone: string;
+  synchronisation: string;
+  synchronisationStatus: boolean;
+  toSynchronise: boolean;
+  typeAgent: string;
 }
 
 export interface Agence {

@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteGetquoteAutoViewquoteComponent } from './quote-getquote-auto-viewquote.component';
+import { QuoteGetquoteAutoViewquoteComponent } from "./quote-getquote-auto-viewquote.component";
 
-describe('QuoteGetquoteAutoViewquoteComponent', () => {
+describe("QuoteGetquoteAutoViewquoteComponent", () => {
   let component: QuoteGetquoteAutoViewquoteComponent;
   let fixture: ComponentFixture<QuoteGetquoteAutoViewquoteComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteGetquoteAutoViewquoteComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteGetquoteAutoViewquoteComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteGetquoteAutoViewquoteComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

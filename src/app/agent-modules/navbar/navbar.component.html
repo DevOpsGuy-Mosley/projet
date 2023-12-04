@@ -1,7 +1,6 @@
 <div
   class="row m-0 flex-fill"
-  style="background-color: transparent; overflow: hidden"
->
+  style="background-color: transparent; overflow: hidden">
   <mat-nav-list style="overflow: hidden">
     <div class="logo">
       <img src="assets/images/diapazon_logo.svg" />
@@ -13,12 +12,10 @@
         mat-list-item
         routerLink="/Dashboard"
         routerLinkActive="list-item-active"
-        hideToggle
-      >
+        hideToggle>
         <img
           src="assets/images/menu_dashboard.svg"
-          style="margin-right: 15px"
-        />
+          style="margin-right: 15px" />
         {{ "dashboard" | translate }}
       </a>
       <mat-expansion-panel class="mat-elevation-z0">
@@ -26,8 +23,7 @@
           <mat-panel-title>
             <img
               src="assets/images/menu_cust_zone.svg"
-              style="margin-right: 15px"
-            />
+              style="margin-right: 15px" />
             <a routerLink="/CustomerZone" routerLinkActive="list-item-active">
               {{ "cust_zone" | translate }}
             </a>
@@ -37,30 +33,26 @@
           mat-list-item
           routerLink="/CustomerZone/Customer"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "search_cust" | translate }}
         </a>
         <a
           mat-list-item
           routerLink="/CustomerZone/Queries"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "queries" | translate }}
         </a>
         <a
           mat-list-item
           routerLink="/CustomerZone/ChangeRequests"
-          routerLinkActive="list-item-active"
-        >
+          routerLinkActive="list-item-active">
           {{ "change_req" | translate }}
         </a>
         <a
           mat-list-item
           routerLink="/CustomerZone/GenerateDocuments"
-          routerLinkActive="list-item-active"
-        >
+          routerLinkActive="list-item-active">
           {{ "gen_doc" | translate }}
         </a>
       </mat-expansion-panel>
@@ -70,13 +62,11 @@
           <mat-panel-title>
             <img
               src="assets\images\menu_payment.svg"
-              style="margin-right: 15px"
-            />
+              style="margin-right: 15px" />
             <a
               routerLink="/Payment"
               routerLinkActive="list-item-active"
-              class="inactive"
-            >
+              class="inactive">
               {{ "pymnt" | translate }}
             </a>
           </mat-panel-title>
@@ -85,8 +75,7 @@
           mat-list-item
           routerLink="/Payment/PayAtAgent"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "pay_agent" | translate }}
         </a>
 
@@ -100,13 +89,11 @@
           <mat-panel-title>
             <img
               src="assets/images/menu_products.svg"
-              style="margin-right: 15px"
-            />
+              style="margin-right: 15px" />
             <a
               routerLink="/Products"
               routerLinkActive="list-item-active"
-              class="inactive"
-            >
+              class="inactive">
               {{ "prdt" | translate }}
             </a>
           </mat-panel-title>
@@ -115,16 +102,14 @@
           mat-list-item
           routerLink="/Products/Brochureware"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "brochure" | translate }}
         </a>
         <a
           mat-list-item
           routerLink="/Products/product-benefits"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "benefts" | translate }}
         </a>
 
@@ -138,13 +123,11 @@
           <mat-panel-title>
             <img
               src="assets/images/menu_quotes.svg"
-              style="margin-right: 15px"
-            />
+              style="margin-right: 15px" />
             <a
               routerLink="/Quotes"
               routerLinkActive="list-item-active"
-              class="inactive"
-            >
+              class="inactive">
               {{ "quots" | translate }}
             </a>
           </mat-panel-title>
@@ -153,16 +136,14 @@
           mat-list-item
           routerLink="/Quotes/GetQuote"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "get_quot" | translate }}
         </a>
         <a
           mat-list-item
           routerLink="/Quotes/ManageQuotes"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "mnge_quot" | translate }}
         </a>
       </mat-expansion-panel>
@@ -173,13 +154,11 @@
           <mat-panel-title>
             <img
               src="assets/images/menu_policies.svg"
-              style="margin-right: 15px"
-            />
+              style="margin-right: 15px" />
             <a
               routerLink="/Policies"
               routerLinkActive="list-item-active"
-              class="inactive"
-            >
+              class="inactive">
               {{ "policies" | translate }}
             </a>
           </mat-panel-title>
@@ -188,8 +167,7 @@
           mat-list-item
           routerLink="/Policies/ManagePolicies"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "mng_policies" | translate }}
         </a>
       </mat-expansion-panel>
@@ -200,13 +178,11 @@
           <mat-panel-title>
             <img
               src="assets/images/punctual_payment.svg"
-              style="margin-right: 15px"
-            />
+              style="margin-right: 15px" />
             <a
               routerLink="/PunctualPayment"
               routerLinkActive="list-item-active"
-              class="inactive"
-            >
+              class="inactive">
               {{ "punctl_pay" | translate }}
             </a>
           </mat-panel-title>
@@ -215,8 +191,7 @@
           mat-list-item
           routerLink="/PunctualPayment/PayforThirdParty"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "pay_thirdparty" | translate }}
         </a>
       </mat-expansion-panel>
@@ -242,12 +217,10 @@
         routerLink="/Leads"
         routerLinkActive="list-item-active"
         hideToggle
-        class="inactive"
-      >
+        class="inactive">
         <img
           src="assets\images\leads.svg"
-          style="margin-right: 14px; margin-left: 0.5em"
-        />
+          style="margin-right: 14px; margin-left: 0.5em" />
         {{ "leads" | translate }}
       </a>
 
@@ -257,13 +230,11 @@
           <mat-panel-title style="color: #065059">
             <img
               src="assets/images/menu_agents_corner.svg"
-              style="margin-right: 15px"
-            />
+              style="margin-right: 15px" />
             <a
               routerLink=""
               routerLinkActive="list-item-active"
-              class="inactive"
-            >
+              class="inactive">
               {{ "agent_corner" | translate }}
             </a>
           </mat-panel-title>
@@ -272,32 +243,28 @@
           mat-list-item
           routerLink="/AgentCorner/ConnectionRequest"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "conct_req" | translate }}
         </a>
         <a
           mat-list-item
           routerLink="/AgentCorner/PaymentCollection"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "payclct" | translate }}
         </a>
         <a
           mat-list-item
           routerLink="/AgentCorner/ManageNotifications"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "mngnotify" | translate }}
         </a>
         <a
           mat-list-item
           routerLink="/AgentCorner/CustomerMeetings"
           routerLinkActive="list-item-active"
-          class="inactive"
-        >
+          class="inactive">
           {{ "cust_mtg" | translate }}
         </a>
       </mat-expansion-panel>
@@ -308,19 +275,14 @@
           <mat-panel-title>
             <img
               src="assets/images/menu_admin.svg"
-              style="margin-right: 15px"
-            />
+              style="margin-right: 15px" />
             {{ "admin" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <a mat-list-item routerLinkActive="list-item-active" class="inactive">
           {{ "admin" | translate }}
           <mat-chip
-            style="
-              border-radius: 20px;
-              font-size: 0.7em;
-              padding: 0.3em;
-            "
+            style="border-radius: 20px; font-size: 0.7em; padding: 0.3em"
             color="primary"
             >Pas Disponible</mat-chip
           >
@@ -332,8 +294,7 @@
         routerLink="/FAQ"
         routerLinkActive="list-item-active"
         hideToggle
-        class="inactive"
-      >
+        class="inactive">
         <img src="assets/images/menu_faq.svg" style="margin-right: 15px" />
         {{ "faq" | translate }}
       </a>

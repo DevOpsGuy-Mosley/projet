@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ClaimMngclaimInitactiveStprComponent } from './claim-mngclaim-initactive-stpr.component';
+import { ClaimMngclaimInitactiveStprComponent } from "./claim-mngclaim-initactive-stpr.component";
 
-describe('ClaimMngclaimInitactiveStprComponent', () => {
+describe("ClaimMngclaimInitactiveStprComponent", () => {
   let component: ClaimMngclaimInitactiveStprComponent;
   let fixture: ComponentFixture<ClaimMngclaimInitactiveStprComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ClaimMngclaimInitactiveStprComponent ]
-    })
-    .compileComponents();
+      declarations: [ClaimMngclaimInitactiveStprComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('ClaimMngclaimInitactiveStprComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

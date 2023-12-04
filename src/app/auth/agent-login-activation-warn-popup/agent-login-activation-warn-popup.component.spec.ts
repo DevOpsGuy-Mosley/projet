@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { AgentLoginActivationWarnPopupComponent } from './agent-login-activation-warn-popup.component';
+import { AgentLoginActivationWarnPopupComponent } from "./agent-login-activation-warn-popup.component";
 
-describe('AgentLoginActivationWarnPopupComponent', () => {
+describe("AgentLoginActivationWarnPopupComponent", () => {
   let component: AgentLoginActivationWarnPopupComponent;
   let fixture: ComponentFixture<AgentLoginActivationWarnPopupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AgentLoginActivationWarnPopupComponent ]
-    })
-    .compileComponents();
+      declarations: [AgentLoginActivationWarnPopupComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('AgentLoginActivationWarnPopupComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

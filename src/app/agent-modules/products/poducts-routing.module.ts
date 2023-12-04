@@ -15,22 +15,22 @@ const routes: Routes = [
         loadChildren: () =>
           import("./brochureware/brochureware.module").then(
             m => m.BrochurewareModule
-          )
+          ),
       },
       {
         path: "product-benefits",
-        component: ProductBenefitsComponent
+        component: ProductBenefitsComponent,
       },
       {
         path: "product-benefits-azetudes",
-        component: ProductBenefitsAzetudesComponent
-      }
-    ]
-  }
+        component: ProductBenefitsAzetudesComponent,
+      },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class ProductsModulesRoutingModule {}

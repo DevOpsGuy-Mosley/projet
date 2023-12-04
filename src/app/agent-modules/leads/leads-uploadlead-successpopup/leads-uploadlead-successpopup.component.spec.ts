@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { LeadsUploadleadSuccesspopupComponent } from './leads-uploadlead-successpopup.component';
+import { LeadsUploadleadSuccesspopupComponent } from "./leads-uploadlead-successpopup.component";
 
-describe('LeadsUploadleadSuccesspopupComponent', () => {
+describe("LeadsUploadleadSuccesspopupComponent", () => {
   let component: LeadsUploadleadSuccesspopupComponent;
   let fixture: ComponentFixture<LeadsUploadleadSuccesspopupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LeadsUploadleadSuccesspopupComponent ]
-    })
-    .compileComponents();
+      declarations: [LeadsUploadleadSuccesspopupComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('LeadsUploadleadSuccesspopupComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

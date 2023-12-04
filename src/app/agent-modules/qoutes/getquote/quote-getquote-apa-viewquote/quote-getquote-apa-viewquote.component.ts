@@ -1,5 +1,5 @@
-import { UserService } from '&app/@core/services/user-service';
-import { CustomerInfos, CustomerShareService, UserModule } from '&app/@shares';
+import { UserService } from "&app/@core/services/user-service";
+import { CustomerInfos, CustomerShareService, UserModule } from "&app/@shares";
 import {
   InputsAPA,
   ApaQuoteCalcReq,
@@ -7,18 +7,18 @@ import {
   TarificateurAPA,
   SaveApaQuoteCalcValuesReq,
   SaveApaQuoteCalcValuesResp,
-} from '&app/agent-modules/models/NonLifeQuoteDs';
-import { NonlifequotecalcapaServiceService } from '&app/agent-modules/services/nonlifequotecalcapa-service.service';
-import { CurrencyPipe } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { QuoteGetquoteSuccesspopupComponent } from '../quote-getquote-successpopup/quote-getquote-successpopup.component';
+} from "&app/agent-modules/models/NonLifeQuoteDs";
+import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
+import { CurrencyPipe } from "@angular/common";
+import { Component, Input, OnInit } from "@angular/core";
+import { FormGroup } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 
 @Component({
-  selector: 'app-quote-getquote-apa-viewquote',
-  templateUrl: './quote-getquote-apa-viewquote.component.html',
-  styleUrls: ['./quote-getquote-apa-viewquote.component.scss'],
+  selector: "app-quote-getquote-apa-viewquote",
+  templateUrl: "./quote-getquote-apa-viewquote.component.html",
+  styleUrls: ["./quote-getquote-apa-viewquote.component.scss"],
 })
 export class QuoteGetquoteApaViewquoteComponent implements OnInit {
   inputsAPA: InputsAPA = {
@@ -26,27 +26,26 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     deathCapital: 0,
     disabilityCapital: 0,
     medicalFees: 0,
-    email: '',
-    effectiveDate: '',
-    mainActivity: '',
+    email: "",
+    effectiveDate: "",
+    mainActivity: "",
     sportPratice: false,
     manualWork: false,
     historiqueCouverture: false,
     resiliationContrat: false,
-    raisonresiliation: '',
-    dateofBirth: '',
+    raisonresiliation: "",
+    dateofBirth: "",
   };
 
   apaQuoteCalcReq: ApaQuoteCalcReq = {
-    customerEmail: '',
-    agentEmail: '',
+    customerEmail: "",
+    agentEmail: "",
     inputsAPAObj: this.inputsAPA,
   };
 
-
   tarificateurAPA: TarificateurAPA = {
-    categorySP: '',
-    classSP: '',
+    categorySP: "",
+    classSP: "",
     deathCapital: 0,
     disabilityCapital: 0,
     medicalFees: 0,
@@ -57,14 +56,14 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     accessoryCompany: 0,
     tax: 0,
     premiumPaid: 0,
-    effectiveDate: '',
-    endDate: '',
-    cotationNumber: '',
-    ageSouscripteur: '',
+    effectiveDate: "",
+    endDate: "",
+    cotationNumber: "",
+    ageSouscripteur: "",
   };
 
   saveApaQuoteCalcValuesReq: SaveApaQuoteCalcValuesReq = {
-    customerEmail: '',
+    customerEmail: "",
     tarificateurAPAObj: this.tarificateurAPA,
     apaQuoteCalcReqObj: this.apaQuoteCalcReq,
   };
@@ -74,44 +73,44 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
   agentDtls: UserModule;
   customer: CustomerInfos;
   apaQuoteCalcResp: ApaQuoteCalcResp;
-  @Input() quoteApaForms:FormGroup
-  isSubmitedLoading: boolean = false;
+  @Input() quoteApaForms: FormGroup;
+  isSubmitedLoading = false;
 
   constructor(
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
     private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
     private userService: UserService,
-    private dialog: MatDialog,
+    private dialog: MatDialog
   ) {}
 
-   ngOnInit() {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
     this.getCustomerSubscript();
-   }
+  }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
+    this.customerShareService.getCustomer().subscribe(currentCustomer => {
       this.customer = currentCustomer;
     });
   }
 
-   onView() {
+  onView() {
     setTimeout(async () => {
       this.apaQuoteCalcResp = await this.nonlifeapaservice.getAPASubDetails();
 
       if (this.apaQuoteCalcResp.premiumPaid) {
-        this.quoteApaForms.get('quoteApaViewFroms')?.patchValue(
+        this.quoteApaForms.get("quoteApaViewFroms")?.patchValue(
           {
             premiumFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.premiumPaid
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -119,17 +118,17 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.deathCapital) {
-        this.quoteApaForms.get('quoteApaViewFroms')?.patchValue(
+        this.quoteApaForms.get("quoteApaViewFroms")?.patchValue(
           {
             deathFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.deathCapital
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -137,17 +136,17 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.disabilityCapital) {
-        this.quoteApaForms.get('quoteApaViewFroms')?.patchValue(
+        this.quoteApaForms.get("quoteApaViewFroms")?.patchValue(
           {
             disabilityFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.disabilityCapital
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
@@ -155,32 +154,32 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.medicalFees) {
-        this.quoteApaForms.get('quoteApaViewFroms')?.patchValue(
+        this.quoteApaForms.get("quoteApaViewFroms")?.patchValue(
           {
             medicalFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.medicalFees
                 .toString()
-                .replace(/\D/g, '')
-                .replace(/^ +/, ''),
-              'CAD',
-              '',
-              '1.0-0',
-              'fr'
+                .replace(/\D/g, "")
+                .replace(/^ +/, ""),
+              "CAD",
+              "",
+              "1.0-0",
+              "fr"
             ),
           },
           { emitEvent: false }
         );
       }
 
-      this.quoteApaForms.get('quoteApaViewFroms')?.patchValue({
-        productFormControl: 'AZ APA',
+      this.quoteApaForms.get("quoteApaViewFroms")?.patchValue({
+        productFormControl: "AZ APA",
         effdateFormControl: this.apaQuoteCalcResp.effectiveDate,
         enddateFormControl: this.apaQuoteCalcResp.endDate,
       });
     }, 1);
   }
 
-   saveQuote() {
+  saveQuote() {
     this.isSubmitedLoading = true;
     this.saveApaQuoteCalcValuesReq = this.nonlifeapaservice.getSaveQuote();
     this.apaQuoteCalcResp = this.nonlifeapaservice.getAPASubDetails();
@@ -188,27 +187,25 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.agentEmail =
       this.agentDtls.nameid;
 
-    this.saveApaQuoteCalcValuesReq.customerEmail = this.customer.emailID || '';
+    this.saveApaQuoteCalcValuesReq.customerEmail = this.customer.emailID || "";
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail =
-      this.customer.emailID || '';
-    
-       this.nonlifeapaservice.NonLifeQuoteCalcApaSave(
-        this.saveApaQuoteCalcValuesReq
-      )
-    .subscribe( (data) => {
-      this.saveApaQuoteCalcValuesResp = data;
-      if (this.saveApaQuoteCalcValuesResp.apiStatus) {
-        this.customerShareService.setCustomer({
-          emailID: '',
-          firstName: '',
-          lastName: '',
-          phoneNumber: '',
-          dateofBirth: '',
-        });
-        this.isSubmitedLoading = false;
-        this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-      }
-    });
-  }
+      this.customer.emailID || "";
 
+    this.nonlifeapaservice
+      .NonLifeQuoteCalcApaSave(this.saveApaQuoteCalcValuesReq)
+      .subscribe(data => {
+        this.saveApaQuoteCalcValuesResp = data;
+        if (this.saveApaQuoteCalcValuesResp.apiStatus) {
+          this.customerShareService.setCustomer({
+            emailID: "",
+            firstName: "",
+            lastName: "",
+            phoneNumber: "",
+            dateofBirth: "",
+          });
+          this.isSubmitedLoading = false;
+          this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+        }
+      });
+  }
 }

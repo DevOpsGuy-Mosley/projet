@@ -3,7 +3,7 @@ export interface UserModule {
   nameagent: string;
   nameid: string;
   typeAgent: string;
-  codedp:string;
+  codedp: string;
 }
 
 export interface customer {
@@ -30,14 +30,13 @@ export interface CustomerInfos {
   firstName: string;
   lastName: string;
   phoneNumber: string;
- dateofBirth:string
-
+  dateofBirth: string;
 }
 
 export enum Status {
-  INTERESTED = 'Interested',
-  WAINTING = 'Waiting',
-  REFLECTING = 'Reflecting',
-  ABANDONED = 'Abandoned',
-  NO_INTERESTED = 'Not Interested',
+  INTERESTED = "Interested",
+  WAINTING = "Waiting",
+  REFLECTING = "Reflecting",
+  ABANDONED = "Abandoned",
+  NO_INTERESTED = "Not Interested",
 }

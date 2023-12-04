@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { QuoteMngquoteBuyAutoDeclarationComponent } from './quote-mngquote-buy-auto-declaration.component';
+import { QuoteMngquoteBuyAutoDeclarationComponent } from "./quote-mngquote-buy-auto-declaration.component";
 
-describe('QuoteMngquoteBuyAutoDeclarationComponent', () => {
+describe("QuoteMngquoteBuyAutoDeclarationComponent", () => {
   let component: QuoteMngquoteBuyAutoDeclarationComponent;
   let fixture: ComponentFixture<QuoteMngquoteBuyAutoDeclarationComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QuoteMngquoteBuyAutoDeclarationComponent ]
-    })
-    .compileComponents();
+      declarations: [QuoteMngquoteBuyAutoDeclarationComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('QuoteMngquoteBuyAutoDeclarationComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

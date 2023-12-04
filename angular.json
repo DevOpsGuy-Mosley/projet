@@ -1,7 +1,8 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "cli": {
-    "analytics": false
+    "analytics": false,
+    "defaultCollection": "@angular-eslint/schematics"
   },
   "version": 1,
   "newProjectRoot": "projects",
@@ -77,7 +78,7 @@
               ],
               "outputHashing": "all"
             },
-            "staging":{
+            "staging": {
               "aot": false,
               "buildOptimizer": false,
               "budgets": [
@@ -92,15 +93,14 @@
                   "maximumError": "4kb"
                 }
               ],
-              "fileReplacements":[
-                 {
-                    "replace":"src/environments/environment.ts",
-                    "with":"src/environments/environment.staging.ts"
-                 }
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.staging.ts"
+                }
               ],
               "outputHashing": "all"
-           },
-
+            },
             "development": {
               "aot": false,
               "buildOptimizer": false,
@@ -118,17 +118,17 @@
           "options": {
             "browserTarget": "diapazon-agentportal:build",
             "proxyConfig": "src/proxy.conf.json",
-                "port": 4055
+            "port": 4055
           },
           "configurations": {
             "production": {
               "browserTarget": "diapazon-agentportal:build:production",
               "proxyConfig": "src/proxy.conf.json"
             },
-            "staging":{
-              "browserTarget":"diapazon-agentportal:build:staging",
+            "staging": {
+              "browserTarget": "diapazon-agentportal:build:staging",
               "proxyConfig": "src/proxy.conf.json"
-           },
+            },
             "development": {
               "browserTarget": "diapazon-agentportal:build:development",
               "proxyConfig": "src/proxy.conf.json"
@@ -166,6 +166,12 @@
               "node_modules/ngx-toastr/toastr.css"
             ],
             "scripts": []
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
           }
         }
       }

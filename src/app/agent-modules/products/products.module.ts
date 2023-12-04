@@ -40,7 +40,7 @@ import { TranslationService } from "&app/@core/utils";
     ProductBenefitsAzretraiteComponent,
     ProductBrochureShareComponent,
     ProductBenefitsAzprotectaComponent,
-    ProductBenefitsAzautoComponent
+    ProductBenefitsAzautoComponent,
   ],
 
   imports: [
@@ -62,10 +62,10 @@ import { TranslationService } from "&app/@core/utils";
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
-    })
+        deps: [HttpClient],
+      },
+    }),
   ],
-  providers: [CurrencyPipe, TranslationService]
+  providers: [CurrencyPipe, TranslationService],
 })
 export class ProductsModule {}

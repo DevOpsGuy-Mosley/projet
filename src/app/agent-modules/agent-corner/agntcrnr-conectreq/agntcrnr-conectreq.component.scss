@@ -1,19 +1,12 @@
 ::ng-deep {
- 
-    .p-datatable .p-datatable-thead > tr > th {
-      
-        padding: 1rem 0 0 1rem !important;
-       
-    } 
-   
-
-}
-.sr{
-    margin-top:1%;
-    
-  }     
-  .head{
-    font-size:14px ;
-    font-weight: 700;
-    
+  .p-datatable .p-datatable-thead > tr > th {
+    padding: 1rem 0 0 1rem !important;
   }
+}
+.sr {
+  margin-top: 1%;
+}
+.head {
+  font-size: 14px;
+  font-weight: 700;
+}

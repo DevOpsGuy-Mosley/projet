@@ -8,8 +8,7 @@
       class="justify-content-end newquerybtn"
       type="button"
       mat-flat-button
-      (click)="onEditeCustomer()"
-    >
+      (click)="onEditeCustomer()">
       {{ "ad_nw_cust" | translate }}
     </button>
   </div>
@@ -21,8 +20,7 @@
       background-color: transparent;
       padding-left: 2.5em;
       padding-right: 1em;
-    "
-  >
+    ">
     <div class="col-lg-12">
       <p-table
         #dt1
@@ -32,8 +30,7 @@
         [showCurrentPageReport]="true"
         [paginator]="true"
         [globalFilterFields]="['firstname', 'lastname', 'email', 'phone']"
-        (onFilter)="fnTableRecord($event, dt1)"
-      >
+        (onFilter)="fnTableRecord($event, dt1)">
         <ng-template pTemplate="caption">
           <div class="flex">
             <span class="p-input-icon-left ml-auto">
@@ -47,8 +44,7 @@
                   #txtname
                   (input)="fnInputSerach(txtname.value, true, dt1)"
                   (input)="dt1.filterGlobal(txtname.value, 'contains')"
-                  placeholder="{{ 'fst_lst_phn' | translate }}"
-                />
+                  placeholder="{{ 'fst_lst_phn' | translate }}" />
               </mat-form-field>
             </span>
 
@@ -57,8 +53,7 @@
               formControlName="searchFormControl"
               #chkshowall
               (change)="fnCheckShowall(chkshowall.checked, dt1)"
-              (change)="visibility == true && (txtname.value = '')"
-            >
+              (change)="visibility === true && (txtname.value = '')">
               {{ "shw_al" | translate }}
             </mat-checkbox>
           </div>
@@ -67,23 +62,21 @@
           <tr class="head">
             <th>{{ "srno" | translate }}</th>
             <th pSortableColumn="firstname">
-              {{ "name" | translate
-              }}<p-sortIcon field="firstname"> </p-sortIcon>
+              {{ "name" | translate }}<p-sortIcon field="firstname">
+              </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="firstname"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th pSortableColumn="birthdate">
-              {{ "d_o_b" | translate
-              }}<p-sortIcon field="birthdate"></p-sortIcon>
+              {{ "d_o_b" | translate }}<p-sortIcon
+                field="birthdate"></p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="birthdate"
-                display="menu"
-              ></p-columnFilter>
+                display="menu"></p-columnFilter>
             </th>
 
             <th>{{ "quotess" | translate }}</th>
@@ -96,8 +89,7 @@
         <ng-template
           pTemplate="body"
           let-rowIndex="rowIndex"
-          let-customernewdetails
-        >
+          let-customernewdetails>
           <tr class="content" [hidden]="this.datavisibilty">
             <td>
               <span class="p-column-title">srno</span>
@@ -105,28 +97,26 @@
             </td>
 
             <td>
-              <span>{{
-                customernewdetails.firstname + " " + customernewdetails.lastname
-              }}</span>
+              <span
+                >{{ customernewdetails.firstname + " " +
+                customernewdetails.lastname }}</span
+              >
             </td>
             <td>
-              <span>{{
-                customernewdetails.birthdate | date : "dd/MM/yyyy"
-              }}</span>
+              <span
+                >{{ customernewdetails.birthdate | date: "dd/MM/yyyy" }}</span
+              >
             </td>
 
             <td>
-              <a
-                class="view hover"
-                (click)="
-                  onQuote(customernewdetails)"
+              <a class="view hover" (click)="onQuote(customernewdetails)"
                 >{{ "get_quot" | translate }}</a
               >
             </td>
             <td>
-              <a class="view hover" (click)="onQuery(customernewdetails)">{{
-                "qry" | translate
-              }}</a>
+              <a class="view hover" (click)="onQuery(customernewdetails)"
+                >{{ "qry" | translate }}</a
+              >
             </td>
             <td>
               <a
@@ -137,9 +127,7 @@
             </td>
 
             <td>
-              <a
-                class="view hover"
-                (click)="handleTransfar(customernewdetails)"
+              <a class="view hover" (click)="handleTransfar(customernewdetails)"
                 >{{ "transfer" | translate }}</a
               >
             </td>

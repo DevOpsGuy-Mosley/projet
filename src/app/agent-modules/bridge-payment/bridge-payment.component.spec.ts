@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { BridgePaymentComponent } from './bridge-payment.component';
+import { BridgePaymentComponent } from "./bridge-payment.component";
 
-describe('BridgePaymentComponent', () => {
+describe("BridgePaymentComponent", () => {
   let component: BridgePaymentComponent;
   let fixture: ComponentFixture<BridgePaymentComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ BridgePaymentComponent ]
-    })
-    .compileComponents();
+      declarations: [BridgePaymentComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('BridgePaymentComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -1,10 +1,10 @@
 .dialog-container {
-    .dialog-header{
-        font-family: 'AllianzNeo-Semibold' !important;
-        margin: .4rem 0rem .5rem 0rem;
-        color: #05191b;
-    }
-    
+  .dialog-header {
+    font-family: "AllianzNeo-Semibold" !important;
+    margin: 0.4rem 0rem 0.5rem 0rem;
+    color: #05191b;
+  }
+
   .radio-group {
     display: flex;
     gap: 4rem;
@@ -19,20 +19,20 @@
     .valide-btn {
       background-color: #017d8c;
       color: white;
-      font-family: 'AllianzNeo-Light';
+      font-family: "AllianzNeo-Light";
       height: 33px !important;
       font-size: 12px;
       overflow: hidden;
     }
 
     .black-btn {
-        background-color: #017d8c;
-        color: white;
-        margin-right: 1.5em;
-        font-family: 'AllianzNeo-Light';
-        height:33px !important;
-        font-size: 12px;
-        overflow: hidden;
-      }
+      background-color: #017d8c;
+      color: white;
+      margin-right: 1.5em;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+      overflow: hidden;
+    }
   }
 }

@@ -1,30 +1,26 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { Component } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-claim-mngclaim-initactive-accdnt-addinjured',
-  templateUrl: './claim-mngclaim-initactive-accdnt-addinjured.component.html',
-  styleUrls: ['./claim-mngclaim-initactive-accdnt-addinjured.component.scss']
+  selector: "app-claim-mngclaim-initactive-accdnt-addinjured",
+  templateUrl: "./claim-mngclaim-initactive-accdnt-addinjured.component.html",
+  styleUrls: ["./claim-mngclaim-initactive-accdnt-addinjured.component.scss"],
 })
-export class ClaimMngclaimInitactiveAccdntAddinjuredComponent implements OnInit {
+export class ClaimMngclaimInitactiveAccdntAddinjuredComponent {
+  hideRequired = true;
 
-  hideRequired: boolean = true;
-  
   myFormAddInjuredDtls = this.formBuilder.group({
+    nameFormControl: new FormControl("", [Validators.required]),
+    addressFormControl: new FormControl("", [Validators.required]),
+  });
 
-    nameFormControl: new FormControl('', [Validators.required],),
-    addressFormControl: new FormControl('', [Validators.required],),
-      
-    });
+  constructor(
+    private formBuilder: FormBuilder,
+    public dialogRef: MatDialogRef<any>
+  ) {}
 
-  constructor(private formBuilder: FormBuilder,public dialogRef: MatDialogRef<any>,) { }
-
-  ngOnInit(): void {
-  }
-
-  OnCancel(){
+  OnCancel() {
     this.dialogRef.close(ClaimMngclaimInitactiveAccdntAddinjuredComponent);
   }
-
 }

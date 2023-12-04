@@ -4,8 +4,7 @@
     <mat-form-field
       class="col-lg-2"
       appearance="fill"
-     formGroupName="beneficiaryInfoForms"
-    >
+      formGroupName="beneficiaryInfoForms">
       <mat-label>{{ "slct_benf_typ" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -15,43 +14,42 @@
         matNativeControl
         [(ngModel)]="ngSelect"
         #benf
-        (ngModelChange)="onbenefchange(benf.value)"
-        formControlName="selctbenfFormControl"
-      >
-        <mat-option class="list_style" value="LEGAL">{{
-          "lgl_bnfisr" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="BENEFICIAIRE">{{
-          "ad_bnfsry" | translate
-        }}</mat-option>
+        (ngModelChange)="onBeneficiarySelected(benf.value)"
+        formControlName="selctbenfFormControl">
+        <mat-option class="list_style" value="LEGAL"
+          >{{ "lgl_bnfisr" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="BENEFICIAIRE"
+          >{{ "ad_bnfsry" | translate }}</mat-option
+        >
       </mat-select>
     </mat-form-field>
   </div>
 
-  <div class="row m-0 justify-content-end" *ngIf="this.add">
-    <button (click)="btnAddBenefy()" mat-flat-button class="add_btn col-md-2">
-      {{ "ad_bnfsry" | translate }}
-    </button>
-  </div>
+  <div *ngIf="isBeneficiary">
+    <div class="row m-0 justify-content-end" *ngIf="isPercentageReached">
+      <button
+        (click)="onBeneficiaryAdded()"
+        mat-flat-button
+        class="add_btn col-md-2">
+        {{ "ad_bnfsry" | translate }}
+      </button>
+    </div>
 
-  <div *ngIf="this.legal">
-    <div style="margin-top: 15px"></div>
     <div
       class="row m-0"
       style="
         background-color: transparent;
         padding-left: 2.5em;
         padding-right: 1em;
-      "
-    >
+      ">
       <div class="col-lg-12 table">
         <p-table
           [value]="this.artblBenificiary"
           styleClass="p-datatable-customers"
           [rows]="10"
           [autoLayout]="true"
-          [paginator]="true"
-        >
+          [paginator]="true">
           <ng-template pTemplate="header">
             <tr class="head">
               <th class="sr">{{ "srno" | translate }}</th>
@@ -77,68 +75,77 @@
               </td>
               <td>
                 <span class="p-column-title">Name</span>
-                <span>{{
-                  Benificiary.firstname + " " + Benificiary.lastname
-                }}</span>
+                <span
+                  >{{ Benificiary.firstname + " " + Benificiary.lastname
+                  }}</span
+                >
               </td>
               <td>
                 <span class="p-column-title">Gender</span>
-                <span *ngIf="Benificiary.gender == 'MALE'">Masculin</span>
-                <span *ngIf="Benificiary.gender == 'FEMALE'">Féminin</span>
+                <span *ngIf="Benificiary.gender === 'MALE'">Masculin</span>
+                <span *ngIf="Benificiary.gender === 'FEMALE'">Féminin</span>
               </td>
               <td>
                 <span class="p-column-title">D.O.B</span>
-                <span>{{ Benificiary.birthdate | date : "dd/MM/yyyy" }}</span>
+                <span>{{ Benificiary.birthdate | date: "dd/MM/yyyy" }}</span>
               </td>
               <td>
                 <span class="p-column-title">Relationship</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R001'">Mére</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R002'">Pére</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R003'">Sœur</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R004'"
+                <span *ngIf="Benificiary.relationshipCode === 'R001'"
+                  >Mére</span
+                >
+                <span *ngIf="Benificiary.relationshipCode === 'R002'"
+                  >Pére</span
+                >
+                <span *ngIf="Benificiary.relationshipCode === 'R003'"
+                  >Sœur</span
+                >
+                <span *ngIf="Benificiary.relationshipCode === 'R004'"
                   >Frère</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R005'"
+                <span *ngIf="Benificiary.relationshipCode === 'R005'"
                   >Tante</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R006'"
+                <span *ngIf="Benificiary.relationshipCode === 'R006'"
                   >Oncle</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R007'"
+                <span *ngIf="Benificiary.relationshipCode === 'R007'"
                   >Cousine</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R008'"
+                <span *ngIf="Benificiary.relationshipCode === 'R008'"
                   >Cousin</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R009'"
+                <span *ngIf="Benificiary.relationshipCode === 'R009'"
                   >Grand Mére</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R010'"
+                <span *ngIf="Benificiary.relationshipCode === 'R010'"
                   >Grand Pére</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R011'"
+                <span *ngIf="Benificiary.relationshipCode === 'R011'"
                   >Epouse</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R012'"
+                <span *ngIf="Benificiary.relationshipCode === 'R012'"
                   >Epoux</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R013'"
+                <span *ngIf="Benificiary.relationshipCode === 'R013'"
                   >Fille</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R014'">Fils</span>
-                <span *ngIf="Benificiary.relationshipCode == 'R015'"
+                <span *ngIf="Benificiary.relationshipCode === 'R014'"
+                  >Fils</span
+                >
+                <span *ngIf="Benificiary.relationshipCode === 'R015'"
                   >Niéce</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R016'"
+                <span *ngIf="Benificiary.relationshipCode === 'R016'"
                   >Neveu</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R017'"
+                <span *ngIf="Benificiary.relationshipCode === 'R017'"
                   >Petite Fille</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R018'"
+                <span *ngIf="Benificiary.relationshipCode === 'R018'"
                   >Petit Fils</span
                 >
-                <span *ngIf="Benificiary.relationshipCode == 'R019'"
+                <span *ngIf="Benificiary.relationshipCode === 'R019'"
                   >Autre</span
                 >
               </td>
@@ -191,28 +198,17 @@
       mat-flat-button
       matStepperPrevious
       class="previousbtnview col-md-1"
-      style="margin-top: 5%"
-    >
+      style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
       matStepperNext
       class="nextbtn col-md-1"
-      [disabled]="quoteApaSteperForms.get('beneficiaryInfoForms')?.invalid"
+      [disabled]="isPercentageReached"
       style="margin-top: 5%"
-      (click)="handleBeneficiary()"
-    >
+      (click)="handleBeneficiary()">
       {{ "next" | translate }}
     </button>
-    <!-- <button
-      mat-flat-button
-      matStepperNext
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
-      (click)="btnBenfDtls()"
-    >
-      {{ "next" | translate }}
-    </button> -->
   </div>
 </div>

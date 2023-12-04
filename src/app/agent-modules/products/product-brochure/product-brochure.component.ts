@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
 import { ProductShare } from "../../models/commonDS";
@@ -9,26 +9,23 @@ import { BrochureShareServiceService } from "../../services/brochure-share-servi
   selector: "app-product-brochure",
   templateUrl: "./product-brochure.component.html",
   styleUrls: ["./product-brochure.component.scss"],
-  providers: [MessageService]
+  providers: [MessageService],
 })
-export class ProductBrochureComponent implements OnInit {
+export class ProductBrochureComponent {
   selected = "";
   productShare: ProductShare = {
     productName: "",
-    ProductCode: ""
+    ProductCode: "",
   };
   constructor(
     private dialog: MatDialog,
-    private brochureShareServiceService: BrochureShareServiceService,
-    private messageService: MessageService
+    private brochureShareServiceService: BrochureShareServiceService
   ) {}
-
-  ngOnInit(): void {}
 
   onShare(name: string, code: string) {
     this.productShare.productName = name;
     this.productShare.ProductCode = code;
     this.brochureShareServiceService.setShareProduct(this.productShare);
-    let dialogRef = this.dialog.open(ProductBrochureShareComponent);
+    this.dialog.open(ProductBrochureShareComponent);
   }
 }

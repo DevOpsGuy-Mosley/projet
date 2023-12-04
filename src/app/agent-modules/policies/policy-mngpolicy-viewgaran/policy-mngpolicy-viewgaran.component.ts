@@ -1,17 +1,17 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { PolicyMngpolicyViewgaranModifyComponent } from '../policy-mngpolicy-viewgaran-modify/policy-mngpolicy-viewgaran-modify.component';
-import { ProfilePolicyResp } from '&app/agent-modules/models/AgentPoliciesDS';
-import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { PolicyMngpolicyViewgaranModifyComponent } from "../policy-mngpolicy-viewgaran-modify/policy-mngpolicy-viewgaran-modify.component";
+import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 
 @Component({
-  selector: 'app-policy-mngpolicy-viewgaran',
-  templateUrl: './policy-mngpolicy-viewgaran.component.html',
-  styleUrls: ['./policy-mngpolicy-viewgaran.component.scss'],
+  selector: "app-policy-mngpolicy-viewgaran",
+  templateUrl: "./policy-mngpolicy-viewgaran.component.html",
+  styleUrls: ["./policy-mngpolicy-viewgaran.component.scss"],
 })
 export class PolicyMngpolicyViewgaranComponent implements OnInit {
-  hideRequired: boolean = true;
+  hideRequired = true;
   profilePolicyResp: ProfilePolicyResp;
 
   contractnum: string;
@@ -23,9 +23,9 @@ export class PolicyMngpolicyViewgaranComponent implements OnInit {
   ) {}
 
   myFormViewGarant = this.formBuilder.group({
-    GarantFormControl: new FormControl('', [Validators.required]),
-    FormulaFormControl: new FormControl('', [Validators.required]),
-    EquvalntFormControl: new FormControl('', [Validators.required]),
+    GarantFormControl: new FormControl("", [Validators.required]),
+    FormulaFormControl: new FormControl("", [Validators.required]),
+    EquvalntFormControl: new FormControl("", [Validators.required]),
   });
   ngOnInit(): void {
     this.profilePolicyResp =

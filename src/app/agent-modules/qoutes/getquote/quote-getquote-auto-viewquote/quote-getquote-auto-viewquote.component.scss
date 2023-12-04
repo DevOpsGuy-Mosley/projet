@@ -1,18 +1,18 @@
 .radio-option {
   margin-left: 2em;
   font-family: "AllianzNeo-Light";
-  font-weight: 700!important;
+  font-weight: 700 !important;
   font-size: 13px;
 }
 
 .header {
   margin-top: 1em;
   margin-bottom: 1em;
-  font-weight:700;
+  font-weight: 700;
   font-size: 14px;
-  font-family:'AllianzNeo-Bold';
-  color:#000000;
-  }
+  font-family: "AllianzNeo-Bold";
+  color: #000000;
+}
 .header2 {
   font-size: 13px;
   font-family: "AllianzNeo-Light";
@@ -42,20 +42,19 @@
   height: 33px !important;
   font-size: 12px;
 }
-.label{
+.label {
   margin-top: 1em;
   margin-bottom: 1em;
-  font-weight:700!important;
+  font-weight: 700 !important;
   font-size: 16px;
-  font-family:'AllianzNeo-Bold';
-  color:#000000;
+  font-family: "AllianzNeo-Bold";
+  color: #000000;
 }
-.label2{
- 
-  font-weight:700;
+.label2 {
+  font-weight: 700;
   font-size: 24px;
-  font-family:'AllianzNeo-Bold';
-  color:#417505;
+  font-family: "AllianzNeo-Bold";
+  color: #417505;
 }
 
 ::ng-deep {
@@ -92,11 +91,8 @@
     border-color: #000000;
   }
 
-  
-
-  .mat-checkbox-checked.mat-accent .mat-checkbox-background,.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-    background-color: #017D8C;
+  .mat-checkbox-checked.mat-accent .mat-checkbox-background,
+  .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+    background-color: #017d8c;
   }
-
-
 }

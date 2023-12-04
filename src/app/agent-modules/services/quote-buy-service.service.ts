@@ -1,69 +1,89 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { environment } from 'src/environments/environment';
-import { Errors } from '../models/commonDS';
-import { CustomerDS, CustomerResp } from '../models/CustomerDS';
-import { DocType, Files } from '../models/InfoServiceDS';
-import { GetPolicyContractnoApaReq, GetPolicyContractnoautoNonLifeReq, GetPolicyContractnoLifeReq, GetPolicyContractnoNonLifeReq, GetPolicyContractNoResp, GetPurchasePolicyDetailsReq, GetPurchasePolicyDetailsResp, GetSycapaycontentReq, GetSycapaycontentResp, HealthResponse, SycapayHtmlDetealis } from '../models/subscriptionDS';
-import { ApiService } from '&app/@core/services/api.service';
-import { Observable, catchError, map, shareReplay, throwError } from 'rxjs';
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
+import { Errors } from "../models/commonDS";
+import { CustomerDS } from "../models/CustomerDS";
+import { DocType } from "../models/InfoServiceDS";
+import {
+  GetPolicyContractnoApaReq,
+  GetPolicyContractnoautoNonLifeReq,
+  GetPolicyContractnoLifeReq,
+  GetPolicyContractNoResp,
+  GetPurchasePolicyDetailsReq,
+  GetPurchasePolicyDetailsResp,
+  GetSycapaycontentReq,
+  GetSycapaycontentResp,
+  HealthResponse,
+  SycapayHtmlDetealis,
+} from "../models/subscriptionDS";
+import { ApiService } from "&app/@core/services/api.service";
+import { Observable, catchError, map, shareReplay, throwError } from "rxjs";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class QuoteBuyServiceService {
-  mail: string;
+  mail = "";
+  usualdrvrno = false;
   errors: Errors = {
-    errorrCode: '',
-    actualError: '',
-    errorrTitle: '',
-    errorrMessage: ''
-  }
+    errorrCode: "",
+    actualError: "",
+    errorrTitle: "",
+    errorrMessage: "",
+  };
   sycapayHtmlDetealis: SycapayHtmlDetealis = {
-    url: '',
-    amount: '',
-    token: '',
-    sucessurl: '',
-    failureurl: '',
-    telephonno: '',
-    lastname: '',
-    firstname: '',
-    numcommande: '',
-    marchandid: '',
-    email: ''
-  }
+    url: "",
+    amount: "",
+    token: "",
+    sucessurl: "",
+    failureurl: "",
+    telephonno: "",
+    lastname: "",
+    firstname: "",
+    numcommande: "",
+    marchandid: "",
+    email: "",
+  };
   getSycapaycontentResp: GetSycapaycontentResp = {
-    token: '',
+    token: "",
     apiStatus: false,
     apiErrorDtls: this.errors,
-    htmlDetealis: this.sycapayHtmlDetealis
+    htmlDetealis: this.sycapayHtmlDetealis,
   };
   getSycapaycontentReq: GetSycapaycontentReq = {
-    customerEmail: '',
-    productCode: '',
-    serializeContents: '',
+    customerEmail: "",
+    productCode: "",
+    serializeContents: "",
     amount: 0,
-    mobileNo: '',
+    mobileNo: "",
     subscriptionProductType: 3,
-    paymentMethodType: 0
-  }
+    paymentMethodType: 0,
+  };
   PurchasePolicyDetailsReq: GetPurchasePolicyDetailsReq = {
-    orderid: ''
-  }
+    orderid: "",
+  };
   PurchasePolicyDetailsResp: GetPurchasePolicyDetailsResp = {
     paymentStatus: false,
-    contractNo: '',
+    contractNo: "",
     apiStatus: false,
-    apiErrorDtls: this.errors
-  }
+    apiErrorDtls: this.errors,
+  };
 
-  subscriptionEnpoint ='api/Subscription'
+  subscriptionEnpoint = "api/Subscription";
+  healthresp: HealthResponse[] = [];
+  usualdrvryes = false;
 
-  constructor(private http: HttpClient, private apiService:ApiService) { }
+  buyAutoReq: GetPolicyContractnoautoNonLifeReq | undefined;
+
+  constructor(
+    private http: HttpClient,
+    private apiService: ApiService
+  ) {}
 
   GetPurchasePolicyDetails(value: GetPurchasePolicyDetailsReq) {
-    let urls = environment.serverUrl + "api/Subscription/GetPurchasePolicyDetails";
-    let response = this.http.post<GetPurchasePolicyDetailsResp>(urls, value);
+    const urls =
+      environment.serverUrl + "api/Subscription/GetPurchasePolicyDetails";
+    const response = this.http.post<GetPurchasePolicyDetailsResp>(urls, value);
     return response;
   }
   setPurchasePolicyDetailsResp(Resp: GetPurchasePolicyDetailsResp) {
@@ -73,12 +93,14 @@ export class QuoteBuyServiceService {
     return this.PurchasePolicyDetailsResp;
   }
 
-  GetSycapaycontent(value: GetSycapaycontentReq):Observable<any> {
-    return this.apiService._post(`${this.subscriptionEnpoint}/GetSycapaycontent`, value).pipe(
-      map((responses) => responses),
-      catchError((error) => throwError(() => new Error(error))),
-      shareReplay()
-    );
+  GetSycapaycontent(value: GetSycapaycontentReq): Observable<any> {
+    return this.apiService
+      ._post(`${this.subscriptionEnpoint}/GetSycapaycontent`, value)
+      .pipe(
+        map(responses => responses),
+        catchError(error => throwError(() => new Error(error))),
+        shareReplay()
+      );
   }
 
   setSycapaycontentRespValue(getSycapaycontentResp: GetSycapaycontentResp) {
@@ -95,23 +117,26 @@ export class QuoteBuyServiceService {
   }
 
   BuyApa(vlue: GetPolicyContractnoApaReq) {
-
-    let urls = environment.serverUrl + "api/Subscription/GetPolicyContractnoAPA";
-    let response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
+    const urls =
+      environment.serverUrl + "api/Subscription/GetPolicyContractnoAPA";
+    const response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
     return response;
   }
 
-  BuyLife(values: GetPolicyContractnoLifeReq):Observable<any> {
-    return this.apiService._post(`${this.subscriptionEnpoint}/GetPolicyContractnoLife`, values).pipe(
-      map((responses) => responses),
-      catchError((error) => throwError(() => new Error(error))),
-      shareReplay()
-    );
+  BuyLife(values: GetPolicyContractnoLifeReq): Observable<any> {
+    return this.apiService
+      ._post(`${this.subscriptionEnpoint}/GetPolicyContractnoLife`, values)
+      .pipe(
+        map(responses => responses),
+        catchError(error => throwError(() => new Error(error))),
+        shareReplay()
+      );
   }
 
   BuyAuto(vlue: GetPolicyContractnoautoNonLifeReq) {
-    let urls = environment.serverUrl + "api/Subscription/GetPolicyContractnoNonLife";
-    let response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
+    const urls =
+      environment.serverUrl + "api/Subscription/GetPolicyContractnoNonLife";
+    const response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
     return response;
   }
 
@@ -122,15 +147,15 @@ export class QuoteBuyServiceService {
     return this.mail;
   }
 
-  index: number = 0;
+  index = 0;
   setindex(index: number) {
-    this.index = index
+    this.index = index;
   }
   getindex() {
     return this.index;
   }
 
-  solidasbuyreq: string = '';
+  solidasbuyreq = "";
   g_fnSetsolidasbuyreq(data: string) {
     this.solidasbuyreq = data;
   }
@@ -139,7 +164,7 @@ export class QuoteBuyServiceService {
     return this.solidasbuyreq;
   }
 
-  etudessbuyreq: string = '';
+  etudessbuyreq = "";
   g_fnSetetudessbuyreq(data: string) {
     this.etudessbuyreq = data;
   }
@@ -148,7 +173,7 @@ export class QuoteBuyServiceService {
     return this.etudessbuyreq;
   }
 
-  retraitebuyreq: string = '';
+  retraitebuyreq = "";
   g_fnSetretraitebuyreq(data: string) {
     this.retraitebuyreq = data;
   }
@@ -157,7 +182,7 @@ export class QuoteBuyServiceService {
     return this.retraitebuyreq;
   }
 
-  protectabuyreq: string = '';
+  protectabuyreq = "";
   g_fnSetprotectabuyreq(data: string) {
     this.protectabuyreq = data;
   }
@@ -166,33 +191,27 @@ export class QuoteBuyServiceService {
     return this.protectabuyreq;
   }
 
-
-  healthresp: HealthResponse[] = [];
-
-  buyAutoReq: GetPolicyContractnoautoNonLifeReq
   g_GetbuyAutoreq() {
     return this.buyAutoReq;
-
   }
 
   g_SetbuyAutoreq(data: GetPolicyContractnoautoNonLifeReq) {
     this.buyAutoReq = data;
   }
 
-
   customerDS: CustomerDS = {
     customerID: 0,
-    title: '',
-    firstName: '',
-    lastName: '',
-    emailId: '',
-    phoneNumber: '',
-    pushMessageIdentifier: '',
-    adminComment: '',
-    applanguage: '',
-    dob: '',
-    diapazonID: '',
-    oSvrson: ''
+    title: "",
+    firstName: "",
+    lastName: "",
+    emailId: "",
+    phoneNumber: "",
+    pushMessageIdentifier: "",
+    adminComment: "",
+    applanguage: "",
+    dob: "",
+    diapazonID: "",
+    oSvrson: "",
   };
   g_GetCustomerRespForbuy() {
     return this.customerDS;
@@ -201,9 +220,7 @@ export class QuoteBuyServiceService {
     this.customerDS = data;
   }
 
-
-
-  quoteidbuy: string = '';
+  quoteidbuy = "";
   g_GetQuoteIdBuy() {
     return this.quoteidbuy;
   }
@@ -211,7 +228,7 @@ export class QuoteBuyServiceService {
     this.quoteidbuy = data;
   }
 
-  productcodebuy: string = '';
+  productcodebuy = "";
   g_GetProductcodeBuy() {
     return this.productcodebuy;
   }
@@ -221,27 +238,27 @@ export class QuoteBuyServiceService {
 
   getFileType(type: string) {
     if (type == "CSV" || type == "XLS") {
-      return DocType.XLS
+      return DocType.XLS;
     }
     if (type == "XLSX") {
-      return DocType.XLSX
+      return DocType.XLSX;
     }
     if (type == "PDF") {
-      return DocType.PDF
+      return DocType.PDF;
     }
     if (type == "JPG") {
-      return DocType.JPG
+      return DocType.JPG;
     }
     if (type == "PNG") {
-      return DocType.PNG
+      return DocType.PNG;
     }
     if (type == "DOCX") {
-      return DocType.DOCX
+      return DocType.DOCX;
     }
     return 0;
   }
 
-  address: string = '';
+  address = "";
   setAddress(data: string) {
     this.address = data;
   }
@@ -249,7 +266,7 @@ export class QuoteBuyServiceService {
     return this.address;
   }
 
-  city: string = '';
+  city = "";
   setcity(data: string) {
     this.city = data;
   }
@@ -257,7 +274,7 @@ export class QuoteBuyServiceService {
     return this.city;
   }
 
-  make: string = '';
+  make = "";
   setmake(data: string) {
     this.make = data;
   }
@@ -265,7 +282,7 @@ export class QuoteBuyServiceService {
     return this.make;
   }
 
-  model: string = '';
+  model = "";
   setmodel(data: string) {
     this.model = data;
   }
@@ -273,8 +290,7 @@ export class QuoteBuyServiceService {
     return this.model;
   }
 
-
-  regno: string = '';
+  regno = "";
   setregno(data: string) {
     this.regno = data;
   }
@@ -282,7 +298,7 @@ export class QuoteBuyServiceService {
     return this.regno;
   }
 
-  chassis: string = '';
+  chassis = "";
   setchassis(data: string) {
     this.chassis = data;
   }
@@ -290,7 +306,7 @@ export class QuoteBuyServiceService {
     return this.chassis;
   }
 
-  certproof: string = '';
+  certproof = "";
   setcertproof(data: string) {
     this.certproof = data;
   }
@@ -298,7 +314,7 @@ export class QuoteBuyServiceService {
     return this.certproof;
   }
 
-  uploadcert: string = '';
+  uploadcert = "";
   setuploadcert(data: string) {
     this.uploadcert = data;
   }
@@ -306,7 +322,7 @@ export class QuoteBuyServiceService {
     return this.uploadcert;
   }
 
-  categoryyes: string = '';
+  categoryyes = "";
   setcategoryyes(data: string) {
     this.categoryyes = data;
   }
@@ -314,7 +330,7 @@ export class QuoteBuyServiceService {
     return this.categoryyes;
   }
 
-  categoryno: string = '';
+  categoryno = "";
   setcategoryno(data: string) {
     this.categoryno = data;
   }
@@ -322,7 +338,7 @@ export class QuoteBuyServiceService {
     return this.categoryno;
   }
 
-  numberyes: string = '';
+  numberyes = "";
   setnumberyes(data: string) {
     this.numberyes = data;
   }
@@ -330,7 +346,7 @@ export class QuoteBuyServiceService {
     return this.numberyes;
   }
 
-  numberno: string = '';
+  numberno = "";
   setnumberno(data: string) {
     this.numberno = data;
   }
@@ -338,7 +354,7 @@ export class QuoteBuyServiceService {
     return this.numberno;
   }
 
-  dateObtainedyes: string = '';
+  dateObtainedyes = "";
   setdateObtainedyes(data: string) {
     this.dateObtainedyes = data;
   }
@@ -346,7 +362,7 @@ export class QuoteBuyServiceService {
     return this.dateObtainedyes;
   }
 
-  dateObtainedno: string = '';
+  dateObtainedno = "";
   setdateObtainedno(data: string) {
     this.dateObtainedno = data;
   }
@@ -354,7 +370,7 @@ export class QuoteBuyServiceService {
     return this.dateObtainedno;
   }
 
-  placeObtainedyes: string = '';
+  placeObtainedyes = "";
   setplaceObtainedyes(data: string) {
     this.placeObtainedyes = data;
   }
@@ -362,7 +378,7 @@ export class QuoteBuyServiceService {
     return this.placeObtainedyes;
   }
 
-  placeObtainedno: string = '';
+  placeObtainedno = "";
   setplaceObtainedno(data: string) {
     this.placeObtainedno = data;
   }
@@ -370,7 +386,7 @@ export class QuoteBuyServiceService {
     return this.placeObtainedno;
   }
 
-  title: string = '';
+  title = "";
   settitle(data: string) {
     this.title = data;
   }
@@ -378,7 +394,7 @@ export class QuoteBuyServiceService {
     return this.title;
   }
 
-  lastname: string = '';
+  lastname = "";
   setlastname(data: string) {
     this.lastname = data;
   }
@@ -386,7 +402,7 @@ export class QuoteBuyServiceService {
     return this.lastname;
   }
 
-  firstname: string = '';
+  firstname = "";
   setfirstname(data: string) {
     this.firstname = data;
   }
@@ -394,7 +410,7 @@ export class QuoteBuyServiceService {
     return this.firstname;
   }
 
-  contact: string = '';
+  contact = "";
   setcontact(data: string) {
     this.contact = data;
   }
@@ -402,7 +418,7 @@ export class QuoteBuyServiceService {
     return this.contact;
   }
 
-  greycard: string = '';
+  greycard = "";
   setgreycard(data: string) {
     this.greycard = data;
   }
@@ -410,7 +426,6 @@ export class QuoteBuyServiceService {
     return this.greycard;
   }
 
-  usualdrvryes: boolean;
   setusualdrvryes(data: boolean) {
     this.usualdrvryes = data;
   }
@@ -418,7 +433,6 @@ export class QuoteBuyServiceService {
     return this.usualdrvryes;
   }
 
-  usualdrvrno: boolean;
   setusualdrvrno(data: boolean) {
     this.usualdrvrno = data;
   }
@@ -426,7 +440,7 @@ export class QuoteBuyServiceService {
     return this.usualdrvrno;
   }
 
-  code: string = '';
+  code = "";
   setEncodetext(EncodeText: string) {
     this.code = EncodeText;
   }
@@ -434,21 +448,21 @@ export class QuoteBuyServiceService {
     return this.code;
   }
 
-  cancerdata:string='';
-  setCancerData(data:string){
-this.cancerdata=data;
+  cancerdata = "";
+  setCancerData(data: string) {
+    this.cancerdata = data;
   }
 
-  getCancerData(){
-return this.cancerdata;
+  getCancerData() {
+    return this.cancerdata;
   }
 
-  heartdiseasedata:string='';
-  setHeartDiseaseData(data:string){
-this.heartdiseasedata=data;
+  heartdiseasedata = "";
+  setHeartDiseaseData(data: string) {
+    this.heartdiseasedata = data;
   }
 
-  getHeartDiseaseData(){
-return this.heartdiseasedata;
+  getHeartDiseaseData() {
+    return this.heartdiseasedata;
   }
 }

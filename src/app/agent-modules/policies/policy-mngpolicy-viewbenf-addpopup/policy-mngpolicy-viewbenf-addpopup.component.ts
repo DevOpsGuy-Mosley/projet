@@ -1,117 +1,126 @@
-import { BeneficaryDetailsInfo, BeneficaryChangeInfo, EditContractCustDtls, EditAPAContractRequestInfo } from '&app/agent-modules/models/PolicyUpate';
-import { AgentpoliciesServiceService } from '&app/agent-modules/services/agentpolicies-service.service';
-import { PolicyUpdateServiceService } from '&app/agent-modules/services/policy-update-service.service';
-import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { DateAdapter } from '@angular/material/core';
-import { MatDialogRef } from '@angular/material/dialog';
-
+import {
+  BeneficaryDetailsInfo,
+  BeneficaryChangeInfo,
+  EditContractCustDtls,
+  EditAPAContractRequestInfo,
+} from "&app/agent-modules/models/PolicyUpate";
+import { DatePipe } from "@angular/common";
+import { Component } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { DateAdapter } from "@angular/material/core";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-  selector: 'app-policy-mngpolicy-viewbenf-addpopup',
-  templateUrl: './policy-mngpolicy-viewbenf-addpopup.component.html',
-  styleUrls: ['./policy-mngpolicy-viewbenf-addpopup.component.scss']
+  selector: "app-policy-mngpolicy-viewbenf-addpopup",
+  templateUrl: "./policy-mngpolicy-viewbenf-addpopup.component.html",
+  styleUrls: ["./policy-mngpolicy-viewbenf-addpopup.component.scss"],
 })
-export class PolicyMngpolicyViewbenfAddpopupComponent implements OnInit {
-
-  benfInfo:BeneficaryDetailsInfo[]=[]
-  beneficaryChangeInfo:BeneficaryChangeInfo={
+export class PolicyMngpolicyViewbenfAddpopupComponent {
+  benfInfo: BeneficaryDetailsInfo[] = [];
+  beneficaryChangeInfo: BeneficaryChangeInfo = {
     beneficaryChanged: false,
     leagalBeneficary: false,
-    beneficaryInfoChangeList: this.benfInfo
-  }
+    beneficaryInfoChangeList: this.benfInfo,
+  };
 
-  editContractCustDtls:EditContractCustDtls={
-    eMail: '',
-    name: '',
-    phoneNumber: ''
-  }
-  editApaReq:EditAPAContractRequestInfo={
-    custemerMail: '',
+  editContractCustDtls: EditContractCustDtls = {
+    eMail: "",
+    name: "",
+    phoneNumber: "",
+  };
+  editApaReq: EditAPAContractRequestInfo = {
+    custemerMail: "",
     customerDtls: this.editContractCustDtls,
-    policyNo: '',
-    productType: '',
+    policyNo: "",
+    productType: "",
     sLACategory: 0,
     files: [],
     beneficaryInfo: this.beneficaryChangeInfo,
     insuredChangeInfoList: [],
-    contractChangeInfoList: []
-  }
+    contractChangeInfoList: [],
+  };
 
-  hideRequired: boolean = true;
+  hideRequired = true;
 
   myFormAddBenef = this.formBuilder.group({
-  firstnameFormControl: new FormControl('', [Validators.required],),
-  lastnameFormControl: new FormControl('', [Validators.required],),
-  genderFormControl: new FormControl('', [Validators.required],),
-  dobFormControl: new FormControl('', [Validators.required],),
-  relationFormControl: new FormControl('', [Validators.required],),
-  beneficyFormControl: new FormControl('', [Validators.required],),
-  emailFormControl: new FormControl('', [Validators.required,Validators.email,]),
-  phoneFormControl: new FormControl('', [Validators.required, Validators.pattern(("[0-9]\\d{9}"))]),
-});
+    firstnameFormControl: new FormControl("", [Validators.required]),
+    lastnameFormControl: new FormControl("", [Validators.required]),
+    genderFormControl: new FormControl("", [Validators.required]),
+    dobFormControl: new FormControl("", [Validators.required]),
+    relationFormControl: new FormControl("", [Validators.required]),
+    beneficyFormControl: new FormControl("", [Validators.required]),
+    emailFormControl: new FormControl("", [
+      Validators.required,
+      Validators.email,
+    ]),
+    phoneFormControl: new FormControl("", [
+      Validators.required,
+      Validators.pattern("[0-9]\\d{9}"),
+    ]),
+  });
 
-  constructor(private formBuilder: FormBuilder,private updateservice:PolicyUpdateServiceService,private agentpoliciesservice: AgentpoliciesServiceService,public dialogRef: MatDialogRef<any>,private datepipe:DatePipe,private dateAdapter: DateAdapter<Date>){ this.dateAdapter.setLocale('en-GB');}
-
-  ngOnInit(): void {
+  constructor(
+    private formBuilder: FormBuilder,
+    public dialogRef: MatDialogRef<any>,
+    private datepipe: DatePipe,
+    private dateAdapter: DateAdapter<Date>
+  ) {
+    this.dateAdapter.setLocale("en-GB");
   }
 
-  OnCancel(){
+  OnCancel() {
     this.dialogRef.close(PolicyMngpolicyViewbenfAddpopupComponent);
   }
 
-  onAdd(){
-
-    let tempbeneficiary:BeneficaryDetailsInfo={
-      currntTickcout: '',
-      firstName: '',
-      lastName: '',
+  onAdd() {
+    const tempbeneficiary: BeneficaryDetailsInfo = {
+      currntTickcout: "",
+      firstName: "",
+      lastName: "",
       gender: 0,
-      percentage: '',
-      dob: '',
-      relationship: '',
+      percentage: "",
+      dob: "",
+      relationship: "",
       relationShipIndex: 0,
-      beneficiaryType: '',
-      email: '',
-      phone: ''
+      beneficiaryType: "",
+      email: "",
+      phone: "",
     };
 
-    var date=new Date();
-    var tickcount = ((date.getTime() * 10000) + 621355968000000000);
+    const date = new Date();
+    const tickcount = date.getTime() * 10000 + 621355968000000000;
 
-    tempbeneficiary.currntTickcout=tickcount.toString();
-    tempbeneficiary.firstName=this.myFormAddBenef.value.firstnameFormControl;
-    tempbeneficiary.lastName=this.myFormAddBenef.value.lastnameFormControl;
-    if(this.myFormAddBenef.value.genderFormControl=="Féminin"){
-      tempbeneficiary.gender=1;
+    tempbeneficiary.currntTickcout = tickcount.toString();
+    tempbeneficiary.firstName = this.myFormAddBenef.value.firstnameFormControl;
+    tempbeneficiary.lastName = this.myFormAddBenef.value.lastnameFormControl;
+    if (this.myFormAddBenef.value.genderFormControl === "Féminin") {
+      tempbeneficiary.gender = 1;
+    } else if (this.myFormAddBenef.value.genderFormControl === "Masculin") {
+      tempbeneficiary.gender = 0;
     }
-    else if(this.myFormAddBenef.value.genderFormControl=="Masculin"){
-      tempbeneficiary.gender=0;
+
+    tempbeneficiary.relationship =
+      this.myFormAddBenef.value.relationFormControl;
+    tempbeneficiary.percentage = this.myFormAddBenef.value.beneficyFormControl;
+    tempbeneficiary.email = this.myFormAddBenef.value.emailFormControl;
+    tempbeneficiary.phone = this.myFormAddBenef.value.phoneFormControl;
+    tempbeneficiary.beneficiaryType = "Add Benificiary";
+
+    const dOB: Date = this.myFormAddBenef.value.dobFormControl;
+    tempbeneficiary.dob = this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
+
+    if (sessionStorage.getItem("beneficiary") != null) {
+      this.benfInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
     }
-
-    tempbeneficiary.relationship=this.myFormAddBenef.value.relationFormControl;
-    tempbeneficiary.percentage=this.myFormAddBenef.value.beneficyFormControl;
-    tempbeneficiary.email=this.myFormAddBenef.value.emailFormControl;
-    tempbeneficiary.phone= this.myFormAddBenef.value.phoneFormControl;
-    tempbeneficiary.beneficiaryType="Add Benificiary";
-
-    let dOB:Date =this.myFormAddBenef.value.dobFormControl;
-    tempbeneficiary.dob=this.datepipe.transform(dOB,'yyyy-MM-dd')||'';
-
-     if(sessionStorage.getItem('beneficiary') !=null){
-    this.benfInfo = JSON.parse(sessionStorage.getItem('beneficiary') || '');
-  }
-
 
     this.benfInfo.push(tempbeneficiary);
-    this.editApaReq.beneficaryInfo.beneficaryChanged=true;
-    sessionStorage.setItem('beneficiary',JSON.stringify(this.benfInfo));
-    sessionStorage.setItem('beneficiarychange',JSON.stringify(this.editApaReq.beneficaryInfo.beneficaryChanged));
+    this.editApaReq.beneficaryInfo.beneficaryChanged = true;
+    sessionStorage.setItem("beneficiary", JSON.stringify(this.benfInfo));
+    sessionStorage.setItem(
+      "beneficiarychange",
+      JSON.stringify(this.editApaReq.beneficaryInfo.beneficaryChanged)
+    );
 
-    console.log("req5",this.editApaReq);
-
-     this.dialogRef.close(PolicyMngpolicyViewbenfAddpopupComponent);
-
+    this.dialogRef.close(PolicyMngpolicyViewbenfAddpopupComponent);
   }
 }

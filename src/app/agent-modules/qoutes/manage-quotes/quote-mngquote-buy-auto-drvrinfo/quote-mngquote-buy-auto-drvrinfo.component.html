@@ -19,8 +19,7 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-       formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "ctgry" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix [for]="pickerdob1">
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -29,8 +28,7 @@
         <mat-select
           class="list_style"
           matNativeControl
-          formControlName="ddnCategoryyes"
-        >
+          formControlName="ddnCategoryyes">
           <mat-option class="list_style" value="A">A</mat-option>
           <mat-option class="list_style" value="B">B</mat-option>
           <mat-option class="list_style" value="ABCD">ABCD</mat-option>
@@ -44,22 +42,19 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "num" | translate }}</mat-label>
         <input
           matInput
           type="text"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtNumberyes"
-        />
+          formControlName="txtNumberyes" />
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "dt_obtning" | translate }}</mat-label>
         <input
           matInput
@@ -67,8 +62,7 @@
           (keydown)="(false)"
           autocomplete="off"
           [matDatepicker]="pickerdob"
-          formControlName="txtDateofobtainingyes"
-        />
+          formControlName="txtDateofobtainingyes" />
 
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -79,8 +73,7 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "plc_obtning" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -88,8 +81,7 @@
         <mat-select
           class="list_style"
           matNativeControl
-          formControlName="ddnPlaceofobtainingyes"
-        >
+          formControlName="ddnPlaceofobtainingyes">
           <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
           <mat-option class="list_style" value="Bouake">Bouake</mat-option>
           <mat-option class="list_style" value="Yamoussoukro"
@@ -104,7 +96,6 @@
         </mat-select>
       </mat-form-field>
     </div>
-
   </div>
 
   <div *ngIf="!usualdriver">
@@ -115,8 +106,7 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "ttl" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -124,60 +114,53 @@
         <mat-select
           class="list_style"
           matNativeControl
-          formControlName="ddnTitle"
-        >
-          <mat-option class="list_style" value="MISTER">{{
-            "mstr" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="MISSES">{{
-            "miss" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="MISS">{{
-            "ms" | translate
-          }}</mat-option>
+          formControlName="ddnTitle">
+          <mat-option class="list_style" value="MISTER"
+            >{{ "mstr" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="MISSES"
+            >{{ "miss" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="MISS"
+            >{{ "ms" | translate }}</mat-option
+          >
         </mat-select>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "lst_nme" | translate }}</mat-label>
         <input
           matInput
           type="text"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtLastname"
-        />
+          formControlName="txtLastname" />
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "fst_name" | translate }}</mat-label>
         <input
           matInput
           type="text"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtFirstname"
-        />
+          formControlName="txtFirstname" />
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>Contact</mat-label>
         <input
           matInput
           type="text"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtContact"
-        />
+          formControlName="txtContact" />
       </mat-form-field>
     </div>
 
@@ -185,8 +168,7 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "ctgry" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -194,8 +176,7 @@
         <mat-select
           class="list_style"
           matNativeControl
-          formControlName="ddnCategoryno"
-        >
+          formControlName="ddnCategoryno">
           <mat-option class="list_style" value="A">A</mat-option>
           <mat-option class="list_style" value="B">B</mat-option>
           <mat-option class="list_style" value="ABCD">ABCD</mat-option>
@@ -208,21 +189,18 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "num" | translate }}</mat-label>
         <input
           matInput
           type="text"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtNumberno"
-        />
+          formControlName="txtNumberno" />
       </mat-form-field>
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "dt_obtning" | translate }}</mat-label>
         <input
           matInput
@@ -230,8 +208,7 @@
           (keydown)="(false)"
           autocomplete="off"
           [matDatepicker]="pickerdob"
-          formControlName="txtDateofobtainingno"
-        />
+          formControlName="txtDateofobtainingno" />
 
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -242,8 +219,7 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="driverInfoForms"
-      >
+        formGroupName="driverInfoForms">
         <mat-label>{{ "plc_obtning" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -251,8 +227,7 @@
         <mat-select
           class="list_style"
           matNativeControl
-          formControlName="ddnPlaceofobtainingno"
-        >
+          formControlName="ddnPlaceofobtainingno">
           <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
           <mat-option class="list_style" value="Bouake">Bouake</mat-option>
           <mat-option class="list_style" value="Yamoussoukro"
@@ -279,8 +254,7 @@
         type="file"
         #uploadControl
         id="fileControlInput"
-        (change)="inpfileGreycard($event)"
-      />
+        (change)="inpfileGreycard($event)" />
     </mat-form-field>
   </div>
 
@@ -289,8 +263,7 @@
       mat-flat-button
       matStepperPrevious
       class="previousbtnview col-md-1"
-      style="margin-top: 5%"
-    >
+      style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
     <button
@@ -299,8 +272,7 @@
       [disabled]="quoteAutoSteperForms.get('driverInfoForms')?.invalid"
       class="nextbtn col-md-1"
       style="margin-top: 5%"
-      (click)="handleUsualDriverSubmited()"
-    >
+      (click)="handleUsualDriverSubmited()">
       {{ "next" | translate }}
     </button>
   </div>

@@ -1,5 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnInit } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { AfterViewInit, Component, OnInit } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { Errors } from "../models/commonDS";
 import {
@@ -49,29 +48,24 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
     subscriptionProductType: 0,
     paymentMethodType: 0,
   };
-  Url: string = "";
-  SucessUrl: string = "";
-  FailuerUrl: string = "";
-  download: boolean = false;
-  constructor(
-    private dialog: MatDialog,
-    private quoteservice: QuoteBuyServiceService,
-    private el: ElementRef,
-  ) {}
+  Url = "";
+  SucessUrl = "";
+  FailuerUrl = "";
+  download = false;
+  constructor(private quoteservice: QuoteBuyServiceService) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getSycapaycontentResp = this.quoteservice.getSycapaycontentRespValue();
     this.sycapayHtmlDetealis = this.getSycapaycontentResp.htmlDetealis;
     this.getSycapaycontentReq = this.quoteservice.getSycapaycontentReqValue();
   }
 
-  ngAfterViewInit(): void {
-
+  ngAfterViewInit() {
     // console.log(' this.sycapayHtmlDetealis in ngAfterViewInit', this.sycapayHtmlDetealis)
     // console.log(' getSycapaycontentReq in ngAfterViewInit', this.getSycapaycontentReq)
-    let url = document.location.href;
+    const url = document.location.href;
     // action URL
-    let f = document.createElement("form");
+    const f = document.createElement("form");
     f.setAttribute("method", "post");
     f.setAttribute("action", this.sycapayHtmlDetealis.url);
 
@@ -79,20 +73,20 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
 
     if (this.getSycapaycontentReq.paymentMethodType === 0) {
       //MobileSycaPay
-      let montant = document.createElement("input");
+      const montant = document.createElement("input");
       montant.type = "hidden";
       montant.name = "montant";
       montant.value = this.sycapayHtmlDetealis.amount;
       f.appendChild(montant);
 
-      let urlok = document.createElement("input");
+      const urlok = document.createElement("input");
       urlok.type = "hidden";
       urlok.name = "urlok";
       urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
       //urlok.value = "https://localhost:44330/" + this.sycapayHtmlDetealis.sucessurl;
       f.appendChild(urlok);
 
-      let urlechec = document.createElement("input");
+      const urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlechec";
       urlechec.value =
@@ -100,51 +94,51 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
       // urlechec.value = "https://localhost:44330/" + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
-      let numcommande = document.createElement("input");
+      const numcommande = document.createElement("input");
       numcommande.type = "hidden";
       numcommande.name = "numcommande";
       numcommande.value = this.sycapayHtmlDetealis.numcommande;
       f.appendChild(numcommande);
 
-      let name = document.createElement("input");
+      const name = document.createElement("input");
       name.type = "hidden";
       name.name = "name";
       name.value = this.sycapayHtmlDetealis.firstname;
       f.appendChild(name);
 
-      let pname = document.createElement("input");
+      const pname = document.createElement("input");
       pname.type = "hidden";
       pname.name = "pname";
       pname.value = this.sycapayHtmlDetealis.lastname;
       f.appendChild(pname);
     } else if (this.getSycapaycontentReq.paymentMethodType == 1) {
       //YUP
-      let montant = document.createElement("input");
+      const montant = document.createElement("input");
       montant.type = "hidden";
       montant.name = "amount";
       montant.value = this.sycapayHtmlDetealis.amount;
       f.appendChild(montant);
 
-      let urlok = document.createElement("input");
+      const urlok = document.createElement("input");
       urlok.type = "hidden";
       urlok.name = "urls";
       urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
       f.appendChild(urlok);
 
-      let urlechec = document.createElement("input");
+      const urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlc";
       urlechec.value =
         environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
-      let numcommande = document.createElement("input");
+      const numcommande = document.createElement("input");
       numcommande.type = "hidden";
       numcommande.name = "commande";
       numcommande.value = this.sycapayHtmlDetealis.numcommande;
       f.appendChild(numcommande);
 
-      let name = document.createElement("input");
+      const name = document.createElement("input");
       name.type = "hidden";
       name.name = "name";
       name.value =
@@ -154,76 +148,76 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
       f.appendChild(name);
     } //visa and master
     else {
-      let montant = document.createElement("input");
+      const montant = document.createElement("input");
       montant.type = "hidden";
       montant.name = "amount";
       montant.value = this.sycapayHtmlDetealis.amount;
       f.appendChild(montant);
 
-      let urlok = document.createElement("input");
+      const urlok = document.createElement("input");
       urlok.type = "hidden";
       urlok.name = "urls";
       urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
       f.appendChild(urlok);
 
-      let urlechec = document.createElement("input");
+      const urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlc";
       urlechec.value =
         environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
-      let numcommande = document.createElement("input");
+      const numcommande = document.createElement("input");
       numcommande.type = "hidden";
       numcommande.name = "commande";
       numcommande.value = this.sycapayHtmlDetealis.numcommande;
       f.appendChild(numcommande);
 
-      let name = document.createElement("input");
+      const name = document.createElement("input");
       name.type = "hidden";
       name.name = "name";
       name.value = this.sycapayHtmlDetealis.firstname;
       f.appendChild(name);
 
-      let pname = document.createElement("input");
+      const pname = document.createElement("input");
       pname.type = "hidden";
       pname.name = "pname";
       pname.value = this.sycapayHtmlDetealis.lastname;
       f.appendChild(pname);
 
-      let emailpayeur = document.createElement("input");
+      const emailpayeur = document.createElement("input");
       emailpayeur.type = "hidden";
       emailpayeur.name = "emailpayeur";
       emailpayeur.value = this.sycapayHtmlDetealis.email;
       f.appendChild(emailpayeur);
 
-      let typpaie = document.createElement("input");
+      const typpaie = document.createElement("input");
       typpaie.type = "hidden";
       typpaie.name = "typpaie";
       typpaie.value = "payement";
       f.appendChild(typpaie);
     }
 
-    let token = document.createElement("input");
+    const token = document.createElement("input");
     token.id = "paymentToken";
     token.type = "hidden";
     token.name = "token";
     token.value = this.sycapayHtmlDetealis.token;
     f.appendChild(token);
 
-    let currency = document.createElement("input");
+    const currency = document.createElement("input");
     currency.type = "hidden";
     currency.name = "currency";
     currency.value = "XOF";
     f.appendChild(currency);
 
-    let marchandid = document.createElement("input");
+    const marchandid = document.createElement("input");
     marchandid.type = "hidden";
     marchandid.name = "marchandid";
     marchandid.value = this.sycapayHtmlDetealis.marchandid;
     f.appendChild(marchandid);
 
-    let telephone = document.createElement("input");
+    const telephone = document.createElement("input");
     telephone.type = "hidden";
     telephone.name = "telephone";
     telephone.value = this.sycapayHtmlDetealis.telephonno;

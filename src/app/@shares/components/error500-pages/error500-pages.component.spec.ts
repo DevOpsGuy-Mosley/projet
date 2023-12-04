@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { Error500PagesComponent } from './error500-pages.component';
+import { Error500PagesComponent } from "./error500-pages.component";
 
-describe('Error500PagesComponent', () => {
+describe("Error500PagesComponent", () => {
   let component: Error500PagesComponent;
   let fixture: ComponentFixture<Error500PagesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ Error500PagesComponent ]
-    })
-    .compileComponents();
+      declarations: [Error500PagesComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('Error500PagesComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

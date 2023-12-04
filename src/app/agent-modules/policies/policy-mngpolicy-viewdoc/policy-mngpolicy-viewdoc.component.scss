@@ -1,53 +1,49 @@
-::ng-deep{
-
-    .mat-toolbar-single-row {
-    background-color:transparent;       
-    font-family: 'AllianzNeo-Light';
-    font-weight:700; 
-    margin-top: .5em;
+::ng-deep {
+  .mat-toolbar-single-row {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
     font-size: 13px;
     height: 0.5em;
   }
 
   .mat-form-field .mat-form-field-flex {
-    background-color:transparent;       
-    font-family: 'AllianzNeo-Light';
-    font-weight:700; 
-    margin-top: .5em;
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
     font-size: 13px;
-    
-  } 
+  }
 
   .mat-form-field-appearance-fill .mat-form-field-flex {
     border-radius: 4px 4px 0 0 !important;
     padding: 0.75em 0.75em 0 0 !important;
-}
-
-
+  }
 }
 
 #fileControlInput {
-    position: absolute;
-    cursor: pointer;
-    z-index: 10;
-    opacity: 0;
-    height: 100%;
-    width: 100%;
-    left: 0px;
-    top: 0px;
+  position: absolute;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+  left: 0px;
+  top: 0px;
 }
 
-.header{
-    font-family: 'AllianzNeo-Bold';
-    font-size: 15px;
-    margin-left:1.5em;
+.header {
+  font-family: "AllianzNeo-Bold";
+  font-size: 15px;
+  margin-left: 1.5em;
 }
 
-.description{
-    font-family: 'AllianzNeo-Light';
-    font-size: 13px;
-    margin-left:1.5em;
+.description {
+  font-family: "AllianzNeo-Light";
+  font-size: 13px;
+  margin-left: 1.5em;
 }
-div{
-    overflow: hidden;
+div {
+  overflow: hidden;
 }

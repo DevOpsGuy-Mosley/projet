@@ -1,59 +1,58 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Component, OnInit } from "@angular/core";
+import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { Router } from "@angular/router";
 
-import { MessageService } from 'primeng/api';
+import { MessageService } from "primeng/api";
 import {
   AgentActivateResp,
   agentLoginReq,
   ContactInfoType,
   ValidateOtpReq,
   ValidateOtpResp,
-} from '../../Model/authModelDS';
-import { AuthService } from '../../Service/auth.service';
-import { TranslationService } from 'src/app/@core/utils';
-
+} from "../../Model/authModelDS";
+import { AuthService } from "../../Service/auth.service";
+import { TranslationService } from "src/app/@core/utils";
 
 @Component({
-  selector: 'app-agent-login-actvtacnt',
-  templateUrl: './agent-login-actvtacnt.component.html',
-  styleUrls: ['./agent-login-actvtacnt.component.scss'],
+  selector: "app-agent-login-actvtacnt",
+  templateUrl: "./agent-login-actvtacnt.component.html",
+  styleUrls: ["./agent-login-actvtacnt.component.scss"],
   providers: [MessageService],
 })
 export class AgentLoginActvtacntComponent implements OnInit {
-  hideRequired: boolean = true;
-  loginform: boolean = true;
-  actForm: boolean = false;
-  otpForm: boolean = false;
+  hideRequired = true;
+  loginform = true;
+  actForm = false;
+  otpForm = false;
 
   myFormLogin = this.formBuilder.group({
-    emailFormControl: new FormControl(''),
-    phoneFormControl: new FormControl(''),
-    agentCodeFormControl: new FormControl(''),
-    otpFormControl: new FormControl(''),
+    emailFormControl: new FormControl(""),
+    phoneFormControl: new FormControl(""),
+    agentCodeFormControl: new FormControl(""),
+    otpFormControl: new FormControl(""),
   });
 
   myFormOtp = this.formBuilder.group({
-    otponeFormControl: new FormControl(''),
-    otptwoFormControl: new FormControl(''),
+    otponeFormControl: new FormControl(""),
+    otptwoFormControl: new FormControl(""),
   });
   agentLoginReq: agentLoginReq = {
-    emailID: '',
-    phoneNumber: '',
-    agnetCode: '',
+    emailID: "",
+    phoneNumber: "",
+    agnetCode: "",
   };
-  activateResp: AgentActivateResp;
+  activateResp: AgentActivateResp | undefined;
 
   validateOtpReq: ValidateOtpReq = {
     otpType: ContactInfoType.Email,
     agentID: 0,
-    emailID: '',
-    phoneNumber: '',
-    otp: '',
-    agnetCode:''
+    emailID: "",
+    phoneNumber: "",
+    otp: "",
+    agnetCode: "",
   };
-  phoneNumber: string = '';
-  validateOtpResp: ValidateOtpResp;
+  phoneNumber = "";
+  validateOtpResp: ValidateOtpResp | undefined;
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
@@ -65,25 +64,25 @@ export class AgentLoginActvtacntComponent implements OnInit {
   ngOnInit(): void {
     this.translationService.handleTranslation();
     this.myFormLogin
-      .get('emailFormControl')
+      .get("emailFormControl")
       ?.setValidators([Validators.required, Validators.email]);
     this.myFormLogin
-      .get('phoneFormControl')
-      ?.setValidators([Validators.required, Validators.pattern('^[0-9]*$')]);
+      .get("phoneFormControl")
+      ?.setValidators([Validators.required, Validators.pattern("^[0-9]*$")]);
     this.myFormLogin
-      .get('agentCodeFormControl')
+      .get("agentCodeFormControl")
       ?.setValidators([Validators.required]);
     this.myFormLogin
-      .get('otpFormControl')
+      .get("otpFormControl")
       ?.removeValidators([Validators.required]);
 
     this.myFormLogin.updateValueAndValidity();
 
     this.myFormOtp
-      .get('otponeFormControl')
+      .get("otponeFormControl")
       ?.setValidators([Validators.required]);
     this.myFormOtp
-      .get('otptwoFormControl')
+      .get("otptwoFormControl")
       ?.setValidators([Validators.required]);
 
     this.myFormOtp.updateValueAndValidity();
@@ -95,7 +94,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
     this.phoneNumber = this.myFormLogin.value.phoneFormControl;
     this.agentLoginReq.phoneNumber = this.phoneNumber.toString();
     (await this.authService.agentVerifyProfile(this.agentLoginReq)).subscribe(
-      async (data) => {
+      async data => {
         this.activateResp = data;
         if (this.activateResp.apiStatus) {
           this.actForm = !this.actForm;
@@ -109,10 +108,10 @@ export class AgentLoginActvtacntComponent implements OnInit {
   async onGenerate() {
     this.agentLoginReq.emailID = this.myFormLogin.value.emailFormControl;
     this.agentLoginReq.agnetCode = this.myFormLogin.value.agentCodeFormControl;
-    let phoneNumber: any = this.myFormLogin.value.phoneFormControl;
+    const phoneNumber = this.myFormLogin.value.phoneFormControl;
     this.agentLoginReq.phoneNumber = phoneNumber.toString();
     (await this.authService.agentActivateProfile(this.agentLoginReq)).subscribe(
-      async (data) => {
+      async data => {
         this.activateResp = data;
         if (this.activateResp.apiStatus) {
           this.otpForm = !this.otpForm;
@@ -124,16 +123,16 @@ export class AgentLoginActvtacntComponent implements OnInit {
 
   showSuccess() {
     this.messageservice.add({
-      severity: 'success',
-      summary: 'Success',
-      detail: 'Account successfully activated',
+      severity: "success",
+      summary: "Success",
+      detail: "Account successfully activated",
       life: 1000,
     });
   }
-  emailotp: boolean;
-  phoneotp: boolean;
-  emailerrorcolor: string = 'black';
-  phoneerrorcolor: string = 'black';
+  emailotp = false;
+  phoneotp = false;
+  emailerrorcolor = "black";
+  phoneerrorcolor = "black";
 
   async onActivate() {
     this.validateOtpReq.otp = this.myFormOtp.value.otponeFormControl;
@@ -143,10 +142,10 @@ export class AgentLoginActvtacntComponent implements OnInit {
     this.validateOtpReq.phoneNumber = this.phoneNumber.toString();
     this.validateOtpReq.agentID = 0;
     (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe(
-      async (data) => {
+      async data => {
         this.validateOtpResp = data;
         if (this.validateOtpResp.otpStatus) {
-          this.emailerrorcolor = 'black';
+          this.emailerrorcolor = "black";
           this.validateOtpReq.otp = this.myFormOtp.value.otptwoFormControl;
           this.validateOtpReq.otpType = ContactInfoType.Phone;
           this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
@@ -155,18 +154,18 @@ export class AgentLoginActvtacntComponent implements OnInit {
           this.validateOtpReq.phoneNumber = this.phoneNumber.toString();
           this.validateOtpReq.agentID = 0;
           (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe(
-            (data) => {
+            data => {
               this.validateOtpResp = data;
               if (this.validateOtpResp.otpStatus) {
-                this.phoneerrorcolor = 'black';
+                this.phoneerrorcolor = "black";
                 this.showSuccess();
-                this.router.navigate(['Login']);
+                this.router.navigate(["Login"]);
               }
             }
           );
         } else {
           this.emailotp = true;
-          this.emailerrorcolor = 'red';
+          this.emailerrorcolor = "red";
         }
       }
     );
