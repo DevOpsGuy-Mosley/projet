@@ -24,12 +24,12 @@ interface HttpErrorInterface {
 export class HandlerErrorInterceptorService {
   constructor(
     private toaster: ToastrService,
-    private authService: AuthService
+    private authService: AuthService,
   ) {}
 
   intercept(
     request: HttpRequest<unknown>,
-    next: HttpHandler
+    next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(
       catchError((error: HttpErrorResponse) => {
@@ -68,7 +68,7 @@ export class HandlerErrorInterceptorService {
                 data.message
                   ? data.message
                   : `Vous n'êtes pas autorisé à accéder à cette ressource.`,
-                `Accès interdit`
+                `Accès interdit`,
               );
             }
 
@@ -80,7 +80,7 @@ export class HandlerErrorInterceptorService {
                 data.message
                   ? data.message
                   : `Votre session a expiré ou votre token est invalide.`,
-                `Authentification`
+                `Authentification`,
               );
               this.authService.logout();
             }
@@ -111,7 +111,7 @@ export class HandlerErrorInterceptorService {
          * Return request error
          */
         return throwError(error);
-      })
+      }),
     );
   }
 }

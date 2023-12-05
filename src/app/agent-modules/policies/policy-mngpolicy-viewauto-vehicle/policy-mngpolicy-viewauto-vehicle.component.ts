@@ -54,7 +54,7 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
     private formBuilder: FormBuilder,
     private updateservice: PolicyUpdateServiceService,
     private agentpoliciesservice: AgentpoliciesServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit() {
@@ -72,10 +72,10 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
     if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.valeurVenale) {
@@ -89,10 +89,10 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -144,18 +144,18 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
     this.agentpoliciesservice.setMake(this.myFormViewVehicle.value.txtMake);
     this.agentpoliciesservice.setModel(this.myFormViewVehicle.value.txtModel);
     this.agentpoliciesservice.setRegno(
-      this.myFormViewVehicle.value.txtRegistrationNo
+      this.myFormViewVehicle.value.txtRegistrationNo,
     );
     this.agentpoliciesservice.setTax(this.myFormViewVehicle.value.txtTax);
     this.agentpoliciesservice.setFuel(this.myFormViewVehicle.value.txtFuel);
     this.agentpoliciesservice.setNoOfSeats(
-      this.myFormViewVehicle.value.txtNumberofSeats
+      this.myFormViewVehicle.value.txtNumberofSeats,
     );
     this.agentpoliciesservice.setNewValue(
-      this.myFormViewVehicle.value.txtNewValue
+      this.myFormViewVehicle.value.txtNewValue,
     );
     this.agentpoliciesservice.setMarketvalue(
-      this.myFormViewVehicle.value.txtMarketValue
+      this.myFormViewVehicle.value.txtMarketValue,
     );
 
     this.editAutoReq = JSON.parse(this.updateservice.g_fnGetViewAutoReq());
