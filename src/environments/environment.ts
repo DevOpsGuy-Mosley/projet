@@ -4,6 +4,6 @@
 
 export const environment = {
   production: false,
-  // serverUrl: "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
-  serverUrl: "http://agent-backend:9055/",
+  serverUrl: "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
+  // serverUrl:"http://agent-backend:9055/"
 };
