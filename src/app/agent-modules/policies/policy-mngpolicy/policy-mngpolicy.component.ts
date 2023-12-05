@@ -131,6 +131,8 @@ export class PolicyMngpolicyComponent implements OnInit {
   agentDtls: UserModule;
   searchinput = "";
   datavisibilty = false;
+  visibility: boolean;
+  
   myFormCustomerSrch = this.formBuilder.group({
     searchFormControl: new FormControl(""),
   });
@@ -144,7 +146,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     private userService: UserService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
     this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
 
@@ -178,12 +180,12 @@ export class PolicyMngpolicyComponent implements OnInit {
   }
 
   viewrouterto(
-    idDiapazon: any,
-    email: any,
-    contractNum: any,
+    idDiapazon: string,
+    email: string,
+    contractNum: string,
     phone: string,
     productname: string,
-    pdtcode: any,
+    pdtcode: string,
     firstname: string
   ) {
     sessionStorage.setItem("viewdiapazonid", idDiapazon);
@@ -225,7 +227,6 @@ export class PolicyMngpolicyComponent implements OnInit {
             this.router.navigate([
               "/Policies/ManagePolicies/ManagePolicyViewAPA",
             ]);
-            // this.router.navigate(['/Policies/ManagePolicies/ManagePolicyViewProtecta']);
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
@@ -293,7 +294,7 @@ export class PolicyMngpolicyComponent implements OnInit {
       });
   }
 
-  fnInputSerach(value: any) {
+  fnInputSerach(value: string) {
     this.searchinput = value;
     if (value.length > 0) {
       this.datavisibilty = true;
@@ -301,7 +302,7 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
         this.agentpoliciesservice
           .AgentPolicy(this.getagentPolicyReq)
-          .subscribe(async data => {
+          .subscribe( data => {
             this.policyDetailsList = data;
             this.policyDetailsNewList = this.policyDetailsList;
           });
@@ -313,28 +314,27 @@ export class PolicyMngpolicyComponent implements OnInit {
     }
   }
 
-  fnTableRecord(event: any) {
+  fnTableRecord(event: {filteredValue:string}) {
     if (this.searchinput.length > 0) {
       const succssmesage = event.filteredValue.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage); // count of displayed rows
+      this.showTopCenter("success", "Success", succssmesage);
     }
   }
 
-  visibility: boolean;
 
-  fnCheckShowall(d: boolean, table: Table) {
-    if (d) {
+  fnCheckShowall(isChecked: boolean, table: Table) {
+    if (isChecked) {
       table.reset();
-      this.visibility = d;
+      this.visibility = isChecked;
 
       this.policyDetailsNewList = this.policyDetailsList;
 
       const succssmesage = this.policyDetailsNewList.length + " Records Found ";
       this.showTopCenter("success", "Success", succssmesage);
     } else {
-      this.visibility = d;
+      this.visibility = isChecked;
       this.policyDetailsNewList = [];
     }
-    this.datavisibilty = d;
+    this.datavisibilty = isChecked;
   }
 }

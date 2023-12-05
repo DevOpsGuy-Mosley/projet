@@ -39,7 +39,7 @@ export class HandlerErrorInterceptorService {
           actionError: error.message,
           status: error.status,
         };
-        console.log("error", error);
+        
         switch (error.status) {
           case 500:
             /**
