@@ -13,15 +13,15 @@ export class PolicyMngpolicyViewstprProtectaComponent {
   benificiaryvalidation = false;
   selectbeneficiary = true;
 
-  stepperIndexChange(event: any) {
+  stepperIndexChange(event: number) {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
   }
-  BeneficiaryValidation(event: any) {
+  BeneficiaryValidation(event: boolean) {
     this.benificiaryvalidation = event;
   }
-  SelectBeneficiary(event: any) {
+  SelectBeneficiary(event: boolean) {
     this.selectbeneficiary = event;
   }
 }

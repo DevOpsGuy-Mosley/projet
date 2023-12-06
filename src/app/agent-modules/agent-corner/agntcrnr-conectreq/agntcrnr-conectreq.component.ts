@@ -1,12 +1,8 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 
 @Component({
   selector: "app-agntcrnr-conectreq",
   templateUrl: "./agntcrnr-conectreq.component.html",
   styleUrls: ["./agntcrnr-conectreq.component.scss"],
 })
-export class AgntcrnrConectreqComponent implements OnInit {
-  constructor() {}
-
-  ngOnInit(): void {}
-}
+export class AgntcrnrConectreqComponent {}

@@ -21,7 +21,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   constructor(
     private CustomerService: CustomerServiceService,
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     public datepipe: DatePipe,
     public validateDateOfBirthService: ValidateDateOfBirthService
   ) {
@@ -32,7 +32,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.idDiapazon = this.CustomerService.getId();
     this.customerlist = this.CustomerService.getCustomerList();
 
-    this.customerlist.forEach(element => {
+    this.customerlist.forEach((element) => {
       if (element.idDiapazon == this.idDiapazon) {
         this.viewCustomerForm.patchValue({
           firstname: element.firstname,
@@ -53,7 +53,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   handleSubmit() {
     this.isSubmitedLoading = true;
     this.CustomerService.updateCustomer(this.viewCustomerForm.value).subscribe(
-      res => {
+      () => {
         this.isSubmitedLoading = false;
         this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
       }

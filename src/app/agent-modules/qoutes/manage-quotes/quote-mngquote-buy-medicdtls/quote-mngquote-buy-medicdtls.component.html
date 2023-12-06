@@ -142,7 +142,7 @@
         #commondisease
         matNativeControl
         (selectionChange)="ddnQuestionAnswer(commondisease.value, 'HQ029')"
-        (ngModelChange)="ddnCommonDiseaseChange(commondisease.value)"
+        (ngModelChange)="ddnCommonDiseaseChange()"
         formControlName="ddnCommonDisease"
         required>
         <mat-option class="list_style" value="Yes"
@@ -186,7 +186,7 @@
         #pulmonarydisease
         matNativeControl
         (selectionChange)="ddnQuestionAnswer(pulmonarydisease.value, 'HQ030')"
-        (ngModelChange)="ddnPulmonaryDiseaseChange(pulmonarydisease.value)"
+        (ngModelChange)="ddnPulmonaryDiseaseChange()"
         formControlName="ddnPulmonryDisease">
         <mat-option class="list_style" value="Yes"
           >{{ "yes" | translate }}</mat-option
@@ -231,7 +231,7 @@
         #hiv
         matNativeControl
         (selectionChange)="ddnQuestionAnswer(hiv.value, 'HQ031')"
-        (ngModelChange)="ddnHivDiseaseChange(hiv.value)"
+        (ngModelChange)="ddnHivDiseaseChange()"
         formControlName="ddnHiv">
         <mat-option class="list_style" value="Yes"
           >{{ "yes" | translate }}</mat-option

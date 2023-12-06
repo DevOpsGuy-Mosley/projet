@@ -52,25 +52,27 @@ export class ClaimMngclaimComponent implements OnInit {
     const date: Date = this.myFormCustomerClaims.value.dateFormControl;
     this.claimsListParam.date =
       this.datepipe.transform(date, "yyyy-MM-dd") || "";
-    this.infoservice.ClaimsList(this.claimsListParam).subscribe(async data => {
-      this.claimDetailsRep = data;
+    this.infoservice
+      .ClaimsList(this.claimsListParam)
+      .subscribe(async (data) => {
+        this.claimDetailsRep = data;
 
-      this.claimDetails = this.claimDetailsRep.claimDetailsList;
-      this.searchclaimDetails = [];
-      this.searchclaimDetails = this.claimDetails;
+        this.claimDetails = this.claimDetailsRep.claimDetailsList;
+        this.searchclaimDetails = [];
+        this.searchclaimDetails = this.claimDetails;
 
-      const succssmesage = this.searchclaimDetails.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
-    });
+        const succssmesage = this.searchclaimDetails.length + " Records Found ";
+        this.showTopCenter("success", "Success", succssmesage);
+      });
   }
 
-  chkShowall(chkshowall: any) {
+  chkShowall(chkshowall: boolean) {
     if (chkshowall === true) {
       if (this.claimDetails.length === 0) {
         this.claimsListParam.date = "";
         this.infoservice
           .ClaimsList(this.claimsListParam)
-          .subscribe(async data => {
+          .subscribe(async (data) => {
             this.claimDetailsRep = data;
 
             this.claimDetails = this.claimDetailsRep.claimDetailsList;

@@ -184,7 +184,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyLastName(data: boolean) {
     this.lastname = !data;
 
-    if (this.insuredInfo.some(x => x.changeHead == "Last Name")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Last Name")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Last Name",
@@ -204,8 +204,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("lastnameFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Last Name") {
             x.newValue = selectedValue;
           }
@@ -216,7 +216,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyFirstName(name: boolean) {
     this.firstname = !name;
 
-    if (this.insuredInfo.some(x => x.changeHead == "First Name")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "First Name")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "First Name",
@@ -236,8 +236,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("firstnameFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "First Name") {
             x.newValue = selectedValue;
           }
@@ -248,7 +248,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyDob() {
     this.dobmodify = true;
 
-    if (this.insuredInfo.some(x => x.changeHead == "Date of Birth")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Date of Birth")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Date of Birth",
@@ -268,8 +268,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("dobFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Date of Birth") {
             x.newValue = selectedValue;
           }
@@ -280,7 +280,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyPlaceBirth(place: boolean) {
     this.placebirth = !place;
 
-    if (this.insuredInfo.some(x => x.changeHead == "Place of Birth")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Place of Birth")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Place of Birth",
@@ -300,8 +300,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("placeofbirthFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Place of Birth") {
             x.newValue = selectedValue;
           }
@@ -312,7 +312,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyIdNum(id: boolean) {
     this.idnum = !id;
 
-    if (this.insuredInfo.some(x => x.changeHead == "ID Number")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "ID Number")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "ID Number",
@@ -332,8 +332,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("idnumFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "ID Number") {
             x.newValue = selectedValue;
           }
@@ -344,7 +344,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyPhone(phone: boolean) {
     this.phone = !phone;
 
-    if (this.insuredInfo.some(x => x.changeHead == "Phone Number")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Phone Number")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Phone Number",
@@ -364,8 +364,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("phoneFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Phone Number") {
             x.newValue = selectedValue;
           }
@@ -376,7 +376,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyEmail(mail: boolean) {
     this.email = !mail;
 
-    if (this.insuredInfo.some(x => x.changeHead == "E-mail address")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "E-mail address")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "E-mail address",
@@ -396,8 +396,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("emailFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "E-mail address") {
             x.newValue = selectedValue;
           }
@@ -408,7 +408,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyGeoAddress(address: boolean) {
     this.geoaddress = !address;
 
-    if (this.insuredInfo.some(x => x.changeHead == "Geographical address")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Geographical address")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Geographical address",
@@ -428,8 +428,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("geoaddressFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Geographical address") {
             x.newValue = selectedValue;
           }
@@ -440,7 +440,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyPostAddress(postaddress: boolean) {
     this.postaddress = !postaddress;
 
-    if (this.insuredInfo.some(x => x.changeHead == "Postal address")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Postal address")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Postal address",
@@ -460,8 +460,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("postaladdressFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Postal address") {
             x.newValue = selectedValue;
           }
@@ -472,7 +472,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyProfession(profession: boolean) {
     this.profession = !profession;
 
-    if (this.insuredInfo.some(x => x.changeHead == "Profession")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Profession")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Profession",
@@ -492,8 +492,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("professionFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Profession") {
             x.newValue = selectedValue;
           }
@@ -503,7 +503,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
   btnModifyStructure(structure: boolean) {
     this.structure = !structure;
-    if (this.insuredInfo.some(x => x.changeHead == "Structure")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Structure")) {
       if (this.profilePolicyResp.lifePolicies.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Structure",
@@ -523,8 +523,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("structureFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Structure") {
             x.newValue = selectedValue;
           }
@@ -534,7 +534,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
   btnModifyAgency(agency: boolean) {
     this.agency = !agency;
-    if (this.insuredInfo.some(x => x.changeHead == "Agency")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Agency")) {
       if (this.profilePolicyResp.lifePolicies.agent != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Agency",
@@ -554,8 +554,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("agencyFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Agency") {
             x.newValue = selectedValue;
           }
@@ -565,7 +565,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
   btnModifyBankAccId(bankaccid: boolean) {
     this.bankaccid = !bankaccid;
-    if (this.insuredInfo.some(x => x.changeHead == "Bank Account Identity")) {
+    if (this.insuredInfo.some((x) => x.changeHead == "Bank Account Identity")) {
       if (this.profilePolicyResp.lifePolicies.bank != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Bank Account Identity",
@@ -585,8 +585,8 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
 
     this.myFormLifeViewInsured
       .get("bankaccidFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.insuredInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.insuredInfo.forEach((x) => {
           if (x.changeHead == "Bank Account Identity") {
             x.newValue = selectedValue;
           }

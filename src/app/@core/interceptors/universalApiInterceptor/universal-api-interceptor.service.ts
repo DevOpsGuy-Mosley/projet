@@ -8,12 +8,12 @@ import {
 import { Injectable } from "@angular/core";
 import { EMPTY, Observable, catchError, finalize, tap, throwError } from "rxjs";
 import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
-import * as crypto from "crypto-js";
 import { AuthService } from "&app/Service/auth.service";
 import { Router } from "@angular/router";
-import { CookieService } from "ngx-cookie-service";
 import { ToastrService } from "ngx-toastr";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
+
+import cryptoJs from "crypto-js";
 
 @Injectable({
   providedIn: "root",
@@ -24,7 +24,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     public loaderSrvice: BasicLoaderService,
     private authService: AuthService,
     private router: Router,
-    private cookieService: CookieService,
     private toaster: ToastrService,
     private commonToasterService: CommonToasterService
   ) {}
@@ -46,7 +45,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
           "Content-Type": "application/json",
         },
       });
-      return next.handle(req).pipe(s => this.handleErrors(s, req.url));
+      return next.handle(req).pipe((s) => this.handleErrors(s));
     } else {
       return next.handle(req).pipe(
         finalize(() => {
@@ -58,8 +57,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   }
 
   private handleErrors(
-    source: Observable<HttpEvent<unknown>>,
-    urlPath: string
+    source: Observable<HttpEvent<unknown>>
   ): Observable<HttpEvent<unknown>> {
     return source.pipe(
       tap(() => {
@@ -164,22 +162,22 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   encrypt(msg: string, pass: string): string {
     // random salt for derivation
     const keySize = 256;
-    const salt = CryptoJS.lib.WordArray.random(16);
+    const salt = cryptoJs.lib.WordArray.random(16);
     // well known algorithm to generate key
-    const key = CryptoJS.PBKDF2(pass, salt, {
+    const key = cryptoJs.PBKDF2(pass, salt, {
       keySize: keySize / 32,
       iterations: 100,
     });
     // random IV
-    const iv = CryptoJS.lib.WordArray.random(128 / 8);
+    const iv = cryptoJs.lib.WordArray.random(128 / 8);
     // specify everything explicitly
-    const encrypted = CryptoJS.AES.encrypt(msg, key, {
+    const encrypted = cryptoJs.AES.encrypt(msg, key, {
       iv: iv,
-      padding: CryptoJS.pad.Pkcs7,
-      mode: CryptoJS.mode.CBC,
+      padding: cryptoJs.pad.Pkcs7,
+      mode: cryptoJs.mode.CBC,
     });
     // combine everything together in base64 string
-    const result = CryptoJS.enc.Base64.stringify(
+    const result = cryptoJs.enc.Base64.stringify(
       salt.concat(iv).concat(encrypted.ciphertext)
     );
     return result;

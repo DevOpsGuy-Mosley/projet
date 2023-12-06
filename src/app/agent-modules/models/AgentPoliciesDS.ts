@@ -46,7 +46,7 @@ export interface CustomerDetails {
   idDiapazon: string;
   lastname: string;
   phone: string;
-  creation: any;
+  creation: string;
 }
 
 export interface Customer {
@@ -104,7 +104,7 @@ export interface Policystatus {
   code: number;
   codeAalis: string;
   codeArchipel: string;
-  creation: any;
+  creation: string;
   id: number;
   label: string;
 }
@@ -336,7 +336,7 @@ export interface ProductType {
   label: string;
   active: boolean;
   creation: string;
-  lastUpdate: any;
+  lastUpdate: string;
 }
 
 export interface OperationEntity {

@@ -4,7 +4,6 @@ import {
   QueriesDetailsRep,
 } from "&app/agent-modules/models/InfoServiceDS";
 import { Errors } from "&app/agent-modules/models/commonDS";
-import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
@@ -63,9 +62,8 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
-    private queryServiceService: QueryServiceService,
-    private infoservice: InfoserviceServiceService
+    public dialogRef: MatDialogRef<unknown>,
+    private queryServiceService: QueryServiceService
   ) {}
 
   ngOnInit(): void {
@@ -73,7 +71,7 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
     this.reqid = this.queryServiceService.getReqId();
     this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
 
-    this.queriesDetails.forEach(element => {
+    this.queriesDetails.forEach((element) => {
       if (element.requestID == this.reqid) {
         this.query = element.customerQuery;
         this.FGviewQuery.patchValue({

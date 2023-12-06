@@ -12,6 +12,19 @@ import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { Subject, takeUntil } from "rxjs";
 
+interface DataSelected {
+  firstname: string;
+  lastname: string;
+  phone: string;
+  email: string;
+  birthdate: string;
+  emailID: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  dob: string;
+}
+
 @Component({
   selector: "app-quote-creating-conditions-dialog",
   templateUrl: "./quote-creating-conditions-dialog.component.html",
@@ -38,7 +51,7 @@ export class QuoteCreatingConditionsDialogComponent
     private translationService: TranslationService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.translationService.handleTranslation();
     this.userInfos = this.userService.getUserInfos();
     this.getCustomerList();
@@ -50,7 +63,7 @@ export class QuoteCreatingConditionsDialogComponent
     this.isSelected = false;
   }
 
-  handleSelected(dataSelected: any) {
+  handleSelected(dataSelected: { value: DataSelected }) {
     this.customerSelected = {
       firstName: dataSelected.value?.firstname ?? dataSelected.value?.firstName,
       lastName: dataSelected.value?.lastname ?? dataSelected.value?.lastName,
@@ -73,7 +86,7 @@ export class QuoteCreatingConditionsDialogComponent
     this.leadsservice
       .getAllLeads()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.leadDetailslist = data.leadDetailslist;
       });
   }
@@ -82,7 +95,7 @@ export class QuoteCreatingConditionsDialogComponent
     this.customerService
       .getCustomersByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.customerList = data;
       });
   }

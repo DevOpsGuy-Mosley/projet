@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -7,7 +7,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./quote-mngquote-buy-auto-correctinfo.component.scss"],
 })
 export class QuoteMngquoteBuyAutoCorrectinfoComponent {
-  constructor(public dialogRef: MatDialogRef<any>) {}
+  constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   btnClose() {
     this.dialogRef.close(QuoteMngquoteBuyAutoCorrectinfoComponent);

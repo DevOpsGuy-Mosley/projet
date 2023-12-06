@@ -25,7 +25,7 @@ export class AgentLoginHeaderbarComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.translationService.handleTranslation();
     this.navService.currentMessage.subscribe(
-      message => (this.viewnavBtn = message)
+      (message) => (this.viewnavBtn = message)
     );
     this.slctdLang = localStorage.getItem("lang") || "en";
     if (this.slctdLang == "en") {
@@ -42,7 +42,7 @@ export class AgentLoginHeaderbarComponent implements OnInit, AfterViewInit {
   }
   ngAfterViewInit() {
     setTimeout(() => {
-      this.observer.observe(["(max-width:800px)"]).subscribe(res => {
+      this.observer.observe(["(max-width:800px)"]).subscribe((res) => {
         if (res.matches) {
           this.navService.changeMessage("visible");
         }

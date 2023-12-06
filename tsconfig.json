@@ -19,15 +19,15 @@
     "target": "es2017",
     "module": "es2020",
     "lib": ["es2020", "dom"],
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
     "paths": {
       "&app/*": ["src/app/*"],
       "&env/*": ["src/environments/*"],
       "&services": ["src/app/@core/services/*"],
       "&utils/*": ["src/app/@core/utils/*"],
       "&guards": ["src/app/@core/guards/*"]
-    },
-    "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

@@ -31,7 +31,6 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
   status = true;
   deathmodify = true;
   modify = true;
-  modifycontribn: any;
   periodicitymodify = true;
   statusbind = "";
   periodicitybind = "";
@@ -88,7 +87,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     private currencypipe: CurrencyPipe
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 

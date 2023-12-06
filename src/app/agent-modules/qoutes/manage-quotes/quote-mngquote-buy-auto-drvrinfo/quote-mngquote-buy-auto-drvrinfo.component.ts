@@ -16,7 +16,6 @@ import {
   GetPolicyContractnoautoNonLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { DatePipe } from "@angular/common";
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
 
@@ -27,7 +26,7 @@ import { FormGroup, Validators } from "@angular/forms";
 })
 export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   @Input() quoteAutoSteperForms: FormGroup;
-  @Output() handleUpdateSummaryForms = new EventEmitter<any>();
+  @Output() handleUpdateSummaryForms = new EventEmitter<boolean>();
 
   hideRequired = true;
   usualdriver = true;
@@ -158,10 +157,7 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   productCodeToNumber: number;
   tempfiles: Files;
 
-  constructor(
-    private quoteBuyService: QuoteBuyServiceService,
-    private datepipe: DatePipe
-  ) {}
+  constructor(private quoteBuyService: QuoteBuyServiceService) {}
 
   ngOnInit() {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
@@ -344,7 +340,7 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   handleUsualDriverSubmited() {
     this.handleUpdateSummaryForms.emit();
     this.getPolicyContractnoautoNonLifeReq =
-      this.quoteBuyService.g_GetbuyAutoreq()!;
+      this.quoteBuyService.g_GetbuyAutoreq() as GetPolicyContractnoautoNonLifeReq;
     this.customerDS = this.quoteBuyService.g_GetCustomerRespForbuy();
 
     if (this.productCodeToNumber === 500) {
@@ -389,14 +385,15 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
     }
   }
 
-  inpfileGreycard(event: any) {
+  inpfileGreycard(event: Event) {
     const tempfiles: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
 
-    const file: File = event.target.files[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
 
@@ -405,13 +402,12 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
     };
 
     tempfiles.name = file.name;
-
+    this.filename = file.name;
     tempfiles.doctype =
       this.quoteBuyService.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfiles?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
     this.tempfiles = tempfiles;
-    this.filename = event.target.files[0].name;
 
     this.quoteAutoSteperForms.get("driverInfoForms")?.patchValue({
       fileNameGreyCard: tempfiles,

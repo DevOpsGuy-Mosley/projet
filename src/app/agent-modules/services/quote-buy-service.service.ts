@@ -11,13 +11,14 @@ import {
   GetPolicyContractNoResp,
   GetPurchasePolicyDetailsReq,
   GetPurchasePolicyDetailsResp,
+  GetSycapaycontentAoutoNonLifReq,
   GetSycapaycontentReq,
   GetSycapaycontentResp,
   HealthResponse,
   SycapayHtmlDetealis,
 } from "../models/subscriptionDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { Observable, catchError, map, shareReplay, throwError } from "rxjs";
+import { catchError, map, shareReplay, throwError } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -50,15 +51,7 @@ export class QuoteBuyServiceService {
     apiErrorDtls: this.errors,
     htmlDetealis: this.sycapayHtmlDetealis,
   };
-  getSycapaycontentReq: GetSycapaycontentReq = {
-    customerEmail: "",
-    productCode: "",
-    serializeContents: "",
-    amount: 0,
-    mobileNo: "",
-    subscriptionProductType: 3,
-    paymentMethodType: 0,
-  };
+  getSycapaycontentReq: GetSycapaycontentReq;
   PurchasePolicyDetailsReq: GetPurchasePolicyDetailsReq = {
     orderid: "",
   };
@@ -93,12 +86,16 @@ export class QuoteBuyServiceService {
     return this.PurchasePolicyDetailsResp;
   }
 
-  GetSycapaycontent(value: GetSycapaycontentReq): Observable<any> {
+  GetSycapaycontent(
+    value: GetSycapaycontentAoutoNonLifReq | GetSycapaycontentReq
+  ) {
     return this.apiService
-      ._post(`${this.subscriptionEnpoint}/GetSycapaycontent`, value)
+      ._post<
+        GetSycapaycontentAoutoNonLifReq | GetSycapaycontentReq,
+        GetSycapaycontentResp
+      >(`${this.subscriptionEnpoint}/GetSycapaycontent`, value)
       .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error))),
+        map((responses) => responses),
         shareReplay()
       );
   }
@@ -123,12 +120,15 @@ export class QuoteBuyServiceService {
     return response;
   }
 
-  BuyLife(values: GetPolicyContractnoLifeReq): Observable<any> {
+  BuyLife(values: GetPolicyContractnoLifeReq) {
     return this.apiService
-      ._post(`${this.subscriptionEnpoint}/GetPolicyContractnoLife`, values)
+      ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
+        `${this.subscriptionEnpoint}/GetPolicyContractnoLife`,
+        values
+      )
       .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error))),
+        map((responses) => responses),
+        catchError((error) => throwError(() => new Error(error))),
         shareReplay()
       );
   }

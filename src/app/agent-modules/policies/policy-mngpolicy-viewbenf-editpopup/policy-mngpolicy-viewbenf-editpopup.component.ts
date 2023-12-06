@@ -62,7 +62,7 @@ export class PolicyMngpolicyViewbenfEditpopupComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private agentpolicyservice: AgentpoliciesServiceService,
     private datepipe: DatePipe
   ) {}
@@ -73,7 +73,7 @@ export class PolicyMngpolicyViewbenfEditpopupComponent implements OnInit {
 
     this.benfInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
 
-    this.benfInfo.forEach(element => {
+    this.benfInfo.forEach((element) => {
       if (element.email == this.mail) {
         this.FGEditBeneficiary.patchValue({
           firstnameFormControl: element.firstName,
@@ -101,7 +101,7 @@ export class PolicyMngpolicyViewbenfEditpopupComponent implements OnInit {
     this.mail = this.agentpolicyservice.getEditMail();
     this.benfInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
 
-    this.benfInfo.forEach(element => {
+    this.benfInfo.forEach((element) => {
       if (element.email == this.mail) {
         element.firstName = this.FGEditBeneficiary.value.firstnameFormControl;
         element.lastName = this.FGEditBeneficiary.value.lastnameFormControl;

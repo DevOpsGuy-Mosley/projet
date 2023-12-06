@@ -163,7 +163,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   agentDtls: UserModule;
 
   tempfiles: Files;
-  productcode: any;
+  productcode: string;
   encodedText = "";
   selectfile = false;
 
@@ -174,7 +174,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     private userService: UserService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
     this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files = [];
     this.encodedText = this.quoteBuyService.getEncodetext() || "";
@@ -189,7 +189,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     }
     this.infoservice
       .VehicleList(this.getVechDetailsParam)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.vechDetails = data;
         if (this.vechDetails.apistatus) {
           this.vehicleDtls = this.vechDetails.vehicleDtls;
@@ -198,17 +198,20 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   }
 
   vehiculeDetailsTrackBy: TrackByFunction<{ value: string; label: string }> = (
-    index,
+    _,
     payementMethod
   ) => payementMethod.value;
 
-  inpFileChange(event: any) {
+  inpFileChange(event: Event) {
     const tempfiles: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file: File = event.target.files[0];
+
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+
     tempfiles.name = file.name;
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -217,7 +220,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     };
   }
 
-  onCertificateSelection(value: any) {
+  onCertificateSelection(value: string) {
     if (value === "File Upload") {
       this.selectfile = true;
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(

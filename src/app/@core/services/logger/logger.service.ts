@@ -12,7 +12,7 @@ export enum LogLevel {
 export type LogOutput = (
   source: string,
   level: LogLevel,
-  ...objects: any[]
+  ...objects: unknown[]
 ) => void;
 
 export class Logger {
@@ -41,7 +41,7 @@ export class Logger {
    * Logs messages or objects  with the debug level.
    * Works the same as console.log().
    */
-  debug(...objects: any[]) {
+  debug(...objects: string[]) {
     this.log(console.log, LogLevel.Debug, objects);
   }
 
@@ -49,15 +49,15 @@ export class Logger {
    * Logs messages or objects  with the info level.
    * Works the same as console.log().
    */
-  info(...objects: any[]) {
-    // this.log(console.info, LogLevel.Info, objects);
+  info(...objects: string[]) {
+    this.log(console.info, LogLevel.Info, objects);
   }
 
   /**
    * Logs messages or objects  with the warning level.
    * Works the same as console.log().
    */
-  warn(...objects: any[]) {
+  warn(...objects: string[]) {
     this.log(console.warn, LogLevel.Warning, objects);
   }
 
@@ -65,18 +65,32 @@ export class Logger {
    * Logs messages or objects  with the error level.
    * Works the same as console.log().
    */
-  error(...objects: any[]) {
+  error(...objects: string[]) {
     this.log(console.error, LogLevel.Error, objects);
   }
 
-  private log(func: any, level: LogLevel, objects: any[]) {
+  private log(
+    func: {
+      (...data: unknown[]): void;
+      (message?: string, ...optionalParams: unknown[]): void;
+    },
+    level: LogLevel,
+    objects: string[]
+  ) {
     if (level <= Logger.level) {
       const log = this.source
         ? ["[" + this.source + "]"].concat(objects)
         : objects;
       func.apply(console, log);
-      Logger.outputs.forEach(output =>
-        output.apply(output, [this.source, level].concat(objects) as any)
+      Logger.outputs.forEach((output) =>
+        output.apply(
+          output,
+          [this.source as string, level].concat(objects) as [
+            source: string,
+            level: LogLevel,
+            ...objects: unknown[],
+          ]
+        )
       );
     }
   }

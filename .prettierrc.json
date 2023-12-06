@@ -4,10 +4,11 @@
   "singleQuote": false,
   "semi": true,
   "bracketSpacing": true,
-  "arrowParens": "avoid",
-  "trailingComma": "es5",
+  "arrowParens": "always",
+  "trailingComma": "all",
   "bracketSameLine": true,
   "printWidth": 80,
+  "linebreak-style": [true, "LF"],
   "endOfLine": "auto",
   "overrides": [
     {

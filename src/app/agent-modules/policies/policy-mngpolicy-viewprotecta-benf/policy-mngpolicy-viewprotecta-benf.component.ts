@@ -16,7 +16,6 @@ export class PolicyMngpolicyViewprotectaBenfComponent {
   add = false;
   addbenf = false;
   nochange = false;
-  benefy: any;
   addbenfflag = false;
   ngSelect = "LEGAL";
   hideRequired = true;
@@ -25,8 +24,8 @@ export class PolicyMngpolicyViewprotectaBenfComponent {
   contractNum = "";
   email = "";
 
-  benfchange: any;
-  legalbenf: any;
+  benfchange = false;
+  legalbenf = false;
 
   fGBenefInfo = this.formBuilder.group({
     ddnbenficiary: new FormControl(""),

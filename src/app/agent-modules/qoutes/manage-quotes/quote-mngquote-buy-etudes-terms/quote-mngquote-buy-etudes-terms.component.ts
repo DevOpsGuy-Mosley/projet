@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -7,11 +7,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./quote-mngquote-buy-etudes-terms.component.scss"],
 })
 export class QuoteMngquoteBuyEtudesTermsComponent {
-  data: any;
-
-  constructor(public dialogRef: MatDialogRef<any>) {
-    this.data = [{}];
-  }
+  constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   btnClose() {
     this.dialogRef.close(QuoteMngquoteBuyEtudesTermsComponent);

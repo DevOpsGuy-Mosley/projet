@@ -179,8 +179,9 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
     private currencypipe: CurrencyPipe
   ) {}
 
-  ngOnInit(): void {
-    this.viewLifeQuoteResp = this.quoteservice.getLifeQuoteDetails()!;
+  ngOnInit() {
+    this.viewLifeQuoteResp =
+      this.quoteservice.getLifeQuoteDetails() as ViewLifeQuoteResp;
 
     if (
       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr != 0 &&

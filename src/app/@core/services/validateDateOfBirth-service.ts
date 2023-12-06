@@ -22,7 +22,6 @@ export class ValidateDateOfBirthService {
 
   dateOfBirthMax() {
     const maxDate: Date = new Date();
-    const currentDate = new Date();
     maxDate.setFullYear(maxDate.getFullYear() - 18);
     return maxDate;
   }

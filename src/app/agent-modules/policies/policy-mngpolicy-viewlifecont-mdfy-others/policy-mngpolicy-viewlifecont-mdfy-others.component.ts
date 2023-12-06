@@ -29,12 +29,12 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialogRef<any>,
+    private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private currencypipe: CurrencyPipe
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
@@ -72,7 +72,7 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
       periodicity = "YEARLY";
     }
 
-    this.formModifyOthers.valueChanges.subscribe(form => {
+    this.formModifyOthers.valueChanges.subscribe((form) => {
       if (form.txtDeathCapital) {
         this.formModifyOthers.patchValue(
           {
@@ -89,7 +89,7 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
       }
     });
 
-    this.formModifyOthers.valueChanges.subscribe(form => {
+    this.formModifyOthers.valueChanges.subscribe((form) => {
       if (form.txtNewContribution) {
         this.formModifyOthers.patchValue(
           {

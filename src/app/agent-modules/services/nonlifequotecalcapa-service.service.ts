@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { AbstractControl, ValidatorFn } from "@angular/forms";
+import { AbstractControl, ValidationErrors, ValidatorFn } from "@angular/forms";
 import { environment } from "src/environments/environment";
 import {
   ApaQuoteCalcReq,
@@ -9,7 +9,7 @@ import {
   SaveApaQuoteCalcValuesResp,
 } from "../models/NonLifeQuoteDs";
 import { ApiService } from "&app/@core/services/api.service";
-import { Observable, catchError, map, throwError } from "rxjs";
+import { map } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -25,13 +25,13 @@ export class NonlifequotecalcapaServiceService {
     private apiService: ApiService
   ) {}
 
-  subscribeQuoteCalcApa(apaQuoteValue: ApaQuoteCalcReq): Observable<any> {
+  subscribeQuoteCalcApa(apaQuoteValue: ApaQuoteCalcReq) {
     return this.apiService
-      ._post(`${this.quoteEndpoint}/CalcApaQuote`, apaQuoteValue)
-      .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error)))
-      );
+      ._post<ApaQuoteCalcReq, ApaQuoteCalcResp>(
+        `${this.quoteEndpoint}/CalcApaQuote`,
+        apaQuoteValue
+      )
+      .pipe(map((responses) => responses));
   }
 
   NonLifeQuoteCalcApaSave(vlue: SaveApaQuoteCalcValuesReq) {
@@ -54,37 +54,27 @@ export class NonlifequotecalcapaServiceService {
     return this.savequote;
   }
 
-  tenLakhFiveCroreValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
-
+  tenLakhFiveCroreValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
       const amount: string = control?.value;
-      const amountvalue = amount?.replace(/\s/g, "");
+      const amountValue = amount?.replace(/\s/g, "");
 
-      if (Number(amountvalue) >= 1000000 && Number(amountvalue) <= 50000000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
+      const isInValid =
+        Number(amountValue) < 1000000 || Number(amountValue) > 50000000;
 
-      return isInValid ? { greaterthantenlakh: isInValid } : {};
+      return isInValid ? { greaterthantenlakh: true } : null;
     };
   }
 
-  oneLakhTenLkahValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
+  oneLakhTenLkahValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const amount: string = control?.value;
+      const amountValue = amount?.replace(/\s/g, "");
 
-      const amount2: string = control?.value;
-      const amountvalue2 = amount2?.replace(/\s/g, "");
+      const isInValid =
+        Number(amountValue) < 100000 || Number(amountValue) > 1000000;
 
-      if (Number(amountvalue2) >= 100000 && Number(amountvalue2) <= 1000000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
-
-      return isInValid ? { greaterthanonelakh: isInValid } : {};
+      return isInValid ? { greaterthanonelakh: true } : null;
     };
   }
 }

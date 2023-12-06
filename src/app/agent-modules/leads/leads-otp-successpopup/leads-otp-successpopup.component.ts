@@ -9,7 +9,7 @@ import { Router } from "@angular/router";
 })
 export class LeadsOtpSuccesspopupComponent {
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private router: Router
   ) {}
 

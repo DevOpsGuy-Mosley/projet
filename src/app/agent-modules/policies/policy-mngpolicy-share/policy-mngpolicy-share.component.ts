@@ -13,7 +13,7 @@ export class PolicyMngpolicyShareComponent implements OnInit {
   policynumber: string;
 
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
@@ -28,7 +28,7 @@ export class PolicyMngpolicyShareComponent implements OnInit {
     scheduleFormControl: new FormControl(""),
   });
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.policynumber = this.agentpoliciesservice.getContractNum();
   }
   OnCancel() {

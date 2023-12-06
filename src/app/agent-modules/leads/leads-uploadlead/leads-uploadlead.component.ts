@@ -34,7 +34,7 @@ export class LeadsUploadleadComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private leadsservice: LeadsserviceService,
     public dialog: MatDialog,
     private userService: UserService
@@ -48,8 +48,10 @@ export class LeadsUploadleadComponent implements OnInit {
     this.dialogRef.close(LeadsUploadleadComponent);
   }
 
-  inpFileChange(event: any) {
-    this.leadsdoc = event.target.files[0];
+  inpFileChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+    this.leadsdoc = file;
 
     this.leadsdocname = this.leadsdoc.name;
     const fileext = this.leadsdoc.name.split(".").pop();

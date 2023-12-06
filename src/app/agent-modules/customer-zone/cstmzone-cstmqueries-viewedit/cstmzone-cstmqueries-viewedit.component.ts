@@ -20,7 +20,7 @@ export class CstmzoneCstmqueriesVieweditComponent {
   });
 
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder
   ) {}
 }

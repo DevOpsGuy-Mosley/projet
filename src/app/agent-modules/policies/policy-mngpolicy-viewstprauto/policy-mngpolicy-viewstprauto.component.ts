@@ -24,7 +24,7 @@ export class PolicyMngpolicyViewstprautoComponent {
 
   selectedIndex = 0;
 
-  stepperIndexChange(event: any) {
+  stepperIndexChange(event: number) {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);

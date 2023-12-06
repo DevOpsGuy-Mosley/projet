@@ -19,7 +19,7 @@ export class FaqComponent implements OnInit {
     this.faqTypeInfoList = JSON.parse(this.infoservice.fn_gGetFaqItems());
 
     console.log(this.faqTypeInfoList);
-    this.faqTypeInfoList.forEach(x => {
+    this.faqTypeInfoList.forEach((x) => {
       if (x.name == selectedFaqItem) {
         this.faqSectionInfoList = x.faqSectionInfoList;
       }

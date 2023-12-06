@@ -1,15 +1,7 @@
 import { ApiService } from "&app/@core/services/api.service";
 import { Injectable } from "@angular/core";
-import {
-  BehaviorSubject,
-  Observable,
-  catchError,
-  map,
-  take,
-  tap,
-  throwError,
-} from "rxjs";
-import { Products, ProductsModel } from "../models/products.model";
+import { BehaviorSubject, Observable, map, take, tap } from "rxjs";
+import { Products } from "../models/products.model";
 
 @Injectable({
   providedIn: "root",
@@ -40,18 +32,17 @@ export class ProductsService {
 
   getProducts(): Observable<Products> {
     return this.apiService
-      ._get(`${this.serviceInfosEndpoint}/GetProducts`)
+      ._get<Products>(`${this.serviceInfosEndpoint}/GetProducts`)
       .pipe(
         take(2),
-        map(response => {
+        map((response) => {
           return response;
         }),
-        catchError(error => throwError(() => new Error(error))),
         tap((products: Products) => this.productSuject.next(products))
       );
   }
 
   getProductsByStore(): Observable<Products> {
-    return this.products$.pipe(map(products => products));
+    return this.products$.pipe(map((products) => products));
   }
 }

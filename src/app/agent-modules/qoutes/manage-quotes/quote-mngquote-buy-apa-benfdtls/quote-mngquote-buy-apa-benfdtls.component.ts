@@ -115,7 +115,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
       );
 
       let beneficiarypercentage = 0;
-      this.artblBenificiary.forEach(element => {
+      this.artblBenificiary.forEach((element) => {
         beneficiarypercentage += element.percentageOfDistribution;
       });
 
@@ -152,7 +152,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
         sessionStorage.getItem("arbenificiarylife") || ""
       );
       let beneficiarypercentage = 0;
-      this.artblBenificiary.forEach(element => {
+      this.artblBenificiary.forEach((element) => {
         beneficiarypercentage += element.percentageOfDistribution;
       });
 
@@ -175,7 +175,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     });
 
     let beneficiarypercentage = 0;
-    this.artblBenificiary.forEach(element => {
+    this.artblBenificiary.forEach((element) => {
       beneficiarypercentage += element.percentageOfDistribution;
     });
 

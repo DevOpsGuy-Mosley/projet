@@ -177,10 +177,9 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     quoteid: "",
   };
 
-  public _signature = null;
+  public _signature = "";
   signPad: string;
 
-  propagateChange: any;
   sign = false;
   upload = false;
   isAccepted = false;
@@ -195,13 +194,13 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     private customerservice: CustomerServiceService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
     this.onsteppernext();
 
     if (localStorage.getItem("QUOTE_DETAILS") !== null) {
       this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS")!
+        localStorage.getItem("QUOTE_DETAILS") as string
       );
     }
     this.productcode = sessionStorage.getItem("prodtcode") || "";
@@ -234,13 +233,15 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     this.EditEvent.emit(4);
   }
 
-  signuploadChange(event: any) {
+  signuploadChange(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -248,12 +249,12 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
-
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
+
+    tempfile.name = file.name as string;
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
     this.upload = true;
@@ -310,11 +311,11 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     }
   }
 
-  drawComplete(event: MouseEvent | Touch) {
+  drawComplete() {
     this.signValue = this.signaturePad?.toDataURL();
   }
 
-  drawStart(event: MouseEvent | Touch) {
+  drawStart() {
     this.sign = true;
   }
 
@@ -330,7 +331,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       signatureField: this.idfile,
       sign: this.signValue,
     });
-    console.log(this.quoteManagerSteperForms.value);
     if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
       this.quotebuyService.g_fnGetetudessbuyreq() !== null
@@ -413,31 +413,30 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     }
   }
 
-  get signature(): any {
+  get signature() {
     return this._signature;
   }
 
-  set signature(value: any) {
+  set signature(value: string) {
     this._signature = value;
-    this.propagateChange(this.signature);
   }
 
-  public writeValue(value: any): void {
+  public writeValue(value: string) {
     if (!value) {
       return;
     }
     this._signature = value;
   }
 
-  public registerOnChange(fn: any): void {
-    this.propagateChange = fn;
+  public registerOnChange(fn: Event) {
+    return fn;
   }
 
-  public clear(): void {
+  public clear() {
     this.signature = "";
   }
 
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.signselection = value.value;
   }
 
@@ -451,7 +450,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
   onSubmitConclude() {
     const quoteid = sessionStorage.getItem("quotid") || "";
-    console.log("onSubmitConclude");
     this.concludSubsLife.quoteID = quoteid;
     this.concludSubsLife.cutomerEmailId =
       this.customerResp?.customerdetails.emailId;
@@ -460,12 +458,8 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       sessionStorage.getItem("prodtcode") || ""
     );
 
-    this.quoteDetailsResp = this.quoteservice.getQuoteDetails()!;
-
-    console.log(
-      "quoteManagerSteperForms value",
-      this.quoteManagerSteperForms?.value
-    );
+    this.quoteDetailsResp =
+      this.quoteservice.getQuoteDetails() as QuoteDetailsResp;
 
     if (this.signselection === "1") {
       const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
@@ -485,7 +479,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
       sessionStorage.getItem("buyetudes") !== null
     ) {
-      console.log("onSubmitConclude on etude", this.productcodeToNumber);
       this.customerResp = JSON.parse(sessionStorage.getItem("buyetudes") || "");
     }
 
@@ -499,7 +492,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       this.concludSubsLife.lifeSubscriptionRequestObj.monthlyContribution =
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr;
     }
-    console.log("concludSubsLife", this.concludSubsLife);
 
     this.concludSubsLife.buypolicyDocuments.files =
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files;
@@ -513,7 +505,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     this.concludSubsLife.lifeSubscriptionRequestObj.annualDeathPremium =
       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium;
 
-    this.quoteDetailsResp.quoteDetails.forEach(element => {
+    this.quoteDetailsResp.quoteDetails.forEach((element) => {
       if (Number(quoteid) === element.quoteID) {
         this.concludSubsLife.lifeSubscriptionRequestObj.guaranteedCapital =
           Number(element.guaranteedCapital);
@@ -546,21 +538,12 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     this.concludSubsLife.lifeSubscriptionRequestObj.beneficiaries =
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.beneficiaries;
 
-    console.log(
-      "this.concludSubsLife befort ConcludeLifeSubscription",
-      this.concludSubsLife
-    );
-
     const concludeLifeSubscriptionData =
       this.formateConcludeLifeSubscriptionData();
     this.quoteservice
       .ConcludeLifeSubscription(concludeLifeSubscriptionData)
       .subscribe({
         next: () => {
-          console.log(
-            "this.concludSubsLife befort ConcludeLifeSubscription",
-            this.concludSubsLife
-          );
           this.dialog.open(QuoteMngquoteLifeconcludepopupComponent);
         },
         error: () => {
@@ -572,7 +555,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   getCutomerDetatils() {
     this.customerservice
       .getCustomerDetails(this.customerReq)
-      .subscribe((data: any) => {
+      .subscribe((data: CustomerResp) => {
         this.customerResp = data;
       });
   }
@@ -657,7 +640,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
         representativeAgentCode: paySummaryForms.agencycode ?? "",
       },
     };
-
     return data;
   }
 

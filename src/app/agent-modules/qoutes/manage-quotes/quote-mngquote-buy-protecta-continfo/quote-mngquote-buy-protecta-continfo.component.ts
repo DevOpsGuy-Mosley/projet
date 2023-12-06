@@ -19,7 +19,8 @@ import { FormGroup } from "@angular/forms";
 })
 export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
   hideRequired = true;
-  productcode: any;
+  productcode: string;
+  productCodeToNumber: number;
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
 
   payment: Payment = {
@@ -68,8 +69,8 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
     quoteid: "",
   };
 
-  effectiveDate: any;
-  dueDate: any;
+  effectiveDate: string;
+  dueDate: string;
 
   @Input() quoteManagerSteperForms: FormGroup;
 
@@ -79,15 +80,17 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
     private quotebuyService: QuoteBuyServiceService
   ) {}
 
-  ngOnInit(): void {
-    this.viewprotectaQuoteResp = this.quoteservice.getProtectaQuoteDetails()!;
+  ngOnInit() {
+    this.productCodeToNumber = Number(this.productcode);
+    this.viewprotectaQuoteResp =
+      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
     this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
       numAnualPremium: "",
       numGuranteedCapital: "",
     });
   }
 
-  dueDateSelection(effectiveDate: any) {
+  dueDateSelection(effectiveDate: string) {
     this.effectiveDate = effectiveDate;
     const [day, month, year] = this.effectiveDate.split("/");
     const date = new Date(+year + 1, +month - 1, +day);

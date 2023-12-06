@@ -1,5 +1,4 @@
 // ESM
-import { PolicyDetails } from "&app/agent-modules/models/AgentPoliciesDS";
 import { faker } from "@faker-js/faker";
 import { customer } from "../models/user-modules";
 
@@ -12,7 +11,7 @@ export function createRandomCustomer(): customer {
     idDiapazon: faker.string.numeric(),
     lastname: faker.person.lastName(),
     phone: faker.phone.number(),
-    creation: faker.date.past(),
+    creation: faker.date.past().toString(),
   };
 }
 

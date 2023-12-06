@@ -1,5 +1,4 @@
-import { DatePipe } from "@angular/common";
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, ViewChild } from "@angular/core";
 import { MessageService } from "primeng/api";
 import { ClaimMngclaimIntAutoacdntComponent } from "../claims/claim-mngclaim-int-autoacdnt/claim-mngclaim-int-autoacdnt.component";
 import { ClaimMngclaimIntAutocontComponent } from "../claims/claim-mngclaim-int-autocont/claim-mngclaim-int-autocont.component";
@@ -18,7 +17,7 @@ import { InfoserviceServiceService } from "../services/infoservice-service.servi
   styleUrls: ["./claim-mngclaim-int-autostpr.component.scss"],
   providers: [MessageService],
 })
-export class ClaimMngclaimIntAutostprComponent implements OnInit {
+export class ClaimMngclaimIntAutostprComponent implements OnDestroy {
   @ViewChild(ClaimMngclaimIntAutocontComponent)
   childClaimMngclaimIntAutocontComponent: ClaimMngclaimIntAutocontComponent;
   @ViewChild(ClaimMngclaimIntAutopsnlComponent)
@@ -77,11 +76,8 @@ export class ClaimMngclaimIntAutostprComponent implements OnInit {
 
   constructor(
     private infoservice: InfoserviceServiceService,
-    private messageService: MessageService,
-    private datepipe: DatePipe
+    private messageService: MessageService
   ) {}
-
-  ngOnInit(): void {}
 
   ngOnDestroy() {
     sessionStorage.removeItem("ContractInfo");
@@ -89,7 +85,7 @@ export class ClaimMngclaimIntAutostprComponent implements OnInit {
     sessionStorage.removeItem("AccidentInfo");
   }
 
-  stepperfn(data: any) {
+  stepperfn(data: boolean) {
     this.contractinfo = data;
   }
 
@@ -173,13 +169,9 @@ export class ClaimMngclaimIntAutostprComponent implements OnInit {
       tempClaimInfo.basicClaimInfo.anyoneElseInjured;
     this.submitAutoClaimInfo.files = tempClaimInfo.files;
 
-    // this.submitAutoClaimInfo.customerID=sessionStorage.getItem('getquotecustomeridDiapazon') || ''
-
-    console.log(JSON.stringify(this.submitAutoClaimInfo));
-
     this.infoservice
       .AutoClaimSubmit(this.submitAutoClaimInfo)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.submitClaimInfoResp = data;
         if (this.submitClaimInfoResp.apiStatus) {
           this.showTopCenter(
@@ -191,10 +183,10 @@ export class ClaimMngclaimIntAutostprComponent implements OnInit {
       });
   }
 
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
-      severity: "success",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 3000,

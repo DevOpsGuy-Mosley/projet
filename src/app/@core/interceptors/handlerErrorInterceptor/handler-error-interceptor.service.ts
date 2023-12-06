@@ -1,4 +1,4 @@
-import { Logger } from "&app/@core/services/logger/logger.service";
+// import { Logger } from "&app/@core/services/logger/logger.service";
 import { AuthService } from "&app/Service/auth.service";
 import {
   HttpErrorResponse,
@@ -10,7 +10,7 @@ import { Injectable } from "@angular/core";
 import { ToastrService } from "ngx-toastr";
 import { Observable, catchError, throwError } from "rxjs";
 
-const log = new Logger("AGENT-PORTAL-LOG-ERR");
+// const log = new Logger("AGENT-PORTAL-LOG-ERR");
 
 interface HttpErrorInterface {
   reason?: string;
@@ -28,9 +28,9 @@ export class HandlerErrorInterceptorService {
   ) {}
 
   intercept(
-    request: HttpRequest<any>,
+    request: HttpRequest<unknown>,
     next: HttpHandler
-  ): Observable<HttpEvent<any>> {
+  ): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(
       catchError((error: HttpErrorResponse) => {
         let data: HttpErrorInterface = {
@@ -39,7 +39,7 @@ export class HandlerErrorInterceptorService {
           actionError: error.message,
           status: error.status,
         };
-        
+
         switch (error.status) {
           case 500:
             /**
@@ -101,11 +101,11 @@ export class HandlerErrorInterceptorService {
         /**
          * Log message
          */
-        log.error({
-          status: data.status,
-          message: data.message,
-          action: data.actionError,
-        });
+        // log.error({
+        //   status: data?.status,
+        //   message: data?.message,
+        //   action: data?.actionError,
+        // } );
 
         /**
          * Return request error

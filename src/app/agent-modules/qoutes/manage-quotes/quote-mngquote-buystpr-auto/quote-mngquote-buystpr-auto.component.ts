@@ -47,13 +47,13 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     this.handleQuoteAutoForms();
   }
 
-  stepperIndexChange(event: any) {
+  stepperIndexChange(event: number) {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
   }
 
-  Checkaccept(event: any) {
+  Checkaccept(event: boolean) {
     this.checkaccpt = event;
   }
 
@@ -119,11 +119,6 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         sign: "",
       });
     }
-
-    console.log(
-      "this.quoteAutoSteperForms.value",
-      this.quoteAutoSteperForms.value
-    );
   }
 
   handleQuoteAutoForms() {

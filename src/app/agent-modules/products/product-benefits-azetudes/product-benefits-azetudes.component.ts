@@ -5,9 +5,4 @@ import { Component } from "@angular/core";
   templateUrl: "./product-benefits-azetudes.component.html",
   styleUrls: ["./product-benefits-azetudes.component.scss"],
 })
-export class ProductBenefitsAzetudesComponent {
-  data: any;
-  constructor() {
-    this.data = [{}];
-  }
-}
+export class ProductBenefitsAzetudesComponent {}

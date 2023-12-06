@@ -9,7 +9,7 @@ import { Router } from "@angular/router";
 })
 export class QuoteGetquoteProtectaConcludepopupComponent {
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private router: Router
   ) {}
 

@@ -16,7 +16,7 @@ export class ProductBrochureViewAzprotectaComponent {
     productName: "",
     ProductCode: "",
   };
-  data: any;
+  data = [{}];
   constructor(
     private router: Router,
     private brochureShareServiceService: BrochureShareServiceService,

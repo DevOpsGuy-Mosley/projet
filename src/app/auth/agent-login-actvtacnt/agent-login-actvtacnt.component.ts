@@ -94,7 +94,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
     this.phoneNumber = this.myFormLogin.value.phoneFormControl;
     this.agentLoginReq.phoneNumber = this.phoneNumber.toString();
     (await this.authService.agentVerifyProfile(this.agentLoginReq)).subscribe(
-      async data => {
+      async (data) => {
         this.activateResp = data;
         if (this.activateResp.apiStatus) {
           this.actForm = !this.actForm;
@@ -111,7 +111,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
     const phoneNumber = this.myFormLogin.value.phoneFormControl;
     this.agentLoginReq.phoneNumber = phoneNumber.toString();
     (await this.authService.agentActivateProfile(this.agentLoginReq)).subscribe(
-      async data => {
+      async (data) => {
         this.activateResp = data;
         if (this.activateResp.apiStatus) {
           this.otpForm = !this.otpForm;
@@ -142,7 +142,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
     this.validateOtpReq.phoneNumber = this.phoneNumber.toString();
     this.validateOtpReq.agentID = 0;
     (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe(
-      async data => {
+      async (data) => {
         this.validateOtpResp = data;
         if (this.validateOtpResp.otpStatus) {
           this.emailerrorcolor = "black";
@@ -154,7 +154,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
           this.validateOtpReq.phoneNumber = this.phoneNumber.toString();
           this.validateOtpReq.agentID = 0;
           (await this.authService.ValidateOTP(this.validateOtpReq)).subscribe(
-            data => {
+            (data) => {
               this.validateOtpResp = data;
               if (this.validateOtpResp.otpStatus) {
                 this.phoneerrorcolor = "black";

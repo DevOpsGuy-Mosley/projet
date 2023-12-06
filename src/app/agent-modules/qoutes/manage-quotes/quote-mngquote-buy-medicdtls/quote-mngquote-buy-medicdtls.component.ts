@@ -21,7 +21,7 @@ import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
 export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
   @Output() CancerHeartValueEvent = new EventEmitter<boolean>();
 
-  productcode: any;
+  productcode: string;
 
   agentDtls: RepresentativeAgentDto = {
     id: 0,
@@ -184,7 +184,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
   heartDiseaseSelection() {
     this.quotebuyService.setHeartDiseaseData(this.strHeartDisease);
   }
-  ddnCommonDiseaseChange(value: boolean) {
+  ddnCommonDiseaseChange() {
     this.commondiseasevalidation = true;
     if (
       this.cancervalidation &&
@@ -196,7 +196,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       this.CancerHeartValueEvent.emit(true);
     }
   }
-  ddnPulmonaryDiseaseChange(value: boolean) {
+  ddnPulmonaryDiseaseChange() {
     this.pulmonarydiseasevalidation = true;
     if (
       this.cancervalidation &&
@@ -208,7 +208,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       this.CancerHeartValueEvent.emit(true);
     }
   }
-  ddnHivDiseaseChange(value: boolean) {
+  ddnHivDiseaseChange() {
     this.hivdiseasevalidation = true;
     if (
       this.cancervalidation &&
@@ -235,7 +235,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
     }
     temphealthresp.questionCode = questioncode;
     let flag = 0;
-    this.arhealthresp.forEach(element => {
+    this.arhealthresp.forEach((element) => {
       if (element.questionCode === questioncode) {
         element.answer = temphealthresp.answer;
         flag = 1;
@@ -345,11 +345,6 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       .get("healthDetailsForms")
       ?.get("ddnHiv")
       ?.updateValueAndValidity();
-
-    console.log(
-      "this.quoteManagerSteperForms value",
-      this.quoteManagerSteperForms.value
-    );
 
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     const productcodeToNumber = Number(this.productcode);

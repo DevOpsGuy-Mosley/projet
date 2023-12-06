@@ -94,8 +94,9 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
     private formBuilder: FormBuilder
   ) {}
 
-  ngOnInit(): void {
-    this.viewAutoQuoteResp = this.quoteservice.getAutoQuoteDetails()!;
+  ngOnInit() {
+    this.viewAutoQuoteResp =
+      this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
     if (this.viewAutoQuoteResp.formulatype == 0) {
       this.FGviewAutoQuote.patchValue({
         radSubscriptionmodl: "All Risk",

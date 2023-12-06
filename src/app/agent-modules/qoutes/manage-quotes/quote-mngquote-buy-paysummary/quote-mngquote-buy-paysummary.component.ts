@@ -120,15 +120,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   checkAgencyPolicyResp: CheckAgencyPolicyResp;
   getPolicyContractNoResp: GetPolicyContractNoResp;
 
-  getSycapaycontentReq: GetSycapaycontentReq = {
-    customerEmail: "",
-    productCode: "",
-    serializeContents: "",
-    amount: 0,
-    mobileNo: "",
-    subscriptionProductType: SubscriptionProductType.APA,
-    paymentMethodType: 0,
-  };
+  getSycapaycontentReq: GetSycapaycontentReq;
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -198,7 +190,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   getQuoteAPADetails() {
     if (localStorage.getItem("QUOTE_DETAILS")) {
       this.viewapaQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS")!
+        localStorage.getItem("QUOTE_DETAILS") as string
       );
     }
   }
@@ -263,12 +255,12 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
 
     this.customerservice
       .getCustomerDetails(this.customerReq)
-      .subscribe((data: any) => {
+      .subscribe((data: CustomerResp) => {
         this.customerResp = data;
         if (this.customerResp.apistatus) {
           this.quoteservice
             .APAQuoteView(this.viewLifeQuotesReq)
-            .subscribe(data => {
+            .subscribe((data) => {
               this.viewapaQuoteResp = data;
               if (this.viewapaQuoteResp.apistatus) {
                 if (
@@ -278,7 +270,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
                 ) {
                   this.quoteBuyServiceService
                     .GetSycapaycontent(this.handleSycapaycontentData())
-                    .subscribe(data => {
+                    .subscribe((data) => {
                       this.getSycapaycontentResp = data;
                       if (this.getSycapaycontentResp.apiStatus) {
                         this.quoteBuyServiceService.setSycapaycontentRespValue(
@@ -294,7 +286,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
                 } else {
                   this.quoteBuyServiceService
                     .BuyApa(this.getPolicyContractnoApaData())
-                    .subscribe(async data => {
+                    .subscribe(async (data) => {
                       this.getPolicyContractNoResp = data;
                       if (this.getPolicyContractNoResp.apiStatus) {
                         this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);

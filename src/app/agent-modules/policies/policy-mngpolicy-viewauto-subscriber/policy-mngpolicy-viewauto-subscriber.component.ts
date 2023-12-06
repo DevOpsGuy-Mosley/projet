@@ -200,7 +200,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyLastName(data: boolean) {
     this.lastname = !data;
 
-    if (this.subscriberInfo.some(x => x.changeHead === "Last Name")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "Last Name")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Last Name",
@@ -222,8 +222,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("lastnameFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Last Name") {
             x.newValue = selectedValue;
           }
@@ -234,7 +234,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyFirstName(name: boolean) {
     this.firstname = !name;
 
-    if (this.subscriberInfo.some(x => x.changeHead === "First Name")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "First Name")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "First Name",
@@ -256,8 +256,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("firstnameFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "First Name") {
             x.newValue = selectedValue;
           }
@@ -268,7 +268,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyDob() {
     this.dobmodify = true;
 
-    if (this.subscriberInfo.some(x => x.changeHead === "Date of Birth")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "Date of Birth")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Date of Birth",
@@ -290,8 +290,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("dobFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Date of Birth") {
             x.newValue = selectedValue;
           }
@@ -302,7 +302,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyIdNum(id: boolean) {
     this.idnum = !id;
 
-    if (this.subscriberInfo.some(x => x.changeHead === "ID Number")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "ID Number")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "ID Number",
@@ -324,8 +324,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("idnumFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "ID Number") {
             x.newValue = selectedValue;
           }
@@ -335,7 +335,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyPhone(phone: boolean) {
     this.phone = !phone;
 
-    if (this.subscriberInfo.some(x => x.changeHead === "Phone Number")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "Phone Number")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Phone Number",
@@ -357,8 +357,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("phoneFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Phone Number") {
             x.newValue = selectedValue;
           }
@@ -369,7 +369,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyEmail(mail: boolean) {
     this.email = !mail;
 
-    if (this.subscriberInfo.some(x => x.changeHead === "E-mail address")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "E-mail address")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "E-mail address",
@@ -391,8 +391,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("emailFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "E-mail address") {
             x.newValue = selectedValue;
           }
@@ -404,7 +404,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     this.geoaddress = !address;
 
     if (
-      this.subscriberInfo.some(x => x.changeHead === "Geographical address")
+      this.subscriberInfo.some((x) => x.changeHead === "Geographical address")
     ) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
@@ -426,8 +426,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("geoaddressFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Geographical address") {
             x.newValue = selectedValue;
           }
@@ -438,7 +438,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyProfession(profession: boolean) {
     this.profession = !profession;
 
-    if (this.subscriberInfo.some(x => x.changeHead === "Profession")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "Profession")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Profession",
@@ -459,8 +459,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("professionFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Profession") {
             x.newValue = selectedValue;
           }
@@ -470,7 +470,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
   btnModifyStructure(structure: boolean) {
     this.structure = !structure;
-    if (this.subscriberInfo.some(x => x.changeHead === "Structure")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "Structure")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Structure",
@@ -491,8 +491,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("structureFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Structure") {
             x.newValue = selectedValue;
           }
@@ -502,7 +502,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
   btnModifyAgency(agency: boolean) {
     this.agency = !agency;
-    if (this.subscriberInfo.some(x => x.changeHead === "Agency")) {
+    if (this.subscriberInfo.some((x) => x.changeHead === "Agency")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.agent != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Agency",
@@ -522,8 +522,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("agencyFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Agency") {
             x.newValue = selectedValue;
           }
@@ -533,7 +533,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyBankAccId(bankaccid: boolean) {
     this.bankaccid = !bankaccid;
     if (
-      this.subscriberInfo.some(x => x.changeHead === "Bank Account Identity")
+      this.subscriberInfo.some((x) => x.changeHead === "Bank Account Identity")
     ) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
@@ -556,8 +556,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
     this.fgSubscriberInfo
       .get("bankaccidFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.subscriberInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Bank Account Identity") {
             x.newValue = selectedValue;
           }

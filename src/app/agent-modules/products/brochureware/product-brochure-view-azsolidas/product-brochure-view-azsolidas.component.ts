@@ -18,7 +18,14 @@ export class ProductBrochureViewAzsolidasComponent {
     ProductCode: "",
   };
 
-  data: any;
+  data = [
+    {
+      product: "",
+      Deathbenefit: "",
+      Monthlycontribution: "",
+      Annualbonus: "",
+    },
+  ];
   constructor(
     private dialog: MatDialog,
     private router: Router,

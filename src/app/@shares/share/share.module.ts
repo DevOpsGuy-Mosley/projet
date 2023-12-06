@@ -37,17 +37,13 @@ import {
   HttpClientModule,
 } from "@angular/common/http";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
-// import { LoaderInterceptorService } from '../core/interceptor/loader/loader-interceptor.service';
 import { RouterModule } from "@angular/router";
 
 import { TableModule } from "primeng/table";
 import { Error500PagesComponent } from "../components/error500-pages/error500-pages.component";
 import { UniversalApiInterceptorService } from "&app/@core/interceptors/universalApiInterceptor/universal-api-interceptor.service";
 import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
-import {
-  MAT_CHIPS_DEFAULT_OPTIONS,
-  MatChipsModule,
-} from "@angular/material/chips";
+import { MatChipsModule } from "@angular/material/chips";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { ThousandsSeparatorDirective } from "&app/@core/directives/thousands-separator.directive";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
@@ -129,7 +125,7 @@ const COMPONENTS_MODULES = [
   providers: [DatePipe],
 })
 export class SharedModule {
-  static forRoot(): ModuleWithProviders<any> {
+  static forRoot(): ModuleWithProviders<SharedModule> {
     return {
       ngModule: SharedModule,
 

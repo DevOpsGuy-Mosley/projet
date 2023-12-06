@@ -54,9 +54,9 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     canvasHeight: 300,
   };
 
-  public _signature: any = null;
+  public _signature = "";
 
-  public propagateChange: any;
+  public propagateChange: Event;
   signselection = "1";
 
   agentDtls: UserModule;
@@ -131,7 +131,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     private userService: UserService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
   }
 
@@ -145,17 +145,19 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   btnEditbnfshrdtls() {
     this.EditEvent.emit(3);
   }
-  radioSignSelection(value: any) {
+  radioSignSelection(value: { value: string }) {
     this.signselection = value.value;
   }
 
-  signuploadChange(event: any) {
+  signuploadChange(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -163,12 +165,12 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
-
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
+
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
 
@@ -193,23 +195,22 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     this.sign = false;
   }
 
-  get signature(): any {
+  get signature() {
     return this._signature;
   }
 
-  set signature(value: any) {
+  set signature(value: string) {
     this._signature = value;
-    this.propagateChange(this.signature);
   }
 
-  public writeValue(value: any): void {
+  public writeValue(value: string) {
     if (!value) {
       return;
     }
     this._signature = value;
   }
 
-  public registerOnChange(fn: any): void {
+  public registerOnChange(fn: Event) {
     this.propagateChange = fn;
   }
 
@@ -217,7 +218,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     this.signature = "";
   }
 
-  signPadDraw(sign: any) {
+  signPadDraw() {
     this.sign = true;
   }
 

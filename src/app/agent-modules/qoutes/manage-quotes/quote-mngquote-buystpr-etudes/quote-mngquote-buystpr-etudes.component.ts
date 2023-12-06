@@ -10,6 +10,7 @@ import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnli
 import { QuoteMngquoteBuySummaryComponent } from "../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ProductCode } from "&app/agent-modules/models";
+import { Customer } from "&app/agent-modules/models/subscriptionDS";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -37,13 +38,13 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
   selectedIndex = 0;
   agentinfo = false;
   checkaccpt = false;
-  benificiaryvalidation = false;
+  benificiaryvalidation = "";
   selectbeneficiary = true;
   cancervalue = false;
   cancerheartvalue = false;
 
   quoteManagerSteperForms: FormGroup;
-  customer: any;
+  customer: Customer;
   productcodeToNumber: number;
   productcode: string;
 
@@ -82,39 +83,39 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
     }
   }
 
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
-      severity: "success",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 3000,
     });
   }
 
-  stepperIndexChange(event: any) {
+  stepperIndexChange(event: number) {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
-    console.log(event);
   }
-  Checkaccept(event: any) {
+  Checkaccept(event: boolean) {
     this.checkaccpt = event;
   }
 
-  CancerValueChange(event: any) {
+  CancerValueChange(event: boolean) {
     this.cancervalue = event;
   }
 
-  CancerHeartValueChange(event: any) {
+  CancerHeartValueChange(event: boolean) {
     this.cancerheartvalue = event;
   }
 
-  BeneficiaryValidation(event: any) {
-    this.benificiaryvalidation = event;
+  BeneficiaryValidation(event: Event) {
+    const { target } = event;
+    this.benificiaryvalidation = (target as HTMLButtonElement).value;
   }
 
-  SelectBeneficiary(event: any) {
+  SelectBeneficiary(event: boolean) {
     this.selectbeneficiary = event;
   }
 
@@ -171,7 +172,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
     }
   }
 
-  handleSumaryInitialValue(event: any) {
+  handleSumaryInitialValue() {
     const agentInfoFormsValues =
       this.quoteManagerSteperForms?.value?.agentInfoForms;
     const personalInfoFormsValues =

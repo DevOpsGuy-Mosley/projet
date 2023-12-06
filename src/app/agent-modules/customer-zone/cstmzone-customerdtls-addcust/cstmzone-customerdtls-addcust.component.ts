@@ -1,5 +1,4 @@
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { Country } from "&app/@shares/models/country";
 import { CustomerDTO } from "&app/@shares/models/customer";
 import { Customer } from "&app/agent-modules/models/AgentPoliciesDS";
 import { CountryModel } from "&app/agent-modules/models/country.model";
@@ -41,7 +40,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   constructor(
     private datepipe: DatePipe,
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private productsService: ProductsService,
     private countriesService: CountriesService,
     private customerService: CustomerServiceService,
@@ -86,7 +85,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     this.productsService
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(products => {
+      .subscribe((products) => {
         const { directProducts } = products;
         this.productsList = directProducts.saving;
       });
@@ -96,7 +95,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     this.countriesService
       .getCountriesByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(countries => {
+      .subscribe((countries) => {
         this.countries = countries;
       });
   }
@@ -106,7 +105,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     return countryCode.toLowerCase();
   }
 
-  dropdownCountrySelectedItem(event: any) {
+  dropdownCountrySelectedItem(event: { value: { iso3: string } }) {
     this.countrySelected = event.value.iso3;
   }
 
@@ -138,7 +137,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
         this.isSubmitedLoading = false;
         this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
       },
-      error: err => {
+      error: () => {
         this.isSubmitedLoading = false;
       },
     });

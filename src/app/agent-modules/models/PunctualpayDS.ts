@@ -15,7 +15,7 @@ export interface PonctualContractCheckingDtls {
 export interface PunctualSrchDtlsResp {
   status: boolean;
   message: string;
-  error: any;
+  error: unknown;
   data: PonctualLifePolicyDtls;
 }
 

@@ -3,6 +3,7 @@ import {
   Component,
   EventEmitter,
   Input,
+  OnDestroy,
   OnInit,
   Output,
   ViewChild,
@@ -24,7 +25,9 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
   styleUrls: ["./quote-getquote-protecta-subscription.component.scss"],
   providers: [DatePipe, ValidateDateOfBirthService],
 })
-export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
+export class QuoteGetquoteProtectaSubscriptionComponent
+  implements OnInit, OnDestroy
+{
   hideRequired = "true";
   maxDate1: Date = new Date();
 
@@ -35,7 +38,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
     dob: "",
   };
   customerdob = "";
-  customdob: any;
+  customdob: string;
   dobcustomer = false;
 
   dobfounddob1formcontrol = false;
@@ -66,7 +69,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
     this.dateAdapter.setLocale("en-GB");
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     if (this.CustomerService.getnavigation === "lead") {
       if (
         this.CustomerService.getLeadDob() === null ||
@@ -85,7 +88,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
         this.customdob = this.datepipe.transform(
           this.customerdob,
           "dd-MM-yyyy"
-        );
+        ) as string;
         this.dobfounddob1formcontrol = true;
         this.quoteProtectaForms?.get("protectaSubscriptionFroms")?.patchValue({
           dob1FormControl: this.customdob,
@@ -102,10 +105,6 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
 
     const maxDate1 = new Date();
     this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
-  }
-
-  ngOnDestroy() {
-    this.CustomerService.setnavigatio("getquote");
   }
 
   onSubmit() {
@@ -139,7 +138,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
 
     this.lifequotecalcprotservice
       .LifeQuoteCalcProt(protectaData)
-      .subscribe(data => {
+      .subscribe((data) => {
         this.lifeQuoteProtectaresp = data;
         if (this.lifeQuoteProtectaresp.apiStatus) {
           this.lifequotecalcprotservice.setProtSubDetails(
@@ -148,5 +147,9 @@ export class QuoteGetquoteProtectaSubscriptionComponent implements OnInit {
           this.aftersubmit.emit(true);
         }
       });
+  }
+
+  ngOnDestroy() {
+    this.CustomerService.setnavigatio("getquote");
   }
 }

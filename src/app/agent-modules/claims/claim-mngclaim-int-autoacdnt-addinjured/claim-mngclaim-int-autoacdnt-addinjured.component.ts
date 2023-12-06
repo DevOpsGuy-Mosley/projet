@@ -3,7 +3,7 @@ import {
   SubmitAutoClaimInfo,
   SubmitClaimInfoResp,
 } from "&app/agent-modules/models/InfoServiceDS";
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -63,7 +63,7 @@ export class ClaimMngclaimIntAutoacdntAddinjuredComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>
+    public dialogRef: MatDialogRef<unknown>
   ) {}
 
   btnCancel() {

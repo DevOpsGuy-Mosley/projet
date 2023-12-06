@@ -46,7 +46,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -59,7 +59,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     }
   }
 
-  aftersubmit(data: any) {
+  aftersubmit(data: boolean) {
     if (data) {
       this.childquoteGetquoteApaViewquote.onView();
       setTimeout(() => {

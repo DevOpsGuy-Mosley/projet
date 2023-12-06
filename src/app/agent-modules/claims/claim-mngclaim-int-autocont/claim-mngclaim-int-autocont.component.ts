@@ -105,13 +105,14 @@ export class ClaimMngclaimIntAutocontComponent implements OnInit {
       productnameFormControl: "AZ Assurance Auto",
     });
   }
-  onChange(event: any) {
+  onChange(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -119,11 +120,12 @@ export class ClaimMngclaimIntAutocontComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
+
     this.drivinglicensefile = tempfile;
     this.drivinglicense = tempfile.name;
   }

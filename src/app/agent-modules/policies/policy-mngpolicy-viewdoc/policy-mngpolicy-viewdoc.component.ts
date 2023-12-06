@@ -24,18 +24,23 @@ export class PolicyMngpolicyViewdocComponent {
 
   constructor(private formBuilder: FormBuilder) {}
 
-  onChangeVehicleDoc(event: any) {
-    this.file1 = event.target.files[0];
-    this.filename1 = this.file1.name;
+  onChangeVehicleDoc(event: Event) {
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+    this.filename1 = file.name;
   }
 
-  onChangeTaxCert(event: any) {
-    this.file2 = event.target.files[0];
+  onChangeTaxCert(event: Event) {
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+    this.file2 = file;
     this.filename2 = this.file2.name;
   }
 
-  onChangeAddressProof(event: any) {
-    this.file3 = event.target.files[0];
+  onChangeAddressProof(event: Event) {
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+    this.file3 = file;
     this.filename3 = this.file3.name;
   }
 }

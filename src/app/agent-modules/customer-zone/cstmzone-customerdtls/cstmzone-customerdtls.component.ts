@@ -14,7 +14,6 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { Subject, take, takeUntil } from "rxjs";
 import {
-  CUSTOMER,
   CustomerShareService,
   QuotecustomerquryData,
   UserModule,
@@ -46,7 +45,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     searchFormControl: new FormControl(""),
   });
 
-  private unsubscribe: Subject<any> = new Subject<any>();
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
   countries: CountryModel[];
 
   constructor(
@@ -70,10 +69,10 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   getCustomer() {
     this.CustomerService.getCustomers()
       .pipe(take(1), takeUntil(this.unsubscribe))
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.customerdetails = data;
-        this.customerdetails = this.customerdetails.sort(x => {
-          return x.creation;
+        this.customerdetails = this.customerdetails.sort((x) => {
+          return Number(x.creation);
         });
         this.customerdetails = this.customerdetails.reverse();
         this.customernewdetails = this.customerdetails;
@@ -84,7 +83,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.countriesService
       .getCountriesByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(countries => {
+      .subscribe((countries) => {
         this.countries = countries;
       });
   }
@@ -103,7 +102,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
     this.customerShareService.setCustomer(customerData);
     this.CustomerService.setnavigatio("czone");
-    this.CustomerService.setDob(dateofBirth!);
+    this.CustomerService.setDob(dateofBirth as string);
     this.router.navigate(["Quotes/GetQuote"]);
   }
 
@@ -117,12 +116,12 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     }
   }
 
-  fnInputSerach(value: any, chkshowall: boolean, dt1: Table) {
+  fnInputSerach(value: string) {
     this.searchinput = value;
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.customerdetails.length === 0) {
-        this.CustomerService.getCustomersByStore().subscribe(async data => {
+        this.CustomerService.getCustomersByStore().subscribe(async (data) => {
           this.customerdetails = data;
           this.customernewdetails = this.customerdetails;
         });
@@ -134,17 +133,17 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     }
   }
 
-  fnTableRecord(event: any, dt1: Table) {
+  fnTableRecord(event: { filteredValue: string }) {
     if (this.searchinput.length > 0) {
       const succssmesage = event.filteredValue.length + " Records Found ";
       this.showTopCenter("success", "Success", succssmesage); // count of displayed rows
     }
   }
 
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
-      severity: "success",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 1000,

@@ -14,7 +14,7 @@ export class LeadsUploadleadSuccesspopupComponent implements OnInit {
   addleadUploadcsvResp: AddleadUploadcsvResp;
 
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private leadsservice: LeadsserviceService
   ) {}
 

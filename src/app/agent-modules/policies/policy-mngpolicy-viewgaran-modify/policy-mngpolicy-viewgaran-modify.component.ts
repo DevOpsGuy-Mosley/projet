@@ -12,7 +12,7 @@ export class PolicyMngpolicyViewgaranModifyComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>
+    public dialogRef: MatDialogRef<unknown>
   ) {}
 
   myFormModifyFormula = this.formBuilder.group({

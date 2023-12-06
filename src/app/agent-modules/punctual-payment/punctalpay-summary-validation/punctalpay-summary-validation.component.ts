@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -7,7 +7,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./punctalpay-summary-validation.component.scss"],
 })
 export class PunctalpaySummaryValidationComponent {
-  constructor(public dialogRef: MatDialogRef<any>) {}
+  constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   btnClose() {
     this.dialogRef.close(PunctalpaySummaryValidationComponent);

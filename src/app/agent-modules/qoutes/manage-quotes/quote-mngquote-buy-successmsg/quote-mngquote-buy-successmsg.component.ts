@@ -12,11 +12,11 @@ export class QuoteMngquoteBuySuccessmsgComponent implements OnInit {
   pdtname = "";
 
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private router: Router
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.policyNum = sessionStorage.getItem("policynum") || "";
     this.pdtname = sessionStorage.getItem("pdtname") || "";
   }

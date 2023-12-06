@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
 import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
@@ -33,7 +33,7 @@ export class QuoteMngquoteBuystprOthrsComponent {
   selectedIndex = 0;
   agentinfo = false;
   checkaccpt = false;
-  benificiaryvalidation = false;
+  benificiaryvalidation = "";
   selectbeneficiary = true;
   quoteManagerSteperForms: FormGroup;
 
@@ -44,31 +44,31 @@ export class QuoteMngquoteBuystprOthrsComponent {
     this.handleQuoteEtudeForms();
   }
 
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
-      severity: "success",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 3000,
     });
   }
 
-  stepperIndexChange(event: any) {
+  stepperIndexChange(event: number) {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
-    console.log(event);
   }
-  Checkaccept(event: any) {
+  Checkaccept(event: boolean) {
     this.checkaccpt = event;
   }
 
-  BeneficiaryValidation(event: any) {
-    this.benificiaryvalidation = event;
+  BeneficiaryValidation(event: Event) {
+    const { target } = event;
+    this.benificiaryvalidation = (target as HTMLButtonElement).value;
   }
 
-  SelectBeneficiary(event: any) {
+  SelectBeneficiary(event: boolean) {
     this.selectbeneficiary = event;
   }
 

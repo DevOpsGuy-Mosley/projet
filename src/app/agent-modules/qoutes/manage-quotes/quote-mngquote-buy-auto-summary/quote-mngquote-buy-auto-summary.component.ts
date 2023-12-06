@@ -64,9 +64,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
 
   @Output() AcceptEvent = new EventEmitter<boolean>();
 
-  _signature: any = null;
-
-  propagateChange: any;
+  _signature = "";
 
   hideRequired = true;
   minDate: Date;
@@ -208,7 +206,8 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     oSvrson: "",
   };
 
-  productcode: any;
+  productcode: string;
+  productcodeToNumber: number;
 
   constructor(
     private dialog: MatDialog,
@@ -217,6 +216,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.productcodeToNumber = Number(this.productcode);
     this.agentDtls = this.userService.getUserInfos();
     this.minDate = new Date();
     this.maxDate = new Date();
@@ -238,35 +238,32 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     this.EditEvent.emit(3);
   }
   tempfile: Files;
-  signuploadChange(event: any) {
-    console.log(event);
+  signuploadChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file: File = event.target.files[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
-      console.log(reader.result);
       tempfile.content = reader.result?.toString() || "";
     };
-    tempfile.name = file.name;
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this.quoteBuyService.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
 
     this.tempfile = tempfile;
-    this.signfilename = event.target.files[0].name;
+    this.signfilename = this.tempfile.name;
     this.upload = true;
   }
 
   chkaccept(checkaccept: boolean) {
-    console.log("chk", checkaccept);
     if (checkaccept === true && (this.sign === true || this.upload === true)) {
-      console.log("emit");
       this.AcceptEvent.emit(true);
     } else if (
       checkaccept === false &&
@@ -279,13 +276,13 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     this.signaturePad.clear();
     this.sign = false;
   }
-  signPadDraw(sign: any) {
+  signPadDraw() {
     this.sign = true;
   }
 
   handleSummarySubmited() {
     this.getPolicyContractnoautoNonLifeReq =
-      this.quoteBuyService.g_GetbuyAutoreq()!;
+      this.quoteBuyService.g_GetbuyAutoreq() as GetPolicyContractnoautoNonLifeReq;
 
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
@@ -303,11 +300,11 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
       });
     }
 
-    if (this.productcode === 500) {
+    if (this.productcodeToNumber === 500) {
       this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.sign =
         this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign;
       //  console.log(this.tempfile.content);
-    } else if (this.productcode === 505) {
+    } else if (this.productcodeToNumber === 505) {
       this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.sign =
         this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign;
       //  console.log(this.tempfile.content);
@@ -318,38 +315,37 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     );
   }
 
-  get signature(): any {
+  get signature() {
     return this._signature;
   }
 
-  set signature(value: any) {
+  set signature(value: string) {
     this._signature = value;
-    this.propagateChange(this.signature);
   }
 
-  public writeValue(value: any): void {
+  public writeValue(value: string) {
     if (!value) {
       return;
     }
     this._signature = value;
   }
 
-  public registerOnChange(fn: any): void {
-    this.propagateChange = fn;
+  public registerOnChange(fn: Event) {
+    return fn;
   }
 
-  public registerOnTouched(): void {
+  public registerOnTouched() {
     // no-op
   }
 
-  public drawBegin(): void {
+  public drawBegin() {
     console.log("Begin Drawing");
   }
 
-  public clear(): void {
+  public clear() {
     this.signature = "";
   }
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.signselection = value.value;
   }
   linkTerms() {

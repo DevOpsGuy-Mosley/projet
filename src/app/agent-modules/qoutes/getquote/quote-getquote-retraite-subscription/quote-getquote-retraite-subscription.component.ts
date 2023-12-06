@@ -39,10 +39,10 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   quotationselection = "1";
   contractselection: string;
   hideRequired = true;
-  dob: any;
-  retage: any;
-  minactage: any;
-  actage: any;
+  dob: string;
+  retage: number;
+  minactage: number;
+  actage: number;
   events: string[] = [];
   minDate: Date;
   maxDate: Date;
@@ -70,7 +70,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues;
 
   customerdob = "";
-  customdob: any;
+  customdob: string;
   dobcustomer = false;
 
   myFormRetraiteSubscription: FormGroup;
@@ -93,7 +93,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
     this.handleRetraiteSubscriptionForms();
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     if (this.CustomerService.getnavigation === "lead") {
       if (
         this.CustomerService.getLeadDob() === null ||
@@ -113,7 +113,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         this.customdob = this.datepipe.transform(
           this.customerdob,
           "dd-MM-yyyy"
-        );
+        ) as string;
         this.dobfounddob1formcontrol = true;
         this.myFormRetraiteSubscription.patchValue({
           dob1FormControl: this.customdob,
@@ -144,7 +144,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
       ?.setValidators([Validators.required]);
     this.myFormRetraiteSubscription.updateValueAndValidity();
 
-    this.myFormRetraiteSubscription.valueChanges.subscribe(selectedValue => {
+    this.myFormRetraiteSubscription.valueChanges.subscribe(() => {
       if (this.myFormRetraiteSubscription.valid) {
         this.inputChanged.emit(true);
       } else {
@@ -160,7 +160,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
     const maxDate1 = new Date();
     this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
 
-    this.myFormRetraiteSubscription.valueChanges.subscribe(form => {
+    this.myFormRetraiteSubscription.valueChanges.subscribe((form) => {
       if (form.initcontrbtn1FormControl) {
         this.myFormRetraiteSubscription.patchValue(
           {
@@ -265,7 +265,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
     this.CustomerService.setnavigatio("getquote");
   }
 
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.quotationselection = value.value;
 
     if (this.quotationselection === "1") {
@@ -424,7 +424,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
       this.inputChanged.emit(false);
     }
 
-    this.myFormRetraiteSubscription.valueChanges.subscribe(selectedValue => {
+    this.myFormRetraiteSubscription.valueChanges.subscribe(() => {
       if (this.myFormRetraiteSubscription.valid) {
         this.inputChanged.emit(true);
       } else {
@@ -490,7 +490,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
     }
   }
 
-  dobinput(type: string, event: MatDatepickerInputEvent<Date>) {
+  dobinput(event: MatDatepickerInputEvent<Date>) {
     const dob: Date = event.value || new Date();
     const yearofBirth: number = dob.getFullYear();
     const today: number = new Date().getFullYear();
@@ -672,10 +672,10 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
     }
   }
 
-  retagevalidation(retage: any) {
+  retagevalidation(retage: string) {
     if (
-      (retage > this.minactage && this.quotationselection === "1") ||
-      (retage > this.minactage && this.quotationselection === "2")
+      (Number(retage) > this.minactage && this.quotationselection === "1") ||
+      (Number(retage) > this.minactage && this.quotationselection === "2")
     ) {
       this.RetAgeValidation.emit(true);
     } else {
@@ -689,7 +689,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
       this.inputChanged.emit(false);
     }
 
-    this.myFormRetraiteSubscription.valueChanges.subscribe(selectedValue => {
+    this.myFormRetraiteSubscription.valueChanges.subscribe(() => {
       if (this.myFormRetraiteSubscription.valid) {
         this.inputChanged.emit(true);
       } else {
@@ -826,7 +826,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
     (
       await this.lifequotecalcservice.LifeQuoteCalc(this.lifeQuoteCalcRequest)
-    ).subscribe(async data => {
+    ).subscribe(async (data) => {
       this.lifeQuoteCalcResponseValues = data;
       if (this.lifeQuoteCalcResponseValues.apiStatus) {
         await this.lifequotecalcservice.setRetraiteSubDetails(

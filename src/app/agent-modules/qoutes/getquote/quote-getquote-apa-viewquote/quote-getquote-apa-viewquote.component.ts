@@ -90,7 +90,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -193,7 +193,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
 
     this.nonlifeapaservice
       .NonLifeQuoteCalcApaSave(this.saveApaQuoteCalcValuesReq)
-      .subscribe(data => {
+      .subscribe((data) => {
         this.saveApaQuoteCalcValuesResp = data;
         if (this.saveApaQuoteCalcValuesResp.apiStatus) {
           this.customerShareService.setCustomer({

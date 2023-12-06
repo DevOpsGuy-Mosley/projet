@@ -17,7 +17,7 @@ export class ClaimMngclaimInitactiveAccdntAddinjuredComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>
+    public dialogRef: MatDialogRef<unknown>
   ) {}
 
   OnCancel() {

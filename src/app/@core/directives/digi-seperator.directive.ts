@@ -54,7 +54,7 @@ export class DigiSeperatorDirective {
     return numbers.substring(startIndex, startIndex + endIndex);
   }
 
-  private join_categorized_numbers(categorizedNumbers: any[]) {
+  private join_categorized_numbers(categorizedNumbers: string[]) {
     return categorizedNumbers.join(" ");
   }
 }

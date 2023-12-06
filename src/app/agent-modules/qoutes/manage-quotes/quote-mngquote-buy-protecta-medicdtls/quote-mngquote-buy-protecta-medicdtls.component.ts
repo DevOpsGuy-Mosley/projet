@@ -8,7 +8,7 @@ import {
   GetPolicyContractnoLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -126,7 +126,6 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
 
   ddnHeartDiseaseChange(value: string) {
     this.heartdiseasevalue = value;
-    console.log("12", this.heartdiseasevalue);
     sessionStorage.setItem(
       "heartdiseasevalue",
       JSON.stringify(this.heartdiseasevalue)
@@ -211,7 +210,7 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
 
     temphealthresp.questionCode = questioncode;
     let flag = 0;
-    this.arhealthresp.forEach(element => {
+    this.arhealthresp.forEach((element) => {
       if (element.questionCode === questioncode) {
         element.answer = temphealthresp.answer;
         flag = 1;

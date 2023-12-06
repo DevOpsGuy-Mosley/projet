@@ -25,7 +25,6 @@ export class LeadsAddleadComponent implements OnInit {
   unsubscribe = new Subject();
 
   maritalStatus: string[] = MARITAL_STATUS;
-  time: any;
   otherinsurerselection: string;
   addleadInfo: AddleadInfo = {
     leadID: "",
@@ -69,7 +68,7 @@ export class LeadsAddleadComponent implements OnInit {
     private datepipe: DatePipe,
     private CustomerService: CustomerServiceService,
     private dateAdapter: DateAdapter<Date>,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder,
     private leadsservice: LeadsserviceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
@@ -92,7 +91,7 @@ export class LeadsAddleadComponent implements OnInit {
     this.productsService
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(products => {
+      .subscribe((products) => {
         const { funerale, saving } = products.directProducts;
         this.productsList = [...funerale, ...saving];
       });
@@ -110,7 +109,7 @@ export class LeadsAddleadComponent implements OnInit {
     return index;
   }
 
-  otherInsurerSelection(value: any) {
+  otherInsurerSelection(value: string) {
     this.otherinsurerselection = value;
   }
 
@@ -169,7 +168,7 @@ export class LeadsAddleadComponent implements OnInit {
       "";
     this.CustomerService.setDob(dob);
 
-    this.leadsservice.AddLeads(this.addleadInfo).subscribe(async data => {
+    this.leadsservice.AddLeads(this.addleadInfo).subscribe(async (data) => {
       this.addleadResp = data;
       if (this.addleadResp.apistatus) {
         this.leadsservice.setLeadsData(this.addleadResp);

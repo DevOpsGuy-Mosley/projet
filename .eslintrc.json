@@ -10,10 +10,11 @@
       },
       "extends": [
         "eslint:recommended",
+        "plugin:prettier/recommended",
         "plugin:@angular-eslint/recommended",
+        "plugin:prettier/@typescript-eslint",
         "plugin:@typescript-eslint/recommended",
-        "plugin:@angular-eslint/template/process-inline-templates",
-        "plugin:prettier/recommended"
+        "plugin:@angular-eslint/template/process-inline-templates"
       ],
       "rules": {
         "@angular-eslint/directive-selector": [
@@ -35,7 +36,8 @@
         "no-empty-function": "off",
         "@typescript-eslint/no-empty-function": "off",
         "@angular-eslint/no-empty-lifecycle-method": "off",
-        "@typescript-eslint/no-explicit-any": ["off"]
+        "@typescript-eslint/no-explicit-any": ["off"],
+        "prettier/prettier": ["error", { "endOfLine": "auto" }]
       }
     },
     {
@@ -44,7 +46,7 @@
         "plugin:@angular-eslint/template/recommended",
         "plugin:prettier/recommended"
       ],
-      "rules": {}
+      "rules": { "prettier/prettier": ["error", { "parser": "angular" }] }
     }
   ]
 }

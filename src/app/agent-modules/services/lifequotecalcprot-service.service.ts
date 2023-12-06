@@ -1,12 +1,12 @@
-import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { AbstractControl, ValidatorFn } from "@angular/forms";
+import { AbstractControl, ValidationErrors, ValidatorFn } from "@angular/forms";
 import {
   LifeQuoteProtectaresp,
   LifeQuoteProtectarespReq,
+  SaveLifeQuoteValuesResp,
   SaveProtectaQuoteValuesReq,
 } from "../models/LifeQuoteCalcProtDS";
-import { Observable, catchError, map, shareReplay, throwError } from "rxjs";
+import { map, shareReplay } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 
 @Injectable({
@@ -18,22 +18,26 @@ export class LifequotecalcprotServiceService {
 
   constructor(private apiService: ApiService) {}
 
-  LifeQuoteCalcProt(value: LifeQuoteProtectarespReq): Observable<any> {
+  LifeQuoteCalcProt(value: LifeQuoteProtectarespReq) {
     return this.apiService
-      ._post(`${this.qouteEndpoint}/CalcLifeQuoteProtecta`, value)
+      ._post<LifeQuoteProtectarespReq, LifeQuoteProtectaresp>(
+        `${this.qouteEndpoint}/CalcLifeQuoteProtecta`,
+        value
+      )
       .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error))),
+        map((responses) => responses),
         shareReplay()
       );
   }
 
-  LifeQuoteCalcProtSave(value: SaveProtectaQuoteValuesReq): Observable<any> {
+  LifeQuoteCalcProtSave(value: SaveProtectaQuoteValuesReq) {
     return this.apiService
-      ._post(`${this.qouteEndpoint}/SaveCustomerProtectaQuotes`, value)
+      ._post<SaveProtectaQuoteValuesReq, SaveLifeQuoteValuesResp>(
+        `${this.qouteEndpoint}/SaveCustomerProtectaQuotes`,
+        value
+      )
       .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error))),
+        map((responses) => responses),
         shareReplay()
       );
   }
@@ -45,20 +49,15 @@ export class LifequotecalcprotServiceService {
     return this.lifeQuoteProtectaresp;
   }
 
-  greaterThanTenLakhValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
-
+  greaterThanTenLakhValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
       const contbn: string = control.value;
       const contrbnvalue = contbn.replace(/\s/g, "");
 
-      if (Number(contrbnvalue) >= 1000000 && Number(contrbnvalue) <= 7000000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
+      const isInValid =
+        Number(contrbnvalue) < 1000000 || Number(contrbnvalue) > 7000000;
 
-      return isInValid ? { greaterthantenlakh: isInValid } : {};
+      return isInValid ? { greaterthantenlakh: true } : null;
     };
   }
 }

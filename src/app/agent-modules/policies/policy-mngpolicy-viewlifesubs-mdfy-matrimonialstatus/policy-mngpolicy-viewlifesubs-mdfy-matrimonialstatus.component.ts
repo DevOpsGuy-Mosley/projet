@@ -1,5 +1,5 @@
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -20,7 +20,7 @@ export class PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialogRef<any>,
+    private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
 

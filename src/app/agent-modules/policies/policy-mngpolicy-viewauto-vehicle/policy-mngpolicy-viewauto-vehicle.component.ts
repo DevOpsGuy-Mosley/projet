@@ -111,7 +111,7 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
   onRegisterModify(data: boolean) {
     this.registerno = !data;
 
-    if (this.vehicleInfo.some(x => x.changeHead === "Registration Number")) {
+    if (this.vehicleInfo.some((x) => x.changeHead === "Registration Number")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.profile != null) {
         const editRegNo: EditContactChangeInfo = {
           changeHead: "Registration Number",
@@ -131,8 +131,8 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
 
     this.myFormViewVehicle
       .get("txtRegistrationNo")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.vehicleInfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.vehicleInfo.forEach((x) => {
           if (x.changeHead === "Registration Number") {
             x.newValue = selectedValue;
           }

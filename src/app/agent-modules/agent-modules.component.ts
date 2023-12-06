@@ -1,5 +1,5 @@
 import { BreakpointObserver } from "@angular/cdk/layout";
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnInit, ViewChild } from "@angular/core";
 import { MatSidenav } from "@angular/material/sidenav";
 import {
   DMWAllProductsDetailsResp,
@@ -16,7 +16,7 @@ import { CookieService } from "ngx-cookie-service";
   styleUrls: ["./agent-modules.component.scss"],
   providers: [CookieService],
 })
-export class AgentModulesComponent implements OnInit {
+export class AgentModulesComponent implements OnInit, AfterViewInit {
   @ViewChild(MatSidenav)
   sidenav!: MatSidenav;
   sideBarOpen = true;
@@ -36,14 +36,16 @@ export class AgentModulesComponent implements OnInit {
   }
 
   getProducts() {
-    this.productdetailsServiceService.GetPdtDetails().subscribe(async data => {
-      this.dMWAllProductsDetailsResp = data;
-    });
+    this.productdetailsServiceService
+      .GetPdtDetails()
+      .subscribe(async (data) => {
+        this.dMWAllProductsDetailsResp = data;
+      });
   }
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.observer.observe(["(max-width:800px)"]).subscribe(res => {
+      this.observer.observe(["(max-width:800px)"]).subscribe((res) => {
         if (res.matches) {
           this.sidenav.mode = "over";
           this.sidenav.close();

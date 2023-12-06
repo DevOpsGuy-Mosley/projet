@@ -53,7 +53,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
     private userService: UserService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
     this.policyotpGenerateReq = this.agentpoliciesservice.getOtpGenerateReq();
     this.agentpoliciesservice.getpolicytypefornavigate();
@@ -81,7 +81,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
           this.policyotpvalidateReq
         )
       ).subscribe(
-        async data => {
+        async (data) => {
           this.validateOtpResp = data;
           if (
             this.validateOtpResp.apiStatus &&
@@ -90,7 +90,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
             this.wrongotp = 2;
             this.agentpoliciesservice
               .CustomerPolicy(this.profilePolicyReq)
-              .subscribe(async data => {
+              .subscribe(async (data) => {
                 this.profilePolicyResp = data;
                 if (this.profilePolicyResp.apiStatus) {
                   this.agentpoliciesservice.setCustomerPolicyDetails(
@@ -119,7 +119,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
             this.wrongotp = 1;
           }
         },
-        error => {
+        () => {
           this.wrongotp = 1;
         }
       );

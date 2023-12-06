@@ -1,14 +1,6 @@
 import { ApiService } from "&app/@core/services/api.service";
 import { Injectable } from "@angular/core";
-import {
-  BehaviorSubject,
-  Observable,
-  catchError,
-  map,
-  take,
-  tap,
-  throwError,
-} from "rxjs";
+import { BehaviorSubject, Observable, map, take, tap } from "rxjs";
 import { CountryModel } from "../models/country.model";
 
 @Injectable({
@@ -26,18 +18,17 @@ export class CountriesService {
 
   getCountries(): Observable<CountryModel[]> {
     return this.apiService
-      ._get(`${this.serviceInfosEndpoint}/GetCountries`)
+      ._get<CountryModel[]>(`${this.serviceInfosEndpoint}/GetCountries`)
       .pipe(
         take(2),
-        map(response => {
+        map((response) => {
           return response;
         }),
-        catchError(error => throwError(() => new Error(error))),
-        tap(products => this.countriesSuject.next(products))
+        tap((products) => this.countriesSuject.next(products))
       );
   }
 
   getCountriesByStore(): Observable<CountryModel[]> {
-    return this.countries$.pipe(map(countries => countries));
+    return this.countries$.pipe(map((countries) => countries));
   }
 }

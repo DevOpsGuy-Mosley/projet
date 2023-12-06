@@ -111,7 +111,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -172,7 +172,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         disableClose: true,
         data: { name: "apa_profectional_alert_message" },
       });
-      dialogRef.afterClosed().subscribe(result => {
+      dialogRef.afterClosed().subscribe((result) => {
         if (result) {
           this.router.navigate(["/Quotes/GetQuote"]);
         } else {
@@ -373,7 +373,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         disableClose: true,
         data: { name: "apa_chronic_illnesses_alert_message" },
       });
-      dialogRef.afterClosed().subscribe(result => {
+      dialogRef.afterClosed().subscribe((result) => {
         if (result) {
           this.router.navigate(["/Quotes/GetQuote"]);
         } else {
@@ -650,7 +650,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
     this.nonlifeapaservice
       .subscribeQuoteCalcApa(this.apaQuoteCalcReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.apaQuoteCalcResp = data;
 
         await this.nonlifeapaservice.setAPASubDetails(this.apaQuoteCalcResp);

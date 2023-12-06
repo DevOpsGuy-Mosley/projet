@@ -60,14 +60,14 @@ export class AuthService {
     private router: Router
   ) {
     this.isLoggedIn$ = this.user$.pipe(
-      map(user => {
+      map((user) => {
         const islogin =
           user.active !== "" && user.nameid !== "" && user.nameagent !== "";
         return islogin;
       })
     );
 
-    this.isLoggedOut$ = this.isLoggedIn$.pipe(map(isLogin => !isLogin));
+    this.isLoggedOut$ = this.isLoggedIn$.pipe(map((isLogin) => !isLogin));
 
     const user = this.userService.getUserInfos();
 
@@ -94,11 +94,14 @@ export class AuthService {
     return response;
   }
 
-  ValidateOTP(value: ValidateOtpReq): Observable<ValidateOtpResp> {
+  ValidateOTP(value: ValidateOtpReq) {
     return this.apiService
-      ._post(`${this.authEndpoint}/ValidateOTP`, value)
+      ._post<ValidateOtpReq, ValidateOtpResp>(
+        `${this.authEndpoint}/ValidateOTP`,
+        value
+      )
       .pipe(
-        map((validateOtpResp: any) => validateOtpResp),
+        map((validateOtpResp) => validateOtpResp),
         tap((response: ValidateOtpResp) => {
           const { apiStatus, otpStatus, token } = response;
 

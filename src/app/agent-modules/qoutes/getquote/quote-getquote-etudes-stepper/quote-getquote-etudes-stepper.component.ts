@@ -165,13 +165,13 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
     this.handleQuoteEtudeForms();
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getCustomerSubscript();
     this.onQuoteCreating();
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -183,13 +183,13 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
         { disableClose: true }
       );
 
-      dialogRef.afterClosed().subscribe(result => {
+      dialogRef.afterClosed().subscribe(() => {
         this.getCustomerSubscript();
       });
     }
   }
 
-  CheckSubscpnValidity(data: any) {
+  CheckSubscpnValidity(data: boolean) {
     this.subscpnstatus = data;
   }
 

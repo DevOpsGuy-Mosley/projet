@@ -1,13 +1,6 @@
 import { Injectable } from "@angular/core";
-import {
-  ActivatedRouteSnapshot,
-  CanActivate,
-  Router,
-  RouterStateSnapshot,
-  UrlTree,
-} from "@angular/router";
+import { CanActivate, UrlTree } from "@angular/router";
 import { Observable } from "rxjs";
-import { CookieService } from "ngx-cookie-service";
 import { AuthService } from "&app/Service/auth.service";
 
 @Injectable({
@@ -20,10 +13,7 @@ export class AuthorizeGuardGuard implements CanActivate {
       this.isAuthenticated = isLogin;
     });
   }
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot
-  ):
+  canActivate():
     | Observable<boolean | UrlTree>
     | Promise<boolean | UrlTree>
     | boolean

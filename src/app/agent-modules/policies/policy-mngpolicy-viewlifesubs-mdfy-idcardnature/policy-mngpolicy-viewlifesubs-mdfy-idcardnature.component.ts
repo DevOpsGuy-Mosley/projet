@@ -20,7 +20,7 @@ export class PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialogRef<any>,
+    private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
 

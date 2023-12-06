@@ -41,7 +41,7 @@ export class QuoteMngquoteBuystprProtectaComponent
   agentinfo = false;
   checkaccpt = false;
   cancervalue = false;
-  benificiaryvalidation = false;
+  benificiaryvalidation = "";
   selectbeneficiary = true;
   cancerheartvalue = false;
 
@@ -62,52 +62,48 @@ export class QuoteMngquoteBuystprProtectaComponent
     this.handleSumaryInitialValue();
   }
 
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
-      severity: "success",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 3000,
     });
   }
 
-  stepperIndexChange(event: any) {
+  stepperIndexChange(event: number) {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
   }
 
-  Checkaccept(event: any) {
+  Checkaccept(event: boolean) {
     this.checkaccpt = event;
   }
 
-  CancerValueChange(event: any) {
+  CancerValueChange(event: boolean) {
     this.cancervalue = event;
   }
 
-  CancerHeartValueChange(event: any) {
+  CancerHeartValueChange(event: boolean) {
     this.cancerheartvalue = event;
   }
 
-  BeneficiaryValidation(event: any) {
-    this.benificiaryvalidation = event;
+  BeneficiaryValidation(event: Event) {
+    const { target } = event;
+    this.benificiaryvalidation = (target as HTMLButtonElement).value;
   }
 
-  SelectBeneficiary(event: any) {
+  SelectBeneficiary(event: boolean) {
     this.selectbeneficiary = event;
   }
 
-  agentInfoValidity(data: any) {
+  agentInfoValidity(data: boolean) {
     this.agentinfo = data;
   }
 
   handleSumaryInitialValue() {
-    console.log(
-      "quoteManagerSteperForms value",
-      this.quoteManagerSteperForms.value
-    );
-
     const {
       agentInfoForms,
       personalInfoForms,
@@ -115,8 +111,6 @@ export class QuoteMngquoteBuystprProtectaComponent
       healthDetailsForms,
       beneficiaryInfoForms,
     } = this.quoteManagerSteperForms.value;
-    console.log("beneficiaryInfoForms", beneficiaryInfoForms);
-    console.log("personalInfoForms", personalInfoForms);
 
     if (sessionStorage.getItem("buyprotecta") != null) {
       this.customerResp = JSON.parse(
@@ -170,10 +164,6 @@ export class QuoteMngquoteBuystprProtectaComponent
       txtBenf: beneficiaryInfoForms.beneficiary || "",
       txtAccpt: "",
     });
-    console.log(
-      " after update quoteManagerSteperForms value",
-      this.quoteManagerSteperForms.value
-    );
   }
 
   handleQuoteProtectaForms() {
@@ -272,7 +262,7 @@ export class QuoteMngquoteBuystprProtectaComponent
     });
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     sessionStorage.removeItem("arbenificiarylife");
     sessionStorage.removeItem("buysolidas");
     sessionStorage.removeItem("setornot");

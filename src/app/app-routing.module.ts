@@ -7,12 +7,12 @@ const routes: Routes = [
     path: "",
     loadChildren: () =>
       import("./agent-modules/agent-modules.module").then(
-        m => m.AgentModulesModule
+        (m) => m.AgentModulesModule
       ),
   },
   {
     path: "Auth",
-    loadChildren: () => import("./auth/auth.module").then(m => m.AuthModule),
+    loadChildren: () => import("./auth/auth.module").then((m) => m.AuthModule),
   },
   { path: "**", redirectTo: "", pathMatch: "full" },
 ];

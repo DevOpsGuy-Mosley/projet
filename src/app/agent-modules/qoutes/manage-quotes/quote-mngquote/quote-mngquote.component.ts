@@ -180,7 +180,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   }
 
   getQoutesList() {
-    this.quoteservice.getAgentQuotes().subscribe(async data => {
+    this.quoteservice.getAgentQuotes().subscribe(async (data) => {
       this.quoteDetailsResp = data;
       this.activecount = this.quoteDetailsResp.activequoteCount;
       this.totalcount = this.quoteDetailsResp.totalquoteCount;
@@ -260,7 +260,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (!this.quoteDetailsList.length) {
-        this.quoteservice.getAgentQuotesByStore().subscribe(async data => {
+        this.quoteservice.getAgentQuotesByStore().subscribe(async (data) => {
           this.quoteDetailsResp = data;
           if (this.quoteDetailsResp.apiStatus) {
             this.quoteDetailsList = this.quoteDetailsResp.quoteDetails;
@@ -276,17 +276,17 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     }
   }
 
-  fnTableRecord(event: any) {
+  fnTableRecord(event: { filteredValue: string }) {
     if (this.searchinput.length > 0) {
       const succssmesage = event.filteredValue.length + " Records Found ";
       this.showTopCenter("success", "Success", succssmesage);
     }
   }
 
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
-      severity: "success",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 1000,
@@ -342,7 +342,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_SOLIDAS) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
-        .subscribe(async (data: any) => {
+        .subscribe(async (data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
@@ -352,7 +352,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
 
             this.quoteservice
               .LifeQuotesView(this.viewLifeQuotesReq)
-              .subscribe(async data => {
+              .subscribe(async (data) => {
                 this.viewLifeQuoteResp = data;
                 if (this.viewLifeQuoteResp.apistatus) {
                   this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
@@ -370,7 +370,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_ETUDES) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
-        .subscribe((data: any) => {
+        .subscribe((data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
@@ -379,7 +379,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
             );
             this.quoteservice
               .LifeQuotesView(this.viewLifeQuotesReq)
-              .subscribe(data => {
+              .subscribe((data) => {
                 this.viewLifeQuoteResp = data;
                 if (this.viewLifeQuoteResp.apistatus) {
                   this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
@@ -395,14 +395,14 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_APA) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
-        .subscribe(async (data: any) => {
+        .subscribe(async (data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             sessionStorage.setItem("buyapa", JSON.stringify(this.customerResp));
 
             this.quoteservice
               .APAQuoteView(this.viewLifeQuotesReq)
-              .subscribe(async data => {
+              .subscribe(async (data) => {
                 this.viewapaQuoteResp = data;
                 if (this.viewapaQuoteResp.apistatus) {
                   this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
@@ -415,12 +415,12 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_RETRAITE) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
-        .subscribe(async (data: any) => {
+        .subscribe(async (data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             this.quoteservice
               .LifeQuotesView(this.viewLifeQuotesReq)
-              .subscribe(async data => {
+              .subscribe(async (data) => {
                 this.viewLifeQuoteResp = data;
                 if (this.viewLifeQuoteResp.apistatus) {
                   sessionStorage.setItem(
@@ -440,12 +440,12 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_AUTO) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
-        .subscribe((data: any) => {
+        .subscribe((data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             this.quoteservice
               .AutoQuoteView(this.viewLifeQuotesReq)
-              .subscribe(async data => {
+              .subscribe(async (data) => {
                 this.viewAutoQuoteResp = data;
                 if (this.viewAutoQuoteResp.apistatus) {
                   this.quoteBuyService.g_SetCustomerRespForbuy(
@@ -469,12 +469,12 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_MOTOR) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
-        .subscribe(async (data: any) => {
+        .subscribe(async (data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
             this.quoteservice
               .AutoQuoteView(this.viewLifeQuotesReq)
-              .subscribe(async data => {
+              .subscribe(async (data) => {
                 this.viewAutoQuoteResp = data;
                 if (this.viewAutoQuoteResp.apistatus) {
                   this.quoteBuyService.g_SetCustomerRespForbuy(
@@ -502,7 +502,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   getCustomerDetail() {
     this.customerservice
       .getCustomerDetails(this.customerReq)
-      .subscribe((data: any) => {
+      .subscribe((data: CustomerResp) => {
         this.customerResp = data;
         if (this.customerResp.apistatus) {
           sessionStorage.setItem(
@@ -517,7 +517,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   handleViewProtectaQuotes() {
     this.quoteservice
       .viewProtectaQuotes(this.viewLifeQuotesReq)
-      .subscribe(data => {
+      .subscribe((data) => {
         this.viewprotectaQuoteResp = data;
         if (this.viewprotectaQuoteResp.apistatus) {
           this.quoteservice.setProtectaQuoteDetails(this.viewprotectaQuoteResp);
@@ -545,7 +545,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     if (productCode === ProductCode.AZ_ASSUR_ETUDES) {
       this.quoteservice
         .LifeQuotesView(this.viewLifeQuotesReq)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.viewLifeQuoteResp = data;
           if (this.viewLifeQuoteResp.apistatus) {
             this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
@@ -556,7 +556,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode == ProductCode.AZ_ASSUR_SOLIDAS) {
       this.quoteservice
         .LifeQuotesView(this.viewLifeQuotesReq)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.viewLifeQuoteResp = data;
           if (this.viewLifeQuoteResp.apistatus) {
             this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
@@ -570,7 +570,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_RETRAITE) {
       this.quoteservice
         .LifeQuotesView(this.viewLifeQuotesReq)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.viewLifeQuoteResp = data;
           if (this.viewLifeQuoteResp.apistatus) {
             this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
@@ -584,7 +584,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSURE_PROTECT) {
       this.quoteservice
         .viewProtectaQuotes(this.viewLifeQuotesReq)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.viewprotectaQuoteResp = data;
           if (this.viewprotectaQuoteResp.apistatus) {
             this.quoteservice.setProtectaQuoteDetails(
@@ -594,17 +594,19 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           }
         });
     } else if (productCode === ProductCode.AZ_ASSUR_APA) {
-      this.quoteservice.APAQuoteView(this.viewLifeQuotesReq).subscribe(data => {
-        this.viewapaQuoteResp = data;
-        if (this.viewapaQuoteResp.apistatus) {
-          this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
-          this.router.navigate(["Quotes/ManageQuotes/ViewApa"]);
-        }
-      });
+      this.quoteservice
+        .APAQuoteView(this.viewLifeQuotesReq)
+        .subscribe((data) => {
+          this.viewapaQuoteResp = data;
+          if (this.viewapaQuoteResp.apistatus) {
+            this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
+            this.router.navigate(["Quotes/ManageQuotes/ViewApa"]);
+          }
+        });
     } else if (productCode === ProductCode.AZ_ASSUR_AUTO) {
       this.quoteservice
         .AutoQuoteView(this.viewLifeQuotesReq)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.viewAutoQuoteResp = data;
           if (this.viewAutoQuoteResp.apistatus) {
             this.quoteservice.setAutoQuoteDetails(this.viewAutoQuoteResp);
@@ -614,7 +616,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_MOTOR) {
       this.quoteservice
         .MotorQuoteView(this.viewLifeQuotesReq)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.viewMotorcycleQuoteResp = data;
           if (this.viewMotorcycleQuoteResp.apistatus) {
             this.quoteservice.setMotorQuoteDetails(
@@ -631,7 +633,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     this.aZProductSubConcludeReq.customerEmail = "";
     this.quoteservice
       .ConcludeProtectaSubscription(this.aZProductSubConcludeReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.aZProductSubConcludeResp = data;
         if (this.aZProductSubConcludeResp.apiStatus) {
           this.dialog.open(QuoteGetquoteProtectaConcludepopupComponent);

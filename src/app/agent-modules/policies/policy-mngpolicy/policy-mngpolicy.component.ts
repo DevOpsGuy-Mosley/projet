@@ -45,7 +45,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     idDiapazon: "",
     lastname: "",
     phone: "",
-    creation: undefined,
+    creation: "",
   };
 
   policystatus: Policystatus = {
@@ -132,7 +132,7 @@ export class PolicyMngpolicyComponent implements OnInit {
   searchinput = "";
   datavisibilty = false;
   visibility: boolean;
-  
+
   myFormCustomerSrch = this.formBuilder.group({
     searchFormControl: new FormControl(""),
   });
@@ -152,10 +152,10 @@ export class PolicyMngpolicyComponent implements OnInit {
 
     this.agentpoliciesservice
       .AgentPolicy(this.getagentPolicyReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.policyDetailsList = data;
-        this.policyDetailsList = this.policyDetailsList.sort(x => {
-          return x.policyStatus.creation;
+        this.policyDetailsList = this.policyDetailsList.sort((x) => {
+          return Number(x.policyStatus.creation);
         });
 
         this.policyDetailsList = this.policyDetailsList.reverse();
@@ -165,7 +165,7 @@ export class PolicyMngpolicyComponent implements OnInit {
 
   ondisplaySpecificAcount(policyStatus: string) {
     this.policyDetailsNewList = POLICIES.filter(
-      policy => policy.policyStatus.label === policyStatus
+      (policy) => policy.policyStatus.label === policyStatus
     );
   }
 
@@ -202,7 +202,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.profilePolicyReq.agentemail = this.agentDtls.nameid;
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.profilePolicyResp = data;
         if (this.profilePolicyResp.apiStatus) {
           this.agentpoliciesservice.setCustomerPolicyDetails(
@@ -271,7 +271,7 @@ export class PolicyMngpolicyComponent implements OnInit {
       this.agentpoliciesservice.getContractNum();
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.profilePolicyResp = data;
         if (this.profilePolicyResp.apiStatus) {
           this.agentpoliciesservice.setCustomerPolicyDetails(
@@ -302,7 +302,7 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
         this.agentpoliciesservice
           .AgentPolicy(this.getagentPolicyReq)
-          .subscribe( data => {
+          .subscribe((data) => {
             this.policyDetailsList = data;
             this.policyDetailsNewList = this.policyDetailsList;
           });
@@ -314,13 +314,12 @@ export class PolicyMngpolicyComponent implements OnInit {
     }
   }
 
-  fnTableRecord(event: {filteredValue:string}) {
+  fnTableRecord(event: { filteredValue: string }) {
     if (this.searchinput.length > 0) {
       const succssmesage = event.filteredValue.length + " Records Found ";
       this.showTopCenter("success", "Success", succssmesage);
     }
   }
-
 
   fnCheckShowall(isChecked: boolean, table: Table) {
     if (isChecked) {

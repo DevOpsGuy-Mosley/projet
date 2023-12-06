@@ -85,8 +85,9 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
     private formBuilder: FormBuilder
   ) {}
 
-  ngOnInit(): void {
-    this.viewMotorcycleQuoteResp = this.quoteservice.getMotorQuoteDetails()!;
+  ngOnInit() {
+    this.viewMotorcycleQuoteResp =
+      this.quoteservice.getMotorQuoteDetails() as ViewMotorcycleQuoteResp;
     this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj.totalPayPremium =
       this.totalAmount;
   }

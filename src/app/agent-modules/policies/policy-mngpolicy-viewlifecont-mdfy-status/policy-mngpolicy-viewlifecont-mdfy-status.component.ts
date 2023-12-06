@@ -22,17 +22,16 @@ export class PolicyMngpolicyViewlifecontMdfyStatusComponent {
   statusselection = "1";
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialogRef<any>,
+    private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
 
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.statusselection = value.value;
   }
 
   btnUpdate() {
     this.agentpoliciesservice.setStatus(this.statusselection);
-    console.log("lll", this.statusselection);
     this.dialog.close(PolicyMngpolicyViewlifecontMdfyStatusComponent);
   }
 

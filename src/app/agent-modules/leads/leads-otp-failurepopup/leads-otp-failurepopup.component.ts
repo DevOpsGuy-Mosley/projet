@@ -7,7 +7,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./leads-otp-failurepopup.component.scss"],
 })
 export class LeadsOtpFailurepopupComponent {
-  constructor(public dialogRef: MatDialogRef<any>) {}
+  constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   onDone() {
     this.dialogRef.close(LeadsOtpFailurepopupComponent);

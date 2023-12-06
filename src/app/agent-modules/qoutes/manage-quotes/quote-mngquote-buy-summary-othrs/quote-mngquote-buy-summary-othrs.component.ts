@@ -52,9 +52,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   @Output() AcceptEvent = new EventEmitter<boolean>();
   @Input() quoteManagerSteperForms: FormGroup;
 
-  public _signature: any = null;
-
-  public propagateChange: any;
+  _signature = "";
 
   amount = "";
   signselection = "1";
@@ -127,7 +125,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     identityDocumentNumber: "",
     healthResponses: [],
   };
-  productcode: any;
+  productcode: string;
   sign = false;
   upload = false;
 
@@ -136,7 +134,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     private userService: UserService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
   }
 
@@ -154,13 +152,15 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     this.EditEvent.emit(3);
   }
 
-  signuploadChange(event: any) {
+  signuploadChange(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -168,12 +168,13 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name as string;
 
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
+
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
     this.upload = true;
@@ -207,7 +208,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
       this.AcceptEvent.emit(false);
     }
   }
-  signPadDraw(sign: any) {
+  signPadDraw() {
     this.sign = true;
   }
 
@@ -233,37 +234,36 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     }
   }
 
-  get signature(): any {
+  get signature(): string {
     return this._signature;
   }
 
-  set signature(value: any) {
+  set signature(value: string) {
     this._signature = value;
-    this.propagateChange(this.signature);
   }
 
-  public writeValue(value: any): void {
+  public writeValue(value: string) {
     if (!value) {
       return;
     }
     this._signature = value;
   }
 
-  public registerOnChange(fn: any): void {
-    this.propagateChange = fn;
+  public registerOnChange(fn: Event) {
+    return fn;
   }
 
-  public clear(): void {
+  public clear() {
     this.signature = "";
   }
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.signselection = value.value;
   }
 
   linkTerms() {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
 
-    if (this.productcode === 12) {
+    if (Number(this.productcode) === 12) {
       this.dialog.open(QuoteMngquoteBuyRetraiteTermsComponent);
     }
   }

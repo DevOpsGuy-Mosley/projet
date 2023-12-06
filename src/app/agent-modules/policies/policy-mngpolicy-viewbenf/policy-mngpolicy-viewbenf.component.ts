@@ -1,4 +1,10 @@
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  OnDestroy,
+  OnInit,
+  Output,
+} from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { PolicyMngpolicyViewbenfAddpopupComponent } from "../policy-mngpolicy-viewbenf-addpopup/policy-mngpolicy-viewbenf-addpopup.component";
@@ -12,13 +18,14 @@ import {
 } from "&app/agent-modules/models/PolicyUpate";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
+import { Beneficiary } from "&app/agent-modules/models/commonDS";
 
 @Component({
   selector: "app-policy-mngpolicy-viewbenf",
   templateUrl: "./policy-mngpolicy-viewbenf.component.html",
   styleUrls: ["./policy-mngpolicy-viewbenf.component.scss"],
 })
-export class PolicyMngpolicyViewbenfComponent implements OnInit {
+export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
   @Output() BeneficiaryEvent = new EventEmitter<boolean>();
   @Output() SelectBeneficiaryEvent = new EventEmitter<boolean>();
 
@@ -26,7 +33,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
   add = false;
   addbenf = false;
   nochange = false;
-  benefy: any;
+  benefy: Beneficiary[];
   addbenfflag = false;
   ngSelect = "LEGAL";
   hideRequired = true;
@@ -56,7 +63,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
   email = "";
 
   benfchange = false;
-  legalbenf: any;
+  legalbenf: boolean;
 
   legal = false;
   benfInfo: BeneficaryDetailsInfo[] = [];
@@ -80,16 +87,18 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
     private updateservice: PolicyUpdateServiceService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    this.profilePolicyResp.nonLifeMotorPolicies.beneficiary.forEach(element => {
-      this.benef = element.percentageOfDistribution;
-      if (this.benef === 100) {
-        this.add = false;
+    this.profilePolicyResp.nonLifeMotorPolicies.beneficiary.forEach(
+      (element) => {
+        this.benef = element.percentageOfDistribution;
+        if (this.benef === 100) {
+          this.add = false;
+        }
       }
-    });
+    );
 
     if (this.profilePolicyResp.nonLifeMotorPolicies.beneficiary.length === 0) {
       this.myFormInfoBenef.patchValue({
@@ -105,10 +114,6 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
     }
   }
 
-  ngOnDestroy() {
-    sessionStorage.removeItem("beneficiary");
-  }
-
   btnDelete(firstname: string, lastname: string) {
     this.editApaReq.beneficaryInfo.beneficaryChanged = true;
     this.editApaReq.beneficaryInfo.leagalBeneficary = false;
@@ -120,7 +125,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
 
     let beneficiarypercentage = 0;
 
-    this.benefInfo.forEach(element => {
+    this.benefInfo.forEach((element) => {
       beneficiarypercentage =
         beneficiarypercentage + Number(element.percentage);
     });
@@ -151,11 +156,10 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
 
       let beneficiarypercentage = 0;
 
-      this.benefInfo.forEach(element => {
+      this.benefInfo.forEach((element) => {
         beneficiarypercentage =
           beneficiarypercentage + Number(element.percentage);
       });
-      console.log("percent", beneficiarypercentage);
 
       if (beneficiarypercentage === 100) {
         this.BeneficiaryEvent.emit(true);
@@ -176,13 +180,12 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
     } else if (value === "BENEFICIAIRE") {
       this.legalbenf = false;
       this.SelectBeneficiaryEvent.emit(false);
-      console.log("1", this.editApaReq.beneficaryInfo.leagalBeneficary);
-      console.log("1", this.editApaReq.beneficaryInfo.beneficaryChanged);
+
       this.nochange = false;
       this.addbenf = true;
       this.add = true;
 
-      this.profilePolicyResp.lifePolicies.beneficiary.forEach(element => {
+      this.profilePolicyResp.lifePolicies.beneficiary.forEach((element) => {
         const tempbenefinfo: BeneficaryDetailsInfo = {
           currntTickcout: "",
           firstName: "",
@@ -215,7 +218,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
         this.benefInfo = [];
         this.benefInfo.push(tempbenefinfo);
       });
-      console.log("benf", this.benefInfo);
+
       sessionStorage.setItem("beneficiary", JSON.stringify(this.benefInfo));
     } else if (value === "No Changes") {
       this.add = false;
@@ -225,7 +228,6 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
       this.email = sessionStorage.getItem("viewemail") || "";
 
       this.benefy = this.profilePolicyResp.lifePolicies.beneficiary;
-      console.log("benf", this.benefy);
 
       if (this.profilePolicyResp.lifePolicies.beneficiary.length === 0) {
         this.nochange = false;
@@ -239,7 +241,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
     this.type = !data;
   }
 
-  btnEdit(firstname: any, lastname: any, email: any) {
+  btnEdit(firstname: string, lastname: string, email: string) {
     this.editApaReq.beneficaryInfo.beneficaryChanged = true;
     this.editApaReq.beneficaryInfo.leagalBeneficary = false;
 
@@ -256,7 +258,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
       this.benefInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
       let beneficiarypercentage = 0;
 
-      this.benefInfo.forEach(element => {
+      this.benefInfo.forEach((element) => {
         beneficiarypercentage =
           beneficiarypercentage + Number(element.percentage);
       });
@@ -276,6 +278,9 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit {
     this.editApaReq.beneficaryInfo.beneficaryChanged = this.benfchange;
     this.editApaReq.beneficaryInfo.leagalBeneficary = this.legalbenf;
     this.updateservice.g_fnSetViewApaReq(JSON.stringify(this.editApaReq));
-    console.log("req4", this.editApaReq);
+  }
+
+  ngOnDestroy() {
+    sessionStorage.removeItem("beneficiary");
   }
 }

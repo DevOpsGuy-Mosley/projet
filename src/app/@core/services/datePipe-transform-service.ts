@@ -1,5 +1,5 @@
 import { DatePipe } from "@angular/common";
-import { Inject, Injectable } from "@angular/core";
+import { Injectable } from "@angular/core";
 
 @Injectable({
   providedIn: "root",

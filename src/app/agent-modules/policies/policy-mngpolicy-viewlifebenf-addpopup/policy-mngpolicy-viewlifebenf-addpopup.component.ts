@@ -62,7 +62,7 @@ export class PolicyMngpolicyViewlifebenfAddpopupComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>
   ) {

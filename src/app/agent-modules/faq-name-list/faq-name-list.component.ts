@@ -27,7 +27,7 @@ export class FaqNameListComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     (await this.infoservice.GetFaqInfo(this.faqListParam)).subscribe(
-      async data => {
+      async (data) => {
         this.faqDetailsRep = data;
         if (this.faqDetailsRep.apistatus) {
           this.faqTypeInfoList = this.faqDetailsRep.faqMaster.faqTypeInfoList;

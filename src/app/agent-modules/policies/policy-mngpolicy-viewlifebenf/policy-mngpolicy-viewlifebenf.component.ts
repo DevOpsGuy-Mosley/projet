@@ -22,6 +22,7 @@ import {
 } from "&app/agent-modules/models/PolicyUpate";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
+import { Beneficiary } from "&app/agent-modules/models/commonDS";
 
 @Component({
   selector: "app-policy-mngpolicy-viewlifebenf",
@@ -36,7 +37,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
   add = false;
   addbenf = false;
   nochange = false;
-  benefy: any;
+  benefy: Beneficiary[];
   addbenfflag = false;
   ngSelect = "LEGAL";
   hideRequired = true;
@@ -96,8 +97,8 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
   contractNum = "";
   email = "";
 
-  benfchange: any;
-  legalbenf: any;
+  benfchange: boolean;
+  legalbenf: boolean;
   constructor(
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
@@ -108,7 +109,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
-    this.profilePolicyResp.lifePolicies.beneficiary.forEach(element => {
+    this.profilePolicyResp.lifePolicies.beneficiary.forEach((element) => {
       this.benef = element.percentageOfDistribution;
 
       if (this.benef === 100) {
@@ -150,7 +151,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
 
       let beneficiarypercentage = 0;
 
-      this.benefInfo.forEach(element => {
+      this.benefInfo.forEach((element) => {
         beneficiarypercentage =
           beneficiarypercentage + Number(element.percentage);
       });
@@ -180,7 +181,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
       this.addbenf = true;
       this.add = true;
 
-      this.profilePolicyResp.lifePolicies.beneficiary.forEach(element => {
+      this.profilePolicyResp.lifePolicies.beneficiary.forEach((element) => {
         const tempbenefinfo: BeneficaryDetailsInfo = {
           currntTickcout: "",
           firstName: "",
@@ -276,7 +277,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
     this.type = !data;
   }
 
-  btnEdit(firstname: any, lastname: any, email: any) {
+  btnEdit(firstname: string, lastname: string, email: string) {
     this.editContractReq.beneficaryInfo.beneficaryChanged = true;
     this.editContractReq.beneficaryInfo.leagalBeneficary = false;
 
@@ -293,7 +294,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
       this.benefInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
       let beneficiarypercentage = 0;
 
-      this.benefInfo.forEach(element => {
+      this.benefInfo.forEach((element) => {
         beneficiarypercentage =
           beneficiarypercentage + Number(element.percentage);
       });
@@ -319,7 +320,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
 
     let beneficiarypercentage = 0;
 
-    this.benefInfo.forEach(element => {
+    this.benefInfo.forEach((element) => {
       beneficiarypercentage =
         beneficiarypercentage + Number(element.percentage);
     });

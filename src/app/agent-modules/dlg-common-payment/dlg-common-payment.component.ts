@@ -39,15 +39,7 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
     apiErrorDtls: this.errors,
     htmlDetealis: this.sycapayHtmlDetealis,
   };
-  getSycapaycontentReq: GetSycapaycontentReq = {
-    customerEmail: "",
-    productCode: "",
-    serializeContents: "",
-    amount: 0,
-    mobileNo: "",
-    subscriptionProductType: 0,
-    paymentMethodType: 0,
-  };
+  getSycapaycontentReq: GetSycapaycontentReq;
   Url = "";
   SucessUrl = "";
   FailuerUrl = "";
@@ -63,7 +55,7 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     // console.log(' this.sycapayHtmlDetealis in ngAfterViewInit', this.sycapayHtmlDetealis)
     // console.log(' getSycapaycontentReq in ngAfterViewInit', this.getSycapaycontentReq)
-    const url = document.location.href;
+    // const url = document.location.href;
     // action URL
     const f = document.createElement("form");
     f.setAttribute("method", "post");

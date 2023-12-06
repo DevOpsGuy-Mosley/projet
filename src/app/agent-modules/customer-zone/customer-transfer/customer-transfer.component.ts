@@ -19,14 +19,14 @@ export class CustomerTransferComponent implements OnInit {
   customerTransferForm: FormGroup;
   agentData: Agent[] = [];
 
-  filteredOptions: Observable<any[]>;
+  filteredOptions: Observable<Agent[]> | undefined;
   isSubmitedLoading = false;
 
   constructor(
     private formBuilder: FormBuilder,
     private customerService: CustomerServiceService,
     private agentService: AgentpoliciesServiceService,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     @Inject(MAT_DIALOG_DATA) public customer: Customer
   ) {
     this.handleForm();
@@ -38,7 +38,7 @@ export class CustomerTransferComponent implements OnInit {
   }
 
   getAgents() {
-    this.agentService.getAgents().subscribe(data => {
+    this.agentService.getAgents().subscribe((data) => {
       this.agentData = data;
     });
   }
@@ -50,17 +50,18 @@ export class CustomerTransferComponent implements OnInit {
   }
 
   handleAgentSearch() {
-    this.filteredOptions = this.customerTransferForm!.get(
-      "agentFormName"
-    )!.valueChanges.pipe(
-      startWith(""),
-      map(value => {
-        const nameagent = typeof value === "string" ? value : value?.nameagent;
-        return nameagent
-          ? this._filter(nameagent as string)
-          : this.agentData.slice();
-      })
-    );
+    this.filteredOptions = this.customerTransferForm
+      ?.get("agentFormName")
+      ?.valueChanges.pipe(
+        startWith(""),
+        map((value) => {
+          const nameagent =
+            typeof value === "string" ? value : value?.nameagent;
+          return nameagent
+            ? this._filter(nameagent as string)
+            : this.agentData.slice();
+        })
+      );
   }
 
   private _filter(value: string): Agent[] {
@@ -101,18 +102,18 @@ export class CustomerTransferComponent implements OnInit {
     };
 
     this.customerService.transfertCustomer(data).subscribe({
-      next: response => {
+      next: () => {
         this.isSubmitedLoading = false;
         this.dialogRef.close(CustomerTransferComponent);
       },
-      error: err => {
+      error: () => {
         this.isSubmitedLoading = false;
       },
     });
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
-    index,
+    _,
     status
   ) => status.value;
 

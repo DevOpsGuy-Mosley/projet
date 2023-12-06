@@ -69,7 +69,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
     private punctualservice: PunctualpayServiceService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.fgPayInfo
       .get("numMonthContribution")
       ?.setValidators([Validators.required]);
@@ -85,7 +85,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
 
     this.fgPayInfo.updateValueAndValidity();
 
-    this.fgPayInfo.valueChanges.subscribe(form => {
+    this.fgPayInfo.valueChanges.subscribe((form) => {
       if (form.numNoOfContribution) {
         this.fgPayInfo.patchValue(
           {
@@ -142,7 +142,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
     });
   }
 
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.contributionselection = value.value;
 
     if (this.contributionselection === "1") {
@@ -266,7 +266,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
     }
   }
 
-  confirmAmount(confmamt: any) {
+  confirmAmount(confmamt: number) {
     this.amt = confmamt;
 
     if (this.fgPayInfo.value.numAmountPay2 === this.amt) {
@@ -279,7 +279,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
     }
   }
 
-  amountPaid(conbnno: any) {
+  amountPaid(conbnno: number) {
     const numcontbn = conbnno;
 
     this.service.fn_gSetNoContribution(numcontbn);

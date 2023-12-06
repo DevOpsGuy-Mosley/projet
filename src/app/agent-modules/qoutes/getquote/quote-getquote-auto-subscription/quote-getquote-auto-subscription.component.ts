@@ -256,7 +256,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       }
     });
 
-    this.myFormAutoSubscription.valueChanges.subscribe(form => {
+    this.myFormAutoSubscription.valueChanges.subscribe((form) => {
       if (form.newvalFormControl) {
         this.myFormAutoSubscription.patchValue(
           {
@@ -289,7 +289,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     });
   }
 
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.quotationselection = value.value;
 
     if (this.quotationselection === "1") {
@@ -736,7 +736,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
       (
         await this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor)
-      ).subscribe(async data => {
+      ).subscribe(async (data) => {
         this.underwriterMotor = data;
         await this.QuoteCalcAutoService.setAutoQuoteCalc(this.underwriterMotor);
         this.aftersubmit.emit(true);
@@ -776,7 +776,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
         await this.QuoteCalcAutoService.MotorCycleQuoteCalc(
           this.calcInputsMotorcycle
         )
-      ).subscribe(async data => {
+      ).subscribe(async (data) => {
         this.motorcyclequotation = data;
 
         await this.QuoteCalcAutoService.setMotorCycleQuoteCalc(

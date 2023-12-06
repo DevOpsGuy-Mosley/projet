@@ -30,7 +30,7 @@ export class CstmzoneCstmpayatagentOtpComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private subscriptionServiceService: SubscriptionServiceService
   ) {}
 
@@ -47,7 +47,7 @@ export class CstmzoneCstmpayatagentOtpComponent {
     this.subscriptionServiceService
       .ContractPaidAgencyValidateOTP(this.checkAgencyPolicyValidateOTPReq)
       .subscribe(
-        async data => {
+        async (data) => {
           this.checkAgencyPolicyValidateOTPResp = data;
           if (this.checkAgencyPolicyValidateOTPResp.otpValidated) {
             this.subscriptionServiceService.checkAgencyPolicyValidateOTPResp =

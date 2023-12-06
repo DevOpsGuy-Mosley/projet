@@ -15,7 +15,7 @@ import {
   leadValidateOtpresp,
 } from "../models/LeadsDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { catchError, map, throwError } from "rxjs";
+import { map } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -35,13 +35,10 @@ export class LeadsserviceService {
     private apiService: ApiService
   ) {}
 
-  getAllLeads(params?: any) {
+  getAllLeads() {
     return this.apiService
-      ._get(`${this.customerEndpoint}/GetAllLeads`, params)
-      .pipe(
-        map((response: any) => response),
-        catchError((error: any) => throwError(() => new Error(error)))
-      );
+      ._get<GetAllleadResp>(`${this.customerEndpoint}/GetAllLeads`)
+      .pipe(map((response) => response));
   }
 
   AddLeads(vlue: AddleadInfo) {

@@ -14,9 +14,9 @@ export class TranslationService {
     document.documentElement.lang = lang;
   }
 
-  getTranslateMessage(translateKey: string) {
+  getTranslateMessage(translateKey = "translateKey") {
     return this.translationService
-      .get(["translateKey"])
-      .subscribe(translations => {});
+      .get([translateKey])
+      .subscribe((data) => data);
   }
 }

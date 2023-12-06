@@ -4,6 +4,7 @@ import { ValidateOtpResp } from "src/app/Model/authModelDS";
 import { environment } from "src/environments/environment";
 import {
   AgentDashBoardReq,
+  AgentDashBoardResp,
   csvstringDashboardReq,
   csvstringDashboardResp,
   GetagentPolicyReq,
@@ -14,7 +15,8 @@ import {
   ProfilePolicyResp,
 } from "../models/AgentPoliciesDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { catchError, map, Observable, shareReplay, throwError } from "rxjs";
+import { map, Observable, shareReplay } from "rxjs";
+import { Agent } from "../models/subscriptionDS";
 
 @Injectable({
   providedIn: "root",
@@ -38,12 +40,13 @@ export class AgentpoliciesServiceService {
     return response;
   }
 
-  getAgents(params?: any): Observable<any[]> {
-    return this.apiService._get(`${this.agentEndpoint}/getAgents`, params).pipe(
-      map((response: any) => response),
-      shareReplay(),
-      catchError((error: any) => throwError(() => new Error(error)))
-    );
+  getAgents(): Observable<Agent[]> {
+    return this.apiService
+      ._get<Agent[]>(`${this.agentEndpoint}/getAgents`)
+      .pipe(
+        map((response) => response),
+        shareReplay()
+      );
   }
 
   CustomerPolicy(vlue: ProfilePolicyReq) {
@@ -52,12 +55,14 @@ export class AgentpoliciesServiceService {
     return response;
   }
 
-  AgentDashboardDetails(params: AgentDashBoardReq): Observable<any> {
+  AgentDashboardDetails(params: AgentDashBoardReq) {
     return this.apiService
-      ._post(`${this.agentEndpoint}/AgentDashBoardDetails`, params)
+      ._post<AgentDashBoardReq, AgentDashBoardResp>(
+        `${this.agentEndpoint}/AgentDashBoardDetails`,
+        params
+      )
       .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error))),
+        map((responses) => responses),
         shareReplay()
       );
   }
@@ -80,7 +85,6 @@ export class AgentpoliciesServiceService {
   }
   setCustomerPolicyDetails(value: ProfilePolicyResp) {
     this.profilePolicyResp = value;
-    console.log("set", this.profilePolicyResp);
   }
   getCustomerPolicyDetails() {
     return this.profilePolicyResp;

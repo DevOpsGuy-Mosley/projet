@@ -88,9 +88,9 @@ export interface Contract {
 export interface Agent {
   active: boolean;
   agence: Agence;
-  codeaalis: number;
+  codeaalis: string;
   codeabs: number;
-  codearchipel: number;
+  codearchipel: string;
   codedp: string;
   creation: string;
   email: string;
@@ -194,11 +194,6 @@ export interface GetPolicyContractnoApaReq {
   subscriptionProductType: number;
   buypolicyDocuments: BuypolicyDocuments;
   inputAPA: InputApa;
-}
-
-export interface BuypolicyDocuments {
-  files: Files[];
-  sign: string;
 }
 
 export interface Files {
@@ -441,12 +436,33 @@ export interface InputMotorcycleSubscriptionObj {
 export interface GetSycapaycontentReq {
   customerEmail: string;
   productCode: string;
-  serializeContents: any;
+  serializeContents: PolicyContractnoApaData;
   amount: number;
   mobileNo: string;
   subscriptionProductType: SubscriptionProductType;
   paymentMethodType: PaymentMethodType;
 }
+
+export interface GetSycapaycontentAoutoNonLifReq {
+  customerEmail: string;
+  productCode: string;
+  serializeContents: GetPolicyContractnoautoNonLifeReq;
+  amount: number;
+  mobileNo: string;
+  subscriptionProductType: SubscriptionProductType;
+  paymentMethodType: PaymentMethodType;
+}
+
+export interface GetSycapaycontentAutoNonLifeReq {
+  customerEmail: string;
+  productCode: string;
+  serializeContents: GetPolicyContractnoautoNonLifeReq;
+  amount: number;
+  mobileNo: string;
+  subscriptionProductType: SubscriptionProductType;
+  paymentMethodType: PaymentMethodType;
+}
+
 export enum SubscriptionProductType {
   Life = 0,
   Motor = 1,
