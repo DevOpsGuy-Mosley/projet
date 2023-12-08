@@ -1,108 +1,152 @@
 <div class="share-form-container">
-  <div class="header-container row m-0 flex-fill container">
+  <div class="header-container container gap-3">
     <h5>{{ "share_pol_dtls" | translate }} - {{ policynumber }}</h5>
-    <p class="c">
+    <p class="text-content">
       {{ "select_doc_to_be_shared" | translate }} <br />
       {{ "pol_share_subtitle" | translate }}
     </p>
   </div>
 
-  <div class="form-container" [formGroup]="shareForms">
-    <section style="margin-top: 15px">
-      <label>{{ "payment_receipt" | translate }}</label>
-      <mat-checkbox
-        class="example-margin"
-        formControlName="PayRecptFormControl"
-        style="padding-left: 4.9em">
-      </mat-checkbox>
-    </section>
+  <div class="form-container container gap-3" [formGroup]="shareForms">
+    <div class="form-content">
+      <section class="form-group" *ngIf="!isSubmitToContinue">
+        <label>{{ "payment_receipt" | translate }}</label>
+        <mat-checkbox
+          class="checkbox-content"
+          formControlName="PayRecptFormControl"
+         >
+        </mat-checkbox>
+      </section>
+      <section class="form-group" *ngIf="isSubmitToContinue && this.shareForms.value.PayRecptFormControl">
+        <label>{{ "payment_receipt" | translate }}</label>
+        <mat-checkbox
+        *ngIf="!isSubmitToContinue"
+          class="checkbox-content"
+          formControlName="PayRecptFormControl"
+         >
+        </mat-checkbox>
+      </section>
+  
+      <div class="row m-0 flex-fill form-group">
+        <mat-form-field
+          class="col-md-6 col-lg-6"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "from_date" | translate }}</mat-label>
+          <input
+          [readonly]="isSubmitToContinue"
+            matInput
+            (click)="pickerdate.open()"
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="pickerdate"
+            #fromdate
+            formControlName="fromdateFormControl" />
+  
+          <mat-datepicker-toggle   *ngIf="!isSubmitToContinue" matSuffix [for]="pickerdate">
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdate></mat-datepicker>
+        </mat-form-field>
+  
+        <mat-form-field
+          class="col-md-6 col-lg-6"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "to_date" | translate }}</mat-label>
+          <input
+          [readonly]="isSubmitToContinue"
+            matInput
+            (click)="pickerdate2.open()"
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="pickerdate2"
+            #todate
+            formControlName="TodateFormControl" />
+          <mat-datepicker-toggle  *ngIf="!isSubmitToContinue" matSuffix [for]="pickerdate2">
+            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdate2></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div
+      class="row m-0 flex-fill form-group gap-3">
+      <section  *ngIf="!isSubmitToContinue" >
+        <label>{{ "poliy_doc" | translate }}</label>
+        <mat-checkbox
+          class="checkbox-content"
+          formControlName="PolicyFormControl">
+        </mat-checkbox>
+      </section>
+      <section  *ngIf="isSubmitToContinue && this.shareForms.value.PolicyFormControl">
+        <label>{{ "poliy_doc" | translate }}</label>
+        <mat-checkbox
+          class="checkbox-content"
+          *ngIf="!isSubmitToContinue"
+          formControlName="PolicyFormControl">
+        </mat-checkbox>
+      </section>
+  
+      <section   *ngIf="!isSubmitToContinue" >
+        <label>{{ "claim_submit_doc" | translate }}</label>
+        <mat-checkbox
+          class="checkbox-content"
+          formControlName="ClaimsormControl"></mat-checkbox>
+      </section>
+      <section *ngIf="isSubmitToContinue && this.shareForms.value.ClaimsormControl">
+        <label>{{ "claim_submit_doc" | translate }}</label>
+        <mat-checkbox
+        *ngIf="!isSubmitToContinue"
+          class="checkbox-content"
+          formControlName="ClaimsormControl"></mat-checkbox>
+      </section>
+  
+      <section  *ngIf="!isSubmitToContinue">
+        <label>{{ "payment_schedule" | translate }}</label>
+        <mat-checkbox
+          class="checkbox-content"
+          formControlName="PayScheduleFormControl">
+        </mat-checkbox>
+      </section>
 
-    <div class="row m-0 flex-fill" style="padding-left: 2em">
-      <mat-form-field
-        class="col-md-6 col-lg-6"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired">
-        <mat-label>{{ "from_date" | translate }}</mat-label>
-        <input
-          matInput
-          (click)="pickerdate.open()"
-          (keydown)="(false)"
-          autocomplete="off"
-          [matDatepicker]="pickerdate"
-          #fromdate
-          formControlName="fromdateFormControl" />
-
-        <mat-datepicker-toggle matSuffix [for]="pickerdate">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdate></mat-datepicker>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-md-6 col-lg-6"
-        appearance="fill"
-        [hideRequiredMarker]="hideRequired">
-        <mat-label>{{ "to_date" | translate }}</mat-label>
-        <input
-          matInput
-          (click)="pickerdate2.open()"
-          (keydown)="(false)"
-          autocomplete="off"
-          [matDatepicker]="pickerdate2"
-          #todate
-          formControlName="TodateFormControl" />
-        <mat-datepicker-toggle matSuffix [for]="pickerdate2">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdate2></mat-datepicker>
-      </mat-form-field>
+      <section  *ngIf="isSubmitToContinue && this.shareForms.value.PayScheduleFormControl">
+        <label>{{ "payment_schedule" | translate }}</label>
+        <mat-checkbox
+        *ngIf="!isSubmitToContinue"
+          class="checkbox-content"
+          formControlName="PayScheduleFormControl">
+        </mat-checkbox>
+      </section>
+      </div>
+      <div
+        class="row m-0 flex-fill form-group">
+        <mat-form-field class="col-md-5" appearance="fill">
+          <mat-label>{{ "select_schedule_typ" | translate }}</mat-label>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="scheduleFormControl">
+            <option label="--Aucune données--"></option>
+            <mat-option class="list_style" value="0">...</mat-option>
+            <!-- <mat-option class="list_style" value="2">...</mat-option> -->
+          </mat-select>
+        </mat-form-field>
+      </div>
     </div>
 
-    <div style="margin-top: 15px">
-      <label>{{ "poliy_doc" | translate }}</label>
-      <mat-checkbox
-        class="example-margin"
-        formControlName="PolicyFormControl"
-        style="padding-left: 5em">
-      </mat-checkbox>
     </div>
+<div class="form-sommary-content">
 
-    <div style="margin-top: 15px">
-      <label>{{ "claim_submit_doc" | translate }}</label>
-      <mat-checkbox
-        class="example-margin"
-        formControlName="ClaimsormControl"></mat-checkbox>
-    </div>
-
-    <div style="margin-top: 15px">
-      <label>{{ "payment_schedule" | translate }}</label>
-      <mat-checkbox
-        class="example-margin"
-        formControlName="PayScheduleFormControl"
-        style="padding-left: 3.8em">
-      </mat-checkbox>
-    </div>
-    <div
-      class="row m-0 flex-fill"
-      style="background-color: transparent; padding-left: 2em">
-      <mat-form-field class="col-md-5" appearance="fill">
-        <mat-label>{{ "select_schedule_typ" | translate }}</mat-label>
-        <mat-select
-          class="list_style"
-          matNativeControl
-          formControlName="scheduleFormControl">
-          <mat-option class="list_style" value="1">fgjgr</mat-option>
-          <mat-option class="list_style" value="2">sdfgd</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-  </div>
-  <div class="row m-0 flex-fill justify-content-end">
+</div>
+  <div class="row m-0 flex-fill button-container justify-content-end">
     <button mat-flat-button class="cancelbtn" (click)="OnCancel()">
-      {{ "cancel" | translate }}
+      {{!isSubmitToContinue?( "cancel" | translate ):( "back" | translate )}}
     </button>
-    <button mat-flat-button class="continuebtn">
-      {{ "contnu" | translate }}
+    <button *ngIf="isSubmitToContinue" mat-flat-button class="continuebtn" (click)="handlePrint()">
+      {{"print" | translate}}
+    </button>
+    <button  mat-flat-button class="continuebtn" (click)="onSubmited()">
+      {{!isSubmitToContinue? ("contnu" | translate) :("send" | translate)}}
     </button>
   </div>
 </div>
