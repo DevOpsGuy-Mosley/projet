@@ -143,7 +143,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     private dialog: MatDialog,
     private messageService: MessageService,
     private formBuilder: FormBuilder,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit() {
@@ -165,7 +165,7 @@ export class PolicyMngpolicyComponent implements OnInit {
 
   ondisplaySpecificAcount(policyStatus: string) {
     this.policyDetailsNewList = POLICIES.filter(
-      (policy) => policy.policyStatus.label === policyStatus
+      (policy) => policy.policyStatus.label === policyStatus,
     );
   }
 
@@ -186,7 +186,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     phone: string,
     productname: string,
     pdtcode: string,
-    firstname: string
+    firstname: string,
   ) {
     sessionStorage.setItem("viewdiapazonid", idDiapazon);
     sessionStorage.setItem("viewemail", email);
@@ -206,10 +206,10 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.profilePolicyResp = data;
         if (this.profilePolicyResp.apiStatus) {
           this.agentpoliciesservice.setCustomerPolicyDetails(
-            this.profilePolicyResp
+            this.profilePolicyResp,
           );
           this.agentpoliciesservice.setpolicytypefornavigate(
-            this.profilePolicyResp.policyType.toString()
+            this.profilePolicyResp.policyType.toString(),
           );
 
           if (
@@ -242,7 +242,9 @@ export class PolicyMngpolicyComponent implements OnInit {
 
   onShare(contractNumber: string) {
     this.agentpoliciesservice.setContractNum(contractNumber);
-    this.dialog.open(PolicyMngpolicyShareComponent);
+    this.dialog.open(PolicyMngpolicyShareComponent, {
+      data: { contractNumber },
+    });
   }
 
   onClaim(
@@ -252,7 +254,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     product: string,
     code: string,
     customeremail: string,
-    label: string
+    label: string,
   ) {
     sessionStorage.setItem("contno", contractNumber);
     sessionStorage.setItem("fstnam", firstname);
@@ -275,7 +277,7 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.profilePolicyResp = data;
         if (this.profilePolicyResp.apiStatus) {
           this.agentpoliciesservice.setCustomerPolicyDetails(
-            this.profilePolicyResp
+            this.profilePolicyResp,
           );
           if (this.profilePolicyResp.policyType === LifeNonlife.life) {
             if (code === "91" || code === "12" || code === "92") {

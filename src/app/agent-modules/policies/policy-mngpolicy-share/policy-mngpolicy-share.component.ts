@@ -1,7 +1,6 @@
-import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
-import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialogRef } from "@angular/material/dialog";
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup } from "@angular/forms";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-share",
@@ -11,27 +10,33 @@ import { MatDialogRef } from "@angular/material/dialog";
 export class PolicyMngpolicyShareComponent implements OnInit {
   hideRequired = true;
   policynumber: string;
+  shareForms: FormGroup;
 
   constructor(
     public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder,
-    private agentpoliciesservice: AgentpoliciesServiceService
-  ) {}
-
-  myFormShare = this.formBuilder.group({
-    PayRecptFormControl: new FormControl(""),
-    fromdateFormControl: new FormControl(""),
-    TodateFormControl: new FormControl(""),
-    PolicyFormControl: new FormControl(""),
-    ClaimsormControl: new FormControl(""),
-    PayScheduleFormControl: new FormControl(""),
-    scheduleFormControl: new FormControl(""),
-  });
+    @Inject(MAT_DIALOG_DATA) public data: { contractNumber: string },
+  ) {
+    this.handleShareForms();
+  }
 
   ngOnInit() {
-    this.policynumber = this.agentpoliciesservice.getContractNum();
+    this.policynumber = this.data.contractNumber;
   }
+
   OnCancel() {
     this.dialogRef.close(PolicyMngpolicyShareComponent);
+  }
+
+  handleShareForms() {
+    this.shareForms = this.formBuilder.group({
+      PayRecptFormControl: [""],
+      fromdateFormControl: [""],
+      TodateFormControl: [""],
+      PolicyFormControl: [""],
+      ClaimsormControl: [""],
+      PayScheduleFormControl: [""],
+      scheduleFormControl: [""],
+    });
   }
 }

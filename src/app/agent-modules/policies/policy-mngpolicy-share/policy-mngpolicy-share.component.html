@@ -1,28 +1,25 @@
-<div style="margin-top: 15px"></div>
-
-<div>
-  <div>
-    <h4>{{ "share_pol_dtls" | translate }} - {{ policynumber }}</h4>
-  </div>
-  <div>
-    <p>
+<div class="share-form-container">
+  <div class="header-container row m-0 flex-fill container">
+    <h5>{{ "share_pol_dtls" | translate }} - {{ policynumber }}</h5>
+    <p class="c">
       {{ "select_doc_to_be_shared" | translate }} <br />
       {{ "pol_share_subtitle" | translate }}
     </p>
   </div>
-  <div [formGroup]="myFormShare">
-    <div style="margin-top: 15px">
+
+  <div class="form-container" [formGroup]="shareForms">
+    <section style="margin-top: 15px">
       <label>{{ "payment_receipt" | translate }}</label>
       <mat-checkbox
         class="example-margin"
         formControlName="PayRecptFormControl"
         style="padding-left: 4.9em">
       </mat-checkbox>
-    </div>
+    </section>
 
     <div class="row m-0 flex-fill" style="padding-left: 2em">
       <mat-form-field
-        class="col-lg-5"
+        class="col-md-6 col-lg-6"
         appearance="fill"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "from_date" | translate }}</mat-label>
@@ -42,7 +39,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-5"
+        class="col-md-6 col-lg-6"
         appearance="fill"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "to_date" | translate }}</mat-label>
