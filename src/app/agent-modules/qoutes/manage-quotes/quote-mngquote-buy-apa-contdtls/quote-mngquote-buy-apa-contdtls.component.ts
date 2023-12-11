@@ -107,7 +107,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
 
   constructor(
     private quoteservice: QuoteServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit() {
@@ -144,10 +144,10 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -164,10 +164,10 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -185,10 +185,10 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -205,10 +205,10 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -230,43 +230,40 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
 
     const medicalExpensesCaculateValue = handleMedicalExpensesCaculate(
       deathMontValueToNumber,
-      MEDICAL_EXPENSE.PERCENTAGE
+      MEDICAL_EXPENSE.PERCENTAGE,
     );
-
+    const formatDecimalPipeData = this.currencypipe.transform(
+      medicalExpensesCaculateValue,
+      "CAD",
+      "",
+      "1.0-0",
+      "fr",
+    );
     this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
       disabilityFormControl: this.currencypipe.transform(
         deathMontValue.toString().replace(/\D/g, "").replace(/^ +/, ""),
         "CAD",
         "",
         "1.0-0",
-        "fr"
+        "fr",
       ),
     });
 
     if (deathMontValueToNumber >= MEDICAL_EXPENSE.MAX_AMOUNT) {
       this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
         totcostFormControl: this.currencypipe.transform(
-          MEDICAL_EXPENSE.MAX_AMOUNT.toString()
+          MEDICAL_EXPENSE.MAX_DEATH_VALUE.toString()
             .replace(/\D/g, "")
             .replace(/^ +/, ""),
           "CAD",
           "",
           "1.0-0",
-          "fr"
+          "fr",
         ),
       });
     } else {
       this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
-        totcostFormControl: this.currencypipe.transform(
-          medicalExpensesCaculateValue
-            .toString()
-            .replace(/\D/g, "")
-            .replace(/^ +/, ""),
-          "CAD",
-          "",
-          "1.0-0",
-          "fr"
-        ),
+        totcostFormControl: formatDecimalPipeData?.toString(),
       });
     }
   }

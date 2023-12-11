@@ -427,5 +427,6 @@ export interface ViewMotorcycleQuoteResp {
 
 export enum MEDICAL_EXPENSE {
   PERCENTAGE = 10,
-  MAX_AMOUNT = 1000000,
+  MAX_AMOUNT = 10000000,
+  MAX_DEATH_VALUE = 1000000,
 }
