@@ -1,0 +1,76 @@
+stages:
+  - dependencies
+  - test
+  - build
+
+variables:
+  IMAGE_TAG: "16.10.0-alpine"
+  ANGULAR_CLI_VERSION: "13.0.3"
+
+# Anchor for the node image
+.node_image: &node_image
+  name: node:${IMAGE_TAG}
+  entrypoint: [""]
+
+ng_dependencies:
+  stage: dependencies
+  interruptible: true
+  image: *node_image # Use the node image anchor
+  script:
+    - npm install --prefer-offline
+  # rules:
+  #   - if: '$CI_COMMIT_REF_PROTECTED == "true"'
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules
+
+ng_lint:
+  stage: test
+  allow_failure: true
+  needs: ["ng_dependencies"]
+  image: *node_image # Use the node image anchor
+  script:
+    - npm link @angular/cli@${ANGULAR_CLI_VERSION}
+    - ng lint
+  cache:
+    key:
+      files:
+        - package-lock.json
+        - .angular-cli-version
+    paths:
+      - node_modules
+    policy: pull-push
+
+ng_build:
+  image: *node_image # Use the node image anchor
+  stage: build
+  needs: ["ng_lint"]
+  variables:
+    PROJECT_ROOT: "."
+    PROJECT_NAME: ""
+    NG_BUILD_OPTIONS: ""
+    OUTPUT_PATH: "dist/"
+  script:
+    - cd ${PROJECT_ROOT}
+    - npm install
+    - npm install -g @angular/cli@${ANGULAR_CLI_VERSION}
+    - ng build ${PROJECT_NAME} ${NG_BUILD_OPTIONS} --output-path ${OUTPUT_PATH}
+  artifacts:
+    when: always
+    paths:
+      - ${CI_PROJECT_DIR}/${OUTPUT_PATH}
+    expire_in: 7d
+  cache:
+    key:
+      files:
+        - package-lock.json
+        - .angular-cli-version
+    paths:
+      - node_modules
+    policy: pull
+
+include:
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
