@@ -2,7 +2,6 @@ import {
   NgSignaturePadOptions,
   SignaturePadComponent,
 } from "@almothafar/angular-signature-pad";
-import { CurrencyPipe } from "@angular/common";
 import {
   Component,
   EventEmitter,
@@ -58,7 +57,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   public signaturePad: SignaturePadComponent;
 
   public signaturePadOptions: NgSignaturePadOptions = {
-    // passed through to szimek/signature_pad constructor
     minWidth: 5,
     canvasWidth: 500,
     canvasHeight: 300,
@@ -148,13 +146,10 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     quoteid: "",
   };
 
-  // idfile:Files;
-
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
 
-  _signature = null;
+  _signature = "";
 
-  public propagateChange: any;
   sign = false;
   upload = false;
 
@@ -163,15 +158,15 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private quotebuyService: QuoteBuyServiceService,
-    private currencypipe: CurrencyPipe,
     private quoteservice: QuoteServiceService,
     private messageService: MessageService,
     private userService: UserService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    this.viewprotectaQuoteResp = this.quoteservice.getProtectaQuoteDetails()!;
+    this.viewprotectaQuoteResp =
+      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
   }
 
   btnEditAgntInfo() {
@@ -191,14 +186,15 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.EditEvent.emit(4);
   }
 
-  signuploadChange(event: any) {
-    console.log(event);
+  signuploadChange(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+    tempfile.name = file.name as string;
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -209,12 +205,11 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
+
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
-    console.log(this.idfile);
     this.upload = true;
   }
 
@@ -251,7 +246,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
         this.cancervalue == "Yes" ||
         this.heartdiseasevalue == "Yes")
     ) {
-      console.log("ddd");
       this.CancerValueEvent.emit(true);
     } else if (
       checkaccept == true &&
@@ -261,7 +255,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
       this.AcceptEvent.emit(true);
     }
   }
-  signPadDraw(sign: any) {
+  signPadDraw() {
     this.sign = true;
   }
   btnClearSign() {
@@ -295,32 +289,32 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     );
   }
 
-  get signature(): any {
+  get signature() {
     return this._signature;
   }
 
-  set signature(value: any) {
+  set signature(value: string) {
     this._signature = value;
-    this.propagateChange(this.signature);
   }
 
-  public writeValue(value: any): void {
+  writeValue(value: string) {
     if (!value) {
       return;
     }
     this._signature = value;
   }
 
-  public registerOnChange(fn: any): void {
-    this.propagateChange = fn;
+  registerOnChange(fn: Event) {
+    return fn;
   }
 
-  public clear(): void {
+  clear() {
     this.signature = "";
   }
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.signselection = value.value;
   }
+
   linkTerms() {
     this.dialog.open(QuoteMngquoteBuyProtectaTermsComponent);
   }
@@ -334,7 +328,8 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.concludSubsLife.productCode = Number(
       sessionStorage.getItem("prodtcode") || ""
     );
-    this.quoteDetailsResp = this.quoteservice.getQuoteDetails()!;
+    this.quoteDetailsResp =
+      this.quoteservice.getQuoteDetails() as QuoteDetailsResp;
 
     if (this.signselection == "1") {
       const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
@@ -346,7 +341,8 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.getPolicyContractnoLifeReq = JSON.parse(
       this.quotebuyService.g_fnGetprotectabuyreq()
     );
-    this.viewprotectaQuoteResp = this.quoteservice.getProtectaQuoteDetails()!;
+    this.viewprotectaQuoteResp =
+      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
 
     this.concludSubsLife.buypolicyDocuments.files =
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files;
@@ -354,8 +350,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.representativeAgentCode;
     this.concludSubsLife.lifeSubscriptionRequestObj.periodicity =
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.periodicity;
-    // this.concludSubsLife.lifeSubscriptionRequestObj.annualDeathPremium=this.viewprotectaQuoteResp.;
-    this.quoteDetailsResp.quoteDetails.forEach(element => {
+    this.quoteDetailsResp.quoteDetails.forEach((element) => {
       if (Number(quoteid) == element.quoteID) {
         this.concludSubsLife.lifeSubscriptionRequestObj.guaranteedCapital =
           Number(element.guaranteedCapital);
@@ -365,8 +360,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.concludSubsLife.docTypeName = JSON.parse(
       sessionStorage.getItem("iddoc") || ""
     );
-
-    // this.concludSubsLife.lifeSubscriptionRequestObj.durationOfContribution=this.viewprotectaQuoteResp.lifeQuoteCalcObj.remainingYears;
     this.concludSubsLife.lifeSubscriptionRequestObj.retirementAge =
       this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.age_ret;
     this.concludSubsLife.lifeSubscriptionRequestObj.subscriberEmail =
@@ -385,10 +378,10 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     (
       await this.quoteservice.ConcludeLifeSubscription(this.concludSubsLife)
     ).subscribe(
-      data => {
+      () => {
         this.dialog.open(QuoteMngquoteLifeconcludepopupComponent);
       },
-      error => {
+      () => {
         this.showTopCenter("warn", "Avertissement", "Serveur non disponible");
       }
     );

@@ -1,5 +1,11 @@
 import { BreakpointObserver } from "@angular/cdk/layout";
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  OnInit,
+  Output,
+} from "@angular/core";
 import { NavigationEnd, Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 import { MenuItem } from "primeng/api";
@@ -17,8 +23,8 @@ import { AuthService } from "&app/Service/auth.service";
   templateUrl: "./headerbar.component.html",
   styleUrls: ["./headerbar.component.scss"],
 })
-export class HeaderbarComponent implements OnInit {
-  @Output() toggleSideBarEvt: EventEmitter<any> = new EventEmitter();
+export class HeaderbarComponent implements OnInit, AfterViewInit {
+  @Output() toggleSideBarEvt: EventEmitter<boolean> = new EventEmitter();
 
   items: MenuItem[];
   home: MenuItem;
@@ -49,7 +55,7 @@ export class HeaderbarComponent implements OnInit {
       this.items.push({ label: this.translate.instant(arrurl[i]) });
     }
     this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
+      .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
         const url = window.location.href;
         const arrurl = url.split("/");
@@ -60,7 +66,7 @@ export class HeaderbarComponent implements OnInit {
       });
 
     this.navService.currentMessage.subscribe(
-      message => (this.viewnavBtn = message)
+      (message) => (this.viewnavBtn = message)
     );
     this.slctdLang = localStorage.getItem("lang") || "fr";
     if (this.slctdLang === "en") {
@@ -83,7 +89,7 @@ export class HeaderbarComponent implements OnInit {
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.observer.observe(["(max-width:800px)"]).subscribe(res => {
+      this.observer.observe(["(max-width:800px)"]).subscribe((res) => {
         if (res.matches) {
           this.navService.changeMessage("visible");
         }

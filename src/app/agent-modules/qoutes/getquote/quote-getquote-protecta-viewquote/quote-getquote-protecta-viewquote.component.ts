@@ -102,7 +102,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     this.getCustomerSubscript();
   }
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -110,7 +110,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
   saveQuote() {
     setTimeout(async () => {
       this.lifeQuoteProtectaresp =
-        await this.lifequotecalcprotservice.getProtSubDetails()!;
+        (await this.lifequotecalcprotservice.getProtSubDetails()) as LifeQuoteProtectaresp;
       let gender = "";
       if (
         this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.genderType ==
@@ -183,14 +183,14 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
 
     this.isSubmitedLoading = true;
     this.lifeQuoteProtectaresp =
-      this.lifequotecalcprotservice.getProtSubDetails()!;
+      this.lifequotecalcprotservice.getProtSubDetails() as LifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || "";
 
     this.isSubmitedLoading = true;
     this.lifeQuoteProtectaresp =
-      this.lifequotecalcprotservice.getProtSubDetails()!;
+      this.lifequotecalcprotservice.getProtSubDetails() as LifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || "";
@@ -198,7 +198,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     this.lifequotecalcprotservice
       .LifeQuoteCalcProtSave(this.saveProtectaQuoteValuesReq)
       .subscribe({
-        next: data => {
+        next: (data) => {
           this.saveLifeQuoteValuesResp = data;
           if (this.saveLifeQuoteValuesResp.apiStatus) {
             this.customerShareService.setCustomer({
@@ -212,7 +212,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
             this.isSubmitedLoading = false;
           }
         },
-        error: e => {
+        error: () => {
           this.isSubmitedLoading = false;
         },
       });

@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MatStepper } from "@angular/material/stepper";
-import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { QuoteGetquoteProtectaSubscriptionComponent } from "../quote-getquote-protecta-subscription/quote-getquote-protecta-subscription.component";
 import { QuoteGetquoteProtectaViewquoteComponent } from "../quote-getquote-protecta-viewquote/quote-getquote-protecta-viewquote.component";
@@ -112,13 +111,13 @@ export class QuoteGetquoteProtectaStepperComponent
     this.handleQuoteProtectaForms();
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getCustomerSubscript();
     this.onQuoteCreating();
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -131,12 +130,12 @@ export class QuoteGetquoteProtectaStepperComponent
     }
   }
 
-  CheckSubscpnValidity(data: any) {
+  CheckSubscpnValidity(data: boolean) {
     this.subscpnstatus = data;
   }
 
-  aftersubmit(data: any) {
-    if (data == true) {
+  aftersubmit(data: boolean) {
+    if (data === true) {
       this.childquoteGetquoteProtectaViewquote.saveQuote();
       setTimeout(() => {
         this.myStepper.selectedIndex = 1;
@@ -153,14 +152,14 @@ export class QuoteGetquoteProtectaStepperComponent
   SaveQuote() {
     this.isSubmitedLoading = true;
     this.lifeQuoteProtectaresp =
-      this.lifequotecalcprotservice.getProtSubDetails()!;
+      this.lifequotecalcprotservice.getProtSubDetails() as LifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || "";
 
     this.lifequotecalcprotservice
       .LifeQuoteCalcProtSave(this.saveProtectaQuoteValuesReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.saveLifeQuoteValuesResp = data;
         if (this.saveLifeQuoteValuesResp.apiStatus) {
           this.customerShareService.setCustomer({

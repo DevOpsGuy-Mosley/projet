@@ -12,7 +12,11 @@ export class ApiService {
 
   constructor(private http: HttpClient) {}
 
-  _get(endpoint: string, params?: any, reqOpts?: any): Observable<any> {
+  _get<T>(
+    endpoint: string,
+    params?: HttpParams,
+    reqOpts?: { params: HttpParams }
+  ) {
     if (!reqOpts) {
       reqOpts = {
         params: new HttpParams(),
@@ -24,13 +28,13 @@ export class ApiService {
     }
 
     this.url = environment.serverUrl;
-    return this.http.get(`${this.url}${endpoint}`, reqOpts);
+    return this.http.get<T>(`${this.url}${endpoint}`, reqOpts);
   }
 
-  _post<T, Option>(endpoint: string, body: T, reqOpts?: Option) {
+  _post<T, R>(endpoint: string, body: T): Observable<R> {
     this.url = environment.serverUrl;
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    return this.http.post(`${this.url}${endpoint}`, body, reqOpts!);
+    return this.http.post<R>(`${this.url}${endpoint}`, body);
   }
 
   _put<T, Option>(endpoint: string, body: T, reqOpts?: Option) {

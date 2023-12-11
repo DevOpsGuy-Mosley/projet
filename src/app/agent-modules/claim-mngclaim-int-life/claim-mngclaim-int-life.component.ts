@@ -8,7 +8,6 @@ import {
   ClaimPaymentDetels,
   DeathandIADClaimInfo,
   DMWAllProductsDetails,
-  DMWAllProductsDetailsResp,
   DocType,
   Files,
   PartialBuyBackDetails,
@@ -17,7 +16,6 @@ import {
 } from "../models/InfoServiceDS";
 import { AgentpoliciesServiceService } from "../services/agentpolicies-service.service";
 import { InfoserviceServiceService } from "../services/infoservice-service.service";
-import { ProductdetailsServiceService } from "../services/productdetails-service.service";
 
 @Component({
   selector: "app-claim-mngclaim-int-life",
@@ -136,8 +134,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     private formBuilder: FormBuilder,
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
-    private agentpoliciesservice: AgentpoliciesServiceService,
-    private productdetailsServiceService: ProductdetailsServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -199,13 +196,14 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     });
   }
 
-  onChangeIDDoc(event: any) {
+  onChangeIDDoc(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file = (target.files as FileList)[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -213,22 +211,23 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
     this.iddocfile = tempfile;
     this.iddoc = tempfile.name;
   }
 
-  onChangeMemLoss(event: any) {
+  onChangeMemLoss(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file = (target.files as FileList)[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -236,22 +235,23 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
     this.membershiplossfile = tempfile;
     this.membershiploss = tempfile.name;
   }
 
-  onChangeAccClos(event: any) {
+  onChangeAccClos(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file = (target.files as FileList)[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -259,21 +259,23 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name;
+
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
     this.closurefile = tempfile;
     this.closure = tempfile.name;
   }
-  onChangeIad(event: any) {
+  onChangeIad(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file = (target.files as FileList)[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -281,11 +283,11 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
     this.lossfile = tempfile;
     this.loss = tempfile.name;
   }
@@ -309,10 +311,10 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     return 0;
   }
 
-  onPledge(value: any) {
+  onPledge(value: string) {
     this.pledge = value;
   }
-  onPayment(value: any) {
+  onPayment(value: { value: string }) {
     this.onbank = value.value;
     if (this.onbank == "1") {
       this.myFormManageClaimInit
@@ -405,8 +407,6 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
       this.myFormManageClaimInit.updateValueAndValidity();
     }
   }
-
-  onClaimInfo() {}
 
   onClaimTypeChange(value: string) {
     this.claimtypeselection = value;
@@ -702,10 +702,10 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
       this.myFormManageClaimInit.updateValueAndValidity();
     }
   }
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
-      severity: "success",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 3000,
@@ -863,7 +863,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     if (this.myFormManageClaimInit.valid) {
       await this.infoservice
         .LifeClaimSubmit(this.submitClaimInfo)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.submitClaimInfoResp = data;
           if (this.submitClaimInfoResp.apiStatus) {
             this.showTopCenter(

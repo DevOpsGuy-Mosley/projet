@@ -1,6 +1,5 @@
 import { Component, OnDestroy, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
-import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
 import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
@@ -18,7 +17,6 @@ import {
   BuypolicyDocuments,
   GetPolicyContractnoLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
-import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 @Component({
@@ -108,7 +106,7 @@ export class QuoteMngquoteBuystprComponent implements OnDestroy {
     lifeSubscriptionRequest: this.lifeSubscriptionRequest,
     quoteid: "",
   };
-  benificiaryvalidation = false;
+  benificiaryvalidation = "";
   selectbeneficiary = true;
   cancervalue = false;
   cancerheartvalue = false;
@@ -130,30 +128,31 @@ export class QuoteMngquoteBuystprComponent implements OnDestroy {
     });
   }
 
-  stepperIndexChange(event: any) {
+  stepperIndexChange(event: number) {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
     console.log(event);
   }
 
-  Checkaccept(event: any) {
+  Checkaccept(event: boolean) {
     this.checkaccpt = event;
   }
 
-  CancerValueChange(event: any) {
+  CancerValueChange(event: boolean) {
     this.cancervalue = event;
   }
 
-  CancerHeartValueChange(event: any) {
+  CancerHeartValueChange(event: boolean) {
     this.cancerheartvalue = event;
   }
 
-  BeneficiaryValidation(event: any) {
-    this.benificiaryvalidation = event;
+  BeneficiaryValidation(event: Event) {
+    const { target } = event;
+    this.benificiaryvalidation = (target as HTMLButtonElement).value;
   }
 
-  SelectBeneficiary(event: any) {
+  SelectBeneficiary(event: boolean) {
     this.selectbeneficiary = event;
   }
 

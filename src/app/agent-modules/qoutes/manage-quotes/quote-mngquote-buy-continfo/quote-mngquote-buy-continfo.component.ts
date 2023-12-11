@@ -69,7 +69,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
 
   viewLifeQuoteResp: ViewLifeQuoteResp;
   monthlyamt = 0;
-  productcode: any;
+  productcode: string;
 
   constructor(
     private quotebuyService: QuoteBuyServiceService,
@@ -79,12 +79,12 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   ngOnInit() {
     if (localStorage.getItem("QUOTE_DETAILS")) {
       this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS")!
+        localStorage.getItem("QUOTE_DETAILS") as string
       );
     }
   }
 
-  onPaymentFreq(value: any) {
+  onPaymentFreq(value: string) {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     const productcodeToNumber = Number(this.productcode);
     if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {

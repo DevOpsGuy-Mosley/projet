@@ -9,7 +9,6 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
 import { CurrencyPipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-viewauto-vehicle",
@@ -21,11 +20,13 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
   registerno = true;
   profilePolicyResp: ProfilePolicyResp;
   vehicleInfo: EditContactChangeInfo[] = [];
+
   editContractCustDtls: EditContractCustDtls = {
     eMail: "",
     name: "",
     phoneNumber: "",
   };
+
   editAutoReq: EditAutoContractRequestInfo = {
     custemerMail: "",
     customerDtls: this.editContractCustDtls,
@@ -52,15 +53,13 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private updateservice: PolicyUpdateServiceService,
-    private dialog: MatDialog,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private currencypipe: CurrencyPipe
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
-    console.log("hi", this.profilePolicyResp);
 
     if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.valeurNeuve) {
       this.myFormViewVehicle.patchValue(
@@ -112,11 +111,10 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
   onRegisterModify(data: boolean) {
     this.registerno = !data;
 
-    if (this.vehicleInfo.some(x => x.changeHead == "Registration Number")) {
+    if (this.vehicleInfo.some((x) => x.changeHead === "Registration Number")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.profile != null) {
         const editRegNo: EditContactChangeInfo = {
           changeHead: "Registration Number",
-          // oldValue: this.profilePolicyResp.nonLifeMotorPolicies.,
           oldValue: "",
           newValue: "",
         };
@@ -133,9 +131,9 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
 
     this.myFormViewVehicle
       .get("txtRegistrationNo")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.vehicleInfo.forEach(x => {
-          if (x.changeHead == "Registration Number") {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.vehicleInfo.forEach((x) => {
+          if (x.changeHead === "Registration Number") {
             x.newValue = selectedValue;
           }
         });
@@ -161,12 +159,7 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
     );
 
     this.editAutoReq = JSON.parse(this.updateservice.g_fnGetViewAutoReq());
-
-    // this.vehicleInfo.splice(this.vehicleInfo.findIndex(x=>x.newValue===''),1);
-
     this.editAutoReq.vehicleChangeInfoList = this.vehicleInfo;
-
     this.updateservice.g_fnSetViewAutoReq(JSON.stringify(this.editAutoReq));
-    console.log("req3", this.editAutoReq);
   }
 }

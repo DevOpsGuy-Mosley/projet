@@ -23,8 +23,6 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { ProductCode } from "&app/agent-modules/models";
-import { toastPayload } from "&app/@shares/models";
-import { IndividualConfig, ToastrService } from "ngx-toastr";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 
 @Component({
@@ -123,7 +121,7 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
         );
       }
 
-      this.artblBenificiary.forEach(element => {
+      this.artblBenificiary.forEach((element) => {
         beneficiarypercentage += element.percentageOfDistribution;
       });
 
@@ -161,7 +159,7 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
     }
   }
 
-  btnDelete(firstname: any, lastname: any, email: any) {
+  btnDelete(firstname: string, lastname: string) {
     let beneficiarypercentage = 0;
 
     this.artblBenificiary.forEach((element, index) => {
@@ -170,7 +168,7 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.artblBenificiary.forEach(element => {
+    this.artblBenificiary.forEach((element) => {
       beneficiarypercentage += element.percentageOfDistribution;
     });
 
@@ -192,7 +190,7 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
     this.quoteBuyServiceService.setlastname(lastname);
 
     let beneficiarypercentage = 0;
-    this.artblBenificiary.forEach(element => {
+    this.artblBenificiary.forEach((element) => {
       beneficiarypercentage += element.percentageOfDistribution;
     });
 

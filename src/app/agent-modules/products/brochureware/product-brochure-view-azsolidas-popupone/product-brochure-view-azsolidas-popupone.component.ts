@@ -7,7 +7,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./product-brochure-view-azsolidas-popupone.component.scss"],
 })
 export class ProductBrochureViewAzsolidasPopuponeComponent {
-  constructor(private dialog: MatDialogRef<any>) {}
+  constructor(private dialog: MatDialogRef<unknown>) {}
 
   onClose() {
     this.dialog.close(ProductBrochureViewAzsolidasPopuponeComponent);

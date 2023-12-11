@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { QuoteMngquoteComponent } from "./manage-quotes/quote-mngquote/quote-mngquote.component";
 import { QoutesComponent } from "./qoutes.component";
 
 const routes: Routes = [
@@ -13,13 +12,13 @@ const routes: Routes = [
       {
         path: "GetQuote",
         loadChildren: () =>
-          import("./getquote/getquote.module").then(m => m.GetquoteModule),
+          import("./getquote/getquote.module").then((m) => m.GetquoteModule),
       },
       {
         path: "ManageQuotes",
         loadChildren: () =>
           import("./manage-quotes/manage-quotes.module").then(
-            m => m.ManageQuotesModule
+            (m) => m.ManageQuotesModule
           ),
       },
     ],

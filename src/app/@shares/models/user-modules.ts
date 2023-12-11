@@ -14,7 +14,7 @@ export interface customer {
   idDiapazon: string;
   lastname: string;
   phone: string;
-  creation: Date;
+  creation: string;
 }
 
 export interface QuotecustomerquryData {

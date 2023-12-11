@@ -9,7 +9,7 @@ import { MatDialogRef } from "@angular/material/dialog";
 export class CstmzoneCstmpayatagentSuccessmsgComponent implements OnInit {
   policyNumber = "";
   productName = "";
-  constructor(public dialogRef: MatDialogRef<any>) {}
+  constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   ngOnInit(): void {
     this.policyNumber = sessionStorage.getItem("PaidPolicyNumber") || "";

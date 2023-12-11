@@ -70,7 +70,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   getPolicyContractNoResp: GetPolicyContractNoResp;
   agentinfo = false;
   checkaccpt = false;
-  benificiaryvalidation = false;
+  benificiaryvalidation = "";
   quoteApaSteperForms: FormGroup;
 
   constructor(
@@ -92,12 +92,13 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     });
   }
 
-  Checkaccept(event: any) {
+  Checkaccept(event: boolean) {
     this.checkaccpt = event;
   }
 
-  BeneficiaryValidation(event: any) {
-    this.benificiaryvalidation = event;
+  BeneficiaryValidation(event: Event) {
+    const { target } = event;
+    this.benificiaryvalidation = (target as HTMLButtonElement).value;
   }
 
   agentInfoValidity(data: boolean) {

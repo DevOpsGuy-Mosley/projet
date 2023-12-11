@@ -14,8 +14,6 @@ export class CustomerShareService {
     dateofBirth: "",
   });
 
-  constructor() {}
-
   getCustomer(): Observable<CustomerInfos> {
     return this.customerSuject.asObservable();
   }

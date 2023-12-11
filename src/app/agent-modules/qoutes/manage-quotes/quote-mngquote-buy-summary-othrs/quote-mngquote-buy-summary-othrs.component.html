@@ -212,7 +212,7 @@
     <div class="col-md-4" *ngIf="this.signselection === '1'">
       <!-- <signature-pad  (change)="onSignChange($event)" #signature style="background-color: white;" [options]="this.signaturePadOptions" ></signature-pad> -->
       <signature-pad
-        (drawStart)="signPadDraw(signature)"
+        (drawStart)="signPadDraw()"
         #signature
         style="background-color: white"
         [options]="this.signaturePadOptions"></signature-pad>

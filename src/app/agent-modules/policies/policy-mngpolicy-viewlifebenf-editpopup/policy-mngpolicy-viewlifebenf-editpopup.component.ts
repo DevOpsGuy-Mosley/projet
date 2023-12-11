@@ -19,7 +19,6 @@ import { MatDialogRef } from "@angular/material/dialog";
 export class PolicyMngpolicyViewlifebenfEditpopupComponent implements OnInit {
   hideRequired = true;
   benefInfo: BeneficaryDetailsInfo[] = [];
-  benificiary: any;
   beneficaryChangeInfo: BeneficaryChangeInfo = {
     beneficaryChanged: false,
     leagalBeneficary: false,
@@ -67,12 +66,12 @@ export class PolicyMngpolicyViewlifebenfEditpopupComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private agentpolicyservice: AgentpoliciesServiceService,
     private datepipe: DatePipe
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.firstname = this.agentpolicyservice.getEditFirstName();
     this.lastname = this.agentpolicyservice.getEditLastName();
     this.mail = this.agentpolicyservice.getEditMail();
@@ -80,7 +79,7 @@ export class PolicyMngpolicyViewlifebenfEditpopupComponent implements OnInit {
     this.benefInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
     console.log("benffff", this.profilePolicyResp);
 
-    this.benefInfo.forEach(element => {
+    this.benefInfo.forEach((element) => {
       if (
         element.lastName === this.lastname &&
         element.firstName === this.firstname
@@ -108,7 +107,7 @@ export class PolicyMngpolicyViewlifebenfEditpopupComponent implements OnInit {
   }
 
   btnUpdate() {
-    this.benefInfo.forEach(element => {
+    this.benefInfo.forEach((element) => {
       if (
         element.firstName === this.firstname &&
         element.lastName === this.lastname

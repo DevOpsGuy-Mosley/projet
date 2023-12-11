@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
@@ -14,7 +14,7 @@ import { BrochureShareServiceService } from "../../services/brochure-share-servi
   styleUrls: ["./product-brochure-share.component.scss"],
   providers: [MessageService],
 })
-export class ProductBrochureShareComponent implements OnInit {
+export class ProductBrochureShareComponent implements OnInit, OnDestroy {
   hide: "";
   product: string;
   shareitem: string;
@@ -37,19 +37,15 @@ export class ProductBrochureShareComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private brochureShareServiceService: BrochureShareServiceService,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private messageService: MessageService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.productShare = this.brochureShareServiceService.getShareProduct();
     this.shareitem = this.productShare.productName;
   }
 
-  ngOnDestroy() {
-    this.productShare = {} as ProductShare;
-    this.sharebrochureParam = {} as SharebrochureParam;
-  }
   showTopCenter(severity = "info", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
@@ -80,7 +76,7 @@ export class ProductBrochureShareComponent implements OnInit {
       await this.brochureShareServiceService.ShareBrochure(
         this.sharebrochureParam
       )
-    ).subscribe(async data => {
+    ).subscribe(async (data) => {
       this.sharebrochureResp = data;
       if (this.sharebrochureResp.apistatus) {
         this.showTopCenter("success", "Success", "Quote Saved Successfully");
@@ -88,5 +84,10 @@ export class ProductBrochureShareComponent implements OnInit {
         this.dialogRef.close(ProductBrochureShareComponent);
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.productShare = {} as ProductShare;
+    this.sharebrochureParam = {} as SharebrochureParam;
   }
 }

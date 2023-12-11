@@ -94,9 +94,8 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.viewapaQuoteResp = this.quoteservice.getApaQuoteDetails()!;
-
-    console.log(this.viewapaQuoteResp);
+    this.viewapaQuoteResp =
+      this.quoteservice.getApaQuoteDetails() as ViewapaQuoteResp;
 
     if (
       this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.premiumPaid

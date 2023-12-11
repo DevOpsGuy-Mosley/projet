@@ -40,7 +40,7 @@ export class LeadsOtpPopupComponent {
   constructor(
     private formBuilder: FormBuilder,
     private CustomerService: CustomerServiceService,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private dialog: MatDialog,
     private router: Router,
     private leadsservice: LeadsserviceService
@@ -69,7 +69,7 @@ export class LeadsOtpPopupComponent {
           (
             await this.leadsservice.ConvertLead(this.leadConvertInfoReq)
           ).subscribe({
-            next: async data => {
+            next: async (data) => {
               this.leadConvertInfoResp = data;
 
               if (this.leadConvertInfoResp.apistatus) {
@@ -80,7 +80,7 @@ export class LeadsOtpPopupComponent {
                 this.router.navigate(["Quotes/GetQuote"]);
               }
             },
-            error: err => {
+            error: (err) => {
               console.warn("convetleadresp", JSON.stringify(err));
               this.disable = false;
             },

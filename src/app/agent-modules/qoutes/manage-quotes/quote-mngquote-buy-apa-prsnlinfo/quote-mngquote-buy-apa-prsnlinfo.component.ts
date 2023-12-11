@@ -94,7 +94,7 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
 
   maxDate: Date;
   customerdob = "";
-  customdob: any;
+  customdob: string;
   dobcustomer = false;
 
   constructor(private datepipe: DatePipe) {}
@@ -108,7 +108,10 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
     }
 
     this.customerdob = this.customerResp?.customerdetails.dob;
-    this.customdob = this.datepipe.transform(this.customerdob, "dd-MM-yyyy");
+    this.customdob = this.datepipe.transform(
+      this.customerdob,
+      "dd-MM-yyyy"
+    ) as string;
 
     if (this.customerdob !== "") {
       this.dobcustomer = true;
@@ -123,14 +126,15 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
     });
   }
 
-  onChange(event: any) {
+  onChange(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
 
-    const file = event?.target.files[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -138,12 +142,12 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
-
+    tempfile.name = file.name;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
+
     this.idfile = tempfile;
     this.iddocfilename = tempfile.name;
     this.quoteApaSteperForms.get("personalInfoForms")?.patchValue({
@@ -172,7 +176,5 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
     this.quoteApaSteperForms.get("personalInfoForms")?.patchValue({
       uploaddoc: this.idfile,
     });
-
-    // sessionStorage.setItem('apabuyreq', JSON.stringify(this.apinamerq));
   }
 }

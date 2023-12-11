@@ -7,7 +7,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./dlg-common-payment-failerstatus.component.scss"],
 })
 export class DlgCommonPaymentFailerstatusComponent {
-  constructor(public dialogRef: MatDialogRef<any>) {}
+  constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   onDone() {
     this.dialogRef.close(DlgCommonPaymentFailerstatusComponent);

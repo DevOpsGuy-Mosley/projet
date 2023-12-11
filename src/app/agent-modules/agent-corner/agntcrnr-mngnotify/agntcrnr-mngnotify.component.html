@@ -9,10 +9,7 @@
         matInput
         placeholder="{{ 'search_pay_agent_placeholder' | translate }}" />
     </mat-form-field>
-    <span
-      mat-fab
-      style="margin-top: 1.5em; margin-left: 1.5em"
-      (click)="onClickSearch()">
+    <span mat-fab style="margin-top: 1.5em; margin-left: 1.5em">
       <img src="assets/images/search.svg" width="50" height="50" />
     </span>
   </div>
@@ -63,10 +60,7 @@
       <ng-template pTemplate="header">
         <tr class="head">
           <th>
-            <input
-              type="checkbox"
-              name="selectallcheckbox"
-              (click)="SelectUnselectAll()" />
+            <input type="checkbox" name="selectallcheckbox" />
           </th>
 
           <th pSortableColumn="">
@@ -112,11 +106,7 @@
       <ng-template pTemplate="body">
         <tr>
           <td>
-            <input
-              type="checkbox"
-              (click)="checkingCheckboxValues()"
-              name="selectcheckbox"
-              value="" />
+            <input type="checkbox" name="selectcheckbox" value="" />
           </td>
           <td>
             <span class="p-column-title">Policy no</span>

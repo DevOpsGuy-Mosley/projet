@@ -41,7 +41,7 @@ export class ThousandsSeparatorDirective implements OnInit {
   ngOnInit() {
     const abstractControl = this.control.control;
     if (abstractControl) {
-      abstractControl.valueChanges.pipe(take(1)).subscribe(x => {
+      abstractControl.valueChanges.pipe(take(1)).subscribe((x) => {
         this.el.value = this.formatOnBlur(this.el.value, x);
       });
     }
@@ -99,12 +99,13 @@ export class ThousandsSeparatorDirective implements OnInit {
   // variable to store last valid input
   private lastValid = "";
   @HostListener("input", ["$event"])
-  onInput(event: any) {
+  onInput(event: Event) {
     // on input, run regex to only allow certain characters and format
-    const cleanValue = (event.target.value.match(this.digitRegex) || []).join(
-      ""
-    );
-    if (cleanValue || !event.target.value) this.lastValid = cleanValue;
+    const cleanValue = (
+      (event.target as HTMLInputElement).value.match(this.digitRegex) || []
+    ).join("");
+    if (cleanValue || !(event.target as HTMLInputElement).value)
+      this.lastValid = cleanValue;
     this.el.value = cleanValue || this.lastValid;
   }
 }

@@ -12,7 +12,7 @@ export class QuoteMngquoteLifeconcludepopupComponent implements OnInit {
   cancerdisease: string;
   heartdisease: string;
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private router: Router,
     private quotebuyservice: QuoteBuyServiceService
   ) {}

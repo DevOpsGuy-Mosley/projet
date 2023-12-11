@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 
 @Component({
@@ -30,18 +30,21 @@ export class ClaimMngclaimInitComponent {
 
   constructor(private formBuilder: FormBuilder) {}
 
-  onChangeIDDoc(event: any) {
-    this.file1 = event.target.files[0];
+  onChangeIDDoc(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.file1 = (target.files as FileList)[0];
     this.filename1 = this.file1.name;
   }
 
-  onChangeMemLoss(event: any) {
-    this.file2 = event.target.files[0];
+  onChangeMemLoss(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.file2 = (target.files as FileList)[0];
     this.filename2 = this.file2.name;
   }
 
-  onChangeAccClos(event: any) {
-    this.file3 = event.target.files[0];
+  onChangeAccClos(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.file3 = (target.files as FileList)[0];
     this.filename3 = this.file3.name;
   }
 

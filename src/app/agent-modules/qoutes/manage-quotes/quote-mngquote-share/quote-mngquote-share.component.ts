@@ -1,10 +1,5 @@
-import { Component, OnInit } from "@angular/core";
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from "@angular/forms";
+import { Component } from "@angular/core";
+import { FormControl, FormGroup, Validators } from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -24,7 +19,7 @@ export class QuoteMngquoteShareComponent {
     ]),
   });
 
-  constructor(public dialogRef: MatDialogRef<any>) {}
+  constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   OnCancel() {
     this.dialogRef.close(QuoteMngquoteShareComponent);

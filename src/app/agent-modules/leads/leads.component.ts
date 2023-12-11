@@ -17,7 +17,7 @@ import { LeadsUploadleadComponent } from "./leads-uploadlead/leads-uploadlead.co
 import { LeadsViewleadComponent } from "./leads-viewlead/leads-viewlead.component";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
-import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
+// import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
 
 @Component({
   selector: "app-leads",
@@ -65,7 +65,7 @@ export class LeadsComponent implements OnInit {
 
   getLeadsList() {
     this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
-    this.leadsservice.getAllLeads().subscribe(async data => {
+    this.leadsservice.getAllLeads().subscribe(async (data) => {
       this.getAllleadResp = data;
       this.leadsList = this.getAllleadResp.leadDetailslist;
       this.leadsAllnewList = this.leadsList;
@@ -77,13 +77,13 @@ export class LeadsComponent implements OnInit {
     return translationsStatus[langage][status] || "";
   }
 
-  fnInputSerach(value: any) {
+  fnInputSerach(value: string) {
     this.searchinput = value;
     if (value.length > 0) {
       this.datavisibilty = true;
       if (this.leadsList.length === 0) {
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
-        this.leadsservice.getAllLeads().subscribe(async data => {
+        this.leadsservice.getAllLeads().subscribe(async (data) => {
           this.getAllleadResp = data;
           if (this.getAllleadResp.apistatus) {
             this.leadsList = this.getAllleadResp.leadDetailslist;
@@ -99,7 +99,7 @@ export class LeadsComponent implements OnInit {
     }
   }
 
-  fnTableRecord(event: any) {
+  fnTableRecord(event: { filteredValue: string }) {
     if (this.searchinput.length > 0) {
       const succssmesage = event.filteredValue.length + " Records Found ";
       this.showTopCenter("success", "Success", succssmesage); // count of displayed rows
@@ -140,16 +140,14 @@ export class LeadsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      this.leadsservice
-        .getAllLeads(this.getAllleadReq)
-        .subscribe(async data => {
-          this.getAllleadResp = data;
-          if (this.getAllleadResp.apistatus) {
-            this.leadsList = this.getAllleadResp.leadDetailslist;
-            this.leadsAllnewList = this.leadsList;
-            this.totalLeads = this.leadsList.length;
-          }
-        });
+      this.leadsservice.getAllLeads().subscribe(async (data) => {
+        this.getAllleadResp = data;
+        if (this.getAllleadResp.apistatus) {
+          this.leadsList = this.getAllleadResp.leadDetailslist;
+          this.leadsAllnewList = this.leadsList;
+          this.totalLeads = this.leadsList.length;
+        }
+      });
     });
   }
 
@@ -159,7 +157,7 @@ export class LeadsComponent implements OnInit {
     });
   }
 
-  fnView(leadID: any) {
+  fnView(leadID: string) {
     this.leadsservice.setAllLeadsData(this.getAllleadResp);
     this.leadsservice.setLeadID(leadID);
     const dialogRef = this.dialog.open(LeadsViewleadComponent, {
@@ -167,15 +165,13 @@ export class LeadsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      this.leadsservice
-        .getAllLeads(this.getAllleadReq)
-        .subscribe(async data => {
-          this.getAllleadResp = data;
-          if (this.getAllleadResp.apistatus) {
-            this.leadsList = this.getAllleadResp.leadDetailslist;
-            this.leadsAllnewList = this.leadsList;
-          }
-        });
+      this.leadsservice.getAllLeads().subscribe(async (data) => {
+        this.getAllleadResp = data;
+        if (this.getAllleadResp.apistatus) {
+          this.leadsList = this.getAllleadResp.leadDetailslist;
+          this.leadsAllnewList = this.leadsList;
+        }
+      });
     });
   }
 }

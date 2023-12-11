@@ -5,10 +5,9 @@ const ROOTS_DASHBOARD = "Dashboard";
 const ROOTS_ADMIN = "Admin";
 const ROOTS_AGENT_CORNER = "AgentCorner";
 
-export function dynamicPath(root: string) {
+export function dynamicPath(root = "Dashboard") {
   const lang = localStorage.getItem("lang") || "fr";
-  const currentRoot =
-    lang.toString() === "fr" ? "Tableau-de-bord" : "Dashboard";
+  const currentRoot = lang.toString() === "fr" ? "Tableau-de-bord" : root;
   return currentRoot;
 }
 

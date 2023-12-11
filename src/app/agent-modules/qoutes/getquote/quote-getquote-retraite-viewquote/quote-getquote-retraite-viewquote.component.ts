@@ -53,11 +53,10 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
     private currencypipe: CurrencyPipe
   ) {}
 
-  async onView() {
-    setTimeout(async () => {
+  onView() {
+    setTimeout(() => {
       this.lifeQuoteCalcResponseValues =
-        await this.lifequotecalcservice.getRetraiteSubDetails()!;
-      console.log(this.lifeQuoteCalcResponseValues);
+        this.lifequotecalcservice.getRetraiteSubDetails() as LifeQuoteCalcResponseValues;
 
       if (
         this.lifeQuoteCalcResponseValues.curntContr !== 0 &&

@@ -105,7 +105,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
         this.paymentUpdateAgencyReq
       )
     ).subscribe(
-      async (data: any) => {
+      async (data: PaymentUpdateAgencyResp) => {
         this.paymentUpdateAgencyResp = data;
         if (this.paymentUpdateAgencyResp.apiStatus) {
           this.subscriptionServiceService.paymentUpdateAgencyResp =
@@ -145,7 +145,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
         this.checkAgencyPolicyReq
       )
     ).subscribe(
-      async (data: any) => {
+      async (data: CheckAgencyPolicyResp) => {
         this.checkAgencyPolicyResp = data;
 
         if (this.checkAgencyPolicyResp.apiStatus) {

@@ -7,11 +7,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./quote-mngquote-buy-apa-terms.component.scss"],
 })
 export class QuoteMngquoteBuyApaTermsComponent {
-  data: any;
-
-  constructor(public dialogRef: MatDialogRef<any>) {
-    this.data = [{}];
-  }
+  constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   btnClose() {
     this.dialogRef.close(QuoteMngquoteBuyApaTermsComponent);

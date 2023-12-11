@@ -91,7 +91,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   constructor(
     private formBuilder: FormBuilder,
     private commonService: CommonService,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private leadsservice: LeadsserviceService,
     private CustomerService: CustomerServiceService,
     public datepipe: DatePipe,
@@ -122,7 +122,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.productsService
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(products => {
+      .subscribe((products) => {
         const { funerale, saving } = products.directProducts;
         this.productsList = [...funerale, ...saving];
       });
@@ -133,12 +133,12 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
-    index,
+    _,
     status
   ) => status.value;
 
   handleInitialFormData() {
-    this.leadsAllnewList?.forEach(element => {
+    this.leadsAllnewList?.forEach((element) => {
       if (element.leadID === this.idlead) {
         const datetime = this.commonService.stringToDate(
           element.dateforContact,
@@ -201,7 +201,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     });
   }
 
-  otherInsurerSelection(value: any) {
+  otherInsurerSelection(value: string) {
     this.otherinsurerselection = value;
   }
 
@@ -224,7 +224,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
 
     this.leadsservice
       .SendLeadMobileOtp(this.leadSendOtpInfoReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.leadSendOtpResp = data;
 
         if (this.leadSendOtpResp.apistatus) {
@@ -292,7 +292,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.updateleadInfo.languagePreference = "";
     this.updateleadInfo.title = "";
 
-    this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe(data => {
+    this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe((data) => {
       this.addleadResp = data;
 
       if (this.addleadResp.apistatus) {

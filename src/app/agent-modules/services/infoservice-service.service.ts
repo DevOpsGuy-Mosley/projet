@@ -16,7 +16,7 @@ import {
   VechDetails,
 } from "../models/InfoServiceDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { Observable, map, shareReplay } from "rxjs";
+import { map, shareReplay } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -67,11 +67,14 @@ export class InfoserviceServiceService {
     return response;
   }
 
-  VehicleList(value: GetVechDetailsParam): Observable<VechDetails> {
+  VehicleList(value: GetVechDetailsParam) {
     return this.apiService
-      ._post(`${this.infoServiceEndpoint}/VechDetails`, value)
+      ._post<GetVechDetailsParam, VechDetails>(
+        `${this.infoServiceEndpoint}/VechDetails`,
+        value
+      )
       .pipe(
-        map((response: any) => response),
+        map((response) => response),
         shareReplay()
       );
   }

@@ -20,7 +20,6 @@ import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import {
   GetSycapaycontentReq,
-  SubscriptionProductType,
   SycapayHtmlDetealis,
   GetSycapaycontentResp,
   Files,
@@ -46,25 +45,40 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   MembershipFees = 0;
   TotalAmount = 0;
   totalamount: number;
-  totalamt: any;
-  numTotalAmount: any;
+  totalamt: string;
+  numTotalAmount: number;
 
-  productcode: any;
-  date: any;
+  productcode: string;
+  productcodeTonumber: number;
+  date: Date;
   customerReq: CustomerReq = {
     customerId: 0,
   };
   customerResp: CustomerResp;
 
-  getSycapaycontentReq: GetSycapaycontentReq = {
-    customerEmail: "",
-    productCode: "",
-    serializeContents: "",
-    amount: 0,
-    mobileNo: "",
-    subscriptionProductType: SubscriptionProductType.Life,
-    paymentMethodType: 0,
+  file: Files[] = [
+    {
+      content: "",
+      doctype: 0,
+      name: "",
+    },
+  ];
+
+  buypolicyDocuments: BuypolicyDocuments = {
+    files: this.file,
+    sign: "",
   };
+
+  // policyContractnoApaData ={
+  //   customerEmail: "",
+  //   productCode: "",
+  //   subscriptionProductType: 0,
+  //   buypolicyDocuments: BuypolicyDocuments;
+  //   inputAPA: InputApa;
+  //   quoteid: 'string;'
+  // }
+
+  getSycapaycontentReq: GetSycapaycontentReq;
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -98,13 +112,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     agentcode: "",
   };
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
-  file: Files[] = [
-    {
-      content: "",
-      doctype: 0,
-      name: "",
-    },
-  ];
+
   payment: Payment = {
     paymentID: "",
     amount: 0,
@@ -132,10 +140,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   };
 
   agentDetails: UserModule;
-  buypolicyDocuments: BuypolicyDocuments = {
-    files: this.file,
-    sign: "",
-  };
+
   getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
     customerEmail: "",
     productCode: "",
@@ -172,20 +177,23 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     this.dateAdapter.setLocale("en-GB");
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
+    this.productcodeTonumber = Number(this.productcode);
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
       datePaymnt: this.datepipe.transform(this.date, "yyyy-MM-dd") || "",
     });
 
-    this.viewprotectaQuoteResp = this.quoteservice.getProtectaQuoteDetails()!;
+    this.viewprotectaQuoteResp =
+      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
     this.productcode = sessionStorage.getItem("prodtcode") || "";
-    this.quoteDetailsResp = this.quoteservice.getQuoteDetails()!;
+    this.quoteDetailsResp =
+      this.quoteservice.getQuoteDetails() as QuoteDetailsResp;
   }
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
-    index,
+    _,
     payementMethod
   ) => payementMethod.value;
 
@@ -200,12 +208,12 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
 
     (await this.customerservice.getCustomerDetails(this.customerReq)).subscribe(
-      async (data: any) => {
+      async (data: CustomerResp) => {
         this.customerResp = data;
         if (this.customerResp.apistatus) {
           (
             await this.quoteservice.viewProtectaQuotes(this.viewLifeQuotesReq)
-          ).subscribe(async data => {
+          ).subscribe(async (data) => {
             this.viewprotectaQuoteResp = data;
             if (this.viewprotectaQuoteResp.apistatus) {
               this.getPolicyContractnoLifeReq = JSON.parse(
@@ -312,9 +320,8 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 this.getSycapaycontentReq.subscriptionProductType = 0;
                 this.getSycapaycontentReq.productCode = this.productcode;
 
-                this.getSycapaycontentReq.serializeContents = JSON.stringify(
-                  this.getPolicyContractnoLifeReq
-                );
+                // this.getSycapaycontentReq.serializeContents =
+                //   this.getPolicyContractnoLifeReq as GetPolicyContractnoLifeReq;
 
                 this.quoteBuyService.setSycapaycontentReqValue(
                   this.getSycapaycontentReq
@@ -324,7 +331,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                   await this.quoteBuyService.GetSycapaycontent(
                     this.getSycapaycontentReq
                   )
-                ).subscribe(async data => {
+                ).subscribe(async (data) => {
                   this.getSycapaycontentResp = data;
                   if (this.getSycapaycontentResp.apiStatus) {
                     this.quoteBuyService.setSycapaycontentRespValue(
@@ -341,7 +348,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                   await this.quoteBuyService.BuyLife(
                     this.getPolicyContractnoLifeReq
                   )
-                ).subscribe(async data => {
+                ).subscribe(async (data) => {
                   this.getPolicyContractNoResp = data;
                   if (this.getPolicyContractNoResp.apiStatus) {
                     this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
@@ -362,7 +369,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   handlePaySumaryUpdate() {
     const { contractInfoForms } = this.quoteManagerSteperForms.value;
     let pdtname = "";
-    if (this.productcode == 11) {
+    if (this.productcodeTonumber === 11) {
       pdtname = "AZ Assur Protecta";
     }
 
@@ -374,7 +381,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
       "",
       "1.0-0",
       "fr"
-    );
+    ) as string;
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
       numTotalAmount: this.totalamt,
       txtProductName: pdtname,

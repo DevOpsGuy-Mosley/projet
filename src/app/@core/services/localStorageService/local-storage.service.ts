@@ -4,8 +4,6 @@ import { Injectable } from "@angular/core";
   providedIn: "root",
 })
 export class LocalStorageService {
-  constructor() {}
-
   setLocalStorage(storageKey: string, storageValues: string) {
     if (storageValues) {
       localStorage.setItem(storageKey, storageValues);
@@ -13,7 +11,7 @@ export class LocalStorageService {
   }
 
   getLocalStorage(storageKey: string): string {
-    return localStorage.getItem(storageKey)!;
+    return localStorage.getItem(storageKey) as string;
   }
 
   removeLocalStorage(key: string) {

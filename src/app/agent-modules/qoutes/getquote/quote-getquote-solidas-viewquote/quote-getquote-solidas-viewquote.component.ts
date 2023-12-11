@@ -59,7 +59,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
   async onView() {
     setTimeout(async () => {
       this.lifeQuoteCalcResponseValues =
-        await this.lifequotecalcservice.getSolidasSubDetails()!;
+        (await this.lifequotecalcservice.getSolidasSubDetails()) as LifeQuoteCalcResponseValues;
       if (
         this.lifeQuoteCalcResponseValues.curntContr != 0 &&
         this.lifeQuoteCalcResponseValues.newContr != 0 &&

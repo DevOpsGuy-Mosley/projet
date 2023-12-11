@@ -20,7 +20,7 @@ export function createRandomPolicies(): PolicyDetails {
       idDiapazon: faker.string.numeric(),
       lastname: faker.person.lastName(),
       phone: faker.phone.number(),
-      creation: faker.date.past(),
+      creation: faker.date.past().toString(),
     },
 
     dateEndEffect: faker.date.soon(),
@@ -36,7 +36,7 @@ export function createRandomPolicies(): PolicyDetails {
       code: faker.number.int(),
       codeAalis: faker.finance.currencyCode(),
       codeArchipel: faker.finance.currencyCode(),
-      creation: faker.date.past(),
+      creation: faker.date.past().toString(),
       id: faker.number.int(),
       label: faker.helpers.fake("CONTRAT ACTIF"),
     },

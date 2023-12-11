@@ -1,7 +1,7 @@
-import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
-import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialogRef } from "@angular/material/dialog";
+import { DatePipe } from "@angular/common";
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup } from "@angular/forms";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-share",
@@ -11,27 +11,82 @@ import { MatDialogRef } from "@angular/material/dialog";
 export class PolicyMngpolicyShareComponent implements OnInit {
   hideRequired = true;
   policynumber: string;
+  shareForms: FormGroup;
+  shareValues = {
+    payRecpt: "",
+    fromdate: "",
+    todate: "",
+    policy: "",
+    claimsorm: "",
+    paySchedule: "",
+    schedule: "",
+  };
+
+  isSubmitToContinue = false;
 
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    private datepipe: DatePipe,
     private formBuilder: FormBuilder,
-    private agentpoliciesservice: AgentpoliciesServiceService
-  ) {}
-
-  myFormShare = this.formBuilder.group({
-    PayRecptFormControl: new FormControl(""),
-    fromdateFormControl: new FormControl(""),
-    TodateFormControl: new FormControl(""),
-    PolicyFormControl: new FormControl(""),
-    ClaimsormControl: new FormControl(""),
-    PayScheduleFormControl: new FormControl(""),
-    scheduleFormControl: new FormControl(""),
-  });
-
-  ngOnInit(): void {
-    this.policynumber = this.agentpoliciesservice.getContractNum();
+    @Inject(MAT_DIALOG_DATA) public data: { contractNumber: string },
+    public dialogRef: MatDialogRef<unknown>,
+  ) {
+    this.handleShareForms();
   }
+
+  ngOnInit() {
+    this.policynumber = this.data.contractNumber;
+  }
+
   OnCancel() {
-    this.dialogRef.close(PolicyMngpolicyShareComponent);
+    if (this.isSubmitToContinue) {
+      this.isSubmitToContinue = false;
+    } else {
+      this.dialogRef.close(PolicyMngpolicyShareComponent);
+    }
+  }
+
+  handleShareForms() {
+    this.shareForms = this.formBuilder.group({
+      PayRecptFormControl: [false],
+      fromdateFormControl: [""],
+      TodateFormControl: [""],
+      PolicyFormControl: [false],
+      ClaimsormControl: [false],
+      PayScheduleFormControl: [false],
+      scheduleFormControl: [""],
+    });
+  }
+
+  onSubmited() {
+    const {
+      PayRecptFormControl,
+      fromdateFormControl,
+      TodateFormControl,
+      PolicyFormControl,
+      ClaimsormControl,
+      PayScheduleFormControl,
+      scheduleFormControl,
+    } = this.shareForms.value;
+
+    this.shareValues = {
+      payRecpt: PayRecptFormControl ? "payment receipt" : "",
+      fromdate: this.datepipe.transform(
+        fromdateFormControl,
+        "dd-MM-yyyy",
+      ) as string,
+      todate: this.datepipe.transform(
+        TodateFormControl,
+        "dd-MM-yyyy",
+      ) as string,
+      policy: PolicyFormControl ? "policy document" : "",
+      claimsorm: ClaimsormControl ? "claim document" : "",
+      paySchedule: PayScheduleFormControl ? "payment schedule" : "",
+      schedule: scheduleFormControl,
+    };
+    console.log("shareValues", this.shareValues);
+    this.isSubmitToContinue = true;
+  }
+  handlePrint() {
+    console.log("handle print value");
   }
 }

@@ -10,7 +10,7 @@ import { Router } from "@angular/router";
 export class QuoteGetquoteSuccesspopupComponent {
   constructor(
     private router: Router,
-    public dialogRef: MatDialogRef<any>
+    public dialogRef: MatDialogRef<unknown>
   ) {}
 
   onDone() {

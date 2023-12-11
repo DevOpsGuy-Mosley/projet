@@ -128,15 +128,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     agentcode: "",
   };
 
-  getSycapaycontentReq: GetSycapaycontentReq = {
-    customerEmail: "",
-    productCode: "",
-    serializeContents: "",
-    amount: 0,
-    mobileNo: "",
-    subscriptionProductType: SubscriptionProductType.Life,
-    paymentMethodType: 0,
-  };
+  getSycapaycontentReq: GetSycapaycontentReq;
 
   errors: Errors = {
     errorrCode: "",
@@ -177,7 +169,8 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
   productcode: string;
   productCodeToNumber: number;
-  date: any;
+  date: Date;
+
   @Input() quoteManagerSteperForms: FormGroup;
 
   paymentmethods = [
@@ -208,7 +201,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     this.date = new Date();
     if (localStorage.getItem("QUOTE_DETAILS") !== null) {
       this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS")!
+        localStorage.getItem("QUOTE_DETAILS") as string
       );
     }
 
@@ -409,7 +402,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         if (this.customerResp.apistatus) {
           this.quoteservice
             .LifeQuotesView(this.viewLifeQuotesReq)
-            .subscribe(data => {
+            .subscribe((data) => {
               this.viewLifeQuoteResp = data;
 
               if (this.viewLifeQuoteResp.apistatus) {
@@ -420,7 +413,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
                 ) {
                   this.quoteBuyServiceService
                     .GetSycapaycontent(this.getSecapaycontentData())
-                    .subscribe(data => {
+                    .subscribe((data) => {
                       this.getSycapaycontentResp = data;
                       if (this.getSycapaycontentResp.apiStatus) {
                         this.quoteBuyServiceService.setSycapaycontentRespValue(
@@ -436,7 +429,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
                 } else {
                   this.quoteBuyServiceService
                     .BuyLife(this.handleformatBuyLifeData())
-                    .subscribe(async data => {
+                    .subscribe(async (data) => {
                       this.getPolicyContractNoResp = data;
                       if (this.getPolicyContractNoResp.apiStatus) {
                         this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
@@ -570,7 +563,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     let artblBenificiary = [];
     if (sessionStorage.getItem("arbenificiarylife")) {
       artblBenificiary = JSON.parse(
-        sessionStorage.getItem("arbenificiarylife")!
+        sessionStorage.getItem("arbenificiarylife") as string
       );
     }
 

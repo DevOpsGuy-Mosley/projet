@@ -20,10 +20,11 @@ export class PolicyMngpolicyViewlifesubsMdfyBankComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialogRef<any>,
+    private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
-  ngOnInit(): void {
+
+  ngOnInit() {
     this.dMWAllProductsDetails = JSON.parse(
       sessionStorage.getItem("bankddndtls") || ""
     );

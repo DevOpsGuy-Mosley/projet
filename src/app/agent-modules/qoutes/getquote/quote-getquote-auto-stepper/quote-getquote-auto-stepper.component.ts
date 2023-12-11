@@ -47,7 +47,7 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -60,7 +60,7 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
     }
   }
 
-  CheckSubscpnValidity(data: any) {
+  CheckSubscpnValidity(data: boolean) {
     this.subscpnstatus = data;
   }
 

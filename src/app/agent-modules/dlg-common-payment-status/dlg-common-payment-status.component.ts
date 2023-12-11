@@ -30,19 +30,11 @@ export class DlgCommonPaymentStatusComponent implements OnInit {
     apiStatus: false,
     apiErrorDtls: this.errors,
   };
-  getSycapaycontentReq: GetSycapaycontentReq = {
-    customerEmail: "",
-    productCode: "",
-    serializeContents: "",
-    amount: 0,
-    mobileNo: "",
-    subscriptionProductType: 0,
-    paymentMethodType: 0,
-  };
+  getSycapaycontentReq: GetSycapaycontentReq;
   policyNum = "";
   message = "";
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private router: Router,
     private quoteBuyService: QuoteBuyServiceService
   ) {}

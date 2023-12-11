@@ -32,16 +32,15 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
   public signaturePadOptions: NgSignaturePadOptions = {
-    // passed through to szimek/signature_pad constructor
     minWidth: 5,
     canvasWidth: 500,
     canvasHeight: 300,
   };
   profilePolicyResp: ProfilePolicyResp;
-  public _signature: any = null;
+  _signature = "";
   sign = false;
-  public propagateChange: any;
-  pdtcode: any;
+  public propagateChange: Event;
+  pdtcode: string;
 
   filesign: Files[] = [
     {
@@ -99,7 +98,7 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
   });
   optionsubsribed = "";
   durationofcontract: number;
-  guarantee: any;
+  guarantee: string;
 
   constructor(
     private dialog: MatDialog,
@@ -108,9 +107,8 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.pdtcode = sessionStorage.getItem("productcode") || "";
-    console.log("pdtcde", this.pdtcode);
   }
 
   btnEditContractInfo() {
@@ -123,36 +121,32 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
     this.EditEvent.emit(2);
   }
 
-  get signature(): any {
+  get signature() {
     return this._signature;
   }
 
-  set signature(value: any) {
+  set signature(value: string) {
     this._signature = value;
-    console.log("set signature to " + this._signature);
-    console.log("signature data :");
-    this.propagateChange(this.signature);
+    // this.propagateChange(this.signature);
   }
 
-  public writeValue(value: any): void {
+  public writeValue(value: string) {
     if (!value) {
       return;
     }
     this._signature = value;
   }
 
-  public registerOnChange(fn: any): void {
+  public registerOnChange(fn: Event) {
     this.propagateChange = fn;
   }
 
-  public clear(): void {
+  public clear() {
     this.signature = "";
   }
 
-  signPadDraw(sign: any) {
-    console.log("Begin Drawing", sign);
+  signPadDraw() {
     this.sign = true;
-    console.log(this.sign);
   }
 
   btnClearSign() {
@@ -241,16 +235,13 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
       this.editAutoReq.sLACategory = 5;
     }
 
-    console.log("req5", JSON.stringify(this.editAutoReq));
-
     this.updateservice
       .UpdateAutoPolicy(this.editAutoReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.editContractResponseInfo = data;
         if (this.editContractResponseInfo.apistatus) {
           this.dialog.open(PolicyMngpolicyViewSucesspopupComponent);
         }
-        console.log(this.editContractResponseInfo);
       });
   }
 }

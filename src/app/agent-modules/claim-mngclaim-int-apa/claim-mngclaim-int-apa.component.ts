@@ -129,13 +129,15 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
 
     return dateonly;
   }
-  onChange(event: any) {
+  onChange(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -143,11 +145,11 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
     this.idinsuredfile = tempfile;
     this.idinsured = tempfile.name;
     console.log(this.idinsuredfile);
@@ -172,7 +174,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
     return 0;
   }
 
-  onNatureChange(value: any) {
+  onNatureChange(value: string) {
     this.death = value;
     if (
       this.death === "Corporal injuries" ||
@@ -257,7 +259,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
       console.log(JSON.stringify(this.submitAPAClaimInfo));
       await this.infoservice
         .ApaClaimSubmit(this.submitAPAClaimInfo)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.submitClaimInfoResp = data;
           if (this.submitClaimInfoResp.apiStatus) {
             this.showTopCenter(

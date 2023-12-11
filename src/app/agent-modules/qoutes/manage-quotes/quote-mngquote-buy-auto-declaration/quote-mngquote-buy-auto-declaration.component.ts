@@ -12,8 +12,8 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
   hideRequired = true;
   customerName: string;
   bonuspercentage: string;
-  bonus: any;
-  EncodeText: any;
+  bonus: string;
+  EncodeText: string;
 
   fgDeclaration = this.formBuilder.group({
     txtName: new FormControl("", [Validators.required]),
@@ -25,12 +25,12 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
   constructor(
     private quoteservice: QuoteBuyServiceService,
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>
+    public dialogRef: MatDialogRef<unknown>
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.customerName = sessionStorage.getItem("custmrname") || "";
-    this.bonus = 10;
+    this.bonus = "10";
     this.fgDeclaration.patchValue({
       txtName: this.customerName,
       Encode:
@@ -44,19 +44,18 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
     this.bonusPercent(this.bonuspercentage);
   }
 
-  bonusPercent(value: any) {
-    console.log(value);
-    if (value == "0") {
+  bonusPercent(value: string) {
+    if (value === "0") {
       this.bonus = "0";
-    } else if (value == "10") {
+    } else if (value === "10") {
       this.bonus = "10";
-    } else if (value == "19") {
+    } else if (value === "19") {
       this.bonus = "19";
-    } else if (value == "25") {
+    } else if (value === "25") {
       this.bonus = "0";
-    } else if (value == "30") {
+    } else if (value === "30") {
       this.bonus = "30";
-    } else if (value == "35") {
+    } else if (value === "35") {
       this.bonus = "35";
     }
 
@@ -72,16 +71,11 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
   btnCancel() {
     this.dialogRef.close(QuoteMngquoteBuyAutoDeclarationComponent);
   }
-  btnConfirm(encode: any) {
-    console.log("text1", encode);
-
+  btnConfirm(encode: string) {
     this.EncodeText = btoa(encode);
 
     this.quoteservice.setEncodetext(this.EncodeText);
-    console.log("dddd", this.EncodeText);
 
-    console.log("encodetext", this.EncodeText);
-    console.log("text2", encode);
     this.dialogRef.close(QuoteMngquoteBuyAutoDeclarationComponent);
   }
 }

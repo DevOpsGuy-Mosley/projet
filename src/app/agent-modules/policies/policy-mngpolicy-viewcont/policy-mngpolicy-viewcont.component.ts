@@ -74,7 +74,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
     console.log("gg", this.profilePolicyResp);
 
-    this.myFormViewContract.valueChanges.subscribe(form => {
+    this.myFormViewContract.valueChanges.subscribe((form) => {
       if (form.DeathCapitalFormControl) {
         this.myFormViewContract.patchValue(
           {
@@ -222,7 +222,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
   onDeathCapitalModify(data: boolean) {
     this.deathcapital = !data;
-    if (this.contactinfo.some(x => x.changeHead == "Death Capital")) {
+    if (this.contactinfo.some((x) => x.changeHead == "Death Capital")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Death Capital",
@@ -244,8 +244,8 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
     this.myFormViewContract
       .get("DeathCapitalFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.contactinfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.contactinfo.forEach((x) => {
           if (x.changeHead == "Death Capital") {
             x.newValue = selectedValue;
           }
@@ -255,7 +255,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
   onCapitaliptModify(capital: boolean) {
     this.capitalipt = !capital;
-    if (this.contactinfo.some(x => x.changeHead == "Capital ipt")) {
+    if (this.contactinfo.some((x) => x.changeHead == "Capital ipt")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Capital ipt",
@@ -277,8 +277,8 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
     this.myFormViewContract
       .get("CapitalIPTFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.contactinfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.contactinfo.forEach((x) => {
           if (x.changeHead == "Capital ipt") {
             x.newValue = selectedValue;
           }
@@ -288,7 +288,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
   onMedicalFeeModify(medical: boolean) {
     this.medicalfee = !medical;
-    if (this.contactinfo.some(x => x.changeHead == "Medical Fees")) {
+    if (this.contactinfo.some((x) => x.changeHead == "Medical Fees")) {
       if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Medical Fees",
@@ -310,8 +310,8 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
     this.myFormViewContract
       .get("MedicalFeesFormControl")
-      ?.valueChanges.subscribe(selectedValue => {
-        this.contactinfo.forEach(x => {
+      ?.valueChanges.subscribe((selectedValue) => {
+        this.contactinfo.forEach((x) => {
           if (x.changeHead == "Medical Fees") {
             x.newValue = selectedValue;
           }

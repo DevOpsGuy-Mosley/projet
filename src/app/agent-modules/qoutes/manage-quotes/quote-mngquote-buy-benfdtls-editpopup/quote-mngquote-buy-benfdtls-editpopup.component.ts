@@ -1,6 +1,5 @@
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
@@ -12,7 +11,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./quote-mngquote-buy-benfdtls-editpopup.component.scss"],
 })
 export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
-  productcode: any;
+  productcode: string;
   mail = "";
   artblBenificiary: Beneficiary[] = [];
   firstname = "";
@@ -39,15 +38,14 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
-    private datepipe: DatePipe,
+    public dialogRef: MatDialogRef<unknown>,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private dateAdapter: DateAdapter<Date>
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.mail = this.quoteBuyServiceService.getemail();
     this.firstname = this.quoteBuyServiceService.getfirstname();
     this.lastname = this.quoteBuyServiceService.getlastname();
@@ -55,7 +53,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
       sessionStorage.getItem("arbenificiarylife") || ""
     );
 
-    this.artblBenificiary.forEach(element => {
+    this.artblBenificiary.forEach((element) => {
       if (
         element.lastname == this.lastname &&
         element.firstname == this.firstname
@@ -81,7 +79,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
       );
     }
 
-    this.artblBenificiary.forEach(element => {
+    this.artblBenificiary.forEach((element) => {
       if (
         element.lastname == this.lastname &&
         element.firstname == this.firstname

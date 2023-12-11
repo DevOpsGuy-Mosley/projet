@@ -41,15 +41,14 @@ export class PuntualpaySummaryComponent implements OnInit {
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
   public signaturePadOptions: NgSignaturePadOptions = {
-    // passed through to szimek/signature_pad constructor
     minWidth: 5,
     canvasWidth: 500,
     canvasHeight: 300,
   };
 
-  public _signature: any = null;
+  _signature = "";
   signselection = "1";
-  public propagateChange: any;
+  public propagateChange: Event;
 
   filesign: Files[] = [
     {
@@ -63,10 +62,10 @@ export class PuntualpaySummaryComponent implements OnInit {
   sign = false;
   contribution = true;
   contributionvalue: string;
-  missingcontbn: any;
+  missingcontbn: number;
   noconbn = true;
   missgcontbn: string;
-  miss: any;
+  miss: string;
   checkflag: boolean;
   regularamount: number;
 
@@ -116,7 +115,7 @@ export class PuntualpaySummaryComponent implements OnInit {
     private punctualservice: PunctualpayServiceService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.punctualSrchDtlsResp = this.punctualservice.getPunctualPayResponse();
   }
 
@@ -160,7 +159,7 @@ export class PuntualpaySummaryComponent implements OnInit {
           "",
           "1.0-0",
           "fr"
-        );
+        ) as string;
 
         const amount = this.service.fn_gGetConfirmAmount();
 
@@ -205,27 +204,26 @@ export class PuntualpaySummaryComponent implements OnInit {
     });
   }
 
-  get signature(): any {
+  get signature() {
     return this._signature;
   }
 
-  set signature(value: any) {
+  set signature(value: string) {
     this._signature = value;
-    this.propagateChange(this.signature);
   }
 
-  public writeValue(value: any): void {
+  public writeValue(value: string) {
     if (!value) {
       return;
     }
     this._signature = value;
   }
 
-  public registerOnChange(fn: any): void {
+  public registerOnChange(fn: Event) {
     this.propagateChange = fn;
   }
 
-  public clear(): void {
+  public clear() {
     this.signature = "";
   }
 

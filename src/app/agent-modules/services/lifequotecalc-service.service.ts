@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { ValidatorFn, AbstractControl } from "@angular/forms";
+import { ValidatorFn, AbstractControl, ValidationErrors } from "@angular/forms";
 import { environment } from "src/environments/environment";
 import {
   LifeQuoteCalcRequest,
@@ -17,9 +17,9 @@ export class LifequotecalcServiceService {
 
   constructor(private http: HttpClient) {}
 
-  LifeQuoteCalc(vlue: LifeQuoteCalcRequest) {
+  LifeQuoteCalc(value: LifeQuoteCalcRequest) {
     const urls = environment.serverUrl + "api/Quote/CalcLifeQuote";
-    const response = this.http.post<LifeQuoteCalcResponseValues>(urls, vlue);
+    const response = this.http.post<LifeQuoteCalcResponseValues>(urls, value);
     return response;
   }
 
@@ -50,105 +50,71 @@ export class LifequotecalcServiceService {
     return this.lifeQuoteCalcResponseValues;
   }
 
-  greaterthantenthousandValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
-
+  greaterThanValidator(minValue: number, maxValue?: number): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
       const contbn: string = control.value;
       const contrbnvalue = contbn.replace(/\s/g, "");
 
-      if (Number(contrbnvalue) >= 10000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
+      const isInValid =
+        Number(contrbnvalue) < minValue ||
+        (maxValue !== undefined && Number(contrbnvalue) > maxValue);
 
-      return isInValid ? { greaterthantenthousand: isInValid } : {};
+      return isInValid ? { greaterthan: isInValid } : null;
     };
   }
 
-  greaterThanTenThousandValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
-
-      const contbn: string = control.value;
-      const contrbnvalue = contbn.replace(/\s/g, "");
-
-      if (Number(contrbnvalue) >= 10000 && Number(contrbnvalue) <= 15000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
-
-      return isInValid ? { greaterthantenthousand: isInValid } : {};
-    };
+  greaterthantenthousandValidator(): ValidatorFn {
+    return this.greaterThanValidator(10000);
   }
 
-  greaterThanFifteenThousandValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
+  greaterThanTenThousandValidator(): ValidatorFn {
+    return this.greaterThanValidator(10000, 15000);
+  }
 
+  greaterThanFifteenThousandValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
       const contbn2: string = control.value;
       const contrbnvalue2 = contbn2.replace(/\s/g, "");
 
-      if (Number(contrbnvalue2) >= 15000 && Number(contrbnvalue2) <= 25000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
+      const isInValid =
+        Number(contrbnvalue2) < 15000 || Number(contrbnvalue2) > 25000;
 
-      return isInValid ? { greaterthanfifteenthousand: isInValid } : {};
+      return isInValid ? { greaterthanfifteenthousand: true } : null;
     };
   }
 
-  greaterThanTwentyFiveThousandValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
-
+  greaterThanTwentyFiveThousandValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
       const contbn3: string = control.value;
       const contrbnvalue3 = contbn3.replace(/\s/g, "");
 
-      if (Number(contrbnvalue3) >= 25000 && Number(contrbnvalue3) <= 35000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
+      const isInValid =
+        Number(contrbnvalue3) < 25000 || Number(contrbnvalue3) > 35000;
 
-      return isInValid ? { greaterthantwentyfivethousand: isInValid } : {};
+      return isInValid ? { greaterthantwentyfivethousand: true } : null;
     };
   }
 
-  greaterThanThirtyFiveThousandValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
-
+  greaterThanThirtyFiveThousandValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
       const contbn4: string = control.value;
       const contrbnvalue4 = contbn4.replace(/\s/g, "");
 
-      if (Number(contrbnvalue4) >= 35000 && Number(contrbnvalue4) <= 50000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
+      const isInValid =
+        Number(contrbnvalue4) < 35000 || Number(contrbnvalue4) > 50000;
 
-      return isInValid ? { greaterthanthirtyfivethousand: isInValid } : {};
+      return isInValid ? { greaterthanthirtyfivethousand: true } : null;
     };
   }
 
-  greaterThanFiftyThousandValidator(): ValidatorFn | null {
-    return (control: AbstractControl): { [key: string]: any } => {
-      let isInValid = true;
-
+  greaterThanFiftyThousandValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
       const contbn5: string = control.value;
       const contrbnvalue5 = contbn5.replace(/\s/g, "");
 
-      if (Number(contrbnvalue5) >= 50000) {
-        isInValid = false;
-      } else {
-        isInValid = true;
-      }
+      const isInValid = Number(contrbnvalue5) < 50000;
 
-      return isInValid ? { greaterthanfiftyfivethousand: isInValid } : {};
+      return isInValid ? { greaterthanfiftyfivethousand: true } : null;
     };
   }
 }

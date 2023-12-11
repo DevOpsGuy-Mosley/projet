@@ -25,9 +25,9 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
   guranteesub = true;
   duratncontrt = true;
   optionsub = true;
-  Contractduration: any;
-  guaranteeSubscribed: any;
-  optionSubscribed: any;
+  Contractduration: string;
+  guaranteeSubscribed: string;
+  optionSubscribed: string;
   profilePolicyResp: ProfilePolicyResp;
   contactinfo: EditContactChangeInfo[] = [];
   editContractCustDtls: EditContractCustDtls = {
@@ -114,7 +114,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
     });
 
     this.profilePolicyResp.nonLifeMotorPolicies.mandatoryGuarantes.forEach(
-      element => {
+      (element) => {
         const guarantee = element.garantie;
         const k = guarantee.split(",");
         this.formContractInfo.patchValue({
@@ -144,7 +144,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
       editGuarantee.oldValue = "0";
     } else {
       this.profilePolicyResp.nonLifeMotorPolicies.mandatoryGuarantes.forEach(
-        element => {
+        (element) => {
           const guarantee = element.garantie;
           const k = guarantee.split(",");
           editGuarantee.oldValue = k.toString();

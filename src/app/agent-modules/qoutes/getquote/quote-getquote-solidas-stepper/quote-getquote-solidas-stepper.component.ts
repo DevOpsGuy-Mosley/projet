@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
-import { Router } from "@angular/router";
 import { QuoteGetquoteSolidasSubscriptionComponent } from "../quote-getquote-solidas-subscription/quote-getquote-solidas-subscription.component";
 import { QuoteGetquoteSolidasViewquoteComponent } from "../quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component";
 import { MessageService } from "primeng/api";
@@ -168,7 +167,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -181,7 +180,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     }
   }
 
-  CheckSubscpnValidity(data: any) {
+  CheckSubscpnValidity(data: boolean) {
     this.subscpnstatus = data;
   }
 
@@ -202,7 +201,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   async SaveQuote() {
     this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
-      await this.lifequotecalcservice.getSolidasSubDetails()!;
+      (await this.lifequotecalcservice.getSolidasSubDetails()) as LifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID ?? "";
@@ -210,7 +209,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq
       )
-    ).subscribe(async data => {
+    ).subscribe(async (data) => {
       this.isSubmitedLoading = false;
       this.saveLifeQuoteValuesResp = data;
       if (this.saveLifeQuoteValuesResp.apiStatus) {

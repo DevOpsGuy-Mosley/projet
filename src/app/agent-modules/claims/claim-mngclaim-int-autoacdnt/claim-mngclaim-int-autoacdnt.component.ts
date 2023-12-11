@@ -134,13 +134,14 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     this.dialog.open(ClaimMngclaimIntAutoacdntAddinjuredComponent);
   }
 
-  onChangeCrash(event: any) {
+  onChangeCrash(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -148,22 +149,23 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
     this.crashfile = tempfile;
     this.crash = tempfile.name;
   }
 
-  onChangeTechVisit(event: any) {
+  onChangeTechVisit(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -171,22 +173,24 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
     this.techvisitfile = tempfile;
     this.techvisit = tempfile.name;
   }
 
-  onChangeGreyCard(event: any) {
+  onChangeGreyCard(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
       name: "",
     };
-    const file = event.target.files[0];
+    const target = event.target as HTMLInputElement;
+    const file: File = (target.files as FileList)[0];
+
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -194,11 +198,11 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        event.target.files[0].name.split(".").pop().toUpperCase()
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
       ) || 0;
-    tempfile.name = event.target.files[0].name;
     this.greycardfile = tempfile;
     this.greycard = tempfile.name;
   }

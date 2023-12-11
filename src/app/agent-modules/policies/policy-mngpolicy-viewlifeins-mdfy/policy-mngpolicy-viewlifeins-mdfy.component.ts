@@ -19,11 +19,11 @@ export class PolicyMngpolicyViewlifeinsMdfyComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.modifylabel = this.agentpoliciesservice.getModifyId;
   }
 

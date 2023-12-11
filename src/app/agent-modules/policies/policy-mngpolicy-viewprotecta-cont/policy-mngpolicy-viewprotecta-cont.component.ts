@@ -16,7 +16,6 @@ export class PolicyMngpolicyViewprotectaContComponent {
   status = true;
   deathmodify = true;
   modify = true;
-  modifycontribn: any;
   periodicitymodify = true;
   statusbind = "";
   periodicitybind = "";

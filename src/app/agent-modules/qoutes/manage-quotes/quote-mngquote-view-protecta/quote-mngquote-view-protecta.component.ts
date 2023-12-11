@@ -90,8 +90,9 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
     private currencypipe: CurrencyPipe
   ) {}
 
-  ngOnInit(): void {
-    this.viewprotectaQuoteResp = this.quoteservice.getProtectaQuoteDetails()!;
+  ngOnInit() {
+    this.viewprotectaQuoteResp =
+      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
 
     let gender = "";
     if (

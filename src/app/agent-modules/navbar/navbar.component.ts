@@ -19,7 +19,7 @@ export class NavbarComponent implements OnInit {
 
   ngOnInit() {
     this.navService.currentMessage.subscribe(
-      message => (this.viewnavBtn = message)
+      (message) => (this.viewnavBtn = message)
     );
     this.paymentGuard = this.authService.getGuardFlagPayment;
   }

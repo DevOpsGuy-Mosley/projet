@@ -1,5 +1,4 @@
 import { faker } from "@faker-js/faker";
-import { customer } from "../models/user-modules";
 import { LeadsModels } from "&app/agent-modules/models/LeadsDS";
 
 export function createRandomLeadsList(): LeadsModels {

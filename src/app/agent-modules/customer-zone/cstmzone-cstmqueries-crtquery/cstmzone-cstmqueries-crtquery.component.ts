@@ -57,7 +57,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   submitaQueryResp: SubmitaQueryResp;
   hideRequired = true;
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder,
     private queryService: QueryServiceService,
     private messageService: MessageService,
@@ -91,7 +91,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     this.submitQueryReq.sLACategory = SLAMasterCategoryType.Information;
 
     (await this.queryService.SubmitQuery(this.submitQueryReq)).subscribe(
-      async data => {
+      async (data) => {
         this.submitaQueryResp = data;
         if (this.submitaQueryResp.apiStatus) {
           this.showTopCenter(

@@ -30,7 +30,7 @@ export class PunctualpayStepperComponent implements OnInit {
 
   contribution = false;
   chkflag = false;
-  contributionvalue: any;
+  contributionvalue: string;
   nocontribution: number;
   amt: string;
 
@@ -43,7 +43,7 @@ export class PunctualpayStepperComponent implements OnInit {
     this.punctualSrchDtlsResp = this.punctualservice.getPunctualPayResponse();
   }
 
-  CheckContribution(data: any) {
+  CheckContribution(data: boolean) {
     this.contribution = data;
   }
 
@@ -65,7 +65,7 @@ export class PunctualpayStepperComponent implements OnInit {
     }
   }
 
-  CheckAcceptFlag(data: any) {
+  CheckAcceptFlag(data: boolean) {
     this.chkflag = data;
   }
 

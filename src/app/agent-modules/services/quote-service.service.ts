@@ -65,38 +65,35 @@ export class QuoteServiceService {
     this.getAgentQuotes().subscribe();
   }
 
-  getAgentQuotes(params?: any) {
+  getAgentQuotes() {
     return this.apiService
-      ._get(`${this.quoteEndpoint}/GetAgentQuotes`, params)
+      ._get<QuoteDetailsResp>(`${this.quoteEndpoint}/GetAgentQuotes`)
       .pipe(
-        map((response: any) => response),
-        tap(agentQuotes => this.agentQuotesSuject.next(agentQuotes)),
-        catchError((error: any) => throwError(() => new Error(error)))
+        map((response) => response),
+        tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes))
       );
   }
 
   getAgentQuotesByStore(): Observable<QuoteDetailsResp> {
-    return this.agentQuotes$.pipe(map(agentQuotes => agentQuotes));
+    return this.agentQuotes$.pipe(map((agentQuotes) => agentQuotes));
   }
 
-  LifeQuotesView(values: ViewLifeQuotesReq): Observable<any> {
+  LifeQuotesView(values: ViewLifeQuotesReq): Observable<ViewLifeQuoteResp> {
     return this.apiService
-      ._post(`${this.quoteEndpoint}/ViewLifeQuotes`, values)
-      .pipe(
-        map((responses: any) => responses),
-        catchError(error => throwError(() => new Error(error)))
-      );
+      ._post<ViewLifeQuotesReq, ViewLifeQuoteResp>(
+        `${this.quoteEndpoint}/ViewLifeQuotes`,
+        values
+      )
+      .pipe(map((responses) => responses));
   }
 
-  viewProtectaQuotes(
-    values: ViewLifeQuotesReq
-  ): Observable<ViewprotectaQuoteResp> {
+  viewProtectaQuotes(values: ViewLifeQuotesReq) {
     return this.apiService
-      ._post(`${this.quoteEndpoint}/ViewProtectaQuotes`, values)
-      .pipe(
-        map((responses: any) => responses),
-        catchError(error => throwError(() => new Error(error)))
-      );
+      ._post<ViewLifeQuotesReq, ViewprotectaQuoteResp>(
+        `${this.quoteEndpoint}/ViewProtectaQuotes`,
+        values
+      )
+      .pipe(map((responses) => responses));
   }
 
   APAQuoteView(vlue: ViewLifeQuotesReq) {
@@ -127,8 +124,8 @@ export class QuoteServiceService {
     return this.apiService
       ._post(`${this.subscriptionEndpoint}/ConcludelifeSubscrption`, values)
       .pipe(
-        map((responses: any) => responses),
-        catchError(error => throwError(() => new Error(error)))
+        map((responses) => responses),
+        catchError((error) => throwError(() => new Error(error)))
       );
   }
 

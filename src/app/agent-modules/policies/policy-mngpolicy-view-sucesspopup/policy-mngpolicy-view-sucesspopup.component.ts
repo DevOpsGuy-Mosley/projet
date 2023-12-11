@@ -9,7 +9,7 @@ import { Router } from "@angular/router";
 })
 export class PolicyMngpolicyViewSucesspopupComponent {
   constructor(
-    public dialogRef: MatDialogRef<any>,
+    public dialogRef: MatDialogRef<unknown>,
     public router: Router
   ) {}
 

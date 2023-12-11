@@ -9,7 +9,6 @@ import {
 } from "../models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "../services/agentpolicies-service.service";
 import { TranslationService } from "&app/@core/utils";
-import { Router } from "@angular/router";
 
 interface Barchartoptions {
   barPercentage: number;
@@ -30,13 +29,41 @@ interface Barchartoptions {
   };
 }
 
+interface QuotationsCreated {
+  labels: string[];
+  datasets: [
+    {
+      data: number[];
+      backgroundColor: string[];
+      hoverBackgroundColor: string[];
+    },
+  ];
+}
+
+interface Datasets {
+  fill?: boolean;
+  borderColor?: string;
+  yAxisID?: string;
+  tension?: 0.4;
+  type?: string;
+  label: string;
+  backgroundColor?: string[];
+  data: number[];
+  Width?: number;
+}
+
+interface ChartData {
+  labels: string[];
+  datasets: Datasets[];
+}
+
 @Component({
   selector: "app-agent-dashboard",
   templateUrl: "./agent-dashboard.component.html",
   styleUrls: ["./agent-dashboard.component.scss"],
 })
 export class AgentDashboardComponent implements OnInit {
-  QuotationsCreatedData: any;
+  QuotationsCreatedData: QuotationsCreated;
 
   chartOptions: {
     plugins: {
@@ -48,9 +75,9 @@ export class AgentDashboardComponent implements OnInit {
   barchartoptions: Barchartoptions;
 
   subscription: Subscription;
-  PoliciessoldmonthlyStackedData: any;
-  QueriesRespondedStackedData: any;
-  PoliciessoldMultiAxisData: any;
+  PoliciessoldmonthlyStackedData: ChartData;
+  QueriesRespondedStackedData: ChartData;
+  PoliciessoldMultiAxisData: ChartData;
 
   agentDashBoardReq: AgentDashBoardReq = {
     year: "",
@@ -94,7 +121,7 @@ export class AgentDashboardComponent implements OnInit {
 
   csvstringResp: csvstringDashboardResp;
   paymentGuard = false;
-  date: any;
+  date: Date;
 
   constructor(
     private agentservice: AgentpoliciesServiceService,
@@ -118,7 +145,7 @@ export class AgentDashboardComponent implements OnInit {
   getAgentDashboardDetails() {
     this.agentservice
       .AgentDashboardDetails(this.agentDashBoardReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.agentDashBoardResp = data;
         if (this.agentDashBoardResp.apiStatus) {
           this.unpaid = this.agentDashBoardResp.agentTotalSavedPayInAgency;
@@ -223,6 +250,7 @@ export class AgentDashboardComponent implements OnInit {
         },
       ],
     };
+
     this.chartOptions = {
       plugins: {
         legend: {
@@ -434,7 +462,7 @@ export class AgentDashboardComponent implements OnInit {
 
     this.agentservice
       .DownloadCsv(this.CsvstringDashboardReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.csvstringResp = data;
         if (this.csvstringResp.apiStatus) {
           const blob = new Blob([this.csvstringResp.csvstring], {
@@ -458,7 +486,7 @@ export class AgentDashboardComponent implements OnInit {
 
     this.agentservice
       .DownloadCsv(this.CsvstringDashboardReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.csvstringResp = data;
         if (this.csvstringResp.apiStatus) {
           const blob = new Blob([this.csvstringResp.csvstring], {
@@ -484,7 +512,7 @@ export class AgentDashboardComponent implements OnInit {
 
     this.agentservice
       .DownloadCsv(this.CsvstringDashboardReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.csvstringResp = data;
         if (this.csvstringResp.apiStatus) {
           const blob = new Blob([this.csvstringResp.csvstring], {
@@ -499,5 +527,4 @@ export class AgentDashboardComponent implements OnInit {
         }
       });
   }
-  btnClaimDataDownload() {}
 }

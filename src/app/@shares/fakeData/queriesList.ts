@@ -1,5 +1,4 @@
 import { faker } from "@faker-js/faker";
-import { customer } from "../models/user-modules";
 import { QueriesDetails } from "&app/agent-modules/models/InfoServiceDS";
 
 export function createRandomQueriesDetails(): QueriesDetails {

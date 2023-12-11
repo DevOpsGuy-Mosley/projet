@@ -196,7 +196,7 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
   onView() {
     setTimeout(() => {
       this.lifeQuoteCalcResponseValues =
-        this.lifequotecalcservice.getEtudesSubDetails()!;
+        this.lifequotecalcservice.getEtudesSubDetails() as LifeQuoteCalcResponseValues;
 
       if (
         this.lifeQuoteCalcResponseValues.curntContr != 0 &&
@@ -707,7 +707,7 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
   async SaveQuote() {
     this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
-      await this.lifequotecalcservice.getEtudesSubDetails()!;
+      (await this.lifequotecalcservice.getEtudesSubDetails()) as LifeQuoteCalcResponseValues;
 
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
@@ -718,7 +718,7 @@ export class QuoteGetquoteEtudesViewquoteComponent implements OnInit {
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq
       )
-    ).subscribe(async data => {
+    ).subscribe(async (data) => {
       this.saveLifeQuoteValuesResp = data;
       this.isSubmitedLoading = true;
 

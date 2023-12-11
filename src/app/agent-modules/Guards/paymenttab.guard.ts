@@ -1,10 +1,5 @@
 import { Injectable } from "@angular/core";
-import {
-  ActivatedRouteSnapshot,
-  CanActivate,
-  RouterStateSnapshot,
-  UrlTree,
-} from "@angular/router";
+import { CanActivate, UrlTree } from "@angular/router";
 import { Observable } from "rxjs";
 import { AuthService } from "src/app/Service/auth.service";
 
@@ -13,10 +8,7 @@ import { AuthService } from "src/app/Service/auth.service";
 })
 export class PaymenttabGuard implements CanActivate {
   constructor(private authService: AuthService) {}
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot
-  ):
+  canActivate():
     | Observable<boolean | UrlTree>
     | Promise<boolean | UrlTree>
     | boolean
@@ -26,7 +18,5 @@ export class PaymenttabGuard implements CanActivate {
     } else {
       return false;
     }
-    //return true;
-    // return false;
   }
 }

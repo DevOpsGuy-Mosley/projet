@@ -3,6 +3,7 @@ import {
   Component,
   EventEmitter,
   Input,
+  OnDestroy,
   OnInit,
   Output,
   ViewChild,
@@ -25,7 +26,9 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
   styleUrls: ["./quote-getquote-solidas-subscription.component.scss"],
   providers: [DatePipe, ValidateDateOfBirthService],
 })
-export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
+export class QuoteGetquoteSolidasSubscriptionComponent
+  implements OnInit, OnDestroy
+{
   @ViewChild(QuoteGetquoteSolidasViewquoteComponent)
   childquoteGetquoteSolidasViewquote: QuoteGetquoteSolidasViewquoteComponent;
   @Output() inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
@@ -44,7 +47,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
   maxDate1: Date = new Date();
   minDate: Date;
   maxDate: Date;
-  contributionvalue: any;
+  contributionvalue: number;
   lifeQuoteCalcinputsobj: LifeQuoteCalcinputs = {
     gender: 0,
     subscriptionType: 0,
@@ -66,7 +69,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues;
 
   customerdob = "";
-  customdob: any;
+  customdob: string;
   dobcustomer = false;
   dobfounddob1formcontrol = false;
 
@@ -107,7 +110,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
         this.customdob = this.datepipe.transform(
           this.customerdob,
           "dd-MM-yyyy"
-        );
+        ) as string;
         this.dobfounddob1formcontrol = true;
         this.formSolidasSubscription.patchValue({
           dob1FormControl: this.customdob,
@@ -144,7 +147,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
       ?.setValidators([Validators.required]);
     this.formSolidasSubscription.updateValueAndValidity();
 
-    this.formSolidasSubscription.valueChanges.subscribe(selectedValue => {
+    this.formSolidasSubscription.valueChanges.subscribe(() => {
       if (this.formSolidasSubscription.valid) {
         this.inputChanged.emit(true);
       } else {
@@ -160,7 +163,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
     const maxDate1 = new Date();
     this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
 
-    this.formSolidasSubscription.valueChanges.subscribe(form => {
+    this.formSolidasSubscription.valueChanges.subscribe((form) => {
       if (form.initcontrbtn1FormControl) {
         this.formSolidasSubscription.patchValue(
           {
@@ -256,7 +259,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
     this.CustomerService.setnavigatio("getquote");
   }
 
-  onChange(value: any) {
+  onChange(value: { value: string }) {
     this.quotationselection = value.value;
 
     if (this.formSolidasSubscription.valid) {
@@ -526,7 +529,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
     }
   }
 
-  onDeathChange(value: any) {
+  onDeathChange(value: string) {
     if (this.formSolidasSubscription.valid) {
       this.inputChanged.emit(true);
     } else {
@@ -969,7 +972,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
         ?.updateValueAndValidity();
     }
   }
-  onContbn(value: any) {
+  onContbn(value: string) {
     this.contributionvalue = Number(value.replace(/[^0-9]+/g, ""));
     if (this.contributionvalue < this.mincontbnlimit) {
       alert(
@@ -1102,7 +1105,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent implements OnInit {
     }
     (
       await this.lifequotecalcservice.LifeQuoteCalc(this.lifeQuoteCalcRequest)
-    ).subscribe(async data => {
+    ).subscribe(async (data) => {
       this.lifeQuoteCalcResponseValues = data;
       if (this.lifeQuoteCalcResponseValues.apiStatus) {
         await this.lifequotecalcservice.setSolidasSubDetails(

@@ -21,8 +21,9 @@ export class ClaimMngclaimInitactiveContComponent {
 
   constructor(private formBuilder: FormBuilder) {}
 
-  onChange(event: any) {
-    this.file = event.target.files[0];
+  onChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.file = (target.files as FileList)[0];
     this.filename = this.file.name;
   }
 }

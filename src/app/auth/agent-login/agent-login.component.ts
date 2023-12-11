@@ -11,7 +11,6 @@ import {
 import { AuthService } from "../../Service/auth.service";
 import { MessageService } from "primeng/api";
 import { TranslationService } from "src/app/@core/utils";
-import { UserService } from "&app/@core/services/user-service";
 
 @Component({
   selector: "app-agent-login",

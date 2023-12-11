@@ -1,20 +1,10 @@
-import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import {
   CustomerDetails,
   TransfertCustomerDTO,
 } from "../models/AgentPoliciesDS";
 import { CustomerReq, CustomerResp } from "../models/CustomerDS";
-import {
-  BehaviorSubject,
-  Observable,
-  catchError,
-  map,
-  shareReplay,
-  take,
-  tap,
-  throwError,
-} from "rxjs";
+import { BehaviorSubject, Observable, map, shareReplay, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { CustomerDTO } from "&app/@shares/models/customer";
 
@@ -28,8 +18,8 @@ export class CustomerServiceService {
 
   dob = "";
   id = "";
-  leaddob: any = undefined;
-  mail: any = undefined;
+  leaddob = "";
+  mail = "";
 
   customersSuject = new BehaviorSubject<CustomerDetails[]>([]);
   customers$: Observable<CustomerDetails[]> =
@@ -41,27 +31,25 @@ export class CustomerServiceService {
     this.getCustomers().subscribe();
   }
 
-  getCustomers(params?: any): Observable<CustomerDetails[]> {
+  getCustomers(): Observable<CustomerDetails[]> {
     return this.apiService
-      ._get(`${this.agentEndpoint}/GetCustomers`, params)
+      ._get<CustomerDetails[]>(`${this.agentEndpoint}/GetCustomers`)
       .pipe(
-        map((response: any) => response),
-        tap(customers => this.customersSuject.next(customers)),
-        shareReplay(),
-        catchError((error: any) => throwError(() => new Error(error)))
+        map((response) => response),
+        tap((customers) => this.customersSuject.next(customers)),
+        shareReplay()
       );
   }
 
   getCustomersByStore(): Observable<CustomerDetails[]> {
-    return this.customers$.pipe(map(customers => customers));
+    return this.customers$.pipe(map((customers) => customers));
   }
 
   postCustomer(newCustomer: CustomerDTO) {
     return this.apiService
       ._post(`${this.customerEndpoint}/AddCustomer`, newCustomer)
       .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error))),
+        map((responses) => responses),
         shareReplay()
       );
   }
@@ -70,8 +58,7 @@ export class CustomerServiceService {
     return this.apiService
       ._put(`${this.customerEndpoint}/UpdateCustomer`, newCustomer)
       .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error))),
+        map((responses) => responses),
         shareReplay()
       );
   }
@@ -80,19 +67,18 @@ export class CustomerServiceService {
     return this.apiService
       ._put(`${this.customerEndpoint}/TransfertCustomer`, newCustomer)
       .pipe(
-        map(responses => responses),
-        catchError(error => throwError(() => new Error(error))),
+        map((responses) => responses),
         shareReplay()
       );
   }
 
-  getCustomerDetails(params: CustomerReq): Observable<CustomerResp> {
+  getCustomerDetails(params: CustomerReq) {
     return this.apiService
-      ._post(`${this.customerEndpoint}/GetCustomerDetails`, params)
-      .pipe(
-        map((responses: any) => responses),
-        catchError(error => throwError(() => new Error(error)))
-      );
+      ._post<CustomerReq, CustomerResp>(
+        `${this.customerEndpoint}/GetCustomerDetails`,
+        params
+      )
+      .pipe(map((responses) => responses));
   }
 
   setDob(data: string) {

@@ -21,7 +21,7 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     public datepipe: DatePipe,
-    private dialog: MatDialogRef<any>,
+    private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService
   ) {}
   fgContractModify = this.formBuilder.group({
@@ -32,18 +32,15 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
     ddnGuarantees: new FormControl(""),
   });
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
     this.optionsub = JSON.parse(sessionStorage.getItem("optionsub") || "");
-    console.log("optionsub", this.optionsub);
     this.duratncontrt = JSON.parse(
       sessionStorage.getItem("duratncontrt") || ""
     );
-    console.log("duratncontrt", this.duratncontrt);
     this.guranteesub = JSON.parse(sessionStorage.getItem("guranteesub") || "");
-    console.log("guranteesub", this.guranteesub);
 
     this.fgContractModify.patchValue({
       ddnOption: this.profilePolicyResp.nonLifeMotorPolicies.formula,
@@ -52,7 +49,7 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
     });
 
     this.profilePolicyResp.nonLifeMotorPolicies.mandatoryGuarantes.forEach(
-      element => {
+      (element) => {
         const guarantee = element.garantie;
         const k = guarantee.split(",");
         this.fgContractModify.patchValue({

@@ -41,9 +41,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent
   contractselection: string;
   hideRequired = true;
   ngSelect = "No";
-  currencyvalidation: any;
   customerdob = "";
-  customdob: any;
+  customdob: string;
   dobcustomer = false;
 
   minDate: Date;
@@ -110,7 +109,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         this.customdob = this.datepipe.transform(
           this.customerdob,
           "dd-MM-yyyy"
-        );
+        ) as string;
         this.dobfounddobformcontrol = true;
         this.subscriptionEtudesForms?.patchValue({
           dobFormControl: this.customdob,
@@ -131,7 +130,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
   }
 
   handleInitialFormValues() {
-    this.subscriptionEtudesForms?.valueChanges.subscribe(form => {
+    this.subscriptionEtudesForms?.valueChanges.subscribe((form) => {
       if (form.initcontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
@@ -240,7 +239,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
     this.maxDate1.setFullYear(maxDate.getFullYear() - 18);
   }
 
-  handleSimulationTyepCheckout(value: any) {
+  handleSimulationTyepCheckout(value: { value: string }) {
     this.isTermSavings = value.value !== "CONTRIBUTION";
 
     if (this.subscriptionEtudesForms?.valid) {
@@ -647,7 +646,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
 
     this.lifequotecalcservice
       .LifeQuoteCalc(this.lifeQuoteCalcRequest)
-      .subscribe(data => {
+      .subscribe((data) => {
         this.lifeQuoteCalcResponseValues = data;
         if (this.lifeQuoteCalcResponseValues.apiStatus) {
           this.lifequotecalcservice.setEtudesSubDetails(

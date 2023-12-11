@@ -35,7 +35,6 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
   public signaturePadOptions: NgSignaturePadOptions = {
-    // passed through to szimek/signature_pad constructor
     minWidth: 5,
     canvasWidth: 500,
     canvasHeight: 300,
@@ -68,9 +67,9 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
 
   editContractResponseInfo: EditContractResponseInfo;
 
-  public _signature: any = null;
+  public _signature = "";
   sign = false;
-  public propagateChange: any;
+  public propagateChange: Event;
 
   filesign: Files[] = [
     {
@@ -136,7 +135,7 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
     private updateservice: PolicyUpdateServiceService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.mail = sessionStorage.getItem("viewemail") || "";
     this.pdt = sessionStorage.getItem("productName") || "";
     this.policyno = this.agentpoliciesservice.getContractNum();
@@ -204,27 +203,27 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
     this.EditEvent.emit(3);
   }
 
-  get signature(): any {
+  get signature() {
     return this._signature;
   }
 
-  set signature(value: any) {
+  set signature(value: string) {
     this._signature = value;
-    this.propagateChange(this.signature);
+    // this.propagateChange(this.signature);
   }
 
-  public writeValue(value: any): void {
+  public writeValue(value: string) {
     if (!value) {
       return;
     }
     this._signature = value;
   }
 
-  public registerOnChange(fn: any): void {
+  public registerOnChange(fn: Event) {
     this.propagateChange = fn;
   }
 
-  public clear(): void {
+  public clear() {
     this.signature = "";
   }
 
@@ -278,7 +277,7 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
 
     this.updateservice
       .UpdateLifePolicy(this.editContractReq)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.editContractResponseInfo = data;
         if (this.editContractResponseInfo.apistatus) {
           this.dialog.open(PolicyMngpolicyViewSucesspopupComponent);

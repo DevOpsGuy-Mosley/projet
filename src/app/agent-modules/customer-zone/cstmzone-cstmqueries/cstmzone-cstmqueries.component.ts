@@ -60,7 +60,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
 
     this.infoservice
       .QueriesList(this.queriesListParam)
-      .subscribe(async data => {
+      .subscribe(async (data) => {
         this.queriesDetailsRep = data;
         this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
         this.searchqueriesDetails = this.queriesDetails;
@@ -73,12 +73,12 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
       });
   }
 
-  chkShowall(chkshowall: any) {
+  chkShowall(chkshowall: boolean) {
     if (chkshowall === true) {
       this.queriesListParam.date = "";
       this.infoservice
         .QueriesList(this.queriesListParam)
-        .subscribe(async data => {
+        .subscribe(async (data) => {
           this.queriesDetailsRep = data;
 
           this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;

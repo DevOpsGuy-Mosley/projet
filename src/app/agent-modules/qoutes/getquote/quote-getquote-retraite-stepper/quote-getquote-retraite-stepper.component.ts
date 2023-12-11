@@ -169,13 +169,13 @@ export class QuoteGetquoteRetraiteStepperComponent
     private dialog: MatDialog
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getCustomerSubscript();
     this.onQuoteCreating();
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -188,8 +188,8 @@ export class QuoteGetquoteRetraiteStepperComponent
     }
   }
 
-  aftersubmit(data: any) {
-    if (data == true) {
+  aftersubmit(data: boolean) {
+    if (data === true) {
       this.childquoteGetquoteRetraiteViewquote.onView();
       setTimeout(() => {
         this.myStepper.selectedIndex = 1;
@@ -198,7 +198,7 @@ export class QuoteGetquoteRetraiteStepperComponent
   }
 
   async submitsubscription() {
-    if (this.retage == false) {
+    if (this.retage === false) {
       alert("Minimum duration of the contract is 5 years");
     } else if (this.childquoteGetquoteRetraiteSubscription) {
       await this.childquoteGetquoteRetraiteSubscription.onSubmit();
@@ -209,14 +209,14 @@ export class QuoteGetquoteRetraiteStepperComponent
     this.retage = retage;
   }
 
-  CheckSubscpnValidity(data: any) {
+  CheckSubscpnValidity(data: boolean) {
     this.subscpnstatus = data;
   }
 
   async SaveQuote() {
     this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
-      await this.lifequotecalcservice.getRetraiteSubDetails()!;
+      (await this.lifequotecalcservice.getRetraiteSubDetails()) as LifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID ?? "";
@@ -224,7 +224,7 @@ export class QuoteGetquoteRetraiteStepperComponent
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq
       )
-    ).subscribe(async data => {
+    ).subscribe(async (data) => {
       this.saveLifeQuoteValuesResp = data;
       this.isSubmitedLoading = false;
 
@@ -241,10 +241,10 @@ export class QuoteGetquoteRetraiteStepperComponent
     });
   }
 
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
-      severity: "success",
+      severity: severity,
       summary: summary,
       detail: detail,
       life: 3000,

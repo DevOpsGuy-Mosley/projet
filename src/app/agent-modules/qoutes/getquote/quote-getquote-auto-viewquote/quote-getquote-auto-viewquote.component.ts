@@ -286,7 +286,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
   totalAmount = 0;
   currentPremiumTotalPayer = 0;
   slctedSubscrptionRadioBtn = "2";
-  slctedAssitanceRadioBtn: any;
+  slctedAssitanceRadioBtn: string;
   autoCalculation = false;
   devisMotorcycle: DevisMotorcycle = {
     bonus: "",
@@ -332,7 +332,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     private customerShareService: CustomerShareService
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.onView();
     this.getCustomerSubscript();
     this.onQuoteCreating();
@@ -347,7 +347,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe(currentCustomer => {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
@@ -426,7 +426,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     this.currentAddedAcessoryAmount = 0;
   }
 
-  SubcrptionFormulaChange(event: any) {
+  SubcrptionFormulaChange(event: { value: string }) {
     this.TotalValuseSlected.totalAFPobligatoire = false;
     this.TotalValuseSlected.totalAnticipatedAppealobligatoire = false;
     this.TotalValuseSlected.totalBrokenGlassobligatoire = false;
@@ -490,7 +490,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     }
   }
 
-  SubcrptionFormulaAssitanceChange(event: any) {
+  SubcrptionFormulaAssitanceChange(event: { value: string }) {
     this.slctedAssitanceRadioBtn = event.value;
     if (event.value === "1") {
       this.asstandEqSelected.asstnceSelectedType = MotorAssistanceType.Rescue;
@@ -525,31 +525,31 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       return this.totalValueAssitance.totalRescueamount;
     }
   }
-  chckBoxFireChange(event: any) {
+  chckBoxFireChange(event: { checked: boolean }) {
     this.garantiesSelected.fire = event.checked;
     this.CalculateTotalAmount();
   }
-  chckTheftChange(event: any) {
+  chckTheftChange(event: { checked: boolean }) {
     this.garantiesSelected.theft = event.checked;
     this.CalculateTotalAmount();
   }
-  chckDamageAccidentChange(event: any) {
+  chckDamageAccidentChange(event: { checked: boolean }) {
     this.garantiesSelected.damageFromAccidents = event.checked;
     this.CalculateTotalAmount();
   }
-  chckBrokenGlassChange(event: any) {
+  chckBrokenGlassChange(event: { checked: boolean }) {
     this.garantiesSelected.brokenGlass = event.checked;
     this.CalculateTotalAmount();
   }
-  chckAnticipatedAppealChange(event: any) {
+  chckAnticipatedAppealChange(event: { checked: boolean }) {
     this.garantiesSelected.anticipatedAppeal = event.checked;
     this.CalculateTotalAmount();
   }
-  chckAFPChange(event: any) {
+  chckAFPChange(event: { checked: boolean }) {
     this.garantiesSelected.aFPTwin = event.checked;
     this.CalculateTotalAmount();
   }
-  chckSDAcesoChange(event: any) {
+  chckSDAcesoChange(event: { checked: boolean }) {
     this.garantiesSelected.sDAccessoryFlight = event.checked;
     this.CalculateTotalAmount();
   }
@@ -660,7 +660,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       this.saveMotorQutationReq.customerEmail = this.customer.emailID || "";
       (
         await this.QuoteCalcAutoService.AutoQuoteSave(this.saveMotorQutationReq)
-      ).subscribe(async data => {
+      ).subscribe(async (data) => {
         this.saveAutoQuoteCalcValuesResp = data;
         if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
           this.customerShareService.setCustomer({
@@ -687,7 +687,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
         await this.QuoteCalcAutoService.MotorcycleQuoteSave(
           this.saveMotorcycleQutationReq
         )
-      ).subscribe(async data => {
+      ).subscribe(async (data) => {
         this.saveAutoQuoteCalcValuesResp = data;
         if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
           this.dialog.open(QuoteGetquoteSuccesspopupComponent);

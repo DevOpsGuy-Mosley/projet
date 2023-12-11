@@ -10,10 +10,11 @@ export class PolicyMngpolicyViewvhclModifyComponent {
   filename = "Sélectionnez le fichier";
   file: File;
   hideRequired = true;
-  constructor(private dialog: MatDialogRef<any>) {}
+  constructor(private dialog: MatDialogRef<unknown>) {}
 
-  onChange(event: any) {
-    this.file = event.target.files[0];
+  onChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.file = (target.files as FileList)[0];
     this.filename = this.file.name;
   }
 
