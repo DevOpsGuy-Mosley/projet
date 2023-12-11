@@ -1,55 +1,37 @@
 <p-toast position="top-center" key="tc"></p-toast>
-<div style="margin-top: 15px"></div>
-<mat-horizontal-stepper
-  #stepper
-  style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
-  <mat-step label="{{ 'Sub_modl' | translate }}">
-    <app-quote-getquote-retraite-subscription
-      (aftersubmit)="aftersubmit($event)"
-      (RetAgeValidation)="onRetAgeValidation($event)"
-      (inputChanged)="CheckSubscpnValidity($event)">
-    </app-quote-getquote-retraite-subscription>
-    <div class="row m-0 flex-fill justify-content-end">
-      <button
-        *ngIf="this.retage === true && this.subscpnstatus === true"
-        mat-flat-button
-        class="nextbtn col-md-1"
-        style="margin-top: 5%"
-        (click)="submitsubscription()">
-        {{ "next" | translate }}
-      </button>
-    </div>
-  </mat-step>
+<form class="form-container" id="regForm" [formGroup]="quoteRetraiteForm">
+  <mat-horizontal-stepper
+    linear
+    #stepper
+    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+    <mat-step
+        formGroupName="customerEtudesForms"
+        [stepControl]="quoteRetraiteForm.get('customerEtudesForms')!">
+        <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
+        <app-quote-customer-stepper
+          [quoteEtudeForm]="quoteRetraiteForm"
+          [customer]="customer"></app-quote-customer-stepper>
+      </mat-step>
 
-  <mat-step label="{{ 'view_quot' | translate }}">
-    <app-quote-getquote-retraite-viewquote></app-quote-getquote-retraite-viewquote>
-    <div class="row m-0 flex-fill justify-content-end">
-      <button
-        mat-flat-button
-        matStepperPrevious
-        class="previousbtnview col-md-1"
-        style="margin-top: 5%">
-        {{ "previs" | translate }}
-      </button>
-      <!-- <button
-        mat-flat-button
-        type="submit"
-        *ngIf="this.quote == true"
-        class="savebtn col-md-1"
-        style="margin-top: 5%"
-        (click)="SaveQuote()"
-      >
-        {{ "save" | translate }}
-      </button> -->
-      <button
-        mat-flat-button
-        type="submit"
-        class="savebtn col-md-1"
-        style="margin-top: 5%"
-        (click)="SaveQuote()"
-        [class.spinner]="isSubmitedLoading">
-        {{ "save" | translate }}
-      </button>
-    </div>
-  </mat-step>
-</mat-horizontal-stepper>
+    <mat-step 
+    formGroupName="retraiteSubscriptionForms"
+    [stepControl]="quoteRetraiteForm.get('retraiteSubscriptionForms')!"
+    label="{{ 'Sub_modl' | translate }}">
+      <app-quote-getquote-retraite-subscription
+      [quoteRetraiteForm]="quoteRetraiteForm"
+        (aftersubmit)="aftersubmit($event)">
+      </app-quote-getquote-retraite-subscription>
+    </mat-step>
+  
+    <mat-step 
+    formGroupName="retraiteViewQuoteForms"
+    [stepControl]="quoteRetraiteForm.get('retraiteViewQuoteForms')!"
+    label="{{ 'view_quot' | translate }}">
+      <app-quote-getquote-retraite-viewquote
+      [quoteRetraiteForm]="quoteRetraiteForm"
+      [customer]="customer"
+      ></app-quote-getquote-retraite-viewquote>
+    </mat-step>
+  </mat-horizontal-stepper>
+  
+</form>

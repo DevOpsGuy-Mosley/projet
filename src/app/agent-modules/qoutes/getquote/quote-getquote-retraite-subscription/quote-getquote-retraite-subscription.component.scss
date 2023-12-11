@@ -48,3 +48,36 @@
     -moz-appearance: textfield;
   }
 }
+
+.previousbtnview {
+  background-color: #017d8c;
+  color: white;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+  margin-right: 1.5em;
+}
+
+.nextbtn {
+  background-color: #017d8c;
+  color: white;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+}
+
+.spinner:before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  border-top-color: #000000;
+  animation: spinner 0.8s linear infinite;
+}

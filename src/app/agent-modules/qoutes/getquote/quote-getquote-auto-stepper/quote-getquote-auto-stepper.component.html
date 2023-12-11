@@ -1,54 +1,34 @@
 <!-- <div *ngIf="this.insurerDetailsResp!=null"> -->
 <div style="margin-top: 15px"></div>
-<mat-horizontal-stepper
-  #stepper
-  style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
-  <mat-step label="{{ 'Sub_modl' | translate }}">
-    <app-quote-getquote-auto-subscription
-      (aftersubmit)="aftersubmit($event)"
-      (inputChanged)="
-        CheckSubscpnValidity($event)
-      "></app-quote-getquote-auto-subscription>
-    <div class="row m-0 flex-fill justify-content-end">
-      <button
-        mat-flat-button
-        *ngIf="this.subscpnstatus === true"
-        class="nextbtn col-md-1"
-        style="margin-top: 5%"
-        (click)="SubmitSubscptn()">
-        {{ "next" | translate }}
-      </button>
-      <button
-        mat-flat-button
-        *ngIf="!this.subscpnstatus"
-        class="nextbtn col-md-1"
-        style="margin-top: 5%"
-        (click)="SubmitSubscptn()">
-        {{ "next" | translate }}
-      </button>
-    </div>
+<form class="form-container" id="regForm" [formGroup]="quoteAutoForms">
+  <mat-horizontal-stepper
+  linear
+    #stepper
+    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+    <mat-step
+    formGroupName="customerEtudesForms"
+    [stepControl]="quoteAutoForms.get('customerEtudesForms')!">
+    <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
+    <app-quote-customer-stepper
+      [quoteEtudeForm]="quoteAutoForms"
+      [customer]="customer"></app-quote-customer-stepper>
   </mat-step>
-  <mat-step label="{{ 'view_quot' | translate }}">
-    <app-quote-getquote-auto-viewquote></app-quote-getquote-auto-viewquote>
-    <div class="row m-0 flex-fill justify-content-end">
-      <button
-        mat-flat-button
-        matStepperPrevious
-        class="previousbtnview col-md-1"
-        style="margin-top: 5%">
-        {{ "previs" | translate }}
-      </button>
-      <button
-        mat-flat-button
-        type="submit"
-        class="savebtn col-md-1"
-        style="margin-top: 5%"
-        [class.spinner]="isSubmitedLoading"
-        (click)="SaveQuote()">
-        {{ "save" | translate }}
-      </button>
-      <!-- <button mat-flat-button type="submit" class="savesharebtn col-md-1" style="margin-top: 5%;">{{'save_share' | translate}}</button> -->
-    </div>
-  </mat-step>
-</mat-horizontal-stepper>
+
+    <mat-step 
+    formGroupName="autoSubscriptionForms"
+    [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
+    label="{{ 'Sub_modl' | translate }}">
+      <app-quote-getquote-auto-subscription
+      [quoteAutoForms]="quoteAutoForms"
+        (aftersubmit)="aftersubmit($event)"
+        (inputChanged)="
+          CheckSubscpnValidity($event)
+        "></app-quote-getquote-auto-subscription>
+    </mat-step>
+
+    <mat-step label="{{ 'view_quot' | translate }}">
+      <app-quote-getquote-auto-viewquote></app-quote-getquote-auto-viewquote>
+    </mat-step>
+  </mat-horizontal-stepper>
+</form>
 <!-- </div> -->
