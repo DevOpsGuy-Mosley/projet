@@ -8,7 +8,7 @@ import {
   Output,
   ViewChild,
 } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { FormGroup, Validators } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { QuoteGetquoteSolidasViewquoteComponent } from "../quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component";
 import {
@@ -73,24 +73,26 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   dobcustomer = false;
   dobfounddob1formcontrol = false;
 
-  formSolidasSubscription: FormGroup;
+  @Input() quoteSolidasForm: FormGroup;
+  solidasSubscriptionforms: FormGroup;
 
   dobform: boolean;
 
   constructor(
     private CustomerService: CustomerServiceService,
-    private formBuilder: FormBuilder,
     private lifequotecalcservice: LifequotecalcServiceService,
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    public validateDateOfBirthService: ValidateDateOfBirthService
+    public validateDateOfBirthService: ValidateDateOfBirthService,
   ) {
     this.dateAdapter.setLocale("en-GB");
-    this.handleSolidasSubscriptionForm();
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
+    this.solidasSubscriptionforms = this.quoteSolidasForm.get(
+      "formSolidasSubscription",
+    ) as FormGroup;
     if (this.CustomerService.getnavigation === "lead") {
       if (
         this.CustomerService.getLeadDob() === null ||
@@ -99,7 +101,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         this.dobfounddob1formcontrol = false;
       } else {
         this.dobfounddob1formcontrol = true;
-        this.formSolidasSubscription.patchValue({
+        this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue({
           dob1FormControl: this.customdob,
           dob2FormControl: this.customdob,
         });
@@ -109,10 +111,10 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       if (this.customerdob != null) {
         this.customdob = this.datepipe.transform(
           this.customerdob,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ) as string;
         this.dobfounddob1formcontrol = true;
-        this.formSolidasSubscription.patchValue({
+        this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue({
           dob1FormControl: this.customdob,
           dob2FormControl: this.customdob,
         });
@@ -121,39 +123,49 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       }
     } else {
       this.dobfounddob1formcontrol = false;
-      this.formSolidasSubscription.patchValue({
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue({
         dob1FormControl: "",
         dob2FormControl: "",
       });
     }
 
-    this.formSolidasSubscription
-      .get("gender1FormControl")
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.get("gender1FormControl")
       ?.setValidators([Validators.required]);
-    this.formSolidasSubscription
-      .get("dob1FormControl")
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.get("dob1FormControl")
       ?.setValidators([Validators.required]);
-    this.formSolidasSubscription
-      .get("contlength1FormControl")
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.get("contlength1FormControl")
       ?.setValidators([Validators.required]);
-    this.formSolidasSubscription
-      .get("death1FormControl")
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.get("death1FormControl")
       ?.setValidators([Validators.required]);
-    this.formSolidasSubscription
-      .get("exstsolidasFormControl")
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.get("exstsolidasFormControl")
       ?.setValidators([Validators.required]);
-    this.formSolidasSubscription
-      .get("contrbtndate1FormControl")
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.get("contrbtndate1FormControl")
       ?.setValidators([Validators.required]);
-    this.formSolidasSubscription.updateValueAndValidity();
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.updateValueAndValidity();
 
-    this.formSolidasSubscription.valueChanges.subscribe(() => {
-      if (this.formSolidasSubscription.valid) {
-        this.inputChanged.emit(true);
-      } else {
-        this.inputChanged.emit(false);
-      }
-    });
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.valueChanges.subscribe(() => {
+        if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+          this.inputChanged.emit(true);
+        } else {
+          this.inputChanged.emit(false);
+        }
+      });
 
     this.minDate = new Date();
     this.maxDate = new Date();
@@ -163,97 +175,99 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     const maxDate1 = new Date();
     this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
 
-    this.formSolidasSubscription.valueChanges.subscribe((form) => {
-      if (form.initcontrbtn1FormControl) {
-        this.formSolidasSubscription.patchValue(
-          {
-            initcontrbtn1FormControl: this.currencypipe.transform(
-              form.initcontrbtn1FormControl.replace(/\D/g, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr"
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.valueChanges.subscribe((form) => {
+        if (form.initcontrbtn1FormControl) {
+          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+            {
+              initcontrbtn1FormControl: this.currencypipe.transform(
+                form.initcontrbtn1FormControl.replace(/\D/g, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr",
+              ),
+            },
+            { emitEvent: false },
+          );
+        }
 
-      if (form.currentcontrbtnFormControl) {
-        this.formSolidasSubscription.patchValue(
-          {
-            currentcontrbtnFormControl: this.currencypipe.transform(
-              form.currentcontrbtnFormControl.replace(/\D/g, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr"
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
+        if (form.currentcontrbtnFormControl) {
+          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+            {
+              currentcontrbtnFormControl: this.currencypipe.transform(
+                form.currentcontrbtnFormControl.replace(/\D/g, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr",
+              ),
+            },
+            { emitEvent: false },
+          );
+        }
 
-      if (form.newcontrbtnFormControl) {
-        this.formSolidasSubscription.patchValue(
-          {
-            newcontrbtnFormControl: this.currencypipe.transform(
-              form.newcontrbtnFormControl.replace(/\D/g, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr"
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
+        if (form.newcontrbtnFormControl) {
+          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+            {
+              newcontrbtnFormControl: this.currencypipe.transform(
+                form.newcontrbtnFormControl.replace(/\D/g, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr",
+              ),
+            },
+            { emitEvent: false },
+          );
+        }
 
-      if (form.monthlycontrbtnFormControl) {
-        this.formSolidasSubscription.patchValue(
-          {
-            monthlycontrbtnFormControl: this.currencypipe.transform(
-              form.monthlycontrbtnFormControl.replace(/\D/g, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr"
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
+        if (form.monthlycontrbtnFormControl) {
+          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+            {
+              monthlycontrbtnFormControl: this.currencypipe.transform(
+                form.monthlycontrbtnFormControl.replace(/\D/g, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr",
+              ),
+            },
+            { emitEvent: false },
+          );
+        }
 
-      if (form.initcontrbtn2FormControl) {
-        this.formSolidasSubscription.patchValue(
-          {
-            initcontrbtn2FormControl: this.currencypipe.transform(
-              form.initcontrbtn2FormControl.replace(/\D/g, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr"
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
+        if (form.initcontrbtn2FormControl) {
+          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+            {
+              initcontrbtn2FormControl: this.currencypipe.transform(
+                form.initcontrbtn2FormControl.replace(/\D/g, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr",
+              ),
+            },
+            { emitEvent: false },
+          );
+        }
 
-      if (form.termsvgFormControl) {
-        this.formSolidasSubscription.patchValue(
-          {
-            termsvgFormControl: this.currencypipe.transform(
-              form.termsvgFormControl.replace(/\D/g, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr"
-            ),
-          },
-          { emitEvent: false }
-        );
-      }
-    });
+        if (form.termsvgFormControl) {
+          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+            {
+              termsvgFormControl: this.currencypipe.transform(
+                form.termsvgFormControl.replace(/\D/g, ""),
+                "CAD",
+                "",
+                "1.0-0",
+                "fr",
+              ),
+            },
+            { emitEvent: false },
+          );
+        }
+      });
   }
   ngOnDestroy() {
     this.CustomerService.setnavigatio("getquote");
@@ -262,238 +276,300 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   onChange(value: { value: string }) {
     this.quotationselection = value.value;
 
-    if (this.formSolidasSubscription.valid) {
+    if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
       this.inputChanged.emit(true);
     } else {
       this.inputChanged.emit(false);
     }
 
-    this.formSolidasSubscription.valueChanges.subscribe(() => {
-      if (this.formSolidasSubscription.valid) {
-        this.inputChanged.emit(true);
-      } else {
-        this.inputChanged.emit(false);
-      }
-    });
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.valueChanges.subscribe(() => {
+        if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+          this.inputChanged.emit(true);
+        } else {
+          this.inputChanged.emit(false);
+        }
+      });
 
     if (this.quotationselection === "1") {
-      this.formSolidasSubscription
-        .get("gender1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("gender1FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("gender1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("gender1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("dob1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("dob1FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("dob1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("dob1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("contlength1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contlength1FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("contlength1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contlength1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("death1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("death1FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("death1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("death1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("exstsolidasFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("exstsolidasFormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("exstsolidasFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("exstsolidasFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("contrbtndate1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contrbtndate1FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("contrbtndate1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contrbtndate1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("gender2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("gender2FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("gender2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("gender2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("dob2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("dob2FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("dob2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("dob2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("contlength2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contlength2FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("contlength2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contlength2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("death2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("death2FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("death2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("death2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("contrbtndate2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contrbtndate2FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("contrbtndate2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contrbtndate2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("termsvgFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("termsvgFormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("termsvgFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("termsvgFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription.updateValueAndValidity();
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.updateValueAndValidity();
     } else if (this.quotationselection === "2") {
-      this.formSolidasSubscription
-        .get("gender2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("gender2FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("gender2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("gender2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("dob2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("dob2FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("dob2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("dob2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("contlength2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contlength2FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("contlength2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contlength2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("death2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("death2FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("death2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("death2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("contrbtndate2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contrbtndate2FormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("contrbtndate2FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contrbtndate2FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("termsvgFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("termsvgFormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("termsvgFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("termsvgFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("gender1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("gender1FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("gender1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("gender1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("dob1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("dob1FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("dob1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("dob1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("contlength1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contlength1FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("contlength1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contlength1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("death1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("death1FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("death1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("death1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("exstsolidasFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("exstsolidasFormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("exstsolidasFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("exstsolidasFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("contrbtndate1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contrbtndate1FormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("contrbtndate1FormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("contrbtndate1FormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription.updateValueAndValidity();
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.updateValueAndValidity();
     }
   }
 
   onPolicyChange(value: string) {
     this.contractselection = value;
 
-    if (this.formSolidasSubscription.valid) {
+    if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
       this.inputChanged.emit(true);
     } else {
       this.inputChanged.emit(false);
     }
 
-    this.formSolidasSubscription.valueChanges.subscribe(() => {
-      if (this.formSolidasSubscription.valid) {
-        this.inputChanged.emit(true);
-      } else {
-        this.inputChanged.emit(false);
-      }
-    });
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.valueChanges.subscribe(() => {
+        if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+          this.inputChanged.emit(true);
+        } else {
+          this.inputChanged.emit(false);
+        }
+      });
 
     if (this.quotationselection === "1" && this.contractselection === "Yes") {
       this.mincontbnlimit = 10000;
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanTenThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
     } else if (
       this.quotationselection === "1" &&
@@ -501,89 +577,102 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     ) {
       this.mincontbnlimit = 10000;
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanTenThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
     }
   }
 
   onDeathChange(value: string) {
-    if (this.formSolidasSubscription.valid) {
+    if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
       this.inputChanged.emit(true);
     } else {
       this.inputChanged.emit(false);
     }
-
-    this.formSolidasSubscription.valueChanges.subscribe(() => {
-      if (this.formSolidasSubscription.valid) {
-        this.inputChanged.emit(true);
-      } else {
-        this.inputChanged.emit(false);
-      }
-    });
+    this.quoteSolidasForm
+      .get("formSolidasSubscription")
+      ?.valueChanges.subscribe(() => {
+        if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+          this.inputChanged.emit(true);
+        } else {
+          this.inputChanged.emit(false);
+        }
+      });
 
     if (value === "116" && this.contractselection === "Yes") {
       const amount = 10000;
 
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanTenThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 10000;
@@ -591,384 +680,438 @@ export class QuoteGetquoteSolidasSubscriptionComponent
 
     if (value === "116" && this.contractselection === "No") {
       const amount = 10000;
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanTenThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 10000;
     } else if (value === "101" && this.contractselection === "Yes") {
       const amount = 15000;
 
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanFifteenThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 15000;
     } else if (value === "101" && this.contractselection === "No") {
       const amount = 15000;
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanFifteenThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 15000;
     } else if (value === "102" && this.contractselection === "Yes") {
       const amount = 25000;
 
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanTwentyFiveThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 25000;
     } else if (value === "102" && this.contractselection === "No") {
       const amount = 25000;
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanTwentyFiveThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 25000;
     } else if (value === "103" && this.contractselection === "Yes") {
       const amount = 35000;
 
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanThirtyFiveThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 35000;
     } else if (value === "103" && this.contractselection === "No") {
       const amount = 35000;
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanThirtyFiveThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
       this.mincontbnlimit = 35000;
     } else if (value === "104" && this.contractselection === "Yes") {
       const amount = 50000;
 
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanFiftyThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 50000;
     } else if (value === "104" && this.contractselection === "No") {
       const amount = 50000;
-      this.formSolidasSubscription.patchValue(
+      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount.toString().replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
 
       this.mincontbnlimit = 50000;
 
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterThanFiftyThousandValidator(),
-          ])
+          ]),
         );
-      this.formSolidasSubscription
-        .get("monthlycontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
-      this.formSolidasSubscription
-        .get("currentcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
-      this.formSolidasSubscription
-        .get("newcontrbtnFormControl")
+      this.quoteSolidasForm
+        .get("formSolidasSubscription")
+        ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
     }
   }
@@ -978,57 +1121,57 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       alert(
         "The value of the minimum monthly contribution must be greater than " +
           this.mincontbnlimit +
-          " F CFA"
+          " F CFA",
       );
     }
   }
 
-  async onSubmit() {
-    if (this.formSolidasSubscription.valid && this.quotationselection === "1") {
-      if (this.formSolidasSubscription.value.gender1FormControl === "Female") {
+  onSolidasSubmited() {
+    const { formSolidasSubscription } = this.quoteSolidasForm.value;
+
+    if (
+      this.quoteSolidasForm.get("formSolidasSubscription")?.valid &&
+      this.quotationselection === "1"
+    ) {
+      if (formSolidasSubscription.gender1FormControl === "Female") {
         this.lifeQuoteCalcinputsobj.gender = 1;
-      } else if (
-        this.formSolidasSubscription.value.gender1FormControl === "Male"
-      ) {
+      } else if (formSolidasSubscription.gender1FormControl === "Male") {
         this.lifeQuoteCalcinputsobj.gender = 0;
       }
 
       const number = Number(
-        this.formSolidasSubscription.value.initcontrbtn1FormControl.replace(
+        formSolidasSubscription.initcontrbtn1FormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.lifeQuoteCalcinputsobj.initialContribution = number;
-      this.lifeQuoteCalcinputsobj.dOB =
-        this.formSolidasSubscription.value.dob1FormControl;
+      this.lifeQuoteCalcinputsobj.dOB = formSolidasSubscription.dob1FormControl;
 
       let exstsolidasFormControl = false;
-      if (this.formSolidasSubscription.value.exstsolidasFormControl === "Yes") {
+      if (formSolidasSubscription.exstsolidasFormControl === "Yes") {
         exstsolidasFormControl = true;
         const number = Number(
-          this.formSolidasSubscription.value.currentcontrbtnFormControl.replace(
+          formSolidasSubscription.currentcontrbtnFormControl.replace(
             /[^0-9]+/g,
-            ""
-          )
+            "",
+          ),
         );
         this.lifeQuoteCalcinputsobj.curntMonthContribution = number;
         const newMonthContribution = Number(
-          this.formSolidasSubscription.value.newcontrbtnFormControl.replace(
+          formSolidasSubscription.newcontrbtnFormControl.replace(
             /[^0-9]+/g,
-            ""
-          )
+            "",
+          ),
         );
         this.lifeQuoteCalcinputsobj.newMonthContribution = newMonthContribution;
-      } else if (
-        this.formSolidasSubscription.value.exstsolidasFormControl === "No"
-      ) {
+      } else if (formSolidasSubscription.exstsolidasFormControl === "No") {
         exstsolidasFormControl = false;
         const number = Number(
-          this.formSolidasSubscription.value.monthlycontrbtnFormControl.replace(
+          formSolidasSubscription.monthlycontrbtnFormControl.replace(
             /[^0-9]+/g,
-            ""
-          )
+            "",
+          ),
         );
         this.lifeQuoteCalcinputsobj.curntMonthContribution = number;
         this.lifeQuoteCalcinputsobj.newMonthContribution = 0;
@@ -1037,104 +1180,76 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.lifeQuoteCalcinputsobj.subscriptionType = 0;
 
       this.lifeQuoteCalcinputsobj.contributionStartDate =
-        this.formSolidasSubscription.value.contrbtndate1FormControl;
+        formSolidasSubscription.contrbtndate1FormControl;
       this.lifeQuoteCalcinputsobj.productcode = 92;
       this.lifeQuoteCalcinputsobj.plancode =
-        this.formSolidasSubscription.value.death1FormControl;
+        formSolidasSubscription.death1FormControl;
       this.lifeQuoteCalcinputsobj.retirementAge =
-        this.formSolidasSubscription.value.contlength1FormControl;
+        formSolidasSubscription.contlength1FormControl;
 
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj =
         this.lifeQuoteCalcinputsobj;
 
-      const dOB: Date = this.formSolidasSubscription.value.dob1FormControl;
+      const dOB: Date = formSolidasSubscription.dob1FormControl;
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB =
         this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
 
       const contributionStartDate: Date =
-        this.formSolidasSubscription.value.contrbtndate1FormControl;
+        formSolidasSubscription.contrbtndate1FormControl;
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.contributionStartDate =
         this.datepipe.transform(contributionStartDate, "yyyy-MM-dd") || "";
     } else if (
-      this.formSolidasSubscription.valid &&
+      this.quoteSolidasForm.get("formSolidasSubscription")?.valid &&
       this.quotationselection === "2"
     ) {
-      if (this.formSolidasSubscription.value.gender2FormControl === "Female") {
+      if (formSolidasSubscription.gender2FormControl === "Female") {
         this.lifeQuoteCalcinputsobj.gender = 1;
-      } else if (
-        this.formSolidasSubscription.value.gender2FormControl === "Male"
-      ) {
+      } else if (formSolidasSubscription.gender2FormControl === "Male") {
         this.lifeQuoteCalcinputsobj.gender = 0;
       }
       const initialContribution = Number(
-        this.formSolidasSubscription.value.initcontrbtn2FormControl.replace(
+        formSolidasSubscription.initcontrbtn2FormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.lifeQuoteCalcinputsobj.initialContribution = initialContribution;
-      this.lifeQuoteCalcinputsobj.dOB =
-        this.formSolidasSubscription.value.dob2FormControl;
+      this.lifeQuoteCalcinputsobj.dOB = formSolidasSubscription.dob2FormControl;
       this.lifeQuoteCalcinputsobj.contributionStartDate =
-        this.formSolidasSubscription.value.contrbtndate2FormControl;
+        formSolidasSubscription.contrbtndate2FormControl;
       const number = Number(
-        this.formSolidasSubscription.value.termsvgFormControl.replace(
-          /[^0-9]+/g,
-          ""
-        )
+        formSolidasSubscription.termsvgFormControl.replace(/[^0-9]+/g, ""),
       );
       this.lifeQuoteCalcinputsobj.benafitsAmount = number;
       this.lifeQuoteCalcinputsobj.productcode = 92;
       this.lifeQuoteCalcinputsobj.plancode =
-        this.formSolidasSubscription.value.death2FormControl;
+        formSolidasSubscription.death2FormControl;
       this.lifeQuoteCalcinputsobj.retirementAge =
-        this.formSolidasSubscription.value.contlength2FormControl;
+        formSolidasSubscription.contlength2FormControl;
       this.lifeQuoteCalcinputsobj.subscriptionType = 1;
 
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj =
         this.lifeQuoteCalcinputsobj;
 
-      const dOB: Date = this.formSolidasSubscription.value.dob2FormControl;
+      const dOB: Date = formSolidasSubscription.dob2FormControl;
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB =
         this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
 
       const contributionStartDate: Date =
-        this.formSolidasSubscription.value.contrbtndate2FormControl;
+        formSolidasSubscription.contrbtndate2FormControl;
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.contributionStartDate =
         this.datepipe.transform(contributionStartDate, "yyyy-MM-dd") || "";
     }
-    (
-      await this.lifequotecalcservice.LifeQuoteCalc(this.lifeQuoteCalcRequest)
-    ).subscribe(async (data) => {
-      this.lifeQuoteCalcResponseValues = data;
-      if (this.lifeQuoteCalcResponseValues.apiStatus) {
-        await this.lifequotecalcservice.setSolidasSubDetails(
-          this.lifeQuoteCalcResponseValues
-        );
-        this.aftersubmit.emit(true);
-      }
-    });
-  }
-
-  handleSolidasSubscriptionForm() {
-    this.formSolidasSubscription = this.formBuilder.group({
-      gender1FormControl: [""],
-      initcontrbtn1FormControl: ["0"],
-      dob1FormControl: [""],
-      contlength1FormControl: ["10"],
-      death1FormControl: [""],
-      exstsolidasFormControl: [""],
-      currentcontrbtnFormControl: [""],
-      newcontrbtnFormControl: ["10000"],
-      monthlycontrbtnFormControl: ["10000"],
-      contrbtndate1FormControl: [""],
-      gender2FormControl: [""],
-      initcontrbtn2FormControl: [""],
-      dob2FormControl: [""],
-      contlength2FormControl: ["10"],
-      death2FormControl: [""],
-      contrbtndate2FormControl: [""],
-      termsvgFormControl: [""],
-    });
+    this.lifequotecalcservice
+      .LifeQuoteCalc(this.lifeQuoteCalcRequest)
+      .subscribe(async (data) => {
+        this.lifeQuoteCalcResponseValues = data;
+        if (this.lifeQuoteCalcResponseValues.apiStatus) {
+          await this.lifequotecalcservice.setSolidasSubDetails(
+            this.lifeQuoteCalcResponseValues,
+          );
+          this.aftersubmit.emit(true);
+        }
+      });
   }
 }
