@@ -98,7 +98,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private customerShareService: CustomerShareService,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -137,7 +137,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           Validators.compose([
             Validators.required,
             this.nonlifeapaservice.tenLakhFiveCroreValidator(),
-          ])
+          ]),
         );
 
       this.quoteApaForms
@@ -151,7 +151,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           Validators.compose([
             Validators.required,
             this.nonlifeapaservice.tenLakhFiveCroreValidator(),
-          ])
+          ]),
         );
 
       this.quoteApaForms
@@ -165,7 +165,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           Validators.compose([
             Validators.required,
             this.nonlifeapaservice.oneLakhTenLkahValidator(),
-          ])
+          ]),
         );
     } else if (this.isProfessionnal()) {
       const dialogRef = this.dialog.open(StandartDialogComponent, {
@@ -193,8 +193,16 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
     const medicalExpensesCaculateValue = handleMedicalExpensesCaculate(
       deathMontValueToNumber,
-      MEDICAL_EXPENSE.PERCENTAGE
+      MEDICAL_EXPENSE.PERCENTAGE,
     );
+    const formatDecimalPipeData = this.currencypipe.transform(
+      medicalExpensesCaculateValue,
+      "CAD",
+      "",
+      "1.0-0",
+      "fr",
+    );
+    console.log("formatDecimalPipeData", formatDecimalPipeData);
 
     this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
       disabilityFormControl: this.currencypipe.transform(
@@ -202,34 +210,25 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         "CAD",
         "",
         "1.0-0",
-        "fr"
+        "fr",
       ),
     });
 
     if (deathMontValueToNumber >= MEDICAL_EXPENSE.MAX_AMOUNT) {
       this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
         medexpFormControl: this.currencypipe.transform(
-          MEDICAL_EXPENSE.MAX_AMOUNT.toString()
+          MEDICAL_EXPENSE.MAX_DEATH_VALUE.toString()
             .replace(/\D/g, "")
             .replace(/^ +/, ""),
           "CAD",
           "",
           "1.0-0",
-          "fr"
+          "fr",
         ),
       });
     } else {
       this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
-        medexpFormControl: this.currencypipe.transform(
-          medicalExpensesCaculateValue
-            .toString()
-            .replace(/\D/g, "")
-            .replace(/^ +/, ""),
-          "CAD",
-          "",
-          "1.0-0",
-          "fr"
-        ),
+        medexpFormControl: formatDecimalPipeData?.toString(),
       });
     }
   }
@@ -245,7 +244,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           Validators.compose([
             Validators.required,
             this.nonlifeapaservice.tenLakhFiveCroreValidator(),
-          ])
+          ]),
         );
       this.quoteApaForms
         .get("aPASubscriptionForms")
@@ -259,7 +258,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           Validators.compose([
             Validators.required,
             this.nonlifeapaservice.tenLakhFiveCroreValidator(),
-          ])
+          ]),
         );
       this.quoteApaForms
         .get("aPASubscriptionForms")
@@ -272,7 +271,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           Validators.compose([
             Validators.required,
             this.nonlifeapaservice.oneLakhTenLkahValidator(),
-          ])
+          ]),
         );
       this.quoteApaForms
         .get("aPASubscriptionForms")
@@ -496,22 +495,22 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       const number = Number(
         this.quoteApaForms.value.aPASubscriptionForms.deathFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.apaQuoteCalcReq.inputsAPAObj.deathCapital = number;
       const disabilityCapital = Number(
         this.quoteApaForms.value.aPASubscriptionForms.disabilityFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.apaQuoteCalcReq.inputsAPAObj.disabilityCapital = disabilityCapital;
       const medicalFees = Number(
         this.quoteApaForms.value.aPASubscriptionForms.medexpFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
 
       this.apaQuoteCalcReq.inputsAPAObj.medicalFees = medicalFees;
@@ -541,22 +540,22 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       const deathCapital = Number(
         this.quoteApaForms.value.aPASubscriptionForms.deathFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.apaQuoteCalcReq.inputsAPAObj.deathCapital = deathCapital;
       const disabilityCapital = Number(
         this.quoteApaForms.value.aPASubscriptionForms.disabilityFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.apaQuoteCalcReq.inputsAPAObj.disabilityCapital = disabilityCapital;
       const number = Number(
         this.quoteApaForms.value.aPASubscriptionForms.medexpFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.apaQuoteCalcReq.inputsAPAObj.medicalFees = number;
       this.apaQuoteCalcReq.inputsAPAObj.effectiveDate =
@@ -696,24 +695,24 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       const deathCapital = Number(
         this.quoteApaForms.value.aPASubscriptionForms.deathFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.deathCapital =
         deathCapital;
       const disabilityCapital = Number(
         this.quoteApaForms.value.aPASubscriptionForms.disabilityFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.disabilityCapital =
         disabilityCapital;
       const number = Number(
         this.quoteApaForms.value.aPASubscriptionForms.medexpFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.medicalFees =
         number;
@@ -746,24 +745,24 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       const deathCapital = Number(
         this.quoteApaForms.value.aPASubscriptionForms.deathFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.deathCapital =
         deathCapital;
       const disabilityCapital = Number(
         this.quoteApaForms.value.aPASubscriptionForms.disabilityFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.disabilityCapital =
         disabilityCapital;
       const number = Number(
         this.quoteApaForms.value.aPASubscriptionForms.medexpFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.medicalFees =
         number;

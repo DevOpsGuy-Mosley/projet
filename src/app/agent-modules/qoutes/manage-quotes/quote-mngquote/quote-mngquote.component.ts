@@ -168,7 +168,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     private messageService: MessageService,
     private customerservice: CustomerServiceService,
     private quoteBuyService: QuoteBuyServiceService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit() {
@@ -180,7 +180,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   }
 
   getQoutesList() {
-    this.quoteservice.getAgentQuotes().subscribe(async (data) => {
+    this.quoteservice.getAgentQuotes().subscribe((data) => {
       this.quoteDetailsResp = data;
       this.activecount = this.quoteDetailsResp.activequoteCount;
       this.totalcount = this.quoteDetailsResp.totalquoteCount;
@@ -230,14 +230,14 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
       this.PurchasePolicyDetailsReq.orderid = this.oderID;
       (
         await this.quoteBuyService.GetPurchasePolicyDetails(
-          this.PurchasePolicyDetailsReq
+          this.PurchasePolicyDetailsReq,
         )
       ).subscribe({
         next: (data: GetPurchasePolicyDetailsResp) => {
           this.PurchasePolicyDetailsResp = data;
           if (this.PurchasePolicyDetailsResp.apiStatus) {
             this.quoteBuyService.setPurchasePolicyDetailsResp(
-              this.PurchasePolicyDetailsResp
+              this.PurchasePolicyDetailsResp,
             );
             this.dialog.open(DlgCommonPaymentStatusComponent, {
               height: "60%",
@@ -347,7 +347,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
               "buysolidas",
-              JSON.stringify(this.customerResp)
+              JSON.stringify(this.customerResp),
             );
 
             this.quoteservice
@@ -358,7 +358,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                   this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
                   localStorage.setItem(
                     "QUOTE_DETAILS",
-                    JSON.stringify(this.viewLifeQuoteResp)
+                    JSON.stringify(this.viewLifeQuoteResp),
                   );
                   this.router.navigate([
                     "Quotes/ManageQuotes/BuyQuotesSolidas",
@@ -375,7 +375,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           if (this.customerResp.apistatus) {
             sessionStorage.setItem(
               "buyetudes",
-              JSON.stringify(this.customerResp)
+              JSON.stringify(this.customerResp),
             );
             this.quoteservice
               .LifeQuotesView(this.viewLifeQuotesReq)
@@ -385,7 +385,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                   this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
                   localStorage.setItem(
                     "QUOTE_DETAILS",
-                    JSON.stringify(this.viewLifeQuoteResp)
+                    JSON.stringify(this.viewLifeQuoteResp),
                   );
                   this.router.navigate(["Quotes/ManageQuotes/BuyQuotesEtudes"]);
                 }
@@ -425,12 +425,12 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                 if (this.viewLifeQuoteResp.apistatus) {
                   sessionStorage.setItem(
                     "buyretraite",
-                    JSON.stringify(this.customerResp)
+                    JSON.stringify(this.customerResp),
                   );
                   this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
                   localStorage.setItem(
                     "QUOTE_DETAILS",
-                    JSON.stringify(this.viewLifeQuoteResp)
+                    JSON.stringify(this.viewLifeQuoteResp),
                   );
                   this.router.navigate(["Quotes/ManageQuotes/BuyQuotesothrs"]);
                 }
@@ -449,17 +449,17 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                 this.viewAutoQuoteResp = data;
                 if (this.viewAutoQuoteResp.apistatus) {
                   this.quoteBuyService.g_SetCustomerRespForbuy(
-                    this.customerResp?.customerdetails
+                    this.customerResp?.customerdetails,
                   );
 
                   this.quoteservice.setAutoQuoteDetails(this.viewAutoQuoteResp);
                   localStorage.setItem(
                     "CUSTOMER_DETAILS",
-                    JSON.stringify(this.customerResp)
+                    JSON.stringify(this.customerResp),
                   );
                   localStorage.setItem(
                     "QUOTE_DETAILS",
-                    JSON.stringify(this.viewAutoQuoteResp)
+                    JSON.stringify(this.viewAutoQuoteResp),
                   );
                   this.router.navigate(["Quotes/ManageQuotes/BuyQuoteAuto"]);
                 }
@@ -478,18 +478,18 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                 this.viewAutoQuoteResp = data;
                 if (this.viewAutoQuoteResp.apistatus) {
                   this.quoteBuyService.g_SetCustomerRespForbuy(
-                    this.customerResp?.customerdetails
+                    this.customerResp?.customerdetails,
                   );
 
                   this.quoteservice.setAutoQuoteDetails(this.viewAutoQuoteResp);
                   localStorage.setItem(
                     "CUSTOMER_DETAILS",
-                    JSON.stringify(this.customerResp)
+                    JSON.stringify(this.customerResp),
                   );
 
                   localStorage.setItem(
                     "QUOTE_DETAILS",
-                    JSON.stringify(this.viewAutoQuoteResp)
+                    JSON.stringify(this.viewAutoQuoteResp),
                   );
                   this.router.navigate(["Quotes/ManageQuotes/BuyQuoteAuto"]);
                 }
@@ -507,7 +507,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
         if (this.customerResp.apistatus) {
           sessionStorage.setItem(
             "buyprotecta",
-            JSON.stringify(this.customerResp)
+            JSON.stringify(this.customerResp),
           );
           this.handleViewProtectaQuotes();
         }
@@ -523,7 +523,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           this.quoteservice.setProtectaQuoteDetails(this.viewprotectaQuoteResp);
           localStorage.setItem(
             "QUOTE_DETAILS",
-            JSON.stringify(this.viewprotectaQuoteResp)
+            JSON.stringify(this.viewprotectaQuoteResp),
           );
           this.router.navigate(["Quotes/ManageQuotes/BuyQuoteProtecta"]);
         }
@@ -562,7 +562,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
             this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
             localStorage.setItem(
               "QUOTE_DETAILS",
-              JSON.stringify(this.viewLifeQuoteResp)
+              JSON.stringify(this.viewLifeQuoteResp),
             );
             this.router.navigate(["Quotes/ManageQuotes/ViewSolidas"]);
           }
@@ -576,7 +576,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
             this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
             localStorage.setItem(
               "QUOTE_DETAILS",
-              JSON.stringify(this.viewLifeQuoteResp)
+              JSON.stringify(this.viewLifeQuoteResp),
             );
             this.router.navigate(["Quotes/ManageQuotes/ViewRetraite"]);
           }
@@ -588,7 +588,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           this.viewprotectaQuoteResp = data;
           if (this.viewprotectaQuoteResp.apistatus) {
             this.quoteservice.setProtectaQuoteDetails(
-              this.viewprotectaQuoteResp
+              this.viewprotectaQuoteResp,
             );
             this.router.navigate(["Quotes/ManageQuotes/ViewProtecta"]);
           }
@@ -620,7 +620,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           this.viewMotorcycleQuoteResp = data;
           if (this.viewMotorcycleQuoteResp.apistatus) {
             this.quoteservice.setMotorQuoteDetails(
-              this.viewMotorcycleQuoteResp
+              this.viewMotorcycleQuoteResp,
             );
             this.router.navigate(["Quotes/ManageQuotes/ViewMotor"]);
           }
