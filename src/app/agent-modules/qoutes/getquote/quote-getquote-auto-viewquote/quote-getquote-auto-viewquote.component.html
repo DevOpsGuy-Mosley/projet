@@ -180,3 +180,22 @@
     >
   </section>
 </div>
+
+<div class="row m-0 flex-fill justify-content-end">
+  <button
+    mat-flat-button
+    matStepperPrevious
+    class="previousbtnview col-md-1"
+    style="margin-top: 5%">
+    {{ "previs" | translate }}
+  </button>
+  <button
+    mat-flat-button
+    type="submit"
+    class="savebtn col-md-1"
+    style="margin-top: 5%"
+    [class.spinner]="isSubmitedLoading"
+    (click)="saveQuote()">
+    {{ "save" | translate }}
+  </button>
+</div>

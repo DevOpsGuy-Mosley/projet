@@ -10,15 +10,14 @@
   </mat-radio-group>
 </div>
 <form
-  [formGroup]="myFormAutoSubscription"
-  (ngSubmit)="myFormAutoSubscription.valid && onSubmit()">
+  [formGroup]="quoteAutoForms">
   <div *ngIf="this.quotationselection === '1'">
     <div class="row m-0 flex-fill">
       <h1 class="heading">{{ "user_vehcle" | translate }}</h1>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "ownership" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -40,14 +39,14 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('ownershipFormControl')?.touched &&
-            myFormAutoSubscription.get('ownershipFormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('ownershipFormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('ownershipFormControl')?.errors
           ">
           {{ "form_rhetorical_question" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "insured" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -71,8 +70,8 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('insured1FormControl')?.touched &&
-            myFormAutoSubscription.get('insured1FormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('insured1FormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('insured1FormControl')?.errors
           ">
           {{ "form_rhetorical_question" | translate }}
         </mat-error>
@@ -80,10 +79,10 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         *ngIf="this.contractselection === 'Yes'">
         <mat-label>{{ "ins_since" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -119,7 +118,7 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         *ngIf="this.contractselection === 'Yes'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "accdnt" | translate }}</mat-label>
@@ -142,14 +141,14 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('accdnt1FormControl')?.touched &&
-            myFormAutoSubscription.get('accdnt1FormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('accdnt1FormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('accdnt1FormControl')?.errors
           ">
           {{ "form_rhetorical_question" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "gender" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -170,14 +169,14 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('gender1FormControl')?.touched &&
-            myFormAutoSubscription.get('gender1FormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('gender1FormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('gender1FormControl')?.errors
           ">
           {{ "form_gender_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "employment" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -219,14 +218,14 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('employment1FormControl')?.touched &&
-            myFormAutoSubscription.get('employment1FormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('employment1FormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('employment1FormControl')?.errors
           ">
           {{ "from_employment_type" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "fuel_energie" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -246,14 +245,14 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('fuelFormControl')?.touched &&
-            myFormAutoSubscription.get('fuelFormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('fuelFormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('fuelFormControl')?.errors
           ">
           {{ "from_fuel_essence" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "tax" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -282,15 +281,15 @@
 
           <mat-error
             *ngIf="
-              myFormAutoSubscription.get('taxFormControl')?.touched &&
-              myFormAutoSubscription.get('taxFormControl')?.errors
+              quoteAutoForms.get('autoSubscriptionForms')?.get('taxFormControl')?.touched &&
+              quoteAutoForms.get('autoSubscriptionForms')?.get('taxFormControl')?.errors
             ">
             {{ "form_tax_warning" | translate }}
           </mat-error>
         </mat-select>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "first_use" | translate }}</mat-label>
 
         <input
@@ -301,7 +300,7 @@
           [matDatepicker]="pickerdob2"
           formControlName="firstuseFormControl"
           required />
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix [for]="pickerdob2">
@@ -310,14 +309,14 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('firstuseFormControl')?.touched &&
-            myFormAutoSubscription.get('firstuseFormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('firstuseFormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('firstuseFormControl')?.errors
           ">
           {{ "form_date_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "no_seat" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -338,14 +337,14 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('noseatFormControl')?.touched &&
-            myFormAutoSubscription.get('noseatFormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('noseatFormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('noseatFormControl')?.errors
           ">
           {{ "form_no_seat_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
         <mat-label>{{ "efft_date" | translate }}</mat-label>
         <input
           matInput
@@ -360,8 +359,8 @@
 
         <mat-error
           *ngIf="
-            myFormAutoSubscription.get('effdate1FormControl')?.touched &&
-            myFormAutoSubscription.get('effdate1FormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('effdate1FormControl')?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('effdate1FormControl')?.errors
           ">
           {{ "form_date_warning" | translate }}
         </mat-error>
@@ -369,10 +368,10 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "cont_length" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -399,28 +398,28 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "new_val" | translate }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="newvalFormControl" />
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "markt_val" | translate }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="marktvalFormControl" />
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
@@ -436,10 +435,10 @@
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "insured" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -464,11 +463,11 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         *ngIf="this.insuranceselection === 'Yes'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "ins_since" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -504,11 +503,11 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         *ngIf="this.insuranceselection === 'Yes'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "accdnt" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -529,10 +528,10 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "gender" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -553,10 +552,10 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "employment" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -598,7 +597,7 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "efft_date" | translate }}</mat-label>
         <input
@@ -611,7 +610,7 @@
           autocomplete="off"
           [matDatepicker]="pickerdob4"
           formControlName="effdate2FormControl" />
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix [for]="pickerdob4">
@@ -622,10 +621,10 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "cont_length" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -652,10 +651,10 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill"
+        appearance="fill" formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "cub_cap" | translate }}</mat-label>
-        <mat-error *ngIf="myFormAutoSubscription.invalid">
+        <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -681,5 +680,23 @@
         </mat-select>
       </mat-form-field>
     </div>
+  </div>
+
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+    mat-flat-button
+    matStepperPrevious
+      class="previousbtnview col-md-1"
+      style="margin-top: 5%">
+      {{ "previs" | translate }}
+    </button>
+    <button
+    [disabled]="quoteAutoForms.get('autoSubscriptionForms')?.invalid"
+      mat-flat-button
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      (click)="onSubmit()">
+      {{ "next" | translate }}
+    </button>
   </div>
 </form>

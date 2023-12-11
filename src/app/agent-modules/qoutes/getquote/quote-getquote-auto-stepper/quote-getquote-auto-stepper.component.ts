@@ -7,6 +7,7 @@ import { QuoteGetquoteAutoViewquoteComponent } from "../quote-getquote-auto-view
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { MatDialog } from "@angular/material/dialog";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 @Component({
   selector: "app-quote-getquote-auto-stepper",
@@ -35,11 +36,15 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
   };
 
   customer: CustomerInfos;
+  quoteAutoForms: FormGroup;
 
   constructor(
     private customerShareService: CustomerShareService,
-    private dialog: MatDialog
-  ) {}
+    private dialog: MatDialog,
+    private fb: FormBuilder,
+  ) {
+    this.handleQuoteEtudeForms();
+  }
 
   ngOnInit() {
     this.getCustomerSubscript();
@@ -78,10 +83,40 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
       this.childquoteGetquoteAutoSubscription.onSubmit();
     }
   }
-  SaveQuote() {
-    this.isSubmitedLoading = true;
-    this.childQuoteGetquoteAutoViewquoteComponent.saveQuote().then(() => {
-      this.isSubmitedLoading = false;
+
+  handleQuoteEtudeForms() {
+    this.quoteAutoForms = this.fb.group({
+      customerEtudesForms: this.fb.group({
+        firstName: ["", Validators.required],
+        lastName: ["", Validators.required],
+        emailID: ["", [Validators.required, Validators.email]],
+        phoneNumber: ["", Validators.required],
+      }),
+
+      autoSubscriptionForms: this.fb.group({
+        ownershipFormControl: [""],
+        insured1FormControl: [""],
+        inssince1FormControl: [""],
+        accdnt1FormControl: [""],
+        gender1FormControl: [""],
+        employment1FormControl: [""],
+        fuelFormControl: [""],
+        taxFormControl: [""],
+        firstuseFormControl: [""],
+        noseatFormControl: [""],
+        effdate1FormControl: [""],
+        contlength1FormControl: ["10"],
+        newvalFormControl: [""],
+        marktvalFormControl: [""],
+        insured2FormControl: [""],
+        inssince2FormControl: [""],
+        accdnt2FormControl: [""],
+        gender2FormControl: [""],
+        employment2FormControl: [""],
+        effdate2FormControl: [""],
+        contlength2FormControl: ["10"],
+        cubcapFormControl: [""],
+      }),
     });
   }
 
