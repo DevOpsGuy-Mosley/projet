@@ -4,19 +4,10 @@ import { QuoteGetquoteSolidasSubscriptionComponent } from "../quote-getquote-sol
 import { QuoteGetquoteSolidasViewquoteComponent } from "../quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component";
 import { MessageService } from "primeng/api";
 import { MatDialog } from "@angular/material/dialog";
-import {
-  LifeQuoteCalcinputs,
-  QuoteReferenceValues,
-  AZAssurProductQouteCalcs,
-  LifeQuoteCalcResponseValues,
-  SaveLifeQuoteValuesReq,
-  SaveLifeQuoteValuesResp,
-} from "&app/agent-modules/models/LifeQuoteCalcDS";
-import { Errors } from "&app/agent-modules/models/commonDS";
-import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
-import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
+import { SaveLifeQuoteValuesResp } from "&app/agent-modules/models/LifeQuoteCalcDS";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -27,139 +18,22 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteGetquoteSolidasSubscriptionComponent)
-  childquoteGetquoteSolidasSubscription: QuoteGetquoteSolidasSubscriptionComponent;
-  @ViewChild(QuoteGetquoteSolidasViewquoteComponent)
   childquoteGetquoteSolidasViewquote: QuoteGetquoteSolidasViewquoteComponent;
 
   quote = false;
   subscpnstatus = false;
-  isSubmitedLoading = false;
-
-  lifeQuoteCalcinputs: LifeQuoteCalcinputs = {
-    gender: 0,
-    subscriptionType: 0,
-    productcode: 0,
-    plancode: 0,
-    haveExistingpolicy: false,
-    initialContribution: 0,
-    benafitsAmount: 0,
-    curntMonthContribution: 0,
-    newMonthContribution: 0,
-    dOB: "",
-    retirementAge: 0,
-    contributionStartDate: "",
-  };
-  quoteReferenceValues: QuoteReferenceValues = {
-    autoKey: 0,
-    productName: "",
-    nUM_PROD: 0,
-    planName: "",
-    nUM_REGIME: 0,
-    tX_GEST: 0,
-    tX_ACQ: 0,
-    tX_CHARG: 0,
-    tX_TAXE: 0,
-    pRIME_DC_AN: 0,
-    pRIME_TIRAGE: 0,
-    tXINT_SIMUL: 0,
-    initialContribution: 0,
-    term_yrs: 0,
-    quoteValidity: 0,
-    renteFuneral: 0,
-  };
-  aZAssurProductQouteCalcs: AZAssurProductQouteCalcs = {
-    haveExistingpolicy: false,
-    genderType: 0,
-    productCode: 0,
-    plansCode: 0,
-    subscriptionType: 0,
-    date_simulation: "",
-    age_ret: 0,
-    age_act: 0,
-    date_naissance: "",
-    apport: 0,
-    cot_old: 0,
-    cot_deces: 0,
-    cot_new: 0,
-    terme: "",
-    date_deb_cot: "",
-    tx_charg: 0,
-    tx_reval: 0,
-    i_an: 0,
-    i_mois: 0,
-    i_quart: 0,
-    uo_old: 0,
-    uo_new: 0,
-    q_mois: 0,
-    q_an: 0,
-    duree_cot_rest: 0,
-    duree_garDC_restante: 0,
-    cot_dec_reval: 0,
-    cotAmountCurrent: 0,
-    cotAmountNew: 0,
-    cotAmountDiff: 0,
-    cotTermSavingsCur: 0,
-    cotTermSavingsNew: 0,
-    cotTermSavingsDiff: 0,
-    cotAccumulationCur: 0,
-    cotAccumulationNew: 0,
-    cotAccumulationDiff: 0,
-    epargne_terme: 0,
-    benefitsCot_new: 0,
-    benefitsContri_diff: 0,
-    quoteReferenceValuesObj: this.quoteReferenceValues,
-  };
-  errors: Errors = {
-    errorrCode: "",
-    actualError: "",
-    errorrTitle: "",
-    errorrMessage: "",
-  };
-  lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues = {
-    gender: 0,
-    subscriptionType: 0,
-    product: "",
-    plan: 0,
-    curntContr: 0,
-    newContr: 0,
-    contrDifference: 0,
-    termSavWthCurntContr: 0,
-    termSavWthNewContr: 0,
-    termSavDifference: 0,
-    accumulationWthCurntContr: 0,
-    accumulationWthNewContr: 0,
-    accumulationDifference: 0,
-    annualdeathpremium: 0,
-    actualAge: 0,
-    remainingYears: 0,
-    remainingMonths: 0,
-    termofcontract: "",
-    loadingrate: 0,
-    revaluationrate: 0,
-    benefitsContr: 0,
-    benefitTermSav: 0,
-    benefitAccumulation: 0,
-    benefitoldContr: 0,
-    benefitNewContr: 0,
-    benefitContrDifference: 0,
-    lifeQuoteCalcinputsObj: this.lifeQuoteCalcinputs,
-    lifeQuoteCalculatedValuesObj: this.aZAssurProductQouteCalcs,
-    apiStatus: false,
-    apiErrorDtls: this.errors,
-  };
-  saveLifeQuoteValuesReq: SaveLifeQuoteValuesReq = {
-    customerEmail: "",
-    lifeQuoteCalcResponseValuesObj: this.lifeQuoteCalcResponseValues,
-  };
 
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
   customer: CustomerInfos;
+  quoteSolidasForm: FormGroup;
 
   constructor(
     private dialog: MatDialog,
-    private lifequotecalcservice: LifequotecalcServiceService,
-    private customerShareService: CustomerShareService
-  ) {}
+    private customerShareService: CustomerShareService,
+    private fb: FormBuilder,
+  ) {
+    this.handleQuoteEtudeForms();
+  }
 
   ngOnInit() {
     this.getCustomerSubscript();
@@ -193,35 +67,58 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     }
   }
 
-  async SubmitSubscptn() {
-    if (this.childquoteGetquoteSolidasSubscription) {
-      await this.childquoteGetquoteSolidasSubscription.onSubmit();
-    }
-  }
-  async SaveQuote() {
-    this.isSubmitedLoading = true;
-    this.lifeQuoteCalcResponseValues =
-      (await this.lifequotecalcservice.getSolidasSubDetails()) as LifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
-      this.lifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID ?? "";
-    (
-      await this.lifequotecalcservice.LifeQuoteCalcSave(
-        this.saveLifeQuoteValuesReq
-      )
-    ).subscribe(async (data) => {
-      this.isSubmitedLoading = false;
-      this.saveLifeQuoteValuesResp = data;
-      if (this.saveLifeQuoteValuesResp.apiStatus) {
-        this.customerShareService.setCustomer({
-          emailID: "",
-          firstName: "",
-          lastName: "",
-          phoneNumber: "",
-          dateofBirth: "",
-        });
-        this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-      }
+  handleQuoteEtudeForms() {
+    this.quoteSolidasForm = this.fb.group({
+      customerEtudesForms: this.fb.group({
+        firstName: ["", Validators.required],
+        lastName: ["", Validators.required],
+        emailID: ["", [Validators.required, Validators.email]],
+        phoneNumber: ["", Validators.required],
+      }),
+
+      formSolidasSubscription: this.fb.group({
+        gender1FormControl: [""],
+        initcontrbtn1FormControl: ["0"],
+        dob1FormControl: [""],
+        contlength1FormControl: ["10"],
+        death1FormControl: [""],
+        exstsolidasFormControl: [""],
+        currentcontrbtnFormControl: [""],
+        newcontrbtnFormControl: ["10000"],
+        monthlycontrbtnFormControl: ["10000"],
+        contrbtndate1FormControl: [""],
+        gender2FormControl: [""],
+        initcontrbtn2FormControl: [""],
+        dob2FormControl: [""],
+        contlength2FormControl: ["10"],
+        death2FormControl: [""],
+        contrbtndate2FormControl: [""],
+        termsvgFormControl: [""],
+      }),
+
+      solidasViewQuoteForms: this.fb.group({
+        productFormControl: [""],
+        deathbenefitFormControl: [""],
+        currentcontrbnFormControl: [""],
+        newcontrbnFormControl: [""],
+        difference1FormControl: [""],
+        contribnFormControl: [""],
+        withcurrentcontrbnFormControl: [""],
+        withnewcontrbnFormControl: [""],
+        difference2FormControl: [""],
+        termFormControl: [""],
+        withcurrentcontrbn2FormControl: [""],
+        withnewcontrbn2FormControl: [""],
+        difference3FormControl: [""],
+        accumulationFormControl: [""],
+        genderFormControl: [""],
+        ageFormControl: [""],
+        deathFormControl: [""],
+        termcontFormControl: [""],
+        monthFormControl: [""],
+        loadingFormControl: [""],
+        revaluationFormControl: [""],
+      }),
     });
   }
 
