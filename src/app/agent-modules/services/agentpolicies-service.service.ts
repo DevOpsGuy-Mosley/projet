@@ -1,10 +1,9 @@
-import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { ValidateOtpResp } from "src/app/Model/authModelDS";
-import { environment } from "src/environments/environment";
 import {
   AgentDashBoardReq,
   AgentDashBoardResp,
+  AgentPolicy,
   csvstringDashboardReq,
   csvstringDashboardResp,
   GetagentPolicyReq,
@@ -28,16 +27,17 @@ export class AgentpoliciesServiceService {
   modifykey: string;
   contractduration: string;
   agentEndpoint = "api/Agent";
+  authEndpoint = "api/Auth";
 
-  constructor(
-    private http: HttpClient,
-    private apiService: ApiService
-  ) {}
+  constructor(private apiService: ApiService) {}
 
-  AgentPolicy(vlue: GetagentPolicyReq) {
-    const urls = environment.serverUrl + "api/Agent/GetagentPolicy";
-    const response = this.http.post<PolicyDetails[]>(urls, vlue);
-    return response;
+  AgentPolicy(value: GetagentPolicyReq) {
+    return this.apiService
+      ._post<GetagentPolicyReq, PolicyDetails[]>(
+        `${this.agentEndpoint}/GetagentPolicy`,
+        value,
+      )
+      .pipe(map((responses) => responses));
   }
 
   getAgents(): Observable<Agent[]> {
@@ -45,44 +45,58 @@ export class AgentpoliciesServiceService {
       ._get<Agent[]>(`${this.agentEndpoint}/getAgents`)
       .pipe(
         map((response) => response),
-        shareReplay()
+        shareReplay(),
       );
   }
 
-  CustomerPolicy(vlue: ProfilePolicyReq) {
-    const urls = environment.serverUrl + "api/Agent/GetCustomerPolicy";
-    const response = this.http.post<ProfilePolicyResp>(urls, vlue);
-    return response;
+  CustomerPolicy(value: ProfilePolicyReq) {
+    return this.apiService
+      ._post<ProfilePolicyReq, ProfilePolicyResp>(
+        `${this.agentEndpoint}/GetCustomerPolicy`,
+        value,
+      )
+      .pipe(map((responses) => responses));
   }
 
   AgentDashboardDetails(params: AgentDashBoardReq) {
     return this.apiService
       ._post<AgentDashBoardReq, AgentDashBoardResp>(
         `${this.agentEndpoint}/AgentDashBoardDetails`,
-        params
+        params,
       )
       .pipe(
         map((responses) => responses),
-        shareReplay()
+        shareReplay(),
       );
   }
 
-  DownloadCsv(vlue: csvstringDashboardReq) {
-    const urls = environment.serverUrl + "api/Agent/csvstringDashboard";
-    const response = this.http.post<csvstringDashboardResp>(urls, vlue);
-    return response;
+  DownloadCsv(value: csvstringDashboardReq) {
+    return this.apiService
+      ._post<csvstringDashboardReq, csvstringDashboardResp>(
+        `${this.agentEndpoint}/csvstringDashboard`,
+        value,
+      )
+      .pipe(map((responses) => responses));
   }
 
-  GenerateOtpForPolicy(vlue: PolicyotpGenerateReq) {
-    const urls = environment.serverUrl + "api/Auth/GenerateCustomerotpPhone";
-    const response = this.http.post<ValidateOtpResp>(urls, vlue);
-    return response;
+  GenerateOtpForPolicy(value: PolicyotpGenerateReq) {
+    return this.apiService
+      ._post<PolicyotpGenerateReq, ValidateOtpResp>(
+        `${this.authEndpoint}/GenerateCustomerotpPhone`,
+        value,
+      )
+      .pipe(map((responses) => responses));
   }
-  async ValidateOtpForPolicy(vlue: PolicyotpvalidateReq) {
-    const urls = environment.serverUrl + "api/Auth/ValidateCustomerotpPhone";
-    const response = this.http.post<ValidateOtpResp>(urls, vlue);
-    return response;
+
+  async ValidateOtpForPolicy(value: PolicyotpvalidateReq) {
+    return this.apiService
+      ._post<PolicyotpvalidateReq, ValidateOtpResp>(
+        `${this.authEndpoint}/ValidateCustomerotpPhone`,
+        value,
+      )
+      .pipe(map((responses) => responses));
   }
+
   setCustomerPolicyDetails(value: ProfilePolicyResp) {
     this.profilePolicyResp = value;
   }

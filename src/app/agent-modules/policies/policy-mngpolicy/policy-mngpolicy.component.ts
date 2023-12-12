@@ -5,6 +5,7 @@ import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { ValidateOtpResp } from "src/app/Model/authModelDS";
 import {
+  AgentPolicy,
   CustomerDetails,
   GetagentPolicyReq,
   LifeNonlife,
@@ -150,10 +151,15 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.agentDtls = this.userService.getUserInfos();
     this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
 
+    this.getAgentPolicy();
+  }
+
+  getAgentPolicy() {
     this.agentpoliciesservice
       .AgentPolicy(this.getagentPolicyReq)
-      .subscribe(async (data) => {
+      .subscribe((data) => {
         this.policyDetailsList = data;
+        this.policyDetailsNewList = this.policyDetailsList;
         this.policyDetailsList = this.policyDetailsList.sort((x) => {
           return Number(x.policyStatus.creation);
         });
@@ -164,9 +170,15 @@ export class PolicyMngpolicyComponent implements OnInit {
   }
 
   ondisplaySpecificAcount(policyStatus: string) {
-    this.policyDetailsNewList = POLICIES.filter(
-      (policy) => policy.policyStatus.label === policyStatus,
-    );
+    if (this.policyDetailsList.length !== 0) {
+      this.policyDetailsNewList = this.policyDetailsList.filter(
+        (policy) => policy.policyStatus.label === policyStatus,
+      );
+    } else {
+      this.policyDetailsNewList = POLICIES.filter(
+        (policy) => policy.policyStatus.label === policyStatus,
+      );
+    }
   }
 
   showTopCenter(severity = "info", summary: string, detail: string) {
@@ -179,25 +191,25 @@ export class PolicyMngpolicyComponent implements OnInit {
     });
   }
 
-  viewrouterto(
-    idDiapazon: string,
-    email: string,
-    contractNum: string,
-    phone: string,
-    productname: string,
-    pdtcode: string,
-    firstname: string,
-  ) {
-    sessionStorage.setItem("viewdiapazonid", idDiapazon);
-    sessionStorage.setItem("viewemail", email);
-    sessionStorage.setItem("productName", productname);
-    sessionStorage.setItem("productcode", pdtcode);
-    sessionStorage.setItem("phone", phone);
-    sessionStorage.setItem("name", firstname);
+  viewrouterto(policyDetailsList: {
+    idDiapazon: string;
+    email: string;
+    contractNum: string;
+    phone: string;
+    productname: string;
+    pdtcode: string;
+    firstname: string;
+  }) {
+    sessionStorage.setItem("viewdiapazonid", policyDetailsList.idDiapazon);
+    sessionStorage.setItem("viewemail", policyDetailsList.email);
+    sessionStorage.setItem("productName", policyDetailsList.productname);
+    sessionStorage.setItem("productcode", policyDetailsList.pdtcode);
+    sessionStorage.setItem("phone", policyDetailsList.phone);
+    sessionStorage.setItem("name", policyDetailsList.firstname);
 
-    this.agentpoliciesservice.setContractNum(contractNum);
-    this.profilePolicyReq.contractNumber = contractNum;
-    this.profilePolicyReq.customerEmail = email;
+    this.agentpoliciesservice.setContractNum(policyDetailsList.contractNum);
+    this.profilePolicyReq.contractNumber = policyDetailsList.contractNum;
+    this.profilePolicyReq.customerEmail = policyDetailsList.email;
 
     this.profilePolicyReq.agentemail = this.agentDtls.nameid;
     this.agentpoliciesservice
@@ -222,7 +234,7 @@ export class PolicyMngpolicyComponent implements OnInit {
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
-            productname === "AZ APA"
+            policyDetailsList.productname === "AZ APA"
           ) {
             this.router.navigate([
               "/Policies/ManagePolicies/ManagePolicyViewAPA",
@@ -230,7 +242,7 @@ export class PolicyMngpolicyComponent implements OnInit {
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
-            productname === "AZ Assurance Auto"
+            policyDetailsList.productname === "AZ Assurance Auto"
           ) {
             this.router.navigate([
               "/Policies/ManagePolicies/ManagePolicyViewAuto",

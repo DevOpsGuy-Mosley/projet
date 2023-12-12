@@ -373,3 +373,42 @@ export interface PolicyotpGenerateReq {
   customerphone: string;
   customerEmail: string;
 }
+
+export interface PolicyStatus {
+  active: boolean;
+  code: number;
+  codeAalis: string;
+  codeArchipel: string;
+  creation: string;
+  id: number;
+  label: string;
+}
+
+export interface Customer {
+  birthdate: string;
+  email: string;
+  firstname: string;
+  gender: string;
+  idDiapazon: string;
+  lastname: string;
+  phone: string;
+}
+
+export interface AgentPolicy {
+  accessoryFees: number;
+  annualPremium: number;
+  contractNumber: string;
+  contributorFees: number;
+  customer: Customer;
+  dateEndEffect: string;
+  dateOfEffect: string;
+  expiration: string;
+  formula: string;
+  id: number;
+  nonLifeProduct: boolean;
+  periodicity: string;
+  policyStatus: PolicyStatus;
+  prime: number;
+  tax: number;
+  typeProduct: string;
+}

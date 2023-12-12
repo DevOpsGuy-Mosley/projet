@@ -62,5 +62,5 @@ export const POLICIES: PolicyDetails[] = faker.helpers.multiple(
   createRandomPolicies,
   {
     count: 5,
-  }
+  },
 );
