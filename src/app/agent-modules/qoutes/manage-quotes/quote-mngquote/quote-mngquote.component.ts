@@ -368,6 +368,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           }
         });
     } else if (productCode === ProductCode.AZ_ASSUR_ETUDES) {
+      this.router.navigate(["Quotes/ManageQuotes/BuyQuotesEtudes"]);
       this.customerservice
         .getCustomerDetails(this.customerReq)
         .subscribe((data: CustomerResp) => {

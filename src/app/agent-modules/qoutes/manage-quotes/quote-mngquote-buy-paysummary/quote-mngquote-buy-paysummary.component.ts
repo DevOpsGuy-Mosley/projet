@@ -151,6 +151,9 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   productcode: string;
   customrId: string;
   quoteid: string;
+  amtMont: number = 0;
+  memfeeMont: number = 0;
+  operatorfeeMont: number = 0;
 
   paymentmethods = [
     // { value: 'MP001', label: 'MOBILE MONEY' },
@@ -170,7 +173,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     private datePipeTransformService: DatePipeTransformService,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    private userService: UserService
+    private userService: UserService,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -190,7 +193,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   getQuoteAPADetails() {
     if (localStorage.getItem("QUOTE_DETAILS")) {
       this.viewapaQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string
+        localStorage.getItem("QUOTE_DETAILS") as string,
       );
     }
   }
@@ -215,7 +218,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
           totamtFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
@@ -225,10 +228,10 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -239,9 +242,27 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     });
   }
 
+  calculateAndLogTotalMont() {
+    const totalMont: number = this.amtMont + this.memfeeMont;
+
+    this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
+      totamtFormControl: totalMont,
+    });
+  }
+
+  handleOnchangeMemfeeMont(event: { value: string }) {
+    this.amtMont = Number(event.value);
+    this.calculateAndLogTotalMont();
+  }
+
+  handleOnchangeAmtMont(event: { value: string }) {
+    this.memfeeMont = Number(event.value);
+    this.calculateAndLogTotalMont();
+  }
+
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
     index,
-    payementMethod
+    payementMethod,
   ) => payementMethod.value;
 
   onSaveSubmited() {
@@ -265,7 +286,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
               if (this.viewapaQuoteResp.apistatus) {
                 if (
                   this.isElectronicPayment(
-                    paySummaryForms.paymentmethodFormControl
+                    paySummaryForms.paymentmethodFormControl,
                   )
                 ) {
                   this.quoteBuyServiceService
@@ -274,7 +295,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
                       this.getSycapaycontentResp = data;
                       if (this.getSycapaycontentResp.apiStatus) {
                         this.quoteBuyServiceService.setSycapaycontentRespValue(
-                          this.getSycapaycontentResp
+                          this.getSycapaycontentResp,
                         );
 
                         this.dialog.open(DlgCommonPaymentComponent, {
@@ -292,7 +313,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
                         this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
                         sessionStorage.setItem(
                           "policynum",
-                          this.getPolicyContractNoResp.contractNumber
+                          this.getPolicyContractNoResp.contractNumber,
                         );
                       }
                     });
@@ -350,7 +371,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     };
     const datepay = this.datePipeTransformService.dateTransfom(
       paySummaryForms.paymntFormControl,
-      "yyyy-MM-dd"
+      "yyyy-MM-dd",
     );
 
     const amount = Number(paySummaryForms.amtFormControl);
