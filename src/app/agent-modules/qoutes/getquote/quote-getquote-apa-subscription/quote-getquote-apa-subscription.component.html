@@ -148,7 +148,7 @@
         (ngModelChange)="onDeathMontChange($event)"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="deathFormControl"
-        thousands-separator
+       appThousandsSeparator
         required />
 
       <mat-error
@@ -170,7 +170,7 @@
       <mat-label>{{ "disability" | translate }}</mat-label>
       <input
         matInput
-        thousands-separator
+       appThousandsSeparator
         placeholder="{{ 'type_here' | translate }}"
         formControlName="disabilityFormControl"
         readonly />
@@ -193,7 +193,7 @@
       <mat-label>{{ "med_exp" | translate }}</mat-label>
       <input
         matInput
-        thousands-separator
+       appThousandsSeparator
         type="text"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="medexpFormControl"

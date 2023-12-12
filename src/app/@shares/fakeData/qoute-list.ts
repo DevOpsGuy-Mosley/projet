@@ -6,8 +6,8 @@ export function createRandomQuoteDetails(): QuoteDetails {
     quoteID: faker.number.int(),
     customerID: faker.number.int(),
     customerName: faker.person.fullName(),
-    productName: "AZ ASSUR ETUDES",
-    productCode: 91,
+    productName: "AZ Assur Retraite",
+    productCode: 12,
     quoteNumber: faker.string.numeric(),
     createdDate: faker.string.numeric(),
     // guaranteedCapital:faker.finance.accountNumber(7),
@@ -19,5 +19,5 @@ export const QUOTE_DETAILS: QuoteDetails[] = faker.helpers.multiple(
   createRandomQuoteDetails,
   {
     count: 5,
-  }
+  },
 );
