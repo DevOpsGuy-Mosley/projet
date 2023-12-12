@@ -191,7 +191,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     private quotebuyService: QuoteBuyServiceService,
     private quoteservice: QuoteServiceService,
     private userService: UserService,
-    private customerservice: CustomerServiceService
+    private customerservice: CustomerServiceService,
   ) {}
 
   ngOnInit() {
@@ -200,7 +200,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
     if (localStorage.getItem("QUOTE_DETAILS") !== null) {
       this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string
+        localStorage.getItem("QUOTE_DETAILS") as string,
       );
     }
     this.productcode = sessionStorage.getItem("prodtcode") || "";
@@ -251,7 +251,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     };
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
     tempfile.name = file.name as string;
@@ -287,10 +287,10 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       sessionStorage.getItem("cancervalue") !== null
     ) {
       this.heartdiseasevalue = JSON.parse(
-        sessionStorage.getItem("heartdiseasevalue") || ""
+        sessionStorage.getItem("heartdiseasevalue") || "",
       );
       this.cancervalue = JSON.parse(
-        sessionStorage.getItem("cancervalue") || ""
+        sessionStorage.getItem("cancervalue") || "",
       );
     }
 
@@ -321,6 +321,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
   btnClearSign() {
     this.sign = false;
+    this.isAccepted = false;
     this.signaturePad.clear();
   }
 
@@ -336,7 +337,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       this.quotebuyService.g_fnGetetudessbuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetetudessbuyreq()
+        this.quotebuyService.g_fnGetetudessbuyreq(),
       );
 
       this.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
@@ -348,7 +349,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
         this.insureddata;
       if (this.getPolicyContractnoLifeReq) {
         this.quotebuyService.g_fnSetetudessbuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq)
+          JSON.stringify(this.getPolicyContractnoLifeReq),
         );
       }
     } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
@@ -362,7 +363,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       }
       if (this.quotebuyService.g_fnGetsolidasbuyreq() !== null) {
         this.getPolicyContractnoLifeReq = JSON.parse(
-          this.quotebuyService.g_fnGetsolidasbuyreq()
+          this.quotebuyService.g_fnGetsolidasbuyreq(),
         );
       }
 
@@ -374,7 +375,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
       if (this.getPolicyContractnoLifeReq) {
         this.quotebuyService.g_fnSetsolidasbuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq)
+          JSON.stringify(this.getPolicyContractnoLifeReq),
         );
       }
     }
@@ -384,13 +385,13 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
       if (sessionStorage.getItem("setornot") === "true") {
         this.artblBenificiary = JSON.parse(
-          sessionStorage.getItem("arbenificiarylife") || ""
+          sessionStorage.getItem("arbenificiarylife") || "",
         );
       }
 
       if (sessionStorage.getItem("buysolidas") !== null) {
         this.customerResp = JSON.parse(
-          sessionStorage.getItem("buysolidas") || ""
+          sessionStorage.getItem("buysolidas") || "",
         );
       }
     }
@@ -401,13 +402,13 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
         sessionStorage.getItem("arbenificiarylife") !== null
       ) {
         this.artblBenificiary = JSON.parse(
-          sessionStorage.getItem("arbenificiarylife") || ""
+          sessionStorage.getItem("arbenificiarylife") || "",
         );
       }
 
       if (sessionStorage.getItem("buyetudes") !== null) {
         this.customerResp = JSON.parse(
-          sessionStorage.getItem("buyetudes") || ""
+          sessionStorage.getItem("buyetudes") || "",
         );
       }
     }
@@ -455,7 +456,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       this.customerResp?.customerdetails.emailId;
 
     this.concludSubsLife.productCode = Number(
-      sessionStorage.getItem("prodtcode") || ""
+      sessionStorage.getItem("prodtcode") || "",
     );
 
     this.quoteDetailsResp =
@@ -473,7 +474,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       sessionStorage.getItem("buysolidas") !== null
     ) {
       this.customerResp = JSON.parse(
-        sessionStorage.getItem("buysolidas") || ""
+        sessionStorage.getItem("buysolidas") || "",
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
@@ -513,11 +514,11 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     });
 
     this.concludSubsLife.totalAmount = Number(
-      sessionStorage.getItem("payableamt") || ""
+      sessionStorage.getItem("payableamt") || "",
     );
     if (sessionStorage.getItem("iddoc") !== null) {
       this.concludSubsLife.docTypeName = JSON.parse(
-        sessionStorage.getItem("iddoc") || ""
+        sessionStorage.getItem("iddoc") || "",
       );
     }
 
@@ -530,7 +531,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       this.customerResp?.customerdetails.emailId;
 
     this.concludSubsLife.lifeSubscriptionRequestObj.planCode = Number(
-      this.viewLifeQuoteResp.plancode
+      this.viewLifeQuoteResp.plancode,
     );
 
     this.concludSubsLife.lifeSubscriptionRequestObj.insureds =

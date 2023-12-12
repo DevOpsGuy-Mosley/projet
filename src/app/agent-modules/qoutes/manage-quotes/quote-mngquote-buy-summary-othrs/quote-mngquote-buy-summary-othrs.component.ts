@@ -131,7 +131,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit() {
@@ -172,7 +172,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
 
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
     this.idfile = tempfile;

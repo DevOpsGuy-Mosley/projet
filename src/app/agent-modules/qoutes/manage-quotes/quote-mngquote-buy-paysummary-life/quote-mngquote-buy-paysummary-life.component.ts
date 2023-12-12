@@ -1,5 +1,12 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
@@ -170,6 +177,9 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   productcode: string;
   productCodeToNumber: number;
   date: Date;
+  amtMont: number = 0;
+  memfeeMont: number = 0;
+  operatorfeeMont: number = 0;
 
   @Input() quoteManagerSteperForms: FormGroup;
 
@@ -371,6 +381,30 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
     this.minDate = new Date();
     this.minDate.setDate(this.minDate.getDate());
+  }
+
+  calculateAndLogTotalMont() {
+    const totalMont: number =
+      this.amtMont + this.memfeeMont + this.operatorfeeMont;
+
+    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
+      totamt: totalMont,
+    });
+  }
+
+  handleOnchangeMemfeeMont(event: { value: string }) {
+    this.amtMont = Number(event.value);
+    this.calculateAndLogTotalMont();
+  }
+
+  handleOnchangeAmtMont(event: { value: string }) {
+    this.memfeeMont = Number(event.value);
+    this.calculateAndLogTotalMont();
+  }
+
+  handleOnchangeOperatorfeeMont(event: { value: string }) {
+    this.operatorfeeMont = Number(event.value);
+    this.calculateAndLogTotalMont();
   }
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
@@ -609,8 +643,8 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
             bloodPressure:
               this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
                 ?.insureds?.[0]?.bloodPressure ?? "",
-            weight: formsValues.weightFormControl ?? 0,
-            height: formsValues.heightFormControl ?? 0,
+            weight: Number(formsValues.weightFormControl) ?? 0,
+            height: Number(formsValues.heightFormControl) ?? 0,
             birthdate: this.customerResp?.customerdetails?.dob,
             email: this.customerResp?.customerdetails.emailId,
             phone: this.customerResp?.customerdetails.phoneNumber,
@@ -627,7 +661,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         beneficiaries: artblBenificiary,
         payment: {
           paymentID: paySummaryForms?.reeciptid,
-          amount: this.totalamount ?? 0,
+          amount: paySummaryForms.totamt ?? 0,
           date:
             this.datepipe.transform(paySummaryForms.paymnt, "yyyy-MM-dd") ?? "",
           status: "SUCCESS",

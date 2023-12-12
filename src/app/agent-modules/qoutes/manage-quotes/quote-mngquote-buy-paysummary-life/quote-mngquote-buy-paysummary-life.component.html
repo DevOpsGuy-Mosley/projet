@@ -18,7 +18,7 @@
       appearance="fill"
       formGroupName="paySummaryForms">
       <mat-label class="color">{{ "pdt_name" | translate }}</mat-label>
-      <input class="color" matInput formControlName="offername" />
+      <input class="color" readonly matInput formControlName="offername" />
     </mat-form-field>
 
     <mat-form-field
@@ -29,8 +29,10 @@
       <input
         class="color"
         matInput
+        #amt
         formControlName="amt"
         appThousandsSeparator
+        (ngModelChange)="handleOnchangeAmtMont(amt)"
         type="text" />
     </mat-form-field>
 
@@ -41,8 +43,10 @@
       <mat-label class="color">{{ "mem_fees" | translate }}</mat-label>
       <input
         matInput
-        appThousandsSeparator
+        #memfee
         type="text"
+        appThousandsSeparator
+        (ngModelChange)="handleOnchangeMemfeeMont(memfee)"
         formControlName="memfee" />
     </mat-form-field>
 
@@ -53,8 +57,10 @@
       <mat-label class="color">{{ "operator_fee" | translate }}</mat-label>
       <input
         matInput
-       appThousandsSeparator
+        #operatorfee
+        (ngModelChange)="handleOnchangeOperatorfeeMont(operatorfee)"
         type="text"
+        appThousandsSeparator
         formControlName="operatorfee" />
     </mat-form-field>
   </div>
@@ -68,8 +74,9 @@
 
       <input
         matInput
-       appThousandsSeparator
+        appThousandsSeparator
         type="text"
+        readonly
         formControlName="totamt" />
     </mat-form-field>
   </div>
