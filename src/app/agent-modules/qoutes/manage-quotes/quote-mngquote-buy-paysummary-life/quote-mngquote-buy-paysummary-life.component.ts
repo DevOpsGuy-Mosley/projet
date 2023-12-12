@@ -191,7 +191,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
-    private userService: UserService
+    private userService: UserService,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -201,7 +201,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     this.date = new Date();
     if (localStorage.getItem("QUOTE_DETAILS") !== null) {
       this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string
+        localStorage.getItem("QUOTE_DETAILS") as string,
       );
     }
 
@@ -231,7 +231,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         });
       }
@@ -249,7 +249,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         });
       }
@@ -272,10 +272,10 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr + 10000) {
@@ -289,10 +289,10 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
     } else if (
@@ -312,10 +312,10 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav + 10000) {
@@ -329,10 +329,10 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
     }
@@ -375,7 +375,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
     index,
-    payementMethod
+    payementMethod,
   ) => payementMethod.value;
 
   handlePaymentSubmited() {
@@ -417,7 +417,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
                       this.getSycapaycontentResp = data;
                       if (this.getSycapaycontentResp.apiStatus) {
                         this.quoteBuyServiceService.setSycapaycontentRespValue(
-                          this.getSycapaycontentResp
+                          this.getSycapaycontentResp,
                         );
 
                         this.dialog.open(DlgCommonPaymentComponent, {
@@ -436,7 +436,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
                         sessionStorage.setItem(
                           "policynum",
-                          this.getPolicyContractNoResp.contractNumber
+                          this.getPolicyContractNoResp.contractNumber,
                         );
                       }
                     });
@@ -563,7 +563,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     let artblBenificiary = [];
     if (sessionStorage.getItem("arbenificiarylife")) {
       artblBenificiary = JSON.parse(
-        sessionStorage.getItem("arbenificiarylife") as string
+        sessionStorage.getItem("arbenificiarylife") as string,
       );
     }
 
@@ -575,7 +575,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
         files: [
           this.quoteManagerSteperForms?.value?.personalInfoForms.uploaddoc,
         ],
-        sign: formsValues.sign,
+        sign: formsValues?.sign,
       },
       subscriptionProductType:
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
@@ -605,7 +605,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
           {
             identityDocumentCode: formsValues.docnoFormControl,
             principal: true,
-            sign: formsValues.sing,
+            sign: formsValues?.sing,
             bloodPressure:
               this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
                 ?.insureds?.[0]?.bloodPressure ?? "",

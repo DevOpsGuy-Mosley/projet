@@ -32,7 +32,7 @@ export class ThousandsSeparatorDirective implements OnInit {
   constructor(
     private elementRef: ElementRef,
     private currencyPipe: CurrencyPipe,
-    private control: NgControl
+    private control: NgControl,
   ) {
     this.el = this.elementRef.nativeElement;
     this.setRegex();
