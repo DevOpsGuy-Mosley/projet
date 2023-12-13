@@ -9,15 +9,17 @@
     </mat-radio-button>
   </mat-radio-group>
 </div>
-<form
-  [formGroup]="quoteAutoForms">
+<form [formGroup]="quoteAutoForms">
   <div *ngIf="this.quotationselection === '1'">
     <div class="row m-0 flex-fill">
       <h1 class="heading">{{ "user_vehcle" | translate }}</h1>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "ownership" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -29,24 +31,31 @@
           #ownership
           formControlName="ownershipFormControl"
           required>
-          <mat-option class="list_style" value="Yes"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="No"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Yes">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="No">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('ownershipFormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('ownershipFormControl')?.errors
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('ownershipFormControl')?.touched &&
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('ownershipFormControl')?.errors
           ">
           {{ "form_rhetorical_question" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "insured" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -60,18 +69,22 @@
           (ngModelChange)="onPolicyChange(insured.value)"
           formControlName="insured1FormControl"
           required>
-          <mat-option class="list_style" value="Yes"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="No"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Yes">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="No">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('insured1FormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('insured1FormControl')?.errors
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('insured1FormControl')?.touched &&
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('insured1FormControl')?.errors
           ">
           {{ "form_rhetorical_question" | translate }}
         </mat-error>
@@ -79,7 +92,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         *ngIf="this.contractselection === 'Yes'">
         <mat-label>{{ "ins_since" | translate }}</mat-label>
         <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
@@ -92,33 +106,34 @@
           class="list_style"
           matNativeControl
           formControlName="inssince1FormControl">
-          <mat-option class="list_style" value="ZERO_YEAR"
-            >{{ "for_1year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="ONE_YEAR"
-            >{{ "sinc_1year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="TWO_YEARS"
-            >{{ "2year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="THREE_YEARS"
-            >{{ "3year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="FOUR_YEARS"
-            >{{ "4year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="FIVE_YEARS"
-            >{{ "5year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="MORE_THAN_FIVE_YEARS"
-            >{{ "more_5yr" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="ZERO_YEAR">{{
+            "for_1year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="ONE_YEAR">{{
+            "sinc_1year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="TWO_YEARS">{{
+            "2year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="THREE_YEARS">{{
+            "3year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="FOUR_YEARS">{{
+            "4year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="FIVE_YEARS">{{
+            "5year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="MORE_THAN_FIVE_YEARS">{{
+            "more_5yr" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         *ngIf="this.contractselection === 'Yes'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "accdnt" | translate }}</mat-label>
@@ -131,24 +146,31 @@
           class="list_style"
           matNativeControl
           formControlName="accdnt1FormControl">
-          <mat-option class="list_style" value="YES"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="NO"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="YES">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="NO">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('accdnt1FormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('accdnt1FormControl')?.errors
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('accdnt1FormControl')?.touched &&
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('accdnt1FormControl')?.errors
           ">
           {{ "form_rhetorical_question" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "gender" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -159,24 +181,31 @@
           matNativeControl
           formControlName="gender1FormControl"
           required>
-          <mat-option class="list_style" value="Female"
-            >{{ "female" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="Male"
-            >{{ "male" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Female">{{
+            "female" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="Male">{{
+            "male" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('gender1FormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('gender1FormControl')?.errors
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('gender1FormControl')?.touched &&
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('gender1FormControl')?.errors
           ">
           {{ "form_gender_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "employment" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -187,30 +216,30 @@
           matNativeControl
           formControlName="employment1FormControl"
           required>
-          <mat-option class="list_style" value="OFFICIAL"
-            >{{ "oficl" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="OFFICIAL"
-            >{{ "emply" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="OFFICIAL"
-            >{{ "famr" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="OFFICIAL"
-            >{{ "crtsmn" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="RELIGIOUS"
-            >{{ "relgs" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="RELIGIOUS"
-            >{{ "retd" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="RELIGIOUS"
-            >{{ "no_ocpn" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="OTHERS"
-            >{{ "com_agnt" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "oficl" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "emply" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "famr" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "crtsmn" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "relgs" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "retd" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "no_ocpn" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OTHERS">{{
+            "com_agnt" | translate
+          }}</mat-option>
           <mat-option class="list_style" value="OTHERS"
             >{{ "other" | translate }}
           </mat-option>
@@ -218,14 +247,21 @@
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('employment1FormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('employment1FormControl')?.errors
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('employment1FormControl')?.touched &&
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('employment1FormControl')?.errors
           ">
           {{ "from_employment_type" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "fuel_energie" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -235,24 +271,29 @@
           matNativeControl
           formControlName="fuelFormControl"
           required>
-          <mat-option class="list_style" value="FUEL"
-            >{{ "fuel_essence" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="GASOLINE"
-            >{{ "gas" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="FUEL">{{
+            "fuel_essence" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="GASOLINE">{{
+            "gas" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('fuelFormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('fuelFormControl')?.errors
+            quoteAutoForms.get('autoSubscriptionForms')?.get('fuelFormControl')
+              ?.touched &&
+            quoteAutoForms.get('autoSubscriptionForms')?.get('fuelFormControl')
+              ?.errors
           ">
           {{ "from_fuel_essence" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "tax" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -275,21 +316,26 @@
           <mat-option class="list_style" value="9">9</mat-option>
           <mat-option class="list_style" value="10">10</mat-option>
           <mat-option class="list_style" value="11">11</mat-option>
-          <mat-option class="list_style" value="12"
-            >{{ "12more" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="12">{{
+            "12more" | translate
+          }}</mat-option>
 
           <mat-error
             *ngIf="
-              quoteAutoForms.get('autoSubscriptionForms')?.get('taxFormControl')?.touched &&
-              quoteAutoForms.get('autoSubscriptionForms')?.get('taxFormControl')?.errors
+              quoteAutoForms.get('autoSubscriptionForms')?.get('taxFormControl')
+                ?.touched &&
+              quoteAutoForms.get('autoSubscriptionForms')?.get('taxFormControl')
+                ?.errors
             ">
             {{ "form_tax_warning" | translate }}
           </mat-error>
         </mat-select>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "first_use" | translate }}</mat-label>
 
         <input
@@ -309,14 +355,21 @@
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('firstuseFormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('firstuseFormControl')?.errors
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('firstuseFormControl')?.touched &&
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('firstuseFormControl')?.errors
           ">
           {{ "form_date_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "no_seat" | translate }}</mat-label>
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -337,14 +390,21 @@
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('noseatFormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('noseatFormControl')?.errors
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('noseatFormControl')?.touched &&
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('noseatFormControl')?.errors
           ">
           {{ "form_no_seat_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="autoSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms">
         <mat-label>{{ "efft_date" | translate }}</mat-label>
         <input
           matInput
@@ -359,8 +419,12 @@
 
         <mat-error
           *ngIf="
-            quoteAutoForms.get('autoSubscriptionForms')?.get('effdate1FormControl')?.touched &&
-            quoteAutoForms.get('autoSubscriptionForms')?.get('effdate1FormControl')?.errors
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('effdate1FormControl')?.touched &&
+            quoteAutoForms
+              .get('autoSubscriptionForms')
+              ?.get('effdate1FormControl')?.errors
           ">
           {{ "form_date_warning" | translate }}
         </mat-error>
@@ -368,7 +432,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "cont_length" | translate }}</mat-label>
         <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
@@ -398,7 +463,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "new_val" | translate }}</mat-label>
         <input
@@ -412,7 +478,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "markt_val" | translate }}</mat-label>
         <input
@@ -435,7 +502,8 @@
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "insured" | translate }}</mat-label>
         <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
@@ -452,18 +520,19 @@
           (ngModelChange)="onInsuranceChange(insured.value)"
           formControlName="insured1FormControl"
           formControlName="insured2FormControl">
-          <mat-option class="list_style" value="Yes"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="No"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Yes">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="No">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         *ngIf="this.insuranceselection === 'Yes'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "ins_since" | translate }}</mat-label>
@@ -477,33 +546,34 @@
           class="list_style"
           matNativeControl
           formControlName="inssince2FormControl">
-          <mat-option class="list_style" value="ZERO_YEAR"
-            >{{ "for_1year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="ONE_YEAR"
-            >{{ "sinc_1year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="TWO_YEARS"
-            >{{ "2year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="THREE_YEARS"
-            >{{ "3year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="FOUR_YEARS"
-            >{{ "4year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="FIVE_YEARS"
-            >{{ "5year" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="MORE_THAN_FIVE_YEARS"
-            >{{ "more_5yr" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="ZERO_YEAR">{{
+            "for_1year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="ONE_YEAR">{{
+            "sinc_1year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="TWO_YEARS">{{
+            "2year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="THREE_YEARS">{{
+            "3year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="FOUR_YEARS">{{
+            "4year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="FIVE_YEARS">{{
+            "5year" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="MORE_THAN_FIVE_YEARS">{{
+            "more_5yr" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         *ngIf="this.insuranceselection === 'Yes'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "accdnt" | translate }}</mat-label>
@@ -517,18 +587,19 @@
           class="list_style"
           matNativeControl
           formControlName="accdnt2FormControl">
-          <mat-option class="list_style" value="Yes"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="No"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Yes">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="No">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "gender" | translate }}</mat-label>
         <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
@@ -541,18 +612,19 @@
           class="list_style"
           matNativeControl
           formControlName="gender2FormControl">
-          <mat-option class="list_style" value="Female"
-            >{{ "female" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="Male"
-            >{{ "male" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Female">{{
+            "female" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="Male">{{
+            "male" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "employment" | translate }}</mat-label>
         <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
@@ -565,30 +637,30 @@
           class="list_style"
           matNativeControl
           formControlName="employment2FormControl">
-          <mat-option class="list_style" value="OFFICIAL"
-            >{{ "oficl" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="OFFICIAL"
-            >{{ "emply" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="OFFICIAL"
-            >{{ "famr" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="OFFICIAL"
-            >{{ "crtsmn" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="RELIGIOUS"
-            >{{ "relgs" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="RELIGIOUS"
-            >{{ "retd" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="RELIGIOUS"
-            >{{ "no_ocpn" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="OTHERS"
-            >{{ "com_agnt" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "oficl" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "emply" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "famr" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "crtsmn" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "relgs" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "retd" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "no_ocpn" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OTHERS">{{
+            "com_agnt" | translate
+          }}</mat-option>
           <mat-option class="list_style" value="OTHERS"
             >{{ "other" | translate }}
           </mat-option>
@@ -597,7 +669,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "efft_date" | translate }}</mat-label>
         <input
@@ -621,7 +694,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "cont_length" | translate }}</mat-label>
         <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
@@ -651,7 +725,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="autoSubscriptionForms"
+        appearance="fill"
+        formGroupName="autoSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "cub_cap" | translate }}</mat-label>
         <mat-error *ngIf="quoteAutoForms.get('autoSubscriptionForms')?.invalid">
@@ -684,14 +759,14 @@
 
   <div class="row m-0 flex-fill justify-content-end">
     <button
-    mat-flat-button
-    matStepperPrevious
+      mat-flat-button
+      matStepperPrevious
       class="previousbtnview col-md-1"
       style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
     <button
-    [disabled]="quoteAutoForms.get('autoSubscriptionForms')?.invalid"
+      [disabled]="quoteAutoForms.get('autoSubscriptionForms')?.invalid"
       mat-flat-button
       class="nextbtn col-md-1"
       style="margin-top: 5%"

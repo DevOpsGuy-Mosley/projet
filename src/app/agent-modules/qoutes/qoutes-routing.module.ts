@@ -18,7 +18,7 @@ const routes: Routes = [
         path: "ManageQuotes",
         loadChildren: () =>
           import("./manage-quotes/manage-quotes.module").then(
-            (m) => m.ManageQuotesModule
+            (m) => m.ManageQuotesModule,
           ),
       },
     ],

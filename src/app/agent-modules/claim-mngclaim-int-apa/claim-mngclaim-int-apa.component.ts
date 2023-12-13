@@ -73,7 +73,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private infoservice: InfoserviceServiceService,
-    private messageService: MessageService
+    private messageService: MessageService,
   ) {}
 
   ngOnInit(): void {
@@ -148,7 +148,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
     tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.idinsuredfile = tempfile;
     this.idinsured = tempfile.name;
@@ -265,7 +265,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
             this.showTopCenter(
               "success",
               "Success",
-              "Claim Submitted Successfully"
+              "Claim Submitted Successfully",
             );
           }
           console.log(this.submitClaimInfoResp);

@@ -156,28 +156,28 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       sessionStorage?.getItem("buysolidas") !== null
     ) {
       this.customerResp = JSON?.parse(
-        sessionStorage?.getItem("buysolidas") || ""
+        sessionStorage?.getItem("buysolidas") || "",
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
       sessionStorage?.getItem("buyetudes") !== null
     ) {
       this.customerResp = JSON?.parse(
-        sessionStorage?.getItem("buyetudes") || ""
+        sessionStorage?.getItem("buyetudes") || "",
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
       sessionStorage?.getItem("buyretraite") !== null
     ) {
       this.customerResp = JSON?.parse(
-        sessionStorage?.getItem("buyretraite") || ""
+        sessionStorage?.getItem("buyretraite") || "",
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
       sessionStorage?.getItem("buyprotecta") !== null
     ) {
       this.customerResp = JSON?.parse(
-        sessionStorage?.getItem("buyprotecta") || ""
+        sessionStorage?.getItem("buyprotecta") || "",
       );
     }
 
@@ -194,7 +194,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
 
   identityDocumentsTrackBy: TrackByFunction<IdentityDocuments> = (
     index,
-    dentityDocuments
+    dentityDocuments,
   ) => dentityDocuments.value;
 
   onChange(event: Event) {
@@ -216,7 +216,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
     this.idfile = tempfile;
@@ -328,22 +328,22 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       this.quotebuyService?.g_fnGetsolidasbuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON?.parse(
-        this.quotebuyService?.g_fnGetsolidasbuyreq()
+        this.quotebuyService?.g_fnGetsolidasbuyreq(),
       );
 
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
-        this.idfile
+        this.idfile,
       );
 
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds.push(
-        this.insureddata
+        this.insureddata,
       );
 
       sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     }
 
@@ -353,17 +353,17 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     ) {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
-        this.idfile
+        this.idfile,
       );
 
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds.push(
-        this.insureddata
+        this.insureddata,
       );
 
       sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetetudessbuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
@@ -371,17 +371,17 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     ) {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
-        this.idfile
+        this.idfile,
       );
 
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds.push(
-        this.insureddata
+        this.insureddata,
       );
 
       sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetretraitebuyreq(
-        JSON?.stringify(this.getPolicyContractnoLifeReq)
+        JSON?.stringify(this.getPolicyContractnoLifeReq),
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
@@ -389,16 +389,16 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     ) {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files = [];
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files.push(
-        this.idfile
+        this.idfile,
       );
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds.push(
-        this.insureddata
+        this.insureddata,
       );
 
       sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
       if (JSON.stringify(this.getPolicyContractnoLifeReq)) {
         this.quotebuyService.g_fnSetprotectabuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq)
+          JSON.stringify(this.getPolicyContractnoLifeReq),
         );
       }
     }

@@ -66,7 +66,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
     private formBuilder: FormBuilder,
     private currencypipe: CurrencyPipe,
     private service: InfoserviceServiceService,
-    private punctualservice: PunctualpayServiceService
+    private punctualservice: PunctualpayServiceService,
   ) {}
 
   ngOnInit() {
@@ -94,10 +94,10 @@ export class PuntualpayPayinfoComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -109,10 +109,10 @@ export class PuntualpayPayinfoComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -126,10 +126,10 @@ export class PuntualpayPayinfoComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
     });

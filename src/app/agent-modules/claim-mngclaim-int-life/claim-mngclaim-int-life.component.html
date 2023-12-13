@@ -32,9 +32,9 @@
           (ngModelChange)="onClaimTypeChange(claimtype.value)"
           [(ngModel)]="ngSelect"
           formControlName="claimtypeFormControl">
-          <mat-option class="list_style" value="Total redemption"
-            >{{ "tot_redemp" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Total redemption">{{
+            "tot_redemp" | translate
+          }}</mat-option>
           <mat-option
             class="list_style"
             value="IAD (Absolute and Definitive Disability)"
@@ -117,12 +117,12 @@
           matNativeControl
           formControlName="pledgeFormControl"
           (ngModelChange)="onPledge(pledgetype.value)">
-          <mat-option class="list_style" value="Yes"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="No"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Yes">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="No">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 
@@ -148,10 +148,8 @@
         class="col-lg-3"
         appearance="fill"
         *ngIf="
-          this.claimtypeselection ===
-            'Total redemption' ||
-          this.claimtypeselection ===
-            'Retirement or End of contract'
+          this.claimtypeselection === 'Total redemption' ||
+          this.claimtypeselection === 'Retirement or End of contract'
         ">
         <mat-label>{{ "ident_doc" | translate }}</mat-label>
         <mat-toolbar>
@@ -170,10 +168,8 @@
         class="col-lg-3"
         appearance="fill"
         *ngIf="
-          this.claimtypeselection ===
-            'Total redemption' ||
-          this.claimtypeselection ===
-            'Partial Buyback'
+          this.claimtypeselection === 'Total redemption' ||
+          this.claimtypeselection === 'Partial Buyback'
         ">
         <mat-label>{{ "mem_form" | translate }}</mat-label>
         <mat-toolbar>
@@ -209,8 +205,7 @@
         class="col-lg-3"
         appearance="fill"
         *ngIf="
-          this.claimtypeselection ===
-          'IAD (Absolute and Definitive Disability)'
+          this.claimtypeselection === 'IAD (Absolute and Definitive Disability)'
         ">
         <mat-label>{{ "crtfct_o_los" | translate }}</mat-label>
         <mat-toolbar>

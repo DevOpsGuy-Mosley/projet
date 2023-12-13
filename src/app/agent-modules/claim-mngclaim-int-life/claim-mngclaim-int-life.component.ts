@@ -134,12 +134,12 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     private formBuilder: FormBuilder,
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   async ngOnInit(): Promise<void> {
     this.dMWAllProductsDetails = JSON.parse(
-      sessionStorage.getItem("bankddndtls") || ""
+      sessionStorage.getItem("bankddndtls") || "",
     );
 
     this.profilePolicyResp =
@@ -214,7 +214,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     tempfile.name = file.name;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.iddocfile = tempfile;
     this.iddoc = tempfile.name;
@@ -238,7 +238,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     tempfile.name = file.name;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.membershiplossfile = tempfile;
     this.membershiploss = tempfile.name;
@@ -263,7 +263,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
 
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.closurefile = tempfile;
     this.closure = tempfile.name;
@@ -286,7 +286,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     tempfile.name = file.name;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.lossfile = tempfile;
     this.loss = tempfile.name;
@@ -869,7 +869,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
             this.showTopCenter(
               "success",
               "Success",
-              "Claim Submitted Successfully"
+              "Claim Submitted Successfully",
             );
           }
         });

@@ -27,7 +27,7 @@ export class CommonService {
 
   currencyToNumber(amount: string) {
     this.amountnumber = Number(
-      amount.toString().replace(/^ +/, "").replace(/\D/g, "")
+      amount.toString().replace(/^ +/, "").replace(/\D/g, ""),
     );
     return this.amountnumber;
   }

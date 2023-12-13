@@ -8,6 +8,6 @@ export class BasicLoaderService {
   isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   isHeadnavVisible: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(
-    true
+    true,
   );
 }

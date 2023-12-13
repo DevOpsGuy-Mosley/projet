@@ -24,7 +24,7 @@ export class CountriesService {
         map((response) => {
           return response;
         }),
-        tap((products) => this.countriesSuject.next(products))
+        tap((products) => this.countriesSuject.next(products)),
       );
   }
 

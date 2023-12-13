@@ -126,7 +126,7 @@ export class AgentDashboardComponent implements OnInit {
   constructor(
     private agentservice: AgentpoliciesServiceService,
     private authService: AuthService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit() {
@@ -159,7 +159,7 @@ export class AgentDashboardComponent implements OnInit {
             this.amountsaved =
               this.agentDashBoardResp.totalAmtSaveLater.replace(
                 /.{1,3}(?=(.{3})+$)/g,
-                "$&  "
+                "$&  ",
               );
           }
           if (this.agentDashBoardResp.totalAmtSaveLaterPaid == "") {
@@ -168,7 +168,7 @@ export class AgentDashboardComponent implements OnInit {
             this.amountmonth =
               this.agentDashBoardResp.totalAmtSaveLaterPaid.replace(
                 /.{1,3}(?=(.{3})+$)/g,
-                "$&  "
+                "$&  ",
               );
           }
 
@@ -505,7 +505,7 @@ export class AgentDashboardComponent implements OnInit {
   btnSubmittedQueriesDownload() {
     this.date = new Date();
     this.CsvstringDashboardReq.month = JSON.stringify(
-      new Date().getMonth() + 1
+      new Date().getMonth() + 1,
     );
     this.CsvstringDashboardReq.year = JSON.stringify(new Date().getFullYear());
     this.CsvstringDashboardReq.methodName = "SubmitaQuery";

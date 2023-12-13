@@ -20,22 +20,22 @@
         class="list_style"
         matNativeControl
         formControlName="ddnMatrimonialStatus">
-        <mat-option class="list_style" value="Single"
-          >{{ "single" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="Married"
-          >{{ "married" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="Divorced"
-          >{{ "divorced" | translate }}</mat-option
-        >
+        <mat-option class="list_style" value="Single">{{
+          "single" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Married">{{
+          "married" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Divorced">{{
+          "divorced" | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
   </div>
   <div class="row m-0 flex-fill justify-content-end">
-    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()"
-      >{{ "cancel" | translate }}</a
-    >
+    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()">{{
+      "cancel" | translate
+    }}</a>
     <button mat-flat-button class="confirmbtn" type="submit">
       {{ "update" | translate }}
     </button>

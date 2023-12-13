@@ -57,7 +57,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     private userService: UserService,
     private countriesService: CountriesService,
     private customerShareService: CustomerShareService,
-    private datepipe: DatePipe
+    private datepipe: DatePipe,
   ) {}
 
   ngOnInit() {

@@ -14,7 +14,7 @@ describe("ClaimMngclaimInitactiveAccdntAddphotosComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      ClaimMngclaimInitactiveAccdntAddphotosComponent
+      ClaimMngclaimInitactiveAccdntAddphotosComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

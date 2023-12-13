@@ -84,7 +84,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
     private agentpoliciesservice: AgentpoliciesServiceService,
-    private updateservice: PolicyUpdateServiceService
+    private updateservice: PolicyUpdateServiceService,
   ) {}
 
   ngOnInit() {
@@ -97,7 +97,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
         if (this.benef === 100) {
           this.add = false;
         }
-      }
+      },
     );
 
     if (this.profilePolicyResp.nonLifeMotorPolicies.beneficiary.length === 0) {
@@ -143,7 +143,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
   AddBenefy() {
     this.editApaReq.beneficaryInfo.beneficaryChanged = true;
     const dialogRef = this.dialog.open(
-      PolicyMngpolicyViewbenfAddpopupComponent
+      PolicyMngpolicyViewbenfAddpopupComponent,
     );
 
     dialogRef.afterClosed().subscribe(() => {
@@ -151,7 +151,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
 
       this.benefInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
       this.benfchange = JSON.parse(
-        sessionStorage.getItem("beneficiarychange") || ""
+        sessionStorage.getItem("beneficiarychange") || "",
       );
 
       let beneficiarypercentage = 0;
@@ -209,7 +209,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
           tempbenefinfo.gender = 0;
         }
         tempbenefinfo.percentage = JSON.stringify(
-          element.percentageOfDistribution
+          element.percentageOfDistribution,
         );
         tempbenefinfo.dob = element.birthdate;
         tempbenefinfo.relationship = element.relationshipCode;
@@ -251,7 +251,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
     this.agentpoliciesservice.setEditMail(email);
 
     const dialogRef = this.dialog.open(
-      PolicyMngpolicyViewbenfEditpopupComponent
+      PolicyMngpolicyViewbenfEditpopupComponent,
     );
 
     dialogRef.afterClosed().subscribe(() => {

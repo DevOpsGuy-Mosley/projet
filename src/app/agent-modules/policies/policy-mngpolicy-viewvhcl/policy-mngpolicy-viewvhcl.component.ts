@@ -30,7 +30,7 @@ export class PolicyMngpolicyViewvhclComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   ngOnInit(): void {

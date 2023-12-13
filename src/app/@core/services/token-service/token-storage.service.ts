@@ -21,12 +21,12 @@ export class TokenStorageService {
 
   constructor(
     private localStorageService: LocalStorageService,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   getAccessToken(): string {
     return this.localStorageService.getLocalStorage(
-      this.accessTokenKey
+      this.accessTokenKey,
     ) as string;
   }
 
@@ -37,7 +37,7 @@ export class TokenStorageService {
 
   getRefreshToken(): string {
     return this.localStorageService.getLocalStorage(
-      this.refreshTokenKey
+      this.refreshTokenKey,
     ) as string;
   }
 

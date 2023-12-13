@@ -32,7 +32,7 @@ export class LeadsserviceService {
   email: string;
   constructor(
     private http: HttpClient,
-    private apiService: ApiService
+    private apiService: ApiService,
   ) {}
 
   getAllLeads() {

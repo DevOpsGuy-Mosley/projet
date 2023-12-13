@@ -50,7 +50,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
     private router: Router,
     private dialog: MatDialog,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit() {
@@ -78,7 +78,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
       console.warn(JSON.stringify(this.policyotpvalidateReq));
       (
         await this.agentpoliciesservice.ValidateOtpForPolicy(
-          this.policyotpvalidateReq
+          this.policyotpvalidateReq,
         )
       ).subscribe(
         async (data) => {
@@ -94,10 +94,10 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
                 this.profilePolicyResp = data;
                 if (this.profilePolicyResp.apiStatus) {
                   this.agentpoliciesservice.setCustomerPolicyDetails(
-                    this.profilePolicyResp
+                    this.profilePolicyResp,
                   );
                   this.agentpoliciesservice.setpolicytypefornavigate(
-                    this.profilePolicyResp.policyType.toString()
+                    this.profilePolicyResp.policyType.toString(),
                   );
 
                   if (
@@ -121,7 +121,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
         },
         () => {
           this.wrongotp = 1;
-        }
+        },
       );
     }
   }

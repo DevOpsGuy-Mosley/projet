@@ -14,7 +14,7 @@ describe("QuoteMngquoteBuyProtectaContinfoComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      QuoteMngquoteBuyProtectaContinfoComponent
+      QuoteMngquoteBuyProtectaContinfoComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

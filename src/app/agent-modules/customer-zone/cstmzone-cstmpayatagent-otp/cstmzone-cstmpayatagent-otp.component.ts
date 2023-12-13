@@ -31,7 +31,7 @@ export class CstmzoneCstmpayatagentOtpComponent {
   constructor(
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
-    private subscriptionServiceService: SubscriptionServiceService
+    private subscriptionServiceService: SubscriptionServiceService,
   ) {}
 
   onCancel() {
@@ -58,7 +58,7 @@ export class CstmzoneCstmpayatagentOtpComponent {
         },
         () => {
           this.wrongotp = true;
-        }
+        },
       );
   }
 }

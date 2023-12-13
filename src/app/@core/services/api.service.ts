@@ -15,7 +15,7 @@ export class ApiService {
   _get<T>(
     endpoint: string,
     params?: HttpParams,
-    reqOpts?: { params: HttpParams }
+    reqOpts?: { params: HttpParams },
   ) {
     if (!reqOpts) {
       reqOpts = {

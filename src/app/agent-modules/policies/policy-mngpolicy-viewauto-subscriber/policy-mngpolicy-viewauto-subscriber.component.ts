@@ -99,7 +99,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     private updateservice: PolicyUpdateServiceService,
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   ngOnInit(): void {
@@ -179,7 +179,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
           this.fgSubscriberInfo.patchValue({
             dobFormControl: this.datepipe.transform(
               this.profilePolicyResp.nonLifeMotorPolicies.profile.birthdate,
-              "dd-MM-yyyy"
+              "dd-MM-yyyy",
             ),
           });
         }
@@ -307,7 +307,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
         const editLastName: EditContactChangeInfo = {
           changeHead: "ID Number",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.id
+            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.id,
           ),
           newValue: "",
         };
@@ -539,7 +539,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Bank Account Identity",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.rib
+            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.rib,
           ),
           newValue: "",
         };
@@ -575,7 +575,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     editGender.changeHead = "Sex";
     editGender.oldValue = this.fgSubscriberInfo.value.sexFormControl;
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifesubsMdfyGenderComponent
+      PolicyMngpolicyViewlifesubsMdfyGenderComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       this.gender = this.agentpoliciesservice.getGender();
@@ -609,7 +609,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     editIDCardNature.changeHead = "ID CardNature";
     editIDCardNature.oldValue = this.fgSubscriberInfo.value.idnatureFormControl;
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent
+      PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       this.idcardnature = this.agentpoliciesservice.getIdnature();
@@ -650,7 +650,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
       this.fgSubscriberInfo.value.matrimonialFormControl;
 
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent
+      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       this.matrimonialstatusvalue =
@@ -685,7 +685,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     editBank.oldValue = this.fgSubscriberInfo.value.banknameFormControl;
 
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifesubsMdfyBankComponent
+      PolicyMngpolicyViewlifesubsMdfyBankComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       let bank = "";
@@ -702,52 +702,52 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
   fnSubscriberInfo() {
     this.agentpoliciesservice.setsubscriberlastname(
-      this.fgSubscriberInfo.value.lastnameFormControl
+      this.fgSubscriberInfo.value.lastnameFormControl,
     );
     this.agentpoliciesservice.setsubscriberfirstname(
-      this.fgSubscriberInfo.value.firstnameFormControl
+      this.fgSubscriberInfo.value.firstnameFormControl,
     );
     this.agentpoliciesservice.setDob(
-      this.fgSubscriberInfo.value.dobFormControl
+      this.fgSubscriberInfo.value.dobFormControl,
     );
     this.agentpoliciesservice.setGender(
-      this.fgSubscriberInfo.value.sexFormControl
+      this.fgSubscriberInfo.value.sexFormControl,
     );
     this.agentpoliciesservice.setIdnature(
-      this.fgSubscriberInfo.value.idnatureFormControl
+      this.fgSubscriberInfo.value.idnatureFormControl,
     );
     this.agentpoliciesservice.setIdCardNo(
-      this.fgSubscriberInfo.value.idnumFormControl
+      this.fgSubscriberInfo.value.idnumFormControl,
     );
     this.agentpoliciesservice.setPhoneNo(
-      this.fgSubscriberInfo.value.phoneFormControl
+      this.fgSubscriberInfo.value.phoneFormControl,
     );
     this.agentpoliciesservice.setEmailId(
-      this.fgSubscriberInfo.value.emailFormControl
+      this.fgSubscriberInfo.value.emailFormControl,
     );
     this.agentpoliciesservice.setGeographicalAddress(
-      this.fgSubscriberInfo.value.geoaddressFormControl
+      this.fgSubscriberInfo.value.geoaddressFormControl,
     );
     this.agentpoliciesservice.setPostalAddress(
-      this.fgSubscriberInfo.value.postaladdressFormControl
+      this.fgSubscriberInfo.value.postaladdressFormControl,
     );
     this.agentpoliciesservice.setMatrimonialstatus(
-      this.fgSubscriberInfo.value.matrimonialFormControl
+      this.fgSubscriberInfo.value.matrimonialFormControl,
     );
     this.agentpoliciesservice.setProfession(
-      this.fgSubscriberInfo.value.professionFormControl
+      this.fgSubscriberInfo.value.professionFormControl,
     );
     this.agentpoliciesservice.setStructure(
-      this.fgSubscriberInfo.value.structureFormControl
+      this.fgSubscriberInfo.value.structureFormControl,
     );
     this.agentpoliciesservice.setBank(
-      this.fgSubscriberInfo.value.banknameFormControl
+      this.fgSubscriberInfo.value.banknameFormControl,
     );
     this.agentpoliciesservice.setAgency(
-      this.fgSubscriberInfo.value.agencyFormControl
+      this.fgSubscriberInfo.value.agencyFormControl,
     );
     this.agentpoliciesservice.setBankAccID2(
-      this.fgSubscriberInfo.value.bankaccidFormControl
+      this.fgSubscriberInfo.value.bankaccidFormControl,
     );
 
     this.editAutoReq = JSON.parse(this.updateservice.g_fnGetViewAutoReq());

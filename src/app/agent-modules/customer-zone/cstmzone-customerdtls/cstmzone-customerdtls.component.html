@@ -62,8 +62,8 @@
           <tr class="head">
             <th>{{ "srno" | translate }}</th>
             <th pSortableColumn="firstname">
-              {{ "name" | translate }}<p-sortIcon field="firstname">
-              </p-sortIcon>
+              {{ "name" | translate
+              }}<p-sortIcon field="firstname"> </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="firstname"
@@ -71,8 +71,8 @@
             </th>
 
             <th pSortableColumn="birthdate">
-              {{ "d_o_b" | translate }}<p-sortIcon
-                field="birthdate"></p-sortIcon>
+              {{ "d_o_b" | translate
+              }}<p-sortIcon field="birthdate"></p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="birthdate"
@@ -97,26 +97,25 @@
             </td>
 
             <td>
-              <span
-                >{{ customernewdetails.firstname + " " +
-                customernewdetails.lastname }}</span
-              >
+              <span>{{
+                customernewdetails.firstname + " " + customernewdetails.lastname
+              }}</span>
             </td>
             <td>
-              <span
-                >{{ customernewdetails.birthdate | date: "dd/MM/yyyy" }}</span
-              >
+              <span>{{
+                customernewdetails.birthdate | date: "dd/MM/yyyy"
+              }}</span>
             </td>
 
             <td>
-              <a class="view hover" (click)="onQuote(customernewdetails)"
-                >{{ "get_quot" | translate }}</a
-              >
+              <a class="view hover" (click)="onQuote(customernewdetails)">{{
+                "get_quot" | translate
+              }}</a>
             </td>
             <td>
-              <a class="view hover" (click)="onQuery(customernewdetails)"
-                >{{ "qry" | translate }}</a
-              >
+              <a class="view hover" (click)="onQuery(customernewdetails)">{{
+                "qry" | translate
+              }}</a>
             </td>
             <td>
               <a
@@ -127,7 +126,9 @@
             </td>
 
             <td>
-              <a class="view hover" (click)="handleTransfar(customernewdetails)"
+              <a
+                class="view hover"
+                (click)="handleTransfar(customernewdetails)"
                 >{{ "transfer" | translate }}</a
               >
             </td>

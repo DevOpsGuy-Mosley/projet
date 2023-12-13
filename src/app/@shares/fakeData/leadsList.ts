@@ -39,5 +39,5 @@ export const LEADS_LIST: LeadsModels[] = faker.helpers.multiple(
   createRandomLeadsList,
   {
     count: 5,
-  }
+  },
 );

@@ -22,7 +22,7 @@ export class FaqNameListComponent implements OnInit {
   onselect = false;
   constructor(
     private infoservice: InfoserviceServiceService,
-    private router: Router
+    private router: Router,
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -33,10 +33,10 @@ export class FaqNameListComponent implements OnInit {
           this.faqTypeInfoList = this.faqDetailsRep.faqMaster.faqTypeInfoList;
 
           this.infoservice.fn_gSetFaqItems(
-            JSON.stringify(this.faqDetailsRep.faqMaster.faqTypeInfoList)
+            JSON.stringify(this.faqDetailsRep.faqMaster.faqTypeInfoList),
           );
         }
-      }
+      },
     );
   }
   btnFaqname(faqName: string) {

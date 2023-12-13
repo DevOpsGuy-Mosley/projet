@@ -25,7 +25,7 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
   constructor(
     private quoteservice: QuoteBuyServiceService,
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<unknown>
+    public dialogRef: MatDialogRef<unknown>,
   ) {}
 
   ngOnInit() {

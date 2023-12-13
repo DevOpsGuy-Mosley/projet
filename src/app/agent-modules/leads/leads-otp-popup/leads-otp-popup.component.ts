@@ -43,7 +43,7 @@ export class LeadsOtpPopupComponent {
     public dialogRef: MatDialogRef<unknown>,
     private dialog: MatDialog,
     private router: Router,
-    private leadsservice: LeadsserviceService
+    private leadsservice: LeadsserviceService,
   ) {}
 
   onCancel() {

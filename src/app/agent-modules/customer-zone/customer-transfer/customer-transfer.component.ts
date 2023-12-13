@@ -27,7 +27,7 @@ export class CustomerTransferComponent implements OnInit {
     private customerService: CustomerServiceService,
     private agentService: AgentpoliciesServiceService,
     public dialogRef: MatDialogRef<unknown>,
-    @Inject(MAT_DIALOG_DATA) public customer: Customer
+    @Inject(MAT_DIALOG_DATA) public customer: Customer,
   ) {
     this.handleForm();
   }
@@ -60,14 +60,14 @@ export class CustomerTransferComponent implements OnInit {
           return nameagent
             ? this._filter(nameagent as string)
             : this.agentData.slice();
-        })
+        }),
       );
   }
 
   private _filter(value: string): Agent[] {
     const filterValue = value.toLowerCase();
     const result = this.agentData.filter((agent: { nameagent: string }) =>
-      agent.nameagent.toLowerCase().includes(filterValue)
+      agent.nameagent.toLowerCase().includes(filterValue),
     );
     return result;
   }
@@ -114,7 +114,7 @@ export class CustomerTransferComponent implements OnInit {
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
     _,
-    status
+    status,
   ) => status.value;
 
   handleForm() {

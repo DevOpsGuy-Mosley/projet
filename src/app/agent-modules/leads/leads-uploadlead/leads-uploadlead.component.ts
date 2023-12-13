@@ -37,7 +37,7 @@ export class LeadsUploadleadComponent implements OnInit {
     public dialogRef: MatDialogRef<unknown>,
     private leadsservice: LeadsserviceService,
     public dialog: MatDialog,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {

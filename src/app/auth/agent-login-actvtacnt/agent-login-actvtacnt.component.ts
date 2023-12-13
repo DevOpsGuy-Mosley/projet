@@ -58,7 +58,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
     private router: Router,
     private messageservice: MessageService,
     private authService: AuthService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit(): void {
@@ -101,7 +101,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
           this.loginform = !this.loginform;
         }
         return data;
-      }
+      },
     );
   }
 
@@ -117,7 +117,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
           this.otpForm = !this.otpForm;
           this.actForm = !this.actForm;
         }
-      }
+      },
     );
   }
 
@@ -161,13 +161,13 @@ export class AgentLoginActvtacntComponent implements OnInit {
                 this.showSuccess();
                 this.router.navigate(["Login"]);
               }
-            }
+            },
           );
         } else {
           this.emailotp = true;
           this.emailerrorcolor = "red";
         }
-      }
+      },
     );
   }
 }

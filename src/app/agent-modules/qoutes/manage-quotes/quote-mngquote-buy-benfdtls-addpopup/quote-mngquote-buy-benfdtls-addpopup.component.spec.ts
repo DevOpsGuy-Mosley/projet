@@ -14,7 +14,7 @@ describe("QuoteMngquoteBuyBenfdtlsAddpopupComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      QuoteMngquoteBuyBenfdtlsAddpopupComponent
+      QuoteMngquoteBuyBenfdtlsAddpopupComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

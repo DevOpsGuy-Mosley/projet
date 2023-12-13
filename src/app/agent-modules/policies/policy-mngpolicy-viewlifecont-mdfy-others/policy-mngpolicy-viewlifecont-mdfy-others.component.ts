@@ -31,7 +31,7 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
     private formBuilder: FormBuilder,
     private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit() {
@@ -43,7 +43,7 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
     this.deathcap = JSON.parse(sessionStorage.getItem("deathcap") || "");
     console.log("deathcap", this.deathcap);
     this.contribution = JSON.parse(
-      sessionStorage.getItem("contribution") || ""
+      sessionStorage.getItem("contribution") || "",
     );
     console.log("contribution", this.contribution);
     this.periodicityy = JSON.parse(sessionStorage.getItem("periodicity") || "");
@@ -81,10 +81,10 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
     });
@@ -98,10 +98,10 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
     });
@@ -119,13 +119,13 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
 
   btnUpdate() {
     this.agentpoliciesservice.setDeathcapital(
-      this.formModifyOthers.value.txtDeathCapital
+      this.formModifyOthers.value.txtDeathCapital,
     );
     this.agentpoliciesservice.setPeriodicity(
-      this.formModifyOthers.value.ddnPeriodicity
+      this.formModifyOthers.value.ddnPeriodicity,
     );
     this.agentpoliciesservice.setNewcontribution(
-      this.formModifyOthers.value.txtNewContribution
+      this.formModifyOthers.value.txtNewContribution,
     );
     this.dialog.close(PolicyMngpolicyViewlifecontMdfyOthersComponent);
   }

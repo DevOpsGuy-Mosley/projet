@@ -10,7 +10,7 @@ import { Router } from "@angular/router";
 export class PolicyMngpolicyViewSucesspopupComponent {
   constructor(
     public dialogRef: MatDialogRef<unknown>,
-    public router: Router
+    public router: Router,
   ) {}
 
   onDone() {

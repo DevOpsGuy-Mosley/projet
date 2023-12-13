@@ -160,7 +160,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     private quotebuyService: QuoteBuyServiceService,
     private quoteservice: QuoteServiceService,
     private messageService: MessageService,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit() {
@@ -205,7 +205,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
     this.idfile = tempfile;
@@ -236,7 +236,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.cancervalue = JSON.parse(sessionStorage.getItem("cancervalue") || "");
 
     this.heartdiseasevalue = JSON.parse(
-      sessionStorage.getItem("heartdiseasevalue") || ""
+      sessionStorage.getItem("heartdiseasevalue") || "",
     );
 
     if (
@@ -267,7 +267,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
 
     this.getPolicyContractnoLifeReq = JSON.parse(
-      this.quotebuyService.g_fnGetprotectabuyreq()
+      this.quotebuyService.g_fnGetprotectabuyreq(),
     );
     this.insureddata =
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
@@ -285,7 +285,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
       this.insureddata;
 
     this.quotebuyService.g_fnSetprotectabuyreq(
-      JSON.stringify(this.getPolicyContractnoLifeReq)
+      JSON.stringify(this.getPolicyContractnoLifeReq),
     );
   }
 
@@ -326,7 +326,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.concludSubsLife.cutomerEmailId =
       this.customerResp?.customerdetails.emailId;
     this.concludSubsLife.productCode = Number(
-      sessionStorage.getItem("prodtcode") || ""
+      sessionStorage.getItem("prodtcode") || "",
     );
     this.quoteDetailsResp =
       this.quoteservice.getQuoteDetails() as QuoteDetailsResp;
@@ -339,7 +339,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     }
     this.customerResp = JSON.parse(sessionStorage.getItem("buyprotecta") || "");
     this.getPolicyContractnoLifeReq = JSON.parse(
-      this.quotebuyService.g_fnGetprotectabuyreq()
+      this.quotebuyService.g_fnGetprotectabuyreq(),
     );
     this.viewprotectaQuoteResp =
       this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
@@ -358,14 +358,14 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     });
 
     this.concludSubsLife.docTypeName = JSON.parse(
-      sessionStorage.getItem("iddoc") || ""
+      sessionStorage.getItem("iddoc") || "",
     );
     this.concludSubsLife.lifeSubscriptionRequestObj.retirementAge =
       this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.age_ret;
     this.concludSubsLife.lifeSubscriptionRequestObj.subscriberEmail =
       this.customerResp?.customerdetails.emailId;
     this.concludSubsLife.lifeSubscriptionRequestObj.planCode = Number(
-      this.viewprotectaQuoteResp.plancode
+      this.viewprotectaQuoteResp.plancode,
     );
     this.concludSubsLife.lifeSubscriptionRequestObj.insureds =
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds;
@@ -383,7 +383,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
       },
       () => {
         this.showTopCenter("warn", "Avertissement", "Serveur non disponible");
-      }
+      },
     );
   }
 

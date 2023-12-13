@@ -14,7 +14,7 @@ describe("PolicyMngpolicyViewautoSubscriberComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      PolicyMngpolicyViewautoSubscriberComponent
+      PolicyMngpolicyViewautoSubscriberComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

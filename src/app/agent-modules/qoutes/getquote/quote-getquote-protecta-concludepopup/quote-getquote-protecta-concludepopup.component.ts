@@ -10,7 +10,7 @@ import { Router } from "@angular/router";
 export class QuoteGetquoteProtectaConcludepopupComponent {
   constructor(
     public dialogRef: MatDialogRef<unknown>,
-    private router: Router
+    private router: Router,
   ) {}
 
   onDone() {

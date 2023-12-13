@@ -45,7 +45,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     private countriesService: CountriesService,
     private customerService: CustomerServiceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    @Inject(MAT_DIALOG_DATA) public customerData: Customer
+    @Inject(MAT_DIALOG_DATA) public customerData: Customer,
   ) {
     this.handleForm();
   }

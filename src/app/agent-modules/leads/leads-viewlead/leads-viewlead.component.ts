@@ -100,7 +100,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     private translationService: TranslationService,
     private customerShareService: CustomerShareService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    private productsService: ProductsService
+    private productsService: ProductsService,
   ) {
     this.handleLeadUpdateForm();
     this.dateAdapter.setLocale("en-GB");
@@ -134,7 +134,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
     _,
-    status
+    status,
   ) => status.value;
 
   handleInitialFormData() {
@@ -143,29 +143,29 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
         const datetime = this.commonService.stringToDate(
           element.dateforContact,
           "dd-MM-yyyy",
-          "-"
+          "-",
         );
 
         const dateofBirth = this.commonService.stringToDate(
           element.dob,
           "dd-MM-yyyy",
-          "-"
+          "-",
         );
 
         const datetimenextRenewal = this.commonService.stringToDate(
           element.nextRenewal,
           "dd-MM-yyyy",
-          "-"
+          "-",
         );
         const datetimefirstContactDate = this.commonService.stringToDate(
           element.firstContactDate,
           "dd-MM-yyyy",
-          "-"
+          "-",
         );
         const datetimelastRecallDate = this.commonService.stringToDate(
           element.lastRecallDate,
           "dd-MM-yyyy",
-          "-"
+          "-",
         );
 
         this.CustomerService.getDob();

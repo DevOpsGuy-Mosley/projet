@@ -20,7 +20,7 @@ export class ProductBrochureViewAzretraiteComponent {
   constructor(
     private dialog: MatDialog,
     private router: Router,
-    private brochureShareServiceService: BrochureShareServiceService
+    private brochureShareServiceService: BrochureShareServiceService,
   ) {}
 
   onGetQuote() {

@@ -1,10 +1,10 @@
 <p-toast position="top-center" key="tc"></p-toast>
-<form class="form-container" id="regForm" [formGroup]="quoteSolidasForm"> 
+<form class="form-container" id="regForm" [formGroup]="quoteSolidasForm">
   <mat-horizontal-stepper
     linear
     #stepper
     style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
-      <mat-step
+    <mat-step
       formGroupName="customerEtudesForms"
       [stepControl]="quoteSolidasForm.get('customerEtudesForms')!">
       <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
@@ -13,26 +13,25 @@
         [customer]="customer"></app-quote-customer-stepper>
     </mat-step>
 
-    <mat-step 
-    formGroupName="formSolidasSubscription"
-    [stepControl]="quoteSolidasForm.get('formSolidasSubscription')!"
-    label="{{ 'Sub_modl' | translate }}">
+    <mat-step
+      formGroupName="formSolidasSubscription"
+      [stepControl]="quoteSolidasForm.get('formSolidasSubscription')!"
+      label="{{ 'Sub_modl' | translate }}">
       <app-quote-getquote-solidas-subscription
-      [quoteSolidasForm]="quoteSolidasForm"
+        [quoteSolidasForm]="quoteSolidasForm"
         (aftersubmit)="aftersubmit($event)"
         (inputChanged)="
           CheckSubscpnValidity($event)
         "></app-quote-getquote-solidas-subscription>
     </mat-step>
-    
-    <mat-step 
-    formGroupName="solidasViewQuoteForms"
-    [stepControl]="quoteSolidasForm.get('solidasViewQuoteForms')!"
-    label="{{ 'view_quot' | translate }}">
+
+    <mat-step
+      formGroupName="solidasViewQuoteForms"
+      [stepControl]="quoteSolidasForm.get('solidasViewQuoteForms')!"
+      label="{{ 'view_quot' | translate }}">
       <app-quote-getquote-solidas-viewquote
-      [quoteSolidasForm]="quoteSolidasForm"
-      [customer]="customer"
-      ></app-quote-getquote-solidas-viewquote>
+        [quoteSolidasForm]="quoteSolidasForm"
+        [customer]="customer"></app-quote-getquote-solidas-viewquote>
     </mat-step>
   </mat-horizontal-stepper>
 </form>

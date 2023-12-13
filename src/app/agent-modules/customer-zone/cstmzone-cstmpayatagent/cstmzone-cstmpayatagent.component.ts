@@ -73,7 +73,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private messageService: MessageService,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private userService: UserService
+    private userService: UserService,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -102,7 +102,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
 
     (
       await this.subscriptionServiceService.ContractPaidAgencyPayment(
-        this.paymentUpdateAgencyReq
+        this.paymentUpdateAgencyReq,
       )
     ).subscribe(
       async (data: PaymentUpdateAgencyResp) => {
@@ -113,7 +113,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
           this.hideform = false;
           sessionStorage.setItem(
             "PaidPolicyNumber",
-            JSON.stringify(this.paymentUpdateAgencyResp.policyNumber)
+            JSON.stringify(this.paymentUpdateAgencyResp.policyNumber),
           );
           this.dialog.open(CstmzoneCstmpayatagentSuccessmsgComponent);
         }
@@ -122,9 +122,9 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
         this.showTopCenter(
           "error",
           "Error",
-          "Impossible de mettre à jour les détails de paiement"
+          "Impossible de mettre à jour les détails de paiement",
         );
-      }
+      },
     );
   }
 
@@ -142,7 +142,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
 
     (
       await this.subscriptionServiceService.CheckingContractPaidAgency(
-        this.checkAgencyPolicyReq
+        this.checkAgencyPolicyReq,
       )
     ).subscribe(
       async (data: CheckAgencyPolicyResp) => {
@@ -153,10 +153,10 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
             this.checkAgencyPolicyResp;
           sessionStorage.setItem(
             "ProductName",
-            JSON.stringify(this.checkAgencyPolicyResp.productName)
+            JSON.stringify(this.checkAgencyPolicyResp.productName),
           );
           const dialogRef = this.dialog.open(
-            CstmzoneCstmpayatagentOtpComponent
+            CstmzoneCstmpayatagentOtpComponent,
           );
           dialogRef.afterClosed().subscribe(() => {
             console.log(this.checkAgencyPolicyResp);
@@ -176,7 +176,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
                 this.myFormCstmPayAtAgent.patchValue({
                   deadlinedateFormControl: this.datepipe.transform(
                     this.checkAgencyPolicyResp.dedlineDate,
-                    "dd-MM-yyyy"
+                    "dd-MM-yyyy",
                   ),
                 });
               }
@@ -185,7 +185,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
                 this.myFormCstmPayAtAgent.patchValue({
                   effectivedateFormControl: this.datepipe.transform(
                     this.checkAgencyPolicyResp.effectiveDate,
-                    "dd-MM-yyyy"
+                    "dd-MM-yyyy",
                   ),
                 });
               }
@@ -216,7 +216,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
       },
       () => {
         this.showTopCenter("error", "Error", "Mauvais numéro de contrat");
-      }
+      },
     );
   }
 

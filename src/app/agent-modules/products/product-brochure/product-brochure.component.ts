@@ -19,7 +19,7 @@ export class ProductBrochureComponent {
   };
   constructor(
     private dialog: MatDialog,
-    private brochureShareServiceService: BrochureShareServiceService
+    private brochureShareServiceService: BrochureShareServiceService,
   ) {}
 
   onShare(name: string, code: string) {

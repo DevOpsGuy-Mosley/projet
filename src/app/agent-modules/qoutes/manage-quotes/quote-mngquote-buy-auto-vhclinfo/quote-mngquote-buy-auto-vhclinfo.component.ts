@@ -171,7 +171,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     private dialog: MatDialog,
     private quoteBuyService: QuoteBuyServiceService,
     private infoservice: InfoserviceServiceService,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit() {
@@ -199,7 +199,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
 
   vehiculeDetailsTrackBy: TrackByFunction<{ value: string; label: string }> = (
     _,
-    payementMethod
+    payementMethod,
   ) => payementMethod.value;
 
   inpFileChange(event: Event) {
@@ -224,7 +224,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     if (value === "File Upload") {
       this.selectfile = true;
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-        this.tempfiles
+        this.tempfiles,
       );
 
       this.quoteAutoSteperForms.get("vehicleInfoForms")?.patchValue({
@@ -243,7 +243,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       tempfiles2.name = "Declaration of Honour";
 
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-        tempfiles2
+        tempfiles2,
       );
       this.quoteAutoSteperForms.get("vehicleInfoForms")?.patchValue({
         fileUpload: tempfiles2,

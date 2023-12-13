@@ -57,14 +57,14 @@ export class AuthService {
     private tokenStorageService: TokenStorageService,
     private cookieService: CookieService,
     private userService: UserService,
-    private router: Router
+    private router: Router,
   ) {
     this.isLoggedIn$ = this.user$.pipe(
       map((user) => {
         const islogin =
           user.active !== "" && user.nameid !== "" && user.nameagent !== "";
         return islogin;
-      })
+      }),
     );
 
     this.isLoggedOut$ = this.isLoggedIn$.pipe(map((isLogin) => !isLogin));
@@ -98,7 +98,7 @@ export class AuthService {
     return this.apiService
       ._post<ValidateOtpReq, ValidateOtpResp>(
         `${this.authEndpoint}/ValidateOTP`,
-        value
+        value,
       )
       .pipe(
         map((validateOtpResp) => validateOtpResp),
@@ -111,7 +111,7 @@ export class AuthService {
             this.sujectUser.next(user);
           }
         }),
-        shareReplay()
+        shareReplay(),
       );
   }
 
@@ -122,7 +122,7 @@ export class AuthService {
   }
 
   setrepresentativeAgentDetails(
-    representativeAgentDetails: RepresentativeAgentDto
+    representativeAgentDetails: RepresentativeAgentDto,
   ) {
     this.representativeAgentDetails = representativeAgentDetails;
   }

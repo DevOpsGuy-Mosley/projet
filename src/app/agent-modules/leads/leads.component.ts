@@ -54,7 +54,7 @@ export class LeadsComponent implements OnInit {
     private leadsservice: LeadsserviceService,
     private messageService: MessageService,
     private translationService: TranslationService,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {

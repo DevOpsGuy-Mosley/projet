@@ -29,7 +29,7 @@ export class ProductBrochureViewAzsolidasComponent {
   constructor(
     private dialog: MatDialog,
     private router: Router,
-    private brochureShareServiceService: BrochureShareServiceService
+    private brochureShareServiceService: BrochureShareServiceService,
   ) {
     this.data = [
       {

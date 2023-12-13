@@ -95,7 +95,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
 
   ngOnInit() {
@@ -145,10 +145,10 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -166,10 +166,10 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 

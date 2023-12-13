@@ -62,7 +62,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     private queryService: QueryServiceService,
     private messageService: MessageService,
     private userService: UserService,
-    @Inject(MAT_DIALOG_DATA) public data: QuotecustomerquryData
+    @Inject(MAT_DIALOG_DATA) public data: QuotecustomerquryData,
   ) {}
 
   ngOnInit(): void {
@@ -97,11 +97,11 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
           this.showTopCenter(
             "success",
             "Success",
-            "Query Submitted Successfully"
+            "Query Submitted Successfully",
           );
           this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
         }
-      }
+      },
     );
   }
 

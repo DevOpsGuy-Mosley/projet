@@ -14,7 +14,7 @@ describe("QuoteGetquoteProtectaSubscriptionComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      QuoteGetquoteProtectaSubscriptionComponent
+      QuoteGetquoteProtectaSubscriptionComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

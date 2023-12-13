@@ -36,7 +36,7 @@ export class DlgCommonPaymentStatusComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<unknown>,
     private router: Router,
-    private quoteBuyService: QuoteBuyServiceService
+    private quoteBuyService: QuoteBuyServiceService,
   ) {}
 
   ngOnInit(): void {

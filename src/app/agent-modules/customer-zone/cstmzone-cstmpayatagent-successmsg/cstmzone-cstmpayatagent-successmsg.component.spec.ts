@@ -14,7 +14,7 @@ describe("CstmzoneCstmpayatagentSuccessmsgComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      CstmzoneCstmpayatagentSuccessmsgComponent
+      CstmzoneCstmpayatagentSuccessmsgComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

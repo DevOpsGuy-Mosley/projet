@@ -160,7 +160,7 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
   constructor(
     private dialog: MatDialog,
     private customerShareService: CustomerShareService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -180,7 +180,7 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
     if (this.customer.emailID === "") {
       const dialogRef = this.dialog.open(
         QuoteCreatingConditionsDialogComponent,
-        { disableClose: true }
+        { disableClose: true },
       );
 
       dialogRef.afterClosed().subscribe(() => {

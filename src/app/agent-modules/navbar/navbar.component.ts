@@ -14,12 +14,12 @@ export class NavbarComponent implements OnInit {
   panelOpenState = false;
   constructor(
     private navService: NavbarServiceService,
-    private authService: AuthService
+    private authService: AuthService,
   ) {}
 
   ngOnInit() {
     this.navService.currentMessage.subscribe(
-      (message) => (this.viewnavBtn = message)
+      (message) => (this.viewnavBtn = message),
     );
     this.paymentGuard = this.authService.getGuardFlagPayment;
   }

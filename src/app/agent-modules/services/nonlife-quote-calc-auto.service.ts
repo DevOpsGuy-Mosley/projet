@@ -275,7 +275,7 @@ export class NonlifeQuoteCalcAutoService {
 
   constructor(
     private http: HttpClient,
-    private commonService: CommonService
+    private commonService: CommonService,
   ) {}
 
   MotorCycleQuoteCalc(vlue: CalcInputsMotorcycle) {
@@ -289,7 +289,7 @@ export class NonlifeQuoteCalcAutoService {
     this.autoCalculation = false;
     sessionStorage.setItem(
       "Motorcyclequotation",
-      JSON.stringify(this.motorcyclequotation)
+      JSON.stringify(this.motorcyclequotation),
     );
   }
   getMotorCycleQuoteCalc() {
@@ -365,7 +365,7 @@ export class NonlifeQuoteCalcAutoService {
     this.autoCalculation = true;
     sessionStorage.setItem(
       "underwriterMotor",
-      JSON.stringify(this.underwriterMotor)
+      JSON.stringify(this.underwriterMotor),
     );
   }
 
@@ -421,7 +421,7 @@ export class NonlifeQuoteCalcAutoService {
     const dmcValuedatetime = this.commonService.stringToDate(
       dmcValue,
       "yyyy-MM-dd",
-      "-"
+      "-",
     );
     const currentdateTime = new Date();
     const time = currentdateTime.getTime() - dmcValuedatetime.getTime();

@@ -2,24 +2,24 @@
 <div style="margin-top: 15px"></div>
 <form class="form-container" id="regForm" [formGroup]="quoteAutoForms">
   <mat-horizontal-stepper
-  linear
+    linear
     #stepper
     style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
     <mat-step
-    formGroupName="customerEtudesForms"
-    [stepControl]="quoteAutoForms.get('customerEtudesForms')!">
-    <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
-    <app-quote-customer-stepper
-      [quoteEtudeForm]="quoteAutoForms"
-      [customer]="customer"></app-quote-customer-stepper>
-  </mat-step>
+      formGroupName="customerEtudesForms"
+      [stepControl]="quoteAutoForms.get('customerEtudesForms')!">
+      <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
+      <app-quote-customer-stepper
+        [quoteEtudeForm]="quoteAutoForms"
+        [customer]="customer"></app-quote-customer-stepper>
+    </mat-step>
 
-    <mat-step 
-    formGroupName="autoSubscriptionForms"
-    [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
-    label="{{ 'Sub_modl' | translate }}">
+    <mat-step
+      formGroupName="autoSubscriptionForms"
+      [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
+      label="{{ 'Sub_modl' | translate }}">
       <app-quote-getquote-auto-subscription
-      [quoteAutoForms]="quoteAutoForms"
+        [quoteAutoForms]="quoteAutoForms"
         (aftersubmit)="aftersubmit($event)"
         (inputChanged)="
           CheckSubscpnValidity($event)

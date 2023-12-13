@@ -401,7 +401,8 @@
         class="example-margin col-md-3"
         formControlName="chkAcceptCorrectInfo"
         (change)="chkaccept(checkaccept.checked)">
-        {{ "hv_prvd" | translate }}<a (click)="linkCorrectInfo()"
+        {{ "hv_prvd" | translate
+        }}<a (click)="linkCorrectInfo()"
           ><u class="terms"> {{ "correct_info" | translate }}</u></a
         >
       </mat-checkbox>
@@ -416,7 +417,8 @@
         #checkaccept
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">
-        {{ "acpt_trms" | translate }}<a (click)="linkTerms()"
+        {{ "acpt_trms" | translate
+        }}<a (click)="linkTerms()"
           ><u class="terms"> {{ "terms" | translate }}</u></a
         >
       </mat-checkbox>

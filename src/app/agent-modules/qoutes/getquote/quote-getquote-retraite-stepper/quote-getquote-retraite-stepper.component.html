@@ -5,33 +5,31 @@
     #stepper
     style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
     <mat-step
-        formGroupName="customerEtudesForms"
-        [stepControl]="quoteRetraiteForm.get('customerEtudesForms')!">
-        <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
-        <app-quote-customer-stepper
-          [quoteEtudeForm]="quoteRetraiteForm"
-          [customer]="customer"></app-quote-customer-stepper>
-      </mat-step>
+      formGroupName="customerEtudesForms"
+      [stepControl]="quoteRetraiteForm.get('customerEtudesForms')!">
+      <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
+      <app-quote-customer-stepper
+        [quoteEtudeForm]="quoteRetraiteForm"
+        [customer]="customer"></app-quote-customer-stepper>
+    </mat-step>
 
-    <mat-step 
-    formGroupName="retraiteSubscriptionForms"
-    [stepControl]="quoteRetraiteForm.get('retraiteSubscriptionForms')!"
-    label="{{ 'Sub_modl' | translate }}">
+    <mat-step
+      formGroupName="retraiteSubscriptionForms"
+      [stepControl]="quoteRetraiteForm.get('retraiteSubscriptionForms')!"
+      label="{{ 'Sub_modl' | translate }}">
       <app-quote-getquote-retraite-subscription
-      [quoteRetraiteForm]="quoteRetraiteForm"
+        [quoteRetraiteForm]="quoteRetraiteForm"
         (aftersubmit)="aftersubmit($event)">
       </app-quote-getquote-retraite-subscription>
     </mat-step>
-  
-    <mat-step 
-    formGroupName="retraiteViewQuoteForms"
-    [stepControl]="quoteRetraiteForm.get('retraiteViewQuoteForms')!"
-    label="{{ 'view_quot' | translate }}">
+
+    <mat-step
+      formGroupName="retraiteViewQuoteForms"
+      [stepControl]="quoteRetraiteForm.get('retraiteViewQuoteForms')!"
+      label="{{ 'view_quot' | translate }}">
       <app-quote-getquote-retraite-viewquote
-      [quoteRetraiteForm]="quoteRetraiteForm"
-      [customer]="customer"
-      ></app-quote-getquote-retraite-viewquote>
+        [quoteRetraiteForm]="quoteRetraiteForm"
+        [customer]="customer"></app-quote-getquote-retraite-viewquote>
     </mat-step>
   </mat-horizontal-stepper>
-  
 </form>

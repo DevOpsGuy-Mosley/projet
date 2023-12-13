@@ -14,7 +14,7 @@ describe("QuoteGetquoteProtectaConcludepopupComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      QuoteGetquoteProtectaConcludepopupComponent
+      QuoteGetquoteProtectaConcludepopupComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

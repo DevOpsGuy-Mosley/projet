@@ -30,19 +30,23 @@
           matNativeControl
           formControlName="gender1FormControl"
           required>
-          <mat-option class="list_style" value="Female"
-            >{{ "female" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Female">{{
+            "female" | translate
+          }}</mat-option>
 
-          <mat-option class="list_style" value="Male"
-            >{{ "male" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Male">{{
+            "male" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-          quoteSolidasForm.get('formSolidasSubscription')?.get('gender1FormControl')?.touched &&
-            quoteSolidasForm.get('formSolidasSubscription')?.get('gender1FormControl')?.errors
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('gender1FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('gender1FormControl')?.errors
           ">
           {{ "form_gender_warning" | translate }}
         </mat-error>
@@ -55,15 +59,19 @@
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtn1FormControl"
           required />
 
         <mat-error
           *ngIf="
-            quoteSolidasForm.get('formSolidasSubscription')?.get('initcontrbtn1FormControl')?.touched &&
-            quoteSolidasForm.get('formSolidasSubscription')?.get('initcontrbtn1FormControl')?.errors
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('initcontrbtn1FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('initcontrbtn1FormControl')?.errors
           ">
           {{ "form_initial_contributor_warning" | translate }}
         </mat-error>
@@ -78,8 +86,14 @@
         <mat-label>{{ "dob" | translate }}</mat-label>
         <input matInput formControlName="dob1FormControl" />
         <mat-error
-          *ngIf=" quoteSolidasForm.get('formSolidasSubscription')?.get('dob1FormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('dob1FormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('dob1FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('dob1FormControl')?.errors
+          ">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
@@ -114,8 +128,12 @@
 
         <mat-error
           *ngIf="
-            quoteSolidasForm.get('formSolidasSubscription')?.get('dob1FormControl')?.touched &&
-            quoteSolidasForm.get('formSolidasSubscription')?.get('dob1FormControl')?.errors
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('dob1FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('dob1FormControl')?.errors
           ">
           {{ "birth_date_warning" | translate }}
         </mat-error>
@@ -134,8 +152,14 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="contlength1FormControl" />
         <mat-error
-          *ngIf="quoteSolidasForm.get('formSolidasSubscription')?.get('contlength1FormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('contlength1FormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contlength1FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contlength1FormControl')?.errors
+          ">
           {{ "solidas_cont_length_error_msg" | translate }}
         </mat-error>
       </mat-form-field>
@@ -163,8 +187,14 @@
           <mat-option class="list_style" value="104">30 000</mat-option>
         </mat-select>
         <mat-error
-          *ngIf="quoteSolidasForm.get('formSolidasSubscription')?.get('death1FormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('death1FormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('death1FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('death1FormControl')?.errors
+          ">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
@@ -176,8 +206,14 @@
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "exst_soldas" | translate }}</mat-label>
         <mat-error
-          *ngIf="quoteSolidasForm.get('formSolidasSubscription')?.get('exstsolidasFormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('exstsolidasFormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('exstsolidasFormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('exstsolidasFormControl')?.errors
+          ">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -190,12 +226,12 @@
           (ngModelChange)="onPolicyChange(exstpolcy.value)"
           formControlName="exstsolidasFormControl"
           [(ngModel)]="ngSelect">
-          <mat-option class="list_style" value="Yes"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="No"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Yes">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="No">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 
@@ -208,12 +244,18 @@
         <mat-label>{{ "curent_contbn" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="currentcontrbtnFormControl" />
         <mat-error
-          *ngIf="quoteSolidasForm.get('formSolidasSubscription')?.get('currentcontrbtnFormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('currentcontrbtnFormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('currentcontrbtnFormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('currentcontrbtnFormControl')?.errors
+          ">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
@@ -227,7 +269,7 @@
         <mat-label>{{ "nw_contbn" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           #mincontbn
           placeholder="{{ 'type_here' | translate }}"
           formControlName="newcontrbtnFormControl"
@@ -243,7 +285,7 @@
         <mat-label>{{ "min_contbn" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           #mincontbn
           placeholder="{{ 'type_here' | translate }}"
           formControlName="monthlycontrbtnFormControl"
@@ -271,8 +313,12 @@
 
         <mat-error
           *ngIf="
-            quoteSolidasForm.get('formSolidasSubscription')?.get('contrbtndate1FormControl')?.touched &&
-            quoteSolidasForm.get('formSolidasSubscription')?.get('contrbtndate1FormControl')?.errors
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contrbtndate1FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contrbtndate1FormControl')?.errors
           ">
           {{ "form_date_warning" | translate }}
         </mat-error>
@@ -297,18 +343,22 @@
           matNativeControl
           formControlName="gender2FormControl"
           required>
-          <mat-option class="list_style" value="Female"
-            >{{ "female" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="Male"
-            >{{ "male" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Female">{{
+            "female" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="Male">{{
+            "male" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-            quoteSolidasForm.get('formSolidasSubscription')?.get('gender2FormControl')?.touched &&
-            quoteSolidasForm.get('formSolidasSubscription')?.get('gender2FormControl')?.errors
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('gender2FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('gender2FormControl')?.errors
           ">
           {{ "form_gender_warning" | translate }}
         </mat-error>
@@ -321,15 +371,19 @@
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtn2FormControl"
           required />
 
         <mat-error
           *ngIf="
-            quoteSolidasForm.get('formSolidasSubscription')?.get('initcontrbtn2FormControl')?.touched &&
-            quoteSolidasForm.get('formSolidasSubscription')?.get('initcontrbtn2FormControl')?.errors
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('initcontrbtn2FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('initcontrbtn2FormControl')?.errors
           ">
           {{ "form_initial_contributor_warning" | translate }}
         </mat-error>
@@ -372,8 +426,12 @@
 
         <mat-error
           *ngIf="
-            quoteSolidasForm.get('formSolidasSubscription')?.get('dob2FormControl')?.touched &&
-            quoteSolidasForm.get('formSolidasSubscription')?.get('dob2FormControl')?.errors
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('dob2FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('dob2FormControl')?.errors
           ">
           {{ "birth_date_warning" | translate }}
         </mat-error>
@@ -392,8 +450,14 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="contlength2FormControl" />
         <mat-error
-          *ngIf="quoteSolidasForm.get('formSolidasSubscription')?.get('contlength2FormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('contlength2FormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contlength2FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contlength2FormControl')?.errors
+          ">
           Minimum duration for contract is 6 years.
         </mat-error>
       </mat-form-field>
@@ -421,8 +485,14 @@
         </mat-select>
 
         <mat-error
-          *ngIf="quoteSolidasForm.get('formSolidasSubscription')?.get('death2FormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('death2FormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('death2FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('death2FormControl')?.errors
+          ">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
@@ -442,8 +512,14 @@
           [min]="minDate"
           [max]="maxDate" />
         <mat-error
-          *ngIf="quoteSolidasForm.get('formSolidasSubscription')?.get('contrbtndate2FormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('contrbtndate2FormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contrbtndate2FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contrbtndate2FormControl')?.errors
+          ">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix [for]="pickerdob3">
@@ -463,8 +539,14 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="termsvgFormControl" />
         <mat-error
-          *ngIf="quoteSolidasForm.get('formSolidasSubscription')?.get('contrbtndate2FormControl')?.touched &&
-        quoteSolidasForm.get('formSolidasSubscription')?.get('contrbtndate2FormControl')?.errors">
+          *ngIf="
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contrbtndate2FormControl')?.touched &&
+            quoteSolidasForm
+              .get('formSolidasSubscription')
+              ?.get('contrbtndate2FormControl')?.errors
+          ">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>

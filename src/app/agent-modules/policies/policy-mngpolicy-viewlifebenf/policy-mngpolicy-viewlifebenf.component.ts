@@ -103,7 +103,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private dialog: MatDialog,
-    private updateservice: PolicyUpdateServiceService
+    private updateservice: PolicyUpdateServiceService,
   ) {}
 
   ngOnInit(): void {
@@ -138,7 +138,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
   AddBenefy() {
     this.editContractReq.beneficaryInfo.beneficaryChanged = true;
     const dialogRef = this.dialog.open(
-      PolicyMngpolicyViewlifebenfAddpopupComponent
+      PolicyMngpolicyViewlifebenfAddpopupComponent,
     );
 
     dialogRef.afterClosed().subscribe(() => {
@@ -146,7 +146,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
 
       this.benefInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
       this.benfchange = JSON.parse(
-        sessionStorage.getItem("beneficiarychange") || ""
+        sessionStorage.getItem("beneficiarychange") || "",
       );
 
       let beneficiarypercentage = 0;
@@ -205,7 +205,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
           tempbenefinfo.gender = 0;
         }
         tempbenefinfo.percentage = JSON.stringify(
-          element.percentageOfDistribution
+          element.percentageOfDistribution,
         );
         tempbenefinfo.dob = element.birthdate;
         //  tempbenefinfo.relationship=element.relationshipCode;
@@ -263,7 +263,6 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
       this.SelectBeneficiaryEvent.emit(true);
 
       this.benefy = this.profilePolicyResp.lifePolicies.beneficiary;
-      console.log("benf", this.benefy);
 
       if (this.profilePolicyResp.lifePolicies.beneficiary.length === 0) {
         this.nochange = false;
@@ -287,7 +286,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
     this.agentpoliciesservice.setEditMail(email);
 
     const dialogRef = this.dialog.open(
-      PolicyMngpolicyViewlifebenfEditpopupComponent
+      PolicyMngpolicyViewlifebenfEditpopupComponent,
     );
 
     dialogRef.afterClosed().subscribe(() => {

@@ -176,7 +176,7 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
     private datePipe: DatePipe,
     private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit() {
@@ -233,10 +233,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -251,10 +251,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -269,10 +269,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -287,10 +287,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -305,10 +305,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -323,10 +323,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -341,10 +341,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -359,10 +359,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -377,10 +377,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -395,10 +395,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -406,7 +406,7 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
         this.myFormEtudesViewQuote.patchValue({
           termFormControl: this.datePipe.transform(
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
-            "dd-MM-yyyy"
+            "dd-MM-yyyy",
           ),
         });
       }
@@ -480,10 +480,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -498,10 +498,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -516,10 +516,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -534,17 +534,17 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract) {
         this.myFormEtudesViewQuote.patchValue({
           termFormControl: this.datePipe.transform(
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
-            "dd-MM-yyyy"
+            "dd-MM-yyyy",
           ),
         });
       }
@@ -611,10 +611,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -629,10 +629,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -647,17 +647,17 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract) {
         this.myFormEtudesViewQuote.patchValue({
           termFormControl: this.datePipe.transform(
             this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
-            "dd-MM-yyyy"
+            "dd-MM-yyyy",
           ),
         });
       }

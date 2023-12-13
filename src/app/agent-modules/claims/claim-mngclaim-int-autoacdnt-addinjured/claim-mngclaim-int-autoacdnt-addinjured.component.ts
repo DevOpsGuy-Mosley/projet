@@ -63,7 +63,7 @@ export class ClaimMngclaimIntAutoacdntAddinjuredComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<unknown>
+    public dialogRef: MatDialogRef<unknown>,
   ) {}
 
   btnCancel() {

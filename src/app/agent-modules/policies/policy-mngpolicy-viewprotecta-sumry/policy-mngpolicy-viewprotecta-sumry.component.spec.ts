@@ -14,7 +14,7 @@ describe("PolicyMngpolicyViewprotectaSumryComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      PolicyMngpolicyViewprotectaSumryComponent
+      PolicyMngpolicyViewprotectaSumryComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

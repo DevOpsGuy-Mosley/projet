@@ -14,7 +14,7 @@ describe("PolicyMngpolicyViewbenfEditpopupComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      PolicyMngpolicyViewbenfEditpopupComponent
+      PolicyMngpolicyViewbenfEditpopupComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

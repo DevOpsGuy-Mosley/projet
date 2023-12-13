@@ -37,7 +37,7 @@ export class CustomerServiceService {
       .pipe(
         map((response) => response),
         tap((customers) => this.customersSuject.next(customers)),
-        shareReplay()
+        shareReplay(),
       );
   }
 
@@ -50,7 +50,7 @@ export class CustomerServiceService {
       ._post(`${this.customerEndpoint}/AddCustomer`, newCustomer)
       .pipe(
         map((responses) => responses),
-        shareReplay()
+        shareReplay(),
       );
   }
 
@@ -59,7 +59,7 @@ export class CustomerServiceService {
       ._put(`${this.customerEndpoint}/UpdateCustomer`, newCustomer)
       .pipe(
         map((responses) => responses),
-        shareReplay()
+        shareReplay(),
       );
   }
 
@@ -68,7 +68,7 @@ export class CustomerServiceService {
       ._put(`${this.customerEndpoint}/TransfertCustomer`, newCustomer)
       .pipe(
         map((responses) => responses),
-        shareReplay()
+        shareReplay(),
       );
   }
 
@@ -76,7 +76,7 @@ export class CustomerServiceService {
     return this.apiService
       ._post<CustomerReq, CustomerResp>(
         `${this.customerEndpoint}/GetCustomerDetails`,
-        params
+        params,
       )
       .pipe(map((responses) => responses));
   }

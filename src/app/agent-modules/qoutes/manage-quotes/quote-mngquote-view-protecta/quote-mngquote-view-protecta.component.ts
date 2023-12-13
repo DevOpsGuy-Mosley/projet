@@ -87,7 +87,7 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit() {
@@ -129,10 +129,10 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -150,10 +150,10 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 

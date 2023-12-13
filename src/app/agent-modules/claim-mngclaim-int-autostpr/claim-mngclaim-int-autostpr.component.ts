@@ -76,7 +76,7 @@ export class ClaimMngclaimIntAutostprComponent implements OnDestroy {
 
   constructor(
     private infoservice: InfoserviceServiceService,
-    private messageService: MessageService
+    private messageService: MessageService,
   ) {}
 
   ngOnDestroy() {
@@ -177,7 +177,7 @@ export class ClaimMngclaimIntAutostprComponent implements OnDestroy {
           this.showTopCenter(
             "success",
             "Success",
-            "Claim Submitted Successfully"
+            "Claim Submitted Successfully",
           );
         }
       });

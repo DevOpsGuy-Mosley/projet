@@ -14,7 +14,7 @@ describe("QuoteMngquoteBuyProtectaMedicdtlsComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      QuoteMngquoteBuyProtectaMedicdtlsComponent
+      QuoteMngquoteBuyProtectaMedicdtlsComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

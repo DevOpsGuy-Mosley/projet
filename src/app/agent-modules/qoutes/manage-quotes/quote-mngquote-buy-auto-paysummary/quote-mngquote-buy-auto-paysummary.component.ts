@@ -216,7 +216,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
-    private datePipeTransformService: DatePipeTransformService
+    private datePipeTransformService: DatePipeTransformService,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -228,7 +228,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     this.productcodeToNumber = Number(this.productcode);
     if (localStorage.getItem("CUSTOMER_DETAILS")) {
       this.customerDetails = JSON.parse(
-        localStorage.getItem("CUSTOMER_DETAILS") as string
+        localStorage.getItem("CUSTOMER_DETAILS") as string,
       );
     }
     this.date = new Date();
@@ -249,7 +249,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
           totamtFormControl: this.currencypipe.transform(
             this.viewAutoQuoteResp?.totalPayPremium
@@ -259,10 +259,10 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -329,13 +329,13 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
 
       (
         await this.quoteBuyService.GetSycapaycontent(
-          this.handleSycapaycontentData()
+          this.handleSycapaycontentData(),
         )
       ).subscribe(async (data) => {
         this.getSycapaycontentResp = data;
         if (this.getSycapaycontentResp.apiStatus) {
           this.quoteBuyService.setSycapaycontentRespValue(
-            this.getSycapaycontentResp
+            this.getSycapaycontentResp,
           );
           this.dialog.open(DlgCommonPaymentComponent, {
             height: "60%",
@@ -346,7 +346,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     } else {
       (
         await this.quoteBuyService.BuyAuto(
-          this.getPolicyContractnoautoNonLife()
+          this.getPolicyContractnoautoNonLife(),
         )
       ).subscribe(async (data) => {
         this.getPolicyContractNoResp = data;
@@ -354,7 +354,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
           this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
           sessionStorage.setItem(
             "policynum",
-            this.getPolicyContractNoResp.contractNumber
+            this.getPolicyContractNoResp.contractNumber,
           );
         }
       });
@@ -409,13 +409,13 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     };
     const datepay = this.datePipeTransformService.dateTransfom(
       paySummaryForms.paymntFormControl,
-      "yyyy-MM-dd"
+      "yyyy-MM-dd",
     );
 
     const amount = Number(paySummaryForms.amtFormControl);
     const effdateFormControl = this.datePipeTransformService.dateTransfom(
       paySummaryForms.effdateFormControl,
-      "yyyy-MM-dd"
+      "yyyy-MM-dd",
     );
 
     const paymentValue = {

@@ -21,6 +21,6 @@ export class CstmzoneCstmqueriesVieweditComponent {
 
   constructor(
     public dialogRef: MatDialogRef<unknown>,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
   ) {}
 }

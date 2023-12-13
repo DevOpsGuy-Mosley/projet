@@ -121,12 +121,12 @@
         [(ngModel)]="ngSelect"
         formControlName="injuredpeopleFormControl"
         (ngModelChange)="onInjured(injured.value)">
-        <mat-option class="list_style" value="Yes"
-          >{{ "yes" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="No"
-          >{{ "no" | translate }}</mat-option
-        >
+        <mat-option class="list_style" value="Yes">{{
+          "yes" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="No">{{
+          "no" | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
   </div>

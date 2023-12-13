@@ -39,7 +39,7 @@ export class QuoteMngquoteBuystprOthrsComponent {
 
   constructor(
     private messageService: MessageService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
   ) {
     this.handleQuoteEtudeForms();
   }

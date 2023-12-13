@@ -48,7 +48,7 @@ export class QuoteCreatingConditionsDialogComponent
     private customerService: CustomerServiceService,
     private customerShareService: CustomerShareService,
     public dialogRef: MatDialogRef<QuoteCreatingConditionsDialogComponent>,
-    private translationService: TranslationService
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit() {

@@ -128,7 +128,7 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
     this.heartdiseasevalue = value;
     sessionStorage.setItem(
       "heartdiseasevalue",
-      JSON.stringify(this.heartdiseasevalue)
+      JSON.stringify(this.heartdiseasevalue),
     );
     this.heartvalidation = true;
 
@@ -167,7 +167,7 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
     const pulmnrydisease = value;
     sessionStorage.setItem(
       "commondiseasevalue",
-      JSON.stringify(pulmnrydisease)
+      JSON.stringify(pulmnrydisease),
     );
     this.pulmonarydiseasevalidation = true;
     if (
@@ -223,7 +223,7 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
 
   onSubmitHealthDetails() {
     this.getPolicyContractnoLifeReq = JSON.parse(
-      this.quotebuyService.g_fnGetprotectabuyreq()
+      this.quotebuyService.g_fnGetprotectabuyreq(),
     );
 
     this.insureddata =
@@ -231,10 +231,10 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
 
     this.insureddata.bloodPressure = this.quoteManagerSteperForms.value.numBP;
     this.insureddata.height = Number(
-      this.quoteManagerSteperForms.value.numHeight
+      this.quoteManagerSteperForms.value.numHeight,
     );
     this.insureddata.weight = Number(
-      this.quoteManagerSteperForms.value.numWeight
+      this.quoteManagerSteperForms.value.numWeight,
     );
     this.insureddata.healthResponses = [];
     this.insureddata.healthResponses = this.arhealthresp;
@@ -243,7 +243,7 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
       this.insureddata;
 
     this.quotebuyService.g_fnSetprotectabuyreq(
-      JSON.stringify(this.getPolicyContractnoLifeReq)
+      JSON.stringify(this.getPolicyContractnoLifeReq),
     );
   }
 }

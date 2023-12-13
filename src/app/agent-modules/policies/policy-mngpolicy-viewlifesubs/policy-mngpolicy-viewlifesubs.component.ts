@@ -100,7 +100,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
     private agentpoliciesservice: AgentpoliciesServiceService,
-    private updateservice: PolicyUpdateServiceService
+    private updateservice: PolicyUpdateServiceService,
   ) {}
 
   ngOnInit(): void {
@@ -164,7 +164,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
           this.myFormLifeViewSubscriber.patchValue({
             dobFormControl: this.datepipe.transform(
               this.profilePolicyResp.lifePolicies.subscriber.profile.birthdate,
-              "dd-MM-yyyy"
+              "dd-MM-yyyy",
             ),
           });
         }
@@ -611,7 +611,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     editGender.oldValue = this.myFormLifeViewSubscriber.value.sexFormControl;
 
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifesubsMdfyGenderComponent
+      PolicyMngpolicyViewlifesubsMdfyGenderComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       this.gender = this.agentpoliciesservice.getGender();
@@ -647,7 +647,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
       this.myFormLifeViewSubscriber.value.idnatureFormControl;
 
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent
+      PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       this.idcardnature = this.agentpoliciesservice.getIdnature();
@@ -689,7 +689,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
       this.myFormLifeViewSubscriber.value.matrimonialFormControl;
 
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent
+      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       this.matrimonialstatusvalue =
@@ -724,7 +724,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     editBank.oldValue = this.myFormLifeViewSubscriber.value.banknameFormControl;
 
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifesubsMdfyBankComponent
+      PolicyMngpolicyViewlifesubsMdfyBankComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       let bank = "";
@@ -741,55 +741,55 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
 
   fnSubscriberInfo() {
     this.agentpoliciesservice.setsubscriberlastname(
-      this.myFormLifeViewSubscriber.value.lastnameFormControl
+      this.myFormLifeViewSubscriber.value.lastnameFormControl,
     );
     this.agentpoliciesservice.setsubscriberfirstname(
-      this.myFormLifeViewSubscriber.value.firstnameFormControl
+      this.myFormLifeViewSubscriber.value.firstnameFormControl,
     );
     this.agentpoliciesservice.setDob(
-      this.myFormLifeViewSubscriber.value.dobFormControl
+      this.myFormLifeViewSubscriber.value.dobFormControl,
     );
     this.agentpoliciesservice.setPlaceOfBirth(
-      this.myFormLifeViewSubscriber.value.placeofbirthFormControl
+      this.myFormLifeViewSubscriber.value.placeofbirthFormControl,
     );
     this.agentpoliciesservice.setGender(
-      this.myFormLifeViewSubscriber.value.sexFormControl
+      this.myFormLifeViewSubscriber.value.sexFormControl,
     );
     this.agentpoliciesservice.setIdnature(
-      this.myFormLifeViewSubscriber.value.idnatureFormControl
+      this.myFormLifeViewSubscriber.value.idnatureFormControl,
     );
     this.agentpoliciesservice.setIdCardNo(
-      this.myFormLifeViewSubscriber.value.idnumFormControl
+      this.myFormLifeViewSubscriber.value.idnumFormControl,
     );
     this.agentpoliciesservice.setPhoneNo(
-      this.myFormLifeViewSubscriber.value.phoneFormControl
+      this.myFormLifeViewSubscriber.value.phoneFormControl,
     );
     this.agentpoliciesservice.setEmailId(
-      this.myFormLifeViewSubscriber.value.emailFormControl
+      this.myFormLifeViewSubscriber.value.emailFormControl,
     );
     this.agentpoliciesservice.setGeographicalAddress(
-      this.myFormLifeViewSubscriber.value.geoaddressFormControl
+      this.myFormLifeViewSubscriber.value.geoaddressFormControl,
     );
     this.agentpoliciesservice.setPostalAddress(
-      this.myFormLifeViewSubscriber.value.postaladdressFormControl
+      this.myFormLifeViewSubscriber.value.postaladdressFormControl,
     );
     this.agentpoliciesservice.setMatrimonialstatus(
-      this.myFormLifeViewSubscriber.value.matrimonialFormControl
+      this.myFormLifeViewSubscriber.value.matrimonialFormControl,
     );
     this.agentpoliciesservice.setStructure(
-      this.myFormLifeViewSubscriber.value.structureFormControl
+      this.myFormLifeViewSubscriber.value.structureFormControl,
     );
     this.agentpoliciesservice.setProfession(
-      this.myFormLifeViewSubscriber.value.professionFormControl
+      this.myFormLifeViewSubscriber.value.professionFormControl,
     );
     this.agentpoliciesservice.setBank(
-      this.myFormLifeViewSubscriber.value.banknameFormControl
+      this.myFormLifeViewSubscriber.value.banknameFormControl,
     );
     this.agentpoliciesservice.setAgency(
-      this.myFormLifeViewSubscriber.value.agencyFormControl
+      this.myFormLifeViewSubscriber.value.agencyFormControl,
     );
     this.agentpoliciesservice.setBankAccID2(
-      this.myFormLifeViewSubscriber.value.bankaccidFormControl
+      this.myFormLifeViewSubscriber.value.bankaccidFormControl,
     );
 
     this.editContractReq = JSON.parse(this.updateservice.g_fnGetViewLifeReq());

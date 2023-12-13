@@ -12,7 +12,7 @@ export class ClaimMngclaimViewComponent {
 
   constructor(
     private router: Router,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
   ) {}
 
   MyFormModify = this.formBuilder.group({

@@ -274,9 +274,9 @@
                   </td>
                   <td>
                     <span class="p-column-title">Name</span>
-                    <span
-                      >{{ Benificiary.firstname + Benificiary.lastname }}</span
-                    >
+                    <span>{{
+                      Benificiary.firstname + Benificiary.lastname
+                    }}</span>
                   </td>
                   <td>
                     <span class="p-column-title">Gender</span>
@@ -383,7 +383,8 @@
         #checkaccept
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">
-        {{ "acpt_trms" | translate }}<a (click)="linkTerms()"
+        {{ "acpt_trms" | translate
+        }}<a (click)="linkTerms()"
           ><u class="terms"> {{ "terms" | translate }}</u></a
         >
       </mat-checkbox>

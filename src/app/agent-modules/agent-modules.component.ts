@@ -27,7 +27,7 @@ export class AgentModulesComponent implements OnInit, AfterViewInit {
     private observer: BreakpointObserver,
     private navService: NavbarServiceService,
     private translationService: TranslationService,
-    private productdetailsServiceService: ProductdetailsServiceService
+    private productdetailsServiceService: ProductdetailsServiceService,
   ) {}
 
   ngOnInit() {

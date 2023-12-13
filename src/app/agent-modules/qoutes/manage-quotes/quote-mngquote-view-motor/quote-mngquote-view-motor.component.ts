@@ -82,7 +82,7 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
 
   constructor(
     private quoteservice: QuoteServiceService,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
   ) {}
 
   ngOnInit() {

@@ -6,9 +6,9 @@
     style="background-color: transparent; justify-content: end">
     <div class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content"
-          >{{ "total_quot" | translate }}</mat-card-title
-        >
+        <mat-card-title class="content">{{
+          "total_quot" | translate
+        }}</mat-card-title>
         <mat-card-content class="num count_total_quotes">
           <p>{{ totalcount }}</p>
         </mat-card-content>
@@ -17,9 +17,9 @@
 
     <div class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content"
-          >{{ "convertd_quot" | translate }}</mat-card-title
-        >
+        <mat-card-title class="content">{{
+          "convertd_quot" | translate
+        }}</mat-card-title>
         <mat-card-content class="num count_converted_quotes">
           <p>{{ convertedcount }}</p>
         </mat-card-content>
@@ -28,9 +28,9 @@
 
     <div class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content"
-          >{{ "act_quotes" | translate }}</mat-card-title
-        >
+        <mat-card-title class="content">{{
+          "act_quotes" | translate
+        }}</mat-card-title>
         <mat-card-content class="num count_active_quotes">
           <p>{{ activecount }}</p>
         </mat-card-content>
@@ -39,9 +39,9 @@
 
     <div class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content"
-          >{{ "quote_exp" | translate }}</mat-card-title
-        >
+        <mat-card-title class="content">{{
+          "quote_exp" | translate
+        }}</mat-card-title>
         <mat-card-content class="num count_quote_expired">
           <p>{{ expiringcount }}</p>
         </mat-card-content>
@@ -50,9 +50,9 @@
 
     <div style="justify-content: end" class="col-md-2">
       <mat-card class="card">
-        <mat-card-title class="content"
-          >{{ "exp_quote" | translate }}</mat-card-title
-        >
+        <mat-card-title class="content">{{
+          "exp_quote" | translate
+        }}</mat-card-title>
         <mat-card-content class="num count_expired_quotes">
           <p>{{ expiredcount }}</p>
         </mat-card-content>
@@ -117,32 +117,32 @@
             <th class="sr">{{ "srno" | translate }}</th>
 
             <th pSortableColumn="quoteNumber">
-              {{ "quoteno" | translate }}<p-sortIcon field="quoteNumber">
-              </p-sortIcon>
+              {{ "quoteno" | translate
+              }}<p-sortIcon field="quoteNumber"> </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="quoteNumber"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="customerName">
-              {{ "cust_name" | translate }}<p-sortIcon field="customerName">
-              </p-sortIcon>
+              {{ "cust_name" | translate
+              }}<p-sortIcon field="customerName"> </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="customerName"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="productName">
-              {{ "product" | translate }}<p-sortIcon field="productName">
-              </p-sortIcon>
+              {{ "product" | translate
+              }}<p-sortIcon field="productName"> </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="productName"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="createdDate">
-              {{ "quote_gen" | translate }}<p-sortIcon field="createdDate">
-              </p-sortIcon>
+              {{ "quote_gen" | translate
+              }}<p-sortIcon field="createdDate"> </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="createdDate"
@@ -173,22 +173,22 @@
               <span>{{ quoteDetailsList.productName }}</span>
             </td>
             <td>
-              <span
-                >{{ quoteDetailsList.createdDate | date: "yyyy-MM-dd" }}</span
-              >
+              <span>{{
+                quoteDetailsList.createdDate | date: "yyyy-MM-dd"
+              }}</span>
             </td>
             <td>
-              <a class="view hover" (click)="viewrouterto(quoteDetailsList)"
-                >{{ "viewcnslt" | translate }}</a
-              >
+              <a class="view hover" (click)="viewrouterto(quoteDetailsList)">{{
+                "viewcnslt" | translate
+              }}</a>
             </td>
             <td>
               <a class="view hover">{{ "sharee" | translate }}</a>
             </td>
             <td>
-              <a class="conclude hover" (click)="onBuy(quoteDetailsList)"
-                >{{ handleDisplayBuy(quoteDetailsList) | translate }}</a
-              >
+              <a class="conclude hover" (click)="onBuy(quoteDetailsList)">{{
+                handleDisplayBuy(quoteDetailsList) | translate
+              }}</a>
             </td>
             <td>
               <span>Status</span>

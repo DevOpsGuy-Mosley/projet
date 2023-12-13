@@ -23,7 +23,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
     public datepipe: DatePipe,
-    public validateDateOfBirthService: ValidateDateOfBirthService
+    public validateDateOfBirthService: ValidateDateOfBirthService,
   ) {
     this.handleViewCustomerForm();
   }
@@ -56,7 +56,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
       () => {
         this.isSubmitedLoading = false;
         this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
-      }
+      },
     );
   }
 

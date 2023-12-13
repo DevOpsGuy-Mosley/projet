@@ -5,7 +5,6 @@ import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { ValidateOtpResp } from "src/app/Model/authModelDS";
 import {
-  AgentPolicy,
   CustomerDetails,
   GetagentPolicyReq,
   LifeNonlife,
