@@ -16,7 +16,11 @@
         appearance="fill"
         formGroupName="paySummaryForms">
         <mat-label class="color">{{ "pdt_name" | translate }}</mat-label>
-        <input class="color" matInput formControlName="offernameFormControl" />
+        <input
+          class="color"
+          matInput
+          readonly
+          formControlName="offernameFormControl" />
       </mat-form-field>
 
       <mat-form-field
@@ -53,7 +57,11 @@
         formGroupName="paySummaryForms">
         <mat-label class="color">{{ "tot_pay_amt" | translate }}</mat-label>
 
-        <input class="color" matInput formControlName="totamtFormControl" />
+        <input
+          class="color"
+          matInput
+          readonly
+          formControlName="totamtFormControl" />
       </mat-form-field>
     </div>
 
