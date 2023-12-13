@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { PolicyMngpolicyViewlifebenfAddpopupComponent } from "../policy-mngpolicy-viewlifebenf-addpopup/policy-mngpolicy-viewlifebenf-addpopup.component";
+import { Beneficiary } from "&app/agent-modules/models/commonDS";
 
 @Component({
   selector: "app-policy-mngpolicy-viewprotecta-benf",
@@ -32,9 +33,11 @@ export class PolicyMngpolicyViewprotectaBenfComponent {
     txtbenficiary: new FormControl(""),
   });
 
+  benefy: Beneficiary[];
+
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
 
   AddBenefy() {

@@ -16,12 +16,12 @@
         #benf
         (ngModelChange)="onBeneficiarySelected(benf.value)"
         formControlName="selctbenfFormControl">
-        <mat-option class="list_style" value="LEGAL"
-          >{{ "lgl_bnfisr" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="BENEFICIAIRE"
-          >{{ "ad_bnfsry" | translate }}</mat-option
-        >
+        <mat-option class="list_style" value="LEGAL">{{
+          "lgl_bnfisr" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="BENEFICIAIRE">{{
+          "ad_bnfsry" | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -75,10 +75,9 @@
               </td>
               <td>
                 <span class="p-column-title">Name</span>
-                <span
-                  >{{ Benificiary.firstname + " " + Benificiary.lastname
-                  }}</span
-                >
+                <span>{{
+                  Benificiary.firstname + " " + Benificiary.lastname
+                }}</span>
               </td>
               <td>
                 <span class="p-column-title">Gender</span>

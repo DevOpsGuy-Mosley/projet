@@ -4,14 +4,12 @@
     class="radio-group"
     aria-label="Select an option"
     (change)="onChange($event)">
-    <mat-radio-button [checked]="true" value="CUSTOMER"
-      >{{ "simulation_required_radio_customer_label" | translate
-      }}</mat-radio-button
-    >
-    <mat-radio-button value="LEAD"
-      >{{ "simulation_required_radio_prospect_label" | translate
-      }}</mat-radio-button
-    >
+    <mat-radio-button [checked]="true" value="CUSTOMER">{{
+      "simulation_required_radio_customer_label" | translate
+    }}</mat-radio-button>
+    <mat-radio-button value="LEAD">{{
+      "simulation_required_radio_prospect_label" | translate
+    }}</mat-radio-button>
   </mat-radio-group>
 
   <div class="row m-0 flex-fill">
@@ -30,8 +28,8 @@
             class="list_style"
             [value]="customer"
             *ngFor="let customer of customerList; trackBy: trackByList">
-            {{ customer.firstname }} {{ customer.lastname }} {{ customer.email
-            }}</mat-option
+            {{ customer.firstname }} {{ customer.lastname }}
+            {{ customer.email }}</mat-option
           >
         </ng-template>
 

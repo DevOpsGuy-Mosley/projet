@@ -97,7 +97,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
     private datepipe: DatePipe,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
   ) {
     this.handleBenefiaryForms();
     this.dateAdapter.setLocale("en-GB");
@@ -105,7 +105,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
 
   relationshipTrackBy: TrackByFunction<{ value: string; label: string }> = (
     index,
-    relationShip
+    relationShip,
   ) => relationShip.value;
 
   onSubmited() {
@@ -127,14 +127,14 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
 
     if (sessionStorage.getItem("arbenificiarylife") != null) {
       this.arbeneficiary = JSON.parse(
-        sessionStorage.getItem("arbenificiarylife") || ""
+        sessionStorage.getItem("arbenificiarylife") || "",
       );
     }
 
     this.arbeneficiary.push(tempbeneficiary);
     sessionStorage.setItem(
       "arbenificiarylife",
-      JSON.stringify(this.arbeneficiary)
+      JSON.stringify(this.arbeneficiary),
     );
 
     this.dialogRef.close(QuoteMngquoteBuyBenfdtlsAddpopupComponent);

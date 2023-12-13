@@ -19,7 +19,7 @@ export class PolicyMngpolicyViewgaranComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   myFormViewGarant = this.formBuilder.group({

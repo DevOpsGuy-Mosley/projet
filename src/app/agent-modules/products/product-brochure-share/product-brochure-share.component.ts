@@ -38,7 +38,7 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
     private formBuilder: FormBuilder,
     private brochureShareServiceService: BrochureShareServiceService,
     public dialogRef: MatDialogRef<unknown>,
-    private messageService: MessageService
+    private messageService: MessageService,
   ) {}
 
   ngOnInit() {
@@ -74,7 +74,7 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
 
     (
       await this.brochureShareServiceService.ShareBrochure(
-        this.sharebrochureParam
+        this.sharebrochureParam,
       )
     ).subscribe(async (data) => {
       this.sharebrochureResp = data;

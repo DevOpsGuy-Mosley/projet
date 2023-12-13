@@ -77,7 +77,7 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
   constructor(
     private datepipe: DatePipe,
     private quoteservice: QuoteServiceService,
-    private quotebuyService: QuoteBuyServiceService
+    private quotebuyService: QuoteBuyServiceService,
   ) {}
 
   ngOnInit() {
@@ -104,10 +104,10 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
       ddnDueDate: this.dueDate,
     });
     this.getPolicyContractnoLifeReq = JSON.parse(
-      this.quotebuyService.g_fnGetprotectabuyreq()
+      this.quotebuyService.g_fnGetprotectabuyreq(),
     );
     this.quotebuyService.g_fnSetprotectabuyreq(
-      JSON.stringify(this.getPolicyContractnoLifeReq)
+      JSON.stringify(this.getPolicyContractnoLifeReq),
     );
   }
 }

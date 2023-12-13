@@ -83,12 +83,12 @@
           matNativeControl
           formControlName="genderFormControl"
           required>
-          <mat-option class="list_style" value="Female"
-            >{{ "female" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="Male"
-            >{{ "male" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Female">{{
+            "female" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="Male">{{
+            "male" | translate
+          }}</mat-option>
         </mat-select>
         <mat-error
           *ngIf="
@@ -184,12 +184,12 @@
           (ngModelChange)="onPolicyChange(exstpolcy.value)"
           [(ngModel)]="ngSelect"
           formControlName="exstpolicyFormControl">
-          <mat-option class="list_style" value="Yes"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="No"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Yes">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="No">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 

@@ -72,7 +72,7 @@ export class LeadsAddleadComponent implements OnInit {
     private formBuilder: FormBuilder,
     private leadsservice: LeadsserviceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    private productsService: ProductsService
+    private productsService: ProductsService,
   ) {
     this.handleLeadAddForm();
     this.dateAdapter.setLocale("en-GB");
@@ -84,7 +84,7 @@ export class LeadsAddleadComponent implements OnInit {
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
     index,
-    status
+    status,
   ) => status.value;
 
   getProducts() {
@@ -211,7 +211,7 @@ export class LeadsAddleadComponent implements OnInit {
     this.validateDateOfBirthService.handleAgeValidations(
       dateOfBirth,
       this.leadAddForm,
-      "datedob"
+      "datedob",
     );
   }
 }

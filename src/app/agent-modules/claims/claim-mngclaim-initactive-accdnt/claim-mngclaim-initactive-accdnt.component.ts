@@ -21,7 +21,7 @@ export class ClaimMngclaimInitactiveAccdntComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
 
   onAddInjured() {

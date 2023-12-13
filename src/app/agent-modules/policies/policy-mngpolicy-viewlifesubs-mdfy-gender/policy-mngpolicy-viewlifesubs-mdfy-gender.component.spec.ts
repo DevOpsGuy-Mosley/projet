@@ -14,7 +14,7 @@ describe("PolicyMngpolicyViewlifesubsMdfyGenderComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      PolicyMngpolicyViewlifesubsMdfyGenderComponent
+      PolicyMngpolicyViewlifesubsMdfyGenderComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -151,9 +151,9 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   productcode: string;
   customrId: string;
   quoteid: string;
-  amtMont: number = 0;
-  memfeeMont: number = 0;
-  operatorfeeMont: number = 0;
+  amtMont = 0;
+  memfeeMont = 0;
+  operatorfeeMont = 0;
 
   paymentmethods = [
     // { value: 'MP001', label: 'MOBILE MONEY' },

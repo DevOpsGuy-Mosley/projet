@@ -56,7 +56,7 @@ export class AgentLoginComponent implements OnInit {
     private authService: AuthService,
     private router: Router,
     private messageService: MessageService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit(): void {
@@ -88,7 +88,7 @@ export class AgentLoginComponent implements OnInit {
           this.otperrorcolor = "black";
 
           this.authService.setGuardFlagPayment(
-            this.loginResp?.paymentFlag as boolean
+            this.loginResp?.paymentFlag as boolean,
           );
           this.router.navigate(["/Dashboard"]);
         } else {
@@ -130,7 +130,7 @@ export class AgentLoginComponent implements OnInit {
           this.showTopCenter(
             "warn",
             "Avertissement",
-            "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter"
+            "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter",
           );
         },
       });

@@ -17,9 +17,9 @@
         class="col-lg-3"
         appearance="fill"
         [hideRequiredMarker]="hideRequired">
-        <mat-label style="text-align: justify"
-          >{{ "plcy_num" | translate }}</mat-label
-        >
+        <mat-label style="text-align: justify">{{
+          "plcy_num" | translate
+        }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
@@ -34,9 +34,9 @@
         class="col-lg-3"
         appearance="fill"
         [hideRequiredMarker]="hideRequired">
-        <mat-label style="text-align: justify"
-          >{{ "lst_name" | translate }}</mat-label
-        >
+        <mat-label style="text-align: justify">{{
+          "lst_name" | translate
+        }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
@@ -51,9 +51,9 @@
         class="col-lg-3"
         appearance="fill"
         [hideRequiredMarker]="hideRequired">
-        <mat-label style="text-align: justify"
-          >{{ "fst_name" | translate }}</mat-label
-        >
+        <mat-label style="text-align: justify">{{
+          "fst_name" | translate
+        }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
@@ -76,15 +76,15 @@
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
         </mat-datepicker-toggle>
         <mat-select class="list_style" formControlName="accdntFormControl">
-          <mat-option class="list_style" value="Traffic accident"
-            >{{ "trfc_acdnt" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Traffic accident">{{
+            "trfc_acdnt" | translate
+          }}</mat-option>
           <mat-option class="list_style" value="Professional accident"
             >{{ "prfsnl_acdnt" | translate }}
           </mat-option>
-          <mat-option class="list_style" value="Others to specify"
-            >{{ "othr_spcfy" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Others to specify">{{
+            "othr_spcfy" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
     </div>
@@ -128,9 +128,9 @@
         class="col-lg-3"
         appearance="fill"
         [hideRequiredMarker]="hideRequired">
-        <mat-label style="text-align: justify"
-          >{{ "locn" | translate }}</mat-label
-        >
+        <mat-label style="text-align: justify">{{
+          "locn" | translate
+        }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
@@ -157,15 +157,15 @@
           #ill
           formControlName="damagesFormControl"
           (ngModelChange)="onNatureChange(ill.value)">
-          <mat-option class="list_style" value="Corporal injuries"
-            >{{ "crprl_injrs" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Corporal injuries">{{
+            "crprl_injrs" | translate
+          }}</mat-option>
           <mat-option class="list_style" value="Permanent and Total Disability">
             {{ "prmnt_tot_dsblty" | translate }}
           </mat-option>
-          <mat-option class="list_style" value="Death"
-            >{{ "dth" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Death">{{
+            "dth" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
     </div>

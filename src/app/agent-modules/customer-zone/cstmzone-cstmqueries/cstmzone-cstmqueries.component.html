@@ -59,16 +59,16 @@
           <th class="sr">{{ "srno" | translate }}</th>
 
           <th pSortableColumn="requestID">
-            {{ "rqst_id" | translate }}<p-sortIcon
-              field="requestID"></p-sortIcon>
+            {{ "rqst_id" | translate
+            }}<p-sortIcon field="requestID"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="requestID"
               display="menu"></p-columnFilter>
           </th>
           <th pSortableColumn="customerName">
-            {{ "name" | translate }}<p-sortIcon
-              field="customerName"></p-sortIcon>
+            {{ "name" | translate
+            }}<p-sortIcon field="customerName"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="customerName"
@@ -76,8 +76,8 @@
           </th>
 
           <th pSortableColumn="requestDate">
-            {{ "rqst_dt" | translate }}<p-sortIcon
-              field="requestDate"></p-sortIcon>
+            {{ "rqst_dt" | translate
+            }}<p-sortIcon field="requestDate"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="requestDate"
@@ -85,24 +85,24 @@
           </th>
 
           <th pSortableColumn="phoneNumber">
-            {{ "pho_no" | translate }}<p-sortIcon
-              field="phoneNumber"></p-sortIcon>
+            {{ "pho_no" | translate
+            }}<p-sortIcon field="phoneNumber"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="phoneNumber"
               display="menu"></p-columnFilter>
           </th>
           <th pSortableColumn="customerEmail">
-            {{ "mail" | translate }}<p-sortIcon
-              field="customerEmail"></p-sortIcon>
+            {{ "mail" | translate
+            }}<p-sortIcon field="customerEmail"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="customerEmail"
               display="menu"></p-columnFilter>
           </th>
           <th pSortableColumn="category">
-            {{ "rqst_typ" | translate }}<p-sortIcon
-              field="category"></p-sortIcon>
+            {{ "rqst_typ" | translate
+            }}<p-sortIcon field="category"></p-sortIcon>
             <p-columnFilter
               type="text"
               field="category"
@@ -144,7 +144,9 @@
             <span>{{ queriesDetails.category }}</span>
           </td>
           <td>
-            <a class="view hover" (click)="viewQuery(queriesDetails.requestID)"
+            <a
+              class="view hover"
+              (click)="viewQuery(queriesDetails.requestID)"
               >{{ "view" | translate }}</a
             >
           </td>

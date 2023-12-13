@@ -106,7 +106,7 @@ export class QuoteGetquoteProtectaStepperComponent
     private dialog: MatDialog,
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private customerShareService: CustomerShareService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
   ) {
     this.handleQuoteProtectaForms();
   }

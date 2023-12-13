@@ -81,14 +81,14 @@ export class QuoteGetquoteEtudesSubscriptionComponent
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    public formateNumbeService: FormateNumbeService
+    public formateNumbeService: FormateNumbeService,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
 
   ngOnInit() {
     this.subscriptionEtudesForms = this.quoteEtudeForm.get(
-      "subscriptionEtudesForms"
+      "subscriptionEtudesForms",
     ) as FormGroup;
 
     if (this.CustomerService.getnavigation === "lead") {
@@ -108,7 +108,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       if (this.customerdob != null) {
         this.customdob = this.datepipe.transform(
           this.customerdob,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ) as string;
         this.dobfounddobformcontrol = true;
         this.subscriptionEtudesForms?.patchValue({
@@ -141,10 +141,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -158,10 +158,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -173,10 +173,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -188,10 +188,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -205,10 +205,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -220,10 +220,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
     });
@@ -368,7 +368,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterthantenthousandValidator(),
-          ])
+          ]),
         );
       this.subscriptionEtudesForms
         ?.get("newcontrbtnFormControl")
@@ -387,7 +387,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
           Validators.compose([
             Validators.required,
             this.lifequotecalcservice.greaterthantenthousandValidator(),
-          ])
+          ]),
         );
       this.subscriptionEtudesForms
         ?.get("monthlycontrbtnFormControl")
@@ -489,8 +489,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       const initcontrbtnFormControlToNumber = Number(
         this.subscriptionEtudesForms?.value.initcontrbtnFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
 
       this.lifeQuoteCalcinputsobj.initialContribution =
@@ -506,8 +506,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         const currentcontrbtnFormControlToNumber = Number(
           this.subscriptionEtudesForms?.value.currentcontrbtnFormControl.replace(
             /[^0-9]+/g,
-            ""
-          )
+            "",
+          ),
         );
         this.lifeQuoteCalcinputsobj.curntMonthContribution =
           currentcontrbtnFormControlToNumber;
@@ -515,8 +515,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         const newcontrbtnFormControlToNumber = Number(
           this.subscriptionEtudesForms?.value.newcontrbtnFormControl.replace(
             /[^0-9]+/g,
-            ""
-          )
+            "",
+          ),
         );
         this.lifeQuoteCalcinputsobj.newMonthContribution =
           newcontrbtnFormControlToNumber;
@@ -527,8 +527,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         const monthlycontrbtnFormControlToNumber = Number(
           this.subscriptionEtudesForms?.value.monthlycontrbtnFormControl.replace(
             /[^0-9]+/g,
-            ""
-          )
+            "",
+          ),
         );
         this.lifeQuoteCalcinputsobj.curntMonthContribution =
           monthlycontrbtnFormControlToNumber;
@@ -587,8 +587,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       const initcontrbtnFormControlToNumber = Number(
         this.subscriptionEtudesForms?.value.initcontrbtnFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.lifeQuoteCalcinputsobj.initialContribution =
         initcontrbtnFormControlToNumber;
@@ -601,8 +601,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       const termamtFormControlToNumber = Number(
         this.subscriptionEtudesForms?.value.termamtFormControl.replace(
           /[^0-9]+/g,
-          ""
-        )
+          "",
+        ),
       );
       this.lifeQuoteCalcinputsobj.benafitsAmount = termamtFormControlToNumber;
 
@@ -650,7 +650,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         this.lifeQuoteCalcResponseValues = data;
         if (this.lifeQuoteCalcResponseValues.apiStatus) {
           this.lifequotecalcservice.setEtudesSubDetails(
-            this.lifeQuoteCalcResponseValues
+            this.lifeQuoteCalcResponseValues,
           );
           this.aftersubmit.emit(true);
         }

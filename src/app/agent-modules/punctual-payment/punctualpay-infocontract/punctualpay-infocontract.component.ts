@@ -51,7 +51,7 @@ export class PunctualpayInfocontractComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private punctualservice: PunctualpayServiceService
+    private punctualservice: PunctualpayServiceService,
   ) {}
 
   ngOnInit(): void {

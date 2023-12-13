@@ -6,7 +6,7 @@ export class ValidateDateOfBirthService {
   handleAgeValidations(
     dateOfBirth: Date,
     form: FormGroup,
-    birthDateKey: string
+    birthDateKey: string,
   ) {
     const today = new Date();
     const birthDate = new Date(dateOfBirth);

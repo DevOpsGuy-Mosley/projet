@@ -143,7 +143,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
     this.cancervalue = value;
     sessionStorage.setItem(
       "cancervalue",
-      JSON.stringify(this.cancervalue) ?? ""
+      JSON.stringify(this.cancervalue) ?? "",
     );
     this.cancervalidation = true;
     if (
@@ -167,7 +167,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
 
     sessionStorage.setItem(
       "heartdiseasevalue",
-      JSON.stringify(this.heartdiseasevalue)
+      JSON.stringify(this.heartdiseasevalue),
     );
     this.heartvalidation = true;
 
@@ -353,7 +353,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       this.quotebuyService.g_fnGetsolidasbuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetsolidasbuyreq()
+        this.quotebuyService.g_fnGetsolidasbuyreq(),
       );
 
       this.insureddata =
@@ -366,14 +366,14 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
         this.insureddata;
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     } else if (
       productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
       this.quotebuyService.g_fnGetetudessbuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetetudessbuyreq()
+        this.quotebuyService.g_fnGetetudessbuyreq(),
       );
 
       this.insureddata =
@@ -386,7 +386,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
         this.insureddata;
 
       this.quotebuyService.g_fnSetetudessbuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     }
   }

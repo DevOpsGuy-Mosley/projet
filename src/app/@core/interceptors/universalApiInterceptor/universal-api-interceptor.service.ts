@@ -25,12 +25,12 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     private authService: AuthService,
     private router: Router,
     private toaster: ToastrService,
-    private commonToasterService: CommonToasterService
+    private commonToasterService: CommonToasterService,
   ) {}
 
   intercept(
     req: HttpRequest<unknown>,
-    next: HttpHandler
+    next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
@@ -51,13 +51,13 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         finalize(() => {
           this.loaderSrvice.isLoading.next(false);
           this.loaderSrvice.isHeadnavVisible.next(true);
-        })
+        }),
       );
     }
   }
 
   private handleErrors(
-    source: Observable<HttpEvent<unknown>>
+    source: Observable<HttpEvent<unknown>>,
   ): Observable<HttpEvent<unknown>> {
     return source.pipe(
       tap(() => {
@@ -141,7 +141,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       finalize(() => {
         this.loaderSrvice.isLoading.next(false);
         this.loaderSrvice.isHeadnavVisible.next(true);
-      })
+      }),
     );
   }
 
@@ -178,7 +178,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     });
     // combine everything together in base64 string
     const result = cryptoJs.enc.Base64.stringify(
-      salt.concat(iv).concat(encrypted.ciphertext)
+      salt.concat(iv).concat(encrypted.ciphertext),
     );
     return result;
   }

@@ -73,13 +73,13 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
 
   constructor(
     private quotebuyService: QuoteBuyServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit() {
     if (localStorage.getItem("QUOTE_DETAILS")) {
       this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string
+        localStorage.getItem("QUOTE_DETAILS") as string,
       );
     }
   }
@@ -294,7 +294,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       this.quotebuyService.g_fnGetsolidasbuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetsolidasbuyreq()
+        this.quotebuyService.g_fnGetsolidasbuyreq(),
       );
 
       const payableamt = this.monthlyamt.toString();
@@ -305,12 +305,12 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           "CAD",
           "",
           "1.0-0",
-          "fr"
+          "fr",
         ),
       });
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     } else if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
@@ -318,10 +318,10 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
         this.quotebuyService.g_fnGetetudessbuyreq() !== null
       ) {
         this.getPolicyContractnoLifeReq = JSON.parse(
-          this.quotebuyService.g_fnGetetudessbuyreq()
+          this.quotebuyService.g_fnGetetudessbuyreq(),
         );
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest = JSON.parse(
-          sessionStorage.getItem("etudesbuyreq") || ""
+          sessionStorage.getItem("etudesbuyreq") || "",
         );
       }
 
@@ -332,15 +332,15 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           "CAD",
           "",
           "1.0-0",
-          "fr"
+          "fr",
         ),
       });
       sessionStorage.setItem(
         "etudesbuyreq",
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
       this.quotebuyService.g_fnSetetudessbuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     } else if (productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
       if (
@@ -348,12 +348,12 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
         this.quotebuyService.g_fnGetretraitebuyreq() !== null
       ) {
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest = JSON.parse(
-          sessionStorage.getItem("retraitebuyreq") ?? ""
+          sessionStorage.getItem("retraitebuyreq") ?? "",
         );
 
         if (this.quotebuyService.g_fnGetretraitebuyreq() !== null) {
           this.getPolicyContractnoLifeReq = JSON.parse(
-            this.quotebuyService.g_fnGetretraitebuyreq() ?? ""
+            this.quotebuyService.g_fnGetretraitebuyreq() ?? "",
           );
         }
       }
@@ -366,17 +366,17 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           "CAD",
           "",
           "1.0-0",
-          "fr"
+          "fr",
         ),
       });
 
       sessionStorage.setItem(
         "retraitebuyreq",
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
 
       this.quotebuyService.g_fnSetretraitebuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     }
   }

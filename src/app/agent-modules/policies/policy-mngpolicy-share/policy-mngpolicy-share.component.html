@@ -13,20 +13,20 @@
         <label>{{ "payment_receipt" | translate }}</label>
         <mat-checkbox
           class="checkbox-content"
-          formControlName="PayRecptFormControl"
-         >
+          formControlName="PayRecptFormControl">
         </mat-checkbox>
       </section>
-      <section class="form-group" *ngIf="isSubmitToContinue && this.shareForms.value.PayRecptFormControl">
+      <section
+        class="form-group"
+        *ngIf="isSubmitToContinue && this.shareForms.value.PayRecptFormControl">
         <label>{{ "payment_receipt" | translate }}</label>
         <mat-checkbox
-        *ngIf="!isSubmitToContinue"
+          *ngIf="!isSubmitToContinue"
           class="checkbox-content"
-          formControlName="PayRecptFormControl"
-         >
+          formControlName="PayRecptFormControl">
         </mat-checkbox>
       </section>
-  
+
       <div class="row m-0 flex-fill form-group">
         <mat-form-field
           class="col-md-6 col-lg-6"
@@ -34,7 +34,7 @@
           [hideRequiredMarker]="hideRequired">
           <mat-label>{{ "from_date" | translate }}</mat-label>
           <input
-          [readonly]="isSubmitToContinue"
+            [readonly]="isSubmitToContinue"
             matInput
             (click)="pickerdate.open()"
             (keydown)="(false)"
@@ -42,20 +42,23 @@
             [matDatepicker]="pickerdate"
             #fromdate
             formControlName="fromdateFormControl" />
-  
-          <mat-datepicker-toggle   *ngIf="!isSubmitToContinue" matSuffix [for]="pickerdate">
+
+          <mat-datepicker-toggle
+            *ngIf="!isSubmitToContinue"
+            matSuffix
+            [for]="pickerdate">
             <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
           </mat-datepicker-toggle>
           <mat-datepicker #pickerdate></mat-datepicker>
         </mat-form-field>
-  
+
         <mat-form-field
           class="col-md-6 col-lg-6"
           appearance="fill"
           [hideRequiredMarker]="hideRequired">
           <mat-label>{{ "to_date" | translate }}</mat-label>
           <input
-          [readonly]="isSubmitToContinue"
+            [readonly]="isSubmitToContinue"
             matInput
             (click)="pickerdate2.open()"
             (keydown)="(false)"
@@ -63,63 +66,69 @@
             [matDatepicker]="pickerdate2"
             #todate
             formControlName="TodateFormControl" />
-          <mat-datepicker-toggle  *ngIf="!isSubmitToContinue" matSuffix [for]="pickerdate2">
+          <mat-datepicker-toggle
+            *ngIf="!isSubmitToContinue"
+            matSuffix
+            [for]="pickerdate2">
             <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
           </mat-datepicker-toggle>
           <mat-datepicker #pickerdate2></mat-datepicker>
         </mat-form-field>
       </div>
-      <div
-      class="row m-0 flex-fill form-group gap-3">
-      <section  *ngIf="!isSubmitToContinue" >
-        <label>{{ "poliy_doc" | translate }}</label>
-        <mat-checkbox
-          class="checkbox-content"
-          formControlName="PolicyFormControl">
-        </mat-checkbox>
-      </section>
-      <section  *ngIf="isSubmitToContinue && this.shareForms.value.PolicyFormControl">
-        <label>{{ "poliy_doc" | translate }}</label>
-        <mat-checkbox
-          class="checkbox-content"
-          *ngIf="!isSubmitToContinue"
-          formControlName="PolicyFormControl">
-        </mat-checkbox>
-      </section>
-  
-      <section   *ngIf="!isSubmitToContinue" >
-        <label>{{ "claim_submit_doc" | translate }}</label>
-        <mat-checkbox
-          class="checkbox-content"
-          formControlName="ClaimsormControl"></mat-checkbox>
-      </section>
-      <section *ngIf="isSubmitToContinue && this.shareForms.value.ClaimsormControl">
-        <label>{{ "claim_submit_doc" | translate }}</label>
-        <mat-checkbox
-        *ngIf="!isSubmitToContinue"
-          class="checkbox-content"
-          formControlName="ClaimsormControl"></mat-checkbox>
-      </section>
-  
-      <section  *ngIf="!isSubmitToContinue">
-        <label>{{ "payment_schedule" | translate }}</label>
-        <mat-checkbox
-          class="checkbox-content"
-          formControlName="PayScheduleFormControl">
-        </mat-checkbox>
-      </section>
+      <div class="row m-0 flex-fill form-group gap-3">
+        <section *ngIf="!isSubmitToContinue">
+          <label>{{ "poliy_doc" | translate }}</label>
+          <mat-checkbox
+            class="checkbox-content"
+            formControlName="PolicyFormControl">
+          </mat-checkbox>
+        </section>
+        <section
+          *ngIf="isSubmitToContinue && this.shareForms.value.PolicyFormControl">
+          <label>{{ "poliy_doc" | translate }}</label>
+          <mat-checkbox
+            class="checkbox-content"
+            *ngIf="!isSubmitToContinue"
+            formControlName="PolicyFormControl">
+          </mat-checkbox>
+        </section>
 
-      <section  *ngIf="isSubmitToContinue && this.shareForms.value.PayScheduleFormControl">
-        <label>{{ "payment_schedule" | translate }}</label>
-        <mat-checkbox
-        *ngIf="!isSubmitToContinue"
-          class="checkbox-content"
-          formControlName="PayScheduleFormControl">
-        </mat-checkbox>
-      </section>
+        <section *ngIf="!isSubmitToContinue">
+          <label>{{ "claim_submit_doc" | translate }}</label>
+          <mat-checkbox
+            class="checkbox-content"
+            formControlName="ClaimsormControl"></mat-checkbox>
+        </section>
+        <section
+          *ngIf="isSubmitToContinue && this.shareForms.value.ClaimsormControl">
+          <label>{{ "claim_submit_doc" | translate }}</label>
+          <mat-checkbox
+            *ngIf="!isSubmitToContinue"
+            class="checkbox-content"
+            formControlName="ClaimsormControl"></mat-checkbox>
+        </section>
+
+        <section *ngIf="!isSubmitToContinue">
+          <label>{{ "payment_schedule" | translate }}</label>
+          <mat-checkbox
+            class="checkbox-content"
+            formControlName="PayScheduleFormControl">
+          </mat-checkbox>
+        </section>
+
+        <section
+          *ngIf="
+            isSubmitToContinue && this.shareForms.value.PayScheduleFormControl
+          ">
+          <label>{{ "payment_schedule" | translate }}</label>
+          <mat-checkbox
+            *ngIf="!isSubmitToContinue"
+            class="checkbox-content"
+            formControlName="PayScheduleFormControl">
+          </mat-checkbox>
+        </section>
       </div>
-      <div
-        class="row m-0 flex-fill form-group">
+      <div class="row m-0 flex-fill form-group">
         <mat-form-field class="col-md-5" appearance="fill">
           <mat-label>{{ "select_schedule_typ" | translate }}</mat-label>
           <mat-select
@@ -133,20 +142,21 @@
         </mat-form-field>
       </div>
     </div>
-
-    </div>
-<div class="form-sommary-content">
-
-</div>
+  </div>
+  <div class="form-sommary-content"></div>
   <div class="row m-0 flex-fill button-container justify-content-end">
     <button mat-flat-button class="cancelbtn" (click)="OnCancel()">
-      {{!isSubmitToContinue?( "cancel" | translate ):( "back" | translate )}}
+      {{ !isSubmitToContinue ? ("cancel" | translate) : ("back" | translate) }}
     </button>
-    <button *ngIf="isSubmitToContinue" mat-flat-button class="continuebtn" (click)="handlePrint()">
-      {{"print" | translate}}
+    <button
+      *ngIf="isSubmitToContinue"
+      mat-flat-button
+      class="continuebtn"
+      (click)="handlePrint()">
+      {{ "print" | translate }}
     </button>
-    <button  mat-flat-button class="continuebtn" (click)="onSubmited()">
-      {{!isSubmitToContinue? ("contnu" | translate) :("send" | translate)}}
+    <button mat-flat-button class="continuebtn" (click)="onSubmited()">
+      {{ !isSubmitToContinue ? ("contnu" | translate) : ("send" | translate) }}
     </button>
   </div>
 </div>

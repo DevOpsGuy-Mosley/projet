@@ -34,7 +34,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private userService: UserService,
     private fb: FormBuilder,
-    private customerShareService: CustomerShareService
+    private customerShareService: CustomerShareService,
   ) {
     this.handleQuoteEtudeForms();
   }

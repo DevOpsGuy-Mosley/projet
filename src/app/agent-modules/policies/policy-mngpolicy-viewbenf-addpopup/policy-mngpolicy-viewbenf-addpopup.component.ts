@@ -63,7 +63,7 @@ export class PolicyMngpolicyViewbenfAddpopupComponent {
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
     private datepipe: DatePipe,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -118,7 +118,7 @@ export class PolicyMngpolicyViewbenfAddpopupComponent {
     sessionStorage.setItem("beneficiary", JSON.stringify(this.benfInfo));
     sessionStorage.setItem(
       "beneficiarychange",
-      JSON.stringify(this.editApaReq.beneficaryInfo.beneficaryChanged)
+      JSON.stringify(this.editApaReq.beneficaryInfo.beneficaryChanged),
     );
 
     this.dialogRef.close(PolicyMngpolicyViewbenfAddpopupComponent);

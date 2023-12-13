@@ -75,7 +75,7 @@ export class Logger {
       (message?: string, ...optionalParams: unknown[]): void;
     },
     level: LogLevel,
-    objects: string[]
+    objects: string[],
   ) {
     if (level <= Logger.level) {
       const log = this.source
@@ -89,8 +89,8 @@ export class Logger {
             source: string,
             level: LogLevel,
             ...objects: unknown[],
-          ]
-        )
+          ],
+        ),
       );
     }
   }

@@ -110,7 +110,7 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
     this.customerdob = this.customerResp?.customerdetails.dob;
     this.customdob = this.datepipe.transform(
       this.customerdob,
-      "dd-MM-yyyy"
+      "dd-MM-yyyy",
     ) as string;
 
     if (this.customerdob !== "") {
@@ -145,7 +145,7 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
     tempfile.name = file.name;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
     this.idfile = tempfile;

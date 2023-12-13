@@ -71,7 +71,7 @@
     "commitizen": "^4.3.0",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^8.55.0",
-    "eslint-config-prettier": "^9.0.0",
+    "eslint-config-prettier": "~8.0.0",
     "eslint-plugin-prettier": "^5.0.1",
     "husky": "^8.0.3",
     "jasmine-core": "~3.10.0",
@@ -96,8 +96,9 @@
   },
   "husky": {
     "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS",
-      "pre-commit": "npm run lint lint-staged"
+      "commit-msg": "commitlint",
+      "pre-commit": "npm run lint lint-staged",
+      "pre-push": "npm run format"
     }
   },
   "lint-staged": {

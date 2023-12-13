@@ -36,7 +36,7 @@ export class ClaimMngclaimComponent implements OnInit {
     private datepipe: DatePipe,
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
-    private formbuilder: FormBuilder
+    private formbuilder: FormBuilder,
   ) {}
 
   ngOnInit(): void {

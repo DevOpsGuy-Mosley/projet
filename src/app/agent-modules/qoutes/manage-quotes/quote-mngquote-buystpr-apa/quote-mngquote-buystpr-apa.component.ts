@@ -75,7 +75,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
 
   constructor(
     private messageService: MessageService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
   ) {}
 
   ngOnInit() {

@@ -21,21 +21,21 @@ export class PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent {
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialogRef<unknown>,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   btnUpdate() {
     this.agentpoliciesservice.setMatrimonialstatus(
-      this.formModifyMatrimonialStatus.value.ddnMatrimonialStatus
+      this.formModifyMatrimonialStatus.value.ddnMatrimonialStatus,
     );
     this.dialog.close(
-      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent
+      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent,
     );
   }
 
   btnCancel() {
     this.dialog.close(
-      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent
+      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent,
     );
   }
 }

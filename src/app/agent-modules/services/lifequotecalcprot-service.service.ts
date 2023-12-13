@@ -22,11 +22,11 @@ export class LifequotecalcprotServiceService {
     return this.apiService
       ._post<LifeQuoteProtectarespReq, LifeQuoteProtectaresp>(
         `${this.qouteEndpoint}/CalcLifeQuoteProtecta`,
-        value
+        value,
       )
       .pipe(
         map((responses) => responses),
-        shareReplay()
+        shareReplay(),
       );
   }
 
@@ -34,11 +34,11 @@ export class LifequotecalcprotServiceService {
     return this.apiService
       ._post<SaveProtectaQuoteValuesReq, SaveLifeQuoteValuesResp>(
         `${this.qouteEndpoint}/SaveCustomerProtectaQuotes`,
-        value
+        value,
       )
       .pipe(
         map((responses) => responses),
-        shareReplay()
+        shareReplay(),
       );
   }
 

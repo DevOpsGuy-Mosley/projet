@@ -22,14 +22,14 @@ export class NonlifequotecalcapaServiceService {
 
   constructor(
     private http: HttpClient,
-    private apiService: ApiService
+    private apiService: ApiService,
   ) {}
 
   subscribeQuoteCalcApa(apaQuoteValue: ApaQuoteCalcReq) {
     return this.apiService
       ._post<ApaQuoteCalcReq, ApaQuoteCalcResp>(
         `${this.quoteEndpoint}/CalcApaQuote`,
-        apaQuoteValue
+        apaQuoteValue,
       )
       .pipe(map((responses) => responses));
   }

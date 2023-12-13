@@ -13,7 +13,7 @@ export class QuoteMngquoteBuySuccessmsgComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<unknown>,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit() {

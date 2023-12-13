@@ -15,7 +15,7 @@ export class LeadsUploadleadSuccesspopupComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<unknown>,
-    private leadsservice: LeadsserviceService
+    private leadsservice: LeadsserviceService,
   ) {}
 
   ngOnInit(): void {

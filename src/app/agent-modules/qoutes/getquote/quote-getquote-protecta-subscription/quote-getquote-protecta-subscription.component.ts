@@ -61,10 +61,10 @@ export class QuoteGetquoteProtectaSubscriptionComponent
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    public validateDateOfBirthService: ValidateDateOfBirthService
+    public validateDateOfBirthService: ValidateDateOfBirthService,
   ) {
     this.protectaSubscriptionFroms = this.quoteProtectaForms?.get(
-      "protectaSubscriptionFroms"
+      "protectaSubscriptionFroms",
     ) as FormGroup;
     this.dateAdapter.setLocale("en-GB");
   }
@@ -87,7 +87,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
       if (this.customerdob != null) {
         this.customdob = this.datepipe.transform(
           this.customerdob,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ) as string;
         this.dobfounddob1formcontrol = true;
         this.quoteProtectaForms?.get("protectaSubscriptionFroms")?.patchValue({
@@ -142,7 +142,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
         this.lifeQuoteProtectaresp = data;
         if (this.lifeQuoteProtectaresp.apiStatus) {
           this.lifequotecalcprotservice.setProtSubDetails(
-            this.lifeQuoteProtectaresp
+            this.lifeQuoteProtectaresp,
           );
           this.aftersubmit.emit(true);
         }

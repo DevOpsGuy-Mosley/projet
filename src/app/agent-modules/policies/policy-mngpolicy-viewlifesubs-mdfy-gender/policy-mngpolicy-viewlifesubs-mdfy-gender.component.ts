@@ -17,7 +17,7 @@ export class PolicyMngpolicyViewlifesubsMdfyGenderComponent {
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialogRef<unknown>,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   btnCancel() {

@@ -35,15 +35,15 @@
         [(ngModel)]="ngSelect"
         (ngModelChange)="onbenefchange(benf.value)"
         formControlName="ddnbenficiary">
-        <mat-option class="list_style" value="LEGAL"
-          >{{ "lgl_bnfisr" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="BENEFICIAIRE"
-          >{{ "ad_bnfsry" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="No Changes"
-          >{{ "no_changes" | translate }}</mat-option
-        >
+        <mat-option class="list_style" value="LEGAL">{{
+          "lgl_bnfisr" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="BENEFICIAIRE">{{
+          "ad_bnfsry" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="No Changes">{{
+          "no_changes" | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -138,9 +138,7 @@
                 <td>
                   <a
                     class="delete"
-                    (click)="
-                      btnDelete(value.firstName, value.lastName)
-                    "
+                    (click)="btnDelete(value.firstName, value.lastName)"
                     >Delete</a
                   >
                 </td>

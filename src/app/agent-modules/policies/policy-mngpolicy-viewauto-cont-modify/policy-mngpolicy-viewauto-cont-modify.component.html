@@ -23,15 +23,15 @@
         class="list_style"
         matNativeControl
         formControlName="ddnOption">
-        <mat-option class="list_style" value="TIERS SIMPLE"
-          >{{ "single_third_party" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="TIERS COMPLET"
-          >{{ "complete_third_party" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="TOUS RISQUES"
-          >{{ "all_risk" | translate }}</mat-option
-        >
+        <mat-option class="list_style" value="TIERS SIMPLE">{{
+          "single_third_party" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="TIERS COMPLET">{{
+          "complete_third_party" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="TOUS RISQUES">{{
+          "all_risk" | translate
+        }}</mat-option>
       </mat-select>
       <mat-error *ngIf="fgContractModify.invalid">
         {{ "req_field" | translate }}
@@ -97,12 +97,12 @@
         #guarantee
         (ngModelChange)="guaranteeChangeSelection(guarantee.value)"
         formControlName="ddnGuaranteeChange">
-        <mat-option class="list_style" value="Yes"
-          >{{ "yes" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="No"
-          >{{ "no" | translate }}</mat-option
-        >
+        <mat-option class="list_style" value="Yes">{{
+          "yes" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="No">{{
+          "no" | translate
+        }}</mat-option>
       </mat-select>
       <mat-error *ngIf="fgContractModify.invalid">
         {{ "req_field" | translate }}
@@ -154,9 +154,9 @@
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()"
-      >{{ "cancel" | translate }}</a
-    >
+    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()">{{
+      "cancel" | translate
+    }}</a>
     <button mat-flat-button class="confirmbtn" type="submit">
       {{ "update" | translate }}
     </button>

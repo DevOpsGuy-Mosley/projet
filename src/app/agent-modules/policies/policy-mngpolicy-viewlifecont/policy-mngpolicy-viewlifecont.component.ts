@@ -84,7 +84,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     private dialog: MatDialog,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private updateservice: PolicyUpdateServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit() {
@@ -108,7 +108,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
       this.myFormViewLifeContract.patchValue({
         dateofsubFormControl: this.datepipe.transform(
           this.profilePolicyResp.lifePolicies.subscriber.creation,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ),
       });
     }
@@ -124,10 +124,10 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -142,10 +142,10 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -160,10 +160,10 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -199,7 +199,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     editStatus.oldValue = this.myFormViewLifeContract.value.statusFormControl;
 
     const dialogbox = this.dialog.open(
-      PolicyMngpolicyViewlifecontMdfyStatusComponent
+      PolicyMngpolicyViewlifecontMdfyStatusComponent,
     );
     dialogbox.afterClosed().subscribe(() => {
       this.statusvalue = this.agentpoliciesservice.getStatus();
@@ -229,7 +229,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     sessionStorage.setItem("contribution", JSON.stringify(this.modify));
     sessionStorage.setItem(
       "periodicity",
-      JSON.stringify(this.periodicitymodify)
+      JSON.stringify(this.periodicitymodify),
     );
 
     const editDeathCapital: EditContactChangeInfo = {
@@ -251,7 +251,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
       {
         height: "40%",
         width: "60%",
-      }
+      },
     );
 
     dialogbox.afterClosed().subscribe(() => {
@@ -276,7 +276,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     sessionStorage.setItem("deathcap", JSON.stringify(this.deathmodify));
     sessionStorage.setItem(
       "periodicity",
-      JSON.stringify(this.periodicitymodify)
+      JSON.stringify(this.periodicitymodify),
     );
 
     const editCotrinution: EditContactChangeInfo = {
@@ -299,7 +299,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
       {
         height: "40%",
         width: "60%",
-      }
+      },
     );
     dialogbox.afterClosed().subscribe(() => {
       this.newcontribution = this.agentpoliciesservice.getNewcontribution();
@@ -321,7 +321,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
 
     sessionStorage.setItem(
       "periodicity",
-      JSON.stringify(this.periodicitymodify)
+      JSON.stringify(this.periodicitymodify),
     );
     sessionStorage.setItem("deathcap", JSON.stringify(this.deathmodify));
     sessionStorage.setItem("contribution", JSON.stringify(this.modify));
@@ -338,7 +338,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
       {
         height: "40%",
         width: "60%",
-      }
+      },
     );
     dialogbox.afterClosed().subscribe(() => {
       this.periodicity = this.agentpoliciesservice.getPeriodicity();
@@ -370,16 +370,16 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
 
   fnContractInfo() {
     this.agentpoliciesservice.setstatusbind(
-      this.myFormViewLifeContract.value.statusFormControl
+      this.myFormViewLifeContract.value.statusFormControl,
     );
     this.agentpoliciesservice.setperiodicitybind(
-      this.myFormViewLifeContract.value.periodicityFormControl
+      this.myFormViewLifeContract.value.periodicityFormControl,
     );
     this.agentpoliciesservice.setdeathcapbind(
-      this.myFormViewLifeContract.value.deathcapFormControl
+      this.myFormViewLifeContract.value.deathcapFormControl,
     );
     this.agentpoliciesservice.setcontrbtnbind(
-      this.myFormViewLifeContract.value.contrbtnFormControl
+      this.myFormViewLifeContract.value.contrbtnFormControl,
     );
 
     this.editContractReq.contribuitionChangeInfo = this.contributionInfo;

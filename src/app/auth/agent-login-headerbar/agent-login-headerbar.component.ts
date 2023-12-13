@@ -19,13 +19,13 @@ export class AgentLoginHeaderbarComponent implements OnInit, AfterViewInit {
     private navService: NavbarServiceService,
     private observer: BreakpointObserver,
     public loaderSrvice: BasicLoaderService,
-    private translationService: TranslationService
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit(): void {
     this.translationService.handleTranslation();
     this.navService.currentMessage.subscribe(
-      (message) => (this.viewnavBtn = message)
+      (message) => (this.viewnavBtn = message),
     );
     this.slctdLang = localStorage.getItem("lang") || "en";
     if (this.slctdLang == "en") {

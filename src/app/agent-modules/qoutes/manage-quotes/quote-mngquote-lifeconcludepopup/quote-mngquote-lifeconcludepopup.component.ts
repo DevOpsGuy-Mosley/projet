@@ -14,7 +14,7 @@ export class QuoteMngquoteLifeconcludepopupComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<unknown>,
     private router: Router,
-    private quotebuyservice: QuoteBuyServiceService
+    private quotebuyservice: QuoteBuyServiceService,
   ) {}
 
   ngOnInit() {

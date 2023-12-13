@@ -60,7 +60,7 @@ export class QuoteServiceService {
 
   constructor(
     private http: HttpClient,
-    private apiService: ApiService
+    private apiService: ApiService,
   ) {
     this.getAgentQuotes().subscribe();
   }
@@ -70,7 +70,7 @@ export class QuoteServiceService {
       ._get<QuoteDetailsResp>(`${this.quoteEndpoint}/GetAgentQuotes`)
       .pipe(
         map((response) => response),
-        tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes))
+        tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes)),
       );
   }
 
@@ -82,7 +82,7 @@ export class QuoteServiceService {
     return this.apiService
       ._post<ViewLifeQuotesReq, ViewLifeQuoteResp>(
         `${this.quoteEndpoint}/ViewLifeQuotes`,
-        values
+        values,
       )
       .pipe(map((responses) => responses));
   }
@@ -91,7 +91,7 @@ export class QuoteServiceService {
     return this.apiService
       ._post<ViewLifeQuotesReq, ViewprotectaQuoteResp>(
         `${this.quoteEndpoint}/ViewProtectaQuotes`,
-        values
+        values,
       )
       .pipe(map((responses) => responses));
   }
@@ -125,7 +125,7 @@ export class QuoteServiceService {
       ._post(`${this.subscriptionEndpoint}/ConcludelifeSubscrption`, values)
       .pipe(
         map((responses) => responses),
-        catchError((error) => throwError(() => new Error(error)))
+        catchError((error) => throwError(() => new Error(error))),
       );
   }
 

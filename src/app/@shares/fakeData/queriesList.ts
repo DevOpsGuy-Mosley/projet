@@ -19,5 +19,5 @@ export const QUERISlIST: QueriesDetails[] = faker.helpers.multiple(
   createRandomQueriesDetails,
   {
     count: 5,
-  }
+  },
 );

@@ -14,7 +14,7 @@ describe("PolicyMngpolicyViewautoContModifyComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      PolicyMngpolicyViewautoContModifyComponent
+      PolicyMngpolicyViewautoContModifyComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

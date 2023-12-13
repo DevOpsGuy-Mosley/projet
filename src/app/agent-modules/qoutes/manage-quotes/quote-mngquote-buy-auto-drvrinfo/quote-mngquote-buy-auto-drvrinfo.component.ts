@@ -358,27 +358,27 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
         this.quoteBuyService.setusualdrvryes(this.usualdrvryes);
       }
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-        this.tempfiles
+        this.tempfiles,
       );
 
       this.quoteBuyService.g_SetbuyAutoreq(
-        this.getPolicyContractnoautoNonLifeReq
+        this.getPolicyContractnoautoNonLifeReq,
       );
 
       this.quoteBuyService.setgreycard(this.filename);
     } else if (this.productCodeToNumber === 505) {
       if (this.usualdriver) {
         this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-          this.tempfiles
+          this.tempfiles,
         );
       } else if (!this.usualdriver) {
         this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-          this.tempfiles
+          this.tempfiles,
         );
       }
 
       this.quoteBuyService.g_SetbuyAutoreq(
-        this.getPolicyContractnoautoNonLifeReq
+        this.getPolicyContractnoautoNonLifeReq,
       );
 
       this.quoteBuyService.setgreycard(this.filename);
@@ -405,7 +405,7 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
     this.filename = file.name;
     tempfiles.doctype =
       this.quoteBuyService.getFileType(
-        tempfiles?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfiles?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.tempfiles = tempfiles;
 

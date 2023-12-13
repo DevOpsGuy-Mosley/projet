@@ -14,7 +14,7 @@ describe("ClaimMngclaimIntAutoacdntAddinjuredComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      ClaimMngclaimIntAutoacdntAddinjuredComponent
+      ClaimMngclaimIntAutoacdntAddinjuredComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

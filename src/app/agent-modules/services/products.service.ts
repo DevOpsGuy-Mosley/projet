@@ -38,7 +38,7 @@ export class ProductsService {
         map((response) => {
           return response;
         }),
-        tap((products: Products) => this.productSuject.next(products))
+        tap((products: Products) => this.productSuject.next(products)),
       );
   }
 

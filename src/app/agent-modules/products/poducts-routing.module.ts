@@ -14,7 +14,7 @@ const routes: Routes = [
         path: "Brochureware",
         loadChildren: () =>
           import("./brochureware/brochureware.module").then(
-            (m) => m.BrochurewareModule
+            (m) => m.BrochurewareModule,
           ),
       },
       {

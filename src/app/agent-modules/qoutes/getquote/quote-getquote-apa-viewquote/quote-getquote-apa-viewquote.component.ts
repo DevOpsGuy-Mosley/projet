@@ -81,7 +81,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
     private userService: UserService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
 
   ngOnInit() {
@@ -110,10 +110,10 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -128,10 +128,10 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -146,10 +146,10 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -164,10 +164,10 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 

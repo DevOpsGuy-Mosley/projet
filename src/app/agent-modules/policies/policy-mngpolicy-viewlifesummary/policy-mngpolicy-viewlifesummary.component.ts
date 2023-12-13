@@ -132,7 +132,7 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
     public datepipe: DatePipe,
-    private updateservice: PolicyUpdateServiceService
+    private updateservice: PolicyUpdateServiceService,
   ) {}
 
   ngOnInit() {

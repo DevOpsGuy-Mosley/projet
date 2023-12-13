@@ -70,7 +70,7 @@ export class QuoteBuyServiceService {
 
   constructor(
     private http: HttpClient,
-    private apiService: ApiService
+    private apiService: ApiService,
   ) {}
 
   GetPurchasePolicyDetails(value: GetPurchasePolicyDetailsReq) {
@@ -87,7 +87,7 @@ export class QuoteBuyServiceService {
   }
 
   GetSycapaycontent(
-    value: GetSycapaycontentAoutoNonLifReq | GetSycapaycontentReq
+    value: GetSycapaycontentAoutoNonLifReq | GetSycapaycontentReq,
   ) {
     return this.apiService
       ._post<
@@ -96,7 +96,7 @@ export class QuoteBuyServiceService {
       >(`${this.subscriptionEnpoint}/GetSycapaycontent`, value)
       .pipe(
         map((responses) => responses),
-        shareReplay()
+        shareReplay(),
       );
   }
 
@@ -124,12 +124,12 @@ export class QuoteBuyServiceService {
     return this.apiService
       ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
         `${this.subscriptionEnpoint}/GetPolicyContractnoLife`,
-        values
+        values,
       )
       .pipe(
         map((responses) => responses),
         catchError((error) => throwError(() => new Error(error))),
-        shareReplay()
+        shareReplay(),
       );
   }
 

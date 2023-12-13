@@ -19,5 +19,5 @@ export const CUSTOMER: customer[] = faker.helpers.multiple(
   createRandomCustomer,
   {
     count: 5,
-  }
+  },
 );

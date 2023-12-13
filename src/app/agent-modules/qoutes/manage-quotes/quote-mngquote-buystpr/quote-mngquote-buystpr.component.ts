@@ -113,7 +113,7 @@ export class QuoteMngquoteBuystprComponent implements OnDestroy {
 
   constructor(
     private fb: FormBuilder,
-    private messageService: MessageService
+    private messageService: MessageService,
   ) {
     this.handleQuoteEtudeForms();
   }

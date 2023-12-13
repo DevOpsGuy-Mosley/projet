@@ -64,7 +64,7 @@ export class PolicyMngpolicyViewbenfEditpopupComponent implements OnInit {
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
     private agentpolicyservice: AgentpoliciesServiceService,
-    private datepipe: DatePipe
+    private datepipe: DatePipe,
   ) {}
 
   ngOnInit(): void {

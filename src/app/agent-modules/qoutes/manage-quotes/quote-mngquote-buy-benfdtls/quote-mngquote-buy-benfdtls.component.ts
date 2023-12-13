@@ -98,7 +98,7 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private quotebuyService: QuoteBuyServiceService,
-    private commonToasterService: CommonToasterService
+    private commonToasterService: CommonToasterService,
   ) {}
 
   ngOnInit() {
@@ -111,13 +111,13 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
 
     const dialogRef = this.dialog.open(
-      QuoteMngquoteBuyBenfdtlsAddpopupComponent
+      QuoteMngquoteBuyBenfdtlsAddpopupComponent,
     );
 
     dialogRef.afterClosed().subscribe(() => {
       if (sessionStorage.getItem("arbenificiarylife") !== null) {
         this.artblBenificiary = JSON.parse(
-          sessionStorage.getItem("arbenificiarylife") || ""
+          sessionStorage.getItem("arbenificiarylife") || "",
         );
       }
 
@@ -179,7 +179,7 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
     }
     sessionStorage.setItem(
       "arbenificiarylife",
-      JSON.stringify(this.artblBenificiary ?? "")
+      JSON.stringify(this.artblBenificiary ?? ""),
     );
   }
 
@@ -196,13 +196,13 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
 
     if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
       const dialogRef = this.dialog.open(
-        QuoteMngquoteBuyBenfdtlsEditpopupComponent
+        QuoteMngquoteBuyBenfdtlsEditpopupComponent,
       );
 
       dialogRef.afterClosed().subscribe(() => {
         if (sessionStorage.getItem("arbenificiarylife") !== null) {
           this.artblBenificiary = JSON.parse(
-            sessionStorage.getItem("arbenificiarylife") || ""
+            sessionStorage.getItem("arbenificiarylife") || "",
           );
         }
 
@@ -216,13 +216,13 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
 
     if (this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       const dialogRef = this.dialog.open(
-        QuoteMngquoteBuyBenfdtlsEditpopupComponent
+        QuoteMngquoteBuyBenfdtlsEditpopupComponent,
       );
 
       dialogRef.afterClosed().subscribe(() => {
         if (sessionStorage.getItem("arbenificiarylife") !== null) {
           this.artblBenificiary = JSON.parse(
-            sessionStorage.getItem("arbenificiarylife") || ""
+            sessionStorage.getItem("arbenificiarylife") || "",
           );
         }
 
@@ -236,13 +236,13 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
 
     if (this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
       const dialogRef = this.dialog.open(
-        QuoteMngquoteBuyBenfdtlsEditpopupComponent
+        QuoteMngquoteBuyBenfdtlsEditpopupComponent,
       );
 
       dialogRef.afterClosed().subscribe(() => {
         if (sessionStorage.getItem("arbenificiarylife") !== null) {
           this.artblBenificiary = JSON.parse(
-            sessionStorage.getItem("arbenificiarylife") || ""
+            sessionStorage.getItem("arbenificiarylife") || "",
           );
         }
 
@@ -279,39 +279,39 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
       this.quotebuyService.g_fnGetsolidasbuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetsolidasbuyreq()
+        this.quotebuyService.g_fnGetsolidasbuyreq(),
       );
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.beneficiaries =
         this.artblBenificiary;
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     } else if (
       this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
       this.quotebuyService.g_fnGetretraitebuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetretraitebuyreq()
+        this.quotebuyService.g_fnGetretraitebuyreq(),
       );
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.beneficiaries =
         this.artblBenificiary;
 
       this.quotebuyService.g_fnSetretraitebuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     } else if (
       this.productCodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
       this.quotebuyService.g_fnGetprotectabuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetprotectabuyreq()
+        this.quotebuyService.g_fnGetprotectabuyreq(),
       );
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.beneficiaries =
         this.artblBenificiary;
 
       this.quotebuyService.g_fnSetprotectabuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq)
+        JSON.stringify(this.getPolicyContractnoLifeReq),
       );
     }
   }

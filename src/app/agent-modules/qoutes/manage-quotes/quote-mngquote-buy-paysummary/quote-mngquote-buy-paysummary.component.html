@@ -24,9 +24,12 @@
         appearance="fill"
         formGroupName="paySummaryForms">
         <mat-label class="color">{{ "amt" | translate }}</mat-label>
-        <input class="color" #amt matInput formControlName="amtFormControl" 
-        (ngModelChange)="handleOnchangeAmtMont(amt)"
-        />
+        <input
+          class="color"
+          #amt
+          matInput
+          formControlName="amtFormControl"
+          (ngModelChange)="handleOnchangeAmtMont(amt)" />
       </mat-form-field>
 
       <mat-form-field
@@ -34,7 +37,12 @@
         appearance="fill"
         formGroupName="paySummaryForms">
         <mat-label class="color">{{ "oprte_fee" | translate }}</mat-label>
-        <input class="color" #memfee matInput formControlName="memfeeFormControl"  (ngModelChange)="handleOnchangeMemfeeMont(memfee)"/>
+        <input
+          class="color"
+          #memfee
+          matInput
+          formControlName="memfeeFormControl"
+          (ngModelChange)="handleOnchangeMemfeeMont(memfee)" />
       </mat-form-field>
     </div>
 

@@ -9,15 +9,18 @@
     </mat-radio-button>
   </mat-radio-group>
 </div>
-<form
-  [formGroup]="quoteRetraiteForm">
+<form [formGroup]="quoteRetraiteForm">
   <div *ngIf="this.quotationselection === '1'">
     <div style="margin-top: 15px"></div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="retraiteSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms">
         <mat-label>{{ "gender" | translate }}</mat-label>
-        <mat-error *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
+        <mat-error
+          *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -28,36 +31,46 @@
           matNativeControl
           formControlName="gender1FormControl"
           required>
-          <mat-option class="list_style" value="Female"
-            >{{ "female" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="Male"
-            >{{ "male" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Female">{{
+            "female" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="Male">{{
+            "male" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('gender1FormControl')?.touched &&
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('gender1FormControl')?.errors
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('gender1FormControl')?.touched &&
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('gender1FormControl')?.errors
           ">
           {{ "form_gender_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="retraiteSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms">
         <mat-label>{{ "initial_savings_amount" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtn1FormControl"
           required />
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('initcontrbtn1FormControl')
-              ?.touched &&
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('initcontrbtn1FormControl')?.errors
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('initcontrbtn1FormControl')?.touched &&
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('initcontrbtn1FormControl')?.errors
           ">
           {{ "form_initial_contributor_warning" | translate }}
         </mat-error>
@@ -65,7 +78,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="retraiteSubscriptionForms"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms"
         *ngIf="!dobfounddob1formcontrol">
         <mat-label>{{ "dob" | translate }}</mat-label>
         <input
@@ -90,8 +104,12 @@
 
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('dob1FormControl')?.touched &&
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('dob1FormControl')?.errors
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('dob1FormControl')?.touched &&
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('dob1FormControl')?.errors
           ">
           {{ "birth_date_warning" | translate }}
         </mat-error>
@@ -99,7 +117,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="retraiteSubscriptionForms"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "retmt_age" | translate }}</mat-label>
         <input
@@ -113,10 +132,12 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="retraiteSubscriptionForms"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "exst_ret" | translate }}</mat-label>
-        <mat-error *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
+        <mat-error
+          *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix>
@@ -129,18 +150,19 @@
           [(ngModel)]="ngSelect"
           formControlName="exstretFormControl"
           (ngModelChange)="onPolicyChange(exstpolcy.value)">
-          <mat-option class="list_style" value="Yes"
-            >{{ "yes" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="No"
-            >{{ "no" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Yes">{{
+            "yes" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="No">{{
+            "no" | translate
+          }}</mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="retraiteSubscriptionForms"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms"
         *ngIf="this.contractselection === 'Yes'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "curent_contbn" | translate }}</mat-label>
@@ -148,25 +170,27 @@
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="currentcontrbtnFormControl" />
-        <mat-error *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
+        <mat-error
+          *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="retraiteSubscriptionForms"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms"
         *ngIf="this.contractselection === 'Yes'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "nw_contbn" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="retraiteSubscriptionForms" />
         <mat-error
           *ngIf="
-          retraiteSubscriptionForms
+            retraiteSubscriptionForms
               .get('newcontrbtnFormControl')
               ?.hasError('required')
           ">
@@ -174,7 +198,9 @@
         </mat-error>
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.hasError('greaterthantenthousand')
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.hasError('greaterthantenthousand')
           ">
           {{ "contbn_error" | translate }}
         </mat-error>
@@ -182,24 +208,30 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="retraiteSubscriptionForms"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms"
         *ngIf="this.contractselection === 'No'"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "monthly_contbn" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="monthlycontrbtnFormControl" />
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.hasError('greaterthantenthousand')
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.hasError('greaterthantenthousand')
           ">
           {{ "monthly_contbn_error" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="retraiteSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms">
         <mat-label>{{ "contbn_date" | translate }}</mat-label>
         <input
           matInput
@@ -216,9 +248,12 @@
 
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('contrbtndate1FormControl')
-              ?.touched &&
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('contrbtndate1FormControl')?.errors
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('contrbtndate1FormControl')?.touched &&
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('contrbtndate1FormControl')?.errors
           ">
           {{ "form_date_warning" | translate }}
         </mat-error>
@@ -230,7 +265,10 @@
     <div style="margin-top: 15px"></div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="retraiteSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms">
         <mat-label>{{ "gender" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
@@ -241,28 +279,35 @@
           matNativeControl
           formControlName="gender2FormControl"
           required>
-          <mat-option class="list_style" value="Female"
-            >{{ "female" | translate }}</mat-option
-          >
-          <mat-option class="list_style" value="Male"
-            >{{ "male" | translate }}</mat-option
-          >
+          <mat-option class="list_style" value="Female">{{
+            "female" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="Male">{{
+            "male" | translate
+          }}</mat-option>
         </mat-select>
 
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('gender2FormControl')?.touched &&
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('gender2FormControl')?.errors
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('gender2FormControl')?.touched &&
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('gender2FormControl')?.errors
           ">
           {{ "form_gender_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="retraiteSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms">
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
-         appThousandsSeparator
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtn2FormControl"
           required />
@@ -270,7 +315,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="retraiteSubscriptionForms"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms"
         *ngIf="!dobfounddob1formcontrol">
         <mat-label>{{ "dob" | translate }}</mat-label>
         <input
@@ -294,8 +340,12 @@
 
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('dob2FormControl')?.touched &&
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('dob2FormControl')?.errors
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('dob2FormControl')?.touched &&
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('dob2FormControl')?.errors
           ">
           {{ "birth_date_warning" | translate }}
         </mat-error>
@@ -303,7 +353,8 @@
 
       <mat-form-field
         class="col-lg-3"
-        appearance="fill" formGroupName="retraiteSubscriptionForms"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms"
         [hideRequiredMarker]="hideRequired">
         <mat-label>{{ "retmt_age" | translate }}</mat-label>
         <input
@@ -314,12 +365,16 @@
           formControlName="age2FormControl"
           (input)="retagevalidation(retage.value)" />
 
-        <mat-error *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
+        <mat-error
+          *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="retraiteSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms">
         <mat-label>{{ "contbn_date" | translate }}</mat-label>
         <input
           matInput
@@ -331,7 +386,8 @@
           [min]="minDate"
           [max]="maxDate"
           required />
-        <mat-error *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
+        <mat-error
+          *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
         <mat-datepicker-toggle matSuffix [for]="pickerdob3">
@@ -340,22 +396,29 @@
 
         <mat-error
           *ngIf="
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('contrbtndate2FormControl')
-              ?.touched &&
-            quoteRetraiteForm.get('retraiteSubscriptionForms')?.get('contrbtndate2FormControl')?.errors
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('contrbtndate2FormControl')?.touched &&
+            quoteRetraiteForm
+              .get('retraiteSubscriptionForms')
+              ?.get('contrbtndate2FormControl')?.errors
           ">
           {{ "form_date_warning" | translate }}
         </mat-error>
       </mat-form-field>
 
-      <mat-form-field class="col-lg-3" appearance="fill" formGroupName="retraiteSubscriptionForms">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="retraiteSubscriptionForms">
         <mat-label>{{ "defnd_bnft" | translate }}</mat-label>
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="defndbnftFormControl"
           required />
-        <mat-error *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
+        <mat-error
+          *ngIf="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
@@ -364,14 +427,18 @@
 
   <div class="row m-0 flex-fill justify-content-end">
     <button
-    mat-flat-button
-    matStepperPrevious
-    class="previousbtnview col-md-1"
-    style="margin-top: 5%">
-    {{ "previs" | translate }}
-  </button>
+      mat-flat-button
+      matStepperPrevious
+      class="previousbtnview col-md-1"
+      style="margin-top: 5%">
+      {{ "previs" | translate }}
+    </button>
     <button
-      [disabled]="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid && retageValidated&& subscpnstatus"
+      [disabled]="
+        quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid &&
+        retageValidated &&
+        subscpnstatus
+      "
       mat-flat-button
       class="nextbtn col-md-1"
       style="margin-top: 5%"

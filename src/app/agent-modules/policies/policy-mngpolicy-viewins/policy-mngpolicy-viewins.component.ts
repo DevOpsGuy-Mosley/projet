@@ -33,7 +33,7 @@ export class PolicyMngpolicyViewinsComponent implements OnInit {
   constructor(
     public datepipe: DatePipe,
     private formBuilder: FormBuilder,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   ngOnInit(): void {
@@ -85,7 +85,7 @@ export class PolicyMngpolicyViewinsComponent implements OnInit {
       this.myFormLifeViewInsured.patchValue({
         dobFormControl: this.datepipe.transform(
           this.profilePolicyResp.nonLifeMotorPolicies.profile.birthdate,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ),
       });
     }
@@ -127,46 +127,46 @@ export class PolicyMngpolicyViewinsComponent implements OnInit {
 
   fnInsuredInfo() {
     this.agentpoliciesservice.setsubscriberlastname(
-      this.myFormLifeViewInsured.value.lastnameFormControl
+      this.myFormLifeViewInsured.value.lastnameFormControl,
     );
     this.agentpoliciesservice.setsubscriberfirstname(
-      this.myFormLifeViewInsured.value.firstnameFormControl
+      this.myFormLifeViewInsured.value.firstnameFormControl,
     );
     this.agentpoliciesservice.setDob(
-      this.myFormLifeViewInsured.value.dobFormControl
+      this.myFormLifeViewInsured.value.dobFormControl,
     );
     this.agentpoliciesservice.setGender(
-      this.myFormLifeViewInsured.value.sexFormControl
+      this.myFormLifeViewInsured.value.sexFormControl,
     );
     this.agentpoliciesservice.setIdnature(
-      this.myFormLifeViewInsured.value.idnatureFormControl
+      this.myFormLifeViewInsured.value.idnatureFormControl,
     );
     this.agentpoliciesservice.setIdCardNo(
-      this.myFormLifeViewInsured.value.idnumFormControl
+      this.myFormLifeViewInsured.value.idnumFormControl,
     );
     this.agentpoliciesservice.setPhoneNo(
-      this.myFormLifeViewInsured.value.phoneFormControl
+      this.myFormLifeViewInsured.value.phoneFormControl,
     );
     this.agentpoliciesservice.setEmailId(
-      this.myFormLifeViewInsured.value.emailFormControl
+      this.myFormLifeViewInsured.value.emailFormControl,
     );
     this.agentpoliciesservice.setGeographicalAddress(
-      this.myFormLifeViewInsured.value.geoaddressFormControl
+      this.myFormLifeViewInsured.value.geoaddressFormControl,
     );
     this.agentpoliciesservice.setMatrimonialstatus(
-      this.myFormLifeViewInsured.value.matrimonialFormControl
+      this.myFormLifeViewInsured.value.matrimonialFormControl,
     );
     this.agentpoliciesservice.setStructure(
-      this.myFormLifeViewInsured.value.structureFormControl
+      this.myFormLifeViewInsured.value.structureFormControl,
     );
     this.agentpoliciesservice.setProfession(
-      this.myFormLifeViewInsured.value.professionFormControl
+      this.myFormLifeViewInsured.value.professionFormControl,
     );
     this.agentpoliciesservice.setBank(
-      this.myFormLifeViewInsured.value.banknameFormControl
+      this.myFormLifeViewInsured.value.banknameFormControl,
     );
     this.agentpoliciesservice.setBankAccID2(
-      this.myFormLifeViewInsured.value.bankaccidFormControl
+      this.myFormLifeViewInsured.value.bankaccidFormControl,
     );
   }
 }

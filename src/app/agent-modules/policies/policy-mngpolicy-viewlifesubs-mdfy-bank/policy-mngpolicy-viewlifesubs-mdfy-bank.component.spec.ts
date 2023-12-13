@@ -14,7 +14,7 @@ describe("PolicyMngpolicyViewlifesubsMdfyBankComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      PolicyMngpolicyViewlifesubsMdfyBankComponent
+      PolicyMngpolicyViewlifesubsMdfyBankComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

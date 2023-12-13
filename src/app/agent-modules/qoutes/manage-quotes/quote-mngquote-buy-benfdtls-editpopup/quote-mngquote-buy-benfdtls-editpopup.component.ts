@@ -40,7 +40,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
     private quoteBuyServiceService: QuoteBuyServiceService,
-    private dateAdapter: DateAdapter<Date>
+    private dateAdapter: DateAdapter<Date>,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -50,7 +50,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
     this.firstname = this.quoteBuyServiceService.getfirstname();
     this.lastname = this.quoteBuyServiceService.getlastname();
     this.artblBenificiary = JSON.parse(
-      sessionStorage.getItem("arbenificiarylife") || ""
+      sessionStorage.getItem("arbenificiarylife") || "",
     );
 
     this.artblBenificiary.forEach((element) => {
@@ -75,7 +75,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
   btnUpdate() {
     if (sessionStorage.getItem("arbenificiarylife") !== null) {
       this.artblBenificiary = JSON.parse(
-        sessionStorage.getItem("arbenificiarylife") || ""
+        sessionStorage.getItem("arbenificiarylife") || "",
       );
     }
 
@@ -99,7 +99,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
 
     sessionStorage.setItem(
       "arbenificiarylife",
-      JSON.stringify(this.artblBenificiary)
+      JSON.stringify(this.artblBenificiary),
     );
     this.dialogRef.close(QuoteMngquoteBuyBenfdtlsEditpopupComponent);
   }

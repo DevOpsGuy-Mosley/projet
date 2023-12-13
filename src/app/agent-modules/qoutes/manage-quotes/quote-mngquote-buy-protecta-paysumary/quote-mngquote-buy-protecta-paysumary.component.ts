@@ -172,7 +172,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     private customerservice: CustomerServiceService,
-    private userService: UserService
+    private userService: UserService,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -194,7 +194,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
     _,
-    payementMethod
+    payementMethod,
   ) => payementMethod.value;
 
   async handleSubmit() {
@@ -217,7 +217,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
             this.viewprotectaQuoteResp = data;
             if (this.viewprotectaQuoteResp.apistatus) {
               this.getPolicyContractnoLifeReq = JSON.parse(
-                this.quoteBuyService.g_fnGetprotectabuyreq()
+                this.quoteBuyService.g_fnGetprotectabuyreq(),
               );
 
               this.getPolicyContractnoLifeReq.subscriptionProductType = 0;
@@ -282,7 +282,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 this.numTotalAmount;
 
               this.quoteBuyService.g_fnSetprotectabuyreq(
-                JSON.stringify(this.getPolicyContractnoLifeReq)
+                JSON.stringify(this.getPolicyContractnoLifeReq),
               );
 
               this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.payment.channelCode =
@@ -324,18 +324,18 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 //   this.getPolicyContractnoLifeReq as GetPolicyContractnoLifeReq;
 
                 this.quoteBuyService.setSycapaycontentReqValue(
-                  this.getSycapaycontentReq
+                  this.getSycapaycontentReq,
                 );
 
                 (
                   await this.quoteBuyService.GetSycapaycontent(
-                    this.getSycapaycontentReq
+                    this.getSycapaycontentReq,
                   )
                 ).subscribe(async (data) => {
                   this.getSycapaycontentResp = data;
                   if (this.getSycapaycontentResp.apiStatus) {
                     this.quoteBuyService.setSycapaycontentRespValue(
-                      this.getSycapaycontentResp
+                      this.getSycapaycontentResp,
                     );
                     this.dialog.open(DlgCommonPaymentComponent, {
                       height: "60%",
@@ -346,7 +346,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
               } else {
                 (
                   await this.quoteBuyService.BuyLife(
-                    this.getPolicyContractnoLifeReq
+                    this.getPolicyContractnoLifeReq,
                   )
                 ).subscribe(async (data) => {
                   this.getPolicyContractNoResp = data;
@@ -354,7 +354,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                     this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
                     sessionStorage.setItem(
                       "policynum",
-                      this.getPolicyContractNoResp.contractNumber
+                      this.getPolicyContractNoResp.contractNumber,
                     );
                   }
                 });
@@ -362,7 +362,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
             }
           });
         }
-      }
+      },
     );
   }
 
@@ -380,7 +380,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
       "CAD",
       "",
       "1.0-0",
-      "fr"
+      "fr",
     ) as string;
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
       numTotalAmount: this.totalamt,
@@ -396,7 +396,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
         "CAD",
         "",
         "1.0-0",
-        "fr"
+        "fr",
       ),
     });
   }

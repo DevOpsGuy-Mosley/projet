@@ -79,7 +79,7 @@ export class ClaimMngclaimIntAutocontComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {}
 
   ngOnInit(): void {
@@ -123,7 +123,7 @@ export class ClaimMngclaimIntAutocontComponent implements OnInit {
     tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
     this.drivinglicensefile = tempfile;
@@ -162,7 +162,7 @@ export class ClaimMngclaimIntAutocontComponent implements OnInit {
       this.submitAutoClaimInfo.files.push(this.drivinglicensefile);
       sessionStorage.setItem(
         "ContractInfo",
-        JSON.stringify(this.submitAutoClaimInfo)
+        JSON.stringify(this.submitAutoClaimInfo),
       );
     }
   }

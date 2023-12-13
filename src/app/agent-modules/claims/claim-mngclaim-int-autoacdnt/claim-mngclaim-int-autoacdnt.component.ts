@@ -93,7 +93,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
-    private datepipe: DatePipe
+    private datepipe: DatePipe,
   ) {}
 
   ngOnInit(): void {
@@ -152,7 +152,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.crashfile = tempfile;
     this.crash = tempfile.name;
@@ -176,7 +176,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.techvisitfile = tempfile;
     this.techvisit = tempfile.name;
@@ -201,7 +201,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
     this.greycardfile = tempfile;
     this.greycard = tempfile.name;
@@ -272,7 +272,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
 
     sessionStorage.setItem(
       "AccidentInfo",
-      JSON.stringify(this.submitAutoClaimInfo)
+      JSON.stringify(this.submitAutoClaimInfo),
     );
   }
 }

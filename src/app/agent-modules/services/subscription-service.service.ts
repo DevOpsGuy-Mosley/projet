@@ -35,7 +35,7 @@ export class SubscriptionServiceService {
       environment.serverUrl + "api/Subscription/ContractPaidAgencyValidateOTP";
     const response = this.http.post<CheckAgencyPolicyValidateOTPResp>(
       urls,
-      vlue
+      vlue,
     );
     return response;
   }

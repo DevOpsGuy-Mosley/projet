@@ -36,7 +36,7 @@ export class PunctualpayStepperComponent implements OnInit {
 
   constructor(
     private service: InfoserviceServiceService,
-    private punctualservice: PunctualpayServiceService
+    private punctualservice: PunctualpayServiceService,
   ) {}
 
   ngOnInit() {

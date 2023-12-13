@@ -67,7 +67,7 @@ export class PunctualpaySearchComponent implements OnInit {
     private router: Router,
     private punctualservice: PunctualpayServiceService,
     private userService: UserService,
-    private productdetailsServiceService: ProductdetailsServiceService
+    private productdetailsServiceService: ProductdetailsServiceService,
   ) {}
 
   ngOnInit() {
@@ -82,7 +82,7 @@ export class PunctualpaySearchComponent implements OnInit {
       .subscribe(
         async (resp: { dMWAllProductsDetails: DMWAllProductsDetails }) => {
           this.dMWAllProductsDetails = resp.dMWAllProductsDetails;
-        }
+        },
       );
   }
 
@@ -178,7 +178,7 @@ export class PunctualpaySearchComponent implements OnInit {
         this.dMWAllProductsDetails?.directProducts?.accident?.forEach(
           (element) => {
             this.arrnamepdt2?.push(element?.productName);
-          }
+          },
         );
       }
 
@@ -191,7 +191,7 @@ export class PunctualpaySearchComponent implements OnInit {
         this.dMWAllProductsDetails?.directProducts?.funeral?.forEach(
           (element) => {
             this.arrnamepdt2.push(element.productName);
-          }
+          },
         );
       }
       if (
@@ -200,7 +200,7 @@ export class PunctualpaySearchComponent implements OnInit {
         this.dMWAllProductsDetails?.directProducts?.habitation?.forEach(
           (element) => {
             this.arrnamepdt2?.push(element.productName);
-          }
+          },
         );
       }
       if (this.dMWAllProductsDetails?.directProducts?.moto?.length !== 0) {
@@ -212,7 +212,7 @@ export class PunctualpaySearchComponent implements OnInit {
         this.dMWAllProductsDetails?.directProducts?.saving?.forEach(
           (element) => {
             this.arrnamepdt2.push(element?.productName);
-          }
+          },
         );
       }
     }
@@ -245,7 +245,7 @@ export class PunctualpaySearchComponent implements OnInit {
           this.productType = element.category;
           this.pdtcode = element.productCode;
         }
-      }
+      },
     );
     this.dMWAllProductsDetails?.directProducts?.moto?.forEach((element) => {
       if (element.productName === this.typepdt) {
@@ -296,7 +296,7 @@ export class PunctualpaySearchComponent implements OnInit {
         this.punctualSrchDtlsResp = data;
         if (this.punctualSrchDtlsResp.status) {
           this.punctualservice.setPunctualPayResponse(
-            this.punctualSrchDtlsResp
+            this.punctualSrchDtlsResp,
           );
           this.router.navigate([
             "PunctualPayment/PayforThirdParty/PayforThirdPartyStepper",

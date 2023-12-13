@@ -37,7 +37,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private datepipe: DatePipe,
-    private userService: UserService
+    private userService: UserService,
   ) {
     this.handleQuoteAutoForms();
   }

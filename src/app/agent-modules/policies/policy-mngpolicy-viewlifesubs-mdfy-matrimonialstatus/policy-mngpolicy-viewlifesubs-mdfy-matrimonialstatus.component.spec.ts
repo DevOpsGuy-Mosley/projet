@@ -14,7 +14,7 @@ describe("PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent
+      PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

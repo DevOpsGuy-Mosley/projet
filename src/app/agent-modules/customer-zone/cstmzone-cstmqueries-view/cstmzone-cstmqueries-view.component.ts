@@ -63,7 +63,7 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
-    private queryServiceService: QueryServiceService
+    private queryServiceService: QueryServiceService,
   ) {}
 
   ngOnInit(): void {

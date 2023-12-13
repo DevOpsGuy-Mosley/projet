@@ -8,9 +8,9 @@
       <mat-card
         class="card card-act-pol"
         (click)="ondisplaySpecificAcount('CONTRAT ACTIF')">
-        <mat-card-title class="content"
-          >{{ "act_pol" | translate }}</mat-card-title
-        >
+        <mat-card-title class="content">{{
+          "act_pol" | translate
+        }}</mat-card-title>
         <mat-card-content class="num count_four">
           <p>{{ activecount }}</p>
         </mat-card-content>
@@ -21,9 +21,9 @@
       <mat-card
         class="card card-near-renew"
         (click)="ondisplaySpecificAcount('NEXT RENEWALS')">
-        <mat-card-title class="content"
-          >{{ "near_renew" | translate }}</mat-card-title
-        >
+        <mat-card-title class="content">{{
+          "near_renew" | translate
+        }}</mat-card-title>
         <mat-card-content class="num count_one">
           <p>{{ renewalcount }}</p>
         </mat-card-content>
@@ -34,9 +34,9 @@
       <mat-card
         class="card card-mature-pol"
         (click)="ondisplaySpecificAcount('CONTRAT UNDERWRITTEN')">
-        <mat-card-title class="content"
-          >{{ "mature_pol" | translate }}</mat-card-title
-        >
+        <mat-card-title class="content">{{
+          "mature_pol" | translate
+        }}</mat-card-title>
         <mat-card-content class="num">
           <p>{{ maturecount }}</p>
         </mat-card-content>
@@ -100,48 +100,48 @@
             <th class="sr">{{ "srno" | translate }}</th>
 
             <th pSortableColumn="contractNumber">
-              {{ "pol_no" | translate }}<p-sortIcon field="contractNumber">
-              </p-sortIcon>
+              {{ "pol_no" | translate
+              }}<p-sortIcon field="contractNumber"> </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="contractNumber"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="customer.firstname">
-              {{ "cust_name" | translate }}<p-sortIcon
-                field="customer.firstname"></p-sortIcon>
+              {{ "cust_name" | translate
+              }}<p-sortIcon field="customer.firstname"></p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="customer.firstname"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="customer.birthdate">
-              {{ "d_o_b" | translate }}<p-sortIcon
-                field="customer.birthdate"></p-sortIcon>
+              {{ "d_o_b" | translate
+              }}<p-sortIcon field="customer.birthdate"></p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="customer.birthdate"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="customer.phone">
-              {{ "ph_no" | translate }}<p-sortIcon field="customer.phone">
-              </p-sortIcon>
+              {{ "ph_no" | translate
+              }}<p-sortIcon field="customer.phone"> </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="customer.phone"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="productModel.label">
-              {{ "product" | translate }}<p-sortIcon
-                field="productModel.label"></p-sortIcon>
+              {{ "product" | translate
+              }}<p-sortIcon field="productModel.label"></p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="productModel.label"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="dateOfEffect">
-              {{ "pol_init" | translate }}<p-sortIcon field="dateOfEffect">
-              </p-sortIcon>
+              {{ "pol_init" | translate
+              }}<p-sortIcon field="dateOfEffect"> </p-sortIcon>
               <p-columnFilter
                 type="text"
                 field="dateOfEffect"
@@ -168,17 +168,17 @@
             </td>
             <td>
               <span class="p-column-title">{{ "cust_name" | translate }}</span>
-              <span
-                >{{ policyDetailsNewList.customer.firstname + " " +
-                policyDetailsNewList.customer.lastname }}</span
-              >
+              <span>{{
+                policyDetailsNewList.customer.firstname +
+                  " " +
+                  policyDetailsNewList.customer.lastname
+              }}</span>
             </td>
             <td>
               <span class="p-column-title">D.O.B</span>
-              <span
-                >{{ policyDetailsNewList.customer.birthdate | date: "dd-MM-yyyy"
-                }}</span
-              >
+              <span>{{
+                policyDetailsNewList.customer.birthdate | date: "dd-MM-yyyy"
+              }}</span>
             </td>
             <td>
               <span class="p-column-title">{{ "ph_no" | translate }}</span>
@@ -190,16 +190,14 @@
             </td>
             <td>
               <span class="p-column-title">{{ "pol_init" | translate }}</span>
-              <span
-                >{{ policyDetailsNewList.dateOfEffect | date: "dd-MM-yyyy"
-                }}</span
-              >
+              <span>{{
+                policyDetailsNewList.dateOfEffect | date: "dd-MM-yyyy"
+              }}</span>
             </td>
             <td>
               <a
                 class="view hover"
-                (click)="
-                  viewrouterto(policyDetailsNewList)"
+                (click)="viewrouterto(policyDetailsNewList)"
                 >{{ "cnslt" | translate }}</a
               >
             </td>
@@ -214,10 +212,12 @@
               <span class="p-column-title">{{ "status" | translate }}</span>
               <span
                 *ngIf="
-                  policyDetailsNewList.policyStatus.label === 'CONTRAT ACTIF'"
+                  policyDetailsNewList.policyStatus.label === 'CONTRAT ACTIF'
+                "
                 >{{ "act" | translate }}</span
               >
-              <span *ngIf="policyDetailsNewList.policyStatus.active === false"
+              <span
+                *ngIf="policyDetailsNewList.policyStatus.active === false"
                 >{{ "mature" | translate }}</span
               >
             </td>

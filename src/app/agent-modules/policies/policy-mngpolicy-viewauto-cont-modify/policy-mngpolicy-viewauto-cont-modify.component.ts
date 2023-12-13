@@ -22,7 +22,7 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
     private formBuilder: FormBuilder,
     public datepipe: DatePipe,
     private dialog: MatDialogRef<unknown>,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
   fgContractModify = this.formBuilder.group({
     ddnOption: new FormControl(""),
@@ -38,7 +38,7 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
 
     this.optionsub = JSON.parse(sessionStorage.getItem("optionsub") || "");
     this.duratncontrt = JSON.parse(
-      sessionStorage.getItem("duratncontrt") || ""
+      sessionStorage.getItem("duratncontrt") || "",
     );
     this.guranteesub = JSON.parse(sessionStorage.getItem("guranteesub") || "");
 
@@ -55,13 +55,13 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
         this.fgContractModify.patchValue({
           ddnGuarantees: k,
         });
-      }
+      },
     );
     if (this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect) {
       this.fgContractModify.patchValue({
         txtEffectiveDate: this.datepipe.transform(
           this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ),
       });
     }
@@ -72,13 +72,13 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
   }
   btnUpdate() {
     this.agentpoliciesservice.setoptionsubscribed(
-      this.fgContractModify.value.ddnOption
+      this.fgContractModify.value.ddnOption,
     );
     this.agentpoliciesservice.setguarantee(
-      this.fgContractModify.value.ddnGuarantees
+      this.fgContractModify.value.ddnGuarantees,
     );
     this.agentpoliciesservice.setContractduration(
-      this.fgContractModify.value.ddnDurationOfContract
+      this.fgContractModify.value.ddnDurationOfContract,
     );
     this.dialog.close(PolicyMngpolicyViewautoContModifyComponent);
   }

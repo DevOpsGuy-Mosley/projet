@@ -26,7 +26,7 @@ export class InfoserviceServiceService {
 
   constructor(
     private http: HttpClient,
-    private apiService: ApiService
+    private apiService: ApiService,
   ) {}
 
   LifeClaimSubmit(vlue: SubmitClaimInfo) {
@@ -71,11 +71,11 @@ export class InfoserviceServiceService {
     return this.apiService
       ._post<GetVechDetailsParam, VechDetails>(
         `${this.infoServiceEndpoint}/VechDetails`,
-        value
+        value,
       )
       .pipe(
         map((response) => response),
-        shareReplay()
+        shareReplay(),
       );
   }
 

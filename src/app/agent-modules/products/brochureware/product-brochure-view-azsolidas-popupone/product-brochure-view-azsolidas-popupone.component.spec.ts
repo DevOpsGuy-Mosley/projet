@@ -14,7 +14,7 @@ describe("ProductBrochureViewAzsolidasPopuponeComponent", () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(
-      ProductBrochureViewAzsolidasPopuponeComponent
+      ProductBrochureViewAzsolidasPopuponeComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -53,7 +53,7 @@ export class QuoteMngquoteBuystprProtectaComponent
     private messageService: MessageService,
     private fb: FormBuilder,
     private currencypipe: CurrencyPipe,
-    private datepipe: DatePipe
+    private datepipe: DatePipe,
   ) {
     this.handleQuoteProtectaForms();
   }
@@ -114,7 +114,7 @@ export class QuoteMngquoteBuystprProtectaComponent
 
     if (sessionStorage.getItem("buyprotecta") != null) {
       this.customerResp = JSON.parse(
-        sessionStorage.getItem("buyprotecta") || ""
+        sessionStorage.getItem("buyprotecta") || "",
       );
     }
 
@@ -135,7 +135,7 @@ export class QuoteMngquoteBuystprProtectaComponent
         "CAD",
         "",
         "1.0-0",
-        "fr"
+        "fr",
       ),
       numGuaranteedCapital: this.currencypipe.transform(
         contractInfoForms.numGuranteedCapital
@@ -145,12 +145,12 @@ export class QuoteMngquoteBuystprProtectaComponent
         "CAD",
         "",
         "1.0-0",
-        "fr"
+        "fr",
       ),
       dateEffective:
         this.datepipe.transform(
           contractInfoForms.ddnEffectiveDate,
-          "yyyy-MM-dd"
+          "yyyy-MM-dd",
         ) || "",
       dateDue: contractInfoForms.ddnDueDate ?? "",
       numHeight: healthDetailsForms.numHeight || "",

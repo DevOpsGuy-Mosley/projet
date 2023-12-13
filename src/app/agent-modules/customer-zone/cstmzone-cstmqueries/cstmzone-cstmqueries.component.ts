@@ -41,7 +41,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     private datepipe: DatePipe,
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
-    private queryServiceService: QueryServiceService
+    private queryServiceService: QueryServiceService,
   ) {}
 
   ngOnInit(): void {

@@ -15,12 +15,12 @@ import { TokenStorageService } from "&app/@core/services";
 export class LoaderInterceptorService implements HttpInterceptor {
   constructor(
     public loaderSrvice: BasicLoaderService,
-    private tokenStorageService: TokenStorageService
+    private tokenStorageService: TokenStorageService,
   ) {}
 
   intercept(
     req: HttpRequest<unknown>,
-    next: HttpHandler
+    next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
@@ -39,14 +39,14 @@ export class LoaderInterceptorService implements HttpInterceptor {
         finalize(() => {
           this.loaderSrvice.isLoading.next(false);
           this.loaderSrvice.isHeadnavVisible.next(true);
-        })
+        }),
       );
     } else {
       return next.handle(req).pipe(
         finalize(() => {
           this.loaderSrvice.isLoading.next(false);
           this.loaderSrvice.isHeadnavVisible.next(true);
-        })
+        }),
       );
     }
   }

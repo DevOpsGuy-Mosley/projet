@@ -23,7 +23,7 @@ export class PolicyMngpolicyViewlifecontMdfyStatusComponent {
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialogRef<unknown>,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   onChange(value: { value: string }) {

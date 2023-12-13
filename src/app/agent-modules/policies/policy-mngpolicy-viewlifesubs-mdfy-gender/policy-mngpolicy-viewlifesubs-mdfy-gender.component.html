@@ -19,19 +19,19 @@
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
       <mat-select class="list_style" matNativeControl formControlName="ddnSex">
-        <mat-option class="list_style" value="Féminin"
-          >{{ "female" | translate }}</mat-option
-        >
-        <mat-option class="list_style" value="Masculin"
-          >{{ "male" | translate }}</mat-option
-        >
+        <mat-option class="list_style" value="Féminin">{{
+          "female" | translate
+        }}</mat-option>
+        <mat-option class="list_style" value="Masculin">{{
+          "male" | translate
+        }}</mat-option>
       </mat-select>
     </mat-form-field>
   </div>
   <div class="row m-0 flex-fill justify-content-end">
-    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()"
-      >{{ "cancel" | translate }}</a
-    >
+    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()">{{
+      "cancel" | translate
+    }}</a>
     <button mat-flat-button class="confirmbtn" type="submit">
       {{ "update" | translate }}
     </button>

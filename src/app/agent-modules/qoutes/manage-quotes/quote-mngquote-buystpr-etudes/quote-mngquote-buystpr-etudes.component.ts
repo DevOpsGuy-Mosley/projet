@@ -50,7 +50,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
 
   constructor(
     private messageService: MessageService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
   ) {
     this.handleQuoteEtudeForms();
   }

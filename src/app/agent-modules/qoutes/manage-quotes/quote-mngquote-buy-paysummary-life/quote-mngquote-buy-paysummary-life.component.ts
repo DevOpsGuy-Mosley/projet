@@ -1,12 +1,5 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import {
-  Component,
-  Input,
-  OnChanges,
-  OnInit,
-  SimpleChanges,
-  TrackByFunction,
-} from "@angular/core";
+import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
@@ -177,9 +170,9 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   productcode: string;
   productCodeToNumber: number;
   date: Date;
-  amtMont: number = 0;
-  memfeeMont: number = 0;
-  operatorfeeMont: number = 0;
+  amtMont = 0;
+  memfeeMont = 0;
+  operatorfeeMont = 0;
 
   @Input() quoteManagerSteperForms: FormGroup;
 

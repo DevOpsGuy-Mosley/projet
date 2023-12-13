@@ -54,7 +54,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
     private updateservice: PolicyUpdateServiceService,
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   myFormViewContract = this.formBuilder.group({
@@ -81,15 +81,15 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
             DeathCapitalFormControl: this.currencypipe.transform(
               form.DeathCapitalFormControl.replace(/\D/g, "").replace(
                 /^ +/,
-                ""
+                "",
               ),
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -101,10 +101,10 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
 
@@ -116,10 +116,10 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
               "CAD",
               "",
               "1.0-0",
-              "fr"
+              "fr",
             ),
           },
-          { emitEvent: false }
+          { emitEvent: false },
         );
       }
     });
@@ -135,10 +135,10 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -146,7 +146,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
       this.myFormViewContract.patchValue({
         EffectiveDateFormControl: this.datepipe.transform(
           this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ),
       });
     }
@@ -154,7 +154,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
       this.myFormViewContract.patchValue({
         DueDateFormControl: this.datepipe.transform(
           this.profilePolicyResp.nonLifeMotorPolicies.dateEndEffect,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ),
       });
     }
@@ -178,10 +178,10 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
     if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.disabilityCapital) {
@@ -195,10 +195,10 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
     if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.medicalFees) {
@@ -212,10 +212,10 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
   }
@@ -227,7 +227,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Death Capital",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.deathCapital
+            this.profilePolicyResp.nonLifeMotorPolicies.annexe.deathCapital,
           ),
           newValue: "",
         };
@@ -260,7 +260,8 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Capital ipt",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.disabilityCapital
+            this.profilePolicyResp.nonLifeMotorPolicies.annexe
+              .disabilityCapital,
           ),
           newValue: "",
         };
@@ -293,7 +294,7 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Medical Fees",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.medicalFees
+            this.profilePolicyResp.nonLifeMotorPolicies.annexe.medicalFees,
           ),
           newValue: "",
         };
@@ -321,13 +322,13 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
 
   fnContractInfo() {
     this.agentpoliciesservice.setdeathcapbind(
-      this.myFormViewContract.value.DeathCapitalFormControl
+      this.myFormViewContract.value.DeathCapitalFormControl,
     );
     this.agentpoliciesservice.setcapitalipt(
-      this.myFormViewContract.value.CapitalIPTFormControl
+      this.myFormViewContract.value.CapitalIPTFormControl,
     );
     this.agentpoliciesservice.setmedfee(
-      this.myFormViewContract.value.MedicalFeesFormControl
+      this.myFormViewContract.value.MedicalFeesFormControl,
     );
 
     this.editApaReq.contractChangeInfoList = this.contactinfo;

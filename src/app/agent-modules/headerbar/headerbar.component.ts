@@ -42,7 +42,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
     public loaderSrvice: BasicLoaderService,
     private tokenStorageService: TokenStorageService,
     private userService: UserService,
-    private authService: AuthService
+    private authService: AuthService,
   ) {}
 
   ngOnInit() {
@@ -66,7 +66,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
       });
 
     this.navService.currentMessage.subscribe(
-      (message) => (this.viewnavBtn = message)
+      (message) => (this.viewnavBtn = message),
     );
     this.slctdLang = localStorage.getItem("lang") || "fr";
     if (this.slctdLang === "en") {

@@ -112,7 +112,7 @@ export class PuntualpaySummaryComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private dialog: MatDialog,
     private service: InfoserviceServiceService,
-    private punctualservice: PunctualpayServiceService
+    private punctualservice: PunctualpayServiceService,
   ) {}
 
   ngOnInit() {
@@ -158,7 +158,7 @@ export class PuntualpaySummaryComponent implements OnInit {
           "CAD",
           "",
           "1.0-0",
-          "fr"
+          "fr",
         ) as string;
 
         const amount = this.service.fn_gGetConfirmAmount();
@@ -172,7 +172,7 @@ export class PuntualpaySummaryComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           );
 
           this.fgSummary.patchValue({
@@ -197,7 +197,7 @@ export class PuntualpaySummaryComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         });
       }

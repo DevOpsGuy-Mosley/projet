@@ -74,7 +74,7 @@ export class ClaimMngclaimIntAutopsnlComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
-    private datepipe: DatePipe
+    private datepipe: DatePipe,
   ) {}
 
   ngOnInit(): void {
@@ -138,7 +138,7 @@ export class ClaimMngclaimIntAutopsnlComponent implements OnInit {
 
     sessionStorage.setItem(
       "PersonalInfo",
-      JSON.stringify(this.submitAutoClaimInfo)
+      JSON.stringify(this.submitAutoClaimInfo),
     );
   }
 }

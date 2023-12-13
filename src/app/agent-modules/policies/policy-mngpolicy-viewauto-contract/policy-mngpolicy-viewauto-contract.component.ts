@@ -66,7 +66,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
     private updateservice: PolicyUpdateServiceService,
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
-    private currencypipe: CurrencyPipe
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit(): void {
@@ -77,7 +77,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
       this.formContractInfo.patchValue({
         txtEffectiveDate: this.datepipe.transform(
           this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect,
-          "dd-MM-yyyy"
+          "dd-MM-yyyy",
         ),
       });
     }
@@ -93,10 +93,10 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
             "CAD",
             "",
             "1.0-0",
-            "fr"
+            "fr",
           ),
         },
-        { emitEvent: false }
+        { emitEvent: false },
       );
     }
 
@@ -120,7 +120,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
         this.formContractInfo.patchValue({
           txtGuarantees: k,
         });
-      }
+      },
     );
   }
 
@@ -148,7 +148,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
           const guarantee = element.garantie;
           const k = guarantee.split(",");
           editGuarantee.oldValue = k.toString();
-        }
+        },
       );
     }
 
@@ -157,7 +157,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
       {
         height: "40%",
         width: "60%",
-      }
+      },
     );
 
     dialogbox.afterClosed().subscribe(() => {
@@ -199,7 +199,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
       {
         height: "40%",
         width: "60%",
-      }
+      },
     );
 
     dialogbox.afterClosed().subscribe(() => {
@@ -243,7 +243,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
       {
         height: "40%",
         width: "60%",
-      }
+      },
     );
 
     dialogbox.afterClosed().subscribe(() => {
@@ -263,13 +263,13 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
 
   fnContractInfo() {
     this.agentpoliciesservice.setguarantee(
-      this.formContractInfo.value.txtGuarantees
+      this.formContractInfo.value.txtGuarantees,
     );
     this.agentpoliciesservice.setoptionsubscribed(
-      this.formContractInfo.value.txtOptionSubscribed
+      this.formContractInfo.value.txtOptionSubscribed,
     );
     this.agentpoliciesservice.setdurationofcontract(
-      this.formContractInfo.value.txtDurationOfTheContract
+      this.formContractInfo.value.txtDurationOfTheContract,
     );
 
     this.editAutoReq.contratDurationChangeInfo = this.contactinfo;

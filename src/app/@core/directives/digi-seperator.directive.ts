@@ -13,7 +13,7 @@ export class DigiSeperatorDirective {
   @HostListener("keyup", ["$event"])
   onKeyDown(event: { target: { value: string } }) {
     const enteredNumber = this.check_number_not_longer_than_total_figure(
-      this.remove_space_from_numbers(event.target.value)
+      this.remove_space_from_numbers(event.target.value),
     );
 
     const categorizedNumbers = [];
@@ -26,7 +26,7 @@ export class DigiSeperatorDirective {
       const seperatedDigit = this.substring_numbers_by_digit(
         enteredNumber,
         index,
-        this.detachableDigit
+        this.detachableDigit,
       );
 
       categorizedNumbers.push(seperatedDigit);
@@ -49,7 +49,7 @@ export class DigiSeperatorDirective {
   private substring_numbers_by_digit(
     numbers: string,
     startIndex: number,
-    endIndex: number
+    endIndex: number,
   ) {
     return numbers.substring(startIndex, startIndex + endIndex);
   }

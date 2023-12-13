@@ -212,7 +212,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private quoteBuyService: QuoteBuyServiceService,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit() {
@@ -254,7 +254,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     tempfile.name = file.name as string;
     tempfile.doctype =
       this.quoteBuyService.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string
+        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
     this.tempfile = tempfile;
@@ -311,7 +311,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     }
 
     this.quoteBuyService.g_SetbuyAutoreq(
-      this.getPolicyContractnoautoNonLifeReq
+      this.getPolicyContractnoautoNonLifeReq,
     );
   }
 

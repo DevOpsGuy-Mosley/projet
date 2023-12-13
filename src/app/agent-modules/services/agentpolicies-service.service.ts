@@ -3,7 +3,6 @@ import { ValidateOtpResp } from "src/app/Model/authModelDS";
 import {
   AgentDashBoardReq,
   AgentDashBoardResp,
-  AgentPolicy,
   csvstringDashboardReq,
   csvstringDashboardResp,
   GetagentPolicyReq,

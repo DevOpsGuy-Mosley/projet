@@ -104,7 +104,7 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
     private dialog: MatDialog,
     private formBuilder: FormBuilder,
     private updateservice: PolicyUpdateServiceService,
-    private agentpoliciesservice: AgentpoliciesServiceService
+    private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
   ngOnInit() {
