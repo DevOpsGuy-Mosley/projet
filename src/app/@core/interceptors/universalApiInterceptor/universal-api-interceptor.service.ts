@@ -18,7 +18,6 @@ import cryptoJs from "crypto-js";
 })
 export class UniversalApiInterceptorService implements HttpInterceptor {
   isAuthenticated = false;
-
   constructor(
     public loaderSrvice: BasicLoaderService,
     private authService: AuthService,
