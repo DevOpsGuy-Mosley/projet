@@ -11,15 +11,14 @@ import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
 import { AuthService } from "&app/Service/auth.service";
 import { Router } from "@angular/router";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
+
 import cryptoJs from "crypto-js";
-import { TranslationService } from "&app/@core/utils";
 
 @Injectable({
   providedIn: "root",
 })
 export class UniversalApiInterceptorService implements HttpInterceptor {
   isAuthenticated = false;
-
   constructor(
     public loaderSrvice: BasicLoaderService,
     private authService: AuthService,

@@ -133,6 +133,53 @@ export interface AgentDashBoardReq {
   month: string;
 }
 
+// export interface AgentDashBoardResp {
+//     totalOverallQuotations: string;
+//     totalQuotesEtudes: string;
+//     totalQuotesProtecta: string;
+//     totalQuotesSolidas: string;
+//     totalQuotesRetire: string;
+//     totalQuotesAPA: string;
+//     totalQuotesMotorOnly: string;
+//     totalQuotesAutoOnly: string;
+//     totalQuotesMotorAuto: string;
+//     totalQuotesLife: string;
+//     totalQuotesNonLife: string;
+//     totalSubmitaQuery: string;
+//     totalFetchedTemporayContract: string;
+//     totalPaidinAgency: string;
+//     agentTotalOverallQuotations: string;
+//     agentTotalQuotesEtudes: string;
+//     agentTotalQuotesProtecta: string;
+//     agentTotalQuotesSolidas: string;
+//     agentTotalQuotesRetire: string;
+//     agentTotalQuotesAPA: string;
+//     agentTotalQuotesMotorOnly: string;
+//     agentTotalQuotesAutoOnly: string;
+//     agentTotalQuotesMotorAuto: string;
+//     agentTotalQuotesLife: string;
+//     agentTotalQuotesNonLife: string;
+//     agentTotalSubmitaQuery: string;
+//     agentTotalFetchedTemporayContract: string;
+//     agentTotalPaidinAgency: string;
+//     agentPeriodOverallQuotations: string;
+//     agentPeriodQuotesEtudes: string;
+//     agentPeriodQuotesProtecta: string;
+//     agentPeriodQuotesSolidas: string;
+//     agentPeriodQuotesRetire: string;
+//     agentPeriodQuotesAPA: string;
+//     agentPeriodQuotesMotorOnly: string;
+//     agentPeriodQuotesAutoOnly: string;
+//     agentPeriodQuotesMotorAuto: string;
+//     agentPeriodQuotesLife: string;
+//     agentPeriodQuotesNonLife: string;
+//     agentPeriodSubmitaQuery: string;
+//     agentPeriodFetchedTemporayContract: string;
+//     agentPeriodPaidinAgency: string;
+//     apiStatus: boolean;
+//     apiErrorDtls: Errors;
+// }
+
 export interface AgentDashBoardResp {
   totalOverallQuotations: string;
   totalQuotesEtudes: string;
