@@ -11,7 +11,6 @@ import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
 import { AuthService } from "&app/Service/auth.service";
 import { Router } from "@angular/router";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
-
 import cryptoJs from "crypto-js";
 
 @Injectable({
