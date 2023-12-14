@@ -7,7 +7,7 @@ const routes: Routes = [
     path: "",
     loadChildren: () =>
       import("./agent-modules/agent-modules.module").then(
-        (m) => m.AgentModulesModule
+        (m) => m.AgentModulesModule,
       ),
   },
   {

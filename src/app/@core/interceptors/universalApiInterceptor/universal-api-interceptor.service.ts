@@ -14,6 +14,7 @@ import { ToastrService } from "ngx-toastr";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 
 import cryptoJs from "crypto-js";
+import { TranslationService } from "&app/@core/utils";
 
 @Injectable({
   providedIn: "root",
@@ -24,13 +25,12 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     public loaderSrvice: BasicLoaderService,
     private authService: AuthService,
     private router: Router,
-    private toaster: ToastrService,
-    private commonToasterService: CommonToasterService
+    private commonToasterService: CommonToasterService,
   ) {}
 
   intercept(
     req: HttpRequest<unknown>,
-    next: HttpHandler
+    next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
@@ -51,112 +51,108 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         finalize(() => {
           this.loaderSrvice.isLoading.next(false);
           this.loaderSrvice.isHeadnavVisible.next(true);
-        })
+        }),
       );
     }
   }
 
-  private handleErrors(
-    source: Observable<HttpEvent<unknown>>
+  handleErrors(
+    source: Observable<HttpEvent<unknown>>,
   ): Observable<HttpEvent<unknown>> {
+    const statusHandlers: Record<number, (error: HttpErrorResponse) => void> = {
+      400: (error) => this.handle400(error),
+      401: (error) => this.handle401(error),
+      403: (error) => this.handle403(error),
+      404: (error) => this.handle404(error),
+      422: (error) => this.handle422(error),
+      500: (error) => this.handle500(error),
+      504: (error) => this.handle504(error),
+    };
+
     return source.pipe(
       tap(() => {
         this.loaderSrvice.isLoading.next(true);
         this.loaderSrvice.isHeadnavVisible.next(false);
       }),
       catchError((error: HttpErrorResponse) => {
-        switch (error.status) {
-          case 400:
-            this.commonToasterService.showToast({
-              message: "Mauvaise requête",
-              title: "Erreur: 400",
-              type: "warning",
-            });
-            break;
-
-          case 401:
-            this.commonToasterService.showToast({
-              message: "Votre session a expiré ou votre token est invalide.",
-              title: "Erreur: 401",
-              type: "warning",
-            });
-            this.handle401();
-            break;
-
-          case 403:
-            this.commonToasterService.showToast({
-              message: "Vous n'êtes pas autorisé à accéder à cette ressource.",
-              title: "Erreur: 403",
-              type: "warning",
-            });
-
-            this.handle401();
-            break;
-
-          case 404:
-            this.commonToasterService.showToast({
-              message: "Reponse échec.",
-              title: "Erreur: 404",
-              type: "warning",
-            });
-            break;
-
-          case 422:
-            this.toaster.warning("Reponse échec");
-
-            this.commonToasterService.showToast({
-              message: "Reponse échec.",
-              title: "Erreur: 422",
-              type: "warning",
-            });
-            break;
-
-          case 500:
-            this.commonToasterService.showToast({
-              message: "Erreur serveur",
-              title: "Erreur: 500",
-              type: "warning",
-            });
-            this.router.navigate(["Error500Pages"]);
-            break;
-
-          case 504:
-            this.commonToasterService.showToast({
-              message: "Erreur serveur",
-              title: "Erreur: 500",
-              type: "warning",
-            });
-            this.router.navigate(["Error500Pages"]);
-            break;
-
-          default:
-            this.commonToasterService.showToast({
-              message: "Reponse échec",
-              title: "Erreur",
-              type: "warning",
-            });
-        }
+        const handler =
+          statusHandlers[error.status] ||
+          (() => this.handleDefaultError(error));
+        handler(error);
         return throwError(() => error);
       }),
       finalize(() => {
         this.loaderSrvice.isLoading.next(false);
         this.loaderSrvice.isHeadnavVisible.next(true);
-      })
+      }),
     );
   }
 
-  handleMessage(message: string, type: string, title: string) {
-    const toastData = {
-      message,
-      title,
-      type,
-    };
-    return toastData;
+  private handle400(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "400_error_message",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
   }
 
-  private handle401(): Observable<HttpEvent<unknown>> {
+  private handle401(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "401_error_message",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
     this.authService.logout();
-    return EMPTY;
+  }
+
+  private handle403(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "error_message",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
+    this.authService.logout();
+  }
+
+  private handle404(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "404_error_message",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
+  }
+
+  private handle422(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "422_error_message",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
+  }
+
+  private handle500(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "500_error_message",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
+    this.router.navigate(["Error500Pages"]);
+  }
+
+  private handle504(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "504_error_message",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
+  }
+
+  private handleDefaultError(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "defaultHttpErrors",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
   }
 
   encrypt(msg: string, pass: string): string {
@@ -178,7 +174,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     });
     // combine everything together in base64 string
     const result = cryptoJs.enc.Base64.stringify(
-      salt.concat(iv).concat(encrypted.ciphertext)
+      salt.concat(iv).concat(encrypted.ciphertext),
     );
     return result;
   }

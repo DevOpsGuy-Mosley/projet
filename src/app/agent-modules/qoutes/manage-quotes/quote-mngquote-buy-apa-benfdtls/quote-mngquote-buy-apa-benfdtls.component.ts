@@ -88,7 +88,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
   constructor(
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
-    private commonToasterService: CommonToasterService
+    private commonToasterService: CommonToasterService,
   ) {}
 
   onBeneficiarySelected(value: string) {
@@ -106,12 +106,12 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
 
   onBeneficiaryAdded() {
     const dialogRef = this.dialog.open(
-      QuoteMngquoteBuyBenfdtlsAddpopupComponent
+      QuoteMngquoteBuyBenfdtlsAddpopupComponent,
     );
 
     dialogRef.afterClosed().subscribe(() => {
       this.artblBenificiary = JSON.parse(
-        sessionStorage.getItem("arbenificiarylife") || ""
+        sessionStorage.getItem("arbenificiarylife") || "",
       );
 
       let beneficiarypercentage = 0;
@@ -132,8 +132,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
 
   showToast() {
     this.commonToasterService.showToast({
-      message:
-        "Le Pourcentage du capitale à verser doit etre inferieur ou égale à 100 ",
+      messageKey: "Capital_percentage_warning",
       title: "Infos!",
       type: "warning",
     });
@@ -144,12 +143,12 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     this.quoteBuyServiceService.setfirstname(firstname);
     this.quoteBuyServiceService.setlastname(lastname);
     const dialogRef = this.dialog.open(
-      QuoteMngquoteBuyBenfdtlsEditpopupComponent
+      QuoteMngquoteBuyBenfdtlsEditpopupComponent,
     );
 
     dialogRef.afterClosed().subscribe(() => {
       this.artblBenificiary = JSON.parse(
-        sessionStorage.getItem("arbenificiarylife") || ""
+        sessionStorage.getItem("arbenificiarylife") || "",
       );
       let beneficiarypercentage = 0;
       this.artblBenificiary.forEach((element) => {
@@ -187,7 +186,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
 
     sessionStorage.setItem(
       "arbenificiarylife",
-      JSON.stringify(this.artblBenificiary)
+      JSON.stringify(this.artblBenificiary),
     );
   }
 

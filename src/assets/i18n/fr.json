@@ -1106,7 +1106,7 @@
   "message_infos": "Message d'avertissement",
   "apa_profectional_alert_message": "Les professionnels de sport sont exclus",
   "btn_confirm": "Confirmer",
-  "error500_subtitle": "Vous pouvez contact le service technique",
+  "error500_subtitle": "Vous pouvez contacter le service technique",
   "error500_title": "Erreur serveur.",
   "Error500Pages": "Allianz",
   "birth_place": "Lieu de naissance",
@@ -1134,5 +1134,14 @@
   "BuyQuoteProtecta": "AZ ASSUR PROTECTA",
   "apa_chronic_illnesses_alert_message": "Pour les cas de maladies graves ou chroniques ou d'invalidité permanente ou totale sont exclus",
   "percentage_warning": "Veuillez saisir un Pourcentage inférieur à 100",
-  "print": "Imprimer"
+  "print": "Imprimer",
+  "defaultHttpErrors": "Reponse échec!",
+  "400_error_message": "Mauvaise requête!",
+  "401_error_message": "Votre session a expiré ou votre token est invalide!",
+  "403_ error_message": "Vous n'êtes pas autorisé à accéder à cette ressource!",
+  "404_error_message": "Le serveur ne trouve pas la ressource demandée!",
+  "422_error_message": "Requête non traitable!",
+  "500_error_message": "Le serveur a rencontré une situation inattendue qui l'a empêché de répondre à la demande!",
+  "504_error_message": "Erreur serveur",
+  "Capital_percentage_warning": "Le Pourcentage du capitale à verser doit etre inferieur ou égale à 100 "
 }

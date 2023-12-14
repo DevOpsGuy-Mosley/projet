@@ -1138,5 +1138,14 @@
   "BuyQuoteProtecta": "AZ ASSUR PROTECTA",
   "apa_chronic_illnesses_alert_message": "In the event of serious or chronic illness or permanent or total disability, the following are excluded",
   "percentage_warning": "Please enter a percentage greater than 100",
-  "print": "Print"
+  "print": "Print",
+  "defaultHttpErrors": "Reponse échec",
+  "400_error_message": "Bad request",
+  "401_error_message": "Your session has expired or your token is invalid",
+  "403_ error_message": "You are not authorized to access this resource.",
+  "404_error_message": "The server cannot find the requested resource.",
+  "422_error_message": "Unprocessable Content.",
+  "500_error_message": "Internal Server Error",
+  "504_error_message": "Gateway Timeout",
+  "Capital_percentage_warning": "Percentage of capital to be paid must be less than or equal to 100"
 }
