@@ -132,8 +132,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
 
   showToast() {
     this.commonToasterService.showToast({
-      message:
-        "Le Pourcentage du capitale à verser doit etre inferieur ou égale à 100 ",
+      messageKey: "Capital_percentage_warning",
       title: "Infos!",
       type: "warning",
     });

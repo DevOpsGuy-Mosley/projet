@@ -19,4 +19,8 @@ export class TranslationService {
       .get([translateKey])
       .subscribe((data) => data);
   }
+
+  handleTranslateMessage(translateKey: string) {
+    return this.translationService.get(translateKey);
+  }
 }

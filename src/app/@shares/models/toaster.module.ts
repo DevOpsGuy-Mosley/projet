@@ -1,5 +1,5 @@
 export interface toastPayload {
-  message: string;
+  messageKey: string;
   title: string;
   type: string;
 }
