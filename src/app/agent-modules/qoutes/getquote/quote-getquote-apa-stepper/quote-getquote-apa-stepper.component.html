@@ -15,14 +15,13 @@
     </mat-step>
 
     <mat-step
-      label="{{ 'Sub_modl' | translate }}"
       formGroupName="aPASubscriptionForms"
       [stepControl]="quoteApaForms.get('aPASubscriptionForms')!">
       <app-quote-getquote-apa-subscription
         [quoteApaForms]="quoteApaForms"
-        (aftersubmit)="
-          aftersubmit($event)
-        "></app-quote-getquote-apa-subscription>
+        (aftersubmit)="aftersubmit($event)">
+        <ng-template matStepLabel>"{{ "Sub_modl" | translate }}"</ng-template>
+      </app-quote-getquote-apa-subscription>
     </mat-step>
 
     <mat-step
