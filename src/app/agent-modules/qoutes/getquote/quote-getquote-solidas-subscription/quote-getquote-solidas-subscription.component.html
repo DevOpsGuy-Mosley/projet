@@ -59,7 +59,6 @@
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
-          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtn1FormControl"
           required />
@@ -244,7 +243,6 @@
         <mat-label>{{ "curent_contbn" | translate }}</mat-label>
         <input
           matInput
-          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="currentcontrbtnFormControl" />
         <mat-error
@@ -269,7 +267,6 @@
         <mat-label>{{ "nw_contbn" | translate }}</mat-label>
         <input
           matInput
-          appThousandsSeparator
           #mincontbn
           placeholder="{{ 'type_here' | translate }}"
           formControlName="newcontrbtnFormControl"
@@ -285,7 +282,6 @@
         <mat-label>{{ "min_contbn" | translate }}</mat-label>
         <input
           matInput
-          appThousandsSeparator
           #mincontbn
           placeholder="{{ 'type_here' | translate }}"
           formControlName="monthlycontrbtnFormControl"
@@ -371,7 +367,6 @@
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
         <input
           matInput
-          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="initcontrbtn2FormControl"
           required />
@@ -387,16 +382,6 @@
           ">
           {{ "form_initial_contributor_warning" | translate }}
         </mat-error>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        formGroupName="formSolidasSubscription"
-        [hideRequiredMarker]="hideRequired"
-        *ngIf="dobfounddob1formcontrol">
-        <mat-label>{{ "dob" | translate }}</mat-label>
-        <input matInput formControlName="dob2FormControl" readonly />
       </mat-form-field>
 
       <mat-form-field
@@ -496,6 +481,7 @@
           {{ "req_field" | translate }}
         </mat-error>
       </mat-form-field>
+
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
@@ -542,10 +528,10 @@
           *ngIf="
             quoteSolidasForm
               .get('formSolidasSubscription')
-              ?.get('contrbtndate2FormControl')?.touched &&
+              ?.get('termsvgFormControl')?.touched &&
             quoteSolidasForm
               .get('formSolidasSubscription')
-              ?.get('contrbtndate2FormControl')?.errors
+              ?.get('termsvgFormControl')?.errors
           ">
           {{ "req_field" | translate }}
         </mat-error>
@@ -561,9 +547,9 @@
       style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
+    <!-- [disabled]="quoteSolidasForm.get('formSolidasSubscription')?.invalid" -->
     <button
       mat-flat-button
-      [disabled]="quoteSolidasForm.get('formSolidasSubscription')?.invalid"
       class="nextbtn col-md-1"
       style="margin-top: 5%"
       (click)="onSolidasSubmited()">

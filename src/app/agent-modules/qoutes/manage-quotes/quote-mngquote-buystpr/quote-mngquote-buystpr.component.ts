@@ -132,7 +132,6 @@ export class QuoteMngquoteBuystprComponent implements OnDestroy {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
-    console.log(event);
   }
 
   Checkaccept(event: boolean) {
