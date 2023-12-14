@@ -202,7 +202,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       "1.0-0",
       "fr",
     );
-    console.log("formatDecimalPipeData", formatDecimalPipeData);
 
     this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
       disabilityFormControl: this.currencypipe.transform(
