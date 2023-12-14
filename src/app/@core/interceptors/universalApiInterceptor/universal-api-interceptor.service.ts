@@ -12,6 +12,7 @@ import { AuthService } from "&app/Service/auth.service";
 import { Router } from "@angular/router";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import cryptoJs from "crypto-js";
+import { TranslationService } from "&app/@core/utils";
 
 @Injectable({
   providedIn: "root",
