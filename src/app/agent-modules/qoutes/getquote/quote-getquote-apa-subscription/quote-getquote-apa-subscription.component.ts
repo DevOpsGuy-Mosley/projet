@@ -172,6 +172,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         disableClose: true,
         data: { name: "apa_profectional_alert_message" },
       });
+
       dialogRef.afterClosed().subscribe((result) => {
         if (result) {
           this.router.navigate(["/Quotes/GetQuote"]);
