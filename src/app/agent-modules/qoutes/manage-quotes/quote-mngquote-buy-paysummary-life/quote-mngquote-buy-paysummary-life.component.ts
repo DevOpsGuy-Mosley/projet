@@ -1,4 +1,4 @@
-import { DatePipe } from "@angular/common";
+import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
@@ -212,6 +212,30 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
     this.minDate = new Date();
     this.minDate.setDate(this.minDate.getDate());
+  }
+
+  calculateAndLogTotalMont() {
+    const totalMont: number =
+      this.amtMont + this.memfeeMont + this.operatorfeeMont;
+
+    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
+      totamt: totalMont,
+    });
+  }
+
+  handleOnchangeMemfeeMont(event: { value: string }) {
+    this.amtMont = Number(event.value);
+    this.calculateAndLogTotalMont();
+  }
+
+  handleOnchangeAmtMont(event: { value: string }) {
+    this.memfeeMont = Number(event.value);
+    this.calculateAndLogTotalMont();
+  }
+
+  handleOnchangeOperatorfeeMont(event: { value: string }) {
+    this.operatorfeeMont = Number(event.value);
+    this.calculateAndLogTotalMont();
   }
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
