@@ -1,9 +1,6 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <form class="form-container" id="regForm" [formGroup]="quoteSolidasForm">
-  <mat-horizontal-stepper
-    linear
-    #stepper
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+  <mat-horizontal-stepper linear #stepper class="form-stepper-container">
     <mat-step
       formGroupName="customerEtudesForms"
       [stepControl]="quoteSolidasForm.get('customerEtudesForms')!">
@@ -27,13 +24,14 @@
 
     <mat-step
       formGroupName="solidasViewQuoteForms"
-      [stepControl]="quoteSolidasForm.get('solidasViewQuoteForms')!"
-      label="{{ 'view_quot' | translate }}">
+      [stepControl]="quoteSolidasForm.get('solidasViewQuoteForms')!">
       <app-quote-getquote-solidas-viewquote
         [quoteSolidasForm]="quoteSolidasForm"
         [exstpolicy]="exstpolicy"
         [radiosecnd]="radiosecnd"
-        [customer]="customer"></app-quote-getquote-solidas-viewquote>
+        [customer]="customer">
+        <ng-template matStepLabel>{{ "view_quot" | translate }}</ng-template>
+      </app-quote-getquote-solidas-viewquote>
     </mat-step>
   </mat-horizontal-stepper>
 </form>

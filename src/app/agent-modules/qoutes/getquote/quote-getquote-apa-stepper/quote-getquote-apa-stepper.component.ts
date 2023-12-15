@@ -63,7 +63,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     if (data) {
       this.childquoteGetquoteApaViewquote.onView();
       setTimeout(() => {
-        this.myStepper.selectedIndex = 1;
+        this.myStepper.selectedIndex = 2;
       }, 1);
     }
   }

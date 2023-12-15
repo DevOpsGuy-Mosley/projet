@@ -138,7 +138,7 @@ export class QuoteGetquoteProtectaStepperComponent
     if (data === true) {
       this.childquoteGetquoteProtectaViewquote.saveQuote();
       setTimeout(() => {
-        this.myStepper.selectedIndex = 1;
+        this.myStepper.selectedIndex = 2;
       }, 1);
     }
   }

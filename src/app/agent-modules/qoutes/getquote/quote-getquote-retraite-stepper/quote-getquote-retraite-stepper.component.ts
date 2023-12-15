@@ -69,7 +69,7 @@ export class QuoteGetquoteRetraiteStepperComponent
     if (data === true) {
       this.childquoteGetquoteRetraiteViewquote.onView();
       setTimeout(() => {
-        this.myStepper.selectedIndex = 1;
+        this.myStepper.selectedIndex = 2;
       }, 1);
     }
   }

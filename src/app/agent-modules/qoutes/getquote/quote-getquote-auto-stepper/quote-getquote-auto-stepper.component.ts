@@ -73,7 +73,7 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
     if (isSaved) {
       this.childQuoteGetquoteAutoViewquoteComponent.onView();
       setTimeout(() => {
-        this.myStepper.selectedIndex = 1;
+        this.myStepper.selectedIndex = 2;
       }, 1);
     }
   }
