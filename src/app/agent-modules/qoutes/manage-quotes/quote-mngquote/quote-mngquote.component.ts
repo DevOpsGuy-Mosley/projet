@@ -368,7 +368,6 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           }
         });
     } else if (productCode === ProductCode.AZ_ASSUR_ETUDES) {
-      this.router.navigate(["Quotes/ManageQuotes/BuyQuotesEtudes"]);
       this.customerservice
         .getCustomerDetails(this.customerReq)
         .subscribe((data: CustomerResp) => {
@@ -414,7 +413,6 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           }
         });
     } else if (productCode === ProductCode.AZ_ASSUR_RETRAITE) {
-      this.router.navigate(["Quotes/ManageQuotes/BuyQuotesothrs"]);
       this.customerservice
         .getCustomerDetails(this.customerReq)
         .subscribe(async (data: CustomerResp) => {

@@ -1,11 +1,16 @@
-<form [formGroup]="quoteRetraiteForm">
+<form class="retraite-view-quoteForms" [formGroup]="quoteRetraiteForm">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-md-3"
       appearance="fill"
+      aria-readonly
       formGroupName="retraiteViewQuoteForms">
       <mat-label class="color">{{ "pdt" | translate }}</mat-label>
-      <input matInput class="color" formControlName="productFormControl" />
+      <input
+        matInput
+        class="color"
+        readonly
+        formControlName="productFormControl" />
     </mat-form-field>
   </div>
 
@@ -22,6 +27,7 @@
         <mat-label class="color">{{ "curnt_contbn" | translate }}</mat-label>
         <input
           class="color"
+          readonly
           matInput
           formControlName="currentcontrbnFormControl" />
       </mat-form-field>
@@ -29,6 +35,7 @@
       <mat-form-field
         class="col-md-3"
         appearance="fill"
+        readonly
         formGroupName="retraiteViewQuoteForms">
         <mat-label class="color">{{ "new_contbn" | translate }}</mat-label>
         <input class="color" matInput formControlName="newcontrbnFormControl" />
@@ -41,6 +48,7 @@
         <mat-label class="color">{{ "diff" | translate }}</mat-label>
         <input
           class="coloramount"
+          readonly
           matInput
           formControlName="difference1FormControl" />
       </mat-form-field>
@@ -52,6 +60,7 @@
       *ngIf="!this.exstpolicy">
       <mat-label class="color">{{ "quotation" | translate }}</mat-label>
       <input
+        readonly
         class="coloramount"
         matInput
         formControlName="contribnFormControl" />
@@ -71,6 +80,7 @@
         <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
         <input
           class="color"
+          readonly
           matInput
           formControlName="withcurrentcontrbnFormControl" />
       </mat-form-field>
@@ -82,6 +92,7 @@
         <mat-label class="color">{{ "with_new" | translate }}</mat-label>
         <input
           class="color"
+          readonly
           matInput
           formControlName="withnewcontrbnFormControl" />
       </mat-form-field>
@@ -93,6 +104,7 @@
         <mat-label class="color">{{ "diff" | translate }}</mat-label>
         <input
           class="coloramount"
+          readonly
           matInput
           formControlName="difference2FormControl" />
       </mat-form-field>
@@ -103,7 +115,11 @@
       formGroupName="retraiteViewQuoteForms"
       *ngIf="!this.exstpolicy">
       <mat-label class="color">{{ "term_svg" | translate }}</mat-label>
-      <input class="coloramount" matInput formControlName="termFormControl" />
+      <input
+        class="coloramount"
+        readonly
+        matInput
+        formControlName="termFormControl" />
     </mat-form-field>
   </div>
   <div *ngIf="this.radioselection">
@@ -120,6 +136,7 @@
           <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
           <input
             class="color"
+            readonly
             matInput
             formControlName="withcurrentcontrbn2FormControl" />
         </mat-form-field>
@@ -132,6 +149,7 @@
           <input
             class="color"
             matInput
+            readonly
             formControlName="withnewcontrbn2FormControl" />
         </mat-form-field>
 
@@ -142,6 +160,7 @@
           <mat-label class="color">{{ "diff" | translate }}</mat-label>
           <input
             class="coloramount"
+            readonly
             matInput
             formControlName="difference3FormControl" />
         </mat-form-field>
@@ -154,6 +173,7 @@
         <mat-label class="color">{{ "accumln_contbn" | translate }}</mat-label>
         <input
           class="coloramount"
+          readonly
           matInput
           formControlName="accumulationFormControl" />
       </mat-form-field>
@@ -170,7 +190,11 @@
       appearance="fill"
       formGroupName="retraiteViewQuoteForms">
       <mat-label class="color">{{ "gender" | translate }}</mat-label>
-      <input class="color" matInput formControlName="genderFormControl" />
+      <input
+        class="color"
+        readonly
+        matInput
+        formControlName="genderFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -186,7 +210,11 @@
       appearance="fill"
       formGroupName="retraiteViewQuoteForms">
       <mat-label class="color">{{ "term_cont" | translate }}</mat-label>
-      <input class="color" matInput formControlName="termcontFormControl" />
+      <input
+        class="color"
+        readonly
+        matInput
+        formControlName="termcontFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -194,7 +222,11 @@
       appearance="fill"
       formGroupName="retraiteViewQuoteForms">
       <mat-label class="color">{{ "remn_mnth" | translate }}</mat-label>
-      <input class="color" matInput formControlName="monthFormControl" />
+      <input
+        class="color"
+        readonly
+        matInput
+        formControlName="monthFormControl" />
     </mat-form-field>
   </div>
 
@@ -204,7 +236,11 @@
       appearance="fill"
       formGroupName="retraiteViewQuoteForms">
       <mat-label class="color">{{ "ldg_rate" | translate }}</mat-label>
-      <input class="color" matInput formControlName="loadingFormControl" />
+      <input
+        class="color"
+        readonly
+        matInput
+        formControlName="loadingFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -212,7 +248,11 @@
       appearance="fill"
       formGroupName="retraiteViewQuoteForms">
       <mat-label class="color">{{ "revln_rate" | translate }}</mat-label>
-      <input class="color" matInput formControlName="revaluationFormControl" />
+      <input
+        class="color"
+        readonly
+        matInput
+        formControlName="revaluationFormControl" />
     </mat-form-field>
   </div>
 

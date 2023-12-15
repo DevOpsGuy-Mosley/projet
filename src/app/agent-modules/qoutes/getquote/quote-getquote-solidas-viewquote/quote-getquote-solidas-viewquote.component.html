@@ -1,4 +1,4 @@
-<form [formGroup]="quoteSolidasForm">
+<form class="solidas-view-quoteForms" [formGroup]="quoteSolidasForm">
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -7,7 +7,11 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "pdt" | translate }}</mat-label>
-      <input matInput class="color" formControlName="productFormControl" />
+      <input
+        matInput
+        class="color"
+        readonly
+        formControlName="productFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -15,7 +19,11 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "death_bnft" | translate }}</mat-label>
-      <input matInput class="color" formControlName="deathbenefitFormControl" />
+      <input
+        matInput
+        class="color"
+        readonly
+        formControlName="deathbenefitFormControl" />
     </mat-form-field>
   </div>
 
@@ -32,6 +40,7 @@
         <mat-label class="color">{{ "curnt_contbn" | translate }}</mat-label>
         <input
           class="color"
+          readonly
           matInput
           formControlName="currentcontrbnFormControl" />
       </mat-form-field>
@@ -41,7 +50,11 @@
         appearance="fill"
         formGroupName="solidasViewQuoteForms">
         <mat-label class="color">{{ "new_contbn" | translate }}</mat-label>
-        <input class="color" matInput formControlName="newcontrbnFormControl" />
+        <input
+          class="color"
+          readonly
+          matInput
+          formControlName="newcontrbnFormControl" />
       </mat-form-field>
 
       <mat-form-field
@@ -51,6 +64,7 @@
         <mat-label class="color">{{ "diff" | translate }}</mat-label>
         <input
           class="coloramount"
+          readonly
           matInput
           formControlName="difference1FormControl" />
       </mat-form-field>
@@ -63,6 +77,7 @@
       <mat-label class="color">{{ "contbn_amt" | translate }}</mat-label>
       <input
         class="coloramount"
+        readonly
         matInput
         formControlName="contribnFormControl" />
     </mat-form-field>
@@ -80,6 +95,7 @@
         formGroupName="solidasViewQuoteForms">
         <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
         <input
+          readonly
           class="color"
           matInput
           formControlName="withcurrentcontrbnFormControl" />
@@ -92,6 +108,7 @@
         <mat-label class="color">{{ "with_new" | translate }}</mat-label>
         <input
           class="color"
+          readonly
           matInput
           formControlName="withnewcontrbnFormControl" />
       </mat-form-field>
@@ -104,6 +121,7 @@
         <input
           class="coloramount"
           matInput
+          readonly
           formControlName="difference2FormControl" />
       </mat-form-field>
     </div>
@@ -113,7 +131,11 @@
       formGroupName="solidasViewQuoteForms"
       *ngIf="!this.exstpolicy">
       <mat-label class="color">{{ "term_svg" | translate }}</mat-label>
-      <input class="coloramount" matInput formControlName="termFormControl" />
+      <input
+        class="coloramount"
+        matInput
+        readonly
+        formControlName="termFormControl" />
     </mat-form-field>
   </div>
   <div *ngIf="this.radiosecnd">
@@ -131,6 +153,7 @@
           <input
             class="color"
             matInput
+            readonly
             formControlName="withcurrentcontrbn2FormControl" />
         </mat-form-field>
 
@@ -142,6 +165,7 @@
           <input
             class="color"
             matInput
+            readonly
             formControlName="withnewcontrbn2FormControl" />
         </mat-form-field>
 
@@ -153,6 +177,7 @@
           <input
             class="coloramount"
             matInput
+            readonly
             formControlName="difference3FormControl" />
         </mat-form-field>
       </div>
@@ -165,6 +190,7 @@
         <input
           class="coloramount"
           matInput
+          readonly
           formControlName="accumulationFormControl" />
       </mat-form-field>
     </div>
@@ -180,7 +206,11 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "gender" | translate }}</mat-label>
-      <input class="color" matInput formControlName="genderFormControl" />
+      <input
+        class="color"
+        readonly
+        matInput
+        formControlName="genderFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -188,7 +218,7 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "age" | translate }}</mat-label>
-      <input class="color" matInput formControlName="ageFormControl" />
+      <input class="color" readonly matInput formControlName="ageFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -196,7 +226,11 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "anual_death" | translate }}</mat-label>
-      <input class="color" matInput formControlName="deathFormControl" />
+      <input
+        class="color"
+        matInput
+        readonly
+        formControlName="deathFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -204,7 +238,11 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "term_cont" | translate }}</mat-label>
-      <input class="color" matInput formControlName="termcontFormControl" />
+      <input
+        class="color"
+        matInput
+        readonly
+        formControlName="termcontFormControl" />
     </mat-form-field>
   </div>
 
@@ -214,7 +252,11 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "remn_mnth" | translate }}</mat-label>
-      <input class="color" matInput formControlName="monthFormControl" />
+      <input
+        class="color"
+        matInput
+        readonly
+        formControlName="monthFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -222,7 +264,11 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "ldg_rate" | translate }}</mat-label>
-      <input class="color" matInput formControlName="loadingFormControl" />
+      <input
+        class="color"
+        matInput
+        readonly
+        formControlName="loadingFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -230,7 +276,11 @@
       appearance="fill"
       formGroupName="solidasViewQuoteForms">
       <mat-label class="color">{{ "revln_rate" | translate }}</mat-label>
-      <input class="color" matInput formControlName="revaluationFormControl" />
+      <input
+        class="color"
+        matInput
+        readonly
+        formControlName="revaluationFormControl" />
     </mat-form-field>
   </div>
 

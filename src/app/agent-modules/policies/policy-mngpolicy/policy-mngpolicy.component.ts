@@ -209,7 +209,6 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.agentpoliciesservice.setContractNum(policyDetailsList.contractNum);
     this.profilePolicyReq.contractNumber = policyDetailsList.contractNum;
     this.profilePolicyReq.customerEmail = policyDetailsList.email;
-
     this.profilePolicyReq.agentemail = this.agentDtls.nameid;
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)
@@ -227,25 +226,19 @@ export class PolicyMngpolicyComponent implements OnInit {
             this.profilePolicyResp.policyType.toString() ===
             LifeNonlife.life.toString()
           ) {
-            this.router.navigate([
-              "/Policies/ManagePolicies/ManagePolicyViewLife",
-            ]);
+            this.router.navigate(["/Policies/ManagePolicyViewLife"]);
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
             policyDetailsList.productname === "AZ APA"
           ) {
-            this.router.navigate([
-              "/Policies/ManagePolicies/ManagePolicyViewAPA",
-            ]);
+            this.router.navigate(["/Policies/ManagePolicyViewAPA"]);
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
             policyDetailsList.productname === "AZ Assurance Auto"
           ) {
-            this.router.navigate([
-              "/Policies/ManagePolicies/ManagePolicyViewAuto",
-            ]);
+            this.router.navigate(["/Policies/ManagePolicyViewAuto"]);
           }
         }
       });
