@@ -1,4 +1,6 @@
+import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { UserModule } from "&app/@shares";
 import { CustomerDTO } from "&app/@shares/models/customer";
 import { Customer } from "&app/agent-modules/models/AgentPoliciesDS";
 import { CountryModel } from "&app/agent-modules/models/country.model";
@@ -16,6 +18,7 @@ import {
 } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+
 import { Subject, takeUntil } from "rxjs";
 
 @Component({
@@ -29,7 +32,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   unsubscribe = new Subject();
   productsList: ProductsItem[] = [];
   countries: CountryModel[];
-
+  currentUser: UserModule;
   countrySelected = "";
 
   labelButton = "addd";
@@ -41,6 +44,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     private datepipe: DatePipe,
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
+    private userService: UserService,
     private productsService: ProductsService,
     private countriesService: CountriesService,
     private customerService: CustomerServiceService,
@@ -53,6 +57,11 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.getProducts();
     this.getCounties();
+    this.currentUser = this.userService.getUserInfos();
+
+    this.newCustomerForm.patchValue({
+      agentCode: this.currentUser.codedp,
+    });
 
     if (this.customerData?.idDiapazon) {
       this.labelButton = "btn_validate";
@@ -72,6 +81,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
       idCardType: this.customerData.idCardType ?? "",
       idNumber: this.customerData.idNumber ?? "",
       gender: this.customerData.gender ?? "",
+      agentCode: this.currentUser.codedp,
       address: this.customerData.address ?? "",
       postalAddress: this.customerData.postalAddress ?? "",
       accountNumber: this.customerData.accountNumber ?? "",
