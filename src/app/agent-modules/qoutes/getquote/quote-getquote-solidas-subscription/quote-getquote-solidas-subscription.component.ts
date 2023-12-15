@@ -143,7 +143,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
             {
               initcontrbtn1FormControl: this.currencypipe.transform(
-                form.initcontrbtn1FormControl.replace(/\D/g, ""),
+                form.initcontrbtn1FormControl?.replace(/\D/g, ""),
                 "CAD",
                 "",
                 "1.0-0",
@@ -158,7 +158,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
             {
               currentcontrbtnFormControl: this.currencypipe.transform(
-                form.currentcontrbtnFormControl.replace(/\D/g, ""),
+                form.currentcontrbtnFormControl?.replace(/\D/g, ""),
                 "CAD",
                 "",
                 "1.0-0",
@@ -173,7 +173,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
             {
               newcontrbtnFormControl: this.currencypipe.transform(
-                form.newcontrbtnFormControl.replace(/\D/g, ""),
+                form.newcontrbtnFormControl?.replace(/\D/g, ""),
                 "CAD",
                 "",
                 "1.0-0",
@@ -188,7 +188,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
             {
               monthlycontrbtnFormControl: this.currencypipe.transform(
-                form.monthlycontrbtnFormControl.replace(/\D/g, ""),
+                form.monthlycontrbtnFormControl?.replace(/\D/g, ""),
                 "CAD",
                 "",
                 "1.0-0",
@@ -203,7 +203,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
             {
               initcontrbtn2FormControl: this.currencypipe.transform(
-                form.initcontrbtn2FormControl.replace(/\D/g, ""),
+                form.initcontrbtn2FormControl?.replace(/\D/g, ""),
                 "CAD",
                 "",
                 "1.0-0",
@@ -218,7 +218,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
             {
               termsvgFormControl: this.currencypipe.transform(
-                form.termsvgFormControl.replace(/\D/g, ""),
+                form.termsvgFormControl?.replace(/\D/g, ""),
                 "CAD",
                 "",
                 "1.0-0",
@@ -453,7 +453,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -503,7 +503,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount?.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -552,7 +552,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -600,7 +600,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount?.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -649,7 +649,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount?.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -697,7 +697,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -746,7 +746,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -794,7 +794,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -842,7 +842,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -890,7 +890,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
-            amount.toString().replace(/\D/g, ""),
+            amount.toString()?.replace(/\D/g, ""),
             "CAD",
             "",
             "1.0-0",
@@ -936,7 +936,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     }
   }
   onContbn(value: string) {
-    this.contributionvalue = Number(value.replace(/[^0-9]+/g, ""));
+    this.contributionvalue = Number(value?.replace(/[^0-9]+/g, ""));
     if (this.contributionvalue < this.mincontbnlimit) {
       alert(
         "The value of the minimum monthly contribution must be greater than " +
@@ -947,20 +947,6 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   }
 
   onSolidasSubmited() {
-    console.log(
-      "from errors",
-      this.quoteSolidasForm.get("formSolidasSubscription")?.errors,
-    );
-
-    console.log(
-      "from errors",
-      this.quoteSolidasForm.get("formSolidasSubscription"),
-    );
-
-    console.log(
-      "from invalid",
-      this.quoteSolidasForm.get("formSolidasSubscription")?.invalid,
-    );
     const { formSolidasSubscription } = this.quoteSolidasForm.value;
 
     if (
@@ -974,7 +960,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       }
 
       const number = Number(
-        formSolidasSubscription.initcontrbtn1FormControl.replace(
+        formSolidasSubscription.initcontrbtnFormControl?.replace(
           /[^0-9]+/g,
           "",
         ),
@@ -986,14 +972,14 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       if (formSolidasSubscription.exstsolidasFormControl === "Yes") {
         exstsolidasFormControl = true;
         const number = Number(
-          formSolidasSubscription.currentcontrbtnFormControl.replace(
+          formSolidasSubscription.currentcontrbtnFormControl?.replace(
             /[^0-9]+/g,
             "",
           ),
         );
         this.lifeQuoteCalcinputsobj.curntMonthContribution = number;
         const newMonthContribution = Number(
-          formSolidasSubscription.newcontrbtnFormControl.replace(
+          formSolidasSubscription.newcontrbtnFormControl?.replace(
             /[^0-9]+/g,
             "",
           ),
@@ -1002,7 +988,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       } else if (formSolidasSubscription.exstsolidasFormControl === "No") {
         exstsolidasFormControl = false;
         const number = Number(
-          formSolidasSubscription.monthlycontrbtnFormControl.replace(
+          formSolidasSubscription.monthlycontrbtnFormControl?.replace(
             /[^0-9]+/g,
             "",
           ),
@@ -1019,7 +1005,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.lifeQuoteCalcinputsobj.plancode =
         formSolidasSubscription.deathFormControl;
       this.lifeQuoteCalcinputsobj.retirementAge =
-        formSolidasSubscription.contlength1FormControl;
+        formSolidasSubscription.contlengthFormControl;
 
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj =
         this.lifeQuoteCalcinputsobj;
@@ -1042,7 +1028,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         this.lifeQuoteCalcinputsobj.gender = 0;
       }
       const initialContribution = Number(
-        formSolidasSubscription.initcontrbtn2FormControl.replace(
+        formSolidasSubscription.initcontrbtnFormControl?.replace(
           /[^0-9]+/g,
           "",
         ),
@@ -1050,14 +1036,14 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.lifeQuoteCalcinputsobj.initialContribution = initialContribution;
       this.lifeQuoteCalcinputsobj.dOB = formSolidasSubscription.dobFormControl;
       this.lifeQuoteCalcinputsobj.contributionStartDate =
-        formSolidasSubscription.contrbtndate2FormControl;
+        formSolidasSubscription.contrbtndateFormControl;
       const number = Number(
-        formSolidasSubscription.termsvgFormControl.replace(/[^0-9]+/g, ""),
+        formSolidasSubscription.termsvgFormControl?.replace(/[^0-9]+/g, ""),
       );
       this.lifeQuoteCalcinputsobj.benafitsAmount = number;
       this.lifeQuoteCalcinputsobj.productcode = 92;
       this.lifeQuoteCalcinputsobj.plancode =
-        formSolidasSubscription.death2FormControl;
+        formSolidasSubscription.deathFormControl;
       this.lifeQuoteCalcinputsobj.retirementAge =
         formSolidasSubscription.contlengthFormControl;
       this.lifeQuoteCalcinputsobj.subscriptionType = 1;
@@ -1070,7 +1056,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
 
       const contributionStartDate: Date =
-        formSolidasSubscription.contrbtndate2FormControl;
+        formSolidasSubscription.contrbtndateFormControl;
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.contributionStartDate =
         this.datepipe.transform(contributionStartDate, "yyyy-MM-dd") || "";
     }
