@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
@@ -36,7 +36,6 @@ import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
-import { ProductCode, ProductName } from "&app/agent-modules/models";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary-life",
@@ -192,7 +191,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     private quoteBuyServiceService: QuoteBuyServiceService,
     private customerservice: CustomerServiceService,
     private datepipe: DatePipe,
-    private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
   ) {
@@ -202,187 +200,26 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   ngOnInit() {
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
+
     if (localStorage.getItem("QUOTE_DETAILS") !== null) {
       this.viewLifeQuoteResp = JSON.parse(
         localStorage.getItem("QUOTE_DETAILS") as string,
       );
     }
 
-    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      paymntFormControl: this.date,
-      offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? "",
-    });
-
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productCodeToNumber = Number(this.productcode);
-
-    if (
-      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
-        .haveExistingpolicy &&
-      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType === 0
-    ) {
-      this.totalamount =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr + 10000;
-
-      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr) {
-        this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-          amtFormControl: this.currencypipe.transform(
-            this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
-        });
-      }
-
-      if (
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
-          .haveExistingpolicy
-      ) {
-        this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-          totamtFormControl: this.currencypipe.transform(
-            (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr + 10000)
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
-        });
-      }
-    } else if (
-      !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
-        .haveExistingpolicy &&
-      !this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType
-    ) {
-      this.totalamount =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr + 10000;
-
-      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr) {
-        this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue(
-          {
-            amtFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
-          },
-          { emitEvent: false },
-        );
-      }
-      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr + 10000) {
-        this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue(
-          {
-            totamtFormControl: this.currencypipe.transform(
-              (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr + 10000)
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
-          },
-          { emitEvent: false },
-        );
-      }
-    } else if (
-      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType === 1
-    ) {
-      this.totalamount =
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav + 10000;
-
-      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav) {
-        this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue(
-          {
-            amtFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
-          },
-          { emitEvent: false },
-        );
-      }
-      if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav + 10000) {
-        this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue(
-          {
-            totamtFormControl: this.currencypipe.transform(
-              (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav + 10000)
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
-          },
-          { emitEvent: false },
-        );
-      }
-    }
-
-    let pdtname = "";
-    if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
-      pdtname = ProductName.AZ_ASSUR_SOLIDAS;
-    } else if (this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
-      pdtname = ProductName.AZ_ASSUR_ETUDES;
-    } else if (this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
-      pdtname = ProductName.AZ_ASSUR_RETRAITE;
-    }
-
-    if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
-      this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-        offernameFormControl: pdtname,
-        memfeeFormControl: "10 000",
-        operatorfeeFormControl: 0,
-        agencycodeFormControl: this.agentDetails.codedp,
-      });
-    } else if (this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
-      this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-        offernameFormControl: pdtname,
-        memfeeFormControl: "10 000",
-        operatorfeeFormControl: 0,
-        agencycodeFormControl: this.agentDetails.codedp,
-      });
-    } else if (this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
-      this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-        offernameFormControl: pdtname,
-        memfeeFormControl: "10 000",
-        operatorfeeFormControl: 0,
-        agencycodeFormControl: this.agentDetails.codedp,
-      });
-    }
 
     this.minDate = new Date();
     this.minDate.setDate(this.minDate.getDate());
   }
 
   calculateAndLogTotalMont() {
-    const totalMont: number =
-      this.amtMont + this.memfeeMont + this.operatorfeeMont;
-
-    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      totamt: totalMont,
-    });
+    // const totalMont: number =
+    //   this.amtMont + this.memfeeMont + this.operatorfeeMont;
+    // this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
+    //   totamt: totalMont,
+    // });
   }
 
   handleOnchangeMemfeeMont(event: { value: string }) {
@@ -407,7 +244,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
   handlePaymentSubmited() {
     this.updateValueAndValidityForm();
-
     const customrId = sessionStorage.getItem("custmrid") || "";
     const quoteid = sessionStorage.getItem("quotid") || "";
     const paySummaryForms =

@@ -538,3 +538,7 @@ export enum BeneficiaryType {
   LEGAL = "LEGAL",
   BENEFICIAIRE = "BENEFICIAIRE",
 }
+
+export enum PaymentFees {
+  MEMBERSHIP_FEES = 10000,
+}

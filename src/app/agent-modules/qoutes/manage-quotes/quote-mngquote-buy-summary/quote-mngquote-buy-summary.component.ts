@@ -64,6 +64,8 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   @Output() AcceptEvent = new EventEmitter<boolean>();
   @Output() CancerValueEvent = new EventEmitter<boolean>();
 
+  @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
+
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
 
@@ -332,6 +334,9 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       signatureField: this.idfile,
       sign: this.signValue,
     });
+
+    this.handleInitialPaySummaryForms.emit();
+
     if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
       this.quotebuyService.g_fnGetetudessbuyreq() !== null

@@ -9,8 +9,13 @@ import { QuoteMngquoteBuyPaysummaryLifeComponent } from "../quote-mngquote-buy-p
 import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component";
 import { QuoteMngquoteBuySummaryComponent } from "../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { ProductCode } from "&app/agent-modules/models";
-import { Customer } from "&app/agent-modules/models/subscriptionDS";
+import { ProductCode, ViewLifeQuoteResp } from "&app/agent-modules/models";
+import {
+  Customer,
+  PaymentFees,
+} from "&app/agent-modules/models/subscriptionDS";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares/models/user-modules";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -44,13 +49,17 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
   cancerheartvalue = false;
 
   quoteManagerSteperForms: FormGroup;
+  viewLifeQuoteResp: ViewLifeQuoteResp;
   customer: Customer;
   productcodeToNumber: number;
   productcode: string;
+  date: Date;
+  agentDetails: UserModule;
 
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder,
+    private userService: UserService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -59,6 +68,15 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
     this.handleQuoteEtudeForms();
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
+    this.agentDetails = this.userService.getUserInfos();
+
+    this.date = new Date();
+
+    if (localStorage.getItem("QUOTE_DETAILS") !== null) {
+      this.viewLifeQuoteResp = JSON.parse(
+        localStorage.getItem("QUOTE_DETAILS") as string,
+      );
+    }
 
     if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
@@ -209,6 +227,23 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
     });
   }
 
+  handleInitialPaySummaryForms() {
+    const { contractInfoForms } = this.quoteManagerSteperForms.value;
+
+    const payableamt = Number(contractInfoForms.payableamt);
+    const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
+
+    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
+      amt: contractInfoForms.payableamt,
+      memfee: PaymentFees.MEMBERSHIP_FEES,
+      totamt: totalMont.toString(),
+      paymntFormControl: this.date,
+      offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? "",
+      operatorfee: 0,
+      agencycode: this.agentDetails.codedp,
+    });
+  }
+
   handleQuoteEtudeForms() {
     this.quoteManagerSteperForms = this.fb.group({
       agentInfoForms: this.fb.group({
@@ -279,9 +314,9 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
         memfee: ["", Validators.required],
         totamt: ["", Validators.required],
         agencycode: ["", Validators.required],
-        reeciptid: ["", Validators.required],
+        reeciptid: [""],
         paymnt: [""],
-        paymentmethod: [""],
+        paymentmethod: ["", Validators.required],
         phoneNo: [""],
         operatorfee: [""],
       }),

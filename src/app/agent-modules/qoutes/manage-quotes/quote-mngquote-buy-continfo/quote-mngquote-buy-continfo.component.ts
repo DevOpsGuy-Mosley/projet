@@ -8,7 +8,6 @@ import {
   GetPolicyContractnoLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { CurrencyPipe } from "@angular/common";
 import { Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
@@ -70,13 +69,13 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   viewLifeQuoteResp: ViewLifeQuoteResp;
   monthlyamt = 0;
   productcode: string;
-
-  constructor(
-    private quotebuyService: QuoteBuyServiceService,
-    private currencypipe: CurrencyPipe,
-  ) {}
+  productcodeToNumber: number;
+  constructor(private quotebuyService: QuoteBuyServiceService) {}
 
   ngOnInit() {
+    this.productcode = sessionStorage.getItem("prodtcode") || "";
+    this.productcodeToNumber = Number(this.productcode);
+
     if (localStorage.getItem("QUOTE_DETAILS")) {
       this.viewLifeQuoteResp = JSON.parse(
         localStorage.getItem("QUOTE_DETAILS") as string,
@@ -85,9 +84,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   }
 
   onPaymentFreq(value: string) {
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
-    const productcodeToNumber = Number(this.productcode);
-    if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
+    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
@@ -130,7 +127,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt = yearly;
         }
       } else if (
-        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 1
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType === 1
       ) {
         if (value === "MONTHLY") {
           this.monthlyamt =
@@ -151,7 +148,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       }
     }
 
-    if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
+    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
@@ -211,7 +208,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           this.monthlyamt = yearly;
         }
       }
-    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
       if (
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
           .haveExistingpolicy &&
@@ -277,8 +274,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   }
 
   onSubmitContratInfo() {
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
-    const productcodeToNumber = Number(this.productcode);
     this.quoteManagerSteperForms
       .get("contractInfoForms")
       ?.get("paymentfreq")
@@ -290,7 +285,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       ?.updateValueAndValidity();
 
     if (
-      productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
+      this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
       this.quotebuyService.g_fnGetsolidasbuyreq() !== null
     ) {
       this.getPolicyContractnoLifeReq = JSON.parse(
@@ -300,19 +295,13 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       const payableamt = this.monthlyamt.toString();
 
       this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
-        payableamt: this.currencypipe.transform(
-          payableamt.replace(/\D/g, "").replace(/^ +/, ""),
-          "CAD",
-          "",
-          "1.0-0",
-          "fr",
-        ),
+        payableamt: payableamt,
       });
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
       );
-    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
         sessionStorage.getItem("etudesbuyreq") !== null &&
         this.quotebuyService.g_fnGetetudessbuyreq() !== null
@@ -327,13 +316,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
 
       const payableamt = this.monthlyamt?.toString();
       this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
-        payableamt: this.currencypipe.transform(
-          payableamt.replace(/\D/g, "").replace(/^ +/, ""),
-          "CAD",
-          "",
-          "1.0-0",
-          "fr",
-        ),
+        payableamt: payableamt,
       });
       sessionStorage.setItem(
         "etudesbuyreq",
@@ -342,7 +325,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
       );
-    } else if (productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
+    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
       if (
         sessionStorage.getItem("retraitebuyreq") !== null &&
         this.quotebuyService.g_fnGetretraitebuyreq() !== null
@@ -361,13 +344,7 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       const payableamt = this.monthlyamt?.toString();
 
       this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
-        payableamt: this.currencypipe.transform(
-          payableamt?.replace(/\D/g, "").replace(/^ +/, ""),
-          "CAD",
-          "",
-          "1.0-0",
-          "fr",
-        ),
+        payableamt: payableamt,
       });
 
       sessionStorage.setItem(

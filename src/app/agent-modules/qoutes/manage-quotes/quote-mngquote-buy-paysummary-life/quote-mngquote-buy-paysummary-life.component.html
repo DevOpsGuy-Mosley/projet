@@ -29,10 +29,9 @@
       <input
         class="color"
         matInput
-        #amt
+        readonly
         formControlName="amt"
         appThousandsSeparator
-        (ngModelChange)="handleOnchangeAmtMont(amt)"
         type="text" />
     </mat-form-field>
 
@@ -43,10 +42,9 @@
       <mat-label class="color">{{ "mem_fees" | translate }}</mat-label>
       <input
         matInput
-        #memfee
+        readonly
         type="text"
         appThousandsSeparator
-        (ngModelChange)="handleOnchangeMemfeeMont(memfee)"
         formControlName="memfee" />
     </mat-form-field>
 
@@ -57,10 +55,9 @@
       <mat-label class="color">{{ "operator_fee" | translate }}</mat-label>
       <input
         matInput
-        #operatorfee
-        (ngModelChange)="handleOnchangeOperatorfeeMont(operatorfee)"
         type="text"
         appThousandsSeparator
+        readonly
         formControlName="operatorfee" />
     </mat-form-field>
   </div>
@@ -95,6 +92,7 @@
       <input
         matInput
         type="text"
+        readonly
         placeholder="{{ 'type_here' | translate }}"
         formControlName="agencycode" />
     </mat-form-field>
