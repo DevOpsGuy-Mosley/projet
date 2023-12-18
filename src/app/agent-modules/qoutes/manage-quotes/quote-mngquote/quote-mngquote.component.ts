@@ -340,6 +340,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
 
       this.getCustomerDetail();
     } else if (productCode === ProductCode.AZ_ASSUR_SOLIDAS) {
+      this.router.navigate(["Quotes/ManageQuotes/BuyQuotesSolidas"]);
       this.customerservice
         .getCustomerDetails(this.customerReq)
         .subscribe(async (data: CustomerResp) => {

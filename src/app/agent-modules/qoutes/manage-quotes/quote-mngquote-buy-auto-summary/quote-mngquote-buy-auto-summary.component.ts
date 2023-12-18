@@ -110,9 +110,11 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     palceReceived: "",
     receivedDate: "",
   };
+
   offer: OfferMotor = {
     formules: [],
   };
+
   annexeQuotationMotorcycle: DevisMotorcycle = {
     bonus: "",
     cylinder: "",

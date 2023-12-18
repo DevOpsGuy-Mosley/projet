@@ -229,7 +229,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
 
   handleInitialPaySummaryForms() {
     const { contractInfoForms } = this.quoteManagerSteperForms.value;
-    console.log("contractInfoForms.payableamt", contractInfoForms.payableamt);
     const payableamt = Number(contractInfoForms.payableamt);
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 

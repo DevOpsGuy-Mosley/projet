@@ -41,6 +41,7 @@
       <app-quote-mngquote-buy-benfdtls
         [quoteManagerSteperForms]="quoteManagerSteperForms"
         (BeneficiaryEvent)="BeneficiaryValidation($event)"
+        (handleSumaryInitialValue)="handleSumaryInitialValue()"
         (SelectBeneficiaryEvent)="
           SelectBeneficiary($event)
         "></app-quote-mngquote-buy-benfdtls>
@@ -51,6 +52,7 @@
         [quoteManagerSteperForms]="quoteManagerSteperForms"
         (EditEvent)="stepperIndexChange($event)"
         (AcceptEvent)="Checkaccept($event)"
+        (handleInitialPaySummaryForms)="handleInitialPaySummaryForms()"
         (CancerValueEvent)="
           CancerValueChange($event)
         "></app-quote-mngquote-buy-summary>

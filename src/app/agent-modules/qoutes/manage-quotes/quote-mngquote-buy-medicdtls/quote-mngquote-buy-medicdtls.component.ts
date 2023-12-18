@@ -359,7 +359,6 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
       this.insureddata =
         this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
 
-      this.insureddata.healthResponses = [];
       this.insureddata.healthResponses = this.arhealthresp;
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds = [];
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0] =

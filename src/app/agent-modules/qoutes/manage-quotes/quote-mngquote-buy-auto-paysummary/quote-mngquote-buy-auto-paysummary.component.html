@@ -18,6 +18,7 @@
         <input
           class="color"
           matInput
+          readonly
           formControlName="offernameFormControl"
           readonly />
       </mat-form-field>
@@ -27,7 +28,11 @@
         appearance="fill"
         formGroupName="autopaySummaryForms">
         <mat-label>{{ "amt" | translate }}</mat-label>
-        <input class="color" matInput formControlName="amtFormControl" />
+        <input
+          class="color"
+          readonly
+          matInput
+          formControlName="amtFormControl" />
       </mat-form-field>
 
       <mat-form-field
@@ -35,7 +40,11 @@
         appearance="fill"
         formGroupName="autopaySummaryForms">
         <mat-label>{{ "oprte_fee" | translate }}</mat-label>
-        <input class="color" matInput formControlName="memfeeFormControl" />
+        <input
+          class="color"
+          readonly
+          matInput
+          formControlName="memfeeFormControl" />
       </mat-form-field>
     </div>
 
@@ -48,6 +57,7 @@
 
         <input
           class="color"
+          readonly
           appThousandsSeparator
           matInput
           formControlName="totamtFormControl" />
@@ -67,6 +77,7 @@
         <mat-label>{{ "agncy_cde" | translate }}</mat-label>
         <input
           matInput
+          readonly
           type="text"
           placeholder="{{ 'type_here' | translate }}"
           formControlName="agencycodeFormControl" />

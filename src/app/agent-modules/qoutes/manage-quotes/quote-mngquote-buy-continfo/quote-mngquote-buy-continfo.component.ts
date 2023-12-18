@@ -284,7 +284,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       ?.get("paymentfreq")
       ?.updateValueAndValidity();
 
-    console.log("monthlyamt", this.monthlyamt);
     const payableamt = this.monthlyamt.toString();
 
     this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({

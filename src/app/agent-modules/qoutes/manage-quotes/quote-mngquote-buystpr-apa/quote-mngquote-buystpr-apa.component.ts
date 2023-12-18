@@ -11,7 +11,6 @@ import {
   PaymentFees,
 } from "&app/agent-modules/models/subscriptionDS";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { UserModule } from "&app/@shares";
 import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 
 @Component({
@@ -44,6 +43,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     cotationNumber: "",
     ageSouscripteur: "",
   };
+
   payment: Payment = {
     paymentID: "",
     amount: 0,
@@ -76,7 +76,6 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   benificiaryvalidation = "";
   quoteApaSteperForms: FormGroup;
   date: Date;
-  agentDetails: UserModule;
   viewapaQuoteResp: ViewapaQuoteResp;
 
   constructor(
@@ -156,8 +155,9 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   }
 
   handleInitialPaySummaryForms() {
-    const { contractInfoForms } = this.quoteApaSteperForms.value;
-    console.log("contractInfoForms.payableamt", contractInfoForms.payableamt);
+    const { contractInfoForms, agentInfoForms } =
+      this.quoteApaSteperForms.value;
+
     const payableamt = Number(contractInfoForms.payableamt);
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
@@ -167,7 +167,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
       totamtFormControl: totalMont.toString(),
       paymntFormControl: this.date,
       offernameFormControl: sessionStorage.getItem("pdtname") ?? "",
-      agencycodeFormControl: this.agentDetails.codedp,
+      agencycodeFormControl: agentInfoForms.agentcodeFormControl,
     });
   }
 

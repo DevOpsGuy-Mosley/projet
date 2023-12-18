@@ -1,4 +1,4 @@
-import { Component, OnDestroy, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
 import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
@@ -16,8 +16,12 @@ import {
   Files,
   BuypolicyDocuments,
   GetPolicyContractnoLifeReq,
+  PaymentFees,
 } from "&app/agent-modules/models/subscriptionDS";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { ViewLifeQuoteResp } from "&app/agent-modules/models";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
 
 @Component({
   selector: "app-quote-mngquote-buystpr",
@@ -25,7 +29,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
   styleUrls: ["./quote-mngquote-buystpr.component.scss"],
   providers: [MessageService],
 })
-export class QuoteMngquoteBuystprComponent implements OnDestroy {
+export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
   childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
@@ -110,12 +114,25 @@ export class QuoteMngquoteBuystprComponent implements OnDestroy {
   selectbeneficiary = true;
   cancervalue = false;
   cancerheartvalue = false;
+  date: Date;
+  viewLifeQuoteResp: ViewLifeQuoteResp;
+  agentDetails: UserModule;
 
   constructor(
     private fb: FormBuilder,
     private messageService: MessageService,
+    private userService: UserService,
   ) {
     this.handleQuoteEtudeForms();
+  }
+
+  ngOnInit() {
+    this.agentDetails = this.userService.getUserInfos();
+    if (localStorage.getItem("QUOTE_DETAILS") !== null) {
+      this.viewLifeQuoteResp = JSON.parse(
+        localStorage.getItem("QUOTE_DETAILS") as string,
+      );
+    }
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
@@ -201,6 +218,56 @@ export class QuoteMngquoteBuystprComponent implements OnDestroy {
     if (this.childQuoteMngquoteBuySummary) {
       this.childQuoteMngquoteBuySummary.onSubmitConclude();
     }
+  }
+
+  handleSumaryInitialValue() {
+    const {
+      agentInfoForms,
+      personalInfoForms,
+      contractInfoForms,
+      healthDetailsForms,
+      beneficiaryInfoForms,
+    } = this.quoteManagerSteperForms.value;
+
+    this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
+      agentFormControl: agentInfoForms?.agentcode ?? "",
+      titleFormControl: personalInfoForms.title || "",
+      firstnameFormControl: personalInfoForms.firstname,
+      lastnameFormControl: personalInfoForms.lastname,
+      genderFormControl: personalInfoForms.gender || "",
+      iddocFormControl: personalInfoForms.iddoc || "",
+      docnoFormControl: personalInfoForms.docno || "",
+      uploaddocFormControl: personalInfoForms.uploaddoc.name || "",
+      paymntfreqFormControl: contractInfoForms.paymentfreq || "",
+      amountFormControl: contractInfoForms.payableamt || "",
+      heightFormControl: healthDetailsForms.numHeight || "",
+      weightFormControl: healthDetailsForms.numWeight || "",
+      BPFormControl: healthDetailsForms.numBP || "",
+      ddnCancer: healthDetailsForms.ddnCancer || "",
+      ddnHeartDisease: healthDetailsForms.ddnHeartDisease || "",
+      ddnCommonDisease: healthDetailsForms.commondisease || "",
+      ddnPulmonaryDisease: healthDetailsForms.pulmonarydisease || "",
+      ddnHiv: healthDetailsForms.ddnHiv || "",
+      benfFormControl: beneficiaryInfoForms.beneficiary || "",
+      signatureField: [],
+      sign: "",
+    });
+  }
+
+  handleInitialPaySummaryForms() {
+    const { contractInfoForms } = this.quoteManagerSteperForms.value;
+    const payableamt = Number(contractInfoForms.payableamt);
+    const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
+
+    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
+      amt: contractInfoForms.payableamt,
+      memfee: PaymentFees.MEMBERSHIP_FEES,
+      totamt: totalMont.toString(),
+      paymntFormControl: this.date,
+      offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? "",
+      operatorfee: 0,
+      agencycode: this.agentDetails.codedp,
+    });
   }
 
   handleQuoteEtudeForms() {

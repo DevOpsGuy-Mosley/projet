@@ -10,7 +10,6 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DatePipe } from "@angular/common";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
-// import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
 import { ViewAutoQuoteResp } from "&app/agent-modules/models";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
@@ -129,22 +128,6 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       });
     }
   }
-
-  // handleInitialPaySummaryForms() {
-  //   const { contractInfoForms } = this.quoteAutoSteperForms.value;
-  //   const payableamt = Number(contractInfoForms.payableamt);
-  //   const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
-
-  //   this.quoteAutoSteperForms.get("autopaySummaryForms")?.patchValue({
-  //     amtFormControl: this.viewAutoQuoteResp?.totalPayPremium,
-  //     memfeeFormControl: PaymentFees.MEMBERSHIP_FEES,
-  //     totamtFormControl: totalMont.toString(),
-  //     paymntFormControl: this.date,
-  //     offernameFormControl: sessionStorage.getItem("pdtname") || "",
-  //     operatorfee: 0,
-  //     agencycode: this.agentDetails.codedp,
-  //   });
-  // }
 
   handleQuoteAutoForms() {
     this.quoteAutoSteperForms = this.fb.group({
