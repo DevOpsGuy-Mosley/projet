@@ -42,6 +42,7 @@ import { UserService } from "&app/@core/services/user-service";
 })
 export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   @ViewChild("signature") public signaturePad: SignaturePadComponent;
+  @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
   public signaturePadOptions: NgSignaturePadOptions = {
     minWidth: 5,
@@ -223,7 +224,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
       signatureField: this.idfile,
       sign: signValue,
     });
-
+    this.handleInitialPaySummaryForms.emit();
     if (this.signselection === "1") {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = signValue;
       this.insureddata.sign = signValue;

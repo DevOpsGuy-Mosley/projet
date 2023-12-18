@@ -8,8 +8,11 @@ import {
   InputApa,
   GetPolicyContractnoApaReq,
   GetPolicyContractNoResp,
+  PaymentFees,
 } from "&app/agent-modules/models/subscriptionDS";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UserModule } from "&app/@shares";
+import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-apa",
@@ -72,6 +75,9 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   checkaccpt = false;
   benificiaryvalidation = "";
   quoteApaSteperForms: FormGroup;
+  date: Date;
+  agentDetails: UserModule;
+  viewapaQuoteResp: ViewapaQuoteResp;
 
   constructor(
     private messageService: MessageService,
@@ -80,6 +86,18 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.handleQuoteEtudeForms();
+
+    this.date = new Date();
+
+    this.getQuoteAPADetails();
+  }
+
+  getQuoteAPADetails() {
+    if (localStorage.getItem("QUOTE_DETAILS")) {
+      this.viewapaQuoteResp = JSON.parse(
+        localStorage.getItem("QUOTE_DETAILS") as string,
+      );
+    }
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
@@ -134,6 +152,22 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
       benfFormControl: beneficiaryInfoFormsValues.selctbenfFormControl,
       accptFormControl: [""],
       sign: "",
+    });
+  }
+
+  handleInitialPaySummaryForms() {
+    const { contractInfoForms } = this.quoteApaSteperForms.value;
+    console.log("contractInfoForms.payableamt", contractInfoForms.payableamt);
+    const payableamt = Number(contractInfoForms.payableamt);
+    const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
+
+    this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
+      amtFormControl: contractInfoForms.payableamt,
+      memfeeFormControl: PaymentFees.MEMBERSHIP_FEES,
+      totamtFormControl: totalMont.toString(),
+      paymntFormControl: this.date,
+      offernameFormControl: sessionStorage.getItem("pdtname") ?? "",
+      agencycodeFormControl: this.agentDetails.codedp,
     });
   }
 
@@ -202,6 +236,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
       }),
     });
   }
+
   ngOnDestroy() {
     sessionStorage.removeItem("arbenificiary");
     sessionStorage.removeItem("buyapa");

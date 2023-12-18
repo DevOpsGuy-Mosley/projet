@@ -17,7 +17,11 @@
         appearance="fill"
         formGroupName="paySummaryForms">
         <mat-label class="color">{{ "pdt_name" | translate }}</mat-label>
-        <input class="color" matInput formControlName="txtProductName" />
+        <input
+          class="color"
+          matInput
+          readonly
+          formControlName="txtProductName" />
       </mat-form-field>
 
       <mat-form-field
@@ -27,6 +31,7 @@
         <mat-label class="color">{{ "amt" | translate }}</mat-label>
         <input
           class="color"
+          readonly
           appThousandsSeparator
           matInput
           formControlName="numAmount" />
@@ -40,6 +45,7 @@
         <input
           class="color"
           appThousandsSeparator
+          readonly
           matInput
           formControlName="numMembershipFee" />
       </mat-form-field>
@@ -51,6 +57,7 @@
         <mat-label class="color">{{ "operator_fee" | translate }}</mat-label>
         <input
           class="color"
+          readonly
           appThousandsSeparator
           matInput
           formControlName="numOperatorFee" />
@@ -66,6 +73,7 @@
 
         <input
           class="color"
+          readonly
           appThousandsSeparator
           matInput
           formControlName="numTotalAmount" />
@@ -85,6 +93,7 @@
         <mat-label>{{ "agncy_cde" | translate }}</mat-label>
         <input
           matInput
+          readonly
           type="text"
           placeholder="{{ 'type_here' | translate }}"
           formControlName="txtAgencyCode" />

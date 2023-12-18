@@ -51,6 +51,8 @@ import { UserService } from "&app/@core/services/user-service";
 })
 export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   @Output() EditEvent = new EventEmitter<number>();
+  @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
+
   @Output() AcceptEvent = new EventEmitter<boolean>();
   @Output() CancerValueEvent = new EventEmitter<boolean>();
   @ViewChild("signature")
@@ -271,6 +273,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     );
     this.insureddata =
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
+    this.handleInitialPaySummaryForms.emit(true);
 
     if (this.signselection === "1") {
       this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = data;

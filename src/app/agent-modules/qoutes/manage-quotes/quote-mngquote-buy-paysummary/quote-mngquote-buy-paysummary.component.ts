@@ -242,24 +242,6 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     });
   }
 
-  calculateAndLogTotalMont() {
-    const totalMont: number = this.amtMont + this.memfeeMont;
-
-    this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-      totamtFormControl: totalMont,
-    });
-  }
-
-  handleOnchangeMemfeeMont(event: { value: string }) {
-    this.amtMont = Number(event.value);
-    this.calculateAndLogTotalMont();
-  }
-
-  handleOnchangeAmtMont(event: { value: string }) {
-    this.memfeeMont = Number(event.value);
-    this.calculateAndLogTotalMont();
-  }
-
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
     index,
     payementMethod,

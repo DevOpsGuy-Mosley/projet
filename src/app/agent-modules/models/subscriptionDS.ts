@@ -541,4 +541,6 @@ export enum BeneficiaryType {
 
 export enum PaymentFees {
   MEMBERSHIP_FEES = 10000,
+  APA_MEMBERSHIP_FEES = 0,
+  PROTECTA_MEMBERSHIP_FEES = 5000,
 }

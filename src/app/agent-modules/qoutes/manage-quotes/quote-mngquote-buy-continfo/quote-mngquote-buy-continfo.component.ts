@@ -284,6 +284,13 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       ?.get("paymentfreq")
       ?.updateValueAndValidity();
 
+    console.log("monthlyamt", this.monthlyamt);
+    const payableamt = this.monthlyamt.toString();
+
+    this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
+      payableamt: payableamt,
+    });
+
     if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
       this.quotebuyService.g_fnGetsolidasbuyreq() !== null
@@ -291,13 +298,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
       this.getPolicyContractnoLifeReq = JSON.parse(
         this.quotebuyService.g_fnGetsolidasbuyreq(),
       );
-
-      const payableamt = this.monthlyamt.toString();
-
-      this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
-        payableamt: payableamt,
-      });
-
       this.quotebuyService.g_fnSetsolidasbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
       );
@@ -314,10 +314,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
         );
       }
 
-      const payableamt = this.monthlyamt?.toString();
-      this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
-        payableamt: payableamt,
-      });
       sessionStorage.setItem(
         "etudesbuyreq",
         JSON.stringify(this.getPolicyContractnoLifeReq),
@@ -340,12 +336,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
           );
         }
       }
-
-      const payableamt = this.monthlyamt?.toString();
-
-      this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
-        payableamt: payableamt,
-      });
 
       sessionStorage.setItem(
         "retraitebuyreq",

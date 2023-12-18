@@ -59,6 +59,7 @@
       <app-quote-mngquote-buy-summary-othrs
         [quoteManagerSteperForms]="quoteManagerSteperForms"
         (EditEvent)="stepperIndexChange($event)"
+        (handleInitialPaySummaryForms)="handleInitialPaySummaryForms()"
         (AcceptEvent)="
           Checkaccept($event)
         "></app-quote-mngquote-buy-summary-othrs>

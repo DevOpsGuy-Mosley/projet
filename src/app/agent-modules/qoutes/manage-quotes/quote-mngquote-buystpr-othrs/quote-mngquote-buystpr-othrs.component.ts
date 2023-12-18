@@ -1,4 +1,4 @@
-import { Component, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
 import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
@@ -8,6 +8,10 @@ import { QuoteMngquoteBuyPaysummaryLifeComponent } from "../quote-mngquote-buy-p
 import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component";
 import { QuoteMngquoteBuySummaryOthrsComponent } from "../quote-mngquote-buy-summary-othrs/quote-mngquote-buy-summary-othrs.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
+import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-othrs",
@@ -15,7 +19,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
   styleUrls: ["./quote-mngquote-buystpr-othrs.component.scss"],
   providers: [MessageService],
 })
-export class QuoteMngquoteBuystprOthrsComponent {
+export class QuoteMngquoteBuystprOthrsComponent implements OnInit {
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
   childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
@@ -36,12 +40,26 @@ export class QuoteMngquoteBuystprOthrsComponent {
   benificiaryvalidation = "";
   selectbeneficiary = true;
   quoteManagerSteperForms: FormGroup;
+  date: Date;
+  agentDetails: UserModule;
+  viewLifeQuoteResp: ViewLifeQuoteResp;
 
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder,
+    private userService: UserService,
   ) {
     this.handleQuoteEtudeForms();
+  }
+  ngOnInit() {
+    this.date = new Date();
+    this.agentDetails = this.userService.getUserInfos();
+
+    if (localStorage.getItem("QUOTE_DETAILS") !== null) {
+      this.viewLifeQuoteResp = JSON.parse(
+        localStorage.getItem("QUOTE_DETAILS") as string,
+      );
+    }
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
@@ -129,6 +147,23 @@ export class QuoteMngquoteBuystprOthrsComponent {
       paymntfreqFormControl: contractInfoForms.paymentfreq || "",
       amountFormControl: contractInfoForms.payableamt || "",
       benfFormControl: beneficiaryInfoForms.beneficiary || "",
+    });
+  }
+
+  handleInitialPaySummaryForms() {
+    const { contractInfoForms } = this.quoteManagerSteperForms.value;
+    console.log("contractInfoForms.payableamt", contractInfoForms.payableamt);
+    const payableamt = Number(contractInfoForms.payableamt);
+    const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
+
+    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
+      amt: contractInfoForms.payableamt,
+      memfee: PaymentFees.MEMBERSHIP_FEES,
+      totamt: totalMont.toString(),
+      paymntFormControl: this.date,
+      offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? "",
+      operatorfee: 0,
+      agencycode: this.agentDetails.codedp,
     });
   }
 

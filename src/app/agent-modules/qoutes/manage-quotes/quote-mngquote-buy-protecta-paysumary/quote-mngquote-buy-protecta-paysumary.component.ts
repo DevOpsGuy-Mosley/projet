@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
@@ -68,15 +68,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     files: this.file,
     sign: "",
   };
-
-  // policyContractnoApaData ={
-  //   customerEmail: "",
-  //   productCode: "",
-  //   subscriptionProductType: 0,
-  //   buypolicyDocuments: BuypolicyDocuments;
-  //   inputAPA: InputApa;
-  //   quoteid: 'string;'
-  // }
 
   getSycapaycontentReq: GetSycapaycontentReq;
   errors: Errors = {
@@ -169,7 +160,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     private quoteBuyService: QuoteBuyServiceService,
     private quoteservice: QuoteServiceService,
     private datepipe: DatePipe,
-    private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     private customerservice: CustomerServiceService,
     private userService: UserService,
@@ -178,6 +168,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeTonumber = Number(this.productcode);
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
@@ -187,7 +178,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
 
     this.viewprotectaQuoteResp =
       this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
+
     this.quoteDetailsResp =
       this.quoteservice.getQuoteDetails() as QuoteDetailsResp;
   }
@@ -198,7 +189,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   ) => payementMethod.value;
 
   async handleSubmit() {
-    this.handlePaySumaryUpdate();
     const customrId = sessionStorage.getItem("custmrid") || "";
     const quoteid = sessionStorage.getItem("quotid") || "";
     this.customerReq.customerId = Number(customrId);
@@ -364,40 +354,5 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
         }
       },
     );
-  }
-
-  handlePaySumaryUpdate() {
-    const { contractInfoForms } = this.quoteManagerSteperForms.value;
-    let pdtname = "";
-    if (this.productcodeTonumber === 11) {
-      pdtname = "AZ Assur Protecta";
-    }
-
-    this.numTotalAmount = contractInfoForms.numAnualPremium + 5000;
-
-    this.totalamt = this.currencypipe.transform(
-      this.numTotalAmount?.toString().replace(/\D/g, "").replace(/^ +/, ""),
-      "CAD",
-      "",
-      "1.0-0",
-      "fr",
-    ) as string;
-    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      numTotalAmount: this.totalamt,
-      txtProductName: pdtname,
-      numMembershipFee: "5 000",
-      numOperatorFee: 0,
-      txtAgencyCode: this.agentDetails.codedp,
-      numAmount: this.currencypipe.transform(
-        contractInfoForms.numAnualPremium
-          .toString()
-          .replace(/\D/g, "")
-          .replace(/^ +/, ""),
-        "CAD",
-        "",
-        "1.0-0",
-        "fr",
-      ),
-    });
   }
 }

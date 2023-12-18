@@ -11,6 +11,9 @@ import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnli
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { CustomerResp, ViewprotectaQuoteResp } from "&app/agent-modules/models";
 import { CurrencyPipe, DatePipe } from "@angular/common";
+import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-protecta",
@@ -48,18 +51,27 @@ export class QuoteMngquoteBuystprProtectaComponent
   @Input() quoteManagerSteperForms: FormGroup;
   customerResp: CustomerResp;
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
+  agentDetails: UserModule;
+  date: Date;
+  productcode = "";
+  productcodeToNumber: number;
 
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder,
     private currencypipe: CurrencyPipe,
     private datepipe: DatePipe,
+    private userService: UserService,
   ) {
     this.handleQuoteProtectaForms();
   }
 
   ngOnInit() {
     this.handleSumaryInitialValue();
+    this.agentDetails = this.userService.getUserInfos();
+    this.date = new Date();
+    this.productcode = sessionStorage.getItem("prodtcode") || "";
+    this.productcodeToNumber = Number(this.productcode);
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
@@ -163,6 +175,25 @@ export class QuoteMngquoteBuystprProtectaComponent
       txtHiv: healthDetailsForms.ddnHiv || "",
       txtBenf: beneficiaryInfoForms.beneficiary || "",
       txtAccpt: "",
+    });
+  }
+
+  handleInitialPaySummaryForms() {
+    let productName = "";
+    const { contractInfoForms } = this.quoteManagerSteperForms.value;
+    const payableamt = Number(contractInfoForms.payableamt);
+    const totalMont = payableamt + PaymentFees.PROTECTA_MEMBERSHIP_FEES;
+    if (this.productcodeToNumber === 11) {
+      productName = "AZ Assur Protecta";
+    }
+    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
+      numAmount: contractInfoForms.numAnualPremium,
+      numMembershipFee: PaymentFees.PROTECTA_MEMBERSHIP_FEES,
+      numTotalAmount: totalMont.toString(),
+      datePaymnt: this.datepipe.transform(this.date, "yyyy-MM-dd") || "",
+      txtProductName: productName,
+      numOperatorFee: 0,
+      txtAgencyCode: this.agentDetails.codedp,
     });
   }
 

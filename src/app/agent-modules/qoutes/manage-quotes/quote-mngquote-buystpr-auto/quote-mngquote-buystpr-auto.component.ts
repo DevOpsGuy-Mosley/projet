@@ -10,6 +10,9 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DatePipe } from "@angular/common";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
+// import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
+import { ViewAutoQuoteResp } from "&app/agent-modules/models";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-auto",
@@ -30,14 +33,16 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   childQuoteMngquoteBuyAutoPaysummaryComponent: QuoteMngquoteBuyAutoPaysummaryComponent;
 
   checkaccpt = false;
-
+  date: Date;
   quoteAutoSteperForms: FormGroup;
   agentDtls: UserModule;
+  viewAutoQuoteResp: ViewAutoQuoteResp;
 
   constructor(
     private fb: FormBuilder,
     private datepipe: DatePipe,
     private userService: UserService,
+    private quoteservice: QuoteServiceService,
   ) {
     this.handleQuoteAutoForms();
   }
@@ -45,6 +50,10 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
     this.handleQuoteAutoForms();
+    this.date = new Date();
+
+    this.viewAutoQuoteResp =
+      this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
   }
 
   stepperIndexChange(event: number) {
@@ -120,6 +129,22 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       });
     }
   }
+
+  // handleInitialPaySummaryForms() {
+  //   const { contractInfoForms } = this.quoteAutoSteperForms.value;
+  //   const payableamt = Number(contractInfoForms.payableamt);
+  //   const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
+
+  //   this.quoteAutoSteperForms.get("autopaySummaryForms")?.patchValue({
+  //     amtFormControl: this.viewAutoQuoteResp?.totalPayPremium,
+  //     memfeeFormControl: PaymentFees.MEMBERSHIP_FEES,
+  //     totamtFormControl: totalMont.toString(),
+  //     paymntFormControl: this.date,
+  //     offernameFormControl: sessionStorage.getItem("pdtname") || "",
+  //     operatorfee: 0,
+  //     agencycode: this.agentDetails.codedp,
+  //   });
+  // }
 
   handleQuoteAutoForms() {
     this.quoteAutoSteperForms = this.fb.group({

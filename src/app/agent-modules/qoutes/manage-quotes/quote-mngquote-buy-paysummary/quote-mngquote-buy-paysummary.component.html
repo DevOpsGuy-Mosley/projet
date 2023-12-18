@@ -30,10 +30,9 @@
         <mat-label class="color">{{ "amt" | translate }}</mat-label>
         <input
           class="color"
-          #amt
           matInput
-          formControlName="amtFormControl"
-          (ngModelChange)="handleOnchangeAmtMont(amt)" />
+          readonly
+          formControlName="amtFormControl" />
       </mat-form-field>
 
       <mat-form-field
@@ -43,10 +42,9 @@
         <mat-label class="color">{{ "oprte_fee" | translate }}</mat-label>
         <input
           class="color"
-          #memfee
+          readonly
           matInput
-          formControlName="memfeeFormControl"
-          (ngModelChange)="handleOnchangeMemfeeMont(memfee)" />
+          formControlName="memfeeFormControl" />
       </mat-form-field>
     </div>
 
@@ -79,6 +77,7 @@
         <input
           matInput
           type="text"
+          readonly
           placeholder="{{ 'type_here' | translate }}"
           formControlName="agencycodeFormControl" />
       </mat-form-field>
