@@ -82,6 +82,7 @@ export interface Customer {
 export interface TransfertCustomerDTO {
   diapazonId: string;
   idCardType: string;
+  profession: string;
   idNumber: string;
   firstname: string;
   gender: string;

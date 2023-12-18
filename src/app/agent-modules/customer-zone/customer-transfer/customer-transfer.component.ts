@@ -21,6 +21,7 @@ export class CustomerTransferComponent implements OnInit {
 
   filteredOptions: Observable<Agent[]> | undefined;
   isSubmitedLoading = false;
+  isACCepted = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -76,6 +77,10 @@ export class CustomerTransferComponent implements OnInit {
     this.dialogRef.close(CustomerTransferComponent);
   }
 
+  handleChecked(ischecked: boolean) {
+    this.isACCepted = ischecked;
+  }
+
   handleSubmit() {
     const formValues = this.customerTransferForm.value;
     const agentCode = formValues.agentFormName?.codedp;
@@ -96,6 +101,7 @@ export class CustomerTransferComponent implements OnInit {
       agentCode: agentCode ?? "",
       address: this.customer.address ?? "",
       employer: this.customer.employer ?? "",
+      profession: this.customer.profession ?? "",
       matrimonialstatus: this.customer.matrimonialstatus ?? "",
       postalAddress: this.customer.postalAddress ?? "",
       rib: this.customer.rib ?? "",

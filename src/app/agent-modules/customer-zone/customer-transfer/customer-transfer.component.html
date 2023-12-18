@@ -36,7 +36,7 @@
   <div class="m-0 form-group check-box-container">
     <mat-checkbox
       class="check-box"
-      (change)="handleChecked($event)"
+      (change)="handleChecked($event.checked)"
       formControlName="degree"
       >{{ "customer_transfer_warning" | translate }}</mat-checkbox
     >
@@ -48,9 +48,8 @@
     </button>
     <button
       mat-flat-button
-      type="submit"
       [class.spinner]="isSubmitedLoading"
-      [disabled]="customerTransferForm.invalid"
+      *ngIf="!customerTransferForm.invalid && isACCepted"
       (click)="handleSubmit()"
       class="submitbtn">
       {{ "btn_validate" | translate }}

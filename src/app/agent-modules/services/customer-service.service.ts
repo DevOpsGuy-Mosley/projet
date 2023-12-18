@@ -48,28 +48,19 @@ export class CustomerServiceService {
   postCustomer(newCustomer: CustomerDTO) {
     return this.apiService
       ._post(`${this.customerEndpoint}/AddCustomer`, newCustomer)
-      .pipe(
-        map((responses) => responses),
-        shareReplay(),
-      );
+      .pipe(map((responses) => responses));
   }
 
   updateCustomer(newCustomer: CustomerDTO) {
     return this.apiService
       ._put(`${this.customerEndpoint}/UpdateCustomer`, newCustomer)
-      .pipe(
-        map((responses) => responses),
-        shareReplay(),
-      );
+      .pipe(map((responses) => responses));
   }
 
   transfertCustomer(newCustomer: TransfertCustomerDTO) {
     return this.apiService
       ._put(`${this.customerEndpoint}/TransfertCustomer`, newCustomer)
-      .pipe(
-        map((responses) => responses),
-        shareReplay(),
-      );
+      .pipe(map((responses) => responses));
   }
 
   getCustomerDetails(params: CustomerReq) {
