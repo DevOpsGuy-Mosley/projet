@@ -189,66 +189,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
   ngOnInit() {
     this.quoteAutoForms
       .get("autoSubscriptionForms")
-      ?.get("ownershipFormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("insured1FormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("gender1FormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("employment1FormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("fuelFormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("taxFormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("firstuseFormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("noseatFormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("effdate1FormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("contlength1FormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("newvalFormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.get("marktvalFormControl")
-      ?.setValidators([Validators.required]);
-    this.quoteAutoForms.get("autoSubscriptionForms")?.updateValueAndValidity();
-
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
-      ?.valueChanges.subscribe(() => {
-        if (this.quoteAutoForms.get("autoSubscriptionForms")?.valid) {
-          this.inputChanged.emit(true);
-        } else {
-          this.inputChanged.emit(false);
-        }
-      });
-
-    this.quoteAutoForms
-      .get("autoSubscriptionForms")
       ?.valueChanges.subscribe((form) => {
         if (form.newvalFormControl) {
           this.quoteAutoForms.get("autoSubscriptionForms")?.patchValue(
@@ -297,29 +237,29 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("insured1FormControl")
+        ?.get("insuredFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("insured1FormControl")
+        ?.get("insuredFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("gender1FormControl")
+        ?.get("genderFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("gender1FormControl")
+        ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("employment1FormControl")
+        ?.get("employmentFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("employment1FormControl")
+        ?.get("employmentFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -360,20 +300,20 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("effdate1FormControl")
+        ?.get("effdateFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("effdate1FormControl")
+        ?.get("effdateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("contlength1FormControl")
+        ?.get("contlengthFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("contlength1FormControl")
+        ?.get("contlengthFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -392,51 +332,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       this.quoteAutoForms
         .get("autoSubscriptionForms")
         ?.get("marktvalFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("insured2FormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("insured2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("gender2FormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("gender2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("employment2FormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("employment2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("effdate2FormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("effdate2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("contlength2FormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("contlength2FormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -454,62 +349,8 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     } else if (this.quotationselection === "2") {
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("insured2FormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("insured2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("gender2FormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("gender2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("employment2FormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("employment2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("effdate2FormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("effdate2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("contlength2FormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("contlength2FormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("cubcapFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
-        ?.get("cubcapFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        .get("autoSubscriptionForms")
         ?.get("ownershipFormControl")
-        ?.removeValidators([Validators.required]);
+        ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
         ?.get("ownershipFormControl")
@@ -517,29 +358,29 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("insured1FormControl")
+        ?.get("insuredFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("insured1FormControl")
+        ?.get("insuredFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("gender1FormControl")
-        ?.removeValidators([Validators.required]);
+        ?.get("genderFormControl")
+        ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("gender1FormControl")
+        ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("employment1FormControl")
-        ?.removeValidators([Validators.required]);
+        ?.get("employmentFormControl")
+        ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("employment1FormControl")
+        ?.get("employmentFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -580,20 +421,20 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("effdate1FormControl")
-        ?.removeValidators([Validators.required]);
+        ?.get("effdateFormControl")
+        ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("effdate1FormControl")
+        ?.get("effdateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("contlength1FormControl")
-        ?.removeValidators([Validators.required]);
+        ?.get("contlengthFormControl")
+        ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("contlength1FormControl")
+        ?.get("contlengthFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -612,6 +453,33 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       this.quoteAutoForms
         .get("autoSubscriptionForms")
         ?.get("marktvalFormControl")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoForms
+        .get("autoSubscriptionForms")
+        ?.get("inssinceFormControl")
+        ?.removeValidators([Validators.required]);
+      this.quoteAutoForms
+        .get("autoSubscriptionForms")
+        ?.get("inssinceFormControl")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoForms
+        .get("autoSubscriptionForms")
+        ?.get("cubcapFormControl")
+        ?.setValidators([Validators.required]);
+      this.quoteAutoForms
+        .get("autoSubscriptionForms")
+        ?.get("cubcapFormControl")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoForms
+        .get("autoSubscriptionForms")
+        ?.get("accdntFormControl")
+        ?.removeValidators([Validators.required]);
+      this.quoteAutoForms
+        .get("autoSubscriptionForms")
+        ?.get("accdntFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -626,20 +494,20 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     if (this.quotationselection === "1" && this.contractselection === "Yes") {
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("inssince1FormControl")
+        ?.get("inssinceFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("inssince1FormControl")
+        ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("accdnt1FormControl")
+        ?.get("accdntFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("accdnt1FormControl")
+        ?.get("accdntFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -651,20 +519,20 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     ) {
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("inssince1FormControl")
+        ?.get("inssinceFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("inssince1FormControl")
+        ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("accdnt1FormControl")
+        ?.get("accdntFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("accdnt1FormControl")
+        ?.get("accdntFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -678,20 +546,20 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     if (this.quotationselection === "2" && this.insuranceselection === "Yes") {
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("inssince2FormControl")
+        ?.get("inssinceFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("inssince2FormControl")
+        ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("accdnt2FormControl")
+        ?.get("accdntFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("accdnt2FormControl")
+        ?.get("accdntFormControl")
         ?.updateValueAndValidity();
       this.quoteAutoForms
         .get("autoSubscriptionForms")
@@ -702,20 +570,20 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     ) {
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("inssince2FormControl")
+        ?.get("inssinceFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("inssince2FormControl")
+        ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("accdnt2FormControl")
+        ?.get("accdntFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
         .get("autoSubscriptionForms")
-        ?.get("accdnt2FormControl")
+        ?.get("accdntFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -723,147 +591,101 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
         ?.updateValueAndValidity();
     }
   }
-  async onSubmit() {
+
+  onSubmit() {
     const { autoSubscriptionForms } = this.quoteAutoForms.value;
-    if (
-      this.quoteAutoForms.get("autoSubscriptionForms")?.valid &&
-      this.quotationselection === "1"
-    ) {
-      if (autoSubscriptionForms.ownershipFormControl === "Yes") {
-        this.inputsMotor.profession = "COMPANY";
-      } else {
-        this.inputsMotor.profession =
-          autoSubscriptionForms.employment1FormControl;
-      }
-      if (autoSubscriptionForms.insured1FormControl === "Yes") {
-        this.inputsMotor.typeClient = "LAST_CUSTOMER";
 
-        this.inputsMotor.seniority = autoSubscriptionForms.inssince1FormControl;
-      } else {
-        this.inputsMotor.typeClient = "NEW_CUSTOMER";
-        this.inputsMotor.seniority = "ZERO_YEAR";
-      }
-
-      this.inputsMotor.energie = autoSubscriptionForms.fuelFormControl;
-      if (this.inputsMotor.energie === "FUEL") {
-        this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
-        const power = MotorPower[this.iselectedTaxidex];
-        this.inputsMotor.motorPower = power.toString();
-        if (this.iselectedTaxidex === 11) {
-          this.inputsMotor.motorPower = MotorPower.P12_FUEL.toString();
-        }
-      } else {
-        this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
-        const idexx = this.iselectedTaxidex + 13;
-        const power = MotorPower[idexx];
-        this.inputsMotor.motorPower = power.toString();
-        if (this.iselectedTaxidex > 8) {
-          this.inputsMotor.motorPower = MotorPower.PMG10_GASOLINE.toString();
-        }
-      }
-
-      if (
-        autoSubscriptionForms.ownershipFormControl === "Yes" &&
-        autoSubscriptionForms.insured1FormControl === "No"
-      ) {
-        this.inputsMotor.legalQuality = "MORALE";
-      } else if (
-        autoSubscriptionForms.ownershipFormControl === "No" &&
-        autoSubscriptionForms.insured1FormControl === "Yes"
-      ) {
-        this.inputsMotor.legalQuality = "PHYSIQUE";
-      } else if (
-        autoSubscriptionForms.ownershipFormControl === "Yes" &&
-        autoSubscriptionForms.insured1FormControl === "Yes"
-      ) {
-        this.inputsMotor.legalQuality = "MORALE";
-      } else if (
-        autoSubscriptionForms.ownershipFormControl === "No" &&
-        autoSubscriptionForms.insured1FormControl === "No"
-      ) {
-        this.inputsMotor.legalQuality = "PHYSIQUE";
-      } else {
-        this.inputsMotor.legalQuality = "PHYSIQUE";
-      }
-      this.inputsMotor.periodicity =
-        autoSubscriptionForms.contlength1FormControl;
-      this.inputsMotor.numberSeats = autoSubscriptionForms.noseatFormControl;
-
-      const number = Number(
-        autoSubscriptionForms.newvalFormControl.replace(/[^0-9]+/g, ""),
-      );
-      this.inputsMotor.valeurNeuve = number;
-
-      const number2 = Number(
-        autoSubscriptionForms.marktvalFormControl.replace(/[^0-9]+/g, ""),
-      );
-      this.inputsMotor.valeurVenale = number2;
-
-      if (autoSubscriptionForms.accdnt1FormControl === "YES") {
-        this.inputsMotor.authorClaim = autoSubscriptionForms.accdnt1FormControl;
-      } else {
-        this.inputsMotor.authorClaim = "NO";
-      }
-
-      const dmc: Date = autoSubscriptionForms.firstuseFormControl;
-      this.inputsMotor.dmc = this.datepipe.transform(dmc, "dd/MM/yyyy") || "";
-
-      const dtEfective: Date = autoSubscriptionForms.effdate1FormControl;
-      this.inputsMotor.effectiveDate =
-        this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "";
-
-      this.calcInputsMotor.inputsMotor = this.inputsMotor;
-      this.calcInputsMotor.customerEmail =
-        sessionStorage.getItem("getquotecustomeremail") || "";
-
-      (
-        await this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor)
-      ).subscribe(async (data) => {
-        this.underwriterMotor = data;
-        await this.QuoteCalcAutoService.setAutoQuoteCalc(this.underwriterMotor);
-        this.aftersubmit.emit(true);
-      });
+    if (autoSubscriptionForms.ownershipFormControl === "Yes") {
+      this.inputsMotor.profession = "COMPANY";
     } else {
-      if (autoSubscriptionForms.insured1FormControl === "Yes") {
-        this.inputsMotorcycle.typeClient = "LAST_CUSTOMER";
-
-        this.inputsMotorcycle.seniority =
-          autoSubscriptionForms.inssince2FormControl;
-      } else {
-        this.inputsMotorcycle.typeClient = "NEW_CUSTOMER";
-        this.inputsMotorcycle.seniority = "ZERO_YEAR";
-      }
-      this.inputsMotorcycle.periodicity =
-        autoSubscriptionForms.contlength2FormControl;
-      this.inputsMotorcycle.cylinder = autoSubscriptionForms.cubcapFormControl;
-      const dtEfective: Date = autoSubscriptionForms.effdate2FormControl;
-      this.inputsMotorcycle.effectiveDate =
-        this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "";
-      if (autoSubscriptionForms.accdnt1FormControl === "YES") {
-        this.inputsMotorcycle.authorClaim =
-          autoSubscriptionForms.accdnt1FormControl;
-      } else {
-        this.inputsMotorcycle.authorClaim = "NO";
-      }
-
-      this.inputsMotorcycle.profession =
-        autoSubscriptionForms.employment2FormControl;
-      console.log(this.inputsMotorcycle);
-      this.calcInputsMotorcycle.customerEmail =
-        sessionStorage.getItem("getquotecustomeremail") || "";
-      this.calcInputsMotorcycle.inputsMotorcycle = this.inputsMotorcycle;
-      (
-        await this.QuoteCalcAutoService.MotorCycleQuoteCalc(
-          this.calcInputsMotorcycle,
-        )
-      ).subscribe(async (data) => {
-        this.motorcyclequotation = data;
-
-        await this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
-          this.motorcyclequotation,
-        );
-        this.aftersubmit.emit(true);
-      });
+      this.inputsMotor.profession = autoSubscriptionForms.employmentFormControl;
     }
+    if (autoSubscriptionForms.insuredFormControl === "Yes") {
+      this.inputsMotor.typeClient = "LAST_CUSTOMER";
+
+      this.inputsMotor.seniority = autoSubscriptionForms.inssinceFormControl;
+    } else {
+      this.inputsMotor.typeClient = "NEW_CUSTOMER";
+      this.inputsMotor.seniority = "ZERO_YEAR";
+    }
+
+    this.inputsMotor.energie = autoSubscriptionForms.fuelFormControl;
+    if (this.inputsMotor.energie === "FUEL") {
+      this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
+      const power = MotorPower[this.iselectedTaxidex];
+      this.inputsMotor.motorPower = power.toString();
+      if (this.iselectedTaxidex === 11) {
+        this.inputsMotor.motorPower = MotorPower.P12_FUEL.toString();
+      }
+    } else {
+      this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
+      const idexx = this.iselectedTaxidex + 13;
+      const power = MotorPower[idexx];
+      this.inputsMotor.motorPower = power.toString();
+      if (this.iselectedTaxidex > 8) {
+        this.inputsMotor.motorPower = MotorPower.PMG10_GASOLINE.toString();
+      }
+    }
+
+    if (
+      autoSubscriptionForms.ownershipFormControl === "Yes" &&
+      autoSubscriptionForms.insuredFormControl === "No"
+    ) {
+      this.inputsMotor.legalQuality = "MORALE";
+    } else if (
+      autoSubscriptionForms.ownershipFormControl === "No" &&
+      autoSubscriptionForms.insuredFormControl === "Yes"
+    ) {
+      this.inputsMotor.legalQuality = "PHYSIQUE";
+    } else if (
+      autoSubscriptionForms.ownershipFormControl === "Yes" &&
+      autoSubscriptionForms.insuredFormControl === "Yes"
+    ) {
+      this.inputsMotor.legalQuality = "MORALE";
+    } else if (
+      autoSubscriptionForms.ownershipFormControl === "No" &&
+      autoSubscriptionForms.insuredFormControl === "No"
+    ) {
+      this.inputsMotor.legalQuality = "PHYSIQUE";
+    } else {
+      this.inputsMotor.legalQuality = "PHYSIQUE";
+    }
+    this.inputsMotor.periodicity = autoSubscriptionForms.contlengthFormControl;
+    this.inputsMotor.numberSeats = autoSubscriptionForms.noseatFormControl;
+
+    const number = Number(
+      autoSubscriptionForms.newvalFormControl.replace(/[^0-9]+/g, ""),
+    );
+    this.inputsMotor.valeurNeuve = number;
+
+    const number2 = Number(
+      autoSubscriptionForms.marktvalFormControl.replace(/[^0-9]+/g, ""),
+    );
+    this.inputsMotor.valeurVenale = number2;
+
+    if (autoSubscriptionForms.accdntFormControl === "YES") {
+      this.inputsMotor.authorClaim = autoSubscriptionForms.accdntFormControl;
+    } else {
+      this.inputsMotor.authorClaim = "NO";
+    }
+
+    const dmc: Date = autoSubscriptionForms.firstuseFormControl;
+    this.inputsMotor.dmc = this.datepipe.transform(dmc, "dd/MM/yyyy") || "";
+
+    const dtEfective: Date = autoSubscriptionForms.effdateFormControl;
+    this.inputsMotor.effectiveDate =
+      this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "";
+
+    this.calcInputsMotor.inputsMotor = this.inputsMotor;
+    this.calcInputsMotor.customerEmail =
+      sessionStorage.getItem("getquotecustomeremail") || "";
+
+    this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe(
+      (data) => {
+        this.underwriterMotor = data;
+        this.QuoteCalcAutoService.setAutoQuoteCalc(this.underwriterMotor);
+        this.aftersubmit.emit(true);
+      },
+    );
   }
 }

@@ -196,7 +196,7 @@ export class QuoteGetquoteProtectaStepperComponent
       protectaSubscriptionForms: this.fb.group({
         genderFormControl: ["", Validators.required],
         initcontrbtnFormControl: ["", Validators.required],
-        dob1FormControl: ["", Validators.required],
+        dobFormControl: ["", Validators.required],
       }),
 
       protectaViewQuoteForms: this.fb.group({

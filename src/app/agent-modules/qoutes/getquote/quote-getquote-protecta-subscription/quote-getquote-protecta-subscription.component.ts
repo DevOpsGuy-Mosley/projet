@@ -41,7 +41,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
   customdob: string;
   dobcustomer = false;
 
-  dobfounddob1formcontrol = false;
+  dobfounddobFormControl = false;
   lifeQuoteProtectaresp: LifeQuoteProtectaresp;
   dobform: boolean;
 
@@ -75,11 +75,11 @@ export class QuoteGetquoteProtectaSubscriptionComponent
         this.CustomerService.getLeadDob() === null ||
         this.CustomerService.getLeadDob() === ""
       ) {
-        this.dobfounddob1formcontrol = false;
+        this.dobfounddobFormControl = false;
       } else {
-        this.dobfounddob1formcontrol = true;
+        this.dobfounddobFormControl = true;
         this.quoteProtectaForms?.get("protectaSubscriptionFroms")?.patchValue({
-          dob1FormControl: this.customdob,
+          dobFormControl: this.customdob,
         });
       }
     } else if (this.CustomerService.getnavigation === "czone") {
@@ -89,17 +89,17 @@ export class QuoteGetquoteProtectaSubscriptionComponent
           this.customerdob,
           "dd-MM-yyyy",
         ) as string;
-        this.dobfounddob1formcontrol = true;
+        this.dobfounddobFormControl = true;
         this.quoteProtectaForms?.get("protectaSubscriptionFroms")?.patchValue({
-          dob1FormControl: this.customdob,
+          dobFormControl: this.customdob,
         });
       } else {
-        this.dobfounddob1formcontrol = false;
+        this.dobfounddobFormControl = false;
       }
     } else {
-      this.dobfounddob1formcontrol = false;
+      this.dobfounddobFormControl = false;
       this.quoteProtectaForms?.get("protectaSubscriptionFroms")?.patchValue({
-        dob1FormControl: "",
+        dobFormControl: "",
       });
     }
 
@@ -113,7 +113,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
     const genderType =
       protectaSubscriptionFromsVAlue.gender1FormControl === "Male" ? 0 : 1;
 
-    const berthOfDate = protectaSubscriptionFromsVAlue.dob1FormControl;
+    const berthOfDate = protectaSubscriptionFromsVAlue.dobFormControl;
 
     const initcontrbtnFormControl =
       protectaSubscriptionFromsVAlue.initcontrbtnFormControl;
@@ -132,7 +132,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
     const protectaData = {
       agentId: 0,
       genderType: genderType,
-      capital_garanti: initcontrbtnFormControl.replace(/[^0-9]+/g, ""),
+      capital_garanti: Number(initcontrbtnFormControl),
       dob: this.datepipe.transform(berthOfDate, "yyyy-MM-dd") || "",
     };
 

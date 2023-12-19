@@ -6,6 +6,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  TrackByFunction,
   ViewChild,
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
@@ -77,6 +78,29 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   solidasSubscriptionforms: FormGroup;
 
   dobform: boolean;
+
+  annualDeathGrants = [
+    {
+      label: "5 000",
+      value: "116",
+    },
+    {
+      label: "10 000",
+      value: "101",
+    },
+    {
+      label: "15 000",
+      value: "102",
+    },
+    {
+      label: "20 000",
+      value: "103",
+    },
+    {
+      label: "30 000",
+      value: "104",
+    },
+  ];
 
   constructor(
     private CustomerService: CustomerServiceService,
@@ -230,6 +254,8 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         }
       });
   }
+  annualDeathGrantsTrackBy: TrackByFunction<string> = (_, deatGrants) =>
+    deatGrants;
 
   ngOnDestroy() {
     this.CustomerService.setnavigatio("getquote");
