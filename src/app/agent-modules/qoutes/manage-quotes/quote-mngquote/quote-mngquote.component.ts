@@ -46,7 +46,7 @@ import {
 import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
-import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
+// import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -64,7 +64,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
+  quotenewDetailsList: QuoteDetails[] = [];
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -340,7 +340,6 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
 
       this.getCustomerDetail();
     } else if (productCode === ProductCode.AZ_ASSUR_SOLIDAS) {
-      this.router.navigate(["Quotes/ManageQuotes/BuyQuotesSolidas"]);
       this.customerservice
         .getCustomerDetails(this.customerReq)
         .subscribe(async (data: CustomerResp) => {

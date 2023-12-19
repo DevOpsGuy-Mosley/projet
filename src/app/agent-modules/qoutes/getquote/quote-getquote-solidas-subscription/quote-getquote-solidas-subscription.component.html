@@ -148,13 +148,16 @@
         #deathpremium
         matNativeControl
         formControlName="deathFormControl"
-        (valueChange)="onDeathChange(deathpremium.value)"
-        [(ngModel)]="ngPremium">
-        <mat-option class="list_style" value="116">5 000</mat-option>
-        <mat-option class="list_style" value="101">10 000</mat-option>
-        <mat-option class="list_style" value="102">15 000</mat-option>
-        <mat-option class="list_style" value="103">20 000</mat-option>
-        <mat-option class="list_style" value="104">30 000</mat-option>
+        (valueChange)="onDeathChange(deathpremium.value)">
+        <mat-option
+          class="list_style"
+          *ngFor="
+            let annualDeathGrant of annualDeathGrants;
+            trackBy: annualDeathGrantsTrackBy
+          "
+          [value]="annualDeathGrant.value"
+          >{{ annualDeathGrant.label }}</mat-option
+        >
       </mat-select>
       <mat-error
         *ngIf="

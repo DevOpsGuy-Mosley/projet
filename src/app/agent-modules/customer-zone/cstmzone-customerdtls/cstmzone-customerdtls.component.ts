@@ -14,7 +14,7 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { Subject, take, takeUntil } from "rxjs";
 import {
-  CUSTOMER,
+  // CUSTOMER,
   CustomerShareService,
   QuotecustomerquryData,
   UserModule,
@@ -33,7 +33,7 @@ import { DatePipe } from "@angular/common";
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = CUSTOMER;
+  customernewdetails: CustomerDetails[] = [];
 
   loading = true;
   agentDtls: UserModule;
