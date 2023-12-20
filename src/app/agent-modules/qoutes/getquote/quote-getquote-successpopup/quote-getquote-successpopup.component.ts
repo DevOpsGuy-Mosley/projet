@@ -1,3 +1,4 @@
+import { PATH_QUOTES } from "&app/@core/utils";
 import { Component } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
@@ -14,7 +15,7 @@ export class QuoteGetquoteSuccesspopupComponent {
   ) {}
 
   onDone() {
-    this.router.navigate(["Quotes/ManageQuotes"]);
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
     this.dialogRef.close(QuoteGetquoteSuccesspopupComponent);
   }
 }

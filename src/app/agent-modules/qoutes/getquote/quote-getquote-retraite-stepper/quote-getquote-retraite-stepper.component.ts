@@ -10,6 +10,7 @@ import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-condit
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { MatDialog } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-getquote-retraite-stepper",
@@ -90,7 +91,7 @@ export class QuoteGetquoteRetraiteStepperComponent
       detail: detail,
       life: 3000,
     });
-    this.router.navigate(["Quotes/ManageQuotes"]);
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 
   clear() {

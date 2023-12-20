@@ -46,7 +46,8 @@ import {
 import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
-// import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
+import { PATH_QUOTES } from "&app/@core/utils";
+import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -64,7 +65,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = [];
+  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -340,6 +341,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
 
       this.getCustomerDetail();
     } else if (productCode === ProductCode.AZ_ASSUR_SOLIDAS) {
+      this.router.navigate([PATH_QUOTES.buyQuotesSolidas]);
       this.customerservice
         .getCustomerDetails(this.customerReq)
         .subscribe(async (data: CustomerResp) => {
@@ -360,9 +362,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                     "QUOTE_DETAILS",
                     JSON.stringify(this.viewLifeQuoteResp),
                   );
-                  this.router.navigate([
-                    "Quotes/ManageQuotes/BuyQuotesSolidas",
-                  ]);
+                  this.router.navigate([PATH_QUOTES.buyQuotesSolidas]);
                 }
               });
           }
@@ -387,7 +387,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                     "QUOTE_DETAILS",
                     JSON.stringify(this.viewLifeQuoteResp),
                   );
-                  this.router.navigate(["Quotes/ManageQuotes/BuyQuotesEtudes"]);
+                  this.router.navigate([PATH_QUOTES.buyQuotesEtudes]);
                 }
               });
           }
@@ -407,7 +407,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                 if (this.viewapaQuoteResp.apistatus) {
                   this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
                   localStorage.setItem("QUOTE_DETAILS", JSON.stringify(data));
-                  this.router.navigate(["Quotes/ManageQuotes/BuyQuoteApa"]);
+                  this.router.navigate([PATH_QUOTES.buyQuoteApa]);
                 }
               });
           }
@@ -432,7 +432,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                     "QUOTE_DETAILS",
                     JSON.stringify(this.viewLifeQuoteResp),
                   );
-                  this.router.navigate(["Quotes/ManageQuotes/BuyQuotesothrs"]);
+                  this.router.navigate([PATH_QUOTES.buyQuotesothrs]);
                 }
               });
           }
@@ -461,7 +461,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                     "QUOTE_DETAILS",
                     JSON.stringify(this.viewAutoQuoteResp),
                   );
-                  this.router.navigate(["Quotes/ManageQuotes/BuyQuoteAuto"]);
+                  this.router.navigate([PATH_QUOTES.buyQuoteAuto]);
                 }
               });
           }
@@ -491,7 +491,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
                     "QUOTE_DETAILS",
                     JSON.stringify(this.viewAutoQuoteResp),
                   );
-                  this.router.navigate(["Quotes/ManageQuotes/BuyQuoteAuto"]);
+                  this.router.navigate([PATH_QUOTES.buyQuoteAuto]);
                 }
               });
           }
@@ -525,7 +525,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
             "QUOTE_DETAILS",
             JSON.stringify(this.viewprotectaQuoteResp),
           );
-          this.router.navigate(["Quotes/ManageQuotes/BuyQuoteProtecta"]);
+          this.router.navigate([PATH_QUOTES.buyQuoteProtecta]);
         }
       });
   }
@@ -550,7 +550,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           if (this.viewLifeQuoteResp.apistatus) {
             this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
 
-            this.router.navigate(["Quotes/ManageQuotes/ViewEtudes"]);
+            this.router.navigate([PATH_QUOTES.manageQuotesViewEtudes]);
           }
         });
     } else if (productCode == ProductCode.AZ_ASSUR_SOLIDAS) {
@@ -564,7 +564,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
               "QUOTE_DETAILS",
               JSON.stringify(this.viewLifeQuoteResp),
             );
-            this.router.navigate(["Quotes/ManageQuotes/ViewSolidas"]);
+            this.router.navigate([PATH_QUOTES.manageQuotesViewSolidas]);
           }
         });
     } else if (productCode === ProductCode.AZ_ASSUR_RETRAITE) {
@@ -578,7 +578,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
               "QUOTE_DETAILS",
               JSON.stringify(this.viewLifeQuoteResp),
             );
-            this.router.navigate(["Quotes/ManageQuotes/ViewRetraite"]);
+            this.router.navigate([PATH_QUOTES.manageQuotesViewRetraite]);
           }
         });
     } else if (productCode === ProductCode.AZ_ASSURE_PROTECT) {
@@ -590,7 +590,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
             this.quoteservice.setProtectaQuoteDetails(
               this.viewprotectaQuoteResp,
             );
-            this.router.navigate(["Quotes/ManageQuotes/ViewProtecta"]);
+            this.router.navigate([PATH_QUOTES.manageQuotesViewProtecta]);
           }
         });
     } else if (productCode === ProductCode.AZ_ASSUR_APA) {
@@ -600,7 +600,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           this.viewapaQuoteResp = data;
           if (this.viewapaQuoteResp.apistatus) {
             this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
-            this.router.navigate(["Quotes/ManageQuotes/ViewApa"]);
+            this.router.navigate([PATH_QUOTES.manageQuotesViewApa]);
           }
         });
     } else if (productCode === ProductCode.AZ_ASSUR_AUTO) {
@@ -610,7 +610,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           this.viewAutoQuoteResp = data;
           if (this.viewAutoQuoteResp.apistatus) {
             this.quoteservice.setAutoQuoteDetails(this.viewAutoQuoteResp);
-            this.router.navigate(["Quotes/ManageQuotes/ViewAuto"]);
+            this.router.navigate([PATH_QUOTES.manageQuotesViewAuto]);
           }
         });
     } else if (productCode === ProductCode.AZ_ASSUR_MOTOR) {
@@ -622,7 +622,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
             this.quoteservice.setMotorQuoteDetails(
               this.viewMotorcycleQuoteResp,
             );
-            this.router.navigate(["Quotes/ManageQuotes/ViewMotor"]);
+            this.router.navigate([PATH_QUOTES.manageQuotesViewMotor]);
           }
         });
     }

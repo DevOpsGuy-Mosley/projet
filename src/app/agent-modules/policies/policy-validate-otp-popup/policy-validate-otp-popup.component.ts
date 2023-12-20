@@ -1,4 +1,5 @@
 import { UserService } from "&app/@core/services/user-service";
+import { PATH_PLOLICIES } from "&app/@core/utils";
 import { UserModule } from "&app/@shares";
 import {
   PolicyotpvalidateReq,
@@ -104,13 +105,13 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
                     this.profilePolicyResp.policyType.toString() ===
                     LifeNonlife.life.toString()
                   ) {
-                    this.router.navigate(["/Policies/ManagePolicyViewLife"]);
+                    this.router.navigate([PATH_PLOLICIES.managePolicyViewLife]);
                     this.dialog.closeAll();
                   } else if (
                     this.profilePolicyResp.policyType.toString() ===
                     LifeNonlife.nonlife.toString()
                   ) {
-                    this.router.navigate(["/Policies/ManagePolicyViewNonLife"]);
+                    this.router.navigate([PATH_PLOLICIES.managePolicyViewLife]);
                     this.dialog.closeAll();
                   }
                 }

@@ -5,6 +5,7 @@ import { ProductShare } from "../../../models/commonDS";
 import { ProductBrochureShareComponent } from "../../product-brochure-share/product-brochure-share.component";
 import { ProductBrochureViewAzsolidasPopuponeComponent } from "../product-brochure-view-azsolidas-popupone/product-brochure-view-azsolidas-popupone.component";
 import { BrochureShareServiceService } from "../../../services/brochure-share-service.service";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-product-brochure-view-azsolidas",
@@ -42,7 +43,7 @@ export class ProductBrochureViewAzsolidasComponent {
   }
 
   onGetQuote() {
-    this.router.navigate(["Quotes/GetQuote/quote-getquote-solidas"]);
+    this.router.navigate([PATH_QUOTES.quoteGetquoteSolidas]);
   }
   onClick() {
     this.dialog.open(ProductBrochureViewAzsolidasPopuponeComponent);

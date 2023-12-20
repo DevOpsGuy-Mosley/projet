@@ -24,6 +24,7 @@ import { CountriesService } from "&app/agent-modules/services/countries.service"
 import { CountryModel } from "&app/agent-modules/models/country.model";
 import { CustomerTransferComponent } from "../customer-transfer/customer-transfer.component";
 import { DatePipe } from "@angular/common";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-cstmzone-customerdtls",
@@ -104,7 +105,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.customerShareService.setCustomer(customerData);
     this.CustomerService.setnavigatio("czone");
     this.CustomerService.setDob(dateofBirth as string);
-    this.router.navigate(["Quotes/GetQuote"]);
+    this.router.navigate([PATH_QUOTES.getQuote]);
   }
 
   onEditeCustomer(customerData?: CustomerDetails) {

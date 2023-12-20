@@ -1,3 +1,4 @@
+import { PATH_QUOTES } from "&app/@core/utils";
 import { Component, OnInit } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
@@ -23,6 +24,6 @@ export class QuoteMngquoteBuySuccessmsgComponent implements OnInit {
 
   onDone() {
     this.dialogRef.close(QuoteMngquoteBuySuccessmsgComponent);
-    this.router.navigate(["Quotes/ManageQuotes"]);
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 }

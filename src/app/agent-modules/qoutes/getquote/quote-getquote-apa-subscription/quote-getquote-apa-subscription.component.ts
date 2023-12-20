@@ -19,6 +19,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { StandartDialogComponent } from "../standart-dialog/standart-dialog.component";
 import { handleMedicalExpensesCaculate } from "&app/@core/utils/handleMedicalExpensesCaculate";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-getquote-apa-subscription",
@@ -175,7 +176,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
       dialogRef.afterClosed().subscribe((result) => {
         if (result) {
-          this.router.navigate(["/Quotes/GetQuote"]);
+          this.router.navigate([PATH_QUOTES.getQuote]);
         } else {
           this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
             prosportFormControl: "No",
@@ -374,7 +375,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       });
       dialogRef.afterClosed().subscribe((result) => {
         if (result) {
-          this.router.navigate(["/Quotes/GetQuote"]);
+          this.router.navigate([PATH_QUOTES.getQuote]);
         } else {
           this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
             prosportFormControl: "No",

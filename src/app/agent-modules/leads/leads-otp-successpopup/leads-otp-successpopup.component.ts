@@ -1,3 +1,4 @@
+import { PATH_QUOTES } from "&app/@core/utils";
 import { Component } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
@@ -14,7 +15,7 @@ export class LeadsOtpSuccesspopupComponent {
   ) {}
 
   onDone() {
-    this.router.navigate(["Quotes/GetQuote"]);
+    this.router.navigate([PATH_QUOTES.getQuote]);
     this.dialogRef.close(LeadsOtpSuccesspopupComponent);
     // this.leadConvertInfoReq.leadID=this.leadsservice.getLeadID();
     // this.leadConvertInfoReq.phoneNumber=this.leadsservice.getphoneno();

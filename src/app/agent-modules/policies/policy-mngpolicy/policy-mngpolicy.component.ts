@@ -24,6 +24,7 @@ import { Table } from "primeng/table";
 import { POLICIES } from "&app/@shares/fakeData/policy-fake";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
+import { PATH_PLOLICIES } from "&app/@core/utils";
 
 @Component({
   selector: "app-policy-mngpolicy",
@@ -226,19 +227,19 @@ export class PolicyMngpolicyComponent implements OnInit {
             this.profilePolicyResp.policyType.toString() ===
             LifeNonlife.life.toString()
           ) {
-            this.router.navigate(["/Policies/ManagePolicyViewLife"]);
+            this.router.navigate([PATH_PLOLICIES.managePolicyViewLife]);
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
             policyDetailsList.productname === "AZ APA"
           ) {
-            this.router.navigate(["/Policies/ManagePolicyViewAPA"]);
+            this.router.navigate([PATH_PLOLICIES.managePolicyViewAPA]);
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
             policyDetailsList.productname === "AZ Assurance Auto"
           ) {
-            this.router.navigate(["/Policies/ManagePolicyViewAuto"]);
+            this.router.navigate([PATH_PLOLICIES.managePolicyViewAuto]);
           }
         }
       });
@@ -285,15 +286,21 @@ export class PolicyMngpolicyComponent implements OnInit {
           );
           if (this.profilePolicyResp.policyType === LifeNonlife.life) {
             if (code === "91" || code === "12" || code === "92") {
-              this.router.navigate(["Policies/ManagePolicyInitiateClaimLife"]);
+              this.router.navigate([
+                PATH_PLOLICIES.managePolicyInitiateClaimLife,
+              ]);
             }
           } else if (
             this.profilePolicyResp.policyType === LifeNonlife.nonlife
           ) {
             if (product === "AZ APA") {
-              this.router.navigate(["Policies/ManagePolicyInitiateClaimApa"]);
+              this.router.navigate([
+                PATH_PLOLICIES.managePolicyInitiateClaimApa,
+              ]);
             } else if (product === "AZ Assurance Auto") {
-              this.router.navigate(["Policies/ManagePolicyInitiateClaimAuto"]);
+              this.router.navigate([
+                PATH_PLOLICIES.managePolicyInitiateClaimAuto,
+              ]);
             }
           }
         }

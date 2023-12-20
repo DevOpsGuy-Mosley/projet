@@ -9,6 +9,7 @@ import {
   ClaimsListParam,
 } from "../../models/InfoServiceDS";
 import { InfoserviceServiceService } from "../../services/infoservice-service.service";
+import { PATH_CLAIMS } from "&app/@core/utils";
 
 @Component({
   selector: "app-claim-mngclaim",
@@ -45,7 +46,7 @@ export class ClaimMngclaimComponent implements OnInit {
   }
 
   onView() {
-    this.router.navigate(["Claims/ManageClaimsView"]);
+    this.router.navigate([PATH_CLAIMS.manageClaimsView]);
   }
 
   onClickSearch() {

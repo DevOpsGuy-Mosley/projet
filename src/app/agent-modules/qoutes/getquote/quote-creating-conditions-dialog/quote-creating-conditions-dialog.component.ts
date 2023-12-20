@@ -1,5 +1,5 @@
 import { UserService } from "&app/@core/services/user-service";
-import { TranslationService } from "&app/@core/utils";
+import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { CUSTOMER, CustomerShareService } from "&app/@shares";
 import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
 import { CustomerInfos, UserModule } from "&app/@shares/models/user-modules";
@@ -102,7 +102,7 @@ export class QuoteCreatingConditionsDialogComponent
 
   onDialogClose() {
     this.dialogRef.close();
-    this.router.navigate(["Quotes/GetQuote"]);
+    this.router.navigate([PATH_QUOTES.getQuote]);
   }
 
   trackByList(index: number) {

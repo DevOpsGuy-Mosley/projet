@@ -1,3 +1,4 @@
+import { PATH_PLOLICIES } from "&app/@core/utils";
 import { Component } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
@@ -14,7 +15,7 @@ export class PolicyMngpolicyViewSucesspopupComponent {
   ) {}
 
   onDone() {
-    this.router.navigate(["/Policies/ManagePolicies"]);
+    this.router.navigate([PATH_PLOLICIES.managePolicies]);
     this.dialogRef.close(PolicyMngpolicyViewSucesspopupComponent);
   }
 }
