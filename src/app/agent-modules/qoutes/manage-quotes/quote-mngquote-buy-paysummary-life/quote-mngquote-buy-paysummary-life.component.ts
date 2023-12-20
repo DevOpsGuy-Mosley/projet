@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";

@@ -11,6 +11,7 @@ import {
 } from "&app/agent-modules/models/LeadsDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-leads-otp-popup",
@@ -77,7 +78,7 @@ export class LeadsOtpPopupComponent {
                 this.CustomerService.setnavigatio("lead");
                 this.CustomerService.setLeadDob(this.leadConvertInfoResp.dob);
                 this.dialogRef.close(LeadsOtpPopupComponent);
-                this.router.navigate(["Quotes/GetQuote"]);
+                this.router.navigate([PATH_QUOTES.getQuote]);
               }
             },
             error: (err) => {

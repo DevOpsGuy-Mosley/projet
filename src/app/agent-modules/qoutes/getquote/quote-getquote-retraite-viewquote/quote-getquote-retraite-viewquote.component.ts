@@ -1,3 +1,4 @@
+import { PATH_QUOTES } from "&app/@core/utils";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import {
   AZAssurProductQouteCalcs,
@@ -565,7 +566,7 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
       detail: detail,
       life: 3000,
     });
-    this.router.navigate(["Quotes/ManageQuotes"]);
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 
   clear() {

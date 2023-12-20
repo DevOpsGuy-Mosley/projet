@@ -1,3 +1,4 @@
+import { PATH_QUOTES } from "&app/@core/utils";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, OnInit } from "@angular/core";
 import { MatDialogRef } from "@angular/material/dialog";
@@ -24,6 +25,6 @@ export class QuoteMngquoteLifeconcludepopupComponent implements OnInit {
 
   onDone() {
     this.dialogRef.close(QuoteMngquoteLifeconcludepopupComponent);
-    this.router.navigate(["Quotes/ManageQuotes"]);
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 }

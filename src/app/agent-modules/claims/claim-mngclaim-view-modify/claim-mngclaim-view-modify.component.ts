@@ -1,3 +1,4 @@
+import { PATH_CLAIMS } from "&app/@core/utils";
 import { Component } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
@@ -30,6 +31,6 @@ export class ClaimMngclaimViewModifyComponent {
   });
 
   onBack() {
-    this.router.navigate(["Claims/ManageClaims"]);
+    this.router.navigate([PATH_CLAIMS.manageClaims]);
   }
 }

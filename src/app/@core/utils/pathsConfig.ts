@@ -4,6 +4,9 @@ const ROOTS_AUTH = "/Auth";
 const ROOTS_DASHBOARD = "Dashboard";
 const ROOTS_ADMIN = "Admin";
 const ROOTS_AGENT_CORNER = "AgentCorner";
+const ROOTS_CLAIMS = "Claims";
+const ROOTS_QUOTES = "Quotes";
+const ROOTS_POLICIES = "Policies";
 
 export function dynamicPath(root = "Dashboard") {
   const lang = localStorage.getItem("lang") || "fr";
@@ -31,4 +34,62 @@ export const PATH_ANGENT_CORNER = {
   paymentCollection: path(ROOTS_AGENT_CORNER, "/PaymentCollection"),
   manageNotifications: path(ROOTS_AGENT_CORNER, "/ManageNotifications"),
   customerMeetings: path(ROOTS_AGENT_CORNER, "/CustomerMeetings"),
+};
+
+export const PATH_CLAIMS = {
+  root: ROOTS_CLAIMS,
+  manageClaimsView: path(ROOTS_CLAIMS, "/ManageClaimsView"),
+  manageClaimsViewModify: path(ROOTS_CLAIMS, "/ManageClaimsViewModify"),
+  manageClaims: path(ROOTS_CLAIMS, "/ManageClaims"),
+};
+
+export const PATH_QUOTES = {
+  root: ROOTS_QUOTES,
+  getQuote: path(ROOTS_QUOTES, "/GetQuote"),
+  manageQuotes: path(ROOTS_QUOTES, "/ManageQuotes"),
+  quoteGetquoteApa: path(ROOTS_QUOTES, "/GetQuote/quote-getquote-apa"),
+  quoteGetquoteAuto: path(ROOTS_QUOTES, "/GetQuote/quote-getquote-auto"),
+  quoteGetquoteEtudes: path(ROOTS_QUOTES, "/GetQuote/quote-getquote-etudes"),
+  quoteGetquoteProtecta: path(
+    ROOTS_QUOTES,
+    "/GetQuote/quote-getquote-protecta",
+  ),
+  quoteGetquoteRetraite: path(
+    ROOTS_QUOTES,
+    "/GetQuote/quote-getquote-retraite",
+  ),
+  quoteGetquoteSolidas: path(ROOTS_QUOTES, "/GetQuote/quote-getquote-solidas"),
+  buyQuotesEtudes: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuotesEtudes"),
+  buyQuoteApa: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuoteApa"),
+  buyQuotesothrs: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuotesothrs"),
+  buyQuoteAuto: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuoteAuto"),
+  buyQuotesSolidas: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuotesSolidas"),
+  buyQuoteProtecta: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuoteProtecta"),
+  manageQuotesViewEtudes: path(ROOTS_QUOTES, "/ManageQuotes/ViewEtudes"),
+  manageQuotesViewSolidas: path(ROOTS_QUOTES, "/ManageQuotes/ViewSolidas"),
+  manageQuotesViewRetraite: path(ROOTS_QUOTES, "/ManageQuotes/ViewRetraite"),
+  manageQuotesViewProtecta: path(ROOTS_QUOTES, "/ManageQuotes/ViewProtecta"),
+  manageQuotesViewApa: path(ROOTS_QUOTES, "/ManageQuotes/ViewApa"),
+  manageQuotesViewAuto: path(ROOTS_QUOTES, "/ManageQuotes/ViewAuto"),
+  manageQuotesViewMotor: path(ROOTS_QUOTES, "/ManageQuotes/ViewMotor"),
+};
+
+export const PATH_PLOLICIES = {
+  root: ROOTS_POLICIES,
+  managePolicyInitiateClaimLife: path(
+    ROOTS_POLICIES,
+    "/ManagePolicyInitiateClaimLife",
+  ),
+  managePolicies: path(ROOTS_POLICIES, "/ManagePolicies"),
+  managePolicyInitiateClaimApa: path(
+    ROOTS_POLICIES,
+    "/ManagePolicyInitiateClaimApa",
+  ),
+  managePolicyInitiateClaimAuto: path(
+    ROOTS_POLICIES,
+    "/ManagePolicyInitiateClaimAuto",
+  ),
+  managePolicyViewLife: path(ROOTS_POLICIES, "/ManagePolicyViewLife"),
+  managePolicyViewAPA: path(ROOTS_POLICIES, "/ManagePolicyViewAPA"),
+  managePolicyViewAuto: path(ROOTS_POLICIES, "/ManagePolicyViewAuto"),
 };

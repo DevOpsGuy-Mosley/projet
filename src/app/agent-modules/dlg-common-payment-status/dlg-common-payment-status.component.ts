@@ -8,6 +8,7 @@ import {
   GetSycapaycontentReq,
 } from "../models/subscriptionDS";
 import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-dlg-common-payment-status",
@@ -68,6 +69,6 @@ export class DlgCommonPaymentStatusComponent implements OnInit {
 
   onDone() {
     this.dialogRef.close(DlgCommonPaymentStatusComponent);
-    this.router.navigate(["Quotes/ManageQuotes"]);
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 }

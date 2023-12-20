@@ -4,6 +4,7 @@ import { Router } from "@angular/router";
 import { ProductShare } from "../../../models/commonDS";
 import { ProductBrochureShareComponent } from "../../product-brochure-share/product-brochure-share.component";
 import { BrochureShareServiceService } from "../../../services/brochure-share-service.service";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-product-brochure-view-azauto",
@@ -24,7 +25,7 @@ export class ProductBrochureViewAzautoComponent {
   ) {}
 
   onGetQuote() {
-    this.router.navigate(["Quotes/GetQuote/quote-getquote-auto"]);
+    this.router.navigate([PATH_QUOTES.quoteGetquoteAuto]);
   }
 
   onShare(name: string, code: string) {
