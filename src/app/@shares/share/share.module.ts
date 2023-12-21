@@ -47,6 +47,7 @@ import { MatChipsModule } from "@angular/material/chips";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { ThousandsSeparatorDirective } from "&app/@core/directives/thousands-separator.directive";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
+import { Error400PagesComponent } from "../components/error400-pages/error400-pages.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -111,6 +112,7 @@ export const TRANSLATE_MODULES = [
 const COMPONENTS_MODULES = [
   Error500PagesComponent,
   ThousandsSeparatorDirective,
+  Error400PagesComponent,
   // NavbarComponent,
   // HeaderbarComponent,
   // DlgCommonPaymentComponent,

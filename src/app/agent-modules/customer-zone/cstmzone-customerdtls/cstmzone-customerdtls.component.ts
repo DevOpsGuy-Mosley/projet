@@ -14,7 +14,7 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { Subject, take, takeUntil } from "rxjs";
 import {
-  CUSTOMER,
+  // CUSTOMER,
   CustomerShareService,
   QuotecustomerquryData,
   UserModule,
@@ -34,7 +34,7 @@ import { PATH_QUOTES } from "&app/@core/utils";
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = CUSTOMER;
+  customernewdetails: CustomerDetails[] = [];
 
   loading = false;
   agentDtls: UserModule;
@@ -149,7 +149,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   fnTableRecord(event: { filteredValue: string }) {
     if (this.searchinput.length > 0) {
       const succssmesage = event.filteredValue.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage); // count of displayed rows
+      this.showTopCenter("success", "Success", succssmesage);
     }
   }
 

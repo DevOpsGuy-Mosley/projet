@@ -4,7 +4,7 @@ import {
   TransfertCustomerDTO,
 } from "../models/AgentPoliciesDS";
 import { CustomerReq, CustomerResp } from "../models/CustomerDS";
-import { BehaviorSubject, Observable, map, shareReplay, tap } from "rxjs";
+import { BehaviorSubject, Observable, map, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { CustomerDTO } from "&app/@shares/models/customer";
 

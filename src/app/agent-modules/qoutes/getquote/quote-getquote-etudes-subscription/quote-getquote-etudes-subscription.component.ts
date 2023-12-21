@@ -475,7 +475,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       ?.get("monthlycontrbtnFormControl")
       ?.updateValueAndValidity();
 
-    if (this.subscriptionEtudesForms?.valid && !this.isTermSavings) {
+    if (!this.isTermSavings) {
       this.lifeQuoteCalcinputsobj.subscriptionType = 0;
 
       if (this.subscriptionEtudesForms?.value.genderFormControl === "Female") {
@@ -575,7 +575,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         this.subscriptionEtudesForms?.value.contrbtndateFormControl;
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.contributionStartDate =
         this.datepipe.transform(contributionStartDate, "yyyy-MM-dd") || "";
-    } else if (this.subscriptionEtudesForms?.valid && this.isTermSavings) {
+    } else if (this.isTermSavings) {
       this.lifeQuoteCalcinputsobj.subscriptionType = 1;
       if (this.subscriptionEtudesForms?.value.genderFormControl === "Female") {
         this.lifeQuoteCalcinputsobj.gender = 1;

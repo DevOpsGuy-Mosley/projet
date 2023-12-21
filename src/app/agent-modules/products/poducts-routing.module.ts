@@ -9,7 +9,7 @@ const routes: Routes = [
     path: "",
     component: ProductsComponent,
     children: [
-      { path: "", redirectTo: "/Brochureware", pathMatch: "full" },
+      { path: "", redirectTo: "/Products/Brochureware", pathMatch: "full" },
       {
         path: "Brochureware",
         loadChildren: () =>

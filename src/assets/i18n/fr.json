@@ -1143,5 +1143,7 @@
   "422_error_message": "Requête non traitable!",
   "500_error_message": "Le serveur a rencontré une situation inattendue qui l'a empêché de répondre à la demande!",
   "504_error_message": "Erreur serveur",
-  "Capital_percentage_warning": "Le Pourcentage du capitale à verser doit etre inferieur ou égale à 100 "
+  "Capital_percentage_warning": "Le Pourcentage du capitale à verser doit etre inferieur ou égale à 100 ",
+  "error_400_massage": "La page que vous recherchez n'est pas ici.",
+  "home_page": "Accueil"
 }

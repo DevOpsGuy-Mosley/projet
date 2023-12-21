@@ -1147,5 +1147,7 @@
   "422_error_message": "Unprocessable Content.",
   "500_error_message": "Internal Server Error",
   "504_error_message": "Gateway Timeout",
-  "Capital_percentage_warning": "Percentage of capital to be paid must be less than or equal to 100"
+  "Capital_percentage_warning": "Percentage of capital to be paid must be less than or equal to 100",
+  "error_400_massage": "The Page you're looking for isn't here.",
+  "home_page": "Home"
 }
