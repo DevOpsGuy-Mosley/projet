@@ -35,6 +35,7 @@
         dataKey="id"
         [rows]="25"
         [value]="leadsAllnewList"
+        [loading]="leadsAllnewList.length === 0"
         [showCurrentPageReport]="true"
         [paginator]="true"
         [globalFilterFields]="[

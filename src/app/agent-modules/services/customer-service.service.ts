@@ -37,7 +37,6 @@ export class CustomerServiceService {
       .pipe(
         map((response) => response),
         tap((customers) => this.customersSuject.next(customers)),
-        shareReplay(),
       );
   }
 

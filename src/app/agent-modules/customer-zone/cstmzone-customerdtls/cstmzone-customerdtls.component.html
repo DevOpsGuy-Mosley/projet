@@ -29,6 +29,7 @@
         [rows]="25"
         [showCurrentPageReport]="true"
         [paginator]="true"
+        [loading]="loading || customernewdetails.length === 0"
         [globalFilterFields]="['firstname', 'lastname', 'email', 'phone']"
         (onFilter)="fnTableRecord($event)">
         <ng-template pTemplate="caption">

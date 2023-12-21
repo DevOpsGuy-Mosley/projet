@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { CstmzoneCustomerdtlsAddcustComponent } from "../cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
 import { Router } from "@angular/router";
@@ -14,7 +14,7 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { Subject, take, takeUntil } from "rxjs";
 import {
-  // CUSTOMER,
+  CUSTOMER,
   CustomerShareService,
   QuotecustomerquryData,
   UserModule,
@@ -34,9 +34,9 @@ import { PATH_QUOTES } from "&app/@core/utils";
 })
 export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
-  customernewdetails: CustomerDetails[] = [];
+  customernewdetails: CustomerDetails[] = CUSTOMER;
 
-  loading = true;
+  loading = false;
   agentDtls: UserModule;
 
   datavisibilty = false;
@@ -69,8 +69,9 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   }
 
   getCustomer() {
+    this.loading = true;
     this.CustomerService.getCustomers()
-      .pipe(take(1), takeUntil(this.unsubscribe))
+      .pipe(take(2), takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
         this.customerdetails = data;
         this.customerdetails = this.customerdetails.sort((x) => {
@@ -78,6 +79,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
         });
         this.customerdetails = this.customerdetails.reverse();
         this.customernewdetails = this.customerdetails;
+        this.loading = false;
       });
   }
 
@@ -109,29 +111,38 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   }
 
   onEditeCustomer(customerData?: CustomerDetails) {
+    let dialogRef: MatDialogRef<unknown>;
     if (customerData?.idDiapazon) {
-      this.dialog.open(CstmzoneCustomerdtlsAddcustComponent, {
+      dialogRef = this.dialog.open(CstmzoneCustomerdtlsAddcustComponent, {
         data: customerData,
       });
     } else {
-      this.dialog.open(CstmzoneCustomerdtlsAddcustComponent);
+      dialogRef = this.dialog.open(CstmzoneCustomerdtlsAddcustComponent);
     }
+
+    dialogRef.afterClosed().subscribe(() => {
+      console.log("afte close edit dialogue");
+      this.getCustomer();
+    });
   }
 
   fnInputSerach(value: string) {
     this.searchinput = value;
     if (value.length > 0) {
+      this.loading = true;
       this.datavisibilty = true;
       if (this.customerdetails.length === 0) {
         this.CustomerService.getCustomersByStore().subscribe(async (data) => {
           this.customerdetails = data;
           this.customernewdetails = this.customerdetails;
+          this.loading = false;
         });
       } else {
         this.customernewdetails = this.customerdetails;
       }
     } else if (value.length === 0) {
       this.datavisibilty = false;
+      this.loading = false;
     }
   }
 
@@ -168,20 +179,23 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     if (d) {
       table.reset();
       this.visibility = d;
-      // this.customernewdetails = this.customerdetails;
       const succssmesage = this.customernewdetails.length + " Records Found ";
       this.showTopCenter("success", "Success", succssmesage);
     } else {
       this.visibility = d;
-      // this.customernewdetails = [];
     }
     this.datavisibilty = d;
   }
 
   handleTransfar(customer: Customer) {
-    this.dialog.open(CustomerTransferComponent, {
+    const dialogRef = this.dialog.open(CustomerTransferComponent, {
       data: customer,
       width: "35%",
+    });
+
+    dialogRef.afterClosed().subscribe(() => {
+      console.log("afte close transfert dialogue");
+      this.getCustomer();
     });
   }
 
