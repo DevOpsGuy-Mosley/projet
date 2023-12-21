@@ -61,7 +61,9 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
         const arrurl = url.split("/");
         this.items = [{ label: this.translate.instant(arrurl[3]) }];
         for (let i = 4; i < arrurl.length; i++) {
-          this.items.push({ label: this.translate.instant(arrurl[i]) });
+          this.items.push({
+            label: this.translate.instant(arrurl[i]),
+          });
         }
       });
 
@@ -108,5 +110,31 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
         this.navService.changeMessage("hidden");
       }
     }
+  }
+
+  itemClick(event: { item: { label: string | undefined } }, items: MenuItem[]) {
+    const url = window.location.href;
+    const arrurl = url.split("/");
+    let navigateToUrl = "";
+    let concatedCount = 0;
+    const itermUrl = (items || []).map((item) =>
+      Object.assign({}, item, {
+        routerLinkActiveOptions: { exact: true },
+      }),
+    );
+
+    itermUrl.forEach((element, index) => {
+      if (element.label === event.item.label) {
+        for (let i = 3; i < arrurl.length; i++) {
+          if (index > concatedCount) {
+            navigateToUrl = `${navigateToUrl.concat(arrurl[i])}/`;
+          } else if (index === concatedCount) {
+            navigateToUrl = `${navigateToUrl.concat(arrurl[i])}`;
+          }
+          concatedCount += 1;
+        }
+      }
+    });
+    this.router.navigate([navigateToUrl]);
   }
 }

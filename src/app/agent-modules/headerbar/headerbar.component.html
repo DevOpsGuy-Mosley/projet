@@ -17,7 +17,10 @@
       <p-button styleClass="p-px-3" (click)="toggleSideBar()">
         <img src="assets/images/menu_icon.svg" />
       </p-button>
-      <p-breadcrumb [model]="items" class="breadcrumb"></p-breadcrumb>
+      <p-breadcrumb
+        [model]="items"
+        (onItemClick)="itemClick($event, items)"
+        class="breadcrumb"></p-breadcrumb>
     </div>
 
     <div
