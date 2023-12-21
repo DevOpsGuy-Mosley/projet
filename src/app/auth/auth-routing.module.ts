@@ -7,7 +7,7 @@ const routes: Routes = [
   {
     path: "",
     children: [
-      { path: "", redirectTo: "/Login", pathMatch: "full" },
+      { path: "", redirectTo: "/Auth/Login", pathMatch: "full" },
       {
         path: "Login",
         component: AgentLoginComponent,

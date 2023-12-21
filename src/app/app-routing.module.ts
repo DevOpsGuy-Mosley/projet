@@ -14,7 +14,7 @@ const routes: Routes = [
     path: "Auth",
     loadChildren: () => import("./auth/auth.module").then((m) => m.AuthModule),
   },
-  { path: "**", redirectTo: "", pathMatch: "full" },
+  { path: "**", redirectTo: "/Auth/Login", pathMatch: "full" },
 ];
 
 @NgModule({
