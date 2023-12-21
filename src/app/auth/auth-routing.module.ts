@@ -7,7 +7,6 @@ const routes: Routes = [
   {
     path: "",
     children: [
-      { path: "", redirectTo: "/Login", pathMatch: "full" },
       {
         path: "Login",
         component: AgentLoginComponent,
@@ -16,7 +15,6 @@ const routes: Routes = [
         path: "ActivateAccount",
         component: AgentLoginActvtacntComponent,
       },
-      { path: "**", component: AgentLoginComponent },
     ],
   },
 ];
