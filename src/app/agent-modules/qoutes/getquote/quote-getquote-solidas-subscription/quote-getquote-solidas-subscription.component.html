@@ -55,6 +55,7 @@
       <mat-label>{{ "intl_contbn" | translate }}</mat-label>
       <input
         matInput
+        appThousandsSeparator
         required
         placeholder="{{ 'type_here' | translate }}"
         formControlName="initcontrbtnFormControl" />
@@ -221,6 +222,7 @@
       <mat-label>{{ "curent_contbn" | translate }}</mat-label>
       <input
         matInput
+        appThousandsSeparator
         placeholder="{{ 'type_here' | translate }}"
         formControlName="currentcontrbtnFormControl" />
       <mat-error
@@ -247,6 +249,7 @@
       <mat-label>{{ "nw_contbn" | translate }}</mat-label>
       <input
         matInput
+        appThousandsSeparator
         #mincontbn
         placeholder="{{ 'type_here' | translate }}"
         formControlName="newcontrbtnFormControl"

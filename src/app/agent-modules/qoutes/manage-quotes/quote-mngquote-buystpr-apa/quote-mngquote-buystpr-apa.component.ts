@@ -241,5 +241,6 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     sessionStorage.removeItem("arbenificiary");
     sessionStorage.removeItem("buyapa");
     sessionStorage.removeItem("setornot");
+    sessionStorage.removeItem("percentMax");
   }
 }

@@ -40,14 +40,15 @@ import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 import { RouterModule } from "@angular/router";
 
 import { TableModule } from "primeng/table";
-import { Error500PagesComponent } from "../components/error500-pages/error500-pages.component";
+import { Error500PagesComponent } from "./components/error500-pages/error500-pages.component";
 import { UniversalApiInterceptorService } from "&app/@core/interceptors/universalApiInterceptor/universal-api-interceptor.service";
 import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
 import { MatChipsModule } from "@angular/material/chips";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { ThousandsSeparatorDirective } from "&app/@core/directives/thousands-separator.directive";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
-import { Error400PagesComponent } from "../components/error400-pages/error400-pages.component";
+import { Error400PagesComponent } from "./components/error400-pages/error400-pages.component";
+import { FootersComponent } from "./components/footers/footers.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -113,6 +114,7 @@ const COMPONENTS_MODULES = [
   Error500PagesComponent,
   ThousandsSeparatorDirective,
   Error400PagesComponent,
+  FootersComponent,
   // NavbarComponent,
   // HeaderbarComponent,
   // DlgCommonPaymentComponent,

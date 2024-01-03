@@ -123,8 +123,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe((products) => {
-        const { funerale, saving } = products.directProducts;
-        this.productsList = [...funerale, ...saving];
+        const { funeral, saving } = products.directProducts;
+        this.productsList = [...funeral, ...saving];
       });
   }
 

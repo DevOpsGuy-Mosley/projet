@@ -17,7 +17,7 @@ export class ProductsService {
           productName: "",
         },
       ],
-      funerale: [
+      funeral: [
         { category: "", productCode: 0, productKey: "", productName: "" },
       ],
     },

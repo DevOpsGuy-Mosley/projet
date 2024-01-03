@@ -33,6 +33,7 @@ import { HttpLoaderFactory } from "&app/@core/utils";
 import { UserService } from "&app/@core/services/user-service";
 import { CookieService } from "ngx-cookie-service";
 import { MatChipsModule } from "@angular/material/chips";
+import { SharedModule } from "../@shares/share.module";
 
 @NgModule({
   declarations: [
@@ -40,7 +41,6 @@ import { MatChipsModule } from "@angular/material/chips";
     FaqComponent,
     NavbarComponent,
     HeaderbarComponent,
-
     PolicyMngpolicyComponent,
     ClaimMngclaimComponent,
     FaqNameListComponent,
@@ -52,7 +52,7 @@ import { MatChipsModule } from "@angular/material/chips";
     DlgCommonPaymentFailerstatusComponent,
     AgentCornerComponent,
   ],
-
+  providers: [CurrencyPipe, UserService, CookieService],
   imports: [
     CommonModule,
     CustomMaterialModule,
@@ -75,7 +75,7 @@ import { MatChipsModule } from "@angular/material/chips";
         deps: [HttpClient],
       },
     }),
+    SharedModule,
   ],
-  providers: [CurrencyPipe, UserService, CookieService],
 })
 export class AgentModulesModule {}

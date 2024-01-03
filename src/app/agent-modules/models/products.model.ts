@@ -11,7 +11,7 @@ export interface ProductsItem {
 
 export interface Products {
   directProducts: {
-    funerale: ProductsItem[];
+    funeral: ProductsItem[];
     saving: ProductsItem[];
   };
 }

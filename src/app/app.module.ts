@@ -17,7 +17,7 @@ import "@angular/common/locales/global/fr";
 import { AgentModulesModule } from "./agent-modules/agent-modules.module";
 import { AuthModule } from "./auth/auth.module";
 import { ToastrModule } from "ngx-toastr";
-import { SharedModule } from "./@shares/share/share.module";
+import { SharedModule } from "./@shares/share.module";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);

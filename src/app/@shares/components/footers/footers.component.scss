@@ -1,0 +1,12 @@
+.footer {
+  text-align: start;
+  margin-top: 15px;
+  margin-left: 10%;
+  color: #bfbfbf;
+  font-size: 14px;
+  font-family: AllianzNeo-Regular;
+  @media only screen and (max-width: 760px) {
+    text-align: center;
+    margin-left: 0%;
+  }
+}

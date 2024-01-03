@@ -1,12 +1,12 @@
 {
   "name": "diapazon-agentportal",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --proxy-config src/proxy.conf.json",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
+    "test": "ng test  --browsers ChromeHeadless",
     "lint:fix": "ng lint --fix",
     "prettier": "npx prettier --write .",
     "lint": "ng lint",
@@ -98,7 +98,7 @@
     "hooks": {
       "commit-msg": "commitlint",
       "pre-commit": "npm run lint lint-staged",
-      "pre-push": "npm run format"
+      "pre-push": "npm run format npm run release"
     }
   },
   "lint-staged": {

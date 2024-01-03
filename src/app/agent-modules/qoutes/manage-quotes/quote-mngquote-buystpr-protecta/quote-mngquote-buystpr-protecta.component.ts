@@ -297,5 +297,6 @@ export class QuoteMngquoteBuystprProtectaComponent
     sessionStorage.removeItem("arbenificiarylife");
     sessionStorage.removeItem("buysolidas");
     sessionStorage.removeItem("setornot");
+    sessionStorage.removeItem("percentMax");
   }
 }

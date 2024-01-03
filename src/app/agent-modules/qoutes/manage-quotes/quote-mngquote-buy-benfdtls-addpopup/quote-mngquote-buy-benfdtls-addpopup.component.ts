@@ -12,6 +12,7 @@ import {
   LifeSubscriptionRequest,
   Payment,
 } from "&app/agent-modules/models/subscriptionDS";
+import { beneficiaryValidators } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-mngquote-buy-benfdtls-addpopup",
@@ -93,6 +94,8 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     { value: "R019", label: "othr" },
   ];
 
+  percentMax = 100;
+
   constructor(
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
@@ -141,8 +144,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
   }
 
   handlePercentValidations(event: number) {
-    const percentMax = 100;
-    if (event > percentMax) {
+    if (event > this.percentMax) {
       this.beneficiaryForms
         ?.get("percentageOfDistribution")
         ?.setErrors([Validators.required]);
@@ -157,19 +159,47 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     this.dialogRef.close(QuoteMngquoteBuyBenfdtlsAddpopupComponent);
   }
 
+  get percentageOfDistributionValidators() {
+    const field = this.beneficiaryForms.get("percentageOfDistribution");
+    if (field?.touched || field?.dirty) {
+      if (field?.errors?.["required"]) {
+        return "percent_required";
+      } else {
+        return "percentage_warning";
+      }
+    }
+    return;
+  }
+
   handleBenefiaryForms() {
-    this.beneficiaryForms = this.formBuilder.group({
-      firstnameFormControl: ["", Validators.required],
-      lastnameFormControl: ["", Validators.required],
-      genderFormControl: ["", Validators.required],
-      dobFormControl: ["", Validators.required],
-      relationFormControl: ["", Validators.required],
-      percentageOfDistribution: ["", Validators.required],
-      emailFormControl: ["", [Validators.required, Validators.email]],
-      phoneFormControl: [
-        "",
-        [Validators.required, Validators.pattern("[0-9]\\d{9}")],
-      ],
+    if (sessionStorage.getItem("arbenificiarylife") !== null) {
+      this.arbeneficiary = JSON.parse(
+        sessionStorage.getItem("arbenificiarylife") || "",
+      );
+    }
+
+    this.arbeneficiary.forEach((element) => {
+      this.percentMax = this.percentMax - element.percentageOfDistribution;
     });
+    sessionStorage.setItem("percentMax", this.percentMax.toString());
+
+    this.beneficiaryForms = this.formBuilder.group(
+      {
+        firstnameFormControl: ["", Validators.required],
+        lastnameFormControl: ["", Validators.required],
+        genderFormControl: ["", Validators.required],
+        dobFormControl: ["", Validators.required],
+        relationFormControl: ["", Validators.required],
+        percentageOfDistribution: ["", Validators.required],
+        emailFormControl: ["", [Validators.required, Validators.email]],
+        phoneFormControl: [
+          "",
+          [Validators.required, Validators.pattern("[0-9]\\d{9}")],
+        ],
+      },
+      {
+        validators: beneficiaryValidators(this.beneficiaryForms),
+      },
+    );
   }
 }

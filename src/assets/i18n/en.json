@@ -1137,7 +1137,7 @@
   "BuyQuotesSolidas": "AZ ASSUR SOLIDAS",
   "BuyQuoteProtecta": "AZ ASSUR PROTECTA",
   "apa_chronic_illnesses_alert_message": "In the event of serious or chronic illness or permanent or total disability, the following are excluded",
-  "percentage_warning": "Please enter a percentage greater than 100",
+  "percentage_warning": "Please enter a percentage less than or equal to ",
   "print": "Print",
   "defaultHttpErrors": "Reponse échec",
   "400_error_message": "Bad request",
@@ -1147,7 +1147,8 @@
   "422_error_message": "Unprocessable Content.",
   "500_error_message": "Internal Server Error",
   "504_error_message": "Gateway Timeout",
-  "Capital_percentage_warning": "Percentage of capital to be paid must be less than or equal to 100",
+  "Capital_percentage_warning": "Percentage of capital to be paid must be less than or equal to ",
   "error_400_massage": "The Page you're looking for isn't here.",
-  "home_page": "Home"
+  "home_page": "Home",
+  "percent_required": "Please enter the percentage less than or equal to"
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
 import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
@@ -23,7 +23,7 @@ import { UserModule } from "&app/@shares/models/user-modules";
   styleUrls: ["./quote-mngquote-buystpr-etudes.component.scss"],
   providers: [MessageService],
 })
-export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
+export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
   childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
@@ -320,5 +320,12 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit {
         operatorfee: [""],
       }),
     });
+  }
+
+  ngOnDestroy() {
+    sessionStorage.removeItem("arbenificiarylife");
+    sessionStorage.removeItem("buysolidas");
+    sessionStorage.removeItem("setornot");
+    sessionStorage.removeItem("percentMax");
   }
 }

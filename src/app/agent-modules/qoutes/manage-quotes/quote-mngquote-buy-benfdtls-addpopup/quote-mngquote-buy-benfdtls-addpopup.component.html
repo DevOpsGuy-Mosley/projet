@@ -113,12 +113,8 @@
         (ngModelChange)="handlePercentValidations($event)"
         formControlName="percentageOfDistribution"
         type="number" />
-      <mat-error
-        *ngIf="
-          beneficiaryForms.get('percentageOfDistribution')?.touched &&
-          beneficiaryForms.get('percentageOfDistribution')?.errors
-        ">
-        {{ "percentage_warning" | translate }}
+      <mat-error *ngIf="percentageOfDistributionValidators">
+        {{ percentageOfDistributionValidators | translate }}{{ percentMax }}
       </mat-error>
     </mat-form-field>
 

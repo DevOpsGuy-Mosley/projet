@@ -283,7 +283,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
         gender: ["", Validators.required],
         iddoc: ["", Validators.required],
         docno: ["", Validators.required],
-        uploaddoc: [""],
+        uploaddoc: ["", Validators.required],
       }),
 
       contractInfoForms: this.fb.group({
@@ -353,5 +353,6 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     sessionStorage.removeItem("arbenificiarylife");
     sessionStorage.removeItem("buysolidas");
     sessionStorage.removeItem("setornot");
+    sessionStorage.removeItem("percentMax");
   }
 }
