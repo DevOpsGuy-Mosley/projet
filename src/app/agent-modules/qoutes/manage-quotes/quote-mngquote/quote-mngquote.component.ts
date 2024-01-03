@@ -87,9 +87,11 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   activecount = 0;
   expiringcount = 0;
   expiredcount = 0;
+
   myFormCustomerSrch = this.formBuilder.group({
     searchFormControl: new FormControl(""),
   });
+
   datavisibilty = false;
   buypolicyDocuments: BuypolicyDocuments = {
     files: [],
