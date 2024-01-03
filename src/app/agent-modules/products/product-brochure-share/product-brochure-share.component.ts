@@ -33,6 +33,7 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
     txtEmailMessage: new FormControl("", [Validators.required]),
   });
   productShare: ProductShare;
+  loading = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -64,26 +65,25 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
     this.dialogRef.close(ProductBrochureShareComponent);
   }
 
-  async btnSendsubmitForm() {
+  btnSendsubmitForm() {
+    this.loading = true;
     this.sharebrochureParam.productcode = this.productShare.ProductCode;
     this.sharebrochureParam.emails = this.myFormProduct.value.txtEmail;
     this.sharebrochureParam.emailSubject =
       this.myFormProduct.value.txtemailSubject;
     this.sharebrochureParam.emailMessage =
       this.myFormProduct.value.txtEmailMessage;
-
-    (
-      await this.brochureShareServiceService.ShareBrochure(
-        this.sharebrochureParam,
-      )
-    ).subscribe(async (data) => {
-      this.sharebrochureResp = data;
-      if (this.sharebrochureResp.apistatus) {
-        this.showTopCenter("success", "Success", "Quote Saved Successfully");
-      } else {
-        this.dialogRef.close(ProductBrochureShareComponent);
-      }
-    });
+    this.brochureShareServiceService
+      .ShareBrochure(this.sharebrochureParam)
+      .subscribe((data) => {
+        this.sharebrochureResp = data;
+        if (this.sharebrochureResp.apistatus) {
+          this.showTopCenter("success", "Success", "Quote Saved Successfully");
+        } else {
+          this.dialogRef.close(ProductBrochureShareComponent);
+        }
+        this.loading = false;
+      });
   }
 
   ngOnDestroy() {

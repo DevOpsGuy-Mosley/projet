@@ -1,12 +1,15 @@
-import { Component } from "@angular/core";
+import { ProductName, ProductsItem } from "&app/agent-modules/models";
+import { ProductsService } from "&app/agent-modules/services/products.service";
+import { Component, OnDestroy, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
+import { Subject, takeUntil } from "rxjs";
 
 @Component({
   selector: "app-product-benefits",
   templateUrl: "./product-benefits.component.html",
   styleUrls: ["./product-benefits.component.scss"],
 })
-export class ProductBenefitsComponent {
+export class ProductBenefitsComponent implements OnInit, OnDestroy {
   azassuretudes = false;
   selected = "";
   hideRequired = true;
@@ -15,5 +18,35 @@ export class ProductBenefitsComponent {
     ddnPdtSelection: new FormControl(""),
   });
 
-  constructor(private formBuilder: FormBuilder) {}
+  unsubscribe = new Subject();
+  productsList: ProductsItem[] = [];
+  productName = ProductName;
+  constructor(
+    private formBuilder: FormBuilder,
+    private productsService: ProductsService,
+  ) {}
+
+  ngOnInit() {
+    this.getProducts();
+  }
+
+  handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
+    index,
+    status,
+  ) => status.value;
+
+  getProducts() {
+    this.productsService
+      .getProductsByStore()
+      .pipe(takeUntil(this.unsubscribe))
+      .subscribe((products) => {
+        const { funeral, saving } = products.directProducts;
+        this.productsList = [...funeral, ...saving];
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.unsubscribe.next(null);
+    this.unsubscribe.complete();
+  }
 }

@@ -18,39 +18,29 @@
           #producttype
           [(value)]="selected"
           formControlName="ddnPdtSelection">
-          <mat-option class="list_style" value="AZ Assur Etudes"
-            >AZ Assur Etudes</mat-option
-          >
-          <mat-option class="list_style" value="AZ Assur Solidas"
-            >AZ Assur Solidas</mat-option
-          >
-          <mat-option class="list_style" value="AZ Assur Retraite"
-            >AZ Assur Retraite</mat-option
-          >
-          <!-- <mat-option class="list_style" value="AZ APA">AZ APA</mat-option> -->
-          <mat-option class="list_style" value="AZ Assur Protecta"
-            >AZ Assur Protecta</mat-option
-          >
-          <mat-option class="list_style" value="AZ Assurance Auto"
-            >AZ Assurance Auto</mat-option
+          <mat-option
+            class="list_style"
+            *ngFor="let product of productsList; trackBy: handleStatusTrackBy"
+            [value]="product.productName"
+            >{{ product.productName }}</mat-option
           >
         </mat-select>
       </mat-form-field>
     </div>
   </div>
 </form>
-<form *ngIf="this.selected === 'AZ Assur Etudes'">
+<form *ngIf="this.selected === productName.AZ_ASSUR_ETUDES">
   <app-product-benefits-azetudes></app-product-benefits-azetudes>
 </form>
-<form *ngIf="this.selected === 'AZ Assur Solidas'">
+<form *ngIf="this.selected === productName.AZ_ASSUR_SOLIDAS">
   <app-product-benefits-azsolidas></app-product-benefits-azsolidas>
 </form>
-<form *ngIf="this.selected === 'AZ Assur Retraite'">
+<form *ngIf="this.selected === productName.AZ_ASSUR_RETRAITE">
   <app-product-benefits-azretraite></app-product-benefits-azretraite>
 </form>
-<form *ngIf="this.selected === 'AZ Assur Protecta'">
+<form *ngIf="this.selected === productName.AZ_ASSURE_PROTECT">
   <app-product-benefits-azprotecta></app-product-benefits-azprotecta>
 </form>
-<form *ngIf="this.selected === 'AZ Assurance Auto'">
+<form *ngIf="this.selected === productName.AZ_ASSUR_AUTO">
   <app-product-benefits-azauto></app-product-benefits-azauto>
 </form>
