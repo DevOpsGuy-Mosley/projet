@@ -22,6 +22,7 @@ import {
   Observable,
   catchError,
   map,
+  shareReplay,
   tap,
   throwError,
 } from "rxjs";
@@ -61,9 +62,7 @@ export class QuoteServiceService {
   constructor(
     private http: HttpClient,
     private apiService: ApiService,
-  ) {
-    this.getAgentQuotes().subscribe();
-  }
+  ) {}
 
   getAgentQuotes() {
     return this.apiService
@@ -71,6 +70,7 @@ export class QuoteServiceService {
       .pipe(
         map((response) => response),
         tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes)),
+        shareReplay(1),
       );
   }
 

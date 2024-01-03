@@ -17,7 +17,7 @@ import { LeadsUploadleadComponent } from "./leads-uploadlead/leads-uploadlead.co
 import { LeadsViewleadComponent } from "./leads-viewlead/leads-viewlead.component";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
-import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
+// import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
 
 @Component({
   selector: "app-leads",
@@ -42,7 +42,7 @@ export class LeadsComponent implements OnInit {
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
 
-  leadsAllnewList: LeadsModels[] = LEADS_LIST;
+  leadsAllnewList: LeadsModels[] = [];
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(""),

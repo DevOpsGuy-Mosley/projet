@@ -1,6 +1,5 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <form [formGroup]="myFormCustomerSrch">
-  <div style="margin-top: 15px"></div>
   <div
     class="row m-0"
     style="background-color: transparent; justify-content: end">
@@ -84,6 +83,8 @@
           'productName',
           'createdDate'
         ]"
+        sortField="quotID"
+        [sortOrder]="-1"
         (onFilter)="fnTableRecord($event)">
         <ng-template pTemplate="caption">
           <div class="flex">
@@ -174,7 +175,7 @@
             </td>
             <td>
               <span>{{
-                quoteDetailsList.createdDate | date: "yyyy-MM-dd"
+                quoteDetailsList.createdDate | date: "dd-MM-yyyy"
               }}</span>
             </td>
             <td>
