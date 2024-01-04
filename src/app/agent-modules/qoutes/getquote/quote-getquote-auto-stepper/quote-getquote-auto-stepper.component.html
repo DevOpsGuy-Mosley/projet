@@ -1,10 +1,5 @@
-<!-- <div *ngIf="this.insurerDetailsResp!=null"> -->
-<div style="margin-top: 15px"></div>
 <form class="form-container" id="regForm" [formGroup]="quoteAutoForms">
-  <mat-horizontal-stepper
-    linear
-    #stepper
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+  <mat-horizontal-stepper linear #stepper class="form-stepper-container">
     <mat-step
       formGroupName="customerEtudesForms"
       [stepControl]="quoteAutoForms.get('customerEtudesForms')!">

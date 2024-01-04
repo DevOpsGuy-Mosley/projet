@@ -90,7 +90,7 @@
       mat-flat-button
       class="valide-btn col-md-1"
       style="margin-top: 5%"
-      disabled="{{ !isSelected }}"
+      [disabled]="!isSelected"
       (click)="onValidate()">
       {{ "btn_validate" | translate }}
     </button>
