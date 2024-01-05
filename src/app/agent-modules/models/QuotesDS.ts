@@ -14,6 +14,23 @@ export interface QuoteDetailsResp {
   convertedquoteCount: number;
 }
 
+export interface AgentQuotes {
+  activequoteCount: number;
+  apiErrorDtls: ApiErrorDtls;
+  apiStatus: boolean;
+  convertedquoteCount: number;
+  expiredquoteCount: number;
+  expiringquoteCount: number;
+  quoteDetails: QuoteDetails[];
+  totalquoteCount: number;
+}
+
+export interface ApiErrorDtls {
+  actualError: string;
+  errorrCode: number;
+  errorrMessage: string;
+  errorrTitle: string;
+}
 export interface QuoteDetails {
   quoteID: number;
   customerID: number;

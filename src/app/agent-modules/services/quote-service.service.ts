@@ -10,6 +10,7 @@ import {
   AZProductSubConcludeResp,
 } from "../models/ProtectaConcludeDS";
 import {
+  AgentQuotes,
   QuoteDetailsResp,
   ViewapaQuoteResp,
   ViewLifeQuoteResp,
@@ -22,7 +23,6 @@ import {
   Observable,
   catchError,
   map,
-  shareReplay,
   tap,
   throwError,
 } from "rxjs";
@@ -66,11 +66,10 @@ export class QuoteServiceService {
 
   getAgentQuotes() {
     return this.apiService
-      ._get<QuoteDetailsResp>(`${this.quoteEndpoint}/GetAgentQuotes`)
+      ._get<AgentQuotes>(`${this.quoteEndpoint}/GetAgentQuotes`)
       .pipe(
         map((response) => response),
         tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes)),
-        shareReplay(1),
       );
   }
 

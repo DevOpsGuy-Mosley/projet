@@ -1,10 +1,10 @@
-import { AfterViewInit, Component, OnInit } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { ActivatedRoute, Params, Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { Table } from "primeng/table";
-import { Subscription } from "rxjs";
+import { Subject, Subscription, take, takeUntil } from "rxjs";
 
 import { QuoteGetquoteProtectaConcludepopupComponent } from "../../getquote/quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component";
 import { DlgCommonPaymentFailerstatusComponent } from "&app/agent-modules/dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
@@ -47,7 +47,7 @@ import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
-// import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
+import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -55,7 +55,9 @@ import { PATH_QUOTES } from "&app/@core/utils";
   styleUrls: ["./quote-mngquote.component.scss"],
   providers: [MessageService],
 })
-export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
+export class QuoteMngquoteComponent
+  implements OnInit, OnDestroy, AfterViewInit
+{
   customerReq: CustomerReq = {
     customerId: 0,
   };
@@ -65,7 +67,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = [];
+  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -162,6 +164,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   searchinput = "";
   quoteid = "";
   protectavalidation: number;
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
 
   constructor(
     private dialog: MatDialog,
@@ -183,16 +186,19 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   }
 
   getQoutesList() {
-    this.quoteservice.getAgentQuotes().subscribe((data) => {
-      this.quoteDetailsResp = data;
-      this.activecount = this.quoteDetailsResp.activequoteCount;
-      this.totalcount = this.quoteDetailsResp.totalquoteCount;
-      this.expiredcount = this.quoteDetailsResp.expiredquoteCount;
-      this.expiringcount = this.quoteDetailsResp.expiringquoteCount;
-      this.convertedcount = this.quoteDetailsResp.convertedquoteCount;
-      this.quotenewDetailsList = this.quoteDetailsResp.quoteDetails;
-      this.quoteservice.setQuoteDetails(this.quoteDetailsResp);
-    });
+    this.quoteservice
+      .getAgentQuotes()
+      .pipe(take(2), takeUntil(this.unsubscribe))
+      .subscribe((data) => {
+        this.quotenewDetailsList = this.quoteDetailsResp.quoteDetails;
+        this.quoteDetailsResp = data;
+        this.activecount = this.quoteDetailsResp.activequoteCount;
+        this.totalcount = this.quoteDetailsResp.totalquoteCount;
+        this.expiredcount = this.quoteDetailsResp.expiredquoteCount;
+        this.expiringcount = this.quoteDetailsResp.expiringquoteCount;
+        this.convertedcount = this.quoteDetailsResp.convertedquoteCount;
+        this.quoteservice.setQuoteDetails(this.quoteDetailsResp);
+      });
   }
 
   handleDisplayBuy(quoteDetailsList: {
@@ -263,14 +269,17 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (!this.quoteDetailsList.length) {
-        this.quoteservice.getAgentQuotesByStore().subscribe(async (data) => {
-          this.quoteDetailsResp = data;
-          if (this.quoteDetailsResp.apiStatus) {
-            this.quoteDetailsList = this.quoteDetailsResp.quoteDetails;
-            this.quotenewDetailsList = this.quoteDetailsList;
-            this.activecount = this.quoteDetailsList.length;
-          }
-        });
+        this.quoteservice
+          .getAgentQuotes()
+          .pipe(take(2), takeUntil(this.unsubscribe))
+          .subscribe(async (data) => {
+            this.quoteDetailsResp = data;
+            if (this.quoteDetailsResp.apiStatus) {
+              this.quoteDetailsList = this.quoteDetailsResp.quoteDetails;
+              this.quotenewDetailsList = this.quoteDetailsList;
+              this.activecount = this.quoteDetailsList.length;
+            }
+          });
       } else {
         this.quotenewDetailsList = this.quoteDetailsList;
       }
@@ -345,6 +354,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_SOLIDAS) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
+        .pipe(take(2), takeUntil(this.unsubscribe))
         .subscribe(async (data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
@@ -355,6 +365,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
 
             this.quoteservice
               .LifeQuotesView(this.viewLifeQuotesReq)
+              .pipe(take(2), takeUntil(this.unsubscribe))
               .subscribe(async (data) => {
                 this.viewLifeQuoteResp = data;
                 if (this.viewLifeQuoteResp.apistatus) {
@@ -371,6 +382,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_ETUDES) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
+        .pipe(take(2), takeUntil(this.unsubscribe))
         .subscribe((data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
@@ -380,6 +392,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
             );
             this.quoteservice
               .LifeQuotesView(this.viewLifeQuotesReq)
+              .pipe(take(2), takeUntil(this.unsubscribe))
               .subscribe((data) => {
                 this.viewLifeQuoteResp = data;
                 if (this.viewLifeQuoteResp.apistatus) {
@@ -396,6 +409,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_APA) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
+        .pipe(take(2), takeUntil(this.unsubscribe))
         .subscribe(async (data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
@@ -403,6 +417,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
 
             this.quoteservice
               .APAQuoteView(this.viewLifeQuotesReq)
+              .pipe(take(2), takeUntil(this.unsubscribe))
               .subscribe(async (data) => {
                 this.viewapaQuoteResp = data;
                 if (this.viewapaQuoteResp.apistatus) {
@@ -421,6 +436,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           if (this.customerResp.apistatus) {
             this.quoteservice
               .LifeQuotesView(this.viewLifeQuotesReq)
+              .pipe(take(2), takeUntil(this.unsubscribe))
               .subscribe(async (data) => {
                 this.viewLifeQuoteResp = data;
                 if (this.viewLifeQuoteResp.apistatus) {
@@ -441,6 +457,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_AUTO) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
+        .pipe(take(2), takeUntil(this.unsubscribe))
         .subscribe((data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
@@ -470,6 +487,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
     } else if (productCode === ProductCode.AZ_ASSUR_MOTOR) {
       this.customerservice
         .getCustomerDetails(this.customerReq)
+        .pipe(take(2), takeUntil(this.unsubscribe))
         .subscribe(async (data: CustomerResp) => {
           this.customerResp = data;
           if (this.customerResp.apistatus) {
@@ -503,6 +521,7 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
   getCustomerDetail() {
     this.customerservice
       .getCustomerDetails(this.customerReq)
+      .pipe(take(2), takeUntil(this.unsubscribe))
       .subscribe((data: CustomerResp) => {
         this.customerResp = data;
         if (this.customerResp.apistatus) {
@@ -640,5 +659,10 @@ export class QuoteMngquoteComponent implements OnInit, AfterViewInit {
           this.dialog.open(QuoteGetquoteProtectaConcludepopupComponent);
         }
       });
+  }
+
+  ngOnDestroy() {
+    this.unsubscribe.next(null);
+    this.unsubscribe.complete();
   }
 }
