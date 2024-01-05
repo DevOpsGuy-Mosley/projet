@@ -74,6 +74,7 @@
         [value]="quotenewDetailsList"
         dataKey="id"
         [rows]="25"
+        styleClass="p-datatable-customers"
         [showCurrentPageReport]="true"
         [paginator]="true"
         [loading]="quotenewDetailsList.length === 0"
@@ -83,6 +84,8 @@
           'productName',
           'createdDate'
         ]"
+        sortField="quotID"
+        [sortOrder]="-1"
         (onFilter)="fnTableRecord($event)">
         <ng-template pTemplate="caption">
           <div class="flex">

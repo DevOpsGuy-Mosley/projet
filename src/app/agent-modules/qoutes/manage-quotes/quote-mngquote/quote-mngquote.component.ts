@@ -190,8 +190,8 @@ export class QuoteMngquoteComponent
       .getAgentQuotes()
       .pipe(take(2), takeUntil(this.unsubscribe))
       .subscribe((data) => {
-        this.quotenewDetailsList = this.quoteDetailsResp.quoteDetails;
         this.quoteDetailsResp = data;
+        this.quotenewDetailsList = this.quoteDetailsResp.quoteDetails;
         this.activecount = this.quoteDetailsResp.activequoteCount;
         this.totalcount = this.quoteDetailsResp.totalquoteCount;
         this.expiredcount = this.quoteDetailsResp.expiredquoteCount;
