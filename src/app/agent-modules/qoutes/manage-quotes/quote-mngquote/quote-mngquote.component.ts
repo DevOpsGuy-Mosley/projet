@@ -47,7 +47,7 @@ import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
-import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
+// import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -67,7 +67,7 @@ export class QuoteMngquoteComponent
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
+  quotenewDetailsList: QuoteDetails[] = [];
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -164,6 +164,8 @@ export class QuoteMngquoteComponent
   searchinput = "";
   quoteid = "";
   protectavalidation: number;
+  loading = false;
+
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
 
   constructor(
@@ -186,18 +188,25 @@ export class QuoteMngquoteComponent
   }
 
   getQoutesList() {
+    this.loading = true;
     this.quoteservice
       .getAgentQuotes()
       .pipe(take(2), takeUntil(this.unsubscribe))
-      .subscribe((data) => {
-        this.quotenewDetailsList = this.quoteDetailsResp.quoteDetails;
-        this.quoteDetailsResp = data;
-        this.activecount = this.quoteDetailsResp.activequoteCount;
-        this.totalcount = this.quoteDetailsResp.totalquoteCount;
-        this.expiredcount = this.quoteDetailsResp.expiredquoteCount;
-        this.expiringcount = this.quoteDetailsResp.expiringquoteCount;
-        this.convertedcount = this.quoteDetailsResp.convertedquoteCount;
-        this.quoteservice.setQuoteDetails(this.quoteDetailsResp);
+      .subscribe({
+        next: (data) => {
+          this.quoteDetailsResp = data;
+          this.quotenewDetailsList = data.quoteDetails;
+          this.activecount = data.activequoteCount;
+          this.totalcount = data.totalquoteCount;
+          this.expiredcount = data.expiredquoteCount;
+          this.expiringcount = data.expiringquoteCount;
+          this.convertedcount = data.convertedquoteCount;
+          this.quoteservice.setQuoteDetails(data);
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+        },
       });
   }
 

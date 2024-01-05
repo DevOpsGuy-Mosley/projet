@@ -32,7 +32,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     this.loaderSrvice.isLoading.next(true);
     this.loaderSrvice.isHeadnavVisible.next(false);
-
+    const token = localStorage.getItem("TOKEN");
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;
     });
@@ -41,6 +41,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       req = req.clone({
         setHeaders: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
       });
       return next.handle(req).pipe((s) => this.handleErrors(s));

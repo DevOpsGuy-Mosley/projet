@@ -11,7 +11,7 @@ export class UserService {
 
   decodeToken(token: string) {
     const userInfos: UserModule = jwt_decode(token);
-
+    localStorage.setItem("TOKEN", token);
     const user = {
       nameagent: userInfos.nameagent,
       nameid: userInfos.nameid,
@@ -31,7 +31,6 @@ export class UserService {
       codedp: "",
     };
     const currentUser = this.cookieService.get("CURRENT_USER");
-
     if (currentUser) {
       user = JSON.parse(currentUser);
       return user;
