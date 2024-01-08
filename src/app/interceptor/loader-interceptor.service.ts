@@ -23,7 +23,6 @@ export class LoaderInterceptorService implements HttpInterceptor {
     next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     this.loaderSrvice.isLoading.next(true);
-    this.loaderSrvice.isHeadnavVisible.next(false);
     const accessToken = this.tokenStorageService.getAccessToken();
 
     const myArray = req.url.split("/");
@@ -32,20 +31,19 @@ export class LoaderInterceptorService implements HttpInterceptor {
         setHeaders: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${accessToken}`,
+          "Access-Control-Allow-Origin": "*",
         },
         withCredentials: true,
       });
       return next.handle(authReq).pipe(
         finalize(() => {
           this.loaderSrvice.isLoading.next(false);
-          this.loaderSrvice.isHeadnavVisible.next(true);
         }),
       );
     } else {
       return next.handle(req).pipe(
         finalize(() => {
           this.loaderSrvice.isLoading.next(false);
-          this.loaderSrvice.isHeadnavVisible.next(true);
         }),
       );
     }

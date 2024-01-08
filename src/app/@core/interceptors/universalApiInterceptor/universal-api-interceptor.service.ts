@@ -4,6 +4,7 @@ import {
   HttpRequest,
   HttpEvent,
   HttpErrorResponse,
+  HttpEventType,
 } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable, catchError, finalize, tap, throwError } from "rxjs";
@@ -30,9 +31,8 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     req: HttpRequest<unknown>,
     next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
-    this.loaderSrvice.isLoading.next(true);
-    this.loaderSrvice.isHeadnavVisible.next(false);
     const token = localStorage.getItem("TOKEN");
+
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;
     });
@@ -42,6 +42,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         setHeaders: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
+          "Access-Control-Allow-Origin": "*",
         },
       });
       return next.handle(req).pipe((s) => this.handleErrors(s));
@@ -49,7 +50,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       return next.handle(req).pipe(
         finalize(() => {
           this.loaderSrvice.isLoading.next(false);
-          this.loaderSrvice.isHeadnavVisible.next(true);
         }),
       );
     }
@@ -69,9 +69,13 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     };
 
     return source.pipe(
-      tap(() => {
+      tap((response) => {
         this.loaderSrvice.isLoading.next(true);
-        this.loaderSrvice.isHeadnavVisible.next(false);
+        if (response.type === HttpEventType.Response) {
+          if (response.status === 200) {
+            this.loaderSrvice.isLoading.next(false);
+          }
+        }
       }),
       catchError((error: HttpErrorResponse) => {
         const handler =
@@ -82,7 +86,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       }),
       finalize(() => {
         this.loaderSrvice.isLoading.next(false);
-        this.loaderSrvice.isHeadnavVisible.next(true);
       }),
     );
   }
