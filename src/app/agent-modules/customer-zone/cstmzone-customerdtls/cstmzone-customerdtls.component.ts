@@ -72,14 +72,19 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.CustomerService.getCustomers()
       .pipe(take(2), takeUntil(this.unsubscribe))
-      .subscribe(async (data) => {
-        this.customerdetails = data;
-        this.customerdetails = this.customerdetails.sort((x) => {
-          return Number(x.creation);
-        });
-        this.customerdetails = this.customerdetails.reverse();
-        this.customernewdetails = this.customerdetails;
-        this.loading = false;
+      .subscribe({
+        next: (data) => {
+          this.customerdetails = data;
+          this.customerdetails = this.customerdetails.sort((x) => {
+            return Number(x.creation);
+          });
+          this.customerdetails = this.customerdetails.reverse();
+          this.customernewdetails = this.customerdetails;
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+        },
       });
   }
 
