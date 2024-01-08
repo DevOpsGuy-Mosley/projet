@@ -504,10 +504,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         exstpolicyFormControl = true;
 
         const currentcontrbtnFormControlToNumber = Number(
-          this.subscriptionEtudesForms?.value.currentcontrbtnFormControl.replace(
-            /[^0-9]+/g,
-            "",
-          ),
+          this.subscriptionEtudesForms?.value.currentcontrbtnFormControl,
         );
         this.lifeQuoteCalcinputsobj.curntMonthContribution =
           currentcontrbtnFormControlToNumber;

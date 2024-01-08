@@ -122,16 +122,13 @@
           },
           "configurations": {
             "production": {
-              "browserTarget": "diapazon-agentportal:build:production",
-              "proxyConfig": "src/proxy.conf.json"
+              "browserTarget": "diapazon-agentportal:build:production"
             },
             "staging": {
-              "browserTarget": "diapazon-agentportal:build:staging",
-              "proxyConfig": "src/proxy.conf.json"
+              "browserTarget": "diapazon-agentportal:build:staging"
             },
             "development": {
-              "browserTarget": "diapazon-agentportal:build:development",
-              "proxyConfig": "src/proxy.conf.json"
+              "browserTarget": "diapazon-agentportal:build:development"
             }
           },
           "defaultConfiguration": "development"

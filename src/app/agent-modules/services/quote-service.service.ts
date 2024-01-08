@@ -62,9 +62,11 @@ export class QuoteServiceService {
   constructor(
     private http: HttpClient,
     private apiService: ApiService,
-  ) {}
+  ) {
+    this.getAgentQuotes().subscribe();
+  }
 
-  getAgentQuotes() {
+  getAgentQuotes(): Observable<AgentQuotes> {
     return this.apiService
       ._get<AgentQuotes>(`${this.quoteEndpoint}/GetAgentQuotes`)
       .pipe(

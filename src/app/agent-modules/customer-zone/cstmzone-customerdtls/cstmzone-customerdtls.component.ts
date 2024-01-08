@@ -199,7 +199,6 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      console.log("afte close transfert dialogue");
       this.getCustomer();
     });
   }
