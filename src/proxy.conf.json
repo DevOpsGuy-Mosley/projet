@@ -1,12 +1,6 @@
 {
-    "/api/*": {
-      "target": "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
-      "secure": false,
-      "pathRewrite":{
-        "^api/":""
-      },
-      "changeOrgin":false,
-      "logLevel": "debug"
-    }
+  "/api": {
+    "target": "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
+    "secure": false
   }
- 
+}
