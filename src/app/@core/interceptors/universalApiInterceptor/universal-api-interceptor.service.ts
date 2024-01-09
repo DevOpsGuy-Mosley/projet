@@ -32,10 +32,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     const token = localStorage.getItem("TOKEN");
-<<<<<<< HEAD
     this.loaderSrvice.sujectLoader.next(true);
-=======
->>>>>>> f1ddbda (fix: fixing agent quote table loading)
 
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;
