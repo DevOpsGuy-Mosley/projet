@@ -22,11 +22,7 @@ export class LoaderInterceptorService implements HttpInterceptor {
     req: HttpRequest<unknown>,
     next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
-<<<<<<< HEAD
     this.loaderSrvice.sujectLoader.next(true);
-=======
-    this.loaderSrvice.isLoading.next(true);
->>>>>>> f1ddbda (fix: fixing agent quote table loading)
     const accessToken = this.tokenStorageService.getAccessToken();
 
     const myArray = req.url.split("/");
