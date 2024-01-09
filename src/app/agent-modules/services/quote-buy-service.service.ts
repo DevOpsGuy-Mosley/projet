@@ -74,11 +74,17 @@ export class QuoteBuyServiceService {
   ) {}
 
   GetPurchasePolicyDetails(value: GetPurchasePolicyDetailsReq) {
-    const urls =
-      environment.serverUrl + "api/Subscription/GetPurchasePolicyDetails";
-    const response = this.http.post<GetPurchasePolicyDetailsResp>(urls, value);
-    return response;
+    return this.apiService
+      ._post<GetPurchasePolicyDetailsReq, GetPurchasePolicyDetailsResp>(
+        `${this.subscriptionEnpoint}/GetPurchasePolicyDetails`,
+        value,
+      )
+      .pipe(
+        map((responses) => responses),
+        shareReplay(),
+      );
   }
+
   setPurchasePolicyDetailsResp(Resp: GetPurchasePolicyDetailsResp) {
     this.PurchasePolicyDetailsResp = Resp;
   }
