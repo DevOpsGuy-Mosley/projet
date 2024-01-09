@@ -23,7 +23,7 @@ import {
   Observable,
   catchError,
   map,
-  tap,
+  // tap,
   throwError,
 } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
@@ -63,7 +63,7 @@ export class QuoteServiceService {
     private http: HttpClient,
     private apiService: ApiService,
   ) {
-    this.getAgentQuotes().subscribe();
+    // this.getAgentQuotes().subscribe();
   }
 
   getAgentQuotes(): Observable<AgentQuotes> {
@@ -71,7 +71,7 @@ export class QuoteServiceService {
       ._get<AgentQuotes>(`${this.quoteEndpoint}/GetAgentQuotes`)
       .pipe(
         map((response) => response),
-        tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes)),
+        // tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes)),
       );
   }
 
