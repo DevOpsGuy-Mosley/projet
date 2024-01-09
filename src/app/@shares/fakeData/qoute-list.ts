@@ -18,6 +18,6 @@ export function createRandomQuoteDetails(): QuoteDetails {
 export const QUOTE_DETAILS: QuoteDetails[] = faker.helpers.multiple(
   createRandomQuoteDetails,
   {
-    count: 20,
+    count: 27,
   },
 );
