@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { ActivatedRoute, Params, Router } from "@angular/router";
@@ -47,7 +47,7 @@ import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
-// import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
+import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -55,9 +55,7 @@ import { PATH_QUOTES } from "&app/@core/utils";
   styleUrls: ["./quote-mngquote.component.scss"],
   providers: [MessageService],
 })
-export class QuoteMngquoteComponent
-  implements OnInit, OnDestroy, AfterViewInit
-{
+export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   customerReq: CustomerReq = {
     customerId: 0,
   };
@@ -67,7 +65,7 @@ export class QuoteMngquoteComponent
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = [];
+  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -185,6 +183,8 @@ export class QuoteMngquoteComponent
     this.sub = this.route.queryParams.subscribe((params: Params) => {
       this.oderID = params["oderid"] || "";
     });
+
+    this.getPurchasePolicyDetails();
   }
 
   getQoutesList() {
@@ -243,33 +243,32 @@ export class QuoteMngquoteComponent
     );
   }
 
-  async ngAfterViewInit(): Promise<void> {
+  getPurchasePolicyDetails() {
     if (this.oderID != "") {
       this.PurchasePolicyDetailsReq.orderid = this.oderID;
-      (
-        await this.quoteBuyService.GetPurchasePolicyDetails(
-          this.PurchasePolicyDetailsReq,
-        )
-      ).subscribe({
-        next: (data: GetPurchasePolicyDetailsResp) => {
-          this.PurchasePolicyDetailsResp = data;
-          if (this.PurchasePolicyDetailsResp.apiStatus) {
-            this.quoteBuyService.setPurchasePolicyDetailsResp(
-              this.PurchasePolicyDetailsResp,
-            );
-            this.dialog.open(DlgCommonPaymentStatusComponent, {
+
+      this.quoteBuyService
+        .GetPurchasePolicyDetails(this.PurchasePolicyDetailsReq)
+        .subscribe({
+          next: (data: GetPurchasePolicyDetailsResp) => {
+            this.PurchasePolicyDetailsResp = data;
+            if (this.PurchasePolicyDetailsResp.apiStatus) {
+              this.quoteBuyService.setPurchasePolicyDetailsResp(
+                this.PurchasePolicyDetailsResp,
+              );
+              this.dialog.open(DlgCommonPaymentStatusComponent, {
+                height: "60%",
+                width: "60%",
+              });
+            }
+          },
+          error: () => {
+            this.dialog.open(DlgCommonPaymentFailerstatusComponent, {
               height: "60%",
               width: "60%",
             });
-          }
-        },
-        error: () => {
-          this.dialog.open(DlgCommonPaymentFailerstatusComponent, {
-            height: "60%",
-            width: "60%",
-          });
-        },
-      });
+          },
+        });
     }
   }
 

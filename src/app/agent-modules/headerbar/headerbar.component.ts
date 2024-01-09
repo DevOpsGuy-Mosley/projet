@@ -33,6 +33,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   slctdLang = "";
   languageSlected: string;
   userInfos: UserModule;
+  isLoading = false;
 
   constructor(
     private translate: TranslateService,
@@ -54,6 +55,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
     for (let i = 4; i < arrurl.length; i++) {
       this.items.push({ label: this.translate.instant(arrurl[i]) });
     }
+
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
