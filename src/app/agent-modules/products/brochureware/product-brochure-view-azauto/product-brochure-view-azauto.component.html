@@ -2,15 +2,17 @@
 
 <div class="row m-0 flex-fill heading">
   <h3 class="col-md-6 auto">AZ Assurance Auto</h3>
-  <button
-    class="col-md-6 justify-content-end sharebtn"
-    mat-flat-button
-    (click)="onShare('AZ Assurance Auto', '500')">
-    {{ "share" | translate }}
-  </button>
-  <button class="col-md-6 getquotebtn" mat-flat-button (click)="onGetQuote()">
-    {{ "get_quote" | translate }}
-  </button>
+  <div class="col-md-6 gap-5">
+    <button
+      class="sharebtn"
+      mat-flat-button
+      (click)="onShare('AZ Assurance Auto', '500')">
+      {{ "share" | translate }}
+    </button>
+    <button class="getquotebtn" mat-flat-button (click)="onGetQuote()">
+      {{ "get_quote" | translate }}
+    </button>
+  </div>
 </div>
 <div class="row m-0 flex-fill heading">
   <h6 class="auto">{{ "auto_subtitle" | translate }}</h6>
@@ -37,15 +39,7 @@
 </div>
 
 <div class="row m-0 flex-fill" style="margin-bottom: 1em">
-  <label
-    class="col-md-2"
-    style="
-      font-family: &quot;AllianzNeo-Light&quot;;
-      margin-left: 1.5em;
-      text-align: center;
-    "
-    >{{ "auto_iconlabel1" | translate }}</label
-  >
+  <label class="col-md-2">{{ "auto_iconlabel1" | translate }}</label>
   <label class="col-md-2 heading">{{ "auto_iconlabel2" | translate }}</label>
 </div>
 

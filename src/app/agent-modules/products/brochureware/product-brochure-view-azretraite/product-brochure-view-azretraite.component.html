@@ -2,15 +2,17 @@
 
 <div class="row m-0 flex-fill heading">
   <h3 class="col-md-6 retraite">AZ Assur Retraite</h3>
-  <button
-    class="col-md-6 justify-content-end sharebtn"
-    mat-flat-button
-    (click)="onShare('AZ Assur Retraite', '12')">
-    {{ "share" | translate }}
-  </button>
-  <button class="col-md-6 getquotebtn" mat-flat-button (click)="onGetQuote()">
-    {{ "get_quote" | translate }}
-  </button>
+  <div class="col-md-6 gap-5">
+    <button
+      class="sharebtn"
+      mat-flat-button
+      (click)="onShare('AZ Assur Retraite', '12')">
+      {{ "share" | translate }}
+    </button>
+    <button class="getquotebtn" mat-flat-button (click)="onGetQuote()">
+      {{ "get_quote" | translate }}
+    </button>
+  </div>
 </div>
 <div class="row m-0 flex-fill heading">
   <h6 class="retraite">{{ "retraite_subtitle" | translate }}</h6>
