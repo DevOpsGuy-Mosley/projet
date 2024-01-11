@@ -215,7 +215,7 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
       }),
 
       paySummaryForms: this.fb.group({
-        offername: ["", Validators.required],
+        offername: [""],
         amt: ["", Validators.required],
         memfee: ["", Validators.required],
         totamt: ["", Validators.required],
