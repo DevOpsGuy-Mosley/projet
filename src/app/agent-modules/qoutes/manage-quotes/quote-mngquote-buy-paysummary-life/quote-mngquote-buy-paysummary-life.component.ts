@@ -508,6 +508,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
           channelCode: paySummaryForms.paymentmethod ?? "",
           status: "SUCCESS",
         },
+
         representativeAgentCode: paySummaryForms.agencycode ?? "",
       },
     };
