@@ -640,6 +640,8 @@
   "drvng_lincs": "Driving License",
   "dcmnt_no": "Document no",
   "upld_dcmt": "Upload Document",
+  "iddocumentNameRecto": "Upload front of document",
+  "iddocumentNameVerso": "Upload back of document",
   "pymnt_frncy": "Payment Frequency",
   "mnthly": "Monthly",
   "qrtrly": "Quarterly",
@@ -1150,5 +1152,6 @@
   "Capital_percentage_warning": "Percentage of capital to be paid must be less than or equal to ",
   "error_400_massage": "The Page you're looking for isn't here.",
   "home_page": "Home",
+  "BuyQuotesRetraite": "AZ ASSUR RETRAITE",
   "percent_required": "Please enter the percentage less than or equal to"
 }

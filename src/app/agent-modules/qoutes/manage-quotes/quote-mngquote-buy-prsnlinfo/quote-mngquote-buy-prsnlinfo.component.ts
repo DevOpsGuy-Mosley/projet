@@ -123,8 +123,8 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   hideRequired = true;
 
   idfile: Files;
-  iddocfilename = "Sélectionnez le fichier";
-
+  iddocRectofilename = "Sélectionnez le fichier";
+  iddocVersofilename = "Sélectionnez le fichier";
   productcode: string;
   productcodeToNumber: number;
   viewLifeQuoteResp: ViewLifeQuoteResp;
@@ -181,14 +181,10 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       );
     }
 
-    this.quoteManagerSteperForms.get("personalInfoForms")?.setValue({
+    this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
       title: this.customerResp?.customerdetails?.title ?? "",
       lastname: this.customerResp?.customerdetails?.lastName ?? "",
       firstname: this.customerResp?.customerdetails?.firstName ?? "",
-      gender: "",
-      iddoc: "",
-      docno: "",
-      uploaddoc: "",
     });
   }
 
@@ -197,7 +193,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     dentityDocuments,
   ) => dentityDocuments.value;
 
-  onChange(event: Event) {
+  onChange(event: Event, typeDoc: string) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
@@ -220,11 +216,17 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       ) || 0;
 
     this.idfile = tempfile;
-    this.iddocfilename = tempfile.name;
-
-    this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
-      uploaddoc: this.idfile,
-    });
+    if (typeDoc === "verso") {
+      this.iddocVersofilename = tempfile.name;
+      this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
+        iddocumentNameVerso: this.idfile,
+      });
+    } else if (typeDoc === "recto") {
+      this.iddocRectofilename = tempfile.name;
+      this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
+        iddocumentNameRecto: this.idfile,
+      });
+    }
   }
 
   getFileType(type: string) {
@@ -340,7 +342,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
+      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
@@ -360,7 +362,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
+      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
@@ -378,7 +380,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
+      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetretraitebuyreq(
         JSON?.stringify(this.getPolicyContractnoLifeReq),
@@ -395,7 +397,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
+      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
       if (JSON.stringify(this.getPolicyContractnoLifeReq)) {
         this.quotebuyService.g_fnSetprotectabuyreq(
           JSON.stringify(this.getPolicyContractnoLifeReq),

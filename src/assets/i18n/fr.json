@@ -640,6 +640,8 @@
   "drvng_lincs": "Permis de conduire",
   "dcmnt_no": "Numéro de document",
   "upld_dcmt": "Télécharger un document",
+  "iddocumentNameRecto": "Télécharger le recto du document",
+  "iddocumentNameVerso": "Télécharger verso du document",
   "pymnt_frncy": "Fréquence de paiement",
   "mnthly": "Mensuelle",
   "qrtrly": "Trimestrielle",
@@ -1146,5 +1148,6 @@
   "Capital_percentage_warning": "Le Pourcentage du capitale à verser doit etre inferieur ou égale à ",
   "error_400_massage": "La page que vous recherchez n'est pas ici.",
   "home_page": "Accueil",
+  "BuyQuotesRetraite": "AZ ASSUR RETRAITE",
   "percent_required": "Veuillez saisir le pourcentage inferieur ou egale à "
 }

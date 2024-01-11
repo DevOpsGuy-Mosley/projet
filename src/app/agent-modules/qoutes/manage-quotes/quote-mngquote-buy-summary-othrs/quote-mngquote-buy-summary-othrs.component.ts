@@ -100,14 +100,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     files: this.file,
     sign: "",
   };
-  getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
-    customerEmail: "",
-    productCode: "",
-    buypolicyDocuments: this.buypolicyDocuments,
-    subscriptionProductType: 0,
-    lifeSubscriptionRequest: this.lifeSubscriptionRequest,
-    quoteid: "",
-  };
+  getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq;
 
   insureddata: Insured = {
     identityDocumentCode: "",
@@ -226,11 +219,11 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     });
     this.handleInitialPaySummaryForms.emit();
     if (this.signselection === "1") {
-      this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = signValue;
+      // this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = signValue;
       this.insureddata.sign = signValue;
     } else {
-      this.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
-        this.idfile.content;
+      // this.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
+      //   this.idfile.content;
       this.insureddata.sign = this.idfile.content;
     }
   }

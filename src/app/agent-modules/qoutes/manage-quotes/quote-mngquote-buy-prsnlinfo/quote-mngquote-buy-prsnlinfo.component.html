@@ -13,13 +13,13 @@
         matNativeControl
         formControlName="title"
         required>
-        <mat-option class="list_style" value="MISTER">{{
+        <mat-option class="list_style" [value]="0">{{
           "mstr" | translate
         }}</mat-option>
-        <mat-option class="list_style" value="MISSES">{{
+        <mat-option class="list_style" [value]="1">{{
           "miss" | translate
         }}</mat-option>
-        <mat-option class="list_style" value="MISS">{{
+        <mat-option class="list_style" [value]="3">{{
           "ms" | translate
         }}</mat-option>
       </mat-select>
@@ -61,10 +61,10 @@
         matNativeControl
         formControlName="gender"
         required>
-        <mat-option class="list_style" value="Male">{{
+        <mat-option class="list_style" value="male">{{
           "ml" | translate
         }}</mat-option>
-        <mat-option class="list_style" value="Female">{{
+        <mat-option class="list_style" value="female">{{
           "fml" | translate
         }}</mat-option>
       </mat-select>
@@ -111,21 +111,40 @@
       class="col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
-      <mat-label>{{ "upld_dcmt" | translate }}</mat-label>
+      <mat-label>{{ "iddocumentNameRecto" | translate }}</mat-label>
       <mat-toolbar>
         <input
           matInput
-          [value]="this.iddocfilename"
           readonly
           name="File"
-          formControlName="uploaddoc" />
+          formControlName="iddocumentNameRecto" />
         <img src="assets/images/upload.svg" />
       </mat-toolbar>
       <input
         type="file"
-        #uploadControl
+        #uploadRectoControl
         id="fileControlInput"
-        (change)="onChange($event)" />
+        (change)="onChange($event, 'recto')" />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="personalInfoForms">
+      <mat-label>{{ "iddocumentNameVerso" | translate }}</mat-label>
+      <mat-toolbar>
+        <input
+          matInput
+          readonly
+          name="File"
+          formControlName="iddocumentNameVerso" />
+        <img src="assets/images/upload.svg" />
+      </mat-toolbar>
+      <input
+        type="file"
+        #uploadVersoControl
+        id="fileControlInput"
+        (change)="onChange($event, 'verso')" />
     </mat-form-field>
   </div>
 

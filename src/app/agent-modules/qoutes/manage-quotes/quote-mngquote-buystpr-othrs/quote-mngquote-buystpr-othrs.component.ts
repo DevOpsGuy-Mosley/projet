@@ -135,7 +135,7 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
       beneficiaryInfoForms,
     } = this.quoteManagerSteperForms.value;
 
-    this.quoteManagerSteperForms?.get("formBuySummaryOthers")?.patchValue({
+    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
       agentFormControl: agentInfoForms.agentcode,
       titleFormControl: personalInfoForms.title || "",
       firstnameFormControl: personalInfoForms.firstname,
@@ -143,8 +143,11 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
       genderFormControl: personalInfoForms.gender || "",
       iddocFormControl: personalInfoForms.iddoc || "",
       docnoFormControl: personalInfoForms.docno || "",
-      uploaddocFormControl: personalInfoForms.uploaddoc.name || "",
-      paymntfreqFormControl: contractInfoForms.paymentfreq || "",
+      uploadVersoDocFormControl:
+        personalInfoForms.iddocumentNameVerso.name || "",
+      uploadRectoDocFormControl:
+        personalInfoForms.iddocumentNameRecto.name || "",
+      paymntfreqFormControl: contractInfoForms?.paymentfreq || "",
       amountFormControl: contractInfoForms.payableamt || "",
       benfFormControl: beneficiaryInfoForms.beneficiary || "",
     });
@@ -174,17 +177,18 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
       }),
 
       personalInfoForms: this.fb.group({
-        title: ["", Validators.required],
+        title: [0, Validators.required],
         lastname: ["", Validators.required],
         firstname: ["", Validators.required],
         gender: ["", Validators.required],
         iddoc: ["", Validators.required],
         docno: ["", Validators.required],
-        uploaddoc: [""],
+        iddocumentNameRecto: [""],
+        iddocumentNameVerso: [""],
       }),
 
       contractInfoForms: this.fb.group({
-        paymentfreq: ["", Validators.required],
+        paymentfreq: [0, Validators.required],
         payableamt: [""],
       }),
 
@@ -192,32 +196,34 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
         beneficiary: ["", Validators.required],
       }),
 
-      formBuySummaryOthers: this.fb.group({
+      buySummaryForms: this.fb.group({
         agentFormControl: [""],
-        titleFormControl: [""],
+        titleFormControl: [0],
         firstnameFormControl: [""],
         lastnameFormControl: [""],
         genderFormControl: [""],
         iddocFormControl: [""],
         docnoFormControl: [""],
-        uploaddocFormControl: [""],
+        uploadVersoDocFormControl: [""],
+        uploadRectoDocFormControl: [""],
         paymntfreqFormControl: [""],
         amountFormControl: [""],
         benfFormControl: [""],
         accptFormControl: ["", Validators.pattern],
         signatureField: [""],
+        sign: [""],
       }),
 
       paySummaryForms: this.fb.group({
-        offername: ["", Validators.required],
+        offername: [""],
         amt: ["", Validators.required],
         memfee: ["", Validators.required],
         totamt: ["", Validators.required],
         agencycode: ["", Validators.required],
         reeciptid: ["", Validators.required],
-        paymnt: [""],
-        paymentmethod: [""],
-        phoneNo: [""],
+        paymnt: ["", Validators.required],
+        paymentmethod: ["", Validators.required],
+        phoneNo: ["", Validators.required],
         operatorfee: [""],
       }),
     });

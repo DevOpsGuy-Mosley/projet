@@ -53,6 +53,13 @@ export interface ViewLifeQuotesReq {
   agentcode: string;
 }
 
+export enum PaymentPeriodicity {
+  CALCULE = 0,
+  MONTHLY = 1,
+  QUARTERLY = 3,
+  BIANNUAL = 6,
+  YEARLY = 12,
+}
 export interface ViewLifeQuoteResp {
   productcode: string;
   plancode: string;

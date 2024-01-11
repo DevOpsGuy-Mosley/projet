@@ -259,6 +259,11 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
       agentcode: "",
     };
 
+    console.log(
+      "this.handleformatBuyLifeData()",
+      this.handleformatBuyLifeData(),
+    );
+
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .subscribe((data: CustomerResp) => {
@@ -292,7 +297,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
                     });
                 } else {
                   this.quoteBuyServiceService
-                    .BuyLife(this.handleformatBuyLifeData())
+                    .BuyPolicyContractnoLife(this.handleformatBuyLifeData())
                     .subscribe(async (data) => {
                       this.getPolicyContractNoResp = data;
                       if (this.getPolicyContractNoResp.apiStatus) {
@@ -420,86 +425,152 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   }
 
   handleformatBuyLifeData() {
-    const formsValues = this.quoteManagerSteperForms?.value?.buySummaryForms;
-    const paySummaryForms =
-      this.quoteManagerSteperForms?.value?.paySummaryForms;
-
+    const { buySummaryForms, personalInfoForms, paySummaryForms } =
+      this.quoteManagerSteperForms.value;
+    console.log("personalInfoForms", personalInfoForms);
     let artblBenificiary = [];
     if (sessionStorage.getItem("arbenificiarylife")) {
       artblBenificiary = JSON.parse(
         sessionStorage.getItem("arbenificiarylife") as string,
       );
     }
+    const guarancaptl = sessionStorage.getItem("guarancaptl") ?? "0";
+    const birthdate =
+      this.customerResp?.customerdetails?.dob === "" ||
+      !this.customerResp?.customerdetails?.dob
+        ? "2000-01-16"
+        : this.customerResp?.customerdetails?.dob;
 
-    const fromData = {
-      customerEmail: this.customerResp?.customerdetails?.emailId || "",
-      productCode: this.productcode || "",
-      quoteid: sessionStorage.getItem("quotid") || "",
-      buypolicyDocuments: {
-        files: [
-          this.quoteManagerSteperForms?.value?.personalInfoForms.uploaddoc,
-        ],
-        sign: formsValues?.sign,
-      },
-      subscriptionProductType:
+    const dataValues = {
+      subscriberEmail: this.customerResp?.customerdetails?.emailId || "",
+      planCode:
         this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
-          .subscriptionType ?? 0,
-      lifeSubscriptionRequest: {
-        subscriberEmail: this.customerResp?.customerdetails?.emailId || "",
-        planCode:
-          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
-            .plancode ?? 0,
-        bankCode: "CI001",
-        bankBranchCode: "10001",
-        accountNumber: "01234567891234",
-        monthlyContribution:
-          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
-            .curntMonthContribution ?? 0,
-        annualDeathPremium:
-          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium ?? 0,
-        guaranteedCapital: Number(sessionStorage.getItem("guarancaptl")) ?? 0,
-        periodicity: formsValues.paymntfreqFormControl ?? "",
-        durationOfContribution:
-          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalculatedValuesObj
-            .duree_garDC_restante ?? 0,
-        retirementAge:
-          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
-            .retirementAge ?? "",
-        insureds: [
-          {
-            identityDocumentCode: formsValues.docnoFormControl,
-            principal: true,
-            sign: formsValues?.sing,
-            bloodPressure:
-              this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
-                ?.insureds?.[0]?.bloodPressure ?? "",
-            weight: Number(formsValues.weightFormControl) ?? 0,
-            height: Number(formsValues.heightFormControl) ?? 0,
-            birthdate: this.customerResp?.customerdetails?.dob,
-            email: this.customerResp?.customerdetails.emailId,
-            phone: this.customerResp?.customerdetails.phoneNumber,
-            lastname: formsValues?.lastnameFormControl,
-            firstname: formsValues?.firstnameFormControl,
-            title: formsValues?.titleFormControl,
-            gender: formsValues?.genderFormControl,
-            identityDocumentNumber: formsValues?.iddocFormControl,
-            healthResponses:
-              this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
-                ?.insureds?.[0]?.healthResponses,
-          },
-        ],
-        beneficiaries: artblBenificiary,
-        payment: {
-          paymentID: paySummaryForms?.reeciptid,
-          amount: paySummaryForms.totamt ?? 0,
-          date:
-            this.datepipe.transform(paySummaryForms.paymnt, "yyyy-MM-dd") ?? "",
-          status: "SUCCESS",
-          channelCode: paySummaryForms.paymentmethod ?? "",
+          ?.plancode ?? 0,
+
+      bankCode: "CI001",
+      bankBranchCode: "10001",
+      accountNumber: "",
+      monthlyContribution:
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+          ?.curntMonthContribution ?? 0,
+      annualDeathPremium:
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium ?? 0,
+      guaranteedCapital: parseFloat(guarancaptl) ?? 0,
+      periodicity: parseInt(buySummaryForms?.paymntfreqFormControl ?? 0),
+      durationOfContribution:
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalculatedValuesObj
+          ?.duree_garDC_restante ?? 0,
+      retirementAge:
+        this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+          ?.retirementAge ?? 0,
+      insureds: [
+        {
+          iddocumentNameRecto: personalInfoForms.iddocumentNameRecto.content,
+          iddocumentNameVerso: personalInfoForms.iddocumentNameVerso.content,
+          identityDocumentCode: buySummaryForms.iddocFormControl,
+          identityDocumentNumber: buySummaryForms?.docnoFormControl,
+          gender: buySummaryForms?.genderFormControl,
+          title: personalInfoForms?.title,
+          // title: 1,
+          firstname: buySummaryForms?.firstnameFormControl,
+          lastname: buySummaryForms?.lastnameFormControl,
+          phone: this.customerResp?.customerdetails?.phoneNumber,
+          email: this.customerResp?.customerdetails?.emailId,
+          birthdate: birthdate,
+          weight: buySummaryForms.weightFormControl ?? 0,
+          height: buySummaryForms.heightFormControl ?? 0,
+          bloodPressure:
+            this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
+              ?.insureds?.[0]?.bloodPressure ?? "",
+          sign: buySummaryForms.sign ?? "",
+          principal: true,
+          healthResponses:
+            this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
+              ?.insureds?.[0]?.healthResponses ?? [],
         },
-        representativeAgentCode: paySummaryForms.agencycode ?? "",
+      ],
+      beneficiaries: artblBenificiary ?? [],
+      payment: {
+        paymentID: paySummaryForms?.reeciptid,
+        amount: parseInt(paySummaryForms.totamt) ?? 0,
+        date:
+          this.datepipe.transform(paySummaryForms.paymnt, "yyyy-MM-dd") ?? "",
+        channelCode: paySummaryForms.paymentmethod ?? "",
+        status: "SUCCESS",
       },
+      representativeAgentCode: paySummaryForms.agencycode ?? "",
     };
-    return fromData;
+
+    // const fromData = {
+    //   customerEmail: this.customerResp?.customerdetails?.emailId || "",
+    //   productCode: this.productcode || "",
+    //   quoteid: sessionStorage.getItem("quotid") || "",
+    //   buypolicyDocuments: {
+    //     files: [
+    //       this.quoteManagerSteperForms?.value?.personalInfoForms?.uploaddoc,
+    //     ],
+    //     sign: formsValues?.sign,
+    //   },
+    //   subscriptionProductType:
+    //     this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+    //       ?.subscriptionType ?? 0,
+    //   lifeSubscriptionRequest: {
+    //     subscriberEmail: this.customerResp?.customerdetails?.emailId || "",
+    //     planCode:
+    //       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+    //         ?.plancode ?? 0,
+    //     bankCode: "CI001",
+    //     bankBranchCode: "10001",
+    //     accountNumber: "01234567891234",
+    //     monthlyContribution:
+    //       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+    //         ?.curntMonthContribution ?? 0,
+    //     annualDeathPremium:
+    //       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium ?? 0,
+    //     guaranteedCapital:
+    //       parseInt(sessionStorage.getItem("guarancaptl") || "") ?? 0,
+    //     periodicity: formsValues?.paymntfreqFormControl ?? "",
+    //     durationOfContribution:
+    //       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalculatedValuesObj
+    //         ?.duree_garDC_restante ?? 0,
+    //     retirementAge:
+    //       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
+    //         ?.retirementAge ?? "",
+    //     insureds: [
+    //       {
+    //         identityDocumentCode: formsValues.docnoFormControl,
+    //         principal: true,
+    //         sign: formsValues?.sing,
+    //         bloodPressure:
+    //           this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
+    //             ?.insureds?.[0]?.bloodPressure ?? "",
+    //         weight: Number(formsValues.weightFormControl) ?? 0,
+    //         height: Number(formsValues.heightFormControl) ?? 0,
+    //         birthdate: this.customerResp?.customerdetails?.dob,
+    //         email: this.customerResp?.customerdetails?.emailId,
+    //         phone: this.customerResp?.customerdetails?.phoneNumber,
+    //         lastname: formsValues?.lastnameFormControl,
+    //         firstname: formsValues?.firstnameFormControl,
+    //         title: formsValues?.titleFormControl,
+    //         gender: formsValues?.genderFormControl,
+    //         identityDocumentNumber: formsValues?.iddocFormControl,
+    //         healthResponses:
+    //           this.getPolicyContractnoLifeReq?.lifeSubscriptionRequest
+    //             ?.insureds?.[0]?.healthResponses,
+    //       },
+    //     ],
+    //     beneficiaries: artblBenificiary,
+    //     payment: {
+    //       paymentID: paySummaryForms?.reeciptid,
+    //       amount: paySummaryForms.totamt ?? 0,
+    //       date:
+    //         this.datepipe.transform(paySummaryForms.paymnt, "yyyy-MM-dd") ?? "",
+    //       status: "SUCCESS",
+    //       channelCode: paySummaryForms.paymentmethod ?? "",
+    //     },
+    //     representativeAgentCode: paySummaryForms.agencycode ?? "",
+    //   },
+    // };
+    return dataValues;
   }
 }
