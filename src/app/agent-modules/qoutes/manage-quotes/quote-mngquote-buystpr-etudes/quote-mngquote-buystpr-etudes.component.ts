@@ -256,7 +256,8 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
         gender: ["", Validators.required],
         iddoc: ["", Validators.required],
         docno: ["", Validators.required],
-        uploaddoc: ["", Validators.required],
+        iddocumentNameRecto: ["", Validators.required],
+        iddocumentNameVerso: ["", Validators.required],
       }),
 
       contractInfoForms: this.fb.group({

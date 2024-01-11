@@ -53,6 +53,39 @@ export interface ViewLifeQuotesReq {
   agentcode: string;
 }
 
+export enum PaymentPeriodicity {
+  CALCULE = 0,
+  MONTHLY = 1,
+  QUARTERLY = 3,
+  BIANNUAL = 6,
+  YEARLY = 12,
+}
+
+export enum PersonalTitle {
+  MISS = "MISS",
+  MISSES = "MISSES",
+  MISTER = "MISTER",
+}
+export enum IdentityDocuments {
+  IDENTITY_CARD = "ID001",
+  IDENTITY_CERTIFICATE = "ID002",
+  DRIVING_LICENCESES = "ID003",
+  PASSPORT = "ID004",
+  RESIDENCE_PERMIT = "ID005",
+  SOCIAL_SECURITY_CARD = "ID006",
+  BANK_IDENTIFIER_BIC = "ID007",
+  COMPANY_IDENTIFICATION = "ID008",
+  DUNS_NUMBER = "ID009",
+  NATIONAL_TAX_ID = "ID010",
+  NATIONAL_SUPPELIER_ID = "ID011",
+  INDUSTRIAL_CLASSIFICATION = "ID012",
+  NACE = "ID013",
+  LEGAL_IDENTITY_ID = "ID014",
+  INTERNAL_MARITIME_ORG = "ID015",
+  NO_PART = "ID097",
+  OTHER = "ID098",
+  NO_INFO = "ID099",
+}
 export interface ViewLifeQuoteResp {
   productcode: string;
   plancode: string;

@@ -5,7 +5,11 @@ import {
   CustomerDS,
 } from "&app/agent-modules/models/CustomerDS";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
-import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
+import {
+  IdentityDocuments,
+  PersonalTitle,
+  ViewLifeQuoteResp,
+} from "&app/agent-modules/models/QuotesDS";
 import {
   Payment,
   LifeSubscriptionRequest,
@@ -26,7 +30,7 @@ import {
 import { FormGroup } from "@angular/forms";
 import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
 
-interface IdentityDocuments {
+interface SelectValues {
   label: string;
   value: string;
 }
@@ -123,22 +127,63 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   hideRequired = true;
 
   idfile: Files;
-  iddocfilename = "Sélectionnez le fichier";
-
+  iddocRectofilename = "Sélectionnez le fichier";
+  iddocVersofilename = "Sélectionnez le fichier";
   productcode: string;
   productcodeToNumber: number;
   viewLifeQuoteResp: ViewLifeQuoteResp;
 
   @Input() quoteManagerSteperForms: FormGroup;
 
-  identityDocuments: IdentityDocuments[] = [
-    { label: "ntnl_id", value: "ID001" },
-    { label: "id_ctfct", value: "ID002" },
-    { label: "psprt", value: "ID004" },
-    { label: "drvng_lincs", value: "ID003" },
-    { label: "rsdnc_prmt", value: "ID005" },
-    { label: "rsdnc_prmt", value: "ID006" },
-    { label: "consular_card", value: "ID006" },
+  identityDocuments: SelectValues[] = [
+    { label: "identiy_card", value: IdentityDocuments.IDENTITY_CARD },
+    {
+      label: "identity_certificate",
+      value: IdentityDocuments.IDENTITY_CERTIFICATE,
+    },
+    { label: "residence_permit", value: IdentityDocuments.RESIDENCE_PERMIT },
+    { label: "passport", value: IdentityDocuments.PASSPORT },
+    {
+      label: "social_security_card",
+      value: IdentityDocuments.SOCIAL_SECURITY_CARD,
+    },
+    {
+      label: "bank_identifier_BIC",
+      value: IdentityDocuments.BANK_IDENTIFIER_BIC,
+    },
+    { label: "DUNS_number", value: IdentityDocuments.DUNS_NUMBER },
+    {
+      label: "company_identification",
+      value: IdentityDocuments.COMPANY_IDENTIFICATION,
+    },
+    {
+      label: "National_supplier_ID",
+      value: IdentityDocuments.NATIONAL_SUPPELIER_ID,
+    },
+    {
+      label: "industrial_classification",
+      value: IdentityDocuments.INDUSTRIAL_CLASSIFICATION,
+    },
+    { label: "nace", value: IdentityDocuments.NACE },
+    { label: "National_tax_ID", value: IdentityDocuments.NATIONAL_TAX_ID },
+    { label: "legal_identity_ID", value: IdentityDocuments.LEGAL_IDENTITY_ID },
+    {
+      label: "International_maritime_organization",
+      value: IdentityDocuments.INTERNAL_MARITIME_ORG,
+    },
+    { label: "no_part", value: IdentityDocuments.NO_PART },
+    { label: "Other", value: IdentityDocuments.OTHER },
+    { label: "No_information", value: IdentityDocuments.NO_INFO },
+    {
+      label: "company_identification",
+      value: IdentityDocuments.COMPANY_IDENTIFICATION,
+    },
+  ];
+
+  personalTitle = [
+    { label: "mstr", value: PersonalTitle.MISTER },
+    { label: "miss", value: PersonalTitle.MISSES },
+    { label: "ms", value: PersonalTitle.MISS },
   ];
 
   constructor(private quotebuyService: QuoteBuyServiceService) {}
@@ -181,23 +226,16 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       );
     }
 
-    this.quoteManagerSteperForms.get("personalInfoForms")?.setValue({
+    this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
       title: this.customerResp?.customerdetails?.title ?? "",
       lastname: this.customerResp?.customerdetails?.lastName ?? "",
       firstname: this.customerResp?.customerdetails?.firstName ?? "",
-      gender: "",
-      iddoc: "",
-      docno: "",
-      uploaddoc: "",
     });
   }
+  handleTitleTrackBy: TrackByFunction<SelectValues> = (index, value) =>
+    value.value;
 
-  identityDocumentsTrackBy: TrackByFunction<IdentityDocuments> = (
-    index,
-    dentityDocuments,
-  ) => dentityDocuments.value;
-
-  onChange(event: Event) {
+  onChange(event: Event, typeDoc: string) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
@@ -220,11 +258,17 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       ) || 0;
 
     this.idfile = tempfile;
-    this.iddocfilename = tempfile.name;
-
-    this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
-      uploaddoc: this.idfile,
-    });
+    if (typeDoc === "verso") {
+      this.iddocVersofilename = tempfile.name;
+      this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
+        iddocumentNameVerso: this.idfile,
+      });
+    } else if (typeDoc === "recto") {
+      this.iddocRectofilename = tempfile.name;
+      this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
+        iddocumentNameRecto: this.idfile,
+      });
+    }
   }
 
   getFileType(type: string) {
@@ -340,7 +384,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
+      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetsolidasbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
@@ -360,7 +404,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
+      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
@@ -378,7 +422,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
+      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
 
       this.quotebuyService.g_fnSetretraitebuyreq(
         JSON?.stringify(this.getPolicyContractnoLifeReq),
@@ -395,7 +439,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
+      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
       if (JSON.stringify(this.getPolicyContractnoLifeReq)) {
         this.quotebuyService.g_fnSetprotectabuyreq(
           JSON.stringify(this.getPolicyContractnoLifeReq),

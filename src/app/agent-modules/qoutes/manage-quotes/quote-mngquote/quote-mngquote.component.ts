@@ -97,6 +97,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     files: [],
     sign: "",
   };
+
   payment: Payment = {
     paymentID: "",
     amount: 0,
@@ -330,7 +331,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.datavisibilty = d;
   }
 
-  onSubscribe(quoteBuyData: QuoteBuyData) {
+  onSubscribe(quoteBuyData: QuoteBuyData): void {
     const {
       customerName,
       emailID,
@@ -355,174 +356,132 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.viewLifeQuotesReq.customerid = customerID?.toString();
     this.viewLifeQuotesReq.quoteid = quoteID?.toString();
 
-    if (productCode === ProductCode.AZ_ASSURE_PROTECT) {
-      this.quoteservice.setQuoteId(this.viewLifeQuotesReq.quoteid);
+    switch (productCode) {
+      case ProductCode.AZ_ASSURE_PROTECT:
+        this.quoteservice.setQuoteId(this.viewLifeQuotesReq.quoteid);
+        this.getCustomerDetail();
+        break;
 
-      this.getCustomerDetail();
-    } else if (productCode === ProductCode.AZ_ASSUR_SOLIDAS) {
-      this.customerservice
-        .getCustomerDetails(this.customerReq)
-        .pipe(take(2), takeUntil(this.unsubscribe))
-        .subscribe(async (data: CustomerResp) => {
-          this.customerResp = data;
-          if (this.customerResp.apistatus) {
-            sessionStorage.setItem(
-              "buysolidas",
-              JSON.stringify(this.customerResp),
-            );
+      case ProductCode.AZ_ASSUR_SOLIDAS:
+      case ProductCode.AZ_ASSUR_ETUDES:
+      case ProductCode.AZ_ASSUR_APA:
+      case ProductCode.AZ_ASSUR_RETRAITE:
+      case ProductCode.AZ_ASSUR_AUTO:
+      case ProductCode.AZ_ASSUR_MOTOR:
+        this.handleProductCode(productCode);
+        break;
 
-            this.quoteservice
-              .LifeQuotesView(this.viewLifeQuotesReq)
-              .pipe(take(2), takeUntil(this.unsubscribe))
-              .subscribe(async (data) => {
-                this.viewLifeQuoteResp = data;
-                if (this.viewLifeQuoteResp.apistatus) {
-                  this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
-                  localStorage.setItem(
-                    "QUOTE_DETAILS",
-                    JSON.stringify(this.viewLifeQuoteResp),
-                  );
-                  this.router.navigate([PATH_QUOTES.buyQuotesSolidas]);
-                }
-              });
-          }
-        });
-    } else if (productCode === ProductCode.AZ_ASSUR_ETUDES) {
-      this.customerservice
-        .getCustomerDetails(this.customerReq)
-        .pipe(take(2), takeUntil(this.unsubscribe))
-        .subscribe((data: CustomerResp) => {
-          this.customerResp = data;
-          if (this.customerResp.apistatus) {
-            sessionStorage.setItem(
-              "buyetudes",
-              JSON.stringify(this.customerResp),
-            );
-            this.quoteservice
-              .LifeQuotesView(this.viewLifeQuotesReq)
-              .pipe(take(2), takeUntil(this.unsubscribe))
-              .subscribe((data) => {
-                this.viewLifeQuoteResp = data;
-                if (this.viewLifeQuoteResp.apistatus) {
-                  this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
-                  localStorage.setItem(
-                    "QUOTE_DETAILS",
-                    JSON.stringify(this.viewLifeQuoteResp),
-                  );
-                  this.router.navigate([PATH_QUOTES.buyQuotesEtudes]);
-                }
-              });
-          }
-        });
-    } else if (productCode === ProductCode.AZ_ASSUR_APA) {
-      this.customerservice
-        .getCustomerDetails(this.customerReq)
-        .pipe(take(2), takeUntil(this.unsubscribe))
-        .subscribe(async (data: CustomerResp) => {
-          this.customerResp = data;
-          if (this.customerResp.apistatus) {
-            sessionStorage.setItem("buyapa", JSON.stringify(this.customerResp));
+      default:
+        // Handle other product codes or provide a default action.
+        break;
+    }
+  }
 
-            this.quoteservice
-              .APAQuoteView(this.viewLifeQuotesReq)
-              .pipe(take(2), takeUntil(this.unsubscribe))
-              .subscribe(async (data) => {
-                this.viewapaQuoteResp = data;
-                if (this.viewapaQuoteResp.apistatus) {
-                  this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
-                  localStorage.setItem("QUOTE_DETAILS", JSON.stringify(data));
-                  this.router.navigate([PATH_QUOTES.buyQuoteApa]);
-                }
-              });
-          }
-        });
-    } else if (productCode === ProductCode.AZ_ASSUR_RETRAITE) {
-      this.customerservice
-        .getCustomerDetails(this.customerReq)
-        .subscribe(async (data: CustomerResp) => {
-          this.customerResp = data;
-          if (this.customerResp.apistatus) {
-            this.quoteservice
-              .LifeQuotesView(this.viewLifeQuotesReq)
-              .pipe(take(2), takeUntil(this.unsubscribe))
-              .subscribe(async (data) => {
-                this.viewLifeQuoteResp = data;
-                if (this.viewLifeQuoteResp.apistatus) {
-                  sessionStorage.setItem(
-                    "buyretraite",
-                    JSON.stringify(this.customerResp),
-                  );
-                  this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
-                  localStorage.setItem(
-                    "QUOTE_DETAILS",
-                    JSON.stringify(this.viewLifeQuoteResp),
-                  );
-                  this.router.navigate([PATH_QUOTES.buyQuotesothrs]);
-                }
-              });
-          }
-        });
-    } else if (productCode === ProductCode.AZ_ASSUR_AUTO) {
-      this.customerservice
-        .getCustomerDetails(this.customerReq)
-        .pipe(take(2), takeUntil(this.unsubscribe))
-        .subscribe((data: CustomerResp) => {
-          this.customerResp = data;
-          if (this.customerResp.apistatus) {
-            this.quoteservice
-              .AutoQuoteView(this.viewLifeQuotesReq)
-              .subscribe(async (data) => {
-                this.viewAutoQuoteResp = data;
-                if (this.viewAutoQuoteResp.apistatus) {
-                  this.quoteBuyService.g_SetCustomerRespForbuy(
-                    this.customerResp?.customerdetails,
-                  );
+  private handleProductCode(productCode: ProductCode): void {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(2), takeUntil(this.unsubscribe))
+      .subscribe((data: CustomerResp) => {
+        this.customerResp = data;
 
-                  this.quoteservice.setAutoQuoteDetails(this.viewAutoQuoteResp);
-                  localStorage.setItem(
-                    "CUSTOMER_DETAILS",
-                    JSON.stringify(this.customerResp),
-                  );
-                  localStorage.setItem(
-                    "QUOTE_DETAILS",
-                    JSON.stringify(this.viewAutoQuoteResp),
-                  );
-                  this.router.navigate([PATH_QUOTES.buyQuoteAuto]);
-                }
-              });
-          }
-        });
-    } else if (productCode === ProductCode.AZ_ASSUR_MOTOR) {
-      this.customerservice
-        .getCustomerDetails(this.customerReq)
-        .pipe(take(2), takeUntil(this.unsubscribe))
-        .subscribe(async (data: CustomerResp) => {
-          this.customerResp = data;
-          if (this.customerResp.apistatus) {
-            this.quoteservice
-              .AutoQuoteView(this.viewLifeQuotesReq)
-              .subscribe(async (data) => {
-                this.viewAutoQuoteResp = data;
-                if (this.viewAutoQuoteResp.apistatus) {
-                  this.quoteBuyService.g_SetCustomerRespForbuy(
-                    this.customerResp?.customerdetails,
-                  );
+        if (this.customerResp.apistatus) {
+          this.setSessionStorage(productCode);
+          this.handleLifeQuotesView(productCode);
+        }
+      });
+  }
 
-                  this.quoteservice.setAutoQuoteDetails(this.viewAutoQuoteResp);
-                  localStorage.setItem(
-                    "CUSTOMER_DETAILS",
-                    JSON.stringify(this.customerResp),
-                  );
+  private setSessionStorage(productCode: ProductCode): void {
+    let storageKey = "";
 
-                  localStorage.setItem(
-                    "QUOTE_DETAILS",
-                    JSON.stringify(this.viewAutoQuoteResp),
-                  );
-                  this.router.navigate([PATH_QUOTES.buyQuoteAuto]);
-                }
-              });
-          }
-        });
+    switch (productCode) {
+      case ProductCode.AZ_ASSUR_SOLIDAS:
+        storageKey = "buysolidas";
+        break;
+      case ProductCode.AZ_ASSUR_ETUDES:
+        storageKey = "buyetudes";
+        break;
+      case ProductCode.AZ_ASSUR_APA:
+        storageKey = "buyapa";
+        break;
+      case ProductCode.AZ_ASSUR_RETRAITE:
+        storageKey = "buyretraite";
+        break;
+      default:
+        // Handle other product codes or provide a default action.
+        break;
+    }
+
+    sessionStorage.setItem(storageKey, JSON.stringify(this.customerResp));
+  }
+
+  private handleLifeQuotesView(productCode: ProductCode): void {
+    switch (productCode) {
+      case ProductCode.AZ_ASSUR_SOLIDAS:
+        this.quoteservice
+          .LifeQuotesView(this.viewLifeQuotesReq)
+          .pipe(take(2), takeUntil(this.unsubscribe))
+          .subscribe(async (data) =>
+            this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesSolidas),
+          );
+        break;
+
+      case ProductCode.AZ_ASSUR_ETUDES:
+        this.quoteservice
+          .LifeQuotesView(this.viewLifeQuotesReq)
+          .pipe(take(2), takeUntil(this.unsubscribe))
+          .subscribe(async (data) =>
+            this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesEtudes),
+          );
+        break;
+
+      case ProductCode.AZ_ASSUR_APA:
+        this.quoteservice
+          .APAQuoteView(this.viewLifeQuotesReq)
+          .pipe(take(2), takeUntil(this.unsubscribe))
+          .subscribe(async (data) =>
+            this.handleApaQuoteResp(data, PATH_QUOTES.buyQuoteApa),
+          );
+        break;
+
+      case ProductCode.AZ_ASSUR_RETRAITE:
+        this.quoteservice
+          .LifeQuotesView(this.viewLifeQuotesReq)
+          .pipe(take(2), takeUntil(this.unsubscribe))
+          .subscribe(async (data) =>
+            this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesRetraite),
+          );
+        break;
+
+      // Add cases for other product codes as needed.
+
+      default:
+        // Handle other product codes or provide a default action.
+        break;
+    }
+  }
+
+  private handleLifeQuoteResp<T extends ViewLifeQuoteResp>(
+    data: T,
+    path: string,
+  ): void {
+    this.viewLifeQuoteResp = data as T;
+    if (this.viewLifeQuoteResp.apistatus) {
+      this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
+      localStorage.setItem(
+        "QUOTE_DETAILS",
+        JSON.stringify(this.viewLifeQuoteResp),
+      );
+      this.router.navigate([path]);
+    }
+  }
+
+  private handleApaQuoteResp(data: ViewapaQuoteResp, path: string): void {
+    this.viewapaQuoteResp = data;
+    if (this.viewapaQuoteResp.apistatus) {
+      this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
+      localStorage.setItem("QUOTE_DETAILS", JSON.stringify(data));
+      this.router.navigate([path]);
     }
   }
 

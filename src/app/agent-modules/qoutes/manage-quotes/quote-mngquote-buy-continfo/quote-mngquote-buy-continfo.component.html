@@ -14,16 +14,16 @@
       (selectionChange)="onPaymentFreq(payfreq.value)"
       formControlName="paymentfreq"
       required>
-      <mat-option class="list_style" value="MONTHLY">{{
+      <mat-option class="list_style" [value]="paymentPeriodicity.MONTHLY">{{
         "mnthly" | translate
       }}</mat-option>
-      <mat-option class="list_style" value="QUARTERLY">{{
+      <mat-option class="list_style" [value]="paymentPeriodicity.QUARTERLY">{{
         "qrtrly" | translate
       }}</mat-option>
-      <mat-option class="list_style" value="BIANNUAL">{{
+      <mat-option class="list_style" [value]="paymentPeriodicity.BIANNUAL">{{
         "smstrly" | translate
       }}</mat-option>
-      <mat-option class="list_style" value="YEARLY">{{
+      <mat-option class="list_style" [value]="paymentPeriodicity.YEARLY">{{
         "yrly" | translate
       }}</mat-option>
     </mat-select>

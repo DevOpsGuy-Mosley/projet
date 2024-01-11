@@ -84,6 +84,20 @@ const routes: Routes = [
         ],
       },
       {
+        path: "BuyQuotesRetraite",
+
+        children: [
+          {
+            path: "",
+            component: QuoteMngquoteBuystprOthrsComponent,
+          },
+          {
+            path: "PaymentSummary",
+            component: QuoteMngquoteBuyPaysummaryComponent,
+          },
+        ],
+      },
+      {
         path: "BuyQuotesEtudes",
 
         children: [

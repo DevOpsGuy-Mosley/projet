@@ -21,7 +21,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>Code agent</mat-label>
             <input class="color" matInput formControlName="agentFormControl" />
           </mat-form-field>
@@ -50,7 +50,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>{{ "ttl" | translate }}</mat-label>
             <input class="color" matInput formControlName="titleFormControl" />
           </mat-form-field>
@@ -59,7 +59,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>{{ "fst_name" | translate }}</mat-label>
             <input
               class="color"
@@ -71,7 +71,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>{{ "lst_nme" | translate }}</mat-label>
             <input
               class="color"
@@ -83,7 +83,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>{{ "gndr" | translate }}</mat-label>
             <input class="color" matInput formControlName="genderFormControl" />
           </mat-form-field>
@@ -92,7 +92,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>{{ "id_docs" | translate }}</mat-label>
             <input class="color" matInput formControlName="iddocFormControl" />
           </mat-form-field>
@@ -101,7 +101,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>{{ "dcmnt_no" | translate }}</mat-label>
             <input class="color" matInput formControlName="docnoFormControl" />
           </mat-form-field>
@@ -110,12 +110,24 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
-            <mat-label>{{ "upld_dcmt" | translate }}</mat-label>
+            formGroupName="buySummaryForms">
+            <mat-label>{{ "iddocumentNameVerso" | translate }}</mat-label>
             <input
               class="color"
               matInput
-              formControlName="uploaddocFormControl" />
+              formControlName="uploadVersoDocFormControl" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="buySummaryForms">
+            <mat-label>{{ "iddocumentNameRecto" | translate }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="uploadRectoDocFormControl" />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -142,7 +154,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>{{ "pymnt_frncy" | translate }}</mat-label>
             <input
               class="color"
@@ -154,7 +166,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <mat-label>{{ "tot_pay_amt" | translate }}</mat-label>
             <input class="color" matInput formControlName="amountFormControl" />
           </mat-form-field>
@@ -183,7 +195,7 @@
           <mat-form-field
             class="col-lg-12"
             appearance="fill"
-            formGroupName="formBuySummaryOthers">
+            formGroupName="buySummaryForms">
             <input class="color" matInput formControlName="benfFormControl" />
           </mat-form-field>
         </div>
@@ -235,7 +247,7 @@
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
-        formGroupName="formBuySummaryOthers">
+        formGroupName="buySummaryForms">
         <mat-label> {{ "upload_sgn" | translate }}</mat-label>
         <mat-toolbar>
           <input matInput [value]="this.signfilename" readonly name="File" />
@@ -254,7 +266,7 @@
     style="margin-left: 1em; margin-top: 2em"
     *ngIf="this.sign || this.upload">
     <section
-      formGroupName="formBuySummaryOthers"
+      formGroupName="buySummaryForms"
       class="row m-0 flex-fill"
       style="background-color: transparent">
       <mat-checkbox
@@ -282,7 +294,7 @@
     <button
       mat-flat-button
       matStepperNext
-      [disabled]="quoteManagerSteperForms.get('formBuySummaryOthers')?.invalid"
+      [disabled]="quoteManagerSteperForms.get('buySummaryForms')?.invalid"
       class="nextbtn col-md-1"
       style="margin-top: 5%"
       (click)="onSubmitSumary()">
