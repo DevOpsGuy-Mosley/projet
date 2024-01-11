@@ -5,6 +5,7 @@ import { Errors } from "../models/commonDS";
 import { CustomerDS } from "../models/CustomerDS";
 import { DocType } from "../models/InfoServiceDS";
 import {
+  BuyPolicyContractLife,
   GetPolicyContractnoApaReq,
   GetPolicyContractnoautoNonLifeReq,
   GetPolicyContractnoLifeReq,
@@ -126,9 +127,22 @@ export class QuoteBuyServiceService {
     return response;
   }
 
-  BuyLife(values: GetPolicyContractnoLifeReq) {
+  BuyLife(values: any) {
     return this.apiService
       ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
+        `${this.subscriptionEnpoint}/GetPolicyContractnoLife`,
+        values,
+      )
+      .pipe(
+        map((responses) => responses),
+        catchError((error) => throwError(() => new Error(error))),
+        shareReplay(),
+      );
+  }
+
+  BuyPolicyContractnoLife(values: BuyPolicyContractLife) {
+    return this.apiService
+      ._post<BuyPolicyContractLife, GetPolicyContractNoResp>(
         `${this.subscriptionEnpoint}/GetPolicyContractnoLife`,
         values,
       )

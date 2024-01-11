@@ -277,6 +277,15 @@ export enum PeriodicityNonLife {
   YEARLY,
 }
 
+export type bankCode = "CI001";
+export type bankBranchCode = "10001";
+
+export interface healthResponses {
+  questionCode: string;
+  answer: boolean;
+  comment: string;
+}
+
 export interface GetPolicyContractnoLifeReq {
   customerEmail: string;
   productCode: string;
@@ -286,6 +295,58 @@ export interface GetPolicyContractnoLifeReq {
   quoteid: string;
 }
 
+export interface Insureds {
+  iddocumentNameRecto: string;
+  iddocumentNameVerso: string;
+  identityDocumentCode: string;
+  identityDocumentNumber: string;
+  gender: string;
+  title: number;
+  firstname: string;
+  lastname: string;
+  phone: string;
+  email: string;
+  birthdate: string;
+  weight: number;
+  height: number;
+  bloodPressure: string;
+  sign: string;
+  principal: boolean;
+  healthResponses: healthResponses[];
+}
+
+export interface Payment {
+  paymentID: string;
+  amount: number;
+  date: string;
+  channelCode: string;
+  status: string;
+}
+export interface LifeSubscription {
+  subscriberEmail: string;
+  planCode: number;
+  bankCode: string;
+  bankBranchCode: string;
+  accountNumber: string;
+  monthlyContribution: number;
+  annualDeathPremium: number;
+  guaranteedCapital: number;
+  periodicity: number;
+  durationOfContribution: number;
+  retirementAge: number;
+  insureds: Insureds[];
+  beneficiaries: Beneficiary[];
+  payment: Payment;
+  representativeAgentCode: string;
+}
+export interface BuyPolicyContractLife {
+  customerEmail: string;
+  productCode: string;
+  quoteid: string;
+  buypolicyDocuments: BuypolicyDocuments;
+  subscriptionProductType: number;
+  lifeSubscriptionRequest: LifeSubscription;
+}
 export interface BuypolicyDocuments {
   files: File[];
   sign: string;
