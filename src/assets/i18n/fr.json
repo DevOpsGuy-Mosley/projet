@@ -1089,6 +1089,8 @@
   "login_warning": "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter",
   "birth_date_warning": "Veuillez saisir une date supérieure  ou egale à 18 ans.",
   "emailvalide_warning": "Veuillez saisir un e-mail valide",
+  "email_required": "L'e-mail est obligatoire",
+  "email_in_use": "Cet email existe déjà sur un autre compte",
   "phone_number_warning": "Veuillez saisir un téléphone à 10 chiffres",
   "form_gender_warning": "Veuillez sélectionner le sexe",
   "form_lastname_warning": "Veuillez saisir le prénom",
