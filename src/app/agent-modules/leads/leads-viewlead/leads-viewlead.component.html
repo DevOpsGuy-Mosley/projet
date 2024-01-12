@@ -93,16 +93,13 @@
       <mat-label> {{ "mail" | translate }} </mat-label>
       <input
         matInput
+        readonly
         placeholder="{{ 'type_here' | translate }}"
         type="email"
         formControlName="txtmail"
         required />
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('txtmail')?.touched &&
-          leadUpdateForm.get('txtmail')?.errors
-        ">
-        {{ "emailvalide_warning" | translate }}
+      <mat-error *ngIf="emailErrors">
+        {{ emailErrors | translate }}
       </mat-error>
     </mat-form-field>
 
