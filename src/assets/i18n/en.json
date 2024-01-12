@@ -1093,6 +1093,8 @@
   "login_warning": "Please make sure your profile is activated before logging in.",
   "birth_date_warning": "Please enter a date greater than or equal to 18 years.",
   "emailvalide_warning": "Please enter a valid e-mail address",
+  "email_required": "E-mail is required",
+  "email_in_use": "This email is already exist on other account",
   "phone_number_warning": "Please enter a 10-digit telephone number",
   "form_gender_warning": "Please select gender",
   "form_lastname_warning": "Please enter the last name",

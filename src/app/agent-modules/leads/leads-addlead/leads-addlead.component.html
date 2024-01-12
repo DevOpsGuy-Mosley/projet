@@ -99,12 +99,8 @@
         type="email"
         formControlName="txtmail"
         required />
-      <mat-error
-        *ngIf="
-          leadAddForm.get('txtmail')?.touched &&
-          leadAddForm.get('txtmail')?.errors
-        ">
-        {{ "emailvalide_warning" | translate }}
+      <mat-error *ngIf="emailErrors">
+        {{ emailErrors | translate }}
       </mat-error>
     </mat-form-field>
 

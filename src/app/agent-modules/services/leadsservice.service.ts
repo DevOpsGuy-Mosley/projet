@@ -1,4 +1,4 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
 import {
@@ -95,6 +95,7 @@ export class LeadsserviceService {
   setLeadID(data: string) {
     this.leadID = data;
   }
+
   getLeadID() {
     return this.leadID;
   }
@@ -125,5 +126,12 @@ export class LeadsserviceService {
   }
   getfilecount() {
     return this.filecount;
+  }
+
+  uniqueEmailValidators(email: string) {
+    const option = new HttpParams().set("email", email);
+    return this.apiService
+      ._get<string>(`${this.customerEndpoint}/IsLeadExist`, option)
+      .pipe(map((response) => response));
   }
 }
