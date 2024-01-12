@@ -190,7 +190,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       .getAgentQuotes()
       .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe({
-        next: (data) => {
+        next: async (data) => {
           this.quoteDetailsResp = data;
           this.quotenewDetailsList = data.quoteDetails;
           this.activecount = data.activequoteCount;
