@@ -24,7 +24,7 @@ export class ApiService {
     }
 
     if (params) {
-      reqOpts.params = params;
+      reqOpts.params = params as HttpParams;
     }
 
     this.url = environment.serverUrl;

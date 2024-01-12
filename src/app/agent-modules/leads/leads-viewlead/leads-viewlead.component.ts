@@ -317,6 +317,18 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.dialogRef.close(LeadsViewleadComponent);
   }
 
+  get emailErrors() {
+    const field = this.leadUpdateForm.get("txtmail");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "email_required";
+      } else if (field.errors?.["email"]) {
+        return "emailvalide_warning";
+      }
+    }
+    return;
+  }
+
   handleLeadUpdateForm() {
     this.leadUpdateForm = this.formBuilder.group({
       txtFirstName: ["", Validators.required],

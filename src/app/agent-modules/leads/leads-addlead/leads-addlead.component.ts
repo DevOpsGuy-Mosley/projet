@@ -13,6 +13,8 @@ import { Subject, takeUntil } from "rxjs";
 import { customerStatus } from "&app/@core/utils/status";
 import { Status } from "&app/@shares";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
+import { IndividualConfig, ToastrService } from "ngx-toastr";
+import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 
 @Component({
   selector: "app-leads-addlead",
@@ -73,6 +75,8 @@ export class LeadsAddleadComponent implements OnInit {
     private leadsservice: LeadsserviceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private productsService: ProductsService,
+    private toastr: ToastrService,
+    private emailValidatorsService: EmailValidatorsService,
   ) {
     this.handleLeadAddForm();
     this.dateAdapter.setLocale("en-GB");
@@ -178,10 +182,38 @@ export class LeadsAddleadComponent implements OnInit {
           this.dialogRef.close(LeadsAddleadComponent);
         }
       },
-      error: () => {
+      error: (error: { errorrMessage: string; status: number }) => {
+        if (error.status === 404) {
+          const timeIc = {
+            timeOut: 5000,
+            closeButton: true,
+          } as IndividualConfig;
+          this.toastr.show(
+            error.errorrMessage,
+            `Erreur: ${error.status}`,
+            timeIc,
+            "toast-warning",
+          );
+        }
         this.isSubmitedLoading = false;
       },
     });
+  }
+
+  get emailErrors() {
+    const field = this.leadAddForm.get("txtmail");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "email_required";
+      } else if (field.errors?.["email"]) {
+        return "emailvalide_warning";
+      } else if (field.errors["uniqueEmail"]) {
+        return "email_in_use";
+      } else if (field.errors["backend"]) {
+        return field.errors["backend"];
+      }
+    }
+    return;
   }
 
   handleLeadAddForm() {
@@ -190,7 +222,18 @@ export class LeadsAddleadComponent implements OnInit {
       txtLastName: ["", Validators.required],
       txtPhoneNo: ["", Validators.required],
       ddnGender: ["", Validators.required],
-      txtmail: ["", [Validators.required, Validators.email]],
+      txtmail: [
+        "",
+        {
+          validators: [Validators.required, Validators.email],
+          asyncValidators: [
+            this.emailValidatorsService.validate.bind(
+              this.emailValidatorsService,
+            ),
+          ],
+          updateOn: "blur",
+        },
+      ],
       txtProfession: [""],
       txtCompany: [""],
       ddnMaritalStatus: [""],
