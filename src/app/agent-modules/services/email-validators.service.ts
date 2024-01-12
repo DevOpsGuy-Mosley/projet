@@ -19,9 +19,9 @@ export class EmailValidatorsService implements AsyncValidator {
     return this.emailValidatorsService
       .uniqueEmailValidators(control.value)
       .pipe(
-        map((_) => (_ ? null : { uniqueEmail: true })),
+        map(() => ({ uniqueEmail: true })),
         catchError(() => {
-          return of({ uniqueEmail: true });
+          return of(null);
         }),
       );
   }
