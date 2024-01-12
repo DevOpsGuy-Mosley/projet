@@ -277,6 +277,7 @@
       <mat-label>{{ "estmtd_monthbudgt" | translate }}</mat-label>
       <input
         matInput
+        appThousandsSeparator
         placeholder="{{ 'type_here' | translate }}"
         type="text"
         formControlName="txtMonthBudget" />
@@ -494,6 +495,7 @@
     <button
       mat-flat-button
       class="submitbtn_1"
+      [class.spinner]="isSubmitedQuoteCreationLoading"
       (click)="handleCreateQuote()"
       [disabled]="leadUpdateForm.invalid">
       {{ "create_quot" | translate }}
@@ -501,6 +503,7 @@
     <button
       mat-flat-button
       class="submitbtn"
+      [class.spinner]="isSubmitedLoading"
       [disabled]="leadUpdateForm.invalid"
       (click)="handleUpdateLead()">
       {{ "update" | translate }}

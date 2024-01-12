@@ -75,6 +75,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   idlead: string;
   hideRequired = true;
   otherinsurerselection: string;
+  isSubmitedLoading = false;
+  isSubmitedQuoteCreationLoading = false;
 
   leadUpdateForm: FormGroup;
 
@@ -206,6 +208,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   }
 
   handleCreateQuote() {
+    this.isSubmitedQuoteCreationLoading = true;
     const customerData = {
       firstName: this.leadUpdateForm.value.txtFirstName,
       lastName: this.leadUpdateForm.value.txtLastName,
@@ -222,19 +225,23 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.leadSendOtpInfoReq.leadID = this.idlead;
     this.leadSendOtpInfoReq.phoneNumber = this.leadUpdateForm.value.txtPhoneNo;
 
-    this.leadsservice
-      .SendLeadMobileOtp(this.leadSendOtpInfoReq)
-      .subscribe(async (data) => {
+    this.leadsservice.SendLeadMobileOtp(this.leadSendOtpInfoReq).subscribe({
+      next: async (data) => {
         this.leadSendOtpResp = data;
-
+        this.isSubmitedQuoteCreationLoading = false;
         if (this.leadSendOtpResp.apistatus) {
           this.dialog.open(LeadsOtpPopupComponent);
           this.dialogRef.close(LeadsViewleadComponent);
         }
-      });
+      },
+      error: () => {
+        this.isSubmitedQuoteCreationLoading = false;
+      },
+    });
   }
 
   handleUpdateLead() {
+    this.isSubmitedLoading = true;
     const contractDate: Date = this.leadUpdateForm.value.dateNextContact;
     this.updateleadInfo.dateforContact =
       this.datepipe.transform(contractDate, "dd-MM-yyyy") || "";
@@ -292,12 +299,17 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.updateleadInfo.languagePreference = "";
     this.updateleadInfo.title = "";
 
-    this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe((data) => {
-      this.addleadResp = data;
-
-      if (this.addleadResp.apistatus) {
-        this.dialogRef.close(LeadsViewleadComponent);
-      }
+    this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe({
+      next: (data) => {
+        this.addleadResp = data;
+        this.isSubmitedLoading = false;
+        if (this.addleadResp.apistatus) {
+          this.dialogRef.close(LeadsViewleadComponent);
+        }
+      },
+      error: () => {
+        this.isSubmitedLoading = false;
+      },
     });
   }
 

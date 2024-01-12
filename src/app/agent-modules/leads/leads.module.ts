@@ -21,6 +21,7 @@ import { LeadsUploadleadSuccesspopupComponent } from "./leads-uploadlead-success
 import { LeadsUploadleadComponent } from "./leads-uploadlead/leads-uploadlead.component";
 import { LeadsViewleadComponent } from "./leads-viewlead/leads-viewlead.component";
 import { UserService } from "&app/@core/services/user-service";
+import { ThousandsSeparatorModule } from "&app/@core/directives";
 
 @NgModule({
   declarations: [
@@ -43,6 +44,7 @@ import { UserService } from "&app/@core/services/user-service";
     ReactiveFormsModule,
     HttpClientModule,
     CustomMaterialModule,
+    ThousandsSeparatorModule,
     TableModule,
     MatTableModule,
     TranslateModule.forRoot({

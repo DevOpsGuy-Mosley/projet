@@ -74,16 +74,16 @@
         dataKey="id"
         [rows]="25"
         [value]="quotenewDetailsList"
+        [loading]="loading"
         [showCurrentPageReport]="true"
         [paginator]="true"
-        [loading]="loading"
         [globalFilterFields]="[
           'customerName',
           'quoteNumber',
           'productName',
           'createdDate'
         ]"
-        sortField="leadID"
+        sortField="quoteID"
         [sortOrder]="-1"
         (onFilter)="fnTableRecord($event)">
         <ng-template pTemplate="caption">
