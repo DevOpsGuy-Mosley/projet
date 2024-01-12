@@ -61,7 +61,7 @@ export class LeadsAddleadComponent implements OnInit {
 
   leadAddForm: FormGroup;
   hideRequired = true;
-
+  isSubmitedLoading = false;
   leadsStatus = customerStatus;
 
   constructor(
@@ -114,6 +114,7 @@ export class LeadsAddleadComponent implements OnInit {
   }
 
   btnAddLead() {
+    this.isSubmitedLoading = true;
     const dateNextContact: Date = this.leadAddForm.value.dateNextContact;
     this.addleadInfo.dateforContact =
       this.datepipe.transform(dateNextContact, "dd-MM-yyyy") || "";
@@ -168,12 +169,18 @@ export class LeadsAddleadComponent implements OnInit {
       "";
     this.CustomerService.setDob(dob);
 
-    this.leadsservice.AddLeads(this.addleadInfo).subscribe(async (data) => {
-      this.addleadResp = data;
-      if (this.addleadResp.apistatus) {
-        this.leadsservice.setLeadsData(this.addleadResp);
-        this.dialogRef.close(LeadsAddleadComponent);
-      }
+    this.leadsservice.AddLeads(this.addleadInfo).subscribe({
+      next: async (data) => {
+        this.addleadResp = data;
+        this.isSubmitedLoading = false;
+        if (this.addleadResp.apistatus) {
+          this.leadsservice.setLeadsData(this.addleadResp);
+          this.dialogRef.close(LeadsAddleadComponent);
+        }
+      },
+      error: () => {
+        this.isSubmitedLoading = false;
+      },
     });
   }
 

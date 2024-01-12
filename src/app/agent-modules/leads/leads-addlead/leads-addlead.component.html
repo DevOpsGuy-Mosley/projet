@@ -280,8 +280,7 @@
       <mat-label>{{ "estmtd_monthbudgt" | translate }}</mat-label>
       <input
         matInput
-        type="number"
-        min="0"
+        appThousandsSeparator
         placeholder="{{ 'type_here' | translate }}"
         formControlName="txtMonthBudget" />
     </mat-form-field>
@@ -475,6 +474,7 @@
     <button
       mat-flat-button
       type="submit"
+      [class.spinner]="isSubmitedLoading"
       [disabled]="leadAddForm.invalid"
       class="submitbtn"
       (click)="btnAddLead()">
