@@ -60,6 +60,10 @@ export enum PaymentPeriodicity {
   BIANNUAL = 6,
   YEARLY = 12,
 }
+export interface SelectValues {
+  label: string;
+  value: string;
+}
 
 export enum PersonalTitle {
   MISS = "MISS",
