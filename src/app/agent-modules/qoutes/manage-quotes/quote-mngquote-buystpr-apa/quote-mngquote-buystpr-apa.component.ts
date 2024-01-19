@@ -12,6 +12,7 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
+import { CurrencyPipe } from "@angular/common";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-apa",
@@ -81,6 +82,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder,
+    private currencypipe: CurrencyPipe,
   ) {}
 
   ngOnInit() {
@@ -158,17 +160,47 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     const { contractInfoForms, agentInfoForms } =
       this.quoteApaSteperForms.value;
 
-    const payableamt = Number(contractInfoForms.payableamt);
+    const payableamt = parseFloat(contractInfoForms.payableamt);
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
     this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-      amtFormControl: contractInfoForms.payableamt,
       memfeeFormControl: PaymentFees.MEMBERSHIP_FEES,
-      totamtFormControl: totalMont.toString(),
       paymntFormControl: this.date,
       offernameFormControl: sessionStorage.getItem("pdtname") ?? "",
       agencycodeFormControl: agentInfoForms.agentcodeFormControl,
     });
+
+    if (
+      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
+    ) {
+      this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
+        amtFormControl: this.currencypipe.transform(
+          this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
+            .toString()
+            .replace(/\D/g, "")
+            .replace(/^ +/, ""),
+          "CAD",
+          "",
+          "1.0-0",
+          "fr",
+        ),
+        totamtFormControl: this.currencypipe.transform(
+          this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
+            .toString()
+            .replace(/\D/g, "")
+            .replace(/^ +/, ""),
+          "CAD",
+          "",
+          "1.0-0",
+          "fr",
+        ),
+      });
+    } else {
+      this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
+        amtFormControl: contractInfoForms.payableamt,
+        totamtFormControl: totalMont.toString(),
+      });
+    }
   }
 
   handleQuoteEtudeForms() {

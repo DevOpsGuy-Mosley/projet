@@ -188,9 +188,9 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.quoteservice
       .getAgentQuotes()
-      // .pipe(take(1), takeUntil(this.unsubscribe))
+      .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe({
-        next: async (data) => {
+        next: (data) => {
           this.quoteDetailsResp = data;
           this.quotenewDetailsList = data.quoteDetails;
           this.activecount = data.activequoteCount;
@@ -280,7 +280,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       if (!this.quoteDetailsList.length) {
         this.quoteservice
           .getAgentQuotes()
-          .pipe(take(2), takeUntil(this.unsubscribe))
+          .pipe(take(1), takeUntil(this.unsubscribe))
           .subscribe((data) => {
             this.quoteDetailsResp = data;
             if (this.quoteDetailsResp.apiStatus) {
@@ -378,9 +378,10 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   }
 
   private handleProductCode(productCode: ProductCode): void {
+    this.handleLifeQuotesView(productCode);
     this.customerservice
       .getCustomerDetails(this.customerReq)
-      .pipe(take(2), takeUntil(this.unsubscribe))
+      .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe((data: CustomerResp) => {
         this.customerResp = data;
 
@@ -420,7 +421,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       case ProductCode.AZ_ASSUR_SOLIDAS:
         this.quoteservice
           .LifeQuotesView(this.viewLifeQuotesReq)
-          .pipe(take(2), takeUntil(this.unsubscribe))
+          .pipe(take(1), takeUntil(this.unsubscribe))
           .subscribe(async (data) =>
             this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesSolidas),
           );
@@ -429,16 +430,17 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       case ProductCode.AZ_ASSUR_ETUDES:
         this.quoteservice
           .LifeQuotesView(this.viewLifeQuotesReq)
-          .pipe(take(2), takeUntil(this.unsubscribe))
+          .pipe(take(1), takeUntil(this.unsubscribe))
           .subscribe(async (data) =>
             this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesEtudes),
           );
         break;
 
       case ProductCode.AZ_ASSUR_APA:
+        this.router.navigate([PATH_QUOTES.buyQuoteApa]);
         this.quoteservice
           .APAQuoteView(this.viewLifeQuotesReq)
-          .pipe(take(2), takeUntil(this.unsubscribe))
+          .pipe(take(1), takeUntil(this.unsubscribe))
           .subscribe(async (data) =>
             this.handleApaQuoteResp(data, PATH_QUOTES.buyQuoteApa),
           );
@@ -447,7 +449,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       case ProductCode.AZ_ASSUR_RETRAITE:
         this.quoteservice
           .LifeQuotesView(this.viewLifeQuotesReq)
-          .pipe(take(2), takeUntil(this.unsubscribe))
+          .pipe(take(1), takeUntil(this.unsubscribe))
           .subscribe(async (data) =>
             this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesRetraite),
           );
@@ -488,7 +490,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   getCustomerDetail() {
     this.customerservice
       .getCustomerDetails(this.customerReq)
-      .pipe(take(2), takeUntil(this.unsubscribe))
+      .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe((data: CustomerResp) => {
         this.customerResp = data;
         if (this.customerResp.apistatus) {

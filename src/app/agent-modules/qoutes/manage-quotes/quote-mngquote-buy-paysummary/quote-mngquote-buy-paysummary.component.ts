@@ -171,7 +171,6 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     private quoteBuyServiceService: QuoteBuyServiceService,
     private customerservice: CustomerServiceService,
     private datePipeTransformService: DatePipeTransformService,
-    private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
   ) {
@@ -186,8 +185,6 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     this.getQuoteAPADetails();
 
     this.handleSetMinDAte();
-
-    this.handleInitialPaySummaryFormsVAlues();
   }
 
   getQuoteAPADetails() {
@@ -202,44 +199,6 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     this.date = new Date();
     this.minDate = new Date();
     this.minDate.setDate(this.minDate.getDate());
-  }
-
-  handleInitialPaySummaryFormsVAlues() {
-    if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
-    ) {
-      this.quoteApaSteperForms.get("paySummaryForms")?.patchValue(
-        {
-          amtFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
-          totamtFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
-        },
-        { emitEvent: false },
-      );
-    }
-
-    this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-      offernameFormControl: sessionStorage.getItem("pdtname") || "",
-      memfeeFormControl: 0,
-      paymntFormControl: this.date,
-    });
   }
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
@@ -267,9 +226,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
               this.viewapaQuoteResp = data;
               if (this.viewapaQuoteResp.apistatus) {
                 if (
-                  this.isElectronicPayment(
-                    paySummaryForms.paymentmethodFormControl,
-                  )
+                  this.isOnLinePayment(paySummaryForms.paymentmethodFormControl)
                 ) {
                   this.quoteBuyServiceService
                     .GetSycapaycontent(this.handleSycapaycontentData())
@@ -306,7 +263,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
       });
   }
 
-  isElectronicPayment(paymentMethod: string): boolean {
+  isOnLinePayment(paymentMethod: string): boolean {
     const electronicPaymentMethods: string[] = ["MP001", "Master", "VISA"];
     return electronicPaymentMethods.includes(paymentMethod);
   }

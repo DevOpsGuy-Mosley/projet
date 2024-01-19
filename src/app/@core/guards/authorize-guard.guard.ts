@@ -18,7 +18,7 @@ export class AuthorizeGuardGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-    if (this.isAuthenticated) {
+    if (!this.isAuthenticated) {
       return true;
     }
     this.authService.logout();

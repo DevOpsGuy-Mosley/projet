@@ -43,6 +43,7 @@ import { UserService } from "&app/@core/services/user-service";
 })
 export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   @Input() quoteApaSteperForms: FormGroup;
+  @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
   @Output() EditEvent = new EventEmitter<number>();
   @Output() AcceptEvent = new EventEmitter<boolean>();
@@ -253,5 +254,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     this.apinamerq = JSON.parse(sessionStorage.getItem("apabuyreq") || "");
 
     sessionStorage.setItem("apabuyreq", JSON.stringify(this.apinamerq));
+
+    this.handleInitialPaySummaryForms.emit(true);
   }
 }
