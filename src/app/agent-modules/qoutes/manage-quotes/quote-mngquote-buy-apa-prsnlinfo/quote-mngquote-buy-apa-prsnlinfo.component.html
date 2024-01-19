@@ -80,21 +80,15 @@
         class="list_style"
         matNativeControl
         formControlName="iddocFormControl">
-        <mat-option class="list_style" value="National Identity">{{
-          "ntnl_id" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Identity certificate">{{
-          "id_ctfct" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Residence permit">{{
-          "rsdnc_prmt" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Passport">{{
-          "psprt" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Driving License">{{
-          "drvng_lincs" | translate
-        }}</mat-option>
+        <mat-option
+          class="list_style"
+          *ngFor="
+            let identityDocument of identityDocuments;
+            trackBy: handleTitleTrackBy
+          "
+          [value]="identityDocument.value"
+          >{{ identityDocument.label | translate }}</mat-option
+        >
       </mat-select>
     </mat-form-field>
 

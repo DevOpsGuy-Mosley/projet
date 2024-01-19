@@ -5,5 +5,5 @@
 export const environment = {
   production: false,
   serverUrl: "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
-  // serverUrl: "https://localhost:9096",
+  // serverUrl: "http://localhost:8080/",
 };
