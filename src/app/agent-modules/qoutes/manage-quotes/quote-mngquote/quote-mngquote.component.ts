@@ -437,7 +437,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         break;
 
       case ProductCode.AZ_ASSUR_APA:
-        this.router.navigate([PATH_QUOTES.buyQuoteApa]);
+        // this.router.navigate([PATH_QUOTES.buyQuoteApa]);
         this.quoteservice
           .APAQuoteView(this.viewLifeQuotesReq)
           .pipe(take(1), takeUntil(this.unsubscribe))
