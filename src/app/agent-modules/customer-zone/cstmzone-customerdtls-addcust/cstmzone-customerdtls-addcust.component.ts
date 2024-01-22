@@ -7,6 +7,7 @@ import { CountryModel } from "&app/agent-modules/models/country.model";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CountriesService } from "&app/agent-modules/services/countries.service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
 import {
@@ -50,6 +51,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     private customerService: CustomerServiceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     @Inject(MAT_DIALOG_DATA) public customerData: Customer,
+    private emailValidatorsService: EmailValidatorsService,
   ) {
     this.handleForm();
   }
@@ -165,6 +167,22 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     });
   }
 
+  get emailErrors() {
+    const field = this.newCustomerForm.get("email");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "email_required";
+      } else if (field.errors?.["email"]) {
+        return "emailvalide_warning";
+      } else if (field.errors["uniqueEmail"]) {
+        return "email_in_use";
+      } else if (field.errors["backend"]) {
+        return field.errors["backend"];
+      }
+    }
+    return;
+  }
+
   handleForm() {
     this.newCustomerForm = this.formBuilder.group({
       firstname: ["", Validators.required],
@@ -172,7 +190,18 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
       birthdate: ["", Validators.required],
       birthplace: ["", Validators.required],
       phone: ["", Validators.required],
-      email: ["", [Validators.required, Validators.email]],
+      email: [
+        "",
+        {
+          validators: [Validators.required, Validators.email],
+          asyncValidators: [
+            this.emailValidatorsService.customerEmailValidators.bind(
+              this.emailValidatorsService,
+            ),
+          ],
+          updateOn: "blur",
+        },
+      ],
       matrimonialstatus: ["", Validators.required],
       idCardType: ["", Validators.required],
       idNumber: ["", Validators.required],
