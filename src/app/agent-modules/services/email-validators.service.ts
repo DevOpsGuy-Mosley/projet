@@ -6,18 +6,35 @@ import {
 import { Injectable } from "@angular/core";
 import { Observable, catchError, map, of } from "rxjs";
 import { LeadsserviceService } from "./leadsservice.service";
+import { CustomerServiceService } from "./customer-service.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class EmailValidatorsService implements AsyncValidator {
-  constructor(private emailValidatorsService: LeadsserviceService) {}
+  constructor(
+    private emailValidatorsService: LeadsserviceService,
+    private customerServiceService: CustomerServiceService,
+  ) {}
 
   validate(
     control: AbstractControl,
   ): Promise<ValidationErrors | null> | Observable<ValidationErrors | null> {
     return this.emailValidatorsService
       .uniqueEmailValidators(control.value)
+      .pipe(
+        map(() => ({ uniqueEmail: true })),
+        catchError(() => {
+          return of(null);
+        }),
+      );
+  }
+
+  customerEmailValidators(
+    control: AbstractControl,
+  ): Promise<ValidationErrors | null> | Observable<ValidationErrors | null> {
+    return this.customerServiceService
+      .uniqueCustomerEmailValidators(control.value)
       .pipe(
         map(() => ({ uniqueEmail: true })),
         catchError(() => {

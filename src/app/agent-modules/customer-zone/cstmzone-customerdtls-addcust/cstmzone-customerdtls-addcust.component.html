@@ -119,13 +119,8 @@
         type="email"
         formControlName="email"
         required />
-
-      <mat-error
-        *ngIf="
-          newCustomerForm.get('email')?.touched &&
-          newCustomerForm.get('email')?.errors
-        ">
-        {{ "emailvalide_warning" | translate }}
+      <mat-error *ngIf="emailErrors">
+        {{ emailErrors | translate }}
       </mat-error>
     </mat-form-field>
 
