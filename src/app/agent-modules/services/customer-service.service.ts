@@ -7,6 +7,7 @@ import { CustomerReq, CustomerResp } from "../models/CustomerDS";
 import { BehaviorSubject, Observable, map, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { CustomerDTO } from "&app/@shares/models/customer";
+import { HttpParams } from "@angular/common/http";
 
 @Injectable({
   providedIn: "root",
@@ -107,5 +108,15 @@ export class CustomerServiceService {
 
   getLeadDob() {
     return this.leaddob;
+  }
+
+  uniqueCustomerEmailValidators(email: string) {
+    const option = new HttpParams().set("email", email);
+    return this.apiService
+      ._get<string>(
+        `${this.customerEndpoint}/agent-space/check-customer`,
+        option,
+      )
+      .pipe(map((response) => response));
   }
 }

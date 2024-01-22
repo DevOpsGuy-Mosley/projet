@@ -134,14 +134,4 @@ export class LeadsserviceService {
       ._get<string>(`${this.customerEndpoint}/IsLeadExist`, option)
       .pipe(map((response) => response));
   }
-
-  uniqueCustomerEmailValidators(email: string) {
-    const option = new HttpParams().set("email", email);
-    return this.apiService
-      ._get<string>(
-        `${this.customerEndpoint}/agent-space/check-customer`,
-        option,
-      )
-      .pipe(map((response) => response));
-  }
 }
