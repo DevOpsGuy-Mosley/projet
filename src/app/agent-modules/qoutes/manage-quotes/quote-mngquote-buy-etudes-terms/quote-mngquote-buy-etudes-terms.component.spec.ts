@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyEtudesTermsComponent } from "./quote-mngquote-buy-etudes-terms.component";
+import { MatDialogRef } from "@angular/material/dialog";
 
 describe("QuoteMngquoteBuyEtudesTermsComponent", () => {
   let component: QuoteMngquoteBuyEtudesTermsComponent;
@@ -9,6 +10,7 @@ describe("QuoteMngquoteBuyEtudesTermsComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyEtudesTermsComponent],
+      imports: [MatDialogRef],
     }).compileComponents();
   });
 

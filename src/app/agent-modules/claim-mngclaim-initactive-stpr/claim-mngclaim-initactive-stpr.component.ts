@@ -5,4 +5,6 @@ import { Component } from "@angular/core";
   templateUrl: "./claim-mngclaim-initactive-stpr.component.html",
   styleUrls: ["./claim-mngclaim-initactive-stpr.component.scss"],
 })
-export class ClaimMngclaimInitactiveStprComponent {}
+export class ClaimMngclaimInitactiveStprComponent {
+  onClaimInfo() {}
+}

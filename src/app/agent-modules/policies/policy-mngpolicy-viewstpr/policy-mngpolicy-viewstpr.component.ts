@@ -28,6 +28,7 @@ export class PolicyMngpolicyViewstprComponent implements OnInit {
   selectbeneficiary = true;
 
   profilePolicyResp: ProfilePolicyResp;
+
   constructor(private agentpoliciesservice: AgentpoliciesServiceService) {}
 
   ngOnInit() {

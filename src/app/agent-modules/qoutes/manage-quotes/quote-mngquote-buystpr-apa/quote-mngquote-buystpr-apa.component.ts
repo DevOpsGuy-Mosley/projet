@@ -206,7 +206,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   handleQuoteEtudeForms() {
     this.quoteApaSteperForms = this.fb.group({
       agentInfoForms: this.fb.group({
-        agentcodeFormControl: ["", Validators.required],
+        agentcodeFormControl: [""],
       }),
 
       personalInfoForms: this.fb.group({
@@ -260,7 +260,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
         amtFormControl: [""],
         memfeeFormControl: [""],
         totamtFormControl: ["", Validators.required],
-        agencycodeFormControl: ["", Validators.required],
+        agencycodeFormControl: [""],
         reeciptidFormControl: ["", Validators.required],
         paymntFormControl: ["", Validators.required],
         paymentmethodFormControl: ["", Validators.required],
