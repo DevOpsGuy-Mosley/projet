@@ -214,7 +214,10 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
 
     this.viewLifeQuotesReq.customerid = this.customrId.toString();
     this.viewLifeQuotesReq.quoteid = this.quoteid.toString();
-
+    console.log(
+      "this.getPolicyContractnoApaData()",
+      this.getPolicyContractnoApaData(),
+    );
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .subscribe((data: CustomerResp) => {
@@ -273,7 +276,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     const amount = Number(paySummaryForms.amtFormControl);
 
     const sycapaycontentData: SycapaycontentData = {
-      customerEmail: this.customerResp.customerdetails.emailId ?? "",
+      customerEmail: this.customerResp?.customerdetails?.emailId ?? "",
       productCode: this.productcode,
       serializeContents: this.getPolicyContractnoApaData(),
       amount: amount ?? 0,
@@ -303,9 +306,10 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   }
 
   getPolicyContractnoApaData(): PolicyContractnoApaData {
-    const { buySummaryForms, paySummaryForms } = this.quoteApaSteperForms.value;
+    const { buySummaryForms, paySummaryForms, personalInfoForms } =
+      this.quoteApaSteperForms.value;
     const buypolicyDocuments: BuypolicyDocuments = {
-      files: [buySummaryForms.uploaddoc],
+      files: [personalInfoForms.uploaddoc],
       sign: buySummaryForms.sign,
     };
     const datepay = this.datePipeTransformService.dateTransfom(
@@ -322,17 +326,17 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
       channelCode: paySummaryForms.paymentmethodFormControl,
     };
     const inputAPA: InputApa = {
-      email: this.customerResp.customerdetails.emailId ?? "",
+      email: this.customerResp?.customerdetails?.emailId ?? "",
       payment: paymentValue,
       apaUnderwriter: this.apaUnderwriter,
       sign: buySummaryForms.sign,
       typeBeneficiaire: buySummaryForms.benfFormControl,
-      beneficiaries: this.apinamerq.inputAPA.beneficiaries,
+      beneficiaries: this.apinamerq?.inputAPA?.beneficiaries,
       codeAgent: buySummaryForms.agentFormControl ?? "",
     };
 
     const policyContractnoApaData: PolicyContractnoApaData = {
-      customerEmail: this.customerResp.customerdetails.emailId ?? "",
+      customerEmail: this.customerResp?.customerdetails?.emailId ?? "",
       productCode: this.productcode,
       subscriptionProductType: 3,
       buypolicyDocuments: buypolicyDocuments,
