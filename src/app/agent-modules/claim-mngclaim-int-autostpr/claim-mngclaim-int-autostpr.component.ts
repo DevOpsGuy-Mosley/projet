@@ -79,12 +79,6 @@ export class ClaimMngclaimIntAutostprComponent implements OnDestroy {
     private messageService: MessageService,
   ) {}
 
-  ngOnDestroy() {
-    sessionStorage.removeItem("ContractInfo");
-    sessionStorage.removeItem("PersonalInfo");
-    sessionStorage.removeItem("AccidentInfo");
-  }
-
   stepperfn(data: boolean) {
     this.contractinfo = data;
   }
@@ -194,5 +188,11 @@ export class ClaimMngclaimIntAutostprComponent implements OnDestroy {
   }
   clear() {
     this.messageService.clear();
+  }
+
+  ngOnDestroy() {
+    sessionStorage.removeItem("ContractInfo");
+    sessionStorage.removeItem("PersonalInfo");
+    sessionStorage.removeItem("AccidentInfo");
   }
 }

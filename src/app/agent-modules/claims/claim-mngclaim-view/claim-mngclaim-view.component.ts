@@ -1,5 +1,5 @@
-import { PATH_CLAIMS } from "&app/@core/utils";
-import { Component } from "@angular/core";
+import { PATH_CLAIMS, TranslationService } from "&app/@core/utils";
+import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { Router } from "@angular/router";
 
@@ -8,13 +8,8 @@ import { Router } from "@angular/router";
   templateUrl: "./claim-mngclaim-view.component.html",
   styleUrls: ["./claim-mngclaim-view.component.scss"],
 })
-export class ClaimMngclaimViewComponent {
+export class ClaimMngclaimViewComponent implements OnInit {
   hideRequired = true;
-
-  constructor(
-    private router: Router,
-    private formBuilder: FormBuilder,
-  ) {}
 
   MyFormModify = this.formBuilder.group({
     lastNameFormControl: new FormControl({ value: "", disabled: true }),
@@ -30,9 +25,20 @@ export class ClaimMngclaimViewComponent {
     commentsFormControl: new FormControl({ value: "", disabled: true }),
   });
 
+  constructor(
+    private router: Router,
+    private formBuilder: FormBuilder,
+    private translationService: TranslationService,
+  ) {}
+
+  ngOnInit() {
+    this.translationService.handleTranslation();
+  }
+
   onModify() {
     this.router.navigate([PATH_CLAIMS.manageClaimsViewModify]);
   }
+
   OnBack() {
     this.router.navigate([PATH_CLAIMS.manageClaims]);
   }

@@ -1,3 +1,4 @@
+import { TranslationService } from "&app/@core/utils";
 import { Component } from "@angular/core";
 
 @Component({
@@ -5,4 +6,8 @@ import { Component } from "@angular/core";
   templateUrl: "./product-benefits-azauto.component.html",
   styleUrls: ["./product-benefits-azauto.component.scss"],
 })
-export class ProductBenefitsAzautoComponent {}
+export class ProductBenefitsAzautoComponent {
+  constructor(private translationService: TranslationService) {
+    this.translationService.handleTranslation();
+  }
+}

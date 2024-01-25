@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyPrsnlinfoComponent } from "./quote-mngquote-buy-prsnlinfo.component";
+import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 
 describe("QuoteMngquoteBuyPrsnlinfoComponent", () => {
   let component: QuoteMngquoteBuyPrsnlinfoComponent;
@@ -9,6 +10,7 @@ describe("QuoteMngquoteBuyPrsnlinfoComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyPrsnlinfoComponent],
+      providers: [QuoteBuyServiceService],
     }).compileComponents();
   });
 

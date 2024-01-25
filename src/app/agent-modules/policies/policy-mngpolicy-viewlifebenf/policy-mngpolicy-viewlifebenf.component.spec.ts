@@ -1,6 +1,12 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PolicyMngpolicyViewlifebenfComponent } from "./policy-mngpolicy-viewlifebenf.component";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
 describe("PolicyMngpolicyViewlifebenfComponent", () => {
   let component: PolicyMngpolicyViewlifebenfComponent;
@@ -9,6 +15,13 @@ describe("PolicyMngpolicyViewlifebenfComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PolicyMngpolicyViewlifebenfComponent],
+      providers: [
+        AgentpoliciesServiceService,
+        PolicyUpdateServiceService,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ClaimMngclaimIntAutostprComponent } from "./claim-mngclaim-int-autostpr.component";
+import { MessageService } from "primeng/api";
+import { InfoserviceServiceService } from "../services/infoservice-service.service";
 
 describe("ClaimMngclaimIntAutostprComponent", () => {
   let component: ClaimMngclaimIntAutostprComponent;
@@ -9,6 +11,7 @@ describe("ClaimMngclaimIntAutostprComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ClaimMngclaimIntAutostprComponent],
+      providers: [InfoserviceServiceService, MessageService],
     }).compileComponents();
   });
 

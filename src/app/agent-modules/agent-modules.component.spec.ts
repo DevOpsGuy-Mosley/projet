@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { AgentModulesComponent } from "./agent-modules.component";
+import { TranslationService } from "&app/@core/utils";
+import { NavbarServiceService } from "./services/navbar-service.service";
+import { ProductdetailsServiceService } from "./services/productdetails-service.service";
 
 describe("AgentModulesComponent", () => {
   let component: AgentModulesComponent;
@@ -9,6 +12,11 @@ describe("AgentModulesComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AgentModulesComponent],
+      providers: [
+        NavbarServiceService,
+        TranslationService,
+        ProductdetailsServiceService,
+      ],
     }).compileComponents();
   });
 

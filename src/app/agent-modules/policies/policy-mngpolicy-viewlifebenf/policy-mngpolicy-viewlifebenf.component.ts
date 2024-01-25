@@ -106,16 +106,23 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
     private updateservice: PolicyUpdateServiceService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
+    this.handleProfilePolicies();
+  }
+
+  handleProfilePolicies() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
-    this.profilePolicyResp.lifePolicies.beneficiary.forEach((element) => {
-      this.benef = element.percentageOfDistribution;
 
-      if (this.benef === 100) {
-        this.add = false;
-      }
-    });
+    if (this.profilePolicyResp) {
+      this.profilePolicyResp.lifePolicies.beneficiary.forEach((element) => {
+        this.benef = element.percentageOfDistribution;
+
+        if (this.benef === 100) {
+          this.add = false;
+        }
+      });
+    }
 
     if (this.profilePolicyResp.lifePolicies.beneficiary.length === 0) {
       this.myFormInfoBenef.patchValue({

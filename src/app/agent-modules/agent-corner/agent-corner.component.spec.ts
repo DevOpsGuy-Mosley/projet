@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { AgentCornerComponent } from "./agent-corner.component";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { TranslationService } from "&app/@core/utils";
 
 describe("AgentCornerComponent", () => {
   let component: AgentCornerComponent;
@@ -9,6 +11,8 @@ describe("AgentCornerComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AgentCornerComponent],
+      providers: [TranslationService],
+      imports: [...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

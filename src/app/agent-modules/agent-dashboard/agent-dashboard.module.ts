@@ -8,7 +8,7 @@ import { ChartModule } from "primeng/chart";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
 import { HttpClient } from "@angular/common/http";
-import { CustomMaterialModule } from "&app/custom-material-ui/custom-material-ui.module";
+import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { CookieService } from "ngx-cookie-service";
 
 @NgModule({
