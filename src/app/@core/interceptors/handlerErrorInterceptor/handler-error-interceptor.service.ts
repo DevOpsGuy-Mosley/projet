@@ -1,4 +1,3 @@
-// import { Logger } from "&app/@core/services/logger/logger.service";
 import { AuthService } from "&app/Service/auth.service";
 import {
   HttpErrorResponse,
@@ -9,8 +8,6 @@ import {
 import { Injectable } from "@angular/core";
 import { ToastrService } from "ngx-toastr";
 import { Observable, catchError, throwError } from "rxjs";
-
-// const log = new Logger("AGENT-PORTAL-LOG-ERR");
 
 interface HttpErrorInterface {
   reason?: string;

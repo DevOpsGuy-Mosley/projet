@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { CustomerTransferComponent } from "./customer-transfer.component";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { HttpClientModule } from "@angular/common/http";
 
 describe("CustomerTransferComponent", () => {
   let component: CustomerTransferComponent;
@@ -9,6 +11,7 @@ describe("CustomerTransferComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [CustomerTransferComponent],
+      imports: [FormsModule, ReactiveFormsModule, HttpClientModule],
     }).compileComponents();
   });
 

@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { FaqNameListComponent } from "./faq-name-list.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { InfoserviceServiceService } from "../services/infoservice-service.service";
 
 describe("FaqNameListComponent", () => {
   let component: FaqNameListComponent;
@@ -9,6 +12,8 @@ describe("FaqNameListComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [FaqNameListComponent],
+      providers: [InfoserviceServiceService],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

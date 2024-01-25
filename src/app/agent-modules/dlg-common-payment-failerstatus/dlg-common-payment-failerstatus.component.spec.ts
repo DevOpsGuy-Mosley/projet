@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { DlgCommonPaymentFailerstatusComponent } from "./dlg-common-payment-failerstatus.component";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
 describe("DlgCommonPaymentFailerstatusComponent", () => {
   let component: DlgCommonPaymentFailerstatusComponent;
@@ -9,6 +11,10 @@ describe("DlgCommonPaymentFailerstatusComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [DlgCommonPaymentFailerstatusComponent],
+      providers: [
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
     }).compileComponents();
   });
 

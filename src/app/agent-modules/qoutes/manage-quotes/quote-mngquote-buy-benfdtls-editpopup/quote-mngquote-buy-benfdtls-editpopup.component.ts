@@ -49,35 +49,39 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
     this.mail = this.quoteBuyServiceService.getemail();
     this.firstname = this.quoteBuyServiceService.getfirstname();
     this.lastname = this.quoteBuyServiceService.getlastname();
-    this.artblBenificiary = JSON.parse(
-      sessionStorage.getItem("arbenificiarylife") || "",
-    );
+    this.artblBenificiary = this.getArbenificiarylife();
 
-    this.artblBenificiary.forEach((element) => {
-      if (
-        element.lastname == this.lastname &&
-        element.firstname == this.firstname
-      ) {
-        this.FGEditBeneficiary.patchValue({
-          firstnameFormControl: element.firstname,
-          lastnameFormControl: element.lastname,
-          genderFormControl: element.gender,
-          dobFormControl: element.birthdate,
-          relationFormControl: element.relationshipCode,
-          beneficyFormControl: element.percentageOfDistribution,
-          emailFormControl: element.email,
-          phoneFormControl: element.phone,
-        });
-      }
-    });
+    if (this.artblBenificiary !== null) {
+      this.artblBenificiary.forEach((element) => {
+        if (
+          element.lastname == this.lastname &&
+          element.firstname == this.firstname
+        ) {
+          this.FGEditBeneficiary.patchValue({
+            firstnameFormControl: element.firstname,
+            lastnameFormControl: element.lastname,
+            genderFormControl: element.gender,
+            dobFormControl: element.birthdate,
+            relationFormControl: element.relationshipCode,
+            beneficyFormControl: element.percentageOfDistribution,
+            emailFormControl: element.email,
+            phoneFormControl: element.phone,
+          });
+        }
+      });
+    }
+  }
+
+  getArbenificiarylife() {
+    try {
+      return JSON.parse(sessionStorage.getItem("arbenificiarylife") || "");
+    } catch (error) {
+      return null;
+    }
   }
 
   btnUpdate() {
-    if (sessionStorage.getItem("arbenificiarylife") !== null) {
-      this.artblBenificiary = JSON.parse(
-        sessionStorage.getItem("arbenificiarylife") || "",
-      );
-    }
+    this.artblBenificiary = this.getArbenificiarylife();
 
     this.artblBenificiary.forEach((element) => {
       if (
@@ -101,6 +105,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
       "arbenificiarylife",
       JSON.stringify(this.artblBenificiary),
     );
+
     this.dialogRef.close(QuoteMngquoteBuyBenfdtlsEditpopupComponent);
   }
 

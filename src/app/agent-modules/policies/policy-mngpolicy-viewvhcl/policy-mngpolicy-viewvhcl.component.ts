@@ -33,7 +33,7 @@ export class PolicyMngpolicyViewvhclComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
     this.myFormViewVehicle.patchValue({});

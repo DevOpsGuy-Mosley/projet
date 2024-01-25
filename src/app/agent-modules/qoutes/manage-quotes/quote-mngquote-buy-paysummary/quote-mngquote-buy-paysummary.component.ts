@@ -1,4 +1,3 @@
-import { CurrencyPipe } from "@angular/common";
 import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
@@ -214,10 +213,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
 
     this.viewLifeQuotesReq.customerid = this.customrId.toString();
     this.viewLifeQuotesReq.quoteid = this.quoteid.toString();
-    console.log(
-      "this.getPolicyContractnoApaData()",
-      this.getPolicyContractnoApaData(),
-    );
+
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .subscribe((data: CustomerResp) => {

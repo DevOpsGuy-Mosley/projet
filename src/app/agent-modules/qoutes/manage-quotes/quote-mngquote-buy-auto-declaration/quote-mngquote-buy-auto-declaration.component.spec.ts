@@ -2,32 +2,24 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyAutoDeclarationComponent } from "./quote-mngquote-buy-auto-declaration.component";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { ThousandsSeparatorModule } from "&app/@core/directives";
-import { CustomMaterialModule } from "&app/custom-material-ui/custom-material-ui.module";
-import { HttpClientModule } from "@angular/common/http";
-import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatTableModule } from "@angular/material/table";
-import { RouterModule } from "@angular/router";
-import { TableModule } from "primeng/table";
+import { SharedTestingModules } from "&app/@shares/modules/shares-testing.modules";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 describe("QuoteMngquoteBuyAutoDeclarationComponent", () => {
   let component: QuoteMngquoteBuyAutoDeclarationComponent;
   let fixture: ComponentFixture<QuoteMngquoteBuyAutoDeclarationComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyAutoDeclarationComponent],
-      providers: [QuoteBuyServiceService],
-      imports: [
-        ThousandsSeparatorModule,
-        RouterModule,
-        FormsModule,
-        ReactiveFormsModule,
-        HttpClientModule,
-        CustomMaterialModule,
-        TableModule,
-        MatTableModule,
+      providers: [
+        QuoteBuyServiceService,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 
@@ -37,7 +29,7 @@ describe("QuoteMngquoteBuyAutoDeclarationComponent", () => {
     fixture.detectChanges();
   });
 
-  it("should create", () => {
+  it("should createiuy", () => {
     expect(component).toBeTruthy();
   });
 });

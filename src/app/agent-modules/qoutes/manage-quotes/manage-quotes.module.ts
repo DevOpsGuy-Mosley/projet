@@ -5,7 +5,7 @@ import { ManageQuotesRoutingModule } from "./manage-quotes-routing.module";
 import { ManageQuotesComponent } from "./manage-quotes.component";
 import { TranslationService } from "&app/@core/utils";
 import { HttpLoaderFactory } from "&app/app.module";
-import { CustomMaterialModule } from "&app/custom-material-ui/custom-material-ui.module";
+import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatTableModule } from "@angular/material/table";

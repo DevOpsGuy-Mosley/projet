@@ -1,14 +1,26 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteSolidasViewquoteComponent } from "./quote-getquote-solidas-viewquote.component";
+import { CustomerShareService, SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 describe("QuoteGetquoteSolidasViewquoteComponent", () => {
   let component: QuoteGetquoteSolidasViewquoteComponent;
   let fixture: ComponentFixture<QuoteGetquoteSolidasViewquoteComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteGetquoteSolidasViewquoteComponent],
+      providers: [
+        LifequotecalcServiceService,
+        CustomerShareService,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 
