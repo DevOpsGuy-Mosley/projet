@@ -213,10 +213,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
 
     this.viewLifeQuotesReq.customerid = this.customrId.toString();
     this.viewLifeQuotesReq.quoteid = this.quoteid.toString();
-    console.log(
-      "this.getPolicyContractnoApaData()",
-      this.getPolicyContractnoApaData(),
-    );
+
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .subscribe((data: CustomerResp) => {
