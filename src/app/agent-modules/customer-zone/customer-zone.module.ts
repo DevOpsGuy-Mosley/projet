@@ -14,7 +14,7 @@ import { CstmzoneCustomerdtlsAddcustComponent } from "./cstmzone-customerdtls-ad
 import { CstmzoneCustomerdtlsComponent } from "./cstmzone-customerdtls/cstmzone-customerdtls.component";
 import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
 import { CstmzoneCustomerdtlsViewpopupComponent } from "./cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
-import { CustomMaterialModule } from "&app/custom-material-ui/custom-material-ui.module";
+import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClient, HttpClientModule } from "@angular/common/http";
 import { ReactiveFormsModule } from "@angular/forms";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";

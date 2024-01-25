@@ -9,7 +9,7 @@ import { NavbarComponent } from "./navbar/navbar.component";
 import { ChartModule } from "primeng/chart";
 
 import { DropdownModule } from "primeng/dropdown";
-import { CustomMaterialModule } from "../custom-material-ui/custom-material-ui.module";
+import { CustomMaterialModule } from "../@shares/modules/custom-material-ui.module";
 import { HeaderbarComponent } from "./headerbar/headerbar.component";
 import { PolicyMngpolicyComponent } from "./policies/policy-mngpolicy/policy-mngpolicy.component";
 import { ClaimMngclaimComponent } from "./claims/claim-mngclaim/claim-mngclaim.component";

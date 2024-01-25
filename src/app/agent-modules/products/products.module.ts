@@ -15,7 +15,7 @@ import { HttpClient, HttpClientModule } from "@angular/common/http";
 
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
-import { CustomMaterialModule } from "&app/custom-material-ui/custom-material-ui.module";
+import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpLoaderFactory } from "&app/app.module";
 import { ProductsModulesRoutingModule } from "./poducts-routing.module";
 import { BreadcrumbModule } from "primeng/breadcrumb";

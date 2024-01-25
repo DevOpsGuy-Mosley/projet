@@ -5,7 +5,7 @@ import { QoutesRoutingModule } from "./qoutes-routing.module";
 
 import { QuoteGetquoteProtectaConcludepopupComponent } from "./getquote/quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component";
 import { HttpLoaderFactory } from "&app/@core/utils";
-import { CustomMaterialModule } from "&app/custom-material-ui/custom-material-ui.module";
+import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatTableModule } from "@angular/material/table";

@@ -16,7 +16,7 @@ import { ClaimMngclaimIntAutoacdntComponent } from "./claim-mngclaim-int-autoacd
 import { ClaimMngclaimIntAutocontComponent } from "./claim-mngclaim-int-autocont/claim-mngclaim-int-autocont.component";
 import { ClaimMngclaimIntAutopsnlComponent } from "./claim-mngclaim-int-autopsnl/claim-mngclaim-int-autopsnl.component";
 import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
-import { CustomMaterialModule } from "&app/custom-material-ui/custom-material-ui.module";
+import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatTableModule } from "@angular/material/table";

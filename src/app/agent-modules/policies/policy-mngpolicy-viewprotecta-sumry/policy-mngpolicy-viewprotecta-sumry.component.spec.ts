@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PolicyMngpolicyViewprotectaSumryComponent } from "./policy-mngpolicy-viewprotecta-sumry.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("PolicyMngpolicyViewprotectaSumryComponent", () => {
   let component: PolicyMngpolicyViewprotectaSumryComponent;
@@ -9,6 +11,7 @@ describe("PolicyMngpolicyViewprotectaSumryComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PolicyMngpolicyViewprotectaSumryComponent],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

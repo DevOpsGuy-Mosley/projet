@@ -8,6 +8,7 @@ import { IndividualConfig, ToastrService } from "ngx-toastr";
 })
 export class CommonToasterService {
   errorrMessage = "";
+
   constructor(
     private toastr: ToastrService,
     private translationService: TranslationService,

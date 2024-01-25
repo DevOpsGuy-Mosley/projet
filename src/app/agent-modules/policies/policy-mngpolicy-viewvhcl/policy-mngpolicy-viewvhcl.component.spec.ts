@@ -1,14 +1,25 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PolicyMngpolicyViewvhclComponent } from "./policy-mngpolicy-viewvhcl.component";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 
 describe("PolicyMngpolicyViewvhclComponent", () => {
   let component: PolicyMngpolicyViewvhclComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewvhclComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PolicyMngpolicyViewvhclComponent],
+      providers: [
+        AgentpoliciesServiceService,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 
