@@ -188,6 +188,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.quoteservice
       .getAgentQuotes()
+<<<<<<< HEAD
       .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
@@ -204,6 +205,18 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         error: () => {
           this.loading = false;
         },
+=======
+      .pipe(take(2), takeUntil(this.unsubscribe))
+      .subscribe((data) => {
+        this.quoteDetailsResp = data;
+        this.quotenewDetailsList = this.quoteDetailsResp.quoteDetails;
+        this.activecount = this.quoteDetailsResp.activequoteCount;
+        this.totalcount = this.quoteDetailsResp.totalquoteCount;
+        this.expiredcount = this.quoteDetailsResp.expiredquoteCount;
+        this.expiringcount = this.quoteDetailsResp.expiringquoteCount;
+        this.convertedcount = this.quoteDetailsResp.convertedquoteCount;
+        this.quoteservice.setQuoteDetails(this.quoteDetailsResp);
+>>>>>>> 0154289 ( fix(quote): fixing agent quotes table infinie loading)
       });
   }
 
