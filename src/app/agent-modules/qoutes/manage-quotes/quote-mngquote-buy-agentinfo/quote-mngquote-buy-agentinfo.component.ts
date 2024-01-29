@@ -16,11 +16,13 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
   constructor(private userService: UserService) {}
 
   ngOnInit() {
-    this.agentDtls = this.userService.getUserInfos();
     this.initializeForm();
   }
 
   initializeForm() {
+    if (this.userService.getUserInfos().codedp !== "") {
+      this.agentDtls = this.userService.getUserInfos();
+    }
     this.quoteManagerSteperForms.get("agentInfoForms")?.setValue({
       agentcode: this.agentDtls.codedp ?? "",
     });

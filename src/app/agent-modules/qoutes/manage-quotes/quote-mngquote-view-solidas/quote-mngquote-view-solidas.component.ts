@@ -189,7 +189,6 @@ export class QuoteMngquoteViewSolidasComponent implements OnInit {
       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.subscriptionType == 0
     ) {
       this.exstpolicy = true;
-      console.log(this.exstpolicy);
       let gender = "";
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.gender == Gender.Male) {
         gender = "Masculin";

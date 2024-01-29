@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyProtectaMedicdtlsComponent } from "./quote-mngquote-buy-protecta-medicdtls.component";
+import { SharedTestingModules } from "&app/@shares";
+import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("QuoteMngquoteBuyProtectaMedicdtlsComponent", () => {
   let component: QuoteMngquoteBuyProtectaMedicdtlsComponent;
@@ -9,6 +12,8 @@ describe("QuoteMngquoteBuyProtectaMedicdtlsComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyProtectaMedicdtlsComponent],
+      providers: [QuoteBuyServiceService],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

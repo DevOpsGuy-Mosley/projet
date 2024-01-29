@@ -77,7 +77,6 @@ export class PolicyMngpolicyViewlifebenfEditpopupComponent implements OnInit {
     this.mail = this.agentpolicyservice.getEditMail();
 
     this.benefInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
-    console.log("benffff", this.profilePolicyResp);
 
     this.benefInfo.forEach((element) => {
       if (

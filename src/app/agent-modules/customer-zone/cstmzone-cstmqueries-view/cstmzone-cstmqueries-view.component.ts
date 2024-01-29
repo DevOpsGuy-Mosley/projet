@@ -56,8 +56,6 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
     numPhone: new FormControl({ value: "", disabled: true }),
     txtEmail: new FormControl({ value: "", disabled: true }),
     txtStatus: new FormControl({ value: "", disabled: true }),
-    // txtQuery:new FormControl({ value: '', disabled: true }),
-    // numPolicyNo:new FormControl({ value: '', disabled: true }),
   });
 
   constructor(
