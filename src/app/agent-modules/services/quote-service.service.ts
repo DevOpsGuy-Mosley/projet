@@ -63,7 +63,7 @@ export class QuoteServiceService {
     private http: HttpClient,
     private apiService: ApiService,
   ) {
-    // this.getAgentQuotes().subscribe();
+    this.getAgentQuotes().subscribe();
   }
 
   getAgentQuotes(): Observable<AgentQuotes> {
