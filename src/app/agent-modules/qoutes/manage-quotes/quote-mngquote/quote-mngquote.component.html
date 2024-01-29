@@ -72,8 +72,12 @@
         #dt1
         dataKey="id"
         [rows]="25"
+<<<<<<< HEAD
         [value]="quotenewDetailsList"
         [loading]="loading"
+=======
+        styleClass="p-datatable-customers"
+>>>>>>> 0154289 ( fix(quote): fixing agent quotes table infinie loading)
         [showCurrentPageReport]="true"
         [paginator]="true"
         [loading]="loading"
@@ -83,7 +87,11 @@
           'productName',
           'createdDate'
         ]"
+<<<<<<< HEAD
         sortField="quoteID"
+=======
+        sortField="quotID"
+>>>>>>> 0154289 ( fix(quote): fixing agent quotes table infinie loading)
         [sortOrder]="-1"
         (onFilter)="fnTableRecord($event)">
         <ng-template pTemplate="caption">
