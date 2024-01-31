@@ -10,7 +10,7 @@ import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.se
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { ToastrService } from "ngx-toastr";
+import { ToastrModule, ToastrService } from "ngx-toastr";
 
 describe("LeadsAddleadComponent", () => {
   let component: LeadsAddleadComponent;
@@ -31,7 +31,11 @@ describe("LeadsAddleadComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        SharedTestingModules,
+        ToastrModule.forRoot(),
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

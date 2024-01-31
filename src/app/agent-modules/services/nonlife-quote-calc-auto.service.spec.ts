@@ -2,6 +2,7 @@ import { TestBed } from "@angular/core/testing";
 
 import { NonlifeQuoteCalcAutoService } from "./nonlife-quote-calc-auto.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { CommonService } from "../commonutilservices/common.service";
 
 describe("NonlifeQuoteCalcAutoService", () => {
   let service: NonlifeQuoteCalcAutoService;
@@ -9,7 +10,7 @@ describe("NonlifeQuoteCalcAutoService", () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [NonlifeQuoteCalcAutoService],
+      providers: [NonlifeQuoteCalcAutoService, CommonService],
     });
     service = TestBed.inject(NonlifeQuoteCalcAutoService);
   });

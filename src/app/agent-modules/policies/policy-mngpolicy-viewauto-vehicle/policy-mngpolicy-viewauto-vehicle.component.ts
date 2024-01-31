@@ -61,11 +61,11 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.valeurNeuve) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.valeurNeuve) {
       this.myFormViewVehicle.patchValue(
         {
           txtNewValue: this.currencypipe.transform(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.valeurNeuve
+            this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.valeurNeuve
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -78,11 +78,11 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
         { emitEvent: false },
       );
     }
-    if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.valeurVenale) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.valeurVenale) {
       this.myFormViewVehicle.patchValue(
         {
           txtMarketValue: this.currencypipe.transform(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.valeurVenale
+            this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.valeurVenale
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -97,14 +97,14 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
     }
 
     this.myFormViewVehicle.patchValue({
-      txtMake: this.profilePolicyResp.nonLifeMotorPolicies.annexe.marque,
-      txtModel: this.profilePolicyResp.nonLifeMotorPolicies.annexe.modele,
+      txtMake: this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.marque,
+      txtModel: this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.modele,
       txtRegistrationNo:
-        this.profilePolicyResp.nonLifeMotorPolicies.annexe.registration,
-      txtTax: this.profilePolicyResp.nonLifeMotorPolicies.tax,
-      txtFuel: this.profilePolicyResp.nonLifeMotorPolicies.annexe.energy,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.registration,
+      txtTax: this.profilePolicyResp?.nonLifeMotorPolicies?.tax,
+      txtFuel: this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.energy,
       txtNumberofSeats:
-        this.profilePolicyResp.nonLifeMotorPolicies.annexe.numberSeats,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.numberSeats,
     });
   }
 
@@ -112,7 +112,7 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
     this.registerno = !data;
 
     if (this.vehicleInfo.some((x) => x.changeHead === "Registration Number")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.profile != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.profile != null) {
         const editRegNo: EditContactChangeInfo = {
           changeHead: "Registration Number",
           oldValue: "",

@@ -68,11 +68,9 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
     CapitalIPTFormControl: new FormControl("", [Validators.required]),
     MedicalFeesFormControl: new FormControl("", [Validators.required]),
   });
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
-
-    console.log("gg", this.profilePolicyResp);
 
     this.myFormViewContract.valueChanges.subscribe((form) => {
       if (form.DeathCapitalFormControl) {
@@ -124,11 +122,11 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
       }
     });
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.totalPremiumTobePaid) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.totalPremiumTobePaid) {
       this.myFormViewContract.patchValue(
         {
           PremiumFormControl: this.currencypipe.transform(
-            this.profilePolicyResp.nonLifeMotorPolicies.totalPremiumTobePaid
+            this.profilePolicyResp?.nonLifeMotorPolicies?.totalPremiumTobePaid
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -142,18 +140,18 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
       );
     }
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.dateOfEffect) {
       this.myFormViewContract.patchValue({
         EffectiveDateFormControl: this.datepipe.transform(
-          this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.dateOfEffect,
           "dd-MM-yyyy",
         ),
       });
     }
-    if (this.profilePolicyResp.nonLifeMotorPolicies.dateEndEffect) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.dateEndEffect) {
       this.myFormViewContract.patchValue({
         DueDateFormControl: this.datepipe.transform(
-          this.profilePolicyResp.nonLifeMotorPolicies.dateEndEffect,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.dateEndEffect,
           "dd-MM-yyyy",
         ),
       });
@@ -162,16 +160,16 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
     this.myFormViewContract.patchValue({
       InsurerFormControl: "Allianz",
       ContractnoFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.contractNumber,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.contractNumber,
       ProductFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.product.label,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.product.label,
     });
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.deathCapital) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.deathCapital) {
       this.myFormViewContract.patchValue(
         {
           DeathCapitalFormControl: this.currencypipe.transform(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.deathCapital
+            this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.deathCapital
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -184,11 +182,13 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
         { emitEvent: false },
       );
     }
-    if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.disabilityCapital) {
+    if (
+      this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.disabilityCapital
+    ) {
       this.myFormViewContract.patchValue(
         {
           CapitalIPTFormControl: this.currencypipe.transform(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.disabilityCapital
+            this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.disabilityCapital
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -201,11 +201,11 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
         { emitEvent: false },
       );
     }
-    if (this.profilePolicyResp.nonLifeMotorPolicies.annexe.medicalFees) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.medicalFees) {
       this.myFormViewContract.patchValue(
         {
           MedicalFeesFormControl: this.currencypipe.transform(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.medicalFees
+            this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.medicalFees
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -223,11 +223,11 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
   onDeathCapitalModify(data: boolean) {
     this.deathcapital = !data;
     if (this.contactinfo.some((x) => x.changeHead == "Death Capital")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.annexe != null) {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Death Capital",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.deathCapital,
+            this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.deathCapital,
           ),
           newValue: "",
         };
@@ -256,11 +256,11 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
   onCapitaliptModify(capital: boolean) {
     this.capitalipt = !capital;
     if (this.contactinfo.some((x) => x.changeHead == "Capital ipt")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.annexe != null) {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Capital ipt",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe
+            this.profilePolicyResp?.nonLifeMotorPolicies?.annexe
               .disabilityCapital,
           ),
           newValue: "",
@@ -290,11 +290,11 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
   onMedicalFeeModify(medical: boolean) {
     this.medicalfee = !medical;
     if (this.contactinfo.some((x) => x.changeHead == "Medical Fees")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.annexe != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.annexe != null) {
         const editDeathCapital: EditContactChangeInfo = {
           changeHead: "Medical Fees",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.annexe.medicalFees,
+            this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.medicalFees,
           ),
           newValue: "",
         };

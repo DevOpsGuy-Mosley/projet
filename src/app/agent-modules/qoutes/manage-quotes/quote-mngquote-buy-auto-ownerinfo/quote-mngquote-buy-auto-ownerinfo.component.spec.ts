@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyAutoOwnerinfoComponent } from "./quote-mngquote-buy-auto-ownerinfo.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("QuoteMngquoteBuyAutoOwnerinfoComponent", () => {
   let component: QuoteMngquoteBuyAutoOwnerinfoComponent;
@@ -9,6 +11,7 @@ describe("QuoteMngquoteBuyAutoOwnerinfoComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyAutoOwnerinfoComponent],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

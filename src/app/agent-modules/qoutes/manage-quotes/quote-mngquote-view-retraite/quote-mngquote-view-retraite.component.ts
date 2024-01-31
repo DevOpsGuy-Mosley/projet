@@ -181,8 +181,10 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.viewLifeQuoteResp =
-      this.quoteservice.getLifeQuoteDetails() as ViewLifeQuoteResp;
+    if (this.quoteservice.getLifeQuoteDetails()) {
+      this.viewLifeQuoteResp =
+        this.quoteservice.getLifeQuoteDetails() as ViewLifeQuoteResp;
+    }
 
     if (
       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr != 0 &&

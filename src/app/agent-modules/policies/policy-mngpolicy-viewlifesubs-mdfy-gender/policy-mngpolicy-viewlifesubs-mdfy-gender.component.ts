@@ -14,6 +14,7 @@ export class PolicyMngpolicyViewlifesubsMdfyGenderComponent {
   formModifyGender = this.formBuilder.group({
     ddnSex: new FormControl(""),
   });
+
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialogRef<unknown>,

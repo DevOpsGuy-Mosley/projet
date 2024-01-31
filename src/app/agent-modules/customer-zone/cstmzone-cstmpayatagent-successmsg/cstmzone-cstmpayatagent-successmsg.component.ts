@@ -11,7 +11,7 @@ export class CstmzoneCstmpayatagentSuccessmsgComponent implements OnInit {
   productName = "";
   constructor(public dialogRef: MatDialogRef<unknown>) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.policyNumber = sessionStorage.getItem("PaidPolicyNumber") || "";
     this.productName = sessionStorage.getItem("ProductName") || "";
   }

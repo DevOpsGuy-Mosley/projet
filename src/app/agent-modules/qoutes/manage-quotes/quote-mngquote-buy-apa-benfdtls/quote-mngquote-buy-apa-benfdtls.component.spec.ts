@@ -5,6 +5,7 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 
 describe("QuoteMngquoteBuyApaBenfdtlsComponent", () => {
   let component: QuoteMngquoteBuyApaBenfdtlsComponent;
@@ -16,6 +17,7 @@ describe("QuoteMngquoteBuyApaBenfdtlsComponent", () => {
       declarations: [QuoteMngquoteBuyApaBenfdtlsComponent],
       providers: [
         QuoteBuyServiceService,
+        CommonToasterService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],

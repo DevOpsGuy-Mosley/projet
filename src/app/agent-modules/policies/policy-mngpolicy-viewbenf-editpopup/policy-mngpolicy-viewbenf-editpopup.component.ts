@@ -67,11 +67,11 @@ export class PolicyMngpolicyViewbenfEditpopupComponent implements OnInit {
     private datepipe: DatePipe,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.mail = this.agentpolicyservice.getEditMail();
-    console.log("mail", this.mail);
-
-    this.benfInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
+    if (sessionStorage.getItem("beneficiary")) {
+      this.benfInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
+    }
 
     this.benfInfo.forEach((element) => {
       if (element.email == this.mail) {

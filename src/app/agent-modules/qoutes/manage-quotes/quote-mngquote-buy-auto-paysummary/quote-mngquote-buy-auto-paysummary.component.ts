@@ -226,7 +226,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     this.quoteid = sessionStorage.getItem("quotid") || "";
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
-    if (localStorage.getItem("CUSTOMER_DETAILS")) {
+    if (localStorage.getItem("CUSTOMER_DETAILS") !== null) {
       this.customerDetails = JSON.parse(
         localStorage.getItem("CUSTOMER_DETAILS") as string,
       );

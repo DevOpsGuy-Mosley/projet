@@ -1,14 +1,27 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyApaContdtlsComponent } from "./quote-mngquote-buy-apa-contdtls.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { CurrencyPipe } from "@angular/common";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 describe("QuoteMngquoteBuyApaContdtlsComponent", () => {
   let component: QuoteMngquoteBuyApaContdtlsComponent;
   let fixture: ComponentFixture<QuoteMngquoteBuyApaContdtlsComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyApaContdtlsComponent],
+      providers: [
+        QuoteServiceService,
+        CurrencyPipe,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

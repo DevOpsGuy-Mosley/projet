@@ -32,6 +32,7 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
     nomPS: "",
     codeAgency: "",
   };
+
   queriesListParam: QueriesListParam = {
     date: "",
   };
@@ -67,7 +68,9 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
   ngOnInit(): void {
     this.queriesDetailsRep = this.queryServiceService.getQueryDetails();
     this.reqid = this.queryServiceService.getReqId();
-    this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
+    if (this.queryServiceService.getQueryDetails()) {
+      this.queriesDetails = this.queriesDetailsRep?.queriesDetailsList;
+    }
 
     this.queriesDetails.forEach((element) => {
       if (element.requestID == this.reqid) {
@@ -77,11 +80,8 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
           numPhone: element.phoneNumber,
           txtEmail: element.customerEmail,
           txtStatus: element.status,
-
-          //  txtQuery:element.customerQuery
         });
       }
-      console.log(this.queriesDetailsRep);
     });
   }
   onCancel() {

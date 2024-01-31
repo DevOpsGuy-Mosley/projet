@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ClaimMngclaimIntAutocontComponent } from "./claim-mngclaim-int-autocont.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("ClaimMngclaimIntAutocontComponent", () => {
   let component: ClaimMngclaimIntAutocontComponent;
@@ -9,6 +11,7 @@ describe("ClaimMngclaimIntAutocontComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ClaimMngclaimIntAutocontComponent],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

@@ -94,10 +94,9 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   }
 
   getQuoteAPADetails() {
-    if (localStorage.getItem("QUOTE_DETAILS")) {
-      this.viewapaQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string,
-      );
+    const quoteDetails = localStorage.getItem("QUOTE_DETAILS");
+    if (quoteDetails !== null) {
+      this.viewapaQuoteResp = JSON.parse(quoteDetails);
     }
   }
 

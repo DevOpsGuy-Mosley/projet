@@ -160,6 +160,7 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       value: "",
       disabled: true,
     }),
+
     withnewcontrbn2FormControl: new FormControl({ value: "", disabled: true }),
     difference3FormControl: new FormControl({ value: "", disabled: true }),
     totalcontrbnFormControl: new FormControl({ value: "", disabled: true }),
@@ -180,8 +181,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.viewLifeQuoteResp =
-      this.quoteservice.getLifeQuoteDetails() as ViewLifeQuoteResp;
+    if (this.quoteservice.getLifeQuoteDetails()) {
+      this.viewLifeQuoteResp =
+        this.quoteservice.getLifeQuoteDetails() as ViewLifeQuoteResp;
+    }
 
     if (
       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr != 0 &&

@@ -18,8 +18,7 @@ export class LeadsUploadleadSuccesspopupComponent implements OnInit {
     private leadsservice: LeadsserviceService,
   ) {}
 
-  ngOnInit(): void {
-    // this.addleadUploadcsvResp=this.leadsservice.getAddleadUploadcsvResp();
+  ngOnInit() {
     this.filecount = this.leadsservice.getfilecount();
     console.log(this.filecount);
   }

@@ -52,11 +52,13 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     beneficaryInfoChangeList: [],
   };
   subscriberInfo: EditContactChangeInfo[] = [];
+
   editContractCustDtls: EditContractCustDtls = {
     eMail: "",
     name: "",
     phoneNumber: "",
   };
+
   editContractReq: EditContractRequestInfo = {
     custemerMail: "",
     customerDtls: this.editContractCustDtls,
@@ -109,61 +111,66 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
 
     let idcardtype = "";
     if (
-      this.profilePolicyResp.lifePolicies.subscriber.idCardType ===
+      this.profilePolicyResp?.lifePolicies?.subscriber.idCardType ===
       IDCardType.CNI
     ) {
       idcardtype = "CNI";
     } else if (
-      this.profilePolicyResp.lifePolicies.subscriber.idCardType ===
+      this.profilePolicyResp?.lifePolicies?.subscriber.idCardType ===
       IDCardType.PASSPORT
     ) {
       idcardtype = "PASSPORT";
     } else if (
-      this.profilePolicyResp.lifePolicies.subscriber.idCardType ===
+      this.profilePolicyResp?.lifePolicies?.subscriber.idCardType ===
       IDCardType.PERMIS
     ) {
       idcardtype = "PERMIS";
     } else if (
-      this.profilePolicyResp.lifePolicies.subscriber.idCardType ===
+      this.profilePolicyResp?.lifePolicies?.subscriber.idCardType ===
       IDCardType.ATTESTATION
     ) {
       idcardtype = "ATTESTATION";
     } else if (
-      this.profilePolicyResp.lifePolicies.subscriber.idCardType ===
+      this.profilePolicyResp?.lifePolicies?.subscriber.idCardType ===
       IDCardType.NON_DEFINI
     ) {
       idcardtype = "NON_DEFINI";
     }
 
-    if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+    if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
       this.myFormLifeViewSubscriber.patchValue({
         placeofbirthFormControl:
-          this.profilePolicyResp.lifePolicies.subscriber.birthplace,
+          this.profilePolicyResp?.lifePolicies?.subscriber.birthplace,
         idnatureFormControl: idcardtype,
         idnumFormControl:
-          this.profilePolicyResp.lifePolicies.subscriber.idCardNumber,
+          this.profilePolicyResp?.lifePolicies?.subscriber.idCardNumber,
         phoneFormControl:
-          this.profilePolicyResp.lifePolicies.subscriber.telephone,
-        emailFormControl: this.profilePolicyResp.lifePolicies.subscriber.email,
+          this.profilePolicyResp?.lifePolicies?.subscriber.telephone,
+        emailFormControl:
+          this.profilePolicyResp?.lifePolicies?.subscriber.email,
         geoaddressFormControl:
-          this.profilePolicyResp.lifePolicies.subscriber.address,
+          this.profilePolicyResp?.lifePolicies?.subscriber.address,
         postaladdressFormControl:
-          this.profilePolicyResp.lifePolicies.subscriber.postalAddress,
+          this.profilePolicyResp?.lifePolicies?.subscriber.postalAddress,
         matrimonialFormControl:
-          this.profilePolicyResp.lifePolicies.subscriber.matrimonialStatus,
+          this.profilePolicyResp?.lifePolicies?.subscriber.matrimonialStatus,
         professionFormControl:
-          this.profilePolicyResp.lifePolicies.subscriber.employer,
-        // structureFormControl: this.profilePolicyResp.lifePolicies.subscriber.,
-        banknameFormControl: this.profilePolicyResp.lifePolicies.bank.label,
-        agencyFormControl: this.profilePolicyResp.lifePolicies.agent.nameagent,
-        bankaccidFormControl: this.profilePolicyResp.lifePolicies.ribKey,
+          this.profilePolicyResp?.lifePolicies?.subscriber.employer,
+        // structureFormControl: this.profilePolicyResp?.lifePolicies?.subscriber.,
+        banknameFormControl: this.profilePolicyResp?.lifePolicies?.bank.label,
+        agencyFormControl:
+          this.profilePolicyResp?.lifePolicies?.agent.nameagent,
+        bankaccidFormControl: this.profilePolicyResp?.lifePolicies?.ribKey,
       });
 
-      if (this.profilePolicyResp.lifePolicies.subscriber.profile != null) {
-        if (this.profilePolicyResp.lifePolicies.subscriber.profile.birthdate) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber.profile != null) {
+        if (
+          this.profilePolicyResp?.lifePolicies?.subscriber.profile.birthdate
+        ) {
           this.myFormLifeViewSubscriber.patchValue({
             dobFormControl: this.datepipe.transform(
-              this.profilePolicyResp.lifePolicies.subscriber.profile.birthdate,
+              this.profilePolicyResp?.lifePolicies?.subscriber.profile
+                .birthdate,
               "dd-MM-yyyy",
             ),
           });
@@ -171,11 +178,11 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
 
         this.myFormLifeViewSubscriber.patchValue({
           lastnameFormControl:
-            this.profilePolicyResp.lifePolicies.subscriber.profile.lastname,
+            this.profilePolicyResp?.lifePolicies?.subscriber.profile.lastname,
           firstnameFormControl:
-            this.profilePolicyResp.lifePolicies.subscriber.profile.firstname,
+            this.profilePolicyResp?.lifePolicies?.subscriber.profile.firstname,
           sexFormControl:
-            this.profilePolicyResp.lifePolicies.subscriber.profile.gender,
+            this.profilePolicyResp?.lifePolicies?.subscriber.profile.gender,
         });
       }
     }
@@ -184,11 +191,11 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
   btnModifyLastName(data: boolean) {
     this.lastname = !data;
 
-    if (this.profilePolicyResp.lifePolicies.subscriber.profile != null) {
+    if (this.profilePolicyResp?.lifePolicies?.subscriber.profile != null) {
       const editLastName: EditContactChangeInfo = {
         changeHead: "Last Name",
         oldValue:
-          this.profilePolicyResp.lifePolicies.subscriber.profile.lastname,
+          this.profilePolicyResp?.lifePolicies?.subscriber.profile.lastname,
         newValue: "",
       };
       this.subscriberInfo.push(editLastName);
@@ -216,11 +223,11 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     this.firstname = !name;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "First Name")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber.profile != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber.profile != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "First Name",
           oldValue:
-            this.profilePolicyResp.lifePolicies.subscriber.profile.firstname,
+            this.profilePolicyResp?.lifePolicies?.subscriber.profile.firstname,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -249,11 +256,11 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     this.dobmodify = true;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Date of Birth")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber.profile != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber.profile != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Date of Birth",
           oldValue:
-            this.profilePolicyResp.lifePolicies.subscriber.profile.birthdate,
+            this.profilePolicyResp?.lifePolicies?.subscriber.profile.birthdate,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -281,10 +288,10 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     this.placebirth = !place;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Place of Birth")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Place of Birth",
-          oldValue: this.profilePolicyResp.lifePolicies.subscriber.birthplace,
+          oldValue: this.profilePolicyResp?.lifePolicies?.subscriber.birthplace,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -313,10 +320,11 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     this.idnum = !id;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "ID Number")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "ID Number",
-          oldValue: this.profilePolicyResp.lifePolicies.subscriber.idCardNumber,
+          oldValue:
+            this.profilePolicyResp?.lifePolicies?.subscriber.idCardNumber,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -345,10 +353,10 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     this.phone = !phone;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Phone Number")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Phone Number",
-          oldValue: this.profilePolicyResp.lifePolicies.subscriber.telephone,
+          oldValue: this.profilePolicyResp?.lifePolicies?.subscriber.telephone,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -377,10 +385,10 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     this.email = !mail;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "E-mail address")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "E-mail address",
-          oldValue: this.profilePolicyResp.lifePolicies.subscriber.email,
+          oldValue: this.profilePolicyResp?.lifePolicies?.subscriber.email,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -411,10 +419,10 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     if (
       this.subscriberInfo.some((x) => x.changeHead === "Geographical address")
     ) {
-      if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Geographical address",
-          oldValue: this.profilePolicyResp.lifePolicies.subscriber.address,
+          oldValue: this.profilePolicyResp?.lifePolicies?.subscriber.address,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -443,11 +451,11 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     this.postaddress = !postaddress;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Postal address")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Postal address",
           oldValue:
-            this.profilePolicyResp.lifePolicies.subscriber.postalAddress,
+            this.profilePolicyResp?.lifePolicies?.subscriber.postalAddress,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -476,10 +484,10 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     this.profession = !profession;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Profession")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Profession",
-          oldValue: this.profilePolicyResp.lifePolicies.subscriber.employer,
+          oldValue: this.profilePolicyResp?.lifePolicies?.subscriber.employer,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -507,10 +515,10 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
   btnModifyStructure(structure: boolean) {
     this.structure = !structure;
     if (this.subscriberInfo.some((x) => x.changeHead === "Structure")) {
-      if (this.profilePolicyResp.lifePolicies.subscriber != null) {
+      if (this.profilePolicyResp?.lifePolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Structure",
-          //  oldValue: this.profilePolicyResp.lifePolicies.subscriber.,
+          //  oldValue: this.profilePolicyResp?.lifePolicies?.subscriber.,
           oldValue: "",
           newValue: "",
         };
@@ -539,10 +547,10 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
   btnModifyAgency(agency: boolean) {
     this.agency = !agency;
     if (this.subscriberInfo.some((x) => x.changeHead === "Agency")) {
-      if (this.profilePolicyResp.lifePolicies.agent != null) {
+      if (this.profilePolicyResp?.lifePolicies?.agent != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Agency",
-          oldValue: this.profilePolicyResp.lifePolicies.agent.nameagent,
+          oldValue: this.profilePolicyResp?.lifePolicies?.agent.nameagent,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -572,10 +580,10 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
     if (
       this.subscriberInfo.some((x) => x.changeHead === "Bank Account Identity")
     ) {
-      if (this.profilePolicyResp.lifePolicies != null) {
+      if (this.profilePolicyResp?.lifePolicies != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Bank Account Identity",
-          oldValue: this.profilePolicyResp.lifePolicies.ribKey,
+          oldValue: this.profilePolicyResp?.lifePolicies?.ribKey,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);

@@ -61,7 +61,7 @@ export class AgentLoginActvtacntComponent implements OnInit {
     private translationService: TranslationService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.translationService.handleTranslation();
     this.myFormLogin
       .get("emailFormControl")

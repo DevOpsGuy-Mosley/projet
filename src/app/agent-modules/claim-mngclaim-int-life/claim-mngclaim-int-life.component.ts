@@ -3,6 +3,7 @@ import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MessageService } from "primeng/api";
 import { ProfilePolicyResp } from "../models/AgentPoliciesDS";
 import {
+  BancaProductDtls,
   BasicClaimInfo,
   ClaimPaymentChoices,
   ClaimPaymentDetels,
@@ -130,6 +131,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     radPaymentChoice: new FormControl(""),
   });
   dMWAllProductsDetails: DMWAllProductsDetails;
+  bancaProducts: BancaProductDtls[];
   constructor(
     private formBuilder: FormBuilder,
     private infoservice: InfoserviceServiceService,
@@ -138,9 +140,12 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
   ) {}
 
   async ngOnInit(): Promise<void> {
-    this.dMWAllProductsDetails = JSON.parse(
-      sessionStorage.getItem("bankddndtls") || "",
-    );
+    const bankddndtls = sessionStorage.getItem("bankddndtls");
+
+    if (bankddndtls !== null) {
+      this.dMWAllProductsDetails = JSON.parse(bankddndtls);
+      this.bancaProducts = this.dMWAllProductsDetails.bancaProducts;
+    }
 
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();

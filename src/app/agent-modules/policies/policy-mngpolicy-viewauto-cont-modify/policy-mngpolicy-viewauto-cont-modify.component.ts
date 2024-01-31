@@ -36,10 +36,16 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    this.optionsub = JSON.parse(sessionStorage.getItem("optionsub") || "");
-    this.duratncontrt = JSON.parse(
-      sessionStorage.getItem("duratncontrt") || "",
-    );
+    if (sessionStorage.getItem("optionsub") !== null) {
+      this.optionsub = JSON.parse(sessionStorage.getItem("optionsub") || "");
+    }
+
+    if (sessionStorage.getItem("duratncontrt") !== null) {
+      this.duratncontrt = JSON.parse(
+        sessionStorage.getItem("duratncontrt") || "",
+      );
+    }
+
     this.guranteesub = JSON.parse(sessionStorage.getItem("guranteesub") || "");
 
     this.fgContractModify.patchValue({

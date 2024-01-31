@@ -54,7 +54,6 @@ export class QuoteGetquoteProtectaSubscriptionComponent
   load: QuoteGetquoteProtectaViewquoteComponent;
 
   @Input() quoteProtectaForms: FormGroup;
-  protectaSubscriptionFroms: FormGroup;
 
   constructor(
     private CustomerService: CustomerServiceService,
@@ -63,9 +62,6 @@ export class QuoteGetquoteProtectaSubscriptionComponent
     private dateAdapter: DateAdapter<Date>,
     public validateDateOfBirthService: ValidateDateOfBirthService,
   ) {
-    this.protectaSubscriptionFroms = this.quoteProtectaForms?.get(
-      "protectaSubscriptionFroms",
-    ) as FormGroup;
     this.dateAdapter.setLocale("en-GB");
   }
 

@@ -40,7 +40,7 @@ export class LeadsUploadleadComponent implements OnInit {
     private userService: UserService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
   }
 

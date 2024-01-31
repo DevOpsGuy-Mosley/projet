@@ -4,6 +4,9 @@ import { AgentModulesComponent } from "./agent-modules.component";
 import { TranslationService } from "&app/@core/utils";
 import { NavbarServiceService } from "./services/navbar-service.service";
 import { ProductdetailsServiceService } from "./services/productdetails-service.service";
+import { BreakpointObserver } from "@angular/cdk/layout";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("AgentModulesComponent", () => {
   let component: AgentModulesComponent;
@@ -13,10 +16,12 @@ describe("AgentModulesComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [AgentModulesComponent],
       providers: [
+        BreakpointObserver,
         NavbarServiceService,
         TranslationService,
         ProductdetailsServiceService,
       ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

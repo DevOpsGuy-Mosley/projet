@@ -13,6 +13,7 @@ export class PolicyMngpolicyViewcontModifyComponent {
   myFormModifyFormula = this.formBuilder.group({
     reasonFormControl: new FormControl("", [Validators.required]),
     FormulaFormControl: new FormControl("", [Validators.required]),
+    selectInsurer: new FormControl("", [Validators.required]),
   });
 
   constructor(

@@ -9,7 +9,7 @@ import { Component, OnInit } from "@angular/core";
 export class PunctualPaymentComponent implements OnInit {
   constructor(private translationService: TranslationService) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.translationService.handleTranslation();
   }
 }

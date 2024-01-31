@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteViewMotorComponent } from "./quote-mngquote-view-motor.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 describe("QuoteMngquoteViewMotorComponent", () => {
   let component: QuoteMngquoteViewMotorComponent;
@@ -9,6 +12,8 @@ describe("QuoteMngquoteViewMotorComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteViewMotorComponent],
+      providers: [QuoteServiceService],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

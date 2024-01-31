@@ -30,6 +30,8 @@ import { ChartModule } from "primeng/chart";
 import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { BreadcrumbModule } from "primeng/breadcrumb";
 import { TableModule } from "primeng/table";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { MessagesModule } from "primeng/messages";
 
 @NgModule({
   imports: [
@@ -70,6 +72,7 @@ import { TableModule } from "primeng/table";
     MatStepperModule,
     MatProgressBarModule,
     MatTableModule,
+    MatAutocompleteModule,
     MatIconModule,
     MatPaginatorModule,
     MatGridListModule,
@@ -79,6 +82,7 @@ import { TableModule } from "primeng/table";
     MatButtonModule,
     MatCheckboxModule,
     MatCardModule,
+    MessagesModule,
     MatRadioModule,
     MatDialogModule,
     MatFormFieldModule,

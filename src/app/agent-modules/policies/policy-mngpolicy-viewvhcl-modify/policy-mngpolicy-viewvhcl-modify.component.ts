@@ -1,4 +1,5 @@
 import { Component } from "@angular/core";
+import { FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -10,7 +11,15 @@ export class PolicyMngpolicyViewvhclModifyComponent {
   filename = "Sélectionnez le fichier";
   file: File;
   hideRequired = true;
-  constructor(private dialog: MatDialogRef<unknown>) {}
+
+  policyForms: FormGroup;
+
+  constructor(
+    private dialog: MatDialogRef<unknown>,
+    private fb: FormBuilder,
+  ) {
+    this.handleForms();
+  }
 
   onChange(event: Event) {
     const target = event.target as HTMLInputElement;
@@ -20,5 +29,13 @@ export class PolicyMngpolicyViewvhclModifyComponent {
 
   OnCancel() {
     this.dialog.close(PolicyMngpolicyViewvhclModifyComponent);
+  }
+
+  handleForms() {
+    this.policyForms = this.fb.group({
+      regdocFormControl: [""],
+      reasonFormControl: [""],
+      regnumFormControl: [""],
+    });
   }
 }

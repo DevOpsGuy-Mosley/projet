@@ -6,7 +6,6 @@ import {
 import { DatePipe } from "@angular/common";
 import { Component, EventEmitter, OnInit, Output } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-claim-mngclaim-int-autopsnl",
@@ -73,7 +72,6 @@ export class ClaimMngclaimIntAutopsnlComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialog,
     private datepipe: DatePipe,
   ) {}
 

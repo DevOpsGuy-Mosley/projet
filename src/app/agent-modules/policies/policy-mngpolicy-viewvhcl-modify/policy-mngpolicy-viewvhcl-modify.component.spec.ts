@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { PolicyMngpolicyViewvhclModifyComponent } from "./policy-mngpolicy-viewvhcl-modify.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { SharedTestingModules } from "&app/@shares";
 const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
 describe("PolicyMngpolicyViewvhclModifyComponent", () => {
@@ -16,7 +17,7 @@ describe("PolicyMngpolicyViewvhclModifyComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [...TRANSLATE_MODULES],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

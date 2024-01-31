@@ -72,7 +72,6 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   dobcustomer = false;
 
   @Input() quoteRetraiteForm: FormGroup;
-  retraiteSubscriptionForms: FormGroup;
 
   dobfounddobFormControl = false;
   dobform: boolean;
@@ -94,9 +93,6 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   }
 
   ngOnInit() {
-    this.retraiteSubscriptionForms = this.quoteRetraiteForm.get(
-      "retraiteSubscriptionForms",
-    ) as FormGroup;
     if (this.CustomerService.getnavigation === "lead") {
       if (
         this.CustomerService.getLeadDob() === null ||

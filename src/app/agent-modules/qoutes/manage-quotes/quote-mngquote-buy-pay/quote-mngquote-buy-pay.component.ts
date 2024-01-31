@@ -8,6 +8,7 @@ import { MatDialogRef } from "@angular/material/dialog";
 })
 export class QuoteMngquoteBuyPayComponent {
   policyNumber = "2233";
+
   constructor(public dialogRef: MatDialogRef<unknown>) {}
 
   onDone() {

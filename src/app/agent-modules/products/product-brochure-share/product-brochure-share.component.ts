@@ -44,7 +44,8 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.productShare = this.brochureShareServiceService.getShareProduct();
-    this.shareitem = this.productShare.productName;
+
+    this.shareitem = this.productShare?.productName;
   }
 
   showTopCenter(severity = "info", summary: string, detail: string) {

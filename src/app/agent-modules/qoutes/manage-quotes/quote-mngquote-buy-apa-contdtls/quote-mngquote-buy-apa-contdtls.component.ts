@@ -111,8 +111,10 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.viewapaQuoteResp =
-      this.quoteservice.getApaQuoteDetails() as ViewapaQuoteResp;
+    if (this.quoteservice.getApaQuoteDetails()) {
+      this.viewapaQuoteResp =
+        this.quoteservice.getApaQuoteDetails() as ViewapaQuoteResp;
+    }
     this.handleInitialContractInfoForms();
   }
 

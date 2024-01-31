@@ -1,14 +1,33 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyPaysummaryLifeComponent } from "./quote-mngquote-buy-paysummary-life.component";
+import { UserService } from "&app/@core/services/user-service";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { DatePipe } from "@angular/common";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 describe("QuoteMngquoteBuyPaysummaryLifeComponent", () => {
   let component: QuoteMngquoteBuyPaysummaryLifeComponent;
   let fixture: ComponentFixture<QuoteMngquoteBuyPaysummaryLifeComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyPaysummaryLifeComponent],
+      providers: [
+        QuoteServiceService,
+        QuoteBuyServiceService,
+        CustomerServiceService,
+        DatePipe,
+        UserService,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

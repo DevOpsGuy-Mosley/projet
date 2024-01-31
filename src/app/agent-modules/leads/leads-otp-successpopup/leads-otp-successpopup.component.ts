@@ -17,19 +17,5 @@ export class LeadsOtpSuccesspopupComponent {
   onDone() {
     this.router.navigate([PATH_QUOTES.getQuote]);
     this.dialogRef.close(LeadsOtpSuccesspopupComponent);
-    // this.leadConvertInfoReq.leadID=this.leadsservice.getLeadID();
-    // this.leadConvertInfoReq.phoneNumber=this.leadsservice.getphoneno();
-
-    // console.log("hi",this.leadConvertInfoReq);
-
-    // (this.leadsservice.ConvertLead(this.leadConvertInfoReq)).subscribe(async (data) => {
-    //   this.leadConvertInfoResp = data;
-
-    //   if(this.leadConvertInfoResp.apistatus){
-    //     this.dialogRef.close(LeadsOtpSuccesspopupComponent)
-    //   }
-    //   console.log("hiiii",this.leadConvertInfoResp);
-
-    // });
   }
 }

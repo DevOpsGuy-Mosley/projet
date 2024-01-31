@@ -267,7 +267,7 @@
       style="margin-top: 5%"
       (click)="SaveQuote()"
       [class.spinner]="isSubmitedLoading"
-      disabled="{{ quoteEtudesViewForm.invalid }}">
+      disabled="{{ quoteEtudeForm.get('quoteEtudesViewForm')?.invalid }}">
       {{ "save" | translate }}
     </button>
     <button

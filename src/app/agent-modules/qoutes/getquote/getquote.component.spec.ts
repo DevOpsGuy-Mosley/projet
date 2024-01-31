@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { GetquoteComponent } from "./getquote.component";
+import { TranslationService } from "&app/@core/utils";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("GetquoteComponent", () => {
   let component: GetquoteComponent;
@@ -9,6 +12,8 @@ describe("GetquoteComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [GetquoteComponent],
+      providers: [TranslationService],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

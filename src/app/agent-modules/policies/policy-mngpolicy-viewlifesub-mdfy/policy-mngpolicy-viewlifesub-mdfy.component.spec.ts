@@ -1,14 +1,25 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PolicyMngpolicyViewlifesubMdfyComponent } from "./policy-mngpolicy-viewlifesub-mdfy.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 describe("PolicyMngpolicyViewlifesubMdfyComponent", () => {
   let component: PolicyMngpolicyViewlifesubMdfyComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewlifesubMdfyComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PolicyMngpolicyViewlifesubMdfyComponent],
+      providers: [
+        AgentpoliciesServiceService,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

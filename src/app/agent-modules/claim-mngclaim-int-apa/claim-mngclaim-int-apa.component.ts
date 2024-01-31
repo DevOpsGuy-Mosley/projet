@@ -76,7 +76,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
     private messageService: MessageService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.myFormAPAClaim
       .get("policynoFormControl")
       ?.setValidators([Validators.required]);
@@ -129,6 +129,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
 
     return dateonly;
   }
+
   onChange(event: Event) {
     const tempfile: Files = {
       content: "",
@@ -152,7 +153,6 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
       ) || 0;
     this.idinsuredfile = tempfile;
     this.idinsured = tempfile.name;
-    console.log(this.idinsuredfile);
   }
 
   getFileType(type: string) {

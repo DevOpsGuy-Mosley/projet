@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { AgentDashboardComponent } from "./agent-dashboard.component";
+import { TranslationService } from "&app/@core/utils";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { AuthService } from "&app/Service/auth.service";
+import { AgentpoliciesServiceService } from "../services/agentpolicies-service.service";
 
 describe("AgentDashboardComponent", () => {
   let component: AgentDashboardComponent;
@@ -9,6 +14,8 @@ describe("AgentDashboardComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AgentDashboardComponent],
+      providers: [AgentpoliciesServiceService, AuthService, TranslationService],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

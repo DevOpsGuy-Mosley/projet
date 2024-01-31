@@ -2,6 +2,8 @@ import { TestBed } from "@angular/core/testing";
 
 import { InfoserviceServiceService } from "./infoservice-service.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { ApiService } from "&app/@core/services/api.service";
+import { HttpClient } from "@angular/common/http";
 
 describe("InfoserviceServiceService", () => {
   let service: InfoserviceServiceService;
@@ -9,7 +11,7 @@ describe("InfoserviceServiceService", () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [InfoserviceServiceService],
+      providers: [InfoserviceServiceService, ApiService, HttpClient],
     });
     service = TestBed.inject(InfoserviceServiceService);
   });
