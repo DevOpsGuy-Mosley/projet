@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PoliciesComponent } from "./policies.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { TranslationService } from "&app/@core/utils";
 
 describe("PoliciesComponent", () => {
   let component: PoliciesComponent;
@@ -10,6 +11,7 @@ describe("PoliciesComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PoliciesComponent],
+      providers: [TranslationService],
       imports: [...TRANSLATE_MODULES],
     }).compileComponents();
   });

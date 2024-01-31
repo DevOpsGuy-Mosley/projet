@@ -1,16 +1,23 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyEtudesTermsComponent } from "./quote-mngquote-buy-etudes-terms.component";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("QuoteMngquoteBuyEtudesTermsComponent", () => {
   let component: QuoteMngquoteBuyEtudesTermsComponent;
   let fixture: ComponentFixture<QuoteMngquoteBuyEtudesTermsComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyEtudesTermsComponent],
-      imports: [MatDialogRef],
+      providers: [
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

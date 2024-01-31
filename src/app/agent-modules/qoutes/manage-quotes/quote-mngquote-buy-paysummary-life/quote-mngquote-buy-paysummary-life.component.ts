@@ -259,11 +259,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
       agentcode: "",
     };
 
-    console.log(
-      "this.handleformatBuyLifeData()",
-      this.handleformatBuyLifeData(),
-    );
-
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .subscribe((data: CustomerResp) => {

@@ -1,14 +1,30 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteApaViewquoteComponent } from "./quote-getquote-apa-viewquote.component";
+import { UserService } from "&app/@core/services/user-service";
+import { CustomerShareService, SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
+import { CurrencyPipe } from "@angular/common";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 describe("QuoteGetquoteApaViewquoteComponent", () => {
   let component: QuoteGetquoteApaViewquoteComponent;
   let fixture: ComponentFixture<QuoteGetquoteApaViewquoteComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteGetquoteApaViewquoteComponent],
+      providers: [
+        NonlifequotecalcapaServiceService,
+        CurrencyPipe,
+        CustomerShareService,
+        UserService,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

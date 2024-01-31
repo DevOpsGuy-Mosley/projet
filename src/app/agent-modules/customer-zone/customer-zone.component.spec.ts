@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { CustomerZoneComponent } from "./customer-zone.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { TranslationService } from "&app/@core/utils";
 
 describe("CustomerZoneComponent", () => {
   let component: CustomerZoneComponent;
@@ -10,6 +11,7 @@ describe("CustomerZoneComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [CustomerZoneComponent],
+      providers: [TranslationService],
       imports: [...TRANSLATE_MODULES],
     }).compileComponents();
   });

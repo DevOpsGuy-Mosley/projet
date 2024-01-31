@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PolicyMngpolicyViewprotectaContComponent } from "./policy-mngpolicy-viewprotecta-cont.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("PolicyMngpolicyViewprotectaContComponent", () => {
   let component: PolicyMngpolicyViewprotectaContComponent;
@@ -9,6 +11,7 @@ describe("PolicyMngpolicyViewprotectaContComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PolicyMngpolicyViewprotectaContComponent],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

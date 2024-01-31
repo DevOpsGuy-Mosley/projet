@@ -1,12 +1,15 @@
 import { TestBed } from "@angular/core/testing";
 import { RouterTestingModule } from "@angular/router/testing";
 import { AppComponent } from "./app.component";
+import { TRANSLATE_MODULES } from "./@shares/share.module";
+import { TranslationService } from "./@core/utils";
 
 describe("AppComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterTestingModule],
       declarations: [AppComponent],
+      providers: [TranslationService],
+      imports: [RouterTestingModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

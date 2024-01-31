@@ -111,11 +111,13 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
   }
 
   handleProfilePolicies() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+    if (this.agentpoliciesservice.getCustomerPolicyDetails()) {
+      this.profilePolicyResp =
+        this.agentpoliciesservice.getCustomerPolicyDetails();
+    }
 
-    if (this.profilePolicyResp) {
-      this.profilePolicyResp.lifePolicies.beneficiary.forEach((element) => {
+    if (this.profilePolicyResp?.lifePolicies?.beneficiary.length !== 0) {
+      this.profilePolicyResp?.lifePolicies?.beneficiary.forEach((element) => {
         this.benef = element.percentageOfDistribution;
 
         if (this.benef === 100) {
@@ -129,7 +131,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
         txtbenficiary: "Legal Beneficiary",
       });
     } else if (
-      this.profilePolicyResp.lifePolicies.beneficiary.length != 0 &&
+      this.profilePolicyResp.lifePolicies.beneficiary.length !== 0 &&
       this.benef <= 100
     ) {
       this.myFormInfoBenef.patchValue({
@@ -171,6 +173,7 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
       }
     });
   }
+
   onbenefchange(value: string) {
     console.log("value", value);
     this.benfchange = true;

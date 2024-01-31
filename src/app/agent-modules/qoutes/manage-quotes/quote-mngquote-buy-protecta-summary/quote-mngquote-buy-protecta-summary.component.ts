@@ -167,8 +167,10 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    this.viewprotectaQuoteResp =
-      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
+    if (this.quoteservice.getProtectaQuoteDetails()) {
+      this.viewprotectaQuoteResp =
+        this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
+    }
   }
 
   btnEditAgntInfo() {

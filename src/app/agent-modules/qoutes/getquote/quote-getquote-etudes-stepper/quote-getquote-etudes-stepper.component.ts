@@ -19,6 +19,7 @@ import { Errors } from "&app/agent-modules/models/commonDS";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-getquote-etudes-stepper",
@@ -157,11 +158,14 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
   customer: CustomerInfos;
   quoteEtudeForm: FormGroup;
+
   constructor(
     private dialog: MatDialog,
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
+    private translationService: TranslationService,
   ) {
+    this.translationService.handleTranslation();
     this.handleQuoteEtudeForms();
   }
 

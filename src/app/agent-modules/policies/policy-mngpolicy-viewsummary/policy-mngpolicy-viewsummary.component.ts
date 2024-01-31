@@ -80,6 +80,7 @@ export class PolicyMngpolicyViewsummaryComponent implements OnInit {
   profilePolicyResp: ProfilePolicyResp;
 
   fgSummary = this.formBuilder.group({
+    benfFormControl: new FormControl({ value: "", disabled: true }),
     txtDeathCapital: new FormControl({ value: "", disabled: true }),
     txtCapitalIPT: new FormControl({ value: "", disabled: true }),
     txtMedicalFees: new FormControl({ value: "", disabled: true }),
@@ -125,8 +126,11 @@ export class PolicyMngpolicyViewsummaryComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+    if (this.agentpoliciesservice.getCustomerPolicyDetails()) {
+      this.profilePolicyResp =
+        this.agentpoliciesservice.getCustomerPolicyDetails();
+    }
+
     this.mail = sessionStorage.getItem("viewemail") || "";
     this.pdt = sessionStorage.getItem("productName") || "";
     this.phone = sessionStorage.getItem("phone") || "";

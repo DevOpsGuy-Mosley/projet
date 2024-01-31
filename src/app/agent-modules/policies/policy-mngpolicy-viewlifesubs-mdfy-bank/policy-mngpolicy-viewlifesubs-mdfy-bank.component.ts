@@ -1,4 +1,7 @@
-import { DMWAllProductsDetails } from "&app/agent-modules/models/InfoServiceDS";
+import {
+  BancaProductDtls,
+  DMWAllProductsDetails,
+} from "&app/agent-modules/models/InfoServiceDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
@@ -17,6 +20,7 @@ export class PolicyMngpolicyViewlifesubsMdfyBankComponent implements OnInit {
   dMWAllProductsDetails: DMWAllProductsDetails;
 
   hideRequired = true;
+  bancaProducts: BancaProductDtls[];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -25,9 +29,11 @@ export class PolicyMngpolicyViewlifesubsMdfyBankComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.dMWAllProductsDetails = JSON.parse(
-      sessionStorage.getItem("bankddndtls") || "",
-    );
+    const productsDetails = sessionStorage.getItem("bankddndtls");
+    if (productsDetails !== null) {
+      this.dMWAllProductsDetails = JSON.parse(productsDetails);
+      this.bancaProducts = this.dMWAllProductsDetails?.bancaProducts;
+    }
   }
 
   btnCancel() {

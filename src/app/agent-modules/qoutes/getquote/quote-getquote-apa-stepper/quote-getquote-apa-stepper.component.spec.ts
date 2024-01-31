@@ -21,6 +21,7 @@ describe("QuoteGetquoteApaStepperComponent", () => {
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
       imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      teardown: { destroyAfterEach: false },
     }).compileComponents();
   });
 

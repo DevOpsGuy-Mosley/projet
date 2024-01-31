@@ -2,17 +2,30 @@ import { TestBed } from "@angular/core/testing";
 
 import { CommonToasterService } from "./common-toaster.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { TranslationService } from "&app/@core/utils";
-import { ToastrModule, ToastrService } from "ngx-toastr";
+import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
+import { ToastrModule } from "ngx-toastr";
+import { HttpClient } from "@angular/common/http";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 
 describe("CommonToasterService", () => {
   let service: CommonToasterService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule, ToastrModule.forRoot()],
-      providers: [CommonToasterService, ToastrService, TranslationService],
+      imports: [
+        HttpClientTestingModule,
+        ToastrModule.forRoot(),
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useFactory: HttpLoaderFactory,
+            deps: [HttpClient],
+          },
+        }),
+      ],
+      providers: [CommonToasterService, TranslationService],
     });
+
     service = TestBed.inject(CommonToasterService);
   });
 

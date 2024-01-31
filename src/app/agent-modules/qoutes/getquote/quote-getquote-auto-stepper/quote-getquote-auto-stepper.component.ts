@@ -8,6 +8,7 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { MatDialog } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-getquote-auto-stepper",
@@ -42,11 +43,12 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
     private fb: FormBuilder,
-  ) {
-    this.handleQuoteEtudeForms();
-  }
+    private translationService: TranslationService,
+  ) {}
 
   ngOnInit() {
+    this.translationService.handleTranslation();
+    this.handleQuoteEtudeForms();
     this.getCustomerSubscript();
     this.onQuoteCreating();
   }

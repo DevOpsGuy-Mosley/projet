@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { AgentLoginActvtacntComponent } from "./agent-login-actvtacnt.component";
+import { TranslationService } from "&app/@core/utils";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { AuthService } from "&app/Service/auth.service";
+import { MessageService } from "primeng/api";
 
 describe("AgentLoginActvtacntComponent", () => {
   let component: AgentLoginActvtacntComponent;
@@ -9,6 +14,8 @@ describe("AgentLoginActvtacntComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AgentLoginActvtacntComponent],
+      providers: [MessageService, AuthService, TranslationService],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

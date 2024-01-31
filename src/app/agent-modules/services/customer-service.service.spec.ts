@@ -2,6 +2,7 @@ import { TestBed } from "@angular/core/testing";
 
 import { CustomerServiceService } from "./customer-service.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { ApiService } from "&app/@core/services/api.service";
 
 describe("CustomerServiceService", () => {
   let service: CustomerServiceService;
@@ -9,7 +10,7 @@ describe("CustomerServiceService", () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [CustomerServiceService],
+      providers: [CustomerServiceService, ApiService],
     });
     service = TestBed.inject(CustomerServiceService);
   });

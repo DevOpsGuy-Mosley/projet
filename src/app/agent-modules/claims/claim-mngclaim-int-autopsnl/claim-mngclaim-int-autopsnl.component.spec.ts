@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ClaimMngclaimIntAutopsnlComponent } from "./claim-mngclaim-int-autopsnl.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { DatePipe } from "@angular/common";
 
 describe("ClaimMngclaimIntAutopsnlComponent", () => {
   let component: ClaimMngclaimIntAutopsnlComponent;
@@ -9,6 +12,8 @@ describe("ClaimMngclaimIntAutopsnlComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ClaimMngclaimIntAutopsnlComponent],
+      providers: [DatePipe],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

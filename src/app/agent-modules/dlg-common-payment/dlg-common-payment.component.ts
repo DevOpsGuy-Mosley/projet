@@ -44,11 +44,12 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
   SucessUrl = "";
   FailuerUrl = "";
   download = false;
+
   constructor(private quoteservice: QuoteBuyServiceService) {}
 
   ngOnInit() {
     this.getSycapaycontentResp = this.quoteservice.getSycapaycontentRespValue();
-    this.sycapayHtmlDetealis = this.getSycapaycontentResp.htmlDetealis;
+    this.sycapayHtmlDetealis = this.getSycapaycontentResp?.htmlDetealis;
     this.getSycapaycontentReq = this.quoteservice.getSycapaycontentReqValue();
   }
 

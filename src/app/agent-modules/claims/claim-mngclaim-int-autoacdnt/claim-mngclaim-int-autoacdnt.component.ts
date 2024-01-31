@@ -88,6 +88,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     circumstanceFormControl: new FormControl(""),
     visibledamageFormControl: new FormControl(""),
     injuredpeopleFormControl: new FormControl(""),
+    crashpicFormControl: new FormControl(""),
   });
 
   constructor(
@@ -96,7 +97,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     private datepipe: DatePipe,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.myFormClaimInitClaimActiveAccident
       .get("typeofclaimFormControl")
       ?.setValidators([Validators.required]);

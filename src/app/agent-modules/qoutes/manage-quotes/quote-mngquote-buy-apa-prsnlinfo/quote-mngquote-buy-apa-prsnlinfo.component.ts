@@ -156,7 +156,7 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
     this.maxDate = new Date();
     this.maxDate.setFullYear(this.maxDate.getFullYear() - 18);
 
-    if (sessionStorage.getItem("buyapa")) {
+    if (sessionStorage.getItem("buyapa") !== null) {
       this.customerResp = JSON.parse(sessionStorage.getItem("buyapa") || "");
     }
 

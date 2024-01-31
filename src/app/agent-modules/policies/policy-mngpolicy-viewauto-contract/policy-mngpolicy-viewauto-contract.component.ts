@@ -69,24 +69,24 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
     private currencypipe: CurrencyPipe,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.dateOfEffect) {
       this.formContractInfo.patchValue({
         txtEffectiveDate: this.datepipe.transform(
-          this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.dateOfEffect,
           "dd-MM-yyyy",
         ),
       });
     }
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.totalPremiumTobePaid) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.totalPremiumTobePaid) {
       this.formContractInfo.patchValue(
         {
           txtFormulaAmount: this.currencypipe.transform(
-            this.profilePolicyResp.nonLifeMotorPolicies.totalPremiumTobePaid
+            this.profilePolicyResp?.nonLifeMotorPolicies?.totalPremiumTobePaid
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -103,17 +103,19 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
     this.formContractInfo.patchValue({
       txtInsurer: "Allianz",
       txtContractNumber:
-        this.profilePolicyResp.nonLifeMotorPolicies.contractNumber,
-      txtProductName: this.profilePolicyResp.nonLifeMotorPolicies.product.label,
-      txtOptionSubscribed: this.profilePolicyResp.nonLifeMotorPolicies.formula,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.contractNumber,
+      txtProductName:
+        this.profilePolicyResp?.nonLifeMotorPolicies?.product.label,
+      txtOptionSubscribed:
+        this.profilePolicyResp?.nonLifeMotorPolicies?.formula,
       txtDurationOfTheContract:
-        this.profilePolicyResp.nonLifeMotorPolicies.durationOfContribution,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.durationOfContribution,
       txtAssistanceFormula:
-        this.profilePolicyResp.nonLifeMotorPolicies.annexe.assistance,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.assistance,
       txtVehicleEquivalent: "No",
     });
 
-    this.profilePolicyResp.nonLifeMotorPolicies.mandatoryGuarantes.forEach(
+    this.profilePolicyResp?.nonLifeMotorPolicies?.mandatoryGuarantes.forEach(
       (element) => {
         const guarantee = element.garantie;
         const k = guarantee.split(",");
@@ -143,7 +145,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
     if (this.formContractInfo.value.txtGuarantees === "") {
       editGuarantee.oldValue = "0";
     } else {
-      this.profilePolicyResp.nonLifeMotorPolicies.mandatoryGuarantes.forEach(
+      this.profilePolicyResp?.nonLifeMotorPolicies?.mandatoryGuarantes.forEach(
         (element) => {
           const guarantee = element.garantie;
           const k = guarantee.split(",");
@@ -258,7 +260,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
       this.contactinfo.push(editContractDuration);
     });
 
-    // oldValue: JSON.stringify(this.profilePolicyResp.nonLifeMotorPolicies.durationOfContribution)
+    // oldValue: JSON.stringify(this.profilePolicyResp?.nonLifeMotorPolicies?.durationOfContribution)
   }
 
   fnContractInfo() {

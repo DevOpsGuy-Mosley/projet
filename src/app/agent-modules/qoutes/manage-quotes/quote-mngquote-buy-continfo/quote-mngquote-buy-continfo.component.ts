@@ -74,16 +74,17 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   monthlyamt = 0;
   productcode: string;
   productcodeToNumber: number;
+
   constructor(private quotebuyService: QuoteBuyServiceService) {}
 
   ngOnInit() {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
 
-    if (localStorage.getItem("QUOTE_DETAILS")) {
-      this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string,
-      );
+    const qouteDetails = localStorage.getItem("QUOTE_DETAILS");
+
+    if (qouteDetails !== null) {
+      this.viewLifeQuoteResp = JSON.parse(qouteDetails);
     }
   }
 

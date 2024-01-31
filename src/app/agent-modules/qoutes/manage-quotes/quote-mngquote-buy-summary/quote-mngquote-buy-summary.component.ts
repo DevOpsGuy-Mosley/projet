@@ -199,11 +199,9 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
     this.onsteppernext();
-
-    if (localStorage.getItem("QUOTE_DETAILS") !== null) {
-      this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string,
-      );
+    const quoteDetails = localStorage.getItem("QUOTE_DETAILS") || "";
+    if (quoteDetails !== null) {
+      this.viewLifeQuoteResp = JSON.parse(quoteDetails);
     }
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);

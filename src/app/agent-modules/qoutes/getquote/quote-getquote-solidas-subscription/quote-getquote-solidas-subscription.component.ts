@@ -114,9 +114,6 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   }
 
   ngOnInit() {
-    this.solidasSubscriptionforms = this.quoteSolidasForm.get(
-      "formSolidasSubscription",
-    ) as FormGroup;
     if (this.CustomerService.getnavigation === "lead") {
       if (
         this.CustomerService.getLeadDob() === null ||

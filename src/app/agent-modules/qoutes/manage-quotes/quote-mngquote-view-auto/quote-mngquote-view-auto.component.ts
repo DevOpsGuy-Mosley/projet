@@ -97,15 +97,15 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
   ngOnInit() {
     this.viewAutoQuoteResp =
       this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
-    if (this.viewAutoQuoteResp.formulatype == 0) {
+    if (this.viewAutoQuoteResp?.formulatype == 0) {
       this.FGviewAutoQuote.patchValue({
         radSubscriptionmodl: "All Risk",
       });
-    } else if (this.viewAutoQuoteResp.formulatype == 1) {
+    } else if (this.viewAutoQuoteResp?.formulatype == 1) {
       this.FGviewAutoQuote.patchValue({
         radSubscriptionmodl: "Simple Third Party",
       });
-    } else if (this.viewAutoQuoteResp.formulatype == 2) {
+    } else if (this.viewAutoQuoteResp?.formulatype == 2) {
       this.FGviewAutoQuote.patchValue({
         radSubscriptionmodl: "Third Party Full",
       });

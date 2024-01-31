@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ClaimMngclaimInitactivePersonComponent } from "./claim-mngclaim-initactive-person.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("ClaimMngclaimInitactivePersonComponent", () => {
   let component: ClaimMngclaimInitactivePersonComponent;
@@ -9,6 +11,7 @@ describe("ClaimMngclaimInitactivePersonComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ClaimMngclaimInitactivePersonComponent],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

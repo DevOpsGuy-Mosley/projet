@@ -7,7 +7,6 @@ import {
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { Component, EventEmitter, OnInit, Output } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-claim-mngclaim-int-autocont",
@@ -77,10 +76,7 @@ export class ClaimMngclaimIntAutocontComponent implements OnInit {
     vehiclebrandFormControl: new FormControl(""),
   });
 
-  constructor(
-    private formBuilder: FormBuilder,
-    private dialog: MatDialog,
-  ) {}
+  constructor(private formBuilder: FormBuilder) {}
 
   ngOnInit(): void {
     this.myFormClaimInitClaimActiveCont

@@ -9,7 +9,7 @@ import { TranslationService } from "src/app/@core/utils";
 export class AgentLoginActivationWarnPopupComponent implements OnInit {
   constructor(private translationService: TranslationService) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.translationService.handleTranslation();
   }
 }

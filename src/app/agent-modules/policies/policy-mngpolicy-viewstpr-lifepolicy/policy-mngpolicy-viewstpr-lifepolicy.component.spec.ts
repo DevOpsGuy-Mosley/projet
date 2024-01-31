@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PolicyMngpolicyViewstprLifepolicyComponent } from "./policy-mngpolicy-viewstpr-lifepolicy.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
   let component: PolicyMngpolicyViewstprLifepolicyComponent;
@@ -9,6 +11,7 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PolicyMngpolicyViewstprLifepolicyComponent],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

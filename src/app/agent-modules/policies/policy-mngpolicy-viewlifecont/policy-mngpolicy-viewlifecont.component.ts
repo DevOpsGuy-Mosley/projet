@@ -91,33 +91,33 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    this.date = this.profilePolicyResp.lifePolicies.cir_of_date;
+    this.date = this.profilePolicyResp?.lifePolicies?.cir_of_date;
 
     let periodicity = "";
-    if (this.profilePolicyResp.lifePolicies.periodicity == 0) {
+    if (this.profilePolicyResp?.lifePolicies?.periodicity == 0) {
       periodicity = "MONTHLY";
-    } else if (this.profilePolicyResp.lifePolicies.periodicity == 1) {
+    } else if (this.profilePolicyResp?.lifePolicies?.periodicity == 1) {
       periodicity = "QUARTERLY";
-    } else if (this.profilePolicyResp.lifePolicies.periodicity == 2) {
+    } else if (this.profilePolicyResp?.lifePolicies?.periodicity == 2) {
       periodicity = "BIANNUAL";
-    } else if (this.profilePolicyResp.lifePolicies.periodicity == 3) {
+    } else if (this.profilePolicyResp?.lifePolicies?.periodicity == 3) {
       periodicity = "YEARLY";
     }
 
-    if (this.profilePolicyResp.lifePolicies.subscriber.creation) {
+    if (this.profilePolicyResp?.lifePolicies?.subscriber.creation) {
       this.myFormViewLifeContract.patchValue({
         dateofsubFormControl: this.datepipe.transform(
-          this.profilePolicyResp.lifePolicies.subscriber.creation,
+          this.profilePolicyResp?.lifePolicies?.subscriber.creation,
           "dd-MM-yyyy",
         ),
       });
     }
 
-    if (this.profilePolicyResp.lifePolicies.cir) {
+    if (this.profilePolicyResp?.lifePolicies?.cir) {
       this.myFormViewLifeContract.patchValue(
         {
           amountFormControl: this.currencypipe.transform(
-            this.profilePolicyResp.lifePolicies.cir
+            this.profilePolicyResp?.lifePolicies?.cir
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -131,11 +131,11 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
       );
     }
 
-    if (this.profilePolicyResp.lifePolicies.guaranteedCapital) {
+    if (this.profilePolicyResp?.lifePolicies?.guaranteedCapital) {
       this.myFormViewLifeContract.patchValue(
         {
           deathcapFormControl: this.currencypipe.transform(
-            this.profilePolicyResp.lifePolicies.guaranteedCapital
+            this.profilePolicyResp?.lifePolicies?.guaranteedCapital
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -149,11 +149,11 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
       );
     }
 
-    if (this.profilePolicyResp.lifePolicies.premium) {
+    if (this.profilePolicyResp?.lifePolicies?.premium) {
       this.myFormViewLifeContract.patchValue(
         {
           contrbtnFormControl: this.currencypipe.transform(
-            this.profilePolicyResp.lifePolicies.premium
+            this.profilePolicyResp?.lifePolicies?.premium
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -168,22 +168,23 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     }
 
     this.myFormViewLifeContract.patchValue({
-      // amountFormControl:this.profilePolicyResp.lifePolicies.cir,
+      // amountFormControl:this.profilePolicyResp?.lifePolicies?.cir,
       numofcontrbtnFormControl:
-        this.profilePolicyResp.lifePolicies.countOfContribution,
+        this.profilePolicyResp?.lifePolicies?.countOfContribution,
       contractnumFormControl:
-        this.profilePolicyResp.lifePolicies.contractNumber,
+        this.profilePolicyResp?.lifePolicies?.contractNumber,
       productnameFormControl:
-        this.profilePolicyResp.lifePolicies.plan.productModel.label,
-      statusFormControl: this.profilePolicyResp.lifePolicies.policyStatus.label,
-      optsubFormControl: this.profilePolicyResp.lifePolicies.option.label,
-      // deathcapFormControl: this.profilePolicyResp.lifePolicies.guaranteedCapital,
+        this.profilePolicyResp?.lifePolicies?.plan.productModel.label,
+      statusFormControl:
+        this.profilePolicyResp?.lifePolicies?.policyStatus.label,
+      optsubFormControl: this.profilePolicyResp?.lifePolicies?.option.label,
+      // deathcapFormControl: this.profilePolicyResp?.lifePolicies?.guaranteedCapital,
       annualpremiumFormControl:
-        this.profilePolicyResp.lifePolicies.annualPremium,
-      // contrbtnFormControl: this.profilePolicyResp.lifePolicies.premium,
+        this.profilePolicyResp?.lifePolicies?.annualPremium,
+      // contrbtnFormControl: this.profilePolicyResp?.lifePolicies?.premium,
       periodicityFormControl: periodicity,
       durationofcontractFormControl:
-        this.profilePolicyResp.lifePolicies.durationOfContribution,
+        this.profilePolicyResp?.lifePolicies?.durationOfContribution,
     });
   }
 

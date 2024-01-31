@@ -91,8 +91,10 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.viewprotectaQuoteResp =
-      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
+    if (this.quoteservice.getProtectaQuoteDetails()) {
+      this.viewprotectaQuoteResp =
+        this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
+    }
 
     let gender = "";
     if (

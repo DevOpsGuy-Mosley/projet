@@ -51,8 +51,10 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     this.handleQuoteAutoForms();
     this.date = new Date();
 
-    this.viewAutoQuoteResp =
-      this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
+    if (this.quoteservice.getAutoQuoteDetails()) {
+      this.viewAutoQuoteResp =
+        this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
+    }
   }
 
   stepperIndexChange(event: number) {

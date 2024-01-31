@@ -102,34 +102,34 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
       let idcardtype = "";
       if (
-        this.profilePolicyResp.nonLifeMotorPolicies.subscriber.idCardType ===
+        this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.idCardType ===
         IDCardType.CNI
       ) {
         idcardtype = "CNI";
       } else if (
-        this.profilePolicyResp.nonLifeMotorPolicies.subscriber.idCardType ===
+        this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.idCardType ===
         IDCardType.PASSPORT
       ) {
         idcardtype = "PASSPORT";
       } else if (
-        this.profilePolicyResp.nonLifeMotorPolicies.subscriber.idCardType ===
+        this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.idCardType ===
         IDCardType.PERMIS
       ) {
         idcardtype = "PERMIS";
       } else if (
-        this.profilePolicyResp.nonLifeMotorPolicies.subscriber.idCardType ===
+        this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.idCardType ===
         IDCardType.ATTESTATION
       ) {
         idcardtype = "ATTESTATION";
       } else if (
-        this.profilePolicyResp.nonLifeMotorPolicies.subscriber.idCardType ===
+        this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.idCardType ===
         IDCardType.NON_DEFINI
       ) {
         idcardtype = "NON_DEFINI";
@@ -137,48 +137,48 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
       this.fgSubscriberInfo.patchValue({
         idnatureFormControl: idcardtype,
         idnumFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.idCardNumber,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.idCardNumber,
         phoneFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.telephone,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.telephone,
         emailFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.email,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.email,
         geoaddressFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.address,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.address,
         matrimonialFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber
             .matrimonialStatus,
         professionFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profession,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profession,
         structureFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.employer,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.employer,
         banknameFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.bank.label,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.bank.label,
         agencyFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.agent.nameagent,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.agent.nameagent,
         bankaccidFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.rib,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.rib,
       });
 
       if (
-        this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile != null
+        this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile != null
       ) {
         let gender = "";
         if (
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
             .gender === Gender.Male
         ) {
           gender = "Masculin";
         } else if (
-          this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+          this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
             .gender === Gender.Female
         ) {
           gender = "Féminin";
         }
 
-        if (this.profilePolicyResp.nonLifeMotorPolicies.profile.birthdate) {
+        if (this.profilePolicyResp?.nonLifeMotorPolicies?.profile.birthdate) {
           this.fgSubscriberInfo.patchValue({
             dobFormControl: this.datepipe.transform(
-              this.profilePolicyResp.nonLifeMotorPolicies.profile.birthdate,
+              this.profilePolicyResp?.nonLifeMotorPolicies?.profile.birthdate,
               "dd-MM-yyyy",
             ),
           });
@@ -186,10 +186,10 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
 
         this.fgSubscriberInfo.patchValue({
           lastnameFormControl:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
               .lastname,
           firstnameFormControl:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
               .firstname,
           sexFormControl: gender,
         });
@@ -201,11 +201,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     this.lastname = !data;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Last Name")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Last Name",
           oldValue:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
               .lastname,
           newValue: "",
         };
@@ -235,11 +235,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     this.firstname = !name;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "First Name")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "First Name",
           oldValue:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
               .firstname,
           newValue: "",
         };
@@ -269,11 +269,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     this.dobmodify = true;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Date of Birth")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Date of Birth",
           oldValue:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
               .birthdate,
           newValue: "",
         };
@@ -303,11 +303,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     this.idnum = !id;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "ID Number")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "ID Number",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.id,
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.id,
           ),
           newValue: "",
         };
@@ -336,11 +336,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     this.phone = !phone;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Phone Number")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Phone Number",
           oldValue:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
               .phone,
           newValue: "",
         };
@@ -370,11 +370,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     this.email = !mail;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "E-mail address")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "E-mail address",
           oldValue:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profile
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profile
               .email,
           newValue: "",
         };
@@ -406,11 +406,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     if (
       this.subscriberInfo.some((x) => x.changeHead === "Geographical address")
     ) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Geographical address",
           oldValue:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.address,
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.address,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -439,11 +439,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     this.profession = !profession;
 
     if (this.subscriberInfo.some((x) => x.changeHead === "Profession")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Profession",
           oldValue:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.profession,
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.profession,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -471,11 +471,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyStructure(structure: boolean) {
     this.structure = !structure;
     if (this.subscriberInfo.some((x) => x.changeHead === "Structure")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Structure",
           oldValue:
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.employer,
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.employer,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -503,10 +503,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
   btnModifyAgency(agency: boolean) {
     this.agency = !agency;
     if (this.subscriberInfo.some((x) => x.changeHead === "Agency")) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.agent != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.agent != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Agency",
-          oldValue: this.profilePolicyResp.nonLifeMotorPolicies.agent.nameagent,
+          oldValue:
+            this.profilePolicyResp?.nonLifeMotorPolicies?.agent.nameagent,
           newValue: "",
         };
         this.subscriberInfo.push(editLastName);
@@ -535,11 +536,11 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     if (
       this.subscriberInfo.some((x) => x.changeHead === "Bank Account Identity")
     ) {
-      if (this.profilePolicyResp.nonLifeMotorPolicies.subscriber != null) {
+      if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Bank Account Identity",
           oldValue: JSON.stringify(
-            this.profilePolicyResp.nonLifeMotorPolicies.subscriber.rib,
+            this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber.rib,
           ),
           newValue: "",
         };

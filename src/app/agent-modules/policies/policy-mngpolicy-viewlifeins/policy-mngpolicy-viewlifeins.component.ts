@@ -104,10 +104,11 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
-  ngOnInit(): void {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
-    console.log("vj3", this.profilePolicyResp);
+  ngOnInit() {
+    if (this.agentpoliciesservice.getCustomerPolicyDetails()) {
+      this.profilePolicyResp =
+        this.agentpoliciesservice.getCustomerPolicyDetails();
+    }
 
     let gender = "";
     if (this.profilePolicyResp.lifePolicies.insured.gender == Gender.Male) {

@@ -1,17 +1,27 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { CustomerTransferComponent } from "./customer-transfer.component";
-import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { HttpClientModule } from "@angular/common/http";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 describe("CustomerTransferComponent", () => {
   let component: CustomerTransferComponent;
   let fixture: ComponentFixture<CustomerTransferComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [CustomerTransferComponent],
-      imports: [FormsModule, ReactiveFormsModule, HttpClientModule],
+      providers: [
+        CustomerServiceService,
+        AgentpoliciesServiceService,
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

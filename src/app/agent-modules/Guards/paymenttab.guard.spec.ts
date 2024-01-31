@@ -8,7 +8,7 @@ describe("PaymenttabGuard", () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [AuthService],
+      providers: [PaymenttabGuard, AuthService],
     });
     guard = TestBed.inject(PaymenttabGuard);
   });

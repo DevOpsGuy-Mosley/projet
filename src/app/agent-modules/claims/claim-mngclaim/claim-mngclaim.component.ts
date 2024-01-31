@@ -40,7 +40,7 @@ export class ClaimMngclaimComponent implements OnInit {
     private formbuilder: FormBuilder,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.maxDate = new Date();
     this.maxDate.setDate(this.maxDate.getDate());
   }

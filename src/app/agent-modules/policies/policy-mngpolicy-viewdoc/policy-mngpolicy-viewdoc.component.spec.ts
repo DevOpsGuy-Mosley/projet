@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PolicyMngpolicyViewdocComponent } from "./policy-mngpolicy-viewdoc.component";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("PolicyMngpolicyViewdocComponent", () => {
   let component: PolicyMngpolicyViewdocComponent;
@@ -9,6 +11,7 @@ describe("PolicyMngpolicyViewdocComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PolicyMngpolicyViewdocComponent],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 
