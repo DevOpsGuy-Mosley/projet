@@ -16,7 +16,7 @@ describe("QuoteGetquoteAutoStepperComponent", () => {
       declarations: [QuoteGetquoteAutoStepperComponent],
       providers: [
         CustomerShareService,
-        TranslationService,
+        { provide: TranslationService, useValue: {} },
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],

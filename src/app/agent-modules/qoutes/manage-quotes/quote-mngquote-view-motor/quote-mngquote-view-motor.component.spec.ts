@@ -23,7 +23,7 @@ describe("QuoteMngquoteViewMotorComponent", () => {
     fixture.detectChanges();
   });
 
-  it("should create", () => {
+  it("should create fffff", () => {
     expect(component).toBeTruthy();
   });
 });

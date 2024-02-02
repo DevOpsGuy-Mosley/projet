@@ -50,6 +50,8 @@ import { UserService } from "&app/@core/services/user-service";
   ],
 })
 export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
+  @Input() quoteManagerSteperForms: FormGroup;
+
   @Output() EditEvent = new EventEmitter<number>();
   @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
@@ -154,8 +156,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
   sign = false;
   upload = false;
-
-  @Input() quoteManagerSteperForms: FormGroup;
 
   constructor(
     private dialog: MatDialog,

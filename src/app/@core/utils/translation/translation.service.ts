@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
-import { TranslateService } from "@ngx-translate/core";
+import { TranslateLoader, TranslateService } from "@ngx-translate/core";
+import { Observable, of } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -22,5 +23,18 @@ export class TranslationService {
 
   handleTranslateMessage(translateKey: string) {
     return this.translationService.get(translateKey);
+  }
+}
+
+export const translations = { CARDS_TITLE: "This is a test" };
+export class FakeLoader implements TranslateLoader {
+  getTranslation(lang: string): Observable<any> {
+    return of(translations);
+  }
+}
+
+export class TranslateServiceStub {
+  public get(key: any): Observable<any> {
+    return of(key);
   }
 }

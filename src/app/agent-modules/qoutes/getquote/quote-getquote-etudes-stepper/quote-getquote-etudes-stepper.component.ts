@@ -165,11 +165,11 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private translationService: TranslationService,
   ) {
-    this.translationService.handleTranslation();
     this.handleQuoteEtudeForms();
   }
 
   ngOnInit() {
+    this.translationService.handleTranslation();
     this.getCustomerSubscript();
     this.onQuoteCreating();
   }

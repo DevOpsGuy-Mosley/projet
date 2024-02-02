@@ -36,17 +36,21 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    if (sessionStorage.getItem("optionsub") !== null) {
-      this.optionsub = JSON.parse(sessionStorage.getItem("optionsub") || "");
+    const optionsub = sessionStorage.getItem("optionsub");
+    const duratncontrt = sessionStorage.getItem("duratncontrt");
+    const guranteesub = sessionStorage.getItem("guranteesub");
+
+    if (optionsub !== null) {
+      this.optionsub = JSON.parse(optionsub);
     }
 
-    if (sessionStorage.getItem("duratncontrt") !== null) {
-      this.duratncontrt = JSON.parse(
-        sessionStorage.getItem("duratncontrt") || "",
-      );
+    if (duratncontrt !== null) {
+      this.duratncontrt = JSON.parse(duratncontrt);
     }
 
-    this.guranteesub = JSON.parse(sessionStorage.getItem("guranteesub") || "");
+    if (guranteesub !== null) {
+      this.guranteesub = JSON.parse(guranteesub);
+    }
 
     this.fgContractModify.patchValue({
       ddnOption: this.profilePolicyResp.nonLifeMotorPolicies.formula,

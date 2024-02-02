@@ -13,7 +13,7 @@ import { FormBuilder, FormControl } from "@angular/forms";
 export class PolicyMngpolicyViewinsComponent implements OnInit {
   hideRequired = true;
   profilePolicyResp: ProfilePolicyResp;
-  myFormLifeViewInsured = this.formBuilder.group({
+  myFormLifeViewInsured? = this.formBuilder.group({
     lastnameFormControl: new FormControl("null"),
     firstnameFormControl: new FormControl("null"),
     dobFormControl: new FormControl("null"),
@@ -36,34 +36,32 @@ export class PolicyMngpolicyViewinsComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
-    console.log("hi", this.profilePolicyResp);
-
     let idcardtype = "";
     if (
-      this.profilePolicyResp.nonLifeMotorPolicies.insured.idCardType ==
+      this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.idCardType ===
       IDCardType.CNI
     ) {
       idcardtype = "CNI";
     } else if (
-      this.profilePolicyResp.nonLifeMotorPolicies.insured.idCardType ==
+      this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.idCardType ===
       IDCardType.PASSPORT
     ) {
       idcardtype = "PASSPORT";
     } else if (
-      this.profilePolicyResp.nonLifeMotorPolicies.insured.idCardType ==
+      this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.idCardType ===
       IDCardType.PERMIS
     ) {
       idcardtype = "PERMIS";
     } else if (
-      this.profilePolicyResp.nonLifeMotorPolicies.insured.idCardType ==
+      this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.idCardType ===
       IDCardType.ATTESTATION
     ) {
       idcardtype = "ATTESTATION";
     } else if (
-      this.profilePolicyResp.nonLifeMotorPolicies.insured.idCardType ==
+      this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.idCardType ===
       IDCardType.NON_DEFINI
     ) {
       idcardtype = "NON_DEFINI";
@@ -71,102 +69,104 @@ export class PolicyMngpolicyViewinsComponent implements OnInit {
 
     let gender = "";
     if (
-      this.profilePolicyResp.nonLifeMotorPolicies.insured.gender == Gender.Male
+      this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.gender ===
+      Gender.Male
     ) {
       gender = "Masculin";
     } else if (
-      this.profilePolicyResp.nonLifeMotorPolicies.insured.gender ==
+      this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.gender ===
       Gender.Female
     ) {
       gender = "Féminin";
     }
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.insured.birthdate) {
-      this.myFormLifeViewInsured.patchValue({
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.birthdate) {
+      this.myFormLifeViewInsured?.patchValue({
         dobFormControl: this.datepipe.transform(
-          this.profilePolicyResp.nonLifeMotorPolicies.profile.birthdate,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.profile.birthdate,
           "dd-MM-yyyy",
         ),
       });
     }
 
-    this.myFormLifeViewInsured.patchValue({
+    this.myFormLifeViewInsured?.patchValue({
       lastnameFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.lastname,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.lastname,
       firstnameFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.firstname,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.firstname,
       sexFormControl: gender,
       idnatureFormControl: idcardtype,
       idnumFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.idNumber,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.idNumber,
       phoneFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.phone,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.phone,
       emailFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.email,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.email,
       geoaddressFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.address,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.address,
       postaladdressFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.postalAddress,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.postalAddress,
       matrimonialFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.matrimonialstatus,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured
+          ?.matrimonialstatus,
       professionFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.profession,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.profession,
       structureFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.employer,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.employer,
       bankaccidFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.insured.rib,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.rib,
     });
 
-    if (this.profilePolicyResp.nonLifeMotorPolicies.bank != null) {
-      this.myFormLifeViewInsured.patchValue({
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.bank != null) {
+      this.myFormLifeViewInsured?.patchValue({
         banknameFormControl:
-          this.profilePolicyResp.nonLifeMotorPolicies.bank.label,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.bank.label,
       });
     }
   }
 
   fnInsuredInfo() {
     this.agentpoliciesservice.setsubscriberlastname(
-      this.myFormLifeViewInsured.value.lastnameFormControl,
+      this.myFormLifeViewInsured?.value.lastnameFormControl,
     );
     this.agentpoliciesservice.setsubscriberfirstname(
-      this.myFormLifeViewInsured.value.firstnameFormControl,
+      this.myFormLifeViewInsured?.value.firstnameFormControl,
     );
     this.agentpoliciesservice.setDob(
-      this.myFormLifeViewInsured.value.dobFormControl,
+      this.myFormLifeViewInsured?.value.dobFormControl,
     );
     this.agentpoliciesservice.setGender(
-      this.myFormLifeViewInsured.value.sexFormControl,
+      this.myFormLifeViewInsured?.value.sexFormControl,
     );
     this.agentpoliciesservice.setIdnature(
-      this.myFormLifeViewInsured.value.idnatureFormControl,
+      this.myFormLifeViewInsured?.value.idnatureFormControl,
     );
     this.agentpoliciesservice.setIdCardNo(
-      this.myFormLifeViewInsured.value.idnumFormControl,
+      this.myFormLifeViewInsured?.value.idnumFormControl,
     );
     this.agentpoliciesservice.setPhoneNo(
-      this.myFormLifeViewInsured.value.phoneFormControl,
+      this.myFormLifeViewInsured?.value.phoneFormControl,
     );
     this.agentpoliciesservice.setEmailId(
-      this.myFormLifeViewInsured.value.emailFormControl,
+      this.myFormLifeViewInsured?.value.emailFormControl,
     );
     this.agentpoliciesservice.setGeographicalAddress(
-      this.myFormLifeViewInsured.value.geoaddressFormControl,
+      this.myFormLifeViewInsured?.value.geoaddressFormControl,
     );
     this.agentpoliciesservice.setMatrimonialstatus(
-      this.myFormLifeViewInsured.value.matrimonialFormControl,
+      this.myFormLifeViewInsured?.value.matrimonialFormControl,
     );
     this.agentpoliciesservice.setStructure(
-      this.myFormLifeViewInsured.value.structureFormControl,
+      this.myFormLifeViewInsured?.value.structureFormControl,
     );
     this.agentpoliciesservice.setProfession(
-      this.myFormLifeViewInsured.value.professionFormControl,
+      this.myFormLifeViewInsured?.value.professionFormControl,
     );
     this.agentpoliciesservice.setBank(
-      this.myFormLifeViewInsured.value.banknameFormControl,
+      this.myFormLifeViewInsured?.value.banknameFormControl,
     );
     this.agentpoliciesservice.setBankAccID2(
-      this.myFormLifeViewInsured.value.bankaccidFormControl,
+      this.myFormLifeViewInsured?.value.bankaccidFormControl,
     );
   }
 }

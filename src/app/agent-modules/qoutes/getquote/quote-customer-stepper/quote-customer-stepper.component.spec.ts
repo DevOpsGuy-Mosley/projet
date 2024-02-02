@@ -1,13 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteCustomerStepperComponent } from "./quote-customer-stepper.component";
-import { ThousandsSeparatorModule } from "&app/@core/directives";
-import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
-import { HttpClientModule } from "@angular/common/http";
-import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatTableModule } from "@angular/material/table";
-import { RouterModule } from "@angular/router";
-import { TableModule } from "primeng/table";
+import { SharedTestingModules } from "&app/@shares";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 
 describe("QuoteCustomerStepperComponent", () => {
   let component: QuoteCustomerStepperComponent;
@@ -16,16 +11,7 @@ describe("QuoteCustomerStepperComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteCustomerStepperComponent],
-      imports: [
-        RouterModule,
-        FormsModule,
-        ReactiveFormsModule,
-        ThousandsSeparatorModule,
-        HttpClientModule,
-        CustomMaterialModule,
-        TableModule,
-        MatTableModule,
-      ],
+      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

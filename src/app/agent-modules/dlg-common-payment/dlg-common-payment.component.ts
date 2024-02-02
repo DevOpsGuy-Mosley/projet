@@ -54,17 +54,11 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    // console.log(' this.sycapayHtmlDetealis in ngAfterViewInit', this.sycapayHtmlDetealis)
-    // console.log(' getSycapaycontentReq in ngAfterViewInit', this.getSycapaycontentReq)
-    // const url = document.location.href;
-    // action URL
     const f = document.createElement("form");
     f.setAttribute("method", "post");
     f.setAttribute("action", this.sycapayHtmlDetealis.url);
 
-    //create hidden input elements
-
-    if (this.getSycapaycontentReq.paymentMethodType === 0) {
+    if (this.getSycapaycontentReq?.paymentMethodType === 0) {
       //MobileSycaPay
       const montant = document.createElement("input");
       montant.type = "hidden";
@@ -76,7 +70,6 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
       urlok.type = "hidden";
       urlok.name = "urlok";
       urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
-      //urlok.value = "https://localhost:44330/" + this.sycapayHtmlDetealis.sucessurl;
       f.appendChild(urlok);
 
       const urlechec = document.createElement("input");
@@ -84,7 +77,6 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
       urlechec.name = "urlechec";
       urlechec.value =
         environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
-      // urlechec.value = "https://localhost:44330/" + this.sycapayHtmlDetealis.failureurl;
       f.appendChild(urlechec);
 
       const numcommande = document.createElement("input");
@@ -102,42 +94,42 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
       const pname = document.createElement("input");
       pname.type = "hidden";
       pname.name = "pname";
-      pname.value = this.sycapayHtmlDetealis.lastname;
+      pname.value = this.sycapayHtmlDetealis?.lastname;
       f.appendChild(pname);
-    } else if (this.getSycapaycontentReq.paymentMethodType == 1) {
+    } else if (this.getSycapaycontentReq?.paymentMethodType == 1) {
       //YUP
       const montant = document.createElement("input");
       montant.type = "hidden";
       montant.name = "amount";
-      montant.value = this.sycapayHtmlDetealis.amount;
+      montant.value = this.sycapayHtmlDetealis?.amount;
       f.appendChild(montant);
 
       const urlok = document.createElement("input");
       urlok.type = "hidden";
       urlok.name = "urls";
-      urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
+      urlok.value = environment.serverUrl + this.sycapayHtmlDetealis?.sucessurl;
       f.appendChild(urlok);
 
       const urlechec = document.createElement("input");
       urlechec.type = "hidden";
       urlechec.name = "urlc";
       urlechec.value =
-        environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
+        environment.serverUrl + this.sycapayHtmlDetealis?.failureurl;
       f.appendChild(urlechec);
 
       const numcommande = document.createElement("input");
       numcommande.type = "hidden";
       numcommande.name = "commande";
-      numcommande.value = this.sycapayHtmlDetealis.numcommande;
+      numcommande.value = this.sycapayHtmlDetealis?.numcommande;
       f.appendChild(numcommande);
 
       const name = document.createElement("input");
       name.type = "hidden";
       name.name = "name";
       name.value =
-        this.sycapayHtmlDetealis.firstname +
+        this.sycapayHtmlDetealis?.firstname +
         " " +
-        this.sycapayHtmlDetealis.lastname;
+        this.sycapayHtmlDetealis?.lastname;
       f.appendChild(name);
     } //visa and master
     else {

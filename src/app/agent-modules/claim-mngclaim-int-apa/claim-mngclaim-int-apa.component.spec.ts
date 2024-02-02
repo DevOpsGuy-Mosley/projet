@@ -4,8 +4,9 @@ import { ClaimMngclaimIntApaComponent } from "./claim-mngclaim-int-apa.component
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { MessageService } from "primeng/api";
 import { InfoserviceServiceService } from "../services/infoservice-service.service";
+import { MessageService } from "primeng/api";
+import { MessagesModule } from "primeng/messages";
 
 describe("ClaimMngclaimIntApaComponent", () => {
   let component: ClaimMngclaimIntApaComponent;
@@ -21,7 +22,7 @@ describe("ClaimMngclaimIntApaComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [SharedTestingModules, MessagesModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

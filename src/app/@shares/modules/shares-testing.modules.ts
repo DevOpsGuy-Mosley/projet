@@ -1,11 +1,15 @@
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
-import { HttpClientModule } from "@angular/common/http";
 import { NgModule } from "@angular/core";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { TRANSLATE_MODULES } from "../share.module";
 import { RouterTestingModule } from "@angular/router/testing";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MessagesModule } from "primeng/messages";
+import { ToastModule } from "primeng/toast";
+import { MatIconModule } from "@angular/material/icon";
+import { MatStepperModule } from "@angular/material/stepper";
 
 @NgModule({
   declarations: [],
@@ -16,7 +20,11 @@ import { RouterTestingModule } from "@angular/router/testing";
     FormsModule,
     NoopAnimationsModule,
     ReactiveFormsModule,
-    HttpClientModule,
+    HttpClientTestingModule,
+    MessagesModule,
+    MatStepperModule,
+    MatIconModule,
+    ToastModule,
     CustomMaterialModule,
     ...TRANSLATE_MODULES,
   ],
@@ -26,7 +34,11 @@ import { RouterTestingModule } from "@angular/router/testing";
     FormsModule,
     NoopAnimationsModule,
     ReactiveFormsModule,
-    HttpClientModule,
+    MatStepperModule,
+    MatIconModule,
+    MessagesModule,
+    HttpClientTestingModule,
+    ToastModule,
     CustomMaterialModule,
   ],
 })

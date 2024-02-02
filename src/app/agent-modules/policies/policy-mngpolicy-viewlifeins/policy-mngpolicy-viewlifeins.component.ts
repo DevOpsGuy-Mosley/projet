@@ -111,74 +111,76 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     }
 
     let gender = "";
-    if (this.profilePolicyResp.lifePolicies.insured.gender == Gender.Male) {
+    if (this.profilePolicyResp?.lifePolicies?.insured?.gender == Gender.Male) {
       gender = "Male";
     } else if (
-      this.profilePolicyResp.lifePolicies.insured.gender == Gender.Female
+      this.profilePolicyResp?.lifePolicies?.insured?.gender == Gender.Female
     ) {
       gender = "Female";
     }
 
     let idcardtype = "";
     if (
-      this.profilePolicyResp.lifePolicies.insured.idCardType == IDCardType.CNI
+      this.profilePolicyResp?.lifePolicies?.insured?.idCardType ==
+      IDCardType.CNI
     ) {
       idcardtype = "CNI";
     } else if (
-      this.profilePolicyResp.lifePolicies.insured.idCardType ==
+      this.profilePolicyResp?.lifePolicies?.insured?.idCardType ==
       IDCardType.PASSPORT
     ) {
       idcardtype = "PASSPORT";
     } else if (
-      this.profilePolicyResp.lifePolicies.insured.idCardType ==
+      this.profilePolicyResp?.lifePolicies?.insured?.idCardType ==
       IDCardType.PERMIS
     ) {
       idcardtype = "PERMIS";
     } else if (
-      this.profilePolicyResp.lifePolicies.insured.idCardType ==
+      this.profilePolicyResp?.lifePolicies?.insured?.idCardType ==
       IDCardType.ATTESTATION
     ) {
       idcardtype = "ATTESTATION";
     } else if (
-      this.profilePolicyResp.lifePolicies.insured.idCardType ==
+      this.profilePolicyResp?.lifePolicies?.insured?.idCardType ==
       IDCardType.NON_DEFINI
     ) {
       idcardtype = "NON_DEFINI";
     }
 
-    if (this.profilePolicyResp.lifePolicies.insured.birthdate) {
+    if (this.profilePolicyResp?.lifePolicies?.insured?.birthdate) {
       this.myFormLifeViewInsured.patchValue({
         dobFormControl: this.datepipe.transform(
-          this.profilePolicyResp.lifePolicies.insured.birthdate,
+          this.profilePolicyResp?.lifePolicies?.insured?.birthdate,
           "dd-MM-yyyy",
         ),
       });
     }
 
     this.myFormLifeViewInsured.patchValue({
-      lastnameFormControl: this.profilePolicyResp.lifePolicies.insured.lastname,
+      lastnameFormControl:
+        this.profilePolicyResp?.lifePolicies?.insured?.lastname,
       firstnameFormControl:
-        this.profilePolicyResp.lifePolicies.insured.firstname,
+        this.profilePolicyResp?.lifePolicies?.insured?.firstname,
       placeofbirthFormControl:
-        this.profilePolicyResp.lifePolicies.insured.birthplace,
+        this.profilePolicyResp?.lifePolicies?.insured?.birthplace,
       sexFormControl: gender,
       idnatureFormControl: idcardtype,
-      idnumFormControl: this.profilePolicyResp.lifePolicies.insured.idNumber,
-      phoneFormControl: this.profilePolicyResp.lifePolicies.insured.phone,
-      emailFormControl: this.profilePolicyResp.lifePolicies.insured.email,
+      idnumFormControl: this.profilePolicyResp?.lifePolicies?.insured?.idNumber,
+      phoneFormControl: this.profilePolicyResp?.lifePolicies?.insured?.phone,
+      emailFormControl: this.profilePolicyResp?.lifePolicies?.insured?.email,
       geoaddressFormControl:
-        this.profilePolicyResp.lifePolicies.insured.address,
+        this.profilePolicyResp?.lifePolicies?.insured?.address,
       postaladdressFormControl:
-        this.profilePolicyResp.lifePolicies.insured.postalAddress,
+        this.profilePolicyResp?.lifePolicies?.insured?.postalAddress,
       matrimonialFormControl:
-        this.profilePolicyResp.lifePolicies.insured.matrimonialstatus,
+        this.profilePolicyResp?.lifePolicies?.insured?.matrimonialstatus,
       professionFormControl:
-        this.profilePolicyResp.lifePolicies.insured.employer,
+        this.profilePolicyResp?.lifePolicies?.insured?.employer,
       structureFormControl:
-        this.profilePolicyResp.lifePolicies.insured.structure,
-      agencyFormControl: this.profilePolicyResp.lifePolicies.agent.nameagent,
-      banknameFormControl: this.profilePolicyResp.lifePolicies.bank.label,
-      bankaccidFormControl: this.profilePolicyResp.lifePolicies.insured.rib,
+        this.profilePolicyResp?.lifePolicies?.insured?.structure,
+      agencyFormControl: this.profilePolicyResp?.lifePolicies?.agent.nameagent,
+      banknameFormControl: this.profilePolicyResp?.lifePolicies?.bank.label,
+      bankaccidFormControl: this.profilePolicyResp?.lifePolicies?.insured?.rib,
     });
   }
 
@@ -186,10 +188,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.lastname = !data;
 
     if (this.insuredInfo.some((x) => x.changeHead == "Last Name")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Last Name",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.lastname,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.lastname,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -218,10 +220,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.firstname = !name;
 
     if (this.insuredInfo.some((x) => x.changeHead == "First Name")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "First Name",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.firstname,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.firstname,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -250,10 +252,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.dobmodify = true;
 
     if (this.insuredInfo.some((x) => x.changeHead == "Date of Birth")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Date of Birth",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.birthdate,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.birthdate,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -282,10 +284,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.placebirth = !place;
 
     if (this.insuredInfo.some((x) => x.changeHead == "Place of Birth")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Place of Birth",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.birthplace,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.birthplace,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -314,10 +316,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.idnum = !id;
 
     if (this.insuredInfo.some((x) => x.changeHead == "ID Number")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "ID Number",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.idNumber,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.idNumber,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -346,10 +348,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.phone = !phone;
 
     if (this.insuredInfo.some((x) => x.changeHead == "Phone Number")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Phone Number",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.phone,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.phone,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -378,10 +380,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.email = !mail;
 
     if (this.insuredInfo.some((x) => x.changeHead == "E-mail address")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "E-mail address",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.email,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.email,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -410,10 +412,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.geoaddress = !address;
 
     if (this.insuredInfo.some((x) => x.changeHead == "Geographical address")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Geographical address",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.address,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.address,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -442,10 +444,11 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.postaddress = !postaddress;
 
     if (this.insuredInfo.some((x) => x.changeHead == "Postal address")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Postal address",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.postalAddress,
+          oldValue:
+            this.profilePolicyResp?.lifePolicies?.insured?.postalAddress,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -474,10 +477,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     this.profession = !profession;
 
     if (this.insuredInfo.some((x) => x.changeHead == "Profession")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Profession",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.employer,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.employer,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -505,10 +508,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyStructure(structure: boolean) {
     this.structure = !structure;
     if (this.insuredInfo.some((x) => x.changeHead == "Structure")) {
-      if (this.profilePolicyResp.lifePolicies.insured != null) {
+      if (this.profilePolicyResp?.lifePolicies?.insured != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Structure",
-          oldValue: this.profilePolicyResp.lifePolicies.insured.structure,
+          oldValue: this.profilePolicyResp?.lifePolicies?.insured?.structure,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -536,10 +539,10 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyAgency(agency: boolean) {
     this.agency = !agency;
     if (this.insuredInfo.some((x) => x.changeHead == "Agency")) {
-      if (this.profilePolicyResp.lifePolicies.agent != null) {
+      if (this.profilePolicyResp?.lifePolicies?.agent != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Agency",
-          oldValue: this.profilePolicyResp.lifePolicies.agent.nameagent,
+          oldValue: this.profilePolicyResp?.lifePolicies?.agent.nameagent,
           newValue: "",
         };
         this.insuredInfo.push(editLastName);
@@ -567,10 +570,12 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
   btnModifyBankAccId(bankaccid: boolean) {
     this.bankaccid = !bankaccid;
     if (this.insuredInfo.some((x) => x.changeHead == "Bank Account Identity")) {
-      if (this.profilePolicyResp.lifePolicies.bank != null) {
+      if (this.profilePolicyResp?.lifePolicies?.bank != null) {
         const editLastName: EditContactChangeInfo = {
           changeHead: "Bank Account Identity",
-          oldValue: JSON.stringify(this.profilePolicyResp.lifePolicies.bank.id),
+          oldValue: JSON.stringify(
+            this.profilePolicyResp?.lifePolicies?.bank.id,
+          ),
           newValue: "",
         };
         this.insuredInfo.push(editLastName);

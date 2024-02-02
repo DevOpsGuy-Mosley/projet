@@ -1,9 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 
-import { TranslationService } from "./translation.service";
+import { FakeLoader, TranslationService } from "./translation.service";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpClient } from "@angular/common/http";
-import { HttpLoaderFactory } from "../http-loader-factory";
 
 describe("TranslationService", () => {
   let service: TranslationService;
@@ -12,11 +10,7 @@ describe("TranslationService", () => {
     TestBed.configureTestingModule({
       imports: [
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient],
-          },
+          loader: { provide: TranslateLoader, useClass: FakeLoader },
         }),
       ],
       providers: [TranslationService],
@@ -24,7 +18,7 @@ describe("TranslationService", () => {
     service = TestBed.inject(TranslationService);
   });
 
-  it("should be created", () => {
+  it("should be created ", () => {
     expect(service).toBeTruthy();
   });
 });

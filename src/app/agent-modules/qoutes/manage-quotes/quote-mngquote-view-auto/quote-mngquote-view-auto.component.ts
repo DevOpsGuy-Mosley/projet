@@ -110,44 +110,44 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
         radSubscriptionmodl: "Third Party Full",
       });
     }
-    this.totalAmount = this.viewAutoQuoteResp.totalPayPremium;
+    this.totalAmount = this.viewAutoQuoteResp?.totalPayPremium;
     this.publicliability =
-      this.viewAutoQuoteResp.selectedGaranties.publicliability;
+      this.viewAutoQuoteResp?.selectedGaranties?.publicliability;
     this.defenseandAppeals =
-      this.viewAutoQuoteResp.selectedGaranties.defenseandAppeals;
-    this.fire = this.viewAutoQuoteResp.selectedGaranties.fire;
-    this.theft = this.viewAutoQuoteResp.selectedGaranties.theft;
-    this.brokenGlass = this.viewAutoQuoteResp.selectedGaranties.brokenGlass;
+      this.viewAutoQuoteResp?.selectedGaranties?.defenseandAppeals;
+    this.fire = this.viewAutoQuoteResp?.selectedGaranties?.fire;
+    this.theft = this.viewAutoQuoteResp?.selectedGaranties?.theft;
+    this.brokenGlass = this.viewAutoQuoteResp?.selectedGaranties?.brokenGlass;
     this.sDAccessoryFlight =
-      this.viewAutoQuoteResp.selectedGaranties.sDAccessoryFlight;
+      this.viewAutoQuoteResp?.selectedGaranties?.sDAccessoryFlight;
     this.anticipatedAppeal =
-      this.viewAutoQuoteResp.selectedGaranties.anticipatedAppeal;
-    this.aFPTwin = this.viewAutoQuoteResp.selectedGaranties.aFPTwin;
+      this.viewAutoQuoteResp?.selectedGaranties?.anticipatedAppeal;
+    this.aFPTwin = this.viewAutoQuoteResp?.selectedGaranties?.aFPTwin;
     this.damageFromAccidents =
-      this.viewAutoQuoteResp.selectedGaranties.damageFromAccidents;
+      this.viewAutoQuoteResp?.selectedGaranties?.damageFromAccidents;
     this.conventionalValue =
-      this.viewAutoQuoteResp.selectedAsstandEq.conventionalValue;
+      this.viewAutoQuoteResp?.selectedAsstandEq?.conventionalValue;
     this.replacemnetVehicle =
-      this.viewAutoQuoteResp.selectedAsstandEq.replacemnetVehicle;
+      this.viewAutoQuoteResp?.selectedAsstandEq?.replacemnetVehicle;
 
-    if (this.viewAutoQuoteResp.selectedAsstandEq.asstnceSelectedType == 0) {
+    if (this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType == 0) {
       this.FGviewAutoQuote.patchValue({
         radAssistanceType: "Rescue",
       });
     } else if (
-      this.viewAutoQuoteResp.selectedAsstandEq.asstnceSelectedType == 1
+      this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType == 1
     ) {
       this.FGviewAutoQuote.patchValue({
         radAssistanceType: "Oxygen",
       });
     } else if (
-      this.viewAutoQuoteResp.selectedAsstandEq.asstnceSelectedType == 2
+      this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType == 2
     ) {
       this.FGviewAutoQuote.patchValue({
         radAssistanceType: "Zen",
       });
     } else if (
-      this.viewAutoQuoteResp.selectedAsstandEq.asstnceSelectedType == 3
+      this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType == 3
     ) {
       this.FGviewAutoQuote.patchValue({
         radAssistanceType: "Relax",

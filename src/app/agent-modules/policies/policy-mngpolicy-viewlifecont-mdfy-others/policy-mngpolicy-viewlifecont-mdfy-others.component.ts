@@ -38,18 +38,24 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
-    console.log("vj1", this.profilePolicyResp);
+    const deathcap = sessionStorage.getItem("deathcap");
+    const contribution = sessionStorage.getItem("contribution");
+    const periodicities = sessionStorage.getItem("periodicity");
 
-    this.deathcap = JSON.parse(sessionStorage.getItem("deathcap") || "");
-    console.log("deathcap", this.deathcap);
-    this.contribution = JSON.parse(
-      sessionStorage.getItem("contribution") || "",
-    );
-    console.log("contribution", this.contribution);
-    this.periodicityy = JSON.parse(sessionStorage.getItem("periodicity") || "");
-    console.log("periodicity", this.periodicityy);
+    if (deathcap !== null) {
+      this.deathcap = JSON.parse(deathcap);
+    }
+
+    if (contribution !== null) {
+      this.contribution = JSON.parse(contribution);
+    }
+
+    if (periodicities) {
+      this.periodicityy = JSON.parse(periodicities);
+    }
 
     let periodicity = "";
+
     if (
       this.profilePolicyResp.lifePolicies.periodicity ==
       PolicyPeriodicity.MONTHLY

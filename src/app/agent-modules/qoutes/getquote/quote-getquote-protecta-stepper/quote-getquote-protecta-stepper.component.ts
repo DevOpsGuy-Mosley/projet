@@ -20,6 +20,7 @@ import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpop
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-getquote-protecta-stepper",
@@ -106,12 +107,14 @@ export class QuoteGetquoteProtectaStepperComponent
     private dialog: MatDialog,
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private customerShareService: CustomerShareService,
+    private translationService: TranslationService,
     private fb: FormBuilder,
   ) {
     this.handleQuoteProtectaForms();
   }
 
   ngOnInit() {
+    this.translationService.handleTranslation();
     this.getCustomerSubscript();
     this.onQuoteCreating();
   }
