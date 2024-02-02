@@ -198,31 +198,31 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   initializeForm() {
     if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
-      sessionStorage?.getItem("buysolidas") !== null
+      sessionStorage.getItem("buysolidas") !== null
     ) {
       this.customerResp = JSON?.parse(
-        sessionStorage?.getItem("buysolidas") || "",
+        sessionStorage.getItem("buysolidas") || "",
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
-      sessionStorage?.getItem("buyetudes") !== null
+      sessionStorage.getItem("buyetudes") !== null
     ) {
       this.customerResp = JSON?.parse(
-        sessionStorage?.getItem("buyetudes") || "",
+        sessionStorage.getItem("buyetudes") || "",
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
-      sessionStorage?.getItem("buyretraite") !== null
+      sessionStorage.getItem("buyretraite") !== null
     ) {
       this.customerResp = JSON?.parse(
-        sessionStorage?.getItem("buyretraite") || "",
+        sessionStorage.getItem("buyretraite") || "",
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
-      sessionStorage?.getItem("buyprotecta") !== null
+      sessionStorage.getItem("buyprotecta") !== null
     ) {
       this.customerResp = JSON?.parse(
-        sessionStorage?.getItem("buyprotecta") || "",
+        sessionStorage.getItem("buyprotecta") || "",
       );
     }
 
@@ -232,6 +232,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       firstname: this.customerResp?.customerdetails?.firstName ?? "",
     });
   }
+
   handleTitleTrackBy: TrackByFunction<SelectValues> = (index, value) =>
     value.value;
 
@@ -241,6 +242,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       doctype: 0,
       name: "",
     };
+
     const target = event.target as HTMLInputElement;
     const file: File = (target.files as FileList)[0];
 
@@ -384,8 +386,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
-
       this.quotebuyService.g_fnSetsolidasbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
       );
@@ -404,8 +404,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
-
       this.quotebuyService.g_fnSetetudessbuyreq(
         JSON.stringify(this.getPolicyContractnoLifeReq),
       );
@@ -422,8 +420,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
-
       this.quotebuyService.g_fnSetretraitebuyreq(
         JSON?.stringify(this.getPolicyContractnoLifeReq),
       );
@@ -439,7 +435,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
         this.insureddata,
       );
 
-      // sessionStorage.setItem("uploaddoc", JSON?.stringify(this.iddocfilename));
       if (JSON.stringify(this.getPolicyContractnoLifeReq)) {
         this.quotebuyService.g_fnSetprotectabuyreq(
           JSON.stringify(this.getPolicyContractnoLifeReq),
