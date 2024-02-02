@@ -2,12 +2,20 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyProtectaSummaryComponent } from "./quote-mngquote-buy-protecta-summary.component";
 import { UserService } from "&app/@core/services/user-service";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 
 describe("QuoteMngquoteBuyProtectaSummaryComponent", () => {
   let component: QuoteMngquoteBuyProtectaSummaryComponent;
@@ -25,7 +33,15 @@ describe("QuoteMngquoteBuyProtectaSummaryComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatInputModule,
+        ...TRANSLATE_MODULES,
+      ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   });
 

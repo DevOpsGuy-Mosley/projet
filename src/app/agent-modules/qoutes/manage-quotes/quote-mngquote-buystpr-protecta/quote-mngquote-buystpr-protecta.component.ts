@@ -1,13 +1,6 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
-import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
-import { QuoteMngquoteBuyBenfdtlsComponent } from "../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component";
-import { QuoteMngquoteBuyProtectaContinfoComponent } from "../quote-mngquote-buy-protecta-continfo/quote-mngquote-buy-protecta-continfo.component";
-import { QuoteMngquoteBuyProtectaMedicdtlsComponent } from "../quote-mngquote-buy-protecta-medicdtls/quote-mngquote-buy-protecta-medicdtls.component";
-import { QuoteMngquoteBuyProtectaPaysumaryComponent } from "../quote-mngquote-buy-protecta-paysumary/quote-mngquote-buy-protecta-paysumary.component";
-import { QuoteMngquoteBuyProtectaSummaryComponent } from "../quote-mngquote-buy-protecta-summary/quote-mngquote-buy-protecta-summary.component";
-import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { CustomerResp, ViewprotectaQuoteResp } from "&app/agent-modules/models";
 import { CurrencyPipe, DatePipe } from "@angular/common";
@@ -25,20 +18,6 @@ export class QuoteMngquoteBuystprProtectaComponent
   implements OnInit, OnDestroy
 {
   @ViewChild("stepper") myStepper: MatStepper;
-  @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
-  childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
-  @ViewChild(QuoteMngquoteBuyPrsnlinfoComponent)
-  childQuoteMngquoteBuyPrsnlinfo: QuoteMngquoteBuyPrsnlinfoComponent;
-  @ViewChild(QuoteMngquoteBuyProtectaContinfoComponent)
-  childQuoteMngquoteBuyProtectaContinfo: QuoteMngquoteBuyProtectaContinfoComponent;
-  @ViewChild(QuoteMngquoteBuyProtectaMedicdtlsComponent)
-  childQuoteMngquoteBuyProtectaMedicdtls: QuoteMngquoteBuyProtectaMedicdtlsComponent;
-  @ViewChild(QuoteMngquoteBuyBenfdtlsComponent)
-  childQuoteMngquoteBuyBenfdtls: QuoteMngquoteBuyBenfdtlsComponent;
-  @ViewChild(QuoteMngquoteBuyProtectaSummaryComponent)
-  childQuoteMngquoteBuyProtectaSummary: QuoteMngquoteBuyProtectaSummaryComponent;
-  @ViewChild(QuoteMngquoteBuyProtectaPaysumaryComponent)
-  childQuoteMngquoteBuyProtectaPaysumary: QuoteMngquoteBuyProtectaPaysumaryComponent;
 
   selectedIndex = 0;
   agentinfo = false;
@@ -67,7 +46,7 @@ export class QuoteMngquoteBuystprProtectaComponent
   }
 
   ngOnInit() {
-    this.handleSumaryInitialValue();
+    this.handleQuoteProtectaForms();
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
     this.productcode = sessionStorage.getItem("prodtcode") || "";
@@ -193,14 +172,14 @@ export class QuoteMngquoteBuystprProtectaComponent
       datePaymnt: this.datepipe.transform(this.date, "yyyy-MM-dd") || "",
       txtProductName: productName,
       numOperatorFee: 0,
-      txtAgencyCode: this.agentDetails.codedp,
+      txtAgencyCode: this.agentDetails?.codedp,
     });
   }
 
   handleQuoteProtectaForms() {
     this.quoteManagerSteperForms = this.fb.group({
       agentInfoForms: this.fb.group({
-        agentcode: ["", Validators.required],
+        agentcode: [""],
       }),
 
       personalInfoForms: this.fb.group({
@@ -210,7 +189,8 @@ export class QuoteMngquoteBuystprProtectaComponent
         gender: ["", Validators.required],
         iddoc: ["", Validators.required],
         docno: ["", Validators.required],
-        uploaddoc: [""],
+        iddocumentNameVerso: ["", Validators.required],
+        iddocumentNameRecto: ["", Validators.required],
       }),
 
       contractInfoForms: this.fb.group({
@@ -261,7 +241,8 @@ export class QuoteMngquoteBuystprProtectaComponent
         txtGender: [""],
         txtIddoc: [""],
         txtDocno: [""],
-        txtUploaddoc: [""],
+        iddocumentNameVerso: [""],
+        iddocumentNameRecto: [""],
         numAnualPremium: [""],
         numGuaranteedCapital: [""],
         dateEffective: [""],

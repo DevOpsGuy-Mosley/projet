@@ -114,6 +114,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     identityDocumentNumber: "",
     healthResponses: [],
   };
+
   lifeSubscriptionRequest: LifeSubscriptionRequest = {
     subscriberEmail: "",
     planCode: 0,

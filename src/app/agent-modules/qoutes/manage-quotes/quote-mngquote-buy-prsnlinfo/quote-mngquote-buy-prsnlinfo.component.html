@@ -113,7 +113,6 @@
       <input
         type="file"
         #uploadRectoControl
-        [value]="iddocRectofilename"
         id="fileControlInput"
         (change)="onChange($event, 'recto')" />
     </mat-form-field>
@@ -121,12 +120,7 @@
     <mat-form-field class="col-lg-3" appearance="fill">
       <mat-label>{{ "iddocumentNameVerso" | translate }}</mat-label>
       <mat-toolbar>
-        <input
-          [value]="iddocVersofilename"
-          matInput
-          readonly
-          name="File"
-          formControlName="iddocumentNameVerso" />
+        <input [value]="iddocVersofilename" matInput readonly name="File" />
         <img src="assets/images/upload.svg" />
       </mat-toolbar>
       <input
