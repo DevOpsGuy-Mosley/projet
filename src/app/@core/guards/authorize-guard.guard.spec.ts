@@ -10,7 +10,7 @@ describe("AuthorizeGuardGuard", () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [AuthorizeGuardGuard, AuthService],
+      providers: [AuthorizeGuardGuard, { provide: AuthService, useValue: {} }],
     });
     guard = TestBed.inject(AuthorizeGuardGuard);
   });

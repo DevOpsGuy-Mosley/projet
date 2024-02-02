@@ -22,7 +22,7 @@
                 <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
             </mat-datepicker-toggle>
             <mat-datepicker #dropdown></mat-datepicker> -->
-      <mat-select class="list_style" matNativeControl formControlName="">
+      <mat-select class="list_style" matNativeControl formControlName="stats">
         <mat-option class="list_style" value="Processing"
           >Processing
         </mat-option>
@@ -62,7 +62,10 @@
 
     <mat-form-field class="col-md-2" appearance="fill">
       <mat-label>{{ "poli_no" | translate }}</mat-label>
-      <mat-select class="list_style" matNativeControl formControlName="">
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="contractNo">
         <mat-option class="list_style" value="MR1171">MR1171 </mat-option>
         <mat-option class="list_style" value="MR1172">MR1172</mat-option>
       </mat-select>

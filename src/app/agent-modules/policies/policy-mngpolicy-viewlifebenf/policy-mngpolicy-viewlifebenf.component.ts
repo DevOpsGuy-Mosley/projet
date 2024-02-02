@@ -126,12 +126,12 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
       });
     }
 
-    if (this.profilePolicyResp.lifePolicies.beneficiary.length === 0) {
+    if (this.profilePolicyResp?.lifePolicies?.beneficiary.length === 0) {
       this.myFormInfoBenef.patchValue({
         txtbenficiary: "Legal Beneficiary",
       });
     } else if (
-      this.profilePolicyResp.lifePolicies.beneficiary.length !== 0 &&
+      this.profilePolicyResp?.lifePolicies?.beneficiary.length !== 0 &&
       this.benef <= 100
     ) {
       this.myFormInfoBenef.patchValue({

@@ -24,6 +24,7 @@ describe("QuoteMngquoteBuyAutoVhclinfoComponent", () => {
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
       imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      // schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 

@@ -9,6 +9,7 @@ import { CustomerInfos, CustomerShareService, UserModule } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { UserService } from "&app/@core/services/user-service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-getquote-apa-stepper",
@@ -35,11 +36,13 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     private userService: UserService,
     private fb: FormBuilder,
     private customerShareService: CustomerShareService,
+    private translationService: TranslationService,
   ) {
     this.handleQuoteEtudeForms();
   }
 
   ngOnInit() {
+    this.translationService.handleTranslation();
     this.agentDtls = this.userService.getUserInfos();
     this.getCustomerSubscript();
     this.onQuoteCreating();

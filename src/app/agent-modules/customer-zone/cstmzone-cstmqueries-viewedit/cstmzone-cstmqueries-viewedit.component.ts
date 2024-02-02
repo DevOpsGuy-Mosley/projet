@@ -17,6 +17,8 @@ export class CstmzoneCstmqueriesVieweditComponent {
     mailFormControl: new FormControl({ value: "", disabled: true }),
     policynoFormControl: new FormControl({ value: "", disabled: true }),
     queryFormControl: new FormControl({ value: "", disabled: true }),
+    contractNo: new FormControl({ value: "", disabled: true }),
+    stats: new FormControl({ value: "", disabled: true }),
   });
 
   constructor(

@@ -5,6 +5,7 @@ import { MessageService } from "primeng/api";
 import { InfoserviceServiceService } from "../services/infoservice-service.service";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { CdkStepperModule } from "@angular/cdk/stepper";
 
 describe("ClaimMngclaimIntAutostprComponent", () => {
   let component: ClaimMngclaimIntAutostprComponent;
@@ -14,7 +15,7 @@ describe("ClaimMngclaimIntAutostprComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [ClaimMngclaimIntAutostprComponent],
       providers: [InfoserviceServiceService, MessageService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [SharedTestingModules, CdkStepperModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

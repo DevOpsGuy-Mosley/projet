@@ -7,6 +7,7 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { DatePipe, CurrencyPipe } from "@angular/common";
+import { NO_ERRORS_SCHEMA } from "@angular/core";
 
 describe("QuoteGetquoteSolidasSubscriptionComponent", () => {
   let component: QuoteGetquoteSolidasSubscriptionComponent;

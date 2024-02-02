@@ -37,7 +37,7 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
     fixture.detectChanges();
   });
 
-  it("should create", () => {
+  it("should create  xxx", () => {
     expect(component).toBeTruthy();
   });
 });

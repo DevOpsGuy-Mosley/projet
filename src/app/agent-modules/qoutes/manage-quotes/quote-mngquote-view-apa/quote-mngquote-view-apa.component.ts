@@ -100,12 +100,12 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     }
 
     if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.premiumPaid
+      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
     ) {
       this.myFormAPAViewQuote.patchValue(
         {
           premiumFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.premiumPaid
+            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -120,7 +120,7 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     }
 
     if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.deathCapital
+      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathCapital
     ) {
       this.myFormAPAViewQuote.patchValue(
         {
@@ -146,7 +146,7 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
       this.myFormAPAViewQuote.patchValue(
         {
           disabilityFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.disabilityCapital
+            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.disabilityCapital
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -161,12 +161,12 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     }
 
     if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.medicalFees
+      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.medicalFees
     ) {
       this.myFormAPAViewQuote.patchValue(
         {
           medicalFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.medicalFees
+            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.medicalFees
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -181,20 +181,21 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     }
 
     if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.effectiveDate
+      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
+        ?.effectiveDate
     ) {
       this.myFormAPAViewQuote.patchValue({
         effdateFormControl: this.datePipe.transform(
           this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
-            .effectiveDate,
+            ?.effectiveDate,
           "dd-MM-yyyy",
         ),
       });
     }
-    if (this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.endDate) {
+    if (this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.endDate) {
       this.myFormAPAViewQuote.patchValue({
         enddateFormControl: this.datePipe.transform(
-          this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.endDate,
+          this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.endDate,
           "dd-MM-yyyy",
         ),
       });

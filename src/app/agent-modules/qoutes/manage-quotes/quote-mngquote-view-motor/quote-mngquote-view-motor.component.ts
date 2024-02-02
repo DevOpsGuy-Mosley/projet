@@ -88,7 +88,9 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
   ngOnInit() {
     this.viewMotorcycleQuoteResp =
       this.quoteservice.getMotorQuoteDetails() as ViewMotorcycleQuoteResp;
-    this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj.totalPayPremium =
-      this.totalAmount;
+    if (this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj) {
+      this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj.totalPayPremium =
+        this.totalAmount;
+    }
   }
 }

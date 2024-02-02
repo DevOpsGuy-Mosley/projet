@@ -139,7 +139,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit() {
     const bankddndtls = sessionStorage.getItem("bankddndtls");
 
     if (bankddndtls !== null) {

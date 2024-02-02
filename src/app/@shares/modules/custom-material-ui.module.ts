@@ -41,6 +41,7 @@ import { MessagesModule } from "primeng/messages";
     MatStepperModule,
     MatTabsModule,
     MatTableModule,
+    TableModule,
     MatPaginatorModule,
     MatIconModule,
     MatGridListModule,

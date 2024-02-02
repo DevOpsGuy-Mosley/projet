@@ -8,7 +8,6 @@ import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { NotFoundComponent } from "./not-found/not-found.component";
 import { FormsModule } from "@angular/forms";
 
 import { BreadcrumbModule } from "primeng/breadcrumb";
@@ -24,7 +23,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 }
 
 @NgModule({
-  declarations: [AppComponent, NotFoundComponent],
+  declarations: [AppComponent],
   imports: [
     AgentModulesModule,
     AuthModule,
