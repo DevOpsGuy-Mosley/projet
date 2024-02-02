@@ -10,7 +10,7 @@ export class AuthorizeGuardGuard implements CanActivate {
   isAuthenticated = false;
 
   constructor(private authService: AuthService) {
-    this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
+    this.authService.isLoggedIn$?.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;
     });
   }
