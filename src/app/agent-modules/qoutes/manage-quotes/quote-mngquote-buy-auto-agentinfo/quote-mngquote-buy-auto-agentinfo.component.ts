@@ -19,7 +19,7 @@ export class QuoteMngquoteBuyAutoAgentinfoComponent implements OnInit {
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
 
-    this.quoteAutoSteperForms.get("agentInfoForms")?.patchValue({
+    this.quoteAutoSteperForms?.get("agentInfoForms")?.patchValue({
       txtAgentcode: this.agentDtls.codedp,
     });
   }

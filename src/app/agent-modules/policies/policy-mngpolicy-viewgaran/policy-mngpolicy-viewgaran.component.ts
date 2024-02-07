@@ -4,6 +4,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { PolicyMngpolicyViewgaranModifyComponent } from "../policy-mngpolicy-viewgaran-modify/policy-mngpolicy-viewgaran-modify.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-policy-mngpolicy-viewgaran",
@@ -16,24 +17,28 @@ export class PolicyMngpolicyViewgaranComponent implements OnInit {
 
   contractnum: string;
 
-  constructor(
-    private formBuilder: FormBuilder,
-    private dialog: MatDialog,
-    private agentpoliciesservice: AgentpoliciesServiceService,
-  ) {}
-
   myFormViewGarant = this.formBuilder.group({
     GarantFormControl: new FormControl("", [Validators.required]),
     FormulaFormControl: new FormControl("", [Validators.required]),
     EquvalntFormControl: new FormControl("", [Validators.required]),
   });
-  ngOnInit(): void {
+
+  constructor(
+    private formBuilder: FormBuilder,
+    private dialog: MatDialog,
+    private agentpoliciesservice: AgentpoliciesServiceService,
+    private translationService: TranslationService,
+  ) {}
+
+  ngOnInit() {
+    this.translationService.handleTranslation();
+
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
     this.myFormViewGarant.patchValue({
       GarantFormControl:
-        this.profilePolicyResp.nonLifeMotorPolicies.motorGuaranteeFund,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.motorGuaranteeFund,
     });
   }
   onModify() {

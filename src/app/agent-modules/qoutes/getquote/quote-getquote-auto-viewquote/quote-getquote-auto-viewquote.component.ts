@@ -340,7 +340,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
   }
 
   onQuoteCreating() {
-    if (this.customer.emailID === "") {
+    if (this.customer?.emailID === "") {
       this.dialog.open(QuoteCreatingConditionsDialogComponent, {
         disableClose: true,
       });

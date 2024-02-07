@@ -4,12 +4,20 @@ import { QuoteGetquoteApaStepperComponent } from "./quote-getquote-apa-stepper.c
 import { UserService } from "&app/@core/services/user-service";
 import { CustomerShareService, SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialog,
+} from "@angular/material/dialog";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
 describe("QuoteGetquoteApaStepperComponent", () => {
   let component: QuoteGetquoteApaStepperComponent;
   let fixture: ComponentFixture<QuoteGetquoteApaStepperComponent>;
-  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
+  const matDialogSpy = jasmine.createSpyObj("MatDialog", ["open"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -17,10 +25,16 @@ describe("QuoteGetquoteApaStepperComponent", () => {
       providers: [
         UserService,
         CustomerShareService,
-        { provide: MatDialogRef, useValue: fakeMatDialogRef },
-        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MatDialog, useValue: matDialogSpy },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        FormsModule,
+        ReactiveFormsModule,
+        ...TRANSLATE_MODULES,
+      ],
       teardown: { destroyAfterEach: false },
     }).compileComponents();
   });
@@ -31,7 +45,7 @@ describe("QuoteGetquoteApaStepperComponent", () => {
     fixture.detectChanges();
   });
 
-  it("should create xxxxxx", () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

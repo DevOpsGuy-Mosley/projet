@@ -1,16 +1,19 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteSolidasStepperComponent } from "./quote-getquote-solidas-stepper.component";
-import { CustomerShareService, SharedTestingModules } from "&app/@shares";
+import { CustomerShareService } from "&app/@shares";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { TranslateModule } from "@ngx-translate/core";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteGetquoteSolidasStepperComponent", () => {
   let component: QuoteGetquoteSolidasStepperComponent;
   let fixture: ComponentFixture<QuoteGetquoteSolidasStepperComponent>;
-  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
+  const matDialogSpy = jasmine.createSpyObj("MatDialog", ["open"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -21,10 +24,16 @@ describe("QuoteGetquoteSolidasStepperComponent", () => {
         LifequotecalcServiceService,
         CustomerShareService,
 
-        { provide: MatDialogRef, useValue: fakeMatDialogRef },
-        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MatDialog, useValue: matDialogSpy },
       ],
-      imports: [SharedTestingModules, TranslateModule.forRoot()],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        FormsModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot(),
+      ],
       teardown: { destroyAfterEach: false },
     }).compileComponents();
   });

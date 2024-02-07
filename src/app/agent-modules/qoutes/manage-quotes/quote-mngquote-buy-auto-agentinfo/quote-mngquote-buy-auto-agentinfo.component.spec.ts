@@ -2,8 +2,12 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyAutoAgentinfoComponent } from "./quote-mngquote-buy-auto-agentinfo.component";
 import { UserService } from "&app/@core/services/user-service";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { ReactiveFormsModule, FormsModule } from "@angular/forms";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 describe("QuoteMngquoteBuyAutoAgentinfoComponent", () => {
   let component: QuoteMngquoteBuyAutoAgentinfoComponent;
@@ -13,7 +17,13 @@ describe("QuoteMngquoteBuyAutoAgentinfoComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyAutoAgentinfoComponent],
       providers: [UserService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        NoopAnimationsModule,
+        MatFormFieldModule,
+        HttpClientTestingModule,
+        MatInputModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

@@ -187,7 +187,7 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
         { disableClose: true },
       );
 
-      dialogRef.afterClosed().subscribe(() => {
+      dialogRef?.afterClosed().subscribe(() => {
         this.getCustomerSubscript();
       });
     }
