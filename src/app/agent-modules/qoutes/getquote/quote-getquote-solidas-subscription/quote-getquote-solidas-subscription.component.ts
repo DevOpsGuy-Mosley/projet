@@ -114,27 +114,27 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   }
 
   ngOnInit() {
-    if (this.CustomerService.getnavigation === "lead") {
+    if (this.CustomerService?.getnavigation === "lead") {
       if (
-        this.CustomerService.getLeadDob() === null ||
-        this.CustomerService.getLeadDob() === ""
+        this.CustomerService?.getLeadDob() === null ||
+        this.CustomerService?.getLeadDob() === ""
       ) {
         this.dobfounddob1formcontrol = false;
       } else {
         this.dobfounddob1formcontrol = true;
-        this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue({
+        this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
           dobFormControl: this.customdob,
         });
       }
-    } else if (this.CustomerService.getnavigation === "czone") {
-      this.customerdob = this.CustomerService.getDob();
+    } else if (this.CustomerService?.getnavigation === "czone") {
+      this.customerdob = this.CustomerService?.getDob();
       if (this.customerdob != null) {
         this.customdob = this.datepipe.transform(
           this.customerdob,
           "dd-MM-yyyy",
         ) as string;
         this.dobfounddob1formcontrol = true;
-        this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue({
+        this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
           dobFormControl: this.customdob,
         });
       } else {
@@ -142,7 +142,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       }
     } else {
       this.dobfounddob1formcontrol = false;
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue({
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
         dobFormControl: "",
       });
     }
@@ -151,17 +151,17 @@ export class QuoteGetquoteSolidasSubscriptionComponent
 
     this.minDate = new Date();
     this.maxDate = new Date();
-    this.minDate.setDate(this.minDate.getDate() + 1);
-    this.maxDate.setDate(this.minDate.getDate() + 90);
+    this.minDate.setDate(this.minDate?.getDate() + 1);
+    this.maxDate.setDate(this.minDate?.getDate() + 90);
 
     const maxDate1 = new Date();
-    this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
+    this.maxDate1.setFullYear(maxDate1?.getFullYear() - 18);
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.valueChanges.subscribe((form) => {
         if (form.initcontrbtn1FormControl) {
-          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+          this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
             {
               initcontrbtn1FormControl: this.currencypipe.transform(
                 form.initcontrbtn1FormControl?.replace(/\D/g, ""),
@@ -176,7 +176,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         }
 
         if (form.currentcontrbtnFormControl) {
-          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+          this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
             {
               currentcontrbtnFormControl: this.currencypipe.transform(
                 form.currentcontrbtnFormControl?.replace(/\D/g, ""),
@@ -191,7 +191,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         }
 
         if (form.newcontrbtnFormControl) {
-          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+          this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
             {
               newcontrbtnFormControl: this.currencypipe.transform(
                 form.newcontrbtnFormControl?.replace(/\D/g, ""),
@@ -206,7 +206,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         }
 
         if (form.monthlycontrbtnFormControl) {
-          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+          this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
             {
               monthlycontrbtnFormControl: this.currencypipe.transform(
                 form.monthlycontrbtnFormControl?.replace(/\D/g, ""),
@@ -221,7 +221,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         }
 
         if (form.initcontrbtn2FormControl) {
-          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+          this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
             {
               initcontrbtn2FormControl: this.currencypipe.transform(
                 form.initcontrbtn2FormControl?.replace(/\D/g, ""),
@@ -236,7 +236,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         }
 
         if (form.termsvgFormControl) {
-          this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+          this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
             {
               termsvgFormControl: this.currencypipe.transform(
                 form.termsvgFormControl?.replace(/\D/g, ""),
@@ -261,7 +261,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   onChange(value: { value: string }) {
     this.quotationselection = value.value;
 
-    if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+    if (this.quoteSolidasForm?.get("formSolidasSubscription")?.valid) {
       this.inputChanged.emit(true);
     } else {
       this.inputChanged.emit(false);
@@ -274,9 +274,9 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     }
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.valueChanges.subscribe(() => {
-        if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+        if (this.quoteSolidasForm?.get("formSolidasSubscription")?.valid) {
           this.inputChanged.emit(true);
         } else {
           this.inputChanged.emit(false);
@@ -286,41 +286,41 @@ export class QuoteGetquoteSolidasSubscriptionComponent
 
   handleDefinedontribution() {
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("contlengthFormControl")
       ?.removeValidators([Validators.required]);
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("contlengthFormControl")
       ?.updateValueAndValidity();
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("contrbtndateFormControl")
       ?.setValidators([Validators.required]);
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("contrbtndateFormControl")
       ?.updateValueAndValidity();
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("termsvgFormControl")
       ?.removeValidators([Validators.required]);
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("termsvgFormControl")
       ?.updateValueAndValidity();
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.updateValueAndValidity();
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.valueChanges.subscribe(() => {
-        if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+        if (this.quoteSolidasForm?.get("formSolidasSubscription")?.valid) {
           this.inputChanged.emit(true);
         } else {
           this.inputChanged.emit(false);
@@ -330,51 +330,51 @@ export class QuoteGetquoteSolidasSubscriptionComponent
 
   handleDefinedBenefition() {
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("contlengthFormControl")
       ?.setValidators([Validators.required]);
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("contlengthFormControl")
       ?.updateValueAndValidity();
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("contrbtndateFormControl")
       ?.removeValidators([Validators.required]);
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("contrbtndateFormControl")
       ?.updateValueAndValidity();
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("termsvgFormControl")
       ?.setValidators([Validators.required]);
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.get("termsvgFormControl")
       ?.updateValueAndValidity();
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.updateValueAndValidity();
   }
 
   onPolicyChange(value: string) {
     this.contractselection = value;
 
-    if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+    if (this.quoteSolidasForm?.get("formSolidasSubscription")?.valid) {
       this.inputChanged.emit(true);
     } else {
       this.inputChanged.emit(false);
     }
 
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.valueChanges.subscribe(() => {
-        if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+        if (this.quoteSolidasForm?.get("formSolidasSubscription")?.valid) {
           this.inputChanged.emit(true);
         } else {
           this.inputChanged.emit(false);
@@ -384,16 +384,16 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     if (this.quotationselection === "1" && this.contractselection === "Yes") {
       this.mincontbnlimit = 10000;
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -402,16 +402,16 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
     } else if (
@@ -421,7 +421,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.mincontbnlimit = 10000;
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -430,40 +430,40 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
     }
   }
 
   onDeathChange(value: string) {
-    if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+    if (this.quoteSolidasForm?.get("formSolidasSubscription")?.valid) {
       this.inputChanged.emit(true);
     } else {
       this.inputChanged.emit(false);
     }
     this.quoteSolidasForm
-      .get("formSolidasSubscription")
+      ?.get("formSolidasSubscription")
       ?.valueChanges.subscribe(() => {
-        if (this.quoteSolidasForm.get("formSolidasSubscription")?.valid) {
+        if (this.quoteSolidasForm?.get("formSolidasSubscription")?.valid) {
           this.inputChanged.emit(true);
         } else {
           this.inputChanged.emit(false);
@@ -473,7 +473,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     if (value === "116" && this.contractselection === "Yes") {
       const amount = 10000;
 
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString()?.replace(/\D/g, ""),
@@ -487,16 +487,16 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -505,16 +505,16 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
@@ -523,7 +523,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
 
     if (value === "116" && this.contractselection === "No") {
       const amount = 10000;
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount?.toString()?.replace(/\D/g, ""),
@@ -537,7 +537,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -546,25 +546,25 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
@@ -572,7 +572,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     } else if (value === "101" && this.contractselection === "Yes") {
       const amount = 15000;
 
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString()?.replace(/\D/g, ""),
@@ -586,16 +586,16 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -604,23 +604,23 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 15000;
     } else if (value === "101" && this.contractselection === "No") {
       const amount = 15000;
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount?.toString()?.replace(/\D/g, ""),
@@ -634,7 +634,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -643,25 +643,25 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
@@ -669,7 +669,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     } else if (value === "102" && this.contractselection === "Yes") {
       const amount = 25000;
 
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount?.toString()?.replace(/\D/g, ""),
@@ -683,16 +683,16 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -701,23 +701,23 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 25000;
     } else if (value === "102" && this.contractselection === "No") {
       const amount = 25000;
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount.toString()?.replace(/\D/g, ""),
@@ -731,7 +731,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -740,25 +740,25 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
@@ -766,7 +766,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     } else if (value === "103" && this.contractselection === "Yes") {
       const amount = 35000;
 
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString()?.replace(/\D/g, ""),
@@ -780,16 +780,16 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -798,23 +798,23 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 35000;
     } else if (value === "103" && this.contractselection === "No") {
       const amount = 35000;
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount.toString()?.replace(/\D/g, ""),
@@ -828,7 +828,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -837,32 +837,32 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
       this.mincontbnlimit = 35000;
     } else if (value === "104" && this.contractselection === "Yes") {
       const amount = 50000;
 
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           newcontrbtnFormControl: this.currencypipe.transform(
             amount.toString()?.replace(/\D/g, ""),
@@ -876,16 +876,16 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       );
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.setValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -894,23 +894,23 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.mincontbnlimit = 50000;
     } else if (value === "104" && this.contractselection === "No") {
       const amount = 50000;
-      this.quoteSolidasForm.get("formSolidasSubscription")?.patchValue(
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue(
         {
           monthlycontrbtnFormControl: this.currencypipe.transform(
             amount.toString()?.replace(/\D/g, ""),
@@ -926,7 +926,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.mincontbnlimit = 50000;
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -935,25 +935,25 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           ]),
         );
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
       this.quoteSolidasForm
-        .get("formSolidasSubscription")
+        ?.get("formSolidasSubscription")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
     }
@@ -973,7 +973,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     const { formSolidasSubscription } = this.quoteSolidasForm.value;
 
     if (
-      this.quoteSolidasForm.get("formSolidasSubscription")?.valid &&
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.valid &&
       this.quotationselection === "1"
     ) {
       if (formSolidasSubscription.genderFormControl === "Female") {
@@ -1042,7 +1042,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.contributionStartDate =
         this.datepipe.transform(contributionStartDate, "yyyy-MM-dd") || "";
     } else if (
-      this.quoteSolidasForm.get("formSolidasSubscription")?.valid &&
+      this.quoteSolidasForm?.get("formSolidasSubscription")?.valid &&
       this.quotationselection === "2"
     ) {
       if (formSolidasSubscription.genderFormControl === "Female") {

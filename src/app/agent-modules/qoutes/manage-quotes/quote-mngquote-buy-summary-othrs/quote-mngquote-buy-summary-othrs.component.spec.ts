@@ -2,9 +2,14 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuySummaryOthrsComponent } from "./quote-mngquote-buy-summary-othrs.component";
 import { UserService } from "&app/@core/services/user-service";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteMngquoteBuySummaryOthrsComponent", () => {
   let component: QuoteMngquoteBuySummaryOthrsComponent;
@@ -19,7 +24,12 @@ describe("QuoteMngquoteBuySummaryOthrsComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

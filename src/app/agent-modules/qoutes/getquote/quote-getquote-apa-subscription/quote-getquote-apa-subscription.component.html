@@ -19,10 +19,10 @@
       <mat-error
         *ngIf="
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('primaryactFormControl')?.touched &&
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('primaryactFormControl')?.errors
         ">
         {{ "form_primary_act_warning" | translate }}
@@ -61,10 +61,10 @@
       <mat-error
         *ngIf="
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('manualworkFormControl')?.touched &&
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('manualworkFormControl')?.errors
         ">
         {{ "form_manual_work_warning" | translate }}
@@ -94,9 +94,9 @@
 
       <mat-error
         *ngIf="
-          quoteApaForms.get('aPASubscriptionForms')?.get('prosportFormControl')
+          quoteApaForms?.get('aPASubscriptionForms')?.get('prosportFormControl')
             ?.touched &&
-          quoteApaForms.get('aPASubscriptionForms')?.get('prosportFormControl')
+          quoteApaForms?.get('aPASubscriptionForms')?.get('prosportFormControl')
             ?.errors
         ">
         {{ "form_rhetorical_question" | translate }}
@@ -111,9 +111,9 @@
       <mat-label>{{ "illness" | translate }}</mat-label>
       <mat-error
         *ngIf="
-          quoteApaForms.get('aPASubscriptionForms')?.get('illnessFormControl')
+          quoteApaForms?.get('aPASubscriptionForms')?.get('illnessFormControl')
             ?.touched &&
-          quoteApaForms.get('aPASubscriptionForms')?.get('illnessFormControl')
+          quoteApaForms?.get('aPASubscriptionForms')?.get('illnessFormControl')
             ?.errors
         ">
         {{ "req_field" | translate }}
@@ -154,7 +154,7 @@
       <mat-error
         *ngIf="
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('deathFormControl')
             ?.hasError('greaterthantenlakh')
         ">
@@ -177,7 +177,7 @@
       <mat-error
         *ngIf="
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('disabilityFormControl')
             ?.hasError('greaterthantenlakh')
         ">
@@ -201,7 +201,7 @@
       <mat-error
         *ngIf="
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('medexpFormControl')
             ?.hasError('greaterthanonelakh')
         ">
@@ -230,9 +230,9 @@
 
       <mat-error
         *ngIf="
-          quoteApaForms.get('aPASubscriptionForms')?.get('effdateFormControl')
+          quoteApaForms?.get('aPASubscriptionForms')?.get('effdateFormControl')
             ?.touched &&
-          quoteApaForms.get('aPASubscriptionForms')?.get('effdateFormControl')
+          quoteApaForms?.get('aPASubscriptionForms')?.get('effdateFormControl')
             ?.errors
         ">
         {{ "form_date_warning" | translate }}
@@ -265,7 +265,7 @@
       <mat-error
         *ngIf="
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('personalaccinsFormControl')
         ">
         {{ "req_field" | translate }}
@@ -304,10 +304,10 @@
       <mat-error
         *ngIf="
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('terminationFormControl')?.touched &&
           quoteApaForms
-            .get('aPASubscriptionForms')
+            ?.get('aPASubscriptionForms')
             ?.get('terminationFormControl')?.errors
         ">
         {{ "req_field" | translate }}
@@ -366,7 +366,7 @@
     <button
       mat-flat-button
       matStepperNext
-      [disabled]="quoteApaForms.get('aPASubscriptionForms')?.invalid"
+      [disabled]="quoteApaForms?.get('aPASubscriptionForms')?.invalid"
       class="nextbtn col-md-1"
       style="margin-top: 5%"
       (click)="onSubmit()">

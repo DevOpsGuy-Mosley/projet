@@ -8,6 +8,10 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { DatePipe, CurrencyPipe } from "@angular/common";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatDialogModule } from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { DateAdapter } from "@angular/material/core";
 
 describe("QuoteGetquoteSolidasSubscriptionComponent", () => {
   let component: QuoteGetquoteSolidasSubscriptionComponent;
@@ -20,10 +24,16 @@ describe("QuoteGetquoteSolidasSubscriptionComponent", () => {
         CustomerServiceService,
         LifequotecalcServiceService,
         DatePipe,
+        DateAdapter,
         CurrencyPipe,
         ValidateDateOfBirthService,
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

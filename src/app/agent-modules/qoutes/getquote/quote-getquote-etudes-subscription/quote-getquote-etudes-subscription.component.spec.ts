@@ -1,12 +1,16 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteEtudesSubscriptionComponent } from "./quote-getquote-etudes-subscription.component";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatDialogModule } from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DateAdapter } from "@angular/material/core";
 
 describe("QuoteGetquoteEtudesSubscriptionComponent", () => {
   let component: QuoteGetquoteEtudesSubscriptionComponent;
@@ -20,8 +24,16 @@ describe("QuoteGetquoteEtudesSubscriptionComponent", () => {
         LifequotecalcServiceService,
         ValidateDateOfBirthService,
         FormateNumbeService,
+        CurrencyPipe,
+        DatePipe,
+        DateAdapter,
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

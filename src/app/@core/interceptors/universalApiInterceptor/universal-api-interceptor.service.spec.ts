@@ -5,14 +5,19 @@ import { CommonToasterService } from "&app/@core/services/toaster/common-toaster
 import { AuthService } from "&app/Service/auth.service";
 import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { RouterTestingModule } from "@angular/router/testing";
 
 describe("UniversalApiInterceptorService", () => {
   let service: UniversalApiInterceptorService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [BasicLoaderService, AuthService, CommonToasterService],
-      imports: [HttpClientTestingModule],
+      providers: [
+        BasicLoaderService,
+        { provide: CommonToasterService, useValue: {} },
+        { provide: AuthService, useValue: {} },
+      ],
+      imports: [HttpClientTestingModule, RouterTestingModule],
     });
     service = TestBed.inject(UniversalApiInterceptorService);
   });

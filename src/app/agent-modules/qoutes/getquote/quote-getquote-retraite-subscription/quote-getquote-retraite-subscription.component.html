@@ -34,10 +34,10 @@
       <mat-error
         *ngIf="
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('genderFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('genderFormControl')?.errors
         ">
         {{ "form_gender_warning" | translate }}
@@ -57,10 +57,10 @@
       <mat-error
         *ngIf="
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('initcontrbtnFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('initcontrbtnFormControl')?.errors
         ">
         {{ "form_initial_contributor_warning" | translate }}
@@ -95,10 +95,10 @@
       <mat-error
         *ngIf="
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('dobFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('dobFormControl')?.errors
         ">
         {{ "birth_date_warning" | translate }}
@@ -148,10 +148,10 @@
       <mat-error
         *ngIf="
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('exstretFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('exstretFormControl')?.errors
         ">
         {{ "req_field" | translate }}
@@ -172,10 +172,10 @@
       <mat-error
         *ngIf="
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('currentcontrbtnFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('currentcontrbtnFormControl')?.errors
         ">
         {{ "req_field" | translate }}
@@ -196,10 +196,10 @@
       <mat-error
         *ngIf="
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('newcontrbtnFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('newcontrbtnFormControl')?.errors
         ">
         {{ "req_field" | translate }}
@@ -220,10 +220,10 @@
       <mat-error
         *ngIf="
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('monthlycontrbtnFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('monthlycontrbtnFormControl')?.errors
         ">
         {{ "monthly_contbn_error" | translate }}
@@ -251,10 +251,10 @@
       <mat-error
         *ngIf="
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('contrbtndateFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('contrbtndateFormControl')?.errors
         ">
         {{ "form_date_warning" | translate }}
@@ -278,7 +278,7 @@
             ?.get('retraiteSubscriptionForms')
             ?.get('defndbnftFormControl')?.touched &&
           quoteRetraiteForm
-            .get('retraiteSubscriptionForms')
+            ?.get('retraiteSubscriptionForms')
             ?.get('defndbnftFormControl')?.errors
         ">
         {{ "req_field" | translate }}
@@ -295,7 +295,7 @@
       {{ "previs" | translate }}
     </button>
     <button
-      [disabled]="quoteRetraiteForm.get('retraiteSubscriptionForms')?.invalid"
+      [disabled]="quoteRetraiteForm?.get('retraiteSubscriptionForms')?.invalid"
       mat-flat-button
       class="nextbtn col-md-1"
       style="margin-top: 5%"

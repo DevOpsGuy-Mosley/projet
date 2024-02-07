@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyApaPrsnlinfoComponent } from "./quote-mngquote-buy-apa-prsnlinfo.component";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { DatePipe } from "@angular/common";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatDialogModule } from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteMngquoteBuyApaPrsnlinfoComponent", () => {
   let component: QuoteMngquoteBuyApaPrsnlinfoComponent;
@@ -13,7 +15,12 @@ describe("QuoteMngquoteBuyApaPrsnlinfoComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyApaPrsnlinfoComponent],
       providers: [DatePipe],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

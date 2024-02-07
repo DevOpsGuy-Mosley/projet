@@ -227,7 +227,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
         this.tempfiles,
       );
 
-      this.quoteAutoSteperForms.get("vehicleInfoForms")?.patchValue({
+      this.quoteAutoSteperForms?.get("vehicleInfoForms")?.patchValue({
         fileUpload: this.tempfiles,
       });
     } else if (value === "Declaration of Honour") {
@@ -245,7 +245,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
         tempfiles2,
       );
-      this.quoteAutoSteperForms.get("vehicleInfoForms")?.patchValue({
+      this.quoteAutoSteperForms?.get("vehicleInfoForms")?.patchValue({
         fileUpload: tempfiles2,
       });
     }

@@ -2,13 +2,15 @@ import { TestBed } from "@angular/core/testing";
 
 import { PaymenttabGuard } from "./paymenttab.guard";
 import { AuthService } from "&app/Service/auth.service";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 describe("PaymenttabGuard", () => {
   let guard: PaymenttabGuard;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [PaymenttabGuard, AuthService],
+      providers: [PaymenttabGuard, { provide: AuthService, useValue: {} }],
+      imports: [HttpClientTestingModule],
     });
     guard = TestBed.inject(PaymenttabGuard);
   });

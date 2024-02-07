@@ -132,7 +132,7 @@
         mat-flat-button
         matStepperNext
         class="nextbtn col-md-1"
-        [disabled]="quoteApaSteperForms.get('personalInfoForms')?.invalid"
+        [disabled]="quoteApaSteperForms?.get('personalInfoForms')?.invalid"
         style="margin-top: 5%"
         (click)="handleSubmitPersonalInfos()">
         {{ "next" | translate }}

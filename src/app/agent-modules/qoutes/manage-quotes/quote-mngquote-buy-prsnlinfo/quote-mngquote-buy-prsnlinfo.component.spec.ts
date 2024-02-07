@@ -2,8 +2,10 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyPrsnlinfoComponent } from "./quote-mngquote-buy-prsnlinfo.component";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatDialogModule } from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteMngquoteBuyPrsnlinfoComponent", () => {
   let component: QuoteMngquoteBuyPrsnlinfoComponent;
@@ -13,7 +15,12 @@ describe("QuoteMngquoteBuyPrsnlinfoComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyPrsnlinfoComponent],
       providers: [QuoteBuyServiceService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

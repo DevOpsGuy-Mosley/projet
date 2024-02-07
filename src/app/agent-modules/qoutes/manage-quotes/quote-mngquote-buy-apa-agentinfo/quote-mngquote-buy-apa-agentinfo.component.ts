@@ -21,7 +21,7 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
   }
 
   initializeForm() {
-    this.quoteApaSteperForms.get("agentInfoForms")?.patchValue({
+    this.quoteApaSteperForms?.get("agentInfoForms")?.patchValue({
       agentcodeFormControl: this.agentDtls.codedp ?? "",
     });
   }

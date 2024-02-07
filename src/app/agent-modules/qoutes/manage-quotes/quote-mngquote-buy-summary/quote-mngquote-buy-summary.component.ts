@@ -197,24 +197,28 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   ) {}
 
   ngOnInit() {
-    this.agentDtls = this.userService.getUserInfos();
+    this.agentDtls = this.userService?.getUserInfos();
+
     this.onsteppernext();
-    const quoteDetails = localStorage.getItem("QUOTE_DETAILS") || "";
+
+    const quoteDetails = localStorage?.getItem("QUOTE_DETAILS");
     if (quoteDetails !== null) {
       this.viewLifeQuoteResp = JSON.parse(quoteDetails);
     }
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
+    this.productcode = sessionStorage?.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
 
-    this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
+    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
       signatureField: "",
       sign: "",
     });
   }
 
   ngAfterViewInit() {
-    this.signaturePad.set("minWidth", 5);
-    this.signaturePad.clear();
+    setTimeout(() => {
+      this.signaturePad.set("minWidth", 5);
+      this.signaturePad?.clear();
+    }, 1000);
   }
 
   btnEditAgntInfo() {
@@ -250,7 +254,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       }
     };
     tempfile.doctype =
-      this.getFileType(
+      this?.getFileType(
         tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
@@ -283,14 +287,14 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     this.isAccepted = checkaccept;
 
     if (
-      sessionStorage.getItem("heartdiseasevalue") !== null &&
-      sessionStorage.getItem("cancervalue") !== null
+      sessionStorage?.getItem("heartdiseasevalue") !== null &&
+      sessionStorage?.getItem("cancervalue") !== null
     ) {
       this.heartdiseasevalue = JSON.parse(
-        sessionStorage.getItem("heartdiseasevalue") || "",
+        sessionStorage?.getItem("heartdiseasevalue") || "",
       );
       this.cancervalue = JSON.parse(
-        sessionStorage.getItem("cancervalue") || "",
+        sessionStorage?.getItem("cancervalue") || "",
       );
     }
 
@@ -328,7 +332,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   onSubmitSumary() {
     const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
 
-    this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
+    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
       signatureField: this.idfile,
       sign: this.signValue,
     });
@@ -385,34 +389,31 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   }
 
   onsteppernext() {
+    const arbenificiarylife = sessionStorage?.getItem("arbenificiarylife");
+    const buysolidas = sessionStorage?.getItem("buysolidas");
+    const buyetudes = sessionStorage?.getItem("buyetudes");
+    const setornot = sessionStorage?.getItem("setornot");
+
     if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
-      if (sessionStorage.getItem("setornot") === "true") {
-        this.artblBenificiary = JSON.parse(
-          sessionStorage.getItem("arbenificiarylife") || "",
-        );
+      if (setornot === "true" && arbenificiarylife !== null) {
+        this.artblBenificiary = JSON.parse(arbenificiarylife);
       }
 
-      if (sessionStorage.getItem("buysolidas") !== null) {
-        this.customerResp = JSON.parse(
-          sessionStorage.getItem("buysolidas") || "",
-        );
+      if (buysolidas !== null) {
+        this.customerResp = JSON.parse(buysolidas);
       }
     }
 
     if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       if (
-        sessionStorage.getItem("setornot") === "true" &&
-        sessionStorage.getItem("arbenificiarylife") !== null
+        sessionStorage?.getItem("setornot") === "true" &&
+        arbenificiarylife !== null
       ) {
-        this.artblBenificiary = JSON.parse(
-          sessionStorage.getItem("arbenificiarylife") || "",
-        );
+        this.artblBenificiary = JSON.parse(arbenificiarylife);
       }
 
-      if (sessionStorage.getItem("buyetudes") !== null) {
-        this.customerResp = JSON.parse(
-          sessionStorage.getItem("buyetudes") || "",
-        );
+      if (buyetudes !== null) {
+        this.customerResp = JSON.parse(buyetudes);
       }
     }
   }
@@ -453,17 +454,18 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   }
 
   onSubmitConclude() {
-    const quoteid = sessionStorage.getItem("quotid") || "";
+    const quoteid = sessionStorage?.getItem("quotid") || "";
+    const buyetudes = sessionStorage?.getItem("buyetudes");
     this.concludSubsLife.quoteID = quoteid;
     this.concludSubsLife.cutomerEmailId =
       this.customerResp?.customerdetails.emailId;
 
     this.concludSubsLife.productCode = Number(
-      sessionStorage.getItem("prodtcode") || "",
+      sessionStorage?.getItem("prodtcode") || "",
     );
 
     this.quoteDetailsResp =
-      this.quoteservice.getQuoteDetails() as QuoteDetailsResp;
+      this.quoteservice?.getQuoteDetails() as QuoteDetailsResp;
 
     if (this.signselection === "1") {
       const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
@@ -474,16 +476,16 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
     if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
-      sessionStorage.getItem("buysolidas") !== null
+      sessionStorage?.getItem("buysolidas") !== null
     ) {
       this.customerResp = JSON.parse(
-        sessionStorage.getItem("buysolidas") || "",
+        sessionStorage?.getItem("buysolidas") || "",
       );
     } else if (
       this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
-      sessionStorage.getItem("buyetudes") !== null
+      buyetudes !== null
     ) {
-      this.customerResp = JSON.parse(sessionStorage.getItem("buyetudes") || "");
+      this.customerResp = JSON.parse(buyetudes);
     }
 
     if (
@@ -517,11 +519,11 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     });
 
     this.concludSubsLife.totalAmount = Number(
-      sessionStorage.getItem("payableamt") || "",
+      sessionStorage?.getItem("payableamt") || "",
     );
-    if (sessionStorage.getItem("iddoc") !== null) {
+    if (sessionStorage?.getItem("iddoc") !== null) {
       this.concludSubsLife.docTypeName = JSON.parse(
-        sessionStorage.getItem("iddoc") || "",
+        sessionStorage?.getItem("iddoc") || "",
       );
     }
 
@@ -558,7 +560,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
   getCutomerDetatils() {
     this.customerservice
-      .getCustomerDetails(this.customerReq)
+      ?.getCustomerDetails(this.customerReq)
       .subscribe((data: CustomerResp) => {
         this.customerResp = data;
       });
@@ -570,7 +572,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
       this.quoteManagerSteperForms?.value?.paySummaryForms;
     const data = {
       cutomerEmailId: this.customerResp?.customerdetails?.emailId || "",
-      quoteID: sessionStorage.getItem("quotid") || "",
+      quoteID: sessionStorage?.getItem("quotid") || "",
       docTypeName: "",
       totalAmount: 0,
       productCode: this.productcodeToNumber || 0,
@@ -591,7 +593,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
             .curntMonthContribution ?? 0,
         annualDeathPremium:
           this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium ?? 0,
-        guaranteedCapital: Number(sessionStorage.getItem("guarancaptl")) ?? 0,
+        guaranteedCapital: Number(sessionStorage?.getItem("guarancaptl")) ?? 0,
         periodicity: formsValues.paymntfreqFormControl ?? "",
         durationOfContribution:
           this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalculatedValuesObj

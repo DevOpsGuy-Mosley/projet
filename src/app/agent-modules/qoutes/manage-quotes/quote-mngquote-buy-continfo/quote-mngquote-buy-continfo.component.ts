@@ -11,6 +11,7 @@ import {
   GetPolicyContractnoLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import { CurrencyPipe } from "@angular/common";
 import { Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
@@ -75,7 +76,10 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   productcode: string;
   productcodeToNumber: number;
 
-  constructor(private quotebuyService: QuoteBuyServiceService) {}
+  constructor(
+    private quotebuyService: QuoteBuyServiceService,
+    private currencypipe: CurrencyPipe,
+  ) {}
 
   ngOnInit() {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
@@ -86,6 +90,16 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
     if (qouteDetails !== null) {
       this.viewLifeQuoteResp = JSON.parse(qouteDetails);
     }
+  }
+
+  handleTransformCurrency(monthlyamt: number) {
+    this.currencypipe.transform(
+      monthlyamt.toString().replace(/\D/g, "").replace(/^ +/, ""),
+      "CAD",
+      "",
+      "1.0-0",
+      "fr",
+    );
   }
 
   calculateMonthlyAmt(baseAmount: number | undefined, value: number): void {

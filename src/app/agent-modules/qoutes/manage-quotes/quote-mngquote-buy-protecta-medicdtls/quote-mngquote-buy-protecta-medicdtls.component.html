@@ -220,7 +220,7 @@
       <button
         mat-flat-button
         matStepperNext
-        [disabled]="quoteManagerSteperForms.get('healthDetailsForms')?.invalid"
+        [disabled]="quoteManagerSteperForms?.get('healthDetailsForms')?.invalid"
         class="nextbtn col-md-1"
         style="margin-top: 5%"
         (click)="onSubmitHealthDetails()">

@@ -242,12 +242,12 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
     const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
     if (this.signselection === "1") {
       this.apinamerq.inputAPA.sign = data;
-      this.quoteApaSteperForms.get("buySummaryForms")?.patchValue({
+      this.quoteApaSteperForms?.get("buySummaryForms")?.patchValue({
         sign: data,
       });
     } else {
       this.apinamerq.inputAPA.sign = this.idfile.content;
-      this.quoteApaSteperForms.get("buySummaryForms")?.patchValue({
+      this.quoteApaSteperForms?.get("buySummaryForms")?.patchValue({
         sign: this.idfile.content,
       });
     }

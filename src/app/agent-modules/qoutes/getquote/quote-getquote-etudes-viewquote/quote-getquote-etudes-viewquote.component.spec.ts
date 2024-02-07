@@ -1,11 +1,19 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteEtudesViewquoteComponent } from "./quote-getquote-etudes-viewquote.component";
-import { CustomerShareService, SharedTestingModules } from "&app/@shares";
+import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { DatePipe, CurrencyPipe } from "@angular/common";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteGetquoteEtudesViewquoteComponent", () => {
   let component: QuoteGetquoteEtudesViewquoteComponent;
@@ -23,7 +31,14 @@ describe("QuoteGetquoteEtudesViewquoteComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        MatFormFieldModule,
+        MatInputModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

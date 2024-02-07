@@ -84,7 +84,7 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
     this.productCodeToNumber = Number(this.productcode);
     this.viewprotectaQuoteResp =
       this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
-    this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
+    this.quoteManagerSteperForms?.get("contractInfoForms")?.patchValue({
       numAnualPremium: "",
       numGuranteedCapital: "",
     });
@@ -100,7 +100,7 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
   }
 
   onSubmitContratInfo() {
-    this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
+    this.quoteManagerSteperForms?.get("contractInfoForms")?.patchValue({
       ddnDueDate: this.dueDate,
     });
     this.getPolicyContractnoLifeReq = JSON.parse(

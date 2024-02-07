@@ -294,7 +294,7 @@
     <button
       mat-flat-button
       matStepperNext
-      [disabled]="quoteManagerSteperForms.get('buySummaryForms')?.invalid"
+      [disabled]="quoteManagerSteperForms?.get('buySummaryForms')?.invalid"
       class="nextbtn col-md-1"
       style="margin-top: 5%"
       (click)="onSubmitSumary()">

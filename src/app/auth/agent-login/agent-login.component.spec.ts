@@ -14,7 +14,11 @@ describe("AgentLoginComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AgentLoginComponent],
-      providers: [AuthService, MessageService, TranslationService],
+      providers: [
+        { provide: AuthService, useValue: {} },
+        MessageService,
+        TranslationService,
+      ],
       imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });

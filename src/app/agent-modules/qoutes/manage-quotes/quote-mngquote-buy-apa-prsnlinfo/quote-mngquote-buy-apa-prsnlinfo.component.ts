@@ -168,12 +168,12 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
 
     if (this.customerdob !== "") {
       this.dobcustomer = true;
-      this.quoteApaSteperForms.get("personalInfoForms")?.patchValue({
+      this.quoteApaSteperForms?.get("personalInfoForms")?.patchValue({
         dobFormControl: this.customdob,
       });
     }
 
-    this.quoteApaSteperForms.get("personalInfoForms")?.patchValue({
+    this.quoteApaSteperForms?.get("personalInfoForms")?.patchValue({
       phoneFormControl: this.customerResp?.customerdetails.phoneNumber,
       mailFormControl: this.customerResp?.customerdetails.emailId,
     });
@@ -206,7 +206,7 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
 
     this.idfile = tempfile;
     this.iddocfilename = tempfile.name;
-    this.quoteApaSteperForms.get("personalInfoForms")?.patchValue({
+    this.quoteApaSteperForms?.get("personalInfoForms")?.patchValue({
       uploaddoc: this.idfile,
     });
   }
@@ -229,7 +229,7 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements OnInit {
     this.apinamerq.buypolicyDocuments.files = [];
     this.apinamerq.buypolicyDocuments.files.push(this.idfile);
 
-    this.quoteApaSteperForms.get("personalInfoForms")?.patchValue({
+    this.quoteApaSteperForms?.get("personalInfoForms")?.patchValue({
       uploaddoc: this.idfile,
     });
   }

@@ -72,7 +72,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   dobcustomer = false;
 
   @Input() quoteRetraiteForm: FormGroup;
-
+  retraiteSubscriptionForms: FormGroup;
   dobfounddobFormControl = false;
   dobform: boolean;
   retageValidated = true;
@@ -93,27 +93,30 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   }
 
   ngOnInit() {
-    if (this.CustomerService.getnavigation === "lead") {
+    this.retraiteSubscriptionForms = this.quoteRetraiteForm?.get(
+      "retraiteSubscriptionForms",
+    ) as FormGroup;
+    if (this.CustomerService?.getnavigation === "lead") {
       if (
-        this.CustomerService.getLeadDob() === null ||
-        this.CustomerService.getLeadDob() === ""
+        this.CustomerService?.getLeadDob() === null ||
+        this.CustomerService?.getLeadDob() === ""
       ) {
         this.dobfounddobFormControl = false;
       } else {
         this.dobfounddobFormControl = true;
-        this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue({
+        this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
           dobFormControl: this.customdob,
         });
       }
-    } else if (this.CustomerService.getnavigation === "czone") {
-      this.customerdob = this.CustomerService.getDob();
+    } else if (this.CustomerService?.getnavigation === "czone") {
+      this.customerdob = this.CustomerService?.getDob();
       if (this.customerdob != null) {
         this.customdob = this.datepipe.transform(
           this.customerdob,
           "dd-MM-yyyy",
         ) as string;
         this.dobfounddobFormControl = true;
-        this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue({
+        this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
           dobFormControl: this.customdob,
         });
       } else {
@@ -121,24 +124,24 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
       }
     } else {
       this.dobfounddobFormControl = false;
-      this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue({
+      this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
         dobFormControl: "",
       });
     }
 
     this.minDate = new Date();
     this.maxDate = new Date();
-    this.minDate.setDate(this.minDate.getDate() + 1);
-    this.maxDate.setDate(this.minDate.getDate() + 90);
+    this.minDate.setDate(this.minDate?.getDate() + 1);
+    this.maxDate.setDate(this.minDate?.getDate() + 90);
 
     const maxDate1 = new Date();
-    this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
+    this.maxDate1.setFullYear(maxDate1?.getFullYear() - 18);
 
     this.quoteRetraiteForm
-      .get("retraiteSubscriptionForms")
+      ?.get("retraiteSubscriptionForms")
       ?.valueChanges.subscribe((form) => {
         if (form.initcontrbtnFormControl) {
-          this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue(
+          this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue(
             {
               initcontrbtnFormControl: this.currencypipe.transform(
                 form.initcontrbtnFormControl
@@ -155,7 +158,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         }
 
         if (form.currentcontrbtnFormControl) {
-          this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue(
+          this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue(
             {
               currentcontrbtnFormControl: this.currencypipe.transform(
                 form.currentcontrbtnFormControl
@@ -172,7 +175,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         }
 
         if (form.newcontrbtnFormControl) {
-          this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue(
+          this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue(
             {
               newcontrbtnFormControl: this.currencypipe.transform(
                 form.newcontrbtnFormControl
@@ -189,7 +192,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         }
 
         if (form.monthlycontrbtnFormControl) {
-          this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue(
+          this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue(
             {
               monthlycontrbtnFormControl: this.currencypipe.transform(
                 form.monthlycontrbtnFormControl
@@ -206,7 +209,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         }
 
         if (form.initcontrbtnFormControl) {
-          this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue(
+          this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue(
             {
               initcontrbtnFormControl: this.currencypipe.transform(
                 form.initcontrbtnFormControl
@@ -223,7 +226,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         }
 
         if (form.defndbnftFormControl) {
-          this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.patchValue(
+          this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue(
             {
               defndbnftFormControl: this.currencypipe.transform(
                 form.defndbnftFormControl.replace(/\D/g, "").replace(/^ +/, ""),
@@ -244,191 +247,191 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
     if (this.quotationselection === "1") {
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("exstretFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("exstretFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("defndbnftFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("defndbnftFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.updateValueAndValidity();
     } else if (this.quotationselection == "2") {
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("defndbnftFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("defndbnftFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("exstretFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("exstretFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.updateValueAndValidity();
     }
   }
@@ -436,16 +439,16 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   onPolicyChange(value: string) {
     this.contractselection = value;
 
-    if (this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.valid) {
+    if (this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.valid) {
       this.subscpnstatus = true;
     } else {
       this.subscpnstatus = false;
     }
 
     this.quoteRetraiteForm
-      .get("retraiteSubscriptionForms")
+      ?.get("retraiteSubscriptionForms")
       ?.valueChanges.subscribe(() => {
-        if (this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.valid) {
+        if (this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.valid) {
           this.subscpnstatus = true;
         } else {
           this.subscpnstatus = false;
@@ -454,16 +457,16 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
     if (this.quotationselection === "1" && this.contractselection === "Yes") {
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("currentcontrbtn1FormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("currentcontrbtn1FormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -472,16 +475,16 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
           ]),
         );
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(null);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
     } else if (
@@ -489,7 +492,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
       this.contractselection === "No"
     ) {
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("monthlycontrbtnFormControl")
         ?.setValidators(
           Validators.compose([
@@ -498,25 +501,25 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
           ]),
         );
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("monthlycontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("currentcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("currentcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("newcontrbtnFormControl")
         ?.setValidators(null);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("newcontrbtnFormControl")
         ?.updateValueAndValidity();
     }
@@ -524,8 +527,8 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
   dobinput(event: MatDatepickerInputEvent<Date>) {
     const dob: Date = event.value || new Date();
-    const yearofBirth: number = dob.getFullYear();
-    const today: number = new Date().getFullYear();
+    const yearofBirth: number = dob?.getFullYear();
+    const today: number = new Date()?.getFullYear();
     const actage: number = today - yearofBirth;
     this.minactage = actage + 5;
 
@@ -535,221 +538,221 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
       (this.contractselection === "Yes" || this.contractselection === "No")
     ) {
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("initcontrbtnFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("initcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("exstretFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("exstretFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("initcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("initcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.setValidators([Validators.min(this.minactage), Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.removeValidators([Validators.required]);
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.updateValueAndValidity();
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.updateValueAndValidity();
     } else if (
       this.retage < this.minactage &&
       this.quotationselection === "2"
     ) {
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("initcontrbtnFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("initcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("defndbnftFormControl")
         ?.setValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("defndbnftFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("initcontrbtnFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("initcontrbtnFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("dobFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("exstretFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("exstretFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("contrbtndateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.setValidators([Validators.min(this.minactage), Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.get("ageFormControl")
         ?.updateValueAndValidity();
 
       this.quoteRetraiteForm
-        .get("retraiteSubscriptionForms")
+        ?.get("retraiteSubscriptionForms")
         ?.updateValueAndValidity();
     }
   }
@@ -765,16 +768,16 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
       alert("Minimum duration of the contract is 5 years");
     }
 
-    if (this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.valid) {
+    if (this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.valid) {
       this.subscpnstatus = true;
     } else {
       this.subscpnstatus = false;
     }
 
     this.quoteRetraiteForm
-      .get("retraiteSubscriptionForms")
+      ?.get("retraiteSubscriptionForms")
       ?.valueChanges.subscribe(() => {
-        if (this.quoteRetraiteForm.get("retraiteSubscriptionForms")?.valid) {
+        if (this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.valid) {
           this.subscpnstatus = true;
         } else {
           this.subscpnstatus = false;

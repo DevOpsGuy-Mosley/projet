@@ -129,7 +129,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.agentDtls = this.userService.getUserInfos();
+    this.agentDtls = this.userService?.getUserInfos();
   }
 
   btnEditAgntInfo() {
@@ -165,7 +165,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     tempfile.name = file.name as string;
 
     tempfile.doctype =
-      this.getFileType(
+      this?.getFileType(
         tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
@@ -213,16 +213,16 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
 
   onSubmitSumary() {
     const signValue = this.signaturePad.toDataURL("image/png", 0.5);
-    this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
+    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
       signatureField: this.idfile,
       sign: signValue,
     });
     this.handleInitialPaySummaryForms.emit();
     if (this.signselection === "1") {
-      // this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = signValue;
+      // this?.getPolicyContractnoLifeReq.buypolicyDocuments.sign = signValue;
       this.insureddata.sign = signValue;
     } else {
-      // this.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
+      // this?.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
       //   this.idfile.content;
       this.insureddata.sign = this.idfile.content;
     }
@@ -255,7 +255,7 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
   }
 
   linkTerms() {
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
+    this.productcode = sessionStorage?.getItem("prodtcode") || "";
 
     if (Number(this.productcode) === 12) {
       this.dialog.open(QuoteMngquoteBuyRetraiteTermsComponent);

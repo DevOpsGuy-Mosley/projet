@@ -54,6 +54,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
   load: QuoteGetquoteProtectaViewquoteComponent;
 
   @Input() quoteProtectaForms: FormGroup;
+  protectaSubscriptionFroms: FormGroup;
 
   constructor(
     private CustomerService: CustomerServiceService,
@@ -66,6 +67,9 @@ export class QuoteGetquoteProtectaSubscriptionComponent
   }
 
   ngOnInit() {
+    this.protectaSubscriptionFroms = this.quoteProtectaForms?.get(
+      "protectaSubscriptionFroms",
+    ) as FormGroup;
     if (this.CustomerService.getnavigation === "lead") {
       if (
         this.CustomerService.getLeadDob() === null ||

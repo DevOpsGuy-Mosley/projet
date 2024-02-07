@@ -2,10 +2,10 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteSolidasStepperComponent } from "./quote-getquote-solidas-stepper.component";
 import { CustomerShareService, SharedTestingModules } from "&app/@shares";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { TranslateModule } from "@ngx-translate/core";
 
 describe("QuoteGetquoteSolidasStepperComponent", () => {
   let component: QuoteGetquoteSolidasStepperComponent;
@@ -20,10 +20,11 @@ describe("QuoteGetquoteSolidasStepperComponent", () => {
         DatePipe,
         LifequotecalcServiceService,
         CustomerShareService,
+
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [SharedTestingModules, TranslateModule.forRoot()],
       teardown: { destroyAfterEach: false },
     }).compileComponents();
   });

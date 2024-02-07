@@ -14,7 +14,11 @@ describe("AgentDashboardComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [AgentDashboardComponent],
-      providers: [AgentpoliciesServiceService, AuthService, TranslationService],
+      providers: [
+        AgentpoliciesServiceService,
+        { provide: AuthService, useValue: {} },
+        TranslationService,
+      ],
       imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
   });

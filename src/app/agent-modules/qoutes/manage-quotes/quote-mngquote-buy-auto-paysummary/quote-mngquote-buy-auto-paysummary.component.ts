@@ -232,7 +232,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       );
     }
     this.date = new Date();
-    this.quoteAutoSteperForms.get("autopaySummaryForms")?.patchValue({
+    this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
       paymntFormControl: this.date,
       agencycodeFormControl: this.agentDetails.codedp,
     });
@@ -240,7 +240,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
 
     if (this.viewAutoQuoteResp?.totalPayPremium) {
-      this.quoteAutoSteperForms.get("autopaySummaryForms")?.patchValue(
+      this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue(
         {
           amtFormControl: this.currencypipe.transform(
             this.viewAutoQuoteResp?.totalPayPremium
@@ -267,7 +267,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       );
     }
 
-    this.quoteAutoSteperForms.get("autopaySummaryForms")?.patchValue({
+    this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
       offernameFormControl: sessionStorage.getItem("pdtname") || "",
       memfeeFormControl: 0,
       agencycodeFormControl: this.agentDetails.codedp,

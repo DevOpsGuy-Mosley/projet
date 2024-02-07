@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ManageQuotesComponent } from "./manage-quotes.component";
 import { TranslationService } from "&app/@core/utils";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 describe("ManageQuotesComponent", () => {
   let component: ManageQuotesComponent;
@@ -13,7 +13,7 @@ describe("ManageQuotesComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [ManageQuotesComponent],
       providers: [TranslationService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [HttpClientTestingModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

@@ -28,7 +28,7 @@ export class TranslationService {
 
 export const translations = { CARDS_TITLE: "This is a test" };
 export class FakeLoader implements TranslateLoader {
-  getTranslation(lang: string): Observable<any> {
+  getTranslation(): Observable<any> {
     return of(translations);
   }
 }

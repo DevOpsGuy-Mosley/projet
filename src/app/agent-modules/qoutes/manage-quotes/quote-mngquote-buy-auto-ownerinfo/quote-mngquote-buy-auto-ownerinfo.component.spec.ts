@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyAutoOwnerinfoComponent } from "./quote-mngquote-buy-auto-ownerinfo.component";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatDialogModule } from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteMngquoteBuyAutoOwnerinfoComponent", () => {
   let component: QuoteMngquoteBuyAutoOwnerinfoComponent;
@@ -12,7 +14,12 @@ describe("QuoteMngquoteBuyAutoOwnerinfoComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyAutoOwnerinfoComponent],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });

@@ -44,7 +44,7 @@
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdob></mat-datepicker>
       <mat-error
-        *ngIf="quoteManagerSteperForms.get('contractInfoForms')?.invalid">
+        *ngIf="quoteManagerSteperForms?.get('contractInfoForms')?.invalid">
         {{ "req_field" | translate }}
       </mat-error>
     </mat-form-field>
@@ -74,7 +74,7 @@
         matStepperNext
         class="nextbtn col-md-1"
         style="margin-top: 5%"
-        [disabled]="quoteManagerSteperForms.get('contractInfoForms')?.invalid"
+        [disabled]="quoteManagerSteperForms?.get('contractInfoForms')?.invalid"
         (click)="onSubmitContratInfo()">
         {{ "next" | translate }}
       </button>

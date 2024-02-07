@@ -291,13 +291,13 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
 
     if (this.signselection === "1") {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign = data;
-      this.quoteAutoSteperForms.get("autoSummaryForms")?.patchValue({
+      this.quoteAutoSteperForms?.get("autoSummaryForms")?.patchValue({
         sign: data,
       });
     } else {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign =
         this.idfile.content;
-      this.quoteAutoSteperForms.get("autoSummaryForms")?.patchValue({
+      this.quoteAutoSteperForms?.get("autoSummaryForms")?.patchValue({
         sign: this.idfile.content,
       });
     }

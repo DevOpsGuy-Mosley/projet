@@ -2,12 +2,18 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteRetraiteSubscriptionComponent } from "./quote-getquote-retraite-subscription.component";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
 import { DatePipe, CurrencyPipe } from "@angular/common";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { DateAdapter } from "@angular/material/core";
 
 describe("QuoteGetquoteRetraiteSubscriptionComponent", () => {
   let component: QuoteGetquoteRetraiteSubscriptionComponent;
@@ -23,10 +29,16 @@ describe("QuoteGetquoteRetraiteSubscriptionComponent", () => {
         ValidateDateOfBirthService,
         DatePipe,
         CurrencyPipe,
+        DateAdapter,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

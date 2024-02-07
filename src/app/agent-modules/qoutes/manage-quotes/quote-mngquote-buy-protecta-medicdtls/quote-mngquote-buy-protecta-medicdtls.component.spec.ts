@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyProtectaMedicdtlsComponent } from "./quote-mngquote-buy-protecta-medicdtls.component";
-import { SharedTestingModules } from "&app/@shares";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatDialogModule } from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteMngquoteBuyProtectaMedicdtlsComponent", () => {
   let component: QuoteMngquoteBuyProtectaMedicdtlsComponent;
@@ -13,7 +15,12 @@ describe("QuoteMngquoteBuyProtectaMedicdtlsComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyProtectaMedicdtlsComponent],
       providers: [QuoteBuyServiceService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

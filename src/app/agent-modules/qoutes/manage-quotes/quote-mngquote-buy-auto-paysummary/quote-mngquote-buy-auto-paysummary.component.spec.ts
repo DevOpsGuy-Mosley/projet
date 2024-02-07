@@ -7,8 +7,15 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import { CurrencyPipe } from "@angular/common";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { CurrencyPipe, DatePipe } from "@angular/common";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { DateAdapter } from "@angular/material/core";
 
 describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
   let component: QuoteMngquoteBuyAutoPaysummaryComponent;
@@ -23,11 +30,18 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
         QuoteServiceService,
         CurrencyPipe,
         UserService,
+        DatePipe,
+        DateAdapter,
         DatePipeTransformService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 
@@ -37,7 +51,7 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
     fixture.detectChanges();
   });
 
-  it("should create  xxx", () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -105,23 +105,23 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.agentDtls = this.userService.getUserInfos();
+    this.agentDtls = this.userService?.getUserInfos();
 
     this.handeFormInitialisation();
-    this.getCustomerSubscript();
+    this?.getCustomerSubscript();
   }
 
   getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
+    this.customerShareService?.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
   }
 
   handeFormInitialisation() {
     this.minDate = new Date();
-    this.minDate.setDate(this.minDate.getDate() + 1);
+    this.minDate.setDate(this.minDate?.getDate() + 1);
 
-    this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
+    this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
       effdateFormControl: this.minDate,
       prosportFormControl: "No",
     });
@@ -132,7 +132,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
     if (!this.isProfessionnal()) {
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("deathFormControl")
         ?.setValidators(
           Validators.compose([
@@ -142,11 +142,11 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         );
 
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("deathFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("disabilityFormControl")
         ?.setValidators(
           Validators.compose([
@@ -156,11 +156,11 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         );
 
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("disabilityFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("medexpFormControl")
         ?.setValidators(
           Validators.compose([
@@ -176,9 +176,9 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
       dialogRef.afterClosed().subscribe((result) => {
         if (result) {
-          this.router.navigate([PATH_QUOTES.getQuote]);
+          this.router.navigate([PATH_QUOTES?.getQuote]);
         } else {
-          this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
+          this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
             prosportFormControl: "No",
           });
         }
@@ -205,7 +205,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       "fr",
     );
 
-    this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
+    this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
       disabilityFormControl: this.currencypipe.transform(
         deathMontValue.toString().replace(/\D/g, "").replace(/^ +/, ""),
         "CAD",
@@ -216,7 +216,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     });
 
     if (deathMontValueToNumber >= MEDICAL_EXPENSE.MAX_AMOUNT) {
-      this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
+      this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
         medexpFormControl: this.currencypipe.transform(
           MEDICAL_EXPENSE.MAX_DEATH_VALUE.toString()
             .replace(/\D/g, "")
@@ -228,7 +228,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
         ),
       });
     } else {
-      this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
+      this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
         medexpFormControl: formatDecimalPipeData?.toString(),
       });
     }
@@ -239,7 +239,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
 
     if (!this.isProfessionnal() && this.illnessselection === "No") {
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("deathFormControl")
         ?.setValidators(
           Validators.compose([
@@ -248,12 +248,12 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           ]),
         );
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("deathFormControl")
         ?.updateValueAndValidity();
 
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("disabilityFormControl")
         ?.setValidators(
           Validators.compose([
@@ -262,11 +262,11 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           ]),
         );
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("disabilityFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("medexpFormControl")
         ?.setValidators(
           Validators.compose([
@@ -275,97 +275,97 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
           ]),
         );
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("medexpFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("effdateFormControl")
         ?.setValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("effdateFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("personalaccinsFormControl")
         ?.setValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("personalaccinsFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("terminationFormControl")
         ?.setValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("terminationFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.setValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.updateValueAndValidity();
     } else if (!this.isProfessionnal() && this.illnessselection === "Yes") {
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("deathFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("deathFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("disabilityFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("disabilityFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("medexpFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("medexpFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("effdateFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("effdateFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("personalaccinsFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("personalaccinsFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("terminationFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("terminationFormControl")
         ?.updateValueAndValidity();
 
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("illnessFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.updateValueAndValidity();
 
@@ -375,9 +375,9 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       });
       dialogRef.afterClosed().subscribe((result) => {
         if (result) {
-          this.router.navigate([PATH_QUOTES.getQuote]);
+          this.router.navigate([PATH_QUOTES?.getQuote]);
         } else {
-          this.quoteApaForms.get("aPASubscriptionForms")?.patchValue({
+          this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
             prosportFormControl: "No",
           });
         }
@@ -393,19 +393,19 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.insuranceselection === "Yes"
     ) {
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("terminationFormControl")
         ?.setValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("terminationFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.setValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.updateValueAndValidity();
     } else if (
@@ -414,19 +414,19 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.insuranceselection === "No"
     ) {
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("terminationFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("terminationFormControl")
         ?.updateValueAndValidity();
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.updateValueAndValidity();
     }
@@ -442,11 +442,11 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
       this.reasonselection === "No"
     ) {
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteApaForms
-        .get("aPASubscriptionForms")
+        ?.get("aPASubscriptionForms")
         ?.get("reasonFormControl")
         ?.updateValueAndValidity();
     }

@@ -87,7 +87,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
   }
 
   ngOnInit() {
-    this.subscriptionEtudesForms = this.quoteEtudeForm.get(
+    this.subscriptionEtudesForms = this.quoteEtudeForm?.get(
       "subscriptionEtudesForms",
     ) as FormGroup;
 

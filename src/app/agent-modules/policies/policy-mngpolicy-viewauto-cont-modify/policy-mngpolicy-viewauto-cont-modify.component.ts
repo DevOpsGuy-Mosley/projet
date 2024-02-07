@@ -53,12 +53,12 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
     }
 
     this.fgContractModify.patchValue({
-      ddnOption: this.profilePolicyResp.nonLifeMotorPolicies.formula,
+      ddnOption: this.profilePolicyResp?.nonLifeMotorPolicies?.formula,
       ddnDurationOfContract:
-        this.profilePolicyResp.nonLifeMotorPolicies.durationOfContribution,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.durationOfContribution,
     });
 
-    this.profilePolicyResp.nonLifeMotorPolicies.mandatoryGuarantes.forEach(
+    this.profilePolicyResp?.nonLifeMotorPolicies?.mandatoryGuarantes.forEach(
       (element) => {
         const guarantee = element.garantie;
         const k = guarantee.split(",");
@@ -67,10 +67,10 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
         });
       },
     );
-    if (this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect) {
+    if (this.profilePolicyResp?.nonLifeMotorPolicies?.dateOfEffect) {
       this.fgContractModify.patchValue({
         txtEffectiveDate: this.datepipe.transform(
-          this.profilePolicyResp.nonLifeMotorPolicies.dateOfEffect,
+          this.profilePolicyResp?.nonLifeMotorPolicies?.dateOfEffect,
           "dd-MM-yyyy",
         ),
       });

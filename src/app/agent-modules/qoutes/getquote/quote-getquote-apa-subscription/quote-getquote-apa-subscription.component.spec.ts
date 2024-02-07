@@ -6,7 +6,15 @@ import { CustomerShareService, SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
 import { DatePipe, CurrencyPipe } from "@angular/common";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { DateAdapter } from "@angular/material/core";
+import { RouterTestingModule } from "@angular/router/testing";
 
 describe("QuoteGetquoteApaSubscriptionComponent", () => {
   let component: QuoteGetquoteApaSubscriptionComponent;
@@ -21,11 +29,18 @@ describe("QuoteGetquoteApaSubscriptionComponent", () => {
         NonlifequotecalcapaServiceService,
         CurrencyPipe,
         CustomerShareService,
+        DateAdapter,
         UserService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        RouterTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

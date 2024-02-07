@@ -188,8 +188,10 @@ export class QuoteGetquoteEtudesViewquoteComponent {
 
   onView() {
     setTimeout(() => {
-      this.lifeQuoteCalcResponseValues =
-        this.lifequotecalcservice.getEtudesSubDetails() as LifeQuoteCalcResponseValues;
+      if (this.lifequotecalcservice?.getEtudesSubDetails()) {
+        this.lifeQuoteCalcResponseValues =
+          this.lifequotecalcservice?.getEtudesSubDetails() as LifeQuoteCalcResponseValues;
+      }
 
       if (
         this.lifeQuoteCalcResponseValues.curntContr != 0 &&
@@ -241,7 +243,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           this.lifeQuoteCalcResponseValues.revaluationrate * 100 + "%";
 
         if (this.lifeQuoteCalcResponseValues.curntContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               currentcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.curntContr
@@ -259,7 +261,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.newContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               newcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.newContr
@@ -277,7 +279,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.contrDifference) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               difference1FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.contrDifference
@@ -295,7 +297,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.termSavWthCurntContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               withcurrentcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthCurntContr
@@ -313,7 +315,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.termSavWthNewContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               withnewcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthNewContr
@@ -331,7 +333,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.termSavDifference) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               difference2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavDifference
@@ -349,7 +351,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.accumulationWthCurntContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               withcurrentcontrbn2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthCurntContr
@@ -367,7 +369,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.accumulationWthNewContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               withnewcontrbn2FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthNewContr
@@ -385,7 +387,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.accumulationDifference) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               difference3FormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationDifference
@@ -403,7 +405,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
@@ -421,7 +423,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.termofcontract) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue({
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue({
             termFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
               "dd-MM-yyyy",
@@ -429,7 +431,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           });
         }
 
-        this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue({
+        this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue({
           productFormControl: this.lifeQuoteCalcResponseValues.product,
           planFormControl: plan,
           genderFormControl: gender,
@@ -488,7 +490,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           this.lifeQuoteCalcResponseValues.revaluationrate * 100 + "%";
 
         if (this.lifeQuoteCalcResponseValues.curntContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               contrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.curntContr
@@ -506,7 +508,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.termSavWthCurntContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               termsavingsFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.termSavWthCurntContr
@@ -524,7 +526,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.accumulationWthCurntContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               totalcontrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.accumulationWthCurntContr
@@ -542,7 +544,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
@@ -560,7 +562,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.termofcontract) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue({
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue({
             termFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
               "dd-MM-yyyy",
@@ -568,7 +570,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           });
         }
 
-        this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue({
+        this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue({
           productFormControl: this.lifeQuoteCalcResponseValues.product,
           planFormControl: plan,
           genderFormControl: gender,
@@ -623,7 +625,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           this.lifeQuoteCalcResponseValues.revaluationrate * 100 + "%";
 
         if (this.lifeQuoteCalcResponseValues.benefitsContr) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               contrbnFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.benefitsContr
@@ -641,7 +643,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.benefitTermSav) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               termsavingsFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.benefitTermSav
@@ -659,7 +661,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         }
 
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue(
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue(
             {
               deathFormControl: this.currencypipe.transform(
                 this.lifeQuoteCalcResponseValues.annualdeathpremium
@@ -676,7 +678,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           );
         }
         if (this.lifeQuoteCalcResponseValues.termofcontract) {
-          this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue({
+          this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue({
             termFormControl: this.datePipe.transform(
               this.lifeQuoteCalcResponseValues.termofcontract,
               "dd-MM-yyyy",
@@ -684,7 +686,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           });
         }
 
-        this.quoteEtudeForm.get("quoteEtudesViewForm")?.patchValue({
+        this.quoteEtudeForm?.get("quoteEtudesViewForm")?.patchValue({
           productFormControl: this.lifeQuoteCalcResponseValues.product,
           planFormControl: plan,
           genderFormControl: gender,
@@ -700,7 +702,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
   async SaveQuote() {
     this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
-      (await this.lifequotecalcservice.getEtudesSubDetails()) as LifeQuoteCalcResponseValues;
+      (await this.lifequotecalcservice?.getEtudesSubDetails()) as LifeQuoteCalcResponseValues;
 
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;

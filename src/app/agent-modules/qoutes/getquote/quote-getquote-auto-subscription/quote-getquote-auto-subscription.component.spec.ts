@@ -1,10 +1,13 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteAutoSubscriptionComponent } from "./quote-getquote-auto-subscription.component";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatDialogModule } from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { DateAdapter } from "@angular/material/core";
 
 describe("QuoteGetquoteAutoSubscriptionComponent", () => {
   let component: QuoteGetquoteAutoSubscriptionComponent;
@@ -13,8 +16,18 @@ describe("QuoteGetquoteAutoSubscriptionComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteGetquoteAutoSubscriptionComponent],
-      providers: [CurrencyPipe, DatePipe, NonlifeQuoteCalcAutoService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      providers: [
+        CurrencyPipe,
+        DatePipe,
+        DateAdapter,
+        NonlifeQuoteCalcAutoService,
+      ],
+      imports: [
+        MatDialogModule,
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

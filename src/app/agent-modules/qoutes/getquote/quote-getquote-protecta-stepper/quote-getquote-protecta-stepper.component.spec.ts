@@ -1,11 +1,20 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteProtectaStepperComponent } from "./quote-getquote-protecta-stepper.component";
-import { CustomerShareService, SharedTestingModules } from "&app/@shares";
+import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
 import { TranslationService } from "&app/@core/utils";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { MatStepperModule } from "@angular/material/stepper";
+import { RouterTestingModule } from "@angular/router/testing";
 
 describe("QuoteGetquoteProtectaStepperComponent", () => {
   let component: QuoteGetquoteProtectaStepperComponent;
@@ -22,7 +31,16 @@ describe("QuoteGetquoteProtectaStepperComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        MatDialogModule,
+        MatStepperModule,
+        HttpClientTestingModule,
+        RouterTestingModule,
+        NoopAnimationsModule,
+        ReactiveFormsModule,
+        FormsModule,
+        ...TRANSLATE_MODULES,
+      ],
       teardown: { destroyAfterEach: false },
     }).compileComponents();
   });

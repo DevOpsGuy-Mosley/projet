@@ -45,7 +45,7 @@
       {{ "previs" | translate }}
     </button>
     <button
-      [disabled]="quoteAutoSteperForms.get('ownerInfoForms')?.invalid"
+      [disabled]="quoteAutoSteperForms?.get('ownerInfoForms')?.invalid"
       mat-flat-button
       matStepperNext
       class="nextbtn col-md-1"

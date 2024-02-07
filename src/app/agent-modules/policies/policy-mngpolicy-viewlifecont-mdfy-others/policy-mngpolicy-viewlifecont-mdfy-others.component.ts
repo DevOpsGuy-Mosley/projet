@@ -57,22 +57,22 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
     let periodicity = "";
 
     if (
-      this.profilePolicyResp.lifePolicies.periodicity ==
+      this.profilePolicyResp?.lifePolicies?.periodicity ==
       PolicyPeriodicity.MONTHLY
     ) {
       periodicity = "MONTHLY";
     } else if (
-      this.profilePolicyResp.lifePolicies.periodicity ==
+      this.profilePolicyResp?.lifePolicies?.periodicity ==
       PolicyPeriodicity.QUARTERLY
     ) {
       periodicity = "QUARTERLY";
     } else if (
-      this.profilePolicyResp.lifePolicies.periodicity ==
+      this.profilePolicyResp?.lifePolicies?.periodicity ==
       PolicyPeriodicity.BIANNUAL
     ) {
       periodicity = "BIANNUAL";
     } else if (
-      this.profilePolicyResp.lifePolicies.periodicity ==
+      this.profilePolicyResp?.lifePolicies?.periodicity ==
       PolicyPeriodicity.YEARLY
     ) {
       periodicity = "YEARLY";
@@ -113,12 +113,12 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
     });
 
     this.formModifyOthers.patchValue({
-      txtOptionName: this.profilePolicyResp.lifePolicies.option.label,
-      // txtDeathCapital: this.profilePolicyResp.lifePolicies.guaranteedCapital,
+      txtOptionName: this.profilePolicyResp?.lifePolicies?.option.label,
+      // txtDeathCapital: this.profilePolicyResp?.lifePolicies?.guaranteedCapital,
       txtContribution:
-        this.profilePolicyResp.lifePolicies.durationOfContribution,
-      txtEffectiveDate: this.profilePolicyResp.lifePolicies.dateOfEffect,
-      // txtNewContribution:this.profilePolicyResp.lifePolicies.,
+        this.profilePolicyResp?.lifePolicies?.durationOfContribution,
+      txtEffectiveDate: this.profilePolicyResp?.lifePolicies?.dateOfEffect,
+      // txtNewContribution:this.profilePolicyResp?.lifePolicies?.,
       ddnPeriodicity: periodicity,
     });
   }

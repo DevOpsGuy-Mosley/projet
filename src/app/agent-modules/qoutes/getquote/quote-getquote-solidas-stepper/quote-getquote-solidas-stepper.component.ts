@@ -18,7 +18,6 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -163,13 +162,11 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     private lifequotecalcservice: LifequotecalcServiceService,
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
-    private translationService: TranslationService,
   ) {
     this.handleQuoteEtudeForms();
   }
 
   ngOnInit() {
-    this.translationService.handleTranslation();
     this.getCustomerSubscript();
     this.onQuoteCreating();
   }

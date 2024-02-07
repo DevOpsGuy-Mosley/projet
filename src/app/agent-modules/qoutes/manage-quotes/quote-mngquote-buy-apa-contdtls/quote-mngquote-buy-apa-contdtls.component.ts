@@ -136,7 +136,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     if (
       this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
     ) {
-      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue(
+      this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue(
         {
           amtFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
@@ -156,7 +156,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     if (
       this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathCapital
     ) {
-      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue(
+      this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue(
         {
           deathFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathCapital
@@ -177,7 +177,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
       this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
         .disabilityCapital
     ) {
-      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue(
+      this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue(
         {
           disabilityFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.disabilityCapital
@@ -197,7 +197,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     if (
       this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathPremium
     ) {
-      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue(
+      this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue(
         {
           totcostFormControl: this.currencypipe.transform(
             this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathPremium
@@ -214,7 +214,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
       );
     }
 
-    this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
+    this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue({
       actFormControl:
         this.viewapaQuoteResp?.apaquoteValuesObj?.apaQuoteCalcReqObj
           ?.inputsAPAObj.mainActivity,
@@ -241,7 +241,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
       "1.0-0",
       "fr",
     );
-    this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
+    this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue({
       disabilityFormControl: this.currencypipe.transform(
         deathMontValue.toString().replace(/\D/g, "").replace(/^ +/, ""),
         "CAD",
@@ -252,7 +252,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
     });
 
     if (deathMontValueToNumber >= MEDICAL_EXPENSE.MAX_AMOUNT) {
-      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
+      this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue({
         totcostFormControl: this.currencypipe.transform(
           MEDICAL_EXPENSE.MAX_DEATH_VALUE.toString()
             .replace(/\D/g, "")
@@ -264,7 +264,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
         ),
       });
     } else {
-      this.quoteApaSteperForms.get("contractInfoForms")?.patchValue({
+      this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue({
         totcostFormControl: formatDecimalPipeData?.toString(),
       });
     }

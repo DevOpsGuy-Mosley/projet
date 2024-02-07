@@ -90,6 +90,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     injuredpeopleFormControl: new FormControl(""),
     crashpicFormControl: new FormControl(""),
     techvisitFormControl: new FormControl(""),
+    greycardFormControl: new FormControl(""),
   });
 
   constructor(

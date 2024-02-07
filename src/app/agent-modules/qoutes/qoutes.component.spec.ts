@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QoutesComponent } from "./qoutes.component";
+import { TranslationService } from "&app/@core/utils";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QoutesComponent", () => {
   let component: QoutesComponent;
@@ -9,6 +13,12 @@ describe("QoutesComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QoutesComponent],
+      providers: [TranslationService],
+      imports: [
+        NoopAnimationsModule,
+        HttpClientTestingModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

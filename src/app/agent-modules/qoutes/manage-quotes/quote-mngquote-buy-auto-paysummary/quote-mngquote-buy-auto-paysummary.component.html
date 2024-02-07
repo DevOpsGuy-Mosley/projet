@@ -138,9 +138,9 @@
           <mat-option value="MP003">CHEQUE</mat-option>
           <mat-option value="MP004">ESPECE</mat-option>
           <mat-option value="MP005">TPE</mat-option>
-          <mat-option value="MP005">{{
-            "bank_transfer" | translate
-          }}</mat-option>
+          <mat-option value="MP005">
+            {{ "bank_transfer" | translate }}
+          </mat-option>
         </mat-select>
       </mat-form-field>
     </div>
@@ -175,7 +175,7 @@
         class="save-button col-md-1"
         (click)="handleSaveSubmited()"
         style="margin-top: 5%"
-        [disabled]="quoteAutoSteperForms.get('autopaySummaryForms')?.invalid">
+        [disabled]="quoteAutoSteperForms?.get('autopaySummaryForms')?.invalid">
         {{ "contnu" | translate }}
       </button>
     </div>

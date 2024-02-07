@@ -124,7 +124,7 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
   }
 
   initializeForm() {
-    this.quoteManagerSteperForms.get("healthDetailsForms")?.setValue({
+    this.quoteManagerSteperForms?.get("healthDetailsForms")?.setValue({
       numHeight: "",
       numWeight: "",
       numBP: "",
@@ -248,105 +248,105 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements OnInit {
 
   onSubmitHealthDetails() {
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("numHeight")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("numHeight")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("numWeight")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("numWeight")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("numBP")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("numBP")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnCancer")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnCancer")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnHeartDisease")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnHeartDisease")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnSelectHeartDisease")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnSelectHeartDisease")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnCommonDisease")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnCommonDisease")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("commondisease")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("commondisease")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnPulmonryDisease")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnPulmonryDisease")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("pulmonarydisease")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("pulmonarydisease")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnHiv")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("healthDetailsForms")
+      ?.get("healthDetailsForms")
       ?.get("ddnHiv")
       ?.updateValueAndValidity();
 
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
+    this.productcode = sessionStorage?.getItem("prodtcode") || "";
     const productcodeToNumber = Number(this.productcode);
     if (
       productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&

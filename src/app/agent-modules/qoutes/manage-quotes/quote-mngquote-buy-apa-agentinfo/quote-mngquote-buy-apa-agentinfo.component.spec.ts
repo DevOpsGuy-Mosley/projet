@@ -2,8 +2,9 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyApaAgentinfoComponent } from "./quote-mngquote-buy-apa-agentinfo.component";
 import { UserService } from "&app/@core/services/user-service";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteMngquoteBuyApaAgentinfoComponent", () => {
   let component: QuoteMngquoteBuyApaAgentinfoComponent;
@@ -13,7 +14,11 @@ describe("QuoteMngquoteBuyApaAgentinfoComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyApaAgentinfoComponent],
       providers: [UserService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        HttpClientTestingModule,
+        NoopAnimationsModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

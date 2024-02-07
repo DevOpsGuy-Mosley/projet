@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { AgentCornerComponent } from "./agent-corner.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { TranslationService } from "&app/@core/utils";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 describe("AgentCornerComponent", () => {
   let component: AgentCornerComponent;
@@ -12,7 +13,7 @@ describe("AgentCornerComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [AgentCornerComponent],
       providers: [TranslationService],
-      imports: [...TRANSLATE_MODULES],
+      imports: [HttpClientTestingModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

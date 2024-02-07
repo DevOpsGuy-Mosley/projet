@@ -149,14 +149,14 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
 
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
-    if (this.profilePolicyResp.lifePolicies.bank == null) {
+    if (this.profilePolicyResp?.lifePolicies?.bank == null) {
       this.bankdtls = true;
-    } else if (this.profilePolicyResp.lifePolicies.bank != null) {
+    } else if (this.profilePolicyResp?.lifePolicies?.bank != null) {
       this.bankdtls = false;
     }
     if (
-      this.profilePolicyResp.lifePolicies.pledgeFlag == true &&
-      this.profilePolicyResp.lifePolicies.payBackFlag == true
+      this.profilePolicyResp?.lifePolicies?.pledgeFlag == true &&
+      this.profilePolicyResp?.lifePolicies?.payBackFlag == true
     ) {
       this.partlbuy = true;
     } else {

@@ -226,7 +226,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
       );
     }
 
-    this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
+    this.quoteManagerSteperForms?.get("personalInfoForms")?.patchValue({
       title: this.customerResp?.customerdetails?.title ?? "",
       lastname: this.customerResp?.customerdetails?.lastName ?? "",
       firstname: this.customerResp?.customerdetails?.firstName ?? "",
@@ -262,12 +262,12 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     this.idfile = tempfile;
     if (typeDoc === "verso") {
       this.iddocVersofilename = tempfile.name;
-      this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
+      this.quoteManagerSteperForms?.get("personalInfoForms")?.patchValue({
         iddocumentNameVerso: this.idfile,
       });
     } else if (typeDoc === "recto") {
       this.iddocRectofilename = tempfile.name;
-      this.quoteManagerSteperForms.get("personalInfoForms")?.patchValue({
+      this.quoteManagerSteperForms?.get("personalInfoForms")?.patchValue({
         iddocumentNameRecto: this.idfile,
       });
     }
@@ -294,56 +294,56 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
 
   onSubmitPersonelInfo() {
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("titleFormControl")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("titleFormControl")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("lastnameFormControl")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("lastnameFormControl")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("firstnameFormControl")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("firstnameFormControl")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("genderFormControl")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("genderFormControl")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("iddocFormControl")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("iddocFormControl")
       ?.updateValueAndValidity();
 
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("docnoFormControl")
       ?.markAsTouched();
     this.quoteManagerSteperForms
-      .get("personalInfoForms")
+      ?.get("personalInfoForms")
       ?.get("docnoFormControl")
       ?.updateValueAndValidity();
 

@@ -434,7 +434,7 @@
       {{ "previs" | translate }}
     </button>
     <button
-      [disabled]="quoteAutoSteperForms.get('autoSummaryForms')?.invalid"
+      [disabled]="quoteAutoSteperForms?.get('autoSummaryForms')?.invalid"
       mat-flat-button
       matStepperNext
       class="nextbtn col-md-1"

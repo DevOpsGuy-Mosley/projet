@@ -23,19 +23,19 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
     if (this.userService.getUserInfos().codedp !== "") {
       this.agentDtls = this.userService.getUserInfos();
     }
-    this.quoteManagerSteperForms.get("agentInfoForms")?.patchValue({
+    this.quoteManagerSteperForms?.get("agentInfoForms")?.patchValue({
       agentcode: this.agentDtls?.codedp ?? "",
     });
   }
 
   fnAgentInfo() {
     this.quoteManagerSteperForms
-      .get("agentInfoForms")
+      ?.get("agentInfoForms")
       ?.get("agentcode")
       ?.markAsTouched();
 
     this.quoteManagerSteperForms
-      .get("agentInfoForms")
+      ?.get("agentInfoForms")
       ?.get("agentcode")
       ?.updateValueAndValidity();
   }

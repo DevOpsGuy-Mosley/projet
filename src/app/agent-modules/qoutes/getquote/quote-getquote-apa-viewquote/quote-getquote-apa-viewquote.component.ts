@@ -100,7 +100,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       this.apaQuoteCalcResp = await this.nonlifeapaservice.getAPASubDetails();
 
       if (this.apaQuoteCalcResp.premiumPaid) {
-        this.quoteApaForms.get("quoteApaViewFroms")?.patchValue(
+        this.quoteApaForms?.get("quoteApaViewFroms")?.patchValue(
           {
             premiumFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.premiumPaid
@@ -118,7 +118,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.deathCapital) {
-        this.quoteApaForms.get("quoteApaViewFroms")?.patchValue(
+        this.quoteApaForms?.get("quoteApaViewFroms")?.patchValue(
           {
             deathFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.deathCapital
@@ -136,7 +136,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.disabilityCapital) {
-        this.quoteApaForms.get("quoteApaViewFroms")?.patchValue(
+        this.quoteApaForms?.get("quoteApaViewFroms")?.patchValue(
           {
             disabilityFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.disabilityCapital
@@ -154,7 +154,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       }
 
       if (this.apaQuoteCalcResp.medicalFees) {
-        this.quoteApaForms.get("quoteApaViewFroms")?.patchValue(
+        this.quoteApaForms?.get("quoteApaViewFroms")?.patchValue(
           {
             medicalFormControl: this.currencypipe.transform(
               this.apaQuoteCalcResp.medicalFees
@@ -171,7 +171,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
         );
       }
 
-      this.quoteApaForms.get("quoteApaViewFroms")?.patchValue({
+      this.quoteApaForms?.get("quoteApaViewFroms")?.patchValue({
         productFormControl: "AZ APA",
         effdateFormControl: this.apaQuoteCalcResp.effectiveDate,
         enddateFormControl: this.apaQuoteCalcResp.endDate,

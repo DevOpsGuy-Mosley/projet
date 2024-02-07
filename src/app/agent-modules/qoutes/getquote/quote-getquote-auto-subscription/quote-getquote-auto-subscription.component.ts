@@ -188,10 +188,10 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
   ngOnInit() {
     this.quoteAutoForms
-      .get("autoSubscriptionForms")
+      ?.get("autoSubscriptionForms")
       ?.valueChanges.subscribe((form) => {
         if (form.newvalFormControl) {
-          this.quoteAutoForms.get("autoSubscriptionForms")?.patchValue(
+          this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue(
             {
               newvalFormControl: this.currencypipe.transform(
                 form.newvalFormControl.replace(/\D/g, ""),
@@ -206,7 +206,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
         }
 
         if (form.marktvalFormControl) {
-          this.quoteAutoForms.get("autoSubscriptionForms")?.patchValue(
+          this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue(
             {
               marktvalFormControl: this.currencypipe.transform(
                 form.marktvalFormControl.replace(/\D/g, ""),
@@ -227,263 +227,263 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
     if (this.quotationselection === "1") {
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("ownershipFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("ownershipFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("insuredFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("insuredFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("genderFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("employmentFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("employmentFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("fuelFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("fuelFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("taxFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("taxFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("firstuseFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("firstuseFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("noseatFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("noseatFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("effdateFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("effdateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("contlengthFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("contlengthFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("newvalFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("newvalFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("marktvalFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("marktvalFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("cubcapFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("cubcapFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.updateValueAndValidity();
     } else if (this.quotationselection === "2") {
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("ownershipFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("ownershipFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("insuredFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("insuredFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("genderFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("genderFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("employmentFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("employmentFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("fuelFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("fuelFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("taxFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("taxFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("firstuseFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("firstuseFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("noseatFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("noseatFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("effdateFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("effdateFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("contlengthFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("contlengthFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("newvalFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("newvalFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("marktvalFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("marktvalFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("cubcapFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("cubcapFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.updateValueAndValidity();
     }
   }
@@ -493,50 +493,50 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
     if (this.quotationselection === "1" && this.contractselection === "Yes") {
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.updateValueAndValidity();
     } else if (
       this.quotationselection === "1" &&
       this.contractselection === "No"
     ) {
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.updateValueAndValidity();
     }
   }
@@ -545,49 +545,49 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     this.insuranceselection = value;
     if (this.quotationselection === "2" && this.insuranceselection === "Yes") {
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.updateValueAndValidity();
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.updateValueAndValidity();
     } else if (
       this.quotationselection === "2" &&
       this.insuranceselection === "No"
     ) {
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("inssinceFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.get("accdntFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
-        .get("autoSubscriptionForms")
+        ?.get("autoSubscriptionForms")
         ?.updateValueAndValidity();
     }
   }
@@ -678,7 +678,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
     this.calcInputsMotor.inputsMotor = this.inputsMotor;
     this.calcInputsMotor.customerEmail =
-      sessionStorage.getItem("getquotecustomeremail") || "";
+      sessionStorage?.getItem("getquotecustomeremail") || "";
 
     this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe(
       (data) => {

@@ -22,7 +22,7 @@ export class QuoteCustomerStepperComponent implements OnInit, OnChanges {
   }
 
   initializeForm() {
-    this.quoteEtudeForm.get("customerEtudesForms")?.setValue({
+    this.quoteEtudeForm?.get("customerEtudesForms")?.setValue({
       firstName: this.customer?.firstName ?? "",
       lastName: this.customer?.lastName ?? "",
       emailID: this.customer?.emailID ?? "",
@@ -32,38 +32,38 @@ export class QuoteCustomerStepperComponent implements OnInit, OnChanges {
 
   customerFormSubmitted() {
     this.quoteEtudeForm
-      .get("customerEtudesForms")
+      ?.get("customerEtudesForms")
       ?.get("firstName")
       ?.markAsTouched();
     this.quoteEtudeForm
-      .get("customerEtudesForms")
+      ?.get("customerEtudesForms")
       ?.get("firstName")
       ?.updateValueAndValidity();
 
     this.quoteEtudeForm
-      .get("customerEtudesForms")
+      ?.get("customerEtudesForms")
       ?.get("lastName")
       ?.markAsTouched();
     this.quoteEtudeForm
-      .get("customerEtudesForms")
+      ?.get("customerEtudesForms")
       ?.get("lastName")
       ?.updateValueAndValidity();
 
     this.quoteEtudeForm
-      .get("customerEtudesForms")
+      ?.get("customerEtudesForms")
       ?.get("emailID")
       ?.markAsTouched();
     this.quoteEtudeForm
-      .get("customerEtudesForms")
+      ?.get("customerEtudesForms")
       ?.get("emailID")
       ?.updateValueAndValidity();
 
     this.quoteEtudeForm
-      .get("customerEtudesForms")
+      ?.get("customerEtudesForms")
       ?.get("phoneNumber")
       ?.markAsTouched();
     this.quoteEtudeForm
-      .get("customerEtudesForms")
+      ?.get("customerEtudesForms")
       ?.get("phoneNumber")
       ?.updateValueAndValidity();
   }
