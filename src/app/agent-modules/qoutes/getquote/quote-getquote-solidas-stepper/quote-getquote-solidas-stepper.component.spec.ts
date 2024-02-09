@@ -9,6 +9,7 @@ import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 
 describe("QuoteGetquoteSolidasStepperComponent", () => {
   let component: QuoteGetquoteSolidasStepperComponent;
@@ -35,6 +36,7 @@ describe("QuoteGetquoteSolidasStepperComponent", () => {
         TranslateModule.forRoot(),
       ],
       teardown: { destroyAfterEach: false },
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   });
 

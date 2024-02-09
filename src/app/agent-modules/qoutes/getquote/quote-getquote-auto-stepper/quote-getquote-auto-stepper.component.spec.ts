@@ -7,6 +7,7 @@ import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 
 describe("QuoteGetquoteAutoStepperComponent", () => {
   let component: QuoteGetquoteAutoStepperComponent;
@@ -29,6 +30,7 @@ describe("QuoteGetquoteAutoStepperComponent", () => {
         ...TRANSLATE_MODULES,
       ],
       teardown: { destroyAfterEach: false },
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   });
 
