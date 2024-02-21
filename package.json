@@ -8,7 +8,7 @@
     "build:staging": "ng build --configuration staging",
     "build:prod": "ng build --configuration production",
     "watch": "ng build --configuration development",
-    "test": "ng test",
+    "test": "ng test  --code-coverage",
     "lint:fix": "ng lint --fix",
     "prettier": "npx prettier --write .",
     "lint": "ng lint",

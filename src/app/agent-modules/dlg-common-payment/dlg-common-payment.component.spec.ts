@@ -1,9 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { DlgCommonPaymentComponent } from "./dlg-common-payment.component";
-import { SharedTestingModules } from "&app/@shares";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 describe("DlgCommonPaymentComponent", () => {
   let component: DlgCommonPaymentComponent;
@@ -12,8 +10,7 @@ describe("DlgCommonPaymentComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [DlgCommonPaymentComponent],
-      providers: [QuoteBuyServiceService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [HttpClientTestingModule],
     }).compileComponents();
   });
 
@@ -21,6 +18,7 @@ describe("DlgCommonPaymentComponent", () => {
     fixture = TestBed.createComponent(DlgCommonPaymentComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    window.onbeforeunload = jasmine.createSpy();
   });
 
   it("should create", () => {

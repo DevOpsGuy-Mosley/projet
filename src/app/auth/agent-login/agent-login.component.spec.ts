@@ -6,6 +6,7 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { AuthService } from "&app/Service/auth.service";
 import { MessageService } from "primeng/api";
+import { AgentLoginHeaderbarComponent } from "../agent-login-headerbar/agent-login-headerbar.component";
 
 describe("AgentLoginComponent", () => {
   let component: AgentLoginComponent;
@@ -13,7 +14,7 @@ describe("AgentLoginComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AgentLoginComponent],
+      declarations: [AgentLoginComponent, AgentLoginHeaderbarComponent],
       providers: [
         { provide: AuthService, useValue: {} },
         MessageService,

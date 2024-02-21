@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteMngquoteBuyAutoPaysummaryComponent } from "./quote-mngquote-buy-auto-paysummary.component";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { UserService } from "&app/@core/services/user-service";
-import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
@@ -51,7 +50,7 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
     fixture.detectChanges();
   });
 
-  it("should create", () => {
+  it("should create  xxx", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -37,15 +37,17 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private customerShareService: CustomerShareService,
     private translationService: TranslationService,
-  ) {
-    this.handleQuoteEtudeForms();
-  }
+  ) {}
 
   ngOnInit() {
-    this.translationService.handleTranslation();
-    this.agentDtls = this.userService.getUserInfos();
-    this.getCustomerSubscript();
-    this.onQuoteCreating();
+    setTimeout(() => {
+      // Code qui modifie les valeurs ici
+      this.translationService.handleTranslation();
+      this.agentDtls = this.userService.getUserInfos();
+      this.getCustomerSubscript();
+      this.onQuoteCreating();
+    }, 100);
+    this.handleQuoteEtudeForms();
   }
 
   getCustomerSubscript() {

@@ -26,7 +26,7 @@ import { DlgCommonPaymentFailerstatusComponent } from "./dlg-common-payment-fail
 import { BreadcrumbModule } from "primeng/breadcrumb";
 import { AgentCornerComponent } from "./agent-corner/agent-corner.component";
 import { ClaimMngclaimIntApaComponent } from "./claim-mngclaim-int-apa/claim-mngclaim-int-apa.component";
-import { ClaimMngclaimIntAutostprComponent } from "./claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component";
+// import { ClaimMngclaimIntAutostprComponent } from "./claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component";
 import { ClaimMngclaimIntLifeComponent } from "./claim-mngclaim-int-life/claim-mngclaim-int-life.component";
 import { FaqNameListComponent } from "./faq-name-list/faq-name-list.component";
 import { HttpLoaderFactory } from "&app/@core/utils";
@@ -46,7 +46,7 @@ import { SharedModule } from "../@shares/share.module";
     FaqNameListComponent,
     ClaimMngclaimIntApaComponent,
     ClaimMngclaimIntLifeComponent,
-    ClaimMngclaimIntAutostprComponent,
+    // ClaimMngclaimIntAutostprComponent,
     DlgCommonPaymentComponent,
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,

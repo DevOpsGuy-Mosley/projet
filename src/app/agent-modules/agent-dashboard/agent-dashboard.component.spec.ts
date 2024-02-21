@@ -6,6 +6,7 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { AuthService } from "&app/Service/auth.service";
 import { AgentpoliciesServiceService } from "../services/agentpolicies-service.service";
+import { ChartModule } from "primeng/chart";
 
 describe("AgentDashboardComponent", () => {
   let component: AgentDashboardComponent;
@@ -19,7 +20,7 @@ describe("AgentDashboardComponent", () => {
         { provide: AuthService, useValue: {} },
         TranslationService,
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [SharedTestingModules, ChartModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

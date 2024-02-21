@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { ProductBenefitsAzetudesComponent } from "./product-benefits-azetudes.component";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { TableModule } from "primeng/table";
 
 describe("ProductBenefitsAzetudesComponent", () => {
   let component: ProductBenefitsAzetudesComponent;
@@ -11,7 +12,7 @@ describe("ProductBenefitsAzetudesComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ProductBenefitsAzetudesComponent],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [SharedTestingModules, TableModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

@@ -266,8 +266,8 @@ export class PuntualpayPayinfoComponent implements OnInit {
     }
   }
 
-  confirmAmount(confmamt: number) {
-    this.amt = confmamt;
+  confirmAmount(confmamt: string) {
+    this.amt = Number(confmamt);
 
     if (this.fgPayInfo.value.numAmountPay2 === this.amt) {
       this.confmamt = true;
@@ -279,8 +279,8 @@ export class PuntualpayPayinfoComponent implements OnInit {
     }
   }
 
-  amountPaid(conbnno: number) {
-    const numcontbn = conbnno;
+  amountPaid(conbnno: string) {
+    const numcontbn = Number(conbnno);
 
     this.service.fn_gSetNoContribution(numcontbn);
 

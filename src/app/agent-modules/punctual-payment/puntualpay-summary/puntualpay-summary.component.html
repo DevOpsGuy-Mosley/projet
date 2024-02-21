@@ -119,10 +119,10 @@
         #checkaccept
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">
-        {{ "validte" | translate
-        }}<a (click)="linkTerms()"
-          ><u class="terms"> {{ "reptn" | translate }}</u></a
-        >
+        {{ "validte" | translate }}
+        <a (click)="linkTerms()">
+          <u class="terms"> {{ "reptn" | translate }}</u>
+        </a>
       </mat-checkbox>
     </div>
     <div style="margin-top: 15px"></div>
@@ -137,7 +137,7 @@
   <div class="row m-0 flex-fill">
     <div class="col-md-4" style="margin-left: 1em">
       <signature-pad
-        (drawStart)="signPadDraw(signature)"
+        (drawStart)="signPadDraw()"
         #signature
         style="background-color: white"
         [options]="this.signaturePadOptions"></signature-pad>

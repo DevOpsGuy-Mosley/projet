@@ -13,7 +13,7 @@ import { FormBuilder, FormControl } from "@angular/forms";
 export class PolicyMngpolicyViewinsComponent implements OnInit {
   hideRequired = true;
   profilePolicyResp: ProfilePolicyResp;
-  myFormLifeViewInsured? = this.formBuilder.group({
+  myFormLifeViewInsured = this.formBuilder.group({
     lastnameFormControl: new FormControl("null"),
     firstnameFormControl: new FormControl("null"),
     dobFormControl: new FormControl("null"),

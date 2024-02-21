@@ -44,16 +44,7 @@
           [readonly]="this.option"
           formControlName="txtOptionSubscribed" />
       </mat-form-field>
-      <label
-        class="col-lg-1"
-        style="
-          color: #017d8c;
-          font-family: &quot;AllianzNeo-Light&quot;;
-          font-size: 14px;
-          font-weight: 600;
-          margin-top: 2em;
-        "
-        (click)="onOptionModify(this.option)">
+      <label class="col-lg-1 label-text" (click)="onOptionModify(this.option)">
         {{ "modify" | translate }}
       </label>
     </div>
@@ -92,14 +83,7 @@
           formControlName="txtDurationOfTheContract" />
       </mat-form-field>
       <label
-        class="col-lg-1"
-        style="
-          color: #017d8c;
-          font-family: &quot;AllianzNeo-Light&quot;;
-          font-size: 14px;
-          font-weight: 600;
-          margin-top: 2em;
-        "
+        class="col-lg-1 label-text"
         (click)="onDurationContractModify(this.duratncontrt)">
         {{ "modify" | translate }}
       </label>
@@ -116,14 +100,7 @@
           formControlName="txtGuarantees" />
       </mat-form-field>
       <label
-        class="col-lg-1"
-        style="
-          color: #017d8c;
-          font-family: &quot;AllianzNeo-Light&quot;;
-          font-size: 14px;
-          font-weight: 600;
-          margin-top: 2em;
-        "
+        class="col-lg-1 label-text"
         (click)="onGuaranteeModify(this.guarantee)">
         {{ "modify" | translate }}
       </label>

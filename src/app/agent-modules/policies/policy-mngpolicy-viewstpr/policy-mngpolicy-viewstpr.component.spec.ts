@@ -5,6 +5,10 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { PolicyMngpolicyViewinsComponent } from "../policy-mngpolicy-viewins/policy-mngpolicy-viewins.component";
+import { PolicyMngpolicyViewcontComponent } from "../policy-mngpolicy-viewcont/policy-mngpolicy-viewcont.component";
+import { PolicyMngpolicyViewbenfComponent } from "../policy-mngpolicy-viewbenf/policy-mngpolicy-viewbenf.component";
+import { PolicyMngpolicyViewsummaryComponent } from "../policy-mngpolicy-viewsummary/policy-mngpolicy-viewsummary.component";
 
 describe("PolicyMngpolicyViewstprComponent", () => {
   let component: PolicyMngpolicyViewstprComponent;
@@ -13,7 +17,13 @@ describe("PolicyMngpolicyViewstprComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PolicyMngpolicyViewstprComponent],
+      declarations: [
+        PolicyMngpolicyViewstprComponent,
+        PolicyMngpolicyViewinsComponent,
+        PolicyMngpolicyViewcontComponent,
+        PolicyMngpolicyViewbenfComponent,
+        PolicyMngpolicyViewsummaryComponent,
+      ],
       providers: [
         AgentpoliciesServiceService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },

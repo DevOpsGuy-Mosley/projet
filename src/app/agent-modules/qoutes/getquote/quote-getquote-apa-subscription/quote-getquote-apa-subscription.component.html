@@ -3,7 +3,7 @@
   style="background-color: transparent"
   [formGroup]="quoteApaForms">
   <div class="row m-0 flex-fill">
-    <mat-form-field
+    <!-- <mat-form-field
       class="col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms">
@@ -27,7 +27,7 @@
         ">
         {{ "form_primary_act_warning" | translate }}
       </mat-error>
-    </mat-form-field>
+    </mat-form-field> -->
 
     <mat-form-field
       class="col-lg-4"
@@ -43,15 +43,15 @@
         matNativeControl
         formControlName="manualworkFormControl"
         required>
-        <mat-option class="list_style" value="None even occasional">{{
-          "none_occ" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Occasional">{{
-          "occ" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="With heavy mechanical tools">{{
-          "mech_tool" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="None even occasional">
+          {{ "none_occ" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Occasional">
+          {{ "occ" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="With heavy mechanical tools"
+          >{{ "mech_tool" | translate }}
+        </mat-option>
         <mat-option
           class="list_style"
           value="With heavy tools, explosives, scaffolding, crane"
@@ -84,12 +84,12 @@
         matNativeControl
         (ngModelChange)="onProChange($event)"
         formControlName="prosportFormControl">
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
 
       <mat-error
@@ -128,12 +128,12 @@
         matNativeControl
         (ngModelChange)="onIllnessChange(ill.value)"
         formControlName="illnessFormControl">
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -255,12 +255,12 @@
         matNativeControl
         (ngModelChange)="onInsuranceChange(ins.value)"
         formControlName="personalaccinsFormControl">
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}</mat-option
+        >
       </mat-select>
       <mat-error
         *ngIf="
@@ -293,12 +293,12 @@
         matNativeControl
         (ngModelChange)="onTerminationChange(termination.value)"
         formControlName="terminationFormControl">
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}</mat-option
+        >
       </mat-select>
 
       <mat-error
@@ -334,23 +334,23 @@
         class="list_style"
         matNativeControl
         formControlName="reasonFormControl">
-        <mat-option class="list_style" value="Significant loss experience">{{
-          "loss_exp" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Aggravation of risk">{{
-          "aggravation" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Change of domicile">{{
-          "domicile" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Change of activity">{{
-          "activity" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Significant loss experience">
+          {{ "loss_exp" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Aggravation of risk">
+          {{ "aggravation" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Change of domicile">
+          {{ "domicile" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Change of activity">
+          {{ "activity" | translate }}
+        </mat-option>
         <mat-option
           class="list_style"
-          value="Disappearance of the insured risk"
-          >{{ "disappearance" | translate }}</mat-option
-        >
+          value="Disappearance of the insured risk">
+          {{ "disappearance" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>

@@ -16,7 +16,6 @@ import { MatInputModule } from "@angular/material/input";
 describe("PolicyMngpolicyViewgaranComponent", () => {
   let component: PolicyMngpolicyViewgaranComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewgaranComponent>;
-
   const matDialogSpy = jasmine.createSpyObj("MatDialog", ["open"]);
 
   beforeEach(async () => {

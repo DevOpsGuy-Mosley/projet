@@ -25,6 +25,7 @@ import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TableModule } from "primeng/table";
 import { AgentCornerRoutingModule } from "../agent-corner/agent-corner-routing.module";
 import { CustomerZoneRoutingModule } from "../customer-zone/customer-zone-routing.module";
+import { ClaimMngclaimIntAutostprComponent } from "../claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component";
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { CustomerZoneRoutingModule } from "../customer-zone/customer-zone-routin
     ClaimMngclaimIntAutopsnlComponent,
     ClaimMngclaimIntAutoacdntComponent,
     ClaimMngclaimIntAutoacdntAddinjuredComponent,
+    ClaimMngclaimIntAutostprComponent,
   ],
   imports: [
     CommonModule,
@@ -61,6 +63,11 @@ import { CustomerZoneRoutingModule } from "../customer-zone/customer-zone-routin
         deps: [HttpClient],
       },
     }),
+  ],
+  exports: [
+    ClaimMngclaimIntAutocontComponent,
+    ClaimMngclaimIntAutopsnlComponent,
+    ClaimMngclaimIntAutoacdntAddinjuredComponent,
   ],
   providers: [TranslationService],
 })

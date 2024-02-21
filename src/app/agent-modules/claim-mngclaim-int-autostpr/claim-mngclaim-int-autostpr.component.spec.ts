@@ -6,6 +6,9 @@ import { InfoserviceServiceService } from "../services/infoservice-service.servi
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { CdkStepperModule } from "@angular/cdk/stepper";
+import { ClaimMngclaimIntAutocontComponent } from "../claims/claim-mngclaim-int-autocont/claim-mngclaim-int-autocont.component";
+import { ClaimMngclaimIntAutopsnlComponent } from "../claims/claim-mngclaim-int-autopsnl/claim-mngclaim-int-autopsnl.component";
+import { ClaimMngclaimIntAutoacdntComponent } from "../claims/claim-mngclaim-int-autoacdnt/claim-mngclaim-int-autoacdnt.component";
 
 describe("ClaimMngclaimIntAutostprComponent", () => {
   let component: ClaimMngclaimIntAutostprComponent;
@@ -13,7 +16,12 @@ describe("ClaimMngclaimIntAutostprComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ClaimMngclaimIntAutostprComponent],
+      declarations: [
+        ClaimMngclaimIntAutostprComponent,
+        ClaimMngclaimIntAutocontComponent,
+        ClaimMngclaimIntAutopsnlComponent,
+        ClaimMngclaimIntAutoacdntComponent,
+      ],
       providers: [InfoserviceServiceService, MessageService],
       imports: [SharedTestingModules, CdkStepperModule, ...TRANSLATE_MODULES],
     }).compileComponents();

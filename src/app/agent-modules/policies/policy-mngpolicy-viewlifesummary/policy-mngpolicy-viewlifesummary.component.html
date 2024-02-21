@@ -134,9 +134,9 @@
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-2" appearance="fill">
-            <mat-label class="color">{{
-              "mtrmonal_stats" | translate
-            }}</mat-label>
+            <mat-label class="color">
+              {{ "mtrmonal_stats" | translate }}
+            </mat-label>
             <input
               class="color"
               matInput
@@ -267,9 +267,9 @@
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-2" appearance="fill">
-            <mat-label class="color">{{
-              "mtrmonal_stats" | translate
-            }}</mat-label>
+            <mat-label class="color">
+              {{ "mtrmonal_stats" | translate }}
+            </mat-label>
             <input
               class="color"
               matInput
@@ -348,7 +348,6 @@
   <div class="row m-0 flex-fill">
     <div class="col-md-4">
       <signature-pad
-        (drawStart)="signPadDraw(signature)"
         #signature
         style="background-color: white"
         [options]="this.signaturePadOptions"></signature-pad>

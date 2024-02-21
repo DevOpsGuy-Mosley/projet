@@ -4,6 +4,7 @@ import { PoliciesComponent } from "./policies.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { TranslationService } from "&app/@core/utils";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { RouterTestingModule } from "@angular/router/testing";
 
 describe("PoliciesComponent", () => {
   let component: PoliciesComponent;
@@ -13,7 +14,11 @@ describe("PoliciesComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [PoliciesComponent],
       providers: [TranslationService],
-      imports: [HttpClientTestingModule, ...TRANSLATE_MODULES],
+      imports: [
+        HttpClientTestingModule,
+        RouterTestingModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

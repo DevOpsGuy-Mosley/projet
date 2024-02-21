@@ -10,6 +10,7 @@ import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
 import { BreakpointObserver } from "@angular/cdk/layout";
 import { TranslateService } from "@ngx-translate/core";
 import { NavbarServiceService } from "../services/navbar-service.service";
+import { BreadcrumbModule } from "primeng/breadcrumb";
 
 describe("HeaderbarComponent", () => {
   let component: HeaderbarComponent;
@@ -27,7 +28,7 @@ describe("HeaderbarComponent", () => {
         UserService,
         AuthService,
       ],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [SharedTestingModules, BreadcrumbModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

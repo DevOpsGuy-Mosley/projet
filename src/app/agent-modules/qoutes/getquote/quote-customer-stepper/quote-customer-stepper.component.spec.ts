@@ -5,6 +5,9 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatTableModule } from "@angular/material/table";
 
 describe("QuoteCustomerStepperComponent", () => {
   let component: QuoteCustomerStepperComponent;
@@ -17,6 +20,9 @@ describe("QuoteCustomerStepperComponent", () => {
         MatDialogModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatTableModule,
         ...TRANSLATE_MODULES,
       ],
     }).compileComponents();

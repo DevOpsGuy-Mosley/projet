@@ -3,6 +3,8 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteGetquoteComponent } from "./quote-getquote.component";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
 
 describe("QuoteGetquoteComponent", () => {
   let component: QuoteGetquoteComponent;
@@ -11,7 +13,12 @@ describe("QuoteGetquoteComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteGetquoteComponent],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [
+        SharedTestingModules,
+        MatFormFieldModule,
+        MatInputModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 

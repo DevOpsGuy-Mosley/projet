@@ -6,6 +6,7 @@ import { NavbarServiceService } from "../services/navbar-service.service";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { TokenStorageService } from "&app/@core/services";
+import { MatChipsModule } from "@angular/material/chips";
 
 describe("NavbarComponent", () => {
   let component: NavbarComponent;
@@ -14,7 +15,7 @@ describe("NavbarComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [NavbarComponent],
       providers: [NavbarServiceService, AuthService, TokenStorageService],
-      imports: [SharedTestingModules, ...TRANSLATE_MODULES],
+      imports: [SharedTestingModules, MatChipsModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

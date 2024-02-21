@@ -5,4 +5,6 @@ import { Component } from "@angular/core";
   templateUrl: "./product-benefits-azsolidas.component.html",
   styleUrls: ["./product-benefits-azsolidas.component.scss"],
 })
-export class ProductBenefitsAzsolidasComponent {}
+export class ProductBenefitsAzsolidasComponent {
+  data = [];
+}
