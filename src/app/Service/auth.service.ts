@@ -32,13 +32,11 @@ export class AuthService {
     typeAgent: "",
     codedp: "",
   };
-  private sujectUser = new BehaviorSubject<UserModule>(this.defaultUserValue);
-  private sujectIsLoggedIn = new BehaviorSubject<boolean>(false);
-  private sujectIsLoggedOut = new BehaviorSubject<boolean>(false);
 
+  private sujectUser = new BehaviorSubject<UserModule>(this.defaultUserValue);
   user$: Observable<UserModule> = this.sujectUser.asObservable();
-  isLoggedIn$: Observable<boolean> = this.sujectIsLoggedIn.asObservable();
-  isLoggedOut$: Observable<boolean> = this.sujectIsLoggedOut.asObservable();
+  isLoggedIn$: Observable<boolean>;
+  isLoggedOut$: Observable<boolean>;
 
   bPaymentflag = false;
 
@@ -62,19 +60,15 @@ export class AuthService {
     private userService: UserService,
     private router: Router,
   ) {
-    this.user$.pipe(
+    this.isLoggedIn$ = this.user$.pipe(
       map((user) => {
         const islogin =
           user.active !== "" && user.nameid !== "" && user.nameagent !== "";
-        this.sujectIsLoggedIn.next(islogin);
+        return islogin;
       }),
     );
 
-    this.isLoggedIn$.pipe(
-      map((isLogin) => {
-        this.sujectIsLoggedOut.next(!isLogin);
-      }),
-    );
+    this.isLoggedOut$ = this.isLoggedIn$.pipe(map((isLogin) => !isLogin));
 
     const user = this.userService.getUserInfos();
 

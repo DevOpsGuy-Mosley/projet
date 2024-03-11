@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
+    "target": "http://localhost:8000/",
     "secure": false
   }
 }
