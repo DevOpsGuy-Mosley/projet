@@ -20,27 +20,16 @@ import { TranslationService } from "src/app/@core/utils";
 })
 export class AgentLoginComponent implements OnInit {
   hideRequired = true;
-  hideform = false;
-  acthide = true;
-  loginResp: AgentLoginResp | undefined;
-
-  myFormLogin = this.formBuilder.group({
-    emailFormControl: ["", [Validators.required, Validators.email]],
-    phoneFormControl: [
-      "",
-      [Validators.required, Validators.pattern("^[0-9]*$")],
-    ],
-    otpFormControl: [""],
-  });
-  otperrorcolor = "";
+  isgenerateOTP = false;
   otpstatus = true;
+
+  loginResp: AgentLoginResp | undefined;
+  otperrorcolor = "";
   agentLoginReq: agentLoginReq = {
     emailID: "",
     phoneNumber: "",
     agnetCode: "",
   };
-
-  phoneno = "";
 
   validateOtpReq: ValidateOtpReq = {
     otpType: ContactInfoType.Email,
@@ -51,6 +40,12 @@ export class AgentLoginComponent implements OnInit {
     agnetCode: "",
   };
 
+  myFormLogin = this.formBuilder.group({
+    email: ["", [Validators.required, Validators.email]],
+    phone: ["", [Validators.required, Validators.pattern("[0-9]\\d{9}")]],
+    otp: [""],
+  });
+
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthService,
@@ -59,21 +54,25 @@ export class AgentLoginComponent implements OnInit {
     private translationService: TranslationService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.translationService.handleTranslation();
   }
 
-  ValidateOTP(otp: string) {
-    this.validateOtpReq.otp = otp;
-    this.validateOtpReq.agentID = 0;
-    this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
-    this.validateOtpReq.phoneNumber = this.phoneno.toString();
-    this.validateOtpReq.agnetCode = this.loginResp?.agentDtls.codedp as string;
+  ValidateOTP() {
+    const { email, phone, otp } = this.myFormLogin.value;
 
-    this.myFormLogin
-      .get("otpFormControl")
-      ?.removeValidators([Validators.required]);
-    this.myFormLogin.updateValueAndValidity();
+    this.validateOtpReq = {
+      emailID: email,
+      agentID: 0,
+      phoneNumber: phone,
+      otp: otp,
+      otpType: ContactInfoType.Email,
+      agnetCode: this.loginResp?.agentDtls.codedp as string,
+    };
+
+    console.log("validateOtpReq", this.validateOtpReq);
+    console.log("myFormLogin", this.myFormLogin.value);
+    console.log("myFormLogin", this.myFormLogin.valid);
 
     if (this.myFormLogin.valid) {
       this.authService.ValidateOTP(this.validateOtpReq).subscribe({
@@ -99,15 +98,20 @@ export class AgentLoginComponent implements OnInit {
 
   async generateOTP() {
     if (this.myFormLogin.valid) {
-      this.agentLoginReq.emailID = this.myFormLogin.value.emailFormControl;
-      this.phoneno = this.myFormLogin.value.phoneFormControl;
-      this.agentLoginReq.phoneNumber = this.phoneno.toString();
+      this.agentLoginReq.emailID = this.myFormLogin.value.email;
+      this.agentLoginReq.phoneNumber = this.myFormLogin.value.phone;
+
       (await this.authService.agentLogin(this.agentLoginReq)).subscribe({
         next: (data: AgentLoginResp) => {
           this.loginResp = data;
           if (this.loginResp.registerd) {
-            this.hideform = !this.hideform;
-            this.acthide = !this.acthide;
+            this.isgenerateOTP = true;
+            this.myFormLogin
+              .get("otp")
+              ?.setValidators([
+                Validators.required,
+                Validators.pattern("[0-9]\\d{5}"),
+              ]);
           }
         },
 
@@ -129,5 +133,46 @@ export class AgentLoginComponent implements OnInit {
       summary: summary,
       detail: detail,
     });
+  }
+
+  get emailErrors() {
+    const field = this.myFormLogin.get("email");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "email_required";
+      } else if (field.errors?.["email"]) {
+        return "emailvalide_warning";
+      }
+    }
+    return;
+  }
+
+  get phoneErrors() {
+    const field = this.myFormLogin.get("phone");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field?.errors?.["pattern"]) {
+        return "phone_number_warning";
+      }
+    }
+    return;
+  }
+
+  get otpErrors(): string | undefined {
+    const field = this.myFormLogin.get("otp");
+    const errors = field?.errors;
+    if (errors) {
+      if (errors["required"]) {
+        return "req_field";
+      } else if (errors["pattern"]) {
+        return "entr_otp_mail";
+      }
+    } else if (field?.touched || field?.dirty) {
+      if (errors && errors["required"]) {
+        return "req_field";
+      }
+    }
+    return undefined;
   }
 }
