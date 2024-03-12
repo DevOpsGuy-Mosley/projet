@@ -1,16 +1,15 @@
-<p-toast position="top-center" key="tc"></p-toast>
-<app-agent-login-headerbar></app-agent-login-headerbar>
-<div style="margin-top: 15px"></div>
-<div style="overflow: hidden">
-  <div class="header">
-    <div class="row m-0 flex-fill" style="justify-content: center">
-      {{ "agent_portal_login" | translate }}
+<div class="body-login">
+  <p-toast position="top-center" key="tc"></p-toast>
+  <app-agent-login-headerbar></app-agent-login-headerbar>
+  <div class="login-container">
+    <div class="header">
+      <div class="row m-0 flex-fill" style="justify-content: center">
+        {{ "agent_portal_login" | translate }}
+      </div>
     </div>
-  </div>
-  <div class="row" style="justify-content: center">
-    <mat-card class="login-form mat-elevation-z5">
-      <mat-card-content>
-        <div style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+    <div class="row justify-content-center">
+      <mat-card class="mat-elevation-z5">
+        <mat-card-content>
           <div class="row m-0 flex-fill">
             <h1 class="heading">{{ "login" | translate }}</h1>
           </div>
@@ -18,10 +17,8 @@
             <p class="sub_heading">{{ "enter_phone_mail" | translate }}</p>
           </div>
 
-          <form [formGroup]="myFormLogin" (ngSubmit)="(myFormLogin.valid)">
-            <div
-              class="row m-0 flex-fill"
-              style="background-color: transparent">
+          <form [formGroup]="myFormLogin">
+            <div class="row m-0 flex-fill">
               <mat-form-field
                 appearance="fill"
                 [hideRequiredMarker]="hideRequired">
@@ -37,9 +34,7 @@
               </mat-form-field>
             </div>
 
-            <div
-              class="row m-0 flex-fill"
-              style="background-color: transparent">
+            <div class="row m-0 flex-fill">
               <mat-form-field
                 appearance="fill"
                 [hideRequiredMarker]="hideRequired">
@@ -56,21 +51,16 @@
               </mat-form-field>
             </div>
 
-            <div
-              class="row m-0 flex-fill"
-              style="background-color: transparent">
+            <div class="row m-0 flex-fill">
               <button
                 mat-flat-button
                 class="genbtn"
                 type="submit"
-                (click)="generate()">
+                (click)="generateOTP()">
                 {{ "gen_otp" | translate }}
               </button>
             </div>
-            <div
-              class="row m-0 flex-fill"
-              style="background-color: transparent"
-              *ngIf="acthide">
+            <div class="row m-0 flex-fill" *ngIf="acthide">
               <button
                 class="actbtn"
                 mat-button
@@ -86,9 +76,7 @@
                 <p class="sub_heading">{{ "enter_otp_recvd" | translate }}</p>
               </div>
 
-              <div
-                class="row m-0 flex-fill"
-                style="background-color: transparent">
+              <div class="row m-0 flex-fill">
                 <mat-form-field
                   appearance="fill"
                   [hideRequiredMarker]="hideRequired">
@@ -99,7 +87,7 @@
                     type="password"
                     placeholder="{{ 'type_here' | translate }}"
                     formControlName="otpFormControl"
-                    (keydown.enter)="login(OtpInput.value)" />
+                    (keydown.enter)="ValidateOTP(OtpInput.value)" />
                   <mat-error *ngIf="myFormLogin.invalid">
                     {{ "req_field" | translate }}
                   </mat-error>
@@ -111,21 +99,19 @@
                 </mat-hint>
               </div>
 
-              <div
-                class="row m-0 flex-fill"
-                style="background-color: transparent">
+              <div class="row m-0 flex-fill">
                 <button
                   mat-flat-button
-                  type="button"
-                  (click)="login(OtpInput.value)"
+                  type="submit"
+                  (click)="ValidateOTP(OtpInput.value)"
                   class="genbtn">
                   {{ "login" | translate }}
                 </button>
               </div>
             </div>
           </form>
-        </div>
-      </mat-card-content>
-    </mat-card>
+        </mat-card-content>
+      </mat-card>
+    </div>
   </div>
 </div>

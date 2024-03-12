@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { FormBuilder, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 import {
   agentLoginReq,
@@ -25,12 +25,12 @@ export class AgentLoginComponent implements OnInit {
   loginResp: AgentLoginResp | undefined;
 
   myFormLogin = this.formBuilder.group({
-    emailFormControl: new FormControl("", [
-      Validators.required,
-      Validators.email,
-    ]),
-    phoneFormControl: new FormControl("", [Validators.required]),
-    otpFormControl: new FormControl(""),
+    emailFormControl: ["", [Validators.required, Validators.email]],
+    phoneFormControl: [
+      "",
+      [Validators.required, Validators.pattern("^[0-9]*$")],
+    ],
+    otpFormControl: [""],
   });
   otperrorcolor = "";
   otpstatus = true;
@@ -61,59 +61,44 @@ export class AgentLoginComponent implements OnInit {
 
   ngOnInit(): void {
     this.translationService.handleTranslation();
-    this.myFormLogin
-      .get("emailFormControl")
-      ?.setValidators([Validators.required, Validators.email]);
-    this.myFormLogin
-      .get("phoneFormControl")
-      ?.setValidators([Validators.required]);
-    this.myFormLogin
-      .get("otpFormControl")
-      ?.removeValidators([Validators.required]);
-    this.myFormLogin.updateValueAndValidity();
   }
 
-  login(otp: string) {
+  ValidateOTP(otp: string) {
     this.validateOtpReq.otp = otp;
     this.validateOtpReq.agentID = 0;
     this.validateOtpReq.emailID = this.myFormLogin.value.emailFormControl;
     this.validateOtpReq.phoneNumber = this.phoneno.toString();
     this.validateOtpReq.agnetCode = this.loginResp?.agentDtls.codedp as string;
 
-    this.authService.ValidateOTP(this.validateOtpReq).subscribe({
-      next: (validateOtpResp: ValidateOtpResp) => {
-        const { apiStatus, otpStatus, token } = validateOtpResp;
+    this.myFormLogin
+      .get("otpFormControl")
+      ?.removeValidators([Validators.required]);
+    this.myFormLogin.updateValueAndValidity();
 
-        if (apiStatus && otpStatus && !!token) {
-          this.otperrorcolor = "black";
+    if (this.myFormLogin.valid) {
+      this.authService.ValidateOTP(this.validateOtpReq).subscribe({
+        next: (validateOtpResp: ValidateOtpResp) => {
+          const { apiStatus, otpStatus, token } = validateOtpResp;
+          if (apiStatus && otpStatus && !!token) {
+            this.otperrorcolor = "black";
 
-          this.authService.setGuardFlagPayment(
-            this.loginResp?.paymentFlag as boolean,
-          );
-          this.router.navigate(["/Dashboard"]);
-        } else {
+            this.authService.setGuardFlagPayment(
+              this.loginResp?.paymentFlag as boolean,
+            );
+            this.router.navigate(["/Dashboard"]);
+          } else {
+            this.otperrorcolor = "red";
+          }
+        },
+        error: () => {
           this.otperrorcolor = "red";
-        }
-      },
-      error: () => {
-        this.otperrorcolor = "red";
-      },
-    });
+        },
+      });
+    }
   }
 
-  async generate() {
+  async generateOTP() {
     if (this.myFormLogin.valid) {
-      this.myFormLogin
-        .get("emailFormControl")
-        ?.setValidators([Validators.required, Validators.email]);
-      this.myFormLogin
-        .get("phoneFormControl")
-        ?.setValidators([Validators.required, Validators.pattern("^[0-9]*$")]);
-      this.myFormLogin
-        .get("otpFormControl")
-        ?.removeValidators([Validators.required]);
-
-      this.myFormLogin.updateValueAndValidity();
       this.agentLoginReq.emailID = this.myFormLogin.value.emailFormControl;
       this.phoneno = this.myFormLogin.value.phoneFormControl;
       this.agentLoginReq.phoneNumber = this.phoneno.toString();
