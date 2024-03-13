@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, Validators } from "@angular/forms";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 import {
   agentLoginReq,
@@ -40,7 +40,7 @@ export class AgentLoginComponent implements OnInit {
     agnetCode: "",
   };
 
-  myFormLogin = this.formBuilder.group({
+  myFormLogin: FormGroup = this.formBuilder.group({
     email: ["", [Validators.required, Validators.email]],
     phone: ["", [Validators.required, Validators.pattern("[0-9]\\d{9}")]],
     otp: [""],
@@ -69,10 +69,6 @@ export class AgentLoginComponent implements OnInit {
       otpType: ContactInfoType.Email,
       agnetCode: this.loginResp?.agentDtls.codedp as string,
     };
-
-    console.log("validateOtpReq", this.validateOtpReq);
-    console.log("myFormLogin", this.myFormLogin.value);
-    console.log("myFormLogin", this.myFormLogin.valid);
 
     if (this.myFormLogin.valid) {
       this.authService.ValidateOTP(this.validateOtpReq).subscribe({
