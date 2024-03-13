@@ -46,6 +46,7 @@ export class AgentLoginComponent implements OnInit {
     otp: [""],
   });
 
+  warningMessage = "";
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthService,
@@ -85,8 +86,13 @@ export class AgentLoginComponent implements OnInit {
             this.otperrorcolor = "red";
           }
         },
-        error: () => {
+        error: (err) => {
           this.otperrorcolor = "red";
+          this.translateErrorsMessage("validate_otp_warning");
+
+          if (err.status === 400) {
+            this.showTopCenter("warn", "Avertissement", this.warningMessage);
+          }
         },
       });
     }
@@ -112,16 +118,18 @@ export class AgentLoginComponent implements OnInit {
         },
 
         error: () => {
-          this.showTopCenter(
-            "warn",
-            "Avertissement",
-            "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter",
-          );
+          this.translateErrorsMessage("generate_otp_warning");
+          this.showTopCenter("warn", "Avertissement", this.warningMessage);
         },
       });
     }
   }
 
+  translateErrorsMessage(value: string) {
+    this.translationService.handleTranslateMessage(value).subscribe((value) => {
+      this.warningMessage = value;
+    });
+  }
   showTopCenter(severity = "info", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",

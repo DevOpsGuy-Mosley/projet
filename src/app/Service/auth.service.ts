@@ -1,6 +1,4 @@
-import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { environment } from "src/environments/environment";
 import {
   agentLoginReq,
   AgentActivateResp,
@@ -53,7 +51,6 @@ export class AuthService {
   };
 
   constructor(
-    private http: HttpClient,
     private apiService: ApiService,
     private tokenStorageService: TokenStorageService,
     private cookieService: CookieService,
@@ -77,22 +74,25 @@ export class AuthService {
     }
   }
 
-  async agentVerifyProfile(vlue: agentLoginReq) {
-    const urls = environment.serverUrl + "api/Auth/agentVerifyProfile";
-    const response = this.http.post<AgentActivateResp>(urls, vlue);
-    return response;
+  async agentVerifyProfile(value: agentLoginReq) {
+    return this.apiService._post<agentLoginReq, AgentActivateResp>(
+      `${this.authEndpoint}/agentVerifyProfile`,
+      value,
+    );
   }
 
-  async agentActivateProfile(vlue: agentLoginReq) {
-    const urls = environment.serverUrl + "api/Auth/agentActivateProfile";
-    const response = this.http.post<AgentActivateResp>(urls, vlue);
-    return response;
+  async agentActivateProfile(value: agentLoginReq) {
+    return this.apiService._post<agentLoginReq, AgentActivateResp>(
+      `${this.authEndpoint}/agentActivateProfile`,
+      value,
+    );
   }
 
-  async generateOTP(vlue: GenerateOTPInfo) {
-    const urls = environment.serverUrl + "api/Auth/generateOTP";
-    const response = this.http.post<AgentActivateResp>(urls, vlue);
-    return response;
+  generateOTP(value: GenerateOTPInfo) {
+    return this.apiService._post<GenerateOTPInfo, AgentActivateResp>(
+      `${this.authEndpoint}/generateOTP`,
+      value,
+    );
   }
 
   ValidateOTP(value: ValidateOtpReq) {
@@ -116,10 +116,11 @@ export class AuthService {
       );
   }
 
-  async agentLogin(vlue: agentLoginReq) {
-    const urls = environment.serverUrl + "api/Auth/agentLogin";
-    const response = this.http.post<AgentLoginResp>(urls, vlue);
-    return response;
+  agentLogin(value: agentLoginReq) {
+    return this.apiService._post<agentLoginReq, AgentLoginResp>(
+      `${this.authEndpoint}/agentLogin`,
+      value,
+    );
   }
 
   setrepresentativeAgentDetails(

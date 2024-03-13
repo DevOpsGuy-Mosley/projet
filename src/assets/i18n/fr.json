@@ -1165,5 +1165,7 @@
   "error_400_massage": "La page que vous recherchez n'est pas ici.",
   "home_page": "Accueil",
   "BuyQuotesRetraite": "AZ ASSUR RETRAITE",
-  "percent_required": "Veuillez saisir le pourcentage inferieur ou egale à "
+  "percent_required": "Veuillez saisir le pourcentage inferieur ou egale à ",
+  "validate_otp_warning": "Veuillez vous assurer que votre OTP est valide!",
+  "generate_otp_warning": "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter"
 }
