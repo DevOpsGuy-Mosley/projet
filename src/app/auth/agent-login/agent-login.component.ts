@@ -20,7 +20,7 @@ import { TranslationService } from "src/app/@core/utils";
 })
 export class AgentLoginComponent implements OnInit {
   hideRequired = true;
-  isgenerateOTP = false;
+  isgeneratedOTP = false;
   otpstatus = true;
 
   loginResp: AgentLoginResp | undefined;
@@ -107,7 +107,7 @@ export class AgentLoginComponent implements OnInit {
         next: (data: AgentLoginResp) => {
           this.loginResp = data;
           if (this.loginResp.registerd) {
-            this.isgenerateOTP = true;
+            this.isgeneratedOTP = true;
             this.myFormLogin
               .get("otp")
               ?.setValidators([
@@ -139,15 +139,19 @@ export class AgentLoginComponent implements OnInit {
     });
   }
 
-  get emailErrors() {
+  get emailErrors(): string | undefined {
     const field = this.myFormLogin.get("email");
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
+
+    if (field?.errors) {
+      if (field.errors.required && (field.touched || field.dirty)) {
         return "email_required";
-      } else if (field.errors?.["email"]) {
+      } else if (field.errors.email && (field.touched || field.dirty)) {
         return "emailvalide_warning";
+      } else if (!field.touched || !field.dirty) {
+        return "email_required";
       }
     }
+
     return;
   }
 
@@ -159,6 +163,8 @@ export class AgentLoginComponent implements OnInit {
       } else if (field?.errors?.["pattern"]) {
         return "phone_number_warning";
       }
+    } else if (field?.errors && (!field.touched || !field.dirty)) {
+      return "email_required";
     }
     return;
   }
@@ -166,15 +172,11 @@ export class AgentLoginComponent implements OnInit {
   get otpErrors(): string | undefined {
     const field = this.myFormLogin.get("otp");
     const errors = field?.errors;
-    if (errors) {
+    if (errors && (field.touched || field.dirty)) {
       if (errors["required"]) {
         return "req_field";
       } else if (errors["pattern"]) {
         return "entr_otp_mail";
-      }
-    } else if (field?.touched || field?.dirty) {
-      if (errors && errors["required"]) {
-        return "req_field";
       }
     }
     return undefined;

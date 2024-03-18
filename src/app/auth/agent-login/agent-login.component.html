@@ -55,12 +55,12 @@
               <button
                 mat-flat-button
                 class="genbtn"
-                type="button"
+                type="{{ isgeneratedOTP ? 'button' : 'submit' }}"
                 (click)="generateOTP()">
                 {{ "gen_otp" | translate }}
               </button>
             </div>
-            <div class="row m-0 flex-fill" *ngIf="!isgenerateOTP">
+            <div class="row m-0 flex-fill" *ngIf="!isgeneratedOTP">
               <button
                 class="actbtn"
                 mat-button
@@ -71,7 +71,7 @@
 
             <div style="margin-top: 15px"></div>
 
-            <div *ngIf="isgenerateOTP">
+            <div *ngIf="isgeneratedOTP">
               <div class="row m-0 flex-fill">
                 <p class="sub_heading">{{ "enter_otp_recvd" | translate }}</p>
               </div>
