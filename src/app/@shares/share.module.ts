@@ -49,6 +49,7 @@ import { ThousandsSeparatorDirective } from "&app/@core/directives/thousands-sep
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { Error400PagesComponent } from "./components/error400-pages/error400-pages.component";
 import { FootersComponent } from "./components/footers/footers.component";
+import { LoadersComponent } from "./components/loaders/loaders.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -115,11 +116,7 @@ const COMPONENTS_MODULES = [
   ThousandsSeparatorDirective,
   Error400PagesComponent,
   FootersComponent,
-  // NavbarComponent,
-  // HeaderbarComponent,
-  // DlgCommonPaymentComponent,
-  // DlgCommonPaymentStatusComponent,
-  // DlgCommonPaymentFailerstatusComponent,
+  LoadersComponent,
 ];
 
 @NgModule({

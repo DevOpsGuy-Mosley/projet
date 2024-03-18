@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteApaViewquoteComponent } from "./quote-getquote-apa-viewquote.component";
 import { UserService } from "&app/@core/services/user-service";
-import { CustomerShareService, SharedTestingModules } from "&app/@shares";
+import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
 import { CurrencyPipe } from "@angular/common";

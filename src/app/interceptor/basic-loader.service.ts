@@ -1,10 +1,14 @@
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, Observable } from "rxjs";
+import { BehaviorSubject } from "rxjs";
 
 @Injectable({
   providedIn: "root",
 })
 export class BasicLoaderService {
-  sujectLoader = new BehaviorSubject<boolean>(false);
-  isLoading: Observable<boolean> = this.sujectLoader.asObservable();
+  private isLoadingSubject = new BehaviorSubject<boolean>(false);
+  isLoading$ = this.isLoadingSubject.asObservable();
+
+  handleLoader(isLoading: boolean) {
+    this.isLoadingSubject.next(isLoading);
+  }
 }
