@@ -315,7 +315,6 @@
   "mnth": "mois",
   "mnths": "mois",
   "over": "Plus de",
-
   "to": "à",
 
   "search_quote": "Rechercher un devis",
@@ -1168,5 +1167,18 @@
   "percent_required": "Veuillez saisir le pourcentage inferieur ou egale à ",
   "validate_otp_warning": "Veuillez vous assurer que votre OTP est valide!",
   "generate_otp_warning": "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter",
-  "No_products_available": "--Aucun produit disponible--"
+  "No_products_available": "--Aucun produit disponible--",
+  "Interested": "Intéressé",
+  "Waiting": "En attente",
+  "Reflecting": "Réflexion",
+  "Abandoned": "Abandonné",
+  "NotInterested": "Pas intéressé",
+  "Lead Converted": "Prospect converti",
+  "Email_ID": "ID E-mail",
+  "Date_for_Contact": "Date de contact",
+  "Time_for_Contact": "L'heure du contact",
+  "Product_Interested": "Produit intéressé",
+  "FirstName": "Nom",
+  "LastName": "Prénom",
+  "Phone_No": "Numero de telephone"
 }

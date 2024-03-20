@@ -17,7 +17,7 @@ import { LeadsUploadleadComponent } from "./leads-uploadlead/leads-uploadlead.co
 import { LeadsViewleadComponent } from "./leads-viewlead/leads-viewlead.component";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
-import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
+import { StatusClass } from "&app/@core/utils/hanndle-status-class";
 
 @Component({
   selector: "app-leads",
@@ -41,8 +41,8 @@ export class LeadsComponent implements OnInit {
   getAllleadResp: GetAllleadResp;
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
-
-  leadsAllnewList: LeadsModels[] = LEADS_LIST;
+  statusClassValue = "";
+  leadsAllnewList: LeadsModels[] = [];
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(""),
@@ -57,7 +57,7 @@ export class LeadsComponent implements OnInit {
     private userService: UserService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.translationService.handleTranslation();
     this.agentDtls = this.userService.getUserInfos();
     this.getLeadsList();
@@ -173,5 +173,12 @@ export class LeadsComponent implements OnInit {
         }
       });
     });
+  }
+
+  getStatusClass(status: string) {
+    const { statusClassValue } = StatusClass(status);
+
+    this.statusClassValue = statusClassValue;
+    return statusClassValue;
   }
 }
