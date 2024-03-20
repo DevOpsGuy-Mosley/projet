@@ -97,7 +97,10 @@ export class LeadsAddleadComponent implements OnInit {
       .pipe(takeUntil(this.unsubscribe))
       .subscribe((products) => {
         const { funeral, saving } = products.directProducts;
-        this.productsList = [...funeral, ...saving];
+        const productsValues = [...funeral, ...saving];
+        this.productsList = productsValues.filter(
+          (data) => data.productName !== "",
+        );
       });
   }
 

@@ -1167,5 +1167,6 @@
   "BuyQuotesRetraite": "AZ ASSUR RETRAITE",
   "percent_required": "Veuillez saisir le pourcentage inferieur ou egale à ",
   "validate_otp_warning": "Veuillez vous assurer que votre OTP est valide!",
-  "generate_otp_warning": "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter"
+  "generate_otp_warning": "Veuillez vous assurer que votre profil est activer ou existe avant de vous connecter",
+  "No_products_available": "--Aucun produit disponible--"
 }

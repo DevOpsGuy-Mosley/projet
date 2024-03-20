@@ -54,12 +54,12 @@
         matNativeControl
         formControlName="ddnGender"
         required>
-        <mat-option class="list_style" value="Female">{{
-          "female" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Male">{{
-          "male" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Female">
+          {{ "female" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Male">
+          {{ "male" | translate }}</mat-option
+        >
       </mat-select>
       <mat-error
         *ngIf="
@@ -99,9 +99,7 @@
         type="email"
         formControlName="txtmail"
         required />
-      <mat-error *ngIf="emailErrors">
-        {{ emailErrors | translate }}
-      </mat-error>
+      <mat-error *ngIf="emailErrors"> {{ emailErrors | translate }} </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
@@ -243,15 +241,15 @@
         class="list_style"
         matNativeControl
         formControlName="ddnMaritalStatus">
-        <mat-option class="list_style" value="Single">{{
-          "single" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Married">{{
-          "married" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Divorced">{{
-          "divorced" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Single">
+          {{ "single" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Married">
+          {{ "married" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Divorced"
+          >{{ "divorced" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -307,12 +305,12 @@
         matNativeControl
         (ngModelChange)="otherInsurerSelection(otherinsurer.value)"
         formControlName="txtOtherInsurer">
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -327,6 +325,9 @@
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
       <mat-select class="list_style" formControlName="ddnProduct1">
+        <mat-option *ngIf="productsList.length === 0"
+          >{{ "No_products_available" | translate }}
+        </mat-option>
         <mat-option
           class="list_style"
           *ngFor="let product of productsList; trackBy: leadTrackBy"
@@ -346,10 +347,15 @@
       </mat-datepicker-toggle>
       <mat-select class="list_style" formControlName="ddnProduct2">
         <mat-option
+          *ngIf="productsList.length === 0"
+          class="d-flex align-items-center"
+          >{{ "No_products_available" | translate }}
+        </mat-option>
+        <mat-option
           class="list_style"
           *ngFor="let product of productsList; trackBy: leadTrackBy"
-          [value]="product.productName"
-          >{{ product.productName }}</mat-option
+          [value]="product.productName">
+          {{ product.productName }}</mat-option
         >
       </mat-select>
     </mat-form-field>
@@ -363,6 +369,9 @@
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
       <mat-select class="list_style" formControlName="ddnProduct3">
+        <mat-option *ngIf="productsList.length === 0">
+          {{ "No_products_available" | translate }}
+        </mat-option>
         <mat-option
           class="list_style"
           *ngFor="let product of productsList; trackBy: leadTrackBy"
@@ -419,9 +428,12 @@
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
       <mat-select class="list_style" formControlName="ddnProductOtherInsurer">
-        <mat-label style="margin-left: 1em; margin-top: 1em">{{
-          "individual" | translate
-        }}</mat-label>
+        <mat-label style="margin-left: 1em; margin-top: 1em"
+          >{{ "individual" | translate }}
+        </mat-label>
+        <mat-option *ngIf="productsList.length === 0">
+          {{ "No_products_available" | translate }}
+        </mat-option>
         <mat-option
           class="list_style"
           *ngFor="let product of productsList; trackBy: leadTrackBy"
