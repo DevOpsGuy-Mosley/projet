@@ -137,6 +137,7 @@ export class LeadsComponent implements OnInit {
   addLead() {
     const dialogRef = this.dialog.open(LeadsAddleadComponent, {
       width: "100%",
+      disableClose: true,
     });
 
     dialogRef.afterClosed().subscribe(() => {
@@ -154,6 +155,7 @@ export class LeadsComponent implements OnInit {
   uploaddLead() {
     this.dialog.open(LeadsUploadleadComponent, {
       width: "40%",
+      disableClose: true,
     });
   }
 
@@ -162,6 +164,7 @@ export class LeadsComponent implements OnInit {
     this.leadsservice.setLeadID(leadID);
     const dialogRef = this.dialog.open(LeadsViewleadComponent, {
       width: "100%",
+      disableClose: true,
     });
 
     dialogRef.afterClosed().subscribe(() => {

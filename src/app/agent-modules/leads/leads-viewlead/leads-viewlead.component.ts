@@ -233,7 +233,9 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
         this.leadSendOtpResp = data;
         this.isSubmitedQuoteCreationLoading = false;
         if (this.leadSendOtpResp.apistatus) {
-          this.dialog.open(LeadsOtpPopupComponent);
+          this.dialog.open(LeadsOtpPopupComponent, {
+            disableClose: true,
+          });
           this.dialogRef.close(LeadsViewleadComponent);
         }
       },
