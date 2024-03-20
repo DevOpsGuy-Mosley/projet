@@ -493,7 +493,12 @@
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <button mat-flat-button class="cancelbtn" type="reset" (click)="cancel()">
+    <button
+      mat-flat-button
+      class="cancelbtn"
+      type="reset"
+      [disabled]="isSubmitedQuoteCreationLoading || isSubmitedLoading"
+      (click)="cancel()">
       {{ "cancel" | translate }}
     </button>
     <button
@@ -501,14 +506,22 @@
       class="submitbtn_1"
       [class.spinner]="isSubmitedQuoteCreationLoading"
       (click)="handleCreateQuote()"
-      [disabled]="leadUpdateForm.invalid">
+      [disabled]="
+        leadUpdateForm.invalid ||
+        isSubmitedQuoteCreationLoading ||
+        isSubmitedLoading
+      ">
       {{ "create_quot" | translate }}
     </button>
     <button
       mat-flat-button
       class="submitbtn"
       [class.spinner]="isSubmitedLoading"
-      [disabled]="leadUpdateForm.invalid"
+      [disabled]="
+        leadUpdateForm.invalid ||
+        isSubmitedQuoteCreationLoading ||
+        isSubmitedLoading
+      "
       (click)="handleUpdateLead()">
       {{ "update" | translate }}
     </button>

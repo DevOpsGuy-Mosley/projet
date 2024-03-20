@@ -476,7 +476,12 @@
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <button (click)="onCancel()" type="reset" mat-flat-button class="cancelbtn">
+    <button
+      (click)="onCancel()"
+      type="reset"
+      [disabled]="isSubmitedLoading"
+      mat-flat-button
+      class="cancelbtn">
       {{ "cancel" | translate }}
     </button>
     <button
