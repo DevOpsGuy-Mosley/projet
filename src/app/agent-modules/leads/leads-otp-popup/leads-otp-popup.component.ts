@@ -37,6 +37,7 @@ export class LeadsOtpPopupComponent {
   myFormOTP = this.formBuilder.group({
     otpFormControl: new FormControl("", [Validators.required]),
   });
+  isSubmitedLoading = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -57,7 +58,6 @@ export class LeadsOtpPopupComponent {
     this.leadValidateOtpInfoReq.leadID = this.leadsservice.getLeadID();
     this.leadValidateOtpInfoReq.phoneNumber = this.leadsservice.getphoneno();
     this.leadValidateOtpInfoReq.oTP = this.myFormOTP.value.otpFormControl;
-
     (
       await this.leadsservice.ValidateLeadMobileOtp(this.leadValidateOtpInfoReq)
     ).subscribe({
@@ -75,6 +75,7 @@ export class LeadsOtpPopupComponent {
 
               if (this.leadConvertInfoResp.apistatus) {
                 sessionStorage.setItem("getquotecustomeremail", this.email);
+                this.disable = false;
                 this.CustomerService.setnavigatio("lead");
                 this.CustomerService.setLeadDob(this.leadConvertInfoResp.dob);
                 this.dialogRef.close(LeadsOtpPopupComponent);

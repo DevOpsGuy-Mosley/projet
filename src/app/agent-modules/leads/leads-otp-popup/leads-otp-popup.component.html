@@ -1,15 +1,14 @@
-<div style="margin-top: 15px"></div>
-<div>
+<div class="body-leads-otp-popup">
   <div>
-    <h4 class="otpheader">{{ "enter_otp" | translate }}</h4>
+    <div>
+      <h4 class="otpheader">{{ "enter_otp" | translate }}</h4>
+    </div>
+    <div>
+      <p class="otpsubheader">{{ "otp_subhead" | translate }}</p>
+    </div>
   </div>
-  <div>
-    <p class="otpsubheader">{{ "otp_subhead" | translate }}</p>
-  </div>
-</div>
 
-<form [formGroup]="myFormOTP" (ngSubmit)="onClickConfirm()">
-  <div style="margin-left: 1.7em">
+  <form [formGroup]="myFormOTP" (ngSubmit)="onClickConfirm()">
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
         class="col-md-4"
@@ -27,22 +26,30 @@
         </mat-error>
       </mat-form-field>
     </div>
-  </div>
 
-  <mat-label *ngIf="this.wrongotp"
-    ><p class="wrongotp">{{ "wrong" | translate }} OTP</p></mat-label
-  >
+    <mat-label *ngIf="this.wrongotp"
+      ><p class="wrongotp">{{ "wrong" | translate }} OTP</p></mat-label
+    >
 
-  <div class="row m-0 flex-fill justify-content-end">
-    <a mat-flat-button class="cancelbtn" type="button" (click)="onCancel()">{{
-      "cancel" | translate
-    }}</a>
-    <button
-      mat-flat-button
-      class="confirmbtn"
-      type="submit"
-      [disabled]="disable">
-      {{ "confirm" | translate }}
-    </button>
-  </div>
-</form>
+    <div class="row m-0 flex-fill justify-content-end">
+      <button
+        class="cancelbtn"
+        mat-stroked-button
+        color="primary"
+        [disabled]="disable"
+        type="button"
+        (click)="onCancel()">
+        {{ "cancel" | translate }}
+      </button>
+      <button
+        mat-button
+        color="primary"
+        class="confirmbtn"
+        type="submit"
+        [class.spinner]="disable"
+        [disabled]="myFormOTP.invalid">
+        {{ "confirm" | translate }}
+      </button>
+    </div>
+  </form>
+</div>
