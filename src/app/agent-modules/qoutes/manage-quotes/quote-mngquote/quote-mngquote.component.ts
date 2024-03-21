@@ -48,6 +48,7 @@ import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
+import { AMOUN_TO_CLOSE_SUBSCRIPTION } from "&app/@shares/constants";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -207,13 +208,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       });
   }
 
-  handleDisplayBuy(quoteDetailsList: {
-    productName: string;
-    guaranteedCapital: number;
-  }): string {
-    return this.handleBuyClickCondition(quoteDetailsList) ? "conclude" : "buy";
-  }
-
   onBuy(quoteBuyData: QuoteBuyData) {
     const conditionData = {
       productName: quoteBuyData.productName,
@@ -232,11 +226,10 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     guaranteedCapital: number;
   }): boolean {
     const { productName, guaranteedCapital } = quoteDetailsList;
-    const amountToClose = 3000000;
     const guaranteedCapitalToNumber = Number(guaranteedCapital);
     return (
       productName.toUpperCase() === ProductName.AZ_ASSURE_PROTECT &&
-      guaranteedCapitalToNumber > amountToClose
+      guaranteedCapitalToNumber > AMOUN_TO_CLOSE_SUBSCRIPTION
     );
   }
 
@@ -359,7 +352,17 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     switch (productCode) {
       case ProductCode.AZ_ASSURE_PROTECT:
         this.quoteservice.setQuoteId(this.viewLifeQuotesReq.quoteid);
-        this.getCustomerDetail();
+        // this.getCustomerDetail();
+        this.router.navigate(
+          [PATH_QUOTES.buyQuoteProtecta(customerID.toString())],
+          {
+            queryParams: {
+              customerEmail: emailID ?? "",
+              quoteid: quoteID?.toString(),
+            },
+          },
+        );
+
         break;
 
       case ProductCode.AZ_ASSUR_SOLIDAS:
@@ -378,7 +381,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   }
 
   private handleProductCode(productCode: ProductCode): void {
-    this.handleLifeQuotesView(productCode);
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .pipe(take(1), takeUntil(this.unsubscribe))
@@ -484,23 +486,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       localStorage.setItem("QUOTE_DETAILS", JSON.stringify(data));
       this.router.navigate([path]);
     }
-  }
-
-  getCustomerDetail() {
-    this.router.navigate([PATH_QUOTES.buyQuoteProtecta]);
-    this.customerservice
-      .getCustomerDetails(this.customerReq)
-      .pipe(take(1), takeUntil(this.unsubscribe))
-      .subscribe((data: CustomerResp) => {
-        this.customerResp = data;
-        if (this.customerResp.apistatus) {
-          sessionStorage.setItem(
-            "buyprotecta",
-            JSON.stringify(this.customerResp),
-          );
-          this.handleViewProtectaQuotes();
-        }
-      });
   }
 
   handleViewProtectaQuotes() {

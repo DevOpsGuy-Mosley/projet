@@ -1,4 +1,3 @@
-import { ViewprotectaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import {
   Payment,
   LifeSubscriptionRequest,
@@ -7,7 +6,6 @@ import {
   GetPolicyContractnoLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DatePipe } from "@angular/common";
 import { Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -21,7 +19,6 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
   hideRequired = true;
   productcode: string;
   productCodeToNumber: number;
-  viewprotectaQuoteResp: ViewprotectaQuoteResp;
 
   payment: Payment = {
     paymentID: "",
@@ -76,14 +73,12 @@ export class QuoteMngquoteBuyProtectaContinfoComponent implements OnInit {
 
   constructor(
     private datepipe: DatePipe,
-    private quoteservice: QuoteServiceService,
     private quotebuyService: QuoteBuyServiceService,
   ) {}
 
   ngOnInit() {
     this.productCodeToNumber = Number(this.productcode);
-    this.viewprotectaQuoteResp =
-      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
+
     this.quoteManagerSteperForms?.get("contractInfoForms")?.patchValue({
       numAnualPremium: "",
       numGuranteedCapital: "",

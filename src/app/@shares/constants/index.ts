@@ -1,0 +1,48 @@
+import { IdentityDocuments, SelectValues } from "&app/agent-modules/models";
+
+export const AMOUN_TO_CLOSE_SUBSCRIPTION = 3000000;
+
+export const IDENTITY_DOCUMENTS: SelectValues[] = [
+  { label: "identiy_card", value: IdentityDocuments.IDENTITY_CARD },
+  {
+    label: "identity_certificate",
+    value: IdentityDocuments.IDENTITY_CERTIFICATE,
+  },
+  { label: "residence_permit", value: IdentityDocuments.RESIDENCE_PERMIT },
+  { label: "passport", value: IdentityDocuments.PASSPORT },
+  {
+    label: "social_security_card",
+    value: IdentityDocuments.SOCIAL_SECURITY_CARD,
+  },
+  {
+    label: "bank_identifier_BIC",
+    value: IdentityDocuments.BANK_IDENTIFIER_BIC,
+  },
+  { label: "DUNS_number", value: IdentityDocuments.DUNS_NUMBER },
+  {
+    label: "company_identification",
+    value: IdentityDocuments.COMPANY_IDENTIFICATION,
+  },
+  {
+    label: "National_supplier_ID",
+    value: IdentityDocuments.NATIONAL_SUPPELIER_ID,
+  },
+  {
+    label: "industrial_classification",
+    value: IdentityDocuments.INDUSTRIAL_CLASSIFICATION,
+  },
+  { label: "nace", value: IdentityDocuments.NACE },
+  { label: "National_tax_ID", value: IdentityDocuments.NATIONAL_TAX_ID },
+  { label: "legal_identity_ID", value: IdentityDocuments.LEGAL_IDENTITY_ID },
+  {
+    label: "International_maritime_organization",
+    value: IdentityDocuments.INTERNAL_MARITIME_ORG,
+  },
+  { label: "no_part", value: IdentityDocuments.NO_PART },
+  { label: "Other", value: IdentityDocuments.OTHER },
+  { label: "No_information", value: IdentityDocuments.NO_INFO },
+  {
+    label: "company_identification",
+    value: IdentityDocuments.COMPANY_IDENTIFICATION,
+  },
+];

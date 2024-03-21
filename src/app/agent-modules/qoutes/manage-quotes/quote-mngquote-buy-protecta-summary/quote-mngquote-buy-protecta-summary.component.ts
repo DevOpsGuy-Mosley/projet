@@ -51,6 +51,7 @@ import { UserService } from "&app/@core/services/user-service";
 })
 export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   @Input() quoteManagerSteperForms: FormGroup;
+  @Input() viewprotectaQuoteResp: ViewprotectaQuoteResp;
 
   @Output() EditEvent = new EventEmitter<number>();
   @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
@@ -151,8 +152,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     quoteid: "",
   };
 
-  viewprotectaQuoteResp: ViewprotectaQuoteResp;
-
   _signature = "";
 
   sign = false;
@@ -168,10 +167,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    if (this.quoteservice.getProtectaQuoteDetails()) {
-      this.viewprotectaQuoteResp =
-        this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
-    }
   }
 
   btnEditAgntInfo() {
@@ -334,8 +329,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.concludSubsLife.productCode = Number(
       sessionStorage.getItem("prodtcode") || "",
     );
-    this.quoteDetailsResp =
-      this.quoteservice.getQuoteDetails() as QuoteDetailsResp;
 
     if (this.signselection == "1") {
       const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
@@ -347,8 +340,6 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.getPolicyContractnoLifeReq = JSON.parse(
       this.quotebuyService.g_fnGetprotectabuyreq(),
     );
-    this.viewprotectaQuoteResp =
-      this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
 
     this.concludSubsLife.buypolicyDocuments.files =
       this.getPolicyContractnoLifeReq.buypolicyDocuments.files;

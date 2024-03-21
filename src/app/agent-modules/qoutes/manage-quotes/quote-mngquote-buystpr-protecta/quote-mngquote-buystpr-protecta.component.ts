@@ -1,12 +1,23 @@
-import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { CustomerResp, ViewprotectaQuoteResp } from "&app/agent-modules/models";
+import {
+  CustomerDS,
+  CustomerReq,
+  CustomerResp,
+  ProductName,
+  ViewLifeQuotesReq,
+  ViewprotectaQuoteResp,
+} from "&app/agent-modules/models";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
+import { ActivatedRoute } from "@angular/router";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { Subject, take, takeUntil } from "rxjs";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-protecta",
@@ -17,8 +28,8 @@ import { UserModule } from "&app/@shares";
 export class QuoteMngquoteBuystprProtectaComponent
   implements OnInit, OnDestroy
 {
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
   @ViewChild("stepper") myStepper: MatStepper;
-
   selectedIndex = 0;
   agentinfo = false;
   checkaccpt = false;
@@ -27,13 +38,22 @@ export class QuoteMngquoteBuystprProtectaComponent
   selectbeneficiary = true;
   cancerheartvalue = false;
 
-  @Input() quoteManagerSteperForms: FormGroup;
+  quoteManagerSteperForms: FormGroup;
   customerResp: CustomerResp;
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
   agentDetails: UserModule;
   date: Date;
   productcode = "";
   productcodeToNumber: number;
+  quoteSelectedId = "";
+  customerReq: CustomerReq = { customerId: 0 };
+  viewLifeQuotesReq: ViewLifeQuotesReq = {
+    quoteid: "",
+    customerid: "",
+    customerEmail: "",
+    agentcode: "",
+  };
+  customerdetails: CustomerDS;
 
   constructor(
     private messageService: MessageService,
@@ -41,16 +61,48 @@ export class QuoteMngquoteBuystprProtectaComponent
     private currencypipe: CurrencyPipe,
     private datepipe: DatePipe,
     private userService: UserService,
-  ) {
-    this.handleQuoteProtectaForms();
-  }
+    private route: ActivatedRoute,
+    private customerservice: CustomerServiceService,
+    private quoteservice: QuoteServiceService,
+  ) {}
 
   ngOnInit() {
+    this.getQueryParams();
     this.handleQuoteProtectaForms();
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
+    this.getCustomerDetail();
+  }
+
+  getQueryParams() {
+    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+    this.customerReq.customerId = Number(this.quoteSelectedId);
+    this.route.queryParams.subscribe((params) => {
+      this.viewLifeQuotesReq.customerEmail = params?.customerEmail;
+      this.viewLifeQuotesReq.customerid = this.quoteSelectedId;
+      this.viewLifeQuotesReq.quoteid = params?.quoteid?.toString();
+    });
+  }
+
+  getCustomerDetail() {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe((data: CustomerResp) => {
+        this.customerResp = data;
+        this.customerdetails = this.customerResp.customerdetails;
+        this.handleViewProtectaQuotes();
+      });
+  }
+
+  handleViewProtectaQuotes() {
+    this.quoteservice
+      .viewProtectaQuotes(this.viewLifeQuotesReq)
+      .subscribe((data) => {
+        this.viewprotectaQuoteResp = data;
+      });
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
@@ -103,12 +155,6 @@ export class QuoteMngquoteBuystprProtectaComponent
       beneficiaryInfoForms,
     } = this.quoteManagerSteperForms.value;
 
-    if (sessionStorage.getItem("buyprotecta") != null) {
-      this.customerResp = JSON.parse(
-        sessionStorage.getItem("buyprotecta") || "",
-      );
-    }
-
     this.quoteManagerSteperForms.get("protectaSummaryForm")?.setValue({
       txtAgent: agentInfoForms.agentcode ?? "",
       txtTitle: personalInfoForms.title || "",
@@ -158,19 +204,15 @@ export class QuoteMngquoteBuystprProtectaComponent
   }
 
   handleInitialPaySummaryForms() {
-    let productName = "";
     const { contractInfoForms } = this.quoteManagerSteperForms.value;
     const payableamt = Number(contractInfoForms.payableamt);
     const totalMont = payableamt + PaymentFees.PROTECTA_MEMBERSHIP_FEES;
-    if (this.productcodeToNumber === 11) {
-      productName = "AZ Assur Protecta";
-    }
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
       numAmount: contractInfoForms.numAnualPremium,
       numMembershipFee: PaymentFees.PROTECTA_MEMBERSHIP_FEES,
       numTotalAmount: totalMont.toString(),
       datePaymnt: this.datepipe.transform(this.date, "yyyy-MM-dd") || "",
-      txtProductName: productName,
+      txtProductName: ProductName.AZ_ASSURE_PROTECT,
       numOperatorFee: 0,
       txtAgencyCode: this.agentDetails?.codedp,
     });
@@ -179,7 +221,7 @@ export class QuoteMngquoteBuystprProtectaComponent
   handleQuoteProtectaForms() {
     this.quoteManagerSteperForms = this.fb.group({
       agentInfoForms: this.fb.group({
-        agentcode: [""],
+        agentcode: ["", Validators.required],
       }),
 
       personalInfoForms: this.fb.group({
@@ -230,7 +272,7 @@ export class QuoteMngquoteBuystprProtectaComponent
       }),
 
       beneficiaryInfoForms: this.fb.group({
-        beneficiary: ["", Validators.required],
+        beneficiary: ["LEGAL", Validators.required],
       }),
 
       protectaSummaryForm: this.fb.group({
@@ -279,5 +321,7 @@ export class QuoteMngquoteBuystprProtectaComponent
     sessionStorage.removeItem("buysolidas");
     sessionStorage.removeItem("setornot");
     sessionStorage.removeItem("percentMax");
+    this.unsubscribe.next(null);
+    this.unsubscribe.complete();
   }
 }

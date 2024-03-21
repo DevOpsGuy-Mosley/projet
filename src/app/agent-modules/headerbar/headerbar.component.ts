@@ -51,9 +51,11 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
 
     const url = window.location.href;
     const arrurl = url.split("/");
-    this.items = [{ label: this.translate.instant(arrurl[3]) }];
+    this.items = [{ label: this.translate.instant(arrurl[3].split("?")[0]) }];
     for (let i = 4; i < arrurl.length; i++) {
-      this.items.push({ label: this.translate.instant(arrurl[i]) });
+      this.items.push({
+        label: this.translate.instant(arrurl[i].split("?")[0]),
+      });
     }
 
     this.router.events
@@ -61,10 +63,12 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
       .subscribe(() => {
         const url = window.location.href;
         const arrurl = url.split("/");
-        this.items = [{ label: this.translate.instant(arrurl[3]) }];
+        this.items = [
+          { label: this.translate.instant(arrurl[3].split("?")[0]) },
+        ];
         for (let i = 4; i < arrurl.length; i++) {
           this.items.push({
-            label: this.translate.instant(arrurl[i]),
+            label: this.translate.instant(arrurl[i].split("?")[0]),
           });
         }
       });

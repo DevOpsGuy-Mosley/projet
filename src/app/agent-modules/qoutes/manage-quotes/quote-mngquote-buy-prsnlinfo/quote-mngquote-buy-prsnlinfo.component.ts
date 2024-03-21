@@ -1,3 +1,4 @@
+import { IDENTITY_DOCUMENTS } from "&app/@shares/constants";
 import { ProductCode } from "&app/agent-modules/models";
 import {
   CustomerReq,
@@ -6,7 +7,6 @@ import {
 } from "&app/agent-modules/models/CustomerDS";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import {
-  IdentityDocuments,
   PersonalTitle,
   ViewLifeQuoteResp,
 } from "&app/agent-modules/models/QuotesDS";
@@ -19,29 +19,21 @@ import {
   Insured,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-  TrackByFunction,
-} from "@angular/core";
+import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
+import {
+  RepresentativeAgentDto,
+  SelectValues,
+} from "src/app/Model/authModelDS";
 
-interface SelectValues {
-  label: string;
-  value: string;
-}
 @Component({
   selector: "app-quote-mngquote-buy-prsnlinfo",
   templateUrl: "./quote-mngquote-buy-prsnlinfo.component.html",
   styleUrls: ["./quote-mngquote-buy-prsnlinfo.component.scss"],
 })
 export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
-  @Output()
-  inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
+  @Input() quoteManagerSteperForms: FormGroup;
+  @Input() customerdetails: CustomerDS;
 
   customerReq: CustomerReq = {
     customerId: 0,
@@ -97,6 +89,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
     files: this.file,
     sign: "",
   };
+
   getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
     customerEmail: "",
     productCode: "",
@@ -133,53 +126,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   productcodeToNumber: number;
   viewLifeQuoteResp: ViewLifeQuoteResp;
 
-  @Input() quoteManagerSteperForms: FormGroup;
-
-  identityDocuments: SelectValues[] = [
-    { label: "identiy_card", value: IdentityDocuments.IDENTITY_CARD },
-    {
-      label: "identity_certificate",
-      value: IdentityDocuments.IDENTITY_CERTIFICATE,
-    },
-    { label: "residence_permit", value: IdentityDocuments.RESIDENCE_PERMIT },
-    { label: "passport", value: IdentityDocuments.PASSPORT },
-    {
-      label: "social_security_card",
-      value: IdentityDocuments.SOCIAL_SECURITY_CARD,
-    },
-    {
-      label: "bank_identifier_BIC",
-      value: IdentityDocuments.BANK_IDENTIFIER_BIC,
-    },
-    { label: "DUNS_number", value: IdentityDocuments.DUNS_NUMBER },
-    {
-      label: "company_identification",
-      value: IdentityDocuments.COMPANY_IDENTIFICATION,
-    },
-    {
-      label: "National_supplier_ID",
-      value: IdentityDocuments.NATIONAL_SUPPELIER_ID,
-    },
-    {
-      label: "industrial_classification",
-      value: IdentityDocuments.INDUSTRIAL_CLASSIFICATION,
-    },
-    { label: "nace", value: IdentityDocuments.NACE },
-    { label: "National_tax_ID", value: IdentityDocuments.NATIONAL_TAX_ID },
-    { label: "legal_identity_ID", value: IdentityDocuments.LEGAL_IDENTITY_ID },
-    {
-      label: "International_maritime_organization",
-      value: IdentityDocuments.INTERNAL_MARITIME_ORG,
-    },
-    { label: "no_part", value: IdentityDocuments.NO_PART },
-    { label: "Other", value: IdentityDocuments.OTHER },
-    { label: "No_information", value: IdentityDocuments.NO_INFO },
-    {
-      label: "company_identification",
-      value: IdentityDocuments.COMPANY_IDENTIFICATION,
-    },
-  ];
-
+  identityDocuments = IDENTITY_DOCUMENTS;
   personalTitle = [
     { label: "mstr", value: PersonalTitle.MISTER },
     { label: "miss", value: PersonalTitle.MISSES },
@@ -196,40 +143,10 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   }
 
   initializeForm() {
-    if (
-      this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
-      sessionStorage.getItem("buysolidas") !== null
-    ) {
-      this.customerResp = JSON?.parse(
-        sessionStorage.getItem("buysolidas") || "",
-      );
-    } else if (
-      this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
-      sessionStorage.getItem("buyetudes") !== null
-    ) {
-      this.customerResp = JSON?.parse(
-        sessionStorage.getItem("buyetudes") || "",
-      );
-    } else if (
-      this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
-      sessionStorage.getItem("buyretraite") !== null
-    ) {
-      this.customerResp = JSON?.parse(
-        sessionStorage.getItem("buyretraite") || "",
-      );
-    } else if (
-      this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
-      sessionStorage.getItem("buyprotecta") !== null
-    ) {
-      this.customerResp = JSON?.parse(
-        sessionStorage.getItem("buyprotecta") || "",
-      );
-    }
-
     this.quoteManagerSteperForms?.get("personalInfoForms")?.patchValue({
-      title: this.customerResp?.customerdetails?.title ?? "",
-      lastname: this.customerResp?.customerdetails?.lastName ?? "",
-      firstname: this.customerResp?.customerdetails?.firstName ?? "",
+      title: this.customerdetails?.title ?? "",
+      lastname: this.customerdetails?.lastName ?? "",
+      firstname: this.customerdetails?.firstName ?? "",
     });
   }
 
@@ -293,79 +210,17 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   }
 
   onSubmitPersonelInfo() {
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("titleFormControl")
-      ?.markAsTouched();
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("titleFormControl")
-      ?.updateValueAndValidity();
+    const { personalInfoForms } = this.quoteManagerSteperForms.value;
+    this.insureddata.title = personalInfoForms.titleFormControl;
 
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("lastnameFormControl")
-      ?.markAsTouched();
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("lastnameFormControl")
-      ?.updateValueAndValidity();
+    this.insureddata.lastname = personalInfoForms.lastnameFormControl;
 
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("firstnameFormControl")
-      ?.markAsTouched();
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("firstnameFormControl")
-      ?.updateValueAndValidity();
+    this.insureddata.firstname = personalInfoForms.firstnameFormControl;
 
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("genderFormControl")
-      ?.markAsTouched();
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("genderFormControl")
-      ?.updateValueAndValidity();
+    this.insureddata.gender = personalInfoForms.genderFormControl;
 
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("iddocFormControl")
-      ?.markAsTouched();
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("iddocFormControl")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("docnoFormControl")
-      ?.markAsTouched();
-    this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("docnoFormControl")
-      ?.updateValueAndValidity();
-
-    this.insureddata.title = this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("titleFormControl")?.value;
-
-    this.insureddata.lastname = this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("lastnameFormControl")?.value;
-
-    this.insureddata.firstname = this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("firstnameFormControl")?.value;
-
-    this.insureddata.gender = this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("genderFormControl")?.value;
-
-    this.insureddata.identityDocumentNumber = this.quoteManagerSteperForms
-      ?.get("personalInfoForms")
-      ?.get("docnoFormControl")?.value;
+    this.insureddata.identityDocumentNumber =
+      personalInfoForms.docnoFormControl;
 
     this.insureddata.birthdate = this.customerResp?.customerdetails?.dob;
 

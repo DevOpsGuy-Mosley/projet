@@ -1,6 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
-import { Component, Input, OnInit } from "@angular/core";
+import { AfterViewInit, Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -8,14 +8,14 @@ import { FormGroup } from "@angular/forms";
   templateUrl: "./quote-mngquote-buy-agentinfo.component.html",
   styleUrls: ["./quote-mngquote-buy-agentinfo.component.scss"],
 })
-export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
+export class QuoteMngquoteBuyAgentinfoComponent implements AfterViewInit {
   @Input() quoteManagerSteperForms: FormGroup;
 
   agentDtls: UserModule;
 
   constructor(private userService: UserService) {}
 
-  ngOnInit() {
+  ngAfterViewInit() {
     this.initializeForm();
   }
 
@@ -33,7 +33,6 @@ export class QuoteMngquoteBuyAgentinfoComponent implements OnInit {
       ?.get("agentInfoForms")
       ?.get("agentcode")
       ?.markAsTouched();
-
     this.quoteManagerSteperForms
       ?.get("agentInfoForms")
       ?.get("agentcode")

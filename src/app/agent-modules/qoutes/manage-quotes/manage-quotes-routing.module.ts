@@ -141,7 +141,7 @@ const routes: Routes = [
       },
 
       {
-        path: "BuyQuoteProtecta",
+        path: "BuyQuoteProtecta/:quoteId",
 
         children: [
           {

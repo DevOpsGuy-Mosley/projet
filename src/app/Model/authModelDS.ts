@@ -59,3 +59,8 @@ export class RepresentativeAgentDto {
   nomPS: string;
   codeAgency: string;
 }
+
+export interface SelectValues {
+  label: string;
+  value: string;
+}

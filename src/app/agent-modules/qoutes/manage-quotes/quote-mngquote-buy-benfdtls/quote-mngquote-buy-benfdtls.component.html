@@ -12,17 +12,16 @@
       <mat-select
         class="list_style"
         matNativeControl
-        [(ngModel)]="ngSelect"
         #benf
         (ngModelChange)="onbenefchange(benf.value)"
         formControlName="beneficiary"
         required>
-        <mat-option class="list_style" value="LEGAL">{{
-          "lgl_bnfisr" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="BENEFICIAIRE">{{
-          "ad_bnfsry" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="LEGAL">
+          {{ "lgl_bnfisr" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="BENEFICIAIRE">
+          {{ "ad_bnfsry" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -77,9 +76,7 @@
               </td>
               <td>
                 <span class="p-column-title">Name</span>
-                <span>{{
-                  artblBenificiary.firstname + " " + artblBenificiary.lastname
-                }}</span>
+                <span> {{ artblBenificiary.firstname }} </span>
               </td>
               <td>
                 <span class="p-column-title">Gender</span>
@@ -90,9 +87,9 @@
               </td>
               <td>
                 <span class="p-column-title">D.O.B</span>
-                <span>{{
-                  artblBenificiary.birthdate | date: "dd/MM/yyyy"
-                }}</span>
+                <span>
+                  {{ artblBenificiary.birthdate | date: "dd/MM/yyyy" }}
+                </span>
               </td>
               <td>
                 <span class="p-column-title">Relationship</span>
