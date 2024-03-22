@@ -50,7 +50,7 @@ export interface ViewLifeQuotesReq {
   quoteid: string;
   customerid: string;
   customerEmail: string;
-  agentcode: string;
+  agentcode?: string;
 }
 
 export enum PaymentPeriodicity {

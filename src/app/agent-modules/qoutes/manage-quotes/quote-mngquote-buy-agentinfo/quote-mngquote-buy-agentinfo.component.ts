@@ -1,6 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
-import { AfterViewInit, Component, Input, OnInit } from "@angular/core";
+import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({

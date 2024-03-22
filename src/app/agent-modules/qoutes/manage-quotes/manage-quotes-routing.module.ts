@@ -56,7 +56,7 @@ const routes: Routes = [
         component: QuoteMngquoteViewMotorComponent,
       },
       {
-        path: "BuyQuotesSolidas",
+        path: "BuyQuotesSolidas/:quoteId",
 
         children: [
           {

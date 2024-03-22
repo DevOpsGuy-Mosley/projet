@@ -9,7 +9,11 @@ import { QuoteMngquoteBuyMedicdtlsComponent } from "../quote-mngquote-buy-medicd
 import { QuoteMngquoteBuyPaysummaryLifeComponent } from "../quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component";
 import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component";
 import { QuoteMngquoteBuySummaryComponent } from "../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component";
-import { CustomerResp, CustomerDS } from "&app/agent-modules/models/CustomerDS";
+import {
+  CustomerResp,
+  CustomerDS,
+  CustomerReq,
+} from "&app/agent-modules/models/CustomerDS";
 import {
   Payment,
   LifeSubscriptionRequest,
@@ -19,9 +23,16 @@ import {
   PaymentFees,
 } from "&app/agent-modules/models/subscriptionDS";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { ViewLifeQuoteResp } from "&app/agent-modules/models";
+import {
+  ViewLifeQuoteResp,
+  ViewLifeQuotesReq,
+} from "&app/agent-modules/models";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
+import { ActivatedRoute } from "@angular/router";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { Subject, take, takeUntil } from "rxjs";
 
 @Component({
   selector: "app-quote-mngquote-buystpr",
@@ -30,6 +41,8 @@ import { UserModule } from "&app/@shares";
   providers: [MessageService],
 })
 export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
   childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
@@ -50,8 +63,9 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
   checkaccpt = false;
 
   customerResp: CustomerResp;
+  customerdetails: CustomerDS;
   customerDS: CustomerDS;
-
+  viewLifeQuoteResp: ViewLifeQuoteResp;
   quoteManagerSteperForms: FormGroup;
 
   agentDtls: RepresentativeAgentDto = {
@@ -115,24 +129,68 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
   cancervalue = false;
   cancerheartvalue = false;
   date: Date;
-  viewLifeQuoteResp: ViewLifeQuoteResp;
   agentDetails: UserModule;
+  quoteSelectedId = "";
+  customerId = "";
+  customerReq: CustomerReq = { customerId: 0 };
+  viewLifeQuotesReq: ViewLifeQuotesReq = {
+    quoteid: "",
+    customerid: "",
+    customerEmail: "",
+    agentcode: "",
+  };
 
   constructor(
     private fb: FormBuilder,
     private messageService: MessageService,
     private userService: UserService,
-  ) {
-    this.handleQuoteEtudeForms();
-  }
+    private route: ActivatedRoute,
+    private customerservice: CustomerServiceService,
+    private quoteservice: QuoteServiceService,
+  ) {}
 
   ngOnInit() {
     this.agentDetails = this.userService.getUserInfos();
-    if (localStorage.getItem("QUOTE_DETAILS") !== null) {
-      this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string,
-      );
-    }
+    this.getQueryParams();
+    this.getCustomerDetail();
+    this.handleQuoteEtudeForms();
+  }
+
+  getQueryParams() {
+    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+
+    this.route.queryParams.subscribe((params) => {
+      this.customerId = params.customerId;
+      this.customerReq.customerId = Number(this.customerId);
+    });
+  }
+
+  getCustomerDetail() {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe((data: CustomerResp) => {
+        if (data.apistatus) {
+          this.customerResp = data;
+          this.customerdetails = this.customerResp.customerdetails;
+
+          const lifeQuoteReq = {
+            customerEmail: this.customerdetails.emailId,
+            customerid: this.customerId,
+            quoteid: this.quoteSelectedId,
+          };
+          this.lifeQuotesView(lifeQuoteReq);
+        }
+      });
+  }
+
+  lifeQuotesView(lifeQuoteReq: ViewLifeQuotesReq) {
+    this.quoteservice
+      .LifeQuotesView(lifeQuoteReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe((data) => {
+        this.viewLifeQuoteResp = data;
+      });
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {

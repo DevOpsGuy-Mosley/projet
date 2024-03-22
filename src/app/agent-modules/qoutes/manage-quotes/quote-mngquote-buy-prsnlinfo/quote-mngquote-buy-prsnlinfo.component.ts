@@ -19,7 +19,13 @@ import {
   Insured,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnInit,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import {
   RepresentativeAgentDto,
@@ -31,7 +37,9 @@ import {
   templateUrl: "./quote-mngquote-buy-prsnlinfo.component.html",
   styleUrls: ["./quote-mngquote-buy-prsnlinfo.component.scss"],
 })
-export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
+export class QuoteMngquoteBuyPrsnlinfoComponent
+  implements OnInit, AfterViewInit
+{
   @Input() quoteManagerSteperForms: FormGroup;
   @Input() customerdetails: CustomerDS;
 
@@ -138,7 +146,9 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements OnInit {
   ngOnInit() {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
+  }
 
+  ngAfterViewInit(): void {
     this.initializeForm();
   }
 

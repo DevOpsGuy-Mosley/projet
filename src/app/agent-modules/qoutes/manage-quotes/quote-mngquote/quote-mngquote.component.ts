@@ -34,6 +34,7 @@ import {
   ViewLifeQuoteResp,
   ViewprotectaQuoteResp,
   ViewapaQuoteResp,
+  AgentQuotes,
 } from "&app/agent-modules/models/QuotesDS";
 import {
   BuypolicyDocuments,
@@ -47,7 +48,7 @@ import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
-import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
+// import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 import { AMOUN_TO_CLOSE_SUBSCRIPTION } from "&app/@shares/constants";
 
 @Component({
@@ -66,7 +67,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
+  quotenewDetailsList: QuoteDetails[] = [];
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -179,19 +180,20 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
   ) {}
 
-  ngOnInit() {
-    this.getQoutesList();
+  async ngOnInit() {
+    await this.getQoutesList();
 
     this.getPurchasePolicyDetails();
+    console.log("quotenewDetailsList ==>>", this.quotenewDetailsList);
   }
 
   getQoutesList() {
     this.loading = true;
     this.quoteservice
       .getAgentQuotes()
-      .pipe(take(1), takeUntil(this.unsubscribe))
+      .pipe(takeUntil(this.unsubscribe))
       .subscribe({
-        next: (data) => {
+        next: (data: AgentQuotes) => {
           this.quoteDetailsResp = data;
           this.quotenewDetailsList = data.quoteDetails;
           this.activecount = data.activequoteCount;
@@ -334,7 +336,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       productCode,
       guaranteedCapital,
     } = quoteBuyData;
-
+    console.log("quoteBuyData", quoteBuyData);
     sessionStorage.setItem("custmrname", customerName);
     sessionStorage.setItem("mail", emailID);
     sessionStorage.setItem("custmrid", customerID?.toString());
@@ -352,13 +354,11 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     switch (productCode) {
       case ProductCode.AZ_ASSURE_PROTECT:
         this.quoteservice.setQuoteId(this.viewLifeQuotesReq.quoteid);
-        // this.getCustomerDetail();
         this.router.navigate(
-          [PATH_QUOTES.buyQuoteProtecta(customerID.toString())],
+          [PATH_QUOTES.buyQuoteProtecta(quoteID.toString())],
           {
             queryParams: {
-              customerEmail: emailID ?? "",
-              quoteid: quoteID?.toString(),
+              customerId: customerID?.toString(),
             },
           },
         );
@@ -366,6 +366,16 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         break;
 
       case ProductCode.AZ_ASSUR_SOLIDAS:
+        this.router.navigate(
+          [PATH_QUOTES.buyQuotesSolidas(quoteID.toString())],
+          {
+            queryParams: {
+              customerId: customerID?.toString(),
+            },
+          },
+        );
+
+        break;
       case ProductCode.AZ_ASSUR_ETUDES:
       case ProductCode.AZ_ASSUR_APA:
       case ProductCode.AZ_ASSUR_RETRAITE:
@@ -420,14 +430,14 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
   private handleLifeQuotesView(productCode: ProductCode): void {
     switch (productCode) {
-      case ProductCode.AZ_ASSUR_SOLIDAS:
-        this.quoteservice
-          .LifeQuotesView(this.viewLifeQuotesReq)
-          .pipe(take(1), takeUntil(this.unsubscribe))
-          .subscribe(async (data) =>
-            this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesSolidas),
-          );
-        break;
+      // case ProductCode.AZ_ASSUR_SOLIDAS:
+      //   this.quoteservice
+      //     .LifeQuotesView(this.viewLifeQuotesReq)
+      //     .pipe(take(1), takeUntil(this.unsubscribe))
+      //     .subscribe((data) => {
+      //       // this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesSolidas),
+      //     });
+      //   break;
 
       case ProductCode.AZ_ASSUR_ETUDES:
         this.quoteservice

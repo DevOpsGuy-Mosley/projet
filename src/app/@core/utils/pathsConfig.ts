@@ -64,7 +64,8 @@ export const PATH_QUOTES = {
   buyQuotesothrs: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuotesothrs"),
   buyQuotesRetraite: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuotesRetraite"),
   buyQuoteAuto: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuoteAuto"),
-  buyQuotesSolidas: path(ROOTS_QUOTES, "/ManageQuotes/BuyQuotesSolidas"),
+  buyQuotesSolidas: (quoteId: string) =>
+    path(ROOTS_QUOTES, `/ManageQuotes/BuyQuotesSolidas/${quoteId}`),
   buyQuoteProtecta: (quoteId: string) =>
     path(ROOTS_QUOTES, `/ManageQuotes/BuyQuoteProtecta/${quoteId}`),
   manageQuotesViewEtudes: path(ROOTS_QUOTES, "/ManageQuotes/ViewEtudes"),

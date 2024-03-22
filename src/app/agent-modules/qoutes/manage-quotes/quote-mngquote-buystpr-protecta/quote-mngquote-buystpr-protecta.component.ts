@@ -46,6 +46,7 @@ export class QuoteMngquoteBuystprProtectaComponent
   productcode = "";
   productcodeToNumber: number;
   quoteSelectedId = "";
+  customerId = "";
   customerReq: CustomerReq = { customerId: 0 };
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -78,11 +79,10 @@ export class QuoteMngquoteBuystprProtectaComponent
 
   getQueryParams() {
     this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
-    this.customerReq.customerId = Number(this.quoteSelectedId);
+
     this.route.queryParams.subscribe((params) => {
-      this.viewLifeQuotesReq.customerEmail = params?.customerEmail;
-      this.viewLifeQuotesReq.customerid = this.quoteSelectedId;
-      this.viewLifeQuotesReq.quoteid = params?.quoteid?.toString();
+      this.customerId = params.customerId;
+      this.customerReq.customerId = Number(this.customerId);
     });
   }
 
@@ -91,18 +91,24 @@ export class QuoteMngquoteBuystprProtectaComponent
       .getCustomerDetails(this.customerReq)
       .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe((data: CustomerResp) => {
-        this.customerResp = data;
-        this.customerdetails = this.customerResp.customerdetails;
-        this.handleViewProtectaQuotes();
+        if (data.apistatus) {
+          this.customerResp = data;
+          this.customerdetails = this.customerResp.customerdetails;
+
+          const lifeQuoteReq = {
+            customerEmail: this.customerdetails.emailId,
+            customerid: this.customerId,
+            quoteid: this.quoteSelectedId,
+          };
+          this.viewProtectaQuotes(lifeQuoteReq);
+        }
       });
   }
 
-  handleViewProtectaQuotes() {
-    this.quoteservice
-      .viewProtectaQuotes(this.viewLifeQuotesReq)
-      .subscribe((data) => {
-        this.viewprotectaQuoteResp = data;
-      });
+  viewProtectaQuotes(lifeQuoteReq: ViewLifeQuotesReq) {
+    this.quoteservice.viewProtectaQuotes(lifeQuoteReq).subscribe((data) => {
+      this.viewprotectaQuoteResp = data;
+    });
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
