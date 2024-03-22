@@ -99,7 +99,7 @@ export class AgentLoginComponent implements OnInit {
   }
 
   async generateOTP() {
-    if (this.myFormLogin.valid) {
+    if (!this.emailErrors && !this.phoneErrors) {
       this.agentLoginReq.emailID = this.myFormLogin.value.email;
       this.agentLoginReq.phoneNumber = this.myFormLogin.value.phone;
 

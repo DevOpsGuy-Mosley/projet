@@ -54,6 +54,7 @@
             <div class="row m-0 flex-fill">
               <button
                 mat-flat-button
+                [disabled]="emailErrors && phoneErrors"
                 class="genbtn"
                 type="{{ isgeneratedOTP ? 'button' : 'submit' }}"
                 (click)="generateOTP()">
