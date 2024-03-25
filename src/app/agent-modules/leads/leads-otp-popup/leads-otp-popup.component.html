@@ -47,7 +47,7 @@
         class="confirmbtn"
         type="submit"
         [class.spinner]="disable"
-        [disabled]="myFormOTP.invalid">
+        [disabled]="myFormOTP.invalid || disable">
         {{ "confirm" | translate }}
       </button>
     </div>
