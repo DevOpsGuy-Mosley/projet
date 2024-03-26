@@ -1,6 +1,10 @@
-import { Component } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogRef,
+} from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { LeadsOtpFailurepopupComponent } from "../leads-otp-failurepopup/leads-otp-failurepopup.component";
 import {
@@ -12,13 +16,14 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
 
 @Component({
   selector: "app-leads-otp-popup",
   templateUrl: "./leads-otp-popup.component.html",
   styleUrls: ["./leads-otp-popup.component.scss"],
 })
-export class LeadsOtpPopupComponent {
+export class LeadsOtpPopupComponent implements OnInit {
   disable = false;
   hideRequired = true;
   wrongotp = false;
@@ -38,6 +43,7 @@ export class LeadsOtpPopupComponent {
     otpFormControl: new FormControl("", [Validators.required]),
   });
   isSubmitedLoading = false;
+  customerData: CustomerInfos;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -46,7 +52,13 @@ export class LeadsOtpPopupComponent {
     private dialog: MatDialog,
     private router: Router,
     private leadsservice: LeadsserviceService,
+    private customerShareService: CustomerShareService,
+    @Inject(MAT_DIALOG_DATA) public data: CustomerInfos,
   ) {}
+
+  ngOnInit(): void {
+    this.customerData = this.data;
+  }
 
   onCancel() {
     this.dialogRef.close(LeadsOtpPopupComponent);
@@ -78,6 +90,7 @@ export class LeadsOtpPopupComponent {
                 this.disable = false;
                 this.CustomerService.setnavigatio("lead");
                 this.CustomerService.setLeadDob(this.leadConvertInfoResp.dob);
+                this.customerShareService.setCustomer(this.customerData);
                 this.dialogRef.close(LeadsOtpPopupComponent);
                 this.router.navigate([PATH_QUOTES.getQuote]);
               }

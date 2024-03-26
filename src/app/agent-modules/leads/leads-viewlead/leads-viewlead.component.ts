@@ -17,7 +17,6 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { TranslationService } from "&app/@core/utils";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { CustomerShareService } from "&app/@shares";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { Subject, takeUntil } from "rxjs";
 import { CountryModel } from "&app/agent-modules/models/country.model";
@@ -100,7 +99,6 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     private dateAdapter: DateAdapter<Date>,
     private dialog: MatDialog,
     private translationService: TranslationService,
-    private customerShareService: CustomerShareService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private productsService: ProductsService,
   ) {
@@ -218,9 +216,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       phoneNumber: this.leadUpdateForm.value.txtPhoneNo,
       emailID: this.leadUpdateForm.value.txtmail,
       dateofBirth: this.leadUpdateForm.value.datedob,
+      gender: this.leadUpdateForm.value.ddnGender,
     };
-
-    this.customerShareService.setCustomer(customerData);
 
     this.leadsservice.setLeadID(this.idlead);
     this.leadsservice.setphoneno(this.leadUpdateForm.value.txtPhoneNo);
@@ -234,6 +231,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
         this.isSubmitedQuoteCreationLoading = false;
         if (this.leadSendOtpResp.apistatus) {
           this.dialog.open(LeadsOtpPopupComponent, {
+            data: customerData,
             disableClose: true,
           });
           this.dialogRef.close(LeadsViewleadComponent);

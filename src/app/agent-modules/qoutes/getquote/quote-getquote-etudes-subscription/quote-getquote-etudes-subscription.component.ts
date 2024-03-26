@@ -147,7 +147,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
           { emitEvent: false },
         );
       }
-
       if (form.currentcontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
@@ -164,7 +163,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
           { emitEvent: false },
         );
       }
-
       if (form.newcontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
@@ -179,7 +177,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
           { emitEvent: false },
         );
       }
-
       if (form.monthlycontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
@@ -194,7 +191,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
           { emitEvent: false },
         );
       }
-
       if (form.initcontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
@@ -211,7 +207,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
           { emitEvent: false },
         );
       }
-
       if (form.termamtFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {

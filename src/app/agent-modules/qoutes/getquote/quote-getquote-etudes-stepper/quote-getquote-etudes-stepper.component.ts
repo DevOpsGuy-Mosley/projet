@@ -20,6 +20,7 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
+import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 
 @Component({
   selector: "app-quote-getquote-etudes-stepper",
@@ -164,6 +165,7 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
     private translationService: TranslationService,
+    private commonService: CommonService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -171,16 +173,35 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.translationService.handleTranslation();
     this.getCustomerSubscript();
-    this.onQuoteCreating();
+    this.onSelecteSubscriber();
+  }
+
+  initialiseFormValues() {
+    let dateofBirth: Date | string;
+    if (typeof this.customer.dateofBirth === "string") {
+      dateofBirth = this.commonService.stringToDate(
+        this.customer?.dateofBirth,
+        "dd-MM-yyyy",
+        "-",
+      );
+    } else {
+      dateofBirth = this.customer?.dateofBirth;
+    }
+
+    this.quoteEtudeForm?.get("subscriptionEtudesForms")?.patchValue({
+      genderFormControl: this.customer?.gender ?? "",
+      dobFormControl: dateofBirth ?? "",
+    });
   }
 
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
+      this.initialiseFormValues();
     });
   }
 
-  onQuoteCreating() {
+  onSelecteSubscriber() {
     if (this.customer.emailID === "") {
       const dialogRef = this.dialog.open(
         QuoteCreatingConditionsDialogComponent,
@@ -190,6 +211,8 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
       dialogRef?.afterClosed().subscribe(() => {
         this.getCustomerSubscript();
       });
+    } else {
+      this.getCustomerSubscript();
     }
   }
 

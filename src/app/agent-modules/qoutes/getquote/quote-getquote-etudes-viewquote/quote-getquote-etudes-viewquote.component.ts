@@ -724,6 +724,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           lastName: "",
           phoneNumber: "",
           dateofBirth: "",
+          gender: "",
         });
 
         this.isSubmitedLoading = false;

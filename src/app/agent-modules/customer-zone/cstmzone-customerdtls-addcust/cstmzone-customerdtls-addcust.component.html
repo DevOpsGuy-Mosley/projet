@@ -119,9 +119,7 @@
         type="email"
         formControlName="email"
         required />
-      <mat-error *ngIf="emailErrors">
-        {{ emailErrors | translate }}
-      </mat-error>
+      <mat-error *ngIf="emailErrors"> {{ emailErrors | translate }} </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
@@ -176,12 +174,12 @@
         matNativeControl
         formControlName="gender"
         required>
-        <mat-option class="list_style" value="FEMALE">{{
-          "female" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="MALE">{{
-          "male" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Female">
+          {{ "female" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Male"
+          >{{ "male" | translate }}
+        </mat-option>
       </mat-select>
       <mat-error
         *ngIf="
@@ -199,15 +197,15 @@
         matNativeControl
         formControlName="matrimonialstatus"
         required>
-        <mat-option class="list_style" value="Célibataire">{{
-          "single" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Marié(e)">{{
-          "married" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Divorcé(e)">{{
-          "divorced" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Célibataire">
+          {{ "single" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Marié(e)">
+          {{ "married" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Divorcé(e)">
+          {{ "divorced" | translate }}
+        </mat-option>
       </mat-select>
       <mat-error
         *ngIf="

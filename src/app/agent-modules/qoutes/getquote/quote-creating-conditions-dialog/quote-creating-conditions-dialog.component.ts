@@ -1,7 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
-import { CUSTOMER, CustomerShareService } from "&app/@shares";
-import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
+import { CustomerShareService } from "&app/@shares";
 import { CustomerInfos, UserModule } from "&app/@shares/models/user-modules";
 import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
 import { LeadsModels } from "&app/agent-modules/models/LeadsDS";
@@ -23,6 +22,8 @@ interface DataSelected {
   lastName: string;
   phoneNumber: string;
   dob: string;
+  gender: string;
+  sex?: string;
 }
 
 @Component({
@@ -36,8 +37,8 @@ export class QuoteCreatingConditionsDialogComponent
   isLead = false;
   userInfos: UserModule;
   isSelected = false;
-  leadDetailslist: LeadsModels[] = LEADS_LIST;
-  customerList: CustomerDetails[] = CUSTOMER;
+  leadDetailslist: LeadsModels[] = [];
+  customerList: CustomerDetails[] = [];
   unsubscribe = new Subject();
   customerSelected: CustomerInfos;
 
@@ -64,13 +65,25 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   handleSelected(dataSelected: { value: DataSelected }) {
-    this.customerSelected = {
-      firstName: dataSelected.value?.firstname ?? dataSelected.value?.firstName,
-      lastName: dataSelected.value?.lastname ?? dataSelected.value?.lastName,
-      phoneNumber: dataSelected.value?.phone ?? dataSelected.value?.phoneNumber,
-      emailID: dataSelected.value?.email ?? dataSelected.value?.emailID,
-      dateofBirth: dataSelected.value?.birthdate ?? dataSelected.value?.dob,
-    };
+    if (this.isLead) {
+      this.customerSelected = {
+        firstName: dataSelected.value?.firstName,
+        lastName: dataSelected.value?.lastName,
+        phoneNumber: dataSelected.value?.phoneNumber,
+        emailID: dataSelected.value?.emailID,
+        dateofBirth: dataSelected.value?.dob,
+        gender: dataSelected.value.sex,
+      };
+    } else {
+      this.customerSelected = {
+        firstName: dataSelected.value?.firstname,
+        lastName: dataSelected.value?.lastname,
+        phoneNumber: dataSelected.value?.phone,
+        emailID: dataSelected.value?.email,
+        dateofBirth: dataSelected.value?.birthdate,
+        gender: dataSelected.value?.gender,
+      };
+    }
 
     this.isSelected = dataSelected.value?.email
       ? !!dataSelected.value?.email
