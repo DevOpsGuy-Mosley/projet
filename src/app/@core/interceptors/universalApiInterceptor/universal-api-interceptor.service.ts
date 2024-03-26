@@ -37,7 +37,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;
     });
-
     if (this.isAuthenticated) {
       req = req.clone({
         setHeaders: {

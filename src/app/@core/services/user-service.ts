@@ -1,14 +1,11 @@
 import { UserModule } from "&app/@shares";
 import { Injectable } from "@angular/core";
 import jwt_decode from "jwt-decode";
-import { CookieService } from "ngx-cookie-service";
 
 @Injectable({
   providedIn: "root",
 })
 export class UserService {
-  constructor(private cookieService: CookieService) {}
-
   decodeToken(token: string) {
     const userInfos: UserModule = jwt_decode(token);
     localStorage.setItem("TOKEN", token);
@@ -19,7 +16,7 @@ export class UserService {
       codedp: userInfos.codedp,
     };
 
-    this.cookieService.set("CURRENT_USER", JSON.stringify(user));
+    localStorage.setItem("CURRENT_USER", JSON.stringify(user));
   }
 
   getUserInfos(): UserModule {
@@ -30,7 +27,7 @@ export class UserService {
       typeAgent: "",
       codedp: "",
     };
-    const currentUser = this.cookieService.get("CURRENT_USER");
+    const currentUser = localStorage.getItem("CURRENT_USER");
     if (currentUser) {
       user = JSON.parse(currentUser);
       return user;

@@ -57,6 +57,8 @@ export class AuthService {
     private userService: UserService,
     private router: Router,
   ) {
+    const UserInfos = this.userService.getUserInfos();
+
     this.isLoggedIn$ = this.user$.pipe(
       map((user) => {
         const islogin =
@@ -67,10 +69,12 @@ export class AuthService {
 
     this.isLoggedOut$ = this.isLoggedIn$.pipe(map((isLogin) => !isLogin));
 
-    const user = this.userService.getUserInfos();
-
-    if (user.active !== "" && user.nameid !== "" && user.nameagent !== "") {
-      this.sujectUser.next(user);
+    if (
+      UserInfos.active !== "" &&
+      UserInfos.nameid !== "" &&
+      UserInfos.nameagent !== ""
+    ) {
+      this.sujectUser.next(UserInfos);
     }
   }
 

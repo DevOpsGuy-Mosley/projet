@@ -130,6 +130,7 @@ export class AgentLoginComponent implements OnInit {
       this.warningMessage = value;
     });
   }
+
   showTopCenter(severity = "info", summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
