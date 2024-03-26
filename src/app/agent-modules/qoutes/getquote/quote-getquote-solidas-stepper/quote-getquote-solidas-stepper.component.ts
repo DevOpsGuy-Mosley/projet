@@ -19,6 +19,8 @@ import { Errors } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { TranslationService } from "&app/@core/utils";
+import { formatWord } from "&app/@core/utils/format-words";
+import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -164,6 +166,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
     private translationService: TranslationService,
+    private commonService: CommonService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -171,20 +174,50 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.translationService.handleTranslation();
     this.getCustomerSubscript();
-    this.onQuoteCreating();
+    this.onSelecteSubscriber();
   }
 
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
+
+    this.initialiseFormValues();
   }
 
-  onQuoteCreating() {
+  initialiseFormValues() {
+    let dateofBirth: Date | string;
+    if (typeof this.customer.dateofBirth === "string") {
+      dateofBirth = this.commonService.stringToDate(
+        this.customer?.dateofBirth,
+        "dd-MM-yyyy",
+        "-",
+      );
+    } else {
+      dateofBirth = this.customer?.dateofBirth;
+    }
+    const genderFormatted = formatWord(this.customer?.gender ?? "");
+
+    this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
+      genderFormControl: genderFormatted,
+      dobFormControl: dateofBirth ?? "",
+    });
+  }
+
+  onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
-        disableClose: true,
+      const dialogRef = this.dialog.open(
+        QuoteCreatingConditionsDialogComponent,
+        {
+          disableClose: true,
+        },
+      );
+
+      dialogRef?.afterClosed().subscribe(() => {
+        this.getCustomerSubscript();
       });
+    } else {
+      this.getCustomerSubscript();
     }
   }
 
@@ -689,7 +722,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         genderFormControl: ["", Validators.required],
         initcontrbtnFormControl: ["", Validators.required],
         dobFormControl: ["", Validators.required],
-        contlengthFormControl: ["", Validators.required],
+        contlengthFormControl: ["10", Validators.required],
         deathFormControl: ["", Validators.required],
         exstsolidasFormControl: [""],
         currentcontrbtnFormControl: [""],
