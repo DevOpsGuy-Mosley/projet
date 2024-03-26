@@ -28,6 +28,13 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
 export class QuoteGetquoteProtectaSubscriptionComponent
   implements OnInit, OnDestroy
 {
+  @Output() aftersubmit: EventEmitter<LifeQuoteProtectaresp> =
+    new EventEmitter<LifeQuoteProtectaresp>();
+  @Input()
+  load: QuoteGetquoteProtectaViewquoteComponent;
+
+  @Input() quoteProtectaForms: FormGroup;
+
   hideRequired = "true";
   maxDate1: Date = new Date();
 
@@ -45,15 +52,6 @@ export class QuoteGetquoteProtectaSubscriptionComponent
   lifeQuoteProtectaresp: LifeQuoteProtectaresp;
   dobform: boolean;
 
-  @ViewChild(QuoteGetquoteProtectaViewquoteComponent)
-  childQuoteGetquoteProtectaViewquote: QuoteGetquoteProtectaViewquoteComponent;
-  @Output()
-  inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
-  @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
-  @Input()
-  load: QuoteGetquoteProtectaViewquoteComponent;
-
-  @Input() quoteProtectaForms: FormGroup;
   protectaSubscriptionFroms: FormGroup;
 
   constructor(
@@ -107,6 +105,22 @@ export class QuoteGetquoteProtectaSubscriptionComponent
     this.maxDate1.setFullYear(maxDate1.getFullYear() - 18);
   }
 
+  get initialContributionErrors() {
+    const protectaSubscriptionForms = this.quoteProtectaForms.controls
+      .protectaSubscriptionForms as FormGroup;
+
+    const field = protectaSubscriptionForms?.controls?.initcontrbtnFormControl;
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field?.errors?.["hasUppercase"]) {
+        return "value_between_10-7lakh";
+      }
+    }
+    return;
+  }
+
   onSubmit() {
     const protectaSubscriptionFromsVAlue =
       this.quoteProtectaForms.value.protectaSubscriptionForms;
@@ -144,7 +158,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
           this.lifequotecalcprotservice.setProtSubDetails(
             this.lifeQuoteProtectaresp,
           );
-          this.aftersubmit.emit(true);
+          this.aftersubmit.emit(data);
         }
       });
   }

@@ -3,7 +3,6 @@ import { MatDialog } from "@angular/material/dialog";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
 import { QuoteGetquoteProtectaSubscriptionComponent } from "../quote-getquote-protecta-subscription/quote-getquote-protecta-subscription.component";
-import { QuoteGetquoteProtectaViewquoteComponent } from "../quote-getquote-protecta-viewquote/quote-getquote-protecta-viewquote.component";
 import {
   SaveLifeQuoteValuesResp,
   QuoteReferenceValues,
@@ -21,6 +20,11 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
+import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
+import { formatWord } from "&app/@core/utils/format-words";
+import { initialContributionValidator } from "&app/@core/utils/initialContributionValidator";
+import { ProductName } from "&app/agent-modules/models";
+import { CurrencyPipe } from "@angular/common";
 
 @Component({
   selector: "app-quote-getquote-protecta-stepper",
@@ -34,8 +38,6 @@ export class QuoteGetquoteProtectaStepperComponent
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteGetquoteProtectaSubscriptionComponent)
   childquoteGetquoteProtectaSubscription: QuoteGetquoteProtectaSubscriptionComponent;
-  @ViewChild(QuoteGetquoteProtectaViewquoteComponent)
-  childquoteGetquoteProtectaViewquote: QuoteGetquoteProtectaViewquoteComponent;
 
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
   quote = false;
@@ -109,6 +111,8 @@ export class QuoteGetquoteProtectaStepperComponent
     private customerShareService: CustomerShareService,
     private translationService: TranslationService,
     private fb: FormBuilder,
+    private currencypipe: CurrencyPipe,
+    private commonService: CommonService,
   ) {
     this.handleQuoteProtectaForms();
   }
@@ -116,20 +120,49 @@ export class QuoteGetquoteProtectaStepperComponent
   ngOnInit() {
     this.translationService.handleTranslation();
     this.getCustomerSubscript();
-    this.onQuoteCreating();
+    this.onSelecteSubscriber();
   }
 
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
+    this.initialiseFormValues();
   }
 
-  onQuoteCreating() {
+  initialiseFormValues() {
+    let dateofBirth: Date | string;
+    if (typeof this.customer.dateofBirth === "string") {
+      dateofBirth = this.commonService.stringToDate(
+        this.customer?.dateofBirth,
+        "dd-MM-yyyy",
+        "-",
+      );
+    } else {
+      dateofBirth = this.customer?.dateofBirth;
+    }
+    const genderFormatted = formatWord(this.customer?.gender ?? "");
+
+    this.quoteProtectaForms?.get("protectaSubscriptionForms")?.patchValue({
+      genderFormControl: genderFormatted,
+      dobFormControl: dateofBirth ?? "",
+    });
+  }
+
+  onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
-        disableClose: true,
+      const dialogRef = this.dialog.open(
+        QuoteCreatingConditionsDialogComponent,
+        {
+          disableClose: true,
+        },
+      );
+
+      dialogRef?.afterClosed().subscribe(() => {
+        this.getCustomerSubscript();
       });
+    } else {
+      this.getCustomerSubscript();
     }
   }
 
@@ -137,13 +170,11 @@ export class QuoteGetquoteProtectaStepperComponent
     this.subscpnstatus = data;
   }
 
-  aftersubmit(data: boolean) {
-    if (data === true) {
-      this.childquoteGetquoteProtectaViewquote.saveQuote();
-      setTimeout(() => {
-        this.myStepper.selectedIndex = 2;
-      }, 1);
-    }
+  aftersubmit(data: LifeQuoteProtectaresp) {
+    setTimeout(() => {
+      this.myStepper.selectedIndex = 2;
+      this.initialValueprotectaViewQuoteForms(data);
+    }, 1);
   }
 
   SubmitSubscptn() {
@@ -177,13 +208,41 @@ export class QuoteGetquoteProtectaStepperComponent
       });
   }
 
-  ngOnDestroy() {
-    this.customerShareService.setCustomer({
-      emailID: "",
-      firstName: "",
-      lastName: "",
-      phoneNumber: "",
-      dateofBirth: "",
+  initialValueprotectaViewQuoteForms(
+    lifeQuoteProtectaresp: LifeQuoteProtectaresp,
+  ) {
+    const { lifeQuoteProtectarespReqObj, lifeQuoteProtectaQouteCalcsobj } =
+      lifeQuoteProtectaresp;
+    const { protectaSubscriptionForms } = this.quoteProtectaForms.value;
+
+    const premiumFormControlvalue = this.currencypipe.transform(
+      lifeQuoteProtectaQouteCalcsobj.prime_annuelle
+        .toString()
+        .replace(/\D/g, "")
+        .replace(/^ +/, ""),
+      "CAD",
+      "",
+      "1.0-0",
+      "fr",
+    );
+
+    const capitalFormControl = this.currencypipe.transform(
+      lifeQuoteProtectarespReqObj.capital_garanti
+        .toString()
+        .replace(/\D/g, "")
+        .replace(/^ +/, ""),
+      "CAD",
+      "",
+      "1.0-0",
+      "fr",
+    );
+
+    this.quoteProtectaForms?.get("protectaViewQuoteForms")?.patchValue({
+      productFormControl: ProductName.AZ_ASSURE_PROTECT,
+      genderFormControl: protectaSubscriptionForms.genderFormControl,
+      capitalFormControl: capitalFormControl,
+      premiumFormControl: premiumFormControlvalue,
+      ageFormControl: lifeQuoteProtectaQouteCalcsobj.age_act,
     });
   }
 
@@ -198,7 +257,10 @@ export class QuoteGetquoteProtectaStepperComponent
 
       protectaSubscriptionForms: this.fb.group({
         genderFormControl: ["", Validators.required],
-        initcontrbtnFormControl: ["", Validators.required],
+        initcontrbtnFormControl: [
+          "",
+          [Validators.required, initialContributionValidator],
+        ],
         dobFormControl: ["", Validators.required],
       }),
 
@@ -209,6 +271,16 @@ export class QuoteGetquoteProtectaStepperComponent
         premiumFormControl: ["", Validators.required],
         capitalFormControl: ["", Validators.required],
       }),
+    });
+  }
+
+  ngOnDestroy() {
+    this.customerShareService.setCustomer({
+      emailID: "",
+      firstName: "",
+      lastName: "",
+      phoneNumber: "",
+      dateofBirth: "",
     });
   }
 }

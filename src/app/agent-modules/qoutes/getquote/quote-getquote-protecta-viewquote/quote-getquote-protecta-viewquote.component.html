@@ -10,7 +10,11 @@
       appearance="fill"
       formGroupName="protectaViewQuoteForms">
       <mat-label class="color">{{ "pdt" | translate }}</mat-label>
-      <input matInput class="color" formControlName="productFormControl" />
+      <input
+        matInput
+        readonly
+        class="color"
+        formControlName="productFormControl" />
     </mat-form-field>
   </div>
 
@@ -24,7 +28,11 @@
       appearance="fill"
       formGroupName="protectaViewQuoteForms">
       <mat-label class="color">{{ "gender" | translate }}</mat-label>
-      <input class="color" matInput formControlName="genderFormControl" />
+      <input
+        class="color"
+        readonly
+        matInput
+        formControlName="genderFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -32,7 +40,7 @@
       appearance="fill"
       formGroupName="protectaViewQuoteForms">
       <mat-label class="color">{{ "age" | translate }}</mat-label>
-      <input class="color" matInput formControlName="ageFormControl" />
+      <input class="color" readonly matInput formControlName="ageFormControl" />
     </mat-form-field>
 
     <mat-form-field
@@ -43,6 +51,7 @@
       <input
         class="coloramount"
         matInput
+        readonly
         formControlName="premiumFormControl" />
     </mat-form-field>
 
@@ -54,6 +63,7 @@
       <input
         class="coloramount"
         matInput
+        readonly
         formControlName="capitalFormControl" />
     </mat-form-field>
 

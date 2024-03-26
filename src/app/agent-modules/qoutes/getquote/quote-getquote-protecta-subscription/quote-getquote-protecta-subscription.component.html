@@ -14,12 +14,12 @@
         matNativeControl
         formControlName="genderFormControl"
         required>
-        <mat-option class="list_style" value="Female">{{
-          "female" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="Male">{{
-          "male" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Female">
+          {{ "female" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Male">
+          {{ "male" | translate }}
+        </mat-option>
       </mat-select>
 
       <mat-datepicker-toggle matSuffix>
@@ -47,13 +47,8 @@
         formControlName="initcontrbtnFormControl"
         required />
 
-      <mat-error
-        *ngIf="
-          protectaSubscriptionFroms
-            ?.get('initcontrbtnFormControl')
-            ?.hasError('greaterthantenlakh')
-        ">
-        {{ "value_between_10-7lakh" | translate }}
+      <mat-error *ngIf="initialContributionErrors">
+        {{ initialContributionErrors | translate }}
       </mat-error>
     </mat-form-field>
 

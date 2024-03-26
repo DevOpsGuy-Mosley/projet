@@ -21,6 +21,7 @@ import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-condit
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
+import { formatWord } from "&app/@core/utils/format-words";
 
 @Component({
   selector: "app-quote-getquote-etudes-stepper",
@@ -187,9 +188,9 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
     } else {
       dateofBirth = this.customer?.dateofBirth;
     }
-
+    const genderFormatted = formatWord(this.customer?.gender ?? "");
     this.quoteEtudeForm?.get("subscriptionEtudesForms")?.patchValue({
-      genderFormControl: this.customer?.gender ?? "",
+      genderFormControl: genderFormatted,
       dobFormControl: dateofBirth ?? "",
     });
   }

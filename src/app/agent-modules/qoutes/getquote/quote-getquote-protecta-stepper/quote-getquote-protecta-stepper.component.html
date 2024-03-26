@@ -1,4 +1,3 @@
-<!-- <div *ngIf="this.insurerDetailsResp!=null"> -->
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
 <form class="form-container" id="regForm" [formGroup]="quoteProtectaForms">
@@ -22,9 +21,8 @@
 
       <app-quote-getquote-protecta-subscription
         [quoteProtectaForms]="quoteProtectaForms"
-        (aftersubmit)="aftersubmit($event)"
-        (inputChanged)="
-          CheckSubscpnValidity($event)
+        (aftersubmit)="
+          aftersubmit($event)
         "></app-quote-getquote-protecta-subscription>
     </mat-step>
 
