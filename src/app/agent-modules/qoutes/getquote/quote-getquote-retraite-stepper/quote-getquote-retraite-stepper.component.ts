@@ -11,6 +11,8 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { MatDialog } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { formatWord } from "&app/@core/utils/format-words";
+import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 
 @Component({
   selector: "app-quote-getquote-retraite-stepper",
@@ -43,26 +45,54 @@ export class QuoteGetquoteRetraiteStepperComponent
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
     private fb: FormBuilder,
+    private commonService: CommonService,
   ) {
     this.handleQuoteEtudeForms();
   }
 
   ngOnInit() {
     this.getCustomerSubscript();
-    this.onQuoteCreating();
+    this.onSelecteSubscriber();
   }
 
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
+    this.initialiseFormValues();
   }
 
-  onQuoteCreating() {
+  initialiseFormValues() {
+    let dateofBirth: Date | string;
+    if (typeof this.customer.dateofBirth === "string") {
+      dateofBirth = this.commonService.stringToDate(
+        this.customer?.dateofBirth,
+        "dd-MM-yyyy",
+        "-",
+      );
+    } else {
+      dateofBirth = this.customer?.dateofBirth;
+    }
+    const genderFormatted = formatWord(this.customer?.gender ?? "");
+    this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
+      genderFormControl: genderFormatted,
+      dobFormControl: dateofBirth ?? "",
+    });
+  }
+
+  onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
-        disableClose: true,
+      const dialogRef = this.dialog.open(
+        QuoteCreatingConditionsDialogComponent,
+        {
+          disableClose: true,
+        },
+      );
+      dialogRef?.afterClosed().subscribe(() => {
+        this.getCustomerSubscript();
       });
+    } else {
+      this.getCustomerSubscript();
     }
   }
 
