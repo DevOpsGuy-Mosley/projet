@@ -3,13 +3,13 @@
   style="background-color: transparent"
   [formGroup]="quoteApaForms">
   <div class="row m-0 flex-fill">
-    <!-- <mat-form-field
+    <mat-form-field
       class="col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms">
-      <mat-label style="text-align: justify">{{
-        "primary_act" | translate
-      }}</mat-label>
+      <mat-label style="text-align: justify">
+        {{ "primary_act" | translate }}
+      </mat-label>
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
@@ -27,7 +27,7 @@
         ">
         {{ "form_primary_act_warning" | translate }}
       </mat-error>
-    </mat-form-field> -->
+    </mat-form-field>
 
     <mat-form-field
       class="col-lg-4"
@@ -365,7 +365,6 @@
     </button>
     <button
       mat-flat-button
-      matStepperNext
       [disabled]="quoteApaForms?.get('aPASubscriptionForms')?.invalid"
       class="nextbtn col-md-1"
       style="margin-top: 5%"

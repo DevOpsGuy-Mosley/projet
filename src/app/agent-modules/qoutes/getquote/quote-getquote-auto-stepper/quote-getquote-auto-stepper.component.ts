@@ -9,6 +9,7 @@ import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-condit
 import { MatDialog } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
+import { formatWord } from "&app/@core/utils/format-words";
 
 @Component({
   selector: "app-quote-getquote-auto-stepper",
@@ -50,20 +51,36 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
     this.translationService.handleTranslation();
     this.handleQuoteEtudeForms();
     this.getCustomerSubscript();
-    this.onQuoteCreating();
+    this.onSelecteSubscriber();
   }
 
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
+    this.initialiseFormValues();
   }
 
-  onQuoteCreating() {
+  initialiseFormValues() {
+    const genderFormatted = formatWord(this.customer?.gender ?? "");
+    this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue({
+      genderFormControl: genderFormatted,
+    });
+  }
+
+  onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
-        disableClose: true,
+      const dialogRef = this.dialog.open(
+        QuoteCreatingConditionsDialogComponent,
+        {
+          disableClose: true,
+        },
+      );
+      dialogRef?.afterClosed().subscribe(() => {
+        this.getCustomerSubscript();
       });
+    } else {
+      this.getCustomerSubscript();
     }
   }
 

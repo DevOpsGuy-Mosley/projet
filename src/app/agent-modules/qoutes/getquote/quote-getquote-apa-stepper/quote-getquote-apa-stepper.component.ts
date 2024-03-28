@@ -93,7 +93,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
         manualworkFormControl: ["", Validators.required],
         prosportFormControl: ["No"],
         illnessFormControl: [""],
-        deathFormControl: [""],
+        deathFormControl: ["", Validators.required],
         disabilityFormControl: [""],
         medexpFormControl: [""],
         effdateFormControl: [""],
