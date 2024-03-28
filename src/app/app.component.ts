@@ -1,6 +1,8 @@
 import { Component } from "@angular/core";
 import { TranslationService } from "./@core/utils";
 
+import { BundleLoadingService } from "./@core/services/bundle-loading/bundle-loading.service";
+
 @Component({
   selector: "app-root",
   template: `
@@ -13,7 +15,11 @@ import { TranslationService } from "./@core/utils";
 })
 export class AppComponent {
   title = "diapazon-agentportal";
-  constructor(private translationService: TranslationService) {
+  constructor(
+    private translationService: TranslationService,
+    private bundleLoadingService: BundleLoadingService,
+  ) {
     this.translationService.handleTranslation();
+    this.bundleLoadingService.onBundleLoad();
   }
 }

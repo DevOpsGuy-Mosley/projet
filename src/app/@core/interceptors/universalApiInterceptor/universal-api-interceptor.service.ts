@@ -32,7 +32,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     const token = localStorage.getItem("TOKEN");
-    this.loaderSrvice.handleLoader(true);
+    this.loaderSrvice.handleRequestLoading(true);
 
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;
@@ -49,7 +49,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     } else {
       return next.handle(req).pipe(
         finalize(() => {
-          this.loaderSrvice.handleLoader(false);
+          this.loaderSrvice.handleRequestLoading(false);
         }),
       );
     }
@@ -70,10 +70,10 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
 
     return source.pipe(
       tap((response) => {
-        this.loaderSrvice.handleLoader(true);
+        this.loaderSrvice.handleRequestLoading(true);
         if (response.type === HttpEventType.Response) {
           if (response.status === 200) {
-            this.loaderSrvice.handleLoader(false);
+            this.loaderSrvice.handleRequestLoading(false);
           }
         }
       }),
@@ -85,7 +85,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         return throwError(() => error);
       }),
       finalize(() => {
-        this.loaderSrvice.handleLoader(false);
+        this.loaderSrvice.handleRequestLoading(false);
       }),
     );
   }
