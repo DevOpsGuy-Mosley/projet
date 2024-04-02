@@ -38,6 +38,7 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
+import { PAYMENT_METHODS } from "&app/@shares/constants";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary",
@@ -47,7 +48,7 @@ import { DatePipeTransformService } from "&app/@core/services/datePipe-transform
 })
 export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   @Input() quoteApaSteperForms: FormGroup;
-
+  @Input() viewapaQuoteResp: ViewapaQuoteResp;
   minDate: Date;
   hideRequired = "true";
   customerReq: CustomerReq = {
@@ -113,7 +114,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
 
   viewLifeQuoteResp: ViewLifeQuoteResp;
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
-  viewapaQuoteResp: ViewapaQuoteResp;
+
   MembershipFees = 0;
   TotalAmount = 0;
   checkAgencyPolicyResp: CheckAgencyPolicyResp;
@@ -139,6 +140,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     marchandid: "",
     email: "",
   };
+
   getSycapaycontentResp: GetSycapaycontentResp = {
     token: "",
     apiStatus: false,
@@ -154,15 +156,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   memfeeMont = 0;
   operatorfeeMont = 0;
 
-  paymentmethods = [
-    // { value: 'MP001', label: 'MOBILE MONEY' },
-    // { value: 'VISA', label: 'VISA' },
-    // { value: 'Master', label: 'MASTER' },
-    { value: "MP003", label: "CHEQUE" },
-    { value: "MP004", label: "ESPECE" },
-    // { value: 'MP005', label: 'TPE' },
-    // { value: 'MP005', label: 'bank_transfer' },
-  ];
+  paymentmethods = PAYMENT_METHODS;
 
   constructor(
     private quoteservice: QuoteServiceService,
@@ -181,17 +175,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.customrId = sessionStorage.getItem("custmrid") || "";
     this.quoteid = sessionStorage.getItem("quotid") || "";
-    this.getQuoteAPADetails();
-
     this.handleSetMinDAte();
-  }
-
-  getQuoteAPADetails() {
-    if (localStorage.getItem("QUOTE_DETAILS")) {
-      this.viewapaQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string,
-      );
-    }
   }
 
   handleSetMinDAte() {

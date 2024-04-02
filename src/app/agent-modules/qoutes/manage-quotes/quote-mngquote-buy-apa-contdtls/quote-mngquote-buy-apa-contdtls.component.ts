@@ -13,7 +13,6 @@ import {
   InputApa,
   GetPolicyContractnoApaReq,
 } from "&app/agent-modules/models/subscriptionDS";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { CurrencyPipe } from "@angular/common";
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -27,7 +26,7 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() quoteApaSteperForms: FormGroup;
-
+  @Input() viewapaQuoteResp: ViewapaQuoteResp;
   hideRequired = true;
   buypolicyDocuments: BuypolicyDocuments = {
     files: [],
@@ -103,18 +102,9 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
 
   apaQuoteCalcResp: ApaQuoteCalcResp;
 
-  viewapaQuoteResp: ViewapaQuoteResp;
-
-  constructor(
-    private quoteservice: QuoteServiceService,
-    private currencypipe: CurrencyPipe,
-  ) {}
+  constructor(private currencypipe: CurrencyPipe) {}
 
   ngOnInit() {
-    if (this.quoteservice.getApaQuoteDetails()) {
-      this.viewapaQuoteResp =
-        this.quoteservice.getApaQuoteDetails() as ViewapaQuoteResp;
-    }
     this.handleInitialContractInfoForms();
   }
 

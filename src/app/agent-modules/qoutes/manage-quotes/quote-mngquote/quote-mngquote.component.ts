@@ -388,6 +388,12 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
         break;
       case ProductCode.AZ_ASSUR_APA:
+        this.router.navigate([PATH_QUOTES.buyQuoteApa(quoteID.toString())], {
+          queryParams: {
+            customerId: customerID?.toString(),
+          },
+        });
+        break;
       case ProductCode.AZ_ASSUR_RETRAITE:
       case ProductCode.AZ_ASSUR_AUTO:
       case ProductCode.AZ_ASSUR_MOTOR:
@@ -414,15 +420,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
   private handleLifeQuotesView(productCode: ProductCode): void {
     switch (productCode) {
-      case ProductCode.AZ_ASSUR_APA:
-        this.quoteservice
-          .APAQuoteView(this.viewLifeQuotesReq)
-          .pipe(take(1), takeUntil(this.unsubscribe))
-          .subscribe(async (data) =>
-            this.handleApaQuoteResp(data, PATH_QUOTES.buyQuoteApa),
-          );
-        break;
-
       case ProductCode.AZ_ASSUR_RETRAITE:
         this.quoteservice
           .LifeQuotesView(this.viewLifeQuotesReq)
@@ -451,15 +448,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         "QUOTE_DETAILS",
         JSON.stringify(this.viewLifeQuoteResp),
       );
-      this.router.navigate([path]);
-    }
-  }
-
-  private handleApaQuoteResp(data: ViewapaQuoteResp, path: string): void {
-    this.viewapaQuoteResp = data;
-    if (this.viewapaQuoteResp.apistatus) {
-      this.quoteservice.setApaQuoteDetails(this.viewapaQuoteResp);
-      localStorage.setItem("QUOTE_DETAILS", JSON.stringify(data));
       this.router.navigate([path]);
     }
   }

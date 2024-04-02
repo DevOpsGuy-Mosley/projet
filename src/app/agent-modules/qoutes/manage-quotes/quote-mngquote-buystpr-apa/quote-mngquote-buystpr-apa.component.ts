@@ -11,8 +11,20 @@ import {
   PaymentFees,
 } from "&app/agent-modules/models/subscriptionDS";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
+import {
+  ViewLifeQuotesReq,
+  ViewapaQuoteResp,
+} from "&app/agent-modules/models/QuotesDS";
 import { CurrencyPipe } from "@angular/common";
+import { ActivatedRoute } from "@angular/router";
+import {
+  CustomerDS,
+  CustomerReq,
+  CustomerResp,
+} from "&app/agent-modules/models";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { Subject, take, takeUntil } from "rxjs";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-apa",
@@ -21,6 +33,8 @@ import { CurrencyPipe } from "@angular/common";
   providers: [MessageService],
 })
 export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
   selectedIndex = 0;
   buypolicyDocuments: BuypolicyDocuments = {
     files: [],
@@ -61,6 +75,10 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     beneficiaries: [],
     codeAgent: "",
   };
+  quoteSelectedId = "";
+  customerId = "";
+  customerReq: CustomerReq = { customerId: 0 };
+  customerResp: CustomerResp;
 
   apinamerq: GetPolicyContractnoApaReq = {
     customerEmail: "",
@@ -78,25 +96,59 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   quoteApaSteperForms: FormGroup;
   date: Date;
   viewapaQuoteResp: ViewapaQuoteResp;
+  customerdetails: CustomerDS;
 
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder,
     private currencypipe: CurrencyPipe,
+    private route: ActivatedRoute,
+    private customerservice: CustomerServiceService,
+    private quoteservice: QuoteServiceService,
   ) {}
 
   ngOnInit() {
+    this.getQueryParams();
     this.handleQuoteEtudeForms();
+    this.getCustomerDetail();
 
     this.date = new Date();
-
-    this.getQuoteAPADetails();
   }
 
-  getQuoteAPADetails() {
-    const quoteDetails = localStorage.getItem("QUOTE_DETAILS");
-    if (quoteDetails !== null) {
-      this.viewapaQuoteResp = JSON.parse(quoteDetails);
+  getQueryParams() {
+    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+
+    this.route.queryParams.subscribe((params) => {
+      this.customerId = params.customerId;
+      this.customerReq.customerId = Number(this.customerId);
+    });
+  }
+
+  getCustomerDetail() {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe((data: CustomerResp) => {
+        if (data.apistatus) {
+          this.customerResp = data;
+          this.customerdetails = this.customerResp.customerdetails;
+
+          const lifeQuoteReq = {
+            customerEmail: this.customerdetails.emailId,
+            customerid: this.customerId,
+            quoteid: this.quoteSelectedId,
+          };
+          this.getAPAQuoteView(lifeQuoteReq);
+        }
+      });
+  }
+
+  getAPAQuoteView(lifeQuoteReq: ViewLifeQuotesReq) {
+    {
+      this.quoteservice
+        .APAQuoteView(lifeQuoteReq)
+        .pipe(take(1), takeUntil(this.unsubscribe))
+        .subscribe(async (data) => (this.viewapaQuoteResp = data));
     }
   }
 
@@ -273,5 +325,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     sessionStorage.removeItem("buyapa");
     sessionStorage.removeItem("setornot");
     sessionStorage.removeItem("percentMax");
+    this.unsubscribe.next(null);
+    this.unsubscribe.complete();
   }
 }

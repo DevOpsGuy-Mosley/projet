@@ -112,7 +112,7 @@ const routes: Routes = [
         ],
       },
       {
-        path: "BuyQuoteApa",
+        path: "BuyQuoteApa/:quoteId",
 
         children: [
           {

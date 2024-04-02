@@ -24,6 +24,7 @@
       [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
       label="{{ 'prsnl_inf' | translate }}">
       <app-quote-mngquote-buy-apa-prsnlinfo
+        [customerResp]="customerResp"
         [quoteApaSteperForms]="
           quoteApaSteperForms
         "></app-quote-mngquote-buy-apa-prsnlinfo>
@@ -34,6 +35,7 @@
       [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
       label="{{ 'cntrct_dtls' | translate }}">
       <app-quote-mngquote-buy-apa-contdtls
+        [viewapaQuoteResp]="viewapaQuoteResp"
         [quoteApaSteperForms]="
           quoteApaSteperForms
         "></app-quote-mngquote-buy-apa-contdtls>
@@ -67,6 +69,7 @@
       [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
       label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-paysummary
+        [viewapaQuoteResp]="viewapaQuoteResp"
         [quoteApaSteperForms]="
           quoteApaSteperForms
         "></app-quote-mngquote-buy-paysummary>

@@ -56,3 +56,13 @@ export const PERSONAL_TITLE = [
   { label: "miss", value: PersonalTitle.MISSES },
   { label: "ms", value: PersonalTitle.MISS },
 ];
+
+export const PAYMENT_METHODS = [
+  // { value: 'MP001', label: 'MOBILE MONEY' },
+  // { value: 'VISA', label: 'VISA' },
+  // { value: 'Master', label: 'MASTER' },
+  { value: "MP003", label: "CHEQUE" },
+  { value: "MP004", label: "ESPECE" },
+  // { value: 'MP005', label: 'TPE' },
+  // { value: 'MP005', label: 'bank_transfer' },
+];
