@@ -44,6 +44,7 @@ import { UserService } from "&app/@core/services/user-service";
   providers: [DatePipe],
 })
 export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
+  @Input() viewLifeQuoteResp: ViewLifeQuoteResp;
   minDate: Date;
   hideRequired = "true";
   customerReq: CustomerReq = {
@@ -157,7 +158,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
     htmlDetealis: this.sycapayHtmlDetealis,
   };
 
-  viewLifeQuoteResp: ViewLifeQuoteResp;
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
   viewapaQuoteResp: ViewapaQuoteResp;
   MembershipFees = 0;
@@ -200,12 +200,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   ngOnInit() {
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
-
-    if (localStorage.getItem("QUOTE_DETAILS") !== null) {
-      this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string,
-      );
-    }
 
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productCodeToNumber = Number(this.productcode);

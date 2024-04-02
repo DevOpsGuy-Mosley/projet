@@ -60,6 +60,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
   ],
 })
 export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
+  @Input() viewLifeQuoteResp: ViewLifeQuoteResp;
   @Output() EditEvent = new EventEmitter<number>();
   @Output() AcceptEvent = new EventEmitter<boolean>();
   @Output() CancerValueEvent = new EventEmitter<boolean>();
@@ -118,7 +119,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     payment: this.payment,
     representativeAgentCode: "",
   };
-  viewLifeQuoteResp: ViewLifeQuoteResp;
 
   file: Files[] = [
     {
@@ -198,13 +198,8 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.agentDtls = this.userService?.getUserInfos();
-
     this.onsteppernext();
 
-    const quoteDetails = localStorage?.getItem("QUOTE_DETAILS");
-    if (quoteDetails !== null) {
-      this.viewLifeQuoteResp = JSON.parse(quoteDetails);
-    }
     this.productcode = sessionStorage?.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
 

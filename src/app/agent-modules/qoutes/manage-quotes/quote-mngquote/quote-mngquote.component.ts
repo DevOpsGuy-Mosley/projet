@@ -184,7 +184,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     await this.getQoutesList();
 
     this.getPurchasePolicyDetails();
-    console.log("quotenewDetailsList ==>>", this.quotenewDetailsList);
   }
 
   getQoutesList() {
@@ -230,7 +229,8 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     const { productName, guaranteedCapital } = quoteDetailsList;
     const guaranteedCapitalToNumber = Number(guaranteedCapital);
     return (
-      productName.toUpperCase() === ProductName.AZ_ASSURE_PROTECT &&
+      productName.toUpperCase() ===
+        ProductName.AZ_ASSURE_PROTECT.toUpperCase() &&
       guaranteedCapitalToNumber > AMOUN_TO_CLOSE_SUBSCRIPTION
     );
   }
@@ -377,6 +377,16 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
         break;
       case ProductCode.AZ_ASSUR_ETUDES:
+        this.router.navigate(
+          [PATH_QUOTES.buyQuotesEtudes(quoteID.toString())],
+          {
+            queryParams: {
+              customerId: customerID?.toString(),
+            },
+          },
+        );
+
+        break;
       case ProductCode.AZ_ASSUR_APA:
       case ProductCode.AZ_ASSUR_RETRAITE:
       case ProductCode.AZ_ASSUR_AUTO:
@@ -396,58 +406,14 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe((data: CustomerResp) => {
         this.customerResp = data;
-
         if (this.customerResp.apistatus) {
-          this.setSessionStorage(productCode);
           this.handleLifeQuotesView(productCode);
         }
       });
   }
 
-  private setSessionStorage(productCode: ProductCode): void {
-    let storageKey = "";
-
-    switch (productCode) {
-      case ProductCode.AZ_ASSUR_SOLIDAS:
-        storageKey = "buysolidas";
-        break;
-      case ProductCode.AZ_ASSUR_ETUDES:
-        storageKey = "buyetudes";
-        break;
-      case ProductCode.AZ_ASSUR_APA:
-        storageKey = "buyapa";
-        break;
-      case ProductCode.AZ_ASSUR_RETRAITE:
-        storageKey = "buyretraite";
-        break;
-      default:
-        // Handle other product codes or provide a default action.
-        break;
-    }
-
-    sessionStorage.setItem(storageKey, JSON.stringify(this.customerResp));
-  }
-
   private handleLifeQuotesView(productCode: ProductCode): void {
     switch (productCode) {
-      // case ProductCode.AZ_ASSUR_SOLIDAS:
-      //   this.quoteservice
-      //     .LifeQuotesView(this.viewLifeQuotesReq)
-      //     .pipe(take(1), takeUntil(this.unsubscribe))
-      //     .subscribe((data) => {
-      //       // this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesSolidas),
-      //     });
-      //   break;
-
-      case ProductCode.AZ_ASSUR_ETUDES:
-        this.quoteservice
-          .LifeQuotesView(this.viewLifeQuotesReq)
-          .pipe(take(1), takeUntil(this.unsubscribe))
-          .subscribe(async (data) =>
-            this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesEtudes),
-          );
-        break;
-
       case ProductCode.AZ_ASSUR_APA:
         this.quoteservice
           .APAQuoteView(this.viewLifeQuotesReq)

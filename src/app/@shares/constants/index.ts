@@ -1,4 +1,8 @@
-import { IdentityDocuments, SelectValues } from "&app/agent-modules/models";
+import {
+  IdentityDocuments,
+  PersonalTitle,
+  SelectValues,
+} from "&app/agent-modules/models";
 
 export const AMOUN_TO_CLOSE_SUBSCRIPTION = 3000000;
 
@@ -45,4 +49,10 @@ export const IDENTITY_DOCUMENTS: SelectValues[] = [
     label: "company_identification",
     value: IdentityDocuments.COMPANY_IDENTIFICATION,
   },
+];
+
+export const PERSONAL_TITLE = [
+  { label: "mstr", value: PersonalTitle.MISTER },
+  { label: "miss", value: PersonalTitle.MISSES },
+  { label: "ms", value: PersonalTitle.MISS },
 ];

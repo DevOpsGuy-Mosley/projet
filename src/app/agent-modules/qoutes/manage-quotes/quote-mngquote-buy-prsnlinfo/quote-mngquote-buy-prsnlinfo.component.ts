@@ -1,4 +1,4 @@
-import { IDENTITY_DOCUMENTS } from "&app/@shares/constants";
+import { IDENTITY_DOCUMENTS, PERSONAL_TITLE } from "&app/@shares/constants";
 import { ProductCode } from "&app/agent-modules/models";
 import {
   CustomerReq,
@@ -135,11 +135,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent
   viewLifeQuoteResp: ViewLifeQuoteResp;
 
   identityDocuments = IDENTITY_DOCUMENTS;
-  personalTitle = [
-    { label: "mstr", value: PersonalTitle.MISTER },
-    { label: "miss", value: PersonalTitle.MISSES },
-    { label: "ms", value: PersonalTitle.MISS },
-  ];
+  personalTitle = PERSONAL_TITLE;
 
   constructor(private quotebuyService: QuoteBuyServiceService) {}
 

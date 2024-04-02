@@ -1,21 +1,21 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
-import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
-import { QuoteMngquoteBuyBenfdtlsComponent } from "../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component";
-import { QuoteMngquoteBuyContinfoComponent } from "../quote-mngquote-buy-continfo/quote-mngquote-buy-continfo.component";
-import { QuoteMngquoteBuyMedicdtlsComponent } from "../quote-mngquote-buy-medicdtls/quote-mngquote-buy-medicdtls.component";
-import { QuoteMngquoteBuyPaysummaryLifeComponent } from "../quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component";
-import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component";
-import { QuoteMngquoteBuySummaryComponent } from "../quote-mngquote-buy-summary/quote-mngquote-buy-summary.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { ProductCode, ViewLifeQuoteResp } from "&app/agent-modules/models";
 import {
-  Customer,
-  PaymentFees,
-} from "&app/agent-modules/models/subscriptionDS";
+  CustomerDS,
+  CustomerReq,
+  CustomerResp,
+  ViewLifeQuoteResp,
+  ViewLifeQuotesReq,
+} from "&app/agent-modules/models";
+import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares/models/user-modules";
+import { ActivatedRoute } from "@angular/router";
+import { Subject, take, takeUntil } from "rxjs";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -24,21 +24,9 @@ import { UserModule } from "&app/@shares/models/user-modules";
   providers: [MessageService],
 })
 export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
   @ViewChild("stepper") myStepper: MatStepper;
-  @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
-  childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
-  @ViewChild(QuoteMngquoteBuyPrsnlinfoComponent)
-  childQuoteMngquoteBuyPrsnlinfo: QuoteMngquoteBuyPrsnlinfoComponent;
-  @ViewChild(QuoteMngquoteBuyContinfoComponent)
-  childQuoteMngquoteBuyContinfo: QuoteMngquoteBuyContinfoComponent;
-  @ViewChild(QuoteMngquoteBuyMedicdtlsComponent)
-  childQuoteMngquoteBuyMedicdtls: QuoteMngquoteBuyMedicdtlsComponent;
-  @ViewChild(QuoteMngquoteBuyBenfdtlsComponent)
-  childQuoteMngquoteBuyBenfdtls: QuoteMngquoteBuyBenfdtlsComponent;
-  @ViewChild(QuoteMngquoteBuySummaryComponent)
-  childQuoteMngquoteBuySummary: QuoteMngquoteBuySummaryComponent;
-  @ViewChild(QuoteMngquoteBuyPaysummaryLifeComponent)
-  childQuoteMngquoteBuyPaysummaryLife: QuoteMngquoteBuyPaysummaryLifeComponent;
 
   selectedIndex = 0;
   agentinfo = false;
@@ -47,58 +35,69 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
   selectbeneficiary = true;
   cancervalue = false;
   cancerheartvalue = false;
-
+  quoteSelectedId = "";
+  customerId = "";
+  customerReq: CustomerReq = { customerId: 0 };
   quoteManagerSteperForms: FormGroup;
   viewLifeQuoteResp: ViewLifeQuoteResp;
-  customer: Customer;
-  productcodeToNumber: number;
-  productcode: string;
   date: Date;
   agentDetails: UserModule;
+  customerResp: CustomerResp;
+  customerdetails: CustomerDS;
 
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder,
     private userService: UserService,
+    private route: ActivatedRoute,
+    private customerservice: CustomerServiceService,
+    private quoteservice: QuoteServiceService,
   ) {
     this.handleQuoteEtudeForms();
   }
 
   ngOnInit() {
-    this.handleQuoteEtudeForms();
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
-    this.productcodeToNumber = Number(this.productcode);
     this.agentDetails = this.userService.getUserInfos();
-
+    this.getQueryParams();
+    this.getCustomerDetail();
+    this.handleQuoteEtudeForms();
     this.date = new Date();
+  }
 
-    if (localStorage.getItem("QUOTE_DETAILS") !== null) {
-      this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string,
-      );
-    }
+  getQueryParams() {
+    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+    this.route.queryParams.subscribe((params) => {
+      this.customerId = params.customerId;
+      this.customerReq.customerId = Number(this.customerId);
+    });
+  }
 
-    if (
-      this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
-      sessionStorage?.getItem("buysolidas")
-    ) {
-      this.customer = JSON?.parse(sessionStorage?.getItem("buysolidas") || "");
-    } else if (
-      this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
-      sessionStorage?.getItem("buyetudes")
-    ) {
-      this.customer = JSON?.parse(sessionStorage?.getItem("buyetudes") || "");
-    } else if (
-      this.productcodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
-      sessionStorage?.getItem("buyretraite")
-    ) {
-      this.customer = JSON?.parse(sessionStorage?.getItem("buyretraite") || "");
-    } else if (
-      this.productcodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
-      sessionStorage?.getItem("buyprotecta")
-    ) {
-      this.customer = JSON?.parse(sessionStorage?.getItem("buyprotecta") || "");
-    }
+  getCustomerDetail() {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe((data: CustomerResp) => {
+        if (data.apistatus) {
+          this.customerResp = data;
+          this.customerdetails = this.customerResp.customerdetails;
+
+          const lifeQuoteReq = {
+            customerEmail: this.customerdetails.emailId,
+            customerid: this.customerId,
+            quoteid: this.quoteSelectedId,
+          };
+          this.lifeQuotesView(lifeQuoteReq);
+        }
+      });
+  }
+
+  lifeQuotesView(lifeQuoteReq: ViewLifeQuotesReq) {
+    this.quoteservice
+      .LifeQuotesView(lifeQuoteReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe((data) => {
+        this.viewLifeQuoteResp = data;
+      });
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
@@ -139,55 +138,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
 
   agentInfoValidity(data: boolean) {
     this.agentinfo = data;
-  }
-
-  btnAgentInfo() {
-    if (this.childQuoteMngquoteBuyAgentinfo) {
-      this.childQuoteMngquoteBuyAgentinfo.fnAgentInfo();
-    }
-  }
-  handlePersonelInfo() {
-    if (this.childQuoteMngquoteBuyPrsnlinfo) {
-      this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();
-    }
-  }
-
-  handleContratInfo() {
-    if (this.childQuoteMngquoteBuyContinfo) {
-      this.childQuoteMngquoteBuyContinfo.onSubmitContratInfo();
-    }
-  }
-
-  handleHealthDetails() {
-    if (this.childQuoteMngquoteBuyMedicdtls) {
-      this.childQuoteMngquoteBuyMedicdtls.onSubmitHealthDetails();
-    }
-  }
-
-  handleBeneficiary() {
-    if (this.childQuoteMngquoteBuyBenfdtls) {
-      this.childQuoteMngquoteBuyBenfdtls.onSubmitBeneficiary();
-    }
-
-    this.childQuoteMngquoteBuySummary.onsteppernext();
-  }
-
-  handleSumary() {
-    if (this.childQuoteMngquoteBuySummary) {
-      this.childQuoteMngquoteBuySummary.onSubmitSumary();
-    }
-  }
-
-  async handleSave() {
-    if (this.childQuoteMngquoteBuyPaysummaryLife) {
-      this.childQuoteMngquoteBuyPaysummaryLife.handlePaymentSubmited();
-    }
-  }
-
-  handleConclude() {
-    if (this.childQuoteMngquoteBuySummary) {
-      this.childQuoteMngquoteBuySummary.onSubmitConclude();
-    }
   }
 
   handleSumaryInitialValue() {
@@ -328,5 +278,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     sessionStorage.removeItem("buysolidas");
     sessionStorage.removeItem("setornot");
     sessionStorage.removeItem("percentMax");
+    this.unsubscribe.next(null);
+    this.unsubscribe.complete();
   }
 }

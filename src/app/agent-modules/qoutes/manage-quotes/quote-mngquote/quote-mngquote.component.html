@@ -182,12 +182,12 @@
             <td>
               <span class="view hover">{{ "sharee" | translate }}</span>
             </td>
-            <td *ngIf="this.handleBuyClickCondition(quoteDetailsList)">
+            <td *ngIf="handleBuyClickCondition(quoteDetailsList)">
               <span class="conclude hover" (click)="onBuy(quoteDetailsList)">
                 {{ "conclude" | translate }}
               </span>
             </td>
-            <td *ngIf="!this.handleBuyClickCondition(quoteDetailsList)">
+            <td *ngIf="!handleBuyClickCondition(quoteDetailsList)">
               <span class="conclude hover" (click)="onBuy(quoteDetailsList)">
                 {{ "buy" | translate }}
               </span>

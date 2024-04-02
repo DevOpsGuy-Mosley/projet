@@ -34,6 +34,7 @@
       [stepControl]="quoteManagerSteperForms.get('contractInfoForms')!"
       label="{{ 'cntct_inf' | translate }}">
       <app-quote-mngquote-buy-continfo
+        [viewLifeQuoteResp]="viewLifeQuoteResp"
         [quoteManagerSteperForms]="
           quoteManagerSteperForms
         "></app-quote-mngquote-buy-continfo>
@@ -67,6 +68,7 @@
       [stepControl]="quoteManagerSteperForms.get('buySummaryForms')!"
       label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-summary
+        [viewLifeQuoteResp]="viewLifeQuoteResp"
         [quoteManagerSteperForms]="quoteManagerSteperForms"
         (EditEvent)="stepperIndexChange($event)"
         (AcceptEvent)="Checkaccept($event)"
@@ -80,6 +82,7 @@
       [stepControl]="quoteManagerSteperForms.get('paySummaryForms')!"
       label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-paysummary-life
+        [viewLifeQuoteResp]="viewLifeQuoteResp"
         [quoteManagerSteperForms]="
           quoteManagerSteperForms
         "></app-quote-mngquote-buy-paysummary-life>
