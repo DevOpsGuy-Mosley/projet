@@ -395,6 +395,15 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         });
         break;
       case ProductCode.AZ_ASSUR_RETRAITE:
+        this.router.navigate(
+          [PATH_QUOTES.buyQuotesRetraite(quoteID.toString())],
+          {
+            queryParams: {
+              customerId: customerID?.toString(),
+            },
+          },
+        );
+        break;
       case ProductCode.AZ_ASSUR_AUTO:
       case ProductCode.AZ_ASSUR_MOTOR:
         this.handleProductCode(productCode);
@@ -420,14 +429,14 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
   private handleLifeQuotesView(productCode: ProductCode): void {
     switch (productCode) {
-      case ProductCode.AZ_ASSUR_RETRAITE:
-        this.quoteservice
-          .LifeQuotesView(this.viewLifeQuotesReq)
-          .pipe(take(1), takeUntil(this.unsubscribe))
-          .subscribe(async (data) =>
-            this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesRetraite),
-          );
-        break;
+      // case ProductCode.AZ_ASSUR_RETRAITE:
+      //   this.quoteservice
+      //     .LifeQuotesView(this.viewLifeQuotesReq)
+      //     .pipe(take(1), takeUntil(this.unsubscribe))
+      //     .subscribe(async (data) =>
+      //       this.handleLifeQuoteResp(data, PATH_QUOTES.buyQuotesRetraite),
+      //     );
+      //   break;
 
       // Add cases for other product codes as needed.
 

@@ -6,10 +6,7 @@ import {
   CustomerDS,
 } from "&app/agent-modules/models/CustomerDS";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
-import {
-  PersonalTitle,
-  ViewLifeQuoteResp,
-} from "&app/agent-modules/models/QuotesDS";
+import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import {
   Payment,
   LifeSubscriptionRequest,

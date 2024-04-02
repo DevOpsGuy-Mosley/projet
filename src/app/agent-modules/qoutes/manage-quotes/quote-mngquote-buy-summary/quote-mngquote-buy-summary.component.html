@@ -424,9 +424,9 @@
         #checkaccept
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">
-        {{ "acpt_trms" | translate
-        }}<a (click)="linkTerms()"
-          ><u class="terms"> {{ "terms" | translate }}</u></a
+        {{ "acpt_trms" | translate }}
+        <a (click)="linkTerms()">
+          <u class="terms"> {{ "terms" | translate }} </u></a
         >
       </mat-checkbox>
     </div>

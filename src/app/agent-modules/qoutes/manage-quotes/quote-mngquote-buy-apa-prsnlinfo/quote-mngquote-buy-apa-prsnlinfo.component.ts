@@ -1,5 +1,5 @@
 import { IDENTITY_DOCUMENTS } from "&app/@shares/constants";
-import { IdentityDocuments, SelectValues } from "&app/agent-modules/models";
+import { SelectValues } from "&app/agent-modules/models";
 import {
   CustomerReq,
   CustomerResp,

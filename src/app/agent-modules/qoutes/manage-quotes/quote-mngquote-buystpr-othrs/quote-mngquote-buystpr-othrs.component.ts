@@ -11,7 +11,19 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
-import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
+import {
+  ViewLifeQuoteResp,
+  ViewLifeQuotesReq,
+} from "&app/agent-modules/models/QuotesDS";
+import {
+  CustomerDS,
+  CustomerReq,
+  CustomerResp,
+} from "&app/agent-modules/models";
+import { Subject, take, takeUntil } from "rxjs";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-othrs",
@@ -20,6 +32,8 @@ import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
   providers: [MessageService],
 })
 export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
   childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
@@ -44,22 +58,62 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
   agentDetails: UserModule;
   viewLifeQuoteResp: ViewLifeQuoteResp;
 
+  quoteSelectedId = "";
+  customerId = "";
+  customerReq: CustomerReq = { customerId: 0 };
+  customerdetails: CustomerDS;
+  customerResp: CustomerResp;
+
   constructor(
     private messageService: MessageService,
     private fb: FormBuilder,
     private userService: UserService,
+    private route: ActivatedRoute,
+    private customerservice: CustomerServiceService,
+    private quoteservice: QuoteServiceService,
   ) {
     this.handleQuoteEtudeForms();
   }
   ngOnInit() {
     this.date = new Date();
     this.agentDetails = this.userService.getUserInfos();
+    this.getQueryParams();
+    this.getCustomerDetail();
+  }
 
-    if (localStorage.getItem("QUOTE_DETAILS") !== null) {
-      this.viewLifeQuoteResp = JSON.parse(
-        localStorage.getItem("QUOTE_DETAILS") as string,
-      );
-    }
+  getQueryParams() {
+    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+
+    this.route.queryParams.subscribe((params) => {
+      this.customerId = params.customerId;
+      this.customerReq.customerId = Number(this.customerId);
+    });
+  }
+
+  getCustomerDetail() {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe((data: CustomerResp) => {
+        if (data.apistatus) {
+          this.customerResp = data;
+          this.customerdetails = this.customerResp.customerdetails;
+
+          const lifeQuoteReq = {
+            customerEmail: this.customerdetails.emailId,
+            customerid: this.customerId,
+            quoteid: this.quoteSelectedId,
+          };
+          this.lifeQuotesView(lifeQuoteReq);
+        }
+      });
+  }
+
+  lifeQuotesView(lifeQuoteReq: ViewLifeQuotesReq) {
+    this.quoteservice
+      .LifeQuotesView(lifeQuoteReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe(async (data) => (this.viewLifeQuoteResp = data));
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {

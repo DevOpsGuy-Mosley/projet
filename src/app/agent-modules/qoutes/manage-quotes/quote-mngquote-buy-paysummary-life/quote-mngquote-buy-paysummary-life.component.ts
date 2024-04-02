@@ -36,6 +36,7 @@ import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
+import { PAYMENT_METHODS } from "&app/@shares/constants";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary-life",
@@ -175,15 +176,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
 
   @Input() quoteManagerSteperForms: FormGroup;
 
-  paymentmethods = [
-    // { value: 'MP001', label: 'MOBILE MONEY' },
-    // { value: 'VISA', label: 'VISA' },
-    // { value: 'Master', label: 'MASTER' },
-    { value: "MP003", label: "CHEQUE" },
-    { value: "MP004", label: "ESPECE" },
-    // { value: 'MP005', label: 'TPE' },
-    // { value: 'MP005', label: 'bank_transfer' },
-  ];
+  paymentmethods = PAYMENT_METHODS;
 
   constructor(
     private quoteservice: QuoteServiceService,

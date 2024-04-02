@@ -72,7 +72,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   hideRequired = true;
   paymentPeriodicity = PaymentPeriodicity;
 
-  // viewLifeQuoteResp: ViewLifeQuoteResp;
   monthlyamt = 0;
   productcode: string;
   productcodeToNumber: number;
@@ -85,12 +84,6 @@ export class QuoteMngquoteBuyContinfoComponent implements OnInit {
   ngOnInit() {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
-
-    // const qouteDetails = localStorage.getItem("QUOTE_DETAILS");
-
-    // if (qouteDetails !== null) {
-    //   this.viewLifeQuoteResp = JSON.parse(qouteDetails);
-    // }
   }
 
   handleTransformCurrency(monthlyamt: number) {

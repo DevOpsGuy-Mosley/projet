@@ -39,6 +39,7 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
+import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary",
@@ -208,9 +209,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
             .subscribe((data) => {
               this.viewapaQuoteResp = data;
               if (this.viewapaQuoteResp.apistatus) {
-                if (
-                  this.isOnLinePayment(paySummaryForms.paymentmethodFormControl)
-                ) {
+                if (isOnLinePayment(paySummaryForms.paymentmethodFormControl)) {
                   this.quoteBuyServiceService
                     .GetSycapaycontent(this.handleSycapaycontentData())
                     .subscribe((data) => {
@@ -244,11 +243,6 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
             });
         }
       });
-  }
-
-  isOnLinePayment(paymentMethod: string): boolean {
-    const electronicPaymentMethods: string[] = ["MP001", "Master", "VISA"];
-    return electronicPaymentMethods.includes(paymentMethod);
   }
 
   handleSycapaycontentData() {
