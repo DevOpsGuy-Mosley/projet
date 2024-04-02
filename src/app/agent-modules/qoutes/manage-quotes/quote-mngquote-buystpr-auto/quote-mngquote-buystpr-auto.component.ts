@@ -10,8 +10,17 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DatePipe } from "@angular/common";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
-import { ViewAutoQuoteResp } from "&app/agent-modules/models";
+import {
+  CustomerDS,
+  CustomerReq,
+  CustomerResp,
+  ViewAutoQuoteResp,
+  ViewLifeQuotesReq,
+} from "&app/agent-modules/models";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { Subject, take, takeUntil } from "rxjs";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-auto",
@@ -19,6 +28,8 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
   styleUrls: ["./quote-mngquote-buystpr-auto.component.scss"],
 })
 export class QuoteMngquoteBuystprAutoComponent implements OnInit {
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteMngquoteBuyAutoOwnerinfoComponent)
   childQuoteMngquoteBuyAutoOwnerinfoComponent: QuoteMngquoteBuyAutoOwnerinfoComponent;
@@ -36,25 +47,64 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   quoteAutoSteperForms: FormGroup;
   agentDtls: UserModule;
   viewAutoQuoteResp: ViewAutoQuoteResp;
+  quoteSelectedId = "";
+  customerId = "";
+  customerdetails: CustomerDS;
+  customerReq: CustomerReq = { customerId: 0 };
+  customerResp: CustomerResp;
 
   constructor(
     private fb: FormBuilder,
     private datepipe: DatePipe,
     private userService: UserService,
     private quoteservice: QuoteServiceService,
+    private route: ActivatedRoute,
+    private customerservice: CustomerServiceService,
   ) {
     this.handleQuoteAutoForms();
   }
 
   ngOnInit() {
+    this.getQueryParams();
     this.agentDtls = this.userService.getUserInfos();
     this.handleQuoteAutoForms();
+    this.getCustomerDetail();
     this.date = new Date();
+  }
 
-    if (this.quoteservice.getAutoQuoteDetails()) {
-      this.viewAutoQuoteResp =
-        this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
-    }
+  getQueryParams() {
+    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+
+    this.route.queryParams.subscribe((params) => {
+      this.customerId = params.customerId;
+      this.customerReq.customerId = Number(this.customerId);
+    });
+  }
+
+  getCustomerDetail() {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe((data: CustomerResp) => {
+        if (data.apistatus) {
+          this.customerResp = data;
+          this.customerdetails = this.customerResp.customerdetails;
+
+          const lifeQuoteReq = {
+            customerEmail: this.customerdetails.emailId,
+            customerid: this.customerId,
+            quoteid: this.quoteSelectedId,
+          };
+          this.autoQuoteView(lifeQuoteReq);
+        }
+      });
+  }
+
+  autoQuoteView(lifeQuoteReq: ViewLifeQuotesReq) {
+    this.quoteservice
+      .AutoQuoteView(lifeQuoteReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe(async (data) => (this.viewAutoQuoteResp = data));
   }
 
   stepperIndexChange(event: number) {

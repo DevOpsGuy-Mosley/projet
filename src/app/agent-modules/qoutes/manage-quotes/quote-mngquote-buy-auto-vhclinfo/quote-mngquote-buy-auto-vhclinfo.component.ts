@@ -187,6 +187,10 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     } else if (pdtcode === "505") {
       this.getVechDetailsParam.type = 1;
     }
+    this.vehicleList();
+  }
+
+  vehicleList() {
     this.infoservice
       .VehicleList(this.getVechDetailsParam)
       .subscribe(async (data) => {

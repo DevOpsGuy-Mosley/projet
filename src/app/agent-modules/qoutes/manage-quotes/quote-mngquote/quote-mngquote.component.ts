@@ -405,6 +405,12 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         );
         break;
       case ProductCode.AZ_ASSUR_AUTO:
+        this.router.navigate([PATH_QUOTES.buyQuoteAuto(quoteID.toString())], {
+          queryParams: {
+            customerId: customerID?.toString(),
+          },
+        });
+        break;
       case ProductCode.AZ_ASSUR_MOTOR:
         this.handleProductCode(productCode);
         break;
@@ -443,21 +449,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       default:
         // Handle other product codes or provide a default action.
         break;
-    }
-  }
-
-  private handleLifeQuoteResp<T extends ViewLifeQuoteResp>(
-    data: T,
-    path: string,
-  ): void {
-    this.viewLifeQuoteResp = data as T;
-    if (this.viewLifeQuoteResp.apistatus) {
-      this.quoteservice.setLifeQuoteDetails(this.viewLifeQuoteResp);
-      localStorage.setItem(
-        "QUOTE_DETAILS",
-        JSON.stringify(this.viewLifeQuoteResp),
-      );
-      this.router.navigate([path]);
     }
   }
 

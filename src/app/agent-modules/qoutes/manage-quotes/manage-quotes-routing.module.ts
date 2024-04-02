@@ -126,8 +126,7 @@ const routes: Routes = [
         ],
       },
       {
-        path: "BuyQuoteAuto",
-
+        path: "BuyQuoteAuto/:quoteId",
         children: [
           {
             path: "",

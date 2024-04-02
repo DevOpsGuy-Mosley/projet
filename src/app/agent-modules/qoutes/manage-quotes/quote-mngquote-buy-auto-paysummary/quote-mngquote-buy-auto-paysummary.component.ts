@@ -40,6 +40,7 @@ import {
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
+import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",
@@ -308,9 +309,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     //   this.getPolicyContractnoautoNonLifeReq
     // );
 
-    if (
-      this.isElectronicPayment(autopaySummaryForms.paymentmethodFormControl)
-    ) {
+    if (isOnLinePayment(autopaySummaryForms.paymentmethodFormControl)) {
       this.getSycapaycontentReq.amount = this.payment.amount;
       this.getSycapaycontentReq.customerEmail =
         this.getPolicyContractnoautoNonLifeReq.customerEmail;
@@ -361,11 +360,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
         }
       });
     }
-  }
-
-  isElectronicPayment(paymentMethod: string): boolean {
-    const electronicPaymentMethods: string[] = ["MP001", "Master", "VISA"];
-    return electronicPaymentMethods.includes(paymentMethod);
   }
 
   handlePaymentData(): { paymentMethodType: number; channelCode: string } {
