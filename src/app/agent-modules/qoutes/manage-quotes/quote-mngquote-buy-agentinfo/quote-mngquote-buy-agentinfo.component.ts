@@ -14,9 +14,10 @@ export class QuoteMngquoteBuyAgentinfoComponent implements AfterViewInit {
   agentDtls: UserModule;
 
   constructor(private userService: UserService) {}
-
   ngAfterViewInit() {
-    this.initializeForm();
+    setTimeout(() => {
+      this.initializeForm();
+    });
   }
 
   initializeForm() {
@@ -26,16 +27,5 @@ export class QuoteMngquoteBuyAgentinfoComponent implements AfterViewInit {
     this.quoteManagerSteperForms?.get("agentInfoForms")?.patchValue({
       agentcode: this.agentDtls?.codedp ?? "",
     });
-  }
-
-  fnAgentInfo() {
-    this.quoteManagerSteperForms
-      ?.get("agentInfoForms")
-      ?.get("agentcode")
-      ?.markAsTouched();
-    this.quoteManagerSteperForms
-      ?.get("agentInfoForms")
-      ?.get("agentcode")
-      ?.updateValueAndValidity();
   }
 }

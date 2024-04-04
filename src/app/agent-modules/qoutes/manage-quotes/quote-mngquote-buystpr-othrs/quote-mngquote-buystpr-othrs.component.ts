@@ -147,11 +147,7 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
   agentInfoValidity(data: boolean) {
     this.agentinfo = data;
   }
-  btnAgentInfo() {
-    if (this.childQuoteMngquoteBuyAgentinfo) {
-      this.childQuoteMngquoteBuyAgentinfo.fnAgentInfo();
-    }
-  }
+
   handlePersonelInfo() {
     if (this.childQuoteMngquoteBuyPrsnlinfo) {
       this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();

@@ -5,7 +5,6 @@
   id="quote-manager-steper-forms"
   [formGroup]="quoteManagerSteperForms">
   <mat-horizontal-stepper
-    linear
     #stepper
     [selectedIndex]="this.selectedIndex"
     style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
@@ -24,6 +23,7 @@
       [stepControl]="quoteManagerSteperForms.get('personalInfoForms')!"
       label="{{ 'prsnl_inf' | translate }}">
       <app-quote-mngquote-buy-prsnlinfo
+        [customerdetails]="customerdetails"
         [quoteManagerSteperForms]="
           quoteManagerSteperForms
         "></app-quote-mngquote-buy-prsnlinfo>
@@ -45,9 +45,8 @@
       [stepControl]="quoteManagerSteperForms.get('healthDetailsForms')!"
       label="{{ 'mdcl_dtls' | translate }}">
       <app-quote-mngquote-buy-medicdtls
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (CancerHeartValueEvent)="
-          CancerHeartValueChange($event)
+        [quoteManagerSteperForms]="
+          quoteManagerSteperForms
         "></app-quote-mngquote-buy-medicdtls>
     </mat-step>
 
@@ -57,8 +56,6 @@
       label="{{ 'bnfishry_dtls' | translate }}">
       <app-quote-mngquote-buy-benfdtls
         [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (BeneficiaryEvent)="BeneficiaryValidation($event)"
-        (SelectBeneficiaryEvent)="SelectBeneficiary($event)"
         (handleSumaryInitialValue)="
           handleSumaryInitialValue()
         "></app-quote-mngquote-buy-benfdtls>
@@ -69,12 +66,11 @@
       label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-summary
         [viewLifeQuoteResp]="viewLifeQuoteResp"
+        [customerResp]="customerResp"
         [quoteManagerSteperForms]="quoteManagerSteperForms"
         (EditEvent)="stepperIndexChange($event)"
-        (AcceptEvent)="Checkaccept($event)"
-        (handleInitialPaySummaryForms)="handleInitialPaySummaryForms()"
-        (CancerValueEvent)="
-          CancerValueChange($event)
+        (handleInitialPaySummaryForms)="
+          handleInitialPaySummaryForms()
         "></app-quote-mngquote-buy-summary>
     </mat-step>
     <mat-step
@@ -83,6 +79,7 @@
       label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-paysummary-life
         [viewLifeQuoteResp]="viewLifeQuoteResp"
+        [customerResp]="customerResp"
         [quoteManagerSteperForms]="
           quoteManagerSteperForms
         "></app-quote-mngquote-buy-paysummary-life>

@@ -56,8 +56,6 @@
       label="{{ 'bnfishry_dtls' | translate }}">
       <app-quote-mngquote-buy-benfdtls
         [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (BeneficiaryEvent)="BeneficiaryValidation($event)"
-        (SelectBeneficiaryEvent)="SelectBeneficiary($event)"
         (handleSumaryInitialValue)="
           handleSumaryInitialValue()
         "></app-quote-mngquote-buy-benfdtls>

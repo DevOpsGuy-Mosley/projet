@@ -1,5 +1,10 @@
 import { DatePipe } from "@angular/common";
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
@@ -31,11 +36,7 @@ import {
   CheckAgencyPolicyResp,
   GetPolicyContractNoResp,
 } from "&app/agent-modules/models/subscriptionDS";
-import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import { UserModule } from "&app/@shares";
-import { UserService } from "&app/@core/services/user-service";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
 
 @Component({
@@ -44,17 +45,12 @@ import { PAYMENT_METHODS } from "&app/@shares/constants";
   styleUrls: ["./quote-mngquote-buy-paysummary-life.component.scss"],
   providers: [DatePipe],
 })
-export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
+export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
   @Input() viewLifeQuoteResp: ViewLifeQuoteResp;
-  minDate: Date;
-  hideRequired = "true";
-  customerReq: CustomerReq = {
-    customerId: 0,
-  };
+  @Input() quoteManagerSteperForms: FormGroup;
+  @Input() customerResp: CustomerResp;
 
-  customerResp: CustomerResp;
-  customerDS: CustomerDS;
-  agentDetails: UserModule;
+  paymentmethods = PAYMENT_METHODS;
 
   payment: Payment = {
     paymentID: "",
@@ -168,226 +164,72 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements OnInit {
   totalamount: number;
 
   productcode: string;
-  productCodeToNumber: number;
   date: Date;
-  amtMont = 0;
-  memfeeMont = 0;
-  operatorfeeMont = 0;
-
-  @Input() quoteManagerSteperForms: FormGroup;
-
-  paymentmethods = PAYMENT_METHODS;
+  minDate: Date;
 
   constructor(
-    private quoteservice: QuoteServiceService,
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
-    private customerservice: CustomerServiceService,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private userService: UserService,
-  ) {
-    this.dateAdapter.setLocale("en-GB");
-  }
+  ) {}
 
-  ngOnInit() {
-    this.agentDetails = this.userService.getUserInfos();
-    this.date = new Date();
+  ngAfterViewInit() {
+    setTimeout(() => {
+      this.dateAdapter.setLocale("en-GB");
+      this.date = new Date();
 
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
-    this.productCodeToNumber = Number(this.productcode);
-
-    this.minDate = new Date();
-    this.minDate.setDate(this.minDate.getDate());
-  }
-
-  calculateAndLogTotalMont() {
-    const totalMont: number =
-      this.amtMont + this.memfeeMont + this.operatorfeeMont;
-
-    this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      totamt: totalMont,
+      this.minDate = new Date();
+      this.minDate.setDate(this.minDate.getDate());
     });
   }
 
-  handleOnchangeMemfeeMont(event: { value: string }) {
-    this.amtMont = Number(event.value);
-    this.calculateAndLogTotalMont();
-  }
-
-  handleOnchangeAmtMont(event: { value: string }) {
-    this.memfeeMont = Number(event.value);
-    this.calculateAndLogTotalMont();
-  }
-
-  handleOnchangeOperatorfeeMont(event: { value: string }) {
-    this.operatorfeeMont = Number(event.value);
-    this.calculateAndLogTotalMont();
-  }
-
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
-    index,
+    _,
     payementMethod,
   ) => payementMethod.value;
 
   handlePaymentSubmited() {
-    this.updateValueAndValidityForm();
-    const customrId = sessionStorage.getItem("custmrid") || "";
-    const quoteid = sessionStorage.getItem("quotid") || "";
     const paySummaryForms =
       this.quoteManagerSteperForms?.value?.paySummaryForms;
 
-    this.customerReq.customerId = Number(customrId);
+    if (this.viewLifeQuoteResp.apistatus) {
+      if (
+        paySummaryForms?.paymentmethod === "MP001" ||
+        paySummaryForms?.paymentmethod === "Master" ||
+        paySummaryForms?.paymentmethod === "VISA"
+      ) {
+        this.quoteBuyServiceService
+          .GetSycapaycontent(this.getSecapaycontentData())
+          .subscribe((data) => {
+            this.getSycapaycontentResp = data;
+            if (this.getSycapaycontentResp.apiStatus) {
+              this.quoteBuyServiceService.setSycapaycontentRespValue(
+                this.getSycapaycontentResp,
+              );
 
-    this.viewLifeQuotesReq = {
-      quoteid: quoteid.toString() ?? "",
-      customerid: customrId.toString() ?? "",
-      customerEmail: "",
-      agentcode: "",
-    };
+              this.dialog.open(DlgCommonPaymentComponent, {
+                height: "60%",
+                width: "60%",
+              });
+            }
+          });
+      } else {
+        this.quoteBuyServiceService
+          .BuyPolicyContractnoLife(this.handleformatBuyLifeData())
+          .subscribe(async (data) => {
+            this.getPolicyContractNoResp = data;
+            if (this.getPolicyContractNoResp.apiStatus) {
+              this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
 
-    this.customerservice
-      .getCustomerDetails(this.customerReq)
-      .subscribe((data: CustomerResp) => {
-        this.customerResp = data;
-        if (this.customerResp.apistatus) {
-          this.quoteservice
-            .LifeQuotesView(this.viewLifeQuotesReq)
-            .subscribe((data) => {
-              this.viewLifeQuoteResp = data;
-
-              if (this.viewLifeQuoteResp.apistatus) {
-                if (
-                  paySummaryForms?.paymentmethod === "MP001" ||
-                  paySummaryForms?.paymentmethod === "Master" ||
-                  paySummaryForms?.paymentmethod === "VISA"
-                ) {
-                  this.quoteBuyServiceService
-                    .GetSycapaycontent(this.getSecapaycontentData())
-                    .subscribe((data) => {
-                      this.getSycapaycontentResp = data;
-                      if (this.getSycapaycontentResp.apiStatus) {
-                        this.quoteBuyServiceService.setSycapaycontentRespValue(
-                          this.getSycapaycontentResp,
-                        );
-
-                        this.dialog.open(DlgCommonPaymentComponent, {
-                          height: "60%",
-                          width: "60%",
-                        });
-                      }
-                    });
-                } else {
-                  this.quoteBuyServiceService
-                    .BuyPolicyContractnoLife(this.handleformatBuyLifeData())
-                    .subscribe(async (data) => {
-                      this.getPolicyContractNoResp = data;
-                      if (this.getPolicyContractNoResp.apiStatus) {
-                        this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
-
-                        sessionStorage.setItem(
-                          "policynum",
-                          this.getPolicyContractNoResp.contractNumber,
-                        );
-                      }
-                    });
-                }
-              }
-            });
-        }
-      });
-  }
-
-  updateValueAndValidityForm() {
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("offername")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("offername")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("amt")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("amt")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("memfee")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("memfee")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("totamt")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("totamt")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("agencycode")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("agencycode")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("reeciptid")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("reeciptid")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("paymnt")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("paymnt")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("paymentmethod")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("paymentmethod")
-      ?.updateValueAndValidity();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("phoneNo")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("paySummaryForms")
-      ?.get("phoneNo")
-      ?.updateValueAndValidity();
+              sessionStorage.setItem(
+                "policynum",
+                this.getPolicyContractNoResp.contractNumber,
+              );
+            }
+          });
+      }
+    }
   }
 
   getSecapaycontentData() {

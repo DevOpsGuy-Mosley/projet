@@ -1,6 +1,7 @@
-<div style="margin-top: 15px"></div>
-
-<div id="health-details-forms" [formGroup]="quoteManagerSteperForms">
+<div
+  class="health-forms"
+  id="health-details-forms"
+  [formGroup]="quoteManagerSteperForms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
@@ -61,15 +62,14 @@
         #cancer
         matNativeControl
         (selectionChange)="ddnQuestionAnswer(cancer.value, 'HQ027')"
-        (ngModelChange)="ddnCancerChange(cancer.value)"
         formControlName="ddnCancer"
         required>
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -88,16 +88,15 @@
         class="list_style"
         #heartdisease
         (selectionChange)="ddnQuestionAnswer(heartdisease.value, 'HQ028')"
-        (ngModelChange)="ddnHeartDiseaseChange(heartdisease.value)"
         matNativeControl
         formControlName="ddnHeartDisease"
         required>
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -106,23 +105,27 @@
       appearance="fill"
       formGroupName="healthDetailsForms"
       *ngIf="heartdisease.value === 'Yes'">
-      <mat-label>Select disease</mat-label>
+      <mat-label>{{ "Select_disease" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
       <mat-select
         multiple
         formControlName="ddnSelectHeartDisease"
-        (selectionChange)="heartDiseaseSelection()"
+        name="ddnSelectHeartDisease"
         required>
-        <mat-option class="list_style" value="High blood pressure"
-          >High blood pressure</mat-option
+        <mat-option class="list_style" value="High blood pressure">
+          {{ "High_blood_pressure" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Stroke"
+          >{{ "Stroke" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Heart attack">
+          {{ "Heart_attack" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Arteritis">
+          {{ "Arteritis" | translate }}</mat-option
         >
-        <mat-option class="list_style" value="Stroke">Stroke</mat-option>
-        <mat-option class="list_style" value="Heart attack"
-          >Heart attack</mat-option
-        >
-        <mat-option class="list_style" value="Arteritis">Arteritis</mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -142,15 +145,14 @@
         #commondisease
         matNativeControl
         (selectionChange)="ddnQuestionAnswer(commondisease.value, 'HQ029')"
-        (ngModelChange)="ddnCommonDiseaseChange()"
         formControlName="ddnCommonDisease"
         required>
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -159,14 +161,23 @@
       appearance="fill"
       formGroupName="healthDetailsForms"
       *ngIf="commondisease.value === 'Yes'">
-      <mat-label>Select disease</mat-label>
+      <mat-label>{{ "Select_disease" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <mat-select multiple formControlName="commondisease">
-        <mat-option class="list_style">Viral hepatitis</mat-option>
-        <mat-option class="list_style">Ulcer</mat-option>
-        <mat-option class="list_style">Diabetes</mat-option>
+      <mat-select
+        multiple
+        formControlName="commondisease"
+        name="ddnSelectHeartDisease">
+        <mat-option class="list_style" value="Viral hepatitis">
+          {{ "Viral_hepatitis" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Ulcer">
+          {{ "Ulcer" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Diabetes">
+          {{ "Diabetes" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -186,14 +197,13 @@
         #pulmonarydisease
         matNativeControl
         (selectionChange)="ddnQuestionAnswer(pulmonarydisease.value, 'HQ030')"
-        (ngModelChange)="ddnPulmonaryDiseaseChange()"
         formControlName="ddnPulmonryDisease">
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -202,16 +212,29 @@
       appearance="fill"
       formGroupName="healthDetailsForms"
       *ngIf="pulmonarydisease.value === 'Yes'">
-      <mat-label>Select disease</mat-label>
+      <mat-label>{{ "Select_disease" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
-      <mat-select multiple formControlName="pulmonarydisease">
-        <mat-option class="list_style">Tuberculosis</mat-option>
-        <mat-option class="list_style">Pneumonia</mat-option>
-        <mat-option class="list_style">Asthma</mat-option>
-        <mat-option class="list_style">Chronic bronchitis</mat-option>
-        <mat-option class="list_style">Lung disease</mat-option>
+      <mat-select
+        multiple
+        formControlName="pulmonarydisease"
+        name="ddnSelectHeartDisease">
+        <mat-option class="list_style" value="Tuberculosis">
+          {{ "Tuberculosis" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Pneumonia">
+          {{ "Pneumonia" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Asthma">
+          {{ "Asthma" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Chronic bronchitis">
+          {{ "Chronic_bronchitis" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="Lung disease">
+          {{ "Lung_disease" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -231,14 +254,13 @@
         #hiv
         matNativeControl
         (selectionChange)="ddnQuestionAnswer(hiv.value, 'HQ031')"
-        (ngModelChange)="ddnHivDiseaseChange()"
         formControlName="ddnHiv">
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -251,10 +273,12 @@
       style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
-    <!-- *ngIf="this.cancerheartvalue" -->
     <button
       mat-flat-button
       matStepperNext
+      [disabled]="
+        this.quoteManagerSteperForms?.get('healthDetailsForms')?.invalid
+      "
       class="nextbtn col-md-1"
       style="margin-top: 5%"
       (click)="onSubmitHealthDetails()">

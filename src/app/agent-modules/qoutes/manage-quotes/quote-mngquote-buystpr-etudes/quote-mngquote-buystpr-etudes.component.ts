@@ -30,10 +30,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
 
   selectedIndex = 0;
   agentinfo = false;
-  checkaccpt = false;
-  benificiaryvalidation = "";
-  selectbeneficiary = true;
-  cancervalue = false;
+
   cancerheartvalue = false;
   quoteSelectedId = "";
   customerId = "";
@@ -80,7 +77,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
         if (data.apistatus) {
           this.customerResp = data;
           this.customerdetails = this.customerResp.customerdetails;
-
           const lifeQuoteReq = {
             customerEmail: this.customerdetails.emailId,
             customerid: this.customerId,
@@ -115,26 +111,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       this.myStepper.selectedIndex = event;
     }, 1);
   }
-  Checkaccept(event: boolean) {
-    this.checkaccpt = event;
-  }
-
-  CancerValueChange(event: boolean) {
-    this.cancervalue = event;
-  }
-
-  CancerHeartValueChange(event: boolean) {
-    this.cancerheartvalue = event;
-  }
-
-  BeneficiaryValidation(event: Event) {
-    const { target } = event;
-    this.benificiaryvalidation = (target as HTMLButtonElement).value;
-  }
-
-  SelectBeneficiary(event: boolean) {
-    this.selectbeneficiary = event;
-  }
 
   agentInfoValidity(data: boolean) {
     this.agentinfo = data;
@@ -151,7 +127,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       this.quoteManagerSteperForms?.value?.healthDetailsForms;
     const beneficiaryInfoFormsValues =
       this.quoteManagerSteperForms?.value?.beneficiaryInfoForms;
-
     this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
       agentFormControl: agentInfoFormsValues?.agentcode ?? "",
       titleFormControl: personalInfoFormsValues.title || "",
@@ -160,7 +135,10 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       genderFormControl: personalInfoFormsValues.gender || "",
       iddocFormControl: personalInfoFormsValues.iddoc || "",
       docnoFormControl: personalInfoFormsValues.docno || "",
-      uploaddocFormControl: personalInfoFormsValues.uploaddoc.name || "",
+      iddocumentNameRecto:
+        personalInfoFormsValues.iddocumentNameRecto.name || "",
+      iddocumentNameVerso:
+        personalInfoFormsValues.iddocumentNameVerso.name || "",
       paymntfreqFormControl: contractInfoFormsValues.paymentfreq || "",
       amountFormControl: contractInfoFormsValues.payableamt || "",
       heightFormControl: healthDetailsFormsValues.numHeight || "",
@@ -175,6 +153,11 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       signatureField: [],
       sign: "",
     });
+
+    console.log(
+      "quoteManagerSteperForms value buySummaryForms ==>>",
+      this.quoteManagerSteperForms?.value.buySummaryForms,
+    );
   }
 
   handleInitialPaySummaryForms() {
@@ -227,10 +210,12 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
         commondisease: [""],
         ddnPulmonryDisease: [""],
         pulmonarydisease: [""],
+        arhealthresp: [[]],
       }),
 
       beneficiaryInfoForms: this.fb.group({
         beneficiary: ["", Validators.required],
+        beneficiariesData: [],
       }),
 
       buySummaryForms: this.fb.group({
@@ -241,7 +226,8 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
         genderFormControl: [""],
         iddocFormControl: [""],
         docnoFormControl: [""],
-        uploaddocFormControl: [""],
+        iddocumentNameRecto: [""],
+        iddocumentNameVerso: [""],
         paymntfreqFormControl: [""],
         amountFormControl: [""],
         heightFormControl: [""],
@@ -254,7 +240,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
         ddnHiv: [""],
         benfFormControl: [""],
         accptFormControl: [""],
-        signatureField: [null],
         sign: [""],
       }),
 

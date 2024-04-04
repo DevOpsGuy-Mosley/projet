@@ -8,7 +8,6 @@ import {
   EventEmitter,
   forwardRef,
   Input,
-  OnInit,
   Output,
   ViewChild,
 } from "@angular/core";
@@ -29,7 +28,6 @@ import {
   ViewLifeQuotesReq,
   ViewLifeQuoteResp,
 } from "&app/agent-modules/models/QuotesDS";
-import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import {
   Payment,
   LifeSubscriptionRequest,
@@ -39,10 +37,8 @@ import {
   Insured,
   GetPolicyContractnoLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
-import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { UserModule } from "&app/@shares";
-import { UserService } from "&app/@core/services/user-service";
 import { ProductCode } from "&app/agent-modules/models";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 
@@ -59,12 +55,12 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
     MessageService,
   ],
 })
-export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
+export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
   @Input() viewLifeQuoteResp: ViewLifeQuoteResp;
-  @Output() EditEvent = new EventEmitter<number>();
-  @Output() AcceptEvent = new EventEmitter<boolean>();
-  @Output() CancerValueEvent = new EventEmitter<boolean>();
+  @Input() quoteManagerSteperForms: FormGroup;
+  @Input() customerResp: CustomerResp;
 
+  @Output() EditEvent = new EventEmitter<number>();
   @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
   @ViewChild("signature")
@@ -76,9 +72,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     canvasHeight: 300,
   };
 
-  cancervalue: string;
   valuecancer = false;
-  heartdiseasevalue: string;
   valueheartdisease = false;
   productcode: string;
   productcodeToNumber: number;
@@ -93,7 +87,7 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   customerReq: CustomerReq = {
     customerId: 0,
   };
-  customerResp: CustomerResp;
+
   payment: Payment = {
     paymentID: "",
     amount: 0,
@@ -149,7 +143,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   signfilename = "Sélectionnez le fichier";
   idfile: Files;
   signValue = "";
-  artblBenificiary: Beneficiary[] = [];
   agentDtls: UserModule;
 
   insureddata: Insured = {
@@ -185,54 +178,37 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
   sign = false;
   upload = false;
   isAccepted = false;
-  @Input() quoteManagerSteperForms: FormGroup;
 
   constructor(
     public dialog: MatDialog,
     private messageService: MessageService,
-    private quotebuyService: QuoteBuyServiceService,
     private quoteservice: QuoteServiceService,
-    private userService: UserService,
-    private customerservice: CustomerServiceService,
   ) {}
-
-  ngOnInit() {
-    this.agentDtls = this.userService?.getUserInfos();
-    this.onsteppernext();
-
-    this.productcode = sessionStorage?.getItem("prodtcode") || "";
-    this.productcodeToNumber = Number(this.productcode);
-
-    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
-      signatureField: "",
-      sign: "",
-    });
-  }
 
   ngAfterViewInit() {
     setTimeout(() => {
+      this.productcode = sessionStorage?.getItem("prodtcode") || "";
+      this.productcodeToNumber = Number(this.productcode);
+
+      this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
+        sign: "",
+      });
+
       this.signaturePad.set("minWidth", 5);
       this.signaturePad?.clear();
     }, 1000);
   }
 
-  btnEditAgntInfo() {
-    this.EditEvent.emit(0);
-  }
-  btnEditPrsnlInfo() {
-    this.EditEvent.emit(1);
-  }
-  btnEditcntctInfo() {
-    this.EditEvent.emit(2);
-  }
-  btnEditmdcldtls() {
-    this.EditEvent.emit(3);
-  }
-  btnEditbnfshrdtls() {
-    this.EditEvent.emit(4);
+  onEdit(indexValue: number) {
+    this.EditEvent.emit(indexValue);
   }
 
-  signuploadChange(event: Event) {
+  onChange(value: { value: string }) {
+    this.signselection = value.value;
+    console.log("signselection", this.signselection);
+  }
+
+  signUploadChange(event: Event) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
@@ -240,7 +216,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     };
     const target = event.target as HTMLInputElement;
     const file: File = (target.files as FileList)[0];
-
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -248,12 +223,12 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this?.getFileType(
         tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
 
-    tempfile.name = file.name as string;
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
     this.upload = true;
@@ -280,38 +255,11 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
   chkaccept(checkaccept: boolean) {
     this.isAccepted = checkaccept;
-
-    if (
-      sessionStorage?.getItem("heartdiseasevalue") !== null &&
-      sessionStorage?.getItem("cancervalue") !== null
-    ) {
-      this.heartdiseasevalue = JSON.parse(
-        sessionStorage?.getItem("heartdiseasevalue") || "",
-      );
-      this.cancervalue = JSON.parse(
-        sessionStorage?.getItem("cancervalue") || "",
-      );
-    }
-
-    if (
-      checkaccept &&
-      (this.sign || this.upload) &&
-      ((this.cancervalue === "Yes" && this.heartdiseasevalue === "Yes") ||
-        this.cancervalue === "Yes" ||
-        this.heartdiseasevalue === "Yes")
-    ) {
-      this.CancerValueEvent.emit(true);
-    } else if (
-      checkaccept &&
-      (this.sign || this.upload) &&
-      (this.cancervalue === "No" || this.heartdiseasevalue === "No")
-    ) {
-      this.AcceptEvent.emit(true);
-    }
   }
 
   drawComplete() {
     this.signValue = this.signaturePad?.toDataURL();
+    this.isAccepted = false;
   }
 
   drawStart() {
@@ -320,97 +268,8 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
 
   btnClearSign() {
     this.sign = false;
-    this.isAccepted = false;
     this.signaturePad.clear();
-  }
-
-  onSubmitSumary() {
-    const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
-
-    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
-      signatureField: this.idfile,
-      sign: this.signValue,
-    });
-
-    this.handleInitialPaySummaryForms.emit();
-
-    if (
-      this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES &&
-      this.quotebuyService.g_fnGetetudessbuyreq() !== null
-    ) {
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetetudessbuyreq(),
-      );
-
-      this.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
-        this.idfile.content;
-      this.insureddata =
-        this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
-
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0] =
-        this.insureddata;
-      if (this.getPolicyContractnoLifeReq) {
-        this.quotebuyService.g_fnSetetudessbuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq),
-        );
-      }
-    } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
-      if (this.signselection === "1") {
-        this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = data;
-        this.insureddata.sign = data;
-      } else {
-        this.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
-          this.idfile.content;
-        this.insureddata.sign = this.idfile.content;
-      }
-      if (this.quotebuyService.g_fnGetsolidasbuyreq() !== null) {
-        this.getPolicyContractnoLifeReq = JSON.parse(
-          this.quotebuyService.g_fnGetsolidasbuyreq(),
-        );
-      }
-
-      this.insureddata =
-        this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
-
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0] =
-        this.insureddata;
-
-      if (this.getPolicyContractnoLifeReq) {
-        this.quotebuyService.g_fnSetsolidasbuyreq(
-          JSON.stringify(this.getPolicyContractnoLifeReq),
-        );
-      }
-    }
-  }
-
-  onsteppernext() {
-    const arbenificiarylife = sessionStorage?.getItem("arbenificiarylife");
-    const buysolidas = sessionStorage?.getItem("buysolidas");
-    const buyetudes = sessionStorage?.getItem("buyetudes");
-    const setornot = sessionStorage?.getItem("setornot");
-
-    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
-      if (setornot === "true" && arbenificiarylife !== null) {
-        this.artblBenificiary = JSON.parse(arbenificiarylife);
-      }
-
-      if (buysolidas !== null) {
-        this.customerResp = JSON.parse(buysolidas);
-      }
-    }
-
-    if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
-      if (
-        sessionStorage?.getItem("setornot") === "true" &&
-        arbenificiarylife !== null
-      ) {
-        this.artblBenificiary = JSON.parse(arbenificiarylife);
-      }
-
-      if (buyetudes !== null) {
-        this.customerResp = JSON.parse(buyetudes);
-      }
-    }
+    this.isAccepted = false;
   }
 
   get signature() {
@@ -432,20 +291,22 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
     return fn;
   }
 
-  public clear() {
-    this.signature = "";
-  }
-
-  onChange(value: { value: string }) {
-    this.signselection = value.value;
-  }
-
   linkTerms() {
     if (this.productcodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
       this.dialog.open(QuoteMngquoteBuyEtudesTermsComponent);
     } else if (this.productcodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
       this.dialog.open(QuoteMngquoteBuySolidasTermsComponent);
     }
+  }
+
+  onSubmitSumary() {
+    const currentSignvalue =
+      this.signselection === "1" ? this.signValue : this.idfile.content;
+    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
+      sign: currentSignvalue,
+    });
+
+    this.handleInitialPaySummaryForms.emit();
   }
 
   onSubmitConclude() {
@@ -550,14 +411,6 @@ export class QuoteMngquoteBuySummaryComponent implements OnInit, AfterViewInit {
         error: () => {
           this.showTopCenter("warn", "Avertissement", "Serveur non disponible");
         },
-      });
-  }
-
-  getCutomerDetatils() {
-    this.customerservice
-      ?.getCustomerDetails(this.customerReq)
-      .subscribe((data: CustomerResp) => {
-        this.customerResp = data;
       });
   }
 

@@ -10,10 +10,7 @@
             style="justify-content: space-between">
             {{ "agnt_inf" | translate }}
 
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditAgntInfo()">
+            <button mat-flat-button class="heading2" (click)="onEdit(0)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -43,10 +40,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "prsnl_inf" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditPrsnlInfo()">
+            <button mat-flat-button class="heading2" (click)="onEdit(1)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -134,11 +128,24 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="buySummaryForms">
-            <mat-label>{{ "upld_dcmt" | translate }}</mat-label>
+            <mat-label>{{ "iddocumentNameRecto" | translate }}</mat-label>
             <input
               class="color"
               matInput
-              formControlName="uploaddocFormControl"
+              formControlName="iddocumentNameRecto"
+              readonly />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="buySummaryForms">
+            <mat-label>{{ "iddocumentNameVerso" | translate }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="iddocumentNameVerso"
               readonly />
           </mat-form-field>
         </div>
@@ -154,10 +161,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "cntct_inf" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditcntctInfo()">
+            <button mat-flat-button class="heading2" (click)="onEdit(2)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -200,10 +204,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "mdcl_dtls" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditmdcldtls()">
+            <button mat-flat-button class="heading2" (click)="onEdit(3)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -320,10 +321,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "bnfishry_dtls" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditbnfshrdtls()">
+            <button mat-flat-button class="heading2" (click)="onEdit(4)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -408,7 +406,7 @@
           type="file"
           #uploadControl
           id="fileControlInput"
-          (change)="signuploadChange($event)" />
+          (change)="signUploadChange($event)" />
       </mat-form-field>
     </div>
   </div>
@@ -422,6 +420,7 @@
       <mat-checkbox
         class="example-margin label2 col-md-3"
         #checkaccept
+        [checked]="isAccepted"
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">
         {{ "acpt_trms" | translate }}

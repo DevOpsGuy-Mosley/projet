@@ -3,7 +3,6 @@ import {
   EventEmitter,
   Input,
   OnDestroy,
-  OnInit,
   Output,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -13,16 +12,8 @@ import { QuoteMngquoteBuyBenfdtlsEditpopupComponent } from "../quote-mngquote-bu
 
 import { DatePipe } from "@angular/common";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
-import {
-  Payment,
-  LifeSubscriptionRequest,
-  Files,
-  BuypolicyDocuments,
-  GetPolicyContractnoLifeReq,
-  BeneficiaryType,
-} from "&app/agent-modules/models/subscriptionDS";
+import { BeneficiaryType } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { ProductCode } from "&app/agent-modules/models";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 
 @Component({
@@ -31,65 +22,13 @@ import { CommonToasterService } from "&app/@core/services/toaster/common-toaster
   styleUrls: ["./quote-mngquote-buy-benfdtls.component.scss"],
   providers: [DatePipe],
 })
-export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
-  @Output() SelectBeneficiaryEvent = new EventEmitter<boolean>();
-
+export class QuoteMngquoteBuyBenfdtlsComponent implements OnDestroy {
   @Output() handleSumaryInitialValue = new EventEmitter<boolean>();
 
   isBeneficiaire = false;
   artblBenificiary: Beneficiary[] = [];
-  hideRequired = true;
   ngSelect = "LEGAL";
 
-  payment: Payment = {
-    paymentID: "",
-    amount: 0,
-    date: "",
-    status: "",
-    channelCode: "",
-  };
-
-  lifeSubscriptionRequest: LifeSubscriptionRequest = {
-    subscriberEmail: "",
-    planCode: 0,
-    bankCode: "",
-    bankBranchCode: "",
-    accountNumber: "",
-    monthlyContribution: 0,
-    annualDeathPremium: 0,
-    guaranteedCapital: 0,
-    periodicity: "",
-    durationOfContribution: 0,
-    retirementAge: 0,
-    insureds: [],
-    beneficiaries: [],
-    payment: this.payment,
-    representativeAgentCode: "",
-  };
-
-  file: Files[] = [
-    {
-      content: "",
-      doctype: 0,
-      name: "",
-    },
-  ];
-
-  buypolicyDocuments: BuypolicyDocuments = {
-    files: this.file,
-    sign: "",
-  };
-  getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
-    customerEmail: "",
-    productCode: "",
-    buypolicyDocuments: this.buypolicyDocuments,
-    subscriptionProductType: 0,
-    lifeSubscriptionRequest: this.lifeSubscriptionRequest,
-    quoteid: "",
-  };
-
-  productcode: string;
-  productCodeToNumber: number;
   isPercentageReached = false;
 
   @Input() quoteManagerSteperForms: FormGroup;
@@ -97,18 +36,11 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
   constructor(
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
-    private quotebuyService: QuoteBuyServiceService,
     private commonToasterService: CommonToasterService,
   ) {}
 
-  ngOnInit() {
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
-    this.productCodeToNumber = Number(this.productcode);
-  }
-
   AddBenefy() {
     let beneficiarypercentage = 0;
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
 
     const dialogRef = this.dialog.open(
       QuoteMngquoteBuyBenfdtlsAddpopupComponent,
@@ -147,13 +79,12 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
     if (value === BeneficiaryType.LEGAL) {
       this.isBeneficiaire = false;
       this.isPercentageReached = false;
-      this.SelectBeneficiaryEvent.emit(true);
+
       this.artblBenificiary = [];
       sessionStorage.setItem("setornot", "true");
     } else if (value === BeneficiaryType.BENEFICIAIRE) {
       this.isBeneficiaire = true;
       this.isPercentageReached = true;
-      this.SelectBeneficiaryEvent.emit(false);
       sessionStorage.setItem("setornot", "false");
     }
   }
@@ -165,12 +96,8 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
       if (element.firstname === firstname && element.lastname === lastname) {
         this.artblBenificiary.splice(index, 1);
       }
-    });
-
-    this.artblBenificiary.forEach((element) => {
       beneficiarypercentage += element.percentageOfDistribution;
     });
-
     if (beneficiarypercentage === 100) {
       this.isPercentageReached = false;
     } else {
@@ -193,125 +120,35 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnInit, OnDestroy {
       beneficiarypercentage += element.percentageOfDistribution;
     });
 
-    if (this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS) {
-      const dialogRef = this.dialog.open(
-        QuoteMngquoteBuyBenfdtlsEditpopupComponent,
-      );
+    const dialogRef = this.dialog.open(
+      QuoteMngquoteBuyBenfdtlsEditpopupComponent,
+    );
 
-      dialogRef.afterClosed().subscribe(() => {
-        if (sessionStorage.getItem("arbenificiarylife") !== null) {
-          this.artblBenificiary = JSON.parse(
-            sessionStorage.getItem("arbenificiarylife") || "",
-          );
-        }
+    dialogRef.afterClosed().subscribe(() => {
+      if (sessionStorage.getItem("arbenificiarylife") !== null) {
+        this.artblBenificiary = JSON.parse(
+          sessionStorage.getItem("arbenificiarylife") || "",
+        );
+      }
 
-        if (beneficiarypercentage === 100) {
-          this.isPercentageReached = false;
-        } else {
-          this.isPercentageReached = true;
-        }
-      });
-    }
-
-    if (this.productCodeToNumber === ProductCode.AZ_ASSUR_ETUDES) {
-      const dialogRef = this.dialog.open(
-        QuoteMngquoteBuyBenfdtlsEditpopupComponent,
-      );
-
-      dialogRef.afterClosed().subscribe(() => {
-        if (sessionStorage.getItem("arbenificiarylife") !== null) {
-          this.artblBenificiary = JSON.parse(
-            sessionStorage.getItem("arbenificiarylife") || "",
-          );
-        }
-
-        if (beneficiarypercentage === 100) {
-          this.isPercentageReached = false;
-        } else {
-          this.isPercentageReached = true;
-        }
-      });
-    }
-
-    if (this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE) {
-      const dialogRef = this.dialog.open(
-        QuoteMngquoteBuyBenfdtlsEditpopupComponent,
-      );
-
-      dialogRef.afterClosed().subscribe(() => {
-        if (sessionStorage.getItem("arbenificiarylife") !== null) {
-          this.artblBenificiary = JSON.parse(
-            sessionStorage.getItem("arbenificiarylife") || "",
-          );
-        }
-
-        if (beneficiarypercentage === 100) {
-          this.isPercentageReached = false;
-        } else {
-          this.isPercentageReached = true;
-        }
-      });
-    }
+      if (beneficiarypercentage === 100) {
+        this.isPercentageReached = false;
+      } else {
+        this.isPercentageReached = true;
+      }
+    });
   }
 
   onSubmitBeneficiary() {
+    this.quoteManagerSteperForms.get("beneficiaryInfoForms")?.patchValue({
+      beneficiariesData: this.artblBenificiary,
+    });
     this.handleSumaryInitialValue.emit();
-
-    this.quoteManagerSteperForms
-      .get("beneficiaryInfoForms")
-      ?.get("beneficiary")
-      ?.markAsTouched();
-
-    this.quoteManagerSteperForms
-      .get("agentInfoForms")
-      ?.get("beneficiary")
-      ?.updateValueAndValidity();
 
     if (this.artblBenificiary.length > 0) {
       sessionStorage.setItem("setornot", "true");
     } else {
       sessionStorage.setItem("setornot", "false");
-    }
-
-    if (
-      this.productCodeToNumber === ProductCode.AZ_ASSUR_SOLIDAS &&
-      this.quotebuyService.g_fnGetsolidasbuyreq() !== null
-    ) {
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetsolidasbuyreq(),
-      );
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.beneficiaries =
-        this.artblBenificiary;
-
-      this.quotebuyService.g_fnSetsolidasbuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq),
-      );
-    } else if (
-      this.productCodeToNumber === ProductCode.AZ_ASSUR_RETRAITE &&
-      this.quotebuyService.g_fnGetretraitebuyreq() !== null
-    ) {
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetretraitebuyreq(),
-      );
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.beneficiaries =
-        this.artblBenificiary;
-
-      this.quotebuyService.g_fnSetretraitebuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq),
-      );
-    } else if (
-      this.productCodeToNumber === ProductCode.AZ_ASSURE_PROTECT &&
-      this.quotebuyService.g_fnGetprotectabuyreq() !== null
-    ) {
-      this.getPolicyContractnoLifeReq = JSON.parse(
-        this.quotebuyService.g_fnGetprotectabuyreq(),
-      );
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.beneficiaries =
-        this.artblBenificiary;
-
-      this.quotebuyService.g_fnSetprotectabuyreq(
-        JSON.stringify(this.getPolicyContractnoLifeReq),
-      );
     }
   }
 

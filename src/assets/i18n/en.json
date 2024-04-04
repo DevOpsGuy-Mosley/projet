@@ -1186,5 +1186,18 @@
   "Product_Interested": "Product Interested",
   "FirstName": "FirstName",
   "LastName": "LastName",
-  "Phone_No": "Phone No"
+  "Phone_No": "Phone No",
+  "Select_disease": "Select disease",
+  "High_blood_pressure": "High blood pressure",
+  "Heart_attack": "Heart attack",
+  "Stroke": "Stroke",
+  "Arteritis": "Artérite",
+  "Viral_hepatitis": "Viral hepatitis",
+  "Ulcer": "Ulcer",
+  "Diabetes": "Diabetes",
+  "Tuberculosis": "Tuberculosis",
+  "Pneumonia": "Pneumonia",
+  "Asthma": "Asthma",
+  "Chronic_bronchitis": "Chronic bronchitis",
+  "Lung_disease": "Lung disease"
 }

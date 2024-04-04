@@ -233,11 +233,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
   agentInfoValidity(data: boolean) {
     this.agentinfo = data;
   }
-  btnAgentInfo() {
-    if (this.childQuoteMngquoteBuyAgentinfo) {
-      this.childQuoteMngquoteBuyAgentinfo.fnAgentInfo();
-    }
-  }
+
   handlePersonelInfo() {
     if (this.childQuoteMngquoteBuyPrsnlinfo) {
       this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();
@@ -258,7 +254,6 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     if (this.childQuoteMngquoteBuyBenfdtls) {
       this.childQuoteMngquoteBuyBenfdtls.onSubmitBeneficiary();
     }
-    this.childQuoteMngquoteBuySummary.onsteppernext();
   }
   handleSumary() {
     if (this.childQuoteMngquoteBuySummary) {
