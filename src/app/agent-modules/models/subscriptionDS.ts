@@ -494,7 +494,7 @@ export interface InputMotorcycleSubscriptionObj {
   sign: string;
 }
 
-export interface GetSycapaycontentReq {
+export interface SycapaycontentDTO {
   customerEmail: string;
   productCode: string;
   serializeContents: PolicyContractnoApaData;

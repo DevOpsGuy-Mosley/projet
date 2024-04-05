@@ -13,7 +13,7 @@ import {
   GetPurchasePolicyDetailsReq,
   GetPurchasePolicyDetailsResp,
   GetSycapaycontentAoutoNonLifReq,
-  GetSycapaycontentReq,
+  SycapaycontentDTO,
   GetSycapaycontentResp,
   HealthResponse,
   SycapayHtmlDetealis,
@@ -52,7 +52,7 @@ export class QuoteBuyServiceService {
     apiErrorDtls: this.errors,
     htmlDetealis: this.sycapayHtmlDetealis,
   };
-  getSycapaycontentReq: GetSycapaycontentReq;
+  getSycapaycontentReq: SycapaycontentDTO;
   PurchasePolicyDetailsReq: GetPurchasePolicyDetailsReq = {
     orderid: "",
   };
@@ -94,11 +94,11 @@ export class QuoteBuyServiceService {
   }
 
   GetSycapaycontent(
-    value: GetSycapaycontentAoutoNonLifReq | GetSycapaycontentReq,
+    value: GetSycapaycontentAoutoNonLifReq | SycapaycontentDTO,
   ) {
     return this.apiService
       ._post<
-        GetSycapaycontentAoutoNonLifReq | GetSycapaycontentReq,
+        GetSycapaycontentAoutoNonLifReq | SycapaycontentDTO,
         GetSycapaycontentResp
       >(`${this.subscriptionEnpoint}/GetSycapaycontent`, value)
       .pipe(
@@ -113,7 +113,7 @@ export class QuoteBuyServiceService {
   getSycapaycontentRespValue() {
     return this.getSycapaycontentResp;
   }
-  setSycapaycontentReqValue(getSycapaycontentResp: GetSycapaycontentReq) {
+  setSycapaycontentReqValue(getSycapaycontentResp: SycapaycontentDTO) {
     this.getSycapaycontentReq = getSycapaycontentResp;
   }
   getSycapaycontentReqValue() {
@@ -127,9 +127,9 @@ export class QuoteBuyServiceService {
     return response;
   }
 
-  BuyLife(values: any) {
+  BuyLife(values: BuyPolicyContractLife) {
     return this.apiService
-      ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
+      ._post<BuyPolicyContractLife, GetPolicyContractNoResp>(
         `${this.subscriptionEnpoint}/GetPolicyContractnoLife`,
         values,
       )
@@ -140,9 +140,9 @@ export class QuoteBuyServiceService {
       );
   }
 
-  BuyPolicyContractnoLife(values: BuyPolicyContractLife) {
+  BuyPolicyContractnoLife(values: GetPolicyContractnoLifeReq) {
     return this.apiService
-      ._post<BuyPolicyContractLife, GetPolicyContractNoResp>(
+      ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
         `${this.subscriptionEnpoint}/GetPolicyContractnoLife`,
         values,
       )

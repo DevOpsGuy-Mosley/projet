@@ -1,3 +1,3 @@
 export interface PaymentStrategy {
-  processPayment<T>(paymentData: T): void;
+  processPayment(paymentData: unknown): void;
 }

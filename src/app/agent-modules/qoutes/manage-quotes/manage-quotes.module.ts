@@ -65,6 +65,7 @@ import { QuoteMngquoteViewRetraiteComponent } from "./quote-mngquote-view-retrai
 import { QuoteMngquoteComponent } from "./quote-mngquote/quote-mngquote.component";
 import { QuoteMngquoteViewSolidasComponent } from "./quote-mngquote-view-solidas/quote-mngquote-view-solidas.component";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
+import { PaymentContext } from "&app/@core/utils/payment-context";
 
 @NgModule({
   declarations: [
@@ -142,6 +143,6 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
     }),
   ],
 
-  providers: [TranslationService, CurrencyPipe, DecimalPipe],
+  providers: [TranslationService, PaymentContext, CurrencyPipe, DecimalPipe],
 })
 export class ManageQuotesModule {}
