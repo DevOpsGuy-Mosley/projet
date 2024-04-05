@@ -215,7 +215,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
 
       beneficiaryInfoForms: this.fb.group({
         beneficiary: ["", Validators.required],
-        beneficiariesData: [],
+        beneficiariesData: [[]],
       }),
 
       buySummaryForms: this.fb.group({

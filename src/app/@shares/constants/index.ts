@@ -58,11 +58,11 @@ export const PERSONAL_TITLE = [
 ];
 
 export const PAYMENT_METHODS = [
-  // { value: 'MP001', label: 'MOBILE MONEY' },
-  // { value: 'VISA', label: 'VISA' },
-  // { value: 'Master', label: 'MASTER' },
-  { value: "MP003", label: "CHEQUE" },
-  { value: "MP004", label: "ESPECE" },
-  // { value: 'MP005', label: 'TPE' },
-  // { value: 'MP005', label: 'bank_transfer' },
+  // { value: 'MP001', label: 'MOBILE MONEY',type:1 },
+  // { value: 'MP002', label: 'VISA', type:2 },
+  // { value: 'MP001', label: 'MASTER',type:1 },
+  { value: "MP003", label: "CHEQUE", type: 3 },
+  { value: "MP004", label: "ESPECE", type: 4 },
+  // { value: 'MP005', label: 'TPE',type: 5 },
+  // { value: 'MP005', label: 'bank_transfer', type: 6 },
 ];

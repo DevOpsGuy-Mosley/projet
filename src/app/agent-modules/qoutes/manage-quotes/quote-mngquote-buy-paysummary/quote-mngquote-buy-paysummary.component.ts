@@ -25,7 +25,7 @@ import {
   GetPolicyContractnoApaReq,
   CheckAgencyPolicyResp,
   GetPolicyContractNoResp,
-  GetSycapaycontentReq,
+  SycapaycontentDTO,
   SubscriptionProductType,
   SycapayHtmlDetealis,
   GetSycapaycontentResp,
@@ -121,7 +121,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   checkAgencyPolicyResp: CheckAgencyPolicyResp;
   getPolicyContractNoResp: GetPolicyContractNoResp;
 
-  getSycapaycontentReq: GetSycapaycontentReq;
+  getSycapaycontentReq: SycapaycontentDTO;
   errors: Errors = {
     errorrCode: "",
     actualError: "",

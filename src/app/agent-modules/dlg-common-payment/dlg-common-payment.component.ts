@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnInit } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { Errors } from "../models/commonDS";
 import {
-  GetSycapaycontentReq,
+  SycapaycontentDTO,
   GetSycapaycontentResp,
   SycapayHtmlDetealis,
 } from "../models/subscriptionDS";
@@ -39,7 +39,7 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
     apiErrorDtls: this.errors,
     htmlDetealis: this.sycapayHtmlDetealis,
   };
-  getSycapaycontentReq: GetSycapaycontentReq;
+  getSycapaycontentReq: SycapaycontentDTO;
   Url = "";
   SucessUrl = "";
   FailuerUrl = "";

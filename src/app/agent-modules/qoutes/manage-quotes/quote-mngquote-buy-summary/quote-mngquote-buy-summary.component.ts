@@ -40,7 +40,6 @@ import {
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { UserModule } from "&app/@shares";
 import { ProductCode } from "&app/agent-modules/models";
-import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 
 @Component({
   selector: "app-quote-mngquote-buy-summary",

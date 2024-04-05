@@ -31,7 +31,7 @@ import {
   BuypolicyDocuments,
   GetPolicyContractnoautoNonLifeReq,
   GetPolicyContractNoResp,
-  GetSycapaycontentReq,
+  SycapaycontentDTO,
   SycapayHtmlDetealis,
   GetSycapaycontentResp,
   GetSycapaycontentAutoNonLifeReq,
@@ -182,7 +182,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     errorrTitle: "",
     errorrMessage: "",
   };
-  getSycapaycontentReq: GetSycapaycontentReq;
+  getSycapaycontentReq: SycapaycontentDTO;
   sycapayHtmlDetealis: SycapayHtmlDetealis = {
     url: "",
     amount: "",

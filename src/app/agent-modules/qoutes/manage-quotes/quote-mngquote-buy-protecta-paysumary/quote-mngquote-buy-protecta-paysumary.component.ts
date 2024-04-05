@@ -19,7 +19,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import {
-  GetSycapaycontentReq,
+  SycapaycontentDTO,
   SycapayHtmlDetealis,
   GetSycapaycontentResp,
   Files,
@@ -69,7 +69,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     sign: "",
   };
 
-  getSycapaycontentReq: GetSycapaycontentReq;
+  getSycapaycontentReq: SycapaycontentDTO;
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -335,7 +335,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
                 });
               } else {
                 (
-                  await this.quoteBuyService.BuyLife(
+                  await this.quoteBuyService.BuyPolicyContractnoLife(
                     this.getPolicyContractnoLifeReq,
                   )
                 ).subscribe(async (data) => {

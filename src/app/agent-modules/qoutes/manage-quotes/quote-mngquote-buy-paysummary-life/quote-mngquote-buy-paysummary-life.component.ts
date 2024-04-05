@@ -24,6 +24,8 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
 import { BuyPolicyContractLifeStrategy } from "&app/@core/utils/buy-policy-contract-life-strategy";
 import { formatBuyLifeData } from "&app/@core/utils/format-buy-life-data";
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
+import { formatSecapaycontentData } from "&app/@core/utils/format-secapay-content-data";
+import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strategy";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary-life",
@@ -101,21 +103,17 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
 
     if (this.viewLifeQuoteResp.apistatus) {
       if (isOnLinePayment(paySummaryForms?.paymentmethod)) {
-        this.quoteBuyServiceService
-          .GetSycapaycontent(this.getSecapaycontentData())
-          .subscribe((data) => {
-            this.getSycapaycontentResp = data;
-            if (this.getSycapaycontentResp.apiStatus) {
-              this.quoteBuyServiceService.setSycapaycontentRespValue(
-                this.getSycapaycontentResp,
-              );
+        const { newPaymenrValues } = formatSecapaycontentData({
+          newFormsValues: this.quoteManagerSteperForms?.value,
+          customerResp: this.customerResp,
+          viewLifeQuoteResp: this.viewLifeQuoteResp,
+        });
 
-              this.dialog.open(DlgCommonPaymentComponent, {
-                height: "60%",
-                width: "60%",
-              });
-            }
-          });
+        this.paymentContext.setPaymentStrategy(
+          new SecapayPaymentStrategy(this.quoteBuyServiceService, this.dialog),
+        );
+
+        this.paymentContext.processPayment(newPaymenrValues);
       } else {
         const buyLifeData = formatBuyLifeData({
           newFormsValues: this.quoteManagerSteperForms?.value,
@@ -133,20 +131,5 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
         this.paymentContext.processPayment(buyLifeData);
       }
     }
-  }
-
-  private getSecapaycontentData() {
-    const { paySummaryForms } = this.quoteManagerSteperForms.value;
-
-    const data = {
-      customerEmail: this.customerResp?.customerdetails?.emailId || "",
-      productCode: this.productcode || "",
-      serializeContents: this.getSycapaycontentReq?.serializeContents ?? "",
-      amount: this.totalamount ?? 0,
-      mobileNo: paySummaryForms?.phoneNo ?? "",
-      subscriptionProductType: SubscriptionProductType.Life ?? 0,
-      paymentMethodType: paySummaryForms?.paymentmethod,
-    };
-    return data;
   }
 }

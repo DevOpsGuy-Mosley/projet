@@ -5,7 +5,7 @@ import { Errors } from "../models/commonDS";
 import {
   GetPurchasePolicyDetailsReq,
   GetPurchasePolicyDetailsResp,
-  GetSycapaycontentReq,
+  SycapaycontentDTO,
 } from "../models/subscriptionDS";
 import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
 import { PATH_QUOTES } from "&app/@core/utils";
@@ -31,7 +31,7 @@ export class DlgCommonPaymentStatusComponent implements OnInit {
     apiStatus: false,
     apiErrorDtls: this.errors,
   };
-  getSycapaycontentReq: GetSycapaycontentReq;
+  getSycapaycontentReq: SycapaycontentDTO;
   policyNum = "";
   message = "";
   constructor(
