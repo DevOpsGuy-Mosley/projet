@@ -204,7 +204,6 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
 
   onChange(value: { value: string }) {
     this.signselection = value.value;
-    console.log("signselection", this.signselection);
   }
 
   signUploadChange(event: Event) {

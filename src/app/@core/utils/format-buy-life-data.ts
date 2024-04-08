@@ -86,7 +86,7 @@ export function formatBuyLifeData({
           bloodPressure: "",
           sign: buySummaryForms.sign ?? "",
           principal: true,
-          healthResponses: healthDetailsForms.arhealthresp ?? [],
+          healthResponses: healthDetailsForms?.arhealthresp ?? [],
         },
       ],
       beneficiaries: artblBenificiary ?? [],

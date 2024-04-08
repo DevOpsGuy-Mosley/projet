@@ -9,10 +9,7 @@
             style="justify-content: space-between">
             {{ "agnt_inf" | translate }}
 
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditAgntInfo()">
+            <button mat-flat-button class="heading2" (click)="onEdit(0)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -38,10 +35,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "prsnl_inf" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditPrsnlInfo()">
+            <button mat-flat-button class="heading2" (click)="onEdit(1)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -142,10 +136,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "cntct_inf" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditcntctInfo()">
+            <button mat-flat-button class="heading2" (click)="onEdit(2)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -183,10 +174,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "bnfishry_dtls" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditbnfshrdtls()">
+            <button mat-flat-button class="heading2" (click)="onEdit(3)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -222,12 +210,12 @@
 
   <div class="row m-0 flex-fill">
     <div class="col-md-4" *ngIf="this.signselection === '1'">
-      <!-- <signature-pad  (change)="onSignChange($event)" #signature style="background-color: white;" [options]="this.signaturePadOptions" ></signature-pad> -->
       <signature-pad
-        (drawStart)="signPadDraw()"
         #signature
         style="background-color: white"
-        [options]="this.signaturePadOptions"></signature-pad>
+        [options]="this.signaturePadOptions"
+        (drawStart)="signPadDraw()"
+        (drawEnd)="drawComplete()"></signature-pad>
       <button
         mat-flat-button
         class="nextbtn col-md-2"
@@ -272,6 +260,7 @@
       <mat-checkbox
         class="example-margin col-md-3"
         #checkaccept
+        [checked]="isAccepted"
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">
         {{ "acpt_trms" | translate }}
@@ -294,7 +283,7 @@
     <button
       mat-flat-button
       matStepperNext
-      [disabled]="quoteManagerSteperForms?.get('buySummaryForms')?.invalid"
+      [disabled]="!isAccepted"
       class="nextbtn col-md-1"
       style="margin-top: 5%"
       (click)="onSubmitSumary()">

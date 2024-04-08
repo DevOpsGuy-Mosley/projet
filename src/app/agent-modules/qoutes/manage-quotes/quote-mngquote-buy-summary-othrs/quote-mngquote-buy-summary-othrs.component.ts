@@ -7,26 +7,16 @@ import {
   EventEmitter,
   forwardRef,
   Input,
-  OnInit,
   Output,
   ViewChild,
 } from "@angular/core";
 import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyRetraiteTermsComponent } from "../quote-mngquote-buy-retraite-terms/quote-mngquote-buy-retraite-terms.component";
-import { CustomerResp, CustomerDS } from "&app/agent-modules/models/CustomerDS";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
-import { Beneficiary } from "&app/agent-modules/models/commonDS";
-import {
-  Files,
-  Payment,
-  LifeSubscriptionRequest,
-  BuypolicyDocuments,
-  GetPolicyContractnoLifeReq,
-  Insured,
-} from "&app/agent-modules/models/subscriptionDS";
-import { UserModule } from "&app/@shares";
-import { UserService } from "&app/@core/services/user-service";
+import { Files } from "&app/agent-modules/models/subscriptionDS";
+
+import { ProductCode } from "&app/agent-modules/models";
 
 @Component({
   selector: "app-quote-mngquote-buy-summary-othrs",
@@ -40,7 +30,7 @@ import { UserService } from "&app/@core/services/user-service";
     },
   ],
 })
-export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
+export class QuoteMngquoteBuySummaryOthrsComponent {
   @ViewChild("signature") public signaturePad: SignaturePadComponent;
   @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
@@ -50,100 +40,29 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     canvasHeight: 300,
   };
   @Output() EditEvent = new EventEmitter<number>();
-  @Output() AcceptEvent = new EventEmitter<boolean>();
+
   @Input() quoteManagerSteperForms: FormGroup;
 
-  _signature = "";
+  isAccepted = false;
+  signValue = "";
 
-  amount = "";
   signselection = "1";
-  customerResp: CustomerResp;
-  customerDS: CustomerDS;
+  _signature = "";
   signfilename = "Sélectionnez le fichier";
   idfile: Files;
-  artblBenificiary: Beneficiary[] = [];
-  agentDtls: UserModule;
-  payment: Payment = {
-    paymentID: "",
-    amount: 0,
-    date: "",
-    status: "",
-    channelCode: "",
-  };
-  lifeSubscriptionRequest: LifeSubscriptionRequest = {
-    subscriberEmail: "",
-    planCode: 0,
-    bankCode: "",
-    bankBranchCode: "",
-    accountNumber: "",
-    monthlyContribution: 0,
-    annualDeathPremium: 0,
-    guaranteedCapital: 0,
-    periodicity: "",
-    durationOfContribution: 0,
-    retirementAge: 0,
-    insureds: [],
-    beneficiaries: [],
-    payment: this.payment,
-    representativeAgentCode: "",
-  };
 
-  file: Files[] = [
-    {
-      content: "",
-      doctype: 0,
-      name: "",
-    },
-  ];
-
-  buypolicyDocuments: BuypolicyDocuments = {
-    files: this.file,
-    sign: "",
-  };
-  getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq;
-
-  insureddata: Insured = {
-    identityDocumentCode: "",
-    principal: false,
-    sign: "",
-    bloodPressure: "",
-    weight: 0,
-    height: 0,
-    birthdate: "",
-    email: "",
-    phone: "",
-    lastname: "",
-    firstname: "",
-    title: "",
-    gender: "",
-    identityDocumentNumber: "",
-    healthResponses: [],
-  };
   productcode: string;
   sign = false;
   upload = false;
 
-  constructor(
-    private dialog: MatDialog,
-    private userService: UserService,
-  ) {}
+  constructor(private dialog: MatDialog) {}
 
-  ngOnInit() {
-    this.agentDtls = this.userService?.getUserInfos();
+  onEdit(indexValue: number) {
+    this.EditEvent.emit(indexValue);
   }
 
-  btnEditAgntInfo() {
-    this.EditEvent.emit(0);
-  }
-  btnEditPrsnlInfo() {
-    this.EditEvent.emit(1);
-  }
-  btnEditcntctInfo() {
-    this.EditEvent.emit(2);
-  }
-
-  btnEditbnfshrdtls() {
-    this.EditEvent.emit(3);
+  onChange(value: { value: string }) {
+    this.signselection = value.value;
   }
 
   signuploadChange(event: Event) {
@@ -193,39 +112,20 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
     return 0;
   }
   chkaccept(checkaccept: boolean) {
-    if (checkaccept === true && (this.sign === true || this.upload === true)) {
-      this.AcceptEvent.emit(true);
-    } else if (
-      checkaccept === false &&
-      (this.sign === false || this.upload == false)
-    ) {
-      this.AcceptEvent.emit(false);
-    }
+    this.isAccepted = checkaccept;
   }
   signPadDraw() {
     this.sign = true;
+  }
+  drawComplete() {
+    this.signValue = this.signaturePad?.toDataURL();
+    this.isAccepted = false;
   }
 
   btnClearSign() {
     this.sign = false;
     this.signaturePad.clear();
-  }
-
-  onSubmitSumary() {
-    const signValue = this.signaturePad.toDataURL("image/png", 0.5);
-    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
-      signatureField: this.idfile,
-      sign: signValue,
-    });
-    this.handleInitialPaySummaryForms.emit();
-    if (this.signselection === "1") {
-      // this?.getPolicyContractnoLifeReq.buypolicyDocuments.sign = signValue;
-      this.insureddata.sign = signValue;
-    } else {
-      // this?.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
-      //   this.idfile.content;
-      this.insureddata.sign = this.idfile.content;
-    }
+    this.isAccepted = false;
   }
 
   get signature(): string {
@@ -249,16 +149,24 @@ export class QuoteMngquoteBuySummaryOthrsComponent implements OnInit {
 
   public clear() {
     this.signature = "";
-  }
-  onChange(value: { value: string }) {
-    this.signselection = value.value;
+    this.isAccepted = false;
   }
 
   linkTerms() {
     this.productcode = sessionStorage?.getItem("prodtcode") || "";
 
-    if (Number(this.productcode) === 12) {
+    if (Number(this.productcode) === ProductCode.AZ_ASSUR_RETRAITE) {
       this.dialog.open(QuoteMngquoteBuyRetraiteTermsComponent);
     }
+  }
+
+  onSubmitSumary() {
+    const currentSignvalue =
+      this.signselection === "1" ? this.signValue : this.idfile.content;
+
+    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
+      sign: currentSignvalue,
+    });
+    this.handleInitialPaySummaryForms.emit();
   }
 }

@@ -1,12 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
-import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
-import { QuoteMngquoteBuyBenfdtlsComponent } from "../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component";
-import { QuoteMngquoteBuyContinfoComponent } from "../quote-mngquote-buy-continfo/quote-mngquote-buy-continfo.component";
-import { QuoteMngquoteBuyPaysummaryLifeComponent } from "../quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component";
-import { QuoteMngquoteBuyPrsnlinfoComponent } from "../quote-mngquote-buy-prsnlinfo/quote-mngquote-buy-prsnlinfo.component";
-import { QuoteMngquoteBuySummaryOthrsComponent } from "../quote-mngquote-buy-summary-othrs/quote-mngquote-buy-summary-othrs.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
 import { UserService } from "&app/@core/services/user-service";
@@ -35,22 +29,9 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
 
   @ViewChild("stepper") myStepper: MatStepper;
-  @ViewChild(QuoteMngquoteBuyAgentinfoComponent)
-  childQuoteMngquoteBuyAgentinfo: QuoteMngquoteBuyAgentinfoComponent;
-  @ViewChild(QuoteMngquoteBuyPrsnlinfoComponent)
-  childQuoteMngquoteBuyPrsnlinfo: QuoteMngquoteBuyPrsnlinfoComponent;
-  @ViewChild(QuoteMngquoteBuyContinfoComponent)
-  childQuoteMngquoteBuyContinfo: QuoteMngquoteBuyContinfoComponent;
-  @ViewChild(QuoteMngquoteBuyBenfdtlsComponent)
-  childQuoteMngquoteBuyBenfdtls: QuoteMngquoteBuyBenfdtlsComponent;
-  @ViewChild(QuoteMngquoteBuySummaryOthrsComponent)
-  childQuoteMngquoteBuySummaryOthrs: QuoteMngquoteBuySummaryOthrsComponent;
-  @ViewChild(QuoteMngquoteBuyPaysummaryLifeComponent)
-  childQuoteMngquoteBuyPaysummaryLife: QuoteMngquoteBuyPaysummaryLifeComponent;
 
   selectedIndex = 0;
   agentinfo = false;
-  checkaccpt = false;
   benificiaryvalidation = "";
   selectbeneficiary = true;
   quoteManagerSteperForms: FormGroup;
@@ -131,51 +112,6 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
       this.myStepper.selectedIndex = event;
     }, 1);
   }
-  Checkaccept(event: boolean) {
-    this.checkaccpt = event;
-  }
-
-  BeneficiaryValidation(event: Event) {
-    const { target } = event;
-    this.benificiaryvalidation = (target as HTMLButtonElement).value;
-  }
-
-  SelectBeneficiary(event: boolean) {
-    this.selectbeneficiary = event;
-  }
-
-  agentInfoValidity(data: boolean) {
-    this.agentinfo = data;
-  }
-
-  handlePersonelInfo() {
-    if (this.childQuoteMngquoteBuyPrsnlinfo) {
-      this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();
-    }
-  }
-
-  handleContratInfo() {
-    if (this.childQuoteMngquoteBuyContinfo) {
-      this.childQuoteMngquoteBuyContinfo.onSubmitContratInfo();
-    }
-  }
-
-  handleBeneficiary() {
-    if (this.childQuoteMngquoteBuyBenfdtls) {
-      this.childQuoteMngquoteBuyBenfdtls.onSubmitBeneficiary();
-    }
-  }
-  handleSumary() {
-    if (this.childQuoteMngquoteBuySummaryOthrs) {
-      this.childQuoteMngquoteBuySummaryOthrs.onSubmitSumary();
-    }
-  }
-
-  async handleSave() {
-    if (this.childQuoteMngquoteBuyPaysummaryLife) {
-      this.childQuoteMngquoteBuyPaysummaryLife.handlePaymentSubmited();
-    }
-  }
 
   handleInitialSumaryForms() {
     const {
@@ -205,7 +141,6 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
 
   handleInitialPaySummaryForms() {
     const { contractInfoForms } = this.quoteManagerSteperForms.value;
-    console.log("contractInfoForms.payableamt", contractInfoForms.payableamt);
     const payableamt = Number(contractInfoForms.payableamt);
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
@@ -244,6 +179,7 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
 
       beneficiaryInfoForms: this.fb.group({
         beneficiary: ["", Validators.required],
+        beneficiariesData: [[]],
       }),
 
       buySummaryForms: this.fb.group({
@@ -260,7 +196,6 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
         amountFormControl: [""],
         benfFormControl: [""],
         accptFormControl: ["", Validators.pattern],
-        signatureField: [""],
         sign: [""],
       }),
 
