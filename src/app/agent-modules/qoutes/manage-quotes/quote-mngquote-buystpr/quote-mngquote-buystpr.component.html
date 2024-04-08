@@ -30,9 +30,8 @@
 
     <mat-step label="{{ 'mdcl_dtls' | translate }}">
       <app-quote-mngquote-buy-medicdtls
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (CancerHeartValueEvent)="
-          CancerHeartValueChange($event)
+        [quoteManagerSteperForms]="
+          quoteManagerSteperForms
         "></app-quote-mngquote-buy-medicdtls>
     </mat-step>
 
@@ -40,9 +39,8 @@
       <app-quote-mngquote-buy-benfdtls
         [quoteManagerSteperForms]="quoteManagerSteperForms"
         (BeneficiaryEvent)="BeneficiaryValidation($event)"
-        (handleSumaryInitialValue)="handleSumaryInitialValue()"
-        (SelectBeneficiaryEvent)="
-          SelectBeneficiary($event)
+        (handleSumaryInitialValue)="
+          handleSumaryInitialValue()
         "></app-quote-mngquote-buy-benfdtls>
     </mat-step>
 
@@ -50,10 +48,8 @@
       <app-quote-mngquote-buy-summary
         [quoteManagerSteperForms]="quoteManagerSteperForms"
         (EditEvent)="stepperIndexChange($event)"
-        (AcceptEvent)="Checkaccept($event)"
-        (handleInitialPaySummaryForms)="handleInitialPaySummaryForms()"
-        (CancerValueEvent)="
-          CancerValueChange($event)
+        (handleInitialPaySummaryForms)="
+          handleInitialPaySummaryForms()
         "></app-quote-mngquote-buy-summary>
     </mat-step>
 
