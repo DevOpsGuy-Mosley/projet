@@ -1,5 +1,13 @@
 import { PAYMENT_METHODS } from "&app/@shares/constants";
-import { CustomerResp, ViewLifeQuoteResp } from "&app/agent-modules/models";
+import {
+  BeneficiaryInfoForms,
+  BuySummaryForms,
+  CustomerResp,
+  HealthDetailsForms,
+  PaySummaryForms,
+  PersonalInfoForms,
+  ViewLifeQuoteResp,
+} from "&app/agent-modules/models";
 import { SubscriptionProductType } from "&app/agent-modules/models/subscriptionDS";
 
 export function formatSecapaycontentData({
@@ -7,7 +15,13 @@ export function formatSecapaycontentData({
   customerResp,
   viewLifeQuoteResp,
 }: {
-  newFormsValues: any;
+  newFormsValues: {
+    buySummaryForms: BuySummaryForms;
+    personalInfoForms: PersonalInfoForms;
+    paySummaryForms: PaySummaryForms;
+    healthDetailsForms: HealthDetailsForms;
+    beneficiaryInfoForms: BeneficiaryInfoForms;
+  };
   customerResp: CustomerResp;
   viewLifeQuoteResp: ViewLifeQuoteResp;
 }) {

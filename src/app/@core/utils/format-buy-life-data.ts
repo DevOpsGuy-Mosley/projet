@@ -1,4 +1,11 @@
-import { CustomerResp, ViewLifeQuoteResp } from "&app/agent-modules/models";
+import {
+  BuySummaryForms,
+  CustomerResp,
+  HealthDetailsForms,
+  PaySummaryForms,
+  PersonalInfoForms,
+  ViewLifeQuoteResp,
+} from "&app/agent-modules/models";
 import { SubscriptionProductType } from "&app/agent-modules/models/subscriptionDS";
 
 export function formatBuyLifeData({
@@ -6,12 +13,15 @@ export function formatBuyLifeData({
   customerResp,
   viewLifeQuoteResp,
 }: {
-  newFormsValues: any;
+  newFormsValues: {
+    buySummaryForms: BuySummaryForms;
+    personalInfoForms: PersonalInfoForms;
+    paySummaryForms: PaySummaryForms;
+    healthDetailsForms: HealthDetailsForms;
+  };
   customerResp: CustomerResp;
   viewLifeQuoteResp: ViewLifeQuoteResp;
 }) {
-  console.log("buyPolicyContractLifeValue", newFormsValues);
-
   const {
     buySummaryForms,
     personalInfoForms,

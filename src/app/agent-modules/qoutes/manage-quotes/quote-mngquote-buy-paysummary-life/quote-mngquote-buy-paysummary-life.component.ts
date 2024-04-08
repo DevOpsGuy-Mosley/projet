@@ -10,12 +10,6 @@ import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 import { CustomerResp } from "&app/agent-modules/models/CustomerDS";
 import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
-import { Errors } from "&app/agent-modules/models/commonDS";
-import {
-  SycapaycontentDTO,
-  SycapayHtmlDetealis,
-  GetSycapaycontentResp,
-} from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
 import { PaymentContext } from "&app/@core/utils/payment-context";
@@ -38,39 +32,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
 
   paymentmethods = PAYMENT_METHODS;
 
-  getSycapaycontentReq: SycapaycontentDTO;
-
-  errors: Errors = {
-    errorrCode: "",
-    actualError: "",
-    errorrTitle: "",
-    errorrMessage: "",
-  };
-
-  sycapayHtmlDetealis: SycapayHtmlDetealis = {
-    url: "",
-    amount: "",
-    token: "",
-    sucessurl: "",
-    failureurl: "",
-    telephonno: "",
-    lastname: "",
-    firstname: "",
-    numcommande: "",
-    marchandid: "",
-    email: "",
-  };
-
-  getSycapaycontentResp: GetSycapaycontentResp = {
-    token: "",
-    apiStatus: false,
-    apiErrorDtls: this.errors,
-    htmlDetealis: this.sycapayHtmlDetealis,
-  };
-
-  totalamount: number;
-
-  productcode: string;
   date: Date;
   minDate: Date;
 

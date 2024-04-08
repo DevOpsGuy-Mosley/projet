@@ -101,7 +101,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
       ) || 0;
 
     this.idfile = tempfile;
-    console.log("idfile", this.idfile);
     if (typeDoc === "verso") {
       this.iddocVersofilename = tempfile.name;
       this.quoteManagerSteperForms?.get("personalInfoForms")?.patchValue({

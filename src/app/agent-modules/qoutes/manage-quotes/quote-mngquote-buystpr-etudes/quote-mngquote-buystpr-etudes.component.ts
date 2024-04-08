@@ -153,11 +153,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       signatureField: [],
       sign: "",
     });
-
-    console.log(
-      "quoteManagerSteperForms value buySummaryForms ==>>",
-      this.quoteManagerSteperForms?.value.buySummaryForms,
-    );
   }
 
   handleInitialPaySummaryForms() {

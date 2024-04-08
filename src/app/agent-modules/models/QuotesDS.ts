@@ -1,4 +1,4 @@
-import { Errors } from "./commonDS";
+import { Beneficiary, Errors } from "./commonDS";
 import { LifeQuoteCalcResponseValues } from "./LifeQuoteCalcDS";
 import { LifeQuoteProtectaresp } from "./LifeQuoteCalcProtDS";
 import { SaveApaQuoteCalcValuesReq } from "./NonLifeQuoteDs";
@@ -113,4 +113,47 @@ export interface ViewprotectaQuoteResp {
   protectaCalcObjresp: LifeQuoteProtectaresp;
   apistatus: boolean;
   apiErrorDtls: Errors;
+}
+
+export interface BuySummaryForms {
+  sign: string;
+  paymntfreqFormControl: string;
+  iddocFormControl: string;
+  docnoFormControl: string;
+  genderFormControl: string;
+  title: string;
+  lastnameFormControl: string;
+  firstnameFormControl: string;
+  weightFormControl: number;
+  heightFormControl: number;
+  iddocumentNameRecto: string;
+  iddocumentNameVerso: string;
+}
+
+export interface PersonalInfoForms {
+  iddocumentNameRecto: { content: string };
+  iddocumentNameVerso: { content: string };
+  title: string;
+}
+
+export interface PaySummaryForms {
+  reeciptid: string;
+  totamt: string;
+  paymnt: string;
+  paymentmethod: string;
+  agencycode: string;
+  phoneNo?: string;
+}
+
+export interface HealthDetailsForms {
+  arhealthresp: {
+    questionCode: string;
+    answer: boolean;
+    comment: string;
+  }[];
+}
+
+export interface BeneficiaryInfoForms {
+  beneficiary: string;
+  beneficiariesData: Beneficiary[];
 }

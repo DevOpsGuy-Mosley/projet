@@ -48,10 +48,7 @@ import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
 // import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
-import {
-  AMOUN_TO_CLOSE_SUBSCRIPTION,
-  PAYMENT_METHODS,
-} from "&app/@shares/constants";
+import { AMOUN_TO_CLOSE_SUBSCRIPTION } from "&app/@shares/constants";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -185,10 +182,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     await this.getQoutesList();
 
     this.getPurchasePolicyDetails();
-    const paymentType = PAYMENT_METHODS.find(
-      (paymentMethod) => paymentMethod.value === "MP003",
-    );
-    console.log("paymentType", paymentType);
   }
 
   getQoutesList() {
