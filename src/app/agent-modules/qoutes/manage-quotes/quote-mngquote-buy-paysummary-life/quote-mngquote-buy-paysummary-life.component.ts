@@ -8,13 +8,11 @@ import {
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/dlg-common-payment/dlg-common-payment.component";
 import { CustomerResp } from "&app/agent-modules/models/CustomerDS";
 import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import {
   SycapaycontentDTO,
-  SubscriptionProductType,
   SycapayHtmlDetealis,
   GetSycapaycontentResp,
 } from "&app/agent-modules/models/subscriptionDS";
