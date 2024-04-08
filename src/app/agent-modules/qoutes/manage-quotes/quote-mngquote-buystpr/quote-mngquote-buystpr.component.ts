@@ -290,7 +290,8 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
       genderFormControl: personalInfoForms.gender || "",
       iddocFormControl: personalInfoForms.iddoc || "",
       docnoFormControl: personalInfoForms.docno || "",
-      uploaddocFormControl: personalInfoForms.uploaddoc.name || "",
+      iddocumentNameRecto: personalInfoForms.iddocumentNameRecto.name || "",
+      iddocumentNameVerso: personalInfoForms.iddocumentNameVerso.name || "",
       paymntfreqFormControl: contractInfoForms.paymentfreq || "",
       amountFormControl: contractInfoForms.payableamt || "",
       heightFormControl: healthDetailsForms.numHeight || "",
@@ -357,10 +358,12 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
         commondisease: [""],
         ddnPulmonryDisease: [""],
         pulmonarydisease: [""],
+        arhealthresp: [[]],
       }),
 
       beneficiaryInfoForms: this.fb.group({
         beneficiary: ["", Validators.required],
+        beneficiariesData: [[]],
       }),
 
       buySummaryForms: this.fb.group({
@@ -371,7 +374,8 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
         genderFormControl: [""],
         iddocFormControl: [""],
         docnoFormControl: [""],
-        uploaddocFormControl: [""],
+        iddocumentNameVerso: [""],
+        iddocumentNameRecto: [""],
         paymntfreqFormControl: [""],
         amountFormControl: [""],
         heightFormControl: [""],
@@ -384,7 +388,6 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
         ddnHiv: [""],
         benfFormControl: [""],
         accptFormControl: [""],
-        signatureField: [null],
         sign: [""],
       }),
 

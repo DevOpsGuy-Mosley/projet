@@ -4,8 +4,7 @@ import {
   ViewLifeQuoteResp,
 } from "&app/agent-modules/models/QuotesDS";
 
-import { CurrencyPipe } from "@angular/common";
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -13,31 +12,12 @@ import { FormGroup } from "@angular/forms";
   templateUrl: "./quote-mngquote-buy-continfo.component.html",
   styleUrls: ["./quote-mngquote-buy-continfo.component.scss"],
 })
-export class QuoteMngquoteBuyContinfoComponent implements OnInit {
+export class QuoteMngquoteBuyContinfoComponent {
   @Input() quoteManagerSteperForms: FormGroup;
   @Input() viewLifeQuoteResp: ViewLifeQuoteResp;
 
   paymentPeriodicity = PaymentPeriodicity;
   monthlyamt = 0;
-  productcode: string;
-  productcodeToNumber: number;
-
-  constructor(private currencypipe: CurrencyPipe) {}
-
-  ngOnInit() {
-    this.productcode = sessionStorage.getItem("prodtcode") || "";
-    this.productcodeToNumber = Number(this.productcode);
-  }
-
-  handleTransformCurrency(monthlyamt: number) {
-    this.currencypipe.transform(
-      monthlyamt.toString().replace(/\D/g, "").replace(/^ +/, ""),
-      "CAD",
-      "",
-      "1.0-0",
-      "fr",
-    );
-  }
 
   onPaymentFreq(value: number) {
     const lifeQuoteCalcObj = this.viewLifeQuoteResp?.lifeQuoteCalcObj;

@@ -1,9 +1,5 @@
 import { IDENTITY_DOCUMENTS, PERSONAL_TITLE } from "&app/@shares/constants";
-import {
-  CustomerReq,
-  CustomerResp,
-  CustomerDS,
-} from "&app/agent-modules/models/CustomerDS";
+import { CustomerDS } from "&app/agent-modules/models/CustomerDS";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import { Files, Insured } from "&app/agent-modules/models/subscriptionDS";
 import {
@@ -24,11 +20,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
   @Input() quoteManagerSteperForms: FormGroup;
   @Input() customerdetails: CustomerDS;
 
-  customerReq: CustomerReq = {
-    customerId: 0,
-  };
-  customerResp: CustomerResp;
-  customerDS: CustomerDS;
   idfile: Files;
   insureddata: Insured = {
     identityDocumentCode: "",
@@ -48,20 +39,14 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
     healthResponses: [],
   };
 
-  hideRequired = true;
-
   iddocRectofilename = "Sélectionnez le fichier";
   iddocVersofilename = "Sélectionnez le fichier";
-  productcode: string;
-  productcodeToNumber: number;
 
   identityDocuments = IDENTITY_DOCUMENTS;
   personalTitle = PERSONAL_TITLE;
 
-  ngAfterViewInit(): void {
+  ngAfterViewInit() {
     setTimeout(() => {
-      this.productcode = sessionStorage.getItem("prodtcode") || "";
-      this.productcodeToNumber = Number(this.productcode);
       this.initializeForm();
     }, 10000);
   }
@@ -74,8 +59,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
     });
   }
 
-  handleTitleTrackBy: TrackByFunction<SelectValues> = (index, value) =>
-    value.value;
+  handleTitleTrackBy: TrackByFunction<SelectValues> = (_, value) => value.value;
 
   onChange(event: Event, typeDoc: string) {
     const tempfile: Files = {
@@ -146,6 +130,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
     this.insureddata.identityDocumentNumber =
       personalInfoForms.docnoFormControl;
 
-    this.insureddata.birthdate = this.customerResp?.customerdetails?.dob;
+    this.insureddata.birthdate = this.customerdetails?.dob;
   }
 }

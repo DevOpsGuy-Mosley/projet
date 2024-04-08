@@ -14,6 +14,7 @@ export class QuoteMngquoteBuyAgentinfoComponent implements AfterViewInit {
   agentDtls: UserModule;
 
   constructor(private userService: UserService) {}
+
   ngAfterViewInit() {
     setTimeout(() => {
       this.initializeForm();

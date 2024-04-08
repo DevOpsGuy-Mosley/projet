@@ -23,6 +23,7 @@
     </mat-step>
     <mat-step label="{{ 'cntct_inf' | translate }}">
       <app-quote-mngquote-buy-continfo
+        [viewLifeQuoteResp]="viewLifeQuoteResp"
         [quoteManagerSteperForms]="
           quoteManagerSteperForms
         "></app-quote-mngquote-buy-continfo>
@@ -46,6 +47,8 @@
 
     <mat-step label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-summary
+        [viewLifeQuoteResp]="viewLifeQuoteResp"
+        [customerResp]="customerResp"
         [quoteManagerSteperForms]="quoteManagerSteperForms"
         (EditEvent)="stepperIndexChange($event)"
         (handleInitialPaySummaryForms)="
@@ -55,6 +58,8 @@
 
     <mat-step label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-paysummary-life
+        [viewLifeQuoteResp]="viewLifeQuoteResp"
+        [customerResp]="customerResp"
         [quoteManagerSteperForms]="
           quoteManagerSteperForms
         "></app-quote-mngquote-buy-paysummary-life>
