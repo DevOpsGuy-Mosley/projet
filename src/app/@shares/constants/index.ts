@@ -58,7 +58,7 @@ export const PERSONAL_TITLE = [
 ];
 
 export const PAYMENT_METHODS = [
-  // { value: "MP001", label: "MOBILE MONEY", type: 1 },
+  { value: "MP001", label: "MOBILE MONEY", type: 1 },
   // { value: 'MP002', label: 'VISA', type:2 },
   // { value: 'MP001', label: 'MASTER',type:1 },
   { value: "MP003", label: "CHEQUE", type: 3 },

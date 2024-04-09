@@ -14,7 +14,13 @@ import {
   GetPolicyContractnoApaReq,
 } from "&app/agent-modules/models/subscriptionDS";
 import { CurrencyPipe } from "@angular/common";
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -22,7 +28,7 @@ import { FormGroup } from "@angular/forms";
   templateUrl: "./quote-mngquote-buy-apa-contdtls.component.html",
   styleUrls: ["./quote-mngquote-buy-apa-contdtls.component.scss"],
 })
-export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
+export class QuoteMngquoteBuyApaContdtlsComponent implements AfterViewInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() quoteApaSteperForms: FormGroup;
@@ -104,32 +110,28 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
 
   constructor(private currencypipe: CurrencyPipe) {}
 
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this.handleInitialContractInfoForms();
   }
 
   handleInitialContractInfoForms() {
+    const { apaquoteValuesObj } = this.viewapaQuoteResp;
+
     let manualwork = "";
     if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.apaQuoteCalcReqObj?.inputsAPAObj
-        .manualWork == false
+      apaquoteValuesObj.apaQuoteCalcReqObj?.inputsAPAObj.manualWork == false
     ) {
       manualwork = "No";
     }
-    if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.apaQuoteCalcReqObj?.inputsAPAObj
-        .manualWork == true
-    ) {
+    if (apaquoteValuesObj.apaQuoteCalcReqObj?.inputsAPAObj.manualWork == true) {
       manualwork = "Yes";
     }
 
-    if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
-    ) {
+    if (apaquoteValuesObj.tarificateurAPAObj?.premiumPaid) {
       this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue(
         {
           amtFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
+            apaquoteValuesObj.tarificateurAPAObj?.premiumPaid
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -143,13 +145,11 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
       );
     }
 
-    if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathCapital
-    ) {
+    if (apaquoteValuesObj.tarificateurAPAObj?.deathCapital) {
       this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue(
         {
           deathFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathCapital
+            apaquoteValuesObj.tarificateurAPAObj?.deathCapital
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -163,14 +163,11 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
       );
     }
 
-    if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
-        .disabilityCapital
-    ) {
+    if (apaquoteValuesObj.tarificateurAPAObj.disabilityCapital) {
       this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue(
         {
           disabilityFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.disabilityCapital
+            apaquoteValuesObj.tarificateurAPAObj?.disabilityCapital
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -184,13 +181,11 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
       );
     }
 
-    if (
-      this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathPremium
-    ) {
+    if (apaquoteValuesObj.tarificateurAPAObj?.deathPremium) {
       this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue(
         {
           totcostFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.deathPremium
+            apaquoteValuesObj.tarificateurAPAObj?.deathPremium
               .toString()
               .replace(/\D/g, "")
               .replace(/^ +/, ""),
@@ -206,14 +201,10 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements OnInit {
 
     this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue({
       actFormControl:
-        this.viewapaQuoteResp?.apaquoteValuesObj?.apaQuoteCalcReqObj
-          ?.inputsAPAObj.mainActivity,
+        apaquoteValuesObj.apaQuoteCalcReqObj?.inputsAPAObj.mainActivity,
       manualworkFormControl: manualwork,
-      effdateFormControl:
-        this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
-          ?.effectiveDate,
-      duedateFormControl:
-        this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.endDate,
+      effdateFormControl: apaquoteValuesObj.tarificateurAPAObj?.effectiveDate,
+      duedateFormControl: apaquoteValuesObj.tarificateurAPAObj?.endDate,
     });
   }
 

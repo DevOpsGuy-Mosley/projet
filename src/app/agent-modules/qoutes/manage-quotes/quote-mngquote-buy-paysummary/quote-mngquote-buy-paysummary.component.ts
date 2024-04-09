@@ -1,4 +1,9 @@
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
@@ -47,7 +52,7 @@ import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
   styleUrls: ["./quote-mngquote-buy-paysummary.component.scss"],
   providers: [MessageService],
 })
-export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
+export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
   @Input() quoteApaSteperForms: FormGroup;
   @Input() viewapaQuoteResp: ViewapaQuoteResp;
   minDate: Date;
@@ -171,7 +176,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
     this.dateAdapter.setLocale("en-GB");
   }
 
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this.agentDetails = this.userService.getUserInfos();
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.customrId = sessionStorage.getItem("custmrid") || "";
@@ -186,7 +191,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements OnInit {
   }
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
-    index,
+    _,
     payementMethod,
   ) => payementMethod.value;
 

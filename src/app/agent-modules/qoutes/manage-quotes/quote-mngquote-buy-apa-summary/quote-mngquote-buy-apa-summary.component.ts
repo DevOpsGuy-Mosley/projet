@@ -7,7 +7,6 @@ import {
   EventEmitter,
   forwardRef,
   Input,
-  OnInit,
   Output,
   ViewChild,
 } from "@angular/core";
@@ -26,8 +25,6 @@ import {
   InputApa,
   GetPolicyContractnoApaReq,
 } from "&app/agent-modules/models/subscriptionDS";
-import { UserModule } from "&app/@shares";
-import { UserService } from "&app/@core/services/user-service";
 
 @Component({
   selector: "app-quote-mngquote-buy-apa-summary",
@@ -41,7 +38,7 @@ import { UserService } from "&app/@core/services/user-service";
     },
   ],
 })
-export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
+export class QuoteMngquoteBuyApaSummaryComponent {
   @Input() quoteApaSteperForms: FormGroup;
   @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
@@ -60,7 +57,6 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   public propagateChange: Event;
   signselection = "1";
 
-  agentDtls: UserModule;
   file: Files[] = [
     {
       content: "",
@@ -127,14 +123,7 @@ export class QuoteMngquoteBuyApaSummaryComponent implements OnInit {
   sign = false;
   upload = false;
 
-  constructor(
-    private dialog: MatDialog,
-    private userService: UserService,
-  ) {}
-
-  ngOnInit() {
-    this.agentDtls = this.userService.getUserInfos();
-  }
+  constructor(private dialog: MatDialog) {}
 
   btnEditAgntInfo() {
     this.EditEvent.emit(0);

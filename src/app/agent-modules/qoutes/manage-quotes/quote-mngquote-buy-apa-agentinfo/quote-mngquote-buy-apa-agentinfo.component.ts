@@ -1,6 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
-import { Component, Input, OnInit } from "@angular/core";
+import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -8,19 +8,19 @@ import { FormGroup } from "@angular/forms";
   templateUrl: "./quote-mngquote-buy-apa-agentinfo.component.html",
   styleUrls: ["./quote-mngquote-buy-apa-agentinfo.component.scss"],
 })
-export class QuoteMngquoteBuyApaAgentinfoComponent implements OnInit {
+export class QuoteMngquoteBuyApaAgentinfoComponent implements AfterViewInit {
   @Input() quoteApaSteperForms: FormGroup;
 
   agentDtls: UserModule;
 
   constructor(private userService: UserService) {}
 
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this.agentDtls = this.userService.getUserInfos();
     this.initializeForm();
   }
 
-  initializeForm() {
+  private initializeForm() {
     this.quoteApaSteperForms?.get("agentInfoForms")?.patchValue({
       agentcodeFormControl: this.agentDtls.codedp ?? "",
     });
