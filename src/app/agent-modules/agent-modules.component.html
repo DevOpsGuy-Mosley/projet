@@ -4,8 +4,14 @@
   </mat-sidenav>
 
   <mat-sidenav-content>
-    <app-headerbar (toggleSideBarEvt)="sideBarToggle()"></app-headerbar>
-    <router-outlet></router-outlet>
-    <app-footers></app-footers>
+    <div class="haeder" #header>
+      <app-headerbar (toggleSideBarEvt)="sideBarToggle()"></app-headerbar>
+    </div>
+    <div class="content" #main>
+      <router-outlet></router-outlet>
+    </div>
+    <div class="footer align-self-end flex-fill mat-elevation-z4" #footer>
+      <app-footers></app-footers>
+    </div>
   </mat-sidenav-content>
 </mat-sidenav-container>

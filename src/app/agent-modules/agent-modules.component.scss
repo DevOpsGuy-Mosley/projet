@@ -3,10 +3,22 @@
   flex-direction: column;
   height: 100%;
 }
+mat-sidenav-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 mat-sidenav {
   width: 19em;
   background: #017d8c;
 }
 mat-sidenav-container {
-  height: 100%;
+  min-height: 100vh;
+  .content {
+    min-height: 90vh !important;
+  }
+  .footer {
+    align-items: end;
+    background-color: #fafafa;
+  }
 }
