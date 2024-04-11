@@ -10,7 +10,7 @@ export class CountriesService {
   countriesSuject = new BehaviorSubject<CountryModel[]>([]);
   countries$: Observable<CountryModel[]> = this.countriesSuject.asObservable();
 
-  serviceInfosEndpoint = "/api/InfoService";
+  serviceInfosEndpoint = "api/InfoService";
 
   constructor(private apiService: ApiService) {
     this.getCountries().subscribe();

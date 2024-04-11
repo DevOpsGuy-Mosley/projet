@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "http://localhost:8044/",
+    "target": "http://localhost:8046/",
     "secure": false
   }
 }

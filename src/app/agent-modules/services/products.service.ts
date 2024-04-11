@@ -24,7 +24,7 @@ export class ProductsService {
   });
   products$: Observable<Products> = this.productSuject.asObservable();
 
-  serviceInfosEndpoint = "/api/InfoService";
+  serviceInfosEndpoint = "api/InfoService";
 
   constructor(private apiService: ApiService) {
     this.getProducts().subscribe();

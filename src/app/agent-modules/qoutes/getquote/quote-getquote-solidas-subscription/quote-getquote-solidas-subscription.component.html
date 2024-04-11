@@ -26,13 +26,13 @@
         class="list_style"
         matNativeControl
         formControlName="genderFormControl">
-        <mat-option class="list_style" value="Female">{{
-          "female" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Female">
+          {{ "female" | translate }}
+        </mat-option>
 
-        <mat-option class="list_style" value="Male">{{
-          "male" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Male">
+          {{ "male" | translate }}</mat-option
+        >
       </mat-select>
 
       <mat-error
@@ -192,12 +192,12 @@
         (ngModelChange)="onPolicyChange(exstpolcy.value)"
         formControlName="exstsolidasFormControl"
         [(ngModel)]="ngSelect">
-        <mat-option class="list_style" value="Yes">{{
-          "yes" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="No">{{
-          "no" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
       </mat-select>
 
       <mat-error
@@ -224,7 +224,6 @@
       <mat-label>{{ "curent_contbn" | translate }}</mat-label>
       <input
         matInput
-        appThousandsSeparator
         placeholder="{{ 'type_here' | translate }}"
         formControlName="currentcontrbtnFormControl" />
       <mat-error
@@ -251,7 +250,6 @@
       <mat-label>{{ "nw_contbn" | translate }}</mat-label>
       <input
         matInput
-        appThousandsSeparator
         #mincontbn
         placeholder="{{ 'type_here' | translate }}"
         formControlName="newcontrbtnFormControl"
@@ -268,13 +266,13 @@
       <input
         matInput
         #mincontbn
+        readonly
         placeholder="{{ 'type_here' | translate }}"
         formControlName="monthlycontrbtnFormControl"
         (blur)="onContbn(mincontbn.value)" />
     </mat-form-field>
 
     <mat-form-field
-      *ngIf="this.quotationselection === '1'"
       class="col-lg-3"
       appearance="fill"
       formGroupName="formSolidasSubscription">
