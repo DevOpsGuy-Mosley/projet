@@ -79,7 +79,6 @@ export class QuoteMngquoteBuystprProtectaComponent
 
   getQueryParams() {
     this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
-
     this.route.queryParams.subscribe((params) => {
       this.customerId = params.customerId;
       this.customerReq.customerId = Number(this.customerId);
@@ -108,6 +107,17 @@ export class QuoteMngquoteBuystprProtectaComponent
   viewProtectaQuotes(lifeQuoteReq: ViewLifeQuotesReq) {
     this.quoteservice.viewProtectaQuotes(lifeQuoteReq).subscribe((data) => {
       this.viewprotectaQuoteResp = data;
+      this.defaultFormsValues();
+    });
+  }
+
+  defaultFormsValues() {
+    const { protectaCalcObjresp } = this.viewprotectaQuoteResp;
+    this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
+      numAnualPremium:
+        protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
+      numGuranteedCapital:
+        protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti,
     });
   }
 
@@ -161,7 +171,7 @@ export class QuoteMngquoteBuystprProtectaComponent
       beneficiaryInfoForms,
     } = this.quoteManagerSteperForms.value;
 
-    this.quoteManagerSteperForms.get("protectaSummaryForm")?.setValue({
+    this.quoteManagerSteperForms.get("protectaSummaryForm")?.patchValue({
       txtAgent: agentInfoForms.agentcode ?? "",
       txtTitle: personalInfoForms.title || "",
       txtFirstname: personalInfoForms.firstname,
@@ -169,7 +179,8 @@ export class QuoteMngquoteBuystprProtectaComponent
       txtGender: personalInfoForms.gender || "",
       txtIddoc: personalInfoForms.iddoc || "",
       txtDocno: personalInfoForms.docno || "",
-      txtUploaddoc: personalInfoForms.uploaddoc.name || "",
+      iddocumentNameVerso: personalInfoForms.iddocumentNameVerso.name || "",
+      iddocumentNameRecto: personalInfoForms.iddocumentNameVerso.name || "",
       numAnualPremium: this.currencypipe.transform(
         contractInfoForms.numAnualPremium
           .toString()
@@ -213,6 +224,7 @@ export class QuoteMngquoteBuystprProtectaComponent
     const { contractInfoForms } = this.quoteManagerSteperForms.value;
     const payableamt = Number(contractInfoForms.payableamt);
     const totalMont = payableamt + PaymentFees.PROTECTA_MEMBERSHIP_FEES;
+
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
       numAmount: contractInfoForms.numAnualPremium,
       numMembershipFee: PaymentFees.PROTECTA_MEMBERSHIP_FEES,
@@ -275,6 +287,7 @@ export class QuoteMngquoteBuystprProtectaComponent
         ddnCommonDisease: [""],
         commondisease: [""],
         ddnPulmonryDisease: [""],
+        healthResponses: [[]],
       }),
 
       beneficiaryInfoForms: this.fb.group({

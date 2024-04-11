@@ -21,23 +21,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
   @Input() customerdetails: CustomerDS;
 
   idfile: Files;
-  insureddata: Insured = {
-    identityDocumentCode: "",
-    principal: false,
-    sign: "",
-    bloodPressure: "",
-    weight: 0,
-    height: 0,
-    birthdate: "",
-    email: "",
-    phone: "",
-    lastname: "",
-    firstname: "",
-    title: "",
-    gender: "",
-    identityDocumentNumber: "",
-    healthResponses: [],
-  };
 
   iddocRectofilename = "Sélectionnez le fichier";
   iddocVersofilename = "Sélectionnez le fichier";
@@ -115,21 +98,5 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
       return DocType.PNG;
     }
     return 0;
-  }
-
-  onSubmitPersonelInfo() {
-    const { personalInfoForms } = this.quoteManagerSteperForms.value;
-    this.insureddata.title = personalInfoForms.titleFormControl;
-
-    this.insureddata.lastname = personalInfoForms.lastnameFormControl;
-
-    this.insureddata.firstname = personalInfoForms.firstnameFormControl;
-
-    this.insureddata.gender = personalInfoForms.genderFormControl;
-
-    this.insureddata.identityDocumentNumber =
-      personalInfoForms.docnoFormControl;
-
-    this.insureddata.birthdate = this.customerdetails?.dob;
   }
 }

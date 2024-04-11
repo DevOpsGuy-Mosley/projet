@@ -116,6 +116,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     files: this.file,
     sign: "",
   };
+
   getPolicyContractnoLifeReq: GetPolicyContractnoLifeReq = {
     customerEmail: "",
     productCode: "",
@@ -234,12 +235,6 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     this.agentinfo = data;
   }
 
-  handlePersonelInfo() {
-    if (this.childQuoteMngquoteBuyPrsnlinfo) {
-      this.childQuoteMngquoteBuyPrsnlinfo.onSubmitPersonelInfo();
-    }
-  }
-
   handleContratInfo() {
     if (this.childQuoteMngquoteBuyContinfo) {
       this.childQuoteMngquoteBuyContinfo.onSubmitContratInfo();
@@ -300,6 +295,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
       ddnCancer: healthDetailsForms.ddnCancer || "",
       ddnHeartDisease: healthDetailsForms.ddnHeartDisease || "",
       ddnCommonDisease: healthDetailsForms.commondisease || "",
+      ddnSelectHeartDisease: healthDetailsForms.ddnSelectHeartDisease,
       ddnPulmonaryDisease: healthDetailsForms.pulmonarydisease || "",
       ddnHiv: healthDetailsForms.ddnHiv || "",
       benfFormControl: beneficiaryInfoForms.beneficiary || "",

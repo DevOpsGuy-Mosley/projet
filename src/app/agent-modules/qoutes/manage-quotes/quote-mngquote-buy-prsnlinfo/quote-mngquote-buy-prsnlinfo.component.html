@@ -58,12 +58,12 @@
         matNativeControl
         formControlName="gender"
         required>
-        <mat-option class="list_style" value="male">{{
-          "ml" | translate
-        }}</mat-option>
-        <mat-option class="list_style" value="female">{{
-          "fml" | translate
-        }}</mat-option>
+        <mat-option class="list_style" value="male">
+          {{ "ml" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="female">
+          {{ "fml" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -145,8 +145,7 @@
       matStepperNext
       [disabled]="quoteManagerSteperForms?.get('personalInfoForms')?.invalid"
       class="nextbtn col-md-1"
-      style="margin-top: 5%"
-      (click)="onSubmitPersonelInfo()">
+      style="margin-top: 5%">
       {{ "next" | translate }}
     </button>
   </div>

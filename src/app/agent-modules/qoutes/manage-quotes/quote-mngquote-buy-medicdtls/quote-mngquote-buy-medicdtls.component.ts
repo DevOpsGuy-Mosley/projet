@@ -8,6 +8,7 @@ import { FormGroup } from "@angular/forms";
   styleUrls: ["./quote-mngquote-buy-medicdtls.component.scss"],
 })
 export class QuoteMngquoteBuyMedicdtlsComponent implements AfterViewInit {
+  @Input() quoteManagerSteperForms: FormGroup;
   arhealthresp: HealthResponse[] = [
     {
       questionCode: "",
@@ -15,8 +16,6 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements AfterViewInit {
       comment: "",
     },
   ];
-
-  @Input() quoteManagerSteperForms: FormGroup;
 
   ngAfterViewInit(): void {
     setTimeout(() => {
