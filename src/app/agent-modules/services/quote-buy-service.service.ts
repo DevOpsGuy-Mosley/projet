@@ -120,11 +120,11 @@ export class QuoteBuyServiceService {
     return this.getSycapaycontentReq;
   }
 
-  BuyApa(vlue: GetPolicyContractnoApaReq) {
-    const urls =
-      environment.serverUrl + "api/Subscription/GetPolicyContractnoAPA";
-    const response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
-    return response;
+  BuyApa(values: GetPolicyContractnoApaReq) {
+    return this.apiService._post<
+      GetPolicyContractnoApaReq,
+      GetPolicyContractNoResp
+    >(`${this.subscriptionEnpoint}/GetPolicyContractnoAPA`, values);
   }
 
   BuyLife(values: BuyPolicyContractLife) {

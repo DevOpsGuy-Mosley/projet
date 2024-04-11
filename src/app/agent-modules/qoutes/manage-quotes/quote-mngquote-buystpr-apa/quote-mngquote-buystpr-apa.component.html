@@ -5,7 +5,6 @@
   id="quote-manager-steper-forms"
   [formGroup]="quoteApaSteperForms">
   <mat-horizontal-stepper
-    linear
     #stepper
     [selectedIndex]="this.selectedIndex"
     style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
@@ -24,7 +23,6 @@
       [stepControl]="quoteApaSteperForms.get('agentInfoForms')!"
       label="{{ 'prsnl_inf' | translate }}">
       <app-quote-mngquote-buy-apa-prsnlinfo
-        [customerResp]="customerResp"
         [quoteApaSteperForms]="
           quoteApaSteperForms
         "></app-quote-mngquote-buy-apa-prsnlinfo>
@@ -58,7 +56,6 @@
       label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-apa-summary
         [quoteApaSteperForms]="quoteApaSteperForms"
-        (AcceptEvent)="Checkaccept($event)"
         (handleInitialPaySummaryForms)="
           handleInitialPaySummaryForms()
         "></app-quote-mngquote-buy-apa-summary>
@@ -70,6 +67,7 @@
       label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-paysummary
         [viewapaQuoteResp]="viewapaQuoteResp"
+        [customerResp]="customerResp"
         [quoteApaSteperForms]="
           quoteApaSteperForms
         "></app-quote-mngquote-buy-paysummary>

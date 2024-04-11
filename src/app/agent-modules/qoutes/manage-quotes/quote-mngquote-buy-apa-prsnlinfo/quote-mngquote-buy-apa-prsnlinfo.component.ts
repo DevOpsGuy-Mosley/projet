@@ -1,6 +1,5 @@
 import { IDENTITY_DOCUMENTS } from "&app/@shares/constants";
 import { SelectValues } from "&app/agent-modules/models";
-import { CustomerResp } from "&app/agent-modules/models/CustomerDS";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { DatePipe } from "@angular/common";
@@ -24,10 +23,10 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements AfterViewInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() quoteApaSteperForms: FormGroup;
-  @Input() customerResp: CustomerResp;
 
   idfile: Files;
-  iddocfilename = "Sélectionnez le fichier";
+  iddocVersofilename = "Sélectionnez le fichier";
+  iddocRectofilename = "Sélectionnez le fichier";
   file: Files[] = [
     {
       content: "",
@@ -40,15 +39,17 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements AfterViewInit {
 
   identityDocuments: SelectValues[] = IDENTITY_DOCUMENTS;
 
-  ngAfterViewInit(): void {
-    this.maxDate = new Date();
-    this.maxDate.setFullYear(this.maxDate.getFullYear() - 18);
+  ngAfterViewInit() {
+    setTimeout(() => {
+      this.maxDate = new Date();
+      this.maxDate.setFullYear(this.maxDate.getFullYear() - 18);
+    }, 0);
   }
 
   handleTitleTrackBy: TrackByFunction<SelectValues> = (index, value) =>
     value.value;
 
-  onChange(event: Event) {
+  onChange(event: Event, typeDoc: string) {
     const tempfile: Files = {
       content: "",
       doctype: 0,
@@ -71,10 +72,18 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements AfterViewInit {
       ) || 0;
 
     this.idfile = tempfile;
-    this.iddocfilename = tempfile.name;
-    this.quoteApaSteperForms?.get("personalInfoForms")?.patchValue({
-      uploaddoc: this.idfile,
-    });
+
+    if (typeDoc === "verso") {
+      this.iddocVersofilename = tempfile.name;
+      this.quoteApaSteperForms?.get("personalInfoForms")?.patchValue({
+        iddocumentNameVerso: this.idfile,
+      });
+    } else if (typeDoc === "recto") {
+      this.iddocRectofilename = tempfile.name;
+      this.quoteApaSteperForms?.get("personalInfoForms")?.patchValue({
+        iddocumentNameRecto: this.idfile,
+      });
+    }
   }
 
   getFileType(type: string): DocType {
@@ -88,11 +97,5 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements AfterViewInit {
     };
 
     return fileTypeMap[type] || 0;
-  }
-
-  handleSubmitPersonalInfos() {
-    this.quoteApaSteperForms?.get("personalInfoForms")?.patchValue({
-      uploaddoc: this.idfile,
-    });
   }
 }

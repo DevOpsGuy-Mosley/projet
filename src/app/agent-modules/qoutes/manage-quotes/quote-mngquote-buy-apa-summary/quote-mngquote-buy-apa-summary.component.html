@@ -8,10 +8,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "agnt_inf" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditAgntInfo()">
+            <button mat-flat-button class="heading2" (click)="onEdit(0)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -37,10 +34,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "prsnl_inf" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditPrsnlInfo()">
+            <button mat-flat-button class="heading2" (click)="onEdit(1)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -104,11 +98,24 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="buySummaryForms">
-            <mat-label>{{ "upld_id_doc" | translate }}</mat-label>
+            <mat-label>{{ "iddocumentNameRecto" | translate }}</mat-label>
             <input
               class="color"
               matInput
-              formControlName="uploaddocFormControl" />
+              formControlName="iddocumentNameRecto" />
+          </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="buySummaryForms">
+            <mat-label>{{ "iddocumentNameVerso" | translate }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="iddocumentNameVerso" />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -123,6 +130,9 @@
             class="question"
             style="justify-content: space-between">
             {{ "cntrct_dtls" | translate }}
+            <button mat-flat-button class="heading2" (click)="onEdit(2)">
+              {{ "edt" | translate }}
+            </button>
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -217,10 +227,7 @@
             class="question"
             style="justify-content: space-between">
             {{ "bnfishry_dtls" | translate }}
-            <button
-              mat-flat-button
-              class="heading2"
-              (click)="btnEditbnfshrdtls()">
+            <button mat-flat-button class="heading2" (click)="onEdit(3)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -274,9 +281,9 @@
                   </td>
                   <td>
                     <span class="p-column-title">Name</span>
-                    <span>{{
-                      Benificiary.firstname + Benificiary.lastname
-                    }}</span>
+                    <span
+                      >{{ Benificiary.firstname + Benificiary.lastname }}
+                    </span>
                   </td>
                   <td>
                     <span class="p-column-title">Gender</span>
@@ -337,6 +344,7 @@
     <div class="col-md-4" *ngIf="this.signselection === '1'">
       <signature-pad
         (drawStart)="signPadDraw()"
+        (drawEnd)="drawComplete()"
         #signature
         style="background-color: white"
         [options]="this.signaturePadOptions"></signature-pad>
@@ -381,12 +389,13 @@
       <mat-checkbox
         class="example-margin col-md-3"
         #checkaccept
+        [checked]="isAccepted"
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">
-        {{ "acpt_trms" | translate
-        }}<a (click)="linkTerms()"
-          ><u class="terms"> {{ "terms" | translate }}</u></a
-        >
+        {{ "acpt_trms" | translate }}
+        <a (click)="linkTerms()">
+          <u class="terms"> {{ "terms" | translate }}</u>
+        </a>
       </mat-checkbox>
     </section>
   </div>
@@ -403,7 +412,7 @@
       mat-flat-button
       matStepperNext
       class="nextbtn col-md-1"
-      [disabled]="quoteApaSteperForms?.get('buySummaryForms')?.invalid"
+      [disabled]="!this.isAccepted"
       style="margin-top: 5%"
       (click)="handleSumaryDetails()">
       {{ "next" | translate }}

@@ -30,9 +30,6 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   customerReq: CustomerReq = { customerId: 0 };
   customerResp: CustomerResp;
   selectedIndex = 0;
-  agentinfo = false;
-  checkaccpt = false;
-  benificiaryvalidation = "";
   quoteApaSteperForms: FormGroup;
   date: Date;
   viewapaQuoteResp: ViewapaQuoteResp;
@@ -52,7 +49,6 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     this.getQueryParams();
     this.handleQuoteEtudeForms();
     this.getAPAQuoteDetails();
-
     this.date = new Date();
   }
 
@@ -99,19 +95,6 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     });
   }
 
-  Checkaccept(event: boolean) {
-    this.checkaccpt = event;
-  }
-
-  BeneficiaryValidation(event: Event) {
-    const { target } = event;
-    this.benificiaryvalidation = (target as HTMLButtonElement).value;
-  }
-
-  agentInfoValidity(data: boolean) {
-    this.agentinfo = data;
-  }
-
   formsInitialValue() {
     const dob = this.commonService.stringToDate(
       this.customerdetails?.dob ?? "",
@@ -143,7 +126,8 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
       dobFormControl: personalInfoFormsValues.dobFormControl,
       iddocFormControl: personalInfoFormsValues.iddocFormControl,
       docnoFormControl: personalInfoFormsValues.docnoFormControl,
-      uploaddocFormControl: personalInfoFormsValues.uploaddoc?.name,
+      iddocumentNameRecto: personalInfoFormsValues.iddocumentNameRecto.name,
+      iddocumentNameVerso: personalInfoFormsValues.iddocumentNameVerso?.name,
       manualworkFormControl: contractInfoFormsValues.manualworkFormControl,
       actFormControl: contractInfoFormsValues.actFormControl,
       deathFormControl: contractInfoFormsValues.deathFormControl,
@@ -151,8 +135,8 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
       totcostFormControl: contractInfoFormsValues.totcostFormControl,
       effdateFormControl: contractInfoFormsValues.effdateFormControl,
       duedateFormControl: contractInfoFormsValues.duedateFormControl,
-      benfFormControl: beneficiaryInfoFormsValues.selctbenfFormControl,
-      accptFormControl: [""],
+      benfFormControl: beneficiaryInfoFormsValues.typeBeneficiaire,
+      accptFormControl: "",
       sign: "",
     });
   }
@@ -183,6 +167,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
         totamtFormControl: totalMont.toString(),
       });
     }
+    console.log("quoteApaSteperFormsbvalue", this.quoteApaSteperForms.value);
   }
 
   handleQuoteEtudeForms() {
@@ -198,7 +183,8 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
         dobFormControl: ["", Validators.required],
         iddocFormControl: ["", Validators.required],
         docnoFormControl: ["", Validators.required],
-        uploaddoc: ["", Validators.required],
+        iddocumentNameRecto: ["", Validators.required],
+        iddocumentNameVerso: ["", Validators.required],
       }),
 
       contractInfoForms: this.fb.group({
@@ -213,7 +199,8 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
       }),
 
       beneficiaryInfoForms: this.fb.group({
-        selctbenfFormControl: ["", Validators.required],
+        typeBeneficiaire: ["", Validators.required],
+        artblBenificiary: [[]],
       }),
 
       buySummaryForms: this.fb.group({
@@ -224,7 +211,8 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
         dobFormControl: [""],
         iddocFormControl: [""],
         docnoFormControl: [""],
-        uploaddocFormControl: [""],
+        iddocumentNameRecto: [""],
+        iddocumentNameVerso: [""],
         actFormControl: [""],
         manualworkFormControl: [""],
         deathFormControl: [""],

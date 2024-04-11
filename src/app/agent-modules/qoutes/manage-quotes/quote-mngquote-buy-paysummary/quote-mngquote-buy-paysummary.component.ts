@@ -8,12 +8,9 @@ import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
-import { QuoteMngquoteBuySuccessmsgComponent } from "../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/dlg-common-payment/dlg-common-payment.component";
 import {
   CustomerReq,
   CustomerResp,
-  CustomerDS,
 } from "&app/agent-modules/models/CustomerDS";
 import {
   ViewLifeQuotesReq,
@@ -21,30 +18,18 @@ import {
   ViewprotectaQuoteResp,
   ViewapaQuoteResp,
 } from "&app/agent-modules/models/QuotesDS";
-import { Beneficiary, Errors } from "&app/agent-modules/models/commonDS";
-import {
-  BuypolicyDocuments,
-  ApaUnderwriter,
-  Payment,
-  InputApa,
-  GetPolicyContractnoApaReq,
-  CheckAgencyPolicyResp,
-  GetPolicyContractNoResp,
-  SycapaycontentDTO,
-  SubscriptionProductType,
-  SycapayHtmlDetealis,
-  GetSycapaycontentResp,
-  SycapaycontentData,
-  PolicyContractnoApaData,
-} from "&app/agent-modules/models/subscriptionDS";
-import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
+import { formatBuyApaData } from "&app/@core/utils/format-buy-apa-data";
+import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strategy";
+import { PaymentContext } from "&app/@core/utils/payment-context";
+import { BuyPolicyContractAPAStrategy } from "&app/@core/utils/buy-policy-contract-apa-strategy";
+import { formatSecapaycontentData } from "&app/@core/utils/format-secapay-content-data";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary",
@@ -55,61 +40,12 @@ import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
   @Input() quoteApaSteperForms: FormGroup;
   @Input() viewapaQuoteResp: ViewapaQuoteResp;
+  @Input() customerResp: CustomerResp;
   minDate: Date;
-  hideRequired = "true";
   customerReq: CustomerReq = {
     customerId: 0,
   };
-  buypolicyDocuments: BuypolicyDocuments = {
-    files: [],
-    sign: "",
-  };
-  customerResp: CustomerResp;
-  customerDS: CustomerDS;
-  apaUnderwriter: ApaUnderwriter = {
-    categorySP: "",
-    classSP: "",
-    deathCapital: 0,
-    disabilityCapital: 0,
-    medicalFees: 0,
-    deathPremium: 0,
-    permanentDisabilityPremium: 0,
-    medicalExpensesPremium: 0,
-    annualPremium: 0,
-    accessoryCompany: 0,
-    tax: 0,
-    premiumPaid: 0,
-    effectiveDate: "",
-    endDate: "",
-    cotationNumber: "",
-    ageSouscripteur: "",
-  };
-  payment: Payment = {
-    paymentID: "",
-    amount: 0,
-    date: "",
-    status: "",
-    channelCode: "",
-  };
-  artblBenificiary: Beneficiary[] = [];
-  inputApa: InputApa = {
-    email: "",
-    payment: this.payment,
-    apaUnderwriter: this.apaUnderwriter,
-    sign: "",
-    typeBeneficiaire: "",
-    beneficiaries: [],
-    codeAgent: "",
-  };
 
-  apinamerq: GetPolicyContractnoApaReq = {
-    customerEmail: "",
-    productCode: "",
-    subscriptionProductType: 0,
-    buypolicyDocuments: this.buypolicyDocuments,
-    inputAPA: this.inputApa,
-    quoteid: "",
-  };
   agentDetails: UserModule;
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -120,63 +56,25 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
 
   viewLifeQuoteResp: ViewLifeQuoteResp;
   viewprotectaQuoteResp: ViewprotectaQuoteResp;
-
-  MembershipFees = 0;
-  TotalAmount = 0;
-  checkAgencyPolicyResp: CheckAgencyPolicyResp;
-  getPolicyContractNoResp: GetPolicyContractNoResp;
-
-  getSycapaycontentReq: SycapaycontentDTO;
-  errors: Errors = {
-    errorrCode: "",
-    actualError: "",
-    errorrTitle: "",
-    errorrMessage: "",
-  };
-  sycapayHtmlDetealis: SycapayHtmlDetealis = {
-    url: "",
-    amount: "",
-    token: "",
-    sucessurl: "",
-    failureurl: "",
-    telephonno: "",
-    lastname: "",
-    firstname: "",
-    numcommande: "",
-    marchandid: "",
-    email: "",
-  };
-
-  getSycapaycontentResp: GetSycapaycontentResp = {
-    token: "",
-    apiStatus: false,
-    apiErrorDtls: this.errors,
-    htmlDetealis: this.sycapayHtmlDetealis,
-  };
   date: Date;
-
   productcode: string;
   customrId: string;
   quoteid: string;
-  amtMont = 0;
-  memfeeMont = 0;
-  operatorfeeMont = 0;
 
   paymentmethods = PAYMENT_METHODS;
 
   constructor(
-    private quoteservice: QuoteServiceService,
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
-    private customerservice: CustomerServiceService,
     private datePipeTransformService: DatePipeTransformService,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
+    private paymentContext: PaymentContext,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
 
-  ngAfterViewInit(): void {
+  ngAfterViewInit() {
     this.agentDetails = this.userService.getUserInfos();
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.customrId = sessionStorage.getItem("custmrid") || "";
@@ -199,130 +97,39 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
     const { paySummaryForms } = this.quoteApaSteperForms.value;
 
     this.customerReq.customerId = Number(this.customrId);
-    this.viewLifeQuotesReq.customerEmail = "";
 
-    this.viewLifeQuotesReq.customerid = this.customrId.toString();
-    this.viewLifeQuotesReq.quoteid = this.quoteid.toString();
-
-    this.customerservice
-      .getCustomerDetails(this.customerReq)
-      .subscribe((data: CustomerResp) => {
-        this.customerResp = data;
-        if (this.customerResp.apistatus) {
-          this.quoteservice
-            .APAQuoteView(this.viewLifeQuotesReq)
-            .subscribe((data) => {
-              this.viewapaQuoteResp = data;
-              if (this.viewapaQuoteResp.apistatus) {
-                if (isOnLinePayment(paySummaryForms.paymentmethodFormControl)) {
-                  this.quoteBuyServiceService
-                    .GetSycapaycontent(this.handleSycapaycontentData())
-                    .subscribe((data) => {
-                      this.getSycapaycontentResp = data;
-                      if (this.getSycapaycontentResp.apiStatus) {
-                        this.quoteBuyServiceService.setSycapaycontentRespValue(
-                          this.getSycapaycontentResp,
-                        );
-
-                        this.dialog.open(DlgCommonPaymentComponent, {
-                          height: "60%",
-                          width: "60%",
-                        });
-                      }
-                    });
-                } else {
-                  this.quoteBuyServiceService
-                    .BuyApa(this.getPolicyContractnoApaData())
-                    .subscribe(async (data) => {
-                      this.getPolicyContractNoResp = data;
-                      if (this.getPolicyContractNoResp.apiStatus) {
-                        this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
-                        sessionStorage.setItem(
-                          "policynum",
-                          this.getPolicyContractNoResp.contractNumber,
-                        );
-                      }
-                    });
-                }
-              }
-            });
-        }
-      });
-  }
-
-  handleSycapaycontentData() {
-    const { paySummaryForms } = this.quoteApaSteperForms.value;
-    const amount = Number(paySummaryForms.amtFormControl);
-
-    const sycapaycontentData: SycapaycontentData = {
-      customerEmail: this.customerResp?.customerdetails?.emailId ?? "",
-      productCode: this.productcode,
-      serializeContents: this.getPolicyContractnoApaData(),
-      amount: amount ?? 0,
-      mobileNo: paySummaryForms.phoneNoFormControl ?? "",
-      subscriptionProductType: SubscriptionProductType.APA,
-      paymentMethodType: this.handlePaymentData().paymentMethodType,
-    };
-    return sycapaycontentData;
-  }
-
-  handlePaymentData(): { paymentMethodType: number; channelCode: string } {
-    const { paySummaryForms } = this.quoteApaSteperForms.value;
-
-    const paymentMethodMap: {
-      [key: string]: { paymentMethodType: number; channelCode: string };
-    } = {
-      MP001: { paymentMethodType: 0, channelCode: "MP001" },
-      VISA: { paymentMethodType: 2, channelCode: "MP002" },
-    };
-
-    const defaultPaymentData = { paymentMethodType: 3, channelCode: "MP002" };
-
-    const paymentData =
-      paymentMethodMap[paySummaryForms.paymentmethodFormControl] ||
-      defaultPaymentData;
-    return paymentData;
-  }
-
-  getPolicyContractnoApaData(): PolicyContractnoApaData {
-    const { buySummaryForms, paySummaryForms, personalInfoForms } =
-      this.quoteApaSteperForms.value;
-    const buypolicyDocuments: BuypolicyDocuments = {
-      files: [personalInfoForms.uploaddoc],
-      sign: buySummaryForms.sign,
-    };
     const datepay = this.datePipeTransformService.dateTransfom(
       paySummaryForms.paymntFormControl,
       "yyyy-MM-dd",
     );
 
-    const amount = Number(paySummaryForms.amtFormControl);
-    const paymentValue = {
-      paymentID: paySummaryForms.reeciptidFormControl ?? "",
-      amount: amount,
-      date: datepay,
-      status: "SUCCESS",
-      channelCode: paySummaryForms.paymentmethodFormControl,
-    };
-    const inputAPA: InputApa = {
-      email: this.customerResp?.customerdetails?.emailId ?? "",
-      payment: paymentValue,
-      apaUnderwriter: this.apaUnderwriter,
-      sign: buySummaryForms.sign,
-      typeBeneficiaire: buySummaryForms.benfFormControl,
-      beneficiaries: this.apinamerq?.inputAPA?.beneficiaries,
-      codeAgent: buySummaryForms.agentFormControl ?? "",
-    };
+    this.viewLifeQuotesReq.customerid = this.customrId.toString();
+    this.viewLifeQuotesReq.quoteid = this.quoteid.toString();
 
-    const policyContractnoApaData: PolicyContractnoApaData = {
-      customerEmail: this.customerResp?.customerdetails?.emailId ?? "",
-      productCode: this.productcode,
-      subscriptionProductType: 3,
-      buypolicyDocuments: buypolicyDocuments,
-      inputAPA: inputAPA,
-      quoteid: this.quoteid,
-    };
-
-    return policyContractnoApaData;
+    if (isOnLinePayment(paySummaryForms?.paymentmethod)) {
+      this.paymentContext.setPaymentStrategy(
+        new SecapayPaymentStrategy(this.quoteBuyServiceService, this.dialog),
+      );
+      const { newPaymenrValues } = formatSecapaycontentData({
+        newFormsValues: this.quoteApaSteperForms?.value,
+        customerResp: this.customerResp,
+        viewLifeQuoteResp: this.viewLifeQuoteResp,
+      });
+      this.paymentContext.processPayment(newPaymenrValues);
+    } else {
+      this.paymentContext.setPaymentStrategy(
+        new BuyPolicyContractAPAStrategy(
+          this.quoteBuyServiceService,
+          this.dialog,
+        ),
+      );
+      const apaPaymenrData = formatBuyApaData({
+        newFormsValues: this.quoteApaSteperForms?.value,
+        customerResp: this.customerResp,
+        viewQuoteResp: this.viewapaQuoteResp,
+        datePay: datepay,
+      });
+      this.paymentContext.processPayment(apaPaymenrData);
+    }
   }
 }

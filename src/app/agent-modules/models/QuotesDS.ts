@@ -116,6 +116,8 @@ export interface ViewprotectaQuoteResp {
 }
 
 export interface BuySummaryForms {
+  benfFormControl: string;
+  agentFormControl: string;
   sign: string;
   paymntfreqFormControl: string;
   iddocFormControl: string;
@@ -131,12 +133,16 @@ export interface BuySummaryForms {
 }
 
 export interface PersonalInfoForms {
+  personalInfoForms: File;
   iddocumentNameRecto: { content: string };
   iddocumentNameVerso: { content: string };
   title: string;
 }
 
 export interface PaySummaryForms {
+  amtFormControl(amtFormControl: any): unknown;
+  reeciptidFormControl: string;
+  paymentmethodFormControl: any;
   reeciptid: string;
   totamt: string;
   paymnt: string;

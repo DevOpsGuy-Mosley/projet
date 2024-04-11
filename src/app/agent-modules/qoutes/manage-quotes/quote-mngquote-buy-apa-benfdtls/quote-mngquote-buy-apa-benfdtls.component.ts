@@ -197,29 +197,10 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     } else {
       sessionStorage.setItem("setornot", "false");
     }
-    if (sessionStorage.getItem("apabuyreq")) {
-      this.apinamerq = JSON.parse(sessionStorage.getItem("apabuyreq") || "");
-    }
 
-    this.apinamerq.inputAPA.beneficiaries = this.artblBenificiary;
-    this.apinamerq.inputAPA.typeBeneficiaire =
-      this.quoteApaSteperForms.value.beneficiaryInfoForms.selctbenfFormControl;
-
-    sessionStorage.setItem("apabuyreq", JSON.stringify(this.apinamerq));
-  }
-
-  btnBenfDtls() {
-    if (this.artblBenificiary.length > 0) {
-      sessionStorage.setItem("setornot", "true");
-    } else {
-      sessionStorage.setItem("setornot", "false");
-    }
-    this.apinamerq = JSON.parse(sessionStorage.getItem("apabuyreq") || "");
-    this.apinamerq.inputAPA.beneficiaries = this.artblBenificiary;
-    this.apinamerq.inputAPA.typeBeneficiaire =
-      this.quoteApaSteperForms.value.beneficiaryInfoForm.selctbenfFormControl;
-
-    sessionStorage.setItem("apabuyreq", JSON.stringify(this.apinamerq));
+    this.quoteApaSteperForms.get("beneficiaryInfoForms")?.patchValue({
+      artblBenificiary: this.artblBenificiary,
+    });
   }
 
   ngOnDestroy() {

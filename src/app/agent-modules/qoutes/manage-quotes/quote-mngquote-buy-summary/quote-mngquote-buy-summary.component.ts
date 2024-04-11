@@ -232,23 +232,17 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
     this.upload = true;
   }
 
-  getFileType(type: string) {
-    if (type === "CSV" || type == "XLS") {
-      return DocType.XLS;
-    }
-    if (type === "XLSX") {
-      return DocType.XLSX;
-    }
-    if (type === "PDF") {
-      return DocType.PDF;
-    }
-    if (type === "JPG") {
-      return DocType.JPG;
-    }
-    if (type === "PNG") {
-      return DocType.PNG;
-    }
-    return 0;
+  getFileType(type: string): DocType {
+    const fileTypeMap: { [key: string]: DocType } = {
+      CSV: DocType.XLS,
+      XLS: DocType.XLS,
+      XLSX: DocType.XLSX,
+      PDF: DocType.PDF,
+      JPG: DocType.JPG,
+      PNG: DocType.PNG,
+    };
+
+    return fileTypeMap[type] || 0;
   }
 
   chkaccept(checkaccept: boolean) {

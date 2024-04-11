@@ -17,7 +17,9 @@ export class QuoteMngquoteBuyApaAgentinfoComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.agentDtls = this.userService.getUserInfos();
-    this.initializeForm();
+    setTimeout(() => {
+      this.initializeForm();
+    });
   }
 
   private initializeForm() {

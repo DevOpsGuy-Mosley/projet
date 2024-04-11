@@ -17,14 +17,7 @@ import { CustomerResp, CustomerDS } from "&app/agent-modules/models/CustomerDS";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
-import {
-  Files,
-  BuypolicyDocuments,
-  ApaUnderwriter,
-  Payment,
-  InputApa,
-  GetPolicyContractnoApaReq,
-} from "&app/agent-modules/models/subscriptionDS";
+import { Files } from "&app/agent-modules/models/subscriptionDS";
 
 @Component({
   selector: "app-quote-mngquote-buy-apa-summary",
@@ -43,7 +36,7 @@ export class QuoteMngquoteBuyApaSummaryComponent {
   @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
   @Output() EditEvent = new EventEmitter<number>();
-  @Output() AcceptEvent = new EventEmitter<boolean>();
+
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
   public signaturePadOptions: NgSignaturePadOptions = {
@@ -65,75 +58,22 @@ export class QuoteMngquoteBuyApaSummaryComponent {
     },
   ];
 
-  buypolicyDocuments: BuypolicyDocuments = {
-    files: this.file,
-    sign: "",
-  };
-  apaUnderwriter: ApaUnderwriter = {
-    categorySP: "",
-    classSP: "",
-    deathCapital: 0,
-    disabilityCapital: 0,
-    medicalFees: 0,
-    deathPremium: 0,
-    permanentDisabilityPremium: 0,
-    medicalExpensesPremium: 0,
-    annualPremium: 0,
-    accessoryCompany: 0,
-    tax: 0,
-    premiumPaid: 0,
-    effectiveDate: "",
-    endDate: "",
-    cotationNumber: "",
-    ageSouscripteur: "",
-  };
-  payment: Payment = {
-    paymentID: "",
-    amount: 0,
-    date: "",
-    status: "",
-    channelCode: "",
-  };
-  inputApa: InputApa = {
-    email: "",
-    payment: this.payment,
-    apaUnderwriter: this.apaUnderwriter,
-    sign: "",
-    typeBeneficiaire: "",
-    beneficiaries: [],
-    codeAgent: "",
-  };
-
-  apinamerq: GetPolicyContractnoApaReq = {
-    customerEmail: "",
-    productCode: "",
-    subscriptionProductType: 0,
-    buypolicyDocuments: this.buypolicyDocuments,
-    inputAPA: this.inputApa,
-    quoteid: "",
-  };
-
   customerResp: CustomerResp;
   customerDS: CustomerDS;
   signfilename = "Sélectionnez le fichier";
+  signValue = "";
   idfile: Files;
   artblBenificiary: Beneficiary[] = [];
 
   viewapaQuoteResp: ViewapaQuoteResp;
   sign = false;
   upload = false;
+  isAccepted = false;
 
   constructor(private dialog: MatDialog) {}
 
-  btnEditAgntInfo() {
-    this.EditEvent.emit(0);
-  }
-  btnEditPrsnlInfo() {
-    this.EditEvent.emit(1);
-  }
-
-  btnEditbnfshrdtls() {
-    this.EditEvent.emit(3);
+  onEdit(indexValue: number) {
+    this.EditEvent.emit(indexValue);
   }
   radioSignSelection(value: { value: string }) {
     this.signselection = value.value;
@@ -183,6 +123,8 @@ export class QuoteMngquoteBuyApaSummaryComponent {
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
+    this.isAccepted = false;
+    this._signature = "";
   }
 
   get signature() {
@@ -204,45 +146,27 @@ export class QuoteMngquoteBuyApaSummaryComponent {
     this.propagateChange = fn;
   }
 
-  public clear() {
-    this.signature = "";
-  }
-
   signPadDraw() {
     this.sign = true;
   }
-
+  drawComplete() {
+    this.signValue = this.signaturePad?.toDataURL();
+    this.isAccepted = false;
+  }
   linkTerms() {
     this.dialog.open(QuoteMngquoteBuyApaTermsComponent);
   }
 
   chkaccept(checkaccept: boolean) {
-    if (checkaccept === true && (this.sign === true || this.upload === true)) {
-      this.AcceptEvent.emit(true);
-    } else if (
-      checkaccept === false &&
-      (this.sign === false || this.upload === false)
-    ) {
-      this.AcceptEvent.emit(false);
-    }
+    this.isAccepted = checkaccept;
   }
 
   handleSumaryDetails() {
-    const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
-    if (this.signselection === "1") {
-      this.apinamerq.inputAPA.sign = data;
-      this.quoteApaSteperForms?.get("buySummaryForms")?.patchValue({
-        sign: data,
-      });
-    } else {
-      this.apinamerq.inputAPA.sign = this.idfile.content;
-      this.quoteApaSteperForms?.get("buySummaryForms")?.patchValue({
-        sign: this.idfile.content,
-      });
-    }
-    this.apinamerq = JSON.parse(sessionStorage.getItem("apabuyreq") || "");
-
-    sessionStorage.setItem("apabuyreq", JSON.stringify(this.apinamerq));
+    const currentSignvalue =
+      this.signselection === "1" ? this.signValue : this.idfile.content;
+    this.quoteApaSteperForms?.get("buySummaryForms")?.patchValue({
+      sign: currentSignvalue,
+    });
 
     this.handleInitialPaySummaryForms.emit(true);
   }
