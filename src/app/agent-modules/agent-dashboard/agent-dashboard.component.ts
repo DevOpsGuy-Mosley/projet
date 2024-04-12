@@ -122,6 +122,9 @@ export class AgentDashboardComponent implements OnInit {
   csvstringResp: csvstringDashboardResp;
   paymentGuard = false;
   date: Date;
+  totalClaimsSubmitted: any;
+  agentTotalClaimsSubmitted: any;
+  agentDashboarData: any;
 
   constructor(
     private agentservice: AgentpoliciesServiceService,
