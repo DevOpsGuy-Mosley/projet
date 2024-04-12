@@ -156,6 +156,8 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
   sign = false;
   upload = false;
+  isAccepted = false;
+  signValue = "";
 
   constructor(
     private dialog: MatDialog,
@@ -169,21 +171,8 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.agentDtls = this.userService.getUserInfos();
   }
 
-  btnEditAgntInfo() {
-    this.EditEvent.emit(0);
-  }
-
-  btnEditPrsnlInfo() {
-    this.EditEvent.emit(1);
-  }
-  btnEditcntctInfo() {
-    this.EditEvent.emit(2);
-  }
-  btnEditmdcldtls() {
-    this.EditEvent.emit(3);
-  }
-  btnEditbnfshrdtls() {
-    this.EditEvent.emit(4);
+  onEdit(indexValue: number) {
+    this.EditEvent.emit(indexValue);
   }
 
   signuploadChange(event: Event) {
@@ -194,7 +183,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     };
     const target = event.target as HTMLInputElement;
     const file: File = (target.files as FileList)[0];
-    tempfile.name = file.name as string;
+
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
@@ -202,7 +191,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
         tempfile.content = reader.result.toString() || "";
       }
     };
-
+    tempfile.name = file.name as string;
     tempfile.doctype =
       this.getFileType(
         tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
@@ -233,61 +222,30 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   }
 
   chkaccept(checkaccept: boolean) {
-    this.cancervalue = JSON.parse(sessionStorage.getItem("cancervalue") || "");
-
-    this.heartdiseasevalue = JSON.parse(
-      sessionStorage.getItem("heartdiseasevalue") || "",
-    );
-
-    if (
-      checkaccept == true &&
-      (this.sign == true || this.upload == true) &&
-      ((this.cancervalue == "Yes" && this.heartdiseasevalue == "Yes") ||
-        this.cancervalue == "Yes" ||
-        this.heartdiseasevalue == "Yes")
-    ) {
-      this.CancerValueEvent.emit(true);
-    } else if (
-      checkaccept == true &&
-      (this.sign == true || this.upload == true) &&
-      (this.cancervalue == "No" || this.heartdiseasevalue == "No")
-    ) {
-      this.AcceptEvent.emit(true);
-    }
+    this.isAccepted = checkaccept;
   }
+
   signPadDraw() {
     this.sign = true;
+  }
+
+  drawComplete() {
+    this.signValue = this.signaturePad?.toDataURL();
+    this.isAccepted = false;
   }
   btnClearSign() {
     this.sign = false;
     this.signaturePad.clear();
+    this.isAccepted = false;
   }
 
   onSubmitSumary() {
-    const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
-
-    this.getPolicyContractnoLifeReq = JSON.parse(
-      this.quotebuyService.g_fnGetprotectabuyreq(),
-    );
-    this.insureddata =
-      this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0];
+    const currentSignvalue =
+      this.signselection === "1" ? this.signValue : this.idfile.content;
+    this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
+      sign: currentSignvalue,
+    });
     this.handleInitialPaySummaryForms.emit(true);
-
-    if (this.signselection === "1") {
-      this.getPolicyContractnoLifeReq.buypolicyDocuments.sign = data;
-      this.insureddata.sign = data;
-    } else {
-      this.getPolicyContractnoLifeReq.buypolicyDocuments.sign =
-        this.idfile.content;
-      this.insureddata.sign = this.idfile.content;
-    }
-
-    this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.insureds[0] =
-      this.insureddata;
-
-    this.quotebuyService.g_fnSetprotectabuyreq(
-      JSON.stringify(this.getPolicyContractnoLifeReq),
-    );
   }
 
   get signature() {
@@ -330,7 +288,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
       sessionStorage.getItem("prodtcode") || "",
     );
 
-    if (this.signselection == "1") {
+    if (this.signselection === "1") {
       const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
       this.concludSubsLife.buypolicyDocuments.sign = data;
     } else {
@@ -348,7 +306,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.concludSubsLife.lifeSubscriptionRequestObj.periodicity =
       this.getPolicyContractnoLifeReq.lifeSubscriptionRequest.periodicity;
     this.quoteDetailsResp.quoteDetails.forEach((element) => {
-      if (Number(quoteid) == element.quoteID) {
+      if (Number(quoteid) === element.quoteID) {
         this.concludSubsLife.lifeSubscriptionRequestObj.guaranteedCapital =
           Number(element.guaranteedCapital);
       }

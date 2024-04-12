@@ -2,7 +2,7 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
 <div id="aPa-subscription-forms " [formGroup]="quoteManagerSteperForms">
-  <div formGroupName="protectaSummaryForm">
+  <div formGroupName="buySummaryForms">
     <div>
       <mat-accordion multi>
         <mat-expansion-panel class="color">
@@ -12,10 +12,7 @@
               style="justify-content: space-between">
               {{ "agnt_inf" | translate }}
 
-              <button
-                mat-flat-button
-                class="heading2"
-                (click)="btnEditAgntInfo()">
+              <button mat-flat-button class="heading2" (click)="onEdit(0)">
                 {{ "edt" | translate }}
               </button>
             </mat-panel-title>
@@ -38,10 +35,7 @@
               class="question"
               style="justify-content: space-between">
               {{ "prsnl_inf" | translate }}
-              <button
-                mat-flat-button
-                class="heading2"
-                (click)="btnEditPrsnlInfo()">
+              <button mat-flat-button class="heading2" (click)="onEdit(1)">
                 {{ "edt" | translate }}
               </button>
             </mat-panel-title>
@@ -112,10 +106,7 @@
               class="question"
               style="justify-content: space-between">
               {{ "cntct_inf" | translate }}
-              <button
-                mat-flat-button
-                class="heading2"
-                (click)="btnEditcntctInfo()">
+              <button mat-flat-button class="heading2" (click)="onEdit(2)">
                 {{ "edt" | translate }}
               </button>
             </mat-panel-title>
@@ -159,10 +150,7 @@
               class="question"
               style="justify-content: space-between">
               {{ "mdcl_dtls" | translate }}
-              <button
-                mat-flat-button
-                class="heading2"
-                (click)="btnEditmdcldtls()">
+              <button mat-flat-button class="heading2" (click)="onEdit(3)">
                 {{ "edt" | translate }}
               </button>
             </mat-panel-title>
@@ -234,10 +222,7 @@
               class="question"
               style="justify-content: space-between">
               {{ "bnfishry_dtls" | translate }}
-              <button
-                mat-flat-button
-                class="heading2"
-                (click)="btnEditbnfshrdtls()">
+              <button mat-flat-button class="heading2" (click)="onEdit(4)">
                 {{ "edt" | translate }}
               </button>
             </mat-panel-title>
@@ -272,10 +257,11 @@
     <div class="row m-0 flex-fill">
       <div class="col-md-4" *ngIf="this.signselection === '1'">
         <signature-pad
-          (drawStart)="signPadDraw()"
           #signature
           style="background-color: white"
-          [options]="this.signaturePadOptions"></signature-pad>
+          [options]="this.signaturePadOptions"
+          (drawStart)="signPadDraw()"
+          (drawEnd)="drawComplete()"></signature-pad>
         <button
           mat-flat-button
           class="nextbtn col-md-2"
@@ -292,10 +278,7 @@
       style="margin-left: 1em; margin-top: 2em"
       *ngIf="this.signselection === '2'">
       <div class="row m-0 flex-fill" style="background-color: transparent">
-        <mat-form-field
-          class="col-lg-3"
-          appearance="fill"
-          formGroupName="protectaSummaryForm">
+        <mat-form-field class="col-lg-3" appearance="fill">
           <mat-label> {{ "upload_sgn" | translate }}</mat-label>
           <mat-toolbar>
             <input matInput [value]="this.signfilename" readonly name="File" />
@@ -313,13 +296,11 @@
     <div
       style="margin-left: 1em; margin-top: 2em"
       *ngIf="this.sign || this.upload">
-      <section
-        formGroupName="protectaSummaryForm"
-        class="row m-0 flex-fill"
-        style="background-color: transparent">
+      <div class="row m-0 flex-fill" style="background-color: transparent">
         <mat-checkbox
           class="example-margin label2 col-md-3"
           #checkaccept
+          [checked]="isAccepted"
           formControlName="txtAccpt"
           (change)="chkaccept(checkaccept.checked)">
           {{ "acpt_trms" | translate }}
@@ -327,7 +308,7 @@
             ><u class="terms"> {{ "terms" | translate }}</u>
           </a>
         </mat-checkbox>
-      </section>
+      </div>
 
       <div class="row m-0 flex-fill justify-content-end">
         <button
@@ -340,11 +321,9 @@
         <button
           mat-flat-button
           matStepperNext
-          [disabled]="
-            quoteManagerSteperForms.get('protectaSummaryForm')?.invalid
-          "
           class="nextbtn col-md-1"
           style="margin-top: 5%"
+          [disabled]="!this.isAccepted"
           (click)="onSubmitSumary()">
           {{ "next" | translate }}
         </button>

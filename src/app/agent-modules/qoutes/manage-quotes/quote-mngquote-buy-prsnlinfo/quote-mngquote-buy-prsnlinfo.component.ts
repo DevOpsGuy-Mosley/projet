@@ -1,7 +1,7 @@
 import { IDENTITY_DOCUMENTS, PERSONAL_TITLE } from "&app/@shares/constants";
 import { CustomerDS } from "&app/agent-modules/models/CustomerDS";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
-import { Files, Insured } from "&app/agent-modules/models/subscriptionDS";
+import { Files } from "&app/agent-modules/models/subscriptionDS";
 import {
   AfterViewInit,
   Component,

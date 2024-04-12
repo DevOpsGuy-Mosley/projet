@@ -171,7 +171,7 @@ export class QuoteMngquoteBuystprProtectaComponent
       beneficiaryInfoForms,
     } = this.quoteManagerSteperForms.value;
 
-    this.quoteManagerSteperForms.get("protectaSummaryForm")?.patchValue({
+    this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
       txtAgent: agentInfoForms.agentcode ?? "",
       txtTitle: personalInfoForms.title || "",
       txtFirstname: personalInfoForms.firstname,
@@ -222,7 +222,7 @@ export class QuoteMngquoteBuystprProtectaComponent
 
   handleInitialPaySummaryForms() {
     const { contractInfoForms } = this.quoteManagerSteperForms.value;
-    const payableamt = Number(contractInfoForms.payableamt);
+    const payableamt = Number(contractInfoForms.numAnualPremium);
     const totalMont = payableamt + PaymentFees.PROTECTA_MEMBERSHIP_FEES;
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
@@ -294,7 +294,7 @@ export class QuoteMngquoteBuystprProtectaComponent
         beneficiary: ["LEGAL", Validators.required],
       }),
 
-      protectaSummaryForm: this.fb.group({
+      buySummaryForms: this.fb.group({
         txtAgent: [""],
         txtTitle: [""],
         txtFirstname: [""],
@@ -318,6 +318,7 @@ export class QuoteMngquoteBuystprProtectaComponent
         txtHiv: [""],
         txtBenf: [""],
         txtAccpt: ["", Validators.required],
+        sign: [""],
       }),
 
       paySummaryForms: this.fb.group({

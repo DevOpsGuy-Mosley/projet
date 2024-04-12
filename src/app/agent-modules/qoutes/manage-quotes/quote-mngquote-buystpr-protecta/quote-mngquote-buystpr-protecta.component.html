@@ -62,8 +62,8 @@
     </mat-step>
 
     <mat-step
-      formGroupName="protectaSummaryForm"
-      [stepControl]="quoteManagerSteperForms.get('protectaSummaryForm')!"
+      formGroupName="buySummaryForms"
+      [stepControl]="quoteManagerSteperForms.get('buySummaryForms')!"
       label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-protecta-summary
         [viewprotectaQuoteResp]="viewprotectaQuoteResp"
@@ -80,8 +80,10 @@
       [stepControl]="quoteManagerSteperForms.get('paySummaryForms')!"
       label="{{ 'payment' | translate }}">
       <app-quote-mngquote-buy-protecta-paysumary
-        [quoteManagerSteperForms]="
-          quoteManagerSteperForms
+        [quoteManagerSteperForms]="quoteManagerSteperForms"
+        [viewprotectaQuoteResp]="viewprotectaQuoteResp"
+        [customerResp]="
+          customerResp
         "></app-quote-mngquote-buy-protecta-paysumary>
     </mat-step>
   </mat-horizontal-stepper>
