@@ -971,6 +971,11 @@ export class QuoteGetquoteSolidasSubscriptionComponent
 
   onSolidasSubmited() {
     const { formSolidasSubscription } = this.quoteSolidasForm.value;
+    const dateOfBirth =
+      this.datepipe.transform(
+        formSolidasSubscription.dobFormControl,
+        "dd-MM-yyyy",
+      ) || "";
 
     if (
       this.quoteSolidasForm?.get("formSolidasSubscription")?.valid &&
@@ -989,7 +994,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         ),
       );
       this.lifeQuoteCalcinputsobj.initialContribution = number;
-      this.lifeQuoteCalcinputsobj.dOB = formSolidasSubscription.dobFormControl;
+      this.lifeQuoteCalcinputsobj.dOB = dateOfBirth;
 
       let exstsolidasFormControl = false;
       if (formSolidasSubscription.exstsolidasFormControl === "Yes") {
@@ -1033,9 +1038,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj =
         this.lifeQuoteCalcinputsobj;
 
-      const dOB: Date = formSolidasSubscription.dobFormControl;
-      this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB =
-        this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
+      this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB = dateOfBirth;
 
       const contributionStartDate: Date =
         formSolidasSubscription.contrbtndateFormControl;
@@ -1057,7 +1060,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         ),
       );
       this.lifeQuoteCalcinputsobj.initialContribution = initialContribution;
-      this.lifeQuoteCalcinputsobj.dOB = formSolidasSubscription.dobFormControl;
+      this.lifeQuoteCalcinputsobj.dOB = dateOfBirth;
       this.lifeQuoteCalcinputsobj.contributionStartDate =
         formSolidasSubscription.contrbtndateFormControl;
       const number = Number(
@@ -1074,9 +1077,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj =
         this.lifeQuoteCalcinputsobj;
 
-      const dOB: Date = formSolidasSubscription.dobFormControl;
-      this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB =
-        this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
+      this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB = dateOfBirth;
 
       const contributionStartDate: Date =
         formSolidasSubscription.contrbtndateFormControl;
