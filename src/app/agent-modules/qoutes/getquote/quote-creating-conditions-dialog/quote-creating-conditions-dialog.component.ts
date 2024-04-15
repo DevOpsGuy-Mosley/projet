@@ -1,8 +1,12 @@
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { CustomerShareService } from "&app/@shares";
+import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
 import { CustomerInfos, UserModule } from "&app/@shares/models/user-modules";
-import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
+import {
+  CustomerDetails,
+  SouscriberType,
+} from "&app/agent-modules/models/AgentPoliciesDS";
 import { LeadsModels } from "&app/agent-modules/models/LeadsDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
@@ -37,10 +41,11 @@ export class QuoteCreatingConditionsDialogComponent
   isLead = false;
   userInfos: UserModule;
   isSelected = false;
-  leadDetailslist: LeadsModels[] = [];
+  leadDetailslist: LeadsModels[] = LEADS_LIST;
   customerList: CustomerDetails[] = [];
   unsubscribe = new Subject();
-  customerSelected: CustomerInfos;
+  suscriberSelected: CustomerInfos;
+  souscriberType = SouscriberType;
 
   constructor(
     private leadsservice: LeadsserviceService,
@@ -60,13 +65,14 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   onChange(event: { value: string }) {
-    this.isLead = event.value === "LEAD";
+    this.isLead = event.value === this.souscriberType.LEAD;
     this.isSelected = false;
+    this.customerShareService.souscriberTypeSelected = event.value;
   }
 
   handleSelected(dataSelected: { value: DataSelected }) {
     if (this.isLead) {
-      this.customerSelected = {
+      this.suscriberSelected = {
         firstName: dataSelected.value?.firstName,
         lastName: dataSelected.value?.lastName,
         phoneNumber: dataSelected.value?.phoneNumber,
@@ -75,7 +81,7 @@ export class QuoteCreatingConditionsDialogComponent
         gender: dataSelected.value.sex,
       };
     } else {
-      this.customerSelected = {
+      this.suscriberSelected = {
         firstName: dataSelected.value?.firstname,
         lastName: dataSelected.value?.lastname,
         phoneNumber: dataSelected.value?.phone,
@@ -91,7 +97,7 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   onValidate() {
-    this.customerShareService.setCustomer(this.customerSelected);
+    this.customerShareService.setCustomer(this.suscriberSelected);
     this.dialogRef.close();
   }
 

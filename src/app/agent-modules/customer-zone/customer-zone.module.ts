@@ -62,6 +62,7 @@ import { MatAutocompleteModule } from "@angular/material/autocomplete";
       },
     }),
   ],
+
   providers: [TranslationService, ValidateDateOfBirthService],
 })
 export class CustomerZoneModule {}

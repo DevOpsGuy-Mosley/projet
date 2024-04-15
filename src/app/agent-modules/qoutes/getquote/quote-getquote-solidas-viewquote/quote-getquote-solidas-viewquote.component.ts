@@ -14,6 +14,8 @@ import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequo
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { MatDialog } from "@angular/material/dialog";
+import { SouscriberType } from "&app/agent-modules/models";
+import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 
 @Component({
   selector: "app-quote-getquote-solidas-viewquote",
@@ -154,6 +156,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
   @Input() customer: CustomerInfos;
   @Input() quoteSolidasForm: FormGroup;
+  souscriberType = SouscriberType;
 
   constructor(
     private lifequotecalcservice: LifequotecalcServiceService,
@@ -167,24 +170,36 @@ export class QuoteGetquoteSolidasViewquoteComponent {
       (await this.lifequotecalcservice.getSolidasSubDetails()) as LifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID || "";
-    (
-      await this.lifequotecalcservice.LifeQuoteCalcSave(
-        this.saveLifeQuoteValuesReq,
-      )
-    ).subscribe(async (data) => {
-      this.isSubmitedLoading = false;
-      this.saveLifeQuoteValuesResp = data;
-      if (this.saveLifeQuoteValuesResp.apiStatus) {
-        this.customerShareService.setCustomer({
-          emailID: "",
-          firstName: "",
-          lastName: "",
-          phoneNumber: "",
-          dateofBirth: "",
-        });
-        this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-      }
-    });
+    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID ?? "";
+
+    const isLead =
+      this.customerShareService.souscriberTypeSelected ===
+      this.souscriberType.LEAD;
+    if (isLead) {
+      console.log("  this.souscriberType.LEAD", this.souscriberType.LEAD);
+
+      this.dialog.open(EditLeadToCustomerComponent, {
+        width: "100%",
+      });
+    } else {
+      (
+        await this.lifequotecalcservice.LifeQuoteCalcSave(
+          this.saveLifeQuoteValuesReq,
+        )
+      ).subscribe(async (data) => {
+        this.isSubmitedLoading = false;
+        this.saveLifeQuoteValuesResp = data;
+        if (this.saveLifeQuoteValuesResp.apiStatus) {
+          this.customerShareService.setCustomer({
+            emailID: "",
+            firstName: "",
+            lastName: "",
+            phoneNumber: "",
+            dateofBirth: "",
+          });
+          this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+        }
+      });
+    }
   }
 }

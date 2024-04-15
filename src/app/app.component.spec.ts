@@ -3,6 +3,7 @@ import { RouterTestingModule } from "@angular/router/testing";
 import { AppComponent } from "./app.component";
 import { FakeLoader, TranslationService } from "./@core/utils";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
+import { SharedModule } from "./@shares/share.module";
 
 describe("AppComponent", () => {
   beforeEach(async () => {
@@ -11,6 +12,7 @@ describe("AppComponent", () => {
       providers: [TranslationService],
       imports: [
         RouterTestingModule,
+        SharedModule.forRoot(),
         TranslateModule.forRoot({
           loader: { provide: TranslateLoader, useClass: FakeLoader },
         }),

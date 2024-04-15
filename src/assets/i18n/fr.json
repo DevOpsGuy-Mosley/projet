@@ -1195,5 +1195,6 @@
   "Lung_disease": "Maladie pulmonaire",
   "paiement_header": "Paiement",
   "Payment_summary": "Résumé de paiment",
-  "payment_methods": "Moyens de paiment"
+  "payment_methods": "Moyens de paiment",
+  "Lead_to_customer": "Transformation du prospect en client"
 }

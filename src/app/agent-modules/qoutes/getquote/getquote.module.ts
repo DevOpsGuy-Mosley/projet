@@ -35,6 +35,9 @@ import { QuoteCreatingConditionsDialogComponent } from "./quote-creating-conditi
 import { QuoteCustomerStepperComponent } from "./quote-customer-stepper/quote-customer-stepper.component";
 import { StandartDialogComponent } from "./standart-dialog/standart-dialog.component";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
+import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { MatDialogModule } from "@angular/material/dialog";
+import { EditLeadToCustomerComponent } from "./edit-lead-to-customer/edit-lead-to-customer.component";
 
 @NgModule({
   declarations: [
@@ -61,6 +64,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
     QuoteCreatingConditionsDialogComponent,
     QuoteCustomerStepperComponent,
     StandartDialogComponent,
+    EditLeadToCustomerComponent,
   ],
   imports: [
     CommonModule,
@@ -73,6 +77,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
     CustomMaterialModule,
     TableModule,
     MatTableModule,
+    MatDialogModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -81,6 +86,11 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
       },
     }),
   ],
-  providers: [TranslationService, CurrencyPipe, DecimalPipe],
+  providers: [
+    TranslationService,
+    ValidateDateOfBirthService,
+    CurrencyPipe,
+    DecimalPipe,
+  ],
 })
 export class GetquoteModule {}
