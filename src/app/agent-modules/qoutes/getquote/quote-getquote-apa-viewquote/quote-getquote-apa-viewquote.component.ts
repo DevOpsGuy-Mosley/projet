@@ -9,7 +9,7 @@ import {
   SaveApaQuoteCalcValuesResp,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
-import { CurrencyPipe } from "@angular/common";
+import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
@@ -82,6 +82,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     private customerShareService: CustomerShareService,
     private userService: UserService,
     private dialog: MatDialog,
+    private datePipe: DatePipe,
   ) {}
 
   ngOnInit() {
@@ -189,7 +190,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
 
     this.saveApaQuoteCalcValuesReq.customerEmail = this.customer.emailID || "";
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail =
-      this.customer.emailID || "";
+      this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
 
     this.nonlifeapaservice
       .NonLifeQuoteCalcApaSave(this.saveApaQuoteCalcValuesReq)

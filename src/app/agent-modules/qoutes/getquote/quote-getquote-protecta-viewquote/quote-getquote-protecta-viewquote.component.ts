@@ -9,7 +9,7 @@ import {
 } from "&app/agent-modules/models/LifeQuoteCalcProtDS";
 import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
-import { CurrencyPipe } from "@angular/common";
+import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
@@ -96,6 +96,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
+    private datePipe: DatePipe,
   ) {}
 
   ngOnInit() {
@@ -193,7 +194,8 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       this.lifequotecalcprotservice.getProtSubDetails() as LifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
-    this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || "";
+    this.saveProtectaQuoteValuesReq.customerEmail =
+      this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
 
     this.lifequotecalcprotservice
       .LifeQuoteCalcProtSave(this.saveProtectaQuoteValuesReq)

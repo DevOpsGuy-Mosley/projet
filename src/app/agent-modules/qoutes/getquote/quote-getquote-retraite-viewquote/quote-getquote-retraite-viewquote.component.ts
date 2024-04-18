@@ -579,7 +579,8 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
       this.lifequotecalcservice.getRetraiteSubDetails() as LifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID ?? "";
+    this.saveLifeQuoteValuesReq.customerEmail =
+      this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
     this.lifequotecalcservice
       .LifeQuoteCalcSave(this.saveLifeQuoteValuesReq)
       .subscribe({

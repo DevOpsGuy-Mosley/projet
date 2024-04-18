@@ -29,6 +29,7 @@ import {
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+import { DatePipe } from "@angular/common";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -331,6 +332,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     private dialog: MatDialog,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
+    private datePipe: DatePipe,
   ) {}
 
   ngOnInit() {
@@ -659,7 +661,8 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       this.saveMotorQutationReq.selectedGaranties.fire =
         this.TotalValuseSlected.totalFireChecked;
 
-      this.saveMotorQutationReq.customerEmail = this.customer.emailID || "";
+      this.saveMotorQutationReq.customerEmail =
+        this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
       this.QuoteCalcAutoService.AutoQuoteSave(
         this.saveMotorQutationReq,
       ).subscribe({
@@ -685,7 +688,8 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     } else {
       this.saveMotorcycleQutationReq.plancode = 506;
       this.saveMotorcycleQutationReq.customerEmail =
-        this.customer.emailID || "";
+        this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
+
       this.saveMotorcycleQutationReq.inputsMotorcycle =
         this.QuoteCalcAutoService.inputsMotorcycle;
       this.saveMotorcycleQutationReq.motorcyclequotationObj =

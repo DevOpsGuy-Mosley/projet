@@ -707,7 +707,8 @@ export class QuoteGetquoteEtudesViewquoteComponent {
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
 
-    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID || "";
+    this.saveLifeQuoteValuesReq.customerEmail =
+      this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
 
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(
