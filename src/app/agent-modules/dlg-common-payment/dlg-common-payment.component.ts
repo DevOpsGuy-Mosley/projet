@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Inject, OnInit } from "@angular/core";
+import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
 import { Errors } from "../models/commonDS";
 import {
   SycapaycontentDTO,
@@ -8,13 +8,20 @@ import {
 import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
 import { MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { SycapayPaymentsService } from "&app/@core/services/sycapay-payments.service";
+import {
+  SycapayPaymentDTO,
+  SycapayPaympent,
+} from "&app/@shares/models/sycapay";
+import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
+import { Subject, Subscription, switchMap, take, takeUntil } from "rxjs";
 
 @Component({
   selector: "app-dlg-common-payment",
   templateUrl: "./dlg-common-payment.component.html",
   styleUrls: ["./dlg-common-payment.component.scss"],
 })
-export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
+export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -51,9 +58,15 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
   isMobilPayment = false;
   isMastercardSelected = false;
   isVisaSelected = false;
+  operateurs: string;
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+  subscription: Subscription;
+
   constructor(
     private quoteservice: QuoteBuyServiceService,
+    private sycapayPaymentsService: SycapayPaymentsService,
     private fb: FormBuilder,
+    private loaderSrvice: BasicLoaderService,
     @Inject(MAT_DIALOG_DATA) public data: any,
   ) {
     this.handleForms();
@@ -96,148 +109,57 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
     this.isMastercardSelected = !event;
   }
 
-  ngAfterViewInit() {
-    //   const f = document.createElement("form");
-    //   f.setAttribute("method", "post");
-    //   f.setAttribute("action", this.sycapayHtmlDetealis.url);
-    //   console.log("  this.sycapayHtmlDetealis.url", this.sycapayHtmlDetealis.url);
-    //   if (this.paymentMethodType === 0) {
-    //     //MobileSycaPay
-    //     const montant = document.createElement("input");
-    //     montant.type = "hidden";
-    //     montant.name = "montant";
-    //     montant.value = this.sycapayHtmlDetealis.amount;
-    //     f.appendChild(montant);
-    //     const urlok = document.createElement("input");
-    //     urlok.type = "hidden";
-    //     urlok.name = "urlok";
-    //     // urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
-    //     f.appendChild(urlok);
-    //     const urlechec = document.createElement("input");
-    //     urlechec.type = "hidden";
-    //     urlechec.name = "urlechec";
-    //     // urlechec.value =
-    //     // environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
-    //     f.appendChild(urlechec);
-    //     const numcommande = document.createElement("input");
-    //     numcommande.type = "hidden";
-    //     numcommande.name = "numcommande";
-    //     numcommande.value = this.sycapayHtmlDetealis.numcommande;
-    //     f.appendChild(numcommande);
-    //     const name = document.createElement("input");
-    //     name.type = "hidden";
-    //     name.name = "name";
-    //     name.value = this.sycapayHtmlDetealis.firstname;
-    //     f.appendChild(name);
-    //     const pname = document.createElement("input");
-    //     pname.type = "hidden";
-    //     pname.name = "pname";
-    //     pname.value = this.sycapayHtmlDetealis?.lastname;
-    //     f.appendChild(pname);
-    //   } else if (this.getSycapaycontentReq?.paymentMethodType == 1) {
-    //     //YUP
-    //     const montant = document.createElement("input");
-    //     montant.type = "hidden";
-    //     montant.name = "amount";
-    //     montant.value = this.sycapayHtmlDetealis?.amount;
-    //     f.appendChild(montant);
-    //     const urlok = document.createElement("input");
-    //     urlok.type = "hidden";
-    //     urlok.name = "urls";
-    //     urlok.value = environment.serverUrl + this.sycapayHtmlDetealis?.sucessurl;
-    //     f.appendChild(urlok);
-    //     const urlechec = document.createElement("input");
-    //     urlechec.type = "hidden";
-    //     urlechec.name = "urlc";
-    //     urlechec.value =
-    //       environment.serverUrl + this.sycapayHtmlDetealis?.failureurl;
-    //     f.appendChild(urlechec);
-    //     const numcommande = document.createElement("input");
-    //     numcommande.type = "hidden";
-    //     numcommande.name = "commande";
-    //     numcommande.value = this.sycapayHtmlDetealis?.numcommande;
-    //     f.appendChild(numcommande);
-    //     const name = document.createElement("input");
-    //     name.type = "hidden";
-    //     name.name = "name";
-    //     name.value =
-    //       this.sycapayHtmlDetealis?.firstname +
-    //       " " +
-    //       this.sycapayHtmlDetealis?.lastname;
-    //     f.appendChild(name);
-    //   } //visa and master
-    //   else if (this.paymentMethodType === 2) {
-    //     const montant = document.createElement("input");
-    //     montant.type = "hidden";
-    //     montant.name = "amount";
-    //     montant.value = this.sycapayHtmlDetealis.amount;
-    //     f.appendChild(montant);
-    //     const urlok = document.createElement("input");
-    //     urlok.type = "hidden";
-    //     urlok.name = "urls";
-    //     urlok.value = environment.serverUrl + this.sycapayHtmlDetealis.sucessurl;
-    //     f.appendChild(urlok);
-    //     const urlechec = document.createElement("input");
-    //     urlechec.type = "hidden";
-    //     urlechec.name = "urlc";
-    //     urlechec.value =
-    //       environment.serverUrl + this.sycapayHtmlDetealis.failureurl;
-    //     f.appendChild(urlechec);
-    //     const numcommande = document.createElement("input");
-    //     numcommande.type = "hidden";
-    //     numcommande.name = "commande";
-    //     numcommande.value = this.sycapayHtmlDetealis.numcommande;
-    //     f.appendChild(numcommande);
-    //     const name = document.createElement("input");
-    //     name.type = "hidden";
-    //     name.name = "name";
-    //     name.value = this.sycapayHtmlDetealis.firstname;
-    //     f.appendChild(name);
-    //     const pname = document.createElement("input");
-    //     pname.type = "hidden";
-    //     pname.name = "pname";
-    //     pname.value = this.sycapayHtmlDetealis.lastname;
-    //     f.appendChild(pname);
-    //     const emailpayeur = document.createElement("input");
-    //     emailpayeur.type = "hidden";
-    //     emailpayeur.name = "emailpayeur";
-    //     emailpayeur.value = this.sycapayHtmlDetealis.email;
-    //     f.appendChild(emailpayeur);
-    //     const typpaie = document.createElement("input");
-    //     typpaie.type = "hidden";
-    //     typpaie.name = "typpaie";
-    //     typpaie.value = "payement";
-    //     f.appendChild(typpaie);
-    //   }
-    //   const token = document.createElement("input");
-    //   token.id = "paymentToken";
-    //   token.type = "hidden";
-    //   token.name = "token";
-    //   token.value = this.sycapayHtmlDetealis.token;
-    //   f.appendChild(token);
-    //   const currency = document.createElement("input");
-    //   currency.type = "hidden";
-    //   currency.name = "currency";
-    //   currency.value = "XOF";
-    //   f.appendChild(currency);
-    //   const marchandid = document.createElement("input");
-    //   marchandid.type = "hidden";
-    //   marchandid.name = "marchandid";
-    //   marchandid.value = this.sycapayHtmlDetealis.marchandid;
-    //   f.appendChild(marchandid);
-    //   const telephone = document.createElement("input");
-    //   telephone.type = "hidden";
-    //   telephone.name = "telephone";
-    //   telephone.value = this.sycapayHtmlDetealis.telephonno;
-    //   f.appendChild(telephone);
-    //   document.body.appendChild(f); //Add the form to the body
-    //   console.log("nodeValue", f.nodeValue);
-    //   console.log("form", f);
-    //   // f.submit();
-  }
-
   onSubmited() {
     console.log("forms values", this.sycapaymentForms.value);
+    const { amount, telephone, pname, name } = this.sycapaymentForms.value;
+
+    const newData: SycapayPaymentDTO = {
+      marchandid: this.sycapayHtmlDetealis?.marchandid,
+      token: this.sycapayHtmlDetealis?.token,
+      telephone: telephone,
+      name: name,
+      pname: pname,
+      urlnotif: this.sycapayHtmlDetealis?.sucessurl,
+      montant: amount,
+      currency: "XOF",
+      numcommande: this.sycapayHtmlDetealis?.numcommande,
+      otp: "",
+      pays: "CI",
+      operateurs: this.operateurs,
+    };
+
+    const authSycapayData = { montant: amount, currency: "XOF" };
+
+    const autheSycapayHeader = {
+      merchandid: "XXXXXXXXX",
+      apiKey: "XXXXXXXXXXX",
+      requestDataFormat: "JSON",
+      responseDataFomat: "JSON",
+    };
+
+    this.sycapayPaymentsService
+      .autheSycapay(JSON.stringify(authSycapayData), autheSycapayHeader)
+      .pipe(
+        switchMap((sycapayAuthData: any) => {
+          this.loaderSrvice.handleRequestLoading(true);
+          console.log("sycapayAuthData", sycapayAuthData);
+          return this.sycapayPaymentsService.sycapayPayment(
+            JSON.stringify(newData),
+          );
+        }),
+        take(1),
+        takeUntil(this.unsubscribe),
+      )
+      .subscribe((sycapayPaymentData: SycapayPaympent) => {
+        console.log("sycapayPaymentData", sycapayPaymentData);
+        this.getStatus();
+      });
+  }
+
+  getStatus() {
+    this.sycapayPaymentsService.getSycapayStatus("seesss").subscribe((data) => {
+      console.log("data", data);
+    });
   }
 
   handleForms() {
@@ -261,5 +183,10 @@ export class DlgCommonPaymentComponent implements OnInit, AfterViewInit {
       commande: [""],
       operatorfee: [0],
     });
+  }
+
+  ngOnDestroy() {
+    // Unsubscribe from the service to avoid memory leaks
+    this.subscription.unsubscribe();
   }
 }

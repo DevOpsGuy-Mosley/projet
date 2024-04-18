@@ -22,7 +22,7 @@ export class LoaderInterceptorService implements HttpInterceptor {
     req: HttpRequest<unknown>,
     next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
-    this.loaderSrvice.handleLoader(true);
+    this.loaderSrvice.handleRequestLoading(true);
     const accessToken = this.tokenStorageService.getAccessToken();
 
     const myArray = req.url.split("/");
@@ -37,13 +37,13 @@ export class LoaderInterceptorService implements HttpInterceptor {
       });
       return next.handle(authReq).pipe(
         finalize(() => {
-          this.loaderSrvice.handleLoader(false);
+          this.loaderSrvice.handleRequestLoading(false);
         }),
       );
     } else {
       return next.handle(req).pipe(
         finalize(() => {
-          this.loaderSrvice.handleLoader(false);
+          this.loaderSrvice.handleRequestLoading(false);
         }),
       );
     }
