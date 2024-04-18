@@ -66,7 +66,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
+  quotenewDetailsList: QuoteDetails[] = [];
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -182,6 +182,13 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     await this.getQoutesList();
 
     this.getPurchasePolicyDetails();
+    this.quoteservice
+      .getCountriesExemple({
+        city: "lagos",
+      })
+      .subscribe((data) => {
+        console.log("data country", data);
+      });
   }
 
   getQoutesList() {

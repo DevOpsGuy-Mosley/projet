@@ -569,6 +569,28 @@ export interface GetSycapaycontentResp {
   apiErrorDtls: Errors;
 }
 
+export interface SycapayDetails {
+  url: string;
+  actionurl: string;
+  checkPayUrl: string;
+  mechendid: string;
+  apikey: string;
+  suceesurl: string;
+  filuerurl: string;
+  notifurl: string;
+  orderID: string;
+  ussdOrange: string;
+  ussdMtn: string;
+  countryWave: string;
+  operatorWave: string;
+}
+
+export interface GetSycapaycontent {
+  details: SycapayDetails;
+  apiStatus: boolean;
+  apiErrorDtls: Errors;
+}
+
 export interface SycapaycontentData {
   customerEmail: string;
   productCode: string;
@@ -629,4 +651,14 @@ export interface SycapaycontentPension {
   mobileNo: string;
   subscriptionProductType: number;
   paymentMethodType: number;
+}
+export interface PaymentValueFrmForms {
+  totamt: string;
+  telephone: string;
+  emailpayeur: string;
+  firstname: string;
+  lastname: string;
+  productname: string;
+  paymentMethodType: number;
+  operatorfee: number;
 }

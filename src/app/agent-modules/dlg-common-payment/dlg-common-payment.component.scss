@@ -1,6 +1,6 @@
 .paiement-container {
   .form-group {
-    font-size: 16px;
+    font-size: 1em;
     font-family: AllianzNeo-Bold;
     .row {
       .contbtn {
@@ -15,15 +15,15 @@
         .col-md-2 {
           background-color: #fff;
           height: 30% !important;
-          width: 10% !important ;
-          margin: 2rem;
+          width: 16% !important ;
+          margin: 1rem;
         }
         .mastercard-content,
         .visa-content {
           .col-md-2 {
             background-color: #fff;
-            height: 30% !important;
-            width: 10% !important ;
+            height: 40% !important;
+            width: 75% !important ;
           }
         }
         .visa-content {
@@ -37,6 +37,20 @@
           font-size: 16px;
           font-family: AllianzNeo-Bold;
         }
+      }
+      .btn-cancel {
+        width: 15%;
+        &:hover {
+          background-color: #017d8c;
+          color: #fff;
+        }
+      }
+      .submit-btn {
+        &:hover {
+          color: #fff;
+        }
+        width: 15%;
+        background-color: #017d8c;
       }
     }
 

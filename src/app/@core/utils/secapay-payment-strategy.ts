@@ -18,12 +18,9 @@ export class SecapayPaymentStrategy implements PaymentStrategy {
       .subscribe((data) => {
         if (data.apiStatus) {
           this.dialog.open(DlgCommonPaymentComponent, {
-            data: {
-              secapayresp: data,
-              formValues: { totamt: secapayData.amount },
-            },
-            height: "60%",
-            width: "60%",
+            data: data,
+            width: "35%",
+            disableClose: true,
           });
         }
       });

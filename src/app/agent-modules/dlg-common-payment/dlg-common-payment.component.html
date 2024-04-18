@@ -7,12 +7,12 @@
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field class="readonly-field col-md-6" appearance="fill">
         <mat-label> {{ "pdt_name" | translate }}</mat-label>
-        <input matInput class="color" readonly formControlName="productName" />
+        <input matInput readonly formControlName="productname" />
       </mat-form-field>
 
       <mat-form-field class="readonly-field col-md-6" appearance="fill">
         <mat-label> {{ "Montant" | translate }}</mat-label>
-        <input matInput class="color" readonly formControlName="montant" />
+        <input matInput class="color" readonly formControlName="amount" />
       </mat-form-field>
     </div>
 
@@ -44,12 +44,13 @@
     <div>
       <h6>{{ "payment_methods" | translate }}</h6>
     </div>
+
     <div
       *ngIf="paymentMethodType === 0"
       class="row mt-3 flex-fill payment-methode-container">
       <mat-chip-list class="mat-chip-list gap-5" aria-label="Fish selection">
         <mat-chip
-          (click)="paymentMethodeSelected('orange monney')"
+          (click)="paymentMethodeSelected('Orange_monney')"
           class="col-md-2 d-flex justify-content-center">
           <img
             height="80"
@@ -59,7 +60,7 @@
         </mat-chip>
 
         <mat-chip
-          (click)="paymentMethodeSelected('moov monney')"
+          (click)="paymentMethodeSelected('Moov_monney')"
           class="col-md-2 d-flex justify-content-center">
           <img
             height="80"
@@ -68,7 +69,7 @@
             alt="Moov money" />
         </mat-chip>
         <mat-chip
-          (click)="paymentMethodeSelected('mtn monney')"
+          (click)="paymentMethodeSelected('Mtn_monney')"
           class="col-md-2 d-flex justify-content-center">
           <img
             height="80"
@@ -78,7 +79,7 @@
         </mat-chip>
 
         <mat-chip
-          (click)="paymentMethodeSelected('wave')"
+          (click)="paymentMethodeSelected('Wave')"
           class="col-md-2 d-flex justify-content-center">
           <img
             height="90"
@@ -143,14 +144,18 @@
         </div>
       </mat-chip-list>
     </div>
-    <div class="row m-0 flex-fill justify-content-end">
-      <button mat-flat-button class="Cancel col-md-1" style="margin-top: 5%">
+    <div class="row m-0 gap-5 justify-content-end">
+      <button
+        mat-flat-button
+        (click)="onCancel()"
+        class="btn-cancel btn col-md-1"
+        style="margin-top: 5%">
         {{ "cancel" | translate }}
       </button>
       <button
         mat-flat-button
         type="submit"
-        class="contbtn col-md-1"
+        class="submit-btn col-md-1"
         style="margin-top: 5%"
         (click)="onSubmited()">
         {{ "add" | translate }}

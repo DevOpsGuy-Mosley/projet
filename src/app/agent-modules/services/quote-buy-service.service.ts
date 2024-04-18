@@ -16,7 +16,8 @@ import {
   SycapaycontentDTO,
   GetSycapaycontentResp,
   HealthResponse,
-  SycapayHtmlDetealis,
+  SycapayDetails,
+  PaymentValueFrmForms,
 } from "../models/subscriptionDS";
 import { ApiService } from "&app/@core/services/api.service";
 import { catchError, map, shareReplay, throwError } from "rxjs";
@@ -33,25 +34,8 @@ export class QuoteBuyServiceService {
     errorrTitle: "",
     errorrMessage: "",
   };
-  sycapayHtmlDetealis: SycapayHtmlDetealis = {
-    url: "",
-    amount: "",
-    token: "",
-    sucessurl: "",
-    failureurl: "",
-    telephonno: "",
-    lastname: "",
-    firstname: "",
-    numcommande: "",
-    marchandid: "",
-    email: "",
-  };
-  getSycapaycontentResp: GetSycapaycontentResp = {
-    token: "",
-    apiStatus: false,
-    apiErrorDtls: this.errors,
-    htmlDetealis: this.sycapayHtmlDetealis,
-  };
+  sycapayDetailis: SycapayDetails;
+  getSycapaycontentResp: GetSycapaycontentResp;
   getSycapaycontentReq: SycapaycontentDTO;
   PurchasePolicyDetailsReq: GetPurchasePolicyDetailsReq = {
     orderid: "",
@@ -68,6 +52,7 @@ export class QuoteBuyServiceService {
   usualdrvryes = false;
   paymentType: number;
   buyAutoReq: GetPolicyContractnoautoNonLifeReq | undefined;
+  paymentValueFrmForms: PaymentValueFrmForms;
 
   constructor(
     private http: HttpClient,
@@ -492,5 +477,13 @@ export class QuoteBuyServiceService {
 
   set paymentMethodType(value: number) {
     this.paymentType = value;
+  }
+
+  get sycapayPaymentValueFrmForms() {
+    return this.paymentValueFrmForms;
+  }
+
+  set sycapayPaymentValueFrmForms(values: PaymentValueFrmForms) {
+    this.paymentValueFrmForms = values;
   }
 }

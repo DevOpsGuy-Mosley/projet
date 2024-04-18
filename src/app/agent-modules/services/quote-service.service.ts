@@ -184,4 +184,13 @@ export class QuoteServiceService {
   getQuoteId() {
     return this.quoteid;
   }
+
+  getCountriesExemple(data: any) {
+    return this.http
+      .post(
+        "https://countriesnow.space/api/v0.1/countries/population/cities",
+        data,
+      )
+      .pipe(map((response) => response));
+  }
 }

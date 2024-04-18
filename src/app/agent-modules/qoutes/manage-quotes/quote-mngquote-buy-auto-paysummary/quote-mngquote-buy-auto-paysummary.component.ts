@@ -32,7 +32,7 @@ import {
   GetPolicyContractnoautoNonLifeReq,
   GetPolicyContractNoResp,
   SycapaycontentDTO,
-  SycapayHtmlDetealis,
+  SycapayDetails,
   GetSycapaycontentResp,
   GetSycapaycontentAutoNonLifeReq,
   GetSycapaycontentAoutoNonLifReq,
@@ -183,25 +183,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     errorrMessage: "",
   };
   getSycapaycontentReq: SycapaycontentDTO;
-  sycapayHtmlDetealis: SycapayHtmlDetealis = {
-    url: "",
-    amount: "",
-    token: "",
-    sucessurl: "",
-    failureurl: "",
-    telephonno: "",
-    lastname: "",
-    firstname: "",
-    numcommande: "",
-    marchandid: "",
-    email: "",
-  };
-  getSycapaycontentResp: GetSycapaycontentResp = {
-    token: "",
-    apiStatus: false,
-    apiErrorDtls: this.errors,
-    htmlDetealis: this.sycapayHtmlDetealis,
-  };
+  sycapayDetails: SycapayDetails;
+  getSycapaycontentResp: GetSycapaycontentResp;
   customerDetails: CustomerResp;
   productcode: string;
   quoteid: string;

@@ -19,10 +19,18 @@ export class SycapayPaymentsService {
     private http: HttpClient,
   ) {}
 
-  autheSycapay(data: string, autheSycapayHeader: AutheSycapayHeader) {
+  autheSycapay({
+    data,
+    url,
+    autheSycapayHeader,
+  }: {
+    data: any;
+    url: string;
+    autheSycapayHeader: AutheSycapayHeader;
+  }) {
     const headers = this.generateHeaders(autheSycapayHeader);
     return this.http
-      .post(`${this.url}login.php`, data, { headers: headers })
+      .post(url, data, { headers: headers })
       .pipe(map((responses) => responses));
   }
 
@@ -48,14 +56,12 @@ export class SycapayPaymentsService {
       autheSycapayHeader;
 
     let headers = new HttpHeaders();
-
     headers = headers.set("Content-Type", "application/json");
     headers = headers.set("Access-Control-Allow-Origin", "*");
     headers = headers.set("X-SYCA-MERCHANDID", merchandid);
     headers = headers.set("X-SYCA-APIKEY", apiKey);
     headers = headers.set("X-SYCA-REQUEST-DATA-FORMAT", requestDataFormat);
     headers = headers.set("X-SYCA-RESPONSE-DATA-FORMAT", responseDataFomat);
-
     return headers;
   }
 }

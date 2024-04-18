@@ -62,14 +62,15 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     await this.getCustomerDetail();
     this.handleQuoteEtudeForms();
     this.date = new Date();
-    this.dialog.open(DlgCommonPaymentComponent, {
-      data: {
-        secapayresp: {},
-        formValues: { totamt: "ssss" },
-      },
+    // this.dialog.open(DlgCommonPaymentComponent, {
+    //   data: {
+    //     secapayresp: {},
+    //     formValues: { totamt: "ssss" },
+    //   },
 
-      width: "50%",
-    });
+    //   width: "35%",
+    //   disableClose: true,
+    // });
   }
 
   getQueryParams() {
