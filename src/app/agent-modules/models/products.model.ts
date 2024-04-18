@@ -47,3 +47,12 @@ export enum ProductCode {
   AZ_ASSUR_MOTOR = 505,
   AZ_ASSUR_APA = 510,
 }
+
+export const PRODUCTS_VALUES = [
+  { code: 11, label: "AZ Assur Protecta" },
+  { value: "MP001", label: "YUP", type: 1 },
+  { code: 1, label: "AZ EPARGNE RETRAITE" },
+  { value: 91, label: "AZ ASSUR ETUDES", type: 3 },
+  // { value: "MP003", label: "CHEQUE", type: 3 },
+  // { value: "MP004", label: "ESPECE", type: 4 },
+];

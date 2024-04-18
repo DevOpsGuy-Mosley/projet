@@ -27,6 +27,7 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
     errorrTitle: "",
     errorrMessage: "",
   };
+
   quoteReferenceValues: QuoteReferenceValues = {
     autoKey: 0,
     productName: "",

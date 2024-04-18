@@ -66,7 +66,7 @@ export class QuoteBuyServiceService {
   subscriptionEnpoint = "api/Subscription";
   healthresp: HealthResponse[] = [];
   usualdrvryes = false;
-
+  paymentType: number;
   buyAutoReq: GetPolicyContractnoautoNonLifeReq | undefined;
 
   constructor(
@@ -484,5 +484,13 @@ export class QuoteBuyServiceService {
 
   getHeartDiseaseData() {
     return this.heartdiseasedata;
+  }
+
+  get paymentMethodType() {
+    return this.paymentType;
+  }
+
+  set paymentMethodType(value: number) {
+    this.paymentType = value;
   }
 }

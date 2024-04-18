@@ -16,6 +16,8 @@ import { ActivatedRoute } from "@angular/router";
 import { Subject, take, takeUntil } from "rxjs";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { MatDialog } from "@angular/material/dialog";
+import { DlgCommonPaymentComponent } from "&app/agent-modules/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -49,16 +51,25 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private customerservice: CustomerServiceService,
     private quoteservice: QuoteServiceService,
+    private dialog: MatDialog,
   ) {
     this.handleQuoteEtudeForms();
   }
 
-  ngOnInit() {
+  async ngOnInit() {
     this.agentDetails = this.userService.getUserInfos();
-    this.getQueryParams();
-    this.getCustomerDetail();
+    await this.getQueryParams();
+    await this.getCustomerDetail();
     this.handleQuoteEtudeForms();
     this.date = new Date();
+    this.dialog.open(DlgCommonPaymentComponent, {
+      data: {
+        secapayresp: {},
+        formValues: { totamt: "ssss" },
+      },
+
+      width: "50%",
+    });
   }
 
   getQueryParams() {

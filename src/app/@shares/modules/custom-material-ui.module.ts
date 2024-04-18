@@ -32,6 +32,7 @@ import { BreadcrumbModule } from "primeng/breadcrumb";
 import { TableModule } from "primeng/table";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MessagesModule } from "primeng/messages";
+import { MatChipsModule } from "@angular/material/chips";
 
 @NgModule({
   imports: [
@@ -88,6 +89,7 @@ import { MessagesModule } from "primeng/messages";
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
+    MatChipsModule,
     MatSidenavModule,
     MatListModule,
     MatExpansionModule,

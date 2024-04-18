@@ -27,7 +27,7 @@ import {
   BuypolicyDocuments,
   Payment,
   Insured,
-  LifeSubscriptionRequest,
+  LifeSubscriptionDTO,
   ConcludSubsLife,
   GetPolicyContractnoLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
@@ -116,7 +116,7 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     healthResponses: [],
   };
 
-  lifeSubscriptionRequest: LifeSubscriptionRequest = {
+  lifeSubscriptionRequest: LifeSubscriptionDTO = {
     subscriberEmail: "",
     planCode: 0,
     bankCode: "CI001",

@@ -9,7 +9,7 @@ import {
   BuypolicyDocuments,
   Files,
   GetPolicyContractnoLifeReq,
-  LifeSubscriptionRequest,
+  LifeSubscriptionDTO,
   Payment,
 } from "&app/agent-modules/models/subscriptionDS";
 import { beneficiaryValidators } from "&app/@core/utils";
@@ -28,7 +28,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     channelCode: "",
   };
   arbeneficiary: Beneficiary[] = [];
-  lifeSubscriptionRequest: LifeSubscriptionRequest = {
+  lifeSubscriptionRequest: LifeSubscriptionDTO = {
     subscriberEmail: "",
     planCode: 0,
     bankCode: "",

@@ -26,13 +26,15 @@ import { DlgCommonPaymentFailerstatusComponent } from "./dlg-common-payment-fail
 import { BreadcrumbModule } from "primeng/breadcrumb";
 import { AgentCornerComponent } from "./agent-corner/agent-corner.component";
 import { ClaimMngclaimIntApaComponent } from "./claim-mngclaim-int-apa/claim-mngclaim-int-apa.component";
-// import { ClaimMngclaimIntAutostprComponent } from "./claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component";
 import { ClaimMngclaimIntLifeComponent } from "./claim-mngclaim-int-life/claim-mngclaim-int-life.component";
 import { FaqNameListComponent } from "./faq-name-list/faq-name-list.component";
 import { HttpLoaderFactory } from "&app/@core/utils";
 import { UserService } from "&app/@core/services/user-service";
 import { CookieService } from "ngx-cookie-service";
-import { MatChipsModule } from "@angular/material/chips";
+import {
+  MAT_CHIPS_DEFAULT_OPTIONS,
+  MatChipsModule,
+} from "@angular/material/chips";
 import { SharedModule } from "../@shares/share.module";
 
 @NgModule({
@@ -46,13 +48,20 @@ import { SharedModule } from "../@shares/share.module";
     FaqNameListComponent,
     ClaimMngclaimIntApaComponent,
     ClaimMngclaimIntLifeComponent,
-    // ClaimMngclaimIntAutostprComponent,
     DlgCommonPaymentComponent,
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
     AgentCornerComponent,
   ],
-  providers: [CurrencyPipe, UserService, CookieService],
+  providers: [
+    CurrencyPipe,
+    UserService,
+    CookieService,
+    {
+      provide: MAT_CHIPS_DEFAULT_OPTIONS,
+      useValue: {},
+    },
+  ],
   imports: [
     CommonModule,
     CustomMaterialModule,
@@ -63,6 +72,7 @@ import { SharedModule } from "../@shares/share.module";
     MatTableModule,
     FormsModule,
     MatChipsModule,
+
     ReactiveFormsModule,
     HttpClientModule,
     ChartModule,

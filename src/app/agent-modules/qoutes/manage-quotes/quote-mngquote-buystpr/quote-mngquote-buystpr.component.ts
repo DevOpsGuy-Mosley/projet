@@ -16,7 +16,7 @@ import {
 } from "&app/agent-modules/models/CustomerDS";
 import {
   Payment,
-  LifeSubscriptionRequest,
+  LifeSubscriptionDTO,
   Files,
   BuypolicyDocuments,
   GetPolicyContractnoLifeReq,
@@ -86,7 +86,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     status: "",
     channelCode: "",
   };
-  lifeSubscriptionRequest: LifeSubscriptionRequest = {
+  lifeSubscriptionRequest: LifeSubscriptionDTO = {
     subscriberEmail: "",
     planCode: 0,
     bankCode: "",

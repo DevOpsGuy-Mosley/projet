@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
 import { CommonModule, CurrencyPipe, DecimalPipe } from "@angular/common";
 
 import { ManageQuotesRoutingModule } from "./manage-quotes-routing.module";
@@ -66,7 +66,7 @@ import { QuoteMngquoteComponent } from "./quote-mngquote/quote-mngquote.componen
 import { QuoteMngquoteViewSolidasComponent } from "./quote-mngquote-view-solidas/quote-mngquote-view-solidas.component";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { PaymentContext } from "&app/@core/utils/payment-context";
-
+import { MatChipsModule } from "@angular/material/chips";
 @NgModule({
   declarations: [
     ManageQuotesComponent,
@@ -133,6 +133,7 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
     HttpClientModule,
     CustomMaterialModule,
     TableModule,
+    MatChipsModule,
     MatTableModule,
     TranslateModule.forRoot({
       loader: {
@@ -142,6 +143,7 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
       },
     }),
   ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 
   providers: [TranslationService, PaymentContext, CurrencyPipe, DecimalPipe],
 })

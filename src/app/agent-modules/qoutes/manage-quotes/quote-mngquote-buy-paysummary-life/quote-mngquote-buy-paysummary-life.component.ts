@@ -16,8 +16,8 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
 import { BuyPolicyContractLifeStrategy } from "&app/@core/utils/buy-policy-contract-life-strategy";
 import { formatBuyLifeData } from "&app/@core/utils/format-buy-life-data";
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
-import { formatSecapaycontentData } from "&app/@core/utils/format-secapay-content-data";
 import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strategy";
+import { formatSecapaycontentPensionData } from "&app/@core/utils/format-life-souscription-data";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary-life",
@@ -59,15 +59,16 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
 
   handlePaymentSubmited() {
     const { paySummaryForms } = this.quoteManagerSteperForms.value;
-
+    localStorage.setItem("productName", paySummaryForms.offername);
     if (this.viewLifeQuoteResp.apistatus) {
       if (isOnLinePayment(paySummaryForms?.paymentmethod)) {
-        const { newPaymenrValues } = formatSecapaycontentData({
+        const { newPaymenrValues } = formatSecapaycontentPensionData({
           newFormsValues: this.quoteManagerSteperForms?.value,
           customerResp: this.customerResp,
           viewLifeQuoteResp: this.viewLifeQuoteResp,
         });
-
+        this.quoteBuyServiceService.paymentMethodType =
+          newPaymenrValues.paymentMethodType as number;
         this.paymentContext.setPaymentStrategy(
           new SecapayPaymentStrategy(this.quoteBuyServiceService, this.dialog),
         );

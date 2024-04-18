@@ -21,7 +21,7 @@ import {
   GetSycapaycontentResp,
   Files,
   Payment,
-  LifeSubscriptionRequest,
+  LifeSubscriptionDTO,
   BuypolicyDocuments,
   GetPolicyContractnoLifeReq,
   GetPolicyContractNoResp,
@@ -115,7 +115,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     channelCode: "",
   };
 
-  lifeSubscriptionRequest: LifeSubscriptionRequest = {
+  lifeSubscriptionRequest: LifeSubscriptionDTO = {
     subscriberEmail: "",
     planCode: 0,
     bankCode: "CI001",

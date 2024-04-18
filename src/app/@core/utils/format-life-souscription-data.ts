@@ -1,0 +1,101 @@
+import {
+  BeneficiaryInfoForms,
+  BuySummaryForms,
+  CustomerResp,
+  HealthDetailsForms,
+  PaySummaryForms,
+  PersonalInfoForms,
+  ViewLifeQuoteResp,
+} from "&app/agent-modules/models";
+import {
+  BankInfo,
+  SubscriptionProductType,
+} from "&app/agent-modules/models/subscriptionDS";
+import { currentPaymentType } from "./current-payment-type";
+
+export function formatSecapaycontentPensionData({
+  newFormsValues,
+  customerResp,
+  viewLifeQuoteResp,
+}: {
+  newFormsValues: {
+    buySummaryForms: BuySummaryForms;
+    personalInfoForms: PersonalInfoForms;
+    paySummaryForms: PaySummaryForms;
+    healthDetailsForms: HealthDetailsForms;
+    beneficiaryInfoForms: BeneficiaryInfoForms;
+  };
+  customerResp: CustomerResp;
+  viewLifeQuoteResp: ViewLifeQuoteResp;
+}) {
+  const {
+    paySummaryForms,
+    buySummaryForms,
+    healthDetailsForms,
+    beneficiaryInfoForms,
+    personalInfoForms,
+  } = newFormsValues;
+  const { lifeQuoteCalcObj } = viewLifeQuoteResp;
+
+  const { lifeQuoteCalcinputsObj } = lifeQuoteCalcObj;
+
+  const paymentType = currentPaymentType(paySummaryForms.paymentmethod);
+  const payment = {
+    paymentID: paySummaryForms.reeciptid,
+    amount: paySummaryForms.totamt,
+    date: paySummaryForms.paymnt,
+    status: "SUCCESS",
+    channelCode: paySummaryForms.paymentmethod,
+  };
+
+  const insured = [
+    {
+      iddocumentNameRecto: personalInfoForms.iddocumentNameRecto,
+      iddocumentNameVerso: personalInfoForms.iddocumentNameVerso,
+      identityDocumentCode: personalInfoForms.iddoc,
+      identityDocumentNumber: personalInfoForms.docno,
+      gender: personalInfoForms.gender,
+      title: personalInfoForms.title,
+      firstname: personalInfoForms.firstname,
+      lastname: personalInfoForms.lastname,
+      phone: paySummaryForms.phoneNo,
+      email: customerResp?.customerdetails?.emailId,
+      birthdate: lifeQuoteCalcinputsObj.dOB,
+      weight: healthDetailsForms.numWeight,
+      height: healthDetailsForms.numHeight,
+      bloodPressure: healthDetailsForms.ddnHeartDisease,
+      sign: buySummaryForms.sign,
+      principal: buySummaryForms.accptFormControl,
+      healthResponses: healthDetailsForms.arhealthresp,
+    },
+  ];
+
+  const serializeContents = {
+    subscriberEmail: customerResp?.customerdetails?.emailId || "",
+    planCode: lifeQuoteCalcinputsObj.plancode,
+    bankCode: BankInfo.BankCode,
+    bankBranchCode: BankInfo.BankBranchCode,
+    accountNumber: "",
+    monthlyContribution: lifeQuoteCalcinputsObj.curntMonthContribution,
+    annualDeathPremium: lifeQuoteCalcObj.annualdeathpremium,
+    guaranteedCapital: lifeQuoteCalcinputsObj.initialContribution,
+    periodicity: lifeQuoteCalcObj.remainingMonths,
+    durationOfContribution: lifeQuoteCalcObj.remainingYears,
+    retirementAge: lifeQuoteCalcObj.lifeQuoteCalcinputsObj.retirementAge,
+    insureds: insured,
+    beneficiaries: beneficiaryInfoForms.beneficiariesData ?? [],
+    payment: payment,
+    representativeAgentCode: paySummaryForms.agencycode,
+  };
+
+  const newPaymenrValues = {
+    customerEmail: customerResp?.customerdetails?.emailId || "",
+    productCode: lifeQuoteCalcinputsObj.productcode,
+    serializeContents: JSON.stringify(serializeContents),
+    amount: paySummaryForms.totamt,
+    mobileNo: paySummaryForms?.phoneNo ?? "",
+    subscriptionProductType: SubscriptionProductType.Life,
+    paymentMethodType: paymentType?.type,
+  };
+  return { newPaymenrValues };
+}

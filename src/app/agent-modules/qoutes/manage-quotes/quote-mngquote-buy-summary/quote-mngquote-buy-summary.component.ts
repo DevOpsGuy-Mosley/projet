@@ -30,7 +30,7 @@ import {
 } from "&app/agent-modules/models/QuotesDS";
 import {
   Payment,
-  LifeSubscriptionRequest,
+  LifeSubscriptionDTO,
   Files,
   BuypolicyDocuments,
   ConcludSubsLife,
@@ -95,7 +95,7 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
     channelCode: "",
   };
 
-  lifeSubscriptionRequest: LifeSubscriptionRequest = {
+  lifeSubscriptionRequest: LifeSubscriptionDTO = {
     subscriberEmail: "",
     planCode: 0,
     bankCode: "CI001",

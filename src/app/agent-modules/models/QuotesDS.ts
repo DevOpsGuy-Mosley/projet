@@ -130,6 +130,7 @@ export interface BuySummaryForms {
   heightFormControl: number;
   iddocumentNameRecto: string;
   iddocumentNameVerso: string;
+  accptFormControl: boolean;
 }
 
 export interface PersonalInfoForms {
@@ -137,6 +138,11 @@ export interface PersonalInfoForms {
   iddocumentNameRecto: { content: string };
   iddocumentNameVerso: { content: string };
   title: string;
+  iddoc: string;
+  docno: string;
+  gender: string;
+  firstname: string;
+  lastname: string;
 }
 
 export interface PaySummaryForms {
@@ -149,9 +155,13 @@ export interface PaySummaryForms {
   paymentmethod: string;
   agencycode: string;
   phoneNo?: string;
+  offername: string;
 }
 
 export interface HealthDetailsForms {
+  numWeight: number;
+  numHeight: number;
+  ddnHeartDisease: string;
   arhealthresp: {
     questionCode: string;
     answer: boolean;

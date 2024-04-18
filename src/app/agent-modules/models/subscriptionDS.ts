@@ -277,8 +277,13 @@ export enum PeriodicityNonLife {
   YEARLY,
 }
 
-export type bankCode = "CI001";
+export type ankCode = "CI001";
 export type bankBranchCode = "10001";
+
+export enum BankInfo {
+  BankCode = "CI001",
+  BankBranchCode = "10001",
+}
 
 export interface healthResponses {
   questionCode: string;
@@ -291,7 +296,7 @@ export interface GetPolicyContractnoLifeReq {
   productCode: string;
   buypolicyDocuments: BuypolicyDocuments;
   subscriptionProductType: number;
-  lifeSubscriptionRequest: LifeSubscriptionRequest;
+  lifeSubscriptionRequest: LifeSubscriptionDTO;
   quoteid: string;
 }
 
@@ -358,7 +363,7 @@ export interface File {
   name: string;
 }
 
-export interface LifeSubscriptionRequest {
+export interface LifeSubscriptionDTO {
   subscriberEmail: string;
   planCode: number;
   bankCode: string;
@@ -497,7 +502,7 @@ export interface InputMotorcycleSubscriptionObj {
 export interface SycapaycontentDTO {
   customerEmail: string;
   productCode: string;
-  serializeContents: PolicyContractnoApaData;
+  serializeContents: string;
   amount: number;
   mobileNo: string;
   subscriptionProductType: SubscriptionProductType;
@@ -592,7 +597,7 @@ export interface ConcludSubsLife {
   totalAmount: number;
   productCode: number;
   buypolicyDocuments: BuypolicyDocuments;
-  lifeSubscriptionRequestObj: LifeSubscriptionRequest;
+  lifeSubscriptionRequestObj: LifeSubscriptionDTO;
 }
 
 export enum BeneficiaryType {
@@ -604,4 +609,24 @@ export enum PaymentFees {
   MEMBERSHIP_FEES = 10000,
   APA_MEMBERSHIP_FEES = 0,
   PROTECTA_MEMBERSHIP_FEES = 5000,
+}
+
+export interface Sycapaycontent {
+  customerEmail: string;
+  productCode: string;
+  serializeContents: PolicyContractnoApaData;
+  amount: number;
+  mobileNo: string;
+  subscriptionProductType: number;
+  paymentMethodType: number;
+}
+
+export interface SycapaycontentPension {
+  customerEmail: string;
+  productCode: string;
+  serializeContents: LifeSubscriptionDTO;
+  amount: number;
+  mobileNo: string;
+  subscriptionProductType: number;
+  paymentMethodType: number;
 }

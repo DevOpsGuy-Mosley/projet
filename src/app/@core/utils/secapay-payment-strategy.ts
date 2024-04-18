@@ -16,13 +16,12 @@ export class SecapayPaymentStrategy implements PaymentStrategy {
     this.quoteBuyServiceService
       .GetSycapaycontent(secapayData)
       .subscribe((data) => {
-        this.getSycapaycontentResp = data;
         if (data.apiStatus) {
-          this.quoteBuyServiceService.setSycapaycontentRespValue(
-            this.getSycapaycontentResp,
-          );
-
           this.dialog.open(DlgCommonPaymentComponent, {
+            data: {
+              secapayresp: data,
+              formValues: { totamt: secapayData.amount },
+            },
             height: "60%",
             width: "60%",
           });

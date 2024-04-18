@@ -1199,5 +1199,8 @@
   "Pneumonia": "Pneumonia",
   "Asthma": "Asthma",
   "Chronic_bronchitis": "Chronic bronchitis",
-  "Lung_disease": "Lung disease"
+  "Lung_disease": "Lung disease",
+  "paiement_header": " Payment",
+  "Payment_summary": "Payment summary",
+  "payment_methods": "payment methods"
 }
