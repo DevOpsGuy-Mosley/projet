@@ -491,7 +491,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       this.lifeQuoteCalcinputsobj.initialContribution =
         initcontrbtnFormControlToNumber;
       this.lifeQuoteCalcinputsobj.dOB =
-        this.subscriptionEtudesForms?.value.dobFormControl;
+        this.datepipe.transform(
+          this.subscriptionEtudesForms?.value.dobFormControl,
+          "dd-MM-yyyy",
+        ) ?? "";
 
       let exstpolicyFormControl = false;
 
@@ -561,7 +564,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
 
       const dOB: Date = this.subscriptionEtudesForms?.value.dobFormControl;
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB =
-        this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
+        this.datepipe.transform(dOB, "dd-MM-yyyy") || "";
 
       const contributionStartDate: Date =
         this.subscriptionEtudesForms?.value.contrbtndateFormControl;
@@ -586,7 +589,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         initcontrbtnFormControlToNumber;
 
       this.lifeQuoteCalcinputsobj.dOB =
-        this.subscriptionEtudesForms?.value.dobFormControl;
+        this.datepipe.transform(
+          this.subscriptionEtudesForms?.value.dobFormControl,
+          "dd-MM-yyyy",
+        ) || "";
       this.lifeQuoteCalcinputsobj.contributionStartDate =
         this.subscriptionEtudesForms?.value.contrbtndateFormControl;
 
@@ -628,7 +634,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
 
       const dOB: Date = this.subscriptionEtudesForms?.value.dobFormControl;
       this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB =
-        this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
+        this.datepipe.transform(dOB, "dd-MM-yyyy") || "";
 
       const contributionStartDate: Date =
         this.subscriptionEtudesForms?.value.contrbtndateFormControl;

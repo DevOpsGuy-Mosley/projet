@@ -82,7 +82,6 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     private customerShareService: CustomerShareService,
     private userService: UserService,
     private dialog: MatDialog,
-    private datePipe: DatePipe,
   ) {}
 
   ngOnInit() {
@@ -190,7 +189,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
 
     this.saveApaQuoteCalcValuesReq.customerEmail = this.customer.emailID || "";
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail =
-      this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
+      this.customer.emailID || "";
 
     this.nonlifeapaservice
       .NonLifeQuoteCalcApaSave(this.saveApaQuoteCalcValuesReq)

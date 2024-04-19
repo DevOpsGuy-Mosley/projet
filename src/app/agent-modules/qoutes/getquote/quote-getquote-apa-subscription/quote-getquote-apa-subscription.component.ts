@@ -100,6 +100,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     public dialog: MatDialog,
+    private datePipe: DatePipe,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -460,7 +461,8 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     this.apaQuoteCalcReq.customerEmail = this.customer.emailID;
     this.apaQuoteCalcReq.agentEmail = this.agentDtls.nameid;
     this.apaQuoteCalcReq.inputsAPAObj.email = this.customer.emailID;
-    this.apaQuoteCalcReq.inputsAPAObj.dateofBirth = this.customer.dateofBirth;
+    this.apaQuoteCalcReq.inputsAPAObj.dateofBirth =
+      this.datePipe.transform(this.customer.dateofBirth, "dd-MM-yyyy") ?? "";
 
     this.apaQuoteCalcReq.inputsAPAObj.mainActivity =
       this.quoteApaForms.value.aPASubscriptionForms.primaryactFormControl;

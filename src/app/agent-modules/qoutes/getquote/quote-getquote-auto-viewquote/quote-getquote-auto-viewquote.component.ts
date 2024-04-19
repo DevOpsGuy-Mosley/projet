@@ -688,7 +688,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     } else {
       this.saveMotorcycleQutationReq.plancode = 506;
       this.saveMotorcycleQutationReq.customerEmail =
-        this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
+        this.customer.emailID || "";
 
       this.saveMotorcycleQutationReq.inputsMotorcycle =
         this.QuoteCalcAutoService.inputsMotorcycle;
