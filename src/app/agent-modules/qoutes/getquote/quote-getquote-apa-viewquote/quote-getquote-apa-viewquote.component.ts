@@ -9,7 +9,7 @@ import {
   SaveApaQuoteCalcValuesResp,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { CurrencyPipe } from "@angular/common";
 import { Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";

@@ -159,7 +159,6 @@ export class QuoteGetquoteSolidasViewquoteComponent {
     private lifequotecalcservice: LifequotecalcServiceService,
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
-    private datePipe: DatePipe,
   ) {}
 
   async SaveQuote() {
@@ -168,8 +167,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
       (await this.lifequotecalcservice.getSolidasSubDetails()) as LifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.customerEmail =
-      this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
+    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID || "";
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq,

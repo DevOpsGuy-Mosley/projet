@@ -454,10 +454,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
   }
 
   onSubmit() {
-    console.log(
-      "errors forms invalid",
-      this.quoteApaForms?.get("aPASubscriptionForms")?.valid,
-    );
     this.apaQuoteCalcReq.customerEmail = this.customer.emailID;
     this.apaQuoteCalcReq.agentEmail = this.agentDtls.nameid;
     this.apaQuoteCalcReq.inputsAPAObj.email = this.customer.emailID;

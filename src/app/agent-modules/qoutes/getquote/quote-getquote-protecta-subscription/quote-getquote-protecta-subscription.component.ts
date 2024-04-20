@@ -140,13 +140,13 @@ export class QuoteGetquoteProtectaSubscriptionComponent
       initcontrbtnFormControl.replace(/[^0-9]+/g, "");
 
     this.lifeQuoteProtectarespReq.dob =
-      this.datepipe.transform(berthOfDate, "yyyy-MM-dd") || "";
+      this.datepipe.transform(berthOfDate, "dd-MM-yyyy") || "";
 
     const protectaData = {
       agentId: 0,
       genderType: genderType,
       capital_garanti: Number(initcontrbtnFormControl),
-      dob: this.datepipe.transform(berthOfDate, "yyyy-MM-dd") || "",
+      dob: this.datepipe.transform(berthOfDate, "dd-MM-yyyy") || "",
     };
 
     this.lifequotecalcprotservice
