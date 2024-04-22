@@ -797,10 +797,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
       retraiteSubscriptionForms.initcontrbtnFormControl.replace(/[^0-9]+/g, ""),
     );
     this.lifeQuoteCalcinputsobj.initialContribution = number;
-    this.lifeQuoteCalcinputsobj.dOB = this.datepipe.transform(
-      retraiteSubscriptionForms.dobFormControl,
-      "dd-MM-yyyy",
-    ) as string;
+    this.lifeQuoteCalcinputsobj.dOB = retraiteSubscriptionForms.dobFormControl;
 
     let exstretFormControl = false;
     if (retraiteSubscriptionForms.exstretFormControl === "Yes") {
@@ -851,7 +848,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
     const contributionStartDate: Date =
       retraiteSubscriptionForms.contrbtndateFormControl;
     this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.contributionStartDate =
-      this.datepipe.transform(contributionStartDate, "yyyy-MM-dd") || "";
+      this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
 
     this.lifequotecalcservice
       .LifeQuoteCalc(this.lifeQuoteCalcRequest)

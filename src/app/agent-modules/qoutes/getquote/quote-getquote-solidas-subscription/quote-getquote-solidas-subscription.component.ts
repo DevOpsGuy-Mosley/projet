@@ -974,7 +974,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     const dateOfBirth =
       this.datepipe.transform(
         formSolidasSubscription.dobFormControl,
-        "dd-MM-yyyy",
+        "yyyy-MM-dd",
       ) || "";
 
     if (
