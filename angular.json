@@ -117,7 +117,7 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
             "browserTarget": "diapazon-agentportal:build",
-
+            "proxyConfig": "src/proxy.conf.json",
             "port": 4055
           },
           "configurations": {

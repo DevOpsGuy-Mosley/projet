@@ -393,7 +393,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
         memfee: ["", Validators.required],
         totamt: ["", Validators.required],
         agencycode: ["", Validators.required],
-        reeciptid: ["", Validators.required],
+        reeciptid: [""],
         paymnt: [""],
         paymentmethod: [""],
         phoneNo: [""],

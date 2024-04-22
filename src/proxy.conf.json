@@ -1,6 +1,12 @@
 {
   "/api": {
     "target": "http://localhost:8047/",
-    "secure": false
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/dev": {
+    "target": "https://dev.sycapay.com/",
+    "secure": false,
+    "changeOrigin": true
   }
 }

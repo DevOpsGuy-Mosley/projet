@@ -182,13 +182,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     await this.getQoutesList();
 
     this.getPurchasePolicyDetails();
-    this.quoteservice
-      .getCountriesExemple({
-        city: "lagos",
-      })
-      .subscribe((data) => {
-        console.log("data country", data);
-      });
   }
 
   getQoutesList() {
