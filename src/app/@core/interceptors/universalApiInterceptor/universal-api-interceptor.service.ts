@@ -38,16 +38,14 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       this.isAuthenticated = isLogin;
     });
     if (this.isAuthenticated) {
-      const isSycapayUrl = req.url.includes("dev.sycapay");
-      if (!isSycapayUrl) {
-        req = req.clone({
-          setHeaders: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-            "Access-Control-Allow-Origin": "*",
-          },
-        });
-      }
+      req = req.clone({
+        setHeaders: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+
       return next.handle(req).pipe((s) => this.handleErrors(s));
     } else {
       return next.handle(req).pipe(
