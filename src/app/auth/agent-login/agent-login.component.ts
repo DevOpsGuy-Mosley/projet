@@ -81,7 +81,7 @@ export class AgentLoginComponent implements OnInit {
             this.authService.setGuardFlagPayment(
               this.loginResp?.paymentFlag as boolean,
             );
-            this.router.navigate(["/Dashboard"]);
+            this.router.navigate(["/Leads"]);
           } else {
             this.otperrorcolor = "red";
           }

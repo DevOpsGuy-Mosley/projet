@@ -16,7 +16,7 @@ const routes: Routes = [
     component: AgentModulesComponent,
     canActivate: [AuthorizeGuardGuard],
     children: [
-      { path: "", redirectTo: "/Dashboard", pathMatch: "full" },
+      { path: "", redirectTo: "/Leads", pathMatch: "full" },
       {
         path: "Admin",
         loadChildren: () =>
@@ -25,7 +25,7 @@ const routes: Routes = [
           ),
       },
       {
-        path: "Dashboard",
+        path: "Dashboardxxxx",
         loadChildren: () =>
           import("./agent-dashboard/agent-dashboard.module").then(
             (m) => m.AgentDashboardModule,
