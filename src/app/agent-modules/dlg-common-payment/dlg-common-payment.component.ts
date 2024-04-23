@@ -11,13 +11,9 @@ import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { SycapayPaymentsService } from "&app/@core/services/sycapay-payments.service";
-import {
-  SycapayPaymentDTO,
-  SycapayPaympent,
-} from "&app/@shares/models/sycapay";
+
 import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
-import { Subject, Subscription, switchMap, take, takeUntil } from "rxjs";
-import { authSycapayHeaderValues } from "&app/@core/utils/auth-sycapay-header-values";
+import { Subject, Subscription } from "rxjs";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -113,7 +109,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   onSubmited() {
     console.log("forms values", this.sycapaymentForms.value);
-    const { amount, telephone } = this.sycapaymentForms.value;
+    // const { amount, telephone } = this.sycapaymentForms.value;
 
     const authSycapayData = { montant: "100", currency: "XOF" };
 
