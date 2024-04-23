@@ -91,10 +91,14 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   paymentMethodeSelected(value: string) {
     console.log("pament methode selected", value);
+
     this.mobilePaymentMethodeSelected = value;
     if (value === "Moov_monney") {
       this.isMoovMonney = !this.isMoovMonney;
     }
+    this.sycapaymentForms.patchValue({
+      typepaie: value,
+    });
   }
 
   mastercardSelected(event: boolean) {
@@ -180,7 +184,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   handleForms() {
     this.sycapaymentForms = this.fb.group({
       telephone: ["", Validators.required],
-      typpaie: [""],
+      typepaie: [""],
       amount: [""],
       productname: [""],
       montant: [""],
