@@ -1,6 +1,12 @@
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { CstmzoneCustomerdtlsAddcustComponent } from "&app/agent-modules/customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
+
+import { LeadsModels } from "&app/agent-modules/models";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-edit-lead-to-customer",
@@ -9,16 +15,53 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 })
 export class EditLeadToCustomerComponent implements OnInit {
   newCustomerForm: FormGroup;
+  lead: LeadsModels;
   constructor(
     private formBuilder: FormBuilder,
+    private leadService: LeadsserviceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
+    private customerService: CustomerServiceService,
+    public dialogRef: MatDialogRef<unknown>,
   ) {}
 
   ngOnInit(): void {
     this.handleForm();
+    this.getCustomerByEmail();
+    this.handleDefaultFormsValue();
   }
 
-  handleSubmitForm() {}
+  getCustomerByEmail() {
+    this.leadService.getLeadByEmail("ange@gmail.com").subscribe((data) => {
+      console.log("customer by email data", data);
+      this.lead = data as LeadsModels;
+    });
+  }
+
+  handleDefaultFormsValue() {
+    this.newCustomerForm.patchValue({
+      firstname: this.lead.firstName,
+      lastname: this.lead.lastName,
+      birthdate: this.lead.dob,
+      phone: this.lead.phoneNumber,
+      email: this.lead.emailID,
+      matrimonialstatus: this.lead.maritalStatus,
+      gender: this.lead.sex,
+      agentCode: "",
+      profession: this.lead.productInterested,
+      employer: "",
+      rib: "",
+    });
+  }
+
+  handleSubmitForm() {
+    const formValue = this.newCustomerForm.value;
+    this.customerService.postCustomer(formValue).subscribe({
+      next: () => {
+        this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+      },
+      error: () => {},
+    });
+  }
 
   onCancel() {}
 

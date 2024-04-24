@@ -7,6 +7,7 @@ import {
   AddleadUploadcsvInfo,
   AddleadUploadcsvResp,
   GetAllleadResp,
+  LeadsModels,
   leadConvertInfo,
   leadConvertInforesp,
   leadSendOtpInfo,
@@ -39,6 +40,18 @@ export class LeadsserviceService {
     return this.apiService
       ._get<GetAllleadResp>(`${this.customerEndpoint}/GetAllLeads`)
       .pipe(map((response) => response));
+  }
+
+  getLeadByEmail(email: string) {
+    return this.apiService
+      ._get<GetAllleadResp>(`${this.customerEndpoint}/GetAllLeads`)
+      .pipe(
+        map((response) =>
+          response.leadDetailslist.find(
+            (lead: LeadsModels) => lead.emailID === email,
+          ),
+        ),
+      );
   }
 
   AddLeads(vlue: AddleadInfo) {
@@ -132,6 +145,11 @@ export class LeadsserviceService {
     const option = new HttpParams().set("email", email);
     return this.apiService
       ._get<string>(`${this.customerEndpoint}/IsLeadExist`, option)
-      .pipe(map((response) => response));
+      .pipe(
+        map((response) => {
+          console.log("response", response);
+          return response;
+        }),
+      );
   }
 }

@@ -1,10 +1,11 @@
 import { Injectable } from "@angular/core";
 import {
+  Customer,
   CustomerDetails,
   TransfertCustomerDTO,
 } from "../models/AgentPoliciesDS";
 import { CustomerReq, CustomerResp } from "../models/CustomerDS";
-import { BehaviorSubject, Observable, map, tap } from "rxjs";
+import { BehaviorSubject, Observable, find, map, take, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { CustomerDTO } from "&app/@shares/models/customer";
 import { HttpParams } from "@angular/common/http";
@@ -43,6 +44,16 @@ export class CustomerServiceService {
 
   getCustomersByStore(): Observable<CustomerDetails[]> {
     return this.customers$.pipe(map((customers) => customers));
+  }
+
+  getCustomerByEmail(email: string) {
+    return this.apiService
+      ._get<Customer[]>(`${this.agentEndpoint}/GetCustomers`)
+      .pipe(
+        map((response) =>
+          response.find((customer: Customer) => customer.email === email),
+        ),
+      );
   }
 
   postCustomer(newCustomer: CustomerDTO) {
