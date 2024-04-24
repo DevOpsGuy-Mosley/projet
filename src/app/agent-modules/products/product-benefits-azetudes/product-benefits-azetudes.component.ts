@@ -6,5 +6,5 @@ import { Component } from "@angular/core";
   styleUrls: ["./product-benefits-azetudes.component.scss"],
 })
 export class ProductBenefitsAzetudesComponent {
-  data = [];
+  data: any = [];
 }

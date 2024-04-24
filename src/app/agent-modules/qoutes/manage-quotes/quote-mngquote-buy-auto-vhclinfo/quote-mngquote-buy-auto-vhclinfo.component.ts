@@ -158,7 +158,12 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     type: 0,
   };
   vechDetails: VechDetails;
-  vehicleDtls: Vehicle[] = [];
+  vehicleDtls: Vehicle[] = [
+    {
+      make: "",
+      model: [""],
+    },
+  ];
 
   agentDtls: UserModule;
 
@@ -196,15 +201,15 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       .subscribe(async (data) => {
         this.vechDetails = data;
         if (this.vechDetails.apistatus) {
-          this.vehicleDtls = this.vechDetails.vehicleDtls;
+          this.vehicleDtls = this.vechDetails.vehicleDtls as Vehicle[];
         }
       });
   }
 
-  vehiculeDetailsTrackBy: TrackByFunction<{ value: string; label: string }> = (
+  vehiculeDetailsTrackBy: TrackByFunction<{ make: string; model: string[] }> = (
     _,
     payementMethod,
-  ) => payementMethod.value;
+  ) => payementMethod.make;
 
   inpFileChange(event: Event) {
     const tempfiles: Files = {

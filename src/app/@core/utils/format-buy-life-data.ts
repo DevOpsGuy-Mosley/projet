@@ -61,7 +61,7 @@ export function formatBuyLifeData({
       annualDeathPremium:
         viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium ?? 0,
       guaranteedCapital: parseFloat(guarancaptl) ?? 0,
-      periodicity: parseInt(buySummaryForms?.paymntfreqFormControl ?? 0),
+      periodicity: parseInt(buySummaryForms?.paymntfreqFormControl),
       durationOfContribution:
         viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalculatedValuesObj
           ?.duree_garDC_restante ?? 0,

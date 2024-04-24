@@ -158,8 +158,8 @@
             let annualDeathGrant of annualDeathGrants;
             trackBy: annualDeathGrantsTrackBy
           "
-          [value]="annualDeathGrant.value"
-          >{{ annualDeathGrant.label }}</mat-option
+          [value]="annualDeathGrant?.value"
+          >{{ annualDeathGrant?.label }}</mat-option
         >
       </mat-select>
       <mat-error

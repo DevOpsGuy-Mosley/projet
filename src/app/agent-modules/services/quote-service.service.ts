@@ -46,13 +46,24 @@ export class QuoteServiceService {
   quoteid: string | undefined;
 
   defaultData = {
-    quoteDetails: [],
     apiStatus: false,
     totalquoteCount: 0,
     activequoteCount: 0,
     expiredquoteCount: 0,
     expiringquoteCount: 0,
     convertedquoteCount: 0,
+    quoteDetails: [
+      {
+        quoteID: 0,
+        customerID: 0,
+        customerName: "",
+        productName: "",
+        productCode: 0,
+        quoteNumber: "",
+        createdDate: "",
+        guaranteedCapital: "",
+      },
+    ],
   };
 
   agentQuotesSuject = new BehaviorSubject<QuoteDetailsResp>(this.defaultData);

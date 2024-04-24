@@ -27,7 +27,7 @@
 <form
   [formGroup]="myFormCstmPayAtAgent"
   *ngIf="hideform"
-  (ngSubmit)="myFormCstmPayAtAgent.valid && onSubmit()">
+  (ngSubmit)="(myFormCstmPayAtAgent.valid)">
   <div
     class="row m-0 flex-fill"
     style="background-color: transparent; margin-top: 15px; margin-left: 1.5em">

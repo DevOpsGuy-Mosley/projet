@@ -8,7 +8,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
-import { Observable, map, startWith } from "rxjs";
+import { map, startWith } from "rxjs";
 
 @Component({
   selector: "app-customer-transfer",
@@ -19,7 +19,35 @@ export class CustomerTransferComponent implements OnInit {
   customerTransferForm: FormGroup;
   agentData: Agent[] = [];
 
-  filteredOptions: Observable<Agent[]> | undefined;
+  filteredOptions: Agent[] = [
+    {
+      active: false,
+      agence: {
+        active: false,
+        codePs: "",
+        creation: "",
+        id: 0,
+        lastUpdate: "",
+        pointService: "",
+        synchronisationStatus: false,
+      },
+      codeaalis: "",
+      codeabs: 0,
+      codearchipel: "",
+      codedp: "",
+      creation: "",
+      email: "",
+      id: 0,
+      lastUpdate: "",
+      nameagent: "",
+      nomPS: "",
+      phone: "",
+      synchronisation: "",
+      synchronisationStatus: false,
+      toSynchronise: false,
+      typeAgent: "",
+    },
+  ];
   isSubmitedLoading = false;
   isACCepted = false;
 
@@ -51,7 +79,7 @@ export class CustomerTransferComponent implements OnInit {
   }
 
   handleAgentSearch() {
-    this.filteredOptions = this.customerTransferForm
+    this.customerTransferForm
       ?.get("agentFormName")
       ?.valueChanges.pipe(
         startWith(""),
@@ -62,7 +90,10 @@ export class CustomerTransferComponent implements OnInit {
             ? this._filter(nameagent as string)
             : this.agentData.slice();
         }),
-      );
+      )
+      .subscribe((data) => {
+        this.filteredOptions = data;
+      });
   }
 
   private _filter(value: string): Agent[] {
@@ -118,10 +149,7 @@ export class CustomerTransferComponent implements OnInit {
     });
   }
 
-  handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
-    _,
-    status,
-  ) => status.value;
+  handleStatusTrackBy: TrackByFunction<Agent> = (_, status) => status.id;
 
   handleForm() {
     this.customerTransferForm = this.formBuilder.group({

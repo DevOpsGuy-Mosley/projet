@@ -251,8 +251,8 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         }
       });
   }
-  annualDeathGrantsTrackBy: TrackByFunction<string> = (_, deatGrants) =>
-    deatGrants;
+  annualDeathGrantsTrackBy: TrackByFunction<{ label: string; value: string }> =
+    (_, deatGrants) => deatGrants;
 
   ngOnDestroy() {
     this.CustomerService.setnavigatio("getquote");

@@ -21,8 +21,8 @@
           <mat-option
             class="list_style"
             *ngFor="let product of productsList; trackBy: handleStatusTrackBy"
-            [value]="product.productName"
-            >{{ product.productName }}</mat-option
+            [value]="product?.productName"
+            >{{ product?.productName }}</mat-option
           >
         </mat-select>
       </mat-form-field>

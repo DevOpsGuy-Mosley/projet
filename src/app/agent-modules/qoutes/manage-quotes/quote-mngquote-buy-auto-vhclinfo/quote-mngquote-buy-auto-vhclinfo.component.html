@@ -13,8 +13,8 @@
         <mat-option
           class="list_style"
           *ngFor="let value of vehicleDtls; trackBy: vehiculeDetailsTrackBy"
-          value="{{ value.make }}"
-          >{{ value.make }}</mat-option
+          value="{{ value?.make }}"
+          >{{ value?.make }}</mat-option
         >
       </mat-select>
     </mat-form-field>

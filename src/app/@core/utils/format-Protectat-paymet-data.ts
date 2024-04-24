@@ -58,7 +58,7 @@ export function formatProtectatPaymetData({
         viewLifeQuoteResp?.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj
           .prime_annuelle ?? 0,
       guaranteedCapital: parseFloat(guarancaptl) ?? 0,
-      periodicity: parseInt(buySummaryForms?.paymntfreqFormControl ?? 0),
+      periodicity: parseInt(buySummaryForms?.paymntfreqFormControl),
       durationOfContribution: 0,
       retirementAge: 0,
       insureds: [

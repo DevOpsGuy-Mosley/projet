@@ -19,7 +19,14 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
   });
 
   unsubscribe = new Subject();
-  productsList: ProductsItem[] = [];
+  productsList: ProductsItem[] = [
+    {
+      category: "",
+      productCode: 0,
+      productKey: "",
+      productName: "",
+    },
+  ];
   productName = ProductName;
   constructor(
     private formBuilder: FormBuilder,
@@ -30,10 +37,8 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
     this.getProducts();
   }
 
-  handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
-    index,
-    status,
-  ) => status.value;
+  handleStatusTrackBy: TrackByFunction<ProductsItem> = (index, status) =>
+    status.productCode;
 
   getProducts() {
     this.productsService

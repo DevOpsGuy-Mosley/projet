@@ -212,27 +212,22 @@ export class AgentDashboardComponent implements OnInit {
   handleDoughnutChart(agentDashboarData: AgentDashBoardResp) {
     this.QuotationsCreatedData = {
       labels: [
-        parseInt(agentDashboarData?.totalQuotesEtudes ?? 0) +
-          " AZ Assur Etudes",
-        parseInt(agentDashboarData?.totalQuotesRetire ?? 0) +
-          " AZ Assur Retraite",
-        parseInt(agentDashboarData?.totalQuotesSolidas ?? 0) +
-          " AZ Assur Solidas",
-        parseInt(agentDashboarData?.totalQuotesAutoOnly ?? 0) +
-          " AZ Assurance Auto",
-        parseInt(agentDashboarData?.totalQuotesProtecta ?? 0) +
-          " AZ Assur Protecta",
-        parseInt(agentDashboarData?.totalQuotesAPA ?? 0) + " AZ APA",
+        parseInt(agentDashboarData?.totalQuotesEtudes) + " AZ Assur Etudes",
+        parseInt(agentDashboarData?.totalQuotesRetire) + " AZ Assur Retraite",
+        parseInt(agentDashboarData?.totalQuotesSolidas) + " AZ Assur Solidas",
+        parseInt(agentDashboarData?.totalQuotesAutoOnly) + " AZ Assurance Auto",
+        parseInt(agentDashboarData?.totalQuotesProtecta) + " AZ Assur Protecta",
+        parseInt(agentDashboarData?.totalQuotesAPA) + " AZ APA",
       ],
       datasets: [
         {
           data: [
-            parseInt(agentDashboarData?.totalQuotesEtudes ?? 0),
-            parseInt(agentDashboarData?.totalQuotesRetire ?? 0),
-            parseInt(agentDashboarData?.totalQuotesSolidas ?? 0),
-            parseInt(agentDashboarData?.totalQuotesAutoOnly ?? 0),
-            parseInt(agentDashboarData?.totalQuotesProtecta ?? 0),
-            parseInt(agentDashboarData?.totalQuotesAPA ?? 0),
+            parseInt(agentDashboarData?.totalQuotesEtudes),
+            parseInt(agentDashboarData?.totalQuotesRetire),
+            parseInt(agentDashboarData?.totalQuotesSolidas),
+            parseInt(agentDashboarData?.totalQuotesAutoOnly),
+            parseInt(agentDashboarData?.totalQuotesProtecta),
+            parseInt(agentDashboarData?.totalQuotesAPA),
           ],
           backgroundColor: [
             "#FF6284",
@@ -288,11 +283,10 @@ export class AgentDashboardComponent implements OnInit {
       datasets: [
         {
           label:
-            parseInt(agentDashBoardData?.totalSubscriptionEtudes ?? 0) +
-            " Etudes",
+            parseInt(agentDashBoardData?.totalSubscriptionEtudes) + " Etudes",
           backgroundColor: ["#FF6284"],
           data: [
-            parseInt(agentDashBoardData?.totalSubscriptionEtudes ?? 0),
+            parseInt(agentDashBoardData?.totalSubscriptionEtudes),
             0,
             0,
             0,
@@ -303,12 +297,11 @@ export class AgentDashboardComponent implements OnInit {
         },
         {
           label:
-            parseInt(agentDashBoardData?.totalSubscriptionRetire ?? 0) +
-            " Retraite",
+            parseInt(agentDashBoardData?.totalSubscriptionRetire) + " Retraite",
           backgroundColor: ["#8D8D8D"],
           data: [
             0,
-            parseInt(agentDashBoardData?.totalSubscriptionRetire ?? 0),
+            parseInt(agentDashBoardData?.totalSubscriptionRetire),
             0,
             0,
             0,
@@ -317,13 +310,12 @@ export class AgentDashboardComponent implements OnInit {
         },
         {
           label:
-            parseInt(agentDashBoardData?.totalSubscriptionSolidas ?? 0) +
-            " Solidas",
+            parseInt(agentDashBoardData?.totalSubscriptionSolidas) + " Solidas",
           backgroundColor: ["#48DBED"],
           data: [
             0,
             0,
-            parseInt(agentDashBoardData?.totalSubscriptionSolidas ?? 0),
+            parseInt(agentDashBoardData?.totalSubscriptionSolidas),
             0,
             0,
             0,
@@ -331,13 +323,12 @@ export class AgentDashboardComponent implements OnInit {
         },
         {
           label:
-            parseInt(agentDashBoardData?.totalSubscriptionMotorAuto ?? 0) +
-            " Auto",
+            parseInt(agentDashBoardData?.totalSubscriptionMotorAuto) + " Auto",
           data: [
             0,
             0,
             0,
-            parseInt(agentDashBoardData?.totalSubscriptionMotorAuto ?? 0),
+            parseInt(agentDashBoardData?.totalSubscriptionMotorAuto),
             0,
             0,
           ],
@@ -345,7 +336,7 @@ export class AgentDashboardComponent implements OnInit {
         },
         {
           label:
-            parseInt(agentDashBoardData?.totalSubscriptionProtecta ?? 0) +
+            parseInt(agentDashBoardData?.totalSubscriptionProtecta) +
             " Protecta",
           backgroundColor: ["#3582EB"],
           data: [
@@ -353,13 +344,12 @@ export class AgentDashboardComponent implements OnInit {
             0,
             0,
             0,
-            parseInt(agentDashBoardData?.totalSubscriptionProtecta ?? 0),
+            parseInt(agentDashBoardData?.totalSubscriptionProtecta),
             0,
           ],
         },
         {
-          label:
-            parseInt(agentDashBoardData?.totalSubscriptionAPA ?? 0) + " APA",
+          label: parseInt(agentDashBoardData?.totalSubscriptionAPA) + " APA",
           backgroundColor: ["#FF6700"],
           data: [
             0,
@@ -367,7 +357,7 @@ export class AgentDashboardComponent implements OnInit {
             0,
             0,
             0,
-            parseInt(agentDashBoardData?.totalSubscriptionAPA ?? 0),
+            parseInt(agentDashBoardData?.totalSubscriptionAPA),
           ],
         },
       ],
@@ -398,18 +388,18 @@ export class AgentDashboardComponent implements OnInit {
           yAxisID: "y",
           tension: 0.4,
           data: [
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyJan ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyFeb ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyMar ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyApr ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyMay ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyJun ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyJul ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyAug ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencySep ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyOct ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyNov ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyDec ?? 0),
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyJan) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyFeb) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyMar) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyApr) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyMay) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyJun) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyJul) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyAug) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencySep) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyOct) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyNov) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalPaidinAgencyDec) ?? 0,
           ],
         },
       ],
@@ -439,18 +429,18 @@ export class AgentDashboardComponent implements OnInit {
           label: "",
           backgroundColor: ["#0075B7"],
           data: [
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryJan ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryFeb ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryMar ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryApr ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryMay ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryJun ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryJul ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryAug ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQuerySep ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryOct ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryNov ?? 0),
-            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryDec ?? 0),
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryJan) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryFeb) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryMar) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryApr) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryMay) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryJun) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryJul) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryAug) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQuerySep) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryOct) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryNov) ?? 0,
+            parseInt(agentDashBoardDAta?.agentTotalSubmitaQueryDec) ?? 0,
           ],
         },
       ],
