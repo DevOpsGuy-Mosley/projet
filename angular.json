@@ -64,7 +64,12 @@
                 },
                 "fonts": true
               },
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
               "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
               "buildOptimizer": true,
               "budgets": [
                 {
@@ -83,8 +88,7 @@
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.ts"
                 }
-              ],
-              "outputHashing": "all"
+              ]
             },
             "staging": {
               "optimization": {
@@ -95,7 +99,12 @@
                 },
                 "fonts": true
               },
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
               "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
               "buildOptimizer": true,
               "budgets": [
                 {
@@ -114,8 +123,7 @@
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.staging.ts"
                 }
-              ],
-              "outputHashing": "all"
+              ]
             },
             "development": {
               "aot": false,
