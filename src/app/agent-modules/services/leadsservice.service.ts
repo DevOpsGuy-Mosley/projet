@@ -42,18 +42,6 @@ export class LeadsserviceService {
       .pipe(map((response) => response));
   }
 
-  getLeadByEmail(email: string) {
-    return this.apiService
-      ._get<GetAllleadResp>(`${this.customerEndpoint}/GetAllLeads`)
-      .pipe(
-        map((response) =>
-          response.leadDetailslist.find(
-            (lead: LeadsModels) => lead.emailID === email,
-          ),
-        ),
-      );
-  }
-
   AddLeads(vlue: AddleadInfo) {
     const urls = environment.serverUrl + "api/customer/AddLeads";
     const response = this.http.post<AddleadResp>(urls, vlue);
@@ -147,9 +135,15 @@ export class LeadsserviceService {
       ._get<string>(`${this.customerEndpoint}/IsLeadExist`, option)
       .pipe(
         map((response) => {
-          console.log("response", response);
           return response;
         }),
       );
+  }
+
+  getLeadByEmail(email: string) {
+    const option = new HttpParams().set("email", email);
+    return this.apiService
+      ._get<LeadsModels>(`${this.customerEndpoint}/GetLeadDetails`, option)
+      .pipe(map((response) => response));
   }
 }

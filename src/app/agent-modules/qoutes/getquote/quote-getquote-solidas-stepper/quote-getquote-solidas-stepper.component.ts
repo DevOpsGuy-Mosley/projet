@@ -159,6 +159,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
   customer: CustomerInfos;
   quoteSolidasForm: FormGroup;
+  isCustomerExist = false;
 
   constructor(
     private dialog: MatDialog,
@@ -178,9 +179,6 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     this.translationService.handleTranslation();
     this.getCustomerSubscript();
     this.onSelecteSubscriber();
-    // const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-    //   width: "50%",
-    // });
   }
 
   getCustomerSubscript() {
@@ -232,34 +230,32 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   }
 
   aftersubmit(isSaved: boolean) {
-    if (isSaved && this.isAlreadyCustomer()) {
-      this.onView();
-      setTimeout(() => {
-        this.myStepper.selectedIndex = 2;
-      }, 1);
-    } else {
-      const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-        width: "50%",
-      });
+    this.checkedCustomerExist(this.customer.emailID);
+  }
 
-      dialogRef?.afterClosed().subscribe(() => {
+  checkedCustomerExist(email: string) {
+    this.customerServiceService.uniqueCustomerEmailValidators(email).subscribe({
+      next: () => {
+        const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
+          data: { email: email },
+          width: "50%",
+          disableClose: true,
+        });
+
+        dialogRef?.afterClosed().subscribe(() => {
+          this.onView();
+          setTimeout(() => {
+            this.myStepper.selectedIndex = 2;
+          }, 1);
+        });
+      },
+      error: (err) => {
         this.onView();
         setTimeout(() => {
           this.myStepper.selectedIndex = 2;
         }, 1);
-      });
-    }
-  }
-
-  isAlreadyCustomer() {
-    let status = false;
-    this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer.emailID)
-      .subscribe((value: any) => {
-        console.log("value", value);
-        status = value.status;
-      });
-    return status;
+      },
+    });
   }
 
   onView() {

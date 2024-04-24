@@ -1,12 +1,15 @@
+import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { UserModule } from "&app/@shares";
 import { CstmzoneCustomerdtlsAddcustComponent } from "&app/agent-modules/customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
 import { LeadsModels } from "&app/agent-modules/models";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
-import { Component, OnInit } from "@angular/core";
+import { DatePipe } from "@angular/common";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-edit-lead-to-customer",
@@ -16,38 +19,51 @@ import { MatDialogRef } from "@angular/material/dialog";
 export class EditLeadToCustomerComponent implements OnInit {
   newCustomerForm: FormGroup;
   lead: LeadsModels;
+  currentUser: UserModule;
   constructor(
     private formBuilder: FormBuilder,
     private leadService: LeadsserviceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private customerService: CustomerServiceService,
     public dialogRef: MatDialogRef<unknown>,
+    private datepipe: DatePipe,
+    private userService: UserService,
+    @Inject(MAT_DIALOG_DATA) public data: { email: string },
   ) {}
 
   ngOnInit(): void {
+    this.currentUser = this.userService.getUserInfos();
     this.handleForm();
-    this.getCustomerByEmail();
-    this.handleDefaultFormsValue();
+    this.getLeadByEmail();
+
+    console.log("data", this.data);
   }
 
-  getCustomerByEmail() {
-    this.leadService.getLeadByEmail("ange@gmail.com").subscribe((data) => {
+  getLeadByEmail() {
+    this.leadService.getLeadByEmail(this.data.email).subscribe((data) => {
       console.log("customer by email data", data);
-      this.lead = data as LeadsModels;
+      this.lead = data;
+      this.handleDefaultFormsValue();
     });
   }
 
   handleDefaultFormsValue() {
+    console.log("lead", this.lead);
+    const dateofBirth = this.datepipe.transform(
+      this.lead?.dob ?? "",
+      "yyyy-MM-dd",
+    );
+
     this.newCustomerForm.patchValue({
-      firstname: this.lead.firstName,
-      lastname: this.lead.lastName,
-      birthdate: this.lead.dob,
-      phone: this.lead.phoneNumber,
-      email: this.lead.emailID,
-      matrimonialstatus: this.lead.maritalStatus,
-      gender: this.lead.sex,
-      agentCode: "",
-      profession: this.lead.productInterested,
+      firstname: this.lead?.firstName ?? "",
+      lastname: this.lead?.lastName ?? "",
+      birthdate: dateofBirth ?? "",
+      phone: this.lead?.phoneNumber ?? "",
+      email: this.lead?.emailID ?? "",
+      matrimonialstatus: this.lead?.maritalStatus ?? "",
+      gender: this.lead?.sex ?? "",
+      agentCode: this.currentUser.codedp ?? "",
+      profession: this.lead?.productInterested ?? "",
       employer: "",
       rib: "",
     });
@@ -55,6 +71,10 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
+    console.log("formValue", formValue);
+    formValue.birthdate =
+      this.datepipe.transform(formValue.birthdate, "yyyy-MM-dd") || "";
+
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
         this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
@@ -63,7 +83,9 @@ export class EditLeadToCustomerComponent implements OnInit {
     });
   }
 
-  onCancel() {}
+  onCancel() {
+    this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+  }
 
   get emailErrors() {
     const field = this.newCustomerForm.get("email");

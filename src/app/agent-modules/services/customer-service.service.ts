@@ -124,10 +124,7 @@ export class CustomerServiceService {
   uniqueCustomerEmailValidators(email: string) {
     const option = new HttpParams().set("email", email);
     return this.apiService
-      ._get<string>(
-        `${this.customerEndpoint}/agent-space/check-customer`,
-        option,
-      )
+      ._get<string>(`${this.customerEndpoint}/IsCustomerExist`, option)
       .pipe(map((response) => response));
   }
 }

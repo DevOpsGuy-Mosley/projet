@@ -172,34 +172,23 @@ export class QuoteGetquoteSolidasViewquoteComponent {
       this.lifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID ?? "";
 
-    const isLead =
-      this.customerShareService.souscriberTypeSelected ===
-      this.souscriberType.LEAD;
-    if (isLead) {
-      console.log("  this.souscriberType.LEAD", this.souscriberType.LEAD);
-
-      this.dialog.open(EditLeadToCustomerComponent, {
-        width: "100%",
-      });
-    } else {
-      (
-        await this.lifequotecalcservice.LifeQuoteCalcSave(
-          this.saveLifeQuoteValuesReq,
-        )
-      ).subscribe(async (data) => {
-        this.isSubmitedLoading = false;
-        this.saveLifeQuoteValuesResp = data;
-        if (this.saveLifeQuoteValuesResp.apiStatus) {
-          this.customerShareService.setCustomer({
-            emailID: "",
-            firstName: "",
-            lastName: "",
-            phoneNumber: "",
-            dateofBirth: "",
-          });
-          this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-        }
-      });
-    }
+    (
+      await this.lifequotecalcservice.LifeQuoteCalcSave(
+        this.saveLifeQuoteValuesReq,
+      )
+    ).subscribe(async (data) => {
+      this.isSubmitedLoading = false;
+      this.saveLifeQuoteValuesResp = data;
+      if (this.saveLifeQuoteValuesResp.apiStatus) {
+        this.customerShareService.setCustomer({
+          emailID: "",
+          firstName: "",
+          lastName: "",
+          phoneNumber: "",
+          dateofBirth: "",
+        });
+        this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+      }
+    });
   }
 }

@@ -63,6 +63,7 @@ export interface LeadsModels {
   timeforContact: string;
   title: string;
 }
+
 export interface AddleadResp {
   apistatus: boolean;
   apiErrorDtls: Errors;
