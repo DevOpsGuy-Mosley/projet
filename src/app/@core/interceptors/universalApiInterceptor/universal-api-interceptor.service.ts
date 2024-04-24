@@ -12,7 +12,6 @@ import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
 import { AuthService } from "&app/Service/auth.service";
 import { Router } from "@angular/router";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
-import cryptoJs from "crypto-js";
 
 @Injectable({
   providedIn: "root",
@@ -156,29 +155,5 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       title: `Erreur: ${error.status}`,
       type: "warning",
     });
-  }
-
-  encrypt(msg: string, pass: string): string {
-    // random salt for derivation
-    const keySize = 256;
-    const salt = cryptoJs.lib.WordArray.random(16);
-    // well known algorithm to generate key
-    const key = cryptoJs.PBKDF2(pass, salt, {
-      keySize: keySize / 32,
-      iterations: 100,
-    });
-    // random IV
-    const iv = cryptoJs.lib.WordArray.random(128 / 8);
-    // specify everything explicitly
-    const encrypted = cryptoJs.AES.encrypt(msg, key, {
-      iv: iv,
-      padding: cryptoJs.pad.Pkcs7,
-      mode: cryptoJs.mode.CBC,
-    });
-    // combine everything together in base64 string
-    const result = cryptoJs.enc.Base64.stringify(
-      salt.concat(iv).concat(encrypted.ciphertext),
-    );
-    return result;
   }
 }

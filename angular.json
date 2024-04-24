@@ -56,8 +56,16 @@
           },
           "configurations": {
             "production": {
-              "aot": false,
-              "buildOptimizer": false,
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
+              "aot": true,
+              "buildOptimizer": true,
               "budgets": [
                 {
                   "type": "initial",
@@ -79,8 +87,16 @@
               "outputHashing": "all"
             },
             "staging": {
-              "aot": false,
-              "buildOptimizer": false,
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
+              "aot": true,
+              "buildOptimizer": true,
               "budgets": [
                 {
                   "type": "initial",
