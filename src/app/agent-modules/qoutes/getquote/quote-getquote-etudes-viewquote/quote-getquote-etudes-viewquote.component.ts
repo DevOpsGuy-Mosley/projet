@@ -17,6 +17,8 @@ import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequo
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import { MatDialog } from "@angular/material/dialog";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 
 @Component({
   selector: "app-quote-getquote-etudes-viewquote",
@@ -184,6 +186,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
     private lifequotecalcservice: LifequotecalcServiceService,
     private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
+    private customerServiceService: CustomerServiceService,
   ) {}
 
   onView() {
@@ -699,7 +702,24 @@ export class QuoteGetquoteEtudesViewquoteComponent {
     }, 1);
   }
 
-  async SaveQuote() {
+  SaveQuote() {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          this.dialog.open(EditLeadToCustomerComponent, {
+            data: { email: this.customer.emailID },
+            width: "50%",
+            disableClose: true,
+          });
+        },
+        error: (err) => {
+          this.lifeQuoteCalcSave();
+        },
+      });
+  }
+
+  async lifeQuoteCalcSave() {
     this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
       (await this.lifequotecalcservice?.getEtudesSubDetails()) as LifeQuoteCalcResponseValues;

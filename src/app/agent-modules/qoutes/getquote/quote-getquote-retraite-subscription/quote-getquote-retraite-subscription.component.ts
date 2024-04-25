@@ -843,12 +843,12 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
     const dOB: Date = retraiteSubscriptionForms.dobFormControl;
     this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.dOB =
-      this.datepipe.transform(dOB, "dd-MM-yyyy") || "";
+      this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
 
     const contributionStartDate: Date =
       retraiteSubscriptionForms.contrbtndateFormControl;
     this.lifeQuoteCalcRequest.lifeQuoteCalcinputsobj.contributionStartDate =
-      this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
+      this.datepipe.transform(contributionStartDate, "yyyy-MM-dd") || "";
 
     this.lifequotecalcservice
       .LifeQuoteCalc(this.lifeQuoteCalcRequest)

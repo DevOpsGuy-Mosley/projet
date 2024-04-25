@@ -176,10 +176,6 @@ export class QuoteGetquoteSolidasViewquoteComponent {
             width: "50%",
             disableClose: true,
           });
-
-          // dialogRef?.afterClosed().subscribe(() => {
-          //   this.lifeQuoteCalcSave();
-          // });
         },
         error: (err) => {
           this.lifeQuoteCalcSave();

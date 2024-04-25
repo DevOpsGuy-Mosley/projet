@@ -14,6 +14,8 @@ import { Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 
 @Component({
   selector: "app-quote-getquote-apa-viewquote",
@@ -82,6 +84,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     private customerShareService: CustomerShareService,
     private userService: UserService,
     private dialog: MatDialog,
+    private customerServiceService: CustomerServiceService,
   ) {}
 
   ngOnInit() {
@@ -191,6 +194,23 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail =
       this.customer.emailID || "";
 
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          this.dialog.open(EditLeadToCustomerComponent, {
+            data: { email: this.customer.emailID },
+            width: "50%",
+            disableClose: true,
+          });
+        },
+        error: (err) => {
+          this.NonLifeQuoteCalcApaSave();
+        },
+      });
+  }
+
+  NonLifeQuoteCalcApaSave() {
     this.nonlifeapaservice
       .NonLifeQuoteCalcApaSave(this.saveApaQuoteCalcValuesReq)
       .subscribe((data) => {

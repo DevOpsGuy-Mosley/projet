@@ -30,6 +30,8 @@ import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { DatePipe } from "@angular/common";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -333,6 +335,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
     private datePipe: DatePipe,
+    private customerServiceService: CustomerServiceService,
   ) {}
 
   ngOnInit() {
@@ -623,7 +626,24 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
     return 0;
   }
 
-  async saveQuote() {
+  saveQuote() {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          this.dialog.open(EditLeadToCustomerComponent, {
+            data: { email: this.customer.emailID },
+            width: "50%",
+            disableClose: true,
+          });
+        },
+        error: (err) => {
+          this.autoQuoteSave();
+        },
+      });
+  }
+
+  async autoQuoteSave() {
     this.isSubmitedLoading = true;
     if (this.autoCalculation) {
       this.saveMotorQutationReq.underwriterMotorObj = this.underwriterMotor;
@@ -661,8 +681,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
       this.saveMotorQutationReq.selectedGaranties.fire =
         this.TotalValuseSlected.totalFireChecked;
 
-      this.saveMotorQutationReq.customerEmail =
-        this.datePipe.transform(this.customer.emailID, "dd-MM-yyyy") || "";
+      this.saveMotorQutationReq.customerEmail = this.customer.emailID;
       this.QuoteCalcAutoService.AutoQuoteSave(
         this.saveMotorQutationReq,
       ).subscribe({

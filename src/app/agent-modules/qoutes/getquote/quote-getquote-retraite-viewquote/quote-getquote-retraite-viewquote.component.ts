@@ -9,12 +9,15 @@ import {
   SaveLifeQuoteValuesResp,
 } from "&app/agent-modules/models/LifeQuoteCalcDS";
 import { Errors, Gender } from "&app/agent-modules/models/commonDS";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
+import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-getquote-retraite-viewquote",
@@ -162,6 +165,8 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
     private customerShareService: CustomerShareService,
     private messageService: MessageService,
     private router: Router,
+    private customerServiceService: CustomerServiceService,
+    private dialog: MatDialog,
   ) {}
 
   onView() {
@@ -574,6 +579,23 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
   }
 
   SaveQuote() {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          this.dialog.open(EditLeadToCustomerComponent, {
+            data: { email: this.customer.emailID },
+            width: "50%",
+            disableClose: true,
+          });
+        },
+        error: (err) => {
+          this.lifeQuoteCalcSave();
+        },
+      });
+  }
+
+  lifeQuoteCalcSave() {
     this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
       this.lifequotecalcservice.getRetraiteSubDetails() as LifeQuoteCalcResponseValues;

@@ -20,9 +20,6 @@ import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequo
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
-import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
-import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
-import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { FormattedDateService } from "&app/@core/services/get-formatted-date.service";
 
 @Component({

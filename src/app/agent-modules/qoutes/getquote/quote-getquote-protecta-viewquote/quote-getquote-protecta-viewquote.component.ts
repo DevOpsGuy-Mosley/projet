@@ -14,6 +14,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import { MatDialog } from "@angular/material/dialog";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 
 @Component({
   selector: "app-quote-getquote-protecta-viewquote",
@@ -96,6 +98,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
+    private customerServiceService: CustomerServiceService,
   ) {}
 
   ngOnInit() {
@@ -195,6 +198,23 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       this.lifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID;
 
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          this.dialog.open(EditLeadToCustomerComponent, {
+            data: { email: this.customer.emailID },
+            width: "50%",
+            disableClose: true,
+          });
+        },
+        error: (err) => {
+          this.lifeQuoteCalcProtSave();
+        },
+      });
+  }
+
+  lifeQuoteCalcProtSave() {
     this.lifequotecalcprotservice
       .LifeQuoteCalcProtSave(this.saveProtectaQuoteValuesReq)
       .subscribe({
