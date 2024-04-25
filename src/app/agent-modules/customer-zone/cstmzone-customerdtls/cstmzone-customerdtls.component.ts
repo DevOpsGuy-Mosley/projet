@@ -25,6 +25,7 @@ import { CountryModel } from "&app/agent-modules/models/country.model";
 import { CustomerTransferComponent } from "../customer-transfer/customer-transfer.component";
 import { DatePipe } from "@angular/common";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { CstmzoneCustomerdtlsViewpopupComponent } from "../cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
 
 @Component({
   selector: "app-cstmzone-customerdtls",
@@ -118,7 +119,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   onEditeCustomer(customerData?: CustomerDetails) {
     let dialogRef: MatDialogRef<unknown>;
     if (customerData?.idDiapazon) {
-      dialogRef = this.dialog.open(CstmzoneCustomerdtlsAddcustComponent, {
+      dialogRef = this.dialog.open(CstmzoneCustomerdtlsViewpopupComponent, {
         data: customerData,
       });
     } else {
@@ -126,7 +127,6 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     }
 
     dialogRef.afterClosed().subscribe(() => {
-      console.log("afte close edit dialogue");
       this.getCustomer();
     });
   }

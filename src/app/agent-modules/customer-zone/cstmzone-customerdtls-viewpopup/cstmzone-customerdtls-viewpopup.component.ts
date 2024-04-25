@@ -1,10 +1,15 @@
+import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
+import { UserModule } from "&app/@shares";
+import {
+  Customer,
+  CustomerDetails,
+} from "&app/agent-modules/models/AgentPoliciesDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-cstmzone-customerdtls-viewpopup",
@@ -17,13 +22,16 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   idDiapazon = "";
   isSubmitedLoading = false;
   viewCustomerForm: FormGroup;
+  currentUser: UserModule;
 
   constructor(
     private CustomerService: CustomerServiceService,
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
     public datepipe: DatePipe,
+    private userService: UserService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
+    @Inject(MAT_DIALOG_DATA) public customerData: Customer,
   ) {
     this.handleViewCustomerForm();
   }
@@ -31,18 +39,38 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   ngOnInit() {
     this.idDiapazon = this.CustomerService.getId();
     this.customerlist = this.CustomerService.getCustomerList();
+    this.currentUser = this.userService.getUserInfos();
+    this.handleInitialeValue();
+  }
 
-    this.customerlist.forEach((element) => {
-      if (element.idDiapazon == this.idDiapazon) {
-        this.viewCustomerForm.patchValue({
-          firstname: element.firstname,
-          lastname: element.lastname,
-          gender: element.gender,
-          phone: element.phone,
-          email: element.email,
-          birthdate: element.birthdate,
-        });
-      }
+  handleInitialeValue() {
+    const matrimonialstatus =
+      this.customerData.matrimonialstatus === "Célibataire"
+        ? "Single"
+        : this.customerData.matrimonialstatus === "Marié(e)"
+          ? "Married"
+          : this.customerData.matrimonialstatus === "Divorcé(e)"
+            ? "Divorced"
+            : this.customerData.matrimonialstatus;
+
+    this.viewCustomerForm.patchValue({
+      firstname: this.customerData.firstname ?? "",
+      lastname: this.customerData.lastname ?? "",
+      birthdate: this.customerData.birthdate ?? "",
+      birthplace: this.customerData.birthplace ?? "",
+      phone: this.customerData.phone ?? "",
+      email: this.customerData.email ?? "",
+      matrimonialstatus: matrimonialstatus,
+      idCardType: this.customerData.idCardType ?? "",
+      idNumber: this.customerData.idNumber ?? "",
+      gender: this.customerData.gender ?? "",
+      agentCode: this.currentUser.codedp,
+      address: this.customerData.address ?? "",
+      postalAddress: this.customerData.postalAddress ?? "",
+      accountNumber: this.customerData.accountNumber ?? "",
+      profession: this.customerData.profession ?? "",
+      employer: this.customerData.employer ?? "",
+      rib: this.customerData.rib ?? "",
     });
   }
 
@@ -52,22 +80,48 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
 
   handleSubmit() {
     this.isSubmitedLoading = true;
-    this.CustomerService.updateCustomer(this.viewCustomerForm.value).subscribe(
-      () => {
+    this.CustomerService.updateCustomer(this.viewCustomerForm.value).subscribe({
+      next: () => {
         this.isSubmitedLoading = false;
         this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
       },
-    );
+      error: () => {
+        this.isSubmitedLoading = false;
+      },
+    });
+  }
+
+  get emailErrors() {
+    const field = this.viewCustomerForm.get("email");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "email_required";
+      } else if (field.errors?.["email"]) {
+        return "emailvalide_warning";
+      }
+    }
+    return;
   }
 
   handleViewCustomerForm() {
     this.viewCustomerForm = this.formBuilder.group({
       firstname: ["", Validators.required],
       lastname: ["", Validators.required],
-      gender: ["", Validators.required],
       birthdate: ["", Validators.required],
+      birthplace: ["", Validators.required],
       phone: ["", Validators.required],
       email: ["", [Validators.required, Validators.email]],
+      matrimonialstatus: ["", Validators.required],
+      idCardType: ["", Validators.required],
+      idNumber: ["", Validators.required],
+      gender: ["", Validators.required],
+      address: [""],
+      postalAddress: [""],
+      accountNumber: [0],
+      agentCode: [""],
+      profession: [""],
+      employer: [""],
+      rib: [""],
     });
   }
 }
