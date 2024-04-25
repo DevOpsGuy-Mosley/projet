@@ -50,6 +50,7 @@
           autocomplete="off"
           [matDatepicker]="pickerdob"
           formControlName="birthdate"
+          readonly
           [max]="validateDateOfBirthService.dateOfBirthMax()"
           (ngModelChange)="
             validateDateOfBirthService.handleAgeValidations(

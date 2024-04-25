@@ -16,6 +16,7 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { MatDialog } from "@angular/material/dialog";
 import { SouscriberType } from "&app/agent-modules/models";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-viewquote",
@@ -162,9 +163,31 @@ export class QuoteGetquoteSolidasViewquoteComponent {
     private lifequotecalcservice: LifequotecalcServiceService,
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
+    private customerServiceService: CustomerServiceService,
   ) {}
 
-  async SaveQuote() {
+  SaveQuote() {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          this.dialog.open(EditLeadToCustomerComponent, {
+            data: { email: this.customer.emailID },
+            width: "50%",
+            disableClose: true,
+          });
+
+          // dialogRef?.afterClosed().subscribe(() => {
+          //   this.lifeQuoteCalcSave();
+          // });
+        },
+        error: (err) => {
+          this.lifeQuoteCalcSave();
+        },
+      });
+  }
+
+  async lifeQuoteCalcSave() {
     this.isSubmitedLoading = true;
     this.lifeQuoteCalcResponseValues =
       (await this.lifequotecalcservice.getSolidasSubDetails()) as LifeQuoteCalcResponseValues;

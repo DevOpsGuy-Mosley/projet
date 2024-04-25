@@ -1,3 +1,4 @@
+import { FormattedDateService } from "&app/@core/services/get-formatted-date.service";
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { UserModule } from "&app/@shares";
@@ -28,6 +29,7 @@ export class EditLeadToCustomerComponent implements OnInit {
     public dialogRef: MatDialogRef<unknown>,
     private datepipe: DatePipe,
     private userService: UserService,
+    private formattedDateService: FormattedDateService,
     @Inject(MAT_DIALOG_DATA) public data: { email: string },
   ) {}
 
@@ -49,9 +51,8 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   handleDefaultFormsValue() {
     console.log("lead", this.lead);
-    const dateofBirth = this.datepipe.transform(
-      this.lead?.dob ?? "",
-      "yyyy-MM-dd",
+    const dateofBirth = this.formattedDateService.getFormattedDate(
+      this.lead?.dob,
     );
 
     this.newCustomerForm.patchValue({
@@ -71,9 +72,9 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
-    console.log("formValue", formValue);
-    formValue.birthdate =
-      this.datepipe.transform(formValue.birthdate, "yyyy-MM-dd") || "";
+    formValue.birthdate = this.formattedDateService.getFormattedDate(
+      formValue.birthdate,
+    );
 
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {

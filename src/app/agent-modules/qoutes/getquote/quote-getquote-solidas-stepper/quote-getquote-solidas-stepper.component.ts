@@ -23,6 +23,7 @@ import { formatWord } from "&app/@core/utils/format-words";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
+import { FormattedDateService } from "&app/@core/services/get-formatted-date.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -169,8 +170,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
     private translationService: TranslationService,
-    private commonService: CommonService,
-    private customerServiceService: CustomerServiceService,
+    private formattedDateService: FormattedDateService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -190,21 +190,13 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   }
 
   initialiseFormValues() {
-    let dateofBirth: Date | string;
-    if (typeof this.customer.dateofBirth === "string") {
-      dateofBirth = this.commonService.stringToDate(
-        this.customer?.dateofBirth,
-        "dd-MM-yyyy",
-        "-",
-      );
-    } else {
-      dateofBirth = this.customer?.dateofBirth;
-    }
     const genderFormatted = formatWord(this.customer?.gender ?? "");
-
+    const dobValue = this.formattedDateService.getFormattedDate(
+      this.customer?.dateofBirth,
+    );
     this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
       genderFormControl: genderFormatted,
-      dobFormControl: dateofBirth ?? "",
+      dobFormControl: dobValue ?? "",
     });
   }
 
@@ -230,32 +222,12 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   }
 
   aftersubmit(isSaved: boolean) {
-    this.checkedCustomerExist(this.customer.emailID);
-  }
-
-  checkedCustomerExist(email: string) {
-    this.customerServiceService.uniqueCustomerEmailValidators(email).subscribe({
-      next: () => {
-        const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-          data: { email: email },
-          width: "50%",
-          disableClose: true,
-        });
-
-        dialogRef?.afterClosed().subscribe(() => {
-          this.onView();
-          setTimeout(() => {
-            this.myStepper.selectedIndex = 2;
-          }, 1);
-        });
-      },
-      error: (err) => {
-        this.onView();
-        setTimeout(() => {
-          this.myStepper.selectedIndex = 2;
-        }, 1);
-      },
-    });
+    if (isSaved) {
+      this.onView();
+      setTimeout(() => {
+        this.myStepper.selectedIndex = 2;
+      }, 1);
+    }
   }
 
   onView() {
