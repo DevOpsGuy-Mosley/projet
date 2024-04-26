@@ -1196,5 +1196,6 @@
   "paiement_header": "Paiement",
   "Payment_summary": "Résumé de paiment",
   "payment_methods": "Moyens de paiment",
-  "Lead_to_customer": "Veuillez transformer ce prospect en client , avant la validation"
+  "Lead_to_customer": "Veuillez transformer ce prospect en client , avant la validation",
+  "minimum_duration_contract": "La durée minimale du contrat est de"
 }

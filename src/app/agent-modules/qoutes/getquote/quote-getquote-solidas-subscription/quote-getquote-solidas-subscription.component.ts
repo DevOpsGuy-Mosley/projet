@@ -20,6 +20,7 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { calculateMinAge } from "&app/@core/utils/calculate-min-age";
 
 @Component({
   selector: "app-quote-getquote-solidas-subscription",
@@ -71,6 +72,8 @@ export class QuoteGetquoteSolidasSubscriptionComponent
 
   customerdob = "";
   customdob: string;
+  minactage: number;
+  retage: number;
   dobcustomer = false;
   dobfounddob1formcontrol = false;
 
@@ -360,6 +363,43 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     this.quoteSolidasForm
       ?.get("formSolidasSubscription")
       ?.updateValueAndValidity();
+  }
+
+  dobinput(event: Date) {
+    this.minactage = calculateMinAge(event);
+
+    this.quoteSolidasForm
+      ?.get("formSolidasSubscription")
+      ?.get("contlengthFormControl")
+      ?.setValidators([Validators.min(this.minactage), Validators.required]);
+
+    this.quoteSolidasForm?.get("formSolidasSubscription").patchValue({
+      contlengthFormControl: this.minactage,
+    });
+  }
+
+  durationContractValidation(retage: string) {
+    this.retage = Number(retage);
+    if (this.retage >= this.minactage) {
+      this.quoteSolidasForm
+        ?.get("formSolidasSubscription")
+        ?.get("contlengthFormControl")
+        ?.setValidators([Validators.min(this.minactage), Validators.required]);
+    }
+  }
+
+  get ageFormControlErrors() {
+    const field = this.quoteSolidasForm
+      ?.get("formSolidasSubscription")
+      ?.get("contlengthFormControl");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      const { min, actual } = field.errors.min;
+      if (min > actual) {
+        return "minimum_duration_contract";
+      }
+    }
+    return;
   }
 
   onPolicyChange(value: string) {

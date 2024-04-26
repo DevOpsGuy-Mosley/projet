@@ -75,8 +75,11 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         }
       }),
       catchError((error: HttpErrorResponse) => {
-        const handler = statusHandlers[error.status];
+        const handler =
+          statusHandlers[error.status] ||
+          (() => this.handleDefaultError(error));
         handler(error);
+
         return throwError(() => null);
       }),
       finalize(() => {
@@ -115,6 +118,14 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   private handle504(error: HttpErrorResponse): void {
     this.commonToasterService.showToast({
       messageKey: "504_error_message",
+      title: `Erreur: ${error.status}`,
+      type: "warning",
+    });
+  }
+
+  private handleDefaultError(error: HttpErrorResponse): void {
+    this.commonToasterService.showToast({
+      messageKey: "defaultHttpErrors",
       title: `Erreur: ${error.status}`,
       type: "warning",
     });

@@ -204,7 +204,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
             disableClose: true,
           });
         },
-        error: (err) => {
+        error: () => {
           this.NonLifeQuoteCalcApaSave();
         },
       });

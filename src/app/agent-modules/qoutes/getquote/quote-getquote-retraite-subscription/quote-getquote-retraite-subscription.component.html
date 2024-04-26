@@ -80,13 +80,7 @@
         formControlName="dobFormControl"
         required
         [max]="validateDateOfBirthService.dateOfBirthMax()"
-        (ngModelChange)="
-          validateDateOfBirthService.handleAgeValidations(
-            $event,
-            retraiteSubscriptionForms,
-            'dobFormControl'
-          )
-        " />
+        (ngModelChange)="dobinput($event)" />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
       </mat-datepicker-toggle>
@@ -118,6 +112,10 @@
         placeholder="{{ 'type_here' | translate }}"
         formControlName="ageFormControl"
         (input)="retagevalidation(retage.value)" />
+      <mat-error *ngIf="ageFormControlErrors">
+        {{ ageFormControlErrors | translate }} {{ minactage }}
+        {{ "years" | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field

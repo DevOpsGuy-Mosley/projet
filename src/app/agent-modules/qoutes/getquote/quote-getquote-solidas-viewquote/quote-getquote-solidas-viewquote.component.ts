@@ -177,7 +177,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
             disableClose: true,
           });
         },
-        error: (err) => {
+        error: () => {
           this.lifeQuoteCalcSave();
         },
       });

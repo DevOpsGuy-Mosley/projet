@@ -80,7 +80,10 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
 
   handleSubmit() {
     this.isSubmitedLoading = true;
-    this.CustomerService.updateCustomer(this.viewCustomerForm.value).subscribe({
+    const newCustomerValue = this.viewCustomerForm.value;
+    newCustomerValue.birthdate =
+      this.datepipe.transform(newCustomerValue.birthdate, "yyyy-MM-dd") || "";
+    this.CustomerService.updateCustomer(newCustomerValue).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
         this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);

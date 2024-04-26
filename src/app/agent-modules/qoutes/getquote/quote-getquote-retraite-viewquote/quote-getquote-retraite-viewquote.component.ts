@@ -589,7 +589,7 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
             disableClose: true,
           });
         },
-        error: (err) => {
+        error: () => {
           this.lifeQuoteCalcSave();
         },
       });

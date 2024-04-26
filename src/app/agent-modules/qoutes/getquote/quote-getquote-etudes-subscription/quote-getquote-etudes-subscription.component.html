@@ -133,13 +133,7 @@
           [matDatepicker]="pickerdob"
           formControlName="dobFormControl"
           [max]="validateDateOfBirthService.dateOfBirthMax()"
-          (ngModelChange)="
-            validateDateOfBirthService.handleAgeValidations(
-              $event,
-              subscriptionEtudesForms,
-              'dobFormControl'
-            )
-          " />
+          (ngModelChange)="dobinput($event)" />
 
         <mat-error
           *ngIf="
@@ -163,9 +157,15 @@
           matInput
           type="number"
           min="5"
+          #retage
+          (input)="durationContractValidation(retage.value)"
           placeholder="{{ 'type_here' | translate }}"
           formControlName="contlengthFormControl"
           required />
+        <mat-error *ngIf="ageFormControlErrors">
+          {{ ageFormControlErrors | translate }} {{ minactage }}
+          {{ "years" | translate }}
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field

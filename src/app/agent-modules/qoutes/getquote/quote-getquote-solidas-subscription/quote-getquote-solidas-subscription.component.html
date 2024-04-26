@@ -86,13 +86,7 @@
         formControlName="dobFormControl"
         required
         [max]="validateDateOfBirthService.dateOfBirthMax()"
-        (ngModelChange)="
-          validateDateOfBirthService.handleAgeValidations(
-            $event,
-            solidasSubscriptionforms,
-            'dobFormControl'
-          )
-        " />
+        (ngModelChange)="dobinput($event)" />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
       </mat-datepicker-toggle>
@@ -122,18 +116,13 @@
         matInput
         type="number"
         min="5"
+        #retage
+        (input)="durationContractValidation(retage.value)"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="contlengthFormControl" />
-      <mat-error
-        *ngIf="
-          quoteSolidasForm
-            ?.get('formSolidasSubscription')
-            ?.get('contlengthFormControl')?.touched &&
-          quoteSolidasForm
-            ?.get('formSolidasSubscription')
-            ?.get('contlengthFormControl')?.errors
-        ">
-        {{ "solidas_cont_length_error_msg" | translate }}
+      <mat-error *ngIf="ageFormControlErrors">
+        {{ ageFormControlErrors | translate }} {{ minactage }}
+        {{ "years" | translate }}
       </mat-error>
     </mat-form-field>
 

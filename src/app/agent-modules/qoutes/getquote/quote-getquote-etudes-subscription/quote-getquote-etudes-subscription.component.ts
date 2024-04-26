@@ -1,5 +1,6 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { calculateMinAge } from "&app/@core/utils/calculate-min-age";
 import {
   LifeQuoteCalcinputs,
   LifeQuoteCalcRequest,
@@ -71,8 +72,9 @@ export class QuoteGetquoteEtudesSubscriptionComponent
 
   lifeQuoteCalcResponseValues: LifeQuoteCalcResponseValues;
   dobform: boolean;
-
+  minactage: number;
   dobfounddobformcontrol = false;
+  retage: number;
 
   constructor(
     private CustomerService: CustomerServiceService,
@@ -232,6 +234,41 @@ export class QuoteGetquoteEtudesSubscriptionComponent
 
     const maxDate = new Date();
     this.maxDate1.setFullYear(maxDate.getFullYear() - 18);
+  }
+
+  dobinput(event: Date) {
+    this.minactage = calculateMinAge(event);
+    console.log("minactage", this.minactage);
+
+    this.quoteEtudeForm
+      ?.get("subscriptionEtudesForms")
+      ?.get("contlengthFormControl")
+      ?.setValidators([Validators.min(this.minactage), Validators.required]);
+
+    this.quoteEtudeForm?.get("subscriptionEtudesForms").patchValue({
+      contlengthFormControl: this.minactage,
+    });
+  }
+
+  durationContractValidation(retage: string) {
+    this.retage = Number(retage);
+    if (this.retage >= this.minactage) {
+      this.subscriptionEtudesForms
+        ?.get("subscriptionEtudesForms")
+        ?.get("contlengthFormControl")
+        ?.setValidators([Validators.min(this.minactage), Validators.required]);
+    }
+  }
+
+  get ageFormControlErrors() {
+    const field = this.subscriptionEtudesForms?.get("contlengthFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      const { min, actual } = field.errors.min;
+      if (min > actual) {
+        return "minimum_duration_contract";
+      }
+    }
+    return;
   }
 
   handleSimulationTyepCheckout(value: { value: string }) {

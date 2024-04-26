@@ -141,7 +141,7 @@ export class QuoteGetquoteRetraiteStepperComponent
         genderFormControl: ["", Validators.required],
         initcontrbtnFormControl: ["", Validators.required],
         dobFormControl: ["", Validators.required],
-        ageFormControl: ["60", Validators.required],
+        ageFormControl: ["5", Validators.required],
         exstretFormControl: [""],
         currentcontrbtnFormControl: [""],
         newcontrbtnFormControl: ["10000"],

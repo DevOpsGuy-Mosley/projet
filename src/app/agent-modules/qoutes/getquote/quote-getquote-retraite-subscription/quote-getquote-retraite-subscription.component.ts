@@ -10,7 +10,6 @@ import {
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
-import { MatDatepickerInputEvent } from "@angular/material/datepicker";
 import { QuoteGetquoteRetraiteViewquoteComponent } from "../quote-getquote-retraite-viewquote/quote-getquote-retraite-viewquote.component";
 import {
   LifeQuoteCalcinputs,
@@ -20,6 +19,7 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { calculateMinAge } from "&app/@core/utils/calculate-min-age";
 
 @Component({
   selector: "app-quote-getquote-retraite-subscription",
@@ -525,13 +525,11 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
     }
   }
 
-  dobinput(event: MatDatepickerInputEvent<Date>) {
-    const dob: Date = event.value || new Date();
-    const yearofBirth: number = dob?.getFullYear();
-    const today: number = new Date()?.getFullYear();
-    const actage: number = today - yearofBirth;
-    this.minactage = actage + 5;
-
+  dobinput(event: Date) {
+    this.minactage = calculateMinAge(event);
+    this.quoteRetraiteForm?.get("retraiteSubscriptionForms").patchValue({
+      ageFormControl: this.minactage,
+    });
     if (
       this.retage > this.minactage &&
       this.quotationselection === "1" &&
@@ -758,14 +756,15 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   }
 
   retagevalidation(retage: string) {
-    if (
-      (Number(retage) > this.minactage && this.quotationselection === "1") ||
-      (Number(retage) > this.minactage && this.quotationselection === "2")
-    ) {
+    this.retage = Number(retage);
+    if (this.retage >= this.minactage) {
       this.retageValidated = true;
     } else {
       this.retageValidated = false;
-      alert("Minimum duration of the contract is 5 years");
+      this.quoteRetraiteForm
+        ?.get("retraiteSubscriptionForms")
+        ?.get("ageFormControl")
+        ?.setValidators([Validators.min(this.minactage), Validators.required]);
     }
 
     if (this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.valid) {
@@ -783,6 +782,19 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
           this.subscpnstatus = false;
         }
       });
+  }
+
+  get ageFormControlErrors() {
+    const field = this.quoteRetraiteForm
+      ?.get("retraiteSubscriptionForms")
+      ?.get("ageFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      const { min, actual } = field.errors.min;
+      if (min > actual) {
+        return "minimum_duration_contract";
+      }
+    }
+    return;
   }
 
   onSubmit() {

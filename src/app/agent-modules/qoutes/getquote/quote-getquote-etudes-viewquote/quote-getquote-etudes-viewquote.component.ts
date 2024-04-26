@@ -713,7 +713,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
             disableClose: true,
           });
         },
-        error: (err) => {
+        error: () => {
           this.lifeQuoteCalcSave();
         },
       });

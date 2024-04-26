@@ -637,7 +637,7 @@ export class QuoteGetquoteAutoViewquoteComponent implements OnInit {
             disableClose: true,
           });
         },
-        error: (err) => {
+        error: () => {
           this.autoQuoteSave();
         },
       });
