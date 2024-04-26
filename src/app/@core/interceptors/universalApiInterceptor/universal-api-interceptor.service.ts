@@ -59,11 +59,8 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     source: Observable<HttpEvent<unknown>>,
   ): Observable<HttpEvent<unknown>> {
     const statusHandlers: Record<number, (error: HttpErrorResponse) => void> = {
-      400: (error) => this.handle400(error),
       401: (error) => this.handle401(error),
       403: (error) => this.handle403(error),
-      404: (error) => this.handle404(error),
-      422: (error) => this.handle422(error),
       500: (error) => this.handle500(error),
       504: (error) => this.handle504(error),
     };
@@ -78,24 +75,14 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         }
       }),
       catchError((error: HttpErrorResponse) => {
-        const handler =
-          statusHandlers[error.status] ||
-          (() => this.handleDefaultError(error));
+        const handler = statusHandlers[error.status];
         handler(error);
-        return throwError(() => error);
+        return throwError(() => null);
       }),
       finalize(() => {
         this.loaderSrvice.handleRequestLoading(false);
       }),
     );
-  }
-
-  private handle400(error: HttpErrorResponse): void {
-    this.commonToasterService.showToast({
-      messageKey: "400_error_message",
-      title: `Erreur: ${error.status}`,
-      type: "warning",
-    });
   }
 
   private handle401(error: HttpErrorResponse): void {
@@ -116,22 +103,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     this.authService.logout();
   }
 
-  private handle404(error: HttpErrorResponse): void {
-    this.commonToasterService.showToast({
-      messageKey: "404_error_message",
-      title: `Erreur: ${error.status}`,
-      type: "warning",
-    });
-  }
-
-  private handle422(error: HttpErrorResponse): void {
-    this.commonToasterService.showToast({
-      messageKey: "422_error_message",
-      title: `Erreur: ${error.status}`,
-      type: "warning",
-    });
-  }
-
   private handle500(error: HttpErrorResponse): void {
     this.commonToasterService.showToast({
       messageKey: "500_error_message",
@@ -144,14 +115,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   private handle504(error: HttpErrorResponse): void {
     this.commonToasterService.showToast({
       messageKey: "504_error_message",
-      title: `Erreur: ${error.status}`,
-      type: "warning",
-    });
-  }
-
-  private handleDefaultError(error: HttpErrorResponse): void {
-    this.commonToasterService.showToast({
-      messageKey: "defaultHttpErrors",
       title: `Erreur: ${error.status}`,
       type: "warning",
     });
