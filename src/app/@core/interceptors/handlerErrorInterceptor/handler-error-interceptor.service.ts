@@ -1,4 +1,4 @@
-import { AuthService } from "&app/Service/auth.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
 import {
   HttpErrorResponse,
   HttpEvent,

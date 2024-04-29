@@ -4,7 +4,7 @@ import { AgentDashboardComponent } from "./agent-dashboard.component";
 import { TranslationService } from "&app/@core/utils";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { AuthService } from "&app/Service/auth.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
 import { AgentpoliciesServiceService } from "../services/agentpolicies-service.service";
 import { ChartModule } from "primeng/chart";
 

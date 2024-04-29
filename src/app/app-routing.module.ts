@@ -16,7 +16,7 @@ const routes: Routes = [
       {
         path: "Auth",
         loadChildren: () =>
-          import("./auth/auth.module").then((m) => m.AuthModule),
+          import("./@core/auth/auth.module").then((m) => m.AuthModule),
       },
     ],
   },

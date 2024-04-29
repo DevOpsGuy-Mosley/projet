@@ -1,4 +1,4 @@
-import { Errors } from "../agent-modules/models/commonDS";
+import { Errors } from "../../../agent-modules/models/commonDS";
 
 export interface AgentLoginResp {
   registerd: boolean;

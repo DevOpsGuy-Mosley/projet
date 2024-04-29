@@ -13,7 +13,7 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Subject, switchMap, take, takeUntil } from "rxjs";
-import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 
 @Component({

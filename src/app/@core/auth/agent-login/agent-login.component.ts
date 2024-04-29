@@ -7,8 +7,8 @@ import {
   ContactInfoType,
   ValidateOtpReq,
   ValidateOtpResp,
-} from "../../Model/authModelDS";
-import { AuthService } from "../../Service/auth.service";
+} from "../Model/authModelDS";
+import { AuthService } from "../Service/auth.service";
 import { MessageService } from "primeng/api";
 import { TranslationService } from "src/app/@core/utils";
 

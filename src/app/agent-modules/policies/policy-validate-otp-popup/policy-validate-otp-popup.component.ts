@@ -13,7 +13,7 @@ import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
-import { ValidateOtpResp } from "src/app/Model/authModelDS";
+import { ValidateOtpResp } from "&app/@core/auth/Model/authModelDS";
 
 @Component({
   selector: "app-policy-validate-otp-popup",

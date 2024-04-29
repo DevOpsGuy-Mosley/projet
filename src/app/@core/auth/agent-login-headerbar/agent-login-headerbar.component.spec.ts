@@ -5,7 +5,7 @@ import { TranslationService } from "&app/@core/utils";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NavbarServiceService } from "&app/agent-modules/services/navbar-service.service";
-import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { BreakpointObserver } from "@angular/cdk/layout";
 
 describe("AgentLoginHeaderbarComponent", () => {

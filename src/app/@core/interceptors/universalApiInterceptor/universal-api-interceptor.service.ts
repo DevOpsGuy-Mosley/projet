@@ -8,8 +8,8 @@ import {
 } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable, catchError, finalize, tap, throwError } from "rxjs";
-import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
-import { AuthService } from "&app/Service/auth.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
 import { Router } from "@angular/router";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 

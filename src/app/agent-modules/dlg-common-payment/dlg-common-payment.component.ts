@@ -12,7 +12,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { SycapayPaymentsService } from "&app/@core/services/sycapay-payments.service";
 
-import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { Subject, Subscription } from "rxjs";
 
 @Component({

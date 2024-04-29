@@ -42,7 +42,7 @@ import { RouterModule } from "@angular/router";
 import { TableModule } from "primeng/table";
 import { Error500PagesComponent } from "./components/error500-pages/error500-pages.component";
 import { UniversalApiInterceptorService } from "&app/@core/interceptors/universalApiInterceptor/universal-api-interceptor.service";
-import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { MatChipsModule } from "@angular/material/chips";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { ThousandsSeparatorDirective } from "&app/@core/directives/thousands-separator.directive";

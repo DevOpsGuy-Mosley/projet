@@ -8,7 +8,7 @@ import { QueryServiceService } from "&app/agent-modules/services/query-service.s
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
-import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
+import { RepresentativeAgentDto } from "&app/@core/auth/Model/authModelDS";
 
 @Component({
   selector: "app-cstmzone-cstmqueries-view",

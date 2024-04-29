@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { NavbarComponent } from "./navbar.component";
-import { AuthService } from "&app/Service/auth.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
 import { NavbarServiceService } from "../services/navbar-service.service";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";

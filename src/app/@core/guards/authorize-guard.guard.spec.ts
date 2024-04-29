@@ -1,8 +1,8 @@
 import { TestBed } from "@angular/core/testing";
 
 import { AuthorizeGuardGuard } from "./authorize-guard.guard";
-import { AuthService } from "&app/Service/auth.service";
-import { MockAuthService } from "&app/Service/mock-auth.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
+import { MockAuthService } from "&app/@core/auth/Service/mock-auth.service";
 import { RouterTestingModule } from "@angular/router/testing";
 
 describe("AuthorizeGuardGuard", () => {

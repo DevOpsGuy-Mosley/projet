@@ -10,13 +10,13 @@ import { NavigationEnd, Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 import { MenuItem } from "primeng/api";
 import { filter } from "rxjs";
-import { BasicLoaderService } from "src/app/interceptor/basic-loader.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { NavbarServiceService } from "../services/navbar-service.service";
 import { UserModule } from "&app/@shares";
 import { Language } from "../models/user.models";
 import { TokenStorageService } from "&app/@core/services";
 import { UserService } from "&app/@core/services/user-service";
-import { AuthService } from "&app/Service/auth.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
 
 @Component({
   selector: "app-headerbar",

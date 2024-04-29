@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
-import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
+import { RepresentativeAgentDto } from "&app/@core/auth/Model/authModelDS";
 import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
 import { QuoteMngquoteBuyBenfdtlsComponent } from "../quote-mngquote-buy-benfdtls/quote-mngquote-buy-benfdtls.component";
 import { QuoteMngquoteBuyContinfoComponent } from "../quote-mngquote-buy-continfo/quote-mngquote-buy-continfo.component";

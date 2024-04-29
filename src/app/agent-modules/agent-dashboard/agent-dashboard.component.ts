@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { Subscription } from "rxjs";
-import { AuthService } from "src/app/Service/auth.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
 import {
   AgentDashBoardReq,
   AgentDashBoardResp,

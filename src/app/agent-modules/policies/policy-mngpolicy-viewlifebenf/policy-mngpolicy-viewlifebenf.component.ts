@@ -7,7 +7,7 @@ import {
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
-import { RepresentativeAgentDto } from "src/app/Model/authModelDS";
+import { RepresentativeAgentDto } from "&app/@core/auth/Model/authModelDS";
 import { PolicyMngpolicyViewlifebenfAddpopupComponent } from "../policy-mngpolicy-viewlifebenf-addpopup/policy-mngpolicy-viewlifebenf-addpopup.component";
 import { PolicyMngpolicyViewlifebenfEditpopupComponent } from "../policy-mngpolicy-viewlifebenf-editpopup/policy-mngpolicy-viewlifebenf-editpopup.component";
 import {

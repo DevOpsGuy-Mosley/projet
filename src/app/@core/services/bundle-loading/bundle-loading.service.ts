@@ -1,4 +1,4 @@
-import { BasicLoaderService } from "&app/interceptor/basic-loader.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { Injectable } from "@angular/core";
 import {
   NavigationCancel,

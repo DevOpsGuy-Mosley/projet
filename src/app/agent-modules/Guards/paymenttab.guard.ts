@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { CanActivate, UrlTree } from "@angular/router";
 import { Observable } from "rxjs";
-import { AuthService } from "src/app/Service/auth.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
 
 @Injectable({
   providedIn: "root",

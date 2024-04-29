@@ -9,7 +9,7 @@ import {
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { SelectValues } from "src/app/Model/authModelDS";
+import { SelectValues } from "&app/@core/auth/Model/authModelDS";
 
 @Component({
   selector: "app-quote-mngquote-buy-prsnlinfo",

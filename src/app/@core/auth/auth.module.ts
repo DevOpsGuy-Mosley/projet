@@ -19,9 +19,9 @@ import { MatSelectModule } from "@angular/material/select";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { BreadcrumbModule } from "primeng/breadcrumb";
 import { ToastModule } from "primeng/toast";
-import { HttpLoaderFactory } from "../app.module";
-import { TokenStorageService } from "../@core/services/token-service/token-storage.service";
-import { TranslationService } from "../@core/utils";
+import { HttpLoaderFactory } from "../../app.module";
+import { TokenStorageService } from "../services/token-service/token-storage.service";
+import { TranslationService } from "../utils";
 import { CookieService } from "ngx-cookie-service";
 
 @NgModule({

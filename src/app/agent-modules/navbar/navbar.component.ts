@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { AuthService } from "src/app/Service/auth.service";
+import { AuthService } from "&app/@core/auth/Service/auth.service";
 import { NavbarServiceService } from "../services/navbar-service.service";
 
 @Component({

@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { ValidateOtpResp } from "src/app/Model/authModelDS";
+import { ValidateOtpResp } from "&app/@core/auth/Model/authModelDS";
 import {
   AgentDashBoardReq,
   AgentDashBoardResp,

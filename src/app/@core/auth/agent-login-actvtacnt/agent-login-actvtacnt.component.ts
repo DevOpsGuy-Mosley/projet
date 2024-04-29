@@ -9,8 +9,8 @@ import {
   ContactInfoType,
   ValidateOtpReq,
   ValidateOtpResp,
-} from "../../Model/authModelDS";
-import { AuthService } from "../../Service/auth.service";
+} from "../Model/authModelDS";
+import { AuthService } from "../Service/auth.service";
 import { TranslationService } from "src/app/@core/utils";
 
 @Component({

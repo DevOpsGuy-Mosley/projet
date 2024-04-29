@@ -3,7 +3,7 @@ import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
-import { ValidateOtpResp } from "src/app/Model/authModelDS";
+import { ValidateOtpResp } from "&app/@core/auth/Model/authModelDS";
 import {
   CustomerDetails,
   GetagentPolicyReq,

@@ -1,7 +1,7 @@
 import { BreakpointObserver } from "@angular/cdk/layout";
 import { AfterViewInit, Component, OnInit } from "@angular/core";
-import { NavbarServiceService } from "../../agent-modules/services/navbar-service.service";
-import { BasicLoaderService } from "../../interceptor/basic-loader.service";
+import { NavbarServiceService } from "../../../agent-modules/services/navbar-service.service";
+import { BasicLoaderService } from "../../../@shares/services/basic-loaders/basic-loader.service";
 import { TranslationService } from "src/app/@core/utils";
 
 @Component({

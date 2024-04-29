@@ -14,7 +14,7 @@ import { BreadcrumbModule } from "primeng/breadcrumb";
 
 import "@angular/common/locales/global/fr";
 import { AgentModulesModule } from "./agent-modules/agent-modules.module";
-import { AuthModule } from "./auth/auth.module";
+import { AuthModule } from "./@core/auth/auth.module";
 import { ToastrModule } from "ngx-toastr";
 import { SharedModule } from "./@shares/share.module";
 
