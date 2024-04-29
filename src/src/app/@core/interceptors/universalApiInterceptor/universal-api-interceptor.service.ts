@@ -75,7 +75,9 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         }
       }),
       catchError((error: HttpErrorResponse) => {
-        const handler = statusHandlers[error.status];
+        const handler =
+          statusHandlers[error.status] ||
+          (() => this.handleDefaultError(error));
         handler(error);
 
         return throwError(() => null);
