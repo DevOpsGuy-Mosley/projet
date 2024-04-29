@@ -60,7 +60,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     const statusHandlers: Record<number, (error: HttpErrorResponse) => void> = {
       401: (error) => this.handle401(error),
-      403: (error) => this.handle403(error),
+      // 403: (error) => this.handle403(error),
       500: (error) => this.handle500(error),
       504: (error) => this.handle504(error),
     };
@@ -75,9 +75,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
         }
       }),
       catchError((error: HttpErrorResponse) => {
-        const handler =
-          statusHandlers[error.status] ||
-          (() => this.handleDefaultError(error));
+        const handler = statusHandlers[error.status];
         handler(error);
 
         return throwError(() => null);
