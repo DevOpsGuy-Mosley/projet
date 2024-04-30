@@ -78,7 +78,7 @@ export class QuoteBuyServiceService {
     return this.PurchasePolicyDetailsResp;
   }
 
-  GetSycapaycontent(
+  saveBeforePayment(
     value: GetSycapaycontentAoutoNonLifReq | SycapaycontentDTO,
   ) {
     return this.apiService
@@ -115,7 +115,7 @@ export class QuoteBuyServiceService {
   BuyLife(values: BuyPolicyContractLife) {
     return this.apiService
       ._post<BuyPolicyContractLife, GetPolicyContractNoResp>(
-        `${this.subscriptionEnpoint}/GetPolicyContractnoLife`,
+        `${this.subscriptionEnpoint}/SaveBeforePayment`,
         values,
       )
       .pipe(

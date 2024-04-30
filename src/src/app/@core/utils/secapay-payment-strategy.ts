@@ -14,7 +14,7 @@ export class SecapayPaymentStrategy implements PaymentStrategy {
   ) {}
   processPayment(secapayData: SycapaycontentDTO): void {
     this.quoteBuyServiceService
-      .GetSycapaycontent(secapayData)
+      .saveBeforePayment(secapayData)
       .subscribe((data) => {
         if (data.apiStatus) {
           this.dialog.open(DlgCommonPaymentComponent, {

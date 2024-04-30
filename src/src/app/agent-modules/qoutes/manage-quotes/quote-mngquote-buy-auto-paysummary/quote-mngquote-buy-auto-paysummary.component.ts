@@ -312,7 +312,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       // this.getSycapaycontentReq.serializeContents =  this.getPolicyContractnoautoNonLifeReq;
 
       (
-        await this.quoteBuyService.GetSycapaycontent(
+        await this.quoteBuyService.saveBeforePayment(
           this.handleSycapaycontentData(),
         )
       ).subscribe(async (data) => {
