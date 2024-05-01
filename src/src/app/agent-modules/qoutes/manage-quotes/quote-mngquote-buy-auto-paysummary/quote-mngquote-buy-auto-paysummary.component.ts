@@ -5,7 +5,7 @@ import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 
 import { QuoteMngquoteBuySuccessmsgComponent } from "../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/dlg-common-payment/dlg-common-payment.component";
+import { DlgCommonPaymentComponent } from "&app/agent-modules/common-components/dlg-common-payment/dlg-common-payment.component";
 import {
   CustomerReq,
   CustomerDS,
@@ -312,7 +312,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       // this.getSycapaycontentReq.serializeContents =  this.getPolicyContractnoautoNonLifeReq;
 
       (
-        await this.quoteBuyService.saveBeforePayment(
+        await this.quoteBuyService.GetSycapaycontent(
           this.handleSycapaycontentData(),
         )
       ).subscribe(async (data) => {

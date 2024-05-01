@@ -1204,5 +1204,6 @@
   "Payment_summary": "Payment summary",
   "payment_methods": "payment methods",
   "Lead_to_customer": "Please convert this prospect into a customer, before validation",
-  "minimum_duration_contract": "Minimum duration of the contract is"
+  "minimum_duration_contract": "Minimum duration of the contract is",
+  "incorrect_payment_errorMessage": "The number is not compatible with the selected payment type."
 }

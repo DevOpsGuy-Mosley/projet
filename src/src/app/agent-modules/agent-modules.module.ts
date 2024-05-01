@@ -20,7 +20,7 @@ import { HttpClient, HttpClientModule } from "@angular/common/http";
 
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
-import { DlgCommonPaymentComponent } from "./dlg-common-payment/dlg-common-payment.component";
+import { DlgCommonPaymentComponent } from "./common-components/dlg-common-payment/dlg-common-payment.component";
 import { DlgCommonPaymentStatusComponent } from "./dlg-common-payment-status/dlg-common-payment-status.component";
 import { DlgCommonPaymentFailerstatusComponent } from "./dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
 import { BreadcrumbModule } from "primeng/breadcrumb";
@@ -36,6 +36,7 @@ import {
   MatChipsModule,
 } from "@angular/material/chips";
 import { SharedModule } from "../@shares/share.module";
+import { PaymentWavePageComponent } from './common-components/payment-wave-page/payment-wave-page.component';
 
 @NgModule({
   declarations: [
@@ -52,6 +53,7 @@ import { SharedModule } from "../@shares/share.module";
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
     AgentCornerComponent,
+    PaymentWavePageComponent,
   ],
   providers: [
     CurrencyPipe,

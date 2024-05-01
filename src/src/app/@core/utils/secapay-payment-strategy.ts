@@ -1,4 +1,4 @@
-import { DlgCommonPaymentComponent } from "&app/agent-modules/dlg-common-payment/dlg-common-payment.component";
+import { DlgCommonPaymentComponent } from "&app/agent-modules/common-components/dlg-common-payment/dlg-common-payment.component";
 import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.interface";
 import { SycapaycontentDTO } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";

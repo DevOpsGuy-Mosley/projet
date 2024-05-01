@@ -173,3 +173,10 @@ export interface BeneficiaryInfoForms {
   beneficiary: string;
   beneficiariesData: Beneficiary[];
 }
+
+export enum MobileTypePayment {
+  Moov = "MOOV",
+  ORANGE = "ORANGE",
+  MTN = "MTN",
+  WAVE = "WAVE",
+}

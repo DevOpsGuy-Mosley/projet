@@ -80,6 +80,9 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
           productname: paySummaryForms.offername,
           paymentMethodType: newPaymenrValues.paymentMethodType as number,
           operatorfee: paySummaryForms.operatorfee,
+          productType:
+            this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
+              .subscriptionType,
         };
 
         this.paymentContext.setPaymentStrategy(

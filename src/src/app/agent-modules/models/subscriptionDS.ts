@@ -661,4 +661,15 @@ export interface PaymentValueFrmForms {
   productname: string;
   paymentMethodType: number;
   operatorfee: number;
+  productType: number;
+}
+
+export interface SaveBeforePaymentResp {
+  details: {
+    orderID: string;
+    ussdOrange: string;
+    ussdMtn: string;
+  };
+  apiStatus: boolean;
+  apiErrorDtls: Errors;
 }

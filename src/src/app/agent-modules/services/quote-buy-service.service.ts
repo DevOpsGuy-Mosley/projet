@@ -18,9 +18,14 @@ import {
   HealthResponse,
   SycapayDetails,
   PaymentValueFrmForms,
+  SaveBeforePaymentResp,
 } from "../models/subscriptionDS";
 import { ApiService } from "&app/@core/services/api.service";
 import { catchError, map, shareReplay, throwError } from "rxjs";
+import {
+  StartMobilePaymentDto,
+  StartMobilePaymentResp,
+} from "&app/@shares/models/sycapay";
 
 @Injectable({
   providedIn: "root",
@@ -78,7 +83,7 @@ export class QuoteBuyServiceService {
     return this.PurchasePolicyDetailsResp;
   }
 
-  saveBeforePayment(
+  GetSycapaycontent(
     value: GetSycapaycontentAoutoNonLifReq | SycapaycontentDTO,
   ) {
     return this.apiService
@@ -143,6 +148,30 @@ export class QuoteBuyServiceService {
       environment.serverUrl + "api/Subscription/GetPolicyContractnoNonLife";
     const response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
     return response;
+  }
+
+  saveBeforePayment(value: SycapaycontentDTO) {
+    return this.apiService
+      ._post<SycapaycontentDTO, SaveBeforePaymentResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePayment`,
+        value,
+      )
+      .pipe(
+        map((responses) => responses),
+        shareReplay(),
+      );
+  }
+
+  startMobilePayment(data: any) {
+    return this.apiService
+      ._post<StartMobilePaymentDto, StartMobilePaymentResp>(
+        `${this.subscriptionEnpoint}/StartMobilePayment`,
+        data,
+      )
+      .pipe(
+        map((responses) => responses),
+        shareReplay(),
+      );
   }
 
   setemail(email: string) {

@@ -47,3 +47,37 @@ export interface AutheSycapayHeader {
   requestDataFormat: string;
   responseDataFomat: string;
 }
+
+export interface StartMobilePaymentDto {
+  telephone: string;
+  name: string;
+  pname: string;
+  montant: string;
+  currency: string;
+  numcommande: string;
+  otp?: string;
+  pays?: string;
+  operateurs?: string;
+  productType: number;
+  paymentMethodType: number;
+}
+
+export interface StartMobilePaymentResp {
+  amount: string;
+  code: number;
+  contact: string;
+  message: string;
+  mobile: string;
+  montant: string;
+  operator: string;
+  orderId: string;
+  paiementID: string;
+  provider: string;
+  purchaseinfo: string;
+  reference: string;
+  status: string;
+  timestampp: string;
+  token: string;
+  transactionID: string;
+  url: string;
+}

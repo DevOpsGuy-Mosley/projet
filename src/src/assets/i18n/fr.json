@@ -1197,5 +1197,6 @@
   "Payment_summary": "Résumé de paiment",
   "payment_methods": "Moyens de paiment",
   "Lead_to_customer": "Veuillez transformer ce prospect en client , avant la validation",
-  "minimum_duration_contract": "La durée minimale du contrat est de"
+  "minimum_duration_contract": "La durée minimale du contrat est de",
+  "incorrect_payment_errorMessage": "Le numero n'est pas compatble au type de paiement selectionné"
 }
