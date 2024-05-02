@@ -81,3 +81,16 @@ export interface StartMobilePaymentResp {
   transactionID: string;
   url: string;
 }
+
+export interface CheckPaymentStatusRes {
+  code: number;
+  message: string;
+  montant: string;
+  amount: string;
+  orderId: string;
+  transactionID: string;
+  paiementID: string;
+  mobile: string;
+  date: string;
+  operator: string;
+}

@@ -1205,5 +1205,18 @@
   "payment_methods": "payment methods",
   "Lead_to_customer": "Please convert this prospect into a customer, before validation",
   "minimum_duration_contract": "Minimum duration of the contract is",
-  "incorrect_payment_errorMessage": "The number is not compatible with the selected payment type."
+  "incorrect_payment_errorMessage": "The number is not compatible with the selected payment type.",
+  "orange_paiement_header": "Please enter OTP",
+  "orange_paiement_message": "Please enter the otp number you generated in order to continue the transaction.",
+  "orange_paiement_accept_header": "Orange Customer Info",
+  "orange_paiement_accept_message": "Dear Orange Customer, for more security, an OTP number is required to validate the transaction. Please dial #144*82# on your phone, then your secret code to generate the confirmation password. ",
+  "mtn_paiement_message": "Approve the operation on your MTN number by typing *133# then choose the retriat option or via the MTN MOMO mobile application. If the validation is done, please wait",
+  "mtn_paiement_header": "Mtn customer ",
+  "moov_paiement_header": "Moov customer",
+  "paiement_failed_header": "Paiement failed",
+  "moov_paiement_message": "Nous vous invitons à valider votre paiement Moov pour finaliser l'opération",
+  "reload_message": "Please try again",
+  "paiement_failed_message": "Your payment was not processed successfully.",
+  "btn_return": "Back",
+  "paiement_sucess_message": "Successful payment"
 }

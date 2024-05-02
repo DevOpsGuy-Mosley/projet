@@ -1,0 +1,161 @@
+.paiement-container {
+  .form-group {
+    .startPayment-container {
+      font-size: 1em;
+      font-family: AllianzNeo-Bold;
+      .row {
+        .contbtn {
+          background-color: #017d8c;
+          color: white;
+          font-family: "AllianzNeo-Light";
+          height: 33px !important;
+          font-size: 12px;
+        }
+
+        .mat-chip-list {
+          .col-md-2 {
+            background-color: #fff;
+            height: 30% !important;
+            width: 16% !important ;
+            margin: 1rem;
+            border-radius: 45%;
+            border-radius: 45%;
+
+            img {
+              clip-path: circle(45%);
+            }
+          }
+
+          .mastercard-content,
+          .visa-content {
+            .col-md-2 {
+              background-color: #fff;
+              height: 40% !important;
+              width: 75% !important ;
+            }
+          }
+          .visa-content {
+            margin-left: 2em;
+            margin-right: 2em;
+          }
+        }
+        .readonly-field {
+          .color {
+            color: #417505;
+            font-size: 16px;
+            font-family: AllianzNeo-Bold;
+          }
+        }
+        .btn-cancel {
+          width: 15%;
+          color: #fff;
+          background-color: #6bc1ca;
+          &:hover {
+            background-color: #017d8c;
+            color: #fff;
+          }
+        }
+        .submit-btn {
+          color: #fff;
+          background-color: #6bc1ca;
+          width: 15%;
+          &:hover {
+            color: #fff;
+            background-color: #017d8c;
+          }
+        }
+      }
+
+      ::ng-deep {
+        .mat-form-field .mat-form-field-flex {
+          background-color: transparent;
+          font-family: "AllianzNeo-Light";
+          font-weight: 700;
+          margin-top: 0.5em;
+          font-size: 13px;
+        }
+        .mat-form-field-appearance-fill.mat-form-field-disabled
+          .mat-form-field-flex {
+          background-color: transparent;
+        }
+        .mat-select-arrow {
+          border: none !important;
+        }
+        .readonly-field {
+          .mat-form-field-underline {
+            display: none;
+          }
+        }
+      }
+    }
+    .orange-page {
+      .orange_paiement,
+      .orange_paiement_accept {
+        .orange-page-button-container {
+          .btn-cancel,
+          .submit-btn,
+          .btn-close {
+            font-family: "AllianzNeo-Light";
+            height: 33px !important;
+            font-size: 12px;
+            background-color: #017d8c;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+  .paiement-failed-page {
+    justify-content: center;
+    font-size: 1em;
+
+    h4 {
+      justify-content: center;
+      color: #cf7831;
+    }
+    .paiement-failed-content {
+      h5 {
+        justify-content: center;
+      }
+      p {
+        justify-content: center;
+      }
+      .paiment-failed-message {
+        p {
+          justify-content: center;
+        }
+      }
+    }
+    .button-content {
+      .button-close {
+        font-family: "AllianzNeo-Light";
+        height: 33px !important;
+        font-size: 12px;
+        background-color: #017d8c;
+        color: #fff;
+      }
+    }
+  }
+  .paiement-sucess-page {
+    font-family: "AllianzNeo-Light";
+    .content-paiement-sucess {
+      padding-top: 50px;
+      h4 {
+        color: #417505;
+      }
+    }
+    .button-content {
+      .button-close {
+        font-family: "AllianzNeo-Light";
+        height: 33px !important;
+        font-size: 12px;
+        background-color: #017d8c;
+        color: #fff;
+      }
+    }
+  }
+  .wave-cur-code-page {
+    height: 90vh;
+    width: 100%;
+  }
+}

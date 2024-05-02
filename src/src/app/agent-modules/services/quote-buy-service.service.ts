@@ -31,6 +31,7 @@ import {
   timer,
 } from "rxjs";
 import {
+  CheckPaymentStatusRes,
   StartMobilePaymentDto,
   StartMobilePaymentResp,
 } from "&app/@shares/models/sycapay";
@@ -183,20 +184,20 @@ export class QuoteBuyServiceService {
   }
 
   getCheckPaymentStatus(checkPaymentStatusData: { paymentRef: string }) {
-    return timer(0, 3000).pipe(
-      switchMap(() => {
-        return this.apiService
-          ._post(
-            `${this.subscriptionEnpoint}/CheckPaymentStatus`,
-            checkPaymentStatusData,
-          )
-          .pipe(map((responses) => responses));
-      }),
-      takeWhile((response: any) => {
-        console.log("check payment status takeWhile response", response);
-        return response.message !== "SUCCESS PAYMENT";
-      }),
-    );
+    // return timer(0, 3000).pipe(
+    //   switchMap(() => {
+    return this.apiService
+      ._post<{ paymentRef: string }, CheckPaymentStatusRes>(
+        `${this.subscriptionEnpoint}/CheckPaymentStatus`,
+        checkPaymentStatusData,
+      )
+      .pipe(map((responses) => responses));
+    //   }),
+    //   takeWhile((response: any) => {
+    //     console.log("check payment status takeWhile response", response);
+    //     return response.message !== "SUCCESS PAYMENT";
+    //   }),
+    // );
   }
 
   setemail(email: string) {
