@@ -2,10 +2,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}-deployment
+  name: ${CI_PROJECT_PATH_SLUG}-${CI_COMMIT_BRANCH}-deployment
   labels:
     app: ${APP_NAME}
-    component: ${CI_PROJECT_TITLE}
+    component: ${CI_PROJECT_PATH_SLUG}
     component_version: ${CI_COMMIT_BRANCH}
     environment: ${environment}
     namespace: ${environment}
@@ -13,22 +13,22 @@ spec:
   replicas: ${REPLICAS}
   selector:
     matchLabels:
-      component: ${CI_PROJECT_TITLE}
+      component: ${CI_PROJECT_PATH_SLUG}
       component_version: ${CI_COMMIT_BRANCH}
       environment: ${environment}
   template:
     metadata:
       labels:
         app: ${APP_NAME}
-        component: ${CI_PROJECT_TITLE}
+        component: ${CI_PROJECT_PATH_SLUG}
         component_version: ${CI_COMMIT_BRANCH}
         environment: ${environment}
       annotations:
-        description: Pod configuration of ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}
+        description: Pod configuration of ${CI_PROJECT_PATH_SLUG}-${CI_COMMIT_BRANCH}
         ci_commit_sha: ${CI_COMMIT_SHA}
     spec:
       containers:
-        - name: ${CI_PROJECT_TITLE}
+        - name: ${CI_PROJECT_PATH_SLUG}
           image: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}
           imagePullPolicy: Always
           resources:
@@ -45,10 +45,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}-service
+  name: ${CI_PROJECT_PATH_SLUG}-${CI_COMMIT_BRANCH}-service
   labels:
     app: ${APP_NAME}
-    component: ${CI_PROJECT_TITLE}
+    component: ${CI_PROJECT_PATH_SLUG}
     component_version: ${CI_COMMIT_BRANCH}
     environment: ${environment}
     namespace: ${environment}
@@ -58,7 +58,7 @@ spec:
       targetPort: ${APP_PORT}
   selector:
     app: ${APP_NAME}
-    component: ${CI_PROJECT_TITLE}
+    component: ${CI_PROJECT_PATH_SLUG}
     component_version: ${CI_COMMIT_BRANCH}
     environment: ${environment}
 
@@ -66,7 +66,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}-ingress
+  name: ${CI_PROJECT_PATH_SLUG}-${CI_COMMIT_BRANCH}-ingress
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
   namespace: ${environment}
@@ -80,7 +80,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}-service
+                name: ${CI_PROJECT_PATH_SLUG}-${CI_COMMIT_BRANCH}-service
                 port:
                   number: ${APP_PORT}
   tls:
