@@ -40,7 +40,7 @@ export class SycapayPaymentsService {
       .pipe(map((responses) => responses));
   }
 
-  getSycapayStatus(data: string) {
+  getCheckPaymentStatus(data: { paymentRef: string }) {
     return timer(0, 3000).pipe(
       switchMap(() => {
         return this.apiService
