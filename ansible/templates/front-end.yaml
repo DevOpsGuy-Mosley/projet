@@ -1,0 +1,85 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}-deployment
+  labels:
+    app: ${APP_NAME}
+    component: ${CI_PROJECT_TITLE}
+    component_version: ${CI_COMMIT_BRANCH}
+    environment: ${environment}
+    namespace: ${environment}
+spec:
+  replicas: ${REPLICAS}
+  selector:
+    matchLabels:
+      component: ${CI_PROJECT_TITLE}
+      component_version: ${CI_COMMIT_BRANCH}
+      environment: ${environment}
+  template:
+    metadata:
+      labels:
+        app: ${APP_NAME}
+        component: ${CI_PROJECT_TITLE}
+        component_version: ${CI_COMMIT_BRANCH}
+        environment: ${environment}
+      annotations:
+        description: Pod configuration of ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}
+        ci_commit_sha: ${CI_COMMIT_SHA}
+    spec:
+      containers:
+        - name: ${CI_PROJECT_TITLE}
+          image: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: 100m
+              memory: 200Mi 
+            limits:
+              memory: 1024Mi
+              cpu: 1000m
+      imagePullSecrets:
+        - name: gitlab-registry
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}-service
+  labels:
+    app: ${APP_NAME}
+    component: ${CI_PROJECT_TITLE}
+    component_version: ${CI_COMMIT_BRANCH}
+    environment: ${environment}
+    namespace: ${environment}
+spec:
+  ports:
+    - port: ${APP_PORT}
+      targetPort: ${APP_PORT}
+  selector:
+    app: ${APP_NAME}
+    component: ${CI_PROJECT_TITLE}
+    component_version: ${CI_COMMIT_BRANCH}
+    environment: ${environment}
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  namespace: ${environment}
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: ${APP_DOMAINE}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ${CI_PROJECT_TITLE}-${CI_COMMIT_BRANCH}-${environment}-service
+                port:
+                  number: ${APP_PORT}

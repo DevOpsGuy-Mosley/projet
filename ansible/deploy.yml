@@ -1,0 +1,14 @@
+- name: Deploy on prod
+  hosts: all
+  gather_facts: false
+  become: true
+
+  tasks:
+    - name: Copier le répertoire local vers le serveur distant
+      ansible.builtin.copy:
+        src: templates
+        dest: frontend
+
+    - name: Apply Kubernetes manifests
+      command: kubectl apply --recursive -f frontend
+
