@@ -17,12 +17,15 @@ init:
   stage: .pre
   image: alpine
   script:
-    - CI_PROJECT_PATH=$(echo $CI_PROJECT_PATH | sed 's/box-africa\/azci\///')
-    - CI_REGISTRY_IMAGE=$CI_REGISTRY/${CI_PROJECT_PATH}/dev
+    - CI_PROJECT_PATH_SLUG=$(echo $CI_PROJECT_PATH_SLUG | sed 's/box-africa-//')
+    - CI_REGISTRY_IMAGE=$CI_REGISTRY/$(echo $CI_PROJECT_PATH/dev | sed 's/box-africa\/azci\///')
+    - echo "$CI_PROJECT_PATH_SLUG" > ci_project_path_slug.txt
     - echo "$CI_REGISTRY_IMAGE" > ci_registry_image.txt
   artifacts:
     paths:
+      - ci_project_path_slug.txt
       - ci_registry_image.txt
+
 
 sonarqube:
   stage: analysis
@@ -64,6 +67,9 @@ deploy:
     - apt update -yqq ; apt-get install gettext-base git curl  -yqq
   script:
     - CI_REGISTRY_IMAGE=$(cat ci_registry_image.txt)
+    - CI_PROJECT_PATH_SLUG=$(cat ci_project_path_slug.txt)
+    - echo $CI_REGISTRY_IMAGE
+    - echo $CI_PROJECT_PATH_SLUG
     - cd ansible
     - chmod 600 id_rsa
     - envsubst < templates/front-end.yaml > templates/front-end-deploy.yaml
