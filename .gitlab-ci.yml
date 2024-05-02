@@ -11,7 +11,7 @@ variables:
     APP_PORT: 9095
     APP_NAME: azci
     APP_DOMAINE: front.box.africa
-    REPLICAS: 2
+    REPLICAS: 1
 
 init:
   stage: .pre
