@@ -4,6 +4,6 @@
 
 export const environment = {
   production: true,
-  serverUrl: "https://front.box.africa/",
+  serverUrl: "https://back.box.africa/api/",
   sycapayUrl: "https://dev.sycapay.net/api/",
 };
