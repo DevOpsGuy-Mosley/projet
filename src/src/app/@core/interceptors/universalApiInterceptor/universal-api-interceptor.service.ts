@@ -124,10 +124,12 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
   }
 
   private handleDefaultError(error: HttpErrorResponse): void {
-    this.commonToasterService.showToast({
-      messageKey: "defaultHttpErrors",
-      title: `Erreur: ${error.status}`,
-      type: "warning",
-    });
+    if (error.status === 401) {
+      this.handle401(error);
+    } else if (error.status === 500) {
+      this.handle500(error);
+    } else if (error.status === 403) {
+      this.handle403(error);
+    }
   }
 }

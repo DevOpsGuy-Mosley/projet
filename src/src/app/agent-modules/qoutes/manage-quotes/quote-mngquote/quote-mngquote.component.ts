@@ -178,10 +178,28 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
   ) {}
 
-  async ngOnInit() {
-    await this.getQoutesList();
+  ngOnInit() {
+    this.getAgentQuotesByStore();
 
     this.getPurchasePolicyDetails();
+  }
+
+  getAgentQuotesByStore() {
+    this.loading = true;
+    this.quoteservice
+      .getAgentQuotesByStore()
+      .pipe(takeUntil(this.unsubscribe))
+      .subscribe((data) => {
+        this.quoteDetailsResp = data;
+        this.quotenewDetailsList = data.quoteDetails;
+        this.activecount = data.activequoteCount;
+        this.totalcount = data.totalquoteCount;
+        this.expiredcount = data.expiredquoteCount;
+        this.expiringcount = data.expiringquoteCount;
+        this.convertedcount = data.convertedquoteCount;
+        this.quoteservice.setQuoteDetails(data);
+        this.loading = false;
+      });
   }
 
   getQoutesList() {
@@ -271,17 +289,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (!this.quoteDetailsList.length) {
-        this.quoteservice
-          .getAgentQuotes()
-          .pipe(take(1), takeUntil(this.unsubscribe))
-          .subscribe((data) => {
-            this.quoteDetailsResp = data;
-            if (this.quoteDetailsResp.apiStatus) {
-              this.quoteDetailsList = this.quoteDetailsResp.quoteDetails;
-              this.quotenewDetailsList = this.quoteDetailsList;
-              this.activecount = this.quoteDetailsList.length;
-            }
-          });
+        this.getAgentQuotesByStore();
       } else {
         this.quotenewDetailsList = this.quoteDetailsList;
       }

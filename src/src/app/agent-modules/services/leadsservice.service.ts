@@ -16,12 +16,15 @@ import {
   leadValidateOtpresp,
 } from "../models/LeadsDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { map } from "rxjs";
+import { BehaviorSubject, Observable, map, tap } from "rxjs";
 
 @Injectable({
   providedIn: "root",
 })
 export class LeadsserviceService {
+  leadsSuject = new BehaviorSubject<LeadsModels[]>([]);
+  leads$: Observable<LeadsModels[]> = this.leadsSuject.asObservable();
+
   customerEndpoint = "api/customer";
 
   addleadResp: AddleadResp;
@@ -34,12 +37,21 @@ export class LeadsserviceService {
   constructor(
     private http: HttpClient,
     private apiService: ApiService,
-  ) {}
+  ) {
+    this.getAllLeads().subscribe();
+  }
 
   getAllLeads() {
     return this.apiService
       ._get<GetAllleadResp>(`${this.customerEndpoint}/GetAllLeads`)
-      .pipe(map((response) => response));
+      .pipe(
+        map((response) => response),
+        tap((leads) => this.leadsSuject.next(leads.leadDetailslist)),
+      );
+  }
+
+  getLeadsByStore(): Observable<LeadsModels[]> {
+    return this.leads$.pipe(map((leads) => leads));
   }
 
   AddLeads(vlue: AddleadInfo) {

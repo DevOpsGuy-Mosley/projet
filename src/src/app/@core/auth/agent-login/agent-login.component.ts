@@ -47,6 +47,7 @@ export class AgentLoginComponent implements OnInit {
   });
 
   warningMessage = "";
+  hideotp = true;
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthService,
@@ -99,7 +100,7 @@ export class AgentLoginComponent implements OnInit {
   }
 
   async generateOTP() {
-    if (!this.emailErrors && !this.phoneErrors) {
+    if (!this.isGenerateOTPUnenable()) {
       this.agentLoginReq.emailID = this.myFormLogin.value.email;
       this.agentLoginReq.phoneNumber = this.myFormLogin.value.phone;
 
@@ -108,6 +109,7 @@ export class AgentLoginComponent implements OnInit {
           this.loginResp = data;
           if (this.loginResp.registerd) {
             this.isgeneratedOTP = true;
+
             this.myFormLogin
               .get("otp")
               ?.setValidators([
@@ -153,7 +155,7 @@ export class AgentLoginComponent implements OnInit {
       }
     }
 
-    return;
+    return undefined;
   }
 
   get phoneErrors() {
@@ -165,9 +167,9 @@ export class AgentLoginComponent implements OnInit {
         return "phone_number_warning";
       }
     } else if (field?.errors && (!field.touched || !field.dirty)) {
-      return "email_required";
+      return "req_field";
     }
-    return;
+    return undefined;
   }
 
   get otpErrors(): string | undefined {
@@ -179,7 +181,18 @@ export class AgentLoginComponent implements OnInit {
       } else if (errors["pattern"]) {
         return "entr_otp_mail";
       }
+    } else if (field?.errors && (!field.touched || !field.dirty)) {
+      return "req_field";
     }
-    return undefined;
+    return;
+  }
+
+  isGenerateOTPUnenable(): boolean {
+    const isFormInvalid = this.myFormLogin.invalid;
+    if (!this.isgeneratedOTP) {
+      return isFormInvalid;
+    } else {
+      return !!this.phoneErrors || !!this.emailErrors;
+    }
   }
 }

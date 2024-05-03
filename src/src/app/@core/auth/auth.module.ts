@@ -23,6 +23,7 @@ import { HttpLoaderFactory } from "../../app.module";
 import { TokenStorageService } from "../services/token-service/token-storage.service";
 import { TranslationService } from "../utils";
 import { CookieService } from "ngx-cookie-service";
+import { MatIconModule } from "@angular/material/icon";
 
 @NgModule({
   declarations: [
@@ -41,6 +42,7 @@ import { CookieService } from "ngx-cookie-service";
     MatButtonModule,
     MatMenuModule,
     MatCardModule,
+    MatIconModule,
     ToastModule,
     MatProgressSpinnerModule,
     MatSelectModule,

@@ -10,11 +10,11 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
   Input,
   OnDestroy,
-  OnInit,
   Output,
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
@@ -27,7 +27,7 @@ import { DateAdapter } from "@angular/material/core";
   providers: [DatePipe, ValidateDateOfBirthService],
 })
 export class QuoteGetquoteEtudesSubscriptionComponent
-  implements OnInit, OnDestroy
+  implements AfterViewInit, OnDestroy
 {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
@@ -46,8 +46,8 @@ export class QuoteGetquoteEtudesSubscriptionComponent
   customdob: string;
   dobcustomer = false;
 
-  minDate: Date;
-  maxDate: Date;
+  minDate: Date = new Date();
+  maxDate: Date = new Date();
   maxDate1: Date = new Date();
 
   lifeQuoteCalcinputsobj: LifeQuoteCalcinputs = {
@@ -88,7 +88,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
     this.dateAdapter.setLocale("en-GB");
   }
 
-  ngOnInit() {
+  ngAfterViewInit() {
     this.subscriptionEtudesForms = this.quoteEtudeForm?.get(
       "subscriptionEtudesForms",
     ) as FormGroup;
@@ -227,8 +227,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
   }
 
   handleSetDate() {
-    this.minDate = new Date();
-    this.maxDate = new Date();
     this.minDate.setDate(this.minDate.getDate() + 1);
     this.maxDate.setDate(this.minDate.getDate() + 90);
 

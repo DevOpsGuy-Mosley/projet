@@ -65,13 +65,33 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    this.getCustomer();
+    this.getCustomersByStore();
     this.getCountries();
   }
 
   getCustomer() {
     this.loading = true;
     this.CustomerService.getCustomers()
+      .pipe(take(2), takeUntil(this.unsubscribe))
+      .subscribe({
+        next: (data) => {
+          this.customerdetails = data;
+          this.customerdetails = this.customerdetails.sort((x) => {
+            return Number(x.creation);
+          });
+          this.customerdetails = this.customerdetails.reverse();
+          this.customernewdetails = this.customerdetails;
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+        },
+      });
+  }
+
+  getCustomersByStore() {
+    this.loading = true;
+    this.CustomerService.getCustomersByStore()
       .pipe(take(2), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
@@ -108,6 +128,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       phoneNumber: customer.phone,
       emailID: customer.email,
       dateofBirth: dateofBirth ?? "",
+      gender: customer.gender,
     };
 
     this.customerShareService.setCustomer(customerData);
@@ -137,24 +158,13 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       this.loading = true;
       this.datavisibilty = true;
       if (this.customerdetails.length === 0) {
-        this.CustomerService.getCustomersByStore().subscribe(async (data) => {
-          this.customerdetails = data;
-          this.customernewdetails = this.customerdetails;
-          this.loading = false;
-        });
+        this.getCustomersByStore();
       } else {
         this.customernewdetails = this.customerdetails;
       }
     } else if (value.length === 0) {
       this.datavisibilty = false;
       this.loading = false;
-    }
-  }
-
-  fnTableRecord(event: { filteredValue: string }) {
-    if (this.searchinput.length > 0) {
-      const succssmesage = event.filteredValue.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
     }
   }
 

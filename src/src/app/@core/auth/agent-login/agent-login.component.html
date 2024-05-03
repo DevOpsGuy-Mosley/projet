@@ -54,9 +54,9 @@
             <div class="row m-0 flex-fill">
               <button
                 mat-flat-button
-                [disabled]="emailErrors && phoneErrors"
+                [disabled]="isGenerateOTPUnenable()"
                 class="genbtn"
-                type="{{ isgeneratedOTP ? 'button' : 'submit' }}"
+                type="button"
                 (click)="generateOTP()">
                 {{ "gen_otp" | translate }}
               </button>
@@ -73,6 +73,7 @@
             <div style="margin-top: 15px"></div>
 
             <div *ngIf="isgeneratedOTP">
+              <!-- <div> -->
               <div class="row m-0 flex-fill">
                 <p class="sub_heading">{{ "enter_otp_recvd" | translate }}</p>
               </div>
@@ -86,22 +87,32 @@
                     matInput
                     type="password"
                     placeholder="{{ 'type_here' | translate }}"
-                    formControlName="otp" />
+                    formControlName="otp"
+                    [type]="hideotp ? 'password' : 'text'" />
+
+                  <button
+                    mat-icon-button
+                    matSuffix
+                    type="button"
+                    (click)="hideotp = !hideotp"
+                    [attr.aria-label]="'Hide password'"
+                    [attr.aria-pressed]="hideotp">
+                    <mat-icon>{{
+                      hideotp ? "visibility_off" : "visibility"
+                    }}</mat-icon>
+                  </button>
+
                   <mat-error *ngIf="otpErrors">
                     {{ otpErrors | translate }}
                   </mat-error>
                 </mat-form-field>
-                <!-- <mat-hint
-                  *ngIf="!this.otpstatus"
-                  [style.color]="this.otperrorcolor">
-                  {{ "wrong" | translate }} OTP
-                </mat-hint> -->
               </div>
 
               <div class="row m-0 flex-fill">
                 <button
                   mat-flat-button
                   type="submit"
+                  [disabled]="myFormLogin.invalid"
                   (click)="ValidateOTP()"
                   class="genbtn">
                   {{ "login" | translate }}

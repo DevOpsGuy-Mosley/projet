@@ -31,6 +31,7 @@ export class LeadsComponent implements OnInit {
 
   agentDtls: UserModule;
 
+  checked = true;
   getAllleadReq: GetAllleadReq = {
     agentCode: "",
     agentEmailID: "",
@@ -43,6 +44,7 @@ export class LeadsComponent implements OnInit {
   leadsList: LeadsModels[] = [];
   statusClassValue = "";
   leadsAllnewList: LeadsModels[] = [];
+  visibility: boolean;
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(""),
@@ -60,14 +62,24 @@ export class LeadsComponent implements OnInit {
   ngOnInit() {
     this.translationService.handleTranslation();
     this.agentDtls = this.userService.getUserInfos();
-    this.getLeadsList();
+    this.getLeadsByStore();
   }
 
-  getLeadsList() {
-    this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
+  getLeads() {
     this.leadsservice.getAllLeads().subscribe(async (data) => {
       this.getAllleadResp = data;
-      this.leadsList = this.getAllleadResp.leadDetailslist;
+      if (this.getAllleadResp.apistatus) {
+        this.leadsList = this.getAllleadResp.leadDetailslist;
+        this.leadsAllnewList = this.leadsList;
+        this.totalLeads = this.leadsList.length;
+      }
+    });
+  }
+
+  getLeadsByStore() {
+    this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
+    this.leadsservice.getLeadsByStore().subscribe(async (leads) => {
+      this.leadsList = leads;
       this.leadsAllnewList = this.leadsList;
     });
   }
@@ -83,14 +95,7 @@ export class LeadsComponent implements OnInit {
       this.datavisibilty = true;
       if (this.leadsList.length === 0) {
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
-        this.leadsservice.getAllLeads().subscribe(async (data) => {
-          this.getAllleadResp = data;
-          if (this.getAllleadResp.apistatus) {
-            this.leadsList = this.getAllleadResp.leadDetailslist;
-            this.leadsAllnewList = this.leadsList;
-            this.totalLeads = this.leadsList.length;
-          }
-        });
+        this.getLeadsByStore();
       } else {
         this.leadsAllnewList = this.leadsList;
       }
@@ -99,24 +104,13 @@ export class LeadsComponent implements OnInit {
     }
   }
 
-  fnTableRecord(event: { filteredValue: string }) {
-    if (this.searchinput.length > 0) {
-      const succssmesage = event.filteredValue.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage); // count of displayed rows
-    }
-  }
-  visibility: boolean;
   fnCheckShowall(d: boolean, table: Table) {
     if (d) {
       table.reset();
       this.visibility = d;
       table._sortField = "leadID";
       table._sortOrder = -1;
-      this.leadsList = this.getAllleadResp.leadDetailslist;
-      this.leadsAllnewList = this.leadsList;
-
-      const succssmesage = this.leadsAllnewList.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
+      this.getLeadsByStore();
     } else {
       this.visibility = d;
       this.leadsAllnewList = [];
@@ -141,14 +135,7 @@ export class LeadsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      this.leadsservice.getAllLeads().subscribe(async (data) => {
-        this.getAllleadResp = data;
-        if (this.getAllleadResp.apistatus) {
-          this.leadsList = this.getAllleadResp.leadDetailslist;
-          this.leadsAllnewList = this.leadsList;
-          this.totalLeads = this.leadsList.length;
-        }
-      });
+      this.getLeads();
     });
   }
 
@@ -168,13 +155,7 @@ export class LeadsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      this.leadsservice.getAllLeads().subscribe(async (data) => {
-        this.getAllleadResp = data;
-        if (this.getAllleadResp.apistatus) {
-          this.leadsList = this.getAllleadResp.leadDetailslist;
-          this.leadsAllnewList = this.leadsList;
-        }
-      });
+      this.getLeads();
     });
   }
 
