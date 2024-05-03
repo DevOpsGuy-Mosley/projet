@@ -18,7 +18,7 @@
           style="margin-right: 15px" />
         {{ "dashboard" | translate }}
       </a> -->
-      <a
+      <!-- <a
         mat-list-item
         routerLink=""
         routerLinkActive="list-item-active"
@@ -27,6 +27,17 @@
           src="assets/images/menu_dashboard.svg"
           style="margin-right: 15px" />
         {{ "dashboard" | translate }}
+      </a> -->
+      <a
+        mat-list-item
+        routerLink="/Leads"
+        routerLinkActive="list-item-active"
+        hideToggle
+        class="inactive">
+        <img
+          src="assets\images\leads.svg"
+          style="margin-right: 14px; margin-left: 0.5em" />
+        {{ "leads" | translate }}
       </a>
       <mat-expansion-panel class="mat-elevation-z0">
         <mat-expansion-panel-header>
@@ -222,7 +233,7 @@
       </mat-expansion-panel> -->
 
       <!-- Leads -->
-      <a
+      <!-- <a
         mat-list-item
         routerLink="/Leads"
         routerLinkActive="list-item-active"
@@ -232,7 +243,7 @@
           src="assets\images\leads.svg"
           style="margin-right: 14px; margin-left: 0.5em" />
         {{ "leads" | translate }}
-      </a>
+      </a> -->
 
       <!-- Agent Corner -->
       <mat-expansion-panel class="mat-elevation-z0">
