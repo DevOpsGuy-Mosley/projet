@@ -1,19 +1,19 @@
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
-import { Errors } from "../models/commonDS";
-import {
-  SycapaycontentDTO,
-  GetSycapaycontentResp,
-  SycapayDetails,
-  GetSycapaycontent,
-  PaymentValueFrmForms,
-} from "../models/subscriptionDS";
-import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { SycapayPaymentsService } from "&app/@core/services/sycapay-payments.service";
 
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { Subject, Subscription } from "rxjs";
+import { Subject, Subscription, interval } from "rxjs";
+
+import {
+  StartMobilePaymentDto,
+} from "&app/@shares/models/sycapay";
+import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
+import { CurrencyPipe } from "@angular/common";
+import { MobileTypePayment } from "../models";
+import { Errors } from "../models/commonDS";
+import { SycapayDetails, GetSycapaycontentResp, SycapaycontentDTO, PaymentValueFrmForms, GetSycapaycontent } from "../models/subscriptionDS";
+import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -45,16 +45,41 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isVisaSelected = false;
   operateurs: string;
   subscription: Subscription;
-  isMoovMonney = false;
+
   sycapayPaymentValueFrmForms: PaymentValueFrmForms;
   mobilePaymentMethodeSelected: string;
-  constructor(
-    private quoteservice: QuoteBuyServiceService,
-    private sycapayPaymentsService: SycapayPaymentsService,
-    private fb: FormBuilder,
-    public dialogRef: MatDialogRef<DlgCommonPaymentComponent>,
+  isAcceptOrangePayment = false;
+  isPaymentSelected = false;
+  isMoovMonney = false;
+  isOrange = false;
+  isOrangePaymentformSubmited = false;
+  isMtnPaymentformSubmited = false;
+  isMoov = false;
+  isMtn = false;
+  isWave = false;
+  isIncorrectNumber = false;
+  paymentErrorMessage = "";
+  isStartMobilePaymentSucess = false;
+  waveScannerUrl = "";
+  private intervalSubscription: Subscription;
+  private counter = 0;
+  firstTwoTelephone = "";
+  isPaymentFailed = false;
+  ispaymentSucessfull = false;
+  contratNumberLife = {
+    customerID: 0,
+    orderId: "",
+    paymentRef: "",
+    subscriptionProductType: 0,
+  };
 
+  constructor(
+    private quoteBuyService: QuoteBuyServiceService,
+    private fb: FormBuilder,
+    private currencypipe: CurrencyPipe,
+    public dialogRef: MatDialogRef<DlgCommonPaymentComponent>,
     private loaderSrvice: BasicLoaderService,
+    private sanitizer: DomSanitizer,
     @Inject(MAT_DIALOG_DATA)
     public data: GetSycapaycontent,
   ) {
@@ -63,42 +88,107 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.sycapayPaymentValueFrmForms =
-      this.quoteservice.sycapayPaymentValueFrmForms;
+      this.quoteBuyService.sycapayPaymentValueFrmForms;
     this.handleInitialeForm();
-  }
 
-  handleInitialeForm() {
-    console.log("data", this.data);
-
-    this.paymentMethodType = this.sycapayPaymentValueFrmForms.paymentMethodType;
-    this.sycapayDetealis = this.data?.details;
-
-    console.log(" this.sycapayHtmlDetealis", this.sycapayDetealis);
-    console.log("paymentMethodType", this.paymentMethodType);
     console.log(
       "sycapayPaymentValueFrmForms",
       this.sycapayPaymentValueFrmForms,
     );
 
+    console.log("data", this.data);
+  }
+
+  handleInitialeForm() {
+    this.paymentMethodType = this.sycapayPaymentValueFrmForms.paymentMethodType;
+    this.sycapayDetealis = this.data?.details;
+
     this.sycapaymentForms.patchValue({
       telephone: this.sycapayPaymentValueFrmForms.telephone,
-      amount: this.sycapayPaymentValueFrmForms.totamt,
-      montant: this.sycapayPaymentValueFrmForms.totamt,
+      amount: this.currencypipe.transform(
+        this.sycapayPaymentValueFrmForms.totamt
+          .toString()
+          .replace(/\D/g, "")
+          .replace(/^ +/, ""),
+        "CAD",
+        "",
+        "1.0-0",
+        "fr",
+      ),
+      montant: this.currencypipe.transform(
+        this.sycapayPaymentValueFrmForms.totamt
+          .toString()
+          .replace(/\D/g, "")
+          .replace(/^ +/, ""),
+        "CAD",
+        "",
+        "1.0-0",
+        "fr",
+      ),
       productname: this.sycapayPaymentValueFrmForms.productname ?? "",
       operatorfee: Number(this.sycapayPaymentValueFrmForms.operatorfee) ?? 0,
     });
   }
 
-  paymentMethodeSelected(value: string) {
-    console.log("pament methode selected", value);
+  // Encode the Stringvar encodedString = btoa(string);console.log(encodedString); // Outputs: "SGVsbG8gV29ybGQh"
 
+  paymentMethodeSelected(value: string) {
+    const { telephone } = this.sycapaymentForms.value;
+    this.firstTwoTelephone = telephone.substring(0, 2);
     this.mobilePaymentMethodeSelected = value;
-    if (value === "Moov_monney") {
-      this.isMoovMonney = !this.isMoovMonney;
+    // Reset flags
+    this.resetPaymentFlags();
+
+    // Set payment method specific flags
+    switch (value) {
+      case MobileTypePayment.Moov:
+        this.isMoov = true;
+        this.isIncorrectNumber = this.firstTwoTelephone !== "01";
+        break;
+      case MobileTypePayment.ORANGE:
+        this.isOrange = true;
+        this.isIncorrectNumber = this.firstTwoTelephone !== "07";
+        break;
+      case MobileTypePayment.MTN:
+        this.isMtn = true;
+        this.isIncorrectNumber = this.firstTwoTelephone !== "05";
+        break;
+      case MobileTypePayment.WAVE:
+        this.isWave = true;
+        break;
     }
+
+    // Patch value for typepaie
     this.sycapaymentForms.patchValue({
       typepaie: value,
     });
+
+    // Update isPaymentSelected
+    this.isPaymentSelected =
+      this.isMoov || this.isOrange || this.isWave || this.isMtn;
+  }
+
+  resetPaymentFlags() {
+    this.isMoov = false;
+    this.isOrange = false;
+    this.isMtn = false;
+    this.isWave = false;
+    this.isIncorrectNumber = false;
+  }
+
+  get telephoneErrors() {
+    const field = this.sycapaymentForms.get("telephone");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field?.errors?.["pattern"]) {
+        return "phone_number_warning";
+      }
+    } else if (field?.errors && (!field.touched || !field.dirty)) {
+      return "phone_number_warning";
+    }
+    return;
   }
 
   mastercardSelected(event: boolean) {
@@ -112,88 +202,139 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   }
 
   onSubmited() {
-    console.log("forms values", this.sycapaymentForms.value);
-    // const { amount, telephone } = this.sycapaymentForms.value;
+    const { telephone, amount, otp } = this.sycapaymentForms.value;
 
-    const authSycapayData = { montant: "100", currency: "XOF" };
+    if (
+      this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE &&
+      !this.isAcceptOrangePayment
+    ) {
+      this.onOrangePayment();
+    } else {
+      const newData: StartMobilePaymentDto = {
+        telephone: telephone,
+        name: this.sycapayPaymentValueFrmForms?.firstname,
+        pname: this.sycapayPaymentValueFrmForms?.lastname,
+        montant: "5",
+        currency: "XOF",
+        numcommande: this.sycapayDetealis?.orderID ?? "",
+        productType: this.sycapayPaymentValueFrmForms?.productType,
+        paymentMethodType: this.sycapayPaymentValueFrmForms?.paymentMethodType,
+      };
 
-    const autheSycapayHeader = {
-      merchandid: this.sycapayDetealis.mechendid,
-      apiKey: this.sycapayDetealis.apikey,
-      requestDataFormat: "JSON",
-      responseDataFomat: "JSON",
-    };
+      if (this.mobilePaymentMethodeSelected === MobileTypePayment.WAVE) {
+        newData.operateurs = "WaveSN";
+        newData.pays = "CI";
+      } else if (
+        this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE
+      ) {
+        newData.otp = otp;
+      }
 
-    console.log(
-      "JSON.stringify(authSycapayData)",
-      JSON.stringify(authSycapayData),
-    );
+      this.quoteBuyService.startMobilePayment(newData).subscribe({
+        next: (data: { url: string; transactionID: string; orderId: string; }) => {
+          this.isStartMobilePaymentSucess = true;
+          this.isOrangePaymentformSubmited = false;
+          if (this.mobilePaymentMethodeSelected === MobileTypePayment.WAVE) {
+            this.waveScannerUrl = data.url;
+          }
 
-    this.sycapayPaymentsService
-      .autheSycapay({
-        data: authSycapayData,
-        url: this.sycapayDetealis.url,
-        autheSycapayHeader: autheSycapayHeader,
-      })
-      .subscribe((sycapayAuthData: any) => {
-        console.log("sycapayAuthData", sycapayAuthData);
-        // this.getStatus();
+          const referenceData = { paymentRef: data.transactionID };
+
+          this.contratNumberLife.orderId = data.orderId;
+
+          this.contratNumberLife.paymentRef = data.transactionID;
+
+          this.getCheckPaymentStatus(referenceData);
+        },
       });
-    // .pipe(
-    //   switchMap((sycapayAuthData: any) => {
-    //     this.loaderSrvice.handleRequestLoading(true);
-    //     console.log("sycapayAuthData", sycapayAuthData);
-
-    //     const newData: SycapayPaymentDTO = {
-    //       marchandid: this.sycapayDetealis.mechendid,
-    //       token: "",
-    //       telephone: telephone,
-    //       name: this.sycapayPaymentValueFrmForms.firstname,
-    //       pname: this.sycapayPaymentValueFrmForms.lastname,
-    //       urlnotif: this.sycapayDetealis.notifurl,
-    //       montant: amount,
-    //       currency: "XOF",
-    //       numcommande: this.sycapayDetealis.orderID ?? "",
-    //     };
-    //     if (this.mobilePaymentMethodeSelected === "Wave") {
-    //       newData.operateurs = "WaveSN";
-    //       newData.pays = this.sycapayDetealis.countryWave ?? "CI";
-    //     } else if (this.mobilePaymentMethodeSelected === "Orange_monney") {
-    //       newData.otp = this.sycapayDetealis.ussdOrange;
-    //     }
-
-    //     return this.sycapayPaymentsService.sycapayPayment(
-    //       JSON.stringify(newData),
-    //     );
-    //   }),
-    //   take(1),
-    //   takeUntil(this.unsubscribe),
-    // )
+    }
   }
 
-  getStatus() {
-    this.sycapayPaymentsService.getSycapayStatus("seesss").subscribe((data) => {
-      console.log("data", data);
+  private onOrangePayment() {
+    this.isOrangePaymentformSubmited = true;
+    this.sycapaymentForms
+      ?.get("otp")
+      ?.setValidators([Validators.required, Validators.pattern("[0-9]\\d{5}")]);
+  }
+
+  onAcceptOrangePayment() {
+    this.isAcceptOrangePayment = true;
+  }
+
+  closePayment() {
+    this.isStartMobilePaymentSucess = false;
+    this.isOrangePaymentformSubmited = false;
+  }
+
+  goBackToPayment() {
+    this.isPaymentFailed = false;
+  }
+
+  getWaveScannerSafeUrl(): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(this.waveScannerUrl);
+  }
+
+  getCheckPaymentStatus(checkPaymentStatusData: { paymentRef: string }) {
+    this.intervalSubscription = interval(5000).subscribe(() => {
+      this.quoteBuyService
+        .getCheckPaymentStatus(checkPaymentStatusData)
+        .subscribe((response: { code: number; }) => {
+          if (response.code === 0) {
+            this.ispaymentSucessfull = true;
+            this.intervalSubscription.unsubscribe();
+            this.isPaymentFailed = false;
+            this.getContratNumberLife();
+            return;
+          }
+        });
+
+      this.counter++;
     });
+
+    setTimeout(() => {
+      this.intervalSubscription.unsubscribe();
+      if (!this.ispaymentSucessfull) {
+        this.isPaymentFailed = true;
+      }
+    }, 80000); // 80,000 milliseconds = 80 seconds
+  }
+
+  getContratNumberLife() {
+    this.contratNumberLife.customerID =
+      this.sycapayPaymentValueFrmForms.customerID;
+
+    this.contratNumberLife.subscriptionProductType =
+      this.sycapayPaymentValueFrmForms.paymentMethodType;
+
+    this.quoteBuyService
+      .getContratNumberLife(this.contratNumberLife)
+      .subscribe((resp: any) => {
+        console.log("get contrat number life response", resp);
+      });
   }
 
   onCancel() {
     this.dialogRef.close();
+    this.ispaymentSucessfull = false;
   }
 
   handleForms() {
     this.sycapaymentForms = this.fb.group({
-      telephone: ["", Validators.required],
+      telephone: ["", [Validators.required, Validators.pattern("[0-9]\\d{9}")]],
       typepaie: [""],
-      amount: [""],
+      amount: ["20000"],
       productname: [""],
       montant: [""],
       operatorfee: [0],
+      otp: [""],
     });
   }
 
   ngOnDestroy() {
     this.unsubscribe.next(null);
     this.unsubscribe.complete();
+    if (this.intervalSubscription) {
+      this.intervalSubscription.unsubscribe();
+    }
   }
 }

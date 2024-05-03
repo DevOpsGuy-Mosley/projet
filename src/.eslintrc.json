@@ -5,11 +5,13 @@
     {
       "files": ["*.ts"],
       "parserOptions": {
-        "project": ["tsconfig.json"],
+        "project": ["__dirname", "tsconfig.json"],
         "createDefaultProgram": true,
         "ecmaVersion": 2020,
-        "sourceType": "module"
+        "sourceType": "module",
+        "tsconfigRootDir": "__dirname"
       },
+
       "parser": "@typescript-eslint/parser",
       "extends": [
         "eslint:recommended",

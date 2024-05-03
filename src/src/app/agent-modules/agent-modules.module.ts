@@ -20,7 +20,6 @@ import { HttpClient, HttpClientModule } from "@angular/common/http";
 
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
-import { DlgCommonPaymentComponent } from "./common-components/dlg-common-payment/dlg-common-payment.component";
 import { DlgCommonPaymentStatusComponent } from "./dlg-common-payment-status/dlg-common-payment-status.component";
 import { DlgCommonPaymentFailerstatusComponent } from "./dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
 import { BreadcrumbModule } from "primeng/breadcrumb";
@@ -36,7 +35,8 @@ import {
   MatChipsModule,
 } from "@angular/material/chips";
 import { SharedModule } from "../@shares/share.module";
-import { PaymentWavePageComponent } from './common-components/payment-wave-page/payment-wave-page.component';
+import { DlgCommonPaymentComponent } from "./dlg-common-payment/dlg-common-payment.component";
+import { BrowserModule } from "@angular/platform-browser";
 
 @NgModule({
   declarations: [
@@ -49,11 +49,10 @@ import { PaymentWavePageComponent } from './common-components/payment-wave-page/
     FaqNameListComponent,
     ClaimMngclaimIntApaComponent,
     ClaimMngclaimIntLifeComponent,
-    DlgCommonPaymentComponent,
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
     AgentCornerComponent,
-    PaymentWavePageComponent,
+    DlgCommonPaymentComponent
   ],
   providers: [
     CurrencyPipe,
@@ -74,7 +73,7 @@ import { PaymentWavePageComponent } from './common-components/payment-wave-page/
     MatTableModule,
     FormsModule,
     MatChipsModule,
-
+    BrowserModule,
     ReactiveFormsModule,
     HttpClientModule,
     ChartModule,

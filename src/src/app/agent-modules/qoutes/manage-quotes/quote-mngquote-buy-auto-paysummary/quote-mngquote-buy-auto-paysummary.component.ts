@@ -1,11 +1,9 @@
-import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 
 import { QuoteMngquoteBuySuccessmsgComponent } from "../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/common-components/dlg-common-payment/dlg-common-payment.component";
 import {
   CustomerReq,
   CustomerDS,
@@ -41,6 +39,8 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
+import { DlgCommonPaymentComponent } from "&app/agent-modules/dlg-common-payment/dlg-common-payment.component";
+import { DatePipe, CurrencyPipe } from "@angular/common";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",

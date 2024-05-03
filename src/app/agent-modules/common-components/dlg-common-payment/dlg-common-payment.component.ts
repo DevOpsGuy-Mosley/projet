@@ -1,25 +1,20 @@
-import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
-import { Errors } from "../../models/commonDS";
-import {
-  SycapaycontentDTO,
-  GetSycapaycontentResp,
-  SycapayDetails,
-  GetSycapaycontent,
-  PaymentValueFrmForms,
-} from "../../models/subscriptionDS";
-import { QuoteBuyServiceService } from "../../services/quote-buy-service.service";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { Subject, Subscription, interval } from "rxjs";
-import { MobileTypePayment } from "../../models";
+
 import {
   ContratNumberLifeDto,
   StartMobilePaymentDto,
 } from "&app/@shares/models/sycapay";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { CurrencyPipe } from "@angular/common";
+import { MobileTypePayment } from "&app/agent-modules/models";
+import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import { Errors } from "&app/agent-modules/models/commonDS";
+import { SycapayDetails, GetSycapaycontentResp, SycapaycontentDTO, PaymentValueFrmForms, GetSycapaycontent } from "&app/agent-modules/models/subscriptionDS";
+import { Component, OnInit, OnDestroy, Inject } from "@angular/core";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -237,7 +232,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       }
 
       this.quoteBuyService.startMobilePayment(newData).subscribe({
-        next: (data) => {
+        next: (data: { url: string; transactionID: string; orderId: string; }) => {
           this.isStartMobilePaymentSucess = true;
           this.isOrangePaymentformSubmited = false;
           if (this.mobilePaymentMethodeSelected === MobileTypePayment.WAVE) {
@@ -284,7 +279,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.intervalSubscription = interval(5000).subscribe(() => {
       this.quoteBuyService
         .getCheckPaymentStatus(checkPaymentStatusData)
-        .subscribe((response) => {
+        .subscribe((response: { code: number; }) => {
           if (response.code === 0) {
             this.ispaymentSucessfull = true;
             this.intervalSubscription.unsubscribe();
@@ -314,7 +309,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
     this.quoteBuyService
       .getContratNumberLife(this.contratNumberLife)
-      .subscribe((resp) => {
+      .subscribe((resp: any) => {
         console.log("get contrat number life response", resp);
       });
   }
