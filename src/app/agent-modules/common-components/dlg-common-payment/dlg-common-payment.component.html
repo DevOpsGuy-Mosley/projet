@@ -343,12 +343,14 @@
   <div
     class="paiement-sucess-page d-flex flex-column mb-3 mx-5 justify-content-center gap-4"
     *ngIf="!isPaymentFailed && ispaymentSucessfull">
+    <div class="d-flex justify-content-center">
+      <img src="assets\images\tick.svg" class="img-fluid" />
+    </div>
     <div class="content-paiement-sucess d-flex justify-content-center mt-3">
       <h4 class="d-flex align-items-center">
         {{ "paiement_sucess_message" | translate }}
       </h4>
     </div>
-
     <div
       class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
       <button

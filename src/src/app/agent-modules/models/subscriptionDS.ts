@@ -656,6 +656,7 @@ export interface PaymentValueFrmForms {
   totamt: string;
   telephone: string;
   emailpayeur: string;
+  customerID: number;
   firstname: string;
   lastname: string;
   productname: string;

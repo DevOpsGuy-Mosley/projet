@@ -94,3 +94,10 @@ export interface CheckPaymentStatusRes {
   date: string;
   operator: string;
 }
+
+export interface ContratNumberLifeDto {
+  customerID: number;
+  orderId: string;
+  paymentRef: string;
+  subscriptionProductType: number;
+}

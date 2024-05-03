@@ -14,8 +14,12 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { Subject, Subscription, interval } from "rxjs";
 import { MobileTypePayment } from "../../models";
-import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
+import {
+  ContratNumberLifeDto,
+  StartMobilePaymentDto,
+} from "&app/@shares/models/sycapay";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
+import { CurrencyPipe } from "@angular/common";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -68,10 +72,17 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   firstTwoTelephone = "";
   isPaymentFailed = false;
   ispaymentSucessfull = false;
+  contratNumberLife = {
+    customerID: 0,
+    orderId: "",
+    paymentRef: "",
+    subscriptionProductType: 0,
+  };
 
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     private fb: FormBuilder,
+    private currencypipe: CurrencyPipe,
     public dialogRef: MatDialogRef<DlgCommonPaymentComponent>,
     private loaderSrvice: BasicLoaderService,
     private sanitizer: DomSanitizer,
@@ -85,6 +96,13 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.sycapayPaymentValueFrmForms =
       this.quoteBuyService.sycapayPaymentValueFrmForms;
     this.handleInitialeForm();
+
+    console.log(
+      "sycapayPaymentValueFrmForms",
+      this.sycapayPaymentValueFrmForms,
+    );
+
+    console.log("data", this.data);
   }
 
   handleInitialeForm() {
@@ -93,12 +111,32 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
     this.sycapaymentForms.patchValue({
       telephone: this.sycapayPaymentValueFrmForms.telephone,
-      amount: this.sycapayPaymentValueFrmForms.totamt,
-      montant: this.sycapayPaymentValueFrmForms.totamt,
+      amount: this.currencypipe.transform(
+        this.sycapayPaymentValueFrmForms.totamt
+          .toString()
+          .replace(/\D/g, "")
+          .replace(/^ +/, ""),
+        "CAD",
+        "",
+        "1.0-0",
+        "fr",
+      ),
+      montant: this.currencypipe.transform(
+        this.sycapayPaymentValueFrmForms.totamt
+          .toString()
+          .replace(/\D/g, "")
+          .replace(/^ +/, ""),
+        "CAD",
+        "",
+        "1.0-0",
+        "fr",
+      ),
       productname: this.sycapayPaymentValueFrmForms.productname ?? "",
       operatorfee: Number(this.sycapayPaymentValueFrmForms.operatorfee) ?? 0,
     });
   }
+
+  // Encode the Stringvar encodedString = btoa(string);console.log(encodedString); // Outputs: "SGVsbG8gV29ybGQh"
 
   paymentMethodeSelected(value: string) {
     const { telephone } = this.sycapaymentForms.value;
@@ -208,6 +246,10 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
           const referenceData = { paymentRef: data.transactionID };
 
+          this.contratNumberLife.orderId = data.orderId;
+
+          this.contratNumberLife.paymentRef = data.transactionID;
+
           this.getCheckPaymentStatus(referenceData);
         },
       });
@@ -240,18 +282,14 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   getCheckPaymentStatus(checkPaymentStatusData: { paymentRef: string }) {
     this.intervalSubscription = interval(5000).subscribe(() => {
-      // Call your function here
-
       this.quoteBuyService
         .getCheckPaymentStatus(checkPaymentStatusData)
         .subscribe((response) => {
-          console.log("check payment status  response", response);
-
           if (response.code === 0) {
             this.ispaymentSucessfull = true;
             this.intervalSubscription.unsubscribe();
             this.isPaymentFailed = false;
-            console.log("Operation successful.");
+            this.getContratNumberLife();
             return;
           }
         });
@@ -264,8 +302,21 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       if (!this.ispaymentSucessfull) {
         this.isPaymentFailed = true;
       }
-      console.log("setTimeout==>>");
     }, 80000); // 80,000 milliseconds = 80 seconds
+  }
+
+  getContratNumberLife() {
+    this.contratNumberLife.customerID =
+      this.sycapayPaymentValueFrmForms.customerID;
+
+    this.contratNumberLife.subscriptionProductType =
+      this.sycapayPaymentValueFrmForms.paymentMethodType;
+
+    this.quoteBuyService
+      .getContratNumberLife(this.contratNumberLife)
+      .subscribe((resp) => {
+        console.log("get contrat number life response", resp);
+      });
   }
 
   onCancel() {
@@ -277,7 +328,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.sycapaymentForms = this.fb.group({
       telephone: ["", [Validators.required, Validators.pattern("[0-9]\\d{9}")]],
       typepaie: [""],
-      amount: [""],
+      amount: ["20000"],
       productname: [""],
       montant: [""],
       operatorfee: [0],

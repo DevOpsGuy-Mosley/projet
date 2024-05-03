@@ -21,17 +21,10 @@ import {
   SaveBeforePaymentResp,
 } from "../models/subscriptionDS";
 import { ApiService } from "&app/@core/services/api.service";
-import {
-  catchError,
-  map,
-  shareReplay,
-  switchMap,
-  takeWhile,
-  throwError,
-  timer,
-} from "rxjs";
+import { catchError, map, shareReplay, throwError } from "rxjs";
 import {
   CheckPaymentStatusRes,
+  ContratNumberLifeDto,
   StartMobilePaymentDto,
   StartMobilePaymentResp,
 } from "&app/@shares/models/sycapay";
@@ -184,20 +177,21 @@ export class QuoteBuyServiceService {
   }
 
   getCheckPaymentStatus(checkPaymentStatusData: { paymentRef: string }) {
-    // return timer(0, 3000).pipe(
-    //   switchMap(() => {
     return this.apiService
       ._post<{ paymentRef: string }, CheckPaymentStatusRes>(
         `${this.subscriptionEnpoint}/CheckPaymentStatus`,
         checkPaymentStatusData,
       )
       .pipe(map((responses) => responses));
-    //   }),
-    //   takeWhile((response: any) => {
-    //     console.log("check payment status takeWhile response", response);
-    //     return response.message !== "SUCCESS PAYMENT";
-    //   }),
-    // );
+  }
+
+  getContratNumberLife(data: ContratNumberLifeDto) {
+    return this.apiService
+      ._post<ContratNumberLifeDto, any>(
+        `${this.subscriptionEnpoint}/GetContratNumberLife`,
+        data,
+      )
+      .pipe(map((responses) => responses));
   }
 
   setemail(email: string) {

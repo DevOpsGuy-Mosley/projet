@@ -48,6 +48,19 @@ export function formatSecapaycontentPensionData({
     channelCode: paySummaryForms.paymentmethod,
   };
 
+  const sign = buySummaryForms.sign.replace("data:image/png;base64,", "");
+
+  personalInfoForms.iddocumentNameRecto.content =
+    personalInfoForms.iddocumentNameRecto.content.replace(
+      "data:image/png;base64,",
+      "",
+    );
+
+  personalInfoForms.iddocumentNameVerso.content =
+    personalInfoForms.iddocumentNameVerso.content.replace(
+      "data:image/png;base64,",
+      "",
+    );
   const insured = [
     {
       idocumentNameRecto: personalInfoForms.iddocumentNameRecto,
@@ -64,7 +77,7 @@ export function formatSecapaycontentPensionData({
       weight: healthDetailsForms.numWeight,
       height: healthDetailsForms.numHeight,
       bloodPressure: healthDetailsForms.ddnHeartDisease,
-      sign: buySummaryForms.sign,
+      sign: sign,
       principal: buySummaryForms.accptFormControl,
       healthResponses: healthDetailsForms.arhealthresp,
     },
@@ -91,7 +104,7 @@ export function formatSecapaycontentPensionData({
   const newPaymenrValues = {
     customerEmail: customerResp?.customerdetails?.emailId || "",
     productCode: lifeQuoteCalcinputsObj.productcode,
-    serializeContents: JSON.stringify(serializeContents),
+    LifeSubscriptionRequest: serializeContents,
     amount: paySummaryForms.totamt,
     mobileNo: paySummaryForms?.phoneNo ?? "",
     subscriptionProductType: SubscriptionProductType.Life,

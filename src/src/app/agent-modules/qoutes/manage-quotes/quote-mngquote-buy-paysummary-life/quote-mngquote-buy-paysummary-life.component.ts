@@ -73,6 +73,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
 
         this.quoteBuyServiceService.sycapayPaymentValueFrmForms = {
           totamt: paySummaryForms.totamt,
+          customerID: this.customerResp.customerdetails.customerID,
           telephone: paySummaryForms.phoneNo,
           emailpayeur: this.customerResp.customerdetails.emailId,
           firstname: personalInfoForms.firstname,
