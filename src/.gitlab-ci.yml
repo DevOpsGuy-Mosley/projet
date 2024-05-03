@@ -10,7 +10,11 @@ variables:
     environment: integration
     APP_PORT: 9095
     APP_NAME: azci
+<<<<<<< HEAD
     APP_DOMAINE: azci-web-portal-agent-front-end.box.africa
+=======
+    APP_DOMAINE: front.box.africa
+>>>>>>> 4a29064 (style(config): fix config structure)
     REPLICAS: 1
 
 init:
