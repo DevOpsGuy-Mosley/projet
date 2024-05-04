@@ -1,3 +1,5 @@
+import boolean from "@fakerjs/boolean";
+
 export interface SycapayPaymentDTO {
   marchandid: string;
   token: string;
@@ -100,4 +102,15 @@ export interface ContratNumberLifeDto {
   orderId: string;
   paymentRef: string;
   subscriptionProductType: number;
+}
+
+export interface ContratNumberLifeResp {
+    apiStatus: boolean,
+    contractNumber: string,
+    apiErrorDtls: {
+        errorrCode: string,
+        actualError: string,
+        errorrTitle: string,
+        errorrMessage: string
+    }
 }

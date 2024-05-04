@@ -2,7 +2,8 @@
   .form-group {
     .startPayment-container {
       font-size: 1em;
-      font-family: AllianzNeo-Bold;
+      font-family: "AllianzNeo-Light" !important;
+      color: #036d79;
       .row {
         .contbtn {
           background-color: #017d8c;
@@ -136,21 +137,26 @@
       }
     }
   }
-  .paiement-sucess-page {
-    font-family: "AllianzNeo-Light";
-    .content-paiement-sucess {
-      padding-top: 50px;
-      h4 {
-        color: #417505;
+  .paiement-sucess-page_container {
+    .paiement-sucess-page,
+    .file-generation-inProgress,
+    .file-generation-succesfull,
+    .file-generation-failed {
+      font-family: "AllianzNeo-Light";
+      .content-paiement-sucess {
+        padding-top: 50px;
+        h4 {
+          color: #417505;
+        }
       }
-    }
-    .button-content {
-      .button-close {
-        font-family: "AllianzNeo-Light";
-        height: 33px !important;
-        font-size: 12px;
-        background-color: #017d8c;
-        color: #fff;
+      .button-content {
+        .button-close {
+          font-family: "AllianzNeo-Light";
+          height: 33px !important;
+          font-size: 12px;
+          background-color: #017d8c;
+          color: #fff;
+        }
       }
     }
   }

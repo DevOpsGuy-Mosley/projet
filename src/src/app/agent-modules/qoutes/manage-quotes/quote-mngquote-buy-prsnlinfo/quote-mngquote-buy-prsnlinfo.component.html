@@ -16,8 +16,8 @@
         <mat-option
           class="list_style"
           *ngFor="let title of personalTitle; trackBy: handleTitleTrackBy"
-          value="MISTER"
-          >{{ title.value | translate }}</mat-option
+          [value]="title.value"
+          >{{ title.label | translate }}</mat-option
         >
       </mat-select>
     </mat-form-field>

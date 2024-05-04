@@ -14,6 +14,8 @@ import { MobileTypePayment } from "../models";
 import { Errors } from "../models/commonDS";
 import { SycapayDetails, GetSycapaycontentResp, SycapaycontentDTO, PaymentValueFrmForms, GetSycapaycontent } from "../models/subscriptionDS";
 import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
+import { Router } from "@angular/router";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -64,10 +66,17 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   private intervalSubscription: Subscription;
   private counter = 0;
   firstTwoTelephone = "";
-  isPaymentFailed = false;
+  isPaymentFailed = true;
   ispaymentSucessfull = false;
+  isFileGenerationInProgress = false
+  isFileGenerationSuccesfull= true
+  isFileGenerationFailed = false
+
+  contractNumber:number
+
   contratNumberLife = {
     customerID: 0,
+    // quoteId:"",
     orderId: "",
     paymentRef: "",
     subscriptionProductType: 0,
@@ -77,6 +86,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     private quoteBuyService: QuoteBuyServiceService,
     private fb: FormBuilder,
     private currencypipe: CurrencyPipe,
+    private router: Router,
     public dialogRef: MatDialogRef<DlgCommonPaymentComponent>,
     private loaderSrvice: BasicLoaderService,
     private sanitizer: DomSanitizer,
@@ -90,13 +100,6 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.sycapayPaymentValueFrmForms =
       this.quoteBuyService.sycapayPaymentValueFrmForms;
     this.handleInitialeForm();
-
-    console.log(
-      "sycapayPaymentValueFrmForms",
-      this.sycapayPaymentValueFrmForms,
-    );
-
-    console.log("data", this.data);
   }
 
   handleInitialeForm() {
@@ -296,7 +299,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       if (!this.ispaymentSucessfull) {
         this.isPaymentFailed = true;
       }
-    }, 80000); // 80,000 milliseconds = 80 seconds
+    }, 80000); 
   }
 
   getContratNumberLife() {
@@ -305,17 +308,46 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
     this.contratNumberLife.subscriptionProductType =
       this.sycapayPaymentValueFrmForms.paymentMethodType;
+      // this.contratNumberLife.quoteId =  sessionStorage.getItem("quotid") || ""
+     
 
-    this.quoteBuyService
+     setTimeout(() => {
+      this.isFileGenerationInProgress =true
+      this.quoteBuyService
       .getContratNumberLife(this.contratNumberLife)
-      .subscribe((resp: any) => {
-        console.log("get contrat number life response", resp);
+      .subscribe({
+        next:(resp:{apiStatus:boolean,contractNumber:number}) => {
+          if(resp.apiStatus){
+            this.isFileGenerationSuccesfull =true
+            this.isFileGenerationInProgress = false
+            this.contractNumber = resp.contractNumber
+
+          } else{
+            this.isFileGenerationInProgress = false
+            this.isFileGenerationSuccesfull =false
+            this.isFileGenerationFailed = true
+          }
+        },
+        error:()=>{
+          this.isFileGenerationInProgress = false
+          this.isFileGenerationSuccesfull =false
+          this.isFileGenerationFailed = true
+        }
+
       });
+    }, 3000); 
+
+    
   }
 
   onCancel() {
     this.dialogRef.close();
     this.ispaymentSucessfull = false;
+  }
+
+  onClose(){
+    this.dialogRef.close();
+  this.router.navigate([PATH_QUOTES.manageQuotes])
   }
 
   handleForms() {

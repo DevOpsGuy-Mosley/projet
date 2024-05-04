@@ -341,25 +341,103 @@
     </div>
   </div>
   <div
-    class="paiement-sucess-page d-flex flex-column mb-3 mx-5 justify-content-center gap-4"
+    class="paiement-sucess-page_container d-flex flex-column mb-3 mx-5 justify-content-center gap-4"
     *ngIf="!isPaymentFailed && ispaymentSucessfull">
-    <div class="d-flex justify-content-center">
-      <img src="assets\images\tick.svg" class="img-fluid" />
-    </div>
-    <div class="content-paiement-sucess d-flex justify-content-center mt-3">
-      <h4 class="d-flex align-items-center">
-        {{ "paiement_sucess_message" | translate }}
-      </h4>
+    <div
+      *ngIf="
+        ispaymentSucessfull &&
+        !isFileGenerationInProgress &&
+        !isFileGenerationSuccesfull &&
+        !isFileGenerationFailed
+      "
+      class="paiement-sucess-page">
+      <div class="d-flex justify-content-center">
+        <img src="assets\images\tick.svg" class="img-fluid" />
+      </div>
+      <div class="content-paiement-sucess d-flex justify-content-center mt-3">
+        <h4 class="d-flex align-items-center">
+          {{ "paiement_sucess_message" | translate }}
+        </h4>
+      </div>
+      <div
+        class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+        <button
+          mat-flat-button
+          (click)="onCancel()"
+          class="button-close btn col-md-1"
+          style="margin-top: 5%">
+          {{ "close" | translate }}
+        </button>
+      </div>
     </div>
     <div
-      class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
-      <button
-        mat-flat-button
-        (click)="onCancel()"
-        class="button-close btn col-md-1"
-        style="margin-top: 5%">
-        {{ "close" | translate }}
-      </button>
+      *ngIf="
+        ispaymentSucessfull &&
+        isFileGenerationInProgress &&
+        !isFileGenerationSuccesfull &&
+        !isFileGenerationFailed
+      "
+      class="file-generation-inProgress">
+      <div *ngIf="isFileGenerationInProgress && !isFileGenerationSuccesfull">
+        <div class="d-flex justify-content-center">
+          Génération de fichier encours ...
+        </div>
+        <div
+          class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+          <button
+            mat-flat-button
+            (click)="onCancel()"
+            class="button-close btn col-md-1"
+            style="margin-top: 5%">
+            {{ "close" | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      *ngIf="
+        ispaymentSucessfull &&
+        isFileGenerationSuccesfull &&
+        !isFileGenerationInProgress &&
+        !isFileGenerationFailed
+      "
+      class="file-generation-succesfull">
+      <div class="d-flex flex-column justify-content-center gap-4">
+        <h4>Génératin de fichier succès</h4>
+        <p>Votre Numero du contrat est : {{ contractNumber }}</p>
+      </div>
+      <div
+        class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+        <button
+          mat-flat-button
+          (click)="onClose()"
+          class="button-close btn col-md-1"
+          style="margin-top: 5%">
+          {{ "close" | translate }}
+        </button>
+      </div>
+    </div>
+    <div
+      *ngIf="
+        ispaymentSucessfull &&
+        !isFileGenerationSuccesfull &&
+        !isFileGenerationInProgress &&
+        isFileGenerationFailed
+      "
+      class="file-generation-failed">
+      <div class="d-flex justify-content-center">
+        Génération de fichier echoué
+      </div>
+      <div
+        class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+        <button
+          mat-flat-button
+          (click)="onClose()"
+          class="button-close btn col-md-1"
+          style="margin-top: 5%">
+          {{ "close" | translate }}
+        </button>
+      </div>
     </div>
   </div>
 </div>

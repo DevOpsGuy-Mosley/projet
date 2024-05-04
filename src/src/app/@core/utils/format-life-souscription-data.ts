@@ -61,8 +61,13 @@ export function formatSecapaycontentPensionData({
       "data:image/png;base64,",
       "",
     );
-  const insured = [
+
+const healthResponses = healthDetailsForms?.arhealthresp?.filter(value=> value.questionCode !== "") ??[]
+  
+const insured = [
     {
+      // iddocumentNameRecto: personalInfoForms.iddocumentNameRecto,
+      // iddocumentNameVerso: personalInfoForms.iddocumentNameVerso,
       idocumentNameRecto: personalInfoForms.iddocumentNameRecto,
       idocumentNameVerso: personalInfoForms.iddocumentNameVerso,
       identityDocumentCode: personalInfoForms.iddoc,
@@ -79,13 +84,14 @@ export function formatSecapaycontentPensionData({
       bloodPressure: healthDetailsForms.ddnHeartDisease,
       sign: sign,
       principal: buySummaryForms.accptFormControl,
-      healthResponses: healthDetailsForms.arhealthresp,
+      healthResponses: healthResponses,
     },
   ];
 
   const serializeContents = {
     subscriberEmail: customerResp?.customerdetails?.emailId || "",
-    planCode: lifeQuoteCalcinputsObj.plancode,
+    // planCode: lifeQuoteCalcinputsObj.plancode??80,
+    planCode: 80,
     bankCode: BankInfo.BankCode,
     bankBranchCode: BankInfo.BankBranchCode,
     accountNumber: "",
