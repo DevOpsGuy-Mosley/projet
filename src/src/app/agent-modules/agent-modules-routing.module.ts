@@ -7,8 +7,7 @@ import { FaqNameListComponent } from "./faq-name-list/faq-name-list.component";
 import { PaymenttabGuard } from "./Guards/paymenttab.guard";
 import { AuthorizeGuardGuard } from "../@core/guards/authorize-guard.guard";
 import { CstmzoneCstmpayatagentComponent } from "./customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component";
-import { Error500PagesComponent } from "&app/@shares/components/error500-pages/error500-pages.component";
-import { Error400PagesComponent } from "&app/@shares/components/error400-pages/error400-pages.component";
+
 
 const routes: Routes = [
   {
@@ -25,7 +24,7 @@ const routes: Routes = [
           ),
       },
       {
-        path: "Dashboardxxxx",
+        path: "Dashboard",
         loadChildren: () =>
           import("./agent-dashboard/agent-dashboard.module").then(
             (m) => m.AgentDashboardModule,
@@ -97,14 +96,7 @@ const routes: Routes = [
       },
       //Leads
 
-      {
-        path: "Error500Pages",
-        component: Error500PagesComponent,
-      },
-      {
-        path: "Error400Pages",
-        component: Error400PagesComponent,
-      },
+     
     ],
   },
 ];

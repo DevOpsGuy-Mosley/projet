@@ -1,7 +1,7 @@
 FROM nginx:1.23.2-alpine
 
 USER root
-EXPOSE 9095
+EXPOSE 8050
 
 RUN chmod -R 755 /var/cache/nginx
 RUN chown -R nginx:nginx /var/cache/nginx
