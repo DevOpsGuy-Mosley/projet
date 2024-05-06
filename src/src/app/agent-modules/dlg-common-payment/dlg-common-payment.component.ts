@@ -217,7 +217,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         telephone: telephone,
         name: this.sycapayPaymentValueFrmForms?.firstname,
         pname: this.sycapayPaymentValueFrmForms?.lastname,
-        montant: "5",
+        montant: amount,
         currency: "XOF",
         numcommande: this.sycapayDetealis?.orderID ?? "",
         productType: this.sycapayPaymentValueFrmForms?.productType,
