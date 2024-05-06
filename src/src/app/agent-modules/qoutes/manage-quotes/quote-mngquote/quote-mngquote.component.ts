@@ -183,23 +183,23 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.getPurchasePolicyDetails();
   }
 
-  getAgentQuotesByStore() {
-    this.loading = true;
-    this.quoteservice
-      .getAgentQuotesByStore()
-      .pipe(takeUntil(this.unsubscribe))
-      .subscribe((data) => {
-        this.quoteDetailsResp = data;
-        this.quotenewDetailsList = data.quoteDetails;
-        this.activecount = data.activequoteCount;
-        this.totalcount = data.totalquoteCount;
-        this.expiredcount = data.expiredquoteCount;
-        this.expiringcount = data.expiringquoteCount;
-        this.convertedcount = data.convertedquoteCount;
-        this.quoteservice.setQuoteDetails(data);
-        this.loading = false;
-      });
-  }
+  // getAgentQuotesByStore() {
+  //   this.loading = true;
+  //   this.quoteservice
+  //     .getAgentQuotesByStore()
+  //     .pipe(takeUntil(this.unsubscribe))
+  //     .subscribe((data) => {
+  //       this.quoteDetailsResp = data;
+  //       this.quotenewDetailsList = data.quoteDetails;
+  //       this.activecount = data.activequoteCount;
+  //       this.totalcount = data.totalquoteCount;
+  //       this.expiredcount = data.expiredquoteCount;
+  //       this.expiringcount = data.expiringquoteCount;
+  //       this.convertedcount = data.convertedquoteCount;
+  //       this.quoteservice.setQuoteDetails(data);
+  //       this.loading = false;
+  //     });
+  // }
 
   getQoutesList() {
     this.loading = true;
@@ -288,7 +288,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     if (value.length > 0) {
       this.datavisibilty = true;
       if (!this.quoteDetailsList.length) {
-        this.getAgentQuotesByStore();
+        this.getQoutesList();
       } else {
         this.quotenewDetailsList = this.quoteDetailsList;
       }

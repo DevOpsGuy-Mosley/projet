@@ -128,8 +128,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       this.handle401(error);
     } else if (error.status === 500) {
       this.handle500(error);
-    } else if (error.status === 403) {
-      this.handle403(error);
-    }
+    } 
   }
 }

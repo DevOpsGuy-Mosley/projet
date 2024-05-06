@@ -61,10 +61,8 @@
           handleSumaryInitialValue()
         "></app-quote-mngquote-buy-benfdtls>
     </mat-step>
-    <mat-step
-      formGroupName="buySummaryForms"
-      [stepControl]="quoteManagerSteperForms.get('buySummaryForms')!"
-      label="{{ 'sumary' | translate }}">
+
+    <mat-step label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-summary
         [viewLifeQuoteResp]="viewLifeQuoteResp"
         [customerResp]="customerResp"

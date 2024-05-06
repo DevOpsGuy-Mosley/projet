@@ -34,6 +34,7 @@ import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strateg
 import { BuyPolicyContractLifeStrategy } from "&app/@core/utils/buy-policy-contract-life-strategy";
 import { formatSycapayProtectatLifeQuote } from "&app/@core/utils/format-sycapay-protectat-life-quote";
 import { formatProtectatPaymetData } from "&app/@core/utils/format-Protectat-paymet-data";
+import { PAYMENT_METHODS } from "&app/@shares/constants";
 
 @Component({
   selector: "app-quote-mngquote-buy-protecta-paysumary",
@@ -148,15 +149,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
 
   @Input() quoteManagerSteperForms: FormGroup;
 
-  paymentmethods = [
-    // { value: 'MP001', label: 'MOBILE MONEY' },
-    // { value: 'VISA', label: 'VISA' },
-    // { value: 'Master', label: 'MASTER' },
-    { value: "MP003", label: "CHEQUE" },
-    { value: "MP004", label: "ESPECE" },
-    // { value: 'MP005', label: 'TPE' },
-    // { value: 'MP005', label: 'bank_transfer' },
-  ];
+  paymentmethods = PAYMENT_METHODS
 
   constructor(
     private dialog: MatDialog,

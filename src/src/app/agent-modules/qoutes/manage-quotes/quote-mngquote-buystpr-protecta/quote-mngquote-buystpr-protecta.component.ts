@@ -85,6 +85,8 @@ export class QuoteMngquoteBuystprProtectaComponent
     });
   }
 
+
+
   getCustomerDetail() {
     this.customerservice
       .getCustomerDetails(this.customerReq)
@@ -118,6 +120,12 @@ export class QuoteMngquoteBuystprProtectaComponent
         protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
       numGuranteedCapital:
         protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti,
+    });
+
+    this.quoteManagerSteperForms?.get("personalInfoForms")?.patchValue({
+      title: this.customerdetails?.title ?? "",
+      lastname: this.customerdetails?.lastName ?? "",
+      firstname: this.customerdetails?.firstName ?? "",
     });
   }
 
@@ -280,13 +288,13 @@ export class QuoteMngquoteBuystprProtectaComponent
           ],
         ],
         numBP: ["", Validators.required],
-        ddnCancer: ["", Validators.required],
-        ddnHeartDisease: ["", Validators.required],
-        ddnHiv: ["", Validators.required],
-        ddnSelectHeartDisease: [""],
-        ddnCommonDisease: [""],
-        commondisease: [""],
-        ddnPulmonryDisease: [""],
+        ddnCancer: ["No", Validators.required],
+        ddnHeartDisease: ["No", Validators.required],
+        ddnHiv: ["No", Validators.required],
+        ddnSelectHeartDisease: ["No"],
+        ddnCommonDisease: ["No"],
+        commondisease: ["No"],
+        ddnPulmonryDisease: ["No"],
         healthResponses: [[]],
       }),
 
@@ -328,7 +336,7 @@ export class QuoteMngquoteBuystprProtectaComponent
         numOperatorFee: ["", Validators.required],
         numTotalAmount: ["", Validators.required],
         txtAgencyCode: ["", Validators.required],
-        txtReciptId: ["", Validators.required],
+        txtReciptId: [""],
         datePaymnt: ["", Validators.required],
         ddnPaymentMethod: ["", Validators.required],
         phnPhoneNo: ["", Validators.required],
