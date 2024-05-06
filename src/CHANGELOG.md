@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.4...v0.0.1) (2024-05-06)
+
+
+### Features
+
+* **config:** redesigning not found router ([e071dcd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e071dcda144a428d3d19d0b9578e6d02ec0e6744))
+* frist payment implementation ok ([ecc7d31](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ecc7d31687e0281f0ba4ffd332af4237386527a4))
+
 ### 0.0.4 (2024-05-06)
 
 
