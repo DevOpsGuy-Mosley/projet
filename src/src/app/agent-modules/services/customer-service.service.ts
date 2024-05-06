@@ -4,10 +4,11 @@ import {
   CustomerDetails,
   TransfertCustomerDTO,
 } from "../models/AgentPoliciesDS";
-import { CustomerDTO, CustomerReq, CustomerResp } from "../models/CustomerDS";
+import { CustomerDTO, CustomerUpdateDTO,CustomerReq, CustomerResp } from "../models/CustomerDS";
 import { BehaviorSubject, Observable, map, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { HttpParams } from "@angular/common/http";
+
 
 @Injectable({
   providedIn: "root",
@@ -61,7 +62,7 @@ export class CustomerServiceService {
       .pipe(map((responses) => responses));
   }
 
-  updateCustomer(newCustomer: CustomerDTO) {
+  updateCustomer(newCustomer: CustomerUpdateDTO) {
     return this.apiService
       ._put(`${this.customerEndpoint}/UpdateCustomer`, newCustomer)
       .pipe(map((responses) => responses));

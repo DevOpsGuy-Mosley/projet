@@ -71,6 +71,8 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
       profession: this.customerData.profession ?? "",
       employer: this.customerData.employer ?? "",
       rib: this.customerData.rib ?? "",
+      diapazonId: this.customerData.idDiapazon,
+      idDiapazon:  this.customerData.idDiapazon
     });
   }
 
@@ -83,7 +85,13 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     const newCustomerValue = this.viewCustomerForm.value;
     newCustomerValue.birthdate =
       this.datepipe.transform(newCustomerValue.birthdate, "yyyy-MM-dd") || "";
-    this.CustomerService.updateCustomer(newCustomerValue).subscribe({
+      const newData = {
+        customerId:  this.customerData.user.id,
+        customerDetails: newCustomerValue
+
+        
+      }
+    this.CustomerService.updateCustomer(newData).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
         this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
@@ -125,6 +133,8 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
       profession: [""],
       employer: [""],
       rib: [""],
+      diapazonId:[""],
+      idDiapazon: [""]
     });
   }
 }

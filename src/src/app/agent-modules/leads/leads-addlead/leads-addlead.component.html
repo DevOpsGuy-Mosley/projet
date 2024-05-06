@@ -276,7 +276,8 @@
         matInput
         appThousandsSeparator
         placeholder="{{ 'type_here' | translate }}"
-        formControlName="txtMonthBudget" />
+        formControlName="txtMonthBudget"
+        required />
     </mat-form-field>
 
     <mat-form-field
@@ -487,7 +488,6 @@
     <button
       mat-flat-button
       type="submit"
-      [class.spinner]="isSubmitedLoading"
       [disabled]="leadAddForm.invalid"
       class="submitbtn"
       (click)="btnAddLead()">

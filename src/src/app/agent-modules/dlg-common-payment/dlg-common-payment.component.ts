@@ -66,10 +66,10 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   private intervalSubscription: Subscription;
   private counter = 0;
   firstTwoTelephone = "";
-  isPaymentFailed = true;
+  isPaymentFailed = false;
   ispaymentSucessfull = false;
   isFileGenerationInProgress = false
-  isFileGenerationSuccesfull= true
+  isFileGenerationSuccesfull= false
   isFileGenerationFailed = false
 
   contractNumber:number

@@ -527,9 +527,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
   dobinput(event: Date) {
     this.minactage = calculateMinAge(event);
-    this.quoteRetraiteForm?.get("retraiteSubscriptionForms").patchValue({
-      ageFormControl: this.minactage,
-    });
+  
     if (
       this.retage > this.minactage &&
       this.quotationselection === "1" &&
@@ -753,6 +751,10 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         ?.get("retraiteSubscriptionForms")
         ?.updateValueAndValidity();
     }
+
+    this.quoteRetraiteForm?.get("retraiteSubscriptionForms").patchValue({
+      ageFormControl: this.minactage,
+    });
   }
 
   retagevalidation(retage: string) {

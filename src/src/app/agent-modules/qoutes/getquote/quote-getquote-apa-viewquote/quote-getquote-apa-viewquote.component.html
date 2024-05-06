@@ -100,7 +100,6 @@
       mat-flat-button
       type="submit"
       class="savebutton col-md-1"
-      [class.spinner]="isSubmitedLoading"
       [disabled]="quoteApaForms?.get('quoteApaViewFroms')?.invalid"
       style="margin-top: 5%"
       (click)="saveQuote()">

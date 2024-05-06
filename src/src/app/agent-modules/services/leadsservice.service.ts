@@ -55,7 +55,7 @@ export class LeadsserviceService {
   }
 
   AddLeads(vlue: AddleadInfo) {
-    const urls = environment.serverUrl + "api/customer/AddLeads";
+    const urls = environment.serverUrl + "api/customer/AddLead";
     const response = this.http.post<AddleadResp>(urls, vlue);
     return response;
   }

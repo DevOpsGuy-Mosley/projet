@@ -80,7 +80,10 @@ export interface Customer {
 }
 
 export interface TransfertCustomerDTO {
+  customerId:number,
+  customerDetails: {
   diapazonId: string;
+  idDiapazon:string;
   idCardType: string;
   profession: string;
   idNumber: string;
@@ -98,6 +101,7 @@ export interface TransfertCustomerDTO {
   matrimonialstatus: string;
   postalAddress: string;
   rib: string;
+  }
 }
 
 export interface Policystatus {

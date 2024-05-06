@@ -21,6 +21,7 @@ import { CurrencyPipe, DatePipe } from "@angular/common";
 import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
 import { FormattedDateService } from "&app/@core/services/get-formatted-date.service";
+import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -168,6 +169,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private translationService: TranslationService,
     private formattedDateService: FormattedDateService,
+    private commonService: CommonService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -182,18 +184,27 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
-
+console.log("customer", this.customer)
     this.initialiseFormValues();
   }
 
   initialiseFormValues() {
     const genderFormatted = formatWord(this.customer?.gender ?? "");
-    const dobValue = this.formattedDateService.getFormattedDate(
-      this.customer?.dateofBirth,
-    );
+    let dateofBirth: Date | string;
+    if (typeof this.customer.dateofBirth === "string") {
+      dateofBirth = this.commonService.stringToDate(
+        this.customer?.dateofBirth,
+        "dd-MM-yyyy",
+        "-",
+      );
+    } else {
+      dateofBirth = this.customer?.dateofBirth;
+    }
+
+  
     this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
       genderFormControl: genderFormatted,
-      dobFormControl: dobValue ?? "",
+      dobFormControl: dateofBirth ?? "",
     });
   }
 

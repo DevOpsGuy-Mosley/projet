@@ -63,6 +63,7 @@ export class LeadsComponent implements OnInit {
     this.translationService.handleTranslation();
     this.agentDtls = this.userService.getUserInfos();
     this.getLeadsByStore();
+    this.getLeads()
   }
 
   getLeads() {

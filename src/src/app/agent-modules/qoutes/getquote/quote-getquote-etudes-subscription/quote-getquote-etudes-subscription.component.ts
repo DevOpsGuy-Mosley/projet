@@ -236,7 +236,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
 
   dobinput(event: Date) {
     this.minactage = calculateMinAge(event);
-    console.log("minactage", this.minactage);
 
     this.quoteEtudeForm
       ?.get("subscriptionEtudesForms")

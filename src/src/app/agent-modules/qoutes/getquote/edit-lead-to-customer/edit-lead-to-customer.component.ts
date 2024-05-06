@@ -16,6 +16,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
   selector: "app-edit-lead-to-customer",
   templateUrl: "./edit-lead-to-customer.component.html",
   styleUrls: ["./edit-lead-to-customer.component.scss"],
+  providers: [DatePipe],
 })
 export class EditLeadToCustomerComponent implements OnInit {
   newCustomerForm: FormGroup;
@@ -43,7 +44,6 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   getLeadByEmail() {
     this.leadService.getLeadByEmail(this.data.email).subscribe((data) => {
-      console.log("customer by email data", data);
       this.lead = data;
       this.handleDefaultFormsValue();
     });
@@ -72,6 +72,11 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
+    console.log("formValue", formValue);
+      
+      
+      const birthdate =  this.datepipe.transform( formValue.birthdate,  "dd-MM-yyyy")
+
     formValue.birthdate = this.formattedDateService.getFormattedDate(
       formValue.birthdate,
     );

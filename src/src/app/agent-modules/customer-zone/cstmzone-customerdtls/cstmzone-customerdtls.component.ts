@@ -65,7 +65,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    this.getCustomersByStore();
+    this.getCustomer();
     this.getCountries();
   }
 

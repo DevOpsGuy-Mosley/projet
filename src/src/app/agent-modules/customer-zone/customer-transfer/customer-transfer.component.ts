@@ -118,7 +118,10 @@ export class CustomerTransferComponent implements OnInit {
     this.isSubmitedLoading = true;
 
     const data: TransfertCustomerDTO = {
+      customerId: this.customer.user.id,
+  customerDetails: {
       diapazonId: this.customer.idDiapazon ?? "",
+      idDiapazon:  this.customer.idDiapazon ?? "",
       idCardType: this.customer.idCardType ?? "",
       idNumber: this.customer.idNumber ?? "",
       firstname: this.customer.firstname ?? "",
@@ -136,6 +139,7 @@ export class CustomerTransferComponent implements OnInit {
       matrimonialstatus: this.customer.matrimonialstatus ?? "",
       postalAddress: this.customer.postalAddress ?? "",
       rib: this.customer.rib ?? "",
+  }
     };
 
     this.customerService.transfertCustomer(data).subscribe({
