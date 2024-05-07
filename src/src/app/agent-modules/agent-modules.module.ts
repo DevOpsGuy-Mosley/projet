@@ -52,7 +52,7 @@ import { BrowserModule } from "@angular/platform-browser";
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
     AgentCornerComponent,
-    DlgCommonPaymentComponent
+    DlgCommonPaymentComponent,
   ],
   providers: [
     CurrencyPipe,

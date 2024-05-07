@@ -5,14 +5,18 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { Subject, Subscription, interval } from "rxjs";
 
-import {
-  StartMobilePaymentDto,
-} from "&app/@shares/models/sycapay";
+import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { CurrencyPipe } from "@angular/common";
 import { MobileTypePayment } from "../models";
 import { Errors } from "../models/commonDS";
-import { SycapayDetails, GetSycapaycontentResp, SycapaycontentDTO, PaymentValueFrmForms, GetSycapaycontent } from "../models/subscriptionDS";
+import {
+  SycapayDetails,
+  GetSycapaycontentResp,
+  SycapaycontentDTO,
+  PaymentValueFrmForms,
+  GetSycapaycontent,
+} from "../models/subscriptionDS";
 import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
 import { Router } from "@angular/router";
 import { PATH_QUOTES } from "&app/@core/utils";
@@ -68,11 +72,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   firstTwoTelephone = "";
   isPaymentFailed = false;
   ispaymentSucessfull = false;
-  isFileGenerationInProgress = false
-  isFileGenerationSuccesfull= false
-  isFileGenerationFailed = false
+  isFileGenerationInProgress = false;
+  isFileGenerationSuccesfull = false;
+  isFileGenerationFailed = false;
 
-  contractNumber:number
+  contractNumber: number;
 
   contratNumberLife = {
     customerID: 0,
@@ -205,7 +209,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   }
 
   onSubmited() {
-    const { telephone, amount, otp } = this.sycapaymentForms.value;
+    const {
+      telephone,
+      //  amount,
+      otp,
+    } = this.sycapaymentForms.value;
 
     if (
       this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE &&
@@ -234,7 +242,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       }
 
       this.quoteBuyService.startMobilePayment(newData).subscribe({
-        next: (data: { url: string; transactionID: string; orderId: string; }) => {
+        next: (data: {
+          url: string;
+          transactionID: string;
+          orderId: string;
+        }) => {
           this.isStartMobilePaymentSucess = true;
           this.isOrangePaymentformSubmited = false;
           if (this.mobilePaymentMethodeSelected === MobileTypePayment.WAVE) {
@@ -281,7 +293,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.intervalSubscription = interval(5000).subscribe(() => {
       this.quoteBuyService
         .getCheckPaymentStatus(checkPaymentStatusData)
-        .subscribe((response: { code: number; }) => {
+        .subscribe((response: { code: number }) => {
           if (response.code === 0) {
             this.ispaymentSucessfull = true;
             this.intervalSubscription.unsubscribe();
@@ -299,7 +311,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       if (!this.ispaymentSucessfull) {
         this.isPaymentFailed = true;
       }
-    }, 80000); 
+    }, 80000);
   }
 
   getContratNumberLife() {
@@ -308,36 +320,31 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
     this.contratNumberLife.subscriptionProductType =
       this.sycapayPaymentValueFrmForms.paymentMethodType;
-      // this.contratNumberLife.quoteId =  sessionStorage.getItem("quotid") || ""
-     
+    // this.contratNumberLife.quoteId =  sessionStorage.getItem("quotid") || ""
 
-     setTimeout(() => {
-      this.isFileGenerationInProgress =true
+    setTimeout(() => {
+      this.isFileGenerationInProgress = true;
       this.quoteBuyService
-      .getContratNumberLife(this.contratNumberLife)
-      .subscribe({
-        next:(resp:{apiStatus:boolean,contractNumber:number}) => {
-          if(resp.apiStatus){
-            this.isFileGenerationSuccesfull =true
-            this.isFileGenerationInProgress = false
-            this.contractNumber = resp.contractNumber
-
-          } else{
-            this.isFileGenerationInProgress = false
-            this.isFileGenerationSuccesfull =false
-            this.isFileGenerationFailed = true
-          }
-        },
-        error:()=>{
-          this.isFileGenerationInProgress = false
-          this.isFileGenerationSuccesfull =false
-          this.isFileGenerationFailed = true
-        }
-
-      });
-    }, 3000); 
-
-    
+        .getContratNumberLife(this.contratNumberLife)
+        .subscribe({
+          next: (resp: { apiStatus: boolean; contractNumber: number }) => {
+            if (resp.apiStatus) {
+              this.isFileGenerationSuccesfull = true;
+              this.isFileGenerationInProgress = false;
+              this.contractNumber = resp.contractNumber;
+            } else {
+              this.isFileGenerationInProgress = false;
+              this.isFileGenerationSuccesfull = false;
+              this.isFileGenerationFailed = true;
+            }
+          },
+          error: () => {
+            this.isFileGenerationInProgress = false;
+            this.isFileGenerationSuccesfull = false;
+            this.isFileGenerationFailed = true;
+          },
+        });
+    }, 3000);
   }
 
   onCancel() {
@@ -345,9 +352,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.ispaymentSucessfull = false;
   }
 
-  onClose(){
+  onClose() {
     this.dialogRef.close();
-  this.router.navigate([PATH_QUOTES.manageQuotes])
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 
   handleForms() {

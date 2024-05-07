@@ -72,10 +72,6 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
-    console.log("formValue", formValue);
-      
-      
-      const birthdate =  this.datepipe.transform( formValue.birthdate,  "dd-MM-yyyy")
 
     formValue.birthdate = this.formattedDateService.getFormattedDate(
       formValue.birthdate,

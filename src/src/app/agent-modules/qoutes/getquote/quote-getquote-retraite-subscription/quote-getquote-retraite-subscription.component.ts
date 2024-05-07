@@ -527,7 +527,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
   dobinput(event: Date) {
     this.minactage = calculateMinAge(event);
-  
+
     if (
       this.retage > this.minactage &&
       this.quotationselection === "1" &&

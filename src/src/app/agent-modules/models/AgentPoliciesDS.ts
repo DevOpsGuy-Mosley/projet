@@ -80,28 +80,28 @@ export interface Customer {
 }
 
 export interface TransfertCustomerDTO {
-  customerId:number,
+  customerId: number;
   customerDetails: {
-  diapazonId: string;
-  idDiapazon:string;
-  idCardType: string;
-  profession: string;
-  idNumber: string;
-  firstname: string;
-  gender: string;
-  lastname: string;
-  birthdate: string;
-  birthplace: string;
-  phone: string;
-  email: string;
-  accountNumber: number;
-  agentCode: string;
-  address: string;
-  employer: string;
-  matrimonialstatus: string;
-  postalAddress: string;
-  rib: string;
-  }
+    diapazonId: string;
+    idDiapazon: string;
+    idCardType: string;
+    profession: string;
+    idNumber: string;
+    firstname: string;
+    gender: string;
+    lastname: string;
+    birthdate: string;
+    birthplace: string;
+    phone: string;
+    email: string;
+    accountNumber: number;
+    agentCode: string;
+    address: string;
+    employer: string;
+    matrimonialstatus: string;
+    postalAddress: string;
+    rib: string;
+  };
 }
 
 export interface Policystatus {

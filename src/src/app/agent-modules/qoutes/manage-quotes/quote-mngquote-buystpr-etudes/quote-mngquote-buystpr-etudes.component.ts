@@ -17,7 +17,6 @@ import { Subject, take, takeUntil } from "rxjs";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { MatDialog } from "@angular/material/dialog";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -71,7 +70,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     //   width: "35%",
     //   disableClose: true,
     // });
-
   }
 
   getQueryParams() {

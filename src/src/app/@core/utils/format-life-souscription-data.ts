@@ -51,14 +51,17 @@ export function formatSecapaycontentPensionData({
   const sign = buySummaryForms.sign.replace("data:image/png;base64,", "");
 
   personalInfoForms.iddocumentNameRecto.content =
-    personalInfoForms.iddocumentNameRecto.content.split(',')[1]
+    personalInfoForms.iddocumentNameRecto.content.split(",")[1];
 
   personalInfoForms.iddocumentNameVerso.content =
-    personalInfoForms.iddocumentNameVerso.content.split(',')[1]
+    personalInfoForms.iddocumentNameVerso.content.split(",")[1];
 
-const healthResponses = healthDetailsForms?.arhealthresp?.filter(value=> value.questionCode !== "") ??[]
-  
-const insured = [
+  const healthResponses =
+    healthDetailsForms?.arhealthresp?.filter(
+      (value) => value.questionCode !== "",
+    ) ?? [];
+
+  const insured = [
     {
       // iddocumentNameRecto: personalInfoForms.iddocumentNameRecto,
       // iddocumentNameVerso: personalInfoForms.iddocumentNameVerso,

@@ -4,7 +4,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { ActivatedRoute, Params, Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { Table } from "primeng/table";
-import { Subject, Subscription, take, takeUntil } from "rxjs";
+import { Subject, Subscription, takeUntil } from "rxjs";
 
 import { QuoteGetquoteProtectaConcludepopupComponent } from "../../getquote/quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component";
 import { DlgCommonPaymentFailerstatusComponent } from "&app/agent-modules/dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
@@ -179,7 +179,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.getQoutesList()
+    this.getQoutesList();
     this.getPurchasePolicyDetails();
   }
 

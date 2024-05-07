@@ -4,11 +4,15 @@ import {
   CustomerDetails,
   TransfertCustomerDTO,
 } from "../models/AgentPoliciesDS";
-import { CustomerDTO, CustomerUpdateDTO,CustomerReq, CustomerResp } from "../models/CustomerDS";
+import {
+  CustomerDTO,
+  CustomerUpdateDTO,
+  CustomerReq,
+  CustomerResp,
+} from "../models/CustomerDS";
 import { BehaviorSubject, Observable, map, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { HttpParams } from "@angular/common/http";
-
 
 @Injectable({
   providedIn: "root",

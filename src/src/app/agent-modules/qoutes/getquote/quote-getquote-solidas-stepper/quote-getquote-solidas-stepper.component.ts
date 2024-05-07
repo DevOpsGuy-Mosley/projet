@@ -184,7 +184,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
-console.log("customer", this.customer)
+    console.log("customer", this.customer);
     this.initialiseFormValues();
   }
 
@@ -201,7 +201,6 @@ console.log("customer", this.customer)
       dateofBirth = this.customer?.dateofBirth;
     }
 
-  
     this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
       genderFormControl: genderFormatted,
       dobFormControl: dateofBirth ?? "",

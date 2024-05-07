@@ -149,7 +149,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
 
   @Input() quoteManagerSteperForms: FormGroup;
 
-  paymentmethods = PAYMENT_METHODS
+  paymentmethods = PAYMENT_METHODS;
 
   constructor(
     private dialog: MatDialog,

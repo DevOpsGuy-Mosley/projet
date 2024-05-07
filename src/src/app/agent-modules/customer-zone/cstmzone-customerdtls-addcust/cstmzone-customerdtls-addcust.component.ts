@@ -1,7 +1,11 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { UserModule } from "&app/@shares";
-import { Customer, CustomerDTO ,CustomerUpdateDTO} from "&app/agent-modules/models";
+import {
+  Customer,
+  CustomerDTO,
+  CustomerUpdateDTO,
+} from "&app/agent-modules/models";
 import { CountryModel } from "&app/agent-modules/models/country.model";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CountriesService } from "&app/agent-modules/services/countries.service";

@@ -85,8 +85,6 @@ export class QuoteMngquoteBuystprProtectaComponent
     });
   }
 
-
-
   getCustomerDetail() {
     this.customerservice
       .getCustomerDetails(this.customerReq)

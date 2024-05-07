@@ -119,27 +119,27 @@ export class CustomerTransferComponent implements OnInit {
 
     const data: TransfertCustomerDTO = {
       customerId: this.customer.user.id,
-  customerDetails: {
-      diapazonId: this.customer.idDiapazon ?? "",
-      idDiapazon:  this.customer.idDiapazon ?? "",
-      idCardType: this.customer.idCardType ?? "",
-      idNumber: this.customer.idNumber ?? "",
-      firstname: this.customer.firstname ?? "",
-      gender: this.customer.gender ?? "",
-      lastname: this.customer.lastname ?? "",
-      birthdate: this.customer.birthdate ?? "",
-      birthplace: this.customer.birthplace ?? "",
-      phone: this.customer.phone ?? "",
-      email: this.customer.email ?? "",
-      accountNumber: this.customer.accountNumber ?? 0,
-      agentCode: agentCode ?? "",
-      address: this.customer.address ?? "",
-      employer: this.customer.employer ?? "",
-      profession: this.customer.profession ?? "",
-      matrimonialstatus: this.customer.matrimonialstatus ?? "",
-      postalAddress: this.customer.postalAddress ?? "",
-      rib: this.customer.rib ?? "",
-  }
+      customerDetails: {
+        diapazonId: this.customer.idDiapazon ?? "",
+        idDiapazon: this.customer.idDiapazon ?? "",
+        idCardType: this.customer.idCardType ?? "",
+        idNumber: this.customer.idNumber ?? "",
+        firstname: this.customer.firstname ?? "",
+        gender: this.customer.gender ?? "",
+        lastname: this.customer.lastname ?? "",
+        birthdate: this.customer.birthdate ?? "",
+        birthplace: this.customer.birthplace ?? "",
+        phone: this.customer.phone ?? "",
+        email: this.customer.email ?? "",
+        accountNumber: this.customer.accountNumber ?? 0,
+        agentCode: agentCode ?? "",
+        address: this.customer.address ?? "",
+        employer: this.customer.employer ?? "",
+        profession: this.customer.profession ?? "",
+        matrimonialstatus: this.customer.matrimonialstatus ?? "",
+        postalAddress: this.customer.postalAddress ?? "",
+        rib: this.customer.rib ?? "",
+      },
     };
 
     this.customerService.transfertCustomer(data).subscribe({

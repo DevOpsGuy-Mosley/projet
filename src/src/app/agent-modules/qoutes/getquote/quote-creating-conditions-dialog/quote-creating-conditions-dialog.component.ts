@@ -1,7 +1,7 @@
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { CustomerShareService } from "&app/@shares";
-import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
+// import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
 import { CustomerInfos, UserModule } from "&app/@shares/models/user-modules";
 import {
   CustomerDetails,

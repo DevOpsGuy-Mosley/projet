@@ -241,7 +241,7 @@ export class LeadsAddleadComponent implements OnInit {
       txtCompany: [""],
       ddnMaritalStatus: [""],
       txtNoOfChildren: ["0"],
-      txtMonthBudget: ["0",  Validators.required],
+      txtMonthBudget: ["0", Validators.required],
       txtProperty: [""],
       txtOtherInsurer: [""],
       txtNameOtherInsurer: [""],

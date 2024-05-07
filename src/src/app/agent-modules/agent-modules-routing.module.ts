@@ -8,7 +8,6 @@ import { PaymenttabGuard } from "./Guards/paymenttab.guard";
 import { AuthorizeGuardGuard } from "../@core/guards/authorize-guard.guard";
 import { CstmzoneCstmpayatagentComponent } from "./customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component";
 
-
 const routes: Routes = [
   {
     path: "",
@@ -95,8 +94,6 @@ const routes: Routes = [
         component: FaqComponent,
       },
       //Leads
-
-     
     ],
   },
 ];
