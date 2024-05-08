@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.5...v0.0.6) (2024-05-08)
+
+
+### Features
+
+* **auto-payment:** auto payment implementation ([c2ad25c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c2ad25ca2c1ef1b32a3032cad4a88df1cba9775f))
+* **auto-payment:** auto payment implementation ([0d18ff8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0d18ff826004a44a789b8ca4292c8e2076426182))
+* **navbar:** hide nav bar menus itmes ([cd1a371](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cd1a371b5b59b39cf74bd2f5a4e2e9150a6a82d4))
+* **souscription:** add loader on qoute details ([a55a90c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a55a90c0f67899c11ccd86a829be59b3612baf1f))
+
+
+### Bug Fixes
+
+* **apa-simulation:** fixing apa simulation ([a802ff6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a802ff64f49a44bb2cf8b8d6d834aec17084a8ae))
+
 ### 0.0.5 (2024-05-07)
 
 
