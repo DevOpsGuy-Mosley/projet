@@ -227,6 +227,11 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     reader.onload = () => {
       tempfiles.content = reader.result?.toString() || "";
     };
+    this.tempfiles = tempfiles;
+    this.filename = tempfiles.name;
+    this.quoteAutoSteperForms?.get("vehicleInfoForms")?.patchValue({
+      fileUpload: this.tempfiles,
+    });
   }
 
   onCertificateSelection(value: string) {
@@ -247,6 +252,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
         doctype: 0,
         name: "",
       };
+
       tempfiles2.content = this.quoteBuyService.getEncodetext();
       tempfiles2.doctype = DocType.DOCX;
       tempfiles2.name = "Declaration of Honour";

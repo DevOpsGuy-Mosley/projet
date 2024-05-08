@@ -18,3 +18,4 @@ RUN touch /var/run/nginx.pid && \
 USER nginx
 COPY ./nginx_dev.conf /etc/nginx/nginx.conf
 COPY ./dist/diapazon-agentportal /usr/share/nginx/html
+

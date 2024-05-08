@@ -346,21 +346,21 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
 
     if (this.productCodeToNumber === 500) {
       if (this.usualdriver) {
-        this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.lastNameUserLicence =
-          this.customerDS.lastName;
-        this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.firstNameUserLicence =
-          this.customerDS.firstName;
-        this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.contact =
-          this.customerDS.phoneNumber;
+        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.lastNameUserLicence =
+        //   this.customerDS.lastName;
+        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.firstNameUserLicence =
+        //   this.customerDS.firstName;
+        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.contact =
+        //   this.customerDS.phoneNumber;
         this.usualdrvryes = true;
         this.quoteBuyService.setusualdrvryes(this.usualdrvryes);
       } else if (!this.usualdriver) {
         this.usualdrvryes = false;
         this.quoteBuyService.setusualdrvryes(this.usualdrvryes);
       }
-      this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-        this.tempfiles,
-      );
+      // this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
+      //   this.tempfiles,
+      // );
 
       this.quoteBuyService.g_SetbuyAutoreq(
         this.getPolicyContractnoautoNonLifeReq,
@@ -369,13 +369,13 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
       this.quoteBuyService.setgreycard(this.filename);
     } else if (this.productCodeToNumber === 505) {
       if (this.usualdriver) {
-        this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-          this.tempfiles,
-        );
+        // this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
+        //   this.tempfiles,
+        // );
       } else if (!this.usualdriver) {
-        this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-          this.tempfiles,
-        );
+        // this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
+        //   this.tempfiles,
+        // );
       }
 
       this.quoteBuyService.g_SetbuyAutoreq(

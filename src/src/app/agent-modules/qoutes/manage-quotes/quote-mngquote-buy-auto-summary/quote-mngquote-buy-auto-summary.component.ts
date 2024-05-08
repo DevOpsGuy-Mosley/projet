@@ -190,7 +190,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     inputMotorSubscriptionObj: this.inputMotorSubscriptionObj,
     inputMotorcycleSubscriptionObj: this.InputMotorcycleSubscriptionObj,
   };
-
+  signValue = "";
   agentDtls: UserModule;
 
   customerDS: CustomerDS = {
@@ -258,7 +258,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
       this.quoteBuyService.getFileType(
         tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
       ) || 0;
-
+    this.idfile = tempfile;
     this.tempfile = tempfile;
     this.signfilename = this.tempfile.name;
     this.upload = true;
@@ -282,24 +282,27 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     this.sign = true;
   }
 
+  drawComplete() {
+    this.signValue = this.signaturePad?.toDataURL();
+  }
+
   handleSummarySubmited() {
+    const currentSignvalue =
+      this.signselection === "1" ? this.signValue : this.idfile.content;
+    this.quoteAutoSteperForms?.get("autoSummaryForms")?.patchValue({
+      sign: currentSignvalue,
+    });
     this.getPolicyContractnoautoNonLifeReq =
       this.quoteBuyService.g_GetbuyAutoreq() as GetPolicyContractnoautoNonLifeReq;
 
     this.productcode = sessionStorage.getItem("prodtcode") || "";
-    const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
-
     if (this.signselection === "1") {
+      const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
+
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign = data;
-      this.quoteAutoSteperForms?.get("autoSummaryForms")?.patchValue({
-        sign: data,
-      });
     } else {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign =
         this.idfile.content;
-      this.quoteAutoSteperForms?.get("autoSummaryForms")?.patchValue({
-        sign: this.idfile.content,
-      });
     }
 
     if (this.productcodeToNumber === 500) {

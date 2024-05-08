@@ -255,6 +255,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         ddnPlaceofobtainingno: [""],
         fileNameGreyCard: [""],
         accptFormControl: ["", Validators.required],
+        chkAcceptCorrectInfo: ["", Validators.required],
         sign: [""],
       }),
 

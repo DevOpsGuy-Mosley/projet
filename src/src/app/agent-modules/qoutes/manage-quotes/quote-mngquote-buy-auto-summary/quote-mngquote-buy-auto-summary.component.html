@@ -17,7 +17,6 @@
         [max]="maxDate" />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdob></mat-datepicker>
     </mat-form-field>
@@ -51,8 +50,8 @@
       </mat-expansion-panel>
     </mat-accordion>
   </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
+  <!-- <hr class="accordion" /> -->
+  <!-- <div style="margin-top: 0.5em">
     <mat-accordion multi>
       <mat-expansion-panel class="color">
         <mat-expansion-panel-header>
@@ -64,7 +63,7 @@
         </mat-expansion-panel-header>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
+  </div> -->
   <hr class="accordion" />
   <div style="margin-top: 0.5em">
     <mat-accordion multi>
@@ -358,6 +357,7 @@
         (drawStart)="signPadDraw()"
         #signature
         style="background-color: white"
+        (drawEnd)="drawComplete()"
         [options]="this.signaturePadOptions"></signature-pad>
       <button
         mat-flat-button

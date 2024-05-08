@@ -122,7 +122,7 @@ export class QuoteBuyServiceService {
   BuyLife(values: BuyPolicyContractLife) {
     return this.apiService
       ._post<BuyPolicyContractLife, GetPolicyContractNoResp>(
-        `${this.subscriptionEnpoint}/SaveBeforePayment`,
+        `${this.subscriptionEnpoint}/SaveBeforePaymentLife`,
         values,
       )
       .pipe(
@@ -135,7 +135,7 @@ export class QuoteBuyServiceService {
   BuyNoLife(values: GetPolicyContractnoLifeReq) {
     return this.apiService
       ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
-        `${this.subscriptionEnpoint}/SaveBeforePayment`,
+        `${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeMotors`,
         values,
       )
       .pipe(
@@ -180,7 +180,7 @@ export class QuoteBuyServiceService {
   saveBeforePayment(value: SycapaycontentDTO) {
     return this.apiService
       ._post<SycapaycontentDTO, SaveBeforePaymentResp>(
-        `${this.subscriptionEnpoint}/SaveBeforePayment`,
+        `${this.subscriptionEnpoint}/SaveBeforePaymentLife`,
         value,
       )
       .pipe(
