@@ -2,7 +2,6 @@ import {
   AfterViewInit,
   Component,
   Input,
-  OnInit,
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -10,11 +9,7 @@ import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 
 import { QuoteMngquoteBuySuccessmsgComponent } from "../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
-import {
-  CustomerReq,
-  CustomerDS,
-  CustomerResp,
-} from "&app/agent-modules/models/CustomerDS";
+import { CustomerReq, CustomerDS } from "&app/agent-modules/models/CustomerDS";
 import {
   InfoQuotationMotor,
   OfferMotor,
@@ -26,7 +21,6 @@ import {
 import { ViewLifeQuotesReq } from "&app/agent-modules/models/QuotesDS";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import {
   Payment,
   Driving,
@@ -45,7 +39,6 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
-import { DatePipe, CurrencyPipe } from "@angular/common";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
 import { PaymentContext } from "&app/@core/utils/payment-context";
 import { SecapayPaymentAutoStrategy } from "&app/@core/utils/secapay-payment-auto-strategy";
@@ -339,7 +332,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       vehicleInfoForms,
       driverInfoForms,
     } = this.quoteAutoSteperForms.value;
-    console.log(" vehicleInfoForms.fileUpload,", vehicleInfoForms.fileUpload);
     const files = [
       vehicleInfoForms.fileUpload,
       ...[driverInfoForms.fileNameGreyCard],

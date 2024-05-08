@@ -1,6 +1,6 @@
 <div class="auto-simulation">
   <form class="form-container" id="regForm" [formGroup]="quoteAutoForms">
-    <mat-horizontal-stepper class="form-stepper-container">
+    <mat-horizontal-stepper linear #stepper class="form-stepper-container">
       <mat-step
         formGroupName="customerEtudesForms"
         [stepControl]="quoteAutoForms.get('customerEtudesForms')!">

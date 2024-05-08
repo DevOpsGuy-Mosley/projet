@@ -31,6 +31,7 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { FormGroup } from "@angular/forms";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -335,11 +336,12 @@ export class QuoteGetquoteAutoViewquoteComponent {
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
     private customerServiceService: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
   ) {}
 
   onView() {
     this.autoCalculation = this.QuoteCalcAutoService.autoCalculation;
-
+    console.log("this.QuoteCalcAutoService", this.QuoteCalcAutoService);
     if (this.QuoteCalcAutoService?.autoCalculation) {
       this.underwriterMotor = this.QuoteCalcAutoService.getAutoQuoteCalc();
       this.QuoteCalcAutoService.setAutoQuoteCalcFormulaValues();
@@ -673,10 +675,12 @@ export class QuoteGetquoteAutoViewquoteComponent {
         this.TotalValuseSlected.totalFireChecked;
 
       this.saveMotorQutationReq.customerEmail = this.customer.emailID;
+      this.basicLoaderService.handleBundleLoading(true);
       this.QuoteCalcAutoService.AutoQuoteSave(
         this.saveMotorQutationReq,
       ).subscribe({
         next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
           this.saveAutoQuoteCalcValuesResp = data;
           if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
             this.isSubmitedLoading = false;
@@ -692,6 +696,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
         },
         error: () => {
           this.isSubmitedLoading = false;
+          this.basicLoaderService.handleBundleLoading(false);
         },
       });
       return this.saveAutoQuoteCalcValuesResp;

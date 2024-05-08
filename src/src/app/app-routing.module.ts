@@ -21,10 +21,6 @@ const routes: Routes = [
           import("./@core/auth/auth.module").then((m) => m.AuthModule),
       },
       {
-        path: "Error500Pages",
-        component: Error500PagesComponent,
-      },
-      {
         path: "Error400Pages",
         component: Error400PagesComponent,
       },

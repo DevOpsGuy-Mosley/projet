@@ -1,4 +1,3 @@
-import { CustomerShareService } from "&app/@shares";
 import {
   InputsMotor,
   CalcInputsMotor,
@@ -182,7 +181,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private datepipe: DatePipe,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
-    private customerShareService: CustomerShareService,
     private dateAdapter: DateAdapter<Date>,
   ) {
     this.dateAdapter.setLocale("en-GB");
@@ -700,8 +698,10 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe(
       (data) => {
         this.underwriterMotor = data;
-        this.QuoteCalcAutoService.setAutoQuoteCalc(this.underwriterMotor);
         this.aftersubmit.emit(true);
+        this.QuoteCalcAutoService.setAutoQuoteCalc(
+          this.underwriterMotor as UnderwriterMotor,
+        );
       },
     );
   }
@@ -709,7 +709,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
   handleMotorCycleQuoteCalc() {
     const { autoSubscriptionForms, customerEtudesForms } =
       this.quoteAutoForms.value;
-    console.log("autoSubscriptionForms", autoSubscriptionForms);
 
     this.calcInputsMotorcycle.customerEmail = customerEtudesForms.emailID;
 
@@ -726,8 +725,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
     this.QuoteCalcAutoService.MotorCycleQuoteCalc(
       this.calcInputsMotorcycle,
-    ).subscribe((data) => {
-      console.log("data", data);
+    ).subscribe(() => {
       this.QuoteCalcAutoService.setAutoQuoteCalc(this.underwriterMotor);
       this.aftersubmit.emit(true);
     });

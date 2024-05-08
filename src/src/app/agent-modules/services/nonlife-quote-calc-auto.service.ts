@@ -413,7 +413,11 @@ export class NonlifeQuoteCalcAutoService {
       ConventionalValue: false,
       eqlvalent: false,
     };
-    if (formules?.vehiculeOption?.length != 0) {
+
+    if (
+      formules?.vehiculeOption !== null &&
+      formules?.vehiculeOption?.length !== 0
+    ) {
       for (const objInfo of formules.vehiculeOption) {
         if (objInfo.refs == "VR-010" || objInfo.refs == "VQ-010") {
           // "VÉHICULE DE REMPLACEMENT")

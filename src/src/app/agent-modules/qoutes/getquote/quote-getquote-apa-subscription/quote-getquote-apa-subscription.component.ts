@@ -454,6 +454,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
   }
 
   onSubmit() {
+    console.log("customer", this.customer);
     this.apaQuoteCalcReq.customerEmail = this.customer.emailID;
     this.apaQuoteCalcReq.agentEmail = this.agentDtls.nameid;
     this.apaQuoteCalcReq.inputsAPAObj.email = this.customer.emailID;

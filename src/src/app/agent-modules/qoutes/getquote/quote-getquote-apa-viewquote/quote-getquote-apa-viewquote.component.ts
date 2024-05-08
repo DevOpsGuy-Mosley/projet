@@ -16,6 +16,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-getquote-apa-viewquote",
@@ -85,6 +86,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     private userService: UserService,
     private dialog: MatDialog,
     private customerServiceService: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
   ) {}
 
   ngOnInit() {
@@ -183,7 +185,6 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
   }
 
   saveQuote() {
-    this.isSubmitedLoading = true;
     this.saveApaQuoteCalcValuesReq = this.nonlifeapaservice.getSaveQuote();
     this.apaQuoteCalcResp = this.nonlifeapaservice.getAPASubDetails();
     this.saveApaQuoteCalcValuesReq.tarificateurAPAObj = this.apaQuoteCalcResp;
@@ -198,6 +199,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
+          this.isSubmitedLoading = false;
           this.dialog.open(EditLeadToCustomerComponent, {
             data: { email: this.customer.emailID },
             width: "50%",
@@ -205,27 +207,38 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
           });
         },
         error: () => {
+          this.isSubmitedLoading = false;
           this.NonLifeQuoteCalcApaSave();
         },
       });
   }
 
   NonLifeQuoteCalcApaSave() {
+    this.isSubmitedLoading = true;
+    this.basicLoaderService.handleBundleLoading(true);
     this.nonlifeapaservice
       .NonLifeQuoteCalcApaSave(this.saveApaQuoteCalcValuesReq)
-      .subscribe((data) => {
-        this.saveApaQuoteCalcValuesResp = data;
-        if (this.saveApaQuoteCalcValuesResp.apiStatus) {
-          this.customerShareService.setCustomer({
-            emailID: "",
-            firstName: "",
-            lastName: "",
-            phoneNumber: "",
-            dateofBirth: "",
-          });
+      .subscribe({
+        next: (data) => {
+          this.saveApaQuoteCalcValuesResp = data;
+
+          if (this.saveApaQuoteCalcValuesResp.apiStatus) {
+            this.customerShareService.setCustomer({
+              emailID: "",
+              firstName: "",
+              lastName: "",
+              phoneNumber: "",
+              dateofBirth: "",
+            });
+            this.isSubmitedLoading = false;
+            this.basicLoaderService.handleBundleLoading(false);
+            this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+          }
+        },
+        error: () => {
           this.isSubmitedLoading = false;
-          this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-        }
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 }

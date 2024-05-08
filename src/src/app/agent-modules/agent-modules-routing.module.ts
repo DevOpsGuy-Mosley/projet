@@ -7,6 +7,7 @@ import { FaqNameListComponent } from "./faq-name-list/faq-name-list.component";
 import { PaymenttabGuard } from "./Guards/paymenttab.guard";
 import { AuthorizeGuardGuard } from "../@core/guards/authorize-guard.guard";
 import { CstmzoneCstmpayatagentComponent } from "./customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component";
+import { Error500PagesComponent } from "&app/@shares/components";
 
 const routes: Routes = [
   {
@@ -88,6 +89,10 @@ const routes: Routes = [
       {
         path: "FAQ",
         component: FaqNameListComponent,
+      },
+      {
+        path: "Error500Pages",
+        component: Error500PagesComponent,
       },
       {
         path: "FAQDetails",
