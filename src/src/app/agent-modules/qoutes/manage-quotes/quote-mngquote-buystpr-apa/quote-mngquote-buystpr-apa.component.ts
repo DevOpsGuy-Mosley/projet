@@ -4,7 +4,7 @@ import { MessageService } from "primeng/api";
 import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import {
   CustomerDS,
   CustomerReq,
@@ -15,6 +15,7 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { Subject, switchMap, take, takeUntil } from "rxjs";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-apa",
@@ -43,6 +44,8 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     private quoteservice: QuoteServiceService,
     public loaderSrvice: BasicLoaderService,
     private commonService: CommonService,
+    private basicLoaderService: BasicLoaderService,
+    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -62,26 +65,37 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   }
 
   getAPAQuoteDetails() {
+    this.basicLoaderService.handleBundleLoading(true);
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .pipe(
+        take(3),
+        takeUntil(this.unsubscribe),
         switchMap((customerDetails: CustomerResp) => {
           this.customerResp = customerDetails;
           this.customerdetails = this.customerResp.customerdetails;
+
+          this.basicLoaderService.handleBundleLoading(false);
           const lifeQuoteReq = {
             customerEmail: this.customerdetails.emailId,
             customerid: this.customerId,
             quoteid: this.quoteSelectedId,
           };
-          this.loaderSrvice.handleRequestLoading(true);
+
           return this.quoteservice.APAQuoteView(lifeQuoteReq);
         }),
-        take(1),
-        takeUntil(this.unsubscribe),
       )
-      .subscribe((quoteView: ViewapaQuoteResp) => {
-        this.viewapaQuoteResp = quoteView;
-        this.formsInitialValue();
+      .subscribe({
+        next: (quoteView: ViewapaQuoteResp) => {
+          this.basicLoaderService.handleBundleLoading(false);
+          this.viewapaQuoteResp = quoteView;
+
+          this.formsInitialValue();
+        },
+        error: () => {
+          this.router.navigate([PATH_QUOTES.manageQuotes]);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 

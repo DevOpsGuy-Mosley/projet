@@ -4,7 +4,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { ActivatedRoute, Params, Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { Table } from "primeng/table";
-import { Subject, Subscription, takeUntil } from "rxjs";
+import { Subject, Subscription, take, takeUntil } from "rxjs";
 
 import { QuoteGetquoteProtectaConcludepopupComponent } from "../../getquote/quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component";
 import { DlgCommonPaymentFailerstatusComponent } from "&app/agent-modules/dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
@@ -49,6 +49,7 @@ import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
 // import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 import { AMOUN_TO_CLOSE_SUBSCRIPTION } from "&app/@shares/constants";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -176,6 +177,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     private messageService: MessageService,
     private quoteBuyService: QuoteBuyServiceService,
     private route: ActivatedRoute,
+    private basicLoaderService: BasicLoaderService,
   ) {}
 
   ngOnInit() {
@@ -203,9 +205,10 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
   getQoutesList() {
     this.loading = true;
+    this.basicLoaderService.handleBundleLoading(true);
     this.quoteservice
       .getAgentQuotes()
-      .pipe(takeUntil(this.unsubscribe))
+      .pipe(takeUntil(this.unsubscribe), take(2))
       .subscribe({
         next: (data: AgentQuotes) => {
           this.quoteDetailsResp = data;
@@ -217,9 +220,11 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
           this.convertedcount = data.convertedquoteCount;
           this.quoteservice.setQuoteDetails(data);
           this.loading = false;
+          this.basicLoaderService.handleBundleLoading(false);
         },
         error: () => {
           this.loading = false;
+          this.basicLoaderService.handleBundleLoading(false);
         },
       });
   }

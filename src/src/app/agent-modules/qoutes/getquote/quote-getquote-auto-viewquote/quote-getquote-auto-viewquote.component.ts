@@ -341,7 +341,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
   onView() {
     this.autoCalculation = this.QuoteCalcAutoService.autoCalculation;
-    console.log("this.QuoteCalcAutoService", this.QuoteCalcAutoService);
+
     if (this.QuoteCalcAutoService?.autoCalculation) {
       this.underwriterMotor = this.QuoteCalcAutoService.getAutoQuoteCalc();
       this.QuoteCalcAutoService.setAutoQuoteCalcFormulaValues();

@@ -26,6 +26,7 @@ import { CustomerTransferComponent } from "../customer-transfer/customer-transfe
 import { DatePipe } from "@angular/common";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { CstmzoneCustomerdtlsViewpopupComponent } from "../cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-cstmzone-customerdtls",
@@ -60,6 +61,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     private userService: UserService,
     private countriesService: CountriesService,
     private customerShareService: CustomerShareService,
+    private basicLoaderService: BasicLoaderService,
     private datepipe: DatePipe,
   ) {}
 
@@ -71,10 +73,12 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
   getCustomer() {
     this.loading = true;
+    this.basicLoaderService.handleBundleLoading(true);
     this.CustomerService.getCustomers()
       .pipe(take(2), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
           this.customerdetails = data;
           this.customerdetails = this.customerdetails.sort((x) => {
             return Number(x.creation);
@@ -84,6 +88,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
           this.loading = false;
         },
         error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
           this.loading = false;
         },
       });

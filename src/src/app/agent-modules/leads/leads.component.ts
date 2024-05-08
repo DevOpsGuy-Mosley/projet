@@ -18,6 +18,7 @@ import { LeadsViewleadComponent } from "./leads-viewlead/leads-viewlead.componen
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
 import { StatusClass } from "&app/@core/utils/hanndle-status-class";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-leads",
@@ -57,23 +58,30 @@ export class LeadsComponent implements OnInit {
     private messageService: MessageService,
     private translationService: TranslationService,
     private userService: UserService,
+    private basicLoaderService: BasicLoaderService,
   ) {}
 
   ngOnInit() {
     this.translationService.handleTranslation();
     this.agentDtls = this.userService.getUserInfos();
-    this.getLeadsByStore();
     this.getLeads();
   }
 
   getLeads() {
-    this.leadsservice.getAllLeads().subscribe(async (data) => {
-      this.getAllleadResp = data;
-      if (this.getAllleadResp.apistatus) {
-        this.leadsList = this.getAllleadResp.leadDetailslist;
-        this.leadsAllnewList = this.leadsList;
-        this.totalLeads = this.leadsList.length;
-      }
+    this.basicLoaderService.handleBundleLoading(true);
+    this.leadsservice.getAllLeads().subscribe({
+      next: (data) => {
+        this.basicLoaderService.handleBundleLoading(false);
+        this.getAllleadResp = data;
+        if (this.getAllleadResp.apistatus) {
+          this.leadsList = this.getAllleadResp.leadDetailslist;
+          this.leadsAllnewList = this.leadsList;
+          this.totalLeads = this.leadsList.length;
+        }
+      },
+      error: () => {
+        this.basicLoaderService.handleBundleLoading(false);
+      },
     });
   }
 

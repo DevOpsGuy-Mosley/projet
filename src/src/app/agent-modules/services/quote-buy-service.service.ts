@@ -144,6 +144,18 @@ export class QuoteBuyServiceService {
         shareReplay(),
       );
   }
+  BuyApANoLife(values: GetPolicyContractnoLifeReq) {
+    return this.apiService
+      ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeMotors`,
+        values,
+      )
+      .pipe(
+        map((responses) => responses),
+        catchError((error) => throwError(() => new Error(error))),
+        shareReplay(),
+      );
+  }
 
   BuyPolicyContractnoLife(values: GetPolicyContractnoLifeReq) {
     return this.apiService

@@ -20,7 +20,9 @@ import {
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Subject, take, takeUntil } from "rxjs";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-auto",
@@ -60,6 +62,8 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     private quoteservice: QuoteServiceService,
     private route: ActivatedRoute,
     private customerservice: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
+    private router: Router,
   ) {
     this.handleQuoteAutoForms();
   }
@@ -82,21 +86,27 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   }
 
   getCustomerDetail() {
+    this.basicLoaderService.handleBundleLoading(true);
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .pipe(take(1), takeUntil(this.unsubscribe))
-      .subscribe((data: CustomerResp) => {
-        if (data.apistatus) {
-          this.customerResp = data;
-          this.customerdetails = this.customerResp.customerdetails;
-          console.log("customerResp", data);
-          const lifeQuoteReq = {
-            customerEmail: this.customerdetails.emailId,
-            customerid: this.customerId,
-            quoteid: this.quoteSelectedId,
-          };
-          this.autoQuoteView(lifeQuoteReq);
-        }
+      .subscribe({
+        next: (data: CustomerResp) => {
+          if (data.apistatus) {
+            this.customerResp = data;
+            this.customerdetails = this.customerResp.customerdetails;
+            const lifeQuoteReq = {
+              customerEmail: this.customerdetails.emailId,
+              customerid: this.customerId,
+              quoteid: this.quoteSelectedId,
+            };
+            this.autoQuoteView(lifeQuoteReq);
+          }
+        },
+        error: () => {
+          this.router.navigate([PATH_QUOTES.manageQuotes]);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 
@@ -104,17 +114,23 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     this.quoteservice
       .AutoQuoteView(lifeQuoteReq)
       .pipe(take(1), takeUntil(this.unsubscribe))
-      .subscribe(async (data) => {
-        console.log("viewAutoQuoteResp", data);
-        this.viewAutoQuoteResp = data;
-        this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
-          paymntFormControl: this.date,
-          offernameFormControl: sessionStorage.getItem("pdtname") || "",
-          memfeeFormControl: 0,
-          agencycodeFormControl: this.agentDtls.codedp,
-          amtFormControl: this.viewAutoQuoteResp?.totalPayPremium ?? 0,
-          totamtFormControl: this.viewAutoQuoteResp?.totalPayPremium ?? 0,
-        });
+      .subscribe({
+        next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
+          this.viewAutoQuoteResp = data;
+          this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
+            paymntFormControl: this.date,
+            offernameFormControl: sessionStorage.getItem("pdtname") || "",
+            memfeeFormControl: 0,
+            agencycodeFormControl: this.agentDtls.codedp,
+            amtFormControl: this.viewAutoQuoteResp?.totalPayPremium ?? 0,
+            totamtFormControl: this.viewAutoQuoteResp?.totalPayPremium ?? 0,
+          });
+        },
+        error: () => {
+          this.router.navigate([PATH_QUOTES.manageQuotes]);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 

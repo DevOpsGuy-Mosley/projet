@@ -12,11 +12,13 @@ import {
 import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares/models/user-modules";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { Subject, take, takeUntil } from "rxjs";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { MatDialog } from "@angular/material/dialog";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -51,6 +53,8 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     private customerservice: CustomerServiceService,
     private quoteservice: QuoteServiceService,
     private dialog: MatDialog,
+    private basicLoaderService: BasicLoaderService,
+    private router: Router,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -81,20 +85,26 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
   }
 
   getCustomerDetail() {
+    this.basicLoaderService.handleBundleLoading(true);
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .pipe(take(1), takeUntil(this.unsubscribe))
-      .subscribe((data: CustomerResp) => {
-        if (data.apistatus) {
-          this.customerResp = data;
-          this.customerdetails = this.customerResp.customerdetails;
-          const lifeQuoteReq = {
-            customerEmail: this.customerdetails.emailId,
-            customerid: this.customerId,
-            quoteid: this.quoteSelectedId,
-          };
-          this.lifeQuotesView(lifeQuoteReq);
-        }
+      .subscribe({
+        next: (data: CustomerResp) => {
+          if (data.apistatus) {
+            this.customerResp = data;
+            this.customerdetails = this.customerResp.customerdetails;
+            const lifeQuoteReq = {
+              customerEmail: this.customerdetails.emailId,
+              customerid: this.customerId,
+              quoteid: this.quoteSelectedId,
+            };
+            this.lifeQuotesView(lifeQuoteReq);
+          }
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 
@@ -102,8 +112,15 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     this.quoteservice
       .LifeQuotesView(lifeQuoteReq)
       .pipe(take(1), takeUntil(this.unsubscribe))
-      .subscribe((data) => {
-        this.viewLifeQuoteResp = data;
+      .subscribe({
+        next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
+          this.viewLifeQuoteResp = data;
+        },
+        error: () => {
+          this.router.navigate([PATH_QUOTES.manageQuotes]);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 

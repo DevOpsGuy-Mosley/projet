@@ -14,10 +14,12 @@ import { CurrencyPipe, DatePipe } from "@angular/common";
 import { PaymentFees } from "&app/agent-modules/models/subscriptionDS";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { Subject, take, takeUntil } from "rxjs";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { PATH_QUOTES } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-protecta",
@@ -65,6 +67,8 @@ export class QuoteMngquoteBuystprProtectaComponent
     private route: ActivatedRoute,
     private customerservice: CustomerServiceService,
     private quoteservice: QuoteServiceService,
+    private basicLoaderService: BasicLoaderService,
+    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -86,28 +90,42 @@ export class QuoteMngquoteBuystprProtectaComponent
   }
 
   getCustomerDetail() {
+    this.basicLoaderService.handleBundleLoading(true);
     this.customerservice
       .getCustomerDetails(this.customerReq)
       .pipe(take(1), takeUntil(this.unsubscribe))
-      .subscribe((data: CustomerResp) => {
-        if (data.apistatus) {
-          this.customerResp = data;
-          this.customerdetails = this.customerResp.customerdetails;
+      .subscribe({
+        next: (data: CustomerResp) => {
+          if (data.apistatus) {
+            this.customerResp = data;
+            this.customerdetails = this.customerResp.customerdetails;
 
-          const lifeQuoteReq = {
-            customerEmail: this.customerdetails.emailId,
-            customerid: this.customerId,
-            quoteid: this.quoteSelectedId,
-          };
-          this.viewProtectaQuotes(lifeQuoteReq);
-        }
+            const lifeQuoteReq = {
+              customerEmail: this.customerdetails.emailId,
+              customerid: this.customerId,
+              quoteid: this.quoteSelectedId,
+            };
+            this.viewProtectaQuotes(lifeQuoteReq);
+          }
+        },
+        error: () => {
+          this.router.navigate([PATH_QUOTES.manageQuotes]);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 
   viewProtectaQuotes(lifeQuoteReq: ViewLifeQuotesReq) {
-    this.quoteservice.viewProtectaQuotes(lifeQuoteReq).subscribe((data) => {
-      this.viewprotectaQuoteResp = data;
-      this.defaultFormsValues();
+    this.quoteservice.viewProtectaQuotes(lifeQuoteReq).subscribe({
+      next: (data) => {
+        this.basicLoaderService.handleBundleLoading(false);
+        this.viewprotectaQuoteResp = data;
+        this.defaultFormsValues();
+      },
+      error: () => {
+        this.router.navigate([PATH_QUOTES.manageQuotes]);
+        this.basicLoaderService.handleBundleLoading(false);
+      },
     });
   }
 
