@@ -420,6 +420,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     const policyContractnoAutoData: GetPolicyContractnoautoNonLifeReq = {
       customerEmail: this.customerDetails?.emailId ?? "",
       productCode: this.productcode,
+      LifeSubscriptionRequest: "",
       subscriptionProductType: 3,
       buypolicyDocuments: buypolicyDocuments,
       inputMotorSubscriptionObj: inputMotorSubscription,

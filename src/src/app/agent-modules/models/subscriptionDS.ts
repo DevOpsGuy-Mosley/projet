@@ -428,6 +428,7 @@ export interface GetPolicyContractnoautoNonLifeReq {
   quoteid: string;
   customerEmail: string;
   productCode: string;
+  LifeSubscriptionRequest?: string;
   subscriptionProductType: number;
   buypolicyDocuments: BuypolicyDocuments;
   inputMotorSubscriptionObj: InputMotorSubscriptionObj;
