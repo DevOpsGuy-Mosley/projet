@@ -68,8 +68,6 @@ deploy:
   script:
     - CI_REGISTRY_IMAGE=$(cat ci_registry_image.txt)
     - CI_PROJECT_PATH_SLUG=$(cat ci_project_path_slug.txt)
-    - echo $CI_REGISTRY_IMAGE
-    - echo $CI_PROJECT_PATH_SLUG
     - cd ansible
     - chmod 600 id_rsa
     - envsubst < templates/front-end.yaml > templates/front-end-deploy.yaml
