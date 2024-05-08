@@ -1,3 +1,4 @@
+import { CustomerShareService } from "&app/@shares";
 import {
   InputsMotor,
   CalcInputsMotor,
@@ -181,6 +182,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     private currencypipe: CurrencyPipe,
     private datepipe: DatePipe,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
+    private customerShareService: CustomerShareService,
     private dateAdapter: DateAdapter<Date>,
   ) {
     this.dateAdapter.setLocale("en-GB");
@@ -223,6 +225,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
   }
 
   onChange(value: { value: string }) {
+    console.log("value", value);
     this.quotationselection = value.value;
 
     if (this.quotationselection === "1") {
@@ -602,11 +605,15 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     }
     if (autoSubscriptionForms.insuredFormControl === "Yes") {
       this.inputsMotor.typeClient = "LAST_CUSTOMER";
-
+      this.calcInputsMotorcycle.inputsMotorcycle.typeClient = "LAST_CUSTOMER";
+      this.calcInputsMotorcycle.inputsMotorcycle.seniority =
+        autoSubscriptionForms.inssinceFormControl;
       this.inputsMotor.seniority = autoSubscriptionForms.inssinceFormControl;
     } else {
       this.inputsMotor.typeClient = "NEW_CUSTOMER";
       this.inputsMotor.seniority = "ZERO_YEAR";
+      this.calcInputsMotorcycle.inputsMotorcycle.typeClient = "NEW_CUSTOMER";
+      this.calcInputsMotorcycle.inputsMotorcycle.seniority = "ZERO_YEAR";
     }
 
     this.inputsMotor.energie = autoSubscriptionForms.fuelFormControl;
@@ -665,8 +672,11 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
 
     if (autoSubscriptionForms.accdntFormControl === "YES") {
       this.inputsMotor.authorClaim = autoSubscriptionForms.accdntFormControl;
+      this.calcInputsMotorcycle.inputsMotorcycle.authorClaim =
+        autoSubscriptionForms.accdntFormControl;
     } else {
       this.inputsMotor.authorClaim = "NO";
+      this.calcInputsMotorcycle.inputsMotorcycle.authorClaim = "NO";
     }
 
     const dmc: Date = autoSubscriptionForms.firstuseFormControl;
@@ -679,7 +689,14 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     this.calcInputsMotor.inputsMotor = this.inputsMotor;
     this.calcInputsMotor.customerEmail =
       sessionStorage?.getItem("getquotecustomeremail") || "";
+    if (this.quotationselection === "1") {
+      this.handleAutoQuoteCalc();
+    } else if (this.quotationselection === "2") {
+      this.handleMotorCycleQuoteCalc();
+    }
+  }
 
+  handleAutoQuoteCalc() {
     this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe(
       (data) => {
         this.underwriterMotor = data;
@@ -687,5 +704,32 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
         this.aftersubmit.emit(true);
       },
     );
+  }
+
+  handleMotorCycleQuoteCalc() {
+    const { autoSubscriptionForms, customerEtudesForms } =
+      this.quoteAutoForms.value;
+    console.log("autoSubscriptionForms", autoSubscriptionForms);
+
+    this.calcInputsMotorcycle.customerEmail = customerEtudesForms.emailID;
+
+    this.calcInputsMotorcycle.inputsMotorcycle.profession =
+      autoSubscriptionForms.employmentFormControl;
+    this.calcInputsMotorcycle.inputsMotorcycle.cylinder =
+      autoSubscriptionForms.cubcapFormControl;
+    const dtEfective: Date = autoSubscriptionForms.effdateFormControl;
+
+    this.calcInputsMotorcycle.inputsMotorcycle.effectiveDate =
+      this.datepipe.transform(dtEfective, "dd/MM/yyyy") || "";
+    this.calcInputsMotorcycle.inputsMotorcycle.periodicity =
+      autoSubscriptionForms.contlengthFormControl;
+
+    this.QuoteCalcAutoService.MotorCycleQuoteCalc(
+      this.calcInputsMotorcycle,
+    ).subscribe((data) => {
+      console.log("data", data);
+      this.QuoteCalcAutoService.setAutoQuoteCalc(this.underwriterMotor);
+      this.aftersubmit.emit(true);
+    });
   }
 }

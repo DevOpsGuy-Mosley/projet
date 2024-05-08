@@ -184,6 +184,7 @@
     mat-flat-button
     type="submit"
     class="savebtn col-md-1"
+    [class.spinner]="isSubmitedLoading"
     style="margin-top: 5%"
     (click)="saveQuote()">
     {{ "save" | translate }}

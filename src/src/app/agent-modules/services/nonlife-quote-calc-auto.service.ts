@@ -27,11 +27,14 @@ import {
   WarrantyMotor,
 } from "../models/NonLifeQuoteDs";
 import { PeriodicityNonLife } from "../models/subscriptionDS";
+import { ApiService } from "&app/@core/services/api.service";
+import { map } from "rxjs";
 
 @Injectable({
   providedIn: "root",
 })
 export class NonlifeQuoteCalcAutoService {
+  endPointQuote = "api/Quote";
   equivalentMotor: EquivalentMotor = {
     id: 0,
     indexVE: false,
@@ -275,15 +278,21 @@ export class NonlifeQuoteCalcAutoService {
 
   constructor(
     private http: HttpClient,
+    private apiService: ApiService,
     private commonService: CommonService,
   ) {}
 
-  MotorCycleQuoteCalc(vlue: CalcInputsMotorcycle) {
-    this.inputsMotorcycle = vlue.inputsMotorcycle;
-    const urls = environment.serverUrl + "api/Quote/CalcQuoteMotorcycles";
-    const response = this.http.post<Motorcyclequotation>(urls, vlue);
-    return response;
+  MotorCycleQuoteCalc(value: CalcInputsMotorcycle) {
+    this.inputsMotorcycle = value.inputsMotorcycle;
+
+    return this.apiService
+      ._post<CalcInputsMotorcycle, Motorcyclequotation>(
+        `${this.endPointQuote}/CalcQuoteMotorcycles`,
+        value,
+      )
+      .pipe(map((responses) => responses));
   }
+
   setMotorCycleQuoteCalc(value: Motorcyclequotation) {
     this.motorcyclequotation = value;
     this.autoCalculation = false;
@@ -352,12 +361,16 @@ export class NonlifeQuoteCalcAutoService {
     tempTotalValuseformules.totalDefenceChecked = true;
     return tempTotalValuseformules;
   }
-  AutoQuoteCalc(vlue: CalcInputsMotor) {
-    this.inputsMotor = vlue.inputsMotor;
+
+  AutoQuoteCalc(value: CalcInputsMotor) {
+    this.inputsMotor = value.inputsMotor;
     this.autoCalculation = true;
-    const urls = environment.serverUrl + "api/Quote/CalcQuoteMotors";
-    const response = this.http.post<UnderwriterMotor>(urls, vlue);
-    return response;
+    return this.apiService
+      ._post<CalcInputsMotor, UnderwriterMotor>(
+        `${this.endPointQuote}/CalcQuoteMotors`,
+        value,
+      )
+      .pipe(map((responses) => responses));
   }
 
   setAutoQuoteCalc(value: UnderwriterMotor) {
@@ -400,7 +413,7 @@ export class NonlifeQuoteCalcAutoService {
       ConventionalValue: false,
       eqlvalent: false,
     };
-    if (formules.vehiculeOption.length != 0) {
+    if (formules?.vehiculeOption?.length != 0) {
       for (const objInfo of formules.vehiculeOption) {
         if (objInfo.refs == "VR-010" || objInfo.refs == "VQ-010") {
           // "VÉHICULE DE REMPLACEMENT")

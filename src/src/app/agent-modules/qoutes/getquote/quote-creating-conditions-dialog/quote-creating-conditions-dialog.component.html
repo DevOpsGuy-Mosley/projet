@@ -84,11 +84,15 @@
       class="black-btn col-md-1"
       style="margin-top: 5%"
       mat-flat-button
+      mat-button
+      mat-dialog-close
       (click)="onDialogClose()">
       {{ "btn_back" | translate }}
     </button>
     <button
       mat-flat-button
+      [mat-dialog-close]="true"
+      cdkFocusInitial
       class="valide-btn col-md-1"
       style="margin-top: 5%"
       [disabled]="!isSelected"

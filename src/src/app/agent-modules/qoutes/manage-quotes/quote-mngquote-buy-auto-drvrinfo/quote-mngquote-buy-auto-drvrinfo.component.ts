@@ -27,23 +27,24 @@ import { FormGroup, Validators } from "@angular/forms";
 export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   @Input() quoteAutoSteperForms: FormGroup;
   @Output() handleUpdateSummaryForms = new EventEmitter<boolean>();
+  @Input() customerDS: CustomerDS;
 
   hideRequired = true;
   usualdriver = true;
-  customerDS: CustomerDS = {
-    customerID: 0,
-    title: "",
-    firstName: "",
-    lastName: "",
-    emailId: "",
-    phoneNumber: "",
-    pushMessageIdentifier: "",
-    adminComment: "",
-    applanguage: "",
-    dob: "",
-    diapazonID: "",
-    oSvrson: "",
-  };
+  // customerDS: CustomerDS = {
+  //   customerID: 0,
+  //   title: "",
+  //   firstName: "",
+  //   lastName: "",
+  //   emailId: "",
+  //   phoneNumber: "",
+  //   pushMessageIdentifier: "",
+  //   adminComment: "",
+  //   applanguage: "",
+  //   dob: "",
+  //   diapazonID: "",
+  //   oSvrson: "",
+  // };
 
   filename = "Sélectionnez le fichier";
   file: Files;

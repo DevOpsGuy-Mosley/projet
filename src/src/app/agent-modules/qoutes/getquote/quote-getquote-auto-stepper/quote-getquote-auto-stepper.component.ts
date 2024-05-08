@@ -1,25 +1,31 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
-import { QuoteGetquoteAutoSubscriptionComponent } from "../quote-getquote-auto-subscription/quote-getquote-auto-subscription.component";
 import { SaveAutoQuoteCalcValuesResp } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { QuoteGetquoteAutoViewquoteComponent } from "../quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
-import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { MatDialog } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
+import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 
 @Component({
   selector: "app-quote-getquote-auto-stepper",
   templateUrl: "./quote-getquote-auto-stepper.component.html",
   styleUrls: ["./quote-getquote-auto-stepper.component.scss"],
 })
-export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
+export class QuoteGetquoteAutoStepperComponent
+  implements OnInit, OnDestroy, AfterViewInit
+{
   @ViewChild("stepper") myStepper: MatStepper;
-  @ViewChild(QuoteGetquoteAutoSubscriptionComponent)
-  childquoteGetquoteAutoSubscription: QuoteGetquoteAutoSubscriptionComponent;
+
   @ViewChild(QuoteGetquoteAutoViewquoteComponent)
   childQuoteGetquoteAutoViewquoteComponent: QuoteGetquoteAutoViewquoteComponent;
 
@@ -42,15 +48,19 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
 
   constructor(
     private customerShareService: CustomerShareService,
-    private dialog: MatDialog,
     private fb: FormBuilder,
     private translationService: TranslationService,
-  ) {}
+    private dialog: MatDialog,
+  ) {
+    this.handleQuoteAutoForms();
+  }
 
   ngOnInit() {
     this.translationService.handleTranslation();
-    this.handleQuoteEtudeForms();
     this.getCustomerSubscript();
+  }
+
+  ngAfterViewInit(): void {
     this.onSelecteSubscriber();
   }
 
@@ -69,13 +79,13 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
   }
 
   onSelecteSubscriber() {
+    console.log("this.customer.emailID", this.customer.emailID);
     if (this.customer.emailID === "") {
       const dialogRef = this.dialog.open(
         QuoteCreatingConditionsDialogComponent,
-        {
-          disableClose: true,
-        },
+        // { disableClose: true },
       );
+
       dialogRef?.afterClosed().subscribe(() => {
         this.getCustomerSubscript();
       });
@@ -97,13 +107,7 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
     }
   }
 
-  SubmitSubscptn() {
-    if (this.subscpnstatus) {
-      this.childquoteGetquoteAutoSubscription.onSubmit();
-    }
-  }
-
-  handleQuoteEtudeForms() {
+  handleQuoteAutoForms() {
     this.quoteAutoForms = this.fb.group({
       customerEtudesForms: this.fb.group({
         firstName: ["", Validators.required],
@@ -128,6 +132,10 @@ export class QuoteGetquoteAutoStepperComponent implements OnInit, OnDestroy {
         newvalFormControl: [""],
         marktvalFormControl: [""],
         cubcapFormControl: [""],
+      }),
+
+      autoViewquoteForms: this.fb.group({
+        garantiesIncluses: [""],
       }),
     });
   }

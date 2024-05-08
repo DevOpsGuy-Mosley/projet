@@ -1,4 +1,10 @@
-import { Component, Input, OnInit } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnInit,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
@@ -41,15 +47,20 @@ import { DatePipeTransformService } from "&app/@core/services/datePipe-transform
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 import { DlgCommonPaymentComponent } from "&app/agent-modules/dlg-common-payment/dlg-common-payment.component";
 import { DatePipe, CurrencyPipe } from "@angular/common";
+import { PAYMENT_METHODS } from "&app/@shares/constants";
+import { PaymentContext } from "&app/@core/utils/payment-context";
+import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strategy";
+import { SecapayPaymentAutoStrategy } from "&app/@core/utils/secapay-payment-auto-strategy";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",
   templateUrl: "./quote-mngquote-buy-auto-paysummary.component.html",
   styleUrls: ["./quote-mngquote-buy-auto-paysummary.component.scss"],
 })
-export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
+export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   @Input() quoteAutoSteperForms: FormGroup;
-
+  @Input() viewAutoQuoteResp: ViewAutoQuoteResp;
+  @Input() customerDetails: CustomerDS;
   minDate: Date;
   hideRequired = "true";
 
@@ -175,7 +186,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     customerEmail: "",
     agentcode: "",
   };
-  viewAutoQuoteResp: ViewAutoQuoteResp;
+
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -185,11 +196,11 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
   getSycapaycontentReq: SycapaycontentDTO;
   sycapayDetails: SycapayDetails;
   getSycapaycontentResp: GetSycapaycontentResp;
-  customerDetails: CustomerResp;
+
   productcode: string;
   quoteid: string;
   productcodeToNumber: number;
-
+  paymentmethods = PAYMENT_METHODS;
   date: Date;
 
   constructor(
@@ -201,132 +212,80 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     private datePipeTransformService: DatePipeTransformService,
+    private paymentContext: PaymentContext,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
-
-  ngOnInit() {
+  ngAfterViewInit(): void {
+    console.log("this.viewAutoQuoteResp", this.viewAutoQuoteResp);
     this.agentDetails = this.userService.getUserInfos();
     this.quoteid = sessionStorage.getItem("quotid") || "";
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
-    if (localStorage.getItem("CUSTOMER_DETAILS") !== null) {
-      this.customerDetails = JSON.parse(
-        localStorage.getItem("CUSTOMER_DETAILS") as string,
-      );
-    }
+
     this.date = new Date();
-    this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
-      paymntFormControl: this.date,
-      agencycodeFormControl: this.agentDetails.codedp,
-    });
-    this.viewAutoQuoteResp =
-      this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
-
-    if (this.viewAutoQuoteResp?.totalPayPremium) {
-      this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue(
-        {
-          amtFormControl: this.currencypipe.transform(
-            this.viewAutoQuoteResp?.totalPayPremium
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
-          totamtFormControl: this.currencypipe.transform(
-            this.viewAutoQuoteResp?.totalPayPremium
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
-        },
-        { emitEvent: false },
-      );
-    }
-
-    this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
-      offernameFormControl: sessionStorage.getItem("pdtname") || "",
-      memfeeFormControl: 0,
-      agencycodeFormControl: this.agentDetails.codedp,
-    });
   }
+
+  paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
+    _,
+    payementMethod,
+  ) => payementMethod.value;
 
   async handleSaveSubmited() {
     const { autopaySummaryForms } = this.quoteAutoSteperForms.value;
-    const customrId = sessionStorage.getItem("custmrid") || "";
-    this.customerReq.customerId = Number(customrId);
+    // const customrId = sessionStorage.getItem("custmrid") || "";
+    // this.customerReq.customerId = Number(customrId);
 
-    // this.getPolicyContractnoautoNonLifeReq =
-    //   this.quoteBuyService.g_GetbuyAutoreq() as GetSycapaycontentAutoNonLifeReq;
+    // // this.getPolicyContractnoautoNonLifeReq =
+    // //   this.quoteBuyService.g_GetbuyAutoreq() as GetSycapaycontentAutoNonLifeReq;
 
-    const paydate: Date = autopaySummaryForms.paymntFormControl;
-    this.payment.amount = this.viewAutoQuoteResp?.totalPayPremium;
-    this.payment.channelCode = autopaySummaryForms.paymentmethodFormControl;
-    this.payment.paymentID = autopaySummaryForms.reeciptidFormControl;
-    this.payment.status = "SUCCESS";
-    this.payment.date = this.datepipe.transform(paydate, "yyyy-MM-dd") || "";
+    // const paydate: Date = autopaySummaryForms.paymntFormControl;
+    // this.payment.amount = this.viewAutoQuoteResp?.totalPayPremium;
+    // this.payment.channelCode = autopaySummaryForms.paymentmethodFormControl;
+    // this.payment.paymentID = autopaySummaryForms.reeciptidFormControl;
+    // this.payment.status = "SUCCESS";
+    // this.payment.date = this.datepipe.transform(paydate, "yyyy-MM-dd") || "";
 
-    if (this.productcodeToNumber === 500) {
-      // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.payment =
-      //   this.payment;
-      // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.motorQuotationSelected.periodicity = 0;
-      // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.motorQuotationSelected.annexeQuotationMotor.periodicity = 0;
+    // if (this.productcodeToNumber === 500) {
+    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.payment =
+    //   //   this.payment;
+    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.motorQuotationSelected.periodicity = 0;
+    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.motorQuotationSelected.annexeQuotationMotor.periodicity = 0;
 
-      this.motorQuotationSelected.periodicity = 0;
-      this.motorQuotationSelected.annexeQuotationMotor.periodicity = 0;
-    } else if (this.productcodeToNumber === 505) {
-      // this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.payment =
-      this.payment;
-      // this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.motorcycleGuaranteeSelected.periodicity = 0;
-      this.MotorcycleGuaranteeSelected.periodicity = 0;
-    }
-
-    // this.quoteBuyService.g_SetbuyAutoreq(
-    //   this.getPolicyContractnoautoNonLifeReq
-    // );
+    //   this.motorQuotationSelected.periodicity = 0;
+    //   this.motorQuotationSelected.annexeQuotationMotor.periodicity = 0;
+    // } else if (this.productcodeToNumber === 505) {
+    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.payment =
+    //   this.payment;
+    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.motorcycleGuaranteeSelected.periodicity = 0;
+    //   this.MotorcycleGuaranteeSelected.periodicity = 0;
+    // }
 
     if (isOnLinePayment(autopaySummaryForms.paymentmethodFormControl)) {
-      this.getSycapaycontentReq.amount = this.payment.amount;
-      this.getSycapaycontentReq.customerEmail =
-        this.getPolicyContractnoautoNonLifeReq.customerEmail;
-      this.getSycapaycontentReq.mobileNo =
-        autopaySummaryForms.phoneNoFormControl;
+      // this.getSycapaycontentReq.amount = this.payment.amount;
+      // this.getSycapaycontentReq.customerEmail =
+      //   this.getPolicyContractnoautoNonLifeReq.customerEmail;
+      // this.getSycapaycontentReq.mobileNo =
+      // autopaySummaryForms.phoneNoFormControl;
 
-      if (this.productcodeToNumber === 500) {
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.payment =
-        this.payment;
-      } else if (this.productcodeToNumber === 505) {
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.payment =
-        this.payment;
-      }
+      // this.getSycapaycontentReq.subscriptionProductType = 3;
+      // this.getSycapaycontentReq.productCode = this.productcode;
+      console.log(
+        "this.handleSycapaycontentData()",
+        this.handleSycapaycontentData(),
+      );
 
-      this.getSycapaycontentReq.subscriptionProductType = 3;
-      this.getSycapaycontentReq.productCode = this.productcode;
-      // this.getSycapaycontentReq.serializeContents =  this.getPolicyContractnoautoNonLifeReq;
+      console.log(
+        "this.handleSycapaycontentData()",
+        this.getPolicyContractnoautoNonLife(),
+      );
+      console.log("this.viewAutoQuoteResp", this.viewAutoQuoteResp);
 
-      (
-        await this.quoteBuyService.GetSycapaycontent(
-          this.handleSycapaycontentData(),
-        )
-      ).subscribe(async (data) => {
-        this.getSycapaycontentResp = data;
-        if (this.getSycapaycontentResp.apiStatus) {
-          this.quoteBuyService.setSycapaycontentRespValue(
-            this.getSycapaycontentResp,
-          );
-          this.dialog.open(DlgCommonPaymentComponent, {
-            height: "60%",
-            width: "60%",
-          });
-        }
-      });
+      this.paymentContext.setPaymentStrategy(
+        new SecapayPaymentAutoStrategy(this.quoteBuyService, this.dialog),
+      );
+
+      this.paymentContext.processPayment(this.getPolicyContractnoautoNonLife());
     } else {
       (
         await this.quoteBuyService.BuyAuto(
@@ -368,7 +327,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
     const amount = Number(autopaySummaryForms.amtFormControl);
 
     const sycapaycontentData: GetSycapaycontentAutoNonLifeReq = {
-      customerEmail: this.customerDetails.customerdetails.emailId ?? "",
+      customerEmail: this.customerDetails.emailId ?? "",
       productCode: this.productcode,
       serializeContents: this.getPolicyContractnoautoNonLife(),
       amount: amount ?? 0,
@@ -410,7 +369,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       markVehicle: autoSummaryForms.ddnMake ?? "",
       modelVehicle: autoSummaryForms.txtModel ?? "",
       dateEffective: effdateFormControl ?? "",
-      email: this.customerDetails.customerdetails.emailId ?? "",
+      email: this.customerDetails.emailId ?? "",
       payment: paymentValue,
       motorQuotationSelected: this.motorQuotationSelected,
       subscriptionType: 3,
@@ -424,7 +383,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       markVehicle: autoSummaryForms.ddnMake ?? "",
       modelVehicle: autoSummaryForms.txtModel ?? "",
       dateEffective: effdateFormControl ?? "",
-      email: this.customerDetails.customerdetails.emailId ?? "",
+      email: this.customerDetails.emailId ?? "",
       payment: paymentValue,
       motorcycleGuaranteeSelected: this.MotorcycleGuaranteeSelected,
       subscriptionType: 3,
@@ -432,8 +391,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       codeAgent: autoSummaryForms.agentFormControl ?? "",
     };
 
-    const policyContractnoApaData: GetPolicyContractnoautoNonLifeReq = {
-      customerEmail: this.customerDetails.customerdetails.emailId ?? "",
+    const policyContractnoAutoData: GetPolicyContractnoautoNonLifeReq = {
+      customerEmail: this.customerDetails.emailId ?? "",
       productCode: this.productcode,
       subscriptionProductType: 3,
       buypolicyDocuments: buypolicyDocuments,
@@ -442,6 +401,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements OnInit {
       inputMotorcycleSubscriptionObj: inputMotorcycleSubscription,
     };
 
-    return policyContractnoApaData;
+    return policyContractnoAutoData;
   }
 }

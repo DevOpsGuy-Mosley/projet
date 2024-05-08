@@ -7,7 +7,7 @@
     class="col-lg-3"
     appearance="fill"
     formGroupName="customerEtudesForms">
-    <mat-label>Nom</mat-label>
+    <mat-label>{{ "FirstName" | translate }}</mat-label>
     <input matInput formControlName="firstName" readonly />
   </mat-form-field>
 
@@ -15,7 +15,7 @@
     class="col-lg-3"
     appearance="fill"
     formGroupName="customerEtudesForms">
-    <mat-label>Prénom</mat-label>
+    <mat-label>{{ "LastName" | translate }}</mat-label>
     <input matInput formControlName="lastName" readonly />
   </mat-form-field>
 
@@ -23,7 +23,7 @@
     class="col-lg-3"
     appearance="fill"
     formGroupName="customerEtudesForms">
-    <mat-label>numero de téléphone</mat-label>
+    <mat-label>{{ "Phone_No" | translate }} </mat-label>
     <input matInput formControlName="phoneNumber" readonly />
   </mat-form-field>
 
@@ -31,7 +31,7 @@
     class="col-lg-3"
     appearance="fill"
     formGroupName="customerEtudesForms">
-    <mat-label>E-mail</mat-label>
+    <mat-label>{{ "email" | translate }}</mat-label>
     <input
       matInput
       placeholder="kone@gmail.com"
@@ -46,8 +46,7 @@
     matStepperNext
     class="nextbtn col-md-1"
     style="margin-top: 5%"
-    type="button"
-    (click)="customerFormSubmitted()">
+    type="button">
     {{ "next" | translate }}
   </button>
 </div>

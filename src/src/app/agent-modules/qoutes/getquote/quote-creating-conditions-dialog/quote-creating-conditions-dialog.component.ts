@@ -97,8 +97,13 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   onValidate() {
-    this.customerShareService.setCustomer(this.suscriberSelected);
     this.dialogRef.close();
+    console.log("befort");
+    this.customerShareService.setCustomer(this.suscriberSelected);
+    console.log("fater");
+    this.dialogRef.close((data: any) => {
+      console.log("close data", data);
+    });
   }
 
   getLeads() {
@@ -120,8 +125,8 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   onDialogClose() {
-    this.dialogRef.close();
     this.router.navigate([PATH_QUOTES.getQuote]);
+    this.dialogRef.close();
   }
 
   trackByList(index: number) {

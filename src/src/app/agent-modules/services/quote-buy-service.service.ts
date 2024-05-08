@@ -132,6 +132,19 @@ export class QuoteBuyServiceService {
       );
   }
 
+  BuyNoLife(values: GetPolicyContractnoLifeReq) {
+    return this.apiService
+      ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePayment`,
+        values,
+      )
+      .pipe(
+        map((responses) => responses),
+        catchError((error) => throwError(() => new Error(error))),
+        shareReplay(),
+      );
+  }
+
   BuyPolicyContractnoLife(values: GetPolicyContractnoLifeReq) {
     return this.apiService
       ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
@@ -150,6 +163,18 @@ export class QuoteBuyServiceService {
       environment.serverUrl + "api/Subscription/GetPolicyContractnoNonLife";
     const response = this.http.post<GetPolicyContractNoResp>(urls, vlue);
     return response;
+  }
+
+  saveBeforePaymentAuto(value: GetPolicyContractnoautoNonLifeReq) {
+    return this.apiService
+      ._post<GetPolicyContractnoautoNonLifeReq, SaveBeforePaymentResp>(
+        `${this.subscriptionEnpoint}/GetPolicyContractnoNonLife`,
+        value,
+      )
+      .pipe(
+        map((responses) => responses),
+        shareReplay(),
+      );
   }
 
   saveBeforePayment(value: SycapaycontentDTO) {

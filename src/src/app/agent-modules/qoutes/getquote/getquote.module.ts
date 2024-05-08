@@ -43,11 +43,11 @@ import { EditLeadToCustomerComponent } from "./edit-lead-to-customer/edit-lead-t
   declarations: [
     GetquoteComponent,
     QuoteGetquoteComponent,
+    QuoteGetquoteAutoStepperComponent,
     QuoteGetquoteEtudesStepperComponent,
     QuoteGetquoteProtectaStepperComponent,
     QuoteGetquoteSolidasStepperComponent,
     QuoteGetquoteRetraiteStepperComponent,
-    QuoteGetquoteAutoStepperComponent,
     QuoteGetquoteEtudesSubscriptionComponent,
     QuoteGetquoteSolidasSubscriptionComponent,
     QuoteGetquoteSolidasViewquoteComponent,

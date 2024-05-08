@@ -1,29 +1,38 @@
-<form class="form-container" id="regForm" [formGroup]="quoteAutoForms">
-  <mat-horizontal-stepper linear #stepper class="form-stepper-container">
-    <mat-step
-      formGroupName="customerEtudesForms"
-      [stepControl]="quoteAutoForms.get('customerEtudesForms')!">
-      <ng-template matStepLabel>{{ "custor_stepper" | translate }}</ng-template>
-      <app-quote-customer-stepper
-        [quoteEtudeForm]="quoteAutoForms"
-        [customer]="customer"></app-quote-customer-stepper>
-    </mat-step>
+<div class="auto-simulation">
+  <form class="form-container" id="regForm" [formGroup]="quoteAutoForms">
+    <mat-horizontal-stepper class="form-stepper-container">
+      <mat-step
+        formGroupName="customerEtudesForms"
+        [stepControl]="quoteAutoForms.get('customerEtudesForms')!">
+        <ng-template matStepLabel>{{
+          "custor_stepper" | translate
+        }}</ng-template>
+        <app-quote-customer-stepper
+          [quoteEtudeForm]="quoteAutoForms"
+          [customer]="customer"></app-quote-customer-stepper>
+      </mat-step>
 
-    <mat-step
-      formGroupName="autoSubscriptionForms"
-      [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
-      label="{{ 'Sub_modl' | translate }}">
-      <app-quote-getquote-auto-subscription
-        [quoteAutoForms]="quoteAutoForms"
-        (aftersubmit)="aftersubmit($event)"
-        (inputChanged)="
-          CheckSubscpnValidity($event)
-        "></app-quote-getquote-auto-subscription>
-    </mat-step>
+      <mat-step
+        formGroupName="autoSubscriptionForms"
+        [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
+        label="{{ 'Sub_modl' | translate }}">
+        <app-quote-getquote-auto-subscription
+          [quoteAutoForms]="quoteAutoForms"
+          (aftersubmit)="aftersubmit($event)"
+          (inputChanged)="
+            CheckSubscpnValidity($event)
+          "></app-quote-getquote-auto-subscription>
+      </mat-step>
 
-    <mat-step label="{{ 'view_quot' | translate }}">
-      <app-quote-getquote-auto-viewquote></app-quote-getquote-auto-viewquote>
-    </mat-step>
-  </mat-horizontal-stepper>
-</form>
+      <mat-step
+        formGroupName="autoSubscriptionForms"
+        [stepControl]="quoteAutoForms.get('autoViewquoteForms')!"
+        label="{{ 'view_quot' | translate }}">
+        <app-quote-getquote-auto-viewquote
+          [customer]="customer"></app-quote-getquote-auto-viewquote>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
+</div>
+
 <!-- </div> -->

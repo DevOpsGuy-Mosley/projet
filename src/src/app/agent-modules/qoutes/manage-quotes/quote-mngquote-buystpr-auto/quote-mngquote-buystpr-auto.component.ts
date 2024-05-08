@@ -89,7 +89,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         if (data.apistatus) {
           this.customerResp = data;
           this.customerdetails = this.customerResp.customerdetails;
-
+          console.log("customerResp", data);
           const lifeQuoteReq = {
             customerEmail: this.customerdetails.emailId,
             customerid: this.customerId,
@@ -104,7 +104,18 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     this.quoteservice
       .AutoQuoteView(lifeQuoteReq)
       .pipe(take(1), takeUntil(this.unsubscribe))
-      .subscribe(async (data) => (this.viewAutoQuoteResp = data));
+      .subscribe(async (data) => {
+        console.log("viewAutoQuoteResp", data);
+        this.viewAutoQuoteResp = data;
+        this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
+          paymntFormControl: this.date,
+          offernameFormControl: sessionStorage.getItem("pdtname") || "",
+          memfeeFormControl: 0,
+          agencycodeFormControl: this.agentDtls.codedp,
+          amtFormControl: this.viewAutoQuoteResp?.totalPayPremium ?? 0,
+          totamtFormControl: this.viewAutoQuoteResp?.totalPayPremium ?? 0,
+        });
+      });
   }
 
   stepperIndexChange(event: number) {
@@ -198,7 +209,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         txtRegistrationno: ["", Validators.required],
         txtChassisno: ["", [Validators.required]],
         ddnCertificateProof: ["", Validators.required],
-        fileUpload: [""],
+        fileUpload: [[]],
       }),
 
       driverInfoForms: this.fb.group({
@@ -253,7 +264,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         memfeeFormControl: [""],
         totamtFormControl: [""],
         agencycodeFormControl: [""],
-        reeciptidFormControl: ["", Validators.required],
+        reeciptidFormControl: [""],
         paymntFormControl: ["", Validators.required],
         paymentmethodFormControl: ["", Validators.required],
         phoneNoFormControl: ["", Validators.required],

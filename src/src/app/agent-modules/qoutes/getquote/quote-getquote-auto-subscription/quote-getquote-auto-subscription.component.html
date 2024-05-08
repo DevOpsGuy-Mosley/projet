@@ -131,8 +131,7 @@
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
-      formGroupName="autoSubscriptionForms"
-      *ngIf="quotationselection === '1' && contractselection === 'Yes'">
+      formGroupName="autoSubscriptionForms">
       <mat-label>{{ "accdnt" | translate }}</mat-label>
 
       <mat-datepicker-toggle matSuffix>
@@ -523,7 +522,6 @@
     <button
       [disabled]="quoteAutoForms?.get('autoSubscriptionForms')?.invalid"
       mat-flat-button
-      matStepperNext
       class="nextbtn col-md-1"
       style="margin-top: 5%"
       (click)="onSubmit()">
