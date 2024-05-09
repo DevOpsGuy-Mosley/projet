@@ -18,6 +18,7 @@ import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { MatDialog } from "@angular/material/dialog";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-getquote-retraite-viewquote",
@@ -166,6 +167,7 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
     private messageService: MessageService,
     private router: Router,
     private customerServiceService: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
     private dialog: MatDialog,
   ) {}
 
@@ -597,6 +599,7 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
 
   lifeQuoteCalcSave() {
     this.isSubmitedLoading = true;
+    this.basicLoaderService.handleBundleLoading(true);
     this.lifeQuoteCalcResponseValues =
       this.lifequotecalcservice.getRetraiteSubDetails() as LifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
@@ -608,6 +611,7 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
         next: (data) => {
           this.saveLifeQuoteValuesResp = data;
           this.isSubmitedLoading = false;
+          this.basicLoaderService.handleBundleLoading(false);
 
           if (this.saveLifeQuoteValuesResp.apiStatus) {
             this.customerShareService.setCustomer({
@@ -625,6 +629,7 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
           }
         },
         error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
           this.isSubmitedLoading = false;
         },
       });

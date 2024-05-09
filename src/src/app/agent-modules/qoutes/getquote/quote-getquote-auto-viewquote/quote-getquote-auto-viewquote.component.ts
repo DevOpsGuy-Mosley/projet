@@ -676,6 +676,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
       this.saveMotorQutationReq.customerEmail = this.customer.emailID;
       this.basicLoaderService.handleBundleLoading(true);
+
       this.QuoteCalcAutoService.AutoQuoteSave(
         this.saveMotorQutationReq,
       ).subscribe({

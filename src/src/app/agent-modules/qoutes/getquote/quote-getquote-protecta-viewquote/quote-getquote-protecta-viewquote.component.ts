@@ -16,6 +16,7 @@ import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpop
 import { MatDialog } from "@angular/material/dialog";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-getquote-protecta-viewquote",
@@ -99,6 +100,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
     private customerServiceService: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
   ) {}
 
   ngOnInit() {
@@ -215,10 +217,12 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
   }
 
   lifeQuoteCalcProtSave() {
+    this.basicLoaderService.handleBundleLoading(true);
     this.lifequotecalcprotservice
       .LifeQuoteCalcProtSave(this.saveProtectaQuoteValuesReq)
       .subscribe({
         next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
           this.saveLifeQuoteValuesResp = data;
           if (this.saveLifeQuoteValuesResp.apiStatus) {
             this.customerShareService.setCustomer({
@@ -233,6 +237,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
           }
         },
         error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
           this.isSubmitedLoading = false;
         },
       });

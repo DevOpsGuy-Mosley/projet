@@ -17,6 +17,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { SouscriberType } from "&app/agent-modules/models";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-viewquote",
@@ -164,6 +165,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
     private customerServiceService: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
   ) {}
 
   SaveQuote() {
@@ -185,6 +187,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
 
   async lifeQuoteCalcSave() {
     this.isSubmitedLoading = true;
+    this.basicLoaderService.handleBundleLoading(true);
     this.lifeQuoteCalcResponseValues =
       (await this.lifequotecalcservice.getSolidasSubDetails()) as LifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
@@ -195,19 +198,25 @@ export class QuoteGetquoteSolidasViewquoteComponent {
       await this.lifequotecalcservice.LifeQuoteCalcSave(
         this.saveLifeQuoteValuesReq,
       )
-    ).subscribe(async (data) => {
-      this.isSubmitedLoading = false;
-      this.saveLifeQuoteValuesResp = data;
-      if (this.saveLifeQuoteValuesResp.apiStatus) {
-        this.customerShareService.setCustomer({
-          emailID: "",
-          firstName: "",
-          lastName: "",
-          phoneNumber: "",
-          dateofBirth: "",
-        });
-        this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-      }
+    ).subscribe({
+      next: (data) => {
+        this.basicLoaderService.handleBundleLoading(false);
+        this.isSubmitedLoading = false;
+        this.saveLifeQuoteValuesResp = data;
+        if (this.saveLifeQuoteValuesResp.apiStatus) {
+          this.customerShareService.setCustomer({
+            emailID: "",
+            firstName: "",
+            lastName: "",
+            phoneNumber: "",
+            dateofBirth: "",
+          });
+          this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+        }
+      },
+      error: () => {
+        this.basicLoaderService.handleBundleLoading(false);
+      },
     });
   }
 }
