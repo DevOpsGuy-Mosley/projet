@@ -1,5 +1,5 @@
 import { UserService } from "&app/@core/services/user-service";
-import { CustomerInfos, CustomerShareService, UserModule } from "&app/@shares";
+import { CustomerInfos, UserModule } from "&app/@shares";
 import {
   InputsAPA,
   ApaQuoteCalcReq,
@@ -12,7 +12,13 @@ import {
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
@@ -26,7 +32,7 @@ import { PATH_QUOTES } from "&app/@core/utils";
   templateUrl: "./quote-getquote-apa-subscription.component.html",
   styleUrls: ["./quote-getquote-apa-subscription.component.scss"],
 })
-export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
+export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
   @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   minDate: Date;
@@ -88,7 +94,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     apaQuoteCalcReqObj: this.apaQuoteCalcReq,
   };
 
-  customer: CustomerInfos;
+  @Input() customer: CustomerInfos;
   @Input() quoteApaForms: FormGroup;
 
   constructor(
@@ -96,36 +102,16 @@ export class QuoteGetquoteApaSubscriptionComponent implements OnInit {
     private datepipe: DatePipe,
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
     private currencypipe: CurrencyPipe,
-    private customerShareService: CustomerShareService,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     public dialog: MatDialog,
-    private datePipe: DatePipe,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
-
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this.agentDtls = this.userService?.getUserInfos();
-
-    this.handeFormInitialisation();
-    this?.getCustomerSubscript();
-  }
-
-  getCustomerSubscript() {
-    this.customerShareService?.getCustomer().subscribe((currentCustomer) => {
-      this.customer = currentCustomer;
-    });
-  }
-
-  handeFormInitialisation() {
     this.minDate = new Date();
     this.minDate.setDate(this.minDate?.getDate() + 1);
-
-    this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
-      effdateFormControl: this.minDate,
-      prosportFormControl: "No",
-    });
   }
 
   onProChange(value: string) {

@@ -98,12 +98,10 @@ export class QuoteCreatingConditionsDialogComponent
 
   onValidate() {
     this.dialogRef.close();
-    console.log("befort");
+
     this.customerShareService.setCustomer(this.suscriberSelected);
-    console.log("fater");
-    this.dialogRef.close((data: any) => {
-      console.log("close data", data);
-    });
+
+    this.dialogRef.close();
   }
 
   getLeads() {

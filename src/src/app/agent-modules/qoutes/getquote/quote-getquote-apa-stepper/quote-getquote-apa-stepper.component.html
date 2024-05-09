@@ -18,6 +18,7 @@
       formGroupName="aPASubscriptionForms"
       [stepControl]="quoteApaForms.get('aPASubscriptionForms')!">
       <app-quote-getquote-apa-subscription
+        [customer]="customer"
         [quoteApaForms]="quoteApaForms"
         (aftersubmit)="aftersubmit($event)">
         <ng-template matStepLabel>"{{ "Sub_modl" | translate }}"</ng-template>

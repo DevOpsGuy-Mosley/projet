@@ -38,8 +38,6 @@ export class EditLeadToCustomerComponent implements OnInit {
     this.currentUser = this.userService.getUserInfos();
     this.handleForm();
     this.getLeadByEmail();
-
-    console.log("data", this.data);
   }
 
   getLeadByEmail() {
@@ -50,7 +48,6 @@ export class EditLeadToCustomerComponent implements OnInit {
   }
 
   handleDefaultFormsValue() {
-    console.log("lead", this.lead);
     const dateofBirth = this.formattedDateService.getFormattedDate(
       this.lead?.dob,
     );

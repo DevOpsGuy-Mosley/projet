@@ -1,6 +1,6 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { calculateMinAge } from "&app/@core/utils/calculate-min-age";
+import { calculateMinAge } from "&app/@core/utils/age-calculation";
 import {
   LifeQuoteCalcinputs,
   LifeQuoteCalcRequest,
@@ -92,39 +92,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
     this.subscriptionEtudesForms = this.quoteEtudeForm?.get(
       "subscriptionEtudesForms",
     ) as FormGroup;
-
-    if (this.CustomerService.getnavigation === "lead") {
-      if (
-        this.CustomerService.getLeadDob() === null ||
-        this.CustomerService.getLeadDob() === ""
-      ) {
-        this.dobfounddobformcontrol = false;
-      } else {
-        this.dobfounddobformcontrol = true;
-        this.subscriptionEtudesForms?.patchValue({
-          dobFormControl: this.customdob,
-        });
-      }
-    } else if (this.CustomerService.getnavigation === "czone") {
-      this.customerdob = this.CustomerService.getDob();
-      if (this.customerdob != null) {
-        this.customdob = this.datepipe.transform(
-          this.customerdob,
-          "dd-MM-yyyy",
-        ) as string;
-        this.dobfounddobformcontrol = true;
-        this.subscriptionEtudesForms?.patchValue({
-          dobFormControl: this.customdob,
-        });
-      } else {
-        this.dobfounddobformcontrol = false;
-      }
-    } else {
-      this.dobfounddobformcontrol = false;
-      this.subscriptionEtudesForms?.patchValue({
-        dobFormControl: "",
-      });
-    }
 
     this.handleSetDate();
 

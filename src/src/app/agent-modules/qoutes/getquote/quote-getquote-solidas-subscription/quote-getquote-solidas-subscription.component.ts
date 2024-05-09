@@ -1,5 +1,6 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
   Input,
@@ -20,7 +21,7 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { calculateMinAge } from "&app/@core/utils/calculate-min-age";
+import { calculateMinAge } from "&app/@core/utils/age-calculation";
 
 @Component({
   selector: "app-quote-getquote-solidas-subscription",
@@ -29,7 +30,7 @@ import { calculateMinAge } from "&app/@core/utils/calculate-min-age";
   providers: [DatePipe, ValidateDateOfBirthService],
 })
 export class QuoteGetquoteSolidasSubscriptionComponent
-  implements OnInit, OnDestroy
+  implements AfterViewInit, OnDestroy
 {
   @ViewChild(QuoteGetquoteSolidasViewquoteComponent)
   childquoteGetquoteSolidasViewquote: QuoteGetquoteSolidasViewquoteComponent;
@@ -115,41 +116,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
-
-  ngOnInit() {
-    if (this.CustomerService?.getnavigation === "lead") {
-      if (
-        this.CustomerService?.getLeadDob() === null ||
-        this.CustomerService?.getLeadDob() === ""
-      ) {
-        this.dobfounddob1formcontrol = false;
-      } else {
-        this.dobfounddob1formcontrol = true;
-        this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
-          dobFormControl: this.customdob,
-        });
-      }
-    } else if (this.CustomerService?.getnavigation === "czone") {
-      this.customerdob = this.CustomerService?.getDob();
-      if (this.customerdob != null) {
-        this.customdob = this.datepipe.transform(
-          this.customerdob,
-          "dd-MM-yyyy",
-        ) as string;
-        this.dobfounddob1formcontrol = true;
-        this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
-          dobFormControl: this.customdob,
-        });
-      } else {
-        this.dobfounddob1formcontrol = false;
-      }
-    } else {
-      this.dobfounddob1formcontrol = false;
-      this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
-        dobFormControl: "",
-      });
-    }
-
+  ngAfterViewInit(): void {
     this.handleDefinedontribution();
 
     this.minDate = new Date();

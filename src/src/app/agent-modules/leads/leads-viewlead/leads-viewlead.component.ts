@@ -15,13 +15,15 @@ import {
 } from "&app/agent-modules/models/LeadsDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
-import { TranslationService } from "&app/@core/utils";
+import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { Subject, takeUntil } from "rxjs";
 import { CountryModel } from "&app/agent-modules/models/country.model";
 import { customerStatus } from "&app/@core/utils/status";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
+import { CustomerShareService } from "&app/@shares";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-leads-viewlead",
@@ -101,6 +103,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     private translationService: TranslationService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private productsService: ProductsService,
+    private customerShareService: CustomerShareService,
+    private router: Router,
   ) {
     this.handleLeadUpdateForm();
     this.dateAdapter.setLocale("en-GB");
@@ -225,22 +229,26 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.leadSendOtpInfoReq.leadID = this.idlead;
     this.leadSendOtpInfoReq.phoneNumber = this.leadUpdateForm.value.txtPhoneNo;
 
-    this.leadsservice.SendLeadMobileOtp(this.leadSendOtpInfoReq).subscribe({
-      next: async (data) => {
-        this.leadSendOtpResp = data;
-        this.isSubmitedQuoteCreationLoading = false;
-        if (this.leadSendOtpResp.apistatus) {
-          this.dialog.open(LeadsOtpPopupComponent, {
-            data: customerData,
-            disableClose: true,
-          });
-          this.dialogRef.close(LeadsViewleadComponent);
-        }
-      },
-      error: () => {
-        this.isSubmitedQuoteCreationLoading = false;
-      },
-    });
+    this.customerShareService.setCustomer(customerData);
+    this.dialogRef.close(LeadsOtpPopupComponent);
+    this.router.navigate([PATH_QUOTES.getQuote]);
+
+    // this.leadsservice.SendLeadMobileOtp(this.leadSendOtpInfoReq).subscribe({
+    //   next: async (data) => {
+    //     this.leadSendOtpResp = data;
+    //     this.isSubmitedQuoteCreationLoading = false;
+    //     if (this.leadSendOtpResp.apistatus) {
+    //       this.dialog.open(LeadsOtpPopupComponent, {
+    //         data: customerData,
+    //         disableClose: true,
+    //       });
+    //       this.dialogRef.close(LeadsViewleadComponent);
+    //     }
+    //   },
+    //   error: () => {
+    //     this.isSubmitedQuoteCreationLoading = false;
+    //   },
+    // });
   }
 
   handleUpdateLead() {

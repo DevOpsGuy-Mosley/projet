@@ -7,3 +7,12 @@ export function calculateMinAge(dateSelected: Date) {
 
   return minactage;
 }
+
+export function actualAgeCalculation(dateSelected: Date) {
+  const dob: Date = dateSelected || new Date();
+  const yearofBirth: number = dob?.getFullYear();
+  const today: number = new Date()?.getFullYear();
+  const actualAge: number = today - yearofBirth;
+
+  return actualAge;
+}

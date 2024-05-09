@@ -10,6 +10,11 @@ import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-condit
 import { UserService } from "&app/@core/services/user-service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
+import {
+  actualAgeCalculation,
+  calculateMinAge,
+} from "&app/@core/utils/age-calculation";
+import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 
 @Component({
   selector: "app-quote-getquote-apa-stepper",
@@ -30,6 +35,8 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
 
   customer: CustomerInfos;
   quoteApaForms: FormGroup;
+  minactage: number;
+  minDate: Date;
 
   constructor(
     private dialog: MatDialog,
@@ -37,6 +44,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private customerShareService: CustomerShareService,
     private translationService: TranslationService,
+    private commonService: CommonService,
   ) {}
 
   ngOnInit() {
@@ -53,6 +61,17 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
+      this.handeFormInitialisation();
+    });
+  }
+
+  handeFormInitialisation() {
+    this.minDate = new Date();
+    this.minDate.setDate(this.minDate?.getDate() + 1);
+
+    this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
+      effdateFormControl: this.minDate,
+      prosportFormControl: "No",
     });
   }
 

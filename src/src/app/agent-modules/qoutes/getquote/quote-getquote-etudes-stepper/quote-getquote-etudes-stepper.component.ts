@@ -22,6 +22,10 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import { formatWord } from "&app/@core/utils/format-words";
+import {
+  actualAgeCalculation,
+  calculateMinAge,
+} from "&app/@core/utils/age-calculation";
 
 @Component({
   selector: "app-quote-getquote-etudes-stepper",
@@ -160,6 +164,7 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
   customer: CustomerInfos;
   quoteEtudeForm: FormGroup;
+  minactage: number;
 
   constructor(
     private dialog: MatDialog,
@@ -177,6 +182,12 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
     this.onSelecteSubscriber();
   }
 
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
+      this.customer = currentCustomer;
+      this.initialiseFormValues();
+    });
+  }
   initialiseFormValues() {
     let dateofBirth: Date | string;
     if (typeof this.customer.dateofBirth === "string") {
@@ -188,17 +199,21 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
     } else {
       dateofBirth = this.customer?.dateofBirth;
     }
+    const actualAge = actualAgeCalculation(dateofBirth);
+
+    this.minactage = calculateMinAge(dateofBirth);
     const genderFormatted = formatWord(this.customer?.gender ?? "");
+
+    if (actualAge < this.minactage) {
+      this.quoteEtudeForm
+        ?.get("subscriptionEtudesForms")
+        ?.get("contlengthFormControl")
+        ?.setValidators([Validators.min(this.minactage), Validators.required]);
+    }
     this.quoteEtudeForm?.get("subscriptionEtudesForms")?.patchValue({
       genderFormControl: genderFormatted,
       dobFormControl: dateofBirth ?? "",
-    });
-  }
-
-  getCustomerSubscript() {
-    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
-      this.customer = currentCustomer;
-      this.initialiseFormValues();
+      contlengthFormControl: this.minactage,
     });
   }
 
@@ -243,13 +258,13 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
         genderFormControl: ["", Validators.required],
         dobFormControl: ["", Validators.required],
         contlengthFormControl: ["10", Validators.required],
-        exstpolicyFormControl: [""],
+        exstpolicyFormControl: ["No"],
         contrbtndateFormControl: ["", Validators.required],
         termamtFormControl: [""],
 
         durationFormControl: ["5yr", Validators.required],
         amountFormControl: ["one"],
-        initcontrbtnFormControl: ["0"],
+        initcontrbtnFormControl: [""],
         currentcontrbtnFormControl: [""],
         newcontrbtnFormControl: ["10000"],
         monthlycontrbtnFormControl: ["10000"],

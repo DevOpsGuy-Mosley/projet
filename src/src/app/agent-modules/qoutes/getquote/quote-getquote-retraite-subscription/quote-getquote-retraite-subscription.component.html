@@ -111,6 +111,7 @@
         #retage
         placeholder="{{ 'type_here' | translate }}"
         formControlName="ageFormControl"
+        required
         (input)="retagevalidation(retage.value)" />
       <mat-error *ngIf="ageFormControlErrors">
         {{ ageFormControlErrors | translate }} {{ minactage }}
@@ -132,7 +133,6 @@
         class="list_style"
         #exstpolcy
         matNativeControl
-        [(ngModel)]="ngSelect"
         formControlName="exstretFormControl"
         (ngModelChange)="onPolicyChange(exstpolcy.value)">
         <mat-option class="list_style" value="Yes">{{

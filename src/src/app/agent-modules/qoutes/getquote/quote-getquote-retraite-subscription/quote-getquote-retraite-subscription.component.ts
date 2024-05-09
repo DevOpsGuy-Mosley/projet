@@ -1,10 +1,10 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
   Input,
   OnDestroy,
-  OnInit,
   Output,
   ViewChild,
 } from "@angular/core";
@@ -19,7 +19,7 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { calculateMinAge } from "&app/@core/utils/calculate-min-age";
+import { calculateMinAge } from "&app/@core/utils/age-calculation";
 
 @Component({
   selector: "app-quote-getquote-retraite-subscription",
@@ -28,7 +28,7 @@ import { calculateMinAge } from "&app/@core/utils/calculate-min-age";
   providers: [DatePipe, ValidateDateOfBirthService],
 })
 export class QuoteGetquoteRetraiteSubscriptionComponent
-  implements OnInit, OnDestroy
+  implements AfterViewInit, OnDestroy
 {
   @ViewChild(QuoteGetquoteRetraiteViewquoteComponent)
   childquoteGetquoteRetraiteViewquote: QuoteGetquoteRetraiteViewquoteComponent;
@@ -91,43 +91,10 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
-
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this.retraiteSubscriptionForms = this.quoteRetraiteForm?.get(
       "retraiteSubscriptionForms",
     ) as FormGroup;
-    if (this.CustomerService?.getnavigation === "lead") {
-      if (
-        this.CustomerService?.getLeadDob() === null ||
-        this.CustomerService?.getLeadDob() === ""
-      ) {
-        this.dobfounddobFormControl = false;
-      } else {
-        this.dobfounddobFormControl = true;
-        this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
-          dobFormControl: this.customdob,
-        });
-      }
-    } else if (this.CustomerService?.getnavigation === "czone") {
-      this.customerdob = this.CustomerService?.getDob();
-      if (this.customerdob != null) {
-        this.customdob = this.datepipe.transform(
-          this.customerdob,
-          "dd-MM-yyyy",
-        ) as string;
-        this.dobfounddobFormControl = true;
-        this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
-          dobFormControl: this.customdob,
-        });
-      } else {
-        this.dobfounddobFormControl = false;
-      }
-    } else {
-      this.dobfounddobFormControl = false;
-      this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
-        dobFormControl: "",
-      });
-    }
 
     this.minDate = new Date();
     this.maxDate = new Date();
@@ -527,7 +494,8 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
   dobinput(event: Date) {
     this.minactage = calculateMinAge(event);
-
+    console.log("minactage", this.minactage);
+    console.log("event", event);
     if (
       this.retage > this.minactage &&
       this.quotationselection === "1" &&
@@ -759,6 +727,8 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
   retagevalidation(retage: string) {
     this.retage = Number(retage);
+    console.log("this.retage", this.retage);
+    console.log("this.minactage", this.minactage);
     if (this.retage >= this.minactage) {
       this.retageValidated = true;
     } else {

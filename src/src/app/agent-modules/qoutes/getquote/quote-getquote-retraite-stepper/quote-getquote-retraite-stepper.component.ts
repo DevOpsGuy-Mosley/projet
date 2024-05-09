@@ -13,6 +13,10 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
+import {
+  actualAgeCalculation,
+  calculateMinAge,
+} from "&app/@core/utils/age-calculation";
 
 @Component({
   selector: "app-quote-getquote-retraite-stepper",
@@ -38,6 +42,7 @@ export class QuoteGetquoteRetraiteStepperComponent
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
   customer: CustomerInfos;
   quoteRetraiteForm: FormGroup;
+  minactage: number;
 
   constructor(
     private messageService: MessageService,
@@ -73,10 +78,24 @@ export class QuoteGetquoteRetraiteStepperComponent
     } else {
       dateofBirth = this.customer?.dateofBirth;
     }
+
+    const actualAge = actualAgeCalculation(dateofBirth);
+
+    this.minactage = calculateMinAge(dateofBirth);
+
     const genderFormatted = formatWord(this.customer?.gender ?? "");
+
+    if (actualAge < this.minactage) {
+      this.quoteRetraiteForm
+        ?.get("retraiteSubscriptionForms")
+        ?.get("ageFormControl")
+        ?.setValidators([Validators.min(this.minactage), Validators.required]);
+    }
+
     this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
       genderFormControl: genderFormatted,
       dobFormControl: dateofBirth ?? "",
+      ageFormControl: this.minactage,
     });
   }
 
@@ -141,8 +160,8 @@ export class QuoteGetquoteRetraiteStepperComponent
         genderFormControl: ["", Validators.required],
         initcontrbtnFormControl: ["", Validators.required],
         dobFormControl: ["", Validators.required],
-        ageFormControl: ["5", Validators.required],
-        exstretFormControl: [""],
+        ageFormControl: ["", Validators.required],
+        exstretFormControl: ["No"],
         currentcontrbtnFormControl: [""],
         newcontrbtnFormControl: ["10000"],
         monthlycontrbtnFormControl: ["10000"],

@@ -20,8 +20,11 @@ import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequo
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
-import { FormattedDateService } from "&app/@core/services/get-formatted-date.service";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
+import {
+  actualAgeCalculation,
+  calculateMinAge,
+} from "&app/@core/utils/age-calculation";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -159,6 +162,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   customer: CustomerInfos;
   quoteSolidasForm: FormGroup;
   isCustomerExist = false;
+  minactage: number;
 
   constructor(
     private dialog: MatDialog,
@@ -168,7 +172,6 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
     private translationService: TranslationService,
-    private formattedDateService: FormattedDateService,
     private commonService: CommonService,
   ) {
     this.handleQuoteEtudeForms();
@@ -184,7 +187,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
     });
-    console.log("customer", this.customer);
+
     this.initialiseFormValues();
   }
 
@@ -201,9 +204,21 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
       dateofBirth = this.customer?.dateofBirth;
     }
 
+    const actualAge = actualAgeCalculation(dateofBirth);
+
+    this.minactage = calculateMinAge(dateofBirth);
+
+    if (actualAge < this.minactage) {
+      this.quoteSolidasForm
+        ?.get("formSolidasSubscription")
+        ?.get("contlengthFormControl")
+        ?.setValidators([Validators.min(this.minactage), Validators.required]);
+    }
+
     this.quoteSolidasForm?.get("formSolidasSubscription")?.patchValue({
       genderFormControl: genderFormatted,
       dobFormControl: dateofBirth ?? "",
+      contlengthFormControl: this.minactage,
     });
   }
 
@@ -725,7 +740,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         genderFormControl: ["", Validators.required],
         initcontrbtnFormControl: ["", Validators.required],
         dobFormControl: ["", Validators.required],
-        contlengthFormControl: ["10", Validators.required],
+        contlengthFormControl: ["", Validators.required],
         deathFormControl: ["", Validators.required],
         exstsolidasFormControl: [""],
         currentcontrbtnFormControl: [""],
