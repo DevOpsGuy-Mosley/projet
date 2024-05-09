@@ -50,11 +50,15 @@ export function formatSecapaycontentPensionData({
 
   const sign = buySummaryForms.sign.replace("data:image/png;base64,", "");
 
-  personalInfoForms.iddocumentNameRecto.content =
-    personalInfoForms.iddocumentNameRecto.content.split(",")[1];
+  if (personalInfoForms.iddocumentNameRecto?.content) {
+    personalInfoForms.iddocumentNameRecto.content =
+      personalInfoForms.iddocumentNameRecto?.content?.split(",")[1];
+  }
 
-  personalInfoForms.iddocumentNameVerso.content =
-    personalInfoForms.iddocumentNameVerso.content.split(",")[1];
+  if (personalInfoForms.iddocumentNameVerso.content) {
+    personalInfoForms.iddocumentNameVerso.content =
+      personalInfoForms.iddocumentNameVerso?.content?.split(",")[1];
+  }
 
   const healthResponses =
     healthDetailsForms?.arhealthresp?.filter(
@@ -76,9 +80,9 @@ export function formatSecapaycontentPensionData({
       phone: paySummaryForms.phoneNo,
       email: customerResp?.customerdetails?.emailId,
       birthdate: lifeQuoteCalcinputsObj.dOB,
-      weight: healthDetailsForms.numWeight,
-      height: healthDetailsForms.numHeight,
-      bloodPressure: healthDetailsForms.ddnHeartDisease,
+      weight: healthDetailsForms?.numWeight,
+      height: healthDetailsForms?.numHeight,
+      bloodPressure: healthDetailsForms?.ddnHeartDisease,
       sign: sign,
       principal: buySummaryForms.accptFormControl,
       healthResponses: healthResponses,

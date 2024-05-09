@@ -3,8 +3,14 @@
     .startPayment-container {
       font-size: 1em;
       font-family: "AllianzNeo-Light" !important;
-      color: #036d79;
       .row {
+        h5 {
+          font-family: AllianzNeo-Bold;
+          color: #017d8c;
+        }
+        h6 {
+          color: #017d8c;
+        }
         .contbtn {
           background-color: #017d8c;
           color: white;
@@ -40,8 +46,8 @@
             margin-right: 2em;
           }
         }
-        .readonly-field {
-          .color {
+        .readonly-content {
+          .span-content {
             color: #417505;
             font-size: 16px;
             font-family: AllianzNeo-Bold;
@@ -95,7 +101,8 @@
         .orange-page-button-container {
           .btn-cancel,
           .submit-btn,
-          .btn-close {
+          .btn-close,
+          .button-close {
             font-family: "AllianzNeo-Light";
             height: 33px !important;
             font-size: 12px;
@@ -161,7 +168,18 @@
     }
   }
   .wave-cur-code-page {
-    height: 90vh;
+    height: 80vh;
     width: 100%;
+    padding: 0 !important;
+
+    .row {
+      .btn-cancel {
+        font-family: "AllianzNeo-Light";
+        height: 33px !important;
+        font-size: 12px;
+        background-color: #017d8c;
+        color: #fff;
+      }
+    }
   }
 }

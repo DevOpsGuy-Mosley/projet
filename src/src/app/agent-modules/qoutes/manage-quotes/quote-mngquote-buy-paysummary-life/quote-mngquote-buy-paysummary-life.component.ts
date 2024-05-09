@@ -60,7 +60,6 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
   handlePaymentSubmited() {
     const { paySummaryForms, personalInfoForms } =
       this.quoteManagerSteperForms.value;
-
     if (this.viewLifeQuoteResp.apistatus) {
       if (isOnLinePayment(paySummaryForms?.paymentmethod)) {
         const { newPaymenrValues } = formatSecapaycontentPensionData({
@@ -73,6 +72,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
 
         this.quoteBuyServiceService.sycapayPaymentValueFrmForms = {
           totamt: paySummaryForms.totamt,
+          montant: paySummaryForms.amt,
           customerID: this.customerResp.customerdetails.customerID,
           telephone: paySummaryForms.phoneNo,
           emailpayeur: this.customerResp.customerdetails.emailId,
@@ -81,6 +81,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
           productname: paySummaryForms.offername,
           paymentMethodType: newPaymenrValues.paymentMethodType as number,
           operatorfee: paySummaryForms.operatorfee,
+          membershipFee: paySummaryForms.memfee,
           productType:
             this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
               .subscriptionType,

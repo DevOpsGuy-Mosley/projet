@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { CommonModule, CurrencyPipe } from "@angular/common";
+import { CommonModule, CurrencyPipe, DecimalPipe } from "@angular/common";
 import { MatTableModule } from "@angular/material/table";
 import { AgentModulesRoutingModule } from "./agent-modules-routing.module";
 import { AgentModulesComponent } from "./agent-modules.component";
@@ -35,8 +35,10 @@ import {
   MatChipsModule,
 } from "@angular/material/chips";
 import { SharedModule } from "../@shares/share.module";
-import { DlgCommonPaymentComponent } from "./dlg-common-payment/dlg-common-payment.component";
+import { DlgCommonPaymentComponent } from "./payments/dlg-common-payment/dlg-common-payment.component";
 import { BrowserModule } from "@angular/platform-browser";
+import { ThousandsSeparatorModule } from "&app/@core/directives";
+import { PaymentsContentsComponent } from "./payments/payments-contents/payments-contents.component";
 
 @NgModule({
   declarations: [
@@ -53,10 +55,12 @@ import { BrowserModule } from "@angular/platform-browser";
     DlgCommonPaymentFailerstatusComponent,
     AgentCornerComponent,
     DlgCommonPaymentComponent,
+    PaymentsContentsComponent,
   ],
   providers: [
     CurrencyPipe,
     UserService,
+    DecimalPipe,
     CookieService,
     {
       provide: MAT_CHIPS_DEFAULT_OPTIONS,
@@ -67,6 +71,7 @@ import { BrowserModule } from "@angular/platform-browser";
     CommonModule,
     CustomMaterialModule,
     AgentModulesRoutingModule,
+    ThousandsSeparatorModule,
     DropdownModule,
     MatExpansionModule,
     TableModule,

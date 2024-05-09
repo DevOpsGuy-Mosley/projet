@@ -225,7 +225,7 @@ export class QuoteBuyServiceService {
   getContratNumberLife(data: ContratNumberLifeDto) {
     return this.apiService
       ._post<ContratNumberLifeDto, any>(
-        `${this.subscriptionEnpoint}/GetContratNumberLife`,
+        `${this.subscriptionEnpoint}/GetContratNumber`,
         data,
       )
       .pipe(map((responses) => responses));

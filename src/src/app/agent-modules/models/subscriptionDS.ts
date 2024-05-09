@@ -662,6 +662,8 @@ export interface PaymentValueFrmForms {
   lastname: string;
   productname: string;
   paymentMethodType: number;
+  montant: number;
+  membershipFee: number;
   operatorfee: number;
   productType: number;
 }

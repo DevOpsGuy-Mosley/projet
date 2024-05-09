@@ -1218,5 +1218,7 @@
   "reload_message": "Please try again",
   "paiement_failed_message": "Your payment was not processed successfully.",
   "btn_return": "Back",
-  "paiement_sucess_message": "Successful payment"
+  "paiement_sucess_message": "Successful payment",
+  "total_amount_payable": "Total amount payable",
+  "Cell_phone_number_for_payment": "Cell phone number for payment"
 }

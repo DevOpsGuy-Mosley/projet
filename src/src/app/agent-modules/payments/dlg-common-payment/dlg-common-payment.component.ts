@@ -8,18 +8,19 @@ import { Subject, Subscription, interval } from "rxjs";
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { CurrencyPipe } from "@angular/common";
-import { MobileTypePayment } from "../models";
-import { Errors } from "../models/commonDS";
+import { MobileTypePayment } from "../../models";
+import { Errors } from "../../models/commonDS";
 import {
   SycapayDetails,
   GetSycapaycontentResp,
   SycapaycontentDTO,
   PaymentValueFrmForms,
   GetSycapaycontent,
-} from "../models/subscriptionDS";
-import { QuoteBuyServiceService } from "../services/quote-buy-service.service";
+} from "../../models/subscriptionDS";
+import { QuoteBuyServiceService } from "../../services/quote-buy-service.service";
 import { Router } from "@angular/router";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -77,7 +78,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isFileGenerationFailed = false;
 
   contractNumber: number;
-
+  totalMont: number;
+  montant: number;
+  membershipFeeMont: number;
   contratNumberLife = {
     customerID: 0,
     // quoteId:"",
@@ -85,6 +88,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     paymentRef: "",
     subscriptionProductType: 0,
   };
+
+  newData: StartMobilePaymentDto;
 
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
@@ -96,6 +101,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     @Inject(MAT_DIALOG_DATA)
     public data: GetSycapaycontent,
+    public formateNumbeService: FormateNumbeService,
   ) {
     this.handleForms();
   }
@@ -103,7 +109,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.sycapayPaymentValueFrmForms =
       this.quoteBuyService.sycapayPaymentValueFrmForms;
+    const { totamt, membershipFee, montant } = this.sycapayPaymentValueFrmForms;
     this.handleInitialeForm();
+    this.totalMont = Number(totamt);
+    this.membershipFeeMont = Number(membershipFee);
+    this.montant = montant;
   }
 
   handleInitialeForm() {
@@ -112,28 +122,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
     this.sycapaymentForms.patchValue({
       telephone: this.sycapayPaymentValueFrmForms.telephone,
-      amount: this.currencypipe.transform(
-        this.sycapayPaymentValueFrmForms.totamt
-          .toString()
-          .replace(/\D/g, "")
-          .replace(/^ +/, ""),
-        "CAD",
-        "",
-        "1.0-0",
-        "fr",
-      ),
-      montant: this.currencypipe.transform(
-        this.sycapayPaymentValueFrmForms.totamt
-          .toString()
-          .replace(/\D/g, "")
-          .replace(/^ +/, ""),
-        "CAD",
-        "",
-        "1.0-0",
-        "fr",
-      ),
+      amount: this.sycapayPaymentValueFrmForms.totamt,
+      montant: this.sycapayPaymentValueFrmForms.montant,
       productname: this.sycapayPaymentValueFrmForms.productname ?? "",
-      operatorfee: Number(this.sycapayPaymentValueFrmForms.operatorfee) ?? 0,
+      membershipfee:
+        Number(this.sycapayPaymentValueFrmForms.membershipFee) ?? 0,
     });
   }
 
@@ -221,7 +214,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     ) {
       this.onOrangePayment();
     } else {
-      const newData: StartMobilePaymentDto = {
+      this.newData = {
         telephone: telephone,
         name: this.sycapayPaymentValueFrmForms?.firstname,
         pname: this.sycapayPaymentValueFrmForms?.lastname,
@@ -233,15 +226,15 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       };
 
       if (this.mobilePaymentMethodeSelected === MobileTypePayment.WAVE) {
-        newData.operateurs = "WaveSN";
-        newData.pays = "CI";
+        this.newData.operateurs = "WaveSN";
+        this.newData.pays = "CI";
       } else if (
         this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE
       ) {
-        newData.otp = otp;
+        this.newData.otp = otp;
       }
 
-      this.quoteBuyService.startMobilePayment(newData).subscribe({
+      this.quoteBuyService.startMobilePayment(this.newData).subscribe({
         next: (data: {
           url: string;
           transactionID: string;
@@ -276,13 +269,24 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.isAcceptOrangePayment = true;
   }
 
-  closePayment() {
+  goBackToPayment() {
     this.isStartMobilePaymentSucess = false;
     this.isOrangePaymentformSubmited = false;
-  }
-
-  goBackToPayment() {
+    this.isMoov = false;
+    this.isMtn = false;
     this.isPaymentFailed = false;
+    this.isWave = false;
+    this.isStartMobilePaymentSucess = false;
+    this.isAcceptOrangePayment = false;
+    this.isOrange = false;
+    this.isOrangePaymentformSubmited = false;
+    this.isFileGenerationFailed = false;
+    this.ispaymentSucessfull = false;
+
+    delete this.newData.otp;
+    delete this.newData.operateurs;
+    delete this.newData.pays;
+    this.intervalSubscription.unsubscribe();
   }
 
   getWaveScannerSafeUrl(): SafeResourceUrl {
@@ -363,8 +367,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       typepaie: [""],
       amount: ["20000"],
       productname: [""],
-      montant: [""],
-      operatorfee: [0],
+      montant: ["5600000"],
+      membershipfee: [2563330],
       otp: [""],
     });
   }

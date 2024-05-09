@@ -1211,5 +1211,7 @@
   "reload_message": "Veuillez réessayer",
   "paiement_failed_message": "Votre paiement n'a été traité avec succès.",
   "btn_return": "Retour",
-  "paiement_sucess_message": "Paiement succés"
+  "paiement_sucess_message": "Paiement succés",
+  "total_amount_payable": "Montant total à paiement",
+  "Cell_phone_number_for_payment": "Numero de mobile de pour le paiement"
 }
