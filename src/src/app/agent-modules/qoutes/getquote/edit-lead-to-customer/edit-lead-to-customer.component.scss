@@ -1,5 +1,14 @@
 .lead-to-customer-container {
   .form-container {
+    .row {
+      mat-form-field {
+        .list_style {
+          font-family: "AllianzNeo-Light";
+          font-weight: 700;
+          font-size: 13px;
+        }
+      }
+    }
     .group-btn {
       .cancelbtn {
         color: white;
