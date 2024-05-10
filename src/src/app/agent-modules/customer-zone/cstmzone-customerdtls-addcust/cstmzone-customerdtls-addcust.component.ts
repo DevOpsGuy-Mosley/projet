@@ -130,7 +130,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   productsTrackBy: TrackByFunction<string> = (_, product) => product;
 
   onCancel() {
-    this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+    this.dialogRef.close(false);
   }
 
   handleSubmitForm() {
@@ -150,7 +150,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
-        this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+        this.dialogRef.close(true);
       },
       error: () => {
         this.isSubmitedLoading = false;
@@ -162,7 +162,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     this.customerService.updateCustomer(formValue).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
-        this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+        this.dialogRef.close(true);
       },
       error: () => {
         this.isSubmitedLoading = false;

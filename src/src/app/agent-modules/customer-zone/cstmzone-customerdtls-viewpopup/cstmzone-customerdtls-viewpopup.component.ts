@@ -77,7 +77,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   }
 
   onCancel() {
-    this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
+    this.dialogRef.close(false);
   }
 
   handleSubmit() {
@@ -92,7 +92,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.CustomerService.updateCustomer(newData).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
-        this.dialogRef.close(CstmzoneCustomerdtlsViewpopupComponent);
+        this.dialogRef.close(true);
       },
       error: () => {
         this.isSubmitedLoading = false;

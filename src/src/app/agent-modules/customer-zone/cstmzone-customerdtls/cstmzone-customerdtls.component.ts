@@ -152,8 +152,10 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       dialogRef = this.dialog.open(CstmzoneCustomerdtlsAddcustComponent);
     }
 
-    dialogRef.afterClosed().subscribe(() => {
-      this.getCustomer();
+    dialogRef.afterClosed().subscribe((isUpdateData) => {
+      if (isUpdateData) {
+        this.getCustomer();
+      }
     });
   }
 
