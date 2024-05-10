@@ -114,8 +114,8 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       .pipe(take(1), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
-          this.basicLoaderService.handleBundleLoading(false);
           this.viewLifeQuoteResp = data;
+          this.basicLoaderService.handleBundleLoading(false);
         },
         error: () => {
           this.router.navigate([PATH_QUOTES.manageQuotes]);
