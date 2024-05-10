@@ -1220,5 +1220,6 @@
   "btn_return": "Back",
   "paiement_sucess_message": "Successful payment",
   "total_amount_payable": "Total amount payable",
-  "Cell_phone_number_for_payment": "Cell phone number for payment"
+  "Cell_phone_number_for_payment": "Cell phone number for payment",
+  "btn_pay": "Pay"
 }

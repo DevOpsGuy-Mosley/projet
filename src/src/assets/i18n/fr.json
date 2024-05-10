@@ -1213,5 +1213,6 @@
   "btn_return": "Retour",
   "paiement_sucess_message": "Paiement succés",
   "total_amount_payable": "Montant total à paiement",
-  "Cell_phone_number_for_payment": "Numero de mobile de pour le paiement"
+  "Cell_phone_number_for_payment": "Numero de mobile de pour le paiement",
+  "btn_pay": "Payer"
 }
