@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.6...v0.0.7) (2024-05-10)
+
+
+### Features
+
+* **load-list:** stop loader on cancel list ([3056e87](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3056e87d9db71bf2ac91794003855ae69101e113))
+* **simulation:** add loader without the validation request being completed ([447c86d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/447c86da3d29f72b04b02fb378fe69caf78dfa32))
+
+
+### Bug Fixes
+
+* **lead-to-customer:** fixing field selected bold style ([e49570e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e49570e1449507985c69814c8d8c3f1a998ca08e))
+* **lead:** fixing product list filter ([e8bec9d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e8bec9dad18f799e7a1cc422d97bc283058709ef))
+* **payment:** improvement of the payment component ([92ba203](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/92ba2033f94cb1f695a4b80548f9299c865fe18f))
+* **souscription:** souscrition forms default value fixing ([1665de3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1665de353dbf907598eddbc20255acaae33d7028))
+
 ### [0.0.6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.5...v0.0.6) (2024-05-08)
 
 
