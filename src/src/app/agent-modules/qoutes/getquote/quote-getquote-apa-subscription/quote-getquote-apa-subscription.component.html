@@ -124,7 +124,6 @@
       <mat-select
         class="list_style"
         #ill
-        [(ngModel)]="ngSelect1"
         matNativeControl
         (ngModelChange)="onIllnessChange(ill.value)"
         formControlName="illnessFormControl">
@@ -251,7 +250,6 @@
       <mat-select
         class="list_style"
         #ins
-        [(ngModel)]="ngSelect2"
         matNativeControl
         (ngModelChange)="onInsuranceChange(ins.value)"
         formControlName="personalaccinsFormControl">
@@ -289,7 +287,6 @@
       <mat-select
         class="list_style"
         #termination
-        [(ngModel)]="ngSelect3"
         matNativeControl
         (ngModelChange)="onTerminationChange(termination.value)"
         formControlName="terminationFormControl">

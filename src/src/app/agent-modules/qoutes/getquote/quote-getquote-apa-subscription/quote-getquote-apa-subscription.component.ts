@@ -26,6 +26,9 @@ import { Router } from "@angular/router";
 import { StandartDialogComponent } from "../standart-dialog/standart-dialog.component";
 import { handleMedicalExpensesCaculate } from "&app/@core/utils/handleMedicalExpensesCaculate";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-getquote-apa-subscription",
@@ -105,6 +108,8 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     public dialog: MatDialog,
+    private customerServiceService: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -636,14 +641,16 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     this.apaQuoteCalcReq.inputsAPAObj.effectiveDate =
       this.datepipe.transform(effdts, "yyyy-MM-dd") || "";
 
-    this.nonlifeapaservice
-      .subscribeQuoteCalcApa(this.apaQuoteCalcReq)
-      .subscribe(async (data) => {
-        this.apaQuoteCalcResp = data;
+    // this.nonlifeapaservice
+    //   .subscribeQuoteCalcApa(this.apaQuoteCalcReq)
+    //   .subscribe(async (data) => {
+    //     this.apaQuoteCalcResp = data;
 
-        await this.nonlifeapaservice.setAPASubDetails(this.apaQuoteCalcResp);
-        this.aftersubmit.emit(true);
-      });
+    //     await this.nonlifeapaservice.setAPASubDetails(this.apaQuoteCalcResp);
+    //     this.aftersubmit.emit(true);
+    //   });
+
+    this.checkCustomerEmailValidators();
 
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.mainActivity =
       this.quoteApaForms.value.aPASubscriptionForms.primaryactFormControl;
@@ -847,5 +854,44 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.effectiveDate =
       this.datepipe.transform(effdt, "yyyy-MM-dd") || "";
     this.nonlifeapaservice.setSaveQuote(this.saveApaQuoteCalcValuesReq);
+  }
+
+  checkCustomerEmailValidators() {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
+            data: { email: this.customer.emailID },
+            width: "50%",
+            disableClose: true,
+          });
+
+          dialogRef.afterClosed().subscribe(() => {
+            this.subscribeQuoteCalcApa();
+          });
+        },
+        error: () => {
+          this.subscribeQuoteCalcApa();
+        },
+      });
+  }
+
+  subscribeQuoteCalcApa() {
+    this.basicLoaderService.handleBundleLoading(true);
+    this.nonlifeapaservice
+      .subscribeQuoteCalcApa(this.apaQuoteCalcReq)
+      .subscribe({
+        next: (data) => {
+          this.apaQuoteCalcResp = data;
+
+          this.nonlifeapaservice.setAPASubDetails(this.apaQuoteCalcResp);
+          this.aftersubmit.emit(true);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+      });
   }
 }

@@ -132,9 +132,9 @@ export class QuoteBuyServiceService {
       );
   }
 
-  BuyNoLife(values: GetPolicyContractnoLifeReq) {
+  BuyNoLife(values: { data: string }) {
     return this.apiService
-      ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
+      ._post<{ data: string }, GetPolicyContractNoResp>(
         `${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeMotors`,
         values,
       )
@@ -201,6 +201,17 @@ export class QuoteBuyServiceService {
       );
   }
 
+  saveBeforePaymentApa(value: { data: string }) {
+    return this.apiService
+      ._post<{ data: string }, SaveBeforePaymentResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeApa`,
+        value,
+      )
+      .pipe(
+        map((responses) => responses),
+        shareReplay(),
+      );
+  }
   startMobilePayment(data: any) {
     return this.apiService
       ._post<StartMobilePaymentDto, StartMobilePaymentResp>(

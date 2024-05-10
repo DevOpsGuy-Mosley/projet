@@ -48,9 +48,7 @@ export class EditLeadToCustomerComponent implements OnInit {
   }
 
   handleDefaultFormsValue() {
-    const dateofBirth = this.formattedDateService.getFormattedDate(
-      this.lead?.dob,
-    );
+    const dateofBirth = this.dateFormat(this.lead?.dob);
 
     this.newCustomerForm.patchValue({
       firstname: this.lead?.firstName ?? "",
@@ -67,12 +65,23 @@ export class EditLeadToCustomerComponent implements OnInit {
     });
   }
 
+  dateFormat(dobString: string) {
+    let formattedDate = "";
+    if (dobString) {
+      const parts = dobString.split("-");
+      if (parts.length === 3) {
+        formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+      } else {
+        console.error("Invalid date string format:", dobString);
+      }
+    } else {
+      console.error("Date string is null or undefined");
+    }
+    return formattedDate;
+  }
+
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
-
-    formValue.birthdate = this.formattedDateService.getFormattedDate(
-      formValue.birthdate,
-    );
 
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
