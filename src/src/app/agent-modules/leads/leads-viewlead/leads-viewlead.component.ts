@@ -24,6 +24,7 @@ import { customerStatus } from "&app/@core/utils/status";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CustomerShareService } from "&app/@shares";
 import { Router } from "@angular/router";
+import { filterProducts } from "&app/@core/utils/filter-products";
 
 @Component({
   selector: "app-leads-viewlead",
@@ -129,8 +130,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       .subscribe((products) => {
         const { funeral, saving } = products.directProducts;
         const productsValues = [...funeral, ...saving];
-        this.productsList = productsValues.filter(
-          (data) => data.productName !== "",
+        this.productsList = productsValues.filter((data) =>
+          filterProducts(data.productName),
         );
       });
   }
@@ -315,7 +316,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
         this.addleadResp = data;
         this.isSubmitedLoading = false;
         if (this.addleadResp.apistatus) {
-          this.dialogRef.close(LeadsViewleadComponent);
+          this.dialogRef.close(true);
         }
       },
       error: () => {
@@ -325,7 +326,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   }
 
   cancel() {
-    this.dialogRef.close(LeadsViewleadComponent);
+    this.dialogRef.close(false);
   }
 
   get emailErrors() {

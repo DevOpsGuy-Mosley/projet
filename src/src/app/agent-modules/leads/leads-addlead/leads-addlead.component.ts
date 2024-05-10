@@ -15,6 +15,7 @@ import { Status } from "&app/@shares";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { IndividualConfig, ToastrService } from "ngx-toastr";
 import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
+import { filterProducts } from "&app/@core/utils/filter-products";
 
 @Component({
   selector: "app-leads-addlead",
@@ -98,14 +99,14 @@ export class LeadsAddleadComponent implements OnInit {
       .subscribe((products) => {
         const { funeral, saving } = products.directProducts;
         const productsValues = [...funeral, ...saving];
-        this.productsList = productsValues.filter(
-          (data) => data.productName !== "",
+        this.productsList = productsValues.filter((data) =>
+          filterProducts(data.productName),
         );
       });
   }
 
   onCancel() {
-    this.dialogRef.close(LeadsAddleadComponent);
+    this.dialogRef.close(false);
   }
 
   trackMaritalStatus(index: number) {
@@ -182,7 +183,7 @@ export class LeadsAddleadComponent implements OnInit {
         this.isSubmitedLoading = false;
         if (this.addleadResp.apistatus) {
           this.leadsservice.setLeadsData(this.addleadResp);
-          this.dialogRef.close(LeadsAddleadComponent);
+          this.dialogRef.close(true);
         }
       },
       error: (error: { errorrMessage: string; status: number }) => {

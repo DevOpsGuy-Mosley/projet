@@ -143,8 +143,10 @@ export class LeadsComponent implements OnInit {
       disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe(() => {
-      this.getLeads();
+    dialogRef.afterClosed().subscribe((isUpdateData) => {
+      if (isUpdateData) {
+        this.getLeads();
+      }
     });
   }
 
@@ -163,8 +165,10 @@ export class LeadsComponent implements OnInit {
       disableClose: true,
     });
 
-    dialogRef.afterClosed().subscribe(() => {
-      this.getLeads();
+    dialogRef.afterClosed().subscribe((isUpdateData) => {
+      if (isUpdateData) {
+        this.getLeads();
+      }
     });
   }
 
