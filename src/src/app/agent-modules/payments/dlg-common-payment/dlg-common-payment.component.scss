@@ -166,6 +166,17 @@
         }
       }
     }
+
+    .file-generation-failed {
+      .generation-failed-content {
+        .header-content {
+          h5 {
+            color: #417505;
+            font-size: 2em;
+          }
+        }
+      }
+    }
   }
   .wave-cur-code-page {
     height: 80vh;

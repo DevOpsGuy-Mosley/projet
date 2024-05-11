@@ -29,7 +29,7 @@ import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 })
 export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
-
+  emailAllianz = "azci-crc@this.emailAllianz.com";
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -52,7 +52,6 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isVisaSelected = false;
   operateurs: string;
   subscription: Subscription;
-
   sycapayPaymentValueFrmForms: PaymentValueFrmForms;
   mobilePaymentMethodeSelected: string;
   isAcceptOrangePayment = false;
@@ -83,7 +82,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   membershipFeeMont: number;
   contratNumberLife = {
     customerID: 0,
-    quoteId: "",
+    quoteId: 0,
     paymentRef: "",
     subscriptionProductType: 0,
   };
@@ -321,7 +320,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.contratNumberLife.subscriptionProductType =
       this.sycapayPaymentValueFrmForms.productType;
 
-    this.contratNumberLife.quoteId = this.sycapayPaymentValueFrmForms.quoteId;
+    this.contratNumberLife.quoteId = Number(
+      this.sycapayPaymentValueFrmForms.quoteId,
+    );
 
     setTimeout(() => {
       this.isFileGenerationInProgress = true;

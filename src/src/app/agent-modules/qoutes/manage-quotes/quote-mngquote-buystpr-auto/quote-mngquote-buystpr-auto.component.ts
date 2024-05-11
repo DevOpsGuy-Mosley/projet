@@ -23,6 +23,8 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { MatDialog } from "@angular/material/dialog";
+// import { DlgCommonPaymentComponent } from "&app/agent-modules/payments/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-auto",
@@ -61,6 +63,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     private userService: UserService,
     private quoteservice: QuoteServiceService,
     private route: ActivatedRoute,
+    private dialog: MatDialog,
     private customerservice: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
@@ -74,6 +77,15 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     this.handleQuoteAutoForms();
     this.getCustomerDetail();
     this.date = new Date();
+    // this.dialog.open(DlgCommonPaymentComponent, {
+    //   data: {
+    //     secapayresp: {},
+    //     formValues: { totamt: "ssss" },
+    //   },
+
+    //   width: "35%",
+    //   disableClose: true,
+    // });
   }
 
   getQueryParams() {

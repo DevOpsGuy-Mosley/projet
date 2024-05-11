@@ -1221,5 +1221,8 @@
   "paiement_sucess_message": "Successful payment",
   "total_amount_payable": "Total amount payable",
   "Cell_phone_number_for_payment": "Cell phone number for payment",
-  "btn_pay": "Pay"
+  "btn_pay": "Pay",
+  "generation_faill_first_infos": "We have received your payment. We will soon send you the contract details.",
+  "generation_faill_first_comple_infos": "Thank you for choosing ALLianz",
+  "generation_faill_second_infos": "You can access the details of your insurance policy in the My contracts>> section. If you have any questions or require assistance please contact us at the number and address below:"
 }

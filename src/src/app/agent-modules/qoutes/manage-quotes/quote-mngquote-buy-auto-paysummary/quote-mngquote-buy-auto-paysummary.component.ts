@@ -367,13 +367,18 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       numberSeats: annexeQuotationMotor.numberSeats.toString(),
       bonus: "",
       redComm: "",
-      periodicity: annexeQuotationMotor.periodicity,
+      periodicity: this.viewAutoQuoteResp?.inputsMotor?.periodicity,
       motorType: motorType,
       categorie: "",
       nbrFormule: "",
       cotationNumber: "",
     };
     paymentValue;
+    delete this.motorQuotationSelected.accessory;
+    this.motorQuotationSelected.periodicity =
+      this.viewAutoQuoteResp?.inputsMotor?.periodicity;
+    this.motorQuotationSelected.annexeQuotationMotor.periodicity =
+      this.viewAutoQuoteResp?.inputsMotor?.periodicity;
     const inputMotorSubscription: InputMotorSubscriptionObj = {
       registration: autoSummaryForms.txtRegistrationno ?? "",
       markVehicle: autoSummaryForms.ddnMake ?? "",
@@ -382,7 +387,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       email: this.customerDetails?.emailId ?? "",
       payment: paymentValue,
       motorQuotationSelected: this.motorQuotationSelected,
-      subscriptionType: 3,
+      subscriptionType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
       driving: driving,
       sign: autoSummaryForms.sign ?? "",
       codeAgent: autoSummaryForms.agentFormControl ?? "",
