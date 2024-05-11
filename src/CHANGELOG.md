@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.8...v0.0.9) (2024-05-11)
+
+
+### Features
+
+* **payment:** files generation view implementation ([752c7dd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/752c7ddd9bc7b8efbebefb95be623adaa41389d4))
+
+
+### Bug Fixes
+
+* **etude-simulation:** format currency ([d432350](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d432350e66a9afdfe750461d6413459a8f742e28))
+* **payment:** fixing pement errors ([dcf612d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dcf612d446ba3d8d6dc3ddfa1ea4a682c3729263))
+
 ### [0.0.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.7...v0.0.8) (2024-05-11)
 
 
