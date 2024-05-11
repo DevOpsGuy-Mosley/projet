@@ -100,8 +100,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
     ) as FormGroup;
 
     this.handleSetDate();
-
-    this.handleInitialFormValues();
   }
 
   handleInitialFormValues() {
@@ -109,15 +107,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       if (form.initcontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
-            initcontrbtnFormControl: this.currencypipe.transform(
-              form.initcontrbtnFormControl
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            initcontrbtnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                form.initcontrbtnFormControl,
+              ),
           },
           { emitEvent: false },
         );
@@ -125,15 +118,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       if (form.currentcontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
-            currentcontrbtnFormControl: this.currencypipe.transform(
-              form.currentcontrbtnFormControl
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            currentcontrbtnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                form.currentcontrbtnFormControl,
+              ),
           },
           { emitEvent: false },
         );
@@ -141,13 +129,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       if (form.newcontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
-            newcontrbtnFormControl: this.currencypipe.transform(
-              Number(form.newcontrbtnFormControl.replace(/\D/g, "")),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            newcontrbtnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                Number(form.newcontrbtnFormControl),
+              ),
           },
           { emitEvent: false },
         );
@@ -155,13 +140,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       if (form.monthlycontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
-            monthlycontrbtnFormControl: this.currencypipe.transform(
-              Number(form.monthlycontrbtnFormControl.replace(/\D/g, "")),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            monthlycontrbtnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                Number(form.monthlycontrbtnFormControl),
+              ),
           },
           { emitEvent: false },
         );
@@ -169,15 +151,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       if (form.initcontrbtnFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
-            initcontrbtnFormControl: this.currencypipe.transform(
-              form.initcontrbtnFormControl
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            initcontrbtnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                form.initcontrbtnFormControl,
+              ),
           },
           { emitEvent: false },
         );
@@ -185,13 +162,10 @@ export class QuoteGetquoteEtudesSubscriptionComponent
       if (form.termamtFormControl) {
         this.subscriptionEtudesForms?.patchValue(
           {
-            termamtFormControl: this.currencypipe.transform(
-              form.termamtFormControl.replace(/\D/g, "").replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            termamtFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                form.termamtFormControl,
+              ),
           },
           { emitEvent: false },
         );
