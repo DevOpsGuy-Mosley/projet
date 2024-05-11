@@ -1,3 +1,4 @@
+import { filterProducts } from "&app/@core/utils/filter-products";
 import { ProductName, ProductsItem } from "&app/agent-modules/models";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { Component, OnDestroy, OnInit, TrackByFunction } from "@angular/core";
@@ -47,6 +48,9 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
       .subscribe((products) => {
         const { funeral, saving } = products.directProducts;
         this.productsList = [...funeral, ...saving];
+        this.productsList = this.productsList.filter((data) =>
+          filterProducts(data.productName),
+        );
       });
   }
 
