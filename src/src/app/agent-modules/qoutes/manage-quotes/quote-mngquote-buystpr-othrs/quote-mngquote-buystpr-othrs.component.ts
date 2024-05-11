@@ -21,7 +21,6 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { MatDialog } from "@angular/material/dialog";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/payments/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-othrs",
@@ -67,16 +66,6 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
     this.agentDetails = this.userService.getUserInfos();
     this.getQueryParams();
     this.getCustomerDetail();
-
-    // this.dialog.open(DlgCommonPaymentComponent, {
-    //   data: {
-    //     secapayresp: {},
-    //     formValues: { totamt: "ssss" },
-    //   },
-
-    //   width: "35%",
-    //   disableClose: true,
-    // });
   }
 
   getQueryParams() {
@@ -98,7 +87,6 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
           if (data.apistatus) {
             this.customerResp = data;
             this.customerdetails = this.customerResp.customerdetails;
-
             const lifeQuoteReq = {
               customerEmail: this.customerdetails.emailId,
               customerid: this.customerId,

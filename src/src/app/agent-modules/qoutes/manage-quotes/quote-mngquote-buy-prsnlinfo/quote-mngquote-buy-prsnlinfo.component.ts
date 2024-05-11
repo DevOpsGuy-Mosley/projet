@@ -31,7 +31,7 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
   ngAfterViewInit() {
     setTimeout(() => {
       this.initializeForm();
-    }, 5000);
+    }, 3000);
   }
 
   initializeForm() {
