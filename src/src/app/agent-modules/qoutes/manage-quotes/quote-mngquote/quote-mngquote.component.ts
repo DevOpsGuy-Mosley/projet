@@ -290,7 +290,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
   fnInputSerach(value: string) {
     this.searchinput = value;
-    if (value.length > 0) {
+    if (value.length > 3) {
       this.datavisibilty = true;
       if (!this.quoteDetailsList.length) {
         this.getQoutesList();
@@ -302,12 +302,12 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     }
   }
 
-  fnTableRecord(event: { filteredValue: string }) {
-    if (this.searchinput.length > 0) {
-      const succssmesage = event.filteredValue.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
-    }
-  }
+  // fnTableRecord(event: { filteredValue: string }) {
+  //   if (this.searchinput.length > 3) {
+  //     const succssmesage = event.filteredValue.length + " Records Found ";
+  //     // this.showTopCenter("success", "Success", succssmesage);
+  //   }
+  // }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({

@@ -73,18 +73,16 @@
         dataKey="id"
         [rows]="25"
         [value]="quotenewDetailsList"
-        [loading]="loading"
         [showCurrentPageReport]="true"
         [paginator]="true"
         [globalFilterFields]="[
           'customerName',
-          'quoteNumber',
+          'quoteID',
           'productName',
           'createdDate'
         ]"
         sortField="quoteID"
-        [sortOrder]="-1"
-        (onFilter)="fnTableRecord($event)">
+        [sortOrder]="-1">
         <ng-template pTemplate="caption">
           <div class="flex">
             <span class="p-input-icon-left ml-auto">
@@ -115,12 +113,12 @@
         <ng-template pTemplate="header">
           <tr class="head">
             <th class="sr">{{ "srno" | translate }}</th>
-            <th pSortableColumn="quoteNumber">
+            <th pSortableColumn="quoteID">
               {{ "quoteno" | translate }}
-              <p-sortIcon field="quoteNumber"> </p-sortIcon>
+              <p-sortIcon field="quoteID"> </p-sortIcon>
               <p-columnFilter
                 type="text"
-                field="quoteNumber"
+                field="quoteID"
                 display="menu"></p-columnFilter>
             </th>
             <th pSortableColumn="customerName">
@@ -163,7 +161,7 @@
               <span>{{ rowIndex + 1 }}</span>
             </td>
             <td>
-              <span>{{ quoteDetailsList.quoteNumber }}</span>
+              <span>{{ quoteDetailsList.quoteID }}</span>
             </td>
             <td>
               <span>{{ quoteDetailsList.customerName }}</span>
