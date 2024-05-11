@@ -655,6 +655,7 @@ export interface SycapaycontentPension {
 }
 export interface PaymentValueFrmForms {
   totamt: string;
+  quoteId: string;
   telephone: string;
   emailpayeur: string;
   customerID: number;

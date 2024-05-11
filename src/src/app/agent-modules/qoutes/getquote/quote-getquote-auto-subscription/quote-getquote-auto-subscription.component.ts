@@ -27,6 +27,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { CustomerInfos } from "&app/@shares";
 
 import { MatDialog } from "@angular/material/dialog";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",
@@ -188,6 +189,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private dateAdapter: DateAdapter<Date>,
     private customerServiceService: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
     public dialog: MatDialog,
   ) {
     this.dateAdapter.setLocale("en-GB");
@@ -727,18 +729,24 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
   }
 
   handleAutoQuoteCalc() {
-    this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe(
-      (data) => {
+    this.basicLoaderService.handleBundleLoading(true);
+    this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe({
+      next: (data) => {
+        this.basicLoaderService.handleBundleLoading(false);
         this.underwriterMotor = data;
         this.aftersubmit.emit(true);
         this.QuoteCalcAutoService.setAutoQuoteCalc(
           this.underwriterMotor as UnderwriterMotor,
         );
       },
-    );
+      error: () => {
+        this.basicLoaderService.handleBundleLoading(false);
+      },
+    });
   }
 
   handleMotorCycleQuoteCalc() {
+    this.basicLoaderService.handleBundleLoading(true);
     const { autoSubscriptionForms, customerEtudesForms } =
       this.quoteAutoForms.value;
 
@@ -769,13 +777,19 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       },
     };
 
-    this.QuoteCalcAutoService.MotorCycleQuoteCalc(data).subscribe((resp) => {
-      this.underwriterMotor = resp;
-      console.log("resp", resp);
-      this.aftersubmit.emit(true);
-      this.QuoteCalcAutoService.setAutoQuoteCalc(
-        this.underwriterMotor as UnderwriterMotor,
-      );
+    this.QuoteCalcAutoService.MotorCycleQuoteCalc(data).subscribe({
+      next: (resp) => {
+        this.underwriterMotor = resp;
+        console.log("resp", resp);
+        this.aftersubmit.emit(true);
+        this.basicLoaderService.handleBundleLoading(false);
+        this.QuoteCalcAutoService.setAutoQuoteCalc(
+          this.underwriterMotor as UnderwriterMotor,
+        );
+      },
+      error: () => {
+        this.basicLoaderService.handleBundleLoading(false);
+      },
     });
   }
 }

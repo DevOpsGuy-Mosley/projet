@@ -5,7 +5,7 @@ import { Injectable } from "@angular/core";
 })
 export class FormateNumbeService {
   handleFormateCurrentNumber(value: number) {
-    const formatNumber = new Intl.NumberFormat("de-DE", {
+    const formatNumber = new Intl.NumberFormat("fr-FR", {
       style: "currency",
       currency: "XOF",
     }).format(value);

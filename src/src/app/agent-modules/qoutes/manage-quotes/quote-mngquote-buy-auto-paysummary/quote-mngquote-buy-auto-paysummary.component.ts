@@ -43,6 +43,7 @@ import { PAYMENT_METHODS } from "&app/@shares/constants";
 import { PaymentContext } from "&app/@core/utils/payment-context";
 import { SecapayPaymentAutoStrategy } from "&app/@core/utils/secapay-payment-auto-strategy";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",
@@ -194,12 +195,13 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   productcodeToNumber: number;
   paymentmethods = PAYMENT_METHODS;
   date: Date;
-
+  quoteSelectedId = "";
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     private dialog: MatDialog,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
+    private route: ActivatedRoute,
     private datePipeTransformService: DatePipeTransformService,
     private paymentContext: PaymentContext,
     private encryptionService: EncryptionService,
@@ -212,6 +214,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     this.quoteid = sessionStorage.getItem("quotid") || "";
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
+
+    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
 
     this.date = new Date();
   }
@@ -232,6 +236,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       montant: autopaySummaryForms.amtFormControl,
       customerID: this.customerDetails.customerID,
       telephone: autopaySummaryForms.phoneNoFormControl,
+      quoteId: this.quoteSelectedId,
       emailpayeur: this.customerDetails.emailId,
       firstname: driverInfoForms.txtFirstname,
       lastname: driverInfoForms.txtLastname,
@@ -239,7 +244,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       paymentMethodType: this.handlePaymentData().paymentMethodType as number,
       operatorfee: autopaySummaryForms.memfeeFormControl,
       membershipFee: autopaySummaryForms.memfeeFormControl,
-      productType: 3,
+      productType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
     };
 
     if (isOnLinePayment(autopaySummaryForms.paymentmethodFormControl)) {
@@ -298,7 +303,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       serializeContents: this.getPolicyContractnoautoNonLife(),
       amount: amount ?? 0,
       mobileNo: autopaySummaryForms.phoneNoFormControl ?? "",
-      subscriptionProductType: 3,
+      subscriptionProductType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
       paymentMethodType: this.handlePaymentData().paymentMethodType,
     };
     return sycapaycontentData;
@@ -391,7 +396,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       email: this.customerDetails?.emailId ?? "",
       payment: paymentValue,
       motorcycleGuaranteeSelected: this.MotorcycleGuaranteeSelected,
-      subscriptionType: 3,
+      subscriptionType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
       sign: autoSummaryForms.sign ?? "",
       codeAgent: autoSummaryForms.agentFormControl ?? "",
     };
@@ -400,7 +405,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       customerEmail: this.customerDetails?.emailId ?? "",
       productCode: this.productcode,
       LifeSubscriptionRequest: "",
-      subscriptionProductType: 3,
+      subscriptionProductType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
       buypolicyDocuments: buypolicyDocuments,
       inputMotorSubscriptionObj: inputMotorSubscription,
       quoteid: this.quoteid,

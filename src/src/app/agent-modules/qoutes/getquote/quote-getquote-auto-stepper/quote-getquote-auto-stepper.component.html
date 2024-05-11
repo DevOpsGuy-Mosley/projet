@@ -18,6 +18,7 @@
         label="{{ 'Sub_modl' | translate }}">
         <app-quote-getquote-auto-subscription
           [quoteAutoForms]="quoteAutoForms"
+          [customer]="customer"
           (aftersubmit)="aftersubmit($event)"
           (inputChanged)="
             CheckSubscpnValidity($event)

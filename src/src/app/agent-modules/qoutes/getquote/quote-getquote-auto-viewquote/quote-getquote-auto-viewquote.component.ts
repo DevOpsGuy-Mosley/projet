@@ -32,6 +32,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { FormGroup } from "@angular/forms";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -337,13 +338,16 @@ export class QuoteGetquoteAutoViewquoteComponent {
     private customerShareService: CustomerShareService,
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
+    public formateNumbeService: FormateNumbeService,
   ) {}
 
   onView() {
     this.autoCalculation = this.QuoteCalcAutoService.autoCalculation;
-
+    console.log("this.autoCalculation", this.autoCalculation);
+    console.log("this.QuoteCalcAutoService", this.QuoteCalcAutoService);
     if (this.QuoteCalcAutoService?.autoCalculation) {
       this.underwriterMotor = this.QuoteCalcAutoService.getAutoQuoteCalc();
+      console.log("this.underwriterMotor", this.underwriterMotor);
       this.QuoteCalcAutoService.setAutoQuoteCalcFormulaValues();
       this.bAllriskVisble = this.QuoteCalcAutoService?.bAllrisk;
       this.bSimpleThirdpartyVisble =

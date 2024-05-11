@@ -724,9 +724,9 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         ?.updateValueAndValidity();
     }
 
-    this.quoteRetraiteForm?.get("retraiteSubscriptionForms").patchValue({
-      ageFormControl: this.minactage,
-    });
+    // this.quoteRetraiteForm?.get("retraiteSubscriptionForms").patchValue({
+    //   ageFormControl: this.minactage,
+    // });
   }
 
   retagevalidation(retage: string) {

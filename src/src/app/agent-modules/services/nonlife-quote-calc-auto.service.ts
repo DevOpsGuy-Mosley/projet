@@ -391,22 +391,23 @@ export class NonlifeQuoteCalcAutoService {
   }
 
   setAutoQuoteCalcFormulaValues() {
-    for (const item of this.underwriterMotor.offer.formules) {
-      if (item.formula == "TIERS SIMPLES") {
-        this.formulesMotorSimpleThirdParty = item;
-        this.bSimpleThirdparty = true;
-      }
-      if (item.formula == "TIERS COMPLET") {
-        this.formulesMotorThirdPartyFull = item;
-        this.bThirdpartyFull = true;
-      }
-      if (item.formula == "DOMMAGES TOUS ACCIDENTS") {
-        this.formulesMotorAllRisk = item;
-        this.bAllrisk = true;
+    if (this.underwriterMotor.offer.formules) {
+      for (const item of this.underwriterMotor.offer.formules) {
+        if (item.formula == "TIERS SIMPLES") {
+          this.formulesMotorSimpleThirdParty = item;
+          this.bSimpleThirdparty = true;
+        }
+        if (item.formula == "TIERS COMPLET") {
+          this.formulesMotorThirdPartyFull = item;
+          this.bThirdpartyFull = true;
+        }
+        if (item.formula == "DOMMAGES TOUS ACCIDENTS") {
+          this.formulesMotorAllRisk = item;
+          this.bAllrisk = true;
+        }
       }
     }
-    this.motorAccessory = this.underwriterMotor.accessory;
-    console.log("this.QuoteCalcAutoService", this.motorAccessory);
+    this.motorAccessory = this.underwriterMotor?.accessory;
   }
   setVechleoptions(formules: FormulesMotor) {
     const teptotalValuseVechleoptions: MotorTotalValuseVechleoptions = {

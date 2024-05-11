@@ -26,10 +26,11 @@ import { DatePipeTransformService } from "&app/@core/services/datePipe-transform
 import { PAYMENT_METHODS } from "&app/@shares/constants";
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 import { formatBuyApaData } from "&app/@core/utils/format-buy-apa-data";
-import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strategy";
 import { PaymentContext } from "&app/@core/utils/payment-context";
 import { BuyPolicyContractAPAStrategy } from "&app/@core/utils/buy-policy-contract-apa-strategy";
-import { formatSecapaycontentData } from "&app/@core/utils/format-secapay-content-data";
+import { SecapayApaPaymentStrategy } from "&app/@core/utils/secapay-apa-payments-strategy";
+import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary",
@@ -62,7 +63,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
   quoteid: string;
 
   paymentmethods = PAYMENT_METHODS;
-
+  quoteSelectedId = "";
   constructor(
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
@@ -70,6 +71,8 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     private paymentContext: PaymentContext,
+    private encryptionService: EncryptionService,
+    private route: ActivatedRoute,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -80,6 +83,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
     this.customrId = sessionStorage.getItem("custmrid") || "";
     this.quoteid = sessionStorage.getItem("quotid") || "";
     this.handleSetMinDAte();
+    console.log("viewapaQuoteResp", this.viewapaQuoteResp);
   }
 
   handleSetMinDAte() {
@@ -105,17 +109,46 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
 
     this.viewLifeQuotesReq.customerid = this.customrId.toString();
     this.viewLifeQuotesReq.quoteid = this.quoteid.toString();
-
-    if (isOnLinePayment(paySummaryForms?.paymentmethod)) {
-      this.paymentContext.setPaymentStrategy(
-        new SecapayPaymentStrategy(this.quoteBuyServiceService, this.dialog),
-      );
-      const { newPaymenrValues } = formatSecapaycontentData({
+    console.log(
+      "paySummaryForms?.paymentmethod",
+      paySummaryForms?.paymentmethodFormControl,
+    );
+    if (isOnLinePayment(paySummaryForms?.paymentmethodFormControl)) {
+      const apaPaymenrData = formatBuyApaData({
         newFormsValues: this.quoteApaSteperForms?.value,
         customerResp: this.customerResp,
-        viewLifeQuoteResp: this.viewLifeQuoteResp,
+        viewQuoteResp: this.viewapaQuoteResp,
+        datePay: datepay,
       });
-      this.paymentContext.processPayment(newPaymenrValues);
+      const paymentType = PAYMENT_METHODS.find(
+        (paymentMethod) =>
+          paymentMethod.value === paySummaryForms.paymentmethodFormControl,
+      );
+      this.quoteBuyServiceService.sycapayPaymentValueFrmForms = {
+        totamt: paySummaryForms.totamtFormControl,
+        montant: paySummaryForms.amtFormControl,
+        quoteId: this.quoteid,
+        customerID: this.customerResp.customerdetails.customerID,
+        telephone: paySummaryForms.phoneNoFormControl,
+        emailpayeur: this.customerResp.customerdetails.emailId,
+        firstname: this.customerResp.customerdetails.firstName,
+        lastname: this.customerResp.customerdetails.lastName,
+        productname: paySummaryForms.offernameFormControl,
+        paymentMethodType: paymentType.type as number,
+        operatorfee: 0,
+        membershipFee: paySummaryForms.memfeeFormControl,
+        productType: 3,
+      };
+
+      this.paymentContext.setPaymentStrategy(
+        new SecapayApaPaymentStrategy(
+          this.quoteBuyServiceService,
+          this.dialog,
+          this.encryptionService,
+        ),
+      );
+
+      this.paymentContext.processPayment(apaPaymenrData);
     } else {
       this.paymentContext.setPaymentStrategy(
         new BuyPolicyContractAPAStrategy(

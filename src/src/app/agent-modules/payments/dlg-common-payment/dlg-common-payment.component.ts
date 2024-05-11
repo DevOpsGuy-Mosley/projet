@@ -83,12 +83,10 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   membershipFeeMont: number;
   contratNumberLife = {
     customerID: 0,
-    // quoteId:"",
-    orderId: "",
+    quoteId: "",
     paymentRef: "",
     subscriptionProductType: 0,
   };
-
   newData: StartMobilePaymentDto;
 
   constructor(
@@ -248,8 +246,6 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
           const referenceData = { paymentRef: data.transactionID };
 
-          this.contratNumberLife.orderId = data.orderId;
-
           this.contratNumberLife.paymentRef = data.transactionID;
 
           this.getCheckPaymentStatus(referenceData);
@@ -323,8 +319,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       this.sycapayPaymentValueFrmForms.customerID;
 
     this.contratNumberLife.subscriptionProductType =
-      this.sycapayPaymentValueFrmForms.paymentMethodType;
-    // this.contratNumberLife.quoteId =  sessionStorage.getItem("quotid") || ""
+      this.sycapayPaymentValueFrmForms.productType;
+
+    this.contratNumberLife.quoteId = this.sycapayPaymentValueFrmForms.quoteId;
 
     setTimeout(() => {
       this.isFileGenerationInProgress = true;

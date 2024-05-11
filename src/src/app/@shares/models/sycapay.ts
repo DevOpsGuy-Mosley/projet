@@ -97,7 +97,7 @@ export interface CheckPaymentStatusRes {
 
 export interface ContratNumberLifeDto {
   customerID: number;
-  orderId: string;
+  quoteId: string;
   paymentRef: string;
   subscriptionProductType: number;
 }

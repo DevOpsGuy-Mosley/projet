@@ -106,9 +106,11 @@
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "retmt_age" | translate }}</mat-label>
       <input
+        style="background-color: rgb(241, 238, 238)"
         matInput
         type="number"
         #retage
+        readonly
         placeholder="{{ 'type_here' | translate }}"
         formControlName="ageFormControl"
         required

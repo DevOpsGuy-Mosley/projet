@@ -34,11 +34,11 @@
 
 <div style="margin-top: 15px"></div>
 <div class="row m-0 flex-fill" style="background-color: transparent">
-  <label class="label"> F.CFA </label>
+  <label class="label"> </label>
 </div>
 <div class="row m-0 flex-fill" style="background-color: transparent">
   <label class="label2">
-    {{ totalAmount | currency: "F CFA" : "symbol" : "1.0-0" }}
+    {{ this.formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
   </label>
 </div>
 <div style="margin-top: 15px"></div>
@@ -46,6 +46,7 @@
   <h5 class="header">{{ "gurant_incld" | translate }}</h5>
   <section class="example-section">
     <mat-checkbox
+      [checked]="this.TotalValuseSlected.totalPublicLiabalityobligatoire"
       class="example-margin col-md-2"
       [disabled]="this.TotalValuseSlected.totalPublicLiabalityobligatoire"
       *ngIf="this.TotalValuseSlected.totalPublicLiabalityVisible"
@@ -53,6 +54,7 @@
     >
 
     <mat-checkbox
+      [checked]="this.TotalValuseSlected.totalDefenceobligatoire"
       class="example-margin col-md-2"
       [disabled]="this.TotalValuseSlected.totalDefenceobligatoire"
       *ngIf="this.TotalValuseSlected.totalDefenceVisible"
@@ -60,6 +62,7 @@
     >
 
     <mat-checkbox
+      [checked]="this.TotalValuseSlected.totalFireobligatoire"
       class="example-margin col-md-2"
       (change)="chckBoxFireChange($event)"
       [disabled]="this.TotalValuseSlected.totalFireobligatoire"
@@ -69,6 +72,7 @@
 
     <mat-checkbox
       class="example-margin col-md-2"
+      [checked]="this.TotalValuseSlected.totalTheftobligatoire"
       (change)="chckTheftChange($event)"
       [disabled]="this.TotalValuseSlected.totalTheftobligatoire"
       *ngIf="this.TotalValuseSlected.totalTheftVisible"
@@ -80,6 +84,7 @@
     <mat-checkbox
       class="example-margin col-md-2"
       (change)="chckDamageAccidentChange($event)"
+      [checked]="this.TotalValuseSlected.totalDamageAccidentobligatoire"
       [disabled]="this.TotalValuseSlected.totalDamageAccidentobligatoire"
       *ngIf="this.TotalValuseSlected.totalDamageAccidentVisible"
       >{{ "damage_frm" | translate }}</mat-checkbox
@@ -88,6 +93,7 @@
     <mat-checkbox
       class="example-margin col-md-2"
       (change)="chckBrokenGlassChange($event)"
+      [checked]="this.TotalValuseSlected.totalBrokenGlassobligatoire"
       [disabled]="this.TotalValuseSlected.totalBrokenGlassobligatoire"
       *ngIf="this.TotalValuseSlected.totalBrokenGlassVisible"
       >{{ "glass" | translate }}</mat-checkbox
@@ -95,6 +101,7 @@
 
     <mat-checkbox
       class="example-margin col-md-2"
+      [checked]="this.TotalValuseSlected.totalAnticipatedAppealobligatoire"
       (change)="chckAnticipatedAppealChange($event)"
       [disabled]="this.TotalValuseSlected.totalAnticipatedAppealobligatoire"
       *ngIf="this.TotalValuseSlected.totalAnticipatedAppealVisible"
@@ -104,7 +111,8 @@
     <mat-checkbox
       class="example-margin col-md-2"
       (change)="chckAFPChange($event)"
-      [disabled]="this.TotalValuseSlected.totalAFPobligatoire"
+      [checked]="TotalValuseSlected.totalAFPobligatoire"
+      [disabled]="TotalValuseSlected.totalAFPobligatoire"
       *ngIf="this.TotalValuseSlected.totalAFPVisible"
       >{{ "afp_twin" | translate }}</mat-checkbox
     >
@@ -114,6 +122,7 @@
     <mat-checkbox
       class="example-margin col-md-2"
       (change)="chckSDAcesoChange($event)"
+      [checked]="TotalValuseSlected.totalSDAcesobligatoire"
       [disabled]="this.TotalValuseSlected.totalSDAcesobligatoire"
       *ngIf="this.TotalValuseSlected.totalSDAcesVisible"
       >{{ "sd_acesoris" | translate }}</mat-checkbox
@@ -184,7 +193,6 @@
     mat-flat-button
     type="submit"
     class="savebtn col-md-1"
-    [class.spinner]="isSubmitedLoading"
     style="margin-top: 5%"
     (click)="saveQuote()">
     {{ "save" | translate }}

@@ -95,7 +95,6 @@ export class QuoteGetquoteRetraiteStepperComponent
     this.quoteRetraiteForm?.get("retraiteSubscriptionForms")?.patchValue({
       genderFormControl: genderFormatted,
       dobFormControl: dateofBirth ?? "",
-      ageFormControl: this.minactage,
     });
   }
 
@@ -160,7 +159,7 @@ export class QuoteGetquoteRetraiteStepperComponent
         genderFormControl: ["", Validators.required],
         initcontrbtnFormControl: ["", Validators.required],
         dobFormControl: ["", Validators.required],
-        ageFormControl: ["", Validators.required],
+        ageFormControl: ["60", Validators.required],
         exstretFormControl: ["No"],
         currentcontrbtnFormControl: [""],
         newcontrbtnFormControl: ["10000"],

@@ -6,6 +6,7 @@ import {
   Component,
   EventEmitter,
   forwardRef,
+  Inject,
   Input,
   OnInit,
   Output,
@@ -35,6 +36,7 @@ import {
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-summary",
@@ -215,9 +217,13 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     private dialog: MatDialog,
     private quoteBuyService: QuoteBuyServiceService,
     private userService: UserService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {}
 
   ngOnInit() {
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
     this.productcodeToNumber = Number(this.productcode);
     this.agentDtls = this.userService.getUserInfos();
     this.minDate = new Date();

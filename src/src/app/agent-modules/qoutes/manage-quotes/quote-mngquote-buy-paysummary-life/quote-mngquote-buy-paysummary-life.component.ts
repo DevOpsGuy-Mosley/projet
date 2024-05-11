@@ -18,6 +18,7 @@ import { formatBuyLifeData } from "&app/@core/utils/format-buy-life-data";
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strategy";
 import { formatSecapaycontentPensionData } from "&app/@core/utils/format-life-souscription-data";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary-life",
@@ -34,15 +35,18 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
 
   date: Date;
   minDate: Date;
-
+  quoteSelectedId = "";
   constructor(
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private dateAdapter: DateAdapter<Date>,
     private paymentContext: PaymentContext,
+    private route: ActivatedRoute,
   ) {}
 
   ngAfterViewInit() {
+    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+    console.log("quoteSelectedId", this.quoteSelectedId);
     setTimeout(() => {
       this.dateAdapter.setLocale("en-GB");
       this.date = new Date();
@@ -75,6 +79,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
           montant: paySummaryForms.amt,
           customerID: this.customerResp.customerdetails.customerID,
           telephone: paySummaryForms.phoneNo,
+          quoteId: this.quoteSelectedId,
           emailpayeur: this.customerResp.customerdetails.emailId,
           firstname: personalInfoForms.firstname,
           lastname: personalInfoForms.lastname,
