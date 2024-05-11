@@ -2,13 +2,14 @@ import { DatePipe } from "@angular/common";
 import {
   Component,
   EventEmitter,
+  Inject,
   Input,
   OnDestroy,
   OnInit,
   Output,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { QuoteGetquoteProtectaViewquoteComponent } from "../quote-getquote-protecta-viewquote/quote-getquote-protecta-viewquote.component";
 import {
   LifeQuoteProtectarespReq,
@@ -59,11 +60,16 @@ export class QuoteGetquoteProtectaSubscriptionComponent
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
     public validateDateOfBirthService: ValidateDateOfBirthService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
-    this.dateAdapter.setLocale("en-GB");
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
   }
 
   ngOnInit() {
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
     this.protectaSubscriptionFroms = this.quoteProtectaForms?.get(
       "protectaSubscriptionFroms",
     ) as FormGroup;

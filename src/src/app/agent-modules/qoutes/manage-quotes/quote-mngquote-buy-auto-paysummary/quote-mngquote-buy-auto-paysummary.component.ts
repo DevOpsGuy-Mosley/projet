@@ -42,6 +42,7 @@ import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
 import { PaymentContext } from "&app/@core/utils/payment-context";
 import { SecapayPaymentAutoStrategy } from "&app/@core/utils/secapay-payment-auto-strategy";
+import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",
@@ -201,9 +202,11 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     private userService: UserService,
     private datePipeTransformService: DatePipeTransformService,
     private paymentContext: PaymentContext,
+    private encryptionService: EncryptionService,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
+
   ngAfterViewInit(): void {
     this.agentDetails = this.userService.getUserInfos();
     this.quoteid = sessionStorage.getItem("quotid") || "";
@@ -219,57 +222,33 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   ) => payementMethod.value;
 
   async handleSaveSubmited() {
-    const { autopaySummaryForms } = this.quoteAutoSteperForms.value;
-    // const customrId = sessionStorage.getItem("custmrid") || "";
-    // this.customerReq.customerId = Number(customrId);
+    const { autopaySummaryForms, driverInfoForms } =
+      this.quoteAutoSteperForms.value;
 
-    // // this.getPolicyContractnoautoNonLifeReq =
-    // //   this.quoteBuyService.g_GetbuyAutoreq() as GetSycapaycontentAutoNonLifeReq;
-
-    // const paydate: Date = autopaySummaryForms.paymntFormControl;
-    // this.payment.amount = this.viewAutoQuoteResp?.totalPayPremium;
-    // this.payment.channelCode = autopaySummaryForms.paymentmethodFormControl;
-    // this.payment.paymentID = autopaySummaryForms.reeciptidFormControl;
-    // this.payment.status = "SUCCESS";
-    // this.payment.date = this.datepipe.transform(paydate, "yyyy-MM-dd") || "";
-
-    // if (this.productcodeToNumber === 500) {
-    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.payment =
-    //   //   this.payment;
-    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.motorQuotationSelected.periodicity = 0;
-    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.motorQuotationSelected.annexeQuotationMotor.periodicity = 0;
-
-    //   this.motorQuotationSelected.periodicity = 0;
-    //   this.motorQuotationSelected.annexeQuotationMotor.periodicity = 0;
-    // } else if (this.productcodeToNumber === 505) {
-    //   // this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.payment =
-    //   this.payment;
-    // this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.motorcycleGuaranteeSelected.periodicity = 0;
     this.MotorcycleGuaranteeSelected.periodicity = 0;
-    // }
+
+    this.quoteBuyService.sycapayPaymentValueFrmForms = {
+      totamt: autopaySummaryForms.totamtFormControl,
+      montant: autopaySummaryForms.amtFormControl,
+      customerID: this.customerDetails.customerID,
+      telephone: autopaySummaryForms.phoneNoFormControl,
+      emailpayeur: this.customerDetails.emailId,
+      firstname: driverInfoForms.txtFirstname,
+      lastname: driverInfoForms.txtLastname,
+      productname: autopaySummaryForms.offernameFormControl,
+      paymentMethodType: this.handlePaymentData().paymentMethodType as number,
+      operatorfee: autopaySummaryForms.memfeeFormControl,
+      membershipFee: autopaySummaryForms.memfeeFormControl,
+      productType: 3,
+    };
 
     if (isOnLinePayment(autopaySummaryForms.paymentmethodFormControl)) {
-      // this.getSycapaycontentReq.amount = this.payment.amount;
-      // this.getSycapaycontentReq.customerEmail =
-      //   this.getPolicyContractnoautoNonLifeReq.customerEmail;
-      // this.getSycapaycontentReq.mobileNo =
-      // autopaySummaryForms.phoneNoFormControl;
-
-      // this.getSycapaycontentReq.subscriptionProductType = 3;
-      // this.getSycapaycontentReq.productCode = this.productcode;
-      console.log(
-        "this.handleSycapaycontentData()",
-        this.handleSycapaycontentData(),
-      );
-
-      console.log(
-        "this.handleSycapaycontentData()",
-        this.getPolicyContractnoautoNonLife(),
-      );
-      console.log("this.viewAutoQuoteResp", this.viewAutoQuoteResp);
-
       this.paymentContext.setPaymentStrategy(
-        new SecapayPaymentAutoStrategy(this.quoteBuyService, this.dialog),
+        new SecapayPaymentAutoStrategy(
+          this.quoteBuyService,
+          this.dialog,
+          this.encryptionService,
+        ),
       );
 
       this.paymentContext.processPayment(this.getPolicyContractnoautoNonLife());
@@ -371,8 +350,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       status: "SUCCESS",
       channelCode: autopaySummaryForms.paymentmethodFormControl,
     };
-
     const annexeQuotationMotor = this.viewAutoQuoteResp.inputsMotor;
+    const motorType = annexeQuotationMotor.legalQuality === "PHYSIQUE" ? 0 : 1;
     this.motorQuotationSelected.annexeQuotationMotor = {
       profession: annexeQuotationMotor.profession,
       motorPower: annexeQuotationMotor.motorPower,
@@ -384,7 +363,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       bonus: "",
       redComm: "",
       periodicity: annexeQuotationMotor.periodicity,
-      motorType: null,
+      motorType: motorType,
       categorie: "",
       nbrFormule: "",
       cotationNumber: "",

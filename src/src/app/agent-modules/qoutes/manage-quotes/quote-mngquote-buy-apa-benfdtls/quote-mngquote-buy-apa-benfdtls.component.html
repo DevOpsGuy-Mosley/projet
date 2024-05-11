@@ -12,7 +12,6 @@
       <mat-select
         class="list_style"
         matNativeControl
-        [(ngModel)]="ngSelect"
         #benf
         (ngModelChange)="onBeneficiarySelected(benf.value)"
         formControlName="typeBeneficiaire">

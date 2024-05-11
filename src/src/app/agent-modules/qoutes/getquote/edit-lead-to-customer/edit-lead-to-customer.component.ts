@@ -1,6 +1,7 @@
 import { FormattedDateService } from "&app/@core/services/get-formatted-date.service";
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { getDateFormatString } from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
 import { CstmzoneCustomerdtlsAddcustComponent } from "&app/agent-modules/customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
@@ -10,6 +11,7 @@ import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.se
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -22,6 +24,7 @@ export class EditLeadToCustomerComponent implements OnInit {
   newCustomerForm: FormGroup;
   lead: LeadsModels;
   currentUser: UserModule;
+  getDateFormatString = getDateFormatString;
   constructor(
     private formBuilder: FormBuilder,
     private leadService: LeadsserviceService,
@@ -32,6 +35,8 @@ export class EditLeadToCustomerComponent implements OnInit {
     private userService: UserService,
     private formattedDateService: FormattedDateService,
     @Inject(MAT_DIALOG_DATA) public data: { email: string },
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {}
 
   ngOnInit(): void {

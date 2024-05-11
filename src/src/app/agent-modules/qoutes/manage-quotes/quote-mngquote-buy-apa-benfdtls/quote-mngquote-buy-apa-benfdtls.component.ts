@@ -1,6 +1,7 @@
 import {
   Component,
   EventEmitter,
+  Inject,
   Input,
   OnDestroy,
   Output,
@@ -20,6 +21,7 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-mngquote-buy-apa-benfdtls",
@@ -89,7 +91,12 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private commonToasterService: CommonToasterService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
+  }
 
   onBeneficiarySelected(value: string) {
     if (value === BeneficiaryType.LEGAL) {

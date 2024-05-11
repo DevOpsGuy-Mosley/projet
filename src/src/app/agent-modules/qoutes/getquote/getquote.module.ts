@@ -38,6 +38,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { MatDialogModule } from "@angular/material/dialog";
 import { EditLeadToCustomerComponent } from "./edit-lead-to-customer/edit-lead-to-customer.component";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @NgModule({
   declarations: [
@@ -91,6 +92,7 @@ import { EditLeadToCustomerComponent } from "./edit-lead-to-customer/edit-lead-t
     ValidateDateOfBirthService,
     CurrencyPipe,
     DecimalPipe,
+    { provide: MAT_DATE_LOCALE, useValue: "fr" },
   ],
 })
 export class GetquoteModule {}

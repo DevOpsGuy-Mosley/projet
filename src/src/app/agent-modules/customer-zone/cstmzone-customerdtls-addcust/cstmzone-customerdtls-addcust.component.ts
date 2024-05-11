@@ -64,6 +64,8 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
     this.getProducts();
     this.getCounties();
     this.currentUser = this.userService.getUserInfos();

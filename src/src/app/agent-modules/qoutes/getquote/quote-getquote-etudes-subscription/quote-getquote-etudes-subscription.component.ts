@@ -13,12 +13,13 @@ import {
   AfterViewInit,
   Component,
   EventEmitter,
+  Inject,
   Input,
   OnDestroy,
   Output,
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-getquote-etudes-subscription",
@@ -84,11 +85,16 @@ export class QuoteGetquoteEtudesSubscriptionComponent
     private dateAdapter: DateAdapter<Date>,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     public formateNumbeService: FormateNumbeService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
-    this.dateAdapter.setLocale("en-GB");
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
   }
 
   ngAfterViewInit() {
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
     this.subscriptionEtudesForms = this.quoteEtudeForm?.get(
       "subscriptionEtudesForms",
     ) as FormGroup;

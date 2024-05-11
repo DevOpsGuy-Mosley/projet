@@ -16,8 +16,16 @@ import {
   GetPolicyContractnoautoNonLifeReq,
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  Input,
+  OnInit,
+  Output,
+} from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-drvrinfo",
@@ -158,9 +166,15 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   productCodeToNumber: number;
   tempfiles: Files;
 
-  constructor(private quoteBuyService: QuoteBuyServiceService) {}
+  constructor(
+    private quoteBuyService: QuoteBuyServiceService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {}
 
   ngOnInit() {
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productCodeToNumber = Number(this.productcode);
   }

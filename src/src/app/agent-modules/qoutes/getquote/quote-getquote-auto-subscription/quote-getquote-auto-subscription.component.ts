@@ -22,6 +22,11 @@ import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
 import { DateAdapter } from "@angular/material/core";
+import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { CustomerInfos } from "&app/@shares";
+
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",
@@ -37,7 +42,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
   contractselection: string;
   hideRequired = true;
   iselectedTaxidex = 0;
-
+  @Input() customer: CustomerInfos;
   inputsMotor: InputsMotor = {
     profession: "",
     energie: "",
@@ -182,6 +187,8 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     private datepipe: DatePipe,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private dateAdapter: DateAdapter<Date>,
+    private customerServiceService: CustomerServiceService,
+    public dialog: MatDialog,
   ) {
     this.dateAdapter.setLocale("en-GB");
   }
@@ -687,11 +694,36 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     this.calcInputsMotor.inputsMotor = this.inputsMotor;
     this.calcInputsMotor.customerEmail =
       sessionStorage?.getItem("getquotecustomeremail") || "";
-    if (this.quotationselection === "1") {
-      this.handleAutoQuoteCalc();
-    } else if (this.quotationselection === "2") {
-      this.handleMotorCycleQuoteCalc();
-    }
+    this.checkCustomerEmailValidators();
+  }
+
+  checkCustomerEmailValidators() {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
+            data: { email: this.customer.emailID },
+            width: "50%",
+            disableClose: true,
+          });
+
+          dialogRef.afterClosed().subscribe(() => {
+            if (this.quotationselection === "1") {
+              this.handleAutoQuoteCalc();
+            } else if (this.quotationselection === "2") {
+              this.handleMotorCycleQuoteCalc();
+            }
+          });
+        },
+        error: () => {
+          if (this.quotationselection === "1") {
+            this.handleAutoQuoteCalc();
+          } else if (this.quotationselection === "2") {
+            this.handleMotorCycleQuoteCalc();
+          }
+        },
+      });
   }
 
   handleAutoQuoteCalc() {
@@ -723,11 +755,27 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     this.calcInputsMotorcycle.inputsMotorcycle.periodicity =
       autoSubscriptionForms.contlengthFormControl;
 
-    this.QuoteCalcAutoService.MotorCycleQuoteCalc(
-      this.calcInputsMotorcycle,
-    ).subscribe(() => {
-      this.QuoteCalcAutoService.setAutoQuoteCalc(this.underwriterMotor);
+    const data = {
+      customerEmail: customerEtudesForms.emailID,
+      inputsMotorcycle: {
+        email: customerEtudesForms.emailID,
+        profession: autoSubscriptionForms.employmentFormControl,
+        cylinder: autoSubscriptionForms.cubcapFormControl,
+        typeClient: this.calcInputsMotorcycle.inputsMotorcycle.typeClient,
+        periodicity: this.calcInputsMotorcycle.inputsMotorcycle.periodicity,
+        seniority: this.calcInputsMotorcycle.inputsMotorcycle.seniority,
+        effectiveDate: this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "",
+        authorClaim: "NO",
+      },
+    };
+
+    this.QuoteCalcAutoService.MotorCycleQuoteCalc(data).subscribe((resp) => {
+      this.underwriterMotor = resp;
+      console.log("resp", resp);
       this.aftersubmit.emit(true);
+      this.QuoteCalcAutoService.setAutoQuoteCalc(
+        this.underwriterMotor as UnderwriterMotor,
+      );
     });
   }
 }

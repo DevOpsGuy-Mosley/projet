@@ -3,15 +3,15 @@ import {
   AfterViewInit,
   Component,
   EventEmitter,
+  Inject,
   Input,
   OnDestroy,
-  OnInit,
   Output,
   TrackByFunction,
   ViewChild,
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { QuoteGetquoteSolidasViewquoteComponent } from "../quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component";
 import {
   LifeQuoteCalcinputs,
@@ -113,10 +113,15 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     private currencypipe: CurrencyPipe,
     private dateAdapter: DateAdapter<Date>,
     public validateDateOfBirthService: ValidateDateOfBirthService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
-    this.dateAdapter.setLocale("en-GB");
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
   }
   ngAfterViewInit(): void {
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
     this.handleDefinedontribution();
 
     this.minDate = new Date();

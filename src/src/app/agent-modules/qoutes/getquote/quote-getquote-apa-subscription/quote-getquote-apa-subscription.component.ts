@@ -16,11 +16,12 @@ import {
   AfterViewInit,
   Component,
   EventEmitter,
+  Inject,
   Input,
   Output,
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { StandartDialogComponent } from "../standart-dialog/standart-dialog.component";
@@ -110,10 +111,15 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     public dialog: MatDialog,
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
-    this.dateAdapter.setLocale("en-GB");
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
   }
   ngAfterViewInit(): void {
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
     this.agentDtls = this.userService?.getUserInfos();
     this.minDate = new Date();
     this.minDate.setDate(this.minDate?.getDate() + 1);
