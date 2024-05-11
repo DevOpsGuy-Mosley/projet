@@ -22,6 +22,7 @@ import { LeadsUploadleadComponent } from "./leads-uploadlead/leads-uploadlead.co
 import { LeadsViewleadComponent } from "./leads-viewlead/leads-viewlead.component";
 import { UserService } from "&app/@core/services/user-service";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @NgModule({
   declarations: [
@@ -55,6 +56,10 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
       },
     }),
   ],
-  providers: [TranslationService, UserService],
+  providers: [
+    TranslationService,
+    UserService,
+    { provide: MAT_DATE_LOCALE, useValue: "fr" },
+  ],
 })
 export class LeadsModule {}

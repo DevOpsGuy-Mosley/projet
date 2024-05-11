@@ -1,7 +1,7 @@
 import { DatePipe } from "@angular/common";
-import { Component, OnInit, TrackByFunction } from "@angular/core";
+import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { AddleadInfo, AddleadResp } from "../../models/LeadsDS";
 import { CustomerServiceService } from "../../services/customer-service.service";
@@ -16,6 +16,7 @@ import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { IndividualConfig, ToastrService } from "ngx-toastr";
 import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 import { filterProducts } from "&app/@core/utils/filter-products";
+import { getDateFormatString } from "&app/@core/utils/format-date";
 
 @Component({
   selector: "app-leads-addlead",
@@ -66,6 +67,7 @@ export class LeadsAddleadComponent implements OnInit {
   hideRequired = true;
   isSubmitedLoading = false;
   leadsStatus = customerStatus;
+  getDateFormatString = getDateFormatString;
 
   constructor(
     private datepipe: DatePipe,
@@ -78,6 +80,8 @@ export class LeadsAddleadComponent implements OnInit {
     private productsService: ProductsService,
     private toastr: ToastrService,
     private emailValidatorsService: EmailValidatorsService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.handleLeadAddForm();
     this.dateAdapter.setLocale("en-GB");
@@ -85,6 +89,8 @@ export class LeadsAddleadComponent implements OnInit {
 
   ngOnInit() {
     this.getProducts();
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (

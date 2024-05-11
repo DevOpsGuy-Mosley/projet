@@ -118,6 +118,10 @@
           )
         "
         required />
+      <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob></mat-datepicker>
       <mat-error
         *ngIf="
           leadUpdateForm.get('datedob')?.touched &&
@@ -125,9 +129,6 @@
         ">
         {{ "birth_date_warning" | translate }}
       </mat-error>
-      <mat-datepicker-toggle matSuffix [for]="pickerdob">
-      </mat-datepicker-toggle>
-      <mat-datepicker #pickerdob></mat-datepicker>
     </mat-form-field>
 
     <mat-form-field class="col-lg-3" appearance="fill">
@@ -140,7 +141,7 @@
         [matDatepicker]="pickerdate2"
         formControlName="dateFirstContact"
         required />
-
+      <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
       <mat-datepicker-toggle matSuffix [for]="pickerdate2">
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate2></mat-datepicker>
@@ -164,7 +165,7 @@
         [matDatepicker]="pickerdate3"
         formControlName="dateLastRenewal"
         required />
-
+      <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
       <mat-datepicker-toggle matSuffix [for]="pickerdate3">
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate3></mat-datepicker>
@@ -188,7 +189,7 @@
         [matDatepicker]="pickerdate4"
         formControlName="dateNextContact"
         required />
-
+      <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
       <mat-datepicker-toggle matSuffix [for]="pickerdate4">
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdate4></mat-datepicker>
