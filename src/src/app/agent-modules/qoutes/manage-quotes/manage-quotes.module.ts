@@ -67,6 +67,7 @@ import { QuoteMngquoteViewSolidasComponent } from "./quote-mngquote-view-solidas
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { PaymentContext } from "&app/@core/utils/payment-context";
 import { MatChipsModule } from "@angular/material/chips";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 @NgModule({
   declarations: [
     ManageQuotesComponent,
@@ -145,6 +146,12 @@ import { MatChipsModule } from "@angular/material/chips";
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 
-  providers: [TranslationService, PaymentContext, CurrencyPipe, DecimalPipe],
+  providers: [
+    TranslationService,
+    PaymentContext,
+    CurrencyPipe,
+    DecimalPipe,
+    { provide: MAT_DATE_LOCALE, useValue: "fr" },
+  ],
 })
 export class ManageQuotesModule {}

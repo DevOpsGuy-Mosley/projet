@@ -12,6 +12,7 @@ import {
   InfoQuotationMotor,
   InputsMotor,
   InputsMotorcycle,
+  InputsMotorcycleDto,
   MotorAccessory,
   Motorcyclequotation,
   MotorFormulaType,
@@ -282,11 +283,11 @@ export class NonlifeQuoteCalcAutoService {
     private commonService: CommonService,
   ) {}
 
-  MotorCycleQuoteCalc(value: CalcInputsMotorcycle) {
-    this.inputsMotorcycle = value.inputsMotorcycle;
+  MotorCycleQuoteCalc(value: any) {
+    this.inputsMotorcycle = value;
 
     return this.apiService
-      ._post<CalcInputsMotorcycle, Motorcyclequotation>(
+      ._post<InputsMotorcycleDto, UnderwriterMotor>(
         `${this.endPointQuote}/CalcQuoteMotorcycles`,
         value,
       )

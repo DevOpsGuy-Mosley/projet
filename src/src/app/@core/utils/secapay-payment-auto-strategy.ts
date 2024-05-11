@@ -4,15 +4,19 @@ import { GetPolicyContractnoLifeReq } from "&app/agent-modules/models/subscripti
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Injectable } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
+import { EncryptionService } from "../services/encryption/encryption.service";
+import { KEYENCRYPT } from "&app/@shares/constants";
 
 @Injectable()
 export class SecapayPaymentAutoStrategy implements PaymentStrategy {
   constructor(
     private quoteBuyServiceService: QuoteBuyServiceService,
     private dialog: MatDialog,
+    private encryptionService: EncryptionService,
   ) {}
   processPayment(secapayData: GetPolicyContractnoLifeReq): void {
-    this.quoteBuyServiceService.BuyNoLife(secapayData).subscribe((data) => {
+    const newData = { data: this.encryptData(secapayData) };
+    this.quoteBuyServiceService.BuyNoLife(newData).subscribe((data) => {
       if (data.apiStatus) {
         this.dialog.open(DlgCommonPaymentComponent, {
           data: data,
@@ -21,5 +25,15 @@ export class SecapayPaymentAutoStrategy implements PaymentStrategy {
         });
       }
     });
+  }
+
+  encryptData(secapayData: GetPolicyContractnoLifeReq) {
+    const secapayDataToJson = JSON.stringify(secapayData);
+    const encryptedString = this.encryptionService.encryptString(
+      secapayDataToJson,
+      KEYENCRYPT,
+    );
+
+    return encryptedString;
   }
 }

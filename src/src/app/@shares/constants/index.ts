@@ -65,3 +65,5 @@ export const PAYMENT_METHODS = [
   // { value: "MP003", label: "CHEQUE", type: 3 },
   // { value: "MP004", label: "ESPECE", type: 4 },
 ];
+
+export const KEYENCRYPT = "mGGd4A0X5HZnu6IY9F0ZVKMTmaKOBKHf";

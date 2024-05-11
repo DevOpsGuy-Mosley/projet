@@ -213,7 +213,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
       }),
 
       beneficiaryInfoForms: this.fb.group({
-        typeBeneficiaire: ["", Validators.required],
+        typeBeneficiaire: ["LEGAL", Validators.required],
         artblBenificiary: [[]],
       }),
 
@@ -245,7 +245,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
         memfeeFormControl: [""],
         totamtFormControl: ["", Validators.required],
         agencycodeFormControl: [""],
-        reeciptidFormControl: ["", Validators.required],
+        reeciptidFormControl: [""],
         paymntFormControl: ["", Validators.required],
         paymentmethodFormControl: ["", Validators.required],
         phoneNoFormControl: ["", Validators.required],

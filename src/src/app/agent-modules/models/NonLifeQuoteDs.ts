@@ -369,6 +369,17 @@ export interface InputsMotorcycle {
   authorClaim: string;
 }
 
+export interface InputsMotorcycleDto {
+  email: string;
+  profession: string;
+  cylinder: string;
+  typeClient: string;
+  periodicity: number;
+  seniority: string;
+  effectiveDate: string;
+  authorClaim: string;
+}
+
 export interface Motorcyclequotation {
   garantie2roues: Garantie2roues[];
   annexeQuotationMotorcycle: DevisMotorcycle;
