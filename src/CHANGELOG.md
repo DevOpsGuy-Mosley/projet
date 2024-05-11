@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.7...v0.0.8) (2024-05-11)
+
+
+### Bug Fixes
+
+* **quote:** fixing date format ([e865883](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e86588351c09f1eb00bf6a85f81fe2b98bcd759a))
+* **quote:** fixing date format in customer forms ([3739f02](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3739f02b8fd75fb62cb91313e0cd5d9ac5b4b963))
+* **quote:** fixing date format in leads forms ([c7599d1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c7599d19bc4224ec88e014fe6f35d7bca95fd9b1))
+* **quote:** fixing initialize form data  list ([cfc683c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cfc683cb194a04308c6b14ea5021e67b9bac6be0))
+* **simulation:** fixing apa simulation bug ([9969618](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9969618e4ed8296285249bd4a3d5fb685d163bb4))
+* **simulation:** fixing product benefits list missing  added ([a0e80b0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a0e80b065ce11603b39fad977aff547cbf34b1fb))
+* **simulation:** fixing product list missing  added ([d1722f7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d1722f786779cbbf3c9035cda702d903b85d5629))
+* **simulation:** fixing quoteId  in simulation list ([1abe8f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1abe8f830491e1c443c045f6890c5e27300d70b4))
+
 ### [0.0.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.6...v0.0.7) (2024-05-10)
 
 
