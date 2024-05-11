@@ -4,7 +4,7 @@ export const filterProducts = (productName: string): boolean => {
     "AZ ASSUR SOLIDAS",
     "AZ ASSUR PROTECTA",
     "AZ ASSUR RETRAITE",
-    "AZ APA",
+    "AZ ASSUR APA",
     "AZ ASSUR AUTO",
     "AZ ASSUR VOYAGE",
   ];
