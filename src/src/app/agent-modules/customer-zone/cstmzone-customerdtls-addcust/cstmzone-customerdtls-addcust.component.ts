@@ -1,5 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { getDateFormatString } from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
 import {
   Customer,
@@ -21,6 +22,7 @@ import {
   TrackByFunction,
 } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 import { Subject, takeUntil } from "rxjs";
@@ -43,7 +45,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
 
   countryLabel = "Pays";
   isSubmitedLoading = false;
-
+  getDateFormatString = getDateFormatString;
   constructor(
     private datepipe: DatePipe,
     private formBuilder: FormBuilder,
@@ -55,6 +57,8 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     public validateDateOfBirthService: ValidateDateOfBirthService,
     @Inject(MAT_DIALOG_DATA) public customerData: Customer,
     private emailValidatorsService: EmailValidatorsService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.handleForm();
   }
@@ -72,6 +76,9 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
       this.labelButton = "btn_validate";
       this.handleInitialeValue();
     }
+
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
   }
 
   handleInitialeValue() {

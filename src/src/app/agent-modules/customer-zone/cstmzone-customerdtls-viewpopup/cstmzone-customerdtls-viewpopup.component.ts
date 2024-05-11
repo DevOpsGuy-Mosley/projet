@@ -1,5 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { getDateFormatString } from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
 import {
   Customer,
@@ -9,6 +10,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -23,6 +25,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   isSubmitedLoading = false;
   viewCustomerForm: FormGroup;
   currentUser: UserModule;
+  getDateFormatString = getDateFormatString;
 
   constructor(
     private CustomerService: CustomerServiceService,
@@ -32,6 +35,8 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     private userService: UserService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     @Inject(MAT_DIALOG_DATA) public customerData: Customer,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.handleViewCustomerForm();
   }
@@ -41,6 +46,9 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.customerlist = this.CustomerService.getCustomerList();
     this.currentUser = this.userService.getUserInfos();
     this.handleInitialeValue();
+
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
   }
 
   handleInitialeValue() {

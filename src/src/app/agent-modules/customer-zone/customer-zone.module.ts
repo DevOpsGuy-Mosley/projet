@@ -26,6 +26,7 @@ import { CustomerZoneComponent } from "./customer-zone.component";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { CustomerTransferComponent } from "./customer-transfer/customer-transfer.component";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @NgModule({
   declarations: [
@@ -63,6 +64,10 @@ import { MatAutocompleteModule } from "@angular/material/autocomplete";
     }),
   ],
 
-  providers: [TranslationService, ValidateDateOfBirthService],
+  providers: [
+    TranslationService,
+    ValidateDateOfBirthService,
+    { provide: MAT_DATE_LOCALE, useValue: "fr" },
+  ],
 })
 export class CustomerZoneModule {}
