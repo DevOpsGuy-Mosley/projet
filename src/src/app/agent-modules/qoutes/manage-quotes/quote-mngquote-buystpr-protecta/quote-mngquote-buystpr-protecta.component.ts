@@ -20,6 +20,8 @@ import { Subject, take, takeUntil } from "rxjs";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { formatMoun } from "&app/@core/utils/formatMount";
+import { trimValidator } from "&app/@core/utils/trim-validator";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-protecta",
@@ -130,12 +132,15 @@ export class QuoteMngquoteBuystprProtectaComponent
   }
 
   defaultFormsValues() {
+    console.log(" viewprotectaQuoteResp", this.viewprotectaQuoteResp);
     const { protectaCalcObjresp } = this.viewprotectaQuoteResp;
     this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
-      numAnualPremium:
+      numAnualPremium: formatMoun(
         protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
-      numGuranteedCapital:
+      ),
+      numGuranteedCapital: formatMoun(
         protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti,
+      ),
     });
 
     this.quoteManagerSteperForms?.get("personalInfoForms")?.patchValue({
@@ -246,13 +251,19 @@ export class QuoteMngquoteBuystprProtectaComponent
 
   handleInitialPaySummaryForms() {
     const { contractInfoForms } = this.quoteManagerSteperForms.value;
-    const payableamt = Number(contractInfoForms.numAnualPremium);
+
+    const numAnualPremium = contractInfoForms.numAnualPremium.replace(
+      /\s/g,
+      "",
+    );
+    const payableamt = Number(numAnualPremium);
+
     const totalMont = payableamt + PaymentFees.PROTECTA_MEMBERSHIP_FEES;
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      numAmount: contractInfoForms.numAnualPremium,
-      numMembershipFee: PaymentFees.PROTECTA_MEMBERSHIP_FEES,
-      numTotalAmount: totalMont.toString(),
+      numAmount: formatMoun(contractInfoForms.numAnualPremium),
+      numMembershipFee: formatMoun(PaymentFees.PROTECTA_MEMBERSHIP_FEES),
+      numTotalAmount: formatMoun(totalMont),
       datePaymnt: this.datepipe.transform(this.date, "yyyy-MM-dd") || "",
       txtProductName: ProductName.AZ_ASSURE_PROTECT,
       numOperatorFee: 0,
@@ -347,10 +358,10 @@ export class QuoteMngquoteBuystprProtectaComponent
 
       paySummaryForms: this.fb.group({
         txtProductName: ["", Validators.required],
-        numAmount: ["", Validators.required],
-        numMembershipFee: ["", Validators.required],
+        numAmount: ["", [Validators.required, trimValidator]],
+        numMembershipFee: ["", [Validators.required, trimValidator]],
         numOperatorFee: ["", Validators.required],
-        numTotalAmount: ["", Validators.required],
+        numTotalAmount: ["", [Validators.required, trimValidator]],
         txtAgencyCode: ["", Validators.required],
         txtReciptId: [""],
         datePaymnt: ["", Validators.required],

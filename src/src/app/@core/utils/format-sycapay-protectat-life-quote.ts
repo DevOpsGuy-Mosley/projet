@@ -46,7 +46,7 @@ export function formatSycapayProtectatLifeQuote({
 
   const payment = {
     paymentID: paySummaryForms.reeciptid,
-    amount: paySummaryForms.totamt,
+    amount: paySummaryForms.totamt.replace(/\s/g, ""),
     date: paySummaryForms.paymnt,
     status: "SUCCESS",
     channelCode: paySummaryForms.paymentmethod,
@@ -94,7 +94,7 @@ export function formatSycapayProtectatLifeQuote({
     customerEmail: customerResp?.customerdetails?.emailId || "",
     productCode: viewLifeQuoteResp.productcode,
     serializeContents: serializeContents,
-    amount: paySummaryForms.totamt,
+    amount: paySummaryForms.totamt.replace(/\s/g, ""),
     mobileNo: paySummaryForms?.phoneNo ?? "",
     subscriptionProductType: lifeQuoteProtectaQouteCalcsobj.subscriptionType,
     paymentMethodType: paymentType?.type,
