@@ -19,10 +19,11 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { Subject, take, takeUntil } from "rxjs";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { PATH_QUOTES } from "&app/@core/utils";
+import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 
 import { trimValidator } from "&app/@core/utils/trim-validator";
 import { formatMount } from "&app/@core/utils/formatMount";
+import { PERSONAL_TITLE } from "&app/@shares/constants";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-protecta",
@@ -72,6 +73,7 @@ export class QuoteMngquoteBuystprProtectaComponent
     private quoteservice: QuoteServiceService,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit() {
@@ -192,6 +194,16 @@ export class QuoteMngquoteBuystprProtectaComponent
     this.agentinfo = data;
   }
 
+  gethandleTranslateMessage(value: string) {
+    let tiletTranslate = "";
+    this.translationService
+      .handleTranslateMessage(value)
+      .subscribe((message) => {
+        tiletTranslate = message;
+      });
+    return tiletTranslate;
+  }
+
   handleSumaryInitialValue() {
     const {
       agentInfoForms,
@@ -201,12 +213,24 @@ export class QuoteMngquoteBuystprProtectaComponent
       beneficiaryInfoForms,
     } = this.quoteManagerSteperForms.value;
 
+    const titleSelected = PERSONAL_TITLE.find(
+      (value) => value.value === personalInfoForms.title,
+    );
+    let tiletTranslate = "";
+    this.translationService
+      .handleTranslateMessage(titleSelected.label)
+      .subscribe((message) => {
+        tiletTranslate = message;
+      });
+
+    const translateGender = personalInfoForms.gender === "male" ? "ml" : "fml";
+
     this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
       txtAgent: agentInfoForms.agentcode ?? "",
-      txtTitle: personalInfoForms.title || "",
+      txtTitle: tiletTranslate,
       txtFirstname: personalInfoForms.firstname,
       txtLastname: personalInfoForms.lastname,
-      txtGender: personalInfoForms.gender || "",
+      txtGender: this.gethandleTranslateMessage(translateGender),
       txtIddoc: personalInfoForms.iddoc || "",
       txtDocno: personalInfoForms.docno || "",
       iddocumentNameVerso: personalInfoForms.iddocumentNameVerso.name || "",

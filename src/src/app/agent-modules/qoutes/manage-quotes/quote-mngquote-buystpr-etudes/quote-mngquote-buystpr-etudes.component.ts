@@ -18,9 +18,10 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { PATH_QUOTES } from "&app/@core/utils";
+import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { formatMount } from "&app/@core/utils/formatMount";
+import { PERSONAL_TITLE } from "&app/@shares/constants";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -35,7 +36,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
 
   selectedIndex = 0;
   agentinfo = false;
-
+  titleSelected = { label: "", value: "" };
   cancerheartvalue = false;
   quoteSelectedId = "";
   customerId = "";
@@ -58,6 +59,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     private basicLoaderService: BasicLoaderService,
     private router: Router,
     public formateNumbeService: FormateNumbeService,
+    private translationService: TranslationService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -147,6 +149,16 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     this.agentinfo = data;
   }
 
+  gethandleTranslateMessage(value: string) {
+    let tiletTranslate = "";
+    this.translationService
+      .handleTranslateMessage(value)
+      .subscribe((message) => {
+        tiletTranslate = message;
+      });
+    return tiletTranslate;
+  }
+
   handleSumaryInitialValue() {
     const agentInfoFormsValues =
       this.quoteManagerSteperForms?.value?.agentInfoForms;
@@ -158,12 +170,22 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       this.quoteManagerSteperForms?.value?.healthDetailsForms;
     const beneficiaryInfoFormsValues =
       this.quoteManagerSteperForms?.value?.beneficiaryInfoForms;
+
+    this.titleSelected = PERSONAL_TITLE.find(
+      (value) => value.value === personalInfoFormsValues.title,
+    );
+    const translateGender =
+      personalInfoFormsValues.gender === "male" ? "ml" : "fml";
+
     this.quoteManagerSteperForms.get("buySummaryForms")?.patchValue({
       agentFormControl: agentInfoFormsValues?.agentcode ?? "",
-      titleFormControl: personalInfoFormsValues.title || "",
+      titleFormControl: this.gethandleTranslateMessage(
+        this.titleSelected.label,
+      ),
+
       firstnameFormControl: personalInfoFormsValues.firstname,
       lastnameFormControl: personalInfoFormsValues.lastname,
-      genderFormControl: personalInfoFormsValues.gender || "",
+      genderFormControl: this.gethandleTranslateMessage(translateGender),
       iddocFormControl: personalInfoFormsValues.iddoc || "",
       docnoFormControl: personalInfoFormsValues.docno || "",
       iddocumentNameRecto:

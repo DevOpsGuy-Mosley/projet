@@ -64,6 +64,7 @@
 
     <mat-step label="{{ 'sumary' | translate }}">
       <app-quote-mngquote-buy-summary
+        [titleSelected]="titleSelected"
         [viewLifeQuoteResp]="viewLifeQuoteResp"
         [customerResp]="customerResp"
         [quoteManagerSteperForms]="quoteManagerSteperForms"

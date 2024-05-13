@@ -58,7 +58,7 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
   @Input() viewLifeQuoteResp: ViewLifeQuoteResp;
   @Input() quoteManagerSteperForms: FormGroup;
   @Input() customerResp: CustomerResp;
-
+  @Input() titleSelected: { label: string; value: string };
   @Output() EditEvent = new EventEmitter<number>();
   @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
