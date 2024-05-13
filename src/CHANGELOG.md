@@ -2,6 +2,54 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.5...v0.0.10) (2024-05-13)
+
+
+### Features
+
+* **auto-payment:** auto payment implementation ([6fcff1d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6fcff1d74ff20749da23922ebe6698883c7a3a6c))
+* **auto-payment:** auto payment implementation ([7d7b416](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7d7b4163fe6145f3729d5011fdd4f8c2dcf85257))
+* **load-list:** stop loader on cancel list ([73addd8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/73addd8b056de2e2e6a57a70785806197b25641c))
+* **navbar:** hide nav bar menus itmes ([42ff189](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/42ff189211addbabba4c58f6f2e3e90dcd423aaa))
+* **payment:** files generation view implementation ([9a8216d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9a8216de3f1b28195d24615be6b3d1a0dbbf4f89))
+* **payment:** fixing orange otp value to number ([96036c9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/96036c9699c087cfbc48d7ffe6347809f62822c7))
+* **simulation-apa:** Formatting Simulation for AZ APA insurance ([c9d295d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c9d295d49e798b8a682572e9f25c4d82027bcd7b)), closes [#43](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/43)
+* **simulation:** add loader without the validation request being completed ([b93d257](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b93d25779dd491eb0ec863a8b61e4bc14422a06d))
+* **souscription:** add loader on qoute details ([2eda4c1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2eda4c1a9f1938c0543b996c90f749a222a15e32))
+* **souscription:** fixing format mount function name ([43b5575](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/43b5575d51024527fd0a4b6b9de1248226d26eff))
+* **souscription:** Formatting simulation for AZ Etudes insurance ([3b0bfd8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3b0bfd87ee96ab17e70b8c470f884a13f70385e8)), closes [#36](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/36)
+* **souscription:** Formatting simulation for AZ Protectat insurance ([382f952](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/382f952ae024f702d92dbc47d9934ffa047ac3c5)), closes [#41](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/41)
+* **souscription:** Formatting simulation for AZ retrait insurance ([0be24f1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0be24f107ff4f54730805f4fa60f45b2114e9c81)), closes [#37](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/37)
+* **souscription:** Formatting simulation for AZ solidas insurance ([224d6ad](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/224d6adb588474ac2f1b97606a0edb9df08e208b)), closes [#39](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/39)
+* **souscription:** Formatting souscription for AZ APA insurance ([40885c9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40885c99866e36168331ac88b85804601b5e4106)), closes [#843](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/843)
+* **souscription:** Formatting souscription for AZ insurance auto ([c8bbc6d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c8bbc6dc3b91ac3fe38453712569ecc6e3cfb61f)), closes [#34](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/34)
+* **souscription:** Formatting souscription for AZ Protectat insurance ([cede870](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cede87059f6339ddc94968b018c45c6c3c0f2157)), closes [#42](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/42)
+* **souscription:** Formatting souscription for AZ retrait insurance ([f60a8e8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f60a8e8458b388bc3051f6569697b7dc4e1e9f3a)), closes [#33](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/33)
+* **souscription:** Formatting souscription for AZ retrait insurance ([617bcfd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/617bcfdafe80417d2d13fe72a0536ec814ab15a8)), closes [#38](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/38)
+* **souscription:** Formatting souscription for AZ solidas insurance ([16f23f0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/16f23f0f73559b605daf4f8c867e511111c10dba)), closes [#40](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/40)
+* **util:** date format  function implementation ([45baf49](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/45baf495798842d30b072b0e3fd7841a077845c8))
+* **util:** format mount function implementation ([72a869d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/72a869dacc9e5dd3e84209694fc9465d964465aa))
+
+
+### Bug Fixes
+
+* **apa-simulation:** fixing apa simulation ([45c5789](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/45c578978deefc880936e25afa4960dad9b0f253))
+* **config-slint:** fixing slint warning ([d73f2c5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d73f2c5fc86c0df71b32b561097d14f4543360ff))
+* **etude-simulation:** format currency ([7fd43b1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7fd43b1b90a390f3fabac9de523c7dcc9c7a5237))
+* **lead-to-customer:** fixing field selected bold style ([43142c6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/43142c6b3fd9edbac287645895bcf0a2dfa1586a))
+* **lead:** fixing product list filter ([a700051](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a700051ddaa095f64f95308fa7a4ea04e5c8462a))
+* **payment:** fixing pement errors ([625f108](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/625f108c63078aaacaf7f9dcbbad4ba16758e181))
+* **payment:** improvement of the payment component ([9a85f67](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9a85f67e834601a290eb811ab035df9db472d7ee))
+* **quote:** fixing date format ([a916f36](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a916f36112a5e0484830ee0ea15a14283848adc7))
+* **quote:** fixing date format in customer forms ([407fb00](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/407fb0008aa841c2366564f48dd4cccd20fae8d3))
+* **quote:** fixing date format in leads forms ([1a5ccc7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1a5ccc798495efc1085ab8e8dec9d9ecbb20a4bc))
+* **quote:** fixing initialize form data  list ([9a3ffc2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9a3ffc26ceb4dde60f0b3fc8983b74b4e9424bff))
+* **simulation:** fixing apa simulation bug ([74288da](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/74288da6ef3768b48fd354e5b8c3798f1e984f2a))
+* **simulation:** fixing product benefits list missing  added ([f600f4d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f600f4d0a5ac2de8bc8f8e34c2b52a88c1d53322))
+* **simulation:** fixing product list missing  added ([e0cba1f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e0cba1f25c02396202df43a7f411f08ac361ca23))
+* **simulation:** fixing quoteId  in simulation list ([5829559](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/58295596990bfa0a6ef452b63bf66883a2fe2994))
+* **souscription:** souscrition forms default value fixing ([4c40f1e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4c40f1e9bfb04c7c4ca712b3987cfd186736b798))
+
 ### [0.0.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.8...v0.0.9) (2024-05-11)
 
 
