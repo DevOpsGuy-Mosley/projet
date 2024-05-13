@@ -1,3 +1,4 @@
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { paymentPeriodicityCalculetor } from "&app/@core/utils/paymen-by-periodicity-calculetor";
 import {
   PaymentPeriodicity,
@@ -18,6 +19,8 @@ export class QuoteMngquoteBuyContinfoComponent {
 
   paymentPeriodicity = PaymentPeriodicity;
   monthlyamt = 0;
+
+  constructor(public formateNumbeService: FormateNumbeService) {}
 
   onPaymentFreq(value: number) {
     const lifeQuoteCalcObj = this.viewLifeQuoteResp?.lifeQuoteCalcObj;

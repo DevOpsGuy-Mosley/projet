@@ -46,7 +46,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
-    console.log("quoteSelectedId", this.quoteSelectedId);
+
     setTimeout(() => {
       this.dateAdapter.setLocale("en-GB");
       this.date = new Date();
@@ -75,8 +75,8 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
           newPaymenrValues.paymentMethodType as number;
 
         this.quoteBuyServiceService.sycapayPaymentValueFrmForms = {
-          totamt: paySummaryForms.totamt,
-          montant: paySummaryForms.amt,
+          totamt: paySummaryForms.totamt.replace(/\s/g, ""),
+          montant: paySummaryForms.amt.replace(/\s/g, ""),
           customerID: this.customerResp.customerdetails.customerID,
           telephone: paySummaryForms.phoneNo,
           quoteId: this.quoteSelectedId,
@@ -86,7 +86,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
           productname: paySummaryForms.offername,
           paymentMethodType: newPaymenrValues.paymentMethodType as number,
           operatorfee: paySummaryForms.operatorfee,
-          membershipFee: paySummaryForms.memfee,
+          membershipFee: paySummaryForms.memfee.replace(/\s/g, ""),
           productType:
             this.viewLifeQuoteResp.lifeQuoteCalcObj.lifeQuoteCalcinputsObj
               .subscriptionType,

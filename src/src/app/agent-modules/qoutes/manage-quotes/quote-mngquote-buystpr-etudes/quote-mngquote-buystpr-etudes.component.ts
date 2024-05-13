@@ -19,6 +19,8 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { formatMoun } from "&app/@core/utils/formatMount";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -55,6 +57,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
+    public formateNumbeService: FormateNumbeService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -168,7 +171,10 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       iddocumentNameVerso:
         personalInfoFormsValues.iddocumentNameVerso.name || "",
       paymntfreqFormControl: contractInfoFormsValues.paymentfreq || "",
-      amountFormControl: contractInfoFormsValues.payableamt || "",
+      amountFormControl:
+        this.formateNumbeService.handleFormateCurrentNumber(
+          contractInfoFormsValues.payableamt,
+        ) || "",
       heightFormControl: healthDetailsFormsValues.numHeight || "",
       weightFormControl: healthDetailsFormsValues.numWeight || "",
       BPFormControl: healthDetailsFormsValues.numBP || "",
@@ -189,9 +195,9 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      amt: contractInfoForms.payableamt,
-      memfee: PaymentFees.MEMBERSHIP_FEES,
-      totamt: totalMont.toString(),
+      amt: formatMoun(contractInfoForms.payableamt),
+      memfee: formatMoun(PaymentFees.MEMBERSHIP_FEES),
+      totamt: formatMoun(totalMont),
       paymntFormControl: this.date,
       offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? "",
       operatorfee: 0,
