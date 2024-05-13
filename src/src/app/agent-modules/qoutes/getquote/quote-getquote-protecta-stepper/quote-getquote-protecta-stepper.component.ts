@@ -25,6 +25,7 @@ import { formatWord } from "&app/@core/utils/format-words";
 import { initialContributionValidator } from "&app/@core/utils/initialContributionValidator";
 import { ProductName } from "&app/agent-modules/models";
 import { CurrencyPipe } from "@angular/common";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 
 @Component({
   selector: "app-quote-getquote-protecta-stepper",
@@ -113,6 +114,7 @@ export class QuoteGetquoteProtectaStepperComponent
     private fb: FormBuilder,
     private currencypipe: CurrencyPipe,
     private commonService: CommonService,
+    private formateNumbeService: FormateNumbeService,
   ) {
     this.handleQuoteProtectaForms();
   }
@@ -215,27 +217,15 @@ export class QuoteGetquoteProtectaStepperComponent
       lifeQuoteProtectaresp;
     const { protectaSubscriptionForms } = this.quoteProtectaForms.value;
 
-    const premiumFormControlvalue = this.currencypipe.transform(
-      lifeQuoteProtectaQouteCalcsobj.prime_annuelle
-        .toString()
-        .replace(/\D/g, "")
-        .replace(/^ +/, ""),
-      "CAD",
-      "",
-      "1.0-0",
-      "fr",
-    );
+    const premiumFormControlvalue =
+      this.formateNumbeService.handleFormateCurrentNumber(
+        lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
+      );
 
-    const capitalFormControl = this.currencypipe.transform(
-      lifeQuoteProtectarespReqObj.capital_garanti
-        .toString()
-        .replace(/\D/g, "")
-        .replace(/^ +/, ""),
-      "CAD",
-      "",
-      "1.0-0",
-      "fr",
-    );
+    const capitalFormControl =
+      this.formateNumbeService.handleFormateCurrentNumber(
+        lifeQuoteProtectarespReqObj.capital_garanti,
+      );
 
     this.quoteProtectaForms?.get("protectaViewQuoteForms")?.patchValue({
       productFormControl: ProductName.AZ_ASSURE_PROTECT,

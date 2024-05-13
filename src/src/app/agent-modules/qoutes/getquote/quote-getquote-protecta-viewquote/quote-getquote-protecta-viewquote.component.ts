@@ -17,6 +17,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 
 @Component({
   selector: "app-quote-getquote-protecta-viewquote",
@@ -101,6 +102,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
     private dialog: MatDialog,
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
+    private formateNumbeService: FormateNumbeService,
   ) {}
 
   ngOnInit() {
@@ -140,18 +142,17 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       if (
         this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle
       ) {
+        const cleanedString =
+          this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle
+            .toString()
+            .replace(/\./g, "")
+            .replace(",", ".");
         this.quoteProtectaForms?.get("protectaViewQuoteForms")?.patchValue(
           {
-            premiumFormControl: this.currencypipe.transform(
-              this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            premiumFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                parseFloat(cleanedString),
+              ),
           },
           { emitEvent: false },
         );
@@ -161,18 +162,18 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
         this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj
           .capital_garanti
       ) {
+        const cleanedString =
+          this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti
+            .toString()
+            .replace(/\./g, "")
+            .replace(",", ".");
+
         this.quoteProtectaForms?.get("protectaViewQuoteForms")?.patchValue(
           {
-            capitalFormControl: this.currencypipe.transform(
-              this.lifeQuoteProtectaresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            capitalFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                parseFloat(cleanedString),
+              ),
           },
           { emitEvent: false },
         );
