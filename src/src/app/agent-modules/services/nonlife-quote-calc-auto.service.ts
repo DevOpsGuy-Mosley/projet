@@ -5,7 +5,6 @@ import { CommonService } from "../commonutilservices/common.service";
 import {
   AssistanceMotor,
   CalcInputsMotor,
-  CalcInputsMotorcycle,
   DevisMotorcycle,
   EquivalentMotor,
   FormulesMotor,

@@ -10,10 +10,7 @@ import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-condit
 import { UserService } from "&app/@core/services/user-service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
-import {
-  actualAgeCalculation,
-  calculateMinAge,
-} from "&app/@core/utils/age-calculation";
+
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 
 @Component({
