@@ -228,7 +228,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       } else if (
         this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE
       ) {
-        this.newData.otp = otp;
+        this.newData.otp = Number(otp);
       }
 
       this.quoteBuyService.startMobilePayment(this.newData).subscribe({

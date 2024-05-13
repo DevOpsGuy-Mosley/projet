@@ -55,7 +55,7 @@ export interface StartMobilePaymentDto {
   montant: string;
   currency: string;
   numcommande: string;
-  otp?: string;
+  otp?: number;
   pays?: string;
   operateurs?: string;
   productType: number;

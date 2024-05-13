@@ -25,7 +25,6 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { PATH_QUOTES } from "&app/@core/utils";
 import { MatDialog } from "@angular/material/dialog";
 import { formatMount } from "&app/@core/utils/formatMount";
-// import { DlgCommonPaymentComponent } from "&app/agent-modules/payments/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-auto",

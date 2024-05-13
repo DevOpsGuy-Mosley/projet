@@ -1,10 +1,5 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
-import {
-  CommonModule,
-  CurrencyPipe,
-  DatePipe,
-  DecimalPipe,
-} from "@angular/common";
+import { CommonModule, CurrencyPipe, DecimalPipe } from "@angular/common";
 
 import { ManageQuotesRoutingModule } from "./manage-quotes-routing.module";
 import { ManageQuotesComponent } from "./manage-quotes.component";
