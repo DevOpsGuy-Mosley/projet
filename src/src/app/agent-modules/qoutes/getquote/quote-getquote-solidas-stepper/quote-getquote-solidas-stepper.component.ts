@@ -25,6 +25,7 @@ import {
   actualAgeCalculation,
   calculateMinAge,
 } from "&app/@core/utils/age-calculation";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -173,6 +174,7 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private translationService: TranslationService,
     private commonService: CommonService,
+    private formateNumbeService: FormateNumbeService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -282,16 +284,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.curntContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              currentcontrbnFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.curntContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              currentcontrbnFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.curntContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -300,16 +296,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.newContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              newcontrbnFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.newContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              newcontrbnFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.newContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -318,16 +308,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.contrDifference) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              difference1FormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.contrDifference
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              difference1FormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.contrDifference,
+                ),
             },
             { emitEvent: false },
           );
@@ -336,16 +320,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.termSavWthCurntContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              withcurrentcontrbnFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.termSavWthCurntContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              withcurrentcontrbnFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.termSavWthCurntContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -354,16 +332,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.termSavWthNewContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              withnewcontrbnFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.termSavWthNewContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              withnewcontrbnFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.termSavWthNewContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -372,16 +344,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.termSavDifference) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              difference2FormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.termSavDifference
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              difference2FormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.termSavDifference,
+                ),
             },
             { emitEvent: false },
           );
@@ -390,16 +356,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.accumulationWthCurntContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              withcurrentcontrbn2FormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.accumulationWthCurntContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              withcurrentcontrbn2FormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.accumulationWthCurntContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -408,16 +368,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.accumulationWthNewContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              withnewcontrbn2FormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.accumulationWthNewContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              withnewcontrbn2FormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.accumulationWthNewContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -426,16 +380,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.accumulationDifference) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              difference3FormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.accumulationDifference
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              difference3FormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.accumulationDifference,
+                ),
             },
             { emitEvent: false },
           );
@@ -444,16 +392,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              deathFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.annualdeathpremium
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              deathFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.annualdeathpremium,
+                ),
             },
             { emitEvent: false },
           );
@@ -501,16 +443,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.curntContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              contribnFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.curntContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              contribnFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.curntContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -519,16 +455,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.termSavWthCurntContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              termFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.termSavWthCurntContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              termFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.termSavWthCurntContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -537,16 +467,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.accumulationWthCurntContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              accumulationFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.accumulationWthCurntContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              accumulationFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.accumulationWthCurntContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -555,16 +479,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              deathFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.annualdeathpremium
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              deathFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.annualdeathpremium,
+                ),
             },
             { emitEvent: false },
           );
@@ -573,16 +491,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.plan) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              deathbenefitFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.plan
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              deathbenefitFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.plan,
+                ),
             },
             { emitEvent: false },
           );
@@ -633,16 +545,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.benefitTermSav) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              termFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.benefitTermSav
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              termFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.benefitTermSav,
+                ),
             },
             { emitEvent: false },
           );
@@ -651,16 +557,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.benefitsContr) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              contribnFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.benefitsContr
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              contribnFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.benefitsContr,
+                ),
             },
             { emitEvent: false },
           );
@@ -669,16 +569,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.annualdeathpremium) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              deathFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.annualdeathpremium
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              deathFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.annualdeathpremium,
+                ),
             },
             { emitEvent: false },
           );
@@ -687,16 +581,10 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
         if (this.lifeQuoteCalcResponseValues.plan) {
           this.quoteSolidasForm.get("solidasViewQuoteForms")?.patchValue(
             {
-              deathbenefitFormControl: this.currencypipe.transform(
-                this.lifeQuoteCalcResponseValues.plan
-                  .toString()
-                  .replace(/\D/g, "")
-                  .replace(/^ +/, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
+              deathbenefitFormControl:
+                this.formateNumbeService.handleFormateCurrentNumber(
+                  this.lifeQuoteCalcResponseValues.plan,
+                ),
             },
             { emitEvent: false },
           );
