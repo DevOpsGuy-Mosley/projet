@@ -24,6 +24,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { MatDialog } from "@angular/material/dialog";
+import { formatMount } from "&app/@core/utils/formatMount";
 // import { DlgCommonPaymentComponent } from "&app/agent-modules/payments/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
@@ -135,8 +136,10 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
             offernameFormControl: sessionStorage.getItem("pdtname") || "",
             memfeeFormControl: 0,
             agencycodeFormControl: this.agentDtls.codedp,
-            amtFormControl: this.viewAutoQuoteResp?.totalPayPremium ?? 0,
-            totamtFormControl: this.viewAutoQuoteResp?.totalPayPremium ?? 0,
+            amtFormControl:
+              formatMount(this.viewAutoQuoteResp?.totalPayPremium) ?? 0,
+            totamtFormControl:
+              formatMount(this.viewAutoQuoteResp?.totalPayPremium) ?? 0,
           });
         },
         error: () => {

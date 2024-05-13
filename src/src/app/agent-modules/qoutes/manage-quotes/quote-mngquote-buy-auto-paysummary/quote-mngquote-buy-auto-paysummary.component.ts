@@ -232,8 +232,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     this.MotorcycleGuaranteeSelected.periodicity = 0;
 
     this.quoteBuyService.sycapayPaymentValueFrmForms = {
-      totamt: autopaySummaryForms.totamtFormControl,
-      montant: autopaySummaryForms.amtFormControl,
+      totamt: autopaySummaryForms.totamtFormControl.replace(/\s/g, ""),
+      montant: autopaySummaryForms.amtFormControl.replace(/\s/g, ""),
       customerID: this.customerDetails.customerID,
       telephone: autopaySummaryForms.phoneNoFormControl,
       quoteId: this.quoteSelectedId,
@@ -329,7 +329,9 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       "yyyy-MM-dd",
     );
 
-    const amount = Number(autopaySummaryForms.amtFormControl);
+    const amount = Number(
+      autopaySummaryForms.amtFormControl.replace(/\s/g, ""),
+    );
     const effdateFormControl = this.datePipeTransformService.dateTransfom(
       autoSummaryForms.effdateFormControl,
       "yyyy-MM-dd",
