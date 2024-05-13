@@ -498,8 +498,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
   dobinput(event: Date) {
     this.minactage = calculateMinAge(event);
-    console.log("minactage", this.minactage);
-    console.log("event", event);
+
     if (
       this.retage > this.minactage &&
       this.quotationselection === "1" &&
@@ -723,16 +722,11 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         ?.get("retraiteSubscriptionForms")
         ?.updateValueAndValidity();
     }
-
-    // this.quoteRetraiteForm?.get("retraiteSubscriptionForms").patchValue({
-    //   ageFormControl: this.minactage,
-    // });
   }
 
   retagevalidation(retage: string) {
     this.retage = Number(retage);
-    console.log("this.retage", this.retage);
-    console.log("this.minactage", this.minactage);
+
     if (this.retage >= this.minactage) {
       this.retageValidated = true;
     } else {

@@ -17,6 +17,7 @@ import {
   actualAgeCalculation,
   calculateMinAge,
 } from "&app/@core/utils/age-calculation";
+import { DatePipe } from "@angular/common";
 
 @Component({
   selector: "app-quote-getquote-retraite-stepper",
@@ -49,6 +50,7 @@ export class QuoteGetquoteRetraiteStepperComponent
     private router: Router,
     private customerShareService: CustomerShareService,
     private dialog: MatDialog,
+    private datepipe: DatePipe,
     private fb: FormBuilder,
     private commonService: CommonService,
   ) {
@@ -68,20 +70,19 @@ export class QuoteGetquoteRetraiteStepperComponent
   }
 
   initialiseFormValues() {
-    let dateofBirth: Date | string;
+    let dateofBirth: string;
     if (typeof this.customer.dateofBirth === "string") {
-      dateofBirth = this.commonService.stringToDate(
+      dateofBirth = this.datepipe.transform(
         this.customer?.dateofBirth,
-        "dd-MM-yyyy",
-        "-",
+        "yyyy-MM-dd",
       );
     } else {
       dateofBirth = this.customer?.dateofBirth;
     }
 
-    const actualAge = actualAgeCalculation(dateofBirth);
+    const actualAge = actualAgeCalculation(new Date(dateofBirth));
 
-    this.minactage = calculateMinAge(dateofBirth);
+    this.minactage = calculateMinAge(new Date(dateofBirth));
 
     const genderFormatted = formatWord(this.customer?.gender ?? "");
 
