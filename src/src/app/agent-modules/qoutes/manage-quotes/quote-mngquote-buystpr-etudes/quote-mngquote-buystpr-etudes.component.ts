@@ -20,7 +20,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
-import { formatMoun } from "&app/@core/utils/formatMount";
+import { formatMount } from "&app/@core/utils/formatMount";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-etudes",
@@ -195,9 +195,9 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      amt: formatMoun(contractInfoForms.payableamt),
-      memfee: formatMoun(PaymentFees.MEMBERSHIP_FEES),
-      totamt: formatMoun(totalMont),
+      amt: formatMount(contractInfoForms.payableamt),
+      memfee: formatMount(PaymentFees.MEMBERSHIP_FEES),
+      totamt: formatMount(totalMont),
       paymntFormControl: this.date,
       offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? "",
       operatorfee: 0,

@@ -20,8 +20,9 @@ import { Subject, take, takeUntil } from "rxjs";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
-import { formatMoun } from "&app/@core/utils/formatMount";
+
 import { trimValidator } from "&app/@core/utils/trim-validator";
+import { formatMount } from "&app/@core/utils/formatMount";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-protecta",
@@ -135,10 +136,10 @@ export class QuoteMngquoteBuystprProtectaComponent
     console.log(" viewprotectaQuoteResp", this.viewprotectaQuoteResp);
     const { protectaCalcObjresp } = this.viewprotectaQuoteResp;
     this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
-      numAnualPremium: formatMoun(
+      numAnualPremium: formatMount(
         protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
       ),
-      numGuranteedCapital: formatMoun(
+      numGuranteedCapital: formatMount(
         protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti,
       ),
     });
@@ -261,9 +262,9 @@ export class QuoteMngquoteBuystprProtectaComponent
     const totalMont = payableamt + PaymentFees.PROTECTA_MEMBERSHIP_FEES;
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      numAmount: formatMoun(contractInfoForms.numAnualPremium),
-      numMembershipFee: formatMoun(PaymentFees.PROTECTA_MEMBERSHIP_FEES),
-      numTotalAmount: formatMoun(totalMont),
+      numAmount: formatMount(contractInfoForms.numAnualPremium),
+      numMembershipFee: formatMount(PaymentFees.PROTECTA_MEMBERSHIP_FEES),
+      numTotalAmount: formatMount(totalMont),
       datePaymnt: this.datepipe.transform(this.date, "yyyy-MM-dd") || "",
       txtProductName: ProductName.AZ_ASSURE_PROTECT,
       numOperatorFee: 0,

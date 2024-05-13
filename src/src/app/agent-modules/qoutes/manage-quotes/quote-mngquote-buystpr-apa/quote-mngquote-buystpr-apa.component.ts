@@ -18,7 +18,7 @@ import { CommonService } from "&app/agent-modules/commonutilservices/common.serv
 import { PATH_QUOTES } from "&app/@core/utils";
 
 import { DatePipe } from "@angular/common";
-import { formatMoun } from "&app/@core/utils/formatMount";
+import { formatMount } from "&app/@core/utils/formatMount";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-apa",
@@ -165,7 +165,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
     this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-      memfeeFormControl: formatMoun(PaymentFees.MEMBERSHIP_FEES),
+      memfeeFormControl: formatMount(PaymentFees.MEMBERSHIP_FEES),
       paymntFormControl: this.date,
       offernameFormControl: sessionStorage.getItem("pdtname") ?? "",
       agencycodeFormControl: agentInfoForms.agentcodeFormControl,
@@ -173,13 +173,13 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
 
     if (tarificateurAPAObj?.premiumPaid) {
       this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-        amtFormControl: formatMoun(tarificateurAPAObj?.premiumPaid),
-        totamtFormControl: formatMoun(tarificateurAPAObj?.premiumPaid),
+        amtFormControl: formatMount(tarificateurAPAObj?.premiumPaid),
+        totamtFormControl: formatMount(tarificateurAPAObj?.premiumPaid),
       });
     } else {
       this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-        amtFormControl: formatMoun(contractInfoForms.payableamt),
-        totamtFormControl: formatMoun(totalMont),
+        amtFormControl: formatMount(contractInfoForms.payableamt),
+        totamtFormControl: formatMount(totalMont),
       });
     }
   }
