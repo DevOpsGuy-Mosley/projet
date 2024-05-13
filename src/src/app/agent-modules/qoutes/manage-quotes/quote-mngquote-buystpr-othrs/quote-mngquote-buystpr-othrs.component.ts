@@ -21,6 +21,8 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { MatDialog } from "@angular/material/dialog";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { formatMount } from "&app/@core/utils/formatMount";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-othrs",
@@ -58,6 +60,7 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
     private basicLoaderService: BasicLoaderService,
     private router: Router,
     private dialog: MatDialog,
+    public formateNumbeService: FormateNumbeService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -155,7 +158,10 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
       uploadRectoDocFormControl:
         personalInfoForms.iddocumentNameRecto.name || "",
       paymntfreqFormControl: contractInfoForms?.paymentfreq || "",
-      amountFormControl: contractInfoForms.payableamt || "",
+      amountFormControl:
+        this.formateNumbeService.handleFormateCurrentNumber(
+          contractInfoForms.payableamt,
+        ) || "",
       benfFormControl: beneficiaryInfoForms.beneficiary || "",
     });
   }
@@ -166,9 +172,9 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      amt: contractInfoForms.payableamt,
-      memfee: PaymentFees.MEMBERSHIP_FEES,
-      totamt: totalMont.toString(),
+      amt: formatMount(contractInfoForms.payableamt),
+      memfee: formatMount(PaymentFees.MEMBERSHIP_FEES),
+      totamt: formatMount(totalMont),
       paymntFormControl: this.date,
       offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? "",
       operatorfee: 0,
