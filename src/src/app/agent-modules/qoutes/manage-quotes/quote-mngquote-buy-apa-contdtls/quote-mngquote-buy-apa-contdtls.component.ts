@@ -1,3 +1,4 @@
+import { formatMoun } from "&app/@core/utils/formatMount";
 import { handleMedicalExpensesCaculate } from "&app/@core/utils/handleMedicalExpensesCaculate";
 import {
   ApaQuoteCalcReq,
@@ -43,10 +44,11 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements AfterViewInit {
     const { inputsAPAObj } = apaquoteValuesObj.apaQuoteCalcReqObj;
     const manualwork = inputsAPAObj.manualWork ? "Yes" : "No";
     this.quoteApaSteperForms?.get("contractInfoForms")?.patchValue({
-      amtFormControl: tarificateurAPAObj?.premiumPaid ?? "",
-      deathFormControl: tarificateurAPAObj?.deathCapital ?? "",
-      disabilityFormControl: tarificateurAPAObj?.disabilityCapital ?? "",
-      totcostFormControl: tarificateurAPAObj?.deathPremium ?? "",
+      amtFormControl: formatMoun(tarificateurAPAObj?.premiumPaid) ?? "",
+      deathFormControl: formatMoun(tarificateurAPAObj?.deathCapital) ?? "",
+      disabilityFormControl:
+        formatMoun(tarificateurAPAObj?.disabilityCapital) ?? "",
+      totcostFormControl: formatMoun(tarificateurAPAObj?.deathPremium) ?? "",
       actFormControl: inputsAPAObj.mainActivity ?? "",
       manualworkFormControl: manualwork ?? "",
       effdateFormControl: tarificateurAPAObj?.effectiveDate ?? "",

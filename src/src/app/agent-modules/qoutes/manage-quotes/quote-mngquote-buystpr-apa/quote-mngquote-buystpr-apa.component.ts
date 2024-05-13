@@ -17,6 +17,9 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import { PATH_QUOTES } from "&app/@core/utils";
 
+import { DatePipe } from "@angular/common";
+import { formatMoun } from "&app/@core/utils/formatMount";
+
 @Component({
   selector: "app-quote-mngquote-buystpr-apa",
   templateUrl: "./quote-mngquote-buystpr-apa.component.html",
@@ -43,6 +46,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     private customerservice: CustomerServiceService,
     private quoteservice: QuoteServiceService,
     public loaderSrvice: BasicLoaderService,
+    public datepipe: DatePipe,
     private commonService: CommonService,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
@@ -110,15 +114,12 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
   }
 
   formsInitialValue() {
-    const dob = this.commonService.stringToDate(
-      this.customerdetails?.dob ?? "",
-      "dd-MM-yyyy",
-      "-",
-    );
+    const formatDobDate =
+      this.datepipe.transform(this.customerdetails?.dob, "yyyy-MM-dd") || "";
     this.quoteApaSteperForms.get("personalInfoForms")?.patchValue({
       phoneFormControl: this.customerdetails?.phoneNumber,
       mailFormControl: this.customerdetails?.emailId,
-      dobFormControl: dob,
+      dobFormControl: formatDobDate,
     });
   }
 
@@ -164,7 +165,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
     this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-      memfeeFormControl: PaymentFees.MEMBERSHIP_FEES,
+      memfeeFormControl: formatMoun(PaymentFees.MEMBERSHIP_FEES),
       paymntFormControl: this.date,
       offernameFormControl: sessionStorage.getItem("pdtname") ?? "",
       agencycodeFormControl: agentInfoForms.agentcodeFormControl,
@@ -172,16 +173,15 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
 
     if (tarificateurAPAObj?.premiumPaid) {
       this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-        amtFormControl: tarificateurAPAObj?.premiumPaid,
-        totamtFormControl: tarificateurAPAObj?.premiumPaid,
+        amtFormControl: formatMoun(tarificateurAPAObj?.premiumPaid),
+        totamtFormControl: formatMoun(tarificateurAPAObj?.premiumPaid),
       });
     } else {
       this.quoteApaSteperForms.get("paySummaryForms")?.patchValue({
-        amtFormControl: contractInfoForms.payableamt,
-        totamtFormControl: totalMont.toString(),
+        amtFormControl: formatMoun(contractInfoForms.payableamt),
+        totamtFormControl: formatMoun(totalMont),
       });
     }
-    console.log("quoteApaSteperFormsbvalue", this.quoteApaSteperForms.value);
   }
 
   handleQuoteEtudeForms() {

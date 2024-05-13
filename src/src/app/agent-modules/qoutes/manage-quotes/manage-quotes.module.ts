@@ -1,5 +1,10 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
-import { CommonModule, CurrencyPipe, DecimalPipe } from "@angular/common";
+import {
+  CommonModule,
+  CurrencyPipe,
+  DatePipe,
+  DecimalPipe,
+} from "@angular/common";
 
 import { ManageQuotesRoutingModule } from "./manage-quotes-routing.module";
 import { ManageQuotesComponent } from "./manage-quotes.component";
@@ -151,6 +156,7 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     PaymentContext,
     CurrencyPipe,
     DecimalPipe,
+
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
   ],
 })
