@@ -33,6 +33,8 @@ import { ActivatedRoute } from "@angular/router";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Subject, take, takeUntil } from "rxjs";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { formatMount } from "&app/@core/utils/formatMount";
 
 @Component({
   selector: "app-quote-mngquote-buystpr",
@@ -148,6 +150,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private customerservice: CustomerServiceService,
     private quoteservice: QuoteServiceService,
+    private formateNumbeService: FormateNumbeService,
   ) {}
 
   ngOnInit() {
@@ -288,7 +291,10 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
       iddocumentNameRecto: personalInfoForms.iddocumentNameRecto.name || "",
       iddocumentNameVerso: personalInfoForms.iddocumentNameVerso.name || "",
       paymntfreqFormControl: contractInfoForms.paymentfreq || "",
-      amountFormControl: contractInfoForms.payableamt || "",
+      amountFormControl:
+        this.formateNumbeService.handleFormateCurrentNumber(
+          contractInfoForms.payableamt,
+        ) || "",
       heightFormControl: healthDetailsForms.numHeight || "",
       weightFormControl: healthDetailsForms.numWeight || "",
       BPFormControl: healthDetailsForms.numBP || "",
@@ -310,9 +316,9 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     const totalMont = payableamt + PaymentFees.MEMBERSHIP_FEES;
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
-      amt: contractInfoForms.payableamt,
-      memfee: PaymentFees.MEMBERSHIP_FEES,
-      totamt: totalMont.toString(),
+      amt: formatMount(contractInfoForms.payableamt),
+      memfee: formatMount(PaymentFees.MEMBERSHIP_FEES),
+      totamt: formatMount(totalMont),
       paymntFormControl: this.date,
       offername: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product ?? "",
       operatorfee: 0,
@@ -358,7 +364,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
       }),
 
       beneficiaryInfoForms: this.fb.group({
-        beneficiary: ["", Validators.required],
+        beneficiary: ["LEGAL", Validators.required],
         beneficiariesData: [[]],
       }),
 
