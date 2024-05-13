@@ -780,7 +780,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     this.QuoteCalcAutoService.MotorCycleQuoteCalc(data).subscribe({
       next: (resp) => {
         this.underwriterMotor = resp;
-        console.log("resp", resp);
+
         this.aftersubmit.emit(true);
         this.basicLoaderService.handleBundleLoading(false);
         this.QuoteCalcAutoService.setAutoQuoteCalc(

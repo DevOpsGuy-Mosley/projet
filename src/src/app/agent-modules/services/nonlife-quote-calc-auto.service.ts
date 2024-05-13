@@ -384,7 +384,9 @@ export class NonlifeQuoteCalcAutoService {
 
   getAutoQuoteCalc() {
     const strUndrm = sessionStorage.getItem("underwriterMotor") || "";
-    this.underwriterMotor = JSON.parse(strUndrm);
+    if (strUndrm) {
+      this.underwriterMotor = JSON.parse(strUndrm);
+    }
     this.autoCalculation = true;
     return this.underwriterMotor;
   }
