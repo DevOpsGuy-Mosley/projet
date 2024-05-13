@@ -41,9 +41,9 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
 
   minDate: Date;
   professionalselection = "No";
-  illnessselection: string;
-  insuranceselection: string;
-  reasonselection: string;
+  illnessselection = "No";
+  insuranceselection = "No";
+  reasonselection = "No";
   ngSelect = "No";
   ngSelect1 = "No";
   ngSelect2 = "No";
