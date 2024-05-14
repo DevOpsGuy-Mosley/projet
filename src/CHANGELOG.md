@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.10...v0.0.11) (2024-05-14)
+
+
+### Features
+
+* **simulation-motors:** implatation motors simulation ([49295d7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/49295d79979353ad7541af031145f9c961869e9b))
+* **souscription:** translate summary value in current languege ([4bec4fa](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4bec4fa02484dd5bbea5f5c1a42f404dda8569d0))
+
 ### [0.0.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.5...v0.0.10) (2024-05-13)
 
 
