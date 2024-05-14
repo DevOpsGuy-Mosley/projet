@@ -19,9 +19,16 @@ import {
 import { PeriodicityNonLife } from "&app/agent-modules/models/subscriptionDS";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Inject,
+  Input,
+  Output,
+} from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { CustomerInfos } from "&app/@shares";
@@ -34,16 +41,19 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
   templateUrl: "./quote-getquote-auto-subscription.component.html",
   styleUrls: ["./quote-getquote-auto-subscription.component.scss"],
 })
-export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
+export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
+
+  @Input() customer: CustomerInfos;
+  @Input() quoteAutoForms: FormGroup;
+
   quotationselection = "1";
   insuranceselection: string;
   contractselection: string;
   hideRequired = true;
   iselectedTaxidex = 0;
-  @Input() customer: CustomerInfos;
   inputsMotor: InputsMotor = {
     profession: "",
     energie: "",
@@ -143,6 +153,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     annexeQuotationMotor: this.infoQuotationMotor,
     offer: this.offerMotor,
     accessory: [],
+    garantie2roues: [],
   };
   inputsMotorcycle: InputsMotorcycle = {
     profession: "",
@@ -181,8 +192,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     periodicity: 0,
   };
 
-  @Input() quoteAutoForms: FormGroup;
-
   constructor(
     private currencypipe: CurrencyPipe,
     private datepipe: DatePipe,
@@ -191,11 +200,15 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
     public dialog: MatDialog,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.dateAdapter.setLocale("en-GB");
+    this._locale = "fr";
+    this._adapter.setLocale(this._locale);
   }
 
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this.quoteAutoForms
       ?.get("autoSubscriptionForms")
       ?.valueChanges.subscribe((form) => {
@@ -232,48 +245,11 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
   }
 
   onChange(value: { value: string }) {
-    console.log("value", value);
     this.quotationselection = value.value;
 
     if (this.quotationselection === "1") {
       this.quoteAutoForms
         ?.get("autoSubscriptionForms")
-        ?.get("ownershipFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("ownershipFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("insuredFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("insuredFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("genderFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("genderFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("employmentFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("employmentFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
         ?.get("fuelFormControl")
         ?.setValidators([Validators.required]);
       this.quoteAutoForms
@@ -306,24 +282,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       this.quoteAutoForms
         ?.get("autoSubscriptionForms")
         ?.get("noseatFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("effdateFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("effdateFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("contlengthFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("contlengthFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -359,38 +317,11 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     } else if (this.quotationselection === "2") {
       this.quoteAutoForms
         ?.get("autoSubscriptionForms")
-        ?.get("ownershipFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("ownershipFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
         ?.get("insuredFormControl")
         ?.removeValidators([Validators.required]);
       this.quoteAutoForms
         ?.get("autoSubscriptionForms")
         ?.get("insuredFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("genderFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("genderFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("employmentFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("employmentFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -427,24 +358,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       this.quoteAutoForms
         ?.get("autoSubscriptionForms")
         ?.get("noseatFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("effdateFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("effdateFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("contlengthFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("contlengthFormControl")
         ?.updateValueAndValidity();
 
       this.quoteAutoForms
@@ -694,8 +607,9 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "";
 
     this.calcInputsMotor.inputsMotor = this.inputsMotor;
-    this.calcInputsMotor.customerEmail =
-      sessionStorage?.getItem("getquotecustomeremail") || "";
+    this.calcInputsMotor.customerEmail = this.customer.emailID;
+    this.calcInputsMotor.inputsMotor.email = this.customer.emailID;
+
     this.checkCustomerEmailValidators();
   }
 
@@ -734,10 +648,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
       next: (data) => {
         this.basicLoaderService.handleBundleLoading(false);
         this.underwriterMotor = data;
-        this.aftersubmit.emit(true);
+
         this.QuoteCalcAutoService.setAutoQuoteCalc(
           this.underwriterMotor as UnderwriterMotor,
+          true,
         );
+        this.aftersubmit.emit(true);
       },
       error: () => {
         this.basicLoaderService.handleBundleLoading(false);
@@ -780,12 +696,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements OnInit {
     this.QuoteCalcAutoService.MotorCycleQuoteCalc(data).subscribe({
       next: (resp) => {
         this.underwriterMotor = resp;
-
-        this.aftersubmit.emit(true);
         this.basicLoaderService.handleBundleLoading(false);
-        this.QuoteCalcAutoService.setAutoQuoteCalc(
-          this.underwriterMotor as UnderwriterMotor,
+        this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
+          resp as unknown as Motorcyclequotation,
+          false,
         );
+        this.aftersubmit.emit(true);
       },
       error: () => {
         this.basicLoaderService.handleBundleLoading(false);

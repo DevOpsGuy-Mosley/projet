@@ -166,9 +166,9 @@ export class NonlifeQuoteCalcAutoService {
     vehiculeOption: [],
   };
 
-  bAllrisk: boolean;
-  bSimpleThirdparty: boolean;
-  bThirdpartyFull: boolean;
+  bAllrisk = false;
+  bSimpleThirdparty = false;
+  bThirdpartyFull = false;
 
   totalValueAssitance: MotorTotalValuseAssistance = {
     totalRescue: true,
@@ -293,17 +293,11 @@ export class NonlifeQuoteCalcAutoService {
       .pipe(map((responses) => responses));
   }
 
-  setMotorCycleQuoteCalc(value: Motorcyclequotation) {
+  setMotorCycleQuoteCalc(value: Motorcyclequotation, isAuto: boolean) {
     this.motorcyclequotation = value;
-    this.autoCalculation = false;
-    sessionStorage.setItem(
-      "Motorcyclequotation",
-      JSON.stringify(this.motorcyclequotation),
-    );
+    this.autoCalculation = isAuto;
   }
   getMotorCycleQuoteCalc() {
-    const strUndrm = sessionStorage.getItem("Motorcyclequotation") || "";
-    this.motorcyclequotation = JSON.parse(strUndrm);
     this.autoCalculation = false;
     return this.motorcyclequotation;
   }
@@ -313,7 +307,7 @@ export class NonlifeQuoteCalcAutoService {
     const response = this.http.post<SaveAutoQuoteCalcValuesResp>(urls, vlue);
     return response;
   }
-  setmotorcycleGranties() {
+  setmotorcycleGranties(formules: Motorcyclequotation) {
     const tempTotalValuseformules: MotorTotalValuse = {
       totalPayPremium: 0,
       totalPublicLiabality: 0,
@@ -353,12 +347,91 @@ export class NonlifeQuoteCalcAutoService {
       totalAFPChecked: false,
       totalSDAcesChecked: false,
     };
-    tempTotalValuseformules.totalPublicLiabalityVisible = true;
-    tempTotalValuseformules.totalPublicLiabalityobligatoire = true;
-    tempTotalValuseformules.totalPublicLiabalityChecked = true;
-    tempTotalValuseformules.totalDefenceVisible = true;
-    tempTotalValuseformules.totalDefenceobligatoire = true;
-    tempTotalValuseformules.totalDefenceChecked = true;
+
+    if (formules.garantie2roues.length !== 0) {
+      for (const objInfo of formules.garantie2roues) {
+        if (objInfo.refs === "G-001") {
+          //"RESPONSABILITÉ CIVILE"
+          tempTotalValuseformules.totalPublicLiabalityVisible = true;
+          tempTotalValuseformules.totalPublicLiabality = objInfo.amount;
+
+          tempTotalValuseformules.totalPublicLiabalityobligatoire = true;
+
+          tempTotalValuseformules.totalPublicLiabalityChecked =
+            tempTotalValuseformules.totalPublicLiabalityobligatoire;
+        } else if (objInfo.refs === "G-002") {
+          //"DÉFENSE ET RECOURS"
+          tempTotalValuseformules.totalDefenceVisible = true;
+          tempTotalValuseformules.totalDefence = objInfo.amount;
+
+          tempTotalValuseformules.totalDefenceobligatoire = true;
+
+          tempTotalValuseformules.totalDefenceChecked =
+            tempTotalValuseformules.totalDefenceobligatoire;
+        } else if (objInfo.refs === "G-003") {
+          tempTotalValuseformules.totalAnticipatedAppealVisible = true;
+          tempTotalValuseformules.totalAnticipatedAppeal = objInfo.amount;
+
+          tempTotalValuseformules.totalAnticipatedAppealobligatoire = true;
+
+          tempTotalValuseformules.totalAnticipatedAppealChecked =
+            tempTotalValuseformules.totalAnticipatedAppealobligatoire;
+        } else if (objInfo.refs === "G-007") {
+          // "VOL(VOL + VOL À MAIN ARMÉE)"
+          tempTotalValuseformules.totalTheftVisible = true;
+          tempTotalValuseformules.totalTheft = objInfo.amount;
+
+          tempTotalValuseformules.totalTheftobligatoire = true;
+
+          tempTotalValuseformules.totalTheftChecked =
+            tempTotalValuseformules.totalTheftobligatoire;
+        } else if (objInfo.refs === "G-008") {
+          //"INCENDIE"
+          tempTotalValuseformules.totalFireVisible = true;
+          tempTotalValuseformules.totalFire = objInfo.amount;
+
+          tempTotalValuseformules.totalFireobligatoire = true;
+
+          tempTotalValuseformules.totalFireChecked =
+            tempTotalValuseformules.totalFireobligatoire;
+        } else if (objInfo.refs === "G-005") {
+          // "BRIS DE GLACES"
+          tempTotalValuseformules.totalBrokenGlassVisible = true;
+          tempTotalValuseformules.totalBrokenGlass = objInfo.amount;
+
+          tempTotalValuseformules.totalBrokenGlassobligatoire = true;
+
+          tempTotalValuseformules.totalBrokenGlassChecked =
+            tempTotalValuseformules.totalBrokenGlassobligatoire;
+        } else if (objInfo.refs === "G-009") {
+          // "DOMMAGES TOUS ACCIDENTS"
+          tempTotalValuseformules.totalDamageAccidentVisible = true;
+          tempTotalValuseformules.totalDamageAccident = objInfo.amount;
+
+          tempTotalValuseformules.totalDamageAccidentobligatoire = true;
+
+          tempTotalValuseformules.totalDamageAccidentChecked =
+            tempTotalValuseformules.totalDamageAccidentobligatoire;
+        } else if (objInfo.refs === "G-004") {
+          // "AFP JUMELÉE"
+          tempTotalValuseformules.totalAFPVisible = true;
+          tempTotalValuseformules.totalAFP = objInfo.amount;
+
+          tempTotalValuseformules.totalAFPobligatoire = true;
+
+          tempTotalValuseformules.totalAFPChecked =
+            tempTotalValuseformules.totalAFPobligatoire;
+        } else if (objInfo.refs === "G-006") {
+          // "VOL ACCESSOIRES SD"
+          tempTotalValuseformules.totalSDAcesVisible = true;
+          tempTotalValuseformules.totalSDAces = objInfo.amount;
+
+          tempTotalValuseformules.totalSDAcesobligatoire = true;
+          tempTotalValuseformules.totalSDAcesChecked =
+            tempTotalValuseformules.totalSDAcesobligatoire;
+        }
+      }
+    }
     return tempTotalValuseformules;
   }
 
@@ -373,36 +446,36 @@ export class NonlifeQuoteCalcAutoService {
       .pipe(map((responses) => responses));
   }
 
-  setAutoQuoteCalc(value: UnderwriterMotor) {
+  setAutoQuoteCalc(value: UnderwriterMotor, isAuto: boolean) {
     this.underwriterMotor = value;
-    this.autoCalculation = true;
-    sessionStorage.setItem(
-      "underwriterMotor",
-      JSON.stringify(this.underwriterMotor),
-    );
+    this.autoCalculation = isAuto;
+    // sessionStorage.setItem(
+    //   "underwriterMotor",
+    //   JSON.stringify(this.underwriterMotor),
+    // );
   }
 
   getAutoQuoteCalc() {
-    const strUndrm = sessionStorage.getItem("underwriterMotor") || "";
-    if (strUndrm) {
-      this.underwriterMotor = JSON.parse(strUndrm);
-    }
-    this.autoCalculation = true;
+    // const strUndrm = sessionStorage.getItem("underwriterMotor") || "";
+    // if (strUndrm) {
+    //   this.underwriterMotor = JSON.parse(strUndrm);
+    // }
+    // this.autoCalculation = true;
     return this.underwriterMotor;
   }
 
   setAutoQuoteCalcFormulaValues() {
-    if (this.underwriterMotor.offer.formules) {
+    if (this.underwriterMotor?.offer) {
       for (const item of this.underwriterMotor.offer.formules) {
-        if (item.formula == "TIERS SIMPLES") {
+        if (item.formula === "TIERS SIMPLES") {
           this.formulesMotorSimpleThirdParty = item;
           this.bSimpleThirdparty = true;
         }
-        if (item.formula == "TIERS COMPLET") {
+        if (item.formula === "TIERS COMPLET") {
           this.formulesMotorThirdPartyFull = item;
           this.bThirdpartyFull = true;
         }
-        if (item.formula == "DOMMAGES TOUS ACCIDENTS") {
+        if (item.formula === "DOMMAGES TOUS ACCIDENTS") {
           this.formulesMotorAllRisk = item;
           this.bAllrisk = true;
         }
@@ -463,32 +536,32 @@ export class NonlifeQuoteCalcAutoService {
       totalZenamount: 0,
       totalRelaxamount: 0,
     };
-    if (formules.assistance.length != 0) {
+    if (formules.assistance.length !== 0) {
       for (const objInfo of formules.assistance) {
         if (
-          objInfo.refs == "ASSIST-001" ||
-          objInfo.assistance == "ASSISTANCE SECOURS"
+          objInfo.refs === "ASSIST-001" ||
+          objInfo.assistance === "ASSISTANCE SECOURS"
         ) {
           //"ASSISTANCE SECOURS")
           temptotalValueAssitance.totalRescue = true;
           temptotalValueAssitance.totalRescueamount = objInfo.mttc;
         } else if (
-          objInfo.refs == "ASSIST-002" ||
-          objInfo.assistance == "ASSISTANCE OXYGÈNE"
+          objInfo.refs === "ASSIST-002" ||
+          objInfo.assistance === "ASSISTANCE OXYGÈNE"
         ) {
           // "ASSISTANCE OXYGÈNE")
           temptotalValueAssitance.totalOxygen = true;
           temptotalValueAssitance.totalOxygenamount = objInfo.mttc;
         } else if (
-          objInfo.refs == "ASSIST-003" ||
-          objInfo.assistance == "ASSISTANCE ZEN"
+          objInfo.refs === "ASSIST-003" ||
+          objInfo.assistance === "ASSISTANCE ZEN"
         ) {
           // "ASSISTANCE ZEN")
           temptotalValueAssitance.totalZen = this.hideZenBbtn(dmcValue);
           temptotalValueAssitance.totalZenamount = objInfo.mttc;
         } else if (
-          objInfo.refs == "ASSIST-004" ||
-          objInfo.assistance == "ASSISTANCE RELAX"
+          objInfo.refs === "ASSIST-004" ||
+          objInfo.assistance === "ASSISTANCE RELAX"
         ) {
           //"ASSISTANCE RELAX")
           temptotalValueAssitance.totalRelax = true;
@@ -542,95 +615,95 @@ export class NonlifeQuoteCalcAutoService {
       totalSDAcesChecked: false,
     };
 
-    if (formules.garanties.length != 0) {
+    if (formules.garanties.length !== 0) {
       for (const objInfo of formules.garanties) {
-        if (objInfo.refs == "G-001") {
+        if (objInfo.refs === "G-001") {
           //"RESPONSABILITÉ CIVILE"
           tempTotalValuseformules.totalPublicLiabalityVisible = true;
           tempTotalValuseformules.totalPublicLiabality = objInfo.mttc;
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalPublicLiabalityobligatoire = true;
           }
           tempTotalValuseformules.totalPublicLiabalityChecked =
             tempTotalValuseformules.totalPublicLiabalityobligatoire;
-        } else if (objInfo.refs == "G-002") {
+        } else if (objInfo.refs === "G-002") {
           //"DÉFENSE ET RECOURS"
           tempTotalValuseformules.totalDefenceVisible = true;
           tempTotalValuseformules.totalDefence = objInfo.mttc;
 
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalDefenceobligatoire = true;
           }
           tempTotalValuseformules.totalDefenceChecked =
             tempTotalValuseformules.totalDefenceobligatoire;
-        } else if (objInfo.refs == "G-003") {
+        } else if (objInfo.refs === "G-003") {
           tempTotalValuseformules.totalAnticipatedAppealVisible = true;
           tempTotalValuseformules.totalAnticipatedAppeal = objInfo.mttc;
 
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalAnticipatedAppealobligatoire = true;
           }
           tempTotalValuseformules.totalAnticipatedAppealChecked =
             tempTotalValuseformules.totalAnticipatedAppealobligatoire;
-        } else if (objInfo.refs == "G-007") {
+        } else if (objInfo.refs === "G-007") {
           // "VOL(VOL + VOL À MAIN ARMÉE)"
           tempTotalValuseformules.totalTheftVisible = true;
           tempTotalValuseformules.totalTheft = objInfo.mttc;
 
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalTheftobligatoire = true;
           }
           tempTotalValuseformules.totalTheftChecked =
             tempTotalValuseformules.totalTheftobligatoire;
-        } else if (objInfo.refs == "G-008") {
+        } else if (objInfo.refs === "G-008") {
           //"INCENDIE"
           tempTotalValuseformules.totalFireVisible = true;
           tempTotalValuseformules.totalFire = objInfo.mttc;
 
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalFireobligatoire = true;
           }
           tempTotalValuseformules.totalFireChecked =
             tempTotalValuseformules.totalFireobligatoire;
-        } else if (objInfo.refs == "G-005") {
+        } else if (objInfo.refs === "G-005") {
           // "BRIS DE GLACES"
           tempTotalValuseformules.totalBrokenGlassVisible = true;
           tempTotalValuseformules.totalBrokenGlass = objInfo.mttc;
 
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalBrokenGlassobligatoire = true;
           }
           tempTotalValuseformules.totalBrokenGlassChecked =
             tempTotalValuseformules.totalBrokenGlassobligatoire;
-        } else if (objInfo.refs == "G-009") {
+        } else if (objInfo.refs === "G-009") {
           // "DOMMAGES TOUS ACCIDENTS"
           tempTotalValuseformules.totalDamageAccidentVisible = true;
           tempTotalValuseformules.totalDamageAccident = objInfo.mttc;
 
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalDamageAccidentobligatoire = true;
           }
           tempTotalValuseformules.totalDamageAccidentChecked =
             tempTotalValuseformules.totalDamageAccidentobligatoire;
-        } else if (objInfo.refs == "G-004") {
+        } else if (objInfo.refs === "G-004") {
           // "AFP JUMELÉE"
           tempTotalValuseformules.totalAFPVisible = true;
           tempTotalValuseformules.totalAFP = objInfo.mttc;
 
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalAFPobligatoire = true;
           }
           tempTotalValuseformules.totalAFPChecked =
             tempTotalValuseformules.totalAFPobligatoire;
-        } else if (objInfo.refs == "G-006") {
+        } else if (objInfo.refs === "G-006") {
           // "VOL ACCESSOIRES SD"
           tempTotalValuseformules.totalSDAcesVisible = true;
           tempTotalValuseformules.totalSDAces = objInfo.mttc;
-          if (objInfo.obligatoire == 1) {
+          if (objInfo.obligatoire === 1) {
             tempTotalValuseformules.totalSDAcesobligatoire = true;
+            tempTotalValuseformules.totalSDAcesChecked =
+              tempTotalValuseformules.totalSDAcesobligatoire;
           }
-          tempTotalValuseformules.totalSDAcesChecked =
-            tempTotalValuseformules.totalSDAcesobligatoire;
         }
       }
     }

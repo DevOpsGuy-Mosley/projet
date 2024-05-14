@@ -119,6 +119,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     annexeQuotationMotor: this.infoQuotationMotor,
     offer: this.offerMotor,
     accessory: [],
+    garantie2roues: [],
   };
 
   formulesMotorSimpleThirdParty: FormulesMotor = {
@@ -343,11 +344,9 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
   onView() {
     this.autoCalculation = this.QuoteCalcAutoService.autoCalculation;
-    console.log("this.autoCalculation", this.autoCalculation);
-    console.log("this.QuoteCalcAutoService", this.QuoteCalcAutoService);
     if (this.QuoteCalcAutoService?.autoCalculation) {
       this.underwriterMotor = this.QuoteCalcAutoService.getAutoQuoteCalc();
-      console.log("this.underwriterMotor", this.underwriterMotor);
+      console.log("underwriterMotor", this.underwriterMotor);
       this.QuoteCalcAutoService.setAutoQuoteCalcFormulaValues();
       this.bAllriskVisble = this.QuoteCalcAutoService?.bAllrisk;
       this.bSimpleThirdpartyVisble =
@@ -414,13 +413,23 @@ export class QuoteGetquoteAutoViewquoteComponent {
       }
       this.slctedAssitanceRadioBtn = "1";
     } else {
+      const motorCycleQuoteCalc =
+        this.QuoteCalcAutoService.getMotorCycleQuoteCalc();
       this.TotalValuseSlected =
-        this.QuoteCalcAutoService.setmotorcycleGranties();
+        this.QuoteCalcAutoService.setmotorcycleGranties(motorCycleQuoteCalc);
       this.totalAmount =
         this.QuoteCalcAutoService?.motorcyclequotation?.premiumTotalPayer;
       this.currentPremiumTotalPayer =
         this.QuoteCalcAutoService?.motorcyclequotation?.premiumTotalPayer;
+      console.log("motorCycleQuoteCalc", motorCycleQuoteCalc);
+      console.log("TotalValuseSlected else", this.TotalValuseSlected);
+      console.log("totalAmount else", this.totalAmount);
+      console.log(
+        "currentPremiumTotalPayer else",
+        this.currentPremiumTotalPayer,
+      );
     }
+    console.log(" this.TotalValuseSlected all", this.TotalValuseSlected);
     this.currentAddedAcessoryAmount = 0;
   }
 
@@ -503,11 +512,13 @@ export class QuoteGetquoteAutoViewquoteComponent {
     }
     this.CalculateTotalAmount();
   }
+
   CalculateTotalAmount() {
     const Garanty = this.CalculateTotalGaranty();
     const Assitance = this.CalculateTotalAssitance();
     this.totalAmount = Garanty + Assitance;
   }
+
   CalculateTotalAssitance() {
     if (
       this.asstandEqSelected.asstnceSelectedType === MotorAssistanceType.Oxygen
@@ -525,36 +536,77 @@ export class QuoteGetquoteAutoViewquoteComponent {
       return this.totalValueAssitance.totalRescueamount;
     }
   }
+
   chckBoxFireChange(event: { checked: boolean }) {
     this.garantiesSelected.fire = event.checked;
     this.CalculateTotalAmount();
   }
+
   chckTheftChange(event: { checked: boolean }) {
     this.garantiesSelected.theft = event.checked;
     this.CalculateTotalAmount();
   }
+
   chckDamageAccidentChange(event: { checked: boolean }) {
     this.garantiesSelected.damageFromAccidents = event.checked;
     this.CalculateTotalAmount();
   }
+
   chckBrokenGlassChange(event: { checked: boolean }) {
     this.garantiesSelected.brokenGlass = event.checked;
     this.CalculateTotalAmount();
   }
+
   chckAnticipatedAppealChange(event: { checked: boolean }) {
     this.garantiesSelected.anticipatedAppeal = event.checked;
     this.CalculateTotalAmount();
   }
+
   chckAFPChange(event: { checked: boolean }) {
     this.garantiesSelected.aFPTwin = event.checked;
     this.CalculateTotalAmount();
   }
+
   chckSDAcesoChange(event: { checked: boolean }) {
     this.garantiesSelected.sDAccessoryFlight = event.checked;
     this.CalculateTotalAmount();
   }
+
   CalculateTotalGaranty() {
     let totalAmount = this.currentPremiumTotalPayer;
+
+    if (this.garantiesSelected.anticipatedAppeal) {
+      totalAmount =
+        totalAmount + this.TotalValuseSlected.totalAnticipatedAppeal;
+    }
+
+    if (this.garantiesSelected.brokenGlass) {
+      totalAmount = totalAmount + this.TotalValuseSlected.totalBrokenGlass;
+    }
+
+    if (this.garantiesSelected.fire) {
+      totalAmount = totalAmount + this.TotalValuseSlected.totalFire;
+    }
+
+    if (this.garantiesSelected.theft) {
+      totalAmount = totalAmount + this.TotalValuseSlected.totalTheft;
+    }
+
+    if (this.garantiesSelected.damageFromAccidents) {
+      totalAmount = totalAmount + this.TotalValuseSlected.totalDamageAccident;
+    }
+
+    if (this.garantiesSelected.theft) {
+      totalAmount = totalAmount + this.TotalValuseSlected.totalTheft;
+    }
+
+    if (this.garantiesSelected.aFPTwin) {
+      totalAmount = totalAmount + this.TotalValuseSlected.totalAFP;
+    }
+
+    if (this.garantiesSelected.sDAccessoryFlight) {
+      totalAmount = totalAmount + this.TotalValuseSlected.totalSDAces;
+    }
 
     if (
       this.TotalValuseSlected.totalFireChecked === true &&
@@ -599,8 +651,10 @@ export class QuoteGetquoteAutoViewquoteComponent {
     ) {
       totalAmount = totalAmount + this.TotalValuseSlected.totalSDAces;
     }
-    if (totalAmount != this.currentPremiumTotalPayer) {
+
+    if (totalAmount !== this.currentPremiumTotalPayer) {
       const AddedAcessoryAmount = this.getAcessorys(totalAmount);
+
       totalAmount = totalAmount + AddedAcessoryAmount;
     }
     return totalAmount;

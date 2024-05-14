@@ -88,6 +88,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     annexeQuotationMotor: this.annexeQuotationMotor,
     offer: this.offer,
     accessory: [],
+    garantie2roues: [],
   };
   MotorcycleGuaranteeSelected: Motorcyclequotation = {
     garantie2roues: [],

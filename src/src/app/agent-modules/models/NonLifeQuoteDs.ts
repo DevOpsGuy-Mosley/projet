@@ -95,6 +95,7 @@ export class CalcInputsMotor {
   customerEmail: string;
   inputsMotor: InputsMotor = {
     profession: "",
+    email: "",
     energie: "",
     motorPower: "",
     legalQuality: "",
@@ -115,6 +116,7 @@ export interface InputsMotor {
   energie: string;
   motorPower: string;
   legalQuality: string;
+  email?: string;
   dmc: string;
   valeurNeuve: number;
   valeurVenale: number;
@@ -157,6 +159,7 @@ export interface UnderwriterMotor {
   annexeQuotationMotor: InfoQuotationMotor;
   offer: OfferMotor;
   accessory: MotorAccessory[];
+  garantie2roues?: WarrantyMotor[];
 }
 export enum MotorType {
   PHYSIQUE,

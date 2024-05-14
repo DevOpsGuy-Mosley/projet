@@ -120,8 +120,6 @@ export class QuoteGetquoteAutoStepperComponent
       autoSubscriptionForms: this.fb.group({
         ownershipFormControl: ["", Validators.required],
         insuredFormControl: [""],
-        inssinceFormControl: [""],
-        accdntFormControl: [""],
         genderFormControl: ["", Validators.required],
         employmentFormControl: ["", Validators.required],
         fuelFormControl: [""],
@@ -129,10 +127,13 @@ export class QuoteGetquoteAutoStepperComponent
         firstuseFormControl: [""],
         noseatFormControl: [""],
         effdateFormControl: ["", Validators.required],
-        contlengthFormControl: ["10"],
+        contlengthFormControl: ["10", Validators.required],
         newvalFormControl: [""],
         marktvalFormControl: [""],
         cubcapFormControl: [""],
+
+        inssinceFormControl: [""],
+        accdntFormControl: [""],
       }),
 
       autoViewquoteForms: this.fb.group({

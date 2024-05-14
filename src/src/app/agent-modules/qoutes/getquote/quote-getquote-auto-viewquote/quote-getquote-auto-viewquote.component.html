@@ -165,7 +165,11 @@
 <div
   class="row m-0 flex-fill"
   style="background-color: transparent"
-  *ngIf="this.autoCalculation">
+  *ngIf="
+    this.autoCalculation &&
+    (totalValuseVechleoptions.replacevehicle ||
+      totalValuseVechleoptions.ConventionalValue)
+  ">
   <h5 class="header">{{ "opt" | translate }}</h5>
   <section class="example-section">
     <mat-checkbox
