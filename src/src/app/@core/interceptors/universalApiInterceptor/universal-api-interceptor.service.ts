@@ -87,8 +87,8 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     const statusHandlers: Record<number, (error: HttpErrorResponse) => void> = {
       401: (error) => this.handle401(error),
       // 403: (error) => this.handle403(error),
-      500: (error) => this.handle500(error),
-      504: (error) => this.handle504(error),
+      // 500: (error) => this.handle500(error),
+      // 504: (error) => this.handle504(error),
     };
 
     return source.pipe(
