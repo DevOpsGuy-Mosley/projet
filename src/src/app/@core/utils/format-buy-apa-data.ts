@@ -22,7 +22,6 @@ export function formatBuyApaData({
     personalInfoForms,
     beneficiaryInfoForms,
   } = newFormsValues;
-
   const { apaquoteValuesObj } = viewQuoteResp;
   const buypolicyDocuments: BuypolicyDocuments = {
     files: [
@@ -32,7 +31,8 @@ export function formatBuyApaData({
     sign: buySummaryForms.sign,
   };
 
-  const amount = Number(paySummaryForms.amtFormControl);
+  const amount = Number(paySummaryForms.amtFormControl.replace(/\s/g, ""));
+
   const paymentValue = {
     paymentID: paySummaryForms.reeciptidFormControl ?? "",
     amount: amount,

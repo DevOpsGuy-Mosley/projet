@@ -109,10 +109,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
 
     this.viewLifeQuotesReq.customerid = this.customrId.toString();
     this.viewLifeQuotesReq.quoteid = this.quoteid.toString();
-    console.log(
-      "paySummaryForms?.paymentmethod",
-      paySummaryForms?.paymentmethodFormControl,
-    );
+
     if (isOnLinePayment(paySummaryForms?.paymentmethodFormControl)) {
       const apaPaymenrData = formatBuyApaData({
         newFormsValues: this.quoteApaSteperForms?.value,
@@ -125,8 +122,8 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
           paymentMethod.value === paySummaryForms.paymentmethodFormControl,
       );
       this.quoteBuyServiceService.sycapayPaymentValueFrmForms = {
-        totamt: paySummaryForms.totamtFormControl,
-        montant: paySummaryForms.amtFormControl,
+        totamt: paySummaryForms.totamtFormControl.replace(/\s/g, ""),
+        montant: paySummaryForms.amtFormControl.replace(/\s/g, ""),
         quoteId: this.quoteid,
         customerID: this.customerResp.customerdetails.customerID,
         telephone: paySummaryForms.phoneNoFormControl,
@@ -136,7 +133,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
         productname: paySummaryForms.offernameFormControl,
         paymentMethodType: paymentType.type as number,
         operatorfee: 0,
-        membershipFee: paySummaryForms.memfeeFormControl,
+        membershipFee: paySummaryForms.memfeeFormControl.replace(/\s/g, ""),
         productType: 3,
       };
 
