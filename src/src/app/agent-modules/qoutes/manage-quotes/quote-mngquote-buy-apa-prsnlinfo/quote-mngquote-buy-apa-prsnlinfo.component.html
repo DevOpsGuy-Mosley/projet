@@ -115,6 +115,7 @@
       </mat-toolbar>
       <input
         type="file"
+        accept="image/*"
         #uploadRectoControl
         id="fileControlInput"
         (change)="onChange($event, 'recto')" />
@@ -131,6 +132,7 @@
       </mat-toolbar>
       <input
         type="file"
+        accept="image/*"
         #uploadVersoControl
         id="fileControlInput"
         (change)="onChange($event, 'verso')" />
