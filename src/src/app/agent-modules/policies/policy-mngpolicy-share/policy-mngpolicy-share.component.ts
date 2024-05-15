@@ -1,6 +1,8 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -29,8 +31,11 @@ export class PolicyMngpolicyShareComponent implements OnInit {
     private formBuilder: FormBuilder,
     @Inject(MAT_DIALOG_DATA) public data: { contractNumber: string },
     public dialogRef: MatDialogRef<unknown>,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.handleShareForms();
+    translateCalendar(this._locale, this._adapter);
   }
 
   ngOnInit() {

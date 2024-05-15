@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MessageService } from "primeng/api";
 import { ProfilePolicyResp } from "../models/AgentPoliciesDS";
@@ -17,6 +17,8 @@ import {
 } from "../models/InfoServiceDS";
 import { AgentpoliciesServiceService } from "../services/agentpolicies-service.service";
 import { InfoserviceServiceService } from "../services/infoservice-service.service";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-claim-mngclaim-int-life",
@@ -137,7 +139,11 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
     private agentpoliciesservice: AgentpoliciesServiceService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     const bankddndtls = sessionStorage.getItem("bankddndtls");

@@ -1,5 +1,5 @@
 import { DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { PolicyMngpolicyViewlifesubsMdfyBankComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-bank/policy-mngpolicy-viewlifesubs-mdfy-bank.component";
@@ -16,6 +16,8 @@ import {
 import { Gender, IDCardType } from "&app/agent-modules/models/commonDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-policy-mngpolicy-viewlifeins",
@@ -102,7 +104,11 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnInit {
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
     private agentpoliciesservice: AgentpoliciesServiceService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     if (this.agentpoliciesservice.getCustomerPolicyDetails()) {

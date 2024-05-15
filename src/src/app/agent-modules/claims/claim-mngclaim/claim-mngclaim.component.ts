@@ -1,5 +1,5 @@
 import { DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
@@ -10,6 +10,8 @@ import {
 } from "../../models/InfoServiceDS";
 import { InfoserviceServiceService } from "../../services/infoservice-service.service";
 import { PATH_CLAIMS } from "&app/@core/utils";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-claim-mngclaim",
@@ -38,7 +40,11 @@ export class ClaimMngclaimComponent implements OnInit {
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
     private formbuilder: FormBuilder,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.maxDate = new Date();

@@ -1,5 +1,5 @@
 import { DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
@@ -13,6 +13,8 @@ import {
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { UserModule } from "&app/@shares";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-cstmzone-cstmqueries",
@@ -42,7 +44,11 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
     private queryServiceService: QueryServiceService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit(): void {
     this.maxDate = new Date();

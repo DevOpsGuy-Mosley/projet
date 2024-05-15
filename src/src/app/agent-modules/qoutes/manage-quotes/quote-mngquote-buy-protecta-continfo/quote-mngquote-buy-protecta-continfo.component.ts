@@ -1,6 +1,8 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { DatePipe } from "@angular/common";
-import { Component, Input } from "@angular/core";
+import { Component, Inject, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-mngquote-buy-protecta-continfo",
@@ -13,7 +15,13 @@ export class QuoteMngquoteBuyProtectaContinfoComponent {
 
   @Input() quoteManagerSteperForms: FormGroup;
 
-  constructor(private datepipe: DatePipe) {}
+  constructor(
+    private datepipe: DatePipe,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   dueDateSelection(effectiveDate: string) {
     this.effectiveDate = effectiveDate;

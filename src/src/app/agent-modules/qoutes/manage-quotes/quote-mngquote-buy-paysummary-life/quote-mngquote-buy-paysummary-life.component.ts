@@ -2,11 +2,12 @@ import { DatePipe } from "@angular/common";
 import {
   AfterViewInit,
   Component,
+  Inject,
   Input,
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 import { CustomerResp } from "&app/agent-modules/models/CustomerDS";
 import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
@@ -19,6 +20,7 @@ import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strategy";
 import { formatSecapaycontentPensionData } from "&app/@core/utils/format-life-souscription-data";
 import { ActivatedRoute } from "@angular/router";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary-life",
@@ -36,19 +38,24 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
   date: Date;
   minDate: Date;
   quoteSelectedId = "";
+
   constructor(
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private dateAdapter: DateAdapter<Date>,
     private paymentContext: PaymentContext,
     private route: ActivatedRoute,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    this.dateAdapter.setLocale("en-GB");
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngAfterViewInit() {
     this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
 
     setTimeout(() => {
-      this.dateAdapter.setLocale("en-GB");
       this.date = new Date();
 
       this.minDate = new Date();

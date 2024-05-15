@@ -1,11 +1,13 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import {
   BasicAutoClaimInfo,
   SubmitAutoClaimInfo,
   SubmitClaimInfoResp,
 } from "&app/agent-modules/models/InfoServiceDS";
 import { DatePipe } from "@angular/common";
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, Inject, OnInit, Output } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-claim-mngclaim-int-autopsnl",
@@ -73,7 +75,11 @@ export class ClaimMngclaimIntAutopsnlComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private datepipe: DatePipe,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit(): void {
     this.myFormClaimInitClaimActivePerson

@@ -29,6 +29,7 @@ import { ProductBrochureShareComponent } from "./product-brochure-share/product-
 import { ProductBrochureComponent } from "./product-brochure/product-brochure.component";
 import { ProductsComponent } from "./products.component";
 import { TranslationService } from "&app/@core/utils";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @NgModule({
   declarations: [
@@ -66,6 +67,10 @@ import { TranslationService } from "&app/@core/utils";
       },
     }),
   ],
-  providers: [CurrencyPipe, TranslationService],
+  providers: [
+    CurrencyPipe,
+    TranslationService,
+    { provide: MAT_DATE_LOCALE, useValue: "fr" },
+  ],
 })
 export class ProductsModule {}

@@ -30,6 +30,7 @@ import { PATH_QUOTES } from "&app/@core/utils";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-quote-getquote-apa-subscription",
@@ -114,12 +115,9 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
-    this._locale = "fr";
-    this._adapter.setLocale(this._locale);
+    translateCalendar(this._locale, this._adapter);
   }
   ngAfterViewInit(): void {
-    this._locale = "fr";
-    this._adapter.setLocale(this._locale);
     this.agentDtls = this.userService?.getUserInfos();
     this.minDate = new Date();
     this.minDate.setDate(this.minDate?.getDate() + 1);

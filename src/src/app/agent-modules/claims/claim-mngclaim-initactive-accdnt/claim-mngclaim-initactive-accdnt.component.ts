@@ -1,8 +1,10 @@
-import { Component } from "@angular/core";
+import { Component, Inject } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { ClaimMngclaimInitactiveAccdntAddinjuredComponent } from "../claim-mngclaim-initactive-accdnt-addinjured/claim-mngclaim-initactive-accdnt-addinjured.component";
 import { ClaimMngclaimInitactiveAccdntAddphotosComponent } from "../claim-mngclaim-initactive-accdnt-addphotos/claim-mngclaim-initactive-accdnt-addphotos.component";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-claim-mngclaim-initactive-accdnt",
@@ -22,7 +24,11 @@ export class ClaimMngclaimInitactiveAccdntComponent {
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   onAddInjured() {
     this.dialog.open(ClaimMngclaimInitactiveAccdntAddinjuredComponent);

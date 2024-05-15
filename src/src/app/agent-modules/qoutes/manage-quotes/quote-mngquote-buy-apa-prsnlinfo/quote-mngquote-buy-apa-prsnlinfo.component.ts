@@ -1,3 +1,4 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { IDENTITY_DOCUMENTS } from "&app/@shares/constants";
 import { SelectValues } from "&app/agent-modules/models";
 import { DocType } from "&app/agent-modules/models/InfoServiceDS";
@@ -7,11 +8,13 @@ import {
   AfterViewInit,
   Component,
   EventEmitter,
+  Inject,
   Input,
   Output,
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-mngquote-buy-apa-prsnlinfo",
@@ -38,6 +41,13 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements AfterViewInit {
   maxDate: Date;
 
   identityDocuments: SelectValues[] = IDENTITY_DOCUMENTS;
+
+  constructor(
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngAfterViewInit() {
     setTimeout(() => {

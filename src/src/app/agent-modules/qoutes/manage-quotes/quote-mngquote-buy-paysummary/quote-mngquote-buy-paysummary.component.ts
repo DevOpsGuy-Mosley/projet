@@ -1,11 +1,12 @@
 import {
   AfterViewInit,
   Component,
+  Inject,
   Input,
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
 import {
@@ -31,6 +32,7 @@ import { BuyPolicyContractAPAStrategy } from "&app/@core/utils/buy-policy-contra
 import { SecapayApaPaymentStrategy } from "&app/@core/utils/secapay-apa-payments-strategy";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
 import { ActivatedRoute } from "@angular/router";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary",
@@ -73,8 +75,11 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
     private paymentContext: PaymentContext,
     private encryptionService: EncryptionService,
     private route: ActivatedRoute,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.dateAdapter.setLocale("en-GB");
+    translateCalendar(this._locale, this._adapter);
   }
 
   ngAfterViewInit() {
@@ -83,7 +88,6 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
     this.customrId = sessionStorage.getItem("custmrid") || "";
     this.quoteid = sessionStorage.getItem("quotid") || "";
     this.handleSetMinDAte();
-    console.log("viewapaQuoteResp", this.viewapaQuoteResp);
   }
 
   handleSetMinDAte() {

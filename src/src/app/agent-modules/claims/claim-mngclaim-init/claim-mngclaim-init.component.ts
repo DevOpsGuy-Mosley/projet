@@ -1,5 +1,6 @@
-import { Component } from "@angular/core";
+import { Component, Inject } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-claim-mngclaim-init",
@@ -28,7 +29,11 @@ export class ClaimMngclaimInitComponent {
     reasonFormControl: new FormControl("", [Validators.required]),
   });
 
-  constructor(private formBuilder: FormBuilder) {}
+  constructor(
+    private formBuilder: FormBuilder,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {}
 
   onChangeIDDoc(event: Event) {
     const target = event.target as HTMLInputElement;

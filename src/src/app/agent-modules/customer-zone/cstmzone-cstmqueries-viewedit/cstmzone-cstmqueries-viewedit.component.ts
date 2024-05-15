@@ -1,5 +1,7 @@
-import { Component } from "@angular/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { Component, Inject } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -24,5 +26,9 @@ export class CstmzoneCstmqueriesVieweditComponent {
   constructor(
     public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 }

@@ -1,7 +1,13 @@
 import { DatePipe } from "@angular/common";
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import {
+  Component,
+  Inject,
+  Input,
+  OnInit,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 import {
   CustomerReq,
@@ -35,6 +41,7 @@ import { BuyPolicyContractLifeStrategy } from "&app/@core/utils/buy-policy-contr
 import { formatSycapayProtectatLifeQuote } from "&app/@core/utils/format-sycapay-protectat-life-quote";
 import { formatProtectatPaymetData } from "&app/@core/utils/format-Protectat-paymet-data";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-quote-mngquote-buy-protecta-paysumary",
@@ -159,8 +166,11 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
     private paymentContext: PaymentContext,
     private userService: UserService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.dateAdapter.setLocale("en-GB");
+    translateCalendar(this._locale, this._adapter);
   }
 
   ngOnInit() {

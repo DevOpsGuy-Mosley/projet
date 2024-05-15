@@ -55,6 +55,7 @@ import { PolicyMngpolicyViewsummaryComponent } from "./policy-mngpolicy-viewsumm
 import { PolicyMngpolicyViewvhclModifyComponent } from "./policy-mngpolicy-viewvhcl-modify/policy-mngpolicy-viewvhcl-modify.component";
 import { PolicyMngpolicyViewvhclComponent } from "./policy-mngpolicy-viewvhcl/policy-mngpolicy-viewvhcl.component";
 import { PolicyValidateOtpPopupComponent } from "./policy-validate-otp-popup/policy-validate-otp-popup.component";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @NgModule({
   declarations: [
@@ -125,6 +126,6 @@ import { PolicyValidateOtpPopupComponent } from "./policy-validate-otp-popup/pol
       },
     }),
   ],
-  providers: [TranslationService],
+  providers: [TranslationService, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
 })
 export class PoliciesModule {}

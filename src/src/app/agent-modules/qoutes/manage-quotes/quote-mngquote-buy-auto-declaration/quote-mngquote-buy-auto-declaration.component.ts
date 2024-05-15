@@ -1,6 +1,8 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -26,7 +28,11 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
     private quoteservice: QuoteBuyServiceService,
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.customerName = sessionStorage.getItem("custmrname") || "";

@@ -2,6 +2,7 @@ import { FormattedDateService } from "&app/@core/services/get-formatted-date.ser
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { getDateFormatString } from "&app/@core/utils/format-date";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { UserModule } from "&app/@shares";
 import { CstmzoneCustomerdtlsAddcustComponent } from "&app/agent-modules/customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
@@ -37,7 +38,9 @@ export class EditLeadToCustomerComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: { email: string },
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
-  ) {}
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit(): void {
     this.currentUser = this.userService.getUserInfos();

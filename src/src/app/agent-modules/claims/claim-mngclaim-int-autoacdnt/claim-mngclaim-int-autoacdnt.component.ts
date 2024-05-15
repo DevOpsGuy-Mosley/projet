@@ -1,5 +1,5 @@
 import { DatePipe } from "@angular/common";
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, Inject, OnInit, Output } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { ClaimMngclaimIntAutoacdntAddinjuredComponent } from "../claim-mngclaim-int-autoacdnt-addinjured/claim-mngclaim-int-autoacdnt-addinjured.component";
@@ -10,6 +10,8 @@ import {
   DocType,
 } from "&app/agent-modules/models/InfoServiceDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-claim-mngclaim-int-autoacdnt",
@@ -97,7 +99,11 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
     private datepipe: DatePipe,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.myFormClaimInitClaimActiveAccident

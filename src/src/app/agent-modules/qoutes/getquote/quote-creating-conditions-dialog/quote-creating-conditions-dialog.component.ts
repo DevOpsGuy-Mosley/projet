@@ -1,5 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { CustomerShareService } from "&app/@shares";
 // import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
 import { CustomerInfos, UserModule } from "&app/@shares/models/user-modules";
@@ -10,7 +11,8 @@ import {
 import { LeadsModels } from "&app/agent-modules/models/LeadsDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { Subject, takeUntil } from "rxjs";
@@ -55,7 +57,11 @@ export class QuoteCreatingConditionsDialogComponent
     private customerShareService: CustomerShareService,
     public dialogRef: MatDialogRef<QuoteCreatingConditionsDialogComponent>,
     private translationService: TranslationService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.translationService.handleTranslation();

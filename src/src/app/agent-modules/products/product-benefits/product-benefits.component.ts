@@ -1,8 +1,16 @@
 import { filterProducts } from "&app/@core/utils/filter-products";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { ProductName, ProductsItem } from "&app/agent-modules/models";
 import { ProductsService } from "&app/agent-modules/services/products.service";
-import { Component, OnDestroy, OnInit, TrackByFunction } from "@angular/core";
+import {
+  Component,
+  Inject,
+  OnDestroy,
+  OnInit,
+  TrackByFunction,
+} from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { Subject, takeUntil } from "rxjs";
 
 @Component({
@@ -32,7 +40,11 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
   constructor(
     private formBuilder: FormBuilder,
     private productsService: ProductsService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.getProducts();

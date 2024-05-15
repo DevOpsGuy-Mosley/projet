@@ -26,6 +26,7 @@ import { TableModule } from "primeng/table";
 import { AgentCornerRoutingModule } from "../agent-corner/agent-corner-routing.module";
 import { CustomerZoneRoutingModule } from "../customer-zone/customer-zone-routing.module";
 import { ClaimMngclaimIntAutostprComponent } from "../claim-mngclaim-int-autostpr/claim-mngclaim-int-autostpr.component";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @NgModule({
   declarations: [
@@ -69,6 +70,6 @@ import { ClaimMngclaimIntAutostprComponent } from "../claim-mngclaim-int-autostp
     ClaimMngclaimIntAutopsnlComponent,
     ClaimMngclaimIntAutoacdntAddinjuredComponent,
   ],
-  providers: [TranslationService],
+  providers: [TranslationService, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
 })
 export class ClaimsModule {}

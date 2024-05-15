@@ -1,4 +1,10 @@
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import {
+  Component,
+  Inject,
+  Input,
+  OnInit,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyAutoDeclarationComponent } from "../quote-mngquote-buy-auto-declaration/quote-mngquote-buy-auto-declaration.component";
@@ -28,6 +34,8 @@ import { InfoserviceServiceService } from "&app/agent-modules/services/infoservi
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-vhclinfo",
@@ -178,7 +186,11 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     private quoteBuyService: QuoteBuyServiceService,
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();

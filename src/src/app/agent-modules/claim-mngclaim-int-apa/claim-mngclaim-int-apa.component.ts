@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MessageService } from "primeng/api";
 import {
@@ -8,6 +8,8 @@ import {
   SubmitClaimInfoResp,
 } from "../models/InfoServiceDS";
 import { InfoserviceServiceService } from "../services/infoservice-service.service";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-claim-mngclaim-int-apa",
@@ -74,7 +76,11 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
     private formBuilder: FormBuilder,
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.myFormAPAClaim

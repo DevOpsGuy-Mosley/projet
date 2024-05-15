@@ -1,3 +1,4 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
   BeneficaryDetailsInfo,
@@ -7,8 +8,9 @@ import {
 } from "&app/agent-modules/models/PolicyUpate";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -69,7 +71,11 @@ export class PolicyMngpolicyViewlifebenfEditpopupComponent implements OnInit {
     public dialogRef: MatDialogRef<unknown>,
     private agentpolicyservice: AgentpoliciesServiceService,
     private datepipe: DatePipe,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.firstname = this.agentpolicyservice.getEditFirstName();

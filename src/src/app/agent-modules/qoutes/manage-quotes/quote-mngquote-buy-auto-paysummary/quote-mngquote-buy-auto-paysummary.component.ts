@@ -1,11 +1,12 @@
 import {
   AfterViewInit,
   Component,
+  Inject,
   Input,
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 
 import { QuoteMngquoteBuySuccessmsgComponent } from "../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
@@ -44,6 +45,7 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
 import { SecapayPaymentAutoStrategy } from "&app/@core/utils/secapay-payment-auto-strategy";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
 import { ActivatedRoute } from "@angular/router";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",
@@ -205,8 +207,11 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     private datePipeTransformService: DatePipeTransformService,
     private paymentContext: PaymentContext,
     private encryptionService: EncryptionService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.dateAdapter.setLocale("en-GB");
+    translateCalendar(this._locale, this._adapter);
   }
 
   ngAfterViewInit(): void {

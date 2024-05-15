@@ -1,7 +1,7 @@
 import { DatePipe } from "@angular/common";
-import { Component, TrackByFunction } from "@angular/core";
+import { Component, Inject, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 import {
@@ -101,6 +101,8 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     public dialogRef: MatDialogRef<unknown>,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.handleBenefiaryForms();
     this.dateAdapter.setLocale("en-GB");

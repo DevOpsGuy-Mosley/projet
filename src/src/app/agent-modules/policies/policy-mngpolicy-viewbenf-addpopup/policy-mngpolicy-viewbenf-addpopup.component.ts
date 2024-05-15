@@ -1,3 +1,4 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import {
   BeneficaryDetailsInfo,
   BeneficaryChangeInfo,
@@ -5,9 +6,9 @@ import {
   EditAPAContractRequestInfo,
 } from "&app/agent-modules/models/PolicyUpate";
 import { DatePipe } from "@angular/common";
-import { Component } from "@angular/core";
+import { Component, Inject } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -64,8 +65,11 @@ export class PolicyMngpolicyViewbenfAddpopupComponent {
     public dialogRef: MatDialogRef<unknown>,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.dateAdapter.setLocale("en-GB");
+    translateCalendar(this._locale, this._adapter);
   }
 
   OnCancel() {

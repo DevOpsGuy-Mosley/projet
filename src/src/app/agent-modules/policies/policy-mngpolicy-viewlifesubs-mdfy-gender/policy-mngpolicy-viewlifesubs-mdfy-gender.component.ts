@@ -1,6 +1,8 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
-import { Component } from "@angular/core";
+import { Component, Inject } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -19,7 +21,11 @@ export class PolicyMngpolicyViewlifesubsMdfyGenderComponent {
     private formBuilder: FormBuilder,
     private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   btnCancel() {
     this.dialog.close(PolicyMngpolicyViewlifesubsMdfyGenderComponent);

@@ -1,4 +1,5 @@
 import { UserService } from "&app/@core/services/user-service";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { UserModule } from "&app/@shares";
 import {
   DMWProductCatalog,
@@ -12,8 +13,9 @@ import {
 } from "&app/agent-modules/models/PunctualpayDS";
 import { ProductdetailsServiceService } from "&app/agent-modules/services/productdetails-service.service";
 import { PunctualpayServiceService } from "&app/agent-modules/services/punctualpay-service.service";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { Router } from "@angular/router";
 
 @Component({
@@ -68,7 +70,11 @@ export class PunctualpaySearchComponent implements OnInit {
     private punctualservice: PunctualpayServiceService,
     private userService: UserService,
     private productdetailsServiceService: ProductdetailsServiceService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.handleFGpunctualPaySearch();

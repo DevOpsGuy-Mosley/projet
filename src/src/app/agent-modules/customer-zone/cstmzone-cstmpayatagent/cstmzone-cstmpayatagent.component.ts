@@ -1,7 +1,7 @@
 import { DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
 import { CstmzoneCstmpayatagentOtpComponent } from "../cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component";
@@ -16,6 +16,7 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-cstmzone-cstmpayatagent",
@@ -74,8 +75,11 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.dateAdapter.setLocale("en-GB");
+    translateCalendar(this._locale, this._adapter);
   }
 
   ngOnInit(): void {

@@ -1,5 +1,6 @@
 import { formatMount } from "&app/@core/utils/formatMount";
 import { handleMedicalExpensesCaculate } from "&app/@core/utils/handleMedicalExpensesCaculate";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import {
   ApaQuoteCalcReq,
   ApaQuoteCalcResp,
@@ -11,10 +12,12 @@ import {
   AfterViewInit,
   Component,
   EventEmitter,
+  Inject,
   Input,
   Output,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-mngquote-buy-apa-contdtls",
@@ -30,6 +33,13 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements AfterViewInit {
 
   apaQuoteCalcReq: ApaQuoteCalcReq;
   apaQuoteCalcResp: ApaQuoteCalcResp;
+
+  constructor(
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngAfterViewInit(): void {
     setTimeout(() => {

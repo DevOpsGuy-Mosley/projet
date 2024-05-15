@@ -1,9 +1,11 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import { PolicyPeriodicity } from "&app/agent-modules/models/commonDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { CurrencyPipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -32,7 +34,11 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
     private dialog: MatDialogRef<unknown>,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private currencypipe: CurrencyPipe,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.profilePolicyResp =

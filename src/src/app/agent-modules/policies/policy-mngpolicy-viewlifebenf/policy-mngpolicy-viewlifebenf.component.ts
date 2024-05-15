@@ -1,6 +1,7 @@
 import {
   Component,
   EventEmitter,
+  Inject,
   OnDestroy,
   OnInit,
   Output,
@@ -23,6 +24,8 @@ import {
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({
   selector: "app-policy-mngpolicy-viewlifebenf",
@@ -104,7 +107,11 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
     private agentpoliciesservice: AgentpoliciesServiceService,
     private dialog: MatDialog,
     private updateservice: PolicyUpdateServiceService,
-  ) {}
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngOnInit() {
     this.handleProfilePolicies();

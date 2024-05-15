@@ -1,6 +1,8 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { HealthResponse } from "&app/agent-modules/models/subscriptionDS";
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { Component, EventEmitter, Inject, Input, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-mngquote-buy-protecta-medicdtls",
@@ -18,6 +20,13 @@ export class QuoteMngquoteBuyProtectaMedicdtlsComponent {
   arhealthresp: HealthResponse[] = [];
 
   @Input() quoteManagerSteperForms: FormGroup;
+
+  constructor(
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ddnQuestionAnswer(answer: string, questioncode: string) {
     const temphealthresp: HealthResponse = {

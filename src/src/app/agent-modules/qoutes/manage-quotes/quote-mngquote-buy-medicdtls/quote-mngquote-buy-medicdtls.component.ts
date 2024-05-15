@@ -1,6 +1,8 @@
+import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { HealthResponse } from "&app/agent-modules/models/subscriptionDS";
-import { AfterViewInit, Component, Input } from "@angular/core";
+import { AfterViewInit, Component, Inject, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-quote-mngquote-buy-medicdtls",
@@ -16,6 +18,13 @@ export class QuoteMngquoteBuyMedicdtlsComponent implements AfterViewInit {
       comment: "",
     },
   ];
+
+  constructor(
+    private _adapter: DateAdapter<any>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
+    translateCalendar(this._locale, this._adapter);
+  }
 
   ngAfterViewInit(): void {
     setTimeout(() => {

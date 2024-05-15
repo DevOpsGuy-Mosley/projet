@@ -19,6 +19,7 @@ import { PunctualpayStepperComponent } from "./punctualpay-stepper/punctualpay-s
 import { PuntualpayPayinfoComponent } from "./puntualpay-payinfo/puntualpay-payinfo.component";
 import { PuntualpayPaysummaryComponent } from "./puntualpay-paysummary/puntualpay-paysummary.component";
 import { PuntualpaySummaryComponent } from "./puntualpay-summary/puntualpay-summary.component";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @NgModule({
   declarations: [
@@ -49,6 +50,6 @@ import { PuntualpaySummaryComponent } from "./puntualpay-summary/puntualpay-summ
       },
     }),
   ],
-  providers: [TranslationService],
+  providers: [TranslationService, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
 })
 export class PunctualPaymentModule {}
