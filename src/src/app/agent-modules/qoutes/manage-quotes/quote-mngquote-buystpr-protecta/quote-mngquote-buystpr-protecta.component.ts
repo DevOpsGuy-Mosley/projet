@@ -135,7 +135,6 @@ export class QuoteMngquoteBuystprProtectaComponent
   }
 
   defaultFormsValues() {
-    console.log(" viewprotectaQuoteResp", this.viewprotectaQuoteResp);
     const { protectaCalcObjresp } = this.viewprotectaQuoteResp;
     this.quoteManagerSteperForms.get("contractInfoForms")?.patchValue({
       numAnualPremium: formatMount(
