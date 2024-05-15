@@ -14,8 +14,10 @@ import {
   CustomerDS,
   CustomerReq,
   CustomerResp,
+  ProductCode,
   ViewAutoQuoteResp,
   ViewLifeQuotesReq,
+  ViewMotorcycleQuoteResp,
 } from "&app/agent-modules/models";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Subject, take, takeUntil } from "rxjs";
@@ -25,6 +27,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { PATH_QUOTES } from "&app/@core/utils";
 import { MatDialog } from "@angular/material/dialog";
 import { formatMount } from "&app/@core/utils/formatMount";
+import { DlgCommonPaymentComponent } from "&app/agent-modules/payments/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-auto",
@@ -51,11 +54,13 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   quoteAutoSteperForms: FormGroup;
   agentDtls: UserModule;
   viewAutoQuoteResp: ViewAutoQuoteResp;
+  viewMotorcycleQuoteResp: ViewMotorcycleQuoteResp;
   quoteSelectedId = "";
   customerId = "";
   customerdetails: CustomerDS;
   customerReq: CustomerReq = { customerId: 0 };
   customerResp: CustomerResp;
+  productCode = "";
 
   constructor(
     private fb: FormBuilder,
@@ -93,6 +98,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
 
     this.route.queryParams.subscribe((params) => {
       this.customerId = params.customerId;
+      this.productCode = params.productCode;
       this.customerReq.customerId = Number(this.customerId);
     });
   }
@@ -112,7 +118,11 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
               customerid: this.customerId,
               quoteid: this.quoteSelectedId,
             };
-            this.autoQuoteView(lifeQuoteReq);
+            if (this.productCode === ProductCode.AZ_ASSUR_MOTOR.toString()) {
+              this.motorQuoteView(lifeQuoteReq);
+            } else {
+              this.autoQuoteView(lifeQuoteReq);
+            }
           }
         },
         error: () => {
@@ -139,6 +149,33 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
               formatMount(this.viewAutoQuoteResp?.totalPayPremium) ?? 0,
             totamtFormControl:
               formatMount(this.viewAutoQuoteResp?.totalPayPremium) ?? 0,
+          });
+        },
+        error: () => {
+          this.router.navigate([PATH_QUOTES.manageQuotes]);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+      });
+  }
+
+  motorQuoteView(lifeQuoteReq: ViewLifeQuotesReq) {
+    this.quoteservice
+      .MotorQuoteView(lifeQuoteReq)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe({
+        next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
+          console.log("data motors", data);
+          this.viewMotorcycleQuoteResp = data;
+          this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
+            paymntFormControl: this.date,
+            offernameFormControl: sessionStorage.getItem("pdtname") || "",
+            memfeeFormControl: 0,
+            agencycodeFormControl: this.agentDtls.codedp,
+            amtFormControl:
+              formatMount(data.saveMotorcycleQutationIbj.totalPayPremium) ?? 0,
+            totamtFormControl:
+              formatMount(data.saveMotorcycleQutationIbj.totalPayPremium) ?? 0,
           });
         },
         error: () => {

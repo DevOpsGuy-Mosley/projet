@@ -235,6 +235,11 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       guaranteedCapital: Number(quoteBuyData.guaranteedCapital),
     };
 
+    console.log(
+      "this.handleBuyClickCondition(conditionData)",
+      this.handleBuyClickCondition(conditionData),
+    );
+
     if (this.handleBuyClickCondition(conditionData)) {
       this.onConclude(quoteBuyData.quoteID);
     } else {
@@ -398,31 +403,53 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   ): void {
     switch (productCode) {
       case ProductCode.AZ_ASSURE_PROTECT:
-        this.navigateTo(PATH_QUOTES.buyQuoteProtecta(quoteID), customerID);
+        this.navigateTo(PATH_QUOTES.buyQuoteProtecta(quoteID), {
+          customerID,
+          productCode,
+        });
         break;
 
       case ProductCode.AZ_ASSUR_SOLIDAS:
-        this.navigateTo(PATH_QUOTES.buyQuotesSolidas(quoteID), customerID);
+        this.navigateTo(PATH_QUOTES.buyQuotesSolidas(quoteID), {
+          customerID,
+          productCode,
+        });
         break;
 
       case ProductCode.AZ_ASSUR_ETUDES:
-        this.navigateTo(PATH_QUOTES.buyQuotesEtudes(quoteID), customerID);
+        this.navigateTo(PATH_QUOTES.buyQuotesEtudes(quoteID), {
+          customerID,
+          productCode,
+        });
         break;
 
       case ProductCode.AZ_ASSUR_APA:
-        this.navigateTo(PATH_QUOTES.buyQuoteApa(quoteID), customerID);
+        this.navigateTo(PATH_QUOTES.buyQuoteApa(quoteID), {
+          customerID,
+          productCode,
+        });
         break;
 
       case ProductCode.AZ_ASSUR_RETRAITE:
-        this.navigateTo(PATH_QUOTES.buyQuotesRetraite(quoteID), customerID);
+        this.navigateTo(PATH_QUOTES.buyQuotesRetraite(quoteID), {
+          customerID,
+          productCode,
+        });
         break;
 
       case ProductCode.AZ_ASSUR_AUTO:
-        this.navigateTo(PATH_QUOTES.buyQuoteAuto(quoteID), customerID);
+        this.navigateTo(PATH_QUOTES.buyQuoteAuto(quoteID), {
+          customerID,
+          productCode,
+        });
         break;
 
       case ProductCode.AZ_ASSUR_MOTOR:
         // Handle AZ_ASSUR_MOTOR case if needed
+        this.navigateTo(PATH_QUOTES.buyQuoteAuto(quoteID), {
+          customerID,
+          productCode,
+        });
         break;
 
       default:
@@ -431,10 +458,14 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     }
   }
 
-  navigateTo(route: string, customerID: string): void {
+  navigateTo(
+    route: string,
+    data: { customerID: string; productCode: number },
+  ): void {
     this.router.navigate([route], {
       queryParams: {
-        customerId: customerID?.toString(),
+        customerId: data.customerID?.toString(),
+        productCode: data.productCode.toString(),
       },
     });
   }

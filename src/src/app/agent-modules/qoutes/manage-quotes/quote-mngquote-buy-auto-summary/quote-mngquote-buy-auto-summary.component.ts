@@ -313,11 +313,11 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
 
     if (this.productcodeToNumber === 500) {
       this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.sign =
-        this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign;
+        this.getPolicyContractnoautoNonLifeReq?.buypolicyDocuments.sign;
       //  console.log(this.tempfile.content);
     } else if (this.productcodeToNumber === 505) {
       this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.sign =
-        this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign;
+        this.getPolicyContractnoautoNonLifeReq?.buypolicyDocuments.sign;
       //  console.log(this.tempfile.content);
     }
 

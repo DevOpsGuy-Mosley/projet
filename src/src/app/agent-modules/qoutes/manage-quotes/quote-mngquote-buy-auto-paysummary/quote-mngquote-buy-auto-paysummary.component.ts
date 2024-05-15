@@ -18,6 +18,7 @@ import {
   UnderwriterMotor,
   Motorcyclequotation,
   ViewAutoQuoteResp,
+  ViewMotorcycleQuoteResp,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { ViewLifeQuotesReq } from "&app/agent-modules/models/QuotesDS";
 import { Errors } from "&app/agent-modules/models/commonDS";
@@ -46,6 +47,7 @@ import { SecapayPaymentAutoStrategy } from "&app/@core/utils/secapay-payment-aut
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
 import { ActivatedRoute } from "@angular/router";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { ProductCode } from "&app/agent-modules/models";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",
@@ -56,6 +58,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   @Input() quoteAutoSteperForms: FormGroup;
   @Input() viewAutoQuoteResp: ViewAutoQuoteResp;
   @Input() customerDetails: CustomerDS;
+  @Input() productCode: string;
+  @Input() viewMotorcycleQuoteResp: ViewMotorcycleQuoteResp;
   minDate: Date;
   hideRequired = "true";
 
@@ -249,7 +253,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       paymentMethodType: this.handlePaymentData().paymentMethodType as number,
       operatorfee: autopaySummaryForms.memfeeFormControl,
       membershipFee: autopaySummaryForms.memfeeFormControl,
-      productType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
+      productType: Number(this.productCode) === 500 ? 1 : 2,
     };
 
     if (isOnLinePayment(autopaySummaryForms.paymentmethodFormControl)) {
@@ -308,7 +312,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       serializeContents: this.getPolicyContractnoautoNonLife(),
       amount: amount ?? 0,
       mobileNo: autopaySummaryForms.phoneNoFormControl ?? "",
-      subscriptionProductType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
+      subscriptionProductType:
+        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       paymentMethodType: this.handlePaymentData().paymentMethodType,
     };
     return sycapaycontentData;
@@ -362,30 +367,50 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       status: "SUCCESS",
       channelCode: autopaySummaryForms.paymentmethodFormControl,
     };
-    const annexeQuotationMotor = this.viewAutoQuoteResp.inputsMotor;
-    const motorType = annexeQuotationMotor.legalQuality === "PHYSIQUE" ? 0 : 1;
+
+    const annexeQuotationMotor = this.viewAutoQuoteResp?.inputsMotor;
+
+    const motorType = annexeQuotationMotor?.legalQuality === "PHYSIQUE" ? 0 : 1;
+
+    const annexeQuotationMotorcycle =
+      this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
+        ?.motorcyclequotationObj?.annexeQuotationMotorcycle;
+
+    const motorcyclequotationObj =
+      this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
+        ?.motorcyclequotationObj;
     this.motorQuotationSelected.annexeQuotationMotor = {
-      profession: annexeQuotationMotor.profession,
-      motorPower: annexeQuotationMotor.motorPower,
-      energy: annexeQuotationMotor.energie ?? "",
-      dmc: annexeQuotationMotor.dmc,
-      valeurNeuve: annexeQuotationMotor.valeurNeuve,
-      valeurVenale: annexeQuotationMotor.valeurVenale,
-      numberSeats: annexeQuotationMotor.numberSeats.toString(),
-      bonus: "",
-      redComm: "",
-      periodicity: this.viewAutoQuoteResp?.inputsMotor?.periodicity,
+      profession:
+        annexeQuotationMotor?.profession ??
+        annexeQuotationMotorcycle.profession,
+      motorPower: annexeQuotationMotor?.motorPower ?? "",
+      energy: annexeQuotationMotor?.energie ?? "",
+      dmc: annexeQuotationMotor?.dmc ?? "",
+      valeurNeuve: annexeQuotationMotor?.valeurNeuve ?? 0,
+      valeurVenale: annexeQuotationMotor?.valeurVenale ?? 0,
+      numberSeats: annexeQuotationMotor?.numberSeats.toString() ?? "",
+      bonus: annexeQuotationMotorcycle?.bonus ?? "",
+      redComm: annexeQuotationMotorcycle?.redComm ?? "",
+      periodicity:
+        this.viewAutoQuoteResp?.inputsMotor?.periodicity ??
+        motorcyclequotationObj?.periodicity,
       motorType: motorType,
       categorie: "",
       nbrFormule: "",
-      cotationNumber: "",
+      cotationNumber:
+        this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
+          ?.motorcyclequotationObj?.cotationNumber ?? "",
     };
+
     paymentValue;
-    delete this.motorQuotationSelected.accessory;
+
+    delete this.motorQuotationSelected?.accessory;
     this.motorQuotationSelected.periodicity =
       this.viewAutoQuoteResp?.inputsMotor?.periodicity;
+
     this.motorQuotationSelected.annexeQuotationMotor.periodicity =
       this.viewAutoQuoteResp?.inputsMotor?.periodicity;
+
     const inputMotorSubscription: InputMotorSubscriptionObj = {
       registration: autoSummaryForms.txtRegistrationno ?? "",
       markVehicle: autoSummaryForms.ddnMake ?? "",
@@ -394,7 +419,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       email: this.customerDetails?.emailId ?? "",
       payment: paymentValue,
       motorQuotationSelected: this.motorQuotationSelected,
-      subscriptionType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
+      subscriptionType:
+        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       driving: driving,
       sign: autoSummaryForms.sign ?? "",
       codeAgent: autoSummaryForms.agentFormControl ?? "",
@@ -408,7 +434,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       email: this.customerDetails?.emailId ?? "",
       payment: paymentValue,
       motorcycleGuaranteeSelected: this.MotorcycleGuaranteeSelected,
-      subscriptionType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
+      subscriptionType:
+        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       sign: autoSummaryForms.sign ?? "",
       codeAgent: autoSummaryForms.agentFormControl ?? "",
     };
@@ -417,7 +444,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       customerEmail: this.customerDetails?.emailId ?? "",
       productCode: this.productcode,
       LifeSubscriptionRequest: "",
-      subscriptionProductType: this.viewAutoQuoteResp.plancode === 502 ? 1 : 2,
+      subscriptionProductType:
+        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       buypolicyDocuments: buypolicyDocuments,
       inputMotorSubscriptionObj: inputMotorSubscription,
       quoteid: this.quoteid,
