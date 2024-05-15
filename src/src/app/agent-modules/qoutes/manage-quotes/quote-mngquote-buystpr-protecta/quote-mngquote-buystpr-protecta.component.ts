@@ -284,6 +284,15 @@ export class QuoteMngquoteBuystprProtectaComponent
     const payableamt = Number(numAnualPremium);
 
     const totalMont = payableamt + PaymentFees.PROTECTA_MEMBERSHIP_FEES;
+    console.log(
+      "formatMount(contractInfoForms.numAnualPremium)",
+      formatMount(contractInfoForms.numAnualPremium),
+    );
+    console.log(
+      " formatMount(PaymentFees.PROTECTA_MEMBERSHIP_FEES)",
+      formatMount(PaymentFees.PROTECTA_MEMBERSHIP_FEES),
+    );
+    console.log("formatMount(totalMont)", formatMount(totalMont));
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
       numAmount: formatMount(contractInfoForms.numAnualPremium),
@@ -294,6 +303,9 @@ export class QuoteMngquoteBuystprProtectaComponent
       numOperatorFee: 0,
       txtAgencyCode: this.agentDetails?.codedp,
     });
+
+    console.log("quoteManagerSteperForms", this.quoteManagerSteperForms.value);
+    console.log("this.agentDetails?.codedp", this.agentDetails?.codedp);
   }
 
   handleQuoteProtectaForms() {
@@ -383,10 +395,10 @@ export class QuoteMngquoteBuystprProtectaComponent
 
       paySummaryForms: this.fb.group({
         txtProductName: ["", Validators.required],
-        numAmount: ["", [Validators.required, trimValidator]],
-        numMembershipFee: ["", [Validators.required, trimValidator]],
+        numAmount: ["", [Validators.required]],
+        numMembershipFee: ["", [Validators.required]],
         numOperatorFee: ["", Validators.required],
-        numTotalAmount: ["", [Validators.required, trimValidator]],
+        numTotalAmount: ["", [Validators.required]],
         txtAgencyCode: ["", Validators.required],
         txtReciptId: [""],
         datePaymnt: ["", Validators.required],

@@ -26,7 +26,7 @@ export class QuoteMngquoteBuyProtectaContinfoComponent {
   dueDateSelection(effectiveDate: string) {
     this.effectiveDate = effectiveDate;
     const [day, month, year] = this.effectiveDate.split("/");
-    const date = new Date(+year + 1, +month - 1, +day);
+    const date = new Date(+year + 1, +month - 1, +day - 1);
     this.dueDate = this.datepipe.transform(date, "yyyy-MM-dd") || "";
     sessionStorage.setItem("effdate", this.effectiveDate);
     sessionStorage.setItem("duedate", this.dueDate);
