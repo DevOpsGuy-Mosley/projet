@@ -80,7 +80,7 @@ export class QuoteServiceService {
 
   getAgentQuotes(): Observable<AgentQuotes> {
     return this.apiService
-      ._get<AgentQuotes>(`${this.quoteEndpoint}/GetAgentQuotes`)
+      ._get<AgentQuotes>(`${this.quoteEndpoint}/GetQuotesByAgent`)
       .pipe(
         map((response) => response),
         tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes)),

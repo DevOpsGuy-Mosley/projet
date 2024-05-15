@@ -79,7 +79,8 @@
           'customerName',
           'quoteID',
           'productName',
-          'createdDate'
+          'createdDate',
+          'expirationDate'
         ]"
         sortField="quoteID"
         [sortOrder]="-1">
@@ -145,10 +146,18 @@
                 field="createdDate"
                 display="menu"></p-columnFilter>
             </th>
+            <th pSortableColumn="expirationDate">
+              {{ "expiration_date" | translate }}
+              <p-sortIcon field="expirationDate"> </p-sortIcon>
+              <p-columnFilter
+                type="text"
+                field="expirationDate"
+                display="menu"></p-columnFilter>
+            </th>
             <th>{{ "viewdtls" | translate }}</th>
             <!-- <th>{{ "sharee" | translate }}</th> -->
             <th>{{ "buy" | translate }}</th>
-            <!-- <th>{{ "status" | translate }}</th> -->
+            <th>{{ "status" | translate }}</th>
           </tr>
         </ng-template>
 
@@ -173,6 +182,9 @@
               <span>{{ quoteDetailsList.createdDate }} </span>
             </td>
             <td>
+              <span>{{ quoteDetailsList.expirationDate }} </span>
+            </td>
+            <td>
               <span class="view hover" (click)="viewrouterto(quoteDetailsList)"
                 >{{ "viewcnslt" | translate }}
               </span>
@@ -190,9 +202,11 @@
                 {{ "buy" | translate }}
               </span>
             </td>
-            <!-- <td>
-              <span>Status</span>
-            </td> -->
+            <td>
+              <span class="in-progresse-status">{{
+                quoteDetailsList.status
+              }}</span>
+            </td>
           </tr>
         </ng-template>
       </p-table>

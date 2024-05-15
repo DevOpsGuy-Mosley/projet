@@ -1227,5 +1227,6 @@
   "generation_faill_second_infos": "You can access the details of your insurance policy in the My contracts>> section. If you have any questions or require assistance please contact us at the number and address below:",
   "payment_in_progress": "Payment in progress...",
   "success_file_generation": "Success file generation",
-  "contract_number": "Your contract number is"
+  "contract_number": "Your contract number is",
+  "expiration_date": "Expiration Date"
 }
