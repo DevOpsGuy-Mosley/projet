@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.16...v0.0.17) (2024-05-15)
+
+
+### Features
+
+* **agent-quote-list:** added expirationDate and status and getagent api changing ([489bb30](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/489bb30036dd597a675843b0af3ba27cf6506152))
+* **format:** update thousands separator directive ([86e9f5e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/86e9f5e6bc7b318598599cdec69e58ee93002a01))
+
 ### [0.0.16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.15...v0.0.16) (2024-05-15)
 
 
