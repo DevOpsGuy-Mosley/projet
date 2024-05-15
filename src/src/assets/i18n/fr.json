@@ -1211,12 +1211,14 @@
   "reload_message": "Veuillez réessayer",
   "paiement_failed_message": "Votre paiement n'a été traité avec succès.",
   "btn_return": "Retour",
-  "paiement_sucess_message": "Paiement réusi",
+  "paiement_sucess_message": "Paiement réussi",
   "total_amount_payable": "Montant total à paiement",
   "Cell_phone_number_for_payment": "Numero de mobile de pour le paiement",
   "btn_pay": "Payer",
-  "generation_faill_first_infos": "Nous avons reçus votre paiement. Nous vous imfournirons bientôt les détails du contrat",
-  "generation_faill_first_comple_infos": "Merci d'avoir choisir ALLianz",
+  "generation_faill_first_infos": "Nous avons reçu votre paiement. Nous vous fournirons bientôt les détails du contrat",
+  "generation_faill_first_comple_infos": "Merci d'avoir choisir Allianz",
   "generation_faill_second_infos": "Vous pourrez accéder aux détails de votre police d'assurance dans la section << Mes contrats>>. En cas de question ou pour tout assistance veuillez nous contacter au numero et adress ci-dessous:",
-  "payment_in_progress": "Paiement en cours de traitement..."
+  "payment_in_progress": "Paiement en cours de traitement...",
+  "success_file_generation": "Génération de fichier succès",
+  "contract_number": "Votre Numero du contrat est"
 }

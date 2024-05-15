@@ -82,15 +82,15 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     this.handleQuoteAutoForms();
     this.getCustomerDetail();
     this.date = new Date();
-    // this.dialog.open(DlgCommonPaymentComponent, {
-    //   data: {
-    //     secapayresp: {},
-    //     formValues: { totamt: "ssss" },
-    //   },
+    this.dialog.open(DlgCommonPaymentComponent, {
+      data: {
+        secapayresp: {},
+        formValues: { totamt: "ssss" },
+      },
 
-    //   width: "35%",
-    //   disableClose: true,
-    // });
+      width: "35%",
+      disableClose: true,
+    });
   }
 
   getQueryParams() {

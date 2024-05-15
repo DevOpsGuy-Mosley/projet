@@ -150,8 +150,9 @@
     .file-generation-succesfull,
     .file-generation-failed {
       font-family: "AllianzNeo-Light";
-      .content-paiement-sucess {
-        padding-top: 50px;
+      .content-paiement-sucess,
+      .content-generation-sucess {
+        padding-top: 30px;
         h4 {
           color: #417505;
         }

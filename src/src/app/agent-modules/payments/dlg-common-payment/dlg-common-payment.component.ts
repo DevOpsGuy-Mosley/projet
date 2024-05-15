@@ -363,6 +363,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 
+  onGenerationSuccess() {
+    this.dialogRef.close();
+    this.router.navigate(["/Policies"]);
+  }
+
   handleForms() {
     this.sycapaymentForms = this.fb.group({
       telephone: ["", [Validators.required, Validators.pattern("[0-9]\\d{9}")]],
