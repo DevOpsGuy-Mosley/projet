@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.13...v0.0.14) (2024-05-15)
+
+
+### Features
+
+* **payment:** added image content-type and image increase size ([9c56902](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9c56902f7c70102761ff559cf433ad5f0f8db9bc))
+* **simulation:** date format implamentation ([dadc66b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dadc66bb10be0fd45e19b52373ddf97824ef3bdd))
+* **souscription:** added upload only image in souscription forms ([3d7c31d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3d7c31d9ffe3d5831b2dc6388b2af289afba384c))
+
+
+### Bug Fixes
+
+* **apa-payment:** fixing apa amount format  of payment error ([2f8067c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2f8067c3938d20f20be86d045cadcc73e4e031a4))
+
 ### [0.0.13](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.12...v0.0.13) (2024-05-14)
 
 ### [0.0.12](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.11...v0.0.12) (2024-05-14)
