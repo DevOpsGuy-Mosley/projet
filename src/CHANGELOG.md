@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.15...v0.0.16) (2024-05-15)
+
+
+### Features
+
+* **config:** remove 500error toaster ([70f273e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/70f273e1cef461cbde6d812295da89b205d5c0d2))
+* **mota-souscription:** motos souscription implementation ([1f5c355](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1f5c355155eebd68b91c6e81706efde810937583))
+* **payment-life:** fixing life payment payload ([da2fbf0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/da2fbf08927dd6d1f6355232bc14dfeb5f44cce5))
+* **payment-life:** fixing payment modale anomalie ([7c6257d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c6257db09fd35062fd310526036613771569bac))
+
+
+### Bug Fixes
+
+* **agent-quote:** share and status hide in angent quote list ([dd0b4b6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dd0b4b6f5fca6d63df18365341a30e275768d44d))
+* **payment:** payment modal improvement ([323ff3e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/323ff3e0aefd819cc7c4689f895b6d71519c6b84))
+
 ### [0.0.15](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.14...v0.0.15) (2024-05-15)
 
 
