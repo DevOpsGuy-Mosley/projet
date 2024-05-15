@@ -7,9 +7,9 @@ export function getDateFormatString(_locale: string): string {
   return "";
 }
 
-export function dateFormat(dobString: string) {
+export function dateFormat(dobString: string, isLead: boolean, datepipe: any) {
   let formattedDate = "";
-  if (dobString) {
+  if (dobString && isLead) {
     const parts = dobString.split("-");
     if (parts.length === 3) {
       formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
@@ -17,7 +17,7 @@ export function dateFormat(dobString: string) {
       console.error("Invalid date string format:", dobString);
     }
   } else {
-    console.error("Date string is null or undefined");
+    formattedDate = datepipe.transform(dobString, "yyyy-MM-dd");
   }
   return formattedDate;
 }

@@ -26,6 +26,9 @@ import {
   actualAgeCalculation,
   calculateMinAge,
 } from "&app/@core/utils/age-calculation";
+import { DatePipe } from "@angular/common";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { dateFormat } from "&app/@core/utils/format-date";
 
 @Component({
   selector: "app-quote-getquote-etudes-stepper",
@@ -169,9 +172,11 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
   constructor(
     private dialog: MatDialog,
     private customerShareService: CustomerShareService,
+    private customerService: CustomerServiceService,
     private fb: FormBuilder,
     private translationService: TranslationService,
     private commonService: CommonService,
+    public datepipe: DatePipe,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -188,20 +193,25 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
       this.initialiseFormValues();
     });
   }
+
   initialiseFormValues() {
     let dateofBirth: Date | string;
     if (typeof this.customer.dateofBirth === "string") {
-      dateofBirth = this.commonService.stringToDate(
-        this.customer?.dateofBirth,
-        "dd-MM-yyyy",
-        "-",
+      dateofBirth = dateFormat(
+        this.customer.dateofBirth,
+        this.customerService.isLeadSelected,
+        this.datepipe,
       );
     } else {
       dateofBirth = this.customer?.dateofBirth;
     }
-    const actualAge = actualAgeCalculation(dateofBirth);
 
-    this.minactage = calculateMinAge(dateofBirth);
+    console.log("dateofBirth", dateofBirth);
+    console.log("new Date(dateofBirth)", new Date(dateofBirth as string));
+
+    const actualAge = actualAgeCalculation(new Date(dateofBirth));
+
+    this.minactage = calculateMinAge(new Date(dateofBirth));
     const genderFormatted = formatWord(this.customer?.gender ?? "");
 
     if (actualAge < this.minactage) {

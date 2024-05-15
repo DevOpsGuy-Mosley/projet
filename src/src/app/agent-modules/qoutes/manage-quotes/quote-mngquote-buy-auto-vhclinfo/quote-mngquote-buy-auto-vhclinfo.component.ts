@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
-import { FormGroup } from "@angular/forms";
+import { FormGroup, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyAutoDeclarationComponent } from "../quote-mngquote-buy-auto-declaration/quote-mngquote-buy-auto-declaration.component";
 import {
@@ -221,7 +221,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
 
     const target = event.target as HTMLInputElement;
     const file: File = (target.files as FileList)[0];
-
+    // console.log("file.size", file.size > 2e6);
     tempfiles.name = file.name;
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -247,6 +247,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       });
     } else if (value === "Declaration of Honour") {
       this.selectfile = false;
+      this.quoteAutoSteperForms;
 
       const tempfiles2: Files = {
         content: "",

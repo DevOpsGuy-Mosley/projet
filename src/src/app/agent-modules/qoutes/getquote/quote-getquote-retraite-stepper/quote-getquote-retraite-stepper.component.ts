@@ -18,6 +18,8 @@ import {
   calculateMinAge,
 } from "&app/@core/utils/age-calculation";
 import { DatePipe } from "@angular/common";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { dateFormat } from "&app/@core/utils/format-date";
 
 @Component({
   selector: "app-quote-getquote-retraite-stepper",
@@ -53,6 +55,7 @@ export class QuoteGetquoteRetraiteStepperComponent
     private datepipe: DatePipe,
     private fb: FormBuilder,
     private commonService: CommonService,
+    private customerService: CustomerServiceService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -72,9 +75,10 @@ export class QuoteGetquoteRetraiteStepperComponent
   initialiseFormValues() {
     let dateofBirth: string;
     if (typeof this.customer.dateofBirth === "string") {
-      dateofBirth = this.datepipe.transform(
-        this.customer?.dateofBirth,
-        "yyyy-MM-dd",
+      dateofBirth = dateFormat(
+        this.customer.dateofBirth,
+        this.customerService.isLeadSelected,
+        this.datepipe,
       );
     } else {
       dateofBirth = this.customer?.dateofBirth;

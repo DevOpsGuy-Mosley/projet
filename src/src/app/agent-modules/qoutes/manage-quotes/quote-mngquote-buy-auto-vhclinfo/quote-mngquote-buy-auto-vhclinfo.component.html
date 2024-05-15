@@ -83,10 +83,7 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      *ngIf="this.selectfile === true">
+    <mat-form-field class="col-lg-3" appearance="fill" *ngIf="this.selectfile">
       <mat-label>{{ "upld_crfct" | translate }}</mat-label>
       <mat-toolbar>
         <input matInput [value]="this.filename" readonly name="File" />
@@ -94,6 +91,8 @@
       </mat-toolbar>
       <input
         type="file"
+        accept="image/*"
+        maxFileSize="1"
         #uploadControl
         id="fileControlInput"
         (change)="inpFileChange($event)" />

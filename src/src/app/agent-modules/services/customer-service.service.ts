@@ -13,6 +13,7 @@ import {
 import { BehaviorSubject, Observable, map, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { HttpParams } from "@angular/common/http";
+// import boolean from "@fakerjs/boolean";
 
 @Injectable({
   providedIn: "root",
@@ -26,7 +27,7 @@ export class CustomerServiceService {
   id = "";
   leaddob = "";
   mail = "";
-
+  isLead: boolean;
   customersSuject = new BehaviorSubject<CustomerDetails[]>([]);
   customers$: Observable<CustomerDetails[]> =
     this.customersSuject.asObservable();
@@ -130,5 +131,13 @@ export class CustomerServiceService {
     return this.apiService
       ._get<string>(`${this.customerEndpoint}/IsCustomerExist`, option)
       .pipe(map((response) => response));
+  }
+
+  get isLeadSelected() {
+    return this.isLead;
+  }
+
+  set isLeadSelected(value: boolean) {
+    this.isLead = value;
   }
 }

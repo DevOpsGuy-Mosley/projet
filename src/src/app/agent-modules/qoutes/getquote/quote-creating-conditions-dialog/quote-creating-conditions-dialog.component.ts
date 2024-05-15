@@ -71,6 +71,7 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   handleSelected(dataSelected: { value: DataSelected }) {
+    this.customerService.isLeadSelected = this.isLead;
     if (this.isLead) {
       this.suscriberSelected = {
         firstName: dataSelected.value?.firstName,

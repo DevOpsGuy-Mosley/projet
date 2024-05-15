@@ -32,9 +32,9 @@ export class QuoteMngquoteBuyContinfoComponent {
       ? lifeQuoteCalcObj?.newContr
       : lifeQuoteCalcObj?.curntContr;
 
-    if (!subscriptionType) {
+    if (subscriptionType === 0) {
       this.monthlyamt = paymentPeriodicityCalculetor(baseAmount, value);
-    } else if (subscriptionType) {
+    } else if (subscriptionType === 1) {
       this.monthlyamt = paymentPeriodicityCalculetor(
         lifeQuoteCalcObj?.benefitTermSav,
         value,

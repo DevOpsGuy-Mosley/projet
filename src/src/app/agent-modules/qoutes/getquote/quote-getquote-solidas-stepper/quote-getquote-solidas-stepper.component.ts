@@ -26,6 +26,8 @@ import {
   calculateMinAge,
 } from "&app/@core/utils/age-calculation";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { dateFormat } from "&app/@core/utils/format-date";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -175,6 +177,8 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     private translationService: TranslationService,
     private commonService: CommonService,
     private formateNumbeService: FormateNumbeService,
+    private customerService: CustomerServiceService,
+    public datepipe: DatePipe,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -197,18 +201,18 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
     const genderFormatted = formatWord(this.customer?.gender ?? "");
     let dateofBirth: Date | string;
     if (typeof this.customer.dateofBirth === "string") {
-      dateofBirth = this.commonService.stringToDate(
-        this.customer?.dateofBirth,
-        "dd-MM-yyyy",
-        "-",
+      dateofBirth = dateFormat(
+        this.customer.dateofBirth,
+        this.customerService.isLeadSelected,
+        this.datepipe,
       );
     } else {
       dateofBirth = this.customer?.dateofBirth;
     }
 
-    const actualAge = actualAgeCalculation(dateofBirth);
+    const actualAge = actualAgeCalculation(new Date(dateofBirth));
 
-    this.minactage = calculateMinAge(dateofBirth);
+    this.minactage = calculateMinAge(new Date(dateofBirth));
 
     if (actualAge < this.minactage) {
       this.quoteSolidasForm

@@ -24,8 +24,10 @@ import { CommonService } from "&app/agent-modules/commonutilservices/common.serv
 import { formatWord } from "&app/@core/utils/format-words";
 import { initialContributionValidator } from "&app/@core/utils/initialContributionValidator";
 import { ProductName } from "&app/agent-modules/models";
-import { CurrencyPipe } from "@angular/common";
+import { CurrencyPipe, DatePipe } from "@angular/common";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { dateFormat } from "&app/@core/utils/format-date";
 
 @Component({
   selector: "app-quote-getquote-protecta-stepper",
@@ -115,6 +117,8 @@ export class QuoteGetquoteProtectaStepperComponent
     private currencypipe: CurrencyPipe,
     private commonService: CommonService,
     private formateNumbeService: FormateNumbeService,
+    private customerService: CustomerServiceService,
+    public datepipe: DatePipe,
   ) {
     this.handleQuoteProtectaForms();
   }
@@ -135,10 +139,10 @@ export class QuoteGetquoteProtectaStepperComponent
   initialiseFormValues() {
     let dateofBirth: Date | string;
     if (typeof this.customer.dateofBirth === "string") {
-      dateofBirth = this.commonService.stringToDate(
-        this.customer?.dateofBirth,
-        "dd-MM-yyyy",
-        "-",
+      dateofBirth = dateFormat(
+        this.customer.dateofBirth,
+        this.customerService.isLeadSelected,
+        this.datepipe,
       );
     } else {
       dateofBirth = this.customer?.dateofBirth;
