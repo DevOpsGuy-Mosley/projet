@@ -36,7 +36,33 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
       this.isAuthenticated = isLogin;
     });
-    if (this.isAuthenticated) {
+
+    const isSaveBeforePaymentNonLifeApa = req.url.includes(
+      "SaveBeforePaymentNonLifeApa",
+    );
+
+    const isSaveBeforePaymentNonLifeMotors = req.url.includes(
+      "SaveBeforePaymentNonLifeMotors",
+    );
+    const isSaveBeforePaymentLife = req.url.includes("SaveBeforePaymentLife");
+
+    if (
+      this.isAuthenticated &&
+      (isSaveBeforePaymentNonLifeApa ||
+        isSaveBeforePaymentNonLifeMotors ||
+        isSaveBeforePaymentLife)
+    ) {
+      req = req.clone({
+        setHeaders: {
+          "Content-Type": "application/json",
+          Accept: "application/json,image/jpeg, image/png,*/*",
+          Authorization: `Bearer ${token}`,
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+
+      return next.handle(req).pipe((s) => this.handleErrors(s));
+    } else if (this.isAuthenticated) {
       req = req.clone({
         setHeaders: {
           "Content-Type": "application/json",
