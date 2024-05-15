@@ -1217,5 +1217,6 @@
   "btn_pay": "Payer",
   "generation_faill_first_infos": "Nous avons reçus votre paiement. Nous vous imfournirons bientôt les détails du contrat",
   "generation_faill_first_comple_infos": "Merci d'avoir choisir ALLianz",
-  "generation_faill_second_infos": "Vous pourrez accéder aux détails de votre police d'assurance dans la section << Mes contrats>>. En cas de question ou pour tout assistance veuillez nous contacter au numero et adress ci-dessous:"
+  "generation_faill_second_infos": "Vous pourrez accéder aux détails de votre police d'assurance dans la section << Mes contrats>>. En cas de question ou pour tout assistance veuillez nous contacter au numero et adress ci-dessous:",
+  "payment_in_progress": "Paiement en cours de traitement..."
 }

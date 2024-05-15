@@ -184,7 +184,7 @@
         </button>
         <button
           mat-flat-button
-          type="submit"
+          type="button"
           class="submit-btn col-md-1"
           [disabled]="sycapaymentForms.invalid || !isPaymentSelected"
           style="margin-top: 5%"
@@ -193,26 +193,7 @@
         </button>
       </div>
     </div>
-    <div
-      *ngIf="
-        isStartMobilePaymentSucess && isWave && !isOrangePaymentformSubmited
-      "
-      class="wave-cur-code-page">
-      <iframe
-        [src]="getWaveScannerSafeUrl()"
-        width="98%"
-        height="90%"
-        frameborder="0"></iframe>
-      <div class="row m-0 gap-5 justify-content-end">
-        <button
-          mat-flat-button
-          (click)="goBackToPayment()"
-          class="btn-cancel btn col-md-1"
-          style="margin-top: 5%">
-          {{ "cancel" | translate }}
-        </button>
-      </div>
-    </div>
+
     <div
       *ngIf="
         !isStartMobilePaymentSucess && isOrangePaymentformSubmited && isOrange
@@ -276,6 +257,28 @@
         </div>
       </div>
     </div>
+
+    <div
+      *ngIf="
+        isStartMobilePaymentSucess && isWave && !isOrangePaymentformSubmited
+      "
+      class="wave-cur-code-page">
+      <iframe
+        [src]="getWaveScannerSafeUrl()"
+        width="98%"
+        height="90%"
+        frameborder="0"></iframe>
+      <div class="row m-0 gap-5 justify-content-end">
+        <button
+          mat-flat-button
+          (click)="goBackToPayment()"
+          class="btn-cancel btn col-md-1"
+          style="margin-top: 5%">
+          {{ "cancel" | translate }}
+        </button>
+      </div>
+    </div>
+
     <div
       class="mtn-page"
       *ngIf="
@@ -319,6 +322,11 @@
           {{ "close" | translate }}
         </button>
       </div>
+    </div>
+    <div
+      *ngIf="paymentInProgress"
+      class="payment-in-progress p-3 d-flex justify-content-center align-items-center">
+      <p>{{ "payment_in_progress" | translate }}</p>
     </div>
   </form>
   <div

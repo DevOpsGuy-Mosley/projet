@@ -75,7 +75,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isFileGenerationInProgress = false;
   isFileGenerationSuccesfull = false;
   isFileGenerationFailed = false;
-
+  paymentInProgress = false;
   contractNumber: number;
   totalMont: number;
   montant: number;
@@ -230,13 +230,14 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       ) {
         this.newData.otp = Number(otp);
       }
-
+      this.paymentInProgress = true;
       this.quoteBuyService.startMobilePayment(this.newData).subscribe({
         next: (data: {
           url: string;
           transactionID: string;
           orderId: string;
         }) => {
+          this.paymentInProgress = false;
           this.isStartMobilePaymentSucess = true;
           this.isOrangePaymentformSubmited = false;
           if (this.mobilePaymentMethodeSelected === MobileTypePayment.WAVE) {
@@ -249,43 +250,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
           this.getCheckPaymentStatus(referenceData);
         },
+        error: () => {
+          this.isPaymentFailed = true;
+        },
       });
     }
-  }
-
-  private onOrangePayment() {
-    this.isOrangePaymentformSubmited = true;
-    this.sycapaymentForms
-      ?.get("otp")
-      ?.setValidators([Validators.required, Validators.pattern("[0-9]\\d{5}")]);
-  }
-
-  onAcceptOrangePayment() {
-    this.isAcceptOrangePayment = true;
-  }
-
-  goBackToPayment() {
-    this.isStartMobilePaymentSucess = false;
-    this.isOrangePaymentformSubmited = false;
-    this.isMoov = false;
-    this.isMtn = false;
-    this.isPaymentFailed = false;
-    this.isWave = false;
-    this.isStartMobilePaymentSucess = false;
-    this.isAcceptOrangePayment = false;
-    this.isOrange = false;
-    this.isOrangePaymentformSubmited = false;
-    this.isFileGenerationFailed = false;
-    this.ispaymentSucessfull = false;
-
-    delete this.newData.otp;
-    delete this.newData.operateurs;
-    delete this.newData.pays;
-    this.intervalSubscription.unsubscribe();
-  }
-
-  getWaveScannerSafeUrl(): SafeResourceUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(this.waveScannerUrl);
   }
 
   getCheckPaymentStatus(checkPaymentStatusData: { paymentRef: string }) {
@@ -346,7 +315,42 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
             this.isFileGenerationFailed = true;
           },
         });
-    }, 3000);
+    }, 2000);
+  }
+
+  private onOrangePayment() {
+    this.isOrangePaymentformSubmited = true;
+    this.sycapaymentForms
+      ?.get("otp")
+      ?.setValidators([Validators.required, Validators.pattern("[0-9]\\d{5}")]);
+  }
+
+  onAcceptOrangePayment() {
+    this.isAcceptOrangePayment = true;
+  }
+
+  goBackToPayment() {
+    this.isStartMobilePaymentSucess = false;
+    this.isOrangePaymentformSubmited = false;
+    this.isMoov = false;
+    this.isMtn = false;
+    this.isPaymentFailed = false;
+    this.isWave = false;
+    this.isStartMobilePaymentSucess = false;
+    this.isAcceptOrangePayment = false;
+    this.isOrange = false;
+    this.isOrangePaymentformSubmited = false;
+    this.isFileGenerationFailed = false;
+    this.ispaymentSucessfull = false;
+
+    delete this.newData.otp;
+    delete this.newData.operateurs;
+    delete this.newData.pays;
+    this.intervalSubscription.unsubscribe();
+  }
+
+  getWaveScannerSafeUrl(): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(this.waveScannerUrl);
   }
 
   onCancel() {
