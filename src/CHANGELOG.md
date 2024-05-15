@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.15](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.14...v0.0.15) (2024-05-15)
+
+
+### Features
+
+* **format-date:** format date implementation ([c168c2c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c168c2c5f5a7aa6c06856478d9ed3c34ecc687c6))
+* **protectat-souscription:** fixing protectat mount format errors ([7835c34](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7835c348fdd3bb921280bc8619209ebb440021d9))
+* **souscription:** added upload only .jpeg, png pdf in souscription forms ([3778ec0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3778ec0e7bb0daeeaf5bd57a965c6b59aa35bd47))
+
 ### [0.0.14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.13...v0.0.14) (2024-05-15)
 
 
