@@ -354,7 +354,6 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   }
 
   onCancel() {
-    this.dialogRef.close();
     this.ispaymentSucessfull = false;
   }
 
