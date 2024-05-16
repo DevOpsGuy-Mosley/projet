@@ -302,7 +302,8 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
             {
               newcontrbnFormControl:
                 this.formateNumbeService.handleFormateCurrentNumber(
-                  this.lifeQuoteCalcResponseValues.newContr,
+                  this.lifeQuoteCalcResponseValues.newContr ??
+                    this.lifeQuoteCalcResponseValues?.benefitsContr,
                 ),
             },
             { emitEvent: false },
