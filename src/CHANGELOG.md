@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.16...v0.0.18) (2024-05-16)
+
+
+### Features
+
+* **agent-quote-list:** added expirationDate and status and getagent api changing ([489bb30](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/489bb30036dd597a675843b0af3ba27cf6506152))
+* **format:** update thousands separator and remove decima  directive ([6a08b49](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6a08b4928211cf67ac98883894d6bcd9fa24ba3f))
+* **format:** update thousands separator directive ([86e9f5e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/86e9f5e6bc7b318598599cdec69e58ee93002a01))
+* **nginx:** ameliorer la vitesse ([3996e30](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3996e30c5a6c0df5b14fc3ab109e2078adcd5027))
+
+
+### Bug Fixes
+
+* **image-extension:** fixing images extension missing ([901e57a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/901e57a9a2815d61d4f4b43c51ab7b9424ae4d43))
+* **lead-to-customer:** fixing id cart type select list ([c39dfe8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c39dfe85c1af7ff58e79046979ef4d4a6055170b))
+* **simulation:** fixing motor saving errors ([a854b78](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a854b786006836adfa283ae9b44b2b9eb78608e8))
+* **souscription:** fixing souscrition term contribution ([bf79dfd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bf79dfd9f9b13d537adf5470b96db09542e2fc56))
+
 ### [0.0.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.16...v0.0.17) (2024-05-15)
 
 
