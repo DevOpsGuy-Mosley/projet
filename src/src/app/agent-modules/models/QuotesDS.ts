@@ -135,8 +135,8 @@ export interface BuySummaryForms {
 
 export interface PersonalInfoForms {
   personalInfoForms: File;
-  iddocumentNameRecto: { content: string };
-  iddocumentNameVerso: { content: string };
+  iddocumentNameRecto: { content: string; name: string };
+  iddocumentNameVerso: { content: string; name: string };
   title: string;
   iddoc: string;
   docno: string;

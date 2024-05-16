@@ -67,10 +67,10 @@ export function formatSecapaycontentPensionData({
 
   const insured = [
     {
-      // iddocumentNameRecto: personalInfoForms.iddocumentNameRecto,
-      // iddocumentNameVerso: personalInfoForms.iddocumentNameVerso,
-      iddocumentNameRecto: personalInfoForms.iddocumentNameRecto,
-      iddocumentNameVerso: personalInfoForms.iddocumentNameVerso,
+      iddocumentNameRecto: personalInfoForms.iddocumentNameRecto.name,
+      iddocumentNameVerso: personalInfoForms.iddocumentNameVerso.name,
+      idocumentNameRecto: personalInfoForms.iddocumentNameRecto,
+      idocumentNameVerso: personalInfoForms.iddocumentNameVerso,
       identityDocumentCode: personalInfoForms.iddoc,
       identityDocumentNumber: personalInfoForms.docno,
       gender: personalInfoForms.gender,

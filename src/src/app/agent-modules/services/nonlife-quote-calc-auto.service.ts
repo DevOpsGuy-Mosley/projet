@@ -283,7 +283,7 @@ export class NonlifeQuoteCalcAutoService {
   ) {}
 
   MotorCycleQuoteCalc(value: any) {
-    this.inputsMotorcycle = value;
+    this.inputsMotorcycle = value?.inputsMotorcycle;
 
     return this.apiService
       ._post<InputsMotorcycleDto, UnderwriterMotor>(

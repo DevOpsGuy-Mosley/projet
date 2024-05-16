@@ -757,6 +757,10 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
       this.saveMotorcycleQutationReq.inputsMotorcycle =
         this.QuoteCalcAutoService.inputsMotorcycle;
+      console.log(
+        " this.QuoteCalcAutoService.inputsMotorcycle;",
+        this.QuoteCalcAutoService.inputsMotorcycle,
+      );
       this.saveMotorcycleQutationReq.motorcyclequotationObj =
         this.QuoteCalcAutoService.motorcyclequotation;
       this.saveMotorcycleQutationReq.totalPayPremium = this.totalAmount;

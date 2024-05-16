@@ -37,7 +37,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
   selectedIndex = 0;
   agentinfo = false;
   titleSelected = { label: "", value: "" };
-  cancerheartvalue = false;
+
   quoteSelectedId = "";
   customerId = "";
   customerReq: CustomerReq = { customerId: 0 };
