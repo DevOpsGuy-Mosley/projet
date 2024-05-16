@@ -346,7 +346,6 @@ export class QuoteGetquoteAutoViewquoteComponent {
     this.autoCalculation = this.QuoteCalcAutoService.autoCalculation;
     if (this.QuoteCalcAutoService?.autoCalculation) {
       this.underwriterMotor = this.QuoteCalcAutoService.getAutoQuoteCalc();
-      console.log("underwriterMotor", this.underwriterMotor);
       this.QuoteCalcAutoService.setAutoQuoteCalcFormulaValues();
       this.bAllriskVisble = this.QuoteCalcAutoService?.bAllrisk;
       this.bSimpleThirdpartyVisble =
@@ -421,15 +420,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
         this.QuoteCalcAutoService?.motorcyclequotation?.premiumTotalPayer;
       this.currentPremiumTotalPayer =
         this.QuoteCalcAutoService?.motorcyclequotation?.premiumTotalPayer;
-      console.log("motorCycleQuoteCalc", motorCycleQuoteCalc);
-      console.log("TotalValuseSlected else", this.TotalValuseSlected);
-      console.log("totalAmount else", this.totalAmount);
-      console.log(
-        "currentPremiumTotalPayer else",
-        this.currentPremiumTotalPayer,
-      );
     }
-    console.log(" this.TotalValuseSlected all", this.TotalValuseSlected);
     this.currentAddedAcessoryAmount = 0;
   }
 
@@ -769,15 +760,22 @@ export class QuoteGetquoteAutoViewquoteComponent {
       this.saveMotorcycleQutationReq.motorcyclequotationObj =
         this.QuoteCalcAutoService.motorcyclequotation;
       this.saveMotorcycleQutationReq.totalPayPremium = this.totalAmount;
-      (
-        await this.QuoteCalcAutoService.MotorcycleQuoteSave(
-          this.saveMotorcycleQutationReq,
-        )
-      ).subscribe(async (data) => {
-        this.saveAutoQuoteCalcValuesResp = data;
-        if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
-          this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-        }
+
+      this.basicLoaderService.handleBundleLoading(true);
+      this.QuoteCalcAutoService.MotorcycleQuoteSave(
+        this.saveMotorcycleQutationReq,
+      ).subscribe({
+        next: (data) => {
+          this.saveAutoQuoteCalcValuesResp = data;
+          console.log("data", data);
+          this.basicLoaderService.handleBundleLoading(false);
+          if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
+            this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+          }
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
       return this.saveAutoQuoteCalcValuesResp;
     }

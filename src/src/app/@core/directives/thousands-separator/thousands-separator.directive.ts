@@ -88,7 +88,7 @@ export class ThousandsSeparatorDirective implements OnInit {
     const arrNumber = value.split(".");
 
     if (arrNumber.length > 1) {
-      value = `${arrNumber[0].replace(/,/g, " ")},${arrNumber[1]}`;
+      value = `${arrNumber[0].replace(/,/g, " ")}`;
     } else {
       value = `${arrNumber[0].replace(/,/g, " ")}`;
     }
