@@ -201,6 +201,7 @@
         <mat-label>{{ "curent_contbn" | translate }}</mat-label>
         <input
           matInput
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="currentcontrbtnFormControl" />
       </mat-form-field>
@@ -227,6 +228,7 @@
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
+          appThousandsSeparator
           formControlName="monthlycontrbtnFormControl" />
       </mat-form-field>
 
@@ -266,6 +268,7 @@
         <mat-label>{{ "term_amt" | translate }}</mat-label>
         <input
           matInput
+          appThousandsSeparator
           placeholder="{{ 'type_here' | translate }}"
           formControlName="termamtFormControl" />
       </mat-form-field>
