@@ -1221,5 +1221,10 @@
   "payment_in_progress": "Paiement en cours de traitement...",
   "success_file_generation": "Génération de fichier succès",
   "contract_number": "Votre Numero du contrat est",
-  "expiration_date": "Date d'expiration"
+  "expiration_date": "Date d'expiration",
+  "benefit_az_etude_message1": "Cotisez sans perdre vos fonds",
+  "benefit_az_etude_message2": "Bénéficiez d'une rente certaine pour vos enfants assurés",
+  "benefit_az_etude_message3": " Profitez d'une gestion transparente de votre contrat",
+  "benefit_az_etude_message4": "Bénéficiez d'une rentabilité compétitive (un taux de 5% servi en moyenne au cours des 5 dernières années)",
+  "benefit_az_etude_message5": "Disposez d'une partie de votre épargne à la demande"
 }

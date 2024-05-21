@@ -11,6 +11,7 @@ import {
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { MatSelectChange } from "@angular/material/select";
 import { Subject, takeUntil } from "rxjs";
 
 @Component({
@@ -19,8 +20,10 @@ import { Subject, takeUntil } from "rxjs";
   styleUrls: ["./product-benefits.component.scss"],
 })
 export class ProductBenefitsComponent implements OnInit, OnDestroy {
+  productName = ProductName;
+
   azassuretudes = false;
-  selected = "";
+  selected = this.productName.AZ_ASSUR_ETUDES;
   hideRequired = true;
 
   fgBenefits = this.formBuilder.group({
@@ -36,7 +39,7 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
       productName: "",
     },
   ];
-  productName = ProductName;
+
   constructor(
     private formBuilder: FormBuilder,
     private productsService: ProductsService,
@@ -64,6 +67,10 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
           filterProducts(data.productName),
         );
       });
+  }
+
+  onSelected(event: MatSelectChange) {
+    this.selected = event.value;
   }
 
   ngOnDestroy(): void {

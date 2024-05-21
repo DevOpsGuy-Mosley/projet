@@ -1,27 +1,27 @@
-::ng-deep {
-  .mat-form-field .mat-form-field-flex {
-    background-color: transparent;
-    font-family: "AllianzNeo-Light";
-    font-weight: 700;
-    margin-top: 0.5em;
-    font-size: 13px;
-  }
-
-  .mat-select-arrow {
-    border-right: 0 !important;
-    border-top: 0 !important;
-  }
-}
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
-}
-.bodystyle {
+.product-benefits-container {
   padding-left: 2.5em;
-  padding-right: 1em;
-  font-family: "AllianzNeo-Light";
-}
-.common_margin {
-  margin-top: 15px;
+  form {
+    .row {
+      background-color: transparent;
+
+      .selected-content {
+        mat-form-field {
+          .list_style {
+            font-family: "AllianzNeo-Light";
+            font-weight: 700;
+            font-size: 13px;
+          }
+        }
+        ::ng-deep {
+          .mat-form-field .mat-form-field-flex {
+            background-color: transparent;
+            font-family: "AllianzNeo-Light";
+            font-weight: 700;
+            margin-top: 0.5em;
+            font-size: 13px;
+          }
+        }
+      }
+    }
+  }
 }

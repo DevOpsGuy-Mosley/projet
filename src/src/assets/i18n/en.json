@@ -1228,5 +1228,10 @@
   "payment_in_progress": "Payment in progress...",
   "success_file_generation": "Success file generation",
   "contract_number": "Your contract number is",
-  "expiration_date": "Expiration Date"
+  "expiration_date": "Expiration Date",
+  "benefit_az_etude_message1": "Contribute without losing your funds",
+  "benefit_az_etude_message2": "Benefit from a secure annuity for your insured children",
+  "benefit_az_etude_message3": "Benefit from transparent contract management",
+  "benefit_az_etude_message4": "Benefit from competitive profitability (an average rate of 5% over the past 5 years)rat",
+  "benefit_az_etude_message5": "Access part of your savings on demand"
 }
