@@ -1,3 +1,4 @@
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import {
   InputsAPA,
   ApaQuoteCalcReq,
@@ -90,7 +91,7 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     private datePipe: DatePipe,
     private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
-    private currencypipe: CurrencyPipe,
+    public formateNumbeService: FormateNumbeService,
   ) {}
 
   ngOnInit() {
@@ -104,16 +105,11 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     ) {
       this.myFormAPAViewQuote.patchValue(
         {
-          premiumFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.premiumPaid
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
+          premiumFormControl:
+            this.formateNumbeService.handleFormateCurrentNumber(
+              this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
+                ?.premiumPaid,
+            ),
         },
         { emitEvent: false },
       );
@@ -124,15 +120,9 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     ) {
       this.myFormAPAViewQuote.patchValue(
         {
-          deathFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.deathCapital
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
+          deathFormControl: this.formateNumbeService.handleFormateCurrentNumber(
+            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
+              .deathCapital,
           ),
         },
         { emitEvent: false },
@@ -145,16 +135,11 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     ) {
       this.myFormAPAViewQuote.patchValue(
         {
-          disabilityFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.disabilityCapital
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
+          disabilityFormControl:
+            this.formateNumbeService.handleFormateCurrentNumber(
+              this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
+                ?.disabilityCapital,
+            ),
         },
         { emitEvent: false },
       );
@@ -165,16 +150,11 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     ) {
       this.myFormAPAViewQuote.patchValue(
         {
-          medicalFormControl: this.currencypipe.transform(
-            this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj?.medicalFees
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
+          medicalFormControl:
+            this.formateNumbeService.handleFormateCurrentNumber(
+              this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj
+                ?.medicalFees,
+            ),
         },
         { emitEvent: false },
       );
