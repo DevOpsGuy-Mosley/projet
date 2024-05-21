@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.20](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.19...v0.0.20) (2024-05-21)
+
+
+### Features
+
+* **az-etude:** product benefits az apa  improve ([27deedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/27deedfb5422cc26a2b4d8168e3795b40341a8e6))
+* **az-etude:** product benefits az etude improve ([a6e7248](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a6e724806ad042cfac45a1e7054d3cc08b144467))
+* **az-etude:** product benefits az protecta  improve ([218234b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/218234b4b28a54adbf989d119e16b22a98bd51fe))
+* **az-etude:** product benefits az solidas  improve ([5113ec7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5113ec78647b6d2552d2c36a16bbc3e89f22d1fd))
+* **az-etude:** product benefits az voyage  implementation ([8c56f74](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8c56f74d4c9b80eec7bcc4b4a3664aa062614b9b))
+* **config:** go back on initial nginx config ([799e702](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/799e7026b04ca9c1a3827a70ebfb4b61094f4488))
+* **payment:** activate real payment amount ([0077c72](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0077c72e3211a2f2500410dfb50e93c30236e63d))
+* **payment:** deactivation  real payment amount ([a69f363](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a69f3636a07651ce8896c73801803fce02c6f52d))
+* **payment:** go back payment when on cancel payment succes ([9623bd3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9623bd34e28acf6c9ec3803add12dfe720ca09e1))
+* **simulation:** display benefit contribution as new contribution in terms ([3a0089b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3a0089bb23a2fff894274dc375c4907bc633e060))
+
 ### [0.0.19](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.18...v0.0.19) (2024-05-16)
 
 ### [0.0.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.16...v0.0.18) (2024-05-16)
