@@ -23,7 +23,7 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
   productName = ProductName;
 
   azassuretudes = false;
-  selected = this.productName.AZ_ASSUR_ETUDES;
+  selected = this.productName.AZ_ASSURE_PROTECT;
   hideRequired = true;
 
   fgBenefits = this.formBuilder.group({
@@ -66,6 +66,7 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
         this.productsList = this.productsList.filter((data) =>
           filterProducts(data.productName),
         );
+        console.log("productsList", this.productsList);
       });
   }
 

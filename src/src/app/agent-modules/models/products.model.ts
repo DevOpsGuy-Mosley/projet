@@ -17,7 +17,7 @@ export interface Products {
 }
 
 export enum ProductName {
-  AZ_ASSURE_PROTECT = "AZ Assur Protecta",
+  AZ_ASSURE_PROTECT = "AZ ASSUR PROTECTA",
   AZ_EPARGNE_RETRAITE = "AZ EPARGNE RETRAITE",
   ALLIANZ_VIE = "ALLIANZ VIE",
   ALLIANZ_AF_SER = "ALLIANZ AF.SER.",

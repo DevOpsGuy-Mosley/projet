@@ -1,5 +1,10 @@
 <div class="table_align">
-  <p-table class="table" [value]="data">
+  <div class="row m-0 flex-fill label2 mb-5">
+    <ul class="d-flex flex-column mb-3 gap-4" style="font-size: 1.2em">
+      <li>{{ "benefit_az_protecta_message" | translate }}</li>
+    </ul>
+  </div>
+  <p-table class="table" [value]="productBenefitsAzProtectaData">
     <ng-template pTemplate="header">
       <tr class="head">
         <th>{{ "protecta_ans3.1" | translate }}</th>
@@ -8,19 +13,19 @@
     </ng-template>
     <ng-template pTemplate="body" let-data>
       <tr class="data">
-        <td>{{ "protecta_ans3.2" | translate }}</td>
-        <td>{{ "protecta_ans3.5" | translate }}</td>
+        <td>{{ data.protecta_ans3_1 | translate }}</td>
+        <td>{{ data.protecta_ans3_5 | translate }}</td>
       </tr>
       <tr class="data">
-        <td>{{ "protecta_ans3.3" | translate }}</td>
+        <td>{{ data.protecta_ans3_3 | translate }}</td>
         <td>
-          {{ "protecta_ans3.6" | translate }}<br /><br />
+          {{ data.protecta_ans3_6 | translate }}<br /><br />
           <ul>
-            <li>{{ "protecta_ans3.6.1" | translate }}</li>
+            <li>{{ data.protecta_ans3_6_1 | translate }}</li>
             <br />
-            <li>{{ "protecta_ans3.6.2" | translate }}</li>
+            <li>{{ data.protecta_ans3_6_2 | translate }}</li>
             <br />
-            <li>{{ "protecta_ans3.6.3" | translate }}</li>
+            <li>{{ data.protecta_ans3_6_3 | translate }}</li>
           </ul>
         </td>
       </tr>
