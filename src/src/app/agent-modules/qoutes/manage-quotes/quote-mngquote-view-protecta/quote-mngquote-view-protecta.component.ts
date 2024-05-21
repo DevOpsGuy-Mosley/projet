@@ -1,3 +1,4 @@
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { QuoteReferenceValues } from "&app/agent-modules/models/LifeQuoteCalcDS";
 import {
   LifeQuoteProtectarespReq,
@@ -7,7 +8,6 @@ import {
 import { ViewprotectaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import { CurrencyPipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 
@@ -87,7 +87,7 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
-    private currencypipe: CurrencyPipe,
+    public formateNumbeService: FormateNumbeService,
   ) {}
 
   ngOnInit() {
@@ -123,16 +123,11 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
     ) {
       this.myFormProtectaViewQuote.patchValue(
         {
-          premiumFormControl: this.currencypipe.transform(
-            this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
+          premiumFormControl:
+            this.formateNumbeService.handleFormateCurrentNumber(
+              this.viewprotectaQuoteResp.protectaCalcObjresp
+                .lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
+            ),
         },
         { emitEvent: false },
       );
@@ -144,16 +139,11 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
     ) {
       this.myFormProtectaViewQuote.patchValue(
         {
-          capitalFormControl: this.currencypipe.transform(
-            this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti
-              .toString()
-              .replace(/\D/g, "")
-              .replace(/^ +/, ""),
-            "CAD",
-            "",
-            "1.0-0",
-            "fr",
-          ),
+          capitalFormControl:
+            this.formateNumbeService.handleFormateCurrentNumber(
+              this.viewprotectaQuoteResp.protectaCalcObjresp
+                .lifeQuoteProtectaQouteCalcsobj.capital_garanti,
+            ),
         },
         { emitEvent: false },
       );
