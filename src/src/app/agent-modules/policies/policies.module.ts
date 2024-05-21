@@ -56,6 +56,7 @@ import { PolicyMngpolicyViewvhclModifyComponent } from "./policy-mngpolicy-viewv
 import { PolicyMngpolicyViewvhclComponent } from "./policy-mngpolicy-viewvhcl/policy-mngpolicy-viewvhcl.component";
 import { PolicyValidateOtpPopupComponent } from "./policy-validate-otp-popup/policy-validate-otp-popup.component";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
+import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
 
 @NgModule({
   declarations: [
@@ -107,6 +108,8 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     PolicyMngpolicyViewprotectaInsComponent,
     PolicyMngpolicyViewprotectaBenfComponent,
     PolicyMngpolicyViewprotectaSumryComponent,
+
+    CstmzoneCstmgendocComponent,
   ],
   imports: [
     CommonModule,

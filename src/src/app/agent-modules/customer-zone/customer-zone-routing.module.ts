@@ -1,7 +1,6 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { CstmzoneCstmchngreqComponent } from "./cstmzone-cstmchngreq/cstmzone-cstmchngreq.component";
-import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
 import { CstmzoneCstmqueriesComponent } from "./cstmzone-cstmqueries/cstmzone-cstmqueries.component";
 import { CstmzoneCustomerdtlsComponent } from "./cstmzone-customerdtls/cstmzone-customerdtls.component";
 import { CustomerZoneComponent } from "./customer-zone.component";
@@ -27,10 +26,6 @@ const routes: Routes = [
       {
         path: "ChangeRequests",
         component: CstmzoneCstmchngreqComponent,
-      },
-      {
-        path: "GenerateDocuments",
-        component: CstmzoneCstmgendocComponent,
       },
     ],
   },

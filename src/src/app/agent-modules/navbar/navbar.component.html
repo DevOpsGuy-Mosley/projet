@@ -70,12 +70,6 @@
           routerLinkActive="list-item-active">
           {{ "change_req" | translate }}
         </a>
-        <a
-          mat-list-item
-          routerLink="/CustomerZone/GenerateDocuments"
-          routerLinkActive="list-item-active">
-          {{ "gen_doc" | translate }}
-        </a>
       </mat-expansion-panel>
       <!-- payment -->
       <mat-expansion-panel class="mat-elevation-z0" *ngIf="this.paymentGuard">
@@ -190,6 +184,13 @@
           routerLinkActive="list-item-active"
           class="inactive">
           {{ "mng_policies" | translate }}
+        </a>
+
+        <a
+          mat-list-item
+          routerLink="/Policies/GenerateDocuments"
+          routerLinkActive="list-item-active">
+          {{ "gen_doc" | translate }}
         </a>
       </mat-expansion-panel>
 

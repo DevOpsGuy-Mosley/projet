@@ -9,6 +9,7 @@ import { PolicyMngpolicyViewstprLifepolicyComponent } from "./policy-mngpolicy-v
 import { PolicyMngpolicyViewstprProtectaComponent } from "./policy-mngpolicy-viewstpr-protecta/policy-mngpolicy-viewstpr-protecta.component";
 import { PolicyMngpolicyViewstprComponent } from "./policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component";
 import { PolicyMngpolicyViewstprautoComponent } from "./policy-mngpolicy-viewstprauto/policy-mngpolicy-viewstprauto.component";
+import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
 
 const routes: Routes = [
   {
@@ -54,6 +55,10 @@ const routes: Routes = [
       {
         path: "ManagePolicyInitiateClaimLife",
         component: ClaimMngclaimIntLifeComponent,
+      },
+      {
+        path: "GenerateDocuments",
+        component: CstmzoneCstmgendocComponent,
       },
     ],
   },

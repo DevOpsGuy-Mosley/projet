@@ -12,7 +12,6 @@ import { CstmzoneCstmqueriesVieweditComponent } from "./cstmzone-cstmqueries-vie
 import { CstmzoneCstmqueriesComponent } from "./cstmzone-cstmqueries/cstmzone-cstmqueries.component";
 import { CstmzoneCustomerdtlsAddcustComponent } from "./cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 import { CstmzoneCustomerdtlsComponent } from "./cstmzone-customerdtls/cstmzone-customerdtls.component";
-import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
 import { CstmzoneCustomerdtlsViewpopupComponent } from "./cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClient, HttpClientModule } from "@angular/common/http";
@@ -41,7 +40,6 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     CstmzoneCustomerdtlsAddcustComponent,
     CstmzoneCstmqueriesViewComponent,
     CstmzoneCustomerdtlsViewpopupComponent,
-    CstmzoneCstmgendocComponent,
     CustomerZoneComponent,
     CustomerTransferComponent,
   ],
