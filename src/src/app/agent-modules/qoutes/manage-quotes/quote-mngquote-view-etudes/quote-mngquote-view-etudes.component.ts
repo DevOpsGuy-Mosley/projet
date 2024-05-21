@@ -1,3 +1,4 @@
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import {
   QuoteReferenceValues,
@@ -7,7 +8,7 @@ import {
 } from "&app/agent-modules/models/LifeQuoteCalcDS";
 import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 
@@ -178,7 +179,7 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
     private datePipe: DatePipe,
     private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
-    private currencypipe: CurrencyPipe,
+    public formateNumbeService: FormateNumbeService,
   ) {}
 
   ngOnInit() {
@@ -205,13 +206,21 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
 
       let plan = "";
       if (this.viewLifeQuoteResp.plancode == "80") {
-        plan = "250 000 F par an sur 5 ans";
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          250000,
+        )} par an sur 5 ans`;
       } else if (this.viewLifeQuoteResp.plancode == "81") {
-        plan = "250 000 F par an sur 7 ans";
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          250000,
+        )} par an sur 7 ans`;
       } else if (this.viewLifeQuoteResp.plancode == "82") {
-        plan = "500 000 F par an sur 5 ans";
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          500000,
+        )} par an sur 5 ans`;
       } else if (this.viewLifeQuoteResp.plancode == "83") {
-        plan = "500 000 F par an sur 7 ans";
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          500000,
+        )} par an sur 7 ans`;
       }
 
       const remaining: string =
@@ -229,16 +238,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            currentcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            currentcontrbnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -247,16 +250,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            newcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            newcontrbnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -265,16 +262,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            difference1FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            difference1FormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference,
+              ),
           },
           { emitEvent: false },
         );
@@ -283,16 +274,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            withcurrentcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            withcurrentcontrbnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -301,16 +286,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            withnewcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            withnewcontrbnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -319,16 +298,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            difference2FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            difference2FormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference,
+              ),
           },
           { emitEvent: false },
         );
@@ -337,16 +310,11 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            withcurrentcontrbn2FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            withcurrentcontrbn2FormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj
+                  ?.accumulationWthCurntContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -355,16 +323,11 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            withnewcontrbn2FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            withnewcontrbn2FormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj
+                  ?.accumulationWthNewContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -373,16 +336,11 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            difference3FormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            difference3FormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj
+                  ?.accumulationDifference,
+              ),
           },
           { emitEvent: false },
         );
@@ -391,16 +349,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            deathFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            deathFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
+              ),
           },
           { emitEvent: false },
         );
@@ -451,14 +403,22 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       }
 
       let plan = "";
-      if (this.viewLifeQuoteResp.plancode == "80") {
-        plan = "250 000 F par an sur 5 ans";
-      } else if (this.viewLifeQuoteResp.plancode == "81") {
-        plan = "250 000 F par an sur 7 ans";
-      } else if (this.viewLifeQuoteResp.plancode == "82") {
-        plan = "500 000 F par an sur 5 ans";
-      } else if (this.viewLifeQuoteResp.plancode == "83") {
-        plan = "500 000 F par an sur 7 ans";
+      if (this.viewLifeQuoteResp.plancode === "80") {
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          250000,
+        )} par an sur 5 ans`;
+      } else if (this.viewLifeQuoteResp.plancode === "81") {
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          250000,
+        )} par an sur 7 ans`;
+      } else if (this.viewLifeQuoteResp.plancode === "82") {
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          500000,
+        )} par an sur 5 ans`;
+      } else if (this.viewLifeQuoteResp.plancode === "83") {
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          500000,
+        )} par an sur 7 ans`;
       }
 
       const remaining: string =
@@ -476,16 +436,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            contrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            contrbnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -494,16 +448,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            termsavingsFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            termsavingsFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -512,16 +460,11 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            totalcontrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            totalcontrbnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj
+                  ?.accumulationWthCurntContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -530,16 +473,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            deathFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            deathFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
+              ),
           },
           { emitEvent: false },
         );
@@ -582,14 +519,22 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       }
 
       let plan = "";
-      if (this.viewLifeQuoteResp.plancode == "80") {
-        plan = "250 000 F par an sur 5 ans";
-      } else if (this.viewLifeQuoteResp.plancode == "81") {
-        plan = "250 000 F par an sur 7 ans";
-      } else if (this.viewLifeQuoteResp.plancode == "82") {
-        plan = "500 000 F par an sur 5 ans";
-      } else if (this.viewLifeQuoteResp.plancode == "83") {
-        plan = "500 000 F par an sur 7 ans";
+      if (this.viewLifeQuoteResp.plancode === "80") {
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          250000,
+        )} par an sur 5 ans`;
+      } else if (this.viewLifeQuoteResp.plancode === "81") {
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          250000,
+        )} par an sur 7 ans`;
+      } else if (this.viewLifeQuoteResp.plancode === "82") {
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          500000,
+        )} par an sur 5 ans`;
+      } else if (this.viewLifeQuoteResp.plancode === "83") {
+        plan = `${this.formateNumbeService.handleFormateCurrentNumber(
+          500000,
+        )} par an sur 7 ans`;
       }
 
       const remaining: string =
@@ -607,16 +552,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            contrbnFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            contrbnFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr,
+              ),
           },
           { emitEvent: false },
         );
@@ -625,16 +564,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            termsavingsFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            termsavingsFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav,
+              ),
           },
           { emitEvent: false },
         );
@@ -643,16 +576,10 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
       if (this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium) {
         this.myFormEtudesViewQuote.patchValue(
           {
-            deathFormControl: this.currencypipe.transform(
-              this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium
-                .toString()
-                .replace(/\D/g, "")
-                .replace(/^ +/, ""),
-              "CAD",
-              "",
-              "1.0-0",
-              "fr",
-            ),
+            deathFormControl:
+              this.formateNumbeService.handleFormateCurrentNumber(
+                this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
+              ),
           },
           { emitEvent: false },
         );
