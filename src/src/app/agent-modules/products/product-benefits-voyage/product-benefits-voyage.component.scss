@@ -1,0 +1,22 @@
+.benefits-vayage-container {
+  font-size: 16px;
+  font-family: "AllianzNeo-Light";
+  font-weight: 500;
+  .table-container {
+    .table {
+      .head {
+        font-family: "AllianzNeo-Bold";
+        font-weight: 700;
+
+        .header-items {
+          font-size: 1.4em;
+          .header-option {
+            font-family: "AllianzNeo-Light";
+            font-weight: 400;
+            font-size: 0.9em;
+          }
+        }
+      }
+    }
+  }
+}

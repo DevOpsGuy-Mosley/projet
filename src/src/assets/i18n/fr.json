@@ -1233,5 +1233,18 @@
   "benefit_az_solidas_message3": "Possibilité de rachat total sans pénalité pendant la phase de maturité",
   "benefit_az_solidas_message4": "Les contrats adossés à l'actif général d'Allianz vie bénéficient d'au moins 5 % de taux d'intérêt net l'an depuis 10 ans",
   "benefit_az_solidas_message5": "Logistical recourse to the largest undertakers in Côte d'Ivoire",
-  "benefit_az_solidas_message6": "Mise à disposition immédiate de bon de prise en charge des obsèques dès réception du certificat de décès"
+  "benefit_az_solidas_message6": "Mise à disposition immédiate de bon de prise en charge des obsèques dès réception du certificat de décès",
+  "benefit_az_voyage_message1": "Prise en charge des frais médicaux, d'hospitalisation et chirurgicaux",
+  "benefit_az_voyage_message2": "Assistance rapatriement en cas de maladie ou d'accident",
+  "benefit_az_voyage_message3": "Prise en charge de soins dentaires d'urgence",
+  "benefit_az_voyage_message4": "Rapatriement en cas de décès de l'assuré",
+  "benefit_az_voyage_table_header1": "Moins de 60 ans",
+  "benefit_az_voyage_table_header2": "Moins de 60 ans à 65 ans",
+  "one_to_fiveteen_days": "De 1 à 15 jours",
+  "sixteen_to_thirty_one": "De 16 à 31 jours",
+  "thirty_tow_to_sixTy_one": "De 32 à 61 jours",
+  "sixty_tow_to_ninety_tow": "De 62 à 92 jours",
+  "ninety_three_to_one_hundred_and_twenty_three": "De 93 à 123 jours",
+  "six_months_multi_entry": "6 mois multi entrées (4 mois max)",
+  "one_year_month_multi_entry": "1 ans multi entrée (4 mois max)"
 }

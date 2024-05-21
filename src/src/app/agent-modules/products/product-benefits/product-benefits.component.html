@@ -8,9 +8,9 @@
           appearance="fill"
           [hideRequiredMarker]="hideRequired">
           <mat-label>{{ "sel_prod" | translate }}</mat-label>
-          <mat-datepicker-toggle matSuffix>
+          <!-- <mat-datepicker-toggle matSuffix>
             <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-          </mat-datepicker-toggle>
+          </mat-datepicker-toggle> -->
           <mat-select
             class="list_style"
             matNativeControl
@@ -46,5 +46,8 @@
   </form>
   <form *ngIf="selected === productName.AZ_ASSUR_APA">
     <app-product-benefits-apa></app-product-benefits-apa>
+  </form>
+  <form *ngIf="selected === productName.AZ_ASSUR_VOYAGE">
+    <app-product-benefits-voyage></app-product-benefits-voyage>
   </form>
 </div>

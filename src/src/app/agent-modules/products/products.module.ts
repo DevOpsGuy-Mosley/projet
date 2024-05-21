@@ -31,6 +31,7 @@ import { ProductsComponent } from "./products.component";
 import { TranslationService } from "&app/@core/utils";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { ProductBenefitsApaComponent } from './product-benefits-apa/product-benefits-apa.component';
+import { ProductBenefitsVoyageComponent } from './product-benefits-voyage/product-benefits-voyage.component';
 
 @NgModule({
   declarations: [
@@ -44,6 +45,7 @@ import { ProductBenefitsApaComponent } from './product-benefits-apa/product-bene
     ProductBenefitsAzprotectaComponent,
     ProductBenefitsAzautoComponent,
     ProductBenefitsApaComponent,
+    ProductBenefitsVoyageComponent,
   ],
 
   imports: [

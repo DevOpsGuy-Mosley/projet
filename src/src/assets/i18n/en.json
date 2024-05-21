@@ -1240,5 +1240,18 @@
   "benefit_az_solidas_message3": "Total redemption possible without penalty during the maturity phase",
   "benefit_az_solidas_message4": "Contracts backed by Allianz vie's general assets have enjoyed a net interest rate of at least 5% per annum for 10 years.",
   "benefit_az_solidas_message5": "Logistical recourse to the largest undertakers in Côte d'Ivoire",
-  "benefit_az_solidas_message6": "Immediate provision of funeral voucher upon receipt of death certificat"
+  "benefit_az_solidas_message6": "Immediate provision of funeral voucher upon receipt of death certificat",
+  "benefit_az_voyage_message1": "Coverage of medical, hospitalization and surgical expenses",
+  "benefit_az_voyage_message2": " Repatriation assistance in the event of illness or accident",
+  "benefit_az_voyage_message3": "Coverage of emergency dental treatment",
+  "benefit_az_voyage_message4": " Repatriation in the event of the insured's death",
+  "benefit_az_voyage_table_header1": "under 60 years",
+  "benefit_az_voyage_table_header2": "Under 60 to 65",
+  "one_to_fiveteen_days": "From 1 to 15 days",
+  "sixteen_to_thirty_one": "From 16 to 31 days",
+  "thirty_tow_to_sixTy_one": "From 32 to 61 days",
+  "sixty_tow_to_ninety_tow": "From 62 to 92 days",
+  "ninety_three_to_one_hundred_and_twenty_three": "From 93 to 123 days",
+  "six_months_multi_entry": "6 months multi-entry (4 months max)",
+  "one_year_month_multi_entry": "1 year multi entry (4 months max)"
 }

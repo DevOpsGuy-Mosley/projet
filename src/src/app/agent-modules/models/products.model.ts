@@ -30,6 +30,7 @@ export enum ProductName {
   AZ_ASSUR_AUTO = "AZ ASSUR AUTO",
   AZ_ASSUR_MOTOR = "AZ ASSUR MOTOR",
   AZ_ASSUR_APA = "AZ ASSUR APA",
+  AZ_ASSUR_VOYAGE = "AZ ASSUR VOYAGE",
 }
 
 export enum ProductCode {
