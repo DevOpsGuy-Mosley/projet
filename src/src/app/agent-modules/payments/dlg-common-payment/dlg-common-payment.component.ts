@@ -257,14 +257,20 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.intervalSubscription = interval(5000).subscribe(() => {
       this.quoteBuyService
         .getCheckPaymentStatus(checkPaymentStatusData)
-        .subscribe((response: { code: number }) => {
-          if (response.code === 0) {
-            this.ispaymentSucessfull = true;
+        .subscribe({
+          next: (response: { code: number }) => {
+            if (response.code === 0) {
+              this.ispaymentSucessfull = true;
+              this.intervalSubscription.unsubscribe();
+              this.isPaymentFailed = false;
+              this.getContratNumberLife();
+              return;
+            }
+          },
+          error: () => {
+            this.isPaymentFailed = true;
             this.intervalSubscription.unsubscribe();
-            this.isPaymentFailed = false;
-            this.getContratNumberLife();
-            return;
-          }
+          },
         });
 
       this.counter++;
