@@ -1247,5 +1247,8 @@
   "ninety_three_to_one_hundred_and_twenty_three": "De 93 à 123 jours",
   "six_months_multi_entry": "6 mois multi entrées (4 mois max)",
   "one_year_month_multi_entry": "1 ans multi entrée (4 mois max)",
-  "orange_otp_infos": "ECRIRE ICI"
+  "orange_otp_infos": "ECRIRE ICI",
+  "benefit_az_apa_message1": "En cas d'Invalidité Permanente et Totale (IPT) suite à un accident (vie privée, professionnel, de circulation) les indemnités que vous aviez choisies vous seront versée.",
+  "benefit_az_apa_message2": " Dans l'éventualité d'un décès, ces indemnités seront versées aux bénéficiaires désignés.",
+  "benefit_az_apa_message3": "Les frais médicaux suite à un accident pourraient être également remboursés."
 }
