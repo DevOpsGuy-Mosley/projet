@@ -165,7 +165,6 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       .subscribe({
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
-          console.log("data motors", data);
           this.viewMotorcycleQuoteResp = data;
           this.quoteAutoSteperForms?.get("autopaySummaryForms")?.patchValue({
             paymntFormControl: this.date,
