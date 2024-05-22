@@ -1250,5 +1250,14 @@
   "orange_otp_infos": "ECRIRE ICI",
   "benefit_az_apa_message1": "En cas d'Invalidité Permanente et Totale (IPT) suite à un accident (vie privée, professionnel, de circulation) les indemnités que vous aviez choisies vous seront versée.",
   "benefit_az_apa_message2": " Dans l'éventualité d'un décès, ces indemnités seront versées aux bénéficiaires désignés.",
-  "benefit_az_apa_message3": "Les frais médicaux suite à un accident pourraient être également remboursés."
+  "benefit_az_apa_message3": "Les frais médicaux suite à un accident pourraient être également remboursés.",
+  "SLACategory": "Type de demande",
+  "ACCIDENT": "Accident",
+  "AddPolicy": "Ajoute de police",
+  "AUTO": "Auto",
+  "FUNERAL": "Funérailles",
+  "Information": "Information",
+  "MOTO": "Moto",
+  "SAVING": "Sauvegarde",
+  "Complaint": "Réclamation"
 }

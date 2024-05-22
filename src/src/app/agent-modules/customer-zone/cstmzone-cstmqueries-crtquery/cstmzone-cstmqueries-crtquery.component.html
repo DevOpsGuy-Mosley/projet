@@ -65,6 +65,24 @@
 
       <input matInput formControlName="policyNoFormContol" />
     </mat-form-field>
+    <mat-form-field class="col-lg-3" appearance="fill">
+      <mat-label>{{ "SLACategory" | translate }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="slaCategory"
+        required>
+        <mat-option
+          class="list_style"
+          *ngFor="
+            let slaCategory of slaCategories;
+            trackBy: handleStatusTrackBy
+          "
+          [value]="slaCategory.value"
+          >{{ slaCategory.label }}</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">

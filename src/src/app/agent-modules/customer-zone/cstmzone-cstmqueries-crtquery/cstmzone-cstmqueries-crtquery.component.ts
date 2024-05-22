@@ -4,10 +4,9 @@ import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
   SubmitQueryReq,
   SubmitaQueryResp,
-  SLAMasterCategoryType,
 } from "&app/agent-modules/models/QueryDS";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
-import { Component, Inject, OnInit } from "@angular/core";
+import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
@@ -30,6 +29,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     emailFormControl: new FormControl("", [Validators.required]),
     policyNoFormContol: new FormControl("", [Validators.required]),
     queryFormContol: new FormControl("", [Validators.required]),
+    slaCategory: new FormControl("", [Validators.required]),
   });
 
   customerdetails: CustomerDetails[] = [];
@@ -48,14 +48,25 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   agentDtls: UserModule;
   submitQueryReq: SubmitQueryReq = {
     customerEmail: "",
-    agentEmail: "",
-    agentId: "",
+
     customerQuery: "",
     queriesType: 0,
-    sLACategory: 0,
+    slaCategory: 0,
   };
   submitaQueryResp: SubmitaQueryResp;
   hideRequired = true;
+
+  slaCategories = [
+    { label: "ACCIDENT", value: 0 },
+    { label: "AddPolicy", value: 1 },
+    { label: "AUTO", value: 2 },
+    { label: "FUNERAL", value: 3 },
+    { label: "Information", value: 4 },
+    { label: "MOTO", value: 5 },
+    { label: "SAVING", value: 6 },
+    { label: "Complaint", value: 7 },
+  ];
+
   constructor(
     public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder,
@@ -76,33 +87,36 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     });
   }
 
+  handleStatusTrackBy: TrackByFunction<{ label: string; value: number }> = (
+    index,
+    status,
+  ) => status.value;
+
   onCancel() {
     this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
   }
 
-  async onSubmit() {
-    this.submitdisable = true;
-    this.submitQueryReq.agentEmail = this.agentDtls?.nameid;
-    // this.submitQueryReq.agentId = this.agentDtls.codedp;
+  onSubmit() {
+    this.submitdisable = true; // this.submitQueryReq.agentId = this.agentDtls.codedp;
     this.submitQueryReq.customerEmail =
       sessionStorage.getItem("getquotecustomeremail") || "";
     this.submitQueryReq.customerQuery =
       this.myFormCreateNewQuery.value.queryFormContol;
-    this.submitQueryReq.sLACategory = SLAMasterCategoryType.Information;
 
-    (await this.queryService.SubmitQuery(this.submitQueryReq)).subscribe(
-      async (data) => {
-        this.submitaQueryResp = data;
-        if (this.submitaQueryResp.apiStatus) {
-          this.showTopCenter(
-            "success",
-            "Success",
-            "Query Submitted Successfully",
-          );
-          this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
-        }
-      },
-    );
+    const { slaCategory, queryFormContol } = this.myFormCreateNewQuery.value;
+    const data = {
+      customerEmail: this.data.email,
+      customerQuery: queryFormContol,
+      queriesType: 1,
+      slaCategory: Number(slaCategory),
+    };
+
+    this.queryService.SubmitQuery(data).subscribe(async (data) => {
+      this.submitaQueryResp = data;
+      if (this.submitaQueryResp.apiStatus) {
+        this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
+      }
+    });
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {

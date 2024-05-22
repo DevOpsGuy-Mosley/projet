@@ -2,11 +2,9 @@ import { Errors } from "./commonDS";
 
 export interface SubmitQueryReq {
   customerEmail: string;
-  agentEmail: string;
-  agentId: string;
   customerQuery: string;
-  queriesType: AdviceQueriesType;
-  sLACategory: SLAMasterCategoryType;
+  queriesType: number;
+  slaCategory: number;
 }
 
 export interface QuoteBuyData {

@@ -1257,5 +1257,14 @@
   "orange_otp_infos": "WRITE HERE",
   "benefit_az_apa_message1": "In the event of Permanent Total Disability (PTD) following an accident (private, professional, traffic), the benefits you have chosen will be paid to you.",
   "benefit_az_apa_message2": "In the event of death, these benefits will be paid to the designated beneficiaries.",
-  "benefit_az_apa_message3": "Medical expenses following an accident may also be reimbursed."
+  "benefit_az_apa_message3": "Medical expenses following an accident may also be reimbursed.",
+  "SLACategory": "Request type",
+  "ACCIDENT": "Accident",
+  "AddPolicy": "Add Policy",
+  "AUTO": "Auto",
+  "FUNERAL": "Funeral",
+  "Information": "Information",
+  "MOTO": "Moto",
+  "SAVING": "Saving",
+  "Complaint": "Complaint"
 }
