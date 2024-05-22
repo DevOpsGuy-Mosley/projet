@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.23](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.22...v0.0.23) (2024-05-22)
+
+
+### Features
+
+* **customer-doc:** move customer doc from customer zone to policies ([770c968](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/770c9683775519ba4e48f99f5a9c9cd40b35746a))
+* **product-benefits:** products benefit message improments ([7499702](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/749970203715eab5b49da6ef2bcd78077b2f821f))
+* **souscription-apa:** remove data:image/jpeg;base64, in image string ([e290e2e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e290e2edc16465b42ce8dd652c5cedf1aab4b7cf))
+* **souscription-motors:** remove data:image/jpeg;base64, in image string ([17a9e0f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/17a9e0fb90b23dc16aecce85ae238b1b33845899))
+
+
+### Bug Fixes
+
+* **agent-quote-view:** format agent quote view of apa mount ([27e27e9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/27e27e9b5209a4f0c4d3015f8e5d2f96b982ce5f))
+* **agent-quote-view:** format agent quote view of etude mount ([211550b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/211550b2792651e222c0e6f070d9549af56d1403))
+* **agent-quote-view:** format agent quote view of protecta mount ([e2fea8a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e2fea8a5747bb27f8500dc2babaaf95f8f086a91))
+* **agent-quote-view:** format agent quote view of retraite mount ([d8debc9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d8debc9042477ec475171a3aad8752568b44b4e0))
+* **agent-quote-view:** format agent quote view of solidas mount ([1f0b405](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1f0b405983008971f0113ab617b508c00481192c))
+* **payments:** fixing otp orange message ([6dc6d75](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6dc6d751780e5303b35a3f664f55c9dd42b5935f))
+* **polices:** replace politique to plolice in fr.json ([cf33201](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cf332012d6c18a77061b35536bbae8902d1363bf))
+* **policy:** fixing view policy errors ([6c49914](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6c49914fb651e94847fd1bf0ecc3ea153d043559))
+* **souscription-auto:** preload driver on driver step ([857b236](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/857b236b46c9f6147f24db284db1e530e2327071))
+* **souscription-auto:** remove console log in buy auto steper ([00057b8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/00057b80e24206df8fee951fe533f7cd9be58eb1))
+
 ### [0.0.22](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.21...v0.0.22) (2024-05-21)
 
 ### [0.0.21](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.20...v0.0.21) (2024-05-21)
