@@ -16,7 +16,6 @@ export class SecapayApaPaymentStrategy implements PaymentStrategy {
     private encryptionService: EncryptionService,
   ) {}
   processPayment(secapayData: SycapaycontentDTO): void {
-    console.log("secapayData", secapayData);
     const newData = { data: this.encryptData(secapayData) };
 
     this.quoteBuyServiceService

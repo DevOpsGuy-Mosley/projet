@@ -23,12 +23,19 @@ export function formatBuyApaData({
     beneficiaryInfoForms,
   } = newFormsValues;
   const { apaquoteValuesObj } = viewQuoteResp;
+
+  personalInfoForms.iddocumentNameRecto.content =
+    personalInfoForms.iddocumentNameRecto.content?.split(",")[1];
+
+  personalInfoForms.iddocumentNameVerso.content =
+    personalInfoForms.iddocumentNameVerso?.content?.split(",")[1];
+
   const buypolicyDocuments: BuypolicyDocuments = {
     files: [
       personalInfoForms.iddocumentNameRecto,
       personalInfoForms.iddocumentNameVerso,
     ],
-    sign: buySummaryForms.sign,
+    sign: buySummaryForms.sign?.split(",")[1],
   };
 
   const amount = Number(paySummaryForms.amtFormControl.replace(/\s/g, ""));
@@ -45,7 +52,7 @@ export function formatBuyApaData({
     email: customerResp?.customerdetails?.emailId ?? "",
     payment: paymentValue,
     apaUnderwriter: apaquoteValuesObj.tarificateurAPAObj,
-    sign: buySummaryForms.sign,
+    sign: buySummaryForms.sign?.split(",")[1],
     typeBeneficiaire: buySummaryForms.benfFormControl,
     beneficiaries: beneficiaryInfoForms.artblBenificiary,
     codeAgent: buySummaryForms.agentFormControl ?? "",
