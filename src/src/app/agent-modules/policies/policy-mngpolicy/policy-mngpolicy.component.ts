@@ -26,6 +26,16 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_PLOLICIES } from "&app/@core/utils";
 
+interface PolicyDetailsList {
+  idDiapazon: string;
+  email: string;
+  contractNum: string;
+  phone: string;
+  productname: string;
+  pdtcode: string;
+  firstname: string;
+}
+
 @Component({
   selector: "app-policy-mngpolicy",
   templateUrl: "./policy-mngpolicy.component.html",
@@ -192,29 +202,33 @@ export class PolicyMngpolicyComponent implements OnInit {
   }
 
   viewrouterto(policyDetailsList: {
-    idDiapazon: string;
-    email: string;
-    contractNum: string;
-    phone: string;
-    productname: string;
-    pdtcode: string;
-    firstname: string;
+    contractNumber: string;
+    productModel?: { label: string; code: number };
+    customer?: {
+      email: string;
+      idDiapazon: string;
+      firstname: string;
+      phone: string;
+    };
   }) {
-    sessionStorage.setItem("viewdiapazonid", policyDetailsList.idDiapazon);
-    sessionStorage.setItem("viewemail", policyDetailsList.email);
-    sessionStorage.setItem("productName", policyDetailsList.productname);
-    sessionStorage.setItem("productcode", policyDetailsList.pdtcode);
-    sessionStorage.setItem("phone", policyDetailsList.phone);
-    sessionStorage.setItem("name", policyDetailsList.firstname);
+    const { customer, productModel } = policyDetailsList;
+    sessionStorage.setItem("viewdiapazonid", customer.idDiapazon);
+    sessionStorage.setItem("viewemail", customer.email);
+    sessionStorage.setItem("productName", productModel.label);
+    sessionStorage.setItem("productcode", productModel.code.toString());
+    sessionStorage.setItem("phone", customer.phone);
+    sessionStorage.setItem("name", customer.firstname);
 
-    this.agentpoliciesservice.setContractNum(policyDetailsList.contractNum);
-    this.profilePolicyReq.contractNumber = policyDetailsList.contractNum;
-    this.profilePolicyReq.customerEmail = policyDetailsList.email;
+    this.agentpoliciesservice.setContractNum(policyDetailsList.contractNumber);
+    this.profilePolicyReq.contractNumber = policyDetailsList.contractNumber;
+    this.profilePolicyReq.customerEmail = customer.email;
     this.profilePolicyReq.agentemail = this.agentDtls.nameid;
+
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)
       .subscribe(async (data) => {
         this.profilePolicyResp = data;
+
         if (this.profilePolicyResp.apiStatus) {
           this.agentpoliciesservice.setCustomerPolicyDetails(
             this.profilePolicyResp,
@@ -231,13 +245,13 @@ export class PolicyMngpolicyComponent implements OnInit {
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
-            policyDetailsList.productname === "AZ APA"
+            productModel.label === "AZ APA"
           ) {
             this.router.navigate([PATH_PLOLICIES.managePolicyViewAPA]);
           } else if (
             this.profilePolicyResp.policyType.toString() ===
               LifeNonlife.nonlife.toString() &&
-            policyDetailsList.productname === "AZ Assurance Auto"
+            productModel.label === "AZ ASSUR AUTO"
           ) {
             this.router.navigate([PATH_PLOLICIES.managePolicyViewAuto]);
           }

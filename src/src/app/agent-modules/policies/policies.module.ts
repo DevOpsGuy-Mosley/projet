@@ -57,6 +57,7 @@ import { PolicyMngpolicyViewvhclComponent } from "./policy-mngpolicy-viewvhcl/po
 import { PolicyValidateOtpPopupComponent } from "./policy-validate-otp-popup/policy-validate-otp-popup.component";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
+import { ThousandsSeparatorModule } from "&app/@core/directives";
 
 @NgModule({
   declarations: [
@@ -116,6 +117,7 @@ import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstm
     PoliciesRoutingModule,
     RouterModule,
     FormsModule,
+    ThousandsSeparatorModule,
     ReactiveFormsModule,
     HttpClientModule,
     CustomMaterialModule,

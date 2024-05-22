@@ -34,7 +34,6 @@ export class PolicyMngpolicyViewstprLifepolicyComponent {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
-    console.log(event);
   }
   BeneficiaryValidation(event: boolean) {
     this.benificiaryvalidation = event;
