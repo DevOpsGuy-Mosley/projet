@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.24](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.23...v0.0.24) (2024-05-22)
+
+
+### Bug Fixes
+
+* **customer:** improve customer query implementation ([cb3cfc9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cb3cfc9485819843bd9b3ea50d0719ea65aabffd))
+
 ### [0.0.23](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.22...v0.0.23) (2024-05-22)
 
 
