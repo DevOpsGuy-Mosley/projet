@@ -39,20 +39,6 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
 
   hideRequired = true;
   usualdriver = true;
-  // customerDS: CustomerDS = {
-  //   customerID: 0,
-  //   title: "",
-  //   firstName: "",
-  //   lastName: "",
-  //   emailId: "",
-  //   phoneNumber: "",
-  //   pushMessageIdentifier: "",
-  //   adminComment: "",
-  //   applanguage: "",
-  //   dob: "",
-  //   diapazonID: "",
-  //   oSvrson: "",
-  // };
 
   filename = "Sélectionnez le fichier";
   file: Files;
@@ -353,6 +339,11 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   }
 
   handleUsualDriverSubmited() {
+    this.quoteAutoSteperForms?.get("driverInfoForms")?.patchValue({
+      txtLastname: this.customerDS.lastName,
+      txtFirstname: this.customerDS.firstName,
+      txtContact: this.customerDS.phoneNumber,
+    });
     this.handleUpdateSummaryForms.emit();
     this.getPolicyContractnoautoNonLifeReq =
       this.quoteBuyService.g_GetbuyAutoreq() as GetPolicyContractnoautoNonLifeReq;
@@ -360,21 +351,12 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
 
     if (this.productCodeToNumber === 500) {
       if (this.usualdriver) {
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.lastNameUserLicence =
-        //   this.customerDS.lastName;
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.firstNameUserLicence =
-        //   this.customerDS.firstName;
-        // this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.driving.contact =
-        //   this.customerDS.phoneNumber;
         this.usualdrvryes = true;
         this.quoteBuyService.setusualdrvryes(this.usualdrvryes);
       } else if (!this.usualdriver) {
         this.usualdrvryes = false;
         this.quoteBuyService.setusualdrvryes(this.usualdrvryes);
       }
-      // this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-      //   this.tempfiles,
-      // );
 
       this.quoteBuyService.g_SetbuyAutoreq(
         this.getPolicyContractnoautoNonLifeReq,
@@ -382,16 +364,6 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
 
       this.quoteBuyService.setgreycard(this.filename);
     } else if (this.productCodeToNumber === 505) {
-      if (this.usualdriver) {
-        // this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-        //   this.tempfiles,
-        // );
-      } else if (!this.usualdriver) {
-        // this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
-        //   this.tempfiles,
-        // );
-      }
-
       this.quoteBuyService.g_SetbuyAutoreq(
         this.getPolicyContractnoautoNonLifeReq,
       );
