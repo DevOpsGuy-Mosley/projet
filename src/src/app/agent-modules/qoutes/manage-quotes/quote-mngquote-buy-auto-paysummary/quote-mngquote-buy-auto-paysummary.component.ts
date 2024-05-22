@@ -326,13 +326,20 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       vehicleInfoForms,
       driverInfoForms,
     } = this.quoteAutoSteperForms.value;
+
+    vehicleInfoForms.fileUpload.content =
+      vehicleInfoForms.fileUpload?.content?.split(",")[1];
+
+    driverInfoForms.fileNameGreyCard.content =
+      driverInfoForms.fileNameGreyCard?.content?.split(",")[1];
+
     const files = [
       vehicleInfoForms.fileUpload,
       ...[driverInfoForms.fileNameGreyCard],
     ];
     const buypolicyDocuments: BuypolicyDocuments = {
       files: files,
-      sign: autoSummaryForms.sign,
+      sign: autoSummaryForms.sign?.split(",")[1],
     };
     const datepay = this.datePipeTransformService.dateTransfom(
       autopaySummaryForms.paymntFormControl,
@@ -422,7 +429,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       subscriptionType:
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       driving: driving,
-      sign: autoSummaryForms.sign ?? "",
+      sign: autoSummaryForms.sign?.split(",")[1] ?? "",
       codeAgent: autoSummaryForms.agentFormControl ?? "",
     };
 
@@ -436,7 +443,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       motorcycleGuaranteeSelected: this.MotorcycleGuaranteeSelected,
       subscriptionType:
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
-      sign: autoSummaryForms.sign ?? "",
+      sign: autoSummaryForms.sign?.split(",")[1] ?? "",
       codeAgent: autoSummaryForms.agentFormControl ?? "",
     };
 
