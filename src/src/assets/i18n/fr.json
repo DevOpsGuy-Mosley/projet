@@ -1198,7 +1198,7 @@
   "payment_methods": "Moyens de paiement",
   "Lead_to_customer": "Veuillez transformer ce prospect en client , avant la validation",
   "minimum_duration_contract": "La durée minimale du contrat est de",
-  "incorrect_payment_errorMessage": "Le numero n'est pas compatble au type de paiement selectionné",
+  "incorrect_payment_errorMessage": "Le numero n'est pas compatible au type de paiement selectionné",
   "orange_paiement_header": "Renseigner OTP",
   "orange_paiement_message": "Merci de renseigner le numero otp que vous avez généré afin de poursuivre la transaction",
   "orange_paiement_accept_header": "Info Client Orange",
@@ -1246,5 +1246,6 @@
   "sixty_tow_to_ninety_tow": "De 62 à 92 jours",
   "ninety_three_to_one_hundred_and_twenty_three": "De 93 à 123 jours",
   "six_months_multi_entry": "6 mois multi entrées (4 mois max)",
-  "one_year_month_multi_entry": "1 ans multi entrée (4 mois max)"
+  "one_year_month_multi_entry": "1 ans multi entrée (4 mois max)",
+  "orange_otp_infos": "ECRIRE ICI"
 }

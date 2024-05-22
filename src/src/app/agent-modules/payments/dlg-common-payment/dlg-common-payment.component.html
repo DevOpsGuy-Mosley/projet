@@ -66,7 +66,10 @@
             {{ telephoneErrors | translate }}
           </mat-error>
         </mat-form-field>
-        <div *ngIf="isIncorrectNumber" class="alert alert-danger" role="alert">
+        <div
+          *ngIf="isIncorrectNumber"
+          class="p-1 alert alert-danger"
+          role="alert">
           {{ "incorrect_payment_errorMessage" | translate }}
         </div>
       </div>
@@ -177,7 +180,7 @@
       <div class="row m-0 gap-5 justify-content-end">
         <button
           mat-flat-button
-          (click)="onCancel()"
+          (click)="onGoBackToPaymentsouscriptionForms()"
           class="btn-cancel btn col-md-1"
           style="margin-top: 5%">
           {{ "btn_return" | translate }}
@@ -208,15 +211,8 @@
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-md-6" appearance="fill">
-            <mat-label>
-              {{
-                "Numero de mobile de pour le paiement" | translate
-              }}</mat-label
-            >
+            <mat-label> {{ "orange_otp_infos" | translate }}</mat-label>
             <input matInput class="color" formControlName="otp" />
-            <!-- <mat-error *ngIf="telephoneErrors">
-              {{ telephoneErrors | translate }}
-            </mat-error> -->
           </mat-form-field>
         </div>
         <div

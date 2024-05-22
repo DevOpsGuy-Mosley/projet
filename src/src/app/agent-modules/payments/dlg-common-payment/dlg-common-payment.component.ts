@@ -353,6 +353,10 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.ispaymentSucessfull = false;
   }
 
+  onGoBackToPaymentsouscriptionForms() {
+    this.dialogRef.close();
+  }
+
   onClose() {
     this.dialogRef.close();
     this.router.navigate([PATH_QUOTES.manageQuotes]);
