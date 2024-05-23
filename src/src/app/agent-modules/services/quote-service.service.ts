@@ -11,6 +11,7 @@ import {
 } from "../models/ProtectaConcludeDS";
 import {
   AgentQuotes,
+  PaidQuoteDetailsResp,
   QuoteDetailsResp,
   ViewapaQuoteResp,
   ViewLifeQuoteResp,
@@ -195,5 +196,11 @@ export class QuoteServiceService {
   }
   getQuoteId() {
     return this.quoteid;
+  }
+
+  getPaidQuotesByAgent() {
+    return this.apiService
+      ._get<PaidQuoteDetailsResp>(`${this.quoteEndpoint}/GetPaidQuotesByAgent`)
+      .pipe(map((responses) => responses));
   }
 }

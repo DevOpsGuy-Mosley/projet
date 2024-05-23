@@ -375,3 +375,28 @@ export enum SouscriberType {
   LEAD = "LEAD",
   Customer = "CUSTOMER",
 }
+
+export interface CustomerDocumentsReqDto {
+  orderId: string;
+  documentType: CustomerDocumentType;
+  SubscriptionProductType: SubscriptionProductType;
+}
+
+export enum CustomerDocumentType {
+  CUSTOMER_DOCUMENTS = 0,
+  PAYMENTS_DOCUMENTS = 1,
+  SUBSCRIPTIONS_DOCUMENTS = 2,
+}
+
+export enum SubscriptionProductType {
+  Life = 0,
+  Motor = 1,
+  MotorCycle = 2,
+  APA = 3,
+  AutoRenewal = 4,
+  SaveLife = 5,
+  SaveAuto = 6,
+  SaveAPA = 7,
+  PunctualPayThirdParty = 8,
+  PunctualPayMyContract = 9,
+}

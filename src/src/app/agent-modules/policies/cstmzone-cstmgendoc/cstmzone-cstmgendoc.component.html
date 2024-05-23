@@ -27,91 +27,106 @@
     <p-table
       styleClass="p-datatable-customers"
       [rows]="10"
+      [value]="quoteDetails"
       [autoLayout]="true"
       [paginator]="true">
       <ng-template pTemplate="header">
         <tr class="head">
           <th class="sr">{{ "srno" | translate }}</th>
 
-          <th pSortableColumn="">
-            {{ "pol_no" | translate }}<p-sortIcon field=""></p-sortIcon>
+          <th pSortableColumn="quoteNumber">
+            {{ "quote_number" | translate }}<p-sortIcon field=""></p-sortIcon>
             <p-columnFilter
               type="text"
-              field=""
+              field="quoteNumber"
               display="menu"></p-columnFilter>
           </th>
-          <th pSortableColumn="">
+          <th style="width: 15%" pSortableColumn="customerName">
             {{ "name" | translate }}<p-sortIcon field=""></p-sortIcon>
             <p-columnFilter
               type="text"
-              field=""
+              field="customerName"
               display="menu"></p-columnFilter>
           </th>
-          <th pSortableColumn="">
+          <th pSortableColumn="birthDate">
             {{ "d_o_b" | translate }}<p-sortIcon field=""></p-sortIcon>
             <p-columnFilter
               type="text"
-              field=""
+              field="birthDate"
               display="menu"></p-columnFilter>
           </th>
-          <th pSortableColumn="">
+          <th style="width: 11%" pSortableColumn="policy">
             {{ "policy" | translate }}<p-sortIcon field=""></p-sortIcon>
             <p-columnFilter
               type="text"
-              field=""
+              field="policy"
               display="menu"></p-columnFilter>
           </th>
-          <th pSortableColumn="">
+          <th style="width: 11%" pSortableColumn="startDate">
             {{ "pol_start_date" | translate }}<p-sortIcon field=""></p-sortIcon>
             <p-columnFilter
               type="text"
-              field=""
+              field="startDate"
               display="menu"></p-columnFilter>
           </th>
-          <th pSortableColumn="">
+          <th style="width: 11%" pSortableColumn="expirationDate">
+            {{ "expiration_date" | translate
+            }}<p-sortIcon field=""></p-sortIcon>
+            <p-columnFilter
+              type="text"
+              field="expirationDate"
+              display="menu"></p-columnFilter>
+          </th>
+          <th pSortableColumn="email">
             {{ "email" | translate }}<p-sortIcon field=""></p-sortIcon>
             <p-columnFilter
               type="text"
-              field=""
+              field="email"
               display="menu"></p-columnFilter>
           </th>
-          <th>{{ "share_doc" | translate }}</th>
+          <th>
+            {{ "download_doc" | translate }}
+          </th>
+          <!-- <th>{{ "share_doc" | translate }}</th> -->
         </tr>
       </ng-template>
 
-      <ng-template pTemplate="body">
+      <ng-template pTemplate="body" let-rowIndex="rowIndex" let-quoteDetail>
         <tr>
           <td>
-            <span class="p-column-title">srno</span>
-            <span></span>
+            <span>{{ rowIndex + 1 }}</span>
           </td>
           <td>
-            <span class="p-column-title">Policy no</span>
-            <span></span>
+            <span>{{ quoteDetail?.quoteNumber }}</span>
           </td>
           <td>
-            <span class="p-column-title">Name</span>
-            <span></span>
+            <span>{{ quoteDetail.customerName }}</span>
           </td>
           <td>
-            <span class="p-column-title">D.O.B</span>
-            <span></span>
+            <span>{{ quoteDetail?.birthDate }}</span>
           </td>
           <td>
-            <span class="p-column-title">Policy</span>
-            <span></span>
+            <span> {{ quoteDetail.productName }}</span>
           </td>
           <td>
-            <span class="p-column-title">Policy Start Date</span>
-            <span></span>
+            <span> {{ quoteDetail.createdDate }}</span>
           </td>
           <td>
-            <span class="p-column-title">Email</span>
-            <span></span>
+            <span> {{ quoteDetail.expirationDate }}</span>
           </td>
           <td>
-            <span class="p-column-title">Share Documents</span>
-            <span></span>
+            <span>{{ quoteDetail?.emailID }}</span>
+          </td>
+          <td>
+            <button
+              class="col-md-3 uploadbtn"
+              type="button"
+              mat-flat-button
+              (click)="downloadDoc(quoteDetail)">
+              <mat-icon style="font-size: 24px; color: #017d8c"
+                >get_app</mat-icon
+              >
+            </button>
           </td>
         </tr>
       </ng-template>

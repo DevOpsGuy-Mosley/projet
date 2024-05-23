@@ -26,16 +26,6 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_PLOLICIES } from "&app/@core/utils";
 
-interface PolicyDetailsList {
-  idDiapazon: string;
-  email: string;
-  contractNum: string;
-  phone: string;
-  productname: string;
-  pdtcode: string;
-  firstname: string;
-}
-
 @Component({
   selector: "app-policy-mngpolicy",
   templateUrl: "./policy-mngpolicy.component.html",

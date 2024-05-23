@@ -57,3 +57,16 @@ export const PRODUCTS_VALUES = [
   // { value: "MP003", label: "CHEQUE", type: 3 },
   // { value: "MP004", label: "ESPECE", type: 4 },
 ];
+
+export enum SUBSCRIPTION_PRODUCT_TYPE {
+  Life = 0,
+  Motor = 1,
+  MotorCycle = 2,
+  APA = 3,
+  AutoRenewal = 4,
+  SaveLife = 5,
+  SaveAuto = 6,
+  SaveAPA = 7,
+  PunctualPayThirdParty = 8,
+  PunctualPayMyContract = 9,
+}

@@ -6,7 +6,17 @@ import { SaveApaQuoteCalcValuesReq } from "./NonLifeQuoteDs";
 export interface QuoteDetailsResp {
   quoteDetails: QuoteDetails[];
   apiStatus: boolean;
-  // apiErrorDtls: Errors;
+  apiErrorDtls?: ApiErrorDtls;
+  totalquoteCount: number;
+  activequoteCount: number;
+  expiredquoteCount: number;
+  expiringquoteCount: number;
+  convertedquoteCount: number;
+}
+export interface PaidQuoteDetailsResp {
+  quoteDetails: PaidQuotesByAgentDetails[];
+  apiStatus: boolean;
+  apiErrorDtls?: ApiErrorDtls;
   totalquoteCount: number;
   activequoteCount: number;
   expiredquoteCount: number;
@@ -179,4 +189,18 @@ export enum MobileTypePayment {
   ORANGE = "ORANGE",
   MTN = "MTN",
   WAVE = "WAVE",
+}
+
+export interface PaidQuotesByAgentDetails {
+  createdDate: string;
+  customerID: number;
+  customerName: string;
+  expirationDate: string;
+  guaranteedCapital: string;
+  orderId: string;
+  productCode: number;
+  productName: string;
+  quoteID: number;
+  quoteNumber: string;
+  status: string;
 }
