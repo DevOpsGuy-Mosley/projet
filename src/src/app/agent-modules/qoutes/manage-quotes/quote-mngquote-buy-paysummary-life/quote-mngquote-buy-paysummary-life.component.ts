@@ -76,6 +76,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
         const { newPaymenrValues } = formatSecapaycontentPensionData({
           newFormsValues: this.quoteManagerSteperForms?.value,
           customerResp: this.customerResp,
+          quoteid: this.quoteSelectedId,
           viewLifeQuoteResp: this.viewLifeQuoteResp,
         });
         this.quoteBuyServiceService.paymentMethodType =

@@ -16,6 +16,7 @@ import { currentPaymentType } from "./current-payment-type";
 export function formatSecapaycontentPensionData({
   newFormsValues,
   customerResp,
+  quoteid,
   viewLifeQuoteResp,
 }: {
   newFormsValues: {
@@ -25,6 +26,7 @@ export function formatSecapaycontentPensionData({
     healthDetailsForms: HealthDetailsForms;
     beneficiaryInfoForms: BeneficiaryInfoForms;
   };
+  quoteid: string;
   customerResp: CustomerResp;
   viewLifeQuoteResp: ViewLifeQuoteResp;
 }) {
@@ -48,7 +50,7 @@ export function formatSecapaycontentPensionData({
     channelCode: paySummaryForms.paymentmethod,
   };
 
-  const sign = buySummaryForms.sign.replace("data:image/png;base64,", "");
+  const sign = buySummaryForms.sign.split(",")[1];
 
   if (personalInfoForms.iddocumentNameRecto?.content) {
     personalInfoForms.iddocumentNameRecto.content =
@@ -65,10 +67,13 @@ export function formatSecapaycontentPensionData({
       (value) => value.questionCode !== "",
     ) ?? [];
 
+  const files = [
+    personalInfoForms.iddocumentNameRecto,
+    ...[personalInfoForms.iddocumentNameVerso],
+  ];
+
   const insured = [
     {
-      iddocumentNameRecto: personalInfoForms.iddocumentNameRecto.name,
-      iddocumentNameVerso: personalInfoForms.iddocumentNameVerso.name,
       idocumentNameRecto: personalInfoForms.iddocumentNameRecto,
       idocumentNameVerso: personalInfoForms.iddocumentNameVerso,
       identityDocumentCode: personalInfoForms.iddoc,
@@ -114,6 +119,11 @@ export function formatSecapaycontentPensionData({
     LifeSubscriptionRequest: serializeContents,
     amount: paySummaryForms.totamt.replace(/\s/g, ""),
     mobileNo: paySummaryForms?.phoneNo ?? "",
+    buypolicyDocuments: {
+      files: files,
+      sign: sign,
+    },
+    quoteid: quoteid,
     subscriptionProductType: SubscriptionProductType.Life,
     paymentMethodType: paymentType?.type,
   };

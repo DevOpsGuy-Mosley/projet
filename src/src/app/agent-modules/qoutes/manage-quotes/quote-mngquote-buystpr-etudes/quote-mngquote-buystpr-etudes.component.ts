@@ -64,10 +64,10 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     this.handleQuoteEtudeForms();
   }
 
-  async ngOnInit() {
+  ngOnInit() {
     this.agentDetails = this.userService.getUserInfos();
-    await this.getQueryParams();
-    await this.getCustomerDetail();
+    this.getQueryParams();
+    this.getCustomerDetail();
     this.handleQuoteEtudeForms();
     this.date = new Date();
     // this.dialog.open(DlgCommonPaymentComponent, {
@@ -93,7 +93,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     this.basicLoaderService.handleBundleLoading(true);
     this.customerservice
       .getCustomerDetails(this.customerReq)
-      .pipe(take(1), takeUntil(this.unsubscribe))
+      .pipe(take(3), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data: CustomerResp) => {
           if (data.apistatus) {
@@ -116,7 +116,7 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
   lifeQuotesView(lifeQuoteReq: ViewLifeQuotesReq) {
     this.quoteservice
       .LifeQuotesView(lifeQuoteReq)
-      .pipe(take(1), takeUntil(this.unsubscribe))
+      .pipe(take(3), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
           this.viewLifeQuoteResp = data;
