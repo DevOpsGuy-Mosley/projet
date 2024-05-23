@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.25](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.24...v0.0.25) (2024-05-23)
+
+
+### Features
+
+* **navbar:** hide customer change requests in menus ([222b171](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/222b1714cfeb110f31735d34d70c04442b4d0663))
+* **policy-doc:** implement customer doc download list ([98c7bef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/98c7bef69694ee9c6ef782c08ee391f8e112f47c))
+* **simulation:** set lead status to  client ([feb545b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/feb545b272ea8825610ec4dfaf63ccccfd352942))
+* **souscription-life:** update save befort payment payload ([085b67c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/085b67c66f1744d1d10f4718bacd751ef9af8edc))
+
+
+### Bug Fixes
+
+* **product-benefit:** fixing product benefit messages ([cceb139](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cceb139d48f1c590dfabb6a145e7c280c9c46687))
+
 ### [0.0.24](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.23...v0.0.24) (2024-05-22)
 
 
