@@ -8,7 +8,7 @@ import {
 import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 

@@ -5,7 +5,7 @@ import {
   OnInit,
   TrackByFunction,
 } from "@angular/core";
-import { FormGroup, Validators } from "@angular/forms";
+import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyAutoDeclarationComponent } from "../quote-mngquote-buy-auto-declaration/quote-mngquote-buy-auto-declaration.component";
 import {

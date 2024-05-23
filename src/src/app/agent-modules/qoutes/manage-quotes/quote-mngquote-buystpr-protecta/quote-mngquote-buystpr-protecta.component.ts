@@ -20,8 +20,6 @@ import { Subject, take, takeUntil } from "rxjs";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
-
-import { trimValidator } from "&app/@core/utils/trim-validator";
 import { formatMount } from "&app/@core/utils/formatMount";
 import { PERSONAL_TITLE } from "&app/@shares/constants";
 

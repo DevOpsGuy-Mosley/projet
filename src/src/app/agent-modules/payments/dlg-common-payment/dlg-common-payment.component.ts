@@ -199,7 +199,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   }
 
   onSubmited() {
-    const { telephone, amount, otp } = this.sycapaymentForms.value;
+    const {
+      telephone,
+      //  amount,
+      otp,
+    } = this.sycapaymentForms.value;
 
     if (
       this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE &&
