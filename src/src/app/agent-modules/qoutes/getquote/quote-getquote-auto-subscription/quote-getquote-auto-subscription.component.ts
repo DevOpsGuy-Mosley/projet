@@ -624,11 +624,13 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
             disableClose: true,
           });
 
-          dialogRef.afterClosed().subscribe(() => {
-            if (this.quotationselection === "1") {
-              this.handleAutoQuoteCalc();
-            } else if (this.quotationselection === "2") {
-              this.handleMotorCycleQuoteCalc();
+          dialogRef.afterClosed().subscribe((isUpdateData) => {
+            if (isUpdateData) {
+              if (this.quotationselection === "1") {
+                this.handleAutoQuoteCalc();
+              } else if (this.quotationselection === "2") {
+                this.handleMotorCycleQuoteCalc();
+              }
             }
           });
         },

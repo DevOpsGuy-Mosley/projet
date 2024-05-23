@@ -1,10 +1,9 @@
-import { FormattedDateService } from "&app/@core/services/get-formatted-date.service";
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { getDateFormatString } from "&app/@core/utils/format-date";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { UserModule } from "&app/@shares";
-import { CstmzoneCustomerdtlsAddcustComponent } from "&app/agent-modules/customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 import { LeadsModels } from "&app/agent-modules/models";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
@@ -26,15 +25,15 @@ export class EditLeadToCustomerComponent implements OnInit {
   lead: LeadsModels;
   currentUser: UserModule;
   getDateFormatString = getDateFormatString;
+
   constructor(
     private formBuilder: FormBuilder,
     private leadService: LeadsserviceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private customerService: CustomerServiceService,
     public dialogRef: MatDialogRef<unknown>,
-    private datepipe: DatePipe,
     private userService: UserService,
-    private formattedDateService: FormattedDateService,
+    private basicLoaderService: BasicLoaderService,
     @Inject(MAT_DIALOG_DATA) public data: { email: string },
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
@@ -42,7 +41,7 @@ export class EditLeadToCustomerComponent implements OnInit {
     translateCalendar(this._locale, this._adapter);
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.currentUser = this.userService.getUserInfos();
     this.handleForm();
     this.getLeadByEmail();
@@ -90,17 +89,31 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
-
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
-        this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+        this.setLeadStatusToClient();
       },
       error: () => {},
     });
   }
 
+  setLeadStatusToClient() {
+    this.basicLoaderService.handleBundleLoading(true);
+    this.customerService
+      .setLeadStatusToClient({ emailID: this.lead?.emailID })
+      .subscribe({
+        next: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+          this.dialogRef.close(true);
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+      });
+  }
+
   onCancel() {
-    this.dialogRef.close(CstmzoneCustomerdtlsAddcustComponent);
+    this.dialogRef.close(false);
   }
 
   get emailErrors() {

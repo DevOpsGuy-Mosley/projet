@@ -632,10 +632,16 @@ export class QuoteGetquoteEtudesViewquoteComponent {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
-          this.dialog.open(EditLeadToCustomerComponent, {
+          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
             data: { email: this.customer.emailID },
             width: "50%",
             disableClose: true,
+          });
+
+          dialogRef.afterClosed().subscribe((isUpdateData) => {
+            if (isUpdateData) {
+              this.lifeQuoteCalcSave();
+            }
           });
         },
         error: () => {

@@ -871,8 +871,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
             disableClose: true,
           });
 
-          dialogRef.afterClosed().subscribe(() => {
-            this.subscribeQuoteCalcApa();
+          dialogRef.afterClosed().subscribe((isUpdateData) => {
+            if (isUpdateData) {
+              this.subscribeQuoteCalcApa();
+            }
           });
         },
         error: () => {

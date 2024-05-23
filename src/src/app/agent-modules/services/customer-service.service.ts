@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import {
   Customer,
   CustomerDetails,
+  CustomerDocumentsReqDto,
   TransfertCustomerDTO,
 } from "../models/AgentPoliciesDS";
 import {
@@ -139,5 +140,23 @@ export class CustomerServiceService {
 
   set isLeadSelected(value: boolean) {
     this.isLead = value;
+  }
+
+  getCustomerDocuments(data: CustomerDocumentsReqDto) {
+    return this.apiService
+      ._post<CustomerDocumentsReqDto, any>(
+        `${this.customerEndpoint}/GetCustomerDocuments`,
+        data,
+      )
+      .pipe(map((responses) => responses));
+  }
+
+  setLeadStatusToClient(data: { emailID: string }) {
+    return this.apiService
+      ._post<{ emailID: string }, any>(
+        `${this.customerEndpoint}/SetLeadStatusToClient`,
+        data,
+      )
+      .pipe(map((responses) => responses));
   }
 }
