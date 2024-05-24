@@ -3,6 +3,7 @@ import {
   Customer,
   CustomerDetails,
   CustomerDocumentsReqDto,
+  CustomerDocumentsResp,
   TransfertCustomerDTO,
 } from "../models/AgentPoliciesDS";
 import {
@@ -144,7 +145,7 @@ export class CustomerServiceService {
 
   getCustomerDocuments(data: CustomerDocumentsReqDto) {
     return this.apiService
-      ._post<CustomerDocumentsReqDto, any>(
+      ._post<CustomerDocumentsReqDto, CustomerDocumentsResp[]>(
         `${this.customerEndpoint}/GetCustomerDocuments`,
         data,
       )

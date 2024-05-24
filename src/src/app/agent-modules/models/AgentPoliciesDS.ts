@@ -382,6 +382,12 @@ export interface CustomerDocumentsReqDto {
   SubscriptionProductType: SubscriptionProductType;
 }
 
+export interface CustomerDocumentsResp {
+  content: string;
+  doctype: number;
+  name: string;
+}
+
 export enum CustomerDocumentType {
   CUSTOMER_DOCUMENTS = 0,
   PAYMENTS_DOCUMENTS = 1,

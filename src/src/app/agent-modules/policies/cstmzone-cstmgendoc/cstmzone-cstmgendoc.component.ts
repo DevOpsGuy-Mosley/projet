@@ -1,5 +1,8 @@
 import { getSubscriptionProductType } from "&app/@core/utils/get-subscription-product-type";
-import { PaidQuotesByAgentDetails } from "&app/agent-modules/models";
+import {
+  CustomerDocumentsResp,
+  PaidQuotesByAgentDetails,
+} from "&app/agent-modules/models";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Component, OnInit } from "@angular/core";
@@ -42,7 +45,7 @@ export class CstmzoneCstmgendocComponent implements OnInit {
       });
   }
 
-  downloadFiles(data: any[]) {
+  downloadFiles(data: CustomerDocumentsResp[]) {
     data.forEach((item) => {
       const blob = this.base64ToBlob(item.content);
       const url = window.URL.createObjectURL(blob);
