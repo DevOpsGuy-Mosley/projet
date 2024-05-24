@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.27](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.26...v0.0.27) (2024-05-24)
+
+
+### Features
+
+* **customer-doc:** implement customer doc response interface ([78a67a8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/78a67a84b3d64deb47a92f7a2149db33c5bdd17b))
+* **policy:** tranform agent policies data  form json to object ([3c8cb60](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3c8cb60d90cfba42eef338a8933cf7fcf1caa8cc))
+* **uploadFile:** upload files implementation ([ea36959](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ea3695948acecdbb851de6aab4186a2727e96620))
+
+
+### Bug Fixes
+
+* **tranlated:** fixing translate message error ([b66ab51](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b66ab51ca8228ab47bf1d0a375e64ffb21cfa5e7))
+* **uploadFile:** update file max size message ([2c6b221](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2c6b221db31cb215b8636c8397411d2c178ec8e1))
+
 ### [0.0.26](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.25...v0.0.26) (2024-05-24)
 
 
