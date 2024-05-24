@@ -19,6 +19,7 @@ import { AgentpoliciesServiceService } from "../services/agentpolicies-service.s
 import { InfoserviceServiceService } from "../services/infoservice-service.service";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { uploadFile } from "&app/@core/utils/upload-file";
 
 @Component({
   selector: "app-claim-mngclaim-int-life",
@@ -208,118 +209,28 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
   }
 
   onChangeIDDoc(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file = (target.files as FileList)[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
+
     this.iddocfile = tempfile;
     this.iddoc = tempfile.name;
   }
 
   onChangeMemLoss(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file = (target.files as FileList)[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
+
     this.membershiplossfile = tempfile;
     this.membershiploss = tempfile.name;
   }
 
   onChangeAccClos(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file = (target.files as FileList)[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name;
-
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
     this.closurefile = tempfile;
     this.closure = tempfile.name;
   }
   onChangeIad(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file = (target.files as FileList)[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
     this.lossfile = tempfile;
     this.loss = tempfile.name;
-  }
-
-  getFileType(type: string) {
-    if (type == "CSV" || type == "XLS") {
-      return DocType.XLS;
-    }
-    if (type == "XLSX") {
-      return DocType.XLSX;
-    }
-    if (type == "PDF") {
-      return DocType.PDF;
-    }
-    if (type == "JPG") {
-      return DocType.JPG;
-    }
-    if (type == "PNG") {
-      return DocType.PNG;
-    }
-    return 0;
   }
 
   onPledge(value: string) {

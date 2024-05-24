@@ -12,6 +12,7 @@ import {
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { uploadFile } from "&app/@core/utils/upload-file";
 
 @Component({
   selector: "app-claim-mngclaim-int-autoacdnt",
@@ -144,95 +145,22 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
   }
 
   onChangeCrash(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name as string;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
+
     this.crashfile = tempfile;
     this.crash = tempfile.name;
   }
 
   onChangeTechVisit(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name as string;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
     this.techvisitfile = tempfile;
     this.techvisit = tempfile.name;
   }
 
   onChangeGreyCard(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name as string;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
     this.greycardfile = tempfile;
     this.greycard = tempfile.name;
-  }
-
-  getFileType(type: string) {
-    if (type == "CSV" || type == "XLS") {
-      return DocType.XLS;
-    }
-    if (type == "XLSX") {
-      return DocType.XLSX;
-    }
-    if (type == "PDF") {
-      return DocType.PDF;
-    }
-    if (type == "JPG") {
-      return DocType.JPG;
-    }
-    if (type == "PNG") {
-      return DocType.PNG;
-    }
-    return 0;
   }
 
   onInjured(value: string) {

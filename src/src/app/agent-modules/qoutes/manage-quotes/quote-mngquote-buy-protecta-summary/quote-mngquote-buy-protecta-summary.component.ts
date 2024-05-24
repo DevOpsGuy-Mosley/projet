@@ -17,7 +17,6 @@ import { MessageService } from "primeng/api";
 import { QuoteMngquoteBuyProtectaTermsComponent } from "../quote-mngquote-buy-protecta-terms/quote-mngquote-buy-protecta-terms.component";
 import { QuoteMngquoteLifeconcludepopupComponent } from "../quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component";
 import { CustomerResp } from "&app/agent-modules/models/CustomerDS";
-import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import {
   QuoteDetailsResp,
   ViewprotectaQuoteResp,
@@ -35,6 +34,7 @@ import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
+import { uploadFile } from "&app/@core/utils/upload-file";
 
 @Component({
   selector: "app-quote-mngquote-buy-protecta-summary",
@@ -176,49 +176,11 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
   }
 
   signuploadChange(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name as string;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
 
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
     this.upload = true;
-  }
-
-  getFileType(type: string) {
-    if (type == "CSV" || type == "XLS") {
-      return DocType.XLS;
-    }
-    if (type == "XLSX") {
-      return DocType.XLSX;
-    }
-    if (type == "PDF") {
-      return DocType.PDF;
-    }
-    if (type == "JPG") {
-      return DocType.JPG;
-    }
-    if (type == "PNG") {
-      return DocType.PNG;
-    }
-    return 0;
   }
 
   chkaccept(checkaccept: boolean) {

@@ -164,35 +164,33 @@
             </td>
             <td>
               <span class="p-column-title">{{ "polcy_no" | translate }}</span>
-              <span>{{ policyDetailsNewList.contractNumber }}</span>
+              <span>{{ policyDetailsNewList?.contractNumber }}</span>
             </td>
             <td>
               <span class="p-column-title">{{ "cust_name" | translate }}</span>
               <span>{{
-                policyDetailsNewList.customer.firstname +
+                policyDetailsNewList?.customer?.firstname +
                   " " +
-                  policyDetailsNewList.customer.lastname
+                  policyDetailsNewList?.customer?.lastname
               }}</span>
             </td>
             <td>
               <span class="p-column-title">D.O.B</span>
               <span>{{
-                policyDetailsNewList.customer.birthdate | date: "dd-MM-yyyy"
+                policyDetailsNewList.customer?.birthdate | date: "dd-MM-yyyy"
               }}</span>
             </td>
             <td>
               <span class="p-column-title">{{ "ph_no" | translate }}</span>
-              <span>{{ policyDetailsNewList.customer.phone }}</span>
+              <span>{{ policyDetailsNewList?.customer?.phone }}</span>
             </td>
             <td>
               <span class="p-column-title">{{ "pdt" | translate }}</span>
-              <span>{{ policyDetailsNewList.productModel.label }}</span>
+              <span>{{ policyDetailsNewList?.productModel?.label }}</span>
             </td>
             <td>
               <span class="p-column-title">{{ "pol_init" | translate }}</span>
-              <span>{{
-                policyDetailsNewList.dateOfEffect | date: "dd-MM-yyyy"
-              }}</span>
+              <span>{{ policyDetailsNewList?.dateOfEffect }}</span>
             </td>
             <td>
               <a
@@ -204,7 +202,7 @@
             <td>
               <a
                 class="view hover"
-                (click)="onShare(policyDetailsNewList.contractNumber)"
+                (click)="onShare(policyDetailsNewList?.contractNumber)"
                 >{{ "sharee" | translate }}</a
               >
             </td>
@@ -212,12 +210,12 @@
               <span class="p-column-title">{{ "status" | translate }}</span>
               <span
                 *ngIf="
-                  policyDetailsNewList.policyStatus.label === 'CONTRAT ACTIF'
+                  policyDetailsNewList.policyStatus?.label === 'CONTRAT ACTIF'
                 "
                 >{{ "act" | translate }}</span
               >
               <span
-                *ngIf="policyDetailsNewList.policyStatus.active === false"
+                *ngIf="policyDetailsNewList?.policyStatus?.active === false"
                 >{{ "mature" | translate }}</span
               >
             </td>

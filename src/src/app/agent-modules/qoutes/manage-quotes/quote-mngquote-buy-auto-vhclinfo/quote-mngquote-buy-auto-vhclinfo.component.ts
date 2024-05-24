@@ -36,6 +36,7 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { uploadFile } from "&app/@core/utils/upload-file";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-vhclinfo",
@@ -225,21 +226,8 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   ) => payementMethod.make;
 
   inpFileChange(event: Event) {
-    const tempfiles: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
+    const tempfiles: Files = uploadFile(event);
 
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-    // console.log("file.size", file.size > 2e6);
-    tempfiles.name = file.name;
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      tempfiles.content = reader.result?.toString() || "";
-    };
     this.tempfiles = tempfiles;
     this.filename = tempfiles.name;
     this.quoteAutoSteperForms?.get("vehicleInfoForms")?.patchValue({

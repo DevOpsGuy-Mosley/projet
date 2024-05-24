@@ -40,6 +40,7 @@ import {
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { UserModule } from "&app/@shares";
 import { ProductCode } from "&app/agent-modules/models";
+import { uploadFile } from "&app/@core/utils/upload-file";
 
 @Component({
   selector: "app-quote-mngquote-buy-summary",
@@ -207,42 +208,10 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
   }
 
   signUploadChange(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result !== null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name as string;
-    tempfile.doctype =
-      this?.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
-
+    const tempfile: Files = uploadFile(event);
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
     this.upload = true;
-  }
-
-  getFileType(type: string): DocType {
-    const fileTypeMap: { [key: string]: DocType } = {
-      CSV: DocType.XLS,
-      XLS: DocType.XLS,
-      XLSX: DocType.XLSX,
-      PDF: DocType.PDF,
-      JPG: DocType.JPG,
-      PNG: DocType.PNG,
-    };
-
-    return fileTypeMap[type] || 0;
   }
 
   chkaccept(checkaccept: boolean) {

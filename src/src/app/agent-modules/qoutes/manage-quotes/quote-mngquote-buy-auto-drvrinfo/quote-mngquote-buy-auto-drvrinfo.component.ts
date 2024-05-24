@@ -1,3 +1,4 @@
+import { uploadFile } from "&app/@core/utils/upload-file";
 import { CustomerDS } from "&app/agent-modules/models/CustomerDS";
 import {
   InfoQuotationMotor,
@@ -373,27 +374,8 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   }
 
   inpfileGreycard(event: Event) {
-    const tempfiles: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
+    const tempfiles: Files = uploadFile(event);
 
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-
-    reader.onload = () => {
-      tempfiles.content = reader.result?.toString() || "";
-    };
-
-    tempfiles.name = file.name;
-    this.filename = file.name;
-    tempfiles.doctype =
-      this.quoteBuyService.getFileType(
-        tempfiles?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
     this.tempfiles = tempfiles;
 
     this.quoteAutoSteperForms?.get("driverInfoForms")?.patchValue({

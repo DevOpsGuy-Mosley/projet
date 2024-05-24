@@ -18,6 +18,7 @@ import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
+import { uploadFile } from "&app/@core/utils/upload-file";
 
 @Component({
   selector: "app-quote-mngquote-buy-apa-summary",
@@ -75,49 +76,18 @@ export class QuoteMngquoteBuyApaSummaryComponent {
   onEdit(indexValue: number) {
     this.EditEvent.emit(indexValue);
   }
+
   radioSignSelection(value: { value: string }) {
     this.signselection = value.value;
   }
 
   signuploadChange(event: Event) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name as string;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
 
     this.idfile = tempfile;
     this.signfilename = tempfile.name;
 
     this.upload = true;
-  }
-
-  getFileType(type: string): DocType {
-    const fileTypeMap: { [key: string]: DocType } = {
-      CSV: DocType.XLS,
-      XLS: DocType.XLS,
-      XLSX: DocType.XLSX,
-      PDF: DocType.PDF,
-      JPG: DocType.JPG,
-      PNG: DocType.PNG,
-    };
-
-    return fileTypeMap[type] || 0;
   }
 
   btnClearSign() {

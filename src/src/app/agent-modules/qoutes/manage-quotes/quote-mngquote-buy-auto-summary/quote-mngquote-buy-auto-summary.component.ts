@@ -37,6 +37,7 @@ import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-se
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { uploadFile } from "&app/@core/utils/upload-file";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-summary",
@@ -246,24 +247,10 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     this.EditEvent.emit(3);
   }
   tempfile: Files;
+
   signuploadChange(event: Event) {
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      tempfile.content = reader.result?.toString() || "";
-    };
-    tempfile.name = file.name as string;
-    tempfile.doctype =
-      this.quoteBuyService.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
+
     this.idfile = tempfile;
     this.tempfile = tempfile;
     this.signfilename = this.tempfile.name;
@@ -356,9 +343,11 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
   public clear() {
     this.signature = "";
   }
+
   onChange(value: { value: string }) {
     this.signselection = value.value;
   }
+
   linkTerms() {
     this.dialog.open(QuoteMngquoteBuyAutoTermsComponent);
   }

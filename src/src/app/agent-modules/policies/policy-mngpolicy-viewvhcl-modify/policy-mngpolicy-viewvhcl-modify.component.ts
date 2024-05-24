@@ -1,3 +1,5 @@
+import { uploadFile } from "&app/@core/utils/upload-file";
+import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { Component } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
@@ -9,7 +11,7 @@ import { MatDialogRef } from "@angular/material/dialog";
 })
 export class PolicyMngpolicyViewvhclModifyComponent {
   filename = "Sélectionnez le fichier";
-  file: File;
+  file: Files;
   hideRequired = true;
 
   policyForms: FormGroup;
@@ -22,8 +24,8 @@ export class PolicyMngpolicyViewvhclModifyComponent {
   }
 
   onChange(event: Event) {
-    const target = event.target as HTMLInputElement;
-    this.file = (target.files as FileList)[0];
+    const tempfile: Files = uploadFile(event);
+    this.file = tempfile;
     this.filename = this.file.name;
   }
 

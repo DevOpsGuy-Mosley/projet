@@ -1,6 +1,5 @@
 import { IDENTITY_DOCUMENTS, PERSONAL_TITLE } from "&app/@shares/constants";
 import { CustomerDS } from "&app/agent-modules/models/CustomerDS";
-import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import {
   AfterViewInit,
@@ -10,6 +9,7 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { SelectValues } from "&app/@core/auth/Model/authModelDS";
+import { uploadFile } from "&app/@core/utils/upload-file";
 
 @Component({
   selector: "app-quote-mngquote-buy-prsnlinfo",
@@ -24,7 +24,6 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
 
   iddocRectofilename = "Sélectionnez le fichier";
   iddocVersofilename = "Sélectionnez le fichier";
-
   identityDocuments = IDENTITY_DOCUMENTS;
   personalTitle = PERSONAL_TITLE;
 
@@ -45,29 +44,10 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
   handleTitleTrackBy: TrackByFunction<SelectValues> = (_, value) => value.value;
 
   onChange(event: Event, typeDoc: string) {
-    const tempfile: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-
-    const target = event.target as HTMLInputElement;
-    const file: File = (target.files as FileList)[0];
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      if (reader.result != null) {
-        tempfile.content = reader.result.toString() || "";
-      }
-    };
-    tempfile.name = file.name as string;
-    tempfile.doctype =
-      this.getFileType(
-        tempfile?.name?.split(".")?.pop()?.toUpperCase() as string,
-      ) || 0;
+    const tempfile: Files = uploadFile(event);
 
     this.idfile = tempfile;
+
     if (typeDoc === "verso") {
       this.iddocVersofilename = tempfile.name;
       this.quoteManagerSteperForms?.get("personalInfoForms")?.patchValue({
@@ -79,24 +59,5 @@ export class QuoteMngquoteBuyPrsnlinfoComponent implements AfterViewInit {
         iddocumentNameRecto: this.idfile,
       });
     }
-  }
-
-  getFileType(type: string) {
-    if (type === "CSV" || type === "XLS") {
-      return DocType.XLS;
-    }
-    if (type === "XLSX") {
-      return DocType.XLSX;
-    }
-    if (type === "PDF") {
-      return DocType.PDF;
-    }
-    if (type === "JPG") {
-      return DocType.JPG;
-    }
-    if (type === "PNG") {
-      return DocType.PNG;
-    }
-    return 0;
   }
 }
