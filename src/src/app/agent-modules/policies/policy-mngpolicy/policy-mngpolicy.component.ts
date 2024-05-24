@@ -158,7 +158,8 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.agentpoliciesservice
       .AgentPolicy(this.getagentPolicyReq)
       .subscribe((data) => {
-        this.policyDetailsList = data;
+        this.policyDetailsList = JSON.parse(data);
+
         this.policyDetailsNewList = this.policyDetailsList;
         this.policyDetailsList = this.policyDetailsList.sort((x) => {
           return Number(x.policyStatus.creation);
@@ -320,7 +321,7 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.agentpoliciesservice
           .AgentPolicy(this.getagentPolicyReq)
           .subscribe((data) => {
-            this.policyDetailsList = data;
+            this.policyDetailsList = JSON.parse(data);
             this.policyDetailsNewList = this.policyDetailsList;
           });
       } else {

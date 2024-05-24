@@ -32,7 +32,7 @@ export class AgentpoliciesServiceService {
 
   AgentPolicy(value: GetagentPolicyReq) {
     return this.apiService
-      ._post<GetagentPolicyReq, PolicyDetails[]>(
+      ._post<GetagentPolicyReq, string>(
         `${this.agentEndpoint}/GetagentPolicy`,
         value,
       )
