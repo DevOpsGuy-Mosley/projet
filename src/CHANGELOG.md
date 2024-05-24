@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.26](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.25...v0.0.26) (2024-05-24)
+
+
+### Bug Fixes
+
+* **slint-config:** fixing slint clean ([f6dee36](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f6dee368521b40fd8658b15c5c76d5c60ed020f1))
+
 ### [0.0.25](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v0.0.24...v0.0.25) (2024-05-23)
 
 
