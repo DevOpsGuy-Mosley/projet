@@ -1,0 +1,51 @@
+import { DocType } from "&app/agent-modules/models/InfoServiceDS";
+import { Files } from "&app/agent-modules/models/subscriptionDS";
+
+export function isUploadFileMaxSize(fileSize: number, maxSize: number) {
+  return fileSize > maxSize;
+}
+
+export function uploadFile(event: Event, maxSize?: number) {
+  const tempfile: Files = {
+    content: "",
+    doctype: 0,
+    name: "",
+  };
+
+  const target = event.target as HTMLInputElement;
+  const file: File = (target.files as FileList)[0];
+  const reader = new FileReader();
+  const currentMaxSize = maxSize ?? 5 * 1024 * 1024; // 10 MB
+
+  if (!isUploadFileMaxSize(file.size, currentMaxSize)) {
+    reader.readAsDataURL(file);
+
+    reader.onload = () => {
+      if (reader.result !== null) {
+        tempfile.content = reader.result.toString() || "";
+      }
+    };
+
+    tempfile.name = file.name as string;
+    tempfile.doctype =
+      getFileType(tempfile?.name?.split(".")?.pop()?.toUpperCase() as string) ||
+      0;
+  } else {
+    alert("File size exceeds the limit (5MB)");
+  }
+
+  return tempfile;
+}
+
+export function getFileType(type: string): DocType {
+  const fileTypeMap: { [key: string]: DocType } = {
+    CSV: DocType.XLS,
+    XLS: DocType.XLS,
+    XLSX: DocType.XLSX,
+    PDF: DocType.PDF,
+    JPG: DocType.JPG,
+    PNG: DocType.PNG,
+  };
+
+  return fileTypeMap[type] || 0;
+}
