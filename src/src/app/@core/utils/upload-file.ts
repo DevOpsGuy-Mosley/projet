@@ -31,7 +31,7 @@ export function uploadFile(event: Event, maxSize?: number) {
       getFileType(tempfile?.name?.split(".")?.pop()?.toUpperCase() as string) ||
       0;
   } else {
-    alert("File size exceeds the limit (5MB)");
+    alert("La taille du fichier ne doit pas dépasse  (5MB)");
   }
 
   return tempfile;
