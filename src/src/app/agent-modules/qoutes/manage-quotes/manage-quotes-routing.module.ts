@@ -52,7 +52,7 @@ const routes: Routes = [
         component: QuoteMngquoteViewAutoComponent,
       },
       {
-        path: "ViewMotor",
+        path: "ViewMotor/:quoteId",
         component: QuoteMngquoteViewMotorComponent,
       },
       {

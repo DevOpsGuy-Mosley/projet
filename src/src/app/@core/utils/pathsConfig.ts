@@ -78,7 +78,8 @@ export const PATH_QUOTES = {
   manageQuotesViewProtecta: path(ROOTS_QUOTES, "/ManageQuotes/ViewProtecta"),
   manageQuotesViewApa: path(ROOTS_QUOTES, "/ManageQuotes/ViewApa"),
   manageQuotesViewAuto: path(ROOTS_QUOTES, "/ManageQuotes/ViewAuto"),
-  manageQuotesViewMotor: path(ROOTS_QUOTES, "/ManageQuotes/ViewMotor"),
+  manageQuotesViewMotor: (quoteId: string) =>
+    path(ROOTS_QUOTES, `/ManageQuotes/ViewMotor/${quoteId}`),
 };
 
 export const PATH_PLOLICIES = {

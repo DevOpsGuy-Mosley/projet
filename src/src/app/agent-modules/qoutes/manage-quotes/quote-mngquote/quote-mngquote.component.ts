@@ -561,15 +561,11 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   }
 
   motorQuoteView() {
-    this.quoteservice
-      .MotorQuoteView(this.viewLifeQuotesReq)
-      .subscribe(async (data) => {
-        this.viewMotorcycleQuoteResp = data;
-        if (this.viewMotorcycleQuoteResp.apistatus) {
-          this.quoteservice.setMotorQuoteDetails(this.viewMotorcycleQuoteResp);
-          this.router.navigate([PATH_QUOTES.manageQuotesViewMotor]);
-        }
-      });
+    const { customerid: customerId, quoteid } = this.viewLifeQuotesReq;
+    this.router.navigate([
+      PATH_QUOTES.manageQuotesViewMotor(quoteid),
+      { customerId },
+    ]);
   }
 
   onConclude(quoteid: number) {

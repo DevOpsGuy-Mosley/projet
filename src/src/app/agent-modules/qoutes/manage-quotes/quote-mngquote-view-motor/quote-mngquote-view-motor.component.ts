@@ -2,7 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 
 import { Errors } from "&app/agent-modules/models/commonDS";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+
 import {
   DevisMotorcycle,
   Motorcyclequotation,
@@ -11,12 +11,28 @@ import {
   ViewMotorcycleQuoteResp,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 
+import { ActivatedRoute } from "@angular/router";
+import {
+  CustomerReq,
+  CustomerResp,
+  ViewLifeQuotesReq,
+} from "&app/agent-modules/models";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { Subject, take, takeUntil } from "rxjs";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares/models/user-modules";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+
 @Component({
   selector: "app-quote-mngquote-view-motor",
   templateUrl: "./quote-mngquote-view-motor.component.html",
   styleUrls: ["./quote-mngquote-view-motor.component.scss"],
 })
 export class QuoteMngquoteViewMotorComponent implements OnInit {
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
   totalAmount = 0;
 
   errors: Errors = {
@@ -80,17 +96,80 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
   });
   viewAutoQuoteResp: ViewMotorcycleQuoteResp;
 
+  viewLifeQuotesReq: ViewLifeQuotesReq = {
+    quoteid: "",
+    customerid: "",
+    customerEmail: "",
+    agentcode: "",
+  };
+
+  quoteId: string;
+  customerId: string;
+  customerReq: CustomerReq = { customerId: 0 };
+  agentDetails: UserModule;
   constructor(
     private quoteservice: QuoteServiceService,
     private formBuilder: FormBuilder,
+    private route: ActivatedRoute,
+    private basicLoaderService: BasicLoaderService,
+    private customerservice: CustomerServiceService,
+    private userService: UserService,
+    public formateNumbeService: FormateNumbeService,
   ) {}
 
   ngOnInit() {
-    this.viewMotorcycleQuoteResp =
-      this.quoteservice.getMotorQuoteDetails() as ViewMotorcycleQuoteResp;
-    if (this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj) {
-      this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj.totalPayPremium =
-        this.totalAmount;
-    }
+    this.agentDetails = this.userService.getUserInfos();
+    this.getQueryParams();
+    this.getCustomerDetail();
+  }
+
+  getQueryParams() {
+    this.route.params.subscribe((params) => {
+      const { quoteId, customerId } = params;
+      this.quoteId = quoteId;
+      this.customerId = customerId;
+      this.customerReq.customerId = Number(this.customerId);
+    });
+  }
+
+  getCustomerDetail() {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(3), takeUntil(this.unsubscribe))
+      .subscribe({
+        next: (data: CustomerResp) => {
+          if (data.apistatus) {
+            const { customerdetails } = data;
+
+            const lifeQuoteReq = {
+              agentcode: this.agentDetails.codedp,
+              customerEmail: customerdetails.emailId,
+              customerid: this.customerId,
+              quoteid: this.quoteId,
+            };
+            this.motorQuoteView(lifeQuoteReq);
+          }
+        },
+      });
+  }
+
+  motorQuoteView(lifeQuoteReq: ViewLifeQuotesReq) {
+    this.basicLoaderService.handleBundleLoading(true);
+    this.quoteservice
+      .MotorQuoteView(lifeQuoteReq)
+      .pipe(take(3), takeUntil(this.unsubscribe))
+      .subscribe({
+        next: (data) => {
+          this.viewMotorcycleQuoteResp = data;
+          if (this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj) {
+            this.totalAmount =
+              this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj.totalPayPremium;
+          }
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+      });
   }
 }

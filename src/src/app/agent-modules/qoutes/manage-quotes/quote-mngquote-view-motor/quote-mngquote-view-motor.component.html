@@ -6,21 +6,12 @@
       <label class="label">{{ "view_quot" | translate }}</label>
     </div>
 
-    <!-- <div >
-
-            <mat-form-field class="col-md-3 " appearance="fill">
-                <mat-label class="header1"><h5>{{'Sub_modl' |translate}}</h5></mat-label>
-                <input class="color label1" matInput formControlName="radSubscriptionmodl">
-            </mat-form-field>
-
-        </div> -->
-
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <label class="label"> F.CFA </label>
+      <label class="label"> Frs.CFA </label>
     </div>
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <label class="label2">
-        {{ totalAmount | currency: "CFA" : "symbol" : "1.0-0" }}
+        {{ this.formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
       </label>
     </div>
     <div style="margin-top: 15px"></div>
