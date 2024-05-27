@@ -3,7 +3,7 @@
   <form class="agent-qoutes-forms" [formGroup]="myFormCustomerSrch">
     <div class="row m-0">
       <div class="col-md-2">
-        <mat-card class="card">
+        <mat-card class="card" (click)="handleSimulationStatusSelected('ALL')">
           <mat-card-title class="content">
             {{ "total_quot" | translate }}
           </mat-card-title>
@@ -14,7 +14,31 @@
       </div>
 
       <div class="col-md-2">
-        <mat-card class="card" (click)="handleSimulationStatus('convertie')">
+        <mat-card
+          class="card"
+          (click)="handleSimulationStatusSelected('ACTIVE')">
+          <mat-card-title class="content">
+            {{ "quote_active" | translate }}
+          </mat-card-title>
+          <mat-card-content class="num count_active_quotes">
+            <p>{{ activecount }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="col-md-2">
+        <mat-card class="card" (click)="handleSimulationStatusSelected('0')">
+          <mat-card-title class="content"
+            >{{ "pending_simulation" | translate }}
+          </mat-card-title>
+          <mat-card-content class="num in-progress">
+            <p>{{ pendingCount }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="col-md-2">
+        <mat-card class="card" (click)="handleSimulationStatusSelected('2')">
           <mat-card-title class="content">
             {{ "convertd_quot" | translate }}
           </mat-card-title>
@@ -25,29 +49,18 @@
       </div>
 
       <div class="col-md-2">
-        <mat-card class="card" (click)="handleSimulationStatus('en cours')">
+        <mat-card class="card" (click)="handleSimulationStatusSelected('1')">
           <mat-card-title class="content">
-            {{ "act_quotes" | translate }}
+            {{ "paid_simulation" | translate }}
           </mat-card-title>
-          <mat-card-content class="num count_active_quotes">
-            <p>{{ activecount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div class="col-md-2">
-        <mat-card class="card">
-          <mat-card-title class="content"
-            >{{ "quote_exp" | translate }}
-          </mat-card-title>
-          <mat-card-content class="num count_quote_expired">
-            <p>{{ expiringcount }}</p>
+          <mat-card-content class="num buy-with-contrat">
+            <p>{{ paidCount }}</p>
           </mat-card-content>
         </mat-card>
       </div>
 
       <div style="justify-content: end" class="col-md-2">
-        <mat-card class="card">
+        <mat-card class="card" (click)="handleSimulationStatusSelected('3')">
           <mat-card-title class="content">
             {{ "exp_quote" | translate }}
           </mat-card-title>

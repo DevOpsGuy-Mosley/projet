@@ -320,7 +320,7 @@
   "search_quote": "Rechercher un devis",
   "search_quote_placeholder": "Nom / Cite un nombre / Numéro de téléphone / E-mail",
   "act_quotes": "Simulations modifiées ",
-  "quote_exp": "Simulations actives",
+  "quote_active": "Simulations actives",
   "exp_quote": "Simulations expirées ",
   "srno": "Numéro d'ordre",
   "quoteno": "ID de la simulation",
@@ -1265,5 +1265,7 @@
   "in-progress": "En cours",
   "buy-without-contrat": "converti",
   "buy-with-contrat": "Payé",
-  "expired": "Expiré"
+  "expired": "Expiré",
+  "pending_simulation": "Simulation en Cours",
+  "paid_simulation": "Simulation payé"
 }

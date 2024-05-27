@@ -319,7 +319,7 @@
 
   "search_quote": "Search Quote",
   "search_quote_placeholder": "Name / Quote No / Phone No / Email",
-  "act_quotes": "Active Quotes",
+  "quote_active": "Active Quotes",
   "quote_exp": "Quotes Expiring",
   "exp_quote": "Expired Quotes",
   "srno": "Sr. no",
@@ -1272,5 +1272,7 @@
   "in-progress": "In progress",
   "buy-without-contrat": "converted",
   "buy-with-contrat": "Paid",
-  "expired": "Expiré"
+  "expired": "Expiré",
+  "pending_simulation": "Simulation in pending",
+  "paid_simulation": "Paid simulation"
 }

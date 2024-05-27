@@ -21,18 +21,26 @@
             font-family: "AllianzNeo-Bold";
           }
 
+          .buy-with-contrat {
+            color: #018c596e;
+          }
+
+          .in-progress {
+            color: #7395ac;
+          }
+
           .count_total_quotes {
             color: #017d8c;
           }
           .count_converted_quotes {
-            color: #00ab38;
+            color: #018c0557;
           }
           .count_active_quotes {
             color: rgb(0, 132, 255);
           }
 
           .count_expired_quotes {
-            color: #f5a623;
+            color: rgb(245 144 36 / 46%);
           }
           // .count_expired_quotes {
           //   color: red;

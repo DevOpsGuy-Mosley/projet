@@ -34,6 +34,7 @@ import {
   ViewprotectaQuoteResp,
   ViewapaQuoteResp,
   AgentQuotes,
+  QuoteStatus,
 } from "&app/agent-modules/models/QuotesDS";
 import {
   BuypolicyDocuments,
@@ -168,7 +169,10 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   protectavalidation: number;
   loading = false;
 
+  pendingCount = 0;
+  paidCount = 0;
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
+  quoteStatus = QuoteStatus;
 
   constructor(
     private dialog: MatDialog,
@@ -184,27 +188,24 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.getQoutesList();
     this.getPurchasePolicyDetails();
-    console.log(
-      " this.getStatusClass(status),",
-      this.getStatusClass("en cours"),
-    );
   }
 
   getAgentQuotesByStore() {
-    this.loading = true;
     this.quoteservice
       .getAgentQuotesByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe((data) => {
         this.quoteDetailsResp = data;
-        this.quotenewDetailsList = data.quoteDetails;
-        this.activecount = data.activequoteCount;
-        this.totalcount = data.totalquoteCount;
-        this.expiredcount = data.expiredquoteCount;
-        this.expiringcount = data.expiringquoteCount;
-        this.convertedcount = data.convertedquoteCount;
+        this.quoteDetails = data.quoteDetails;
+        this.quotenewDetailsList = this.quoteDetails;
+        // console.log("quotenewDetailsList", this.quotenewDetailsList);
+        // this.activecount = data.activequoteCount;
+        // this.totalcount = data.totalquoteCount;
+        // this.expiredcount = data.expiredquoteCount;
+        // this.expiringcount = data.expiringquoteCount;
+        // this.convertedcount = data.convertedquoteCount;
         this.quoteservice.setQuoteDetails(data);
-        this.loading = false;
+        // this.loading = false;
       });
   }
 
@@ -217,13 +218,17 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (data: AgentQuotes) => {
           this.quoteDetailsResp = data;
-          console.log(" agent quote data", data);
-          this.quotenewDetailsList = data.quoteDetails;
-          this.activecount = data.activequoteCount;
+          this.quoteDetails = data.quoteDetails;
+          this.quotenewDetailsList = this.quoteDetails;
+
+          // this.activecount = data.activequoteCount;
           this.totalcount = data.totalquoteCount;
           this.expiredcount = data.expiredquoteCount;
-          this.expiringcount = data.expiringquoteCount;
-          this.convertedcount = data.convertedquoteCount;
+          // this.expiringcount = data.expiringquoteCount;
+          // this.convertedcount = data.convertedquoteCount;
+
+          this.handleCountByStatus();
+
           this.quoteservice.setQuoteDetails(data);
           this.loading = false;
           this.basicLoaderService.handleBundleLoading(false);
@@ -235,13 +240,41 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       });
   }
 
-  handleSimulationStatus(status: string) {
-    if (this.quotenewDetailsList.length !== 0) {
-      this.quotenewDetailsList = this.quotenewDetailsList.filter(
-        (quoteDetail) => quoteDetail.status === status,
-      );
-    } else {
-      this.quotenewDetailsList = [];
+  handleCountByStatus() {
+    const activecount = this.quoteDetails.filter((quoteDetail) => {
+      return quoteDetail.status !== "3";
+    });
+
+    const pendingCount = this.quoteDetails.filter((quoteDetail) => {
+      return quoteDetail.status === "0";
+    });
+    const convertedcount = this.quoteDetails.filter((quoteDetail) => {
+      return quoteDetail.status === "2";
+    });
+
+    const paidCount = this.quoteDetails.filter((quoteDetail) => {
+      return quoteDetail.status === "1";
+    });
+
+    this.paidCount = paidCount.length;
+    this.convertedcount = convertedcount.length;
+    this.activecount = activecount.length;
+    this.pendingCount = pendingCount.length;
+  }
+
+  handleSimulationStatusSelected(status: string) {
+    if (this.quoteDetails.length !== 0) {
+      if (status === "ALL") {
+        this.quotenewDetailsList = this.quoteDetails;
+      } else if (status === "ACTIVE") {
+        this.quotenewDetailsList = this.quoteDetails.filter((quoteDetail) => {
+          return quoteDetail.status !== "3";
+        });
+      } else {
+        this.quotenewDetailsList = this.quoteDetails.filter((quoteDetail) => {
+          return quoteDetail.status === status;
+        });
+      }
     }
   }
 
@@ -323,13 +356,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       this.datavisibilty = false;
     }
   }
-
-  // fnTableRecord(event: { filteredValue: string }) {
-  //   if (this.searchinput.length > 3) {
-  //     const succssmesage = event.filteredValue.length + " Records Found ";
-  //     // this.showTopCenter("success", "Success", succssmesage);
-  //   }
-  // }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
     this.messageService.add({
