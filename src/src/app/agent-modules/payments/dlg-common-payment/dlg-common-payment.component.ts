@@ -120,6 +120,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.sycapaymentForms.patchValue({
       telephone: this.sycapayPaymentValueFrmForms.telephone,
       amount: this.sycapayPaymentValueFrmForms.totamt,
+      // amount: "5",
       montant: this.sycapayPaymentValueFrmForms.montant,
       productname: this.sycapayPaymentValueFrmForms.productname ?? "",
       membershipfee:
@@ -199,11 +200,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   }
 
   onSubmited() {
-    const {
-      telephone,
-      //  amount,
-      otp,
-    } = this.sycapaymentForms.value;
+    const { telephone, amount, otp } = this.sycapaymentForms.value;
 
     if (
       this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE &&
@@ -215,7 +212,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         telephone: telephone,
         name: this.sycapayPaymentValueFrmForms?.firstname,
         pname: this.sycapayPaymentValueFrmForms?.lastname,
-        montant: "5",
+        montant: amount,
         currency: "XOF",
         numcommande: this.sycapayDetealis?.orderID ?? "",
         productType: this.sycapayPaymentValueFrmForms?.productType,
