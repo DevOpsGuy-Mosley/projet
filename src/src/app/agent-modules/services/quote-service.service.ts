@@ -64,6 +64,12 @@ export class QuoteServiceService {
         quoteNumber: "",
         createdDate: "",
         guaranteedCapital: "",
+        birthDate: "",
+        contratNumber: "",
+        emailID: "",
+        expirationDate: "",
+        orderId: "",
+        status: "",
       },
     ],
   };

@@ -1268,5 +1268,9 @@
   "SAVING": "Saving",
   "Complaint": "Complaint",
   "download_doc": "download Doc",
-  "quote_number": "Quote number"
+  "quote_number": "Quote number",
+  "in-progress": "In progress",
+  "buy-without-contrat": "converted",
+  "buy-with-contrat": "Paid",
+  "expired": "Expiré"
 }

@@ -1,0 +1,18 @@
+export function agentQouteStatus(status: string) {
+  let statusClassValue = "";
+  let statusValue = "0";
+  const statusOption: { [key: string]: string } = {
+    "0": "in-progress",
+    "1": "buy-without-contrat",
+    "2": "buy-with-contrat",
+    "3": "expired",
+  };
+  if (statusOption[status]) {
+    statusClassValue = statusOption[status];
+    statusValue = status;
+  } else {
+    statusClassValue = statusOption["0"];
+  }
+
+  return { statusClassValue, statusValue };
+}

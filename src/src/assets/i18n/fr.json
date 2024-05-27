@@ -1253,7 +1253,7 @@
   "benefit_az_apa_message3": "Les frais médicaux suite à un accident pourraient être également remboursés.",
   "SLACategory": "Type de demande",
   "ACCIDENT": "Accident",
-  "AddPolicy": "Ajoute de police",
+  "AddPolicy": "Ajout de police",
   "AUTO": "Auto",
   "FUNERAL": "Funérailles",
   "Information": "Information",
@@ -1261,5 +1261,9 @@
   "SAVING": "Sauvegarde",
   "Complaint": "Réclamation",
   "download_doc": "Télécharger Documents",
-  "quote_number": "Numero de quotation"
+  "quote_number": "Numero de quotation",
+  "in-progress": "En cours",
+  "buy-without-contrat": "converti",
+  "buy-with-contrat": "Payé",
+  "expired": "Expiré"
 }

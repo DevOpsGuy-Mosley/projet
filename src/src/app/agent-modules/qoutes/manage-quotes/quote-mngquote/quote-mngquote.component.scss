@@ -1,103 +1,151 @@
-::ng-deep {
-  // .p-datatable .p-datatable-thead > tr > th {
+.agent-qoutes-container {
+  .agent-qoutes-forms {
+    .row {
+      background-color: transparent;
+      justify-content: end;
+      .col-md-2 {
+        .card {
+          font-family: "AllianzNeo-Light";
+          border-radius: 4%;
+          margin-top: 0.5em;
 
-  //     padding: 1rem 0 0 1rem !important;
-  //     font-family:  'AllianzNeo-Light';
-  //     font-size: 14px;
+          .content {
+            font-size: 14px;
+            font-weight: 700;
+            font-family: "AllianzNeo-Light";
+          }
 
-  // }
-  .mat-checkbox-checked.mat-accent .mat-checkbox-background,
-  .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-    background-color: #017d8c;
+          .num {
+            font-size: 25px;
+            font-weight: 700;
+            font-family: "AllianzNeo-Bold";
+          }
+
+          .count_total_quotes {
+            color: #017d8c;
+          }
+          .count_converted_quotes {
+            color: #00ab38;
+          }
+          .count_active_quotes {
+            color: rgb(0, 132, 255);
+          }
+
+          .count_expired_quotes {
+            color: #f5a623;
+          }
+          // .count_expired_quotes {
+          //   color: red;
+          // }
+        }
+      }
+    }
+
+    .table-container {
+      background-color: transparent;
+      padding-left: 2.5em;
+      padding-right: 1em;
+
+      .table-content {
+        .search-content {
+          ::ng-deep {
+            // .p-datatable .p-datatable-thead > tr > th {
+
+            //     padding: 1rem 0 0 1rem !important;
+            //     font-family:  'AllianzNeo-Light';
+            //     font-size: 14px;
+
+            // }
+            .mat-checkbox-checked.mat-accent .mat-checkbox-background,
+            .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+              background-color: #017d8c;
+            }
+            //   .p-datatable .p-datatable-tbody > tr > td {
+            //     font-family: "AllianzNeo-Light";
+            //     font-size: 12px;
+            // }
+          }
+
+          .show {
+            margin-left: 8em;
+            font-size: 14px;
+            font-family: "AllianzNeo-Light";
+          }
+
+          .p-input-icon-left {
+            .search-form {
+              width: 150%;
+              font-weight: 500;
+              font-family: "AllianzNeo-Light";
+              color: #ababab;
+              font-size: 13px;
+
+              margin-top: 1.5em;
+            }
+          }
+        }
+
+        .head {
+          font-size: 14px;
+          font-weight: 700;
+          font-family: "AllianzNeo-Bold";
+          .sr {
+            margin-top: 1%;
+          }
+        }
+
+        .body {
+          font-size: 13px;
+          font-weight: 600;
+          font-family: "AllianzNeo-Light";
+
+          td {
+            .view {
+              color: #173e7e;
+            }
+
+            .hover {
+              cursor: pointer;
+            }
+
+            .in-progress,
+            .buy-without-contrat,
+            .buy-with-contrat,
+            .expired {
+              padding: 7px;
+              border-radius: 20px;
+            }
+
+            .in-progress {
+              background-color: #d9ebf7;
+            }
+
+            .count_total_quotes {
+              background-color: #017d8c;
+            }
+
+            .buy-with-contrat {
+              background-color: #018c596e;
+            }
+            .buy-without-contrat {
+              background-color: #018c0557;
+            }
+            .count_active_quotes {
+              background-color: #2fabcacc;
+            }
+
+            .expired {
+              background-color: rgb(245 144 36 / 46%);
+            }
+
+            .conclude {
+              font-family: "AllianzNeo-Light";
+              font-size: 13px;
+              color: #00ab38;
+            }
+          }
+        }
+      }
+    }
   }
-  //   .p-datatable .p-datatable-tbody > tr > td {
-  //     font-family: "AllianzNeo-Light";
-  //     font-size: 12px;
-  // }
-}
-
-.card {
-  font-family: "AllianzNeo-Light";
-  border-radius: 4%;
-  margin-top: 0.5em;
-}
-.content {
-  font-size: 14px;
-  font-weight: 700;
-  font-family: "AllianzNeo-Light";
-}
-.num {
-  font-size: 25px;
-  font-weight: 700;
-  font-family: "AllianzNeo-Bold";
-}
-
-.count_total_quotes {
-  color: #017d8c;
-}
-.count_converted_quotes {
-  color: #00ab38;
-}
-.count_active_quotes {
-  color: rgb(0, 132, 255);
-}
-
-.count_quote_expired {
-  color: #f5a623;
-}
-.count_expired_quotes {
-  color: red;
-}
-
-img {
-  margin-top: 2.7em;
-  margin-left: 3em;
-}
-
-.sr {
-  margin-top: 1%;
-}
-
-.head {
-  font-size: 14px;
-  font-weight: 700;
-  font-family: "AllianzNeo-Bold";
-}
-.content {
-  font-size: 13px;
-  font-weight: 600;
-  font-family: "AllianzNeo-Light";
-}
-.show {
-  margin-left: 8em;
-  font-size: 14px;
-  font-family: "AllianzNeo-Light";
-}
-.search-form {
-  width: 150%;
-  font-weight: 500;
-  font-family: "AllianzNeo-Light";
-  color: #ababab;
-  font-size: 13px;
-
-  margin-top: 1.5em;
-}
-
-.view {
-  color: #173e7e;
-}
-
-.hover {
-  cursor: pointer;
-}
-.conclude {
-  font-family: "AllianzNeo-Light";
-  font-size: 13px;
-  color: #00ab38;
-}
-
-.in-progresse-status {
-  background-color: #d9ebf7;
-  padding: 7px;
-  border-radius: 20px;
 }

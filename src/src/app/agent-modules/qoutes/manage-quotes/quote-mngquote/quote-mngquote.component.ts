@@ -43,13 +43,14 @@ import {
   GetPurchasePolicyDetailsReq,
   GetPurchasePolicyDetailsResp,
 } from "&app/agent-modules/models/subscriptionDS";
-import { UserModule } from "&app/@shares";
+import { POLICIES, UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
 // import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 import { AMOUN_TO_CLOSE_SUBSCRIPTION } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { agentQouteStatus } from "&app/@core/utils/agent-quote-status";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -183,25 +184,29 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.getQoutesList();
     this.getPurchasePolicyDetails();
+    console.log(
+      " this.getStatusClass(status),",
+      this.getStatusClass("en cours"),
+    );
   }
 
-  // getAgentQuotesByStore() {
-  //   this.loading = true;
-  //   this.quoteservice
-  //     .getAgentQuotesByStore()
-  //     .pipe(takeUntil(this.unsubscribe))
-  //     .subscribe((data) => {
-  //       this.quoteDetailsResp = data;
-  //       this.quotenewDetailsList = data.quoteDetails;
-  //       this.activecount = data.activequoteCount;
-  //       this.totalcount = data.totalquoteCount;
-  //       this.expiredcount = data.expiredquoteCount;
-  //       this.expiringcount = data.expiringquoteCount;
-  //       this.convertedcount = data.convertedquoteCount;
-  //       this.quoteservice.setQuoteDetails(data);
-  //       this.loading = false;
-  //     });
-  // }
+  getAgentQuotesByStore() {
+    this.loading = true;
+    this.quoteservice
+      .getAgentQuotesByStore()
+      .pipe(takeUntil(this.unsubscribe))
+      .subscribe((data) => {
+        this.quoteDetailsResp = data;
+        this.quotenewDetailsList = data.quoteDetails;
+        this.activecount = data.activequoteCount;
+        this.totalcount = data.totalquoteCount;
+        this.expiredcount = data.expiredquoteCount;
+        this.expiringcount = data.expiringquoteCount;
+        this.convertedcount = data.convertedquoteCount;
+        this.quoteservice.setQuoteDetails(data);
+        this.loading = false;
+      });
+  }
 
   getQoutesList() {
     this.loading = true;
@@ -212,6 +217,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (data: AgentQuotes) => {
           this.quoteDetailsResp = data;
+          console.log(" agent quote data", data);
           this.quotenewDetailsList = data.quoteDetails;
           this.activecount = data.activequoteCount;
           this.totalcount = data.totalquoteCount;
@@ -229,16 +235,27 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       });
   }
 
+  handleSimulationStatus(status: string) {
+    if (this.quotenewDetailsList.length !== 0) {
+      this.quotenewDetailsList = this.quotenewDetailsList.filter(
+        (quoteDetail) => quoteDetail.status === status,
+      );
+    } else {
+      this.quotenewDetailsList = [];
+    }
+  }
+
+  getStatusClass(status: string) {
+    const { statusClassValue } = agentQouteStatus(status);
+    // this.statusClassValue = statusClassValue;
+    return statusClassValue;
+  }
+
   onBuy(quoteBuyData: QuoteBuyData) {
     const conditionData = {
       productName: quoteBuyData.productName,
       guaranteedCapital: Number(quoteBuyData.guaranteedCapital),
     };
-
-    console.log(
-      "this.handleBuyClickCondition(conditionData)",
-      this.handleBuyClickCondition(conditionData),
-    );
 
     if (this.handleBuyClickCondition(conditionData)) {
       this.onConclude(quoteBuyData.quoteID);

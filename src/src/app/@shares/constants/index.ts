@@ -67,3 +67,9 @@ export const PAYMENT_METHODS = [
 ];
 
 export const KEYENCRYPT = "mGGd4A0X5HZnu6IY9F0ZVKMTmaKOBKHf";
+
+export const AGENT_QUOTE_STATUS = [
+  { label: "", value: PersonalTitle.MISTER },
+  { label: "miss", value: PersonalTitle.MISSES },
+  { label: "ms", value: PersonalTitle.MISS },
+];

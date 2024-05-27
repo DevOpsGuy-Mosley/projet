@@ -1,74 +1,67 @@
-<p-toast position="top-center" key="tc"></p-toast>
-<form [formGroup]="myFormCustomerSrch">
-  <div
-    class="row m-0"
-    style="background-color: transparent; justify-content: end">
-    <div class="col-md-2">
-      <mat-card class="card">
-        <mat-card-title class="content">
-          {{ "total_quot" | translate }}
-        </mat-card-title>
-        <mat-card-content class="num count_total_quotes">
-          <p>{{ totalcount }}</p>
-        </mat-card-content>
-      </mat-card>
-    </div>
+<div class="agent-qoutes-container">
+  <p-toast position="top-center" key="tc"></p-toast>
+  <form class="agent-qoutes-forms" [formGroup]="myFormCustomerSrch">
+    <div class="row m-0">
+      <div class="col-md-2">
+        <mat-card class="card">
+          <mat-card-title class="content">
+            {{ "total_quot" | translate }}
+          </mat-card-title>
+          <mat-card-content class="num count_total_quotes">
+            <p>{{ totalcount }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
 
-    <div class="col-md-2">
-      <mat-card class="card">
-        <mat-card-title class="content">
-          {{ "convertd_quot" | translate }}
-        </mat-card-title>
-        <mat-card-content class="num count_converted_quotes">
-          <p>{{ convertedcount }}</p>
-        </mat-card-content>
-      </mat-card>
-    </div>
+      <div class="col-md-2">
+        <mat-card class="card" (click)="handleSimulationStatus('convertie')">
+          <mat-card-title class="content">
+            {{ "convertd_quot" | translate }}
+          </mat-card-title>
+          <mat-card-content class="num count_converted_quotes">
+            <p>{{ convertedcount }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
 
-    <div class="col-md-2">
-      <mat-card class="card">
-        <mat-card-title class="content">
-          {{ "act_quotes" | translate }}
-        </mat-card-title>
-        <mat-card-content class="num count_active_quotes">
-          <p>{{ activecount }}</p>
-        </mat-card-content>
-      </mat-card>
-    </div>
+      <div class="col-md-2">
+        <mat-card class="card" (click)="handleSimulationStatus('en cours')">
+          <mat-card-title class="content">
+            {{ "act_quotes" | translate }}
+          </mat-card-title>
+          <mat-card-content class="num count_active_quotes">
+            <p>{{ activecount }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
 
-    <div class="col-md-2">
-      <mat-card class="card">
-        <mat-card-title class="content"
-          >{{ "quote_exp" | translate }}
-        </mat-card-title>
-        <mat-card-content class="num count_quote_expired">
-          <p>{{ expiringcount }}</p>
-        </mat-card-content>
-      </mat-card>
-    </div>
+      <div class="col-md-2">
+        <mat-card class="card">
+          <mat-card-title class="content"
+            >{{ "quote_exp" | translate }}
+          </mat-card-title>
+          <mat-card-content class="num count_quote_expired">
+            <p>{{ expiringcount }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
 
-    <div style="justify-content: end" class="col-md-2">
-      <mat-card class="card">
-        <mat-card-title class="content">
-          {{ "exp_quote" | translate }}
-        </mat-card-title>
-        <mat-card-content class="num count_expired_quotes">
-          <p>{{ expiredcount }}</p>
-        </mat-card-content>
-      </mat-card>
+      <div style="justify-content: end" class="col-md-2">
+        <mat-card class="card">
+          <mat-card-title class="content">
+            {{ "exp_quote" | translate }}
+          </mat-card-title>
+          <mat-card-content class="num count_expired_quotes">
+            <p>{{ expiredcount }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
     </div>
-  </div>
-  <div style="margin-top: 15px"></div>
+    <div style="margin-top: 15px"></div>
 
-  <div
-    class="row m-0"
-    style="
-      background-color: transparent;
-      padding-left: 2.5em;
-      padding-right: 1em;
-    ">
-    <div class="col-lg-12">
+    <div class="table-container m-0">
       <p-table
+        class="table-content"
         #dt1
         dataKey="id"
         [rows]="25"
@@ -85,7 +78,7 @@
         sortField="quoteID"
         [sortOrder]="-1">
         <ng-template pTemplate="caption">
-          <div class="flex">
+          <div class="search-content flex">
             <span class="p-input-icon-left ml-auto">
               <mat-form-field class="search-form">
                 <mat-label>{{ "search" | translate }}</mat-label>
@@ -165,7 +158,7 @@
           pTemplate="body"
           let-rowIndex="rowIndex"
           let-quoteDetailsList>
-          <tr class="content">
+          <tr class="body">
             <td>
               <span>{{ rowIndex + 1 }}</span>
             </td>
@@ -190,8 +183,8 @@
               </span>
             </td>
             <!-- <td>
-              <span class="view hover">{{ "sharee" | translate }}</span>
-            </td> -->
+                <span class="view hover">{{ "sharee" | translate }}</span>
+              </td> -->
             <td *ngIf="handleBuyClickCondition(quoteDetailsList)">
               <span class="conclude hover" (click)="onBuy(quoteDetailsList)">
                 {{ "conclude" | translate }}
@@ -203,13 +196,13 @@
               </span>
             </td>
             <td>
-              <span class="in-progresse-status">{{
-                quoteDetailsList.status
+              <span [ngClass]="getStatusClass(quoteDetailsList.status)">{{
+                getStatusClass(quoteDetailsList.status) | translate
               }}</span>
             </td>
           </tr>
         </ng-template>
       </p-table>
     </div>
-  </div>
-</form>
+  </form>
+</div>

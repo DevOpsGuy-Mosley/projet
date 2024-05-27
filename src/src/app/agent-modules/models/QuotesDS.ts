@@ -50,6 +50,12 @@ export interface QuoteDetails {
   quoteNumber: string;
   createdDate: string;
   guaranteedCapital: string;
+  birthDate: string;
+  contratNumber: string;
+  emailID: string;
+  expirationDate: string;
+  orderId: string;
+  status: string;
 }
 
 export interface QuoteDetailsReq {
@@ -203,4 +209,11 @@ export interface PaidQuotesByAgentDetails {
   quoteID: number;
   quoteNumber: string;
   status: string;
+}
+
+export enum QuoteStatus {
+  PENDING = "0", // en cours
+  BUY_WITHOUT_CONTRAT = "1", // payer sans contrat
+  BUY_WITH_CONTRAT = "2", // payer avec contrat
+  EXPIRED = " 3",
 }
