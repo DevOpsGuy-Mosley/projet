@@ -119,8 +119,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   }
 
   itemClick(event: { item: { label: string | undefined } }, items: MenuItem[]) {
-    const url = window.location.href;
-    const arrurl = url.split("/");
+    const arrurlSplit = this.removeUnvalibelCharater();
     let navigateToUrl = "";
     let concatedCount = 0;
     const itermUrl = (items || []).map((item) =>
@@ -131,16 +130,25 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
 
     itermUrl.forEach((element, index) => {
       if (element.label === event.item.label) {
-        for (let i = 3; i < arrurl.length; i++) {
+        for (let i = 3; i < arrurlSplit.length; i++) {
           if (index > concatedCount) {
-            navigateToUrl = `${navigateToUrl.concat(arrurl[i])}/`;
+            navigateToUrl = `${navigateToUrl.concat(arrurlSplit[i])}/`;
           } else if (index === concatedCount) {
-            navigateToUrl = `${navigateToUrl.concat(arrurl[i])}`;
+            console.log("arrurlSplit[i]", arrurlSplit[i]);
+            navigateToUrl = `${navigateToUrl.concat(arrurlSplit[i])}`;
           }
           concatedCount += 1;
         }
       }
     });
     this.router.navigate([navigateToUrl]);
+  }
+
+  removeUnvalibelCharater() {
+    const url = window.location.href;
+
+    const arrurl = url.split("/");
+
+    return arrurl.map((value) => value.replace(/[?%][^?%]*$/, ""));
   }
 }

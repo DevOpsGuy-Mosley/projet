@@ -53,12 +53,13 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
   ngOnInit(): void {
     this.maxDate = new Date();
     this.maxDate.setDate(this.maxDate.getDate());
-    this.getQueriesList();
 
     const currentDate = new Date();
     this.myFormCustomerQueries.patchValue({
       dateFormControl: this.datepipe.transform(currentDate, "yyyy-MM-dd"),
     });
+
+    this.getQueriesList();
   }
 
   onCreateQuery() {
