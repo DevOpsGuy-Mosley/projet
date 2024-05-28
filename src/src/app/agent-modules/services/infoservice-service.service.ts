@@ -55,10 +55,15 @@ export class InfoserviceServiceService {
     return response;
   }
 
-  QueriesList(vlue: QueriesListParam) {
-    const urls = environment.serverUrl + "api/InfoService/GetQueriesList";
-    const response = this.http.post<QueriesDetailsRep>(urls, vlue);
-    return response;
+  QueriesList(value: QueriesListParam) {
+    // const urls = environment.serverUrl + "api/InfoService/GetQueriesList";
+    // const response = this.http.post<QueriesDetailsRep>(urls, vlue);
+    return this.apiService
+      ._post<QueriesListParam, QueriesDetailsRep>(
+        `${this.infoServiceEndpoint}/GetQueriesList `,
+        value,
+      )
+      .pipe(map((responses) => responses));
   }
 
   ClaimsList(vlue: ClaimsListParam) {

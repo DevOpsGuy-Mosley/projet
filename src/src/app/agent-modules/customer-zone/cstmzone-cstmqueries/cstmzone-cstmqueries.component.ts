@@ -53,13 +53,19 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
   ngOnInit(): void {
     this.maxDate = new Date();
     this.maxDate.setDate(this.maxDate.getDate());
+    this.getQueriesList();
+
+    const currentDate = new Date();
+    this.myFormCustomerQueries.patchValue({
+      dateFormControl: this.datepipe.transform(currentDate, "yyyy-MM-dd"),
+    });
   }
 
   onCreateQuery() {
     this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent);
   }
 
-  onClickSearch() {
+  getQueriesList() {
     const date: Date = this.myFormCustomerQueries.value.dateFormControl;
     this.queriesListParam.date =
       this.datepipe.transform(date, "yyyy-MM-dd") || "";
@@ -71,12 +77,12 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
         this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
         this.searchqueriesDetails = this.queriesDetails;
 
-        const succssmesage =
-          this.searchqueriesDetails.length + " Records Found ";
-        this.showTopCenter("success", "Success", succssmesage);
-
         this.queryServiceService.setQueryDetails(this.queriesDetailsRep);
       });
+  }
+
+  onClickSearch() {
+    this.getQueriesList();
   }
 
   chkShowall(chkshowall: boolean) {
@@ -90,10 +96,6 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
           this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
           this.searchqueriesDetails = [];
           this.searchqueriesDetails = this.queriesDetails;
-
-          const succssmesage =
-            this.searchqueriesDetails.length + " Records Found ";
-          this.showTopCenter("success", "Success", succssmesage);
           this.queryServiceService.setQueryDetails(this.queriesDetailsRep);
         });
     } else if (chkshowall === false) {
