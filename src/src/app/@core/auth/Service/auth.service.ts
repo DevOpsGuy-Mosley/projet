@@ -149,6 +149,7 @@ export class AuthService {
     this.cookieService.delete("CURRENT_USER");
     this.sujectUser.next(this.defaultUserValue);
     this.tokenStorageService.removeTokens();
+    localStorage.getItem("CURRENT_USER");
     this.router.navigate(["/Auth/Login"]);
   }
 }
