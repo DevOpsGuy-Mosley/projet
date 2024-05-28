@@ -119,8 +119,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
     this.sycapaymentForms.patchValue({
       telephone: this.sycapayPaymentValueFrmForms.telephone,
-      amount: this.sycapayPaymentValueFrmForms.totamt,
-      // amount: "5",
+      // amount: this.sycapayPaymentValueFrmForms.totamt,
+      amount: "5",
       montant: this.sycapayPaymentValueFrmForms.montant,
       productname: this.sycapayPaymentValueFrmForms.productname ?? "",
       membershipfee:
