@@ -43,7 +43,6 @@ export class QuoteMngquoteBuyApaContdtlsComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     setTimeout(() => {
-      console.log("viewapaQuoteResp", this.viewapaQuoteResp);
       this.handleInitialContractInfoForms();
     }, 20000);
   }

@@ -15,7 +15,7 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { Subject, switchMap, take, takeUntil } from "rxjs";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
-import { PATH_QUOTES } from "&app/@core/utils";
+import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 
 import { DatePipe } from "@angular/common";
 import { formatMount } from "&app/@core/utils/formatMount";
@@ -50,6 +50,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     private commonService: CommonService,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit() {
@@ -143,7 +144,9 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
       docnoFormControl: personalInfoFormsValues.docnoFormControl,
       iddocumentNameRecto: personalInfoFormsValues.iddocumentNameRecto.name,
       iddocumentNameVerso: personalInfoFormsValues.iddocumentNameVerso?.name,
-      manualworkFormControl: contractInfoFormsValues.manualworkFormControl,
+      manualworkFormControl: this.translationService.translateYesOrNo(
+        contractInfoFormsValues.manualworkFormControl,
+      ),
       actFormControl: contractInfoFormsValues.actFormControl,
       deathFormControl: contractInfoFormsValues.deathFormControl,
       disabilityFormControl: contractInfoFormsValues.disabilityFormControl,

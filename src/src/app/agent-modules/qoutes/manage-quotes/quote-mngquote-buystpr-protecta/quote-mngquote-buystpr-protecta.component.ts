@@ -262,11 +262,25 @@ export class QuoteMngquoteBuystprProtectaComponent
       numHeight: healthDetailsForms.numHeight || "",
       numWeight: healthDetailsForms.numWeight || "",
       numBP: healthDetailsForms.numBP || "",
-      txtCancer: healthDetailsForms.ddnCancer || "",
-      txtHeartDisease: healthDetailsForms.ddnHeartDisease || "",
-      txtCommonDisease: healthDetailsForms.ddnCommonDisease || "",
-      txtPulmonaryDisease: healthDetailsForms.ddnPulmonryDisease || "",
-      txtHiv: healthDetailsForms.ddnHiv || "",
+      txtCancer:
+        this.translationService.translateYesOrNo(
+          healthDetailsForms.ddnCancer,
+        ) || "",
+      txtHeartDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsForms.ddnHeartDisease,
+        ) || "",
+      txtCommonDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsForms.ddnCommonDisease,
+        ) || "",
+      txtPulmonaryDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsForms.ddnPulmonryDisease,
+        ) || "",
+      txtHiv:
+        this.translationService.translateYesOrNo(healthDetailsForms.ddnHiv) ||
+        "",
       txtBenf: beneficiaryInfoForms.beneficiary || "",
       txtAccpt: "",
     });
@@ -282,15 +296,6 @@ export class QuoteMngquoteBuystprProtectaComponent
     const payableamt = Number(numAnualPremium);
 
     const totalMont = payableamt + PaymentFees.PROTECTA_MEMBERSHIP_FEES;
-    console.log(
-      "formatMount(contractInfoForms.numAnualPremium)",
-      formatMount(contractInfoForms.numAnualPremium),
-    );
-    console.log(
-      " formatMount(PaymentFees.PROTECTA_MEMBERSHIP_FEES)",
-      formatMount(PaymentFees.PROTECTA_MEMBERSHIP_FEES),
-    );
-    console.log("formatMount(totalMont)", formatMount(totalMont));
 
     this.quoteManagerSteperForms.get("paySummaryForms")?.patchValue({
       numAmount: formatMount(contractInfoForms.numAnualPremium),
@@ -301,9 +306,6 @@ export class QuoteMngquoteBuystprProtectaComponent
       numOperatorFee: 0,
       txtAgencyCode: this.agentDetails?.codedp,
     });
-
-    console.log("quoteManagerSteperForms", this.quoteManagerSteperForms.value);
-    console.log("this.agentDetails?.codedp", this.agentDetails?.codedp);
   }
 
   handleQuoteProtectaForms() {

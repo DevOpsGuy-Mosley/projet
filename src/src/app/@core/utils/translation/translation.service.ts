@@ -24,6 +24,15 @@ export class TranslationService {
   handleTranslateMessage(translateKey: string) {
     return this.translationService.get(translateKey);
   }
+
+  translateYesOrNo(value: string) {
+    const transformableValue = value === "Yes" ? "yes" : "no";
+    let tiletTranslate = "";
+    this.handleTranslateMessage(transformableValue).subscribe((message) => {
+      tiletTranslate = message;
+    });
+    return tiletTranslate;
+  }
 }
 
 export const translations = { CARDS_TITLE: "This is a test" };

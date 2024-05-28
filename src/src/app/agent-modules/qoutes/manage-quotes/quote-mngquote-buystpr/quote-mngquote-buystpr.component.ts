@@ -35,6 +35,7 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { Subject, take, takeUntil } from "rxjs";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { formatMount } from "&app/@core/utils/formatMount";
+import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-quote-mngquote-buystpr",
@@ -151,6 +152,7 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     private customerservice: CustomerServiceService,
     private quoteservice: QuoteServiceService,
     private formateNumbeService: FormateNumbeService,
+    private translationService: TranslationService,
   ) {}
 
   ngOnInit() {
@@ -298,12 +300,28 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
       heightFormControl: healthDetailsForms.numHeight || "",
       weightFormControl: healthDetailsForms.numWeight || "",
       BPFormControl: healthDetailsForms.numBP || "",
-      ddnCancer: healthDetailsForms.ddnCancer || "",
-      ddnHeartDisease: healthDetailsForms.ddnHeartDisease || "",
-      ddnCommonDisease: healthDetailsForms.commondisease || "",
-      ddnSelectHeartDisease: healthDetailsForms.ddnSelectHeartDisease,
-      ddnPulmonaryDisease: healthDetailsForms.pulmonarydisease || "",
-      ddnHiv: healthDetailsForms.ddnHiv || "",
+      ddnCancer:
+        this.translationService.translateYesOrNo(
+          healthDetailsForms.ddnCancer,
+        ) || "",
+      ddnHeartDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsForms.ddnHeartDisease,
+        ) || "",
+      ddnCommonDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsForms.commondisease,
+        ) || "",
+      ddnSelectHeartDisease: this.translationService.translateYesOrNo(
+        healthDetailsForms.ddnSelectHeartDisease,
+      ),
+      ddnPulmonaryDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsForms.pulmonarydisease,
+        ) || "",
+      ddnHiv:
+        this.translationService.translateYesOrNo(healthDetailsForms.ddnHiv) ||
+        "",
       benfFormControl: beneficiaryInfoForms.beneficiary || "",
       signatureField: [],
       sign: "",

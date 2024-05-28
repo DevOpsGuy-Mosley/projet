@@ -200,11 +200,26 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
       heightFormControl: healthDetailsFormsValues.numHeight || "",
       weightFormControl: healthDetailsFormsValues.numWeight || "",
       BPFormControl: healthDetailsFormsValues.numBP || "",
-      ddnCancer: healthDetailsFormsValues.ddnCancer || "",
-      ddnHeartDisease: healthDetailsFormsValues.ddnHeartDisease || "",
-      ddnCommonDisease: healthDetailsFormsValues.commondisease || "",
-      ddnPulmonaryDisease: healthDetailsFormsValues.pulmonarydisease || "",
-      ddnHiv: healthDetailsFormsValues.ddnHiv || "",
+      ddnCancer:
+        this.translationService.translateYesOrNo(
+          healthDetailsFormsValues.ddnCancer,
+        ) || "",
+      ddnHeartDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsFormsValues.ddnHeartDisease,
+        ) || "",
+      ddnCommonDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsFormsValues.commondisease,
+        ) || "",
+      ddnPulmonaryDisease:
+        this.translationService.translateYesOrNo(
+          healthDetailsFormsValues.pulmonarydisease,
+        ) || "",
+      ddnHiv:
+        this.translationService.translateYesOrNo(
+          healthDetailsFormsValues.ddnHiv,
+        ) || "",
       benfFormControl: beneficiaryInfoFormsValues.beneficiary || "",
       signatureField: [],
       sign: "",
