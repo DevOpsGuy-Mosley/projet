@@ -23,6 +23,11 @@ import { LeadsViewleadComponent } from "./leads-viewlead/leads-viewlead.componen
 import { UserService } from "&app/@core/services/user-service";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
+import {
+  MAT_CHECKBOX_DEFAULT_OPTIONS,
+  MatCheckboxDefaultOptions,
+  MatCheckboxModule,
+} from "@angular/material/checkbox";
 
 @NgModule({
   declarations: [
@@ -47,6 +52,7 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     CustomMaterialModule,
     ThousandsSeparatorModule,
     TableModule,
+    MatCheckboxModule,
     MatTableModule,
     TranslateModule.forRoot({
       loader: {
@@ -60,6 +66,12 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     TranslationService,
     UserService,
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
+    {
+      provide: MAT_CHECKBOX_DEFAULT_OPTIONS,
+      useValue: {
+        clickAction: "check",
+      } as MatCheckboxDefaultOptions,
+    },
   ],
 })
 export class LeadsModule {}

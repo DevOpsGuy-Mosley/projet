@@ -99,10 +99,10 @@
                   matInput
                   pInputText
                   type="text"
-                  [disabled]="visibility"
+                  (click)="onClickInputSerach()"
                   #txtname
-                  (input)="fnInputSerach(txtname.value)"
-                  (input)="dt1.filterGlobal(txtname.value, 'contains')"
+                  (input)="fnInputSerach($event)"
+                  (input)="dt1.filterGlobal(searchinput, 'contains')"
                   placeholder="{{ 'srch_quot_prdct_crtedt' | translate }}" />
               </mat-form-field>
             </span>
@@ -110,9 +110,8 @@
             <mat-checkbox
               class="show"
               formControlName="searchFormControl"
-              #chkshowall
-              (change)="fnCheckShowall(chkshowall.checked, dt1)"
-              (change)="visibility === true && (txtname.value = '')">
+              [(ngModel)]="isChecked"
+              (change)="fnCheckShowall($event.checked, dt1)">
               {{ "shw_al" | translate }}
             </mat-checkbox>
           </div>

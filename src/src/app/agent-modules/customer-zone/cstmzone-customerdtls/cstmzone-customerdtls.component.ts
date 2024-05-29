@@ -43,7 +43,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
   datavisibilty = false;
   searchinput = "";
-  visibility: boolean;
+  isChecked = true;
 
   myFormCustomerSrch = this.formBuilder.group({
     searchFormControl: new FormControl(""),
@@ -67,7 +67,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    this.getCustomer();
+    this.getCustomersByStore();
     this.getCountries();
   }
 
@@ -159,20 +159,33 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     });
   }
 
-  fnInputSerach(value: string) {
-    this.searchinput = value;
+  fnCheckShowall(checked: boolean, table: Table) {
+    if (checked) {
+      table.reset();
+      table._sortField = "email";
+      table._sortOrder = -1;
+      this.getCustomersByStore();
+    } else {
+      this.customernewdetails = [];
+    }
+    this.datavisibilty = checked;
+  }
+
+  fnInputSerach(event: Event) {
+    const value = (event.target as HTMLTextAreaElement).value;
     if (value.length > 0) {
-      this.loading = true;
+      this.searchinput = value;
       this.datavisibilty = true;
       if (this.customerdetails.length === 0) {
         this.getCustomersByStore();
       } else {
         this.customernewdetails = this.customerdetails;
       }
-    } else if (value.length === 0) {
-      this.datavisibilty = false;
-      this.loading = false;
     }
+  }
+
+  onClickInputSerach() {
+    this.isChecked = false;
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
@@ -195,18 +208,6 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
         idDiapazon: quotecustomerquryData.idDiapazon,
       },
     });
-  }
-
-  fnCheckShowall(d: boolean, table: Table) {
-    if (d) {
-      table.reset();
-      this.visibility = d;
-      const succssmesage = this.customernewdetails.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
-    } else {
-      this.visibility = d;
-    }
-    this.datavisibilty = d;
   }
 
   handleTransfar(customer: Customer) {

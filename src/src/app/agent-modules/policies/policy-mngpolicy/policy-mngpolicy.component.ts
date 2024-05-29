@@ -132,7 +132,7 @@ export class PolicyMngpolicyComponent implements OnInit {
   agentDtls: UserModule;
   searchinput = "";
   datavisibilty = false;
-  visibility: boolean;
+  isChecked = true;
 
   myFormCustomerSrch = this.formBuilder.group({
     searchFormControl: new FormControl(""),
@@ -151,14 +151,16 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.agentDtls = this.userService.getUserInfos();
     this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
 
-    this.getAgentPolicy();
+    this.getAgentPolicyByStore();
   }
 
   getAgentPolicy() {
     this.agentpoliciesservice
-      .AgentPolicy(this.getagentPolicyReq)
+      .getAgentPolicy(this.getagentPolicyReq)
       .subscribe((data) => {
-        this.policyDetailsList = JSON.parse(data);
+        if (data) {
+          this.policyDetailsList = JSON.parse(data);
+        }
 
         this.policyDetailsNewList = this.policyDetailsList;
         this.policyDetailsList = this.policyDetailsList.sort((x) => {
@@ -168,6 +170,22 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.policyDetailsList = this.policyDetailsList.reverse();
         this.activecount = this.policyDetailsList.length;
       });
+  }
+
+  getAgentPolicyByStore() {
+    this.agentpoliciesservice.getAgentPolicyByStore().subscribe((data) => {
+      if (data) {
+        this.policyDetailsList = JSON.parse(data);
+      }
+
+      this.policyDetailsNewList = this.policyDetailsList;
+      this.policyDetailsList = this.policyDetailsList.sort((x) => {
+        return Number(x.policyStatus.creation);
+      });
+
+      this.policyDetailsList = this.policyDetailsList.reverse();
+      this.activecount = this.policyDetailsList.length;
+    });
   }
 
   ondisplaySpecificAcount(policyStatus: string) {
@@ -312,18 +330,13 @@ export class PolicyMngpolicyComponent implements OnInit {
       });
   }
 
-  fnInputSerach(value: string) {
-    this.searchinput = value;
+  fnInputSerach(event: Event) {
+    const value = (event.target as HTMLTextAreaElement).value;
     if (value.length > 0) {
+      this.searchinput = value;
       this.datavisibilty = true;
       if (this.policyDetailsList.length === 0) {
-        this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
-        this.agentpoliciesservice
-          .AgentPolicy(this.getagentPolicyReq)
-          .subscribe((data) => {
-            this.policyDetailsList = JSON.parse(data);
-            this.policyDetailsNewList = this.policyDetailsList;
-          });
+        this.getAgentPolicyByStore();
       } else {
         this.policyDetailsNewList = this.policyDetailsList;
       }
@@ -332,24 +345,18 @@ export class PolicyMngpolicyComponent implements OnInit {
     }
   }
 
-  fnTableRecord(event: { filteredValue: string }) {
-    if (this.searchinput.length > 0) {
-      const succssmesage = event.filteredValue.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
-    }
+  onClickInputSerach() {
+    this.isChecked = false;
   }
 
   fnCheckShowall(isChecked: boolean, table: Table) {
+    this.isChecked = isChecked;
     if (isChecked) {
       table.reset();
-      this.visibility = isChecked;
-
-      this.policyDetailsNewList = this.policyDetailsList;
-
-      const succssmesage = this.policyDetailsNewList.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
+      table._sortField = "id";
+      table._sortOrder = -1;
+      this.getAgentPolicyByStore();
     } else {
-      this.visibility = isChecked;
       this.policyDetailsNewList = [];
     }
     this.datavisibilty = isChecked;

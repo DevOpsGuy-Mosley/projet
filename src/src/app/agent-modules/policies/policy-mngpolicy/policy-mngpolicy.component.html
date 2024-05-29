@@ -66,7 +66,8 @@
           'phone',
           'productModel.label'
         ]"
-        (onFilter)="fnTableRecord($event)">
+        sortField="id"
+        [sortOrder]="-1">
         <ng-template pTemplate="caption">
           <div class="flex">
             <span class="p-input-icon-left ml-auto">
@@ -76,10 +77,9 @@
                   matInput
                   pInputText
                   type="text"
-                  [disabled]="visibility"
-                  #txtname
-                  (input)="fnInputSerach(txtname.value)"
-                  (input)="dt1.filterGlobal(txtname.value, 'contains')"
+                  (click)="onClickInputSerach()"
+                  (input)="fnInputSerach($event)"
+                  (input)="dt1.filterGlobal(searchinput, 'contains')"
                   placeholder="{{ 'fst_lst_phn_pdt' | translate }}" />
               </mat-form-field>
             </span>
@@ -87,9 +87,8 @@
             <mat-checkbox
               class="show"
               formControlName="searchFormControl"
-              #chkshowall
-              (change)="fnCheckShowall(chkshowall.checked, dt1)"
-              (change)="visibility === true && (txtname.value = '')">
+              [(ngModel)]="isChecked"
+              (change)="fnCheckShowall($event.checked, dt1)">
               {{ "shw_al" | translate }}
             </mat-checkbox>
           </div>

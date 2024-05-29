@@ -44,11 +44,10 @@ import {
   GetPurchasePolicyDetailsReq,
   GetPurchasePolicyDetailsResp,
 } from "&app/agent-modules/models/subscriptionDS";
-import { POLICIES, UserModule } from "&app/@shares";
+import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
 import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
-// import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 import { AMOUN_TO_CLOSE_SUBSCRIPTION } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { agentQouteStatus } from "&app/@core/utils/agent-quote-status";
@@ -164,13 +163,14 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   page: number;
   sub: Subscription;
   oderID: string;
-  searchinput = "";
+
   quoteid = "";
   protectavalidation: number;
   loading = false;
-
+  isChecked = true;
   pendingCount = 0;
   paidCount = 0;
+  searchinput = "";
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
   quoteStatus = QuoteStatus;
 
@@ -186,7 +186,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.getQoutesList();
+    this.getAgentQuotesByStore();
     this.getPurchasePolicyDetails();
   }
 
@@ -198,14 +198,11 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         this.quoteDetailsResp = data;
         this.quoteDetails = data.quoteDetails;
         this.quotenewDetailsList = this.quoteDetails;
-        // console.log("quotenewDetailsList", this.quotenewDetailsList);
-        // this.activecount = data.activequoteCount;
-        // this.totalcount = data.totalquoteCount;
-        // this.expiredcount = data.expiredquoteCount;
-        // this.expiringcount = data.expiringquoteCount;
-        // this.convertedcount = data.convertedquoteCount;
+
+        this.totalcount = data.totalquoteCount;
+        this.expiredcount = data.expiredquoteCount;
+
         this.quoteservice.setQuoteDetails(data);
-        // this.loading = false;
       });
   }
 
@@ -220,12 +217,8 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
           this.quoteDetailsResp = data;
           this.quoteDetails = data.quoteDetails;
           this.quotenewDetailsList = this.quoteDetails;
-
-          // this.activecount = data.activequoteCount;
           this.totalcount = data.totalquoteCount;
           this.expiredcount = data.expiredquoteCount;
-          // this.expiringcount = data.expiringquoteCount;
-          // this.convertedcount = data.convertedquoteCount;
 
           this.handleCountByStatus();
 
@@ -343,18 +336,36 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     }
   }
 
-  fnInputSerach(value: string) {
-    this.searchinput = value;
-    if (value.length > 3) {
+  onClickInputSerach() {
+    this.isChecked = false;
+  }
+
+  fnInputSerach(event: Event) {
+    const value = (event.target as HTMLTextAreaElement).value;
+    if (value.length > 0) {
+      this.searchinput = value;
       this.datavisibilty = true;
       if (!this.quoteDetailsList.length) {
-        this.getQoutesList();
+        this.getAgentQuotesByStore();
       } else {
         this.quotenewDetailsList = this.quoteDetailsList;
       }
     } else if (!value.length) {
       this.datavisibilty = false;
     }
+  }
+
+  fnCheckShowall(checked: boolean, table: Table) {
+    this.isChecked = checked;
+    if (checked) {
+      table.reset();
+      table._sortField = "quoteID";
+      table._sortOrder = -1;
+      this.getAgentQuotesByStore();
+    } else {
+      this.quotenewDetailsList = [];
+    }
+    this.datavisibilty = checked;
   }
 
   showTopCenter(severity = "success", summary: string, detail: string) {
@@ -365,23 +376,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       detail: detail,
       life: 1000,
     });
-  }
-
-  visibility: boolean;
-  fnCheckShowall(d: boolean, table: Table) {
-    if (d) {
-      table.reset();
-      this.visibility = d;
-      this.quoteDetailsList = this.quoteDetailsResp.quoteDetails;
-      this.quotenewDetailsList = this.quoteDetailsList;
-
-      const succssmesage = this.quotenewDetailsList.length + " Records Found ";
-      this.showTopCenter("success", "Success", succssmesage);
-    } else {
-      this.visibility = d;
-      this.quotenewDetailsList = [];
-    }
-    this.datavisibilty = d;
   }
 
   onSubscribe(quoteBuyData: QuoteBuyData): void {

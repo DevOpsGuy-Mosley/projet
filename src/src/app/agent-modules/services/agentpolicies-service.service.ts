@@ -13,8 +13,10 @@ import {
   ProfilePolicyResp,
 } from "../models/AgentPoliciesDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { map, Observable, shareReplay } from "rxjs";
+import { BehaviorSubject, map, Observable, shareReplay, tap } from "rxjs";
 import { Agent } from "../models/subscriptionDS";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
 
 @Injectable({
   providedIn: "root",
@@ -28,15 +30,39 @@ export class AgentpoliciesServiceService {
   agentEndpoint = "api/Agent";
   authEndpoint = "api/Auth";
 
-  constructor(private apiService: ApiService) {}
+  getagentPolicyReq: GetagentPolicyReq = {
+    agentEmail: "",
+    agentID: 0,
+  };
 
-  AgentPolicy(value: GetagentPolicyReq) {
+  agentDtls: UserModule;
+
+  agentPoliciesSuject = new BehaviorSubject<string>("");
+  agentPolicies$: Observable<string> = this.agentPoliciesSuject.asObservable();
+
+  constructor(
+    private apiService: ApiService,
+    private userService: UserService,
+  ) {
+    this.agentDtls = this.userService.getUserInfos();
+    this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
+    this.getAgentPolicy(this.getagentPolicyReq).subscribe();
+  }
+
+  getAgentPolicy(value: GetagentPolicyReq) {
     return this.apiService
       ._post<GetagentPolicyReq, string>(
         `${this.agentEndpoint}/GetagentPolicy`,
         value,
       )
-      .pipe(map((responses) => responses));
+      .pipe(
+        map((responses) => responses),
+        tap((agentPolicies) => this.agentPoliciesSuject.next(agentPolicies)),
+      );
+  }
+
+  getAgentPolicyByStore(): Observable<string> {
+    return this.agentPolicies$.pipe(map((agentQuotes) => agentQuotes));
   }
 
   getAgents(): Observable<Agent[]> {

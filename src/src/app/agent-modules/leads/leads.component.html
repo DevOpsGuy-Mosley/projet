@@ -45,22 +45,23 @@
                   matInput
                   pInputText
                   type="text"
-                  [disabled]="visibility"
-                  #txtname
-                  (input)="fnInputSerach(txtname.value)"
-                  (input)="dt1.filterGlobal(txtname.value, 'contains')"
+                  (click)="onClickInputSerach()"
+                  (input)="fnInputSerach($event)"
+                  (input)="dt1.filterGlobal(searchinput, 'contains')"
                   placeholder="{{ 'fst_lst_phn_email_pdt' | translate }}" />
               </mat-form-field>
             </span>
-
-            <mat-checkbox
-              class="show"
-              formControlName="searchFormControl"
-              #chkshowall
-              (change)="fnCheckShowall(chkshowall.checked, dt1)"
-              (change)="visibility === true && (txtname.value = '')">
-              {{ "shw_al" | translate }}
-            </mat-checkbox>
+            <span class="p-input-icon-left ml-auto">
+              <section class="search-form">
+                <mat-checkbox
+                  [(ngModel)]="isChecked"
+                  class="show"
+                  formControlName="searchFormControl"
+                  (change)="fnCheckShowall($event.checked, dt1)">
+                  {{ "shw_al" | translate }}
+                </mat-checkbox>
+              </section>
+            </span>
           </div>
         </ng-template>
         <ng-template pTemplate="header">
@@ -138,7 +139,6 @@
 
         <ng-template pTemplate="body" let-rowIndex="rowIndex" let-leadsList>
           <tr class="content">
-            <!-- <tr class="content" [hidden]="!this.datavisibilty"> -->
             <td>
               <span class="p-column-title">{{ "srno" | translate }}</span>
               <span> {{ rowIndex + 1 }}</span>

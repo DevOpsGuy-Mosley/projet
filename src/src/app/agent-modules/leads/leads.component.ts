@@ -32,7 +32,6 @@ export class LeadsComponent implements OnInit {
 
   agentDtls: UserModule;
 
-  checked = true;
   getAllleadReq: GetAllleadReq = {
     agentCode: "",
     agentEmailID: "",
@@ -45,11 +44,12 @@ export class LeadsComponent implements OnInit {
   leadsList: LeadsModels[] = [];
   statusClassValue = "";
   leadsAllnewList: LeadsModels[] = [];
-  visibility: boolean;
 
   FGleads = this.formBuilder.group({
     searchFormControl: new FormControl(""),
   });
+
+  isChecked = true;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -98,9 +98,14 @@ export class LeadsComponent implements OnInit {
     return translationsStatus[langage][status] || "";
   }
 
-  fnInputSerach(value: string) {
-    this.searchinput = value;
+  onClickInputSerach() {
+    this.isChecked = false;
+  }
+
+  fnInputSerach(event: Event) {
+    const value = (event.target as HTMLTextAreaElement).value;
     if (value.length > 0) {
+      this.searchinput = value;
       this.datavisibilty = true;
       if (this.leadsList.length === 0) {
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
@@ -113,18 +118,18 @@ export class LeadsComponent implements OnInit {
     }
   }
 
-  fnCheckShowall(d: boolean, table: Table) {
-    if (d) {
+  fnCheckShowall(checked: boolean, table: Table) {
+    this.isChecked = checked;
+
+    if (checked) {
       table.reset();
-      this.visibility = d;
       table._sortField = "leadID";
       table._sortOrder = -1;
       this.getLeadsByStore();
     } else {
-      this.visibility = d;
       this.leadsAllnewList = [];
     }
-    this.datavisibilty = d;
+    this.datavisibilty = checked;
   }
 
   showTopCenter(severity = "info", summary: string, detail: string) {
