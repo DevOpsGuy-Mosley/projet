@@ -89,7 +89,14 @@ export class QuoteServiceService {
     return this.apiService
       ._get<AgentQuotes>(`${this.quoteEndpoint}/GetQuotesByAgent`)
       .pipe(
-        map((response) => response),
+        map((response) => {
+          response.quoteDetails = response.quoteDetails.sort(
+            (a, b) =>
+              new Date(b.createdDate).getTime() -
+              new Date(a.createdDate).getTime(),
+          );
+          return response;
+        }),
         tap((agentQuotes) => this.agentQuotesSuject.next(agentQuotes)),
       );
   }

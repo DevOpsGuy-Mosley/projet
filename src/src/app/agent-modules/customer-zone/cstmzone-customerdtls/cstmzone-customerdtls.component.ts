@@ -80,10 +80,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
           this.customerdetails = data;
-          this.customerdetails = this.customerdetails.sort((x) => {
-            return Number(x.creation);
-          });
-          this.customerdetails = this.customerdetails.reverse();
+
           this.customernewdetails = this.customerdetails;
           this.loading = false;
         },
@@ -101,10 +98,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (data) => {
           this.customerdetails = data;
-          this.customerdetails = this.customerdetails.sort((x) => {
-            return Number(x.creation);
-          });
-          this.customerdetails = this.customerdetails.reverse();
+
           this.customernewdetails = this.customerdetails;
           this.loading = false;
         },

@@ -177,7 +177,6 @@ export class PolicyMngpolicyComponent implements OnInit {
       if (data) {
         this.policyDetailsList = JSON.parse(data);
       }
-
       this.policyDetailsNewList = this.policyDetailsList;
       this.policyDetailsList = this.policyDetailsList.sort((x) => {
         return Number(x.policyStatus.creation);

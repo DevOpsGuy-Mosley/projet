@@ -359,7 +359,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.isChecked = checked;
     if (checked) {
       table.reset();
-      table._sortField = "quoteID";
+      table._sortField = "createdDate";
       table._sortOrder = -1;
       this.getAgentQuotesByStore();
     } else {
