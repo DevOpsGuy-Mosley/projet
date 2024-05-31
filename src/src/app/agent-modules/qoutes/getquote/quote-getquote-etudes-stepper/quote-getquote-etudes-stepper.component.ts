@@ -206,9 +206,6 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
       dateofBirth = this.customer?.dateofBirth;
     }
 
-    console.log("dateofBirth", dateofBirth);
-    console.log("new Date(dateofBirth)", new Date(dateofBirth as string));
-
     const actualAge = actualAgeCalculation(new Date(dateofBirth));
 
     this.minactage = calculateMinAge(new Date(dateofBirth));

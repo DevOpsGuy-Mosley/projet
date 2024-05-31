@@ -7,6 +7,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 
 import { LeadsModels } from "&app/agent-modules/models";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
@@ -34,6 +35,7 @@ export class EditLeadToCustomerComponent implements OnInit {
     public dialogRef: MatDialogRef<unknown>,
     private userService: UserService,
     private basicLoaderService: BasicLoaderService,
+    private emailValidatorsService: EmailValidatorsService,
     @Inject(MAT_DIALOG_DATA) public data: { email: string },
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
@@ -78,11 +80,7 @@ export class EditLeadToCustomerComponent implements OnInit {
       const parts = dobString.split("-");
       if (parts.length === 3) {
         formattedDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
-      } else {
-        console.error("Invalid date string format:", dobString);
       }
-    } else {
-      console.error("Date string is null or undefined");
     }
     return formattedDate;
   }
@@ -91,14 +89,26 @@ export class EditLeadToCustomerComponent implements OnInit {
     const formValue = this.newCustomerForm.value;
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
-        this.setLeadStatusToClient();
+        this.checkIsLeadExist(formValue.email);
       },
       error: () => {},
     });
   }
 
-  setLeadStatusToClient() {
+  checkIsLeadExist(email: string) {
     this.basicLoaderService.handleBundleLoading(true);
+    this.leadService.uniqueEmailValidators(email).subscribe({
+      next: () => {
+        this.dialogRef.close(true);
+        this.basicLoaderService.handleBundleLoading(false);
+      },
+      error: () => {
+        this.setLeadStatusToClient();
+      },
+    });
+  }
+
+  setLeadStatusToClient() {
     this.customerService
       .setLeadStatusToClient({ emailID: this.lead?.emailID })
       .subscribe({
@@ -139,7 +149,18 @@ export class EditLeadToCustomerComponent implements OnInit {
       birthdate: ["", Validators.required],
       birthplace: ["", Validators.required],
       phone: ["", Validators.required],
-      email: ["", [Validators.required, Validators.email]],
+      email: [
+        "",
+        {
+          validators: [Validators.required, Validators.email],
+          asyncValidators: [
+            this.emailValidatorsService.customerEmailValidators.bind(
+              this.emailValidatorsService,
+            ),
+          ],
+          updateOn: "blur",
+        },
+      ],
       matrimonialstatus: ["", Validators.required],
       idCardType: ["", Validators.required],
       idNumber: ["", Validators.required],
