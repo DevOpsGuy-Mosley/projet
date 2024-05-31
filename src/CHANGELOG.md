@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.5.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.4.0...v1.5.0) (2024-05-31)
+
+
+### Features
+
+* **simulation:** add simulation without associating it with a customer or prospect on all ([392f514](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/392f5146ff9fab14736a9ed0d746b08aa2d6fdef))
+
 ## [1.4.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.3.0...v1.4.0) (2024-05-31)
 
 
