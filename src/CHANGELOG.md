@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.2.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.0.0...v1.2.0) (2024-05-31)
+
+
+### Features
+
+* **customer-querie:** customer querie implementation ([50472bb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/50472bb3669ae9fe964a8f87e8a5e9af15709b24))
+* **customer:** order customer list by diapazonId ([e356155](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e356155d5d90d31b3820b5ce12d6e66afe0b9f3c))
+* **customer:** order customer list by diapazonId ([ba44d1c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba44d1c0889ee3381c18275f7f14eaf8495fc774))
+* **customer:** order policies list by date creation ([fd03925](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fd039250d880d61e4a78095c8e4728cd5a91910e))
+* **payment:** added default value to buy ([ebaefc9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ebaefc9ec6011512a2d138ff130f10ac9021a62b))
+* **souscription:** fixing yes or no in selected langage ([a38a857](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a38a857b41b9d7f66aac5671f91bf63100c7fee1))
+
+
+### Bug Fixes
+
+* **auth:** remove localstorage on click logout ([f10c075](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f10c0753685d3f6974bc8646a0c451ee83e70b18))
+* **nav-bar-config:** fixing redirection by breacumb errors ([98bda41](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/98bda41300e2944f704f9a0e3f5dac95c15e1fe4))
+
 ## [1.1.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.0.0...v1.1.0) (2024-05-29)
 
 
