@@ -871,9 +871,9 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
             disableClose: true,
           });
 
-          dialogRef.afterClosed().subscribe((isUpdateData) => {
-            if (isUpdateData) {
-              this.subscribeQuoteCalcApa();
+          dialogRef.afterClosed().subscribe((value) => {
+            if (value.isUpdateData) {
+              this.subscribeQuoteCalcApa(value?.email);
             }
           });
         },
@@ -883,7 +883,12 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
       });
   }
 
-  subscribeQuoteCalcApa() {
+  subscribeQuoteCalcApa(email?: string) {
+    this.apaQuoteCalcReq.customerEmail = email ? email : this.customer.emailID;
+    this.apaQuoteCalcReq.inputsAPAObj.email = email
+      ? email
+      : this.customer.emailID;
+
     this.basicLoaderService.handleBundleLoading(true);
     this.nonlifeapaservice
       .subscribeQuoteCalcApa(this.apaQuoteCalcReq)

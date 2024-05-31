@@ -672,10 +672,16 @@ export class QuoteGetquoteAutoViewquoteComponent {
       .subscribe({
         next: () => {
           this.isSubmitedLoading = false;
-          this.dialog.open(EditLeadToCustomerComponent, {
+          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
             data: { email: this.customer.emailID },
             width: "50%",
             disableClose: true,
+          });
+
+          dialogRef.afterClosed().subscribe((value) => {
+            if (value.isUpdateData) {
+              this.autoQuoteSave(value?.email);
+            }
           });
         },
         error: () => {
@@ -685,7 +691,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
       });
   }
 
-  async autoQuoteSave() {
+  async autoQuoteSave(email?: string) {
     this.isSubmitedLoading = true;
     if (this.autoCalculation) {
       this.saveMotorQutationReq.underwriterMotorObj = this.underwriterMotor;
@@ -723,7 +729,10 @@ export class QuoteGetquoteAutoViewquoteComponent {
       this.saveMotorQutationReq.selectedGaranties.fire =
         this.TotalValuseSlected.totalFireChecked;
 
-      this.saveMotorQutationReq.customerEmail = this.customer.emailID;
+      this.saveMotorQutationReq.customerEmail = email
+        ? email
+        : this.customer.emailID;
+
       this.basicLoaderService.handleBundleLoading(true);
 
       this.QuoteCalcAutoService.AutoQuoteSave(
@@ -752,15 +761,13 @@ export class QuoteGetquoteAutoViewquoteComponent {
       return this.saveAutoQuoteCalcValuesResp;
     } else {
       this.saveMotorcycleQutationReq.plancode = 506;
-      this.saveMotorcycleQutationReq.customerEmail =
-        this.customer.emailID || "";
+      this.saveMotorcycleQutationReq.customerEmail = email
+        ? email
+        : this.customer.emailID || "";
 
       this.saveMotorcycleQutationReq.inputsMotorcycle =
         this.QuoteCalcAutoService.inputsMotorcycle;
-      console.log(
-        " this.QuoteCalcAutoService.inputsMotorcycle;",
-        this.QuoteCalcAutoService.inputsMotorcycle,
-      );
+
       this.saveMotorcycleQutationReq.motorcyclequotationObj =
         this.QuoteCalcAutoService.motorcyclequotation;
       this.saveMotorcycleQutationReq.totalPayPremium = this.totalAmount;
@@ -771,7 +778,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
       ).subscribe({
         next: (data) => {
           this.saveAutoQuoteCalcValuesResp = data;
-          console.log("data", data);
+
           this.basicLoaderService.handleBundleLoading(false);
           if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
             this.dialog.open(QuoteGetquoteSuccesspopupComponent);

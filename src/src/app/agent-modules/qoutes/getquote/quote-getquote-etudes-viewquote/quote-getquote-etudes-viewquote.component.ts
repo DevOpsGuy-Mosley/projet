@@ -638,9 +638,9 @@ export class QuoteGetquoteEtudesViewquoteComponent {
             disableClose: true,
           });
 
-          dialogRef.afterClosed().subscribe((isUpdateData) => {
-            if (isUpdateData) {
-              this.lifeQuoteCalcSave();
+          dialogRef.afterClosed().subscribe((value) => {
+            if (value.isUpdateData) {
+              this.lifeQuoteCalcSave(value?.email);
             }
           });
         },
@@ -650,7 +650,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
       });
   }
 
-  async lifeQuoteCalcSave() {
+  async lifeQuoteCalcSave(email?: string) {
     this.isSubmitedLoading = true;
     this.basicLoaderService.handleBundleLoading(true);
     this.lifeQuoteCalcResponseValues =
@@ -659,7 +659,9 @@ export class QuoteGetquoteEtudesViewquoteComponent {
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
 
-    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID || "";
+    this.saveLifeQuoteValuesReq.customerEmail = email
+      ? email
+      : this.customer.emailID || "";
 
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(

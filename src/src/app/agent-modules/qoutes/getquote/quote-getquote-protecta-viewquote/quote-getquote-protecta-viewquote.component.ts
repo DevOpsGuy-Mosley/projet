@@ -199,7 +199,6 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       this.lifequotecalcprotservice.getProtSubDetails() as LifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
-    this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID;
 
     this.customerServiceService
       .uniqueCustomerEmailValidators(this.customer.emailID)
@@ -210,9 +209,9 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
             width: "50%",
             disableClose: true,
           });
-          dialogRef.afterClosed().subscribe((isUpdateData) => {
-            if (isUpdateData) {
-              this.lifeQuoteCalcProtSave();
+          dialogRef.afterClosed().subscribe((value) => {
+            if (value.isUpdateData) {
+              this.lifeQuoteCalcProtSave(value?.email);
             }
           });
         },
@@ -222,7 +221,11 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       });
   }
 
-  lifeQuoteCalcProtSave() {
+  lifeQuoteCalcProtSave(email?: string) {
+    this.saveProtectaQuoteValuesReq.customerEmail = email
+      ? email
+      : this.customer.emailID;
+
     this.basicLoaderService.handleBundleLoading(true);
     this.lifequotecalcprotservice
       .LifeQuoteCalcProtSave(this.saveProtectaQuoteValuesReq)

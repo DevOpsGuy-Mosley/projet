@@ -87,6 +87,7 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
+
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
         this.checkIsLeadExist(formValue.email);
@@ -99,7 +100,7 @@ export class EditLeadToCustomerComponent implements OnInit {
     this.basicLoaderService.handleBundleLoading(true);
     this.leadService.uniqueEmailValidators(email).subscribe({
       next: () => {
-        this.dialogRef.close(true);
+        this.dialogRef.close({ isUpdateData: true, email: email });
         this.basicLoaderService.handleBundleLoading(false);
       },
       error: () => {
@@ -114,7 +115,7 @@ export class EditLeadToCustomerComponent implements OnInit {
       .subscribe({
         next: () => {
           this.basicLoaderService.handleBundleLoading(false);
-          this.dialogRef.close(true);
+          this.dialogRef.close({ isUpdateData: true });
         },
         error: () => {
           this.basicLoaderService.handleBundleLoading(false);
@@ -123,7 +124,7 @@ export class EditLeadToCustomerComponent implements OnInit {
   }
 
   onCancel() {
-    this.dialogRef.close(false);
+    this.dialogRef.close({ isUpdateData: false });
   }
 
   get emailErrors() {

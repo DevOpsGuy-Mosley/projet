@@ -510,9 +510,9 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
             disableClose: true,
           });
 
-          dialogRef.afterClosed().subscribe((isUpdateData) => {
-            if (isUpdateData) {
-              this.lifeQuoteCalcSave();
+          dialogRef.afterClosed().subscribe((value) => {
+            if (value.isUpdateData) {
+              this.lifeQuoteCalcSave(value?.email);
             }
           });
         },
@@ -522,14 +522,16 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
       });
   }
 
-  lifeQuoteCalcSave() {
+  lifeQuoteCalcSave(email?: string) {
     this.isSubmitedLoading = true;
     this.basicLoaderService.handleBundleLoading(true);
     this.lifeQuoteCalcResponseValues =
       this.lifequotecalcservice.getRetraiteSubDetails() as LifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.lifeQuoteCalcResponseValuesObj =
       this.lifeQuoteCalcResponseValues;
-    this.saveLifeQuoteValuesReq.customerEmail = this.customer.emailID || "";
+    this.saveLifeQuoteValuesReq.customerEmail = email
+      ? email
+      : this.customer.emailID || "";
     this.lifequotecalcservice
       .LifeQuoteCalcSave(this.saveLifeQuoteValuesReq)
       .subscribe({

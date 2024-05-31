@@ -186,7 +186,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    this.getAgentQuotesByStore();
+    this.getQoutesList();
     this.getPurchasePolicyDetails();
   }
 

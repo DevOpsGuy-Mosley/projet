@@ -606,10 +606,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     this.inputsMotor.effectiveDate =
       this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "";
 
-    this.calcInputsMotor.inputsMotor = this.inputsMotor;
-    this.calcInputsMotor.customerEmail = this.customer.emailID;
-    this.calcInputsMotor.inputsMotor.email = this.customer.emailID;
-
     this.checkCustomerEmailValidators();
   }
 
@@ -624,12 +620,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
             disableClose: true,
           });
 
-          dialogRef.afterClosed().subscribe((isUpdateData) => {
-            if (isUpdateData) {
+          dialogRef.afterClosed().subscribe((value) => {
+            if (value.isUpdateData) {
               if (this.quotationselection === "1") {
-                this.handleAutoQuoteCalc();
+                this.handleAutoQuoteCalc(value?.email);
               } else if (this.quotationselection === "2") {
-                this.handleMotorCycleQuoteCalc();
+                this.handleMotorCycleQuoteCalc(value?.email);
               }
             }
           });
@@ -644,7 +640,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       });
   }
 
-  handleAutoQuoteCalc() {
+  handleAutoQuoteCalc(email?: string) {
+    this.calcInputsMotor.inputsMotor = this.inputsMotor;
+    this.calcInputsMotor.customerEmail = email ? email : this.customer.emailID;
+    this.calcInputsMotor.inputsMotor.email = email
+      ? email
+      : this.customer.emailID;
     this.basicLoaderService.handleBundleLoading(true);
     this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe({
       next: (data) => {
@@ -663,12 +664,14 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     });
   }
 
-  handleMotorCycleQuoteCalc() {
+  handleMotorCycleQuoteCalc(email?: string) {
     this.basicLoaderService.handleBundleLoading(true);
     const { autoSubscriptionForms, customerEtudesForms } =
       this.quoteAutoForms.value;
 
-    this.calcInputsMotorcycle.customerEmail = customerEtudesForms.emailID;
+    this.calcInputsMotorcycle.customerEmail = email
+      ? email
+      : customerEtudesForms.emailID;
 
     this.calcInputsMotorcycle.inputsMotorcycle.profession =
       autoSubscriptionForms.employmentFormControl;
@@ -682,9 +685,9 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       autoSubscriptionForms.contlengthFormControl;
 
     const data = {
-      customerEmail: customerEtudesForms.emailID,
+      customerEmail: email ? email : customerEtudesForms.emailID,
       inputsMotorcycle: {
-        email: customerEtudesForms.emailID,
+        email: email ? email : customerEtudesForms.emailID,
         profession: autoSubscriptionForms.employmentFormControl,
         cylinder: autoSubscriptionForms.cubcapFormControl,
         typeClient: this.calcInputsMotorcycle.inputsMotorcycle.typeClient,
