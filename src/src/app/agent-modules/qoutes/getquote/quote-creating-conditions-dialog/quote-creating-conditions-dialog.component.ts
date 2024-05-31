@@ -67,7 +67,7 @@ export class QuoteCreatingConditionsDialogComponent
     this.translationService.handleTranslation();
     this.userInfos = this.userService.getUserInfos();
     this.getCustomerList();
-    this.getLeads();
+    this.getLeadsByStore();
   }
 
   onChange(event: { value: string }) {
@@ -111,12 +111,12 @@ export class QuoteCreatingConditionsDialogComponent
     this.dialogRef.close();
   }
 
-  getLeads() {
+  getLeadsByStore() {
     this.leadsservice
-      .getAllLeads()
+      .getLeadsByStore()
       .pipe(takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
-        this.leadDetailslist = data.leadDetailslist;
+        this.leadDetailslist = data;
       });
   }
 

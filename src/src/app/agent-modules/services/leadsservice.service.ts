@@ -45,13 +45,21 @@ export class LeadsserviceService {
     return this.apiService
       ._get<GetAllleadResp>(`${this.customerEndpoint}/GetAllLeads`)
       .pipe(
-        map((response) => response),
+        map((response) => {
+          response.leadDetailslist = response.leadDetailslist.sort(
+            (a: { leadID: string }, b: { leadID: string }) =>
+              Number(b.leadID) - Number(a.leadID),
+          );
+          return response;
+        }),
         tap((leads) => this.leadsSuject.next(leads.leadDetailslist)),
       );
   }
 
   getLeadsByStore(): Observable<LeadsModels[]> {
-    return this.leads$.pipe(map((leads) => leads));
+    return this.leads$.pipe(
+      map((leads) => leads.sort((a, b) => Number(b.leadID) - Number(a.leadID))),
+    );
   }
 
   AddLeads(vlue: AddleadInfo) {
