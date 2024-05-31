@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.2.0...v1.3.0) (2024-05-31)
+
+
+### Features
+
+* **customer:** order leads list by leadId ([947d4d8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/947d4d8d73800ca315a8f2c25610de09440adf03))
+
 ## [1.2.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.0.0...v1.2.0) (2024-05-31)
 
 
