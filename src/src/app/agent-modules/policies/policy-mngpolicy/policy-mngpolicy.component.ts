@@ -163,9 +163,11 @@ export class PolicyMngpolicyComponent implements OnInit {
         }
 
         this.policyDetailsNewList = this.policyDetailsList;
-        this.policyDetailsList = this.policyDetailsList.sort((x) => {
-          return Number(x.policyStatus.creation);
-        });
+        this.policyDetailsList = this.policyDetailsList.sort(
+          (a, b) =>
+            new Date(a.policyStatus.creation).getTime() -
+            new Date(b.policyStatus.creation).getTime(),
+        );
 
         this.policyDetailsList = this.policyDetailsList.reverse();
         this.activecount = this.policyDetailsList.length;
@@ -178,9 +180,11 @@ export class PolicyMngpolicyComponent implements OnInit {
         this.policyDetailsList = JSON.parse(data);
       }
       this.policyDetailsNewList = this.policyDetailsList;
-      this.policyDetailsList = this.policyDetailsList.sort((x) => {
-        return Number(x.policyStatus.creation);
-      });
+      this.policyDetailsList = this.policyDetailsList.sort(
+        (a, b) =>
+          new Date(a.policyStatus.creation).getTime() -
+          new Date(b.policyStatus.creation).getTime(),
+      );
 
       this.policyDetailsList = this.policyDetailsList.reverse();
       this.activecount = this.policyDetailsList.length;
@@ -269,8 +273,12 @@ export class PolicyMngpolicyComponent implements OnInit {
 
   onShare(contractNumber: string) {
     this.agentpoliciesservice.setContractNum(contractNumber);
-    this.dialog.open(PolicyMngpolicyShareComponent, {
+    const dialogRef = this.dialog.open(PolicyMngpolicyShareComponent, {
       data: { contractNumber },
+    });
+
+    dialogRef.afterClosed().subscribe(() => {
+      this.getAgentPolicy();
     });
   }
 
