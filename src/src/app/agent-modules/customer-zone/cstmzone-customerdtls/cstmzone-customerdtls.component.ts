@@ -75,15 +75,13 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.basicLoaderService.handleBundleLoading(true);
     this.CustomerService.getCustomers()
-      .pipe(take(2), takeUntil(this.unsubscribe))
+      .pipe(take(3), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
           this.customerdetails = data;
 
-          this.customernewdetails = this.customerdetails.sort(
-            (a, b) => Number(b.idDiapazon) - Number(a.idDiapazon),
-          );
+          this.customernewdetails = this.customerdetails;
           this.loading = false;
         },
         error: () => {
@@ -100,10 +98,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (data) => {
           this.customerdetails = data;
-
-          this.customernewdetails = this.customerdetails.sort(
-            (a, b) => Number(b.idDiapazon) - Number(a.idDiapazon),
-          );
+          this.customernewdetails = this.customerdetails;
           this.loading = false;
         },
         error: () => {

@@ -47,13 +47,16 @@ export class CustomerServiceService {
         map((response) =>
           response.sort((a, b) => Number(b.idDiapazon) - Number(a.idDiapazon)),
         ),
-        map((response) => response),
         tap((customers) => this.customersSuject.next(customers)),
       );
   }
 
   getCustomersByStore(): Observable<CustomerDetails[]> {
-    return this.customers$.pipe(map((customers) => customers));
+    return this.customers$.pipe(
+      map((customers) =>
+        customers.sort((a, b) => Number(b.idDiapazon) - Number(a.idDiapazon)),
+      ),
+    );
   }
 
   getCustomerByEmail(email: string) {

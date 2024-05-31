@@ -24,12 +24,14 @@
     <div class="col-lg-12">
       <p-table
         #dt1
-        [value]="customernewdetails"
-        dataKey="id"
+        dataKey="idDiapazon"
         [rows]="25"
+        [value]="customernewdetails"
         [showCurrentPageReport]="true"
         [paginator]="true"
-        [globalFilterFields]="['firstname', 'lastname', 'email', 'phone']">
+        [globalFilterFields]="['firstname', 'lastname', 'email', 'phone']"
+        sortField="idDiapazon"
+        [sortOrder]="-1">
         <ng-template pTemplate="caption">
           <div class="flex">
             <span class="p-input-icon-left ml-auto">
