@@ -67,7 +67,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    this.getCustomersByStore();
+    this.getCustomer();
     this.getCountries();
   }
 
@@ -81,7 +81,9 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
           this.basicLoaderService.handleBundleLoading(false);
           this.customerdetails = data;
 
-          this.customernewdetails = this.customerdetails;
+          this.customernewdetails = this.customerdetails.sort(
+            (a, b) => Number(b.idDiapazon) - Number(a.idDiapazon),
+          );
           this.loading = false;
         },
         error: () => {
@@ -94,12 +96,14 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   getCustomersByStore() {
     this.loading = true;
     this.CustomerService.getCustomersByStore()
-      .pipe(take(2), takeUntil(this.unsubscribe))
+      .pipe(take(3), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
           this.customerdetails = data;
 
-          this.customernewdetails = this.customerdetails;
+          this.customernewdetails = this.customerdetails.sort(
+            (a, b) => Number(b.idDiapazon) - Number(a.idDiapazon),
+          );
           this.loading = false;
         },
         error: () => {

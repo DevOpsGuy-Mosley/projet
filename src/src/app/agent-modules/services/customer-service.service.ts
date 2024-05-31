@@ -45,11 +45,9 @@ export class CustomerServiceService {
       ._get<CustomerDetails[]>(`${this.agentEndpoint}/GetCustomers`)
       .pipe(
         map((response) =>
-          response.sort(
-            (a, b) =>
-              new Date(b.birthdate).getTime() - new Date(a.birthdate).getTime(),
-          ),
+          response.sort((a, b) => Number(b.idDiapazon) - Number(a.idDiapazon)),
         ),
+        map((response) => response),
         tap((customers) => this.customersSuject.next(customers)),
       );
   }
