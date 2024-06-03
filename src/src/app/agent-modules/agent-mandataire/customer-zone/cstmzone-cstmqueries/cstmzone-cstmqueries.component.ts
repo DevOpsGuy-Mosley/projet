@@ -80,7 +80,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
   }
 
   getQueriesList() {
-    const date: Date = this.myFormCustomerQueries.value.dateFormControl;
+    const date = this.myFormCustomerQueries.value.dateFormControl;
     this.queriesListParam.date =
       this.datepipe.transform(date, "yyyy-MM-dd") || "";
 

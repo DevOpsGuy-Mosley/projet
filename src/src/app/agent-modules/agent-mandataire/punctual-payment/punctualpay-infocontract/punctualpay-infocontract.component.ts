@@ -62,7 +62,7 @@ export class PunctualpayInfocontractComponent implements OnInit {
       txtLastName: this.punctualSrchDtlsResp?.data?.lastname,
       txtFirstName: this.punctualSrchDtlsResp?.data?.firstname,
       numMonthlyContribution:
-        this.punctualSrchDtlsResp?.data?.monthlyContribution,
+        this.punctualSrchDtlsResp?.data?.monthlyContribution.toString(),
     });
   }
 

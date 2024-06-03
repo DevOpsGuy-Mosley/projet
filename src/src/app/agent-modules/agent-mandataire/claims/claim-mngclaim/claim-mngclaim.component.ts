@@ -56,7 +56,7 @@ export class ClaimMngclaimComponent implements OnInit {
   }
 
   onClickSearch() {
-    const date: Date = this.myFormCustomerClaims.value.dateFormControl;
+    const date = this.myFormCustomerClaims.value.dateFormControl;
     this.claimsListParam.date =
       this.datepipe.transform(date, "yyyy-MM-dd") || "";
     this.infoservice

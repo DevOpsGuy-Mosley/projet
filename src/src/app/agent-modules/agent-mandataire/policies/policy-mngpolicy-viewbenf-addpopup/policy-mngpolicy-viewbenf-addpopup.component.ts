@@ -110,7 +110,7 @@ export class PolicyMngpolicyViewbenfAddpopupComponent {
     tempbeneficiary.phone = this.myFormAddBenef.value.phoneFormControl;
     tempbeneficiary.beneficiaryType = "Add Benificiary";
 
-    const dOB: Date = this.myFormAddBenef.value.dobFormControl;
+    const dOB = this.myFormAddBenef.value.dobFormControl;
     tempbeneficiary.dob = this.datepipe.transform(dOB, "yyyy-MM-dd") || "";
 
     if (sessionStorage.getItem("beneficiary") != null) {

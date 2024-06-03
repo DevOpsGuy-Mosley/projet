@@ -38,7 +38,7 @@ export class PolicyMngpolicyViewgaranComponent implements OnInit {
 
     this.myFormViewGarant.patchValue({
       GarantFormControl:
-        this.profilePolicyResp?.nonLifeMotorPolicies?.motorGuaranteeFund,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.motorGuaranteeFund.toString(),
     });
   }
   onModify() {

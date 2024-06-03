@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "cli": {
     "analytics": false,
-    "defaultCollection": "@angular-eslint/schematics"
+    "schematicCollections": ["@angular-eslint/schematics"]
   },
   "version": 1,
   "newProjectRoot": "projects",
@@ -29,6 +29,7 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
+            "allowedCommonJsDependencies": ["lodash"],
             "inlineStyleLanguage": "scss",
             "assets": [
               "src/favicon.ico",
@@ -200,6 +201,5 @@
         }
       }
     }
-  },
-  "defaultProject": "diapazon-agentportal"
+  }
 }

@@ -167,7 +167,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
     this.myFormViewLifeContract.patchValue({
       // amountFormControl:this.profilePolicyResp?.lifePolicies?.cir,
       numofcontrbtnFormControl:
-        this.profilePolicyResp?.lifePolicies?.countOfContribution,
+        this.profilePolicyResp?.lifePolicies?.countOfContribution.toString(),
       contractnumFormControl:
         this.profilePolicyResp?.lifePolicies?.contractNumber,
       productnameFormControl:
@@ -177,11 +177,11 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
       optsubFormControl: this.profilePolicyResp?.lifePolicies?.option.label,
       // deathcapFormControl: this.profilePolicyResp?.lifePolicies?.guaranteedCapital,
       annualpremiumFormControl:
-        this.profilePolicyResp?.lifePolicies?.annualPremium,
+        this.profilePolicyResp?.lifePolicies?.annualPremium.toString(),
       // contrbtnFormControl: this.profilePolicyResp?.lifePolicies?.premium,
       periodicityFormControl: periodicity,
       durationofcontractFormControl:
-        this.profilePolicyResp?.lifePolicies?.durationOfContribution,
+        this.profilePolicyResp?.lifePolicies?.durationOfContribution.toString(),
     });
   }
 
@@ -256,7 +256,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
       this.deathcapital = this.agentpoliciesservice.getDeathcapital();
 
       this.myFormViewLifeContract.patchValue({
-        deathcapFormControl: this.deathcapital,
+        deathcapFormControl: this.deathcapital.toString(),
       });
 
       editDeathCapital.newValue =
@@ -303,7 +303,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
       this.newcontribution = this.agentpoliciesservice.getNewcontribution();
 
       this.myFormViewLifeContract.patchValue({
-        contrbtnFormControl: this.newcontribution,
+        contrbtnFormControl: this.newcontribution.toString(),
       });
 
       editCotrinution.newValue =
@@ -374,10 +374,10 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
       this.myFormViewLifeContract.value.periodicityFormControl,
     );
     this.agentpoliciesservice.setdeathcapbind(
-      this.myFormViewLifeContract.value.deathcapFormControl,
+      Number(this.myFormViewLifeContract.value.deathcapFormControl),
     );
     this.agentpoliciesservice.setcontrbtnbind(
-      this.myFormViewLifeContract.value.contrbtnFormControl,
+      Number(this.myFormViewLifeContract.value.contrbtnFormControl),
     );
 
     this.editContractReq.contribuitionChangeInfo = this.contributionInfo;

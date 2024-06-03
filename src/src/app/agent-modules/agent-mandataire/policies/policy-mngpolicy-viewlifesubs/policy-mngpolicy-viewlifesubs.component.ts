@@ -191,7 +191,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
           firstnameFormControl:
             this.profilePolicyResp?.lifePolicies?.subscriber.profile.firstname,
           sexFormControl:
-            this.profilePolicyResp?.lifePolicies?.subscriber.profile.gender,
+            this.profilePolicyResp?.lifePolicies?.subscriber.profile.gender.toString(),
         });
       }
     }

@@ -134,8 +134,7 @@ export class ClaimMngclaimIntAutopsnlComponent implements OnInit {
       this.submitAutoClaimInfo.basicClaimInfo.category =
         this.myFormClaimInitClaimActivePerson.value.categoryFormControl;
 
-      const date: Date =
-        this.myFormClaimInitClaimActivePerson.value.dateFormControl;
+      const date = this.myFormClaimInitClaimActivePerson.value.dateFormControl;
       this.submitAutoClaimInfo.basicClaimInfo.date =
         this.datepipe.transform(date, "yyyy-MM-dd") || "";
     }

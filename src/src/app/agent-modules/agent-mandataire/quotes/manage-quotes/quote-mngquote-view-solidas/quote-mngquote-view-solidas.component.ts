@@ -358,7 +358,8 @@ export class QuoteMngquoteViewSolidasComponent implements OnInit {
         // withnewcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr,
         // difference3FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
         // termcontFormControl:this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
@@ -456,7 +457,8 @@ export class QuoteMngquoteViewSolidasComponent implements OnInit {
         // termFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
         // accumulationFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
         // termcontFormControl:this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
@@ -533,11 +535,13 @@ export class QuoteMngquoteViewSolidasComponent implements OnInit {
 
       this.myFormSolidasViewQuote.patchValue({
         productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
-        deathbenefitFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.plan,
+        deathbenefitFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.plan.toString(),
         // termFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav,
         // contribnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
         // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,

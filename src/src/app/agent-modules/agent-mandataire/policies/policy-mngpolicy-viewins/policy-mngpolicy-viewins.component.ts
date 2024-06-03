@@ -29,6 +29,7 @@ export class PolicyMngpolicyViewinsComponent implements OnChanges {
     structureFormControl: new FormControl("null"),
     banknameFormControl: new FormControl("null"),
     bankaccidFormControl: new FormControl("null"),
+    postaladdressFormControl: new FormControl("null"),
   });
 
   constructor(

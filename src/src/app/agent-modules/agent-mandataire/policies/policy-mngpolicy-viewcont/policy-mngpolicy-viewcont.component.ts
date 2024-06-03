@@ -321,13 +321,13 @@ export class PolicyMngpolicyViewcontComponent implements OnChanges {
 
   fnContractInfo() {
     this.agentpoliciesservice.setdeathcapbind(
-      this.myFormViewContract.value.DeathCapitalFormControl,
+      Number(this.myFormViewContract.value.DeathCapitalFormControl),
     );
     this.agentpoliciesservice.setcapitalipt(
       this.myFormViewContract.value.CapitalIPTFormControl,
     );
     this.agentpoliciesservice.setmedfee(
-      this.myFormViewContract.value.MedicalFeesFormControl,
+      Number(this.myFormViewContract.value.MedicalFeesFormControl),
     );
 
     this.editApaReq.contractChangeInfoList = this.contactinfo;

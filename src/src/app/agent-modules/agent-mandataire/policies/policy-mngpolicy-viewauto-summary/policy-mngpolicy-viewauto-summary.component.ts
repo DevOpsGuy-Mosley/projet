@@ -171,7 +171,7 @@ export class PolicyMngpolicyViewautoSummaryComponent
     this.guarantee = this.agentpoliciesservice.getguarantee();
     this.fgSummary.patchValue({
       txtOptionSubscribed: this.optionsubsribed,
-      txtDurationOfTheContract: this.durationofcontract,
+      txtDurationOfTheContract: this.durationofcontract.toString(),
       txtGuarantees: this.guarantee,
       txtLastName: this.agentpoliciesservice.getsubscriberlastname(),
       txtFirstName: this.agentpoliciesservice.getsubscriberfirstname(),
@@ -194,9 +194,9 @@ export class PolicyMngpolicyViewautoSummaryComponent
       txtRegistrationNo: this.agentpoliciesservice.getRegno(),
       txtTax: this.agentpoliciesservice.getTax(),
       txtFuel: this.agentpoliciesservice.getFuel(),
-      txtNoOfSeats: this.agentpoliciesservice.getNoOfSeats(),
-      txtNewValue: this.agentpoliciesservice.getNewValue(),
-      txtMarketvalue: this.agentpoliciesservice.getMarketvalue(),
+      txtNoOfSeats: this.agentpoliciesservice.getNoOfSeats().toString(),
+      txtNewValue: this.agentpoliciesservice.getNewValue().toString(),
+      txtMarketvalue: this.agentpoliciesservice.getMarketvalue().toString(),
     });
   }
 

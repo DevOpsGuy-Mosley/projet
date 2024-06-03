@@ -67,7 +67,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
             genderFormControl: element.gender,
             dobFormControl: element.birthdate,
             relationFormControl: element.relationshipCode,
-            beneficyFormControl: element.percentageOfDistribution,
+            beneficyFormControl: element.percentageOfDistribution.toString(),
             emailFormControl: element.email,
             phoneFormControl: element.phone,
           });
@@ -98,8 +98,9 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
         element.birthdate = this.FGEditBeneficiary.value.dobFormControl;
         element.relationshipCode =
           this.FGEditBeneficiary.value.relationFormControl;
-        element.percentageOfDistribution =
-          this.FGEditBeneficiary.value.beneficyFormControl;
+        element.percentageOfDistribution = Number(
+          this.FGEditBeneficiary.value.beneficyFormControl,
+        );
         element.email = this.FGEditBeneficiary.value.emailFormControl;
         element.phone = this.FGEditBeneficiary.value.phoneFormControl;
       }

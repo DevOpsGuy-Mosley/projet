@@ -120,6 +120,7 @@ export class PolicyMngpolicyViewsummaryComponent implements OnChanges {
     txtStructure2: new FormControl({ value: "", disabled: true }),
     txtBankName2: new FormControl({ value: "", disabled: true }),
     txtAgency2: new FormControl({ value: "", disabled: true }),
+    txtBankAccID: new FormControl({ value: "", disabled: true }),
   });
 
   constructor(
@@ -139,9 +140,9 @@ export class PolicyMngpolicyViewsummaryComponent implements OnChanges {
   }
   onsteppernext() {
     this.fgSummary.patchValue({
-      txtDeathCapital: this.agentpoliciesservice.getdeathcapbind(),
+      txtDeathCapital: this.agentpoliciesservice.getdeathcapbind().toString(),
       txtCapitalIPT: this.agentpoliciesservice.getcapitalipt(),
-      txtMedicalFees: this.agentpoliciesservice.getmedfee(),
+      txtMedicalFees: this.agentpoliciesservice.getmedfee().toString(),
 
       txtLastName: this.agentpoliciesservice.getsubscriberlastname(),
       txtFirstName: this.agentpoliciesservice.getsubscriberfirstname(),

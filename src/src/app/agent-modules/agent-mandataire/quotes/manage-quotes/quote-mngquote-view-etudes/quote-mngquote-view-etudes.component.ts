@@ -380,7 +380,8 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
         // withnewcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr,
         // difference3FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
         // termFormControl:new Date( this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract),
         monthFormControl: remaining,
@@ -497,7 +498,8 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
         // termsavingsFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
         // totalcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
         // termFormControl:new Date( this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract),
         monthFormControl: remaining,
@@ -599,7 +601,8 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
         // contrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr,
         // termsavingsFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // deathFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.annualdeathpremium,
         // termFormControl:new Date( this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract),
         monthFormControl: remaining,

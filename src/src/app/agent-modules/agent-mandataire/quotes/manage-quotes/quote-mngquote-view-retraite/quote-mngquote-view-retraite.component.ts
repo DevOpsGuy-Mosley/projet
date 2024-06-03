@@ -345,7 +345,8 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         // withnewcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr,
         // difference3FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
         loadingFormControl: loadingrate,
@@ -427,7 +428,8 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         // termFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
         // accumulationFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
         loadingFormControl: loadingrate,
@@ -494,7 +496,8 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
         // contribnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr,
         // termFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav,
         genderFormControl: gender,
-        ageFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge,
+        ageFormControl:
+          this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
         // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
         loadingFormControl: loadingrate,

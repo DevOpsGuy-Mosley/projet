@@ -101,7 +101,7 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnChanges {
       txtModel: this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.modele,
       txtRegistrationNo:
         this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.registration,
-      txtTax: this.profilePolicyResp?.nonLifeMotorPolicies?.tax,
+      txtTax: this.profilePolicyResp?.nonLifeMotorPolicies?.tax.toString(),
       txtFuel: this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.energy,
       txtNumberofSeats:
         this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.numberSeats,
@@ -149,13 +149,13 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnChanges {
     this.agentpoliciesservice.setTax(this.myFormViewVehicle.value.txtTax);
     this.agentpoliciesservice.setFuel(this.myFormViewVehicle.value.txtFuel);
     this.agentpoliciesservice.setNoOfSeats(
-      this.myFormViewVehicle.value.txtNumberofSeats,
+      Number(this.myFormViewVehicle.value.txtNumberofSeats),
     );
     this.agentpoliciesservice.setNewValue(
-      this.myFormViewVehicle.value.txtNewValue,
+      Number(this.myFormViewVehicle.value.txtNewValue),
     );
     this.agentpoliciesservice.setMarketvalue(
-      this.myFormViewVehicle.value.txtMarketValue,
+      Number(this.myFormViewVehicle.value.txtMarketValue),
     );
 
     this.editAutoReq = JSON.parse(this.updateservice.g_fnGetViewAutoReq());

@@ -116,7 +116,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     reasonFormControl: new FormControl(""),
     phoneFormControl: new FormControl(""),
     savngFormControl: new FormControl(""),
-    pledgeFormControl: new FormControl(""),
+    pledgeFormControl: new FormControl(),
     redemptnFormControl: new FormControl(""),
     bankFormControl: new FormControl(""),
     agencyFormControl: new FormControl(""),

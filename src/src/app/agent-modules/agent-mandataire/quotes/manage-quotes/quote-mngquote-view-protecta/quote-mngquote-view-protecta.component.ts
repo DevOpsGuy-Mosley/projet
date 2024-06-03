@@ -153,8 +153,7 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
       productFormControl: pdtcode,
       genderFormControl: gender,
       ageFormControl:
-        this.viewprotectaQuoteResp.protectaCalcObjresp
-          .lifeQuoteProtectaQouteCalcsobj.age_act,
+        this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.age_act.toString(),
       // premiumFormControl:this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
       // capitalFormControl:this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti
     });

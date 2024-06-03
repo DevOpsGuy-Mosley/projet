@@ -111,7 +111,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
       txtOptionSubscribed:
         this.profilePolicyResp?.nonLifeMotorPolicies?.formula,
       txtDurationOfTheContract:
-        this.profilePolicyResp?.nonLifeMotorPolicies?.durationOfContribution,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.durationOfContribution.toString(),
       txtAssistanceFormula:
         this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.assistance,
       txtVehicleEquivalent: "No",
@@ -122,7 +122,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
         const guarantee = element.garantie;
         const k = guarantee.split(",");
         this.formContractInfo.patchValue({
-          txtGuarantees: k,
+          txtGuarantees: k as unknown as string,
         });
       },
     );
@@ -273,7 +273,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
       this.formContractInfo.value.txtOptionSubscribed,
     );
     this.agentpoliciesservice.setdurationofcontract(
-      this.formContractInfo.value.txtDurationOfTheContract,
+      Number(this.formContractInfo.value.txtDurationOfTheContract),
     );
 
     this.editAutoReq.contratDurationChangeInfo = this.contactinfo;

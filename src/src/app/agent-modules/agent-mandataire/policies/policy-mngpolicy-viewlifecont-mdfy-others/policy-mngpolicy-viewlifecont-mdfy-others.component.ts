@@ -122,7 +122,7 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
       txtOptionName: this.profilePolicyResp?.lifePolicies?.option.label,
       // txtDeathCapital: this.profilePolicyResp?.lifePolicies?.guaranteedCapital,
       txtContribution:
-        this.profilePolicyResp?.lifePolicies?.durationOfContribution,
+        this.profilePolicyResp?.lifePolicies?.durationOfContribution.toString(),
       txtEffectiveDate: this.profilePolicyResp?.lifePolicies?.dateOfEffect,
       // txtNewContribution:this.profilePolicyResp?.lifePolicies?.,
       ddnPeriodicity: periodicity,
@@ -131,13 +131,13 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
 
   btnUpdate() {
     this.agentpoliciesservice.setDeathcapital(
-      this.formModifyOthers.value.txtDeathCapital,
+      Number(this.formModifyOthers.value.txtDeathCapital),
     );
     this.agentpoliciesservice.setPeriodicity(
       this.formModifyOthers.value.ddnPeriodicity,
     );
     this.agentpoliciesservice.setNewcontribution(
-      this.formModifyOthers.value.txtNewContribution,
+      Number(this.formModifyOthers.value.txtNewContribution),
     );
     this.dialog.close(PolicyMngpolicyViewlifecontMdfyOthersComponent);
   }

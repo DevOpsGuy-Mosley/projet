@@ -72,10 +72,10 @@ export class ClaimMngclaimIntAutoacdntAddinjuredComponent {
 
   btnAdd() {
     if (this.myFormAddInjuredDtls.valid) {
-      this.submitAutoClaimInfo.basicClaimInfo.nameAddressInjuredlist =
-        this.myFormAddInjuredDtls.value.nameFormControl;
-      this.submitAutoClaimInfo.basicClaimInfo.nameAddressInjuredlist =
-        this.myFormAddInjuredDtls.value.addressFormControl;
+      this.submitAutoClaimInfo.basicClaimInfo.nameAddressInjuredlist = this
+        .myFormAddInjuredDtls.value.nameFormControl as unknown as string[];
+      this.submitAutoClaimInfo.basicClaimInfo.nameAddressInjuredlist = this
+        .myFormAddInjuredDtls.value.addressFormControl as unknown as string[];
     }
   }
 }

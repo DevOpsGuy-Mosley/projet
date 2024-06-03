@@ -4,6 +4,7 @@ import { enc, AES, mode, pad } from "crypto-js";
 @Injectable({
   providedIn: "root",
 })
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export class EncryptionService {
   encryptString(text: string, secret: string): string {
     const key = enc.Utf8.parse(secret);

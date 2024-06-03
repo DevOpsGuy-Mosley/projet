@@ -135,7 +135,7 @@ export class PolicyMngpolicyViewlifebenfEditpopupComponent implements OnInit {
         element.email = this.FGEditBeneficiary.value.emailFormControl;
         element.phone = this.FGEditBeneficiary.value.phoneFormControl;
 
-        const dOB: Date = this.FGEditBeneficiary.value.dobFormControl;
+        const dOB = this.FGEditBeneficiary.value.dobFormControl;
         element.dob = this.datepipe.transform(dOB, "dd-MM-yyyy") || "";
       }
     });

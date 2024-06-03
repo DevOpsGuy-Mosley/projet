@@ -61,7 +61,7 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
     this.fgContractModify.patchValue({
       ddnOption: this.profilePolicyResp?.nonLifeMotorPolicies?.formula,
       ddnDurationOfContract:
-        this.profilePolicyResp?.nonLifeMotorPolicies?.durationOfContribution,
+        this.profilePolicyResp?.nonLifeMotorPolicies?.durationOfContribution.toString(),
     });
 
     this.profilePolicyResp?.nonLifeMotorPolicies?.mandatoryGuarantes.forEach(
@@ -69,7 +69,7 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
         const guarantee = element.garantie;
         const k = guarantee.split(",");
         this.fgContractModify.patchValue({
-          ddnGuarantees: k,
+          ddnGuarantees: k as unknown as string,
         });
       },
     );

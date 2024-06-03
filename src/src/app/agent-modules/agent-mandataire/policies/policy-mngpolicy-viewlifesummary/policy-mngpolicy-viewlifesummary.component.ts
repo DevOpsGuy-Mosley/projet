@@ -146,8 +146,8 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnChanges {
     this.fgSummary.patchValue({
       txtStatus: this.agentpoliciesservice.getstatusbind(),
       numPeriodicity: this.agentpoliciesservice.getperiodicitybind(),
-      numDeathCapital: this.agentpoliciesservice.getdeathcapbind(),
-      numContribution: this.agentpoliciesservice.getcontrbtnbind(),
+      numDeathCapital: this.agentpoliciesservice.getdeathcapbind().toString(),
+      numContribution: this.agentpoliciesservice.getcontrbtnbind().toString(),
 
       txtLastName: this.agentpoliciesservice.getsubscriberlastname(),
       txtFirstName: this.agentpoliciesservice.getsubscriberfirstname(),

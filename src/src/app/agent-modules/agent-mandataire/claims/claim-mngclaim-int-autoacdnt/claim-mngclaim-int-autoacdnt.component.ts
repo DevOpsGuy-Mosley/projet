@@ -200,7 +200,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
       this.submitAutoClaimInfo.files.push(this.techvisitfile);
       this.submitAutoClaimInfo.files.push(this.greycardfile);
 
-      const date: Date =
+      const date =
         this.myFormClaimInitClaimActiveAccident.value.dateFormControl;
       this.submitAutoClaimInfo.basicClaimInfo.date =
         this.datepipe.transform(date, "yyyy-MM-dd") || "";
