@@ -142,19 +142,19 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "diapazon-agentportal:build",
             "proxyConfig": "src/proxy.conf.json",
-            "port": 4055
+            "port": 4055,
+            "buildTarget": "diapazon-agentportal:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "diapazon-agentportal:build:production"
+              "buildTarget": "diapazon-agentportal:build:production"
             },
             "staging": {
-              "browserTarget": "diapazon-agentportal:build:staging"
+              "buildTarget": "diapazon-agentportal:build:staging"
             },
             "development": {
-              "browserTarget": "diapazon-agentportal:build:development"
+              "buildTarget": "diapazon-agentportal:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -162,7 +162,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "diapazon-agentportal:build"
+            "buildTarget": "diapazon-agentportal:build"
           }
         },
         "test": {
