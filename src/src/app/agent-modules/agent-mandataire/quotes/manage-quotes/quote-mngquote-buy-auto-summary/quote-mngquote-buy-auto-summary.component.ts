@@ -13,7 +13,7 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { QuoteMngquoteBuyAutoCorrectinfoComponent } from "../quote-mngquote-buy-auto-correctinfo/quote-mngquote-buy-auto-correctinfo.component";
 import { QuoteMngquoteBuyAutoTermsComponent } from "../quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component";
 import { CustomerDS } from "&app/agent-modules/models/CustomerDS";

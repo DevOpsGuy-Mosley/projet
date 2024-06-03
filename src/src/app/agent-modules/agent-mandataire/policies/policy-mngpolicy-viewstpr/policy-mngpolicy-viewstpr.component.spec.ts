@@ -4,7 +4,7 @@ import { PolicyMngpolicyViewstprComponent } from "./policy-mngpolicy-viewstpr.co
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { PolicyMngpolicyViewinsComponent } from "../policy-mngpolicy-viewins/policy-mngpolicy-viewins.component";
 import { PolicyMngpolicyViewcontComponent } from "../policy-mngpolicy-viewcont/policy-mngpolicy-viewcont.component";
 import { PolicyMngpolicyViewbenfComponent } from "../policy-mngpolicy-viewbenf/policy-mngpolicy-viewbenf.component";

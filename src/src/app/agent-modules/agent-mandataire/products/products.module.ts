@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule, CurrencyPipe } from "@angular/common";
-import { MatTableModule } from "@angular/material/table";
+import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 
 import { ChartModule } from "primeng/chart";
 
@@ -14,7 +14,7 @@ import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { HttpClient, HttpClientModule } from "@angular/common/http";
 
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { MatLegacyProgressSpinnerModule as MatProgressSpinnerModule } from "@angular/material/legacy-progress-spinner";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpLoaderFactory } from "&app/app.module";
 import { ProductsModulesRoutingModule } from "./poducts-routing.module";

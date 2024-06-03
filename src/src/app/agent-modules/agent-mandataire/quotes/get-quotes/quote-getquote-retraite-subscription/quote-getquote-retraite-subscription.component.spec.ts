@@ -4,10 +4,10 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import {
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-} from "@angular/material/dialog";
+  MatLegacyDialogRef as MatDialogRef,
+  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
+  MatLegacyDialogModule as MatDialogModule,
+} from "@angular/material/legacy-dialog";
 import { DatePipe, CurrencyPipe } from "@angular/common";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";

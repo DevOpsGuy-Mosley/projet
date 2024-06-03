@@ -2,10 +2,17 @@ import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/leads/leads-addlead/leads-addlead.component.ts
 import { MatDialogRef } from "@angular/material/dialog";
 import { AddleadInfo, AddleadResp } from "../../../models/LeadsDS";
 import { CustomerServiceService } from "../../../services/customer-service.service";
 import { LeadsserviceService } from "../../../services/leadsservice.service";
+=======
+import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+import { AddleadInfo, AddleadResp } from "../../models/LeadsDS";
+import { CustomerServiceService } from "../../services/customer-service.service";
+import { LeadsserviceService } from "../../services/leadsservice.service";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/leads/leads-addlead/leads-addlead.component.ts
 import { MARITAL_STATUS } from "&app/agent-modules/constants";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { ProductsService } from "&app/agent-modules/services/products.service";

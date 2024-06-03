@@ -1,7 +1,7 @@
 import { DatePipe } from "@angular/common";
 import { Component, EventEmitter, Inject, OnInit, Output } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { ClaimMngclaimIntAutoacdntAddinjuredComponent } from "../claim-mngclaim-int-autoacdnt-addinjured/claim-mngclaim-int-autoacdnt-addinjured.component";
 import {
   BasicAutoClaimInfo,

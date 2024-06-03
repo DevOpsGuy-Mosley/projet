@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
 import { QuoteGetquoteProtectaSubscriptionComponent } from "../quote-getquote-protecta-subscription/quote-getquote-protecta-subscription.component";

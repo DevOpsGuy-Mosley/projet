@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Inject, Output } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PolicyMngpolicyViewlifebenfAddpopupComponent } from "../policy-mngpolicy-viewlifebenf-addpopup/policy-mngpolicy-viewlifebenf-addpopup.component";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";

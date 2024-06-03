@@ -1,7 +1,7 @@
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-viewlifecont-mdfy",

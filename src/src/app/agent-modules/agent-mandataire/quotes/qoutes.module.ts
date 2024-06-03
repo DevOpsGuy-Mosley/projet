@@ -7,7 +7,7 @@ import { HttpLoaderFactory } from "&app/@core/utils";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatTableModule } from "@angular/material/table";
+import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 import { RouterModule } from "@angular/router";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TableModule } from "primeng/table";

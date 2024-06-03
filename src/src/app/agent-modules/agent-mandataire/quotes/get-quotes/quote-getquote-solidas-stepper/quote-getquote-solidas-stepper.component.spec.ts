@@ -7,11 +7,15 @@ import { CurrencyPipe, DatePipe } from "@angular/common";
 import { TranslateModule } from "@ngx-translate/core";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-solidas-stepper/quote-getquote-solidas-stepper.component.spec.ts
 import {
   MAT_DIALOG_DATA,
   MatDialog,
   MatDialogModule,
 } from "@angular/material/dialog";
+=======
+import { MatLegacyDialog as MatDialog, MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-solidas-stepper/quote-getquote-solidas-stepper.component.spec.ts
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 

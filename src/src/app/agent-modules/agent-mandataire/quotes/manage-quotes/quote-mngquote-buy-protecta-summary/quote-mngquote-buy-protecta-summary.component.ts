@@ -12,7 +12,7 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { MessageService } from "primeng/api";
 import { QuoteMngquoteBuyProtectaTermsComponent } from "../quote-mngquote-buy-protecta-terms/quote-mngquote-buy-protecta-terms.component";
 import { QuoteMngquoteLifeconcludepopupComponent } from "../quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component";

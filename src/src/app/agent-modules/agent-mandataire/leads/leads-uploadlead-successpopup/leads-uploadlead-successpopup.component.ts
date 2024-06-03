@@ -1,7 +1,7 @@
 import { AddleadUploadcsvResp } from "&app/agent-modules/models/LeadsDS";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { Component, OnInit } from "@angular/core";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 
 @Component({
   selector: "app-leads-uploadlead-successpopup",

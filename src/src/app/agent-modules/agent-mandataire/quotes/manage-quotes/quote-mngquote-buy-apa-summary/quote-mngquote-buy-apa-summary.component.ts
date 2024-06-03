@@ -11,7 +11,7 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { QuoteMngquoteBuyApaTermsComponent } from "../quote-mngquote-buy-apa-terms/quote-mngquote-buy-apa-terms.component";
 import { CustomerResp, CustomerDS } from "&app/agent-modules/models/CustomerDS";
 import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";

@@ -20,7 +20,7 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormBuilder, FormControl, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PunctalpaySummaryValidationComponent } from "../punctalpay-summary-validation/punctalpay-summary-validation.component";
 
 @Component({

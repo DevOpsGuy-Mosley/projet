@@ -6,7 +6,7 @@ import { NavbarServiceService } from "../services/navbar-service.service";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { TokenStorageService } from "&app/@core/services";
-import { MatChipsModule } from "@angular/material/chips";
+import { MatLegacyChipsModule as MatChipsModule } from "@angular/material/legacy-chips";
 
 describe("NavbarComponent", () => {
   let component: NavbarComponent;

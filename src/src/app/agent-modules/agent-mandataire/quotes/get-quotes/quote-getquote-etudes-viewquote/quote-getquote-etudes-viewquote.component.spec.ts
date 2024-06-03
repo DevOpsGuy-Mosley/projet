@@ -6,13 +6,13 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { DatePipe, CurrencyPipe } from "@angular/common";
 import {
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-} from "@angular/material/dialog";
+  MatLegacyDialogRef as MatDialogRef,
+  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
+  MatLegacyDialogModule as MatDialogModule,
+} from "@angular/material/legacy-dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatFormFieldModule } from "@angular/material/form-field";
-import { MatInputModule } from "@angular/material/input";
+import { MatLegacyFormFieldModule as MatFormFieldModule } from "@angular/material/legacy-form-field";
+import { MatLegacyInputModule as MatInputModule } from "@angular/material/legacy-input";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteGetquoteEtudesViewquoteComponent", () => {

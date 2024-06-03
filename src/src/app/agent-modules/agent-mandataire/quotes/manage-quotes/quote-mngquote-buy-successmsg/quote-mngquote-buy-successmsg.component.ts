@@ -1,6 +1,6 @@
 import { PATH_QUOTES } from "&app/@core/utils";
 import { Component, OnInit } from "@angular/core";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { Router } from "@angular/router";
 
 @Component({

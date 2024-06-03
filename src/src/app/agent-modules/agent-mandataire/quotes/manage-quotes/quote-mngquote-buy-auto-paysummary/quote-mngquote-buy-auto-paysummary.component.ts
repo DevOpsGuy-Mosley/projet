@@ -7,6 +7,10 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote-buy-auto-paysummary/quote-mngquote-buy-auto-paysummary.component.ts
+=======
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/manage-quotes/quote-mngquote-buy-auto-paysummary/quote-mngquote-buy-auto-paysummary.component.ts
 
 import { QuoteMngquoteBuySuccessmsgComponent } from "../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
 import { CustomerReq, CustomerDS } from "&app/agent-modules/models/CustomerDS";

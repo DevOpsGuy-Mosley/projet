@@ -5,10 +5,10 @@ import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from "@angular/material/dialog";
+  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
+  MatLegacyDialogModule as MatDialogModule,
+  MatLegacyDialogRef as MatDialogRef,
+} from "@angular/material/legacy-dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DatePipe } from "@angular/common";

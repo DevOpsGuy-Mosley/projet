@@ -8,7 +8,7 @@ import {
 } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { LeadsOtpPopupComponent } from "../leads-otp-popup/leads-otp-popup.component";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import {

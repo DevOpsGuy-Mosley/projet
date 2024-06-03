@@ -2,7 +2,7 @@ import { uploadFile } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { Component } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-viewvhcl-modify",

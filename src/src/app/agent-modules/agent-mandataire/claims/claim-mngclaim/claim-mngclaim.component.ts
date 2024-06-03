@@ -61,7 +61,7 @@ export class ClaimMngclaimComponent implements OnInit {
       this.datepipe.transform(date, "yyyy-MM-dd") || "";
     this.infoservice
       .ClaimsList(this.claimsListParam)
-      .subscribe(async (data) => {
+      .subscribe(async (data: ClaimDetailsRep) => {
         this.claimDetailsRep = data;
 
         this.claimDetails = this.claimDetailsRep.claimDetailsList;
@@ -79,7 +79,7 @@ export class ClaimMngclaimComponent implements OnInit {
         this.claimsListParam.date = "";
         this.infoservice
           .ClaimsList(this.claimsListParam)
-          .subscribe(async (data) => {
+          .subscribe(async (data: ClaimDetailsRep) => {
             this.claimDetailsRep = data;
 
             this.claimDetails = this.claimDetailsRep.claimDetailsList;

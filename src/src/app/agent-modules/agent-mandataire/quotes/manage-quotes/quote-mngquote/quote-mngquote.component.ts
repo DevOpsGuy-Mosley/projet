@@ -1,5 +1,10 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote/quote-mngquote.component.ts
 import { MatDialog } from "@angular/material/dialog";
+=======
+import { FormBuilder, FormControl } from "@angular/forms";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/manage-quotes/quote-mngquote/quote-mngquote.component.ts
 import { ActivatedRoute, Params, Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { Subject, Subscription, take, takeUntil } from "rxjs";

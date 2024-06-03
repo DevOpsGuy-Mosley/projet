@@ -9,7 +9,7 @@ import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatTableModule } from "@angular/material/table";
+import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 import { RouterModule } from "@angular/router";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TableModule } from "primeng/table";
@@ -24,11 +24,18 @@ import { UserService } from "&app/@core/services/user-service";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import {
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/leads/leads.module.ts
   MAT_CHECKBOX_DEFAULT_OPTIONS,
   MatCheckboxDefaultOptions,
   MatCheckboxModule,
 } from "@angular/material/checkbox";
 import { SharedModule } from "&app/@shares/share.module";
+=======
+  MAT_LEGACY_CHECKBOX_DEFAULT_OPTIONS as MAT_CHECKBOX_DEFAULT_OPTIONS,
+  MatLegacyCheckboxDefaultOptions as MatCheckboxDefaultOptions,
+  MatLegacyCheckboxModule as MatCheckboxModule,
+} from "@angular/material/legacy-checkbox";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/leads/leads.module.ts
 
 @NgModule({
   declarations: [

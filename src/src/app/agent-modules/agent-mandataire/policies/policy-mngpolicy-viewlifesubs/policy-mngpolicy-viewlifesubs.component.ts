@@ -7,7 +7,7 @@ import {
   SimpleChanges,
 } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PolicyMngpolicyViewlifesubsMdfyBankComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-bank/policy-mngpolicy-viewlifesubs-mdfy-bank.component";
 import { PolicyMngpolicyViewlifesubsMdfyGenderComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-gender/policy-mngpolicy-viewlifesubs-mdfy-gender.component";
 import { PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-idcardnature/policy-mngpolicy-viewlifesubs-mdfy-idcardnature.component";
@@ -219,7 +219,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("lastnameFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Last Name") {
             x.newValue = selectedValue;
@@ -252,7 +252,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("firstnameFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "First Name") {
             x.newValue = selectedValue;
@@ -285,7 +285,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("dobFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Date of Birth") {
             x.newValue = selectedValue;
@@ -316,7 +316,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("placeofbirthFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Place of Birth") {
             x.newValue = selectedValue;
@@ -349,7 +349,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("idnumFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "ID Number") {
             x.newValue = selectedValue;
@@ -381,7 +381,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("phoneFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Phone Number") {
             x.newValue = selectedValue;
@@ -413,7 +413,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("emailFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "E-mail address") {
             x.newValue = selectedValue;
@@ -447,7 +447,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("geoaddressFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Geographical address") {
             x.newValue = selectedValue;
@@ -480,7 +480,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("postaladdressFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Postal address") {
             x.newValue = selectedValue;
@@ -512,7 +512,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("professionFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Profession") {
             x.newValue = selectedValue;
@@ -544,7 +544,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("structureFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Structure") {
             x.newValue = selectedValue;
@@ -575,7 +575,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("agencyFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Agency") {
             x.newValue = selectedValue;
@@ -608,7 +608,7 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
 
     this.myFormLifeViewSubscriber
       .get("bankaccidFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.subscriberInfo.forEach((x) => {
           if (x.changeHead === "Bank Account Identity") {
             x.newValue = selectedValue;

@@ -4,7 +4,7 @@ import { QuoteMngquoteBuyAutoDeclarationComponent } from "./quote-mngquote-buy-a
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { SharedTestingModules } from "&app/@shares/modules/shares-testing.modules";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 
 describe("QuoteMngquoteBuyAutoDeclarationComponent", () => {
   let component: QuoteMngquoteBuyAutoDeclarationComponent;

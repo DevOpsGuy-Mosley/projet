@@ -8,7 +8,7 @@ import { HttpLoaderFactory } from "&app/app.module";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatTableModule } from "@angular/material/table";
+import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 import { RouterModule } from "@angular/router";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TableModule } from "primeng/table";
@@ -36,7 +36,7 @@ import { QuoteCustomerStepperComponent } from "./quote-customer-stepper/quote-cu
 import { StandartDialogComponent } from "./standart-dialog/standart-dialog.component";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { MatDialogModule } from "@angular/material/dialog";
+import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { EditLeadToCustomerComponent } from "./edit-lead-to-customer/edit-lead-to-customer.component";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 

@@ -5,7 +5,7 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
 import { DatePipe } from "@angular/common";
-import { MatDialogModule } from "@angular/material/dialog";
+import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";

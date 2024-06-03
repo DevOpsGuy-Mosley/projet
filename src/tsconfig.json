@@ -17,7 +17,7 @@
     "strictNullChecks": false,
     "moduleResolution": "node",
     "importHelpers": true,
-    "target": "es2017",
+    "target": "ES2022",
     "module": "es2020",
     "lib": ["es2020", "dom"],
     "resolveJsonModule": true,
@@ -29,15 +29,22 @@
       "&env/*": ["src/environments/*"],
       "&services": ["src/app/@core/services/*"],
       "&utils/*": ["src/app/@core/utils/*"],
+<<<<<<< HEAD
       "&guards": ["src/app/@core/guards/*"],
       "&agent-mandataire": ["src/app/agent-modules/agent-mandataire/*"]
     }
+=======
+      "&guards": ["src/app/@core/guards/*"]
+    },
+    "useDefineForClassFields": false
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15)
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
-    "strictTemplates": true
+    "strictTemplates": true,
+    "skipLibCheck": true
   },
   "include": ["../../node_modules/interactjs/index.d.ts", "./**/*"]
 }

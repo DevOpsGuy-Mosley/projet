@@ -12,6 +12,10 @@ import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lif
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-protecta-viewquote/quote-getquote-protecta-viewquote.component.ts
+=======
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-protecta-viewquote/quote-getquote-protecta-viewquote.component.ts
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";

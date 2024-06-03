@@ -4,7 +4,7 @@ import { QuoteMngquoteBuyAutoOwnerinfoComponent } from "./quote-mngquote-buy-aut
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatDialogModule } from "@angular/material/dialog";
+import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";

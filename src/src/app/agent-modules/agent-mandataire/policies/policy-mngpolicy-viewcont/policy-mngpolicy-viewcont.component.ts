@@ -243,7 +243,7 @@ export class PolicyMngpolicyViewcontComponent implements OnChanges {
 
     this.myFormViewContract
       .get("DeathCapitalFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.contactinfo.forEach((x) => {
           if (x.changeHead == "Death Capital") {
             x.newValue = selectedValue;
@@ -277,7 +277,7 @@ export class PolicyMngpolicyViewcontComponent implements OnChanges {
 
     this.myFormViewContract
       .get("CapitalIPTFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.contactinfo.forEach((x) => {
           if (x.changeHead == "Capital ipt") {
             x.newValue = selectedValue;
@@ -310,7 +310,7 @@ export class PolicyMngpolicyViewcontComponent implements OnChanges {
 
     this.myFormViewContract
       .get("MedicalFeesFormControl")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.contactinfo.forEach((x) => {
           if (x.changeHead == "Medical Fees") {
             x.newValue = selectedValue;

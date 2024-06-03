@@ -7,7 +7,7 @@ import { CommonService } from "&app/agent-modules/commonutilservices/common.serv
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import { PunctualpayServiceService } from "&app/agent-modules/services/punctualpay-service.service";
 import { CurrencyPipe } from "@angular/common";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 
 describe("PuntualpaySummaryComponent", () => {
   let component: PuntualpaySummaryComponent;

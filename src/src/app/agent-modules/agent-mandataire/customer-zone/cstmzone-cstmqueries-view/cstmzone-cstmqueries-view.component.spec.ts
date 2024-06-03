@@ -4,7 +4,7 @@ import { CstmzoneCstmqueriesViewComponent } from "./cstmzone-cstmqueries-view.co
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 
 describe("CstmzoneCstmqueriesViewComponent", () => {
   let component: CstmzoneCstmqueriesViewComponent;

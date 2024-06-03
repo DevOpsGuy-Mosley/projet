@@ -1,4 +1,8 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/customer-zone/cstmzone-customerdtls/cstmzone-customerdtls.component.ts
+=======
+import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/customer-zone/cstmzone-customerdtls/cstmzone-customerdtls.component.ts
 import { CstmzoneCustomerdtlsAddcustComponent } from "../cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
 import { Router } from "@angular/router";

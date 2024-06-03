@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { Router } from "@angular/router";
 import { ProductShare } from "../../../../models/commonDS";
 import { ProductBrochureShareComponent } from "../../product-brochure-share/product-brochure-share.component";

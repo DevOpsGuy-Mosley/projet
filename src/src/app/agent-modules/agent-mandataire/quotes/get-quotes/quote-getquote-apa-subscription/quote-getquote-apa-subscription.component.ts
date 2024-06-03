@@ -23,7 +23,7 @@ import {
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { Router } from "@angular/router";
 import { StandartDialogComponent } from "../standart-dialog/standart-dialog.component";
 import { handleMedicalExpensesCaculate } from "&app/@core/utils/handleMedicalExpensesCaculate";

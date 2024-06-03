@@ -15,7 +15,7 @@ import {
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatSelectChange } from "@angular/material/select";
+import { MatLegacySelectChange as MatSelectChange } from "@angular/material/legacy-select";
 import { Subject, takeUntil } from "rxjs";
 
 @Component({

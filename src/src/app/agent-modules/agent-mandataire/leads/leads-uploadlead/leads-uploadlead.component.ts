@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { LeadsUploadleadFailurepopupComponent } from "../leads-uploadlead-failurepopup/leads-uploadlead-failurepopup.component";
 import { LeadsUploadleadSuccesspopupComponent } from "../leads-uploadlead-successpopup/leads-uploadlead-successpopup.component";
 import {

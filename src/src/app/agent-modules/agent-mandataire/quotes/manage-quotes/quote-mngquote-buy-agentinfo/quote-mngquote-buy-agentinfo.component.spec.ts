@@ -4,7 +4,7 @@ import { QuoteMngquoteBuyAgentinfoComponent } from "./quote-mngquote-buy-agentin
 import { UserService } from "&app/@core/services/user-service";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatDialogModule } from "@angular/material/dialog";
+import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 
 describe("QuoteMngquoteBuyAgentinfoComponent", () => {

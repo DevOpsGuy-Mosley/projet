@@ -3,6 +3,10 @@ import { MatStepper } from "@angular/material/stepper";
 import { QuoteGetquoteSolidasSubscriptionComponent } from "../quote-getquote-solidas-subscription/quote-getquote-solidas-subscription.component";
 import { QuoteGetquoteSolidasViewquoteComponent } from "../quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component";
 import { MessageService } from "primeng/api";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-solidas-stepper/quote-getquote-solidas-stepper.component.ts
+=======
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-solidas-stepper/quote-getquote-solidas-stepper.component.ts
 import {
   AZAssurProductQouteCalcs,
   Gender,

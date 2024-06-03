@@ -9,7 +9,7 @@ import {
   SimpleChanges,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PolicyMngpolicyViewbenfAddpopupComponent } from "../policy-mngpolicy-viewbenf-addpopup/policy-mngpolicy-viewbenf-addpopup.component";
 import { PolicyMngpolicyViewbenfEditpopupComponent } from "../policy-mngpolicy-viewbenf-editpopup/policy-mngpolicy-viewbenf-editpopup.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";

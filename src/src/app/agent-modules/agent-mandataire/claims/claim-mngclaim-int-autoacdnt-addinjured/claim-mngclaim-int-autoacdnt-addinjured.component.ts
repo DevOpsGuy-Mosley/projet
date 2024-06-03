@@ -5,7 +5,7 @@ import {
 } from "&app/agent-modules/models/InfoServiceDS";
 import { Component } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 
 @Component({
   selector: "app-claim-mngclaim-int-autoacdnt-addinjured",

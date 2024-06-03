@@ -1,6 +1,6 @@
 import { Component, Inject } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { ClaimMngclaimInitactiveAccdntAddinjuredComponent } from "../claim-mngclaim-initactive-accdnt-addinjured/claim-mngclaim-initactive-accdnt-addinjured.component";
 import { ClaimMngclaimInitactiveAccdntAddphotosComponent } from "../claim-mngclaim-initactive-accdnt-addphotos/claim-mngclaim-initactive-accdnt-addphotos.component";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";

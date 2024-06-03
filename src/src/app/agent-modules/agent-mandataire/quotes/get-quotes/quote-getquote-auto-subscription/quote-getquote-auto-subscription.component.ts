@@ -33,7 +33,7 @@ import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { CustomerInfos } from "&app/@shares";
 
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { CotationMotorcycleDto } from "&app/agent-modules/models/chap-chap.model";

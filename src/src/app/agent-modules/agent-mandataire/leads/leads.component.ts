@@ -1,5 +1,9 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/leads/leads.component.ts
+=======
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/leads/leads.component.ts
 import { MessageService } from "primeng/api";
 import { LeadsAddleadComponent } from "./leads-addlead/leads-addlead.component";
 import {

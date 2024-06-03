@@ -3,10 +3,10 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteMngquoteBuyBenfdtlsComponent } from "./quote-mngquote-buy-benfdtls.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import {
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-} from "@angular/material/dialog";
+  MatLegacyDialogRef as MatDialogRef,
+  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
+  MatLegacyDialogModule as MatDialogModule,
+} from "@angular/material/legacy-dialog";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";

@@ -131,7 +131,7 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnChanges {
 
     this.myFormViewVehicle
       .get("txtRegistrationNo")
-      ?.valueChanges.subscribe((selectedValue) => {
+      ?.valueChanges.subscribe((selectedValue: string) => {
         this.vehicleInfo.forEach((x) => {
           if (x.changeHead === "Registration Number") {
             x.newValue = selectedValue;

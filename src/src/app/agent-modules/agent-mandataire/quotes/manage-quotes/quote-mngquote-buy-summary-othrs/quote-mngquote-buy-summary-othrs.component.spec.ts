@@ -4,10 +4,10 @@ import { QuoteMngquoteBuySummaryOthrsComponent } from "./quote-mngquote-buy-summ
 import { UserService } from "&app/@core/services/user-service";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import {
-  MatDialogRef,
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-} from "@angular/material/dialog";
+  MatLegacyDialogRef as MatDialogRef,
+  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
+  MatLegacyDialogModule as MatDialogModule,
+} from "@angular/material/legacy-dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 

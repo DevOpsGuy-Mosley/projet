@@ -12,7 +12,7 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PolicyMngpolicyViewSucesspopupComponent } from "../policy-mngpolicy-view-sucesspopup/policy-mngpolicy-view-sucesspopup.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
@@ -234,7 +234,7 @@ export class PolicyMngpolicyViewsummaryComponent implements OnChanges {
 
     this.updateservice
       .UpdateApaPolicy(this.editApaReq)
-      .subscribe(async (data) => {
+      .subscribe(async (data: EditContractResponseInfo) => {
         this.editContractResponseInfo = data;
         if (this.editContractResponseInfo.apistatus) {
           this.dialog.open(PolicyMngpolicyViewSucesspopupComponent);

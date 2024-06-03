@@ -9,8 +9,12 @@ import {
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/customer-zone/cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component.ts
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
+=======
+import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/customer-zone/cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component.ts
 import { MessageService } from "primeng/api";
 
 @Component({

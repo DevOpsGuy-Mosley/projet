@@ -4,6 +4,10 @@ import { MatStepper } from "@angular/material/stepper";
 import { QuoteGetquoteApaSubscriptionComponent } from "../quote-getquote-apa-subscription/quote-getquote-apa-subscription.component";
 import { QuoteGetquoteApaViewquoteComponent } from "../quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component";
 import { MessageService } from "primeng/api";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-apa-stepper/quote-getquote-apa-stepper.component.ts
+=======
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-apa-stepper/quote-getquote-apa-stepper.component.ts
 import { CustomerInfos, CustomerShareService, UserModule } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { UserService } from "&app/@core/services/user-service";

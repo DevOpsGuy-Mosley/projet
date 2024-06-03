@@ -6,7 +6,7 @@ import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequo
 import { DatePipe, CurrencyPipe } from "@angular/common";
 import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatDialogModule } from "@angular/material/dialog";
+import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
 import {

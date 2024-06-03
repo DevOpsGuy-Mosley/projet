@@ -1,7 +1,7 @@
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { MessageService } from "primeng/api";
 import { CstmzoneCstmqueriesCrtqueryComponent } from "../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
 import { CstmzoneCstmqueriesViewComponent } from "../cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component";
@@ -86,7 +86,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
 
     this.infoservice
       .QueriesList(this.queriesListParam)
-      .subscribe(async (data) => {
+      .subscribe(async (data: QueriesDetailsRep) => {
         this.queriesDetailsRep = data;
         this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
         this.searchqueriesDetails = this.queriesDetails;
@@ -99,10 +99,27 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     this.getQueriesList();
   }
 
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/customer-zone/cstmzone-cstmqueries/cstmzone-cstmqueries.component.ts
   chkShowall(checked: boolean) {
     if (checked) {
       this.getQueriesList();
     } else if (!checked) {
+=======
+  chkShowall(chkshowall: boolean) {
+    if (chkshowall === true) {
+      this.queriesListParam.date = "";
+      this.infoservice
+        .QueriesList(this.queriesListParam)
+        .subscribe(async (data: QueriesDetailsRep) => {
+          this.queriesDetailsRep = data;
+
+          this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
+          this.searchqueriesDetails = [];
+          this.searchqueriesDetails = this.queriesDetails;
+          this.queryServiceService.setQueryDetails(this.queriesDetailsRep);
+        });
+    } else if (chkshowall === false) {
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/customer-zone/cstmzone-cstmqueries/cstmzone-cstmqueries.component.ts
       this.searchqueriesDetails = [];
     }
   }

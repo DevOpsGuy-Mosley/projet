@@ -17,8 +17,12 @@ import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/customer-zone/cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component.ts
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
+=======
+import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/customer-zone/cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component.ts
 
 @Component({
   selector: "app-cstmzone-customerdtls-viewpopup",

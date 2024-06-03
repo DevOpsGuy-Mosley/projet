@@ -5,7 +5,7 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatDialogModule } from "@angular/material/dialog";
+import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter } from "@angular/material/core";
 

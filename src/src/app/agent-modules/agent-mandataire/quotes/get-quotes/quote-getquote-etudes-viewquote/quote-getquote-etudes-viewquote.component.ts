@@ -15,6 +15,10 @@ import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component.ts
+=======
+import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component.ts
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
@@ -637,6 +641,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
             { email: this.customer.emailID },
           );
 
+<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component.ts
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
               this.lifeQuoteCalcSave(value?.email);
@@ -644,6 +649,15 @@ export class QuoteGetquoteEtudesViewquoteComponent {
               this.isSubmitedLoading = false;
             }
           });
+=======
+          dialogRef
+            .afterClosed()
+            .subscribe((value: { isUpdateData: boolean; email: string }) => {
+              if (value.isUpdateData) {
+                this.lifeQuoteCalcSave(value?.email);
+              }
+            });
+>>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component.ts
         },
         error: () => {
           this.lifeQuoteCalcSave();
@@ -669,7 +683,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
         this.saveLifeQuoteValuesReq,
       )
     ).subscribe({
-      next: (data) => {
+      next: (data: SaveLifeQuoteValuesResp) => {
         this.saveLifeQuoteValuesResp = data;
         this.isSubmitedLoading = true;
 
