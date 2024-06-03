@@ -15,6 +15,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 @Component({
   selector: "app-quote-getquote-apa-viewquote",
@@ -43,6 +44,8 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     agentEmail: "",
     inputsAPAObj: this.inputsAPA,
   };
+
+  newEmail: string;
 
   tarificateurAPA: TarificateurAPA = {
     categorySP: "",
@@ -84,6 +87,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     private dialog: MatDialog,
     private basicLoaderService: BasicLoaderService,
     private formateNumbeService: FormateNumbeService,
+    private quoteServiceService: QuoteServiceService,
   ) {}
 
   ngOnInit() {
@@ -99,6 +103,10 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
 
   onView() {
     setTimeout(async () => {
+      console.log(
+        "newSimulationEmail",
+        this.quoteServiceService.newSimulationEmail,
+      );
       this.apaQuoteCalcResp = await this.nonlifeapaservice.getAPASubDetails();
       if (this.apaQuoteCalcResp.premiumPaid) {
         this.quoteApaForms?.get("quoteApaViewFroms")?.patchValue(
@@ -163,9 +171,10 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.agentEmail =
       this.agentDtls.nameid;
 
-    this.saveApaQuoteCalcValuesReq.customerEmail = this.customer.emailID || "";
+    this.saveApaQuoteCalcValuesReq.customerEmail =
+      this.quoteServiceService.newSimulationEmail ?? this.customer.emailID;
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.customerEmail =
-      this.customer.emailID || "";
+      this.quoteServiceService.newSimulationEmail ?? this.customer.emailID;
 
     this.NonLifeQuoteCalcApaSave();
   }
@@ -188,6 +197,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
               dateofBirth: "",
             });
             this.isSubmitedLoading = false;
+            this.quoteServiceService.newSimulationEmail = undefined;
             this.basicLoaderService.handleBundleLoading(false);
             this.dialog.open(QuoteGetquoteSuccesspopupComponent);
           }

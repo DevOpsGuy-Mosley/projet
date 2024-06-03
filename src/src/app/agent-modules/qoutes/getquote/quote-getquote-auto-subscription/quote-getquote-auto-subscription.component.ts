@@ -35,6 +35,7 @@ import { CustomerInfos } from "&app/@shares";
 
 import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",
@@ -201,6 +202,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     private basicLoaderService: BasicLoaderService,
     public dialog: MatDialog,
     private _adapter: DateAdapter<any>,
+    private quoteServiceService: QuoteServiceService,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.dateAdapter.setLocale("en-GB");
@@ -242,6 +244,11 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
           );
         }
       });
+
+    console.log(
+      " after set newSimulationEmail",
+      this.quoteServiceService.newSimulationEmail,
+    );
   }
 
   onChange(value: { value: string }) {
@@ -622,6 +629,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
 
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
+              this.quoteServiceService.newSimulationEmail = value.email;
               if (this.quotationselection === "1") {
                 this.handleAutoQuoteCalc(value?.email);
               } else if (this.quotationselection === "2") {

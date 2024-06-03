@@ -15,7 +15,6 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
-import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-quote-getquote-auto-stepper",
@@ -51,7 +50,6 @@ export class QuoteGetquoteAutoStepperComponent
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
     private translationService: TranslationService,
-    private route: ActivatedRoute,
     private dialog: MatDialog,
   ) {
     this.handleQuoteAutoForms();
@@ -84,7 +82,6 @@ export class QuoteGetquoteAutoStepperComponent
     if (this.customer.emailID === "") {
       const dialogRef = this.dialog.open(
         QuoteCreatingConditionsDialogComponent,
-        // { disableClose: true },
       );
 
       dialogRef?.afterClosed().subscribe(() => {

@@ -33,6 +33,7 @@ import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-
 import { FormGroup } from "@angular/forms";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -337,7 +338,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     private dialog: MatDialog,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
-    private customerServiceService: CustomerServiceService,
+    private quoteServiceService: QuoteServiceService,
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
   ) {}
@@ -667,31 +668,9 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
   saveQuote() {
     this.isSubmitedLoading = true;
-    this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer.emailID)
-      .subscribe({
-        next: () => {
-          this.isSubmitedLoading = false;
-          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-            data: { email: this.customer.emailID },
-            width: "50%",
-            disableClose: true,
-          });
 
-          dialogRef.afterClosed().subscribe((value) => {
-            if (value.isUpdateData) {
-              this.autoQuoteSave(value?.email);
-            }
-          });
-        },
-        error: () => {
-          this.isSubmitedLoading = false;
-          this.autoQuoteSave();
-        },
-      });
-  }
-
-  async autoQuoteSave(email?: string) {
+    const customerEmail =
+      this.quoteServiceService.newSimulationEmail ?? this.customer.emailID;
     this.isSubmitedLoading = true;
     if (this.autoCalculation) {
       this.saveMotorQutationReq.underwriterMotorObj = this.underwriterMotor;
@@ -729,9 +708,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
       this.saveMotorQutationReq.selectedGaranties.fire =
         this.TotalValuseSlected.totalFireChecked;
 
-      this.saveMotorQutationReq.customerEmail = email
-        ? email
-        : this.customer.emailID;
+      this.saveMotorQutationReq.customerEmail = customerEmail;
 
       this.basicLoaderService.handleBundleLoading(true);
 
@@ -750,6 +727,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
               phoneNumber: "",
               dateofBirth: "",
             });
+            this.quoteServiceService.newSimulationEmail = undefined;
             this.dialog.open(QuoteGetquoteSuccesspopupComponent);
           }
         },
@@ -761,9 +739,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
       return this.saveAutoQuoteCalcValuesResp;
     } else {
       this.saveMotorcycleQutationReq.plancode = 506;
-      this.saveMotorcycleQutationReq.customerEmail = email
-        ? email
-        : this.customer.emailID || "";
+      this.saveMotorcycleQutationReq.customerEmail = customerEmail;
 
       this.saveMotorcycleQutationReq.inputsMotorcycle =
         this.QuoteCalcAutoService.inputsMotorcycle;

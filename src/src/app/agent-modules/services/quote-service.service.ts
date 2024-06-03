@@ -74,6 +74,8 @@ export class QuoteServiceService {
     ],
   };
 
+  newEmail: string;
+
   agentQuotesSuject = new BehaviorSubject<QuoteDetailsResp>(this.defaultData);
   agentQuotes$: Observable<QuoteDetailsResp> =
     this.agentQuotesSuject.asObservable();
@@ -215,5 +217,13 @@ export class QuoteServiceService {
     return this.apiService
       ._get<PaidQuoteDetailsResp>(`${this.quoteEndpoint}/GetPaidQuotesByAgent`)
       .pipe(map((responses) => responses));
+  }
+
+  get newSimulationEmail() {
+    return this.newEmail;
+  }
+
+  set newSimulationEmail(email: string) {
+    this.newEmail = email;
   }
 }

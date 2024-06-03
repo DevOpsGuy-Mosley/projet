@@ -31,6 +31,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 
 @Component({
   selector: "app-quote-getquote-apa-subscription",
@@ -112,6 +113,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     public dialog: MatDialog,
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
+    private quoteServiceService: QuoteServiceService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
@@ -873,6 +875,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
 
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
+              this.quoteServiceService.newSimulationEmail = value.email;
               this.subscribeQuoteCalcApa(value?.email);
             }
           });

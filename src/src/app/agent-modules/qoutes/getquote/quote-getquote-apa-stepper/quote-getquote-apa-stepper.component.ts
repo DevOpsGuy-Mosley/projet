@@ -11,8 +11,6 @@ import { UserService } from "&app/@core/services/user-service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
 
-import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
-
 @Component({
   selector: "app-quote-getquote-apa-stepper",
   templateUrl: "./quote-getquote-apa-stepper.component.html",
@@ -41,7 +39,6 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private customerShareService: CustomerShareService,
     private translationService: TranslationService,
-    private commonService: CommonService,
   ) {}
 
   ngOnInit() {
