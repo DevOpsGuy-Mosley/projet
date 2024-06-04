@@ -1,0 +1,21 @@
+@use "@angular/material" as mat;
+// @use "./materials/forms-field.scss";
+@use "./palettes.scss" as theme;
+
+$primary: mat.define-palette(theme.$green-palette, 900);
+$accent: mat.define-palette(theme.$indigo-palette, 200, 100, 300);
+
+// The "warn" palette is optional and defaults to red if not specified.
+$warn: mat.define-palette(mat.$red-palette);
+
+$theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent,
+      warn: $warn,
+    ),
+    typography: mat.define-typography-config(),
+    density: 0,
+  )
+);
