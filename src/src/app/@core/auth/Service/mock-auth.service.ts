@@ -1,9 +1,9 @@
-import { Subject } from "rxjs";
+import { Observable, of } from "rxjs";
 
 export class MockAuthService {
-  isLoggedIn$: Subject<boolean> = new Subject<boolean>();
+  isLoggedIn$: Observable<boolean> = of(true); // or of(false) depending on your test case
 
   logout() {
-    // Mock logout implementation
+    // mock logout method if needed
   }
 }

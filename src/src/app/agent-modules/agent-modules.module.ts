@@ -36,9 +36,9 @@ import {
 } from "@angular/material/chips";
 import { SharedModule } from "../@shares/share.module";
 import { DlgCommonPaymentComponent } from "./payments/dlg-common-payment/dlg-common-payment.component";
-import { BrowserModule } from "@angular/platform-browser";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { PaymentsContentsComponent } from "./payments/payments-contents/payments-contents.component";
+import { CstmzoneCstmpayatagentComponent } from "./customer-zone/cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component";
 
 @NgModule({
   declarations: [
@@ -56,6 +56,7 @@ import { PaymentsContentsComponent } from "./payments/payments-contents/payments
     AgentCornerComponent,
     DlgCommonPaymentComponent,
     PaymentsContentsComponent,
+    CstmzoneCstmpayatagentComponent,
   ],
   providers: [
     CurrencyPipe,
@@ -78,7 +79,6 @@ import { PaymentsContentsComponent } from "./payments/payments-contents/payments
     MatTableModule,
     FormsModule,
     MatChipsModule,
-    BrowserModule,
     ReactiveFormsModule,
     HttpClientModule,
     ChartModule,

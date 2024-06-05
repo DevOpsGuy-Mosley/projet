@@ -11,6 +11,8 @@ import {
 import { AuthService } from "../Service/auth.service";
 import { MessageService } from "primeng/api";
 import { TranslationService } from "src/app/@core/utils";
+import { PermissionManagerService } from "&app/@core/services/permission-manager/permission-manager.service";
+import { Role } from "&app/@shares/models/role";
 
 @Component({
   selector: "app-agent-login",
@@ -54,6 +56,7 @@ export class AgentLoginComponent implements OnInit {
     private router: Router,
     private messageService: MessageService,
     private translationService: TranslationService,
+    private permissionManagerService: PermissionManagerService,
   ) {}
 
   ngOnInit() {
@@ -78,11 +81,10 @@ export class AgentLoginComponent implements OnInit {
           const { apiStatus, otpStatus, token } = validateOtpResp;
           if (apiStatus && otpStatus && !!token) {
             this.otperrorcolor = "black";
-
             this.authService.setGuardFlagPayment(
               this.loginResp?.paymentFlag as boolean,
             );
-            this.router.navigate(["/Leads"]);
+            this.handleRedirectTo();
           } else {
             this.otperrorcolor = "red";
           }
@@ -96,6 +98,16 @@ export class AgentLoginComponent implements OnInit {
           }
         },
       });
+    }
+  }
+
+  handleRedirectTo() {
+    const role = this.permissionManagerService.getRole();
+    console.log("redirect to role", role);
+    if (role === Role.ADMIN) {
+      this.router.navigate(["/Agent/Admin/Leads"]);
+    } else if (role === Role.CHAP_CHAP) {
+      this.router.navigate(["/Agent/Payment/PayAtAgent"]);
     }
   }
 

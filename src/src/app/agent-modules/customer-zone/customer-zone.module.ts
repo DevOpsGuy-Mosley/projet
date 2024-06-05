@@ -5,7 +5,6 @@ import { CustomerZoneRoutingModule } from "./customer-zone-routing.module";
 import { CstmzoneCstmchngreqComponent } from "./cstmzone-cstmchngreq/cstmzone-cstmchngreq.component";
 import { CstmzoneCstmpayatagentOtpComponent } from "./cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component";
 import { CstmzoneCstmpayatagentSuccessmsgComponent } from "./cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component";
-import { CstmzoneCstmpayatagentComponent } from "./cstmzone-cstmpayatagent/cstmzone-cstmpayatagent.component";
 import { CstmzoneCstmqueriesCrtqueryComponent } from "./cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
 import { CstmzoneCstmqueriesViewComponent } from "./cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component";
 import { CstmzoneCstmqueriesVieweditComponent } from "./cstmzone-cstmqueries-viewedit/cstmzone-cstmqueries-viewedit.component";
@@ -34,7 +33,7 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     CstmzoneCstmchngreqComponent,
     CstmzoneCstmqueriesCrtqueryComponent,
     CstmzoneCstmqueriesVieweditComponent,
-    CstmzoneCstmpayatagentComponent,
+
     CstmzoneCstmpayatagentOtpComponent,
     CstmzoneCstmpayatagentSuccessmsgComponent,
     CstmzoneCustomerdtlsAddcustComponent,

@@ -17,6 +17,7 @@ import {
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-cstmzone-cstmpayatagent",
@@ -76,10 +77,12 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     private _adapter: DateAdapter<any>,
+    private translationService: TranslationService,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.dateAdapter.setLocale("en-GB");
     translateCalendar(this._locale, this._adapter);
+    this.translationService.handleTranslation();
   }
 
   ngOnInit(): void {

@@ -15,6 +15,8 @@ import { UserModule } from "&app/@shares";
 import { ApiService } from "&app/@core/services/api.service";
 import { UserService } from "&app/@core/services/user-service";
 import { Router } from "@angular/router";
+import { PermissionManagerService } from "&app/@core/services/permission-manager/permission-manager.service";
+import { Role } from "&app/@shares/models/role";
 
 @Injectable({
   providedIn: "root",
@@ -53,6 +55,7 @@ export class AuthService {
   constructor(
     private apiService: ApiService,
     private tokenStorageService: TokenStorageService,
+    private permissionManagerService: PermissionManagerService,
     private cookieService: CookieService,
     private userService: UserService,
     private router: Router,
@@ -114,6 +117,7 @@ export class AuthService {
             this.userService.decodeToken(token);
             const user = this.userService.getUserInfos();
             this.sujectUser.next(user);
+            this.permissionManagerService.authAs(Role.ADMIN);
           }
         }),
         shareReplay(),
@@ -149,7 +153,6 @@ export class AuthService {
     this.cookieService.delete("CURRENT_USER");
     this.sujectUser.next(this.defaultUserValue);
     this.tokenStorageService.removeTokens();
-    localStorage.getItem("CURRENT_USER");
     this.router.navigate(["/Auth/Login"]);
   }
 }
