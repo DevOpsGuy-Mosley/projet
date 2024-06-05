@@ -16,8 +16,7 @@
     "cz": "git-cz",
     "e2e": "ng e2e",
     "release": "standard-version",
-    "commit": "cz",
-    "prepare": "husky install"
+    "commit": "cz"
   },
   "private": true,
   "dependencies": {
@@ -62,7 +61,7 @@
     "@angular-eslint/eslint-plugin-template": "13.5.0",
     "@angular-eslint/schematics": "13.5.0",
     "@angular-eslint/template-parser": "13.5.0",
-    "@angular/cli": "~13.0.3",
+    "@angular/cli": "^13.3.11",
     "@angular/compiler-cli": "~13.0.0",
     "@faker-js/faker": "^8.1.0",
     "@fakerjs/boolean": "^2.1.1",
