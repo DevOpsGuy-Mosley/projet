@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteLifeconcludepopupComponent } from "./quote-mngquote-lifeconcludepopup.component";
-import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteLifeconcludepopupComponent", () => {
   let component: QuoteMngquoteLifeconcludepopupComponent;

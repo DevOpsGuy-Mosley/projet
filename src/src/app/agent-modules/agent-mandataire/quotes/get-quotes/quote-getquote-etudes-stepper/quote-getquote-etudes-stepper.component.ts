@@ -5,10 +5,6 @@ import { MatStepper } from "@angular/material/stepper";
 import { QuoteGetquoteEtudesViewquoteComponent } from "../quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component";
 import { MessageService } from "primeng/api";
 
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-etudes-stepper/quote-getquote-etudes-stepper.component.ts
-=======
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-etudes-stepper/quote-getquote-etudes-stepper.component.ts
 import {
   LifeQuoteCalcinputs,
   QuoteReferenceValues,

@@ -3,12 +3,13 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteGetquoteAutoViewquoteComponent } from "./quote-getquote-auto-viewquote.component";
 import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { MatLegacyDialogModule as MatDialogModule, MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { RouterTestingModule } from "@angular/router/testing";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteAutoViewquoteComponent", () => {
   let component: QuoteGetquoteAutoViewquoteComponent;

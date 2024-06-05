@@ -13,7 +13,6 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { QuoteMngquoteBuyAutoCorrectinfoComponent } from "../quote-mngquote-buy-auto-correctinfo/quote-mngquote-buy-auto-correctinfo.component";
 import { QuoteMngquoteBuyAutoTermsComponent } from "../quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component";
 import { CustomerDS } from "&app/agent-modules/models/CustomerDS";
@@ -38,6 +37,7 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { uploadFile } from "&app/@core/utils/upload-file";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-summary",

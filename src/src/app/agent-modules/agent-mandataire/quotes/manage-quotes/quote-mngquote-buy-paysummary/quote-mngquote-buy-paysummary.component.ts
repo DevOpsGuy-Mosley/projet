@@ -8,10 +8,7 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component.ts
-=======
 import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/manage-quotes/quote-mngquote-buy-paysummary/quote-mngquote-buy-paysummary.component.ts
 import { MessageService } from "primeng/api";
 import {
   CustomerReq,
@@ -36,8 +33,6 @@ import { BuyPolicyContractAPAStrategy } from "&app/@core/utils/buy-policy-contra
 import { SecapayApaPaymentStrategy } from "&app/@core/utils/secapay-apa-payments-strategy";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
-import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary",

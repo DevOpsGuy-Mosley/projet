@@ -9,7 +9,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { map, startWith } from "rxjs";
 
 @Component({

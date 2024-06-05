@@ -6,8 +6,9 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { SubscriptionServiceService } from "&app/agent-modules/services/subscription-service.service";
 import { DatePipe } from "@angular/common";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { MessageService } from "primeng/api";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("CstmzoneCstmpayatagentComponent", () => {
   let component: CstmzoneCstmpayatagentComponent;

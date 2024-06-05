@@ -5,17 +5,20 @@ import { UserService } from "&app/@core/services/user-service";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import {
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-  MatLegacyDialogModule as MatDialogModule,
-} from "@angular/material/legacy-dialog";
+
 import { MessageService } from "primeng/api";
-import { MatLegacyFormFieldModule as MatFormFieldModule } from "@angular/material/legacy-form-field";
-import { MatLegacyInputModule as MatInputModule } from "@angular/material/legacy-input";
+
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyProtectaSummaryComponent", () => {
   let component: QuoteMngquoteBuyProtectaSummaryComponent;

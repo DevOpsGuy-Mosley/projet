@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ClaimMngclaimInitactiveAccdntAddinjuredComponent } from "./claim-mngclaim-initactive-accdnt-addinjured.component";
-import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("ClaimMngclaimInitactiveAccdntAddinjuredComponent", () => {
   let component: ClaimMngclaimInitactiveAccdntAddinjuredComponent;

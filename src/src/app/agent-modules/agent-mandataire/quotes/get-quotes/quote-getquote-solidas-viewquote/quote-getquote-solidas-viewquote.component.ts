@@ -13,10 +13,7 @@ import { Errors } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component.ts
-=======
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component.ts
+
 import { SouscriberType } from "&app/agent-modules/models";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";

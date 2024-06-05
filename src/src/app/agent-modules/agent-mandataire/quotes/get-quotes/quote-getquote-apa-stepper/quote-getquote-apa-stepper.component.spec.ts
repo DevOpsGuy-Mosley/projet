@@ -4,10 +4,11 @@ import { QuoteGetquoteApaStepperComponent } from "./quote-getquote-apa-stepper.c
 import { UserService } from "&app/@core/services/user-service";
 import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { MatLegacyDialogModule as MatDialogModule, MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteApaStepperComponent", () => {
   let component: QuoteGetquoteApaStepperComponent;

@@ -3,11 +3,12 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteCustomerStepperComponent } from "./quote-customer-stepper.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { MatLegacyFormFieldModule as MatFormFieldModule } from "@angular/material/legacy-form-field";
-import { MatLegacyInputModule as MatInputModule } from "@angular/material/legacy-input";
-import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
+import { MatDialogModule } from "@angular/material/dialog";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatTableModule } from "@angular/material/table";
+import { it } from "@faker-js/faker";
 
 describe("QuoteCustomerStepperComponent", () => {
   let component: QuoteCustomerStepperComponent;

@@ -6,11 +6,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DatePipe } from "@angular/common";
-import {
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-  MatLegacyDialogModule as MatDialogModule,
-} from "@angular/material/legacy-dialog";
+
 import { MessageService } from "primeng/api";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
@@ -27,6 +23,12 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { MatIconModule } from "@angular/material/icon";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyProtectaPaysumaryComponent", () => {
   let component: QuoteMngquoteBuyProtectaPaysumaryComponent;

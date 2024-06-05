@@ -1,12 +1,13 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuystprProtectaComponent } from "./quote-mngquote-buystpr-protecta.component";
-import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { UserService } from "&app/@core/services/user-service";
 import { CurrencyPipe } from "@angular/common";
 import { MessageService } from "primeng/api";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuystprProtectaComponent", () => {
   let component: QuoteMngquoteBuystprProtectaComponent;

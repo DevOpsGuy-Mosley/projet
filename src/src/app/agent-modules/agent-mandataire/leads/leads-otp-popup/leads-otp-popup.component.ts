@@ -1,10 +1,6 @@
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import {
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-  MatLegacyDialog as MatDialog,
-  MatLegacyDialogRef as MatDialogRef,
-} from "@angular/material/legacy-dialog";
+
 import { Router } from "@angular/router";
 import { LeadsOtpFailurepopupComponent } from "../leads-otp-failurepopup/leads-otp-failurepopup.component";
 import {
@@ -17,6 +13,11 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import {
+  MatDialogRef,
+  MatDialog,
+  MAT_DIALOG_DATA,
+} from "@angular/material/dialog";
 
 @Component({
   selector: "app-leads-otp-popup",

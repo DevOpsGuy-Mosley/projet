@@ -3,9 +3,10 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { PolicyMngpolicyComponent } from "./policy-mngpolicy.component";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { UserService } from "&app/@core/services/user-service";
 import { MessageService } from "primeng/api";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 

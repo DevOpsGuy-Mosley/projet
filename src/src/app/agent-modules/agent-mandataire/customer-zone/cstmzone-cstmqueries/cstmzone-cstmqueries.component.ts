@@ -1,7 +1,6 @@
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { MessageService } from "primeng/api";
 import { CstmzoneCstmqueriesCrtqueryComponent } from "../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
 import { CstmzoneCstmqueriesViewComponent } from "../cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component";
@@ -15,13 +14,6 @@ import { QueryServiceService } from "&app/agent-modules/services/query-service.s
 import { UserModule } from "&app/@shares";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
-import {
-  CUSTOMER_QUERY_CLICKABLE_FIELDS,
-  CUSTOMER_QUERY_COLUNMS,
-  CUSTOMER_QUERY_FILTER_FIELDS,
-  CUSTOMER_QUERY_SORT_FIELD,
-} from "&app/@shares/constants/customer";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-cstmzone-cstmqueries",

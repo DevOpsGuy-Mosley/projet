@@ -11,9 +11,9 @@ import {
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { Router } from "@angular/router";
 import { ValidateOtpResp } from "&app/@core/auth/Model/authModelDS";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-validate-otp-popup",

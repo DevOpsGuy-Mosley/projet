@@ -13,7 +13,6 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PolicyMngpolicyViewSucesspopupComponent } from "../policy-mngpolicy-view-sucesspopup/policy-mngpolicy-view-sucesspopup.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
@@ -26,6 +25,7 @@ import {
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-viewlifesummary",

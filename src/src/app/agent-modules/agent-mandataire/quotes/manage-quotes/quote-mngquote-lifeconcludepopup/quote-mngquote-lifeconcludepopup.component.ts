@@ -1,7 +1,7 @@
 import { PATH_QUOTES } from "&app/@core/utils";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, OnInit } from "@angular/core";
-import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 
 @Component({

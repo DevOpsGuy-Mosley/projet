@@ -23,7 +23,6 @@ import {
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { Router } from "@angular/router";
 import { StandartDialogComponent } from "../standart-dialog/standart-dialog.component";
 import { handleMedicalExpensesCaculate } from "&app/@core/utils/handleMedicalExpensesCaculate";
@@ -34,6 +33,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-getquote-apa-subscription",

@@ -14,10 +14,6 @@ import { Router } from "@angular/router";
 import { SaveLifeQuoteValuesResp } from "&app/agent-modules/models/LifeQuoteCalcDS";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-retraite-stepper/quote-getquote-retraite-stepper.component.ts
-=======
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-retraite-stepper/quote-getquote-retraite-stepper.component.ts
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";

@@ -9,7 +9,6 @@ import {
   SimpleChanges,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { RepresentativeAgentDto } from "&app/@core/auth/Model/authModelDS";
 import { PolicyMngpolicyViewlifebenfAddpopupComponent } from "../policy-mngpolicy-viewlifebenf-addpopup/policy-mngpolicy-viewlifebenf-addpopup.component";
 import { PolicyMngpolicyViewlifebenfEditpopupComponent } from "../policy-mngpolicy-viewlifebenf-editpopup/policy-mngpolicy-viewlifebenf-editpopup.component";
@@ -28,6 +27,7 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-viewlifebenf",

@@ -1,9 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/leads/leads.component.ts
-=======
 import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/leads/leads.component.ts
 import { MessageService } from "primeng/api";
 import { LeadsAddleadComponent } from "./leads-addlead/leads-addlead.component";
 import {
@@ -21,13 +18,6 @@ import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
 import { StatusClass } from "&app/@core/utils/hanndle-status-class";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import {
-  LEAD_COLUNMS,
-  LEAD_FILTER_FIELDS,
-  LEAD_CLICKABLE_FIELDS,
-  LEAD_SORT_FIELD,
-} from "&app/@shares/constants/lead";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-leads",

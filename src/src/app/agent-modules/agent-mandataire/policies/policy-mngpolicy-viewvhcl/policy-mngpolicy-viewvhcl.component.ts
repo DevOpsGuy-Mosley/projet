@@ -1,9 +1,9 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PolicyMngpolicyViewvhclModifyComponent } from "../policy-mngpolicy-viewvhcl-modify/policy-mngpolicy-viewvhcl-modify.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-viewvhcl",

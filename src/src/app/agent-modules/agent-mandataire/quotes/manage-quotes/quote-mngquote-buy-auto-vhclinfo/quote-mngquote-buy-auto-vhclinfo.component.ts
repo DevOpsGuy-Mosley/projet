@@ -6,7 +6,6 @@ import {
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { QuoteMngquoteBuyAutoDeclarationComponent } from "../quote-mngquote-buy-auto-declaration/quote-mngquote-buy-auto-declaration.component";
 import {
   GetVechDetailsParam,
@@ -39,6 +38,7 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { Observable } from "rxjs";
 import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-vhclinfo",

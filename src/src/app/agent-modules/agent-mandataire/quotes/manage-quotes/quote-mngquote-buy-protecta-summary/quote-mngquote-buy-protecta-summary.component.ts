@@ -12,7 +12,6 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { MessageService } from "primeng/api";
 import { QuoteMngquoteBuyProtectaTermsComponent } from "../quote-mngquote-buy-protecta-terms/quote-mngquote-buy-protecta-terms.component";
 import { QuoteMngquoteLifeconcludepopupComponent } from "../quote-mngquote-lifeconcludepopup/quote-mngquote-lifeconcludepopup.component";
@@ -35,6 +34,7 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { uploadFile } from "&app/@core/utils/upload-file";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-mngquote-buy-protecta-summary",

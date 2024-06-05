@@ -5,13 +5,15 @@ import { UserService } from "&app/@core/services/user-service";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import {
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-  MatLegacyDialogModule as MatDialogModule,
-} from "@angular/material/legacy-dialog";
+
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyAutoVhclinfoComponent", () => {
   let component: QuoteMngquoteBuyAutoVhclinfoComponent;

@@ -10,7 +10,8 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("LeadsViewleadComponent", () => {
   let component: LeadsViewleadComponent;

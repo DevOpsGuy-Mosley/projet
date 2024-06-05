@@ -2,11 +2,7 @@ import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote-buy-benfdtls-addpopup/quote-mngquote-buy-benfdtls-addpopup.component.ts
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
-=======
-import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/manage-quotes/quote-mngquote-buy-benfdtls-addpopup/quote-mngquote-buy-benfdtls-addpopup.component.ts
 
 import {
   Beneficiary,
@@ -17,7 +13,6 @@ import {
   Payment,
 } from "&app/agent-modules/models/subscriptionDS";
 import { beneficiaryValidators } from "&app/@core/utils";
-
 @Component({
   selector: "app-quote-mngquote-buy-benfdtls-addpopup",
   templateUrl: "./quote-mngquote-buy-benfdtls-addpopup.component.html",

@@ -1,10 +1,10 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { PolicyMngpolicyViewgaranModifyComponent } from "../policy-mngpolicy-viewgaran-modify/policy-mngpolicy-viewgaran-modify.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { TranslationService } from "&app/@core/utils";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-mngpolicy-viewgaran",

@@ -1,11 +1,11 @@
 import { Component } from "@angular/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { Router } from "@angular/router";
 import { ProductShare } from "../../../../models/commonDS";
 import { ProductBrochureShareComponent } from "../../product-brochure-share/product-brochure-share.component";
 import { ProductBrochureViewAzsolidasPopuponeComponent } from "../product-brochure-view-azsolidas-popupone/product-brochure-view-azsolidas-popupone.component";
 import { BrochureShareServiceService } from "../../../../services/brochure-share-service.service";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-product-brochure-view-azsolidas",

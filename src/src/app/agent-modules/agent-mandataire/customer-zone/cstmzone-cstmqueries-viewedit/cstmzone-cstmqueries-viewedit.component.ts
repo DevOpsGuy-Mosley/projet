@@ -2,7 +2,7 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { Component, Inject } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-cstmzone-cstmqueries-viewedit",

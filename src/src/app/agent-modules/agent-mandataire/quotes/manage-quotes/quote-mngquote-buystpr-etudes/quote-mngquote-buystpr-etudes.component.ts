@@ -16,10 +16,6 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { Subject, take, takeUntil } from "rxjs";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component.ts
-=======
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/manage-quotes/quote-mngquote-buystpr-etudes/quote-mngquote-buystpr-etudes.component.ts
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";

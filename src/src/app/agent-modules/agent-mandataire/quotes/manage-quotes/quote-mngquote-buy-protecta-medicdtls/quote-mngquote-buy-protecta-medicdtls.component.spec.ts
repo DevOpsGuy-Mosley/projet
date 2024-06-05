@@ -4,10 +4,11 @@ import { QuoteMngquoteBuyProtectaMedicdtlsComponent } from "./quote-mngquote-buy
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyProtectaMedicdtlsComponent", () => {
   let component: QuoteMngquoteBuyProtectaMedicdtlsComponent;

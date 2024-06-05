@@ -6,7 +6,6 @@ import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequo
 import { DatePipe, CurrencyPipe } from "@angular/common";
 import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
 import {
@@ -20,6 +19,8 @@ import { MatInputModule } from "@angular/material/input";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { MatSelectModule } from "@angular/material/select";
+import { MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteSolidasSubscriptionComponent", () => {
   let component: QuoteGetquoteSolidasSubscriptionComponent;

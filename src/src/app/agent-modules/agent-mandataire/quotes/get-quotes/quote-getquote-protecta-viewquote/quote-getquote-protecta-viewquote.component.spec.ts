@@ -5,15 +5,17 @@ import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import {
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-  MatLegacyDialogModule as MatDialogModule,
-} from "@angular/material/legacy-dialog";
+
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatLegacyFormFieldModule as MatFormFieldModule } from "@angular/material/legacy-form-field";
-import { MatLegacyInputModule as MatInputModule } from "@angular/material/legacy-input";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteProtectaViewquoteComponent", () => {
   let component: QuoteGetquoteProtectaViewquoteComponent;

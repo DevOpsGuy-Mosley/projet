@@ -4,15 +4,16 @@ import { QuoteMngquoteBuyApaContdtlsComponent } from "./quote-mngquote-buy-apa-c
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { CurrencyPipe } from "@angular/common";
-import {
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-  MatLegacyDialogModule as MatDialogModule,
-} from "@angular/material/legacy-dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyApaContdtlsComponent", () => {
   let component: QuoteMngquoteBuyApaContdtlsComponent;

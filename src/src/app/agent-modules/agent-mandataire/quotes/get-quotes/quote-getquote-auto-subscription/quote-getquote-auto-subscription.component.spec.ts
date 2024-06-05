@@ -5,9 +5,10 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter } from "@angular/material/core";
+import { MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteAutoSubscriptionComponent", () => {
   let component: QuoteGetquoteAutoSubscriptionComponent;

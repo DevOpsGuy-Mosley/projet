@@ -7,7 +7,6 @@ import {
   Output,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { QuoteMngquoteBuyBenfdtlsAddpopupComponent } from "../quote-mngquote-buy-benfdtls-addpopup/quote-mngquote-buy-benfdtls-addpopup.component";
 import { QuoteMngquoteBuyBenfdtlsEditpopupComponent } from "../quote-mngquote-buy-benfdtls-editpopup/quote-mngquote-buy-benfdtls-editpopup.component";
 
@@ -17,6 +16,7 @@ import { BeneficiaryType } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-mngquote-buy-benfdtls",

@@ -3,6 +3,10 @@ import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.inte
 import { GetPolicyContractnoLifeReq } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Injectable } from "@angular/core";
+<<<<<<< HEAD
+=======
+import { MatDialog } from "@angular/material/dialog";
+>>>>>>> e2e5e175 (refactor(update-angular): update material to material version 17 using)
 import { EncryptionService } from "../services/encryption/encryption.service";
 import { KEYENCRYPT } from "&app/@shares/constants";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";

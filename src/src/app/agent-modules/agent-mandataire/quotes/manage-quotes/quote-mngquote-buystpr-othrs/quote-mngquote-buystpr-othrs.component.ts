@@ -20,10 +20,6 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote-buystpr-othrs/quote-mngquote-buystpr-othrs.component.ts
-=======
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/manage-quotes/quote-mngquote-buystpr-othrs/quote-mngquote-buystpr-othrs.component.ts
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { formatMount } from "&app/@core/utils/formatMount";
 import { PERSONAL_TITLE } from "&app/@shares/constants";

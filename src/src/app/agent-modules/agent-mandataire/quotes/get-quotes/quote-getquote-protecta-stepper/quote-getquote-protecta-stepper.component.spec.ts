@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteGetquoteProtectaStepperComponent } from "./quote-getquote-protecta-stepper.component";
 import { CustomerShareService } from "&app/@shares";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
-import { MatLegacyDialogModule as MatDialogModule, MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { TranslationService } from "&app/@core/utils";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
@@ -27,6 +26,8 @@ import { MatInputModule } from "@angular/material/input";
 import { MatIconModule } from "@angular/material/icon";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteProtectaStepperComponent", () => {
   let component: QuoteGetquoteProtectaStepperComponent;

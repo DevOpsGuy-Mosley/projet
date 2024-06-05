@@ -1,6 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { ValidateOtpResp } from "&app/@core/auth/Model/authModelDS";
@@ -34,6 +33,7 @@ import {
   SORT_FIELD,
 } from "&app/@shares/constants/policies";
 import { handlerPolicyDetailsFormat } from "&app/@core/utils/handler-policy-details-format";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-policy-mngpolicy",
@@ -145,9 +145,7 @@ export class PolicyMngpolicyComponent implements OnInit {
   datavisibilty = false;
   isChecked = true;
 
-  myFormCustomerSrch = this.formBuilder.group({
-    searchFormControl: new FormControl(""),
-  });
+  myFormCustomerSrch: FormGroup 
 
   cardsData = CARDS_DATA;
   colunms = COLUNMS;
@@ -163,7 +161,11 @@ export class PolicyMngpolicyComponent implements OnInit {
     private formBuilder: FormBuilder,
     private userService: UserService,
     private datepipe: DatePipe,
-  ) {}
+  ) {
+   this.myFormCustomerSrch = this.formBuilder.group({
+      searchFormControl: new FormControl(""),
+    });
+  }
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
@@ -233,7 +235,7 @@ export class PolicyMngpolicyComponent implements OnInit {
       expiration: (policyDetails?.expiration as string) ?? "",
       productModel: policyDetails?.productModel?.label ?? "",
       fullname:
-        `${policyDetails?.customer?.firstname}  ${policyDetails?.customer?.lastname}` ??
+        `${policyDetails?.customer?.firstname} ${policyDetails?.customer?.lastname}` ??
         "",
       firstname: policyDetails?.customer?.firstname ?? "",
       lastname: policyDetails?.customer?.lastname ?? "",

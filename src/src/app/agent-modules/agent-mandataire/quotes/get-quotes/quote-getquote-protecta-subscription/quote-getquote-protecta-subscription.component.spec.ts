@@ -5,7 +5,6 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
 import { DatePipe } from "@angular/common";
-import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
@@ -27,6 +26,8 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatIconModule } from "@angular/material/icon";
 import { initialContributionValidator } from "&app/@core/utils/initialContributionValidator";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
+import { MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteProtectaSubscriptionComponent", () => {
   let component: QuoteGetquoteProtectaSubscriptionComponent;

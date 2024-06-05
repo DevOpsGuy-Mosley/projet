@@ -1,5 +1,4 @@
 import { Component, OnInit } from "@angular/core";
-import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { Router } from "@angular/router";
 import { Errors } from "../../../models/commonDS";
 import {
@@ -9,6 +8,7 @@ import {
 } from "../../../models/subscriptionDS";
 import { QuoteBuyServiceService } from "../../../services/quote-buy-service.service";
 import { PATH_QUOTES } from "&app/@core/utils";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-dlg-common-payment-status",

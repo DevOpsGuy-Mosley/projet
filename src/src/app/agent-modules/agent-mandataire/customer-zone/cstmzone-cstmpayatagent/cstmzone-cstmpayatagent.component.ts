@@ -2,7 +2,7 @@ import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
 import { CstmzoneCstmpayatagentOtpComponent } from "../cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component";
 import { CstmzoneCstmpayatagentSuccessmsgComponent } from "../cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component";

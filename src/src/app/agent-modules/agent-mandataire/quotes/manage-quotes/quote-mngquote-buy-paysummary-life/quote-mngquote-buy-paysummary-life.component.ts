@@ -8,10 +8,8 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component.ts
-=======
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/manage-quotes/quote-mngquote-buy-paysummary-life/quote-mngquote-buy-paysummary-life.component.ts
+
+
 import { CustomerResp } from "&app/agent-modules/models/CustomerDS";
 import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";

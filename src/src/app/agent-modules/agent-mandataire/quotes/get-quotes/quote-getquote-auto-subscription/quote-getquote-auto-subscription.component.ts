@@ -32,12 +32,11 @@ import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { CustomerInfos } from "&app/@shares";
-
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { CotationMotorcycleDto } from "&app/agent-modules/models/chap-chap.model";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",

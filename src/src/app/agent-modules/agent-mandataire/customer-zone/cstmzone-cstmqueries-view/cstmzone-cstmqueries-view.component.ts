@@ -7,8 +7,8 @@ import { Errors } from "&app/agent-modules/models/commonDS";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { RepresentativeAgentDto } from "&app/@core/auth/Model/authModelDS";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-cstmzone-cstmqueries-view",

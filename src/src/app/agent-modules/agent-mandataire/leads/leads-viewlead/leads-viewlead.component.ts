@@ -8,7 +8,6 @@ import {
 } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { LeadsOtpPopupComponent } from "../leads-otp-popup/leads-otp-popup.component";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import {
@@ -31,10 +30,7 @@ import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CustomerShareService } from "&app/@shares";
 import { Router } from "@angular/router";
 import { filterProducts } from "&app/@core/utils/filter-products";
-import {
-  dateFormatSlashTodash,
-  getDateFormatString,
-} from "&app/@core/utils/format-date";
+import { getDateFormatString } from "&app/@core/utils/format-date";
 
 @Component({
   selector: "app-leads-viewlead",

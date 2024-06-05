@@ -4,8 +4,9 @@ import { QuoteMngquoteBuyAgentinfoComponent } from "./quote-mngquote-buy-agentin
 import { UserService } from "&app/@core/services/user-service";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyAgentinfoComponent", () => {
   let component: QuoteMngquoteBuyAgentinfoComponent;

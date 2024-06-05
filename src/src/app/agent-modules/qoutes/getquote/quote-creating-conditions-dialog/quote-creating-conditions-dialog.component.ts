@@ -13,7 +13,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { Subject, takeUntil } from "rxjs";
 

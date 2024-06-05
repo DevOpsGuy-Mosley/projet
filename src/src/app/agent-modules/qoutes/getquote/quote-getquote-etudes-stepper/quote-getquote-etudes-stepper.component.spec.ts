@@ -3,11 +3,12 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteGetquoteEtudesStepperComponent } from "./quote-getquote-etudes-stepper.component";
 import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { MatLegacyDialogModule as MatDialogModule, MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { TranslationService } from "&app/@core/utils";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteEtudesStepperComponent", () => {
   let component: QuoteGetquoteEtudesStepperComponent;

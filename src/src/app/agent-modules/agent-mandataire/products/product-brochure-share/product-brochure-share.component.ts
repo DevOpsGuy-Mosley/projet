@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { MessageService } from "primeng/api";
 import {
   SharebrochureParam,
@@ -8,6 +7,7 @@ import {
 } from "../../../models/AgentPoliciesDS";
 import { ProductShare } from "../../../models/commonDS";
 import { BrochureShareServiceService } from "../../../services/brochure-share-service.service";
+import { MatDialogRef } from "@angular/material/dialog";
 @Component({
   selector: "app-product-brochure-share",
   templateUrl: "./product-brochure-share.component.html",
@@ -27,11 +27,7 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
   };
   sharebrochureResp: SharebrochureResp;
 
-  myFormProduct = this.formBuilder.group({
-    txtEmail: new FormControl("", [Validators.required]),
-    txtemailSubject: new FormControl("", [Validators.required]),
-    txtEmailMessage: new FormControl("", [Validators.required]),
-  });
+  myFormProduct:FormGroup
   productShare: ProductShare;
   loading = false;
 
@@ -40,7 +36,9 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
     private brochureShareServiceService: BrochureShareServiceService,
     public dialogRef: MatDialogRef<unknown>,
     private messageService: MessageService,
-  ) {}
+  ) {
+    this. handleForms()
+  }
 
   ngOnInit() {
     this.productShare = this.brochureShareServiceService.getShareProduct();
@@ -90,5 +88,13 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.productShare = {} as ProductShare;
     this.sharebrochureParam = {} as SharebrochureParam;
+  }
+
+  handleForms(){
+    this.myFormProduct = this.formBuilder.group({
+      txtEmail: new FormControl("", [Validators.required]),
+      txtemailSubject: new FormControl("", [Validators.required]),
+      txtEmailMessage: new FormControl("", [Validators.required]),
+    });
   }
 }

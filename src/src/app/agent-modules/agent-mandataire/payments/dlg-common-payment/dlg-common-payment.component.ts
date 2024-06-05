@@ -1,5 +1,4 @@
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
-import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 import { Subject, Subscription, interval } from "rxjs";
@@ -24,6 +23,7 @@ import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { env } from "&env/.env";
 import { environment } from "&env/environment";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 @Component({
   selector: "app-dlg-common-payment",

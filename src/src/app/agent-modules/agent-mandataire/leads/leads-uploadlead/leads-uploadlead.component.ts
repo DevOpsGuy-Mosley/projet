@@ -1,6 +1,5 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { LeadsUploadleadFailurepopupComponent } from "../leads-uploadlead-failurepopup/leads-uploadlead-failurepopup.component";
 import { LeadsUploadleadSuccesspopupComponent } from "../leads-uploadlead-successpopup/leads-uploadlead-successpopup.component";
 import {
@@ -10,6 +9,7 @@ import {
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
+import { MatDialogRef, MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-leads-uploadlead",

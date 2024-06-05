@@ -10,10 +10,6 @@ import { SaveAutoQuoteCalcValuesResp } from "&app/agent-modules/models/NonLifeQu
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { QuoteGetquoteAutoViewquoteComponent } from "../quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-auto-stepper/quote-getquote-auto-stepper.component.ts
-=======
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/qoutes/getquote/quote-getquote-auto-stepper/quote-getquote-auto-stepper.component.ts
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";

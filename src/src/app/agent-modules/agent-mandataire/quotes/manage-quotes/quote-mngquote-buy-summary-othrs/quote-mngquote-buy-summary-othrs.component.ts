@@ -11,12 +11,12 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { QuoteMngquoteBuyRetraiteTermsComponent } from "../quote-mngquote-buy-retraite-terms/quote-mngquote-buy-retraite-terms.component";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 
 import { ProductCode } from "&app/agent-modules/models";
 import { uploadFile } from "&app/@core/utils/upload-file";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-mngquote-buy-summary-othrs",

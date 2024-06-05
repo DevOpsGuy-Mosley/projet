@@ -1,13 +1,7 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/policies/policy-mngpolicy-viewauto-contract/policy-mngpolicy-viewauto-contract.component.ts
-import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
+
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
-=======
-import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/policies/policy-mngpolicy-viewauto-contract/policy-mngpolicy-viewauto-contract.component.ts
 import { PolicyMngpolicyViewautoContModifyComponent } from "../policy-mngpolicy-viewauto-cont-modify/policy-mngpolicy-viewauto-cont-modify.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
@@ -17,6 +11,8 @@ import {
 } from "&app/agent-modules/models/PolicyUpate";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
+import { MatDialog } from "@angular/material/dialog";
+
 
 @Component({
   selector: "app-policy-mngpolicy-viewauto-contract",
@@ -56,18 +52,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
     contratDurationChangeInfo: [],
   };
 
-  formContractInfo = this.formBuilder.group({
-    txtInsurer: new FormControl(""),
-    txtContractNumber: new FormControl(""),
-    txtProductName: new FormControl(""),
-    txtOptionSubscribed: new FormControl(""),
-    txtFormulaAmount: new FormControl(""),
-    txtEffectiveDate: new FormControl(""),
-    txtDurationOfTheContract: new FormControl(""),
-    txtGuarantees: new FormControl(""),
-    txtAssistanceFormula: new FormControl(""),
-    txtVehicleEquivalent: new FormControl(""),
-  });
+  formContractInfo:FormGroup
 
   constructor(
     private dialog: MatDialog,
@@ -76,7 +61,21 @@ export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private currencypipe: CurrencyPipe,
-  ) {}
+  ) {
+    this.formContractInfo = this.formBuilder.group({
+      txtInsurer: new FormControl(""),
+      txtContractNumber: new FormControl(""),
+      txtProductName: new FormControl(""),
+      txtOptionSubscribed: new FormControl(""),
+      txtFormulaAmount: new FormControl(""),
+      txtEffectiveDate: new FormControl(""),
+      txtDurationOfTheContract: new FormControl(""),
+      txtGuarantees: new FormControl(""),
+      txtAssistanceFormula: new FormControl(""),
+      txtVehicleEquivalent: new FormControl(""),
+    });
+  
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     this.profilePolicyResp = changes.profilePolicyResp.currentValue;

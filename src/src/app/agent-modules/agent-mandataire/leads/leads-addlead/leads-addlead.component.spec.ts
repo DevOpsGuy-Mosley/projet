@@ -9,8 +9,9 @@ import { EmailValidatorsService } from "&app/agent-modules/services/email-valida
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
 import { ToastrModule, ToastrService } from "ngx-toastr";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("LeadsAddleadComponent", () => {
   let component: LeadsAddleadComponent;

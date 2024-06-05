@@ -6,8 +6,9 @@ import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-se
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DatePipe } from "@angular/common";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { MatLegacyDialogModule as MatDialogModule } from "@angular/material/legacy-dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MatDialogModule } from "@angular/material/dialog";
+import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyProtectaContinfoComponent", () => {
   let component: QuoteMngquoteBuyProtectaContinfoComponent;

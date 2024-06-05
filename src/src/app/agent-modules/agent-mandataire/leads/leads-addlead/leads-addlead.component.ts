@@ -2,12 +2,6 @@ import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-<<<<<<< HEAD:src/src/app/agent-modules/agent-mandataire/leads/leads-addlead/leads-addlead.component.ts
-import { MatDialogRef } from "@angular/material/dialog";
-import { AddleadInfo, AddleadResp } from "../../../models/LeadsDS";
-import { CustomerServiceService } from "../../../services/customer-service.service";
-import { LeadsserviceService } from "../../../services/leadsservice.service";
-=======
 import { MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { AddleadInfo, AddleadResp } from "../../models/LeadsDS";
 import { CustomerServiceService } from "../../services/customer-service.service";
@@ -24,6 +18,7 @@ import { IndividualConfig, ToastrService } from "ngx-toastr";
 import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 import { filterProducts } from "&app/@core/utils/filter-products";
 import { getDateFormatString } from "&app/@core/utils/format-date";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-leads-addlead",

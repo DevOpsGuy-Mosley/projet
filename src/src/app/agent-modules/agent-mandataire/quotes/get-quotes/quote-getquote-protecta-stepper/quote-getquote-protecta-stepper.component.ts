@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { MatStepper } from "@angular/material/stepper";
 import { MessageService } from "primeng/api";
 import { QuoteGetquoteProtectaSubscriptionComponent } from "../quote-getquote-protecta-subscription/quote-getquote-protecta-subscription.component";
@@ -28,6 +27,7 @@ import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { dateFormat } from "&app/@core/utils/format-date";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-getquote-protecta-stepper",

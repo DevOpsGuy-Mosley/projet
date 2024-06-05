@@ -5,11 +5,6 @@ import { UserService } from "&app/@core/services/user-service";
 import { CustomerShareService } from "&app/@shares";
 import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
 import { DatePipe, CurrencyPipe } from "@angular/common";
-import {
-  MatLegacyDialogRef as MatDialogRef,
-  MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA,
-  MatLegacyDialogModule as MatDialogModule,
-} from "@angular/material/legacy-dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
@@ -31,6 +26,9 @@ import {
   Validators,
 } from "@angular/forms";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
+
+import { it } from "@faker-js/faker";
+import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from "@angular/material/dialog";
 
 describe("QuoteGetquoteApaSubscriptionComponent", () => {
   let component: QuoteGetquoteApaSubscriptionComponent;
