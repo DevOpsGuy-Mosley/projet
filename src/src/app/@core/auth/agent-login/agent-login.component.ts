@@ -103,11 +103,10 @@ export class AgentLoginComponent implements OnInit {
 
   handleRedirectTo() {
     const role = this.permissionManagerService.getRole();
-    console.log("redirect to role", role);
     if (role === Role.ADMIN) {
-      this.router.navigate(["/Agent/Admin/Leads"]);
+      this.router.navigate(["/Admin/Leads"]);
     } else if (role === Role.CHAP_CHAP) {
-      this.router.navigate(["/Agent/Payment/ChapChap"]);
+      this.router.navigate(["/Payment/ChapChap"]);
     }
   }
 
