@@ -2,6 +2,8 @@ import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { AgentAdminComponent } from "./agent-admin.component";
 import { AdminAuthorizeGuard } from "&app/@core/guards/admin-authorize/admin-authorize.guard";
+import { FaqNameListComponent } from "../faq-name-list/faq-name-list.component";
+import { FaqComponent } from "../faq/faq.component";
 
 const routes: Routes = [
   {
@@ -63,6 +65,15 @@ const routes: Routes = [
         path: "Products",
         loadChildren: () =>
           import("../products/products.module").then((m) => m.ProductsModule),
+      },
+      //FAQ
+      {
+        path: "FAQ",
+        component: FaqNameListComponent,
+      },
+      {
+        path: "FAQDetails",
+        component: FaqComponent,
       },
     ],
   },

@@ -30,7 +30,7 @@
       </a> -->
       <a
         mat-list-item
-        routerLink="/Leads"
+        [routerLink]="pathLead.root"
         routerLinkActive="list-item-active"
         hideToggle
         class="inactive">
@@ -45,21 +45,23 @@
             <img
               src="assets/images/menu_cust_zone.svg"
               style="margin-right: 15px" />
-            <a routerLink="/CustomerZone" routerLinkActive="list-item-active">
+            <a
+              [routerLink]="pathCustomeZone.root"
+              routerLinkActive="list-item-active">
               {{ "cust_zone" | translate }}
             </a>
           </mat-panel-title>
         </mat-expansion-panel-header>
         <a
           mat-list-item
-          routerLink="/CustomerZone/Customer"
+          [routerLink]="pathCustomeZone.list"
           routerLinkActive="list-item-active"
           class="inactive">
           {{ "search_cust" | translate }}
         </a>
         <a
           mat-list-item
-          routerLink="/CustomerZone/Queries"
+          [routerLink]="pathCustomeZone.queries"
           routerLinkActive="list-item-active"
           class="inactive">
           {{ "queries" | translate }}

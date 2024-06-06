@@ -107,7 +107,7 @@ export class AgentLoginComponent implements OnInit {
     if (role === Role.ADMIN) {
       this.router.navigate(["/Agent/Admin/Leads"]);
     } else if (role === Role.CHAP_CHAP) {
-      this.router.navigate(["/Agent/Payment/PayAtAgent"]);
+      this.router.navigate(["/Agent/Payment/ChapChap"]);
     }
   }
 

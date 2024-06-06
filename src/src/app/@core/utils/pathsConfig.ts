@@ -1,8 +1,9 @@
 export const AUTHS = "Auth";
 
 const ROOTS_AUTH = "/Auth";
-const ROOTS_DASHBOARD = "Dashboard";
-const ROOTS_ADMIN = "Admin";
+const ROOTS_AGENT = "/Agent";
+const ROOTS_DASHBOARD = `${ROOTS_AGENT}/Dashboard`;
+const ROOTS_ADMIN = `${ROOTS_AGENT}/Admin`;
 const ROOTS_AGENT_CORNER = "AgentCorner";
 const ROOTS_CLAIMS = "Claims";
 const ROOTS_QUOTES = "Quotes";
@@ -28,6 +29,17 @@ export const PATH_AUTH = {
 export const PATH_ANGENT_MODUELES = {
   dashboard: ROOTS_DASHBOARD,
   admin: ROOTS_ADMIN,
+};
+
+export const PATH_LEAD = {
+  root: path(ROOTS_ADMIN, "/Leads"),
+};
+
+export const PATH_CUSTOMER_ZONE = {
+  root: path(ROOTS_ADMIN, "/CustomerZone"),
+  list: path(ROOTS_ADMIN, "/CustomerZone/Customer"),
+  queries: path(ROOTS_ADMIN, "/CustomerZone/Queries"),
+  changeRequests: path(ROOTS_ADMIN, "/CustomerZone/ChangeRequests"),
 };
 
 export const PATH_ANGENT_CORNER = {

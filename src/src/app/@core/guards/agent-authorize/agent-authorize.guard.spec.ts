@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { AgentAuthorizeGuard } from './agent-authorize.guard';
+import { AgentAuthorizeGuard } from "./agent-authorize.guard";
 
-describe('AgentAuthorizeGuard', () => {
+describe("AgentAuthorizeGuard", () => {
   let guard: AgentAuthorizeGuard;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('AgentAuthorizeGuard', () => {
     guard = TestBed.inject(AgentAuthorizeGuard);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(guard).toBeTruthy();
   });
 });
