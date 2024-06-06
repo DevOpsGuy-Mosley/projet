@@ -1282,5 +1282,7 @@
   "SEMESTERLY": "6 Mois",
   "YEARLY": "12 Mois",
   "new_customer": "Nouveau client",
-  "last_customer": "Ancien client"
+  "last_customer": "Ancien client",
+  "chap_chap_simulation": "Réaliser une simulation",
+  "ChapChap": "Réaliser une simulation"
 }
