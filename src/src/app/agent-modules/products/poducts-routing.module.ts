@@ -3,13 +3,18 @@ import { RouterModule, Routes } from "@angular/router";
 import { ProductsComponent } from "./products.component";
 import { ProductBenefitsComponent } from "./product-benefits/product-benefits.component";
 import { ProductBenefitsAzetudesComponent } from "./product-benefits-azetudes/product-benefits-azetudes.component";
+import { PATH_PRODUCT } from "&app/@core/utils";
 
 const routes: Routes = [
   {
     path: "",
     component: ProductsComponent,
     children: [
-      { path: "", redirectTo: "/Products/Brochureware", pathMatch: "full" },
+      {
+        path: "",
+        redirectTo: `${PATH_PRODUCT.brochureware}`,
+        pathMatch: "full",
+      },
       {
         path: "Brochureware",
         loadChildren: () =>

@@ -58,16 +58,7 @@ import { CstmzoneCstmpayatagentComponent } from "./customer-zone/cstmzone-cstmpa
     PaymentsContentsComponent,
     CstmzoneCstmpayatagentComponent,
   ],
-  providers: [
-    CurrencyPipe,
-    UserService,
-    DecimalPipe,
-    CookieService,
-    {
-      provide: MAT_CHIPS_DEFAULT_OPTIONS,
-      useValue: {},
-    },
-  ],
+
   imports: [
     CommonModule,
     CustomMaterialModule,
@@ -92,6 +83,16 @@ import { CstmzoneCstmpayatagentComponent } from "./customer-zone/cstmzone-cstmpa
       },
     }),
     SharedModule,
+  ],
+  providers: [
+    CurrencyPipe,
+    UserService,
+    DecimalPipe,
+    CookieService,
+    {
+      provide: MAT_CHIPS_DEFAULT_OPTIONS,
+      useValue: {},
+    },
   ],
 })
 export class AgentModulesModule {}
