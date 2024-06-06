@@ -1,5 +1,5 @@
 import { UserService } from "&app/@core/services/user-service";
-import { PATH_CUSTOMER } from "&app/@core/utils";
+import { PATH_CUSTOMER_ZONE } from "&app/@core/utils";
 import { QuotecustomerquryData, UserModule } from "&app/@shares";
 import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
@@ -117,7 +117,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     this.queryService.SubmitQuery(data).subscribe(async (data) => {
       this.submitaQueryResp = data;
       if (this.submitaQueryResp.apiStatus) {
-        this.route.navigate([PATH_CUSTOMER.queries]);
+        this.route.navigate([PATH_CUSTOMER_ZONE.queries]);
         this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
       }
     });

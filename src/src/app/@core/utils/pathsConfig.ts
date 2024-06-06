@@ -3,12 +3,13 @@ export const AUTHS = "Auth";
 const ROOTS_AUTH = "/Auth";
 const ROOTS_AGENT = "/Agent";
 const ROOTS_DASHBOARD = `${ROOTS_AGENT}/Dashboard`;
-const ROOTS_ADMIN = `${ROOTS_AGENT}/Admin`;
+const ROOTS_ADMIN = `/Admin`;
+const ROOTS_PAYMENT = "/Payment";
 const ROOTS_AGENT_CORNER = "AgentCorner";
 const ROOTS_CLAIMS = "Claims";
-const ROOTS_QUOTES = "Quotes";
-const ROOTS_POLICIES = "Policies";
 const ROOTS_CUSTOMER = "CustomerZone";
+const ROOTS_QUOTES = `${ROOTS_ADMIN}/Quotes`;
+const ROOTS_POLICIES = `${ROOTS_ADMIN}/Policies`;
 
 export function dynamicPath(root = "Dashboard") {
   const lang = localStorage.getItem("lang") || "fr";
@@ -35,25 +36,38 @@ export const PATH_LEAD = {
   root: path(ROOTS_ADMIN, "/Leads"),
 };
 
-export const PATH_CUSTOMER_ZONE = {
-  root: path(ROOTS_ADMIN, "/CustomerZone"),
-  list: path(ROOTS_ADMIN, "/CustomerZone/Customer"),
-  queries: path(ROOTS_ADMIN, "/CustomerZone/Queries"),
-  changeRequests: path(ROOTS_ADMIN, "/CustomerZone/ChangeRequests"),
-};
-
-export const PATH_ANGENT_CORNER = {
-  connectionRequest: path(ROOTS_AGENT_CORNER, "/ConnectionRequest"),
-  paymentCollection: path(ROOTS_AGENT_CORNER, "/PaymentCollection"),
-  manageNotifications: path(ROOTS_AGENT_CORNER, "/ManageNotifications"),
-  customerMeetings: path(ROOTS_AGENT_CORNER, "/CustomerMeetings"),
-};
-
-export const PATH_CLAIMS = {
-  root: ROOTS_CLAIMS,
-  manageClaimsView: path(ROOTS_CLAIMS, "/ManageClaimsView"),
-  manageClaimsViewModify: path(ROOTS_CLAIMS, "/ManageClaimsViewModify"),
-  manageClaims: path(ROOTS_CLAIMS, "/ManageClaims"),
+export const PATH_PRODUCT = {
+  root: path(ROOTS_ADMIN, "/Products"),
+  brochureware: path(ROOTS_ADMIN, "/Products/Brochureware"),
+  productBenefits: path(ROOTS_ADMIN, "/Products/product-benefits"),
+  productBenefitsAzetudes: path(
+    ROOTS_ADMIN,
+    "/Products/product-benefits-azetudes",
+  ),
+  productBrochureViewAzetudes: path(
+    ROOTS_ADMIN,
+    "/Products/Brochureware/product-brochure-view-azetudes",
+  ),
+  productBrochureViewAzSolidas: path(
+    ROOTS_ADMIN,
+    "/Products/Brochureware/product-brochure-view-azsolidas",
+  ),
+  productBrochureViewAzRetraite: path(
+    ROOTS_ADMIN,
+    "/Products/Brochureware/product-brochure-view-azretraite",
+  ),
+  productBrochureViewAzApa: path(
+    ROOTS_ADMIN,
+    "/Products/Brochureware/product-brochure-view-azapa",
+  ),
+  productBrochureViewAzProtecta: path(
+    ROOTS_ADMIN,
+    "/Products/Brochureware/product-brochure-view-azprotecta",
+  ),
+  productBrochureViewAzAuto: path(
+    ROOTS_ADMIN,
+    "/Products/Brochureware/product-brochure-view-azauto",
+  ),
 };
 
 export const PATH_QUOTES = {
@@ -96,6 +110,13 @@ export const PATH_QUOTES = {
     path(ROOTS_QUOTES, `/ManageQuotes/ViewMotor/${quoteId}`),
 };
 
+export const PATH_CUSTOMER_ZONE = {
+  root: path(ROOTS_ADMIN, "/CustomerZone"),
+  list: path(ROOTS_ADMIN, "/CustomerZone/Customer"),
+  queries: path(ROOTS_ADMIN, "/CustomerZone/Queries"),
+  changeRequests: path(ROOTS_ADMIN, "/CustomerZone/ChangeRequests"),
+};
+
 export const PATH_PLOLICIES = {
   root: ROOTS_POLICIES,
   managePolicyInitiateClaimLife: path(
@@ -111,6 +132,7 @@ export const PATH_PLOLICIES = {
     ROOTS_POLICIES,
     "/ManagePolicyInitiateClaimAuto",
   ),
+  generateDocuments: path(ROOTS_POLICIES, "/GenerateDocuments"),
   managePolicyViewLife: (contratNumber: string) =>
     path(ROOTS_POLICIES, `/ManagePolicyViewLife/${contratNumber}`),
   managePolicyViewAPA: (contratNumber: string) =>
@@ -119,9 +141,26 @@ export const PATH_PLOLICIES = {
     path(ROOTS_POLICIES, `/ManagePolicyViewAuto/${contratNumber}`),
 };
 
-export const PATH_CUSTOMER = {
-  root: ROOTS_CUSTOMER,
-  customerList: path(ROOTS_CUSTOMER, "/Customer"),
-  queries: path(ROOTS_CUSTOMER, "/Queries"),
-  changeRequests: path(ROOTS_CLAIMS, "/ChangeRequests"),
+export const PATH_FAQ = {
+  root: `${ROOTS_ADMIN}/FAQ`,
+  FAQDetails: `${ROOTS_ADMIN}/FAQDetails`,
+};
+
+export const PATH_ANGENT_CORNER = {
+  connectionRequest: path(ROOTS_AGENT_CORNER, "/ConnectionRequest"),
+  paymentCollection: path(ROOTS_AGENT_CORNER, "/PaymentCollection"),
+  manageNotifications: path(ROOTS_AGENT_CORNER, "/ManageNotifications"),
+  customerMeetings: path(ROOTS_AGENT_CORNER, "/CustomerMeetings"),
+};
+
+export const PATH_CLAIMS = {
+  root: ROOTS_CLAIMS,
+  manageClaimsView: path(ROOTS_CLAIMS, "/ManageClaimsView"),
+  manageClaimsViewModify: path(ROOTS_CLAIMS, "/ManageClaimsViewModify"),
+  manageClaims: path(ROOTS_CLAIMS, "/ManageClaims"),
+};
+
+export const PATH_CHAP_CHAP = {
+  root: ROOTS_PAYMENT,
+  realise: path(ROOTS_PAYMENT, "/ChapChap"),
 };
