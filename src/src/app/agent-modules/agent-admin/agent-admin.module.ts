@@ -3,9 +3,22 @@ import { CommonModule } from "@angular/common";
 
 import { AgentAdminRoutingModule } from "./agent-admin-routing.module";
 import { AgentAdminComponent } from "./agent-admin.component";
+import { HttpLoaderFactory } from "&app/app.module";
+import { HttpClient } from "@angular/common/http";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 
 @NgModule({
   declarations: [AgentAdminComponent],
-  imports: [CommonModule, AgentAdminRoutingModule],
+  imports: [
+    CommonModule,
+    AgentAdminRoutingModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient],
+      },
+    }),
+  ],
 })
 export class AgentAdminModule {}
