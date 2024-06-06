@@ -521,7 +521,8 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       [ProductCode.AZ_ASSURE_PROTECT]: () => this.viewProtectaQuotes(),
       [ProductCode.AZ_ASSUR_APA]: () => this.aPAQuoteView(),
       [ProductCode.AZ_ASSUR_AUTO]: () => this.autoQuoteView(),
-      [ProductCode.AZ_ASSUR_MOTOR]: () => this.motorQuoteView(),
+      [ProductCode.AZ_ASSUR_MOTOR]: () =>
+        this.navigateToProductViewByParams(quoteDetailsList),
     };
 
     const productFunction = productCodeToFunction[productCode];
@@ -563,6 +564,30 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     }
   }
 
+  navigateToProductViewByParams({
+    quoteID,
+    customerID,
+    productCode,
+  }: {
+    quoteID: number;
+    customerID: number;
+    productCode: number;
+  }) {
+    const productCodeToPath: { [key: number]: string } = {
+      [ProductCode.AZ_ASSUR_RETRAITE]: PATH_QUOTES.manageQuotesViewRetraite,
+      [ProductCode.AZ_ASSUR_SOLIDAS]: PATH_QUOTES.manageQuotesViewSolidas,
+      [ProductCode.AZ_ASSUR_ETUDES]: PATH_QUOTES.manageQuotesViewEtudes,
+      [ProductCode.AZ_ASSUR_MOTOR]: PATH_QUOTES.manageQuotesViewMotor(
+        quoteID.toString(),
+      ),
+    };
+
+    const path = productCodeToPath[productCode];
+    if (path) {
+      this.router.navigate([path, { customerId: customerID }]);
+    }
+  }
+
   viewProtectaQuotes() {
     this.quoteservice
       .viewProtectaQuotes(this.viewLifeQuotesReq)
@@ -595,14 +620,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
           this.router.navigate([PATH_QUOTES.manageQuotesViewAuto]);
         }
       });
-  }
-
-  motorQuoteView() {
-    const { customerid: customerId, quoteid } = this.viewLifeQuotesReq;
-    this.router.navigate([
-      PATH_QUOTES.manageQuotesViewMotor(quoteid),
-      { customerId },
-    ]);
   }
 
   onConclude(quoteid: number) {

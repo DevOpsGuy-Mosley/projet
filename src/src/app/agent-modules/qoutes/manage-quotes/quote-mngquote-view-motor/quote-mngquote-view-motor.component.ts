@@ -161,6 +161,7 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
       .subscribe({
         next: (data) => {
           this.viewMotorcycleQuoteResp = data;
+          console.log("viewMotorcycleQuoteResp", this.viewMotorcycleQuoteResp);
           if (this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj) {
             this.totalAmount =
               this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj.totalPayPremium;
