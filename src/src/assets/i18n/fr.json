@@ -1284,5 +1284,15 @@
   "new_customer": "Nouveau client",
   "last_customer": "Ancien client",
   "chap_chap_simulation": "Réaliser une simulation",
-  "ChapChap": "Réaliser une simulation"
+  "ChapChap": "Réaliser une simulation",
+  "cubicCapacity_C51_99": "51 à 99",
+  "cubicCapacity_C100_175": "100 à 175",
+  "cubicCapacity_C176_350": "176 à 350",
+  "cubicCapacity_CPLUS350": "Plus de 350",
+  "fullname": "Nom et prenom du propriétaire",
+  "owner_contact": "Conatct téléphonique du propriétaire",
+  "upload_card_or_vignette": "Télécharger carte grise/vignette",
+  "calculate": "Calculer",
+  "premium_TTC": "Prime TTC",
+  "payment_number": "Numéro de téléphone pour le paiement"
 }

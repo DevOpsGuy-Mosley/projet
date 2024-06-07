@@ -1,0 +1,155 @@
+<div class="subscription-forms-content">
+  <div class="row mb-5 flex-fill">
+    <mat-radio-group
+      class="d-flex justify-content-start m-2 gap-5"
+      (change)="onChange($event)">
+      <mat-radio-button class="radio-option" value="1" checked="true">
+        {{ "auto_qtn" | translate }}
+      </mat-radio-button>
+      <mat-radio-button class="radio-option" value="2">
+        {{ "wheel_qtn" | translate }}
+      </mat-radio-button>
+    </mat-radio-group>
+  </div>
+  <form [formGroup]="chapChapForms">
+    <div class="form-group-field flex m-0 flex-fill flex-fill gap-5">
+      <div class="row form-group flex-fill mb-4">
+        <mat-form-field
+          class="col-lg-3"
+          appearance="fill"
+          formGroupName="subscriptionForms">
+          <mat-label>{{ "cub_cap" | translate }}</mat-label>
+
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="cubcapFormControl">
+            <mat-option
+              class="list_style"
+              *ngFor="
+                let cubicCapacity of cubicCapacities;
+                trackBy: handleTrackBy
+              "
+              [value]="cubicCapacity.value"
+              >{{ cubicCapacity.label | translate }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-3"
+          appearance="fill"
+          formGroupName="subscriptionForms">
+          <mat-label>{{ "cont_length" | translate }}</mat-label>
+
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="contractDuration">
+            <mat-option
+              class="list_style"
+              *ngFor="
+                let contractDuration of contractDurations;
+                trackBy: handleTrackBy
+              "
+              [value]="contractDuration.value">
+              <span>{{ contractDuration.type }} </span>
+              <span>{{ contractDuration.label | translate }}</span>
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-3"
+          appearance="fill"
+          formGroupName="subscriptionForms">
+          <mat-label>{{ "rgstrn_no" | translate }}</mat-label>
+          <input
+            matInput
+            type="text"
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="registrationNumber" />
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-3"
+          appearance="fill"
+          formGroupName="subscriptionForms">
+          <mat-label>{{ "efft_date" | translate }}</mat-label>
+          <input
+            matInput
+            (click)="pickerdob3.open()"
+            autocomplete="off"
+            [matDatepicker]="pickerdob3"
+            formControlName="effDate" />
+          <mat-datepicker-toggle matSuffix [for]="pickerdob3">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdob3></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="row flex-fill my-3" style="background-color: transparent">
+        <mat-form-field
+          class="col-lg-3"
+          appearance="fill"
+          formGroupName="subscriptionForms">
+          <mat-label>{{ "fullname" | translate }}</mat-label>
+          <input
+            matInput
+            type="text"
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="fullname" />
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-3"
+          appearance="fill"
+          formGroupName="subscriptionForms">
+          <mat-label>{{ "owner_contact" | translate }}</mat-label>
+          <input
+            matInput
+            type="text"
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="ownerContact" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="col-lg-3">
+          <mat-label>{{ "upload_card_or_vignette" | translate }}</mat-label>
+          <input matInput [value]="filename" readonly />
+          <button mat-button matSuffix (click)="fileInput.click()">
+            <img src="assets/images/upload.svg" />
+          </button>
+          <input
+            type="file"
+            accept=".jng, .jpeg, .jpg, .pdf"
+            #fileInput
+            (change)="inpFileChange($event)"
+            hidden />
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-lg-3"
+          appearance="fill"
+          formGroupName="subscriptionForms">
+          <mat-label>{{ "num" | translate }}</mat-label>
+          <input
+            matInput
+            type="text"
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="licenseNumber" />
+        </mat-form-field>
+      </div>
+
+      <div class="row forms-group-button m-0 flex-fill justify-content-end">
+        <button
+          [disabled]="chapChapForms?.get('subscriptionForms')?.invalid"
+          mat-flat-button
+          class="nextbtn col-md-1"
+          style="margin-top: 5%"
+          (click)="onSubmit()">
+          {{ "calculate" | translate }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

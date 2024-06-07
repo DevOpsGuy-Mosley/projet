@@ -1,16 +1,42 @@
 import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { CommonModule, CurrencyPipe, DecimalPipe } from "@angular/common";
 import { ChapChapPaymentRoutingModule } from "./chap-chap-payment-routing.module";
 import { ChapChapPaymentComponent } from "./chap-chap-payment.component";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { HttpLoaderFactory } from "&app/app.module";
 import { HttpClient } from "@angular/common/http";
-
+import { ReactiveFormsModule } from "@angular/forms";
+import { MatDialogModule } from "@angular/material/dialog";
+import { CustomMaterialModule } from "&app/@shares";
+import { ThousandsSeparatorModule } from "&app/@core/directives";
+import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { TranslationService } from "&app/@core/utils";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
+import { SubscriptionFormsContentComponent } from "./subscription-forms-content/subscription-forms-content.component";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
+import { MatInputModule } from "@angular/material/input";
+import { PaymentFormsContentComponent } from "./payment-forms-content/payment-forms-content.component";
+import { MatDividerModule } from "@angular/material/divider";
+import { MatChipsModule } from "@angular/material/chips";
 @NgModule({
-  declarations: [ChapChapPaymentComponent],
+  declarations: [
+    ChapChapPaymentComponent,
+    SubscriptionFormsContentComponent,
+    PaymentFormsContentComponent,
+  ],
   imports: [
     CommonModule,
     ChapChapPaymentRoutingModule,
+    ReactiveFormsModule,
+    ThousandsSeparatorModule,
+    CustomMaterialModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatInputModule,
+    MatChipsModule,
+    MatDialogModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -18,6 +44,13 @@ import { HttpClient } from "@angular/common/http";
         deps: [HttpClient],
       },
     }),
+  ],
+  providers: [
+    TranslationService,
+    ValidateDateOfBirthService,
+    CurrencyPipe,
+    DecimalPipe,
+    { provide: MAT_DATE_LOCALE, useValue: "fr" },
   ],
 })
 export class ChapChapPaymentModule {}

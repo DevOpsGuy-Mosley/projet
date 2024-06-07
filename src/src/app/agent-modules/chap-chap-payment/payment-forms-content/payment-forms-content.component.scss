@@ -1,0 +1,97 @@
+.payment-forms-content {
+  form {
+    .agreement-content {
+      section {
+        .mat-checkbox {
+          font-family: "AllianzNeo-Light";
+          a {
+            .terms {
+              color: #017d8c;
+            }
+          }
+        }
+      }
+    }
+
+    .row {
+      .section {
+        @media (max-width: 1370px) {
+          .mat-checkbox {
+            display: block;
+            margin-bottom: 2em;
+            font-size: medium;
+          }
+        }
+        ::ng-deep {
+          .mat-checkbox-checked.mat-accent .mat-checkbox-background,
+          .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+            background-color: #017d8c;
+          }
+        }
+      }
+    }
+
+    .forms-group-button {
+      .submited {
+        background-color: #017d8c;
+        color: white;
+        font-family: "AllianzNeo-Light";
+        height: 33px !important;
+        font-size: 12px;
+      }
+    }
+
+    .payment-content {
+      .payment-methode-container {
+        .mat-chip-list {
+          @media (max-width: 1070px) {
+            display: grid;
+            height: 50%;
+            gap: 10px;
+            .mat-chip {
+              margin: 2rem !important;
+              height: 20% !important;
+            }
+          }
+          .mat-chip {
+            background-color: #fff;
+            height: 30%;
+            width: 10%;
+            margin: 1rem;
+            img {
+              clip-path: circle(45%);
+            }
+          }
+
+          .mastercard-content,
+          .visa-content {
+            .col-md-2 {
+              background-color: #fff;
+              height: 40% !important;
+              width: 75% !important ;
+            }
+          }
+          .visa-content {
+            margin-left: 2em;
+            margin-right: 2em;
+          }
+        }
+      }
+    }
+    ::ng-deep {
+      .mat-form-field-appearance-fill .mat-form-field-flex {
+        border-radius: 4px 4px 0 0 !important;
+        background-color: transparent;
+        padding: 0.75em 0.75em 0 0 !important;
+      }
+    }
+  }
+  .prime-ttc-content {
+    .mont-ttc {
+      font-weight: 700;
+      font-size: 24px;
+      font-family: "AllianzNeo-Bold";
+      color: #017d8c;
+    }
+  }
+}

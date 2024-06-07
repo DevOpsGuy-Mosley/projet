@@ -1,1 +1,20 @@
-<p>chap-chap-payment works!</p>
+<div class="chap-chap-body container-fluid mt-5">
+  <form class="form-container row" id="regForm" [formGroup]="chapChapForms">
+    <mat-horizontal-stepper linear #stepper class="form-stepper-container">
+      <mat-step formGroupName="subscriptionForms">
+        <ng-template matStepLabel>{{ "Sub_modl" | translate }}</ng-template>
+        <app-subscription-forms-content
+          [chapChapForms]="chapChapForms"
+          (aftersubmit)="aftersubmit($event)"></app-subscription-forms-content>
+      </mat-step>
+
+      <mat-step
+        formGroupName="paymentForms"
+        label="{{ 'payment' | translate }}">
+        <app-payment-forms-content
+          [isSubmited]="isSubmited"
+          [chapChapForms]="chapChapForms"></app-payment-forms-content>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
+</div>

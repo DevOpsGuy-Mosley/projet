@@ -1,0 +1,100 @@
+.subscription-forms-content {
+  font-family: "AllianzNeo-Light";
+  .row {
+    mat-radio-group {
+      .radio-option {
+        margin-top: 1em;
+        margin-bottom: 1em;
+        font-weight: 700 !important;
+        font-size: 16px;
+        font-family: "AllianzNeo-Bold";
+        color: #000000;
+      }
+    }
+  }
+  form {
+    .container {
+      .forms-group-button {
+        .nextbtn {
+          background-color: #017d8c;
+          color: white;
+          font-family: "AllianzNeo-Light";
+          height: 33px !important;
+          font-size: 12px;
+        }
+        .previousbtnview {
+          background-color: #017d8c;
+          color: white;
+          font-family: "AllianzNeo-Light";
+          height: 33px !important;
+          font-size: 12px;
+          margin-right: 1.5em;
+        }
+      }
+    }
+  }
+  ::ng-deep {
+    .mat-form-field-appearance-fill .mat-form-field-flex {
+      border-radius: 4px 4px 0 0 !important;
+      background-color: transparent;
+      padding: 0.75em 0.75em 0 0 !important;
+    }
+
+    .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+      border-color: #017d8c;
+    }
+
+    .mat-radio-button.mat-accent .mat-radio-inner-circle,
+    .mat-radio-button.mat-accent
+      .mat-radio-ripple
+      .mat-ripple-element:not(.mat-radio-persistent-ripple),
+    .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+    .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+      background-color: #017d8c;
+    }
+
+    .mat-step-header .mat-step-icon-selected,
+    .mat-step-header .mat-step-icon-state-done,
+    .mat-step-header .mat-step-icon-state-edit {
+      background-color: #017d8c;
+      color: #fff;
+    }
+    .mat-step-icon {
+      border-radius: 0% !important;
+      height: 24px;
+      width: 24px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .mat-step-text-label {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      color: #017d8c;
+    }
+    .mat-stepper-vertical,
+    .mat-stepper-horizontal {
+      font-family: "AllianzNeo-Semibold" !important;
+      font-size: 14px !important;
+    }
+    .mat-drawer-container {
+      background-color: transparent;
+      color: rgba(0, 0, 0, 0.87);
+    }
+  }
+}
+
+.nextbtn {
+  background-color: #017d8c;
+  color: white;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+}
+.previousbtnview {
+  background-color: #017d8c;
+  color: white;
+  font-family: "AllianzNeo-Light";
+  height: 33px !important;
+  font-size: 12px;
+  margin-right: 1.5em;
+}

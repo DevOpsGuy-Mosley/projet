@@ -1,0 +1,135 @@
+<div class="payment-forms-content flex gap-5">
+  <div class="prime-ttc-content">
+    <h5 class="header">{{ "premium_TTC" | translate }}</h5>
+    <p class="mont-ttc">
+      {{ formateNumbeService.handleFormateCurrentNumber(9000) }}
+    </p>
+  </div>
+  <form [formGroup]="chapChapForms">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <h5 class="header mb-3">{{ "gurant_incld" | translate }}</h5>
+      <section class="section">
+        <mat-checkbox
+          [checked]="true"
+          class="mat-checkbox col-lg-3"
+          [disabled]="true"
+          >{{ "public_liability" | translate }}</mat-checkbox
+        >
+
+        <mat-checkbox
+          [checked]="true"
+          class="mat-checkbox col-lg-3"
+          [disabled]="true"
+          >{{ "def_appeal" | translate }}</mat-checkbox
+        >
+      </section>
+    </div>
+
+    <div
+      class="row my-5 flex-fill agreement-content"
+      formGroupName="paymentForms">
+      <h5 class="header mb-3">{{ "Condition génrale" | translate }}</h5>
+      <section
+        class="section m-0 flex-fill"
+        style="background-color: transparent"
+        formGroupName="paymentForms">
+        <mat-checkbox
+          [checked]="true"
+          [disabled]="true"
+          class="mat-checkbox col-lg-3"
+          appearance="fill"
+          formControlName="chkAcceptCorrectInfo"
+          (change)="chkaccept(checkaccept.checked)">
+          {{ "hv_prvd" | translate
+          }}<a (click)="linkCorrectInfo()"
+            ><u class="terms"> {{ "correct_info" | translate }}</u></a
+          >
+        </mat-checkbox>
+
+        <mat-checkbox
+          [checked]="true"
+          [disabled]="true"
+          class="mat-checkbox col-lg-3"
+          #checkaccept
+          formControlName="accptFormControl"
+          (change)="chkaccept(checkaccept.checked)">
+          {{ "acpt_trms" | translate
+          }}<a (click)="linkTerms()"
+            ><u class="terms"> {{ "terms" | translate }}</u></a
+          >
+        </mat-checkbox>
+      </section>
+    </div>
+
+    <mat-divider class="my-5"></mat-divider>
+
+    <div class="payment-content">
+      <h5 class="header">{{ "Payment" | translate }}</h5>
+      <div class="row mt-3 flex-fill payment-methode-container">
+        <mat-chip-list class="mat-chip-list gap-5" aria-label="Fish selection">
+          <mat-chip
+            (click)="paymentMethodeSelected('ORANGE')"
+            class="col-md-12 col-lg-3 mat-chip d-flex justify-content-center chip-orange">
+            <img
+              height="80"
+              width="80"
+              src="assets/images/orange_money.png"
+              alt="Orange money" />
+          </mat-chip>
+
+          <mat-chip
+            (click)="paymentMethodeSelected('MOOV')"
+            class="col-md-12 col-lg-3 d-flex justify-content-center chip-moov">
+            <img
+              height="80"
+              width="80"
+              src="assets/images/moov_money.png"
+              alt="Moov money" />
+          </mat-chip>
+          <mat-chip
+            (click)="paymentMethodeSelected('MTN')"
+            class="col-lg-3 d-flex justify-content-center chip-mtn">
+            <img
+              height="80"
+              width="80"
+              src="assets/images/mtn_money.png"
+              alt="Mtn money" />
+          </mat-chip>
+
+          <mat-chip
+            (click)="paymentMethodeSelected('WAVE')"
+            class="col-lg-3 d-flex justify-content-center chip-wave">
+            <img
+              height="90"
+              width="90"
+              src="assets/images/wave_money.png"
+              alt="Wave" />
+          </mat-chip>
+        </mat-chip-list>
+      </div>
+    </div>
+    <div class="row form-group flex-fill mt-4">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        formGroupName="subscriptionForms">
+        <mat-label>{{ "payment_number" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="paymentNumber" />
+      </mat-form-field>
+    </div>
+    <div class="row forms-group-button m-0 flex-fill justify-content-end">
+      <button
+        [disabled]="chapChapForms?.get('subscriptionForms')?.invalid"
+        mat-flat-button
+        class="submited col-md-1"
+        style="margin-top: 5%"
+        (click)="onSubmitPayment()">
+        {{ "btn_pay" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

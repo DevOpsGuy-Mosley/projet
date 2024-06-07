@@ -1,13 +1,58 @@
 import { TranslationService } from "&app/@core/utils";
-import { Component } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatStepper } from "@angular/material/stepper";
 
 @Component({
   selector: "app-chap-chap-payment",
   templateUrl: "./chap-chap-payment.component.html",
   styleUrls: ["./chap-chap-payment.component.scss"],
 })
-export class ChapChapPaymentComponent {
-  constructor(private translationService: TranslationService) {
+export class ChapChapPaymentComponent implements OnInit {
+  @ViewChild("stepper") myStepper: MatStepper;
+
+  isSubmited = false;
+  chapChapForms: FormGroup;
+
+  constructor(
+    private translationService: TranslationService,
+    private fb: FormBuilder,
+  ) {
     this.translationService.handleTranslation();
+  }
+  ngOnInit() {
+    this.handleFormGroup();
+  }
+
+  aftersubmit(isSuccefullSubmited: any) {
+    if (isSuccefullSubmited) {
+      setTimeout(() => {
+        this.isSubmited = true;
+        this.myStepper.selectedIndex = 1;
+      }, 1);
+    } else {
+      this.isSubmited = false;
+      this.myStepper.selectedIndex = 0;
+    }
+  }
+
+  handleFormGroup() {
+    this.chapChapForms = this.fb.group({
+      subscriptionForms: this.fb.group({
+        cubcapFormControl: [""],
+        contractDuration: [""],
+        registrationNumber: [""],
+        effDate: [""],
+        fullname: [""],
+        upload: [""],
+        ownerContact: [""],
+        licenseNumber: [""],
+      }),
+
+      paymentForms: this.fb.group({
+        accptFormControl: ["", Validators.required],
+        chkAcceptCorrectInfo: ["", Validators.required],
+      }),
+    });
   }
 }

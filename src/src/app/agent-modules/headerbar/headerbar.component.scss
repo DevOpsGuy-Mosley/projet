@@ -50,6 +50,9 @@
 }
 
 .breadcrumb {
+  @media (max-width: 480px) {
+    visibility: hidden;
+  }
   ::ng-deep {
     .p-component {
       font-family: AllianzNeo-Bold !important;
