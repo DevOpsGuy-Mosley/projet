@@ -1296,10 +1296,13 @@
   "cubicCapacity_C100_175": "100 to 175",
   "cubicCapacity_C176_350": "176 to 350",
   "cubicCapacity_CPLUS350": "Over 350",
-  "fullname": "Name and surname of owner",
+  "owners_fullname": "Owner's full name",
   "owner_contact": "Owner's telephone contact",
   "upload_card_or_vignette": "Download grey card/vignette",
   "calculate": "Calculate",
   "premium_TTC": "Primuim TTC",
-  "payment_number": "Payment phone number"
+  "payment_number": "Payment phone number",
+  "General_conditions": "General conditions",
+  "chap_chap_auto_motoh_header": "\"Chap-Chap\" 2/3 Wheels",
+  "souscription": "Souscriptions"
 }

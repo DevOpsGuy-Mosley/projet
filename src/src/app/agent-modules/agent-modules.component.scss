@@ -1,24 +1,38 @@
-:host {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-mat-sidenav-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-mat-sidenav {
-  width: 19em;
-  background: #017d8c;
-}
-mat-sidenav-container {
-  min-height: 100vh;
-  .content {
-    min-height: 90vh !important;
-  }
-  .footer {
-    align-items: end;
-    background-color: #fafafa;
+.agent-module-container {
+  .mat-sidenav-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    .mat-sidenav {
+      width: 19em;
+      background: #017d8c;
+      position: fixed;
+    }
+    .mat-sidenav-content {
+      box-sizing: content-box;
+      .header {
+        background-color: #017d8c;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        z-index: 0.99999999999;
+
+        @media (min-width: 800px) {
+          width: 80%;
+        }
+
+        @media (min-width: 1330px) {
+          width: 90%;
+        }
+      }
+
+      .footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        max-height: 20%;
+        align-items: end;
+      }
+    }
   }
 }

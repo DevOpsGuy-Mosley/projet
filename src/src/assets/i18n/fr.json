@@ -1289,10 +1289,13 @@
   "cubicCapacity_C100_175": "100 à 175",
   "cubicCapacity_C176_350": "176 à 350",
   "cubicCapacity_CPLUS350": "Plus de 350",
-  "fullname": "Nom et prenom du propriétaire",
-  "owner_contact": "Conatct téléphonique du propriétaire",
+  "owners_fullname": "Nom et prénom du propriétaire",
+  "owner_contact": "Contact téléphonique du propriétaire",
   "upload_card_or_vignette": "Télécharger carte grise/vignette",
   "calculate": "Calculer",
   "premium_TTC": "Prime TTC",
-  "payment_number": "Numéro de téléphone pour le paiement"
+  "payment_number": "Numéro de téléphone pour le paiement",
+  "General_conditions": "Conditions générales",
+  "chap_chap_auto_motoh_header": "\"Chap-Chap\" 2/3 Roues",
+  "souscription": "Souscriptions"
 }
