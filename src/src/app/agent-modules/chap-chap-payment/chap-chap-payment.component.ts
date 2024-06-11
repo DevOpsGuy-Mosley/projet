@@ -52,6 +52,10 @@ export class ChapChapPaymentComponent implements OnInit {
       paymentForms: this.fb.group({
         accptFormControl: ["", Validators.required],
         chkAcceptCorrectInfo: ["", Validators.required],
+        paymentNumber: [
+          "",
+          [Validators.required, Validators.pattern("[0-9]\\d{9}")],
+        ],
       }),
     });
   }

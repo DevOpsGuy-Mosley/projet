@@ -19,6 +19,8 @@ import { MatInputModule } from "@angular/material/input";
 import { PaymentFormsContentComponent } from "./payment-forms-content/payment-forms-content.component";
 import { MatDividerModule } from "@angular/material/divider";
 import { MatChipsModule } from "@angular/material/chips";
+import { CdkAccordionModule } from "@angular/cdk/accordion";
+
 @NgModule({
   declarations: [
     ChapChapPaymentComponent,
@@ -36,6 +38,7 @@ import { MatChipsModule } from "@angular/material/chips";
     MatIconModule,
     MatInputModule,
     MatChipsModule,
+    CdkAccordionModule,
     MatDialogModule,
     TranslateModule.forRoot({
       loader: {
