@@ -14,6 +14,24 @@ export class PaymentFormsContentComponent {
   @Input() chapChapForms: FormGroup;
   @Input() isSubmited: boolean;
 
+  items = [
+    {
+      label: "gurant_incld",
+      itemValues: {
+        firstValue: "public_liability",
+        secondValue: "def_appeal",
+      },
+    },
+    {
+      label: "General_conditions",
+      itemValues: {
+        firstValue: "public_liability",
+        secondValue: "def_appeal",
+      },
+    },
+  ];
+  expandedIndex = 0;
+
   constructor(
     public formateNumbeService: FormateNumbeService,
     private dialog: MatDialog,
@@ -29,6 +47,21 @@ export class PaymentFormsContentComponent {
 
   linkTerms() {
     this.dialog.open(QuoteMngquoteBuyAutoTermsComponent);
+  }
+
+  get paymentNumberErrors() {
+    const field = this.chapChapForms.get("paymentNumber");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field?.errors?.["pattern"]) {
+        return "phone_number_warning";
+      }
+    } else if (field?.errors && (!field.touched || !field.dirty)) {
+      return "phone_number_warning";
+    }
+    return;
   }
 
   paymentMethodeSelected(value: string) {}

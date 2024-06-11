@@ -3,9 +3,10 @@
     .agreement-content {
       section {
         .mat-checkbox {
-          font-family: "AllianzNeo-Light";
+          font-family: "AllianzNeo-Semibold" !important;
           a {
             .terms {
+              font-family: "AllianzNeo-Semibold" !important;
               color: #017d8c;
             }
           }
@@ -13,7 +14,53 @@
       }
     }
 
-    .row {
+    .small-screen {
+      .accordion {
+        .accordion-item {
+          border: #fff;
+          .accordion-item-header {
+            span {
+              color: #017d8c;
+            }
+          }
+          .accordion-item-body {
+            section {
+              .mat-checkbox {
+                font-family: "AllianzNeo-Semibold" !important;
+                a {
+                  .terms {
+                    font-family: "AllianzNeo-Semibold" !important;
+                    color: #017d8c;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .large-screen {
+      .section-gorup {
+        .section {
+          @media (max-width: 1370px) {
+            .mat-checkbox {
+              display: block !important;
+              margin-bottom: 2em;
+              font-size: medium;
+            }
+          }
+          ::ng-deep {
+            .mat-checkbox-checked.mat-accent .mat-checkbox-background,
+            .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+              background-color: #017d8c;
+            }
+          }
+        }
+      }
+    }
+
+    .section-gorup {
       .section {
         @media (max-width: 1370px) {
           .mat-checkbox {
@@ -38,6 +85,9 @@
         font-family: "AllianzNeo-Light";
         height: 33px !important;
         font-size: 12px;
+        @media (max-width: 992px) {
+          margin-top: 25% !important;
+        }
       }
     }
 
@@ -50,7 +100,8 @@
             gap: 10px;
             .mat-chip {
               margin: 2rem !important;
-              height: 20% !important;
+              height: 10px !important;
+              background-color: #017d8c;
             }
           }
           .mat-chip {
@@ -85,6 +136,13 @@
         padding: 0.75em 0.75em 0 0 !important;
       }
     }
+
+    // @media (max-width: 992px) {
+    //   .form-group {
+    //     background-color: rgb(255, 232, 127) !important;
+    //     margin-top: 85px;
+    //   }
+    // }
   }
   .prime-ttc-content {
     .mont-ttc {
@@ -92,6 +150,18 @@
       font-size: 24px;
       font-family: "AllianzNeo-Bold";
       color: #017d8c;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .small-screen {
+      display: none;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .large-screen {
+      display: none;
     }
   }
 }
