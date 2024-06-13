@@ -1,0 +1,15 @@
+.payment-by-moov-process-body {
+  .button-container {
+    position: relative;
+    bottom: 0.5em;
+    .button-close {
+      color: #fff;
+      width: 15%;
+      background-color: #017d8c;
+
+      @media (max-width: 570px) {
+        width: 25%;
+      }
+    }
+  }
+}
