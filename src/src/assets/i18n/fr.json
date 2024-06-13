@@ -1297,5 +1297,6 @@
   "payment_number": "Numéro de téléphone pour le paiement",
   "General_conditions": "Conditions générales",
   "chap_chap_auto_motoh_header": "\"Chap-Chap\" 2/3 Roues",
-  "souscription": "Souscriptions"
+  "souscription": "Souscriptions",
+  "retry_btn": "Réessayer"
 }

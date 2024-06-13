@@ -2,12 +2,10 @@ import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
-import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { Subject, Subscription, interval } from "rxjs";
 
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
-import { CurrencyPipe } from "@angular/common";
 import { MobileTypePayment } from "../../models";
 import { Errors } from "../../models/commonDS";
 import {
@@ -91,10 +89,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     private fb: FormBuilder,
-    private currencypipe: CurrencyPipe,
     private router: Router,
     public dialogRef: MatDialogRef<DlgCommonPaymentComponent>,
-    private loaderSrvice: BasicLoaderService,
     private sanitizer: DomSanitizer,
     @Inject(MAT_DIALOG_DATA)
     public data: GetSycapaycontent,

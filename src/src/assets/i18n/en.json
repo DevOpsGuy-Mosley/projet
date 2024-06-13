@@ -1304,5 +1304,6 @@
   "payment_number": "Payment phone number",
   "General_conditions": "General conditions",
   "chap_chap_auto_motoh_header": "\"Chap-Chap\" 2/3 Wheels",
-  "souscription": "Souscriptions"
+  "souscription": "Souscriptions",
+  "retry_btn": "Retry"
 }
