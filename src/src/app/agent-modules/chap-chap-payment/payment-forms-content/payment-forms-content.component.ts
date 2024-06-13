@@ -1,9 +1,9 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { MotorsOverallConditionComponent } from "&app/@shares/components/motors-overall-condition/motors-overall-condition.component";
 import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-process-modales/payment-process-modales.component";
+import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
-import { QuoteMngquoteBuyAutoCorrectinfoComponent } from "&app/agent-modules/qoutes/manage-quotes/quote-mngquote-buy-auto-correctinfo/quote-mngquote-buy-auto-correctinfo.component";
-import { QuoteMngquoteBuyAutoTermsComponent } from "&app/agent-modules/qoutes/manage-quotes/quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component";
 import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
@@ -43,14 +43,12 @@ export class PaymentFormsContentComponent {
     private dialog: MatDialog,
   ) {}
 
-  chkaccept(checkaccept: boolean) {}
-
   linkCorrectInfo() {
-    this.dialog.open(QuoteMngquoteBuyAutoCorrectinfoComponent);
+    this.dialog.open(SouscriptionMotorsCorrectInfosComponent);
   }
 
   linkTerms() {
-    this.dialog.open(QuoteMngquoteBuyAutoTermsComponent);
+    this.dialog.open(MotorsOverallConditionComponent);
   }
 
   get paymentNumberErrors() {
@@ -89,12 +87,6 @@ export class PaymentFormsContentComponent {
   }
 
   isValidForm() {
-    console.log(
-      "this.chapChapForms?.valid && !this.paymentmethodeData",
-      this.chapChapForms?.valid && !!this.paymentmethodeData,
-    );
-    console.log("!this.paymentmethodeData", !!this.paymentmethodeData);
-    console.log("this.chapChapForms?.valid ", this.chapChapForms?.valid);
     return this.chapChapForms?.valid && !!this.paymentmethodeData;
   }
 }

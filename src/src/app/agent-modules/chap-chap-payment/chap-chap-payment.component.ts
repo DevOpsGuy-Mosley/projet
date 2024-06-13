@@ -40,14 +40,15 @@ export class ChapChapPaymentComponent implements OnInit {
   handleFormGroup() {
     this.chapChapForms = this.fb.group({
       subscriptionForms: this.fb.group({
-        cubcapFormControl: [""],
-        contractDuration: [""],
-        registrationNumber: [""],
-        effDate: [""],
-        fullName: [""],
-        upload: [""],
-        ownerContact: [""],
-        licenseNumber: [""],
+        cubcapFormControl: ["C50", Validators.required],
+        contractDuration: ["YEARLY", Validators.required],
+        registrationNumber: ["", Validators.required],
+        modelMotor: ["", Validators.required],
+        makeMotor: ["", Validators.required],
+        fullName: ["", Validators.required],
+        uploadFiles: [""],
+        ownerContact: ["", Validators.required],
+        effDate: ["", Validators.required],
       }),
 
       paymentForms: this.fb.group({

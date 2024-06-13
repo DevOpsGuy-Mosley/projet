@@ -58,6 +58,8 @@ import { PaymentBymoovProcessComponent } from "./components/payment-bymoov-proce
 import { PaymentByMtnProcessComponent } from "./components/payment-by-mtn-process/payment-by-mtn-process.component";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { PaymentfailedComponent } from "./components/paymentfailed/paymentfailed.component";
+import { SouscriptionMotorsCorrectInfosComponent } from "./components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
+import { MotorsOverallConditionComponent } from "./components/motors-overall-condition/motors-overall-condition.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -132,6 +134,8 @@ const COMPONENTS_MODULES = [
   PaymentBymoovProcessComponent,
   PaymentByMtnProcessComponent,
   PaymentfailedComponent,
+  SouscriptionMotorsCorrectInfosComponent,
+  MotorsOverallConditionComponent,
 ];
 
 @NgModule({
