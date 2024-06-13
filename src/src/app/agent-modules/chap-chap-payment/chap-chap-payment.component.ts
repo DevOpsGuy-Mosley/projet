@@ -20,6 +20,7 @@ export class ChapChapPaymentComponent implements OnInit {
   ) {
     this.translationService.handleTranslation();
   }
+
   ngOnInit() {
     this.handleFormGroup();
   }
@@ -43,15 +44,15 @@ export class ChapChapPaymentComponent implements OnInit {
         contractDuration: [""],
         registrationNumber: [""],
         effDate: [""],
-        fullname: [""],
+        fullName: [""],
         upload: [""],
         ownerContact: [""],
         licenseNumber: [""],
       }),
 
       paymentForms: this.fb.group({
-        accptFormControl: ["", Validators.required],
-        chkAcceptCorrectInfo: ["", Validators.required],
+        acceptConditions: [""],
+        acceptCorrectInfo: [""],
         paymentNumber: [
           "",
           [Validators.required, Validators.pattern("[0-9]\\d{9}")],

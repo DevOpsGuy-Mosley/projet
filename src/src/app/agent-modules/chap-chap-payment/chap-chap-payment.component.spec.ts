@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ChapChapPaymentComponent } from './chap-chap-payment.component';
+import { ChapChapPaymentComponent } from "./chap-chap-payment.component";
 
-describe('ChapChapPaymentComponent', () => {
+describe("ChapChapPaymentComponent", () => {
   let component: ChapChapPaymentComponent;
   let fixture: ComponentFixture<ChapChapPaymentComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ChapChapPaymentComponent ]
-    })
-    .compileComponents();
+      declarations: [ChapChapPaymentComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('ChapChapPaymentComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

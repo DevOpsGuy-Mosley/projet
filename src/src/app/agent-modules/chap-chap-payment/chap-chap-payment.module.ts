@@ -20,6 +20,7 @@ import { PaymentFormsContentComponent } from "./payment-forms-content/payment-fo
 import { MatDividerModule } from "@angular/material/divider";
 import { MatChipsModule } from "@angular/material/chips";
 import { CdkAccordionModule } from "@angular/cdk/accordion";
+import { SharedModule } from "&app/@shares/share.module";
 
 @NgModule({
   declarations: [
@@ -40,6 +41,7 @@ import { CdkAccordionModule } from "@angular/cdk/accordion";
     MatChipsModule,
     CdkAccordionModule,
     MatDialogModule,
+    SharedModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
