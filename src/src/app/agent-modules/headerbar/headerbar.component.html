@@ -11,9 +11,12 @@
         (onItemClick)="itemClick($event, items)"
         class="breadcrumb"></p-breadcrumb>
     </div>
-    <div class="d-flex" style="position: relative; right: 7em">
-      <div class="menu-butn" style="background-color: transparent">
-        <p-button styleClass="p-px-3" [matMenuTriggerFor]="menulag">
+    <div class="d-flex align-items-center menu">
+      <div class="menu-butn">
+        <p-button
+          class="p-button"
+          styleClass="p-px-3"
+          [matMenuTriggerFor]="menulag">
           <img src="assets/images/language.svg" style="width: 1.5rem" />
           <span
             class="p-ml-2 p-text-bold"
@@ -28,7 +31,7 @@
         </mat-menu>
       </div>
 
-      <div class="menu-butn" style="background-color: transparent">
+      <div class="menu-butn">
         <p-button styleClass="p-px-3" [matMenuTriggerFor]="menuUser">
           <img src="assets/images/profile.svg" style="width: 1.5rem" />
         </p-button>
