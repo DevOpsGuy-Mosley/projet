@@ -1,0 +1,46 @@
+<div
+  class="paiement-failed-body d-flex flex-column mb-3 mx-5 justify-content-center gap-4">
+  <h4 class="d-flex align-items-center">
+    {{ "paiement_failed_header" | translate }}
+  </h4>
+
+  <div
+    class="paiement-failed-content d-flex flex-column mb-3 justify-content-center gap-4">
+    <h5 class="d-flex align-items-center">
+      {{ "reload_message" | translate }}
+    </h5>
+    <p class="d-flex align-items-center">
+      <img
+        class="d-flex align-items-center"
+        height="80"
+        width="100"
+        src="assets/images/payment_failed.png"
+        alt="Orange money" />
+    </p>
+    <div class="paiment-failed-message">
+      <p class="d-flex align-items-center">
+        {{ "paiement_failed_message" | translate }}
+      </p>
+      <p class="d-flex align-items-center">
+        {{ "reload_message" | translate }}
+      </p>
+    </div>
+  </div>
+  <div
+    class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+    <button
+      mat-flat-button
+      (click)="goBack()"
+      class="button-close btn col-md-1"
+      style="margin-top: 5%">
+      {{ "btn_return" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      (click)="onRetry()"
+      class="button-retry btn col-md-1"
+      style="margin-top: 5%">
+      {{ "retry_btn" | translate }}
+    </button>
+  </div>
+</div>
