@@ -112,3 +112,9 @@ export interface ContratNumberLifeResp {
     errorrMessage: string;
   };
 }
+
+export interface StartPaymentResp {
+  url: string;
+  transactionID: string;
+  orderId: string;
+}

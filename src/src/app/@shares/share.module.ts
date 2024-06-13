@@ -50,6 +50,14 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { Error400PagesComponent } from "./components/error400-pages/error400-pages.component";
 import { FootersComponent } from "./components/footers/footers.component";
 import { LoadersComponent } from "./components/loaders/loaders.component";
+import { PaymentMethodeViewComponent } from "./components/payment-methode-view/payment-methode-view.component";
+import { PaymentProcessModalesComponent } from "./components/payment-process-modales/payment-process-modales.component";
+import { PaymentByOrangeProcessComponent } from "./components/payment-by-orange-process/payment-by-orange-process.component";
+import { PaymentBywaveProcessComponent } from "./components/payment-bywave-process/payment-bywave-process.component";
+import { PaymentBymoovProcessComponent } from "./components/payment-bymoov-process/payment-bymoov-process.component";
+import { PaymentByMtnProcessComponent } from "./components/payment-by-mtn-process/payment-by-mtn-process.component";
+import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import { PaymentfailedComponent } from "./components/paymentfailed/paymentfailed.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -117,13 +125,20 @@ const COMPONENTS_MODULES = [
   Error400PagesComponent,
   FootersComponent,
   LoadersComponent,
+  PaymentMethodeViewComponent,
+  PaymentProcessModalesComponent,
+  PaymentByOrangeProcessComponent,
+  PaymentBywaveProcessComponent,
+  PaymentBymoovProcessComponent,
+  PaymentByMtnProcessComponent,
+  PaymentfailedComponent,
 ];
 
 @NgModule({
   declarations: [...COMPONENTS_MODULES],
   imports: [...MAT_MODULES, ...AUTHER_MODULES, ...TRANSLATE_MODULES],
   exports: [...MAT_MODULES, ...AUTHER_MODULES, ...COMPONENTS_MODULES],
-  providers: [DatePipe],
+  providers: [DatePipe, QuoteBuyServiceService],
 })
 export class SharedModule {
   static forRoot(): ModuleWithProviders<SharedModule> {
