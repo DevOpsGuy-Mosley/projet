@@ -118,13 +118,12 @@
     </div>
 
     <div class="large-screen">
-      <div
-        class="section-gorup my-5 flex-fill agreement-content"
-        formGroupName="paymentForms">
+      <div class="section-gorup my-5 flex-fill agreement-content">
         <h5 class="header mb-3">{{ "gurant_incld" | translate }}</h5>
 
         <section
           class="section row m-0 flex-fill"
+          formGroupName="paymentForms"
           style="background-color: transparent">
           <mat-checkbox
             [checked]="true"
@@ -144,9 +143,7 @@
         </section>
       </div>
 
-      <div
-        class="section-gorup my-5 flex-fill agreement-content"
-        formGroupName="paymentForms">
+      <div class="section-gorup my-5 flex-fill agreement-content">
         <h5 class="header mb-3">{{ "General_conditions" | translate }}</h5>
         <section
           class="section row m-0 flex-fill"
@@ -157,7 +154,6 @@
             [disabled]="true"
             class="mat-checkbox col-lg-3"
             appearance="fill"
-            formControlName="chkAcceptCorrectInfo"
             (change)="chkaccept(checkaccept.checked)">
             {{ "hv_prvd" | translate
             }}<a (click)="linkCorrectInfo()"
@@ -170,7 +166,6 @@
             [disabled]="true"
             class="mat-checkbox col-lg-3"
             #checkaccept
-            formControlName="accptFormControl"
             (change)="chkaccept(checkaccept.checked)">
             {{ "acpt_trms" | translate
             }}<a (click)="linkTerms()"
@@ -199,60 +194,16 @@
         {{ paymentNumberErrors | translate }}
       </mat-error>
     </div>
-
-    <div class="payment-content">
-      <h5 class="header">{{ "payment" | translate }}</h5>
-      <div class="row mt-3 flex-fill payment-methode-container">
-        <mat-chip-list
-          class="mat-chip-list gap-5"
-          aria-label="Fish selection"
-          [disabled]="
-            chapChapForms.get('paymentForms').get('paymentNumber').invalid
-          ">
-          <mat-chip
-            (click)="paymentMethodeSelected('WAVE')"
-            class="col-lg-3 d-flex justify-content-center chip-wave">
-            <img
-              height="90"
-              width="90"
-              src="assets/images/wave_money.png"
-              alt="Wave" />
-          </mat-chip>
-          <mat-chip
-            (click)="paymentMethodeSelected('ORANGE')"
-            class="col-md-12 col-lg-3 mat-chip d-flex justify-content-center chip-orange">
-            <img
-              height="80"
-              width="80"
-              src="assets/images/orange_money.png"
-              alt="Orange money" />
-          </mat-chip>
-
-          <mat-chip
-            (click)="paymentMethodeSelected('MOOV')"
-            class="col-md-12 col-lg-3 d-flex justify-content-center chip-moov">
-            <img
-              height="80"
-              width="80"
-              src="assets/images/moov_money.png"
-              alt="Moov money" />
-          </mat-chip>
-          <mat-chip
-            (click)="paymentMethodeSelected('MTN')"
-            class="col-lg-3 d-flex justify-content-center chip-mtn">
-            <img
-              height="80"
-              width="80"
-              src="assets/images/mtn_money.png"
-              alt="Mtn money" />
-          </mat-chip>
-        </mat-chip-list>
-      </div>
-    </div>
+    <app-payment-methode-view
+      (getpaymentmethodeData)="getpaymentmethodeData($event)"
+      [phoneNumber]="
+        chapChapForms.get('paymentForms').get('paymentNumber').value
+      "></app-payment-methode-view>
 
     <div class="row forms-group-button m-0 flex-fill justify-content-end">
       <button
-        [disabled]="chapChapForms?.get('subscriptionForms')?.invalid"
+        [ngClass]="{ 'valid-form': isValidForm() }"
+        [disabled]="!isValidForm()"
         mat-flat-button
         class="submited col-md-1"
         style="margin-top: 5%"
