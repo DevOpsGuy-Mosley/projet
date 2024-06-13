@@ -1,0 +1,24 @@
+<div class="correct-infos-container d-flex flex-column bd-highlight mb-3">
+  <div class="heading p-2 bd-highlight">
+    <label>{{ "correct_infos_header_" | translate }}</label>
+  </div>
+
+  <div class="body p-2 bd-highlight">
+    <p>
+      {{ "correct_infos_message_01" | translate }}
+    </p>
+    <p>
+      {{ "correct_infos_message_02" | translate }}
+    </p>
+  </div>
+
+  <div class="row m-0 flex-fill p-2 bd-highlight justify-content-end">
+    <button
+      mat-flat-button
+      class="Cancel col-md-1"
+      style="margin-top: 5%"
+      (click)="btnClose()">
+      {{ "close" | translate }}
+    </button>
+  </div>
+</div>
