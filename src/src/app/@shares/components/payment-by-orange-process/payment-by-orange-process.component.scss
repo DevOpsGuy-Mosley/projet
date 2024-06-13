@@ -1,0 +1,57 @@
+.payment-by-orange-process-body {
+  .otp-content {
+    .row {
+      form {
+        .button-container {
+          position: relative;
+          bottom: 1em;
+          .btn-cancel {
+            width: 20%;
+            color: #fff;
+            background-color: #017d8c;
+            @media (max-width: 570px) {
+              width: 25%;
+            }
+          }
+          .submit-btn,
+          .accept-btn {
+            color: #fff;
+            background-color: #6bc1ca;
+            width: 15%;
+            &:hover {
+              color: #fff;
+              background-color: #017d8c;
+            }
+            @media (max-width: 570px) {
+              width: 25%;
+            }
+          }
+        }
+      }
+    }
+  }
+  .orange-paiement-accept {
+    .button-container {
+      .accept-btn {
+        color: #fff;
+        background-color: #6bc1ca;
+        width: 10%;
+        position: relative;
+        right: 1em;
+        bottom: 1em;
+        &:hover {
+          color: #fff;
+          background-color: #017d8c;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    background-color: transparent;
+    padding: 0.75em 0.75em 0 0 !important;
+  }
+}
