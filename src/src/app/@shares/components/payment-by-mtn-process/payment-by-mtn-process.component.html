@@ -1,0 +1,16 @@
+<div class="row m-0 flex-fill payment-by-mtn-process-body">
+  <h5>{{ "mtn_paiement_header" | translate }}</h5>
+  <div class="d-flex justify-content-center">
+    <p>
+      {{ "mtn_paiement_message" | translate }}
+    </p>
+  </div>
+  <div class="row m-0 gap-5 justify-content-end button-container">
+    <button
+      mat-flat-button
+      (click)="goBack()"
+      class="button-close btn col-md-1">
+      {{ "close" | translate }}
+    </button>
+  </div>
+</div>

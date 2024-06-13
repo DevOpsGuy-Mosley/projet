@@ -1,0 +1,15 @@
+.payment-by-mtn-process-body {
+  .button-container {
+    position: relative;
+    bottom: 1em;
+    .button-close {
+      color: #fff;
+      width: 15%;
+      background-color: #017d8c;
+
+      @media (max-width: 570px) {
+        width: 25%;
+      }
+    }
+  }
+}
