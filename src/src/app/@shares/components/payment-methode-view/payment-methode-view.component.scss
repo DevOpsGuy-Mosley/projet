@@ -1,0 +1,38 @@
+.payment-content {
+  .payment-methode-container {
+    .mat-chip-list {
+      @media (max-width: 1070px) {
+        display: grid;
+        height: 50%;
+        gap: 10px;
+        .mat-chip {
+          margin: 2rem !important;
+          height: 10px !important;
+          background-color: #017d8c;
+        }
+      }
+      .mat-chip {
+        background-color: #fff;
+        height: 30%;
+        width: 10%;
+        margin: 1rem;
+        img {
+          clip-path: circle(45%);
+        }
+      }
+
+      .mastercard-content,
+      .visa-content {
+        .col-md-2 {
+          background-color: #fff;
+          height: 40% !important;
+          width: 75% !important ;
+        }
+      }
+      .visa-content {
+        margin-left: 2em;
+        margin-right: 2em;
+      }
+    }
+  }
+}
