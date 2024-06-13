@@ -1,0 +1,110 @@
+.payment-process-container {
+  padding: 0;
+
+  @media (max-width: 560px) {
+    max-width: 95vw !important;
+    width: 95% !important;
+    position: static !important;
+  }
+
+  .after-start-payment {
+    .start-mobile-payment-succes,
+    .file-generation-failed {
+      .payment-in-progress,
+      .contrat-generation,
+      .generation-failed-content {
+        height: 80%;
+        padding: 10px;
+        font-family: "AllianzNeo-Light";
+        .file-generation-succesfull {
+          .content-paiement-sucess,
+          .content-generation-sucess {
+            padding-top: 30px;
+            h4 {
+              color: #417505;
+            }
+          }
+          .button-content {
+            .button-close {
+              font-family: "AllianzNeo-Light";
+              height: 33px !important;
+              font-size: 12px;
+              background-color: #017d8c;
+              color: #fff;
+              @media (max-width: 768px) {
+                width: 25%;
+              }
+            }
+          }
+        }
+        .button-content {
+          .button-close {
+            font-family: "AllianzNeo-Light";
+            height: 33px !important;
+            font-size: 12px;
+            background-color: #017d8c;
+            color: #fff;
+            @media (max-width: 768px) {
+              width: 25%;
+            }
+          }
+        }
+      }
+    }
+
+    .start-mobile-payment-succes {
+      .contrat-generation {
+        .file-generation-failed {
+          padding: 5px;
+          .generation-failed-content {
+            .button-close {
+              font-family: "AllianzNeo-Light";
+              height: 33px !important;
+              font-size: 12px;
+              background-color: #017d8c;
+              color: #fff;
+              @media (max-width: 768px) {
+                width: 25%;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .file-generation-failed {
+      .generation-failed-content {
+        .header-content {
+          h5 {
+            color: #417505;
+            font-size: 2em;
+          }
+        }
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .mat-dialog-container {
+    display: block;
+    padding: 4%;
+    padding-right: 0;
+    padding-bottom: 0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    overflow: auto;
+    outline: 0;
+    width: 95%;
+    height: 100%;
+    min-height: inherit;
+    max-height: inherit;
+  }
+  .cdk-overlay-pane {
+    @media (max-width: 960px) {
+      max-width: 95vw !important;
+      width: 95% !important;
+      position: static !important;
+    }
+  }
+}
