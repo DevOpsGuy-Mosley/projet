@@ -1,0 +1,17 @@
+<div class="payment-by-wave-process-body">
+  <div class="wave-cur-code-page">
+    <iframe
+      [src]="getWaveScannerSafeUrl()"
+      width="98%"
+      height="90%"
+      frameborder="0"></iframe>
+    <div class="row m-0 gap-5 justify-content-end">
+      <button
+        mat-flat-button
+        (click)="goBack()"
+        class="btn-cancel btn col-md-1">
+        {{ "cancel" | translate }}
+      </button>
+    </div>
+  </div>
+</div>
