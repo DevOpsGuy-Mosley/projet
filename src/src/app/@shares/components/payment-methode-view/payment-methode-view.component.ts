@@ -16,23 +16,15 @@ import {
 })
 export class PaymentMethodeViewComponent implements OnChanges {
   paymentType = "";
-  isValideNumber = false;
+  // isValideNumber = false;
   @Input() phoneNumber: string;
+  @Input() isValideNumber: boolean;
   @Output() getpaymentmethodeData = new EventEmitter<PaymentMethodeResponse>();
 
   ngOnChanges(changes: SimpleChanges): void {
     // Called whenever any input property changes
-    console.log("changes:", changes);
-    if (changes.phoneNumber) {
-      // Access the previous and current value of the input property
-      const previousValue = changes.phoneNumber.previousValue;
-      const currentValue = changes.phoneNumber.currentValue;
 
-      // Do something with the changes
-
-      console.log("Previous value:", previousValue);
-      console.log("Current value:", currentValue);
-    }
+    console.log("input changes:", changes);
   }
 
   paymentMethodeSelected(value: string) {

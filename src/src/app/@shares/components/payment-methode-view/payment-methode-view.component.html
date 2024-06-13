@@ -4,7 +4,7 @@
     <mat-chip-list
       class="mat-chip-list gap-5"
       aria-label="Fish selection"
-      [disabled]="isValideNumber">
+      [disabled]="isValideNumber || !phoneNumber">
       <mat-chip
         (click)="paymentMethodeSelected('WAVE')"
         class="col-lg-3 d-flex justify-content-center chip-wave">
