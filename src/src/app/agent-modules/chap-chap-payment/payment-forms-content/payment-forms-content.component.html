@@ -174,7 +174,7 @@
 
     <mat-divider class="my-2"></mat-divider>
 
-    <div class="row form-group flex-fill mb-5">
+    <div class="row form-group flex-fill mb-1">
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
@@ -197,13 +197,12 @@
         chapChapForms.get('paymentForms').get('paymentNumber').value
       "></app-payment-methode-view>
 
-    <div class="row forms-group-button m-0 flex-fill justify-content-end">
+    <div class="row forms-group-button mb-5 flex-fill justify-content-end">
       <button
         [ngClass]="{ 'valid-form': isValidForm() }"
         [disabled]="!isValidForm()"
         mat-flat-button
         class="submited col-md-1"
-        style="margin-top: 5%"
         (click)="onSubmitPayment()">
         {{ "btn_pay" | translate }}
       </button>

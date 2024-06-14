@@ -7,19 +7,20 @@
         {{ "agent_portal_login" | translate }}
       </div>
     </div>
-    <div class="row justify-content-center">
-      <mat-card class="mat-elevation-z5">
+    <div class="row d-flex justify-content-center">
+      <mat-card class="mat-elevation-z5 d-flex justify-content-center">
         <mat-card-content>
-          <div class="row m-0 flex-fill">
+          <div class="row m-0 flex-fill d-flex justify-content-center">
             <h1 class="heading">{{ "login" | translate }}</h1>
           </div>
-          <div class="row m-0 flex-fill">
+          <div class="row m-0 flex-fill d-flex justify-content-center">
             <p class="sub_heading">{{ "enter_phone_mail" | translate }}</p>
           </div>
 
           <form [formGroup]="myFormLogin">
             <div class="row m-0 flex-fill">
               <mat-form-field
+                class="flex-fill"
                 appearance="fill"
                 [hideRequiredMarker]="hideRequired">
                 <mat-label>{{ "email" | translate }}</mat-label>
@@ -51,7 +52,7 @@
               </mat-form-field>
             </div>
 
-            <div class="row m-0 flex-fill">
+            <div class="row m-0 flex-fill d-flex justify-content-center">
               <button
                 mat-flat-button
                 [disabled]="isGenerateOTPUnenable()"
@@ -60,10 +61,10 @@
                 (click)="generateOTP()">
                 {{ "gen_otp" | translate }}
               </button>
-            </div>
-            <div class="row m-0 flex-fill" *ngIf="!isgeneratedOTP">
+
               <button
                 class="actbtn"
+                *ngIf="!isgeneratedOTP"
                 mat-button
                 [routerLink]="['/ActivateAccount']">
                 <u>{{ "activate_acnt" | translate }}</u>
@@ -72,13 +73,15 @@
 
             <div style="margin-top: 15px"></div>
 
-            <div *ngIf="isgeneratedOTP">
+            <div
+              *ngIf="isgeneratedOTP"
+              class="row m-0 flex-fill d-flex justify-content-center">
               <!-- <div> -->
-              <div class="row m-0 flex-fill">
+              <div class="row m-0 flex-fill d-flex justify-content-center">
                 <p class="sub_heading">{{ "enter_otp_recvd" | translate }}</p>
               </div>
 
-              <div class="row m-0 flex-fill">
+              <div class="row m-0 flex-fill d-flex justify-content-center">
                 <mat-form-field
                   appearance="fill"
                   [hideRequiredMarker]="hideRequired">
@@ -108,7 +111,7 @@
                 </mat-form-field>
               </div>
 
-              <div class="row m-0 flex-fill">
+              <div class="row m-0 flex-fill d-flex justify-content-center">
                 <button
                   mat-flat-button
                   type="submit"

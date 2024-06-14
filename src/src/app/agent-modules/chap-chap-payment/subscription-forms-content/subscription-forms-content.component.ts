@@ -1,4 +1,5 @@
 import { UserService } from "&app/@core/services/user-service";
+import { uploadFile } from "&app/@core/utils/upload-file";
 import { UserModule } from "&app/@shares";
 import {
   GetVechDetailsParam,
@@ -28,7 +29,7 @@ export class SubscriptionFormsContentComponent implements OnInit {
 
   quotationselection = "1";
   cubicCapacities = [
-    { label: "50", value: "C50" },
+    { label: "C50", value: "C50" },
     { label: "cubicCapacity_C51_99", value: "C51_99" },
     { label: "cubicCapacity_C100_175", value: "C100_175" },
     { label: "cubicCapacity_C176_350", value: "C176_350" },
@@ -36,9 +37,9 @@ export class SubscriptionFormsContentComponent implements OnInit {
   ];
 
   contractDurations = [
-    { label: "mnth", value: "MONTHLY", type: "1" },
-    { label: "mnth", value: "QUARTERLY", type: "3" },
-    { label: "mnth", value: "SEMESTERLY", type: "6" },
+    // { label: "mnth", value: "MONTHLY", type: "1" },
+    // { label: "mnth", value: "QUARTERLY", type: "3" },
+    // { label: "mnth", value: "SEMESTERLY", type: "6" },
     { label: "mnth", value: "YEARLY", type: "12" },
   ];
 
@@ -50,7 +51,8 @@ export class SubscriptionFormsContentComponent implements OnInit {
   minDate: Date = new Date();
 
   filename = "Sélectionnez le fichier";
-  file: Files;
+  fileUploade: Files;
+
   isSubmited = false;
   agentDtls: UserModule;
   vechDetails: VechDetails;
@@ -94,12 +96,28 @@ export class SubscriptionFormsContentComponent implements OnInit {
     status,
   ) => status.value;
 
-  onChange(value: { value: string }) {
-    console.log("onchange event", value);
+  onUploadFile(event: Event) {
+    this.fileUploade = uploadFile(event);
+
+    this.chapChapForms?.get("subscriptionForms")?.patchValue({
+      uploadFiles: this.fileUploade,
+    });
   }
 
-  inpFileChange(event: Event) {
-    console.log("upload event", event);
+  get phoneErrors() {
+    const field = this.chapChapForms
+      .get("subscriptionForms")
+      ?.get("ownerContact");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field?.errors?.["pattern"]) {
+        return "phone_number_warning";
+      }
+    } else if (field?.errors && (!field.touched || !field.dirty)) {
+      return "req_field";
+    }
+    return undefined;
   }
 
   onPolicyChange(value: string) {

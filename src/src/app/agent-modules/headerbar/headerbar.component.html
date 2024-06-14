@@ -32,7 +32,10 @@
       </div>
 
       <div class="menu-butn">
-        <p-button styleClass="p-px-3" [matMenuTriggerFor]="menuUser">
+        <p-button
+          class="p-button"
+          styleClass="p-px-3 logout-btn"
+          [matMenuTriggerFor]="menuUser">
           <img src="assets/images/profile.svg" style="width: 1.5rem" />
         </p-button>
         <mat-menu #menuUser="matMenu">

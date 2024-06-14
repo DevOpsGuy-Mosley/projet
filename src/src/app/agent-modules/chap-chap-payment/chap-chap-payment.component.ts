@@ -46,7 +46,7 @@ export class ChapChapPaymentComponent implements OnInit {
         modelMotor: ["", Validators.required],
         makeMotor: ["", Validators.required],
         fullName: ["", Validators.required],
-        uploadFiles: [""],
+        uploadFiles: ["", Validators.required],
         ownerContact: ["", Validators.required],
         effDate: ["", Validators.required],
       }),
