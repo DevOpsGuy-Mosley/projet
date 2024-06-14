@@ -32,7 +32,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   isContractGenerated = false;
   isTimeout = false;
   waveScannerUrl: string;
-
+  isAcceptInfo = false;
   emailAllianz = "azci-crc@this.emailAllianz.com";
 
   startMobilePaymentBaseData: { otp: number };
@@ -73,6 +73,12 @@ export class PaymentProcessModalesComponent implements OnInit {
   goBack() {
     this.isOrange = false;
     this.onClose();
+  }
+
+  onAcceptInfo() {
+    this.isMtn = false;
+    this.isWave = false;
+    this.isMoov = false;
   }
 
   onStartOrangePayment(data: { otp: string }) {

@@ -1,5 +1,7 @@
 <div class="payment-process-container">
-  <div class="befor-start-payment" *ngIf="!isStartMobilePayment">
+  <div
+    class="befor-start-payment"
+    *ngIf="!isCheckPaymentStatusSucess || !isPaymentFailed">
     <div *ngIf="isOrange">
       <app-payment-by-orange-process
         (sendStartPayment)="onStartOrangePayment($event)"
@@ -9,21 +11,23 @@
     <div *ngIf="isWave">
       <app-payment-bywave-process
         [waveScannerUrl]="waveScannerUrl"
-        (goBackEvent)="goBack()"></app-payment-bywave-process>
+        (goBackEvent)="onAcceptInfo()"></app-payment-bywave-process>
     </div>
 
     <div *ngIf="isMoov">
       <app-payment-bymoov-process
-        (goBackEvent)="goBack()"></app-payment-bymoov-process>
+        (goBackEvent)="onAcceptInfo()"></app-payment-bymoov-process>
     </div>
 
     <div *ngIf="isMtn">
       <app-payment-by-mtn-process
-        (goBackEvent)="goBack()"></app-payment-by-mtn-process>
+        (goBackEvent)="onAcceptInfo()"></app-payment-by-mtn-process>
     </div>
   </div>
 
-  <div class="after-start-payment" *ngIf="isStartMobilePayment">
+  <div
+    class="after-start-payment"
+    *ngIf="isCheckPaymentStatusSucess || isPaymentFailed">
     <div *ngIf="isPaymentFailed; else loading">
       <app-paymentfailed
         (goBackEvent)="goBack()"
