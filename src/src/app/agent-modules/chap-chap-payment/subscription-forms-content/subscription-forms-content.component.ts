@@ -98,7 +98,7 @@ export class SubscriptionFormsContentComponent implements OnInit {
 
   onUploadFile(event: Event) {
     this.fileUploade = uploadFile(event);
-
+    this.filename = this.fileUploade.name;
     this.chapChapForms?.get("subscriptionForms")?.patchValue({
       uploadFiles: this.fileUploade,
     });

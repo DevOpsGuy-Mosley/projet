@@ -19,17 +19,17 @@
     <div *ngIf="isWave">
       <app-payment-bywave-process
         [waveScannerUrl]="waveScannerUrl"
-        (goBackEvent)="onAcceptInfo()"></app-payment-bywave-process>
+        (goBackEvent)="goBack()"></app-payment-bywave-process>
     </div>
 
     <div *ngIf="isMoov">
       <app-payment-bymoov-process
-        (goBackEvent)="onAcceptInfo()"></app-payment-bymoov-process>
+        (goBackEvent)="goBack()"></app-payment-bymoov-process>
     </div>
 
     <div *ngIf="isMtn">
       <app-payment-by-mtn-process
-        (goBackEvent)="onAcceptInfo()"></app-payment-by-mtn-process>
+        (goBackEvent)="goBack()"></app-payment-by-mtn-process>
     </div>
   </div>
 

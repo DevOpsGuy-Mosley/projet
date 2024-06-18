@@ -84,6 +84,7 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   goBack() {
     this.isOrange = false;
+    this.intervalSubscription.unsubscribe();
     this.onClose();
   }
 
