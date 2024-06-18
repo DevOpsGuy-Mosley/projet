@@ -174,7 +174,7 @@
 
     <mat-divider class="my-2"></mat-divider>
 
-    <div class="row form-group flex-fill mb-1">
+    <div class="column form-group flex-fill mb-1">
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
@@ -185,10 +185,16 @@
           type="text"
           placeholder="{{ 'type_here' | translate }}"
           formControlName="paymentNumber" />
+        <mat-error *ngIf="paymentNumberErrors">
+          {{ paymentNumberErrors | translate }}
+        </mat-error>
       </mat-form-field>
-      <mat-error *ngIf="paymentNumberErrors">
-        {{ paymentNumberErrors | translate }}
-      </mat-error>
+      <div
+        *ngIf="isMethodeSelected && !isValidPhoneNumber && !isWave"
+        class="p-1 alert alert-danger unvalible-phoneNumber col-lg-4"
+        role="alert">
+        {{ "incorrect_payment_errorMessage" | translate }}!!
+      </div>
     </div>
     <app-payment-methode-view
       [isValideNumber]="!!paymentNumberErrors"

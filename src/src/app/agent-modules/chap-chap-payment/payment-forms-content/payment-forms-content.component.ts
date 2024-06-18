@@ -20,6 +20,10 @@ export class PaymentFormsContentComponent {
   paymentmethodeData: PaymentMethodeResponse;
   startPaymentData: StartMobilePaymentDto;
 
+  isValidPhoneNumber: boolean;
+  isMethodeSelected: boolean;
+  isWave: boolean;
+
   items = [
     {
       label: "gurant_incld",
@@ -84,6 +88,9 @@ export class PaymentFormsContentComponent {
 
   getpaymentmethodeData(data: PaymentMethodeResponse) {
     this.paymentmethodeData = data;
+    this.isMethodeSelected = true;
+    this.isWave = this.paymentmethodeData.isWave;
+    this.isValidPhoneNumber = this.paymentmethodeData.isValidPhoneNumber;
   }
 
   isValidForm() {
