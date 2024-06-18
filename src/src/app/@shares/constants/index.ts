@@ -98,3 +98,9 @@ export const SEGNORITIES = [
   { label: "5year", value: "FIVE_YEARS" },
   { label: "more_5yr", value: "MORE_THAN_FIVE_YEARS" },
 ];
+export type PaymentMethodeType =
+  | "MP001"
+  | "MP002"
+  | "MP003"
+  | "MP003"
+  | "MP004";
