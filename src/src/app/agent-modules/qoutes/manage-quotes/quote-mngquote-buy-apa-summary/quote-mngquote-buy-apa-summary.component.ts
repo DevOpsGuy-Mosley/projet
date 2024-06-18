@@ -14,7 +14,6 @@ import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyApaTermsComponent } from "../quote-mngquote-buy-apa-terms/quote-mngquote-buy-apa-terms.component";
 import { CustomerResp, CustomerDS } from "&app/agent-modules/models/CustomerDS";
-import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";

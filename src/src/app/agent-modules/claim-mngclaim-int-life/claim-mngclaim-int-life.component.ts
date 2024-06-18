@@ -9,7 +9,6 @@ import {
   ClaimPaymentDetels,
   DeathandIADClaimInfo,
   DMWAllProductsDetails,
-  DocType,
   Files,
   PartialBuyBackDetails,
   SubmitClaimInfo,
@@ -61,11 +60,6 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     claimPaymentChoices: 0,
   };
 
-  // file:Files[]=[{
-  //   content: '',
-  //   doctype: 0,
-  //   name: ''
-  // }]
   file: Files[] = [
     {
       content: "",

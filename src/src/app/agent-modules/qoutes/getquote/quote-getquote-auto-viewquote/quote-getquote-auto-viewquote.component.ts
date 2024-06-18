@@ -28,8 +28,7 @@ import {
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
-import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
-import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
+
 import { FormGroup } from "@angular/forms";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";

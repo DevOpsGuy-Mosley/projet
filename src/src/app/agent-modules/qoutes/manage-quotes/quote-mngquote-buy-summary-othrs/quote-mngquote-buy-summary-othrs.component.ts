@@ -13,7 +13,6 @@ import {
 import { FormGroup, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyRetraiteTermsComponent } from "../quote-mngquote-buy-retraite-terms/quote-mngquote-buy-retraite-terms.component";
-import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 
 import { ProductCode } from "&app/agent-modules/models";

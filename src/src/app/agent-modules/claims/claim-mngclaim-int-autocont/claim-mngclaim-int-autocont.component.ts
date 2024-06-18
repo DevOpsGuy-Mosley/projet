@@ -3,7 +3,6 @@ import {
   BasicAutoClaimInfo,
   SubmitAutoClaimInfo,
   SubmitClaimInfoResp,
-  DocType,
 } from "&app/agent-modules/models/InfoServiceDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { Component, EventEmitter, OnInit, Output } from "@angular/core";

@@ -7,7 +7,6 @@ import {
   BasicAutoClaimInfo,
   SubmitAutoClaimInfo,
   SubmitClaimInfoResp,
-  DocType,
 } from "&app/agent-modules/models/InfoServiceDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";

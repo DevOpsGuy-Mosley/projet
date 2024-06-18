@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { MotorsOverallConditionComponent } from './motors-overall-condition.component';
+import { MotorsOverallConditionComponent } from "./motors-overall-condition.component";
 
-describe('MotorsOverallConditionComponent', () => {
+describe("MotorsOverallConditionComponent", () => {
   let component: MotorsOverallConditionComponent;
   let fixture: ComponentFixture<MotorsOverallConditionComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MotorsOverallConditionComponent ]
-    })
-    .compileComponents();
+      declarations: [MotorsOverallConditionComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('MotorsOverallConditionComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

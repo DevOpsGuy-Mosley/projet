@@ -22,7 +22,6 @@ import {
   CustomerResp,
   CustomerDS,
 } from "&app/agent-modules/models/CustomerDS";
-import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import {
   QuoteDetailsResp,
   ViewLifeQuotesReq,

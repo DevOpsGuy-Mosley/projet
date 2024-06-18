@@ -1,11 +1,8 @@
 import { AuthService } from "&app/@core/auth/Service/auth.service";
-import { PermissionManagerService } from "&app/@core/services/permission-manager/permission-manager.service";
-import { Role } from "&app/@shares/models/role";
 import { Injectable } from "@angular/core";
 import {
   ActivatedRouteSnapshot,
   CanActivate,
-  Router,
   RouterStateSnapshot,
   UrlTree,
 } from "@angular/router";

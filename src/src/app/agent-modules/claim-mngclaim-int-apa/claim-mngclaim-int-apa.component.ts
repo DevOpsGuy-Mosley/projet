@@ -2,7 +2,6 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MessageService } from "primeng/api";
 import {
-  DocType,
   Files,
   SubmitAPAClaimInfo,
   SubmitClaimInfoResp,

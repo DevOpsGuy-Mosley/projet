@@ -2,7 +2,6 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { IDENTITY_DOCUMENTS } from "&app/@shares/constants";
 import { SelectValues } from "&app/agent-modules/models";
-import { DocType } from "&app/agent-modules/models/InfoServiceDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { DatePipe } from "@angular/common";
 import {

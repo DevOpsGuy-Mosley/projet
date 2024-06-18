@@ -244,11 +244,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
           );
         }
       });
-
-    console.log(
-      " after set newSimulationEmail",
-      this.quoteServiceService.newSimulationEmail,
-    );
   }
 
   onChange(value: { value: string }) {
