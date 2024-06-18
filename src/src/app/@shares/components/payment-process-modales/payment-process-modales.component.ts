@@ -46,7 +46,10 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   startPaymentData: StartMobilePaymentDto;
   contractNumber: number;
-
+  estimatedTime = 1000;
+  endTime = 80000;
+  minutes: number;
+  seconds: number;
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
@@ -60,7 +63,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     this.isWave = isWave;
     this.isMoov = isMoov;
     this.isMtn = isMtn;
-
+    this.handleEstimatedTime();
     if (!isOrange) {
       this.startMobilePayment();
     }
@@ -68,6 +71,15 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   onClose() {
     this.dialogRef.close();
+  }
+
+  handleEstimatedTime() {
+    setInterval(() => {
+      this.endTime = this.endTime - this.estimatedTime++;
+      const totalSeconds = Math.floor(this.endTime / 1000);
+      this.minutes = Math.floor(totalSeconds / 60);
+      this.seconds = totalSeconds % 60;
+    }, 1000);
   }
 
   goBack() {

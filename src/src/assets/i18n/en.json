@@ -1310,5 +1310,7 @@
   "retry_btn": "Retry",
   "correct_infos_message_01": "Simulations/quotations are based on the data you enter.",
   "correct_infos_message_02": "We invite you to provide us with precise information to ensure insurance coverage.",
-  "correct_infos_header_": "Exact information"
+  "correct_infos_header_": "Exact information",
+  "minutes_and": "minutes and",
+  "time_remaining": "You're left with"
 }

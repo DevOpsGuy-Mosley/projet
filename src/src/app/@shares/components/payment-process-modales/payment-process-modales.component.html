@@ -2,6 +2,14 @@
   <div
     class="befor-start-payment"
     *ngIf="!isCheckPaymentStatusSucess || !isPaymentFailed">
+    <div class="mb-2">
+      <span>{{ "time_remaining" | translate }} </span>
+      <span> {{ minutes }} </span>
+      <span> {{ "minutes_and" | translate }} </span>
+      <span> {{ seconds }} </span>
+      <span>{{ "seconds" | translate }}</span>
+    </div>
+
     <div *ngIf="isOrange">
       <app-payment-by-orange-process
         (sendStartPayment)="onStartOrangePayment($event)"

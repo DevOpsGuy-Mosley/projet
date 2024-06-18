@@ -1303,5 +1303,7 @@
   "retry_btn": "Réessayer",
   "correct_infos_message_01": "Les simulations/cotations sont réalisées selon les données que vous indiquez.",
   "correct_infos_message_02": " Nous vous invitons à renseigner des Informations précises pour bénéficier d'une bonne couverture d'assurance.",
-  "correct_infos_header_": "Informations Exactes"
+  "correct_infos_header_": "Informations Exactes",
+  "minutes_and": "minutes et",
+  "time_remaining": "Il vous reste"
 }
