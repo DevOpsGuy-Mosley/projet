@@ -34,5 +34,20 @@
         margin-right: 2em;
       }
     }
+
+    ::ng-deep {
+      .mat-standard-chip {
+        transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        padding: 7px 12px;
+        border-radius: 16px;
+        align-items: center;
+        cursor: default;
+        @media (max-width: 1050px) {
+          max-height: 54% !important;
+          max-width: 15% !important;
+        }
+      }
+    }
   }
 }

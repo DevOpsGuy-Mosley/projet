@@ -31,8 +31,6 @@ export class PaymentMethodeViewComponent implements OnChanges {
     const paymentMethode = new PaymentMethode(this.phoneNumber, value);
 
     const paymentData = paymentMethode.methodeSelected();
-
-    console.log("paymentData", paymentData);
     this.paymentmethodeData(paymentData);
   }
 

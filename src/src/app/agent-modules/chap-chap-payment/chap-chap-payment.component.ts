@@ -25,7 +25,7 @@ export class ChapChapPaymentComponent implements OnInit {
     this.handleFormGroup();
   }
 
-  aftersubmit(isSuccefullSubmited: any) {
+  aftersubmit(isSuccefullSubmited: boolean) {
     if (isSuccefullSubmited) {
       setTimeout(() => {
         this.isSubmited = true;
