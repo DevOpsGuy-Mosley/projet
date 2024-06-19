@@ -242,11 +242,11 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       return quoteDetail.status === "0";
     });
     const convertedcount = this.quoteDetails.filter((quoteDetail) => {
-      return quoteDetail.status === "2";
+      return quoteDetail.status === "1";
     });
 
     const paidCount = this.quoteDetails.filter((quoteDetail) => {
-      return quoteDetail.status === "1";
+      return quoteDetail.status === "2";
     });
 
     this.paidCount = paidCount.length;
