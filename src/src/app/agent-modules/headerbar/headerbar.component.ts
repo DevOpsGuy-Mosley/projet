@@ -18,6 +18,10 @@ import { TokenStorageService } from "&app/@core/services";
 import { UserService } from "&app/@core/services/user-service";
 import { AuthService } from "&app/@core/auth/Service/auth.service";
 
+interface EventItemClick {
+  item: { label: string | undefined };
+}
+
 @Component({
   selector: "app-headerbar",
   templateUrl: "./headerbar.component.html",
@@ -49,39 +53,92 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.userInfos = this.userService.getUserInfos();
 
-    const url = window.location.href;
-    const arrurl = url.split("/");
-    this.items = [{ label: this.translate.instant(arrurl[3].split("?")[0]) }];
-    for (let i = 4; i < arrurl.length; i++) {
-      this.items.push({
-        label: this.translate.instant(arrurl[i].split("?")[0]),
-      });
-    }
+    this.handleRouteEvent();
 
-    this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe(() => {
-        const url = window.location.href;
-        const arrurl = url.split("/");
-        this.items = [
-          { label: this.translate.instant(arrurl[3].split("?")[0]) },
-        ];
-        for (let i = 4; i < arrurl.length; i++) {
-          this.items.push({
-            label: this.translate.instant(arrurl[i].split("?")[0]),
-          });
-        }
-      });
+    this.handleTranslated();
+  }
 
+  handleTranslated() {
     this.navService.currentMessage.subscribe(
       (message) => (this.viewnavBtn = message),
     );
+
     this.slctdLang = localStorage.getItem("lang") || "fr";
     if (this.slctdLang === "en") {
       this.languageSlected = "EN";
     } else {
       this.languageSlected = "FR";
     }
+  }
+
+  handleRouteEvent() {
+    const url = window.location.href;
+    this.setupItems.call(this, url);
+
+    // Subscribe to router events
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => {
+        const url = window.location.href;
+        this.setupItems.call(this, url);
+      });
+  }
+
+  setupItems(url: string) {
+    const arrurl = url.split("/");
+    this.items = [{ label: this.processUrlSegment.call(this, arrurl[3]) }];
+    for (let i = 4; i < arrurl.length; i++) {
+      this.items.push({
+        label: this.processUrlSegment.call(this, arrurl[i]),
+      });
+    }
+  }
+
+  processUrlSegment(segment: string) {
+    const baseUrl = segment.split("?")[0];
+    // Remove everything after the ';'
+    const cleanedUrl = baseUrl.replace(/;.*$|[?%][^?%]*$/, "");
+    return this.translate.instant(cleanedUrl);
+  }
+
+  itemClick(event: EventItemClick, items: MenuItem[]) {
+    const arrurlSplit = this.removeInvalidCharacters();
+    const navigateToUrl = this.buildNavigateUrl(event, items, arrurlSplit);
+    this.router.navigate([navigateToUrl]);
+  }
+
+  removeInvalidCharacters(): string[] {
+    const url = window.location.href;
+    const arrurl = url.split("/");
+    return arrurl.map((value) => value.replace(/;.*$|[?%][^?%]*$/, ""));
+  }
+
+  buildNavigateUrl(
+    event: EventItemClick,
+    items: MenuItem[],
+    arrurlSplit: string[],
+  ): string {
+    let navigateToUrl = "";
+    let concatedCount = 0;
+    const itemsWithOptions = (items || []).map((item) => ({
+      ...item,
+      routerLinkActiveOptions: { exact: true },
+    }));
+
+    itemsWithOptions.forEach((element, index) => {
+      if (element.label === event.item.label) {
+        for (let i = 3; i < arrurlSplit.length; i++) {
+          if (index > concatedCount) {
+            navigateToUrl = `${navigateToUrl.concat(arrurlSplit[i])}/`;
+          } else if (index === concatedCount) {
+            navigateToUrl = `${navigateToUrl.concat(arrurlSplit[i])}`;
+          }
+          concatedCount += 1;
+        }
+      }
+    });
+
+    return navigateToUrl;
   }
 
   btnLogout() {
@@ -116,39 +173,5 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
         this.navService.changeMessage("hidden");
       }
     }
-  }
-
-  itemClick(event: { item: { label: string | undefined } }, items: MenuItem[]) {
-    const arrurlSplit = this.removeUnvalibelCharater();
-    let navigateToUrl = "";
-    let concatedCount = 0;
-    const itermUrl = (items || []).map((item) =>
-      Object.assign({}, item, {
-        routerLinkActiveOptions: { exact: true },
-      }),
-    );
-
-    itermUrl.forEach((element, index) => {
-      if (element.label === event.item.label) {
-        for (let i = 3; i < arrurlSplit.length; i++) {
-          if (index > concatedCount) {
-            navigateToUrl = `${navigateToUrl.concat(arrurlSplit[i])}/`;
-          } else if (index === concatedCount) {
-            console.log("arrurlSplit[i]", arrurlSplit[i]);
-            navigateToUrl = `${navigateToUrl.concat(arrurlSplit[i])}`;
-          }
-          concatedCount += 1;
-        }
-      }
-    });
-    this.router.navigate([navigateToUrl]);
-  }
-
-  removeUnvalibelCharater() {
-    const url = window.location.href;
-
-    const arrurl = url.split("/");
-
-    return arrurl.map((value) => value.replace(/[?%][^?%]*$/, ""));
   }
 }
