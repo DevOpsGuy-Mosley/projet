@@ -61,6 +61,8 @@ import { PaymentfailedComponent } from "./components/paymentfailed/paymentfailed
 import { SouscriptionMotorsCorrectInfosComponent } from "./components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { MotorsOverallConditionComponent } from "./components/motors-overall-condition/motors-overall-condition.component";
 
+import { GuarantieesIncludedViewComponent } from "./components/guarantiees-included-view/guarantiees-included-view.component";
+
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
 }
@@ -136,6 +138,7 @@ const COMPONENTS_MODULES = [
   PaymentfailedComponent,
   SouscriptionMotorsCorrectInfosComponent,
   MotorsOverallConditionComponent,
+  GuarantieesIncludedViewComponent,
 ];
 
 @NgModule({

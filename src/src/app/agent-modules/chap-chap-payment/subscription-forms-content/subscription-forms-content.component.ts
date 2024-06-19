@@ -6,7 +6,12 @@ import {
   VechDetails,
   Vehicle,
 } from "&app/agent-modules/models/InfoServiceDS";
+import {
+  CotationMotorcycleDto,
+  CotationMotorcycleResp,
+} from "&app/agent-modules/models/chap-chap.model";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
+import { CotationService } from "&app/agent-modules/services/chap-chap/cotation/cotation.service";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import {
   Component,
@@ -25,8 +30,9 @@ import { FormGroup } from "@angular/forms";
 })
 export class SubscriptionFormsContentComponent implements OnInit {
   @Input() chapChapForms: FormGroup;
-  @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
-
+  @Output() aftersubmit: EventEmitter<CotationMotorcycleResp> =
+    new EventEmitter<CotationMotorcycleResp>();
+  cotationData: CotationMotorcycleResp;
   quotationselection = "1";
   cubicCapacities = [
     { label: "C50", value: "C50" },
@@ -66,6 +72,7 @@ export class SubscriptionFormsContentComponent implements OnInit {
   constructor(
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
+    private cotationService: CotationService,
   ) {}
 
   ngOnInit(): void {
@@ -91,10 +98,11 @@ export class SubscriptionFormsContentComponent implements OnInit {
     payementMethod,
   ) => payementMethod.make;
 
-  handleTrackBy: TrackByFunction<{ label: string; value: string }> = (
-    index,
-    status,
-  ) => status.value;
+  handleTrackBy: TrackByFunction<{
+    label: string;
+    value: string;
+    type: string;
+  }> = (index, status) => status.value;
 
   onUploadFile(event: Event) {
     this.fileUploade = uploadFile(event);
@@ -123,9 +131,16 @@ export class SubscriptionFormsContentComponent implements OnInit {
   onPolicyChange(value: string) {
     console.log("on policy change value", value);
   }
+
   onSubmit() {
     this.isSubmited = true;
-    this.aftersubmit.emit(true);
+    const formsData = {};
+    this.cotationService
+      .postChapChapCotation(formsData as CotationMotorcycleDto)
+      .subscribe((res) => {
+        this.cotationData = res;
+        this.aftersubmit.emit(res);
+      });
   }
 
   isValidForm() {

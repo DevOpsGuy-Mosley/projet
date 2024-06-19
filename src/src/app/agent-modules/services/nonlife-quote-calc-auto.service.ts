@@ -510,6 +510,7 @@ export class NonlifeQuoteCalcAutoService {
     this.totalValuseVechleoptions = teptotalValuseVechleoptions;
     return this.totalValuseVechleoptions;
   }
+
   hideZenBbtn(dmcValue: string) {
     const dmcValuedatetime = this.commonService.stringToDate(
       dmcValue,

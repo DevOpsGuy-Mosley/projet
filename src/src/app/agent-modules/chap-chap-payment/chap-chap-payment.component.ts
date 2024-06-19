@@ -2,6 +2,8 @@ import { TranslationService } from "&app/@core/utils";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
+import { PaymentFormsContentComponent } from "./payment-forms-content/payment-forms-content.component";
+import { CotationMotorcycleResp } from "../models/chap-chap.model";
 
 @Component({
   selector: "app-chap-chap-payment",
@@ -10,6 +12,8 @@ import { MatStepper } from "@angular/material/stepper";
 })
 export class ChapChapPaymentComponent implements OnInit {
   @ViewChild("stepper") myStepper: MatStepper;
+  @ViewChild(PaymentFormsContentComponent)
+  paymentFormsContentComponent: PaymentFormsContentComponent;
 
   isSubmited = false;
   chapChapForms: FormGroup;
@@ -25,10 +29,13 @@ export class ChapChapPaymentComponent implements OnInit {
     this.handleFormGroup();
   }
 
-  aftersubmit(isSuccefullSubmited: boolean) {
-    if (isSuccefullSubmited) {
+  aftersubmit(cotationMotorcycleResp: CotationMotorcycleResp) {
+    if (cotationMotorcycleResp) {
       setTimeout(() => {
         this.isSubmited = true;
+        this.paymentFormsContentComponent.handlePaymentView(
+          cotationMotorcycleResp,
+        );
         this.myStepper.selectedIndex = 1;
       }, 1);
     } else {

@@ -1,9 +1,12 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { motorcycleGranties } from "&app/@core/utils/motorcycleGuarantees";
 import { MotorsOverallConditionComponent } from "&app/@shares/components/motors-overall-condition/motors-overall-condition.component";
 import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-process-modales/payment-process-modales.component";
 import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
+import { MotorTotalValuse } from "&app/agent-modules/models";
+import { CotationMotorcycleResp } from "&app/agent-modules/models/chap-chap.model";
 import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
@@ -41,11 +44,20 @@ export class PaymentFormsContentComponent {
     },
   ];
   expandedIndex = 0;
+  totalValuseSlected: MotorTotalValuse;
 
   constructor(
     public formateNumbeService: FormateNumbeService,
     private dialog: MatDialog,
   ) {}
+
+  handlePaymentView(cotationMotorcycleResp: CotationMotorcycleResp) {
+    console.log("cotationMotorcycleResp", cotationMotorcycleResp);
+
+    this.totalValuseSlected = motorcycleGranties(
+      cotationMotorcycleResp.garantie2roues,
+    );
+  }
 
   linkCorrectInfo() {
     this.dialog.open(SouscriptionMotorsCorrectInfosComponent);

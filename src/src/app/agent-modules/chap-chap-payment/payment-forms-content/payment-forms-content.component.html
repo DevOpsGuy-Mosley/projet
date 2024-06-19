@@ -87,27 +87,10 @@
               <section
                 class="section row m-0 flex-fill"
                 style="background-color: transparent">
-                <mat-checkbox
-                  [checked]="true"
-                  [disabled]="true"
-                  class="mat-checkbox col-lg-3"
-                  appearance="fill">
-                  {{ "hv_prvd" | translate
-                  }}<a (click)="linkCorrectInfo()"
-                    ><u class="terms"> {{ "correct_info" | translate }}</u></a
-                  >
-                </mat-checkbox>
-
-                <mat-checkbox
-                  [checked]="true"
-                  [disabled]="true"
-                  class="mat-checkbox col-lg-3"
-                  #checkaccept>
-                  {{ "acpt_trms" | translate
-                  }}<a (click)="linkTerms()"
-                    ><u class="terms"> {{ "terms" | translate }}</u></a
-                  >
-                </mat-checkbox>
+                <app-guarantiees-included-view
+                  [totalValuseSlected]="
+                    totalValuseSlected
+                  "></app-guarantiees-included-view>
               </section>
             </div>
           </div>
@@ -117,28 +100,11 @@
 
     <div class="large-screen">
       <div class="section-gorup my-5 flex-fill agreement-content">
-        <h5 class="header mb-3">{{ "gurant_incld" | translate }}</h5>
-
-        <section
-          class="section row m-0 flex-fill"
-          formGroupName="paymentForms"
-          style="background-color: transparent">
-          <mat-checkbox
-            [checked]="true"
-            class="mat-checkbox col-lg-3"
-            [disabled]="true"
-            appearance="fill"
-            >{{ "public_liability" | translate }}</mat-checkbox
-          >
-
-          <mat-checkbox
-            [checked]="true"
-            class="mat-checkbox col-lg-3"
-            [disabled]="true"
-            appearance="fill"
-            >{{ "def_appeal" | translate }}</mat-checkbox
-          >
-        </section>
+        <!-- <h5 class="header mb-3">{{ "gurant_incld" | translate }}</h5> -->
+        <app-guarantiees-included-view
+          [totalValuseSlected]="
+            totalValuseSlected
+          "></app-guarantiees-included-view>
       </div>
 
       <div class="section-gorup my-5 flex-fill agreement-content">
