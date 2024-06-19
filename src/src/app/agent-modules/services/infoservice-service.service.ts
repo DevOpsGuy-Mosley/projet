@@ -59,10 +59,10 @@ export class InfoserviceServiceService {
     // const urls = environment.serverUrl + "api/InfoService/GetQueriesList";
     // const response = this.http.post<QueriesDetailsRep>(urls, vlue);
     return this.apiService
-      ._post<QueriesListParam, QueriesDetailsRep>(
-        `${this.infoServiceEndpoint}/GetQueriesList `,
-        value,
-      )
+      ._post<
+        QueriesListParam,
+        QueriesDetailsRep
+      >(`${this.infoServiceEndpoint}/GetQueriesList `, value)
       .pipe(map((responses) => responses));
   }
 
@@ -74,10 +74,10 @@ export class InfoserviceServiceService {
 
   VehicleList(value: GetVechDetailsParam) {
     return this.apiService
-      ._post<GetVechDetailsParam, VechDetails>(
-        `${this.infoServiceEndpoint}/VechDetails`,
-        value,
-      )
+      ._post<
+        GetVechDetailsParam,
+        VechDetails
+      >(`${this.infoServiceEndpoint}/VechDetails`, value)
       .pipe(
         map((response) => response),
         shareReplay(),

@@ -109,19 +109,19 @@ export class QuoteServiceService {
 
   LifeQuotesView(values: ViewLifeQuotesReq): Observable<ViewLifeQuoteResp> {
     return this.apiService
-      ._post<ViewLifeQuotesReq, ViewLifeQuoteResp>(
-        `${this.quoteEndpoint}/ViewLifeQuotes`,
-        values,
-      )
+      ._post<
+        ViewLifeQuotesReq,
+        ViewLifeQuoteResp
+      >(`${this.quoteEndpoint}/ViewLifeQuotes`, values)
       .pipe(map((responses) => responses));
   }
 
   viewProtectaQuotes(values: ViewLifeQuotesReq) {
     return this.apiService
-      ._post<ViewLifeQuotesReq, ViewprotectaQuoteResp>(
-        `${this.quoteEndpoint}/ViewProtectaQuotes`,
-        values,
-      )
+      ._post<
+        ViewLifeQuotesReq,
+        ViewprotectaQuoteResp
+      >(`${this.quoteEndpoint}/ViewProtectaQuotes`, values)
       .pipe(map((responses) => responses));
   }
 

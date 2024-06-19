@@ -5,14 +5,83 @@
     <div class="row m-0 flex-fill">
       <label class="label">{{ "Simulation_details" | translate }}</label>
     </div>
+    <div class="row m-0 flex-fill">
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> Frs.CFA </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label2">
+            {{ formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
+          </label>
+        </div>
+      </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <label class="label"> Frs.CFA </label>
-    </div>
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <label class="label2">
-        {{ this.formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
-      </label>
+      <div class="col-xs-6 col-sm-4 col-md-2 flex-fill justify-content-center">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> Profession</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ inputsMotorcycle.profession.toLocaleLowerCase() | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 flex-fill justify-content-center">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "cub_cap" | translate }}</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ cylinder | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label">{{ "start_date" | translate }} </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ inputsMotorcycle.effectiveDate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "periodcty" | translate }}</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ inputsMotorcycle.periodicity.toString() | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label">{{ "seniority" | translate }} </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ seniority | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "typeClient" | translate }}</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ typeClient | translate }}
+          </label>
+        </div>
+      </div>
     </div>
     <div style="margin-top: 15px"></div>
     <div class="row m-0 flex-fill" style="background-color: transparent">

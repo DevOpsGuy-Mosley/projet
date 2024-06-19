@@ -347,8 +347,7 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
     this.concludSubsLife.lifeSubscriptionRequestObj.durationOfContribution =
       this.viewLifeQuoteResp?.lifeQuoteCalcObj?.remainingYears;
     this.concludSubsLife.lifeSubscriptionRequestObj.retirementAge =
-      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj
-        .retirementAge;
+      this.viewLifeQuoteResp?.lifeQuoteCalcObj?.lifeQuoteCalcinputsObj.retirementAge;
     this.concludSubsLife.lifeSubscriptionRequestObj.subscriberEmail =
       this.customerResp?.customerdetails.emailId;
 

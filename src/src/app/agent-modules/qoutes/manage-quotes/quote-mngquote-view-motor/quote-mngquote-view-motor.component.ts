@@ -24,6 +24,8 @@ import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares/models/user-modules";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { cubicCapacities } from "&app/@core/utils/cubic-capacities";
+import { getTypeCustomer, getSegnority } from "&app/@core/utils/getSegnority";
 
 @Component({
   selector: "app-quote-mngquote-view-motor",
@@ -107,6 +109,10 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
   customerId: string;
   customerReq: CustomerReq = { customerId: 0 };
   agentDetails: UserModule;
+  cylinder: string;
+  seniority: string;
+  typeClient: string;
+
   constructor(
     private quoteservice: QuoteServiceService,
     private formBuilder: FormBuilder,
@@ -161,7 +167,12 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
       .subscribe({
         next: (data) => {
           this.viewMotorcycleQuoteResp = data;
-
+          const { inputsMotorcycle } =
+            this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj;
+          this.inputsMotorcycle = inputsMotorcycle;
+          this.cylinder = cubicCapacities(inputsMotorcycle.cylinder);
+          this.seniority = getSegnority(inputsMotorcycle.seniority);
+          this.typeClient = getTypeCustomer(inputsMotorcycle.typeClient);
           if (this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj) {
             this.totalAmount =
               this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj.totalPayPremium;

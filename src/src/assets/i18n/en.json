@@ -1275,5 +1275,18 @@
   "buy-with-contrat": "Paid",
   "expired": "Expiré",
   "pending_simulation": "Simulation in pending",
-  "paid_simulation": "Paid simulation"
+  "paid_simulation": "Paid simulation",
+  "seniority": "Seniority",
+  "typeClient": "Type Client",
+  "C50": "Jusqu'a 50",
+  "cubicCapacity_C51_99": "51 to 99",
+  "cubicCapacity_C100_175": "100 to 175",
+  "cubicCapacity_C176_350": "176 to 350",
+  "cubicCapacity_CPLUS350": "Plus de 350",
+  "MONTH": "1 Month",
+  "QUARTERLY": "3 Month",
+  "SEMESTERLY": "6 Month",
+  "YEARLY": "12 Month",
+  "new_customer": "New customer",
+  "last_customer": "Old customer"
 }

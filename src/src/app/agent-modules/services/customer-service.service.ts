@@ -89,10 +89,10 @@ export class CustomerServiceService {
 
   getCustomerDetails(params: CustomerReq) {
     return this.apiService
-      ._post<CustomerReq, CustomerResp>(
-        `${this.customerEndpoint}/GetCustomerDetails`,
-        params,
-      )
+      ._post<
+        CustomerReq,
+        CustomerResp
+      >(`${this.customerEndpoint}/GetCustomerDetails`, params)
       .pipe(map((responses) => responses));
   }
 
@@ -151,19 +151,19 @@ export class CustomerServiceService {
 
   getCustomerDocuments(data: CustomerDocumentsReqDto) {
     return this.apiService
-      ._post<CustomerDocumentsReqDto, CustomerDocumentsResp[]>(
-        `${this.customerEndpoint}/GetCustomerDocuments`,
-        data,
-      )
+      ._post<
+        CustomerDocumentsReqDto,
+        CustomerDocumentsResp[]
+      >(`${this.customerEndpoint}/GetCustomerDocuments`, data)
       .pipe(map((responses) => responses));
   }
 
   setLeadStatusToClient(data: { emailID: string }) {
     return this.apiService
-      ._post<{ emailID: string }, any>(
-        `${this.customerEndpoint}/SetLeadStatusToClient`,
-        data,
-      )
+      ._post<
+        { emailID: string },
+        any
+      >(`${this.customerEndpoint}/SetLeadStatusToClient`, data)
       .pipe(map((responses) => responses));
   }
 }

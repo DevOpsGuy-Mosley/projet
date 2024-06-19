@@ -20,10 +20,10 @@ export class LifequotecalcprotServiceService {
 
   LifeQuoteCalcProt(value: LifeQuoteProtectarespReq) {
     return this.apiService
-      ._post<LifeQuoteProtectarespReq, LifeQuoteProtectaresp>(
-        `${this.qouteEndpoint}/CalcLifeQuoteProtecta`,
-        value,
-      )
+      ._post<
+        LifeQuoteProtectarespReq,
+        LifeQuoteProtectaresp
+      >(`${this.qouteEndpoint}/CalcLifeQuoteProtecta`, value)
       .pipe(
         map((responses) => responses),
         shareReplay(),
@@ -32,10 +32,10 @@ export class LifequotecalcprotServiceService {
 
   LifeQuoteCalcProtSave(value: SaveProtectaQuoteValuesReq) {
     return this.apiService
-      ._post<SaveProtectaQuoteValuesReq, SaveLifeQuoteValuesResp>(
-        `${this.qouteEndpoint}/SaveCustomerProtectaQuotes`,
-        value,
-      )
+      ._post<
+        SaveProtectaQuoteValuesReq,
+        SaveLifeQuoteValuesResp
+      >(`${this.qouteEndpoint}/SaveCustomerProtectaQuotes`, value)
       .pipe(
         map((responses) => responses),
         shareReplay(),

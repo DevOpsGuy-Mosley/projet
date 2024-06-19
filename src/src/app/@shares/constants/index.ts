@@ -66,10 +66,35 @@ export const PAYMENT_METHODS = [
   // { value: "MP004", label: "ESPECE", type: 4 },
 ];
 
+export const CUBIC_CAPACITIES = [
+  { label: "C50", value: "C50" },
+  { label: "cubicCapacity_C51_99", value: "C51_99" },
+  { label: "cubicCapacity_C100_175", value: "C100_175" },
+  { label: "cubicCapacity_C176_350", value: "C176_350" },
+  { label: "cubicCapacity_CPLUS350", value: "CPLUS350" },
+];
+
 export const KEYENCRYPT = "mGGd4A0X5HZnu6IY9F0ZVKMTmaKOBKHf";
 
 export const AGENT_QUOTE_STATUS = [
   { label: "", value: PersonalTitle.MISTER },
   { label: "miss", value: PersonalTitle.MISSES },
   { label: "ms", value: PersonalTitle.MISS },
+];
+
+export const PERIODICITY = [
+  { label: "mnth", value: "MONTH", type: 1 },
+  { label: "mnth", value: "QUARTERLY", type: 3 },
+  { label: "mnth", value: "SEMESTERLY", type: 6 },
+  { label: "mnth", value: "YEARLY", type: 12 },
+];
+
+export const SEGNORITIES = [
+  { label: "for_1year", value: "ZERO_YEAR" },
+  { label: "sinc_1year", value: "ONE_YEAR" },
+  { label: "2year", value: "TWO_YEARS" },
+  { label: "3year", value: "FOUR_YEARS" },
+  { label: "4year", value: "CPLUS350" },
+  { label: "5year", value: "FIVE_YEARS" },
+  { label: "more_5yr", value: "MORE_THAN_FIVE_YEARS" },
 ];

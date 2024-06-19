@@ -27,10 +27,10 @@ export class NonlifequotecalcapaServiceService {
 
   subscribeQuoteCalcApa(apaQuoteValue: ApaQuoteCalcReq) {
     return this.apiService
-      ._post<ApaQuoteCalcReq, ApaQuoteCalcResp>(
-        `${this.quoteEndpoint}/CalcApaQuote`,
-        apaQuoteValue,
-      )
+      ._post<
+        ApaQuoteCalcReq,
+        ApaQuoteCalcResp
+      >(`${this.quoteEndpoint}/CalcApaQuote`, apaQuoteValue)
       .pipe(map((responses) => responses));
   }
 

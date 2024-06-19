@@ -384,11 +384,9 @@ export class QuoteGetquoteAutoViewquoteComponent {
           );
 
         this.totalAmount =
-          this.QuoteCalcAutoService?.formulesMotorThirdPartyFull
-            ?.premiumTotalPayer;
+          this.QuoteCalcAutoService?.formulesMotorThirdPartyFull?.premiumTotalPayer;
         this.currentPremiumTotalPayer =
-          this.QuoteCalcAutoService?.formulesMotorThirdPartyFull
-            ?.premiumTotalPayer;
+          this.QuoteCalcAutoService?.formulesMotorThirdPartyFull?.premiumTotalPayer;
         this.slctedSubscrptionRadioBtn = "3";
       } else if (this.QuoteCalcAutoService?.bSimpleThirdparty) {
         this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
@@ -404,11 +402,9 @@ export class QuoteGetquoteAutoViewquoteComponent {
           );
 
         this.totalAmount =
-          this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty
-            ?.premiumTotalPayer;
+          this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty?.premiumTotalPayer;
         this.currentPremiumTotalPayer =
-          this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty
-            ?.premiumTotalPayer;
+          this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty?.premiumTotalPayer;
         this.slctedSubscrptionRadioBtn = "2";
       }
       this.slctedAssitanceRadioBtn = "1";
