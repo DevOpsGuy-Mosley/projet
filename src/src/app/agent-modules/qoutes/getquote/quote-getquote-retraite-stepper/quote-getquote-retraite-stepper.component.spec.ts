@@ -9,6 +9,8 @@ import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { RouterTestingModule } from "@angular/router/testing";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 describe("QuoteGetquoteRetraiteStepperComponent", () => {
   let component: QuoteGetquoteRetraiteStepperComponent;
@@ -21,12 +23,15 @@ describe("QuoteGetquoteRetraiteStepperComponent", () => {
       providers: [
         MessageService,
         CustomerShareService,
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
         { provide: MatDialog, useValue: matDialogSpy },
       ],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         FormsModule,
         ReactiveFormsModule,
         RouterTestingModule,

@@ -16,6 +16,7 @@ import { MessageService } from "primeng/api";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter } from "@angular/material/core";
+import { PaymentContext } from "&app/@core/utils/payment-context";
 
 describe("QuoteMngquoteBuyPaysummaryLifeComponent", () => {
   let component: QuoteMngquoteBuyPaysummaryLifeComponent;
@@ -29,6 +30,7 @@ describe("QuoteMngquoteBuyPaysummaryLifeComponent", () => {
         QuoteServiceService,
         QuoteBuyServiceService,
         CustomerServiceService,
+        PaymentContext,
         DatePipe,
         UserService,
         MessageService,

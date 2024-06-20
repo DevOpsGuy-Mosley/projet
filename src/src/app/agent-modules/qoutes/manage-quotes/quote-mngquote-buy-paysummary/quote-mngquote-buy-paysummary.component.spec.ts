@@ -15,7 +15,13 @@ import {
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DatePipe } from "@angular/common";
-import { DateAdapter } from "@angular/material/core";
+import {
+  DateAdapter,
+  MAT_DATE_LOCALE,
+  MatNativeDateModule,
+} from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { PaymentContext } from "&app/@core/utils/payment-context";
 
 describe("QuoteMngquoteBuyPaysummaryComponent", () => {
   let component: QuoteMngquoteBuyPaysummaryComponent;
@@ -30,14 +36,18 @@ describe("QuoteMngquoteBuyPaysummaryComponent", () => {
         QuoteBuyServiceService,
         CustomerServiceService,
         DatePipeTransformService,
+        PaymentContext,
         UserService,
         DatePipe,
         DateAdapter,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
       ],
       imports: [
         MatDialogModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
         ...TRANSLATE_MODULES,

@@ -6,6 +6,8 @@ import { DatePipe } from "@angular/common";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 describe("QuoteMngquoteBuyApaPrsnlinfoComponent", () => {
   let component: QuoteMngquoteBuyApaPrsnlinfoComponent;
@@ -14,11 +16,13 @@ describe("QuoteMngquoteBuyApaPrsnlinfoComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyApaPrsnlinfoComponent],
-      providers: [DatePipe],
+      providers: [DatePipe, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         ...TRANSLATE_MODULES,
       ],
     }).compileComponents();

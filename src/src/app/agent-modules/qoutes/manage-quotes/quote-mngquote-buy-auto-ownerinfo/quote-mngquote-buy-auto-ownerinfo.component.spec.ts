@@ -6,6 +6,8 @@ import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 describe("QuoteMngquoteBuyAutoOwnerinfoComponent", () => {
   let component: QuoteMngquoteBuyAutoOwnerinfoComponent;
@@ -17,9 +19,12 @@ describe("QuoteMngquoteBuyAutoOwnerinfoComponent", () => {
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         NoopAnimationsModule,
         ...TRANSLATE_MODULES,
       ],
+      providers: [{ provide: MAT_DATE_LOCALE, useValue: "fr" }],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });

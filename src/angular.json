@@ -187,6 +187,7 @@
               "node_modules/flag-icon-css/css/flag-icons.min.css",
               "node_modules/ngx-toastr/toastr.css"
             ],
+
             "scripts": []
           }
         },

@@ -11,6 +11,8 @@ import {
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 describe("QuoteMngquoteBuyApaBenfdtlsComponent", () => {
   let component: QuoteMngquoteBuyApaBenfdtlsComponent;
@@ -25,11 +27,14 @@ describe("QuoteMngquoteBuyApaBenfdtlsComponent", () => {
         { provide: CommonToasterService, useValue: {} },
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
       ],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         ...TRANSLATE_MODULES,
       ],
     }).compileComponents();

@@ -11,6 +11,8 @@ import {
 } from "@angular/material/dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 describe("QuoteMngquoteBuyAutoSummaryComponent", () => {
   let component: QuoteMngquoteBuyAutoSummaryComponent;
@@ -25,10 +27,13 @@ describe("QuoteMngquoteBuyAutoSummaryComponent", () => {
         UserService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
       ],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         NoopAnimationsModule,
         ...TRANSLATE_MODULES,
       ],

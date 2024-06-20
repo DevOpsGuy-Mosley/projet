@@ -6,6 +6,8 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 describe("QuoteMngquoteBuyProtectaMedicdtlsComponent", () => {
   let component: QuoteMngquoteBuyProtectaMedicdtlsComponent;
@@ -14,11 +16,16 @@ describe("QuoteMngquoteBuyProtectaMedicdtlsComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteMngquoteBuyProtectaMedicdtlsComponent],
-      providers: [QuoteBuyServiceService],
+      providers: [
+        QuoteBuyServiceService,
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
+      ],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         ...TRANSLATE_MODULES,
       ],
     }).compileComponents();

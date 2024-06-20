@@ -12,6 +12,8 @@ import {
 } from "@angular/material/dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 describe("QuoteMngquoteBuyAutoVhclinfoComponent", () => {
   let component: QuoteMngquoteBuyAutoVhclinfoComponent;
@@ -27,11 +29,14 @@ describe("QuoteMngquoteBuyAutoVhclinfoComponent", () => {
         UserService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
       ],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         ...TRANSLATE_MODULES,
       ],
       // schemas: [NO_ERRORS_SCHEMA],

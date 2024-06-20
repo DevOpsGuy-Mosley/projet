@@ -11,6 +11,8 @@ import { CommonToasterService } from "&app/@core/services/toaster/common-toaster
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 describe("QuoteMngquoteBuyBenfdtlsComponent", () => {
   let component: QuoteMngquoteBuyBenfdtlsComponent;
@@ -28,11 +30,14 @@ describe("QuoteMngquoteBuyBenfdtlsComponent", () => {
         { provide: CommonToasterService, useValue: {} },
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
       ],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         ...TRANSLATE_MODULES,
       ],
     }).compileComponents();
