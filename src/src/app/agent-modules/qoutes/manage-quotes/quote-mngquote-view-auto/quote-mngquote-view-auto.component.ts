@@ -1,3 +1,13 @@
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { UserService } from "&app/@core/services/user-service";
+import { getSegnority, getTypeCustomer } from "&app/@core/utils/getSegnority";
+import { UserModule } from "&app/@shares/models/user-modules";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import {
+  ViewLifeQuotesReq,
+  CustomerResp,
+  CustomerReq,
+} from "&app/agent-modules/models";
 import {
   InputsMotor,
   GarantiesSelected,
@@ -5,9 +15,12 @@ import {
   ViewAutoQuoteResp,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { Errors } from "&app/agent-modules/models/commonDS";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
+import { ActivatedRoute } from "@angular/router";
+import { Subject, take, takeUntil } from "rxjs";
 
 @Component({
   selector: "app-quote-mngquote-view-auto",
@@ -15,6 +28,8 @@ import { FormBuilder, FormControl } from "@angular/forms";
   styleUrls: ["./quote-mngquote-view-auto.component.scss"],
 })
 export class QuoteMngquoteViewAutoComponent implements OnInit {
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
   autoCalculation = false;
   totalAmount = 0;
 
@@ -89,69 +104,177 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
     radAssistanceType: new FormControl({ value: "", disabled: true }),
   });
 
+  viewLifeQuotesReq: ViewLifeQuotesReq = {
+    quoteid: "",
+    customerid: "",
+    customerEmail: "",
+    agentcode: "",
+  };
+
+  quoteId = "";
+  customerId = "";
+  customerReq: CustomerReq = { customerId: 0 };
+  agentDetails: UserModule = {
+    active: "",
+    nameagent: "",
+    nameid: "",
+    typeAgent: "",
+    codedp: "",
+  };
+  seniority: string;
+  typeClient: string;
+  customerResp: CustomerResp = {
+    customerdetails: {
+      customerID: 0,
+      title: "string",
+      firstName: "string;",
+      lastName: "",
+      emailId: "",
+      phoneNumber: "",
+      pushMessageIdentifier: "string;",
+      adminComment: " string;",
+      applanguage: "string;",
+      dob: " string;",
+      diapazonID: " string;",
+      oSvrson: " string;",
+    },
+    apistatus: false,
+    apiErrorDtls: {
+      errorrCode: "",
+      actualError: "",
+      errorrTitle: "",
+      errorrMessage: "",
+    },
+  };
+
   constructor(
     private quoteservice: QuoteServiceService,
     private formBuilder: FormBuilder,
+    private route: ActivatedRoute,
+    private userService: UserService,
+    private customerservice: CustomerServiceService,
+    private basicLoaderService: BasicLoaderService,
+    public formateNumbeService: FormateNumbeService,
   ) {}
 
   ngOnInit() {
-    this.viewAutoQuoteResp =
-      this.quoteservice.getAutoQuoteDetails() as ViewAutoQuoteResp;
-    if (this.viewAutoQuoteResp?.formulatype == 0) {
-      this.FGviewAutoQuote.patchValue({
-        radSubscriptionmodl: "All Risk",
-      });
-    } else if (this.viewAutoQuoteResp?.formulatype == 1) {
-      this.FGviewAutoQuote.patchValue({
-        radSubscriptionmodl: "Simple Third Party",
-      });
-    } else if (this.viewAutoQuoteResp?.formulatype == 2) {
-      this.FGviewAutoQuote.patchValue({
-        radSubscriptionmodl: "Third Party Full",
-      });
-    }
-    this.totalAmount = this.viewAutoQuoteResp?.totalPayPremium;
-    this.publicliability =
-      this.viewAutoQuoteResp?.selectedGaranties?.publicliability;
-    this.defenseandAppeals =
-      this.viewAutoQuoteResp?.selectedGaranties?.defenseandAppeals;
-    this.fire = this.viewAutoQuoteResp?.selectedGaranties?.fire;
-    this.theft = this.viewAutoQuoteResp?.selectedGaranties?.theft;
-    this.brokenGlass = this.viewAutoQuoteResp?.selectedGaranties?.brokenGlass;
-    this.sDAccessoryFlight =
-      this.viewAutoQuoteResp?.selectedGaranties?.sDAccessoryFlight;
-    this.anticipatedAppeal =
-      this.viewAutoQuoteResp?.selectedGaranties?.anticipatedAppeal;
-    this.aFPTwin = this.viewAutoQuoteResp?.selectedGaranties?.aFPTwin;
-    this.damageFromAccidents =
-      this.viewAutoQuoteResp?.selectedGaranties?.damageFromAccidents;
-    this.conventionalValue =
-      this.viewAutoQuoteResp?.selectedAsstandEq?.conventionalValue;
-    this.replacemnetVehicle =
-      this.viewAutoQuoteResp?.selectedAsstandEq?.replacemnetVehicle;
+    this.agentDetails = this.userService.getUserInfos();
+    this.getQueryParams();
 
-    if (this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType == 0) {
-      this.FGviewAutoQuote.patchValue({
-        radAssistanceType: "Rescue",
+    this.getCustomerDetail();
+  }
+
+  getQueryParams() {
+    this.route.params.subscribe((params) => {
+      const { quoteId, customerId } = params;
+      this.quoteId = quoteId ?? "";
+      this.customerId = customerId ?? "";
+      this.customerReq.customerId = Number(this.customerId);
+    });
+  }
+
+  getCustomerDetail() {
+    this.customerservice
+      .getCustomerDetails(this.customerReq)
+      .pipe(take(3), takeUntil(this.unsubscribe))
+      .subscribe({
+        next: (data: CustomerResp) => {
+          if (data.apistatus) {
+            const { customerdetails } = data;
+            this.customerResp = data;
+            this.viewLifeQuotesReq = {
+              agentcode: this.agentDetails.codedp ?? "",
+              customerEmail: customerdetails.emailId ?? "",
+              customerid: this.customerId ?? "",
+              quoteid: this.quoteId ?? "",
+            };
+            this.autoQuoteView();
+          }
+        },
       });
-    } else if (
-      this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType == 1
-    ) {
-      this.FGviewAutoQuote.patchValue({
-        radAssistanceType: "Oxygen",
+  }
+
+  autoQuoteView() {
+    this.basicLoaderService.handleBundleLoading(true);
+    this.quoteservice
+      .AutoQuoteView(this.viewLifeQuotesReq)
+      .pipe(take(3), takeUntil(this.unsubscribe))
+      .subscribe({
+        next: (data) => {
+          this.viewAutoQuoteResp = data;
+          if (this.viewAutoQuoteResp.apistatus) {
+            this.inptsMotor = this.viewAutoQuoteResp.inputsMotor;
+            this.seniority = getSegnority(this.inptsMotor.seniority);
+            this.typeClient = getTypeCustomer(this.inptsMotor.typeClient);
+            if (this.viewAutoQuoteResp?.formulatype == 0) {
+              this.FGviewAutoQuote.patchValue({
+                radSubscriptionmodl: "All Risk",
+              });
+            } else if (this.viewAutoQuoteResp?.formulatype == 1) {
+              this.FGviewAutoQuote.patchValue({
+                radSubscriptionmodl: "Simple Third Party",
+              });
+            } else if (this.viewAutoQuoteResp?.formulatype == 2) {
+              this.FGviewAutoQuote.patchValue({
+                radSubscriptionmodl: "Third Party Full",
+              });
+            }
+            this.totalAmount = this.viewAutoQuoteResp?.totalPayPremium;
+            this.publicliability =
+              this.viewAutoQuoteResp?.selectedGaranties?.publicliability;
+            this.defenseandAppeals =
+              this.viewAutoQuoteResp?.selectedGaranties?.defenseandAppeals;
+            this.fire = this.viewAutoQuoteResp?.selectedGaranties?.fire;
+            this.theft = this.viewAutoQuoteResp?.selectedGaranties?.theft;
+            this.brokenGlass =
+              this.viewAutoQuoteResp?.selectedGaranties?.brokenGlass;
+            this.sDAccessoryFlight =
+              this.viewAutoQuoteResp?.selectedGaranties?.sDAccessoryFlight;
+            this.anticipatedAppeal =
+              this.viewAutoQuoteResp?.selectedGaranties?.anticipatedAppeal;
+            this.aFPTwin = this.viewAutoQuoteResp?.selectedGaranties?.aFPTwin;
+            this.damageFromAccidents =
+              this.viewAutoQuoteResp?.selectedGaranties?.damageFromAccidents;
+            this.conventionalValue =
+              this.viewAutoQuoteResp?.selectedAsstandEq?.conventionalValue;
+            this.replacemnetVehicle =
+              this.viewAutoQuoteResp?.selectedAsstandEq?.replacemnetVehicle;
+
+            if (
+              this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType ==
+              0
+            ) {
+              this.FGviewAutoQuote.patchValue({
+                radAssistanceType: "Rescue",
+              });
+            } else if (
+              this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType ==
+              1
+            ) {
+              this.FGviewAutoQuote.patchValue({
+                radAssistanceType: "Oxygen",
+              });
+            } else if (
+              this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType ==
+              2
+            ) {
+              this.FGviewAutoQuote.patchValue({
+                radAssistanceType: "Zen",
+              });
+            } else if (
+              this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType ==
+              3
+            ) {
+              this.FGviewAutoQuote.patchValue({
+                radAssistanceType: "Relax",
+              });
+            }
+            this.basicLoaderService.handleBundleLoading(false);
+          }
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
-    } else if (
-      this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType == 2
-    ) {
-      this.FGviewAutoQuote.patchValue({
-        radAssistanceType: "Zen",
-      });
-    } else if (
-      this.viewAutoQuoteResp?.selectedAsstandEq?.asstnceSelectedType == 3
-    ) {
-      this.FGviewAutoQuote.patchValue({
-        radAssistanceType: "Relax",
-      });
-    }
   }
 }

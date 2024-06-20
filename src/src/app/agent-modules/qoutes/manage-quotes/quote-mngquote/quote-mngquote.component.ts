@@ -520,7 +520,8 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       [ProductCode.AZ_ASSUR_RETRAITE]: () => this.lifeQuotesView(productCode),
       [ProductCode.AZ_ASSURE_PROTECT]: () => this.viewProtectaQuotes(),
       [ProductCode.AZ_ASSUR_APA]: () => this.aPAQuoteView(),
-      [ProductCode.AZ_ASSUR_AUTO]: () => this.autoQuoteView(),
+      [ProductCode.AZ_ASSUR_AUTO]: () =>
+        this.navigateToProductViewByParams(quoteDetailsList),
       [ProductCode.AZ_ASSUR_MOTOR]: () =>
         this.navigateToProductViewByParams(quoteDetailsList),
     };
@@ -577,6 +578,9 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       [ProductCode.AZ_ASSUR_RETRAITE]: PATH_QUOTES.manageQuotesViewRetraite,
       [ProductCode.AZ_ASSUR_SOLIDAS]: PATH_QUOTES.manageQuotesViewSolidas,
       [ProductCode.AZ_ASSUR_ETUDES]: PATH_QUOTES.manageQuotesViewEtudes,
+      [ProductCode.AZ_ASSUR_AUTO]: PATH_QUOTES.manageQuotesViewAuto(
+        quoteID.toString(),
+      ),
       [ProductCode.AZ_ASSUR_MOTOR]: PATH_QUOTES.manageQuotesViewMotor(
         quoteID.toString(),
       ),

@@ -48,7 +48,7 @@ const routes: Routes = [
         component: QuoteMngquoteViewApaComponent,
       },
       {
-        path: "ViewAuto",
+        path: "ViewAuto/:quoteId",
         component: QuoteMngquoteViewAutoComponent,
       },
       {

@@ -18,14 +18,83 @@
       </mat-form-field>
     </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
+    <!-- <div class="row m-0 flex-fill" style="background-color: transparent">
       <label class="label"> F.CFA </label>
     </div>
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <label class="label2">
         {{ totalAmount | currency: "CFA" : "symbol" : "1.0-0" : "fr" }}
       </label>
+    </div> -->
+
+    <div class="row m-0 flex-fill">
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> Frs.CFA </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label2">
+            {{ formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 flex-fill justify-content-center">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> Profession</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ inptsMotor.profession.toLocaleLowerCase() | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label">{{ "start_date" | translate }} </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ inptsMotor.effectiveDate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "periodcty" | translate }}</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ inptsMotor.periodicity.toString() | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label">{{ "seniority" | translate }} </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ seniority | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "typeClient" | translate }}</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="">
+            {{ typeClient | translate }}
+          </label>
+        </div>
+      </div>
     </div>
+
     <div style="margin-top: 15px"></div>
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <h5 class="header">{{ "gurant_incld" | translate }}</h5>
