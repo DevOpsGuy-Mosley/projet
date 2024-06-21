@@ -1,5 +1,5 @@
 <p-toast position="top-center" key="tc"></p-toast>
-<form [formGroup]="myFormCustomerSrch">
+<form class="form-group" [formGroup]="myFormCustomerSrch">
   <div style="margin-top: 15px"></div>
   <div
     class="row m-0 flex-fill"
@@ -52,8 +52,9 @@
       padding-left: 2.5em;
       padding-right: 1em;
     ">
-    <div class="col-lg-12">
+    <div class="col-lg-12 table-container">
       <p-table
+        class="p-table"
         #dt1
         [value]="policyDetailsNewList"
         dataKey="id"
@@ -206,12 +207,14 @@
             <td>
               <span class="p-column-title">{{ "status" | translate }}</span>
               <span
+                class="actif-contrat"
                 *ngIf="
                   policyDetailsNewList.policyStatus?.label === 'CONTRAT ACTIF'
                 "
                 >{{ "act" | translate }}</span
               >
               <span
+                class="mature-contrat"
                 *ngIf="policyDetailsNewList?.policyStatus?.active === false"
                 >{{ "mature" | translate }}</span
               >

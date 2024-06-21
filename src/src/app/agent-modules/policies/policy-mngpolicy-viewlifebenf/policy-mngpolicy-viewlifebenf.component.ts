@@ -1,10 +1,14 @@
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
   Inject,
+  Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   Output,
+  SimpleChanges,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
@@ -32,9 +36,12 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
   templateUrl: "./policy-mngpolicy-viewlifebenf.component.html",
   styleUrls: ["./policy-mngpolicy-viewlifebenf.component.scss"],
 })
-export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
+export class PolicyMngpolicyViewlifebenfComponent
+  implements OnChanges, OnDestroy
+{
   @Output() BeneficiaryEvent = new EventEmitter<boolean>();
   @Output() SelectBeneficiaryEvent = new EventEmitter<boolean>();
+  @Input() profilePolicyResp: ProfilePolicyResp;
 
   benef: number;
   add = false;
@@ -44,7 +51,6 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
   addbenfflag = false;
   ngSelect = "LEGAL";
   hideRequired = true;
-  profilePolicyResp: ProfilePolicyResp;
   benefInfo: BeneficaryDetailsInfo[] = [];
   beneficaryChangeInfo: BeneficaryChangeInfo = {
     beneficaryChanged: false,
@@ -112,17 +118,12 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
   ) {
     translateCalendar(this._locale, this._adapter);
   }
-
-  ngOnInit() {
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
     this.handleProfilePolicies();
   }
 
   handleProfilePolicies() {
-    if (this.agentpoliciesservice.getCustomerPolicyDetails()) {
-      this.profilePolicyResp =
-        this.agentpoliciesservice.getCustomerPolicyDetails();
-    }
-
     if (this.profilePolicyResp?.lifePolicies?.beneficiary.length !== 0) {
       this.profilePolicyResp?.lifePolicies?.beneficiary.forEach((element) => {
         this.benef = element.percentageOfDistribution;
@@ -182,7 +183,6 @@ export class PolicyMngpolicyViewlifebenfComponent implements OnInit, OnDestroy {
   }
 
   onbenefchange(value: string) {
-    console.log("value", value);
     this.benfchange = true;
 
     if (value === "LEGAL") {

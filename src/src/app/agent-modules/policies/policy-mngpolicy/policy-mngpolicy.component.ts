@@ -151,7 +151,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.agentDtls = this.userService.getUserInfos();
     this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
 
-    this.getAgentPolicyByStore();
+    this.getAgentPolicy();
   }
 
   getAgentPolicy() {
@@ -161,7 +161,7 @@ export class PolicyMngpolicyComponent implements OnInit {
         if (data) {
           this.policyDetailsList = JSON.parse(data);
         }
-
+        console.log("policyDetailsList", this.policyDetailsList);
         this.policyDetailsNewList = this.policyDetailsList;
         this.policyDetailsList = this.policyDetailsList.sort(
           (a, b) =>
@@ -215,6 +215,7 @@ export class PolicyMngpolicyComponent implements OnInit {
 
   viewrouterto(policyDetailsList: {
     contractNumber: string;
+    nonLifeProduct: boolean;
     productModel?: { label: string; code: number };
     customer?: {
       email: string;
@@ -223,7 +224,8 @@ export class PolicyMngpolicyComponent implements OnInit {
       phone: string;
     };
   }) {
-    const { customer, productModel } = policyDetailsList;
+    const { customer, productModel, nonLifeProduct, contractNumber } =
+      policyDetailsList;
     sessionStorage.setItem("viewdiapazonid", customer.idDiapazon);
     sessionStorage.setItem("viewemail", customer.email);
     sessionStorage.setItem("productName", productModel.label);
@@ -236,39 +238,46 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.profilePolicyReq.customerEmail = customer.email;
     this.profilePolicyReq.agentemail = this.agentDtls.nameid;
 
-    this.agentpoliciesservice
-      .CustomerPolicy(this.profilePolicyReq)
-      .subscribe(async (data) => {
-        this.profilePolicyResp = data;
+    if (!nonLifeProduct) {
+      this.router.navigate([
+        PATH_PLOLICIES.managePolicyViewLife(contractNumber),
+        { email: customer.email },
+      ]);
+    }
 
-        if (this.profilePolicyResp.apiStatus) {
-          this.agentpoliciesservice.setCustomerPolicyDetails(
-            this.profilePolicyResp,
-          );
-          this.agentpoliciesservice.setpolicytypefornavigate(
-            this.profilePolicyResp.policyType.toString(),
-          );
+    // this.agentpoliciesservice
+    //   .CustomerPolicy(this.profilePolicyReq)
+    //   .subscribe(async (data) => {
+    //     this.profilePolicyResp = data;
+    //     console.log("profilePolicyResp", this.profilePolicyResp);
+    //     if (this.profilePolicyResp.apiStatus) {
+    //       this.agentpoliciesservice.setCustomerPolicyDetails(
+    //         this.profilePolicyResp,
+    //       );
+    //       this.agentpoliciesservice.setpolicytypefornavigate(
+    //         this.profilePolicyResp.policyType.toString(),
+    //       );
 
-          if (
-            this.profilePolicyResp.policyType.toString() ===
-            LifeNonlife.life.toString()
-          ) {
-            this.router.navigate([PATH_PLOLICIES.managePolicyViewLife]);
-          } else if (
-            this.profilePolicyResp.policyType.toString() ===
-              LifeNonlife.nonlife.toString() &&
-            productModel.label === "AZ APA"
-          ) {
-            this.router.navigate([PATH_PLOLICIES.managePolicyViewAPA]);
-          } else if (
-            this.profilePolicyResp.policyType.toString() ===
-              LifeNonlife.nonlife.toString() &&
-            productModel.label === "AZ ASSUR AUTO"
-          ) {
-            this.router.navigate([PATH_PLOLICIES.managePolicyViewAuto]);
-          }
-        }
-      });
+    //       if (
+    //         this.profilePolicyResp.policyType.toString() ===
+    //         LifeNonlife.life.toString()
+    //       ) {
+    //         this.router.navigate([PATH_PLOLICIES.managePolicyViewLife]);
+    //       } else if (
+    //         this.profilePolicyResp.policyType.toString() ===
+    //           LifeNonlife.nonlife.toString() &&
+    //         productModel.label === "AZ APA"
+    //       ) {
+    //         this.router.navigate([PATH_PLOLICIES.managePolicyViewAPA]);
+    //       } else if (
+    //         this.profilePolicyResp.policyType.toString() ===
+    //           LifeNonlife.nonlife.toString() &&
+    //         productModel.label === "AZ ASSUR AUTO"
+    //       ) {
+    //         this.router.navigate([PATH_PLOLICIES.managePolicyViewAuto]);
+    //       }
+    //     }
+    //   });
   }
 
   onShare(contractNumber: string) {

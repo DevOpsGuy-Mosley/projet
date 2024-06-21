@@ -4,10 +4,14 @@ import {
 } from "@almothafar/angular-signature-pad";
 import { DatePipe } from "@angular/common";
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
+  Input,
+  OnChanges,
   OnInit,
   Output,
+  SimpleChanges,
   ViewChild,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
@@ -30,7 +34,9 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
   templateUrl: "./policy-mngpolicy-viewlifesummary.component.html",
   styleUrls: ["./policy-mngpolicy-viewlifesummary.component.scss"],
 })
-export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
+export class PolicyMngpolicyViewlifesummaryComponent implements OnChanges {
+  @Input() policyno: string;
+  @Input() profilePolicyResp: ProfilePolicyResp;
   @Output() EditEvent = new EventEmitter<number>();
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
@@ -79,11 +85,8 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
     },
   ];
 
-  profilePolicyResp: ProfilePolicyResp;
-
   mail = "";
   pdt = "";
-  policyno = "";
 
   fgSummary = this.formBuilder.group({
     txtStatus: new FormControl({ value: "", disabled: true }),
@@ -135,10 +138,10 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
     private updateservice: PolicyUpdateServiceService,
   ) {}
 
-  ngOnInit() {
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp?.currentValue;
     this.mail = sessionStorage.getItem("viewemail") || "";
     this.pdt = sessionStorage.getItem("productName") || "";
-    this.policyno = this.agentpoliciesservice.getContractNum();
   }
 
   onsteppernext() {
@@ -233,9 +236,6 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnInit {
   }
 
   fnSummarySubmit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
-
     this.editContractReq = JSON.parse(this.updateservice.g_fnGetViewLifeReq());
     const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
     const tempfile: Files = {

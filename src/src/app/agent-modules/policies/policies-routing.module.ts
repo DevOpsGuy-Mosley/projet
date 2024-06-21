@@ -26,7 +26,7 @@ const routes: Routes = [
         component: PolicyMngpolicyComponent,
       },
       {
-        path: "ManagePolicyViewLife",
+        path: "ManagePolicyViewLife/:contractNumber",
         component: PolicyMngpolicyViewstprLifepolicyComponent,
       },
       {

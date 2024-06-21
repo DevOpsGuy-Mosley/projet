@@ -1,5 +1,13 @@
 import { DatePipe } from "@angular/common";
-import { Component, Inject, OnInit } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  Inject,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+} from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { PolicyMngpolicyViewlifesubsMdfyBankComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-bank/policy-mngpolicy-viewlifesubs-mdfy-bank.component";
@@ -24,9 +32,9 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
   templateUrl: "./policy-mngpolicy-viewlifesubs.component.html",
   styleUrls: ["./policy-mngpolicy-viewlifesubs.component.scss"],
 })
-export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
+export class PolicyMngpolicyViewlifesubsComponent implements OnChanges {
   hideRequired = true;
-  profilePolicyResp: ProfilePolicyResp;
+  @Input() profilePolicyResp: ProfilePolicyResp;
   lastname = true;
   firstname = true;
   dob = true;
@@ -110,11 +118,8 @@ export class PolicyMngpolicyViewlifesubsComponent implements OnInit {
   ) {
     translateCalendar(this._locale, this._adapter);
   }
-
-  ngOnInit(): void {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
-
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
     let idcardtype = "";
     if (
       this.profilePolicyResp?.lifePolicies?.subscriber.idCardType ===

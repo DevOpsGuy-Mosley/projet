@@ -1,5 +1,12 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges,
+} from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 
@@ -20,10 +27,10 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
   templateUrl: "./policy-mngpolicy-viewlifecont.component.html",
   styleUrls: ["./policy-mngpolicy-viewlifecont.component.scss"],
 })
-export class PolicyMngpolicyViewlifecontComponent implements OnInit {
+export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
   hideRequired = true;
   date: string;
-  profilePolicyResp: ProfilePolicyResp;
+  @Input() profilePolicyResp: ProfilePolicyResp;
   statusvalue = "";
   deathcapital: number;
   periodicity = "";
@@ -86,11 +93,8 @@ export class PolicyMngpolicyViewlifecontComponent implements OnInit {
     private updateservice: PolicyUpdateServiceService,
     private currencypipe: CurrencyPipe,
   ) {}
-
-  ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
-
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
     this.date = this.profilePolicyResp?.lifePolicies?.cir_of_date;
 
     let periodicity = "";
