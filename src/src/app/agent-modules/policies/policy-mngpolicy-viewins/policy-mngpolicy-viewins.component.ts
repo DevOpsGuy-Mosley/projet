@@ -2,7 +2,7 @@ import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import { IDCardType, Gender } from "&app/agent-modules/models/commonDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 
 @Component({
@@ -10,9 +10,10 @@ import { FormBuilder, FormControl } from "@angular/forms";
   templateUrl: "./policy-mngpolicy-viewins.component.html",
   styleUrls: ["./policy-mngpolicy-viewins.component.scss"],
 })
-export class PolicyMngpolicyViewinsComponent implements OnInit {
+export class PolicyMngpolicyViewinsComponent implements OnChanges {
+  @Input() profilePolicyResp: ProfilePolicyResp;
+
   hideRequired = true;
-  profilePolicyResp: ProfilePolicyResp;
   myFormLifeViewInsured = this.formBuilder.group({
     lastnameFormControl: new FormControl("null"),
     firstnameFormControl: new FormControl("null"),
@@ -36,9 +37,8 @@ export class PolicyMngpolicyViewinsComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
-  ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
     let idcardtype = "";
     if (
       this.profilePolicyResp?.nonLifeMotorPolicies?.insured?.idCardType ===

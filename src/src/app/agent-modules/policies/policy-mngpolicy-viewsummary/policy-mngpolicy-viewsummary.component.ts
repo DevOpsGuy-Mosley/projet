@@ -5,8 +5,11 @@ import {
 import {
   Component,
   EventEmitter,
+  Input,
+  OnChanges,
   OnInit,
   Output,
+  SimpleChanges,
   ViewChild,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
@@ -28,7 +31,10 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
   templateUrl: "./policy-mngpolicy-viewsummary.component.html",
   styleUrls: ["./policy-mngpolicy-viewsummary.component.scss"],
 })
-export class PolicyMngpolicyViewsummaryComponent implements OnInit {
+export class PolicyMngpolicyViewsummaryComponent implements OnChanges {
+  @Input() policyno: string;
+  @Input() profilePolicyResp: ProfilePolicyResp;
+
   @Output() EditEvent = new EventEmitter<number>();
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
@@ -74,10 +80,9 @@ export class PolicyMngpolicyViewsummaryComponent implements OnInit {
   editContractResponseInfo: EditContractResponseInfo;
   mail = "";
   pdt = "";
-  policyno = "";
+
   phone = "";
   name = "";
-  profilePolicyResp: ProfilePolicyResp;
 
   fgSummary = this.formBuilder.group({
     benfFormControl: new FormControl({ value: "", disabled: true }),
@@ -125,17 +130,13 @@ export class PolicyMngpolicyViewsummaryComponent implements OnInit {
     private agentpoliciesservice: AgentpoliciesServiceService,
   ) {}
 
-  ngOnInit() {
-    if (this.agentpoliciesservice.getCustomerPolicyDetails()) {
-      this.profilePolicyResp =
-        this.agentpoliciesservice.getCustomerPolicyDetails();
-    }
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
 
     this.mail = sessionStorage.getItem("viewemail") || "";
     this.pdt = sessionStorage.getItem("productName") || "";
     this.phone = sessionStorage.getItem("phone") || "";
     this.name = sessionStorage.getItem("name") || "";
-    this.policyno = this.agentpoliciesservice.getContractNum();
   }
   onsteppernext() {
     this.fgSummary.patchValue({

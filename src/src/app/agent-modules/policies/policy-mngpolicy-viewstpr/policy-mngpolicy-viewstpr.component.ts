@@ -4,8 +4,14 @@ import { PolicyMngpolicyViewbenfComponent } from "../policy-mngpolicy-viewbenf/p
 import { PolicyMngpolicyViewcontComponent } from "../policy-mngpolicy-viewcont/policy-mngpolicy-viewcont.component";
 import { PolicyMngpolicyViewinsComponent } from "../policy-mngpolicy-viewins/policy-mngpolicy-viewins.component";
 import { PolicyMngpolicyViewsummaryComponent } from "../policy-mngpolicy-viewsummary/policy-mngpolicy-viewsummary.component";
-import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
+import {
+  ProfilePolicyReq,
+  ProfilePolicyResp,
+} from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { UserService } from "&app/@core/services/user-service";
+import { ActivatedRoute } from "@angular/router";
+import { UserModule } from "&app/@shares/models";
 
 @Component({
   selector: "app-policy-mngpolicy-viewstpr",
@@ -27,13 +33,44 @@ export class PolicyMngpolicyViewstprComponent implements OnInit {
   benificiaryvalidation = false;
   selectbeneficiary = true;
 
-  profilePolicyResp: ProfilePolicyResp;
+  profilePolicyReq: ProfilePolicyReq = {
+    agentemail: "",
+    customerEmail: "",
+    contractNumber: "",
+  };
 
-  constructor(private agentpoliciesservice: AgentpoliciesServiceService) {}
+  profilePolicyResp: ProfilePolicyResp;
+  agentDtls: UserModule;
+  contractNumber: string;
+
+  constructor(
+    private agentpoliciesservice: AgentpoliciesServiceService,
+    private userService: UserService,
+    private route: ActivatedRoute,
+  ) {}
 
   ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+    this.agentDtls = this.userService.getUserInfos();
+    this.getQueryParams();
+    this.getCustomerPolicy();
+  }
+
+  getQueryParams() {
+    this.route.params.subscribe((params) => {
+      const { contractNumber, email } = params;
+      this.profilePolicyReq.contractNumber = contractNumber;
+      this.contractNumber = contractNumber;
+      this.profilePolicyReq.customerEmail = email;
+    });
+  }
+
+  getCustomerPolicy() {
+    this.profilePolicyReq.agentemail = this.agentDtls.nameid;
+    this.agentpoliciesservice
+      .CustomerPolicy(this.profilePolicyReq)
+      .subscribe((data) => {
+        this.profilePolicyResp = data;
+      });
   }
 
   stepperIndexChange(event: number) {

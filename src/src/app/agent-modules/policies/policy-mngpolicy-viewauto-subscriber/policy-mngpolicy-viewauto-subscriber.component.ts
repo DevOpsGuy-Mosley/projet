@@ -1,5 +1,11 @@
 import { DatePipe } from "@angular/common";
-import { Component, Inject, OnInit } from "@angular/core";
+import {
+  Component,
+  Inject,
+  Input,
+  OnChanges,
+  SimpleChanges,
+} from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 
@@ -24,9 +30,10 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
   templateUrl: "./policy-mngpolicy-viewauto-subscriber.component.html",
   styleUrls: ["./policy-mngpolicy-viewauto-subscriber.component.scss"],
 })
-export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
+export class PolicyMngpolicyViewautoSubscriberComponent implements OnChanges {
+  @Input() profilePolicyResp: ProfilePolicyResp;
+
   hideRequired = true;
-  profilePolicyResp: ProfilePolicyResp;
   lastname = true;
   firstname = true;
   dob = true;
@@ -108,9 +115,8 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnInit {
     translateCalendar(this._locale, this._adapter);
   }
 
-  ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
 
     if (this.profilePolicyResp?.nonLifeMotorPolicies?.subscriber != null) {
       let idcardtype = "";

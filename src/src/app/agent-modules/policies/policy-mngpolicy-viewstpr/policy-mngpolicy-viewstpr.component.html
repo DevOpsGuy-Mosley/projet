@@ -3,7 +3,8 @@
   [selectedIndex]="this.selectedIndex"
   style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
   <mat-step label="{{ 'cntct_info' | translate }}">
-    <app-policy-mngpolicy-viewcont></app-policy-mngpolicy-viewcont>
+    <app-policy-mngpolicy-viewcont
+      [profilePolicyResp]="profilePolicyResp"></app-policy-mngpolicy-viewcont>
     <div class="row m-0 flex-fill justify-content-end">
       <button
         mat-flat-button
@@ -16,7 +17,8 @@
     </div>
   </mat-step>
   <mat-step label="{{ 'insured_info' | translate }}">
-    <app-policy-mngpolicy-viewins></app-policy-mngpolicy-viewins>
+    <app-policy-mngpolicy-viewins
+      [profilePolicyResp]="profilePolicyResp"></app-policy-mngpolicy-viewins>
     <div class="row m-0 flex-fill justify-content-end">
       <button
         mat-flat-button
@@ -37,6 +39,7 @@
   </mat-step>
   <mat-step label="{{ 'beneficiary_info' | translate }}">
     <app-policy-mngpolicy-viewbenf
+      [profilePolicyResp]="profilePolicyResp"
       (BeneficiaryEvent)="BeneficiaryValidation($event)"
       (SelectBeneficiaryEvent)="
         SelectBeneficiary($event)
@@ -62,6 +65,8 @@
   </mat-step>
   <mat-step label="{{ 'sumary' | translate }}">
     <app-policy-mngpolicy-viewsummary
+      [policyno]="contractNumber"
+      [profilePolicyResp]="profilePolicyResp"
       (EditEvent)="
         stepperIndexChange($event)
       "></app-policy-mngpolicy-viewsummary>

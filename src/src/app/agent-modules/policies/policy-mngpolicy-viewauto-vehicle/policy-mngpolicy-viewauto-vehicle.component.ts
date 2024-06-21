@@ -7,7 +7,7 @@ import {
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { CurrencyPipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 
 @Component({
@@ -15,10 +15,11 @@ import { FormBuilder, FormControl, Validators } from "@angular/forms";
   templateUrl: "./policy-mngpolicy-viewauto-vehicle.component.html",
   styleUrls: ["./policy-mngpolicy-viewauto-vehicle.component.scss"],
 })
-export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
+export class PolicyMngpolicyViewautoVehicleComponent implements OnChanges {
+  @Input() profilePolicyResp: ProfilePolicyResp;
+
   hideRequired = true;
   registerno = true;
-  profilePolicyResp: ProfilePolicyResp;
   vehicleInfo: EditContactChangeInfo[] = [];
 
   editContractCustDtls: EditContractCustDtls = {
@@ -57,9 +58,8 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnInit {
     private currencypipe: CurrencyPipe,
   ) {}
 
-  ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
 
     if (this.profilePolicyResp?.nonLifeMotorPolicies?.annexe.valeurNeuve) {
       this.myFormViewVehicle.patchValue(

@@ -51,15 +51,16 @@ export class PolicyMngpolicyViewstprLifepolicyComponent implements OnInit {
     private userService: UserService,
     private route: ActivatedRoute,
   ) {}
-  ngOnInit(): void {
+
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
+    console.log("agentDtls", this.agentDtls);
     this.getQueryParams();
     this.getCustomerPolicy();
   }
 
   getQueryParams() {
     this.route.params.subscribe((params) => {
-      console.log("params", params);
       const { contractNumber, email } = params;
       this.profilePolicyReq.contractNumber = contractNumber;
       this.contractNumber = contractNumber;
@@ -68,12 +69,11 @@ export class PolicyMngpolicyViewstprLifepolicyComponent implements OnInit {
   }
 
   getCustomerPolicy() {
-    this.profilePolicyReq.agentemail = this.agentDtls.nameid;
+    this.profilePolicyReq.agentemail = this.agentDtls?.nameid ?? "";
     this.agentpoliciesservice
       .CustomerPolicy(this.profilePolicyReq)
-      .subscribe((data) => {
+      ?.subscribe((data) => {
         this.profilePolicyResp = data;
-        console.log("profilePolicyResp", this.profilePolicyResp);
       });
   }
 

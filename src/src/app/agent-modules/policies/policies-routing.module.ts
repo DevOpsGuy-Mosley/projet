@@ -30,12 +30,12 @@ const routes: Routes = [
         component: PolicyMngpolicyViewstprLifepolicyComponent,
       },
       {
-        path: "ManagePolicyViewAPA",
+        path: "ManagePolicyViewAPA/:contractNumber",
         component: PolicyMngpolicyViewstprComponent,
       },
 
       {
-        path: "ManagePolicyViewAuto",
+        path: "ManagePolicyViewAuto/:contractNumber",
         component: PolicyMngpolicyViewstprautoComponent,
       },
 

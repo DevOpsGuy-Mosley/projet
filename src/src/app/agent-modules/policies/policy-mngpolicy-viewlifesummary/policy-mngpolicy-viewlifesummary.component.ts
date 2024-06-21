@@ -4,12 +4,10 @@ import {
 } from "@almothafar/angular-signature-pad";
 import { DatePipe } from "@angular/common";
 import {
-  AfterViewInit,
   Component,
   EventEmitter,
   Input,
   OnChanges,
-  OnInit,
   Output,
   SimpleChanges,
   ViewChild,

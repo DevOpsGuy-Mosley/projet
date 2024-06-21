@@ -5,8 +5,11 @@ import {
 import {
   Component,
   EventEmitter,
+  Input,
+  OnChanges,
   OnInit,
   Output,
+  SimpleChanges,
   ViewChild,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
@@ -27,7 +30,12 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
   templateUrl: "./policy-mngpolicy-viewauto-summary.component.html",
   styleUrls: ["./policy-mngpolicy-viewauto-summary.component.scss"],
 })
-export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
+export class PolicyMngpolicyViewautoSummaryComponent
+  implements OnInit, OnChanges
+{
+  @Input() policyno: string;
+  @Input() profilePolicyResp: ProfilePolicyResp;
+
   @Output() EditEvent = new EventEmitter<number>();
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
@@ -36,7 +44,6 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
     canvasWidth: 500,
     canvasHeight: 300,
   };
-  profilePolicyResp: ProfilePolicyResp;
   _signature = "";
   sign = false;
   public propagateChange: Event;
@@ -109,6 +116,10 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
 
   ngOnInit() {
     this.pdtcode = sessionStorage.getItem("productcode") || "";
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
   }
 
   btnEditContractInfo() {
@@ -190,9 +201,6 @@ export class PolicyMngpolicyViewautoSummaryComponent implements OnInit {
   }
 
   fnSummarySubmit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
-
     this.editAutoReq = JSON.parse(this.updateservice.g_fnGetViewAutoReq());
     const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
     const tempfile: Files = {

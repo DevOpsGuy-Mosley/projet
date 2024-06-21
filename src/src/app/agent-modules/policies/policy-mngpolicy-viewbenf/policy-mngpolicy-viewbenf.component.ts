@@ -2,9 +2,11 @@ import {
   Component,
   EventEmitter,
   Inject,
+  Input,
+  OnChanges,
   OnDestroy,
-  OnInit,
   Output,
+  SimpleChanges,
 } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
@@ -28,9 +30,10 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
   templateUrl: "./policy-mngpolicy-viewbenf.component.html",
   styleUrls: ["./policy-mngpolicy-viewbenf.component.scss"],
 })
-export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
+export class PolicyMngpolicyViewbenfComponent implements OnChanges, OnDestroy {
   @Output() BeneficiaryEvent = new EventEmitter<boolean>();
   @Output() SelectBeneficiaryEvent = new EventEmitter<boolean>();
+  @Input() profilePolicyResp: ProfilePolicyResp;
 
   benef: number;
   add = false;
@@ -40,7 +43,6 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
   addbenfflag = false;
   ngSelect = "LEGAL";
   hideRequired = true;
-  profilePolicyResp: ProfilePolicyResp;
   benefInfo: BeneficaryDetailsInfo[] = [];
   beneficaryChangeInfo: BeneficaryChangeInfo = {
     beneficaryChanged: false,
@@ -94,9 +96,8 @@ export class PolicyMngpolicyViewbenfComponent implements OnInit, OnDestroy {
     translateCalendar(this._locale, this._adapter);
   }
 
-  ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
 
     this.profilePolicyResp?.nonLifeMotorPolicies?.beneficiary.forEach(
       (element) => {

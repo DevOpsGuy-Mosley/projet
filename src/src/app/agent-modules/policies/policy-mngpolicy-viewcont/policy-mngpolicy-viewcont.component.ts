@@ -8,7 +8,7 @@ import {
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 
 @Component({
@@ -16,13 +16,13 @@ import { FormBuilder, FormControl, Validators } from "@angular/forms";
   templateUrl: "./policy-mngpolicy-viewcont.component.html",
   styleUrls: ["./policy-mngpolicy-viewcont.component.scss"],
 })
-export class PolicyMngpolicyViewcontComponent implements OnInit {
+export class PolicyMngpolicyViewcontComponent implements OnChanges {
   hideRequired = true;
   deathcapital = true;
   capitalipt = true;
   medicalfee = true;
 
-  profilePolicyResp: ProfilePolicyResp;
+  @Input() profilePolicyResp: ProfilePolicyResp;
 
   contractnum: string;
   contactinfo: EditContactChangeInfo[] = [];
@@ -68,9 +68,8 @@ export class PolicyMngpolicyViewcontComponent implements OnInit {
     CapitalIPTFormControl: new FormControl("", [Validators.required]),
     MedicalFeesFormControl: new FormControl("", [Validators.required]),
   });
-  ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
 
     this.myFormViewContract.valueChanges.subscribe((form) => {
       if (form.DeathCapitalFormControl) {

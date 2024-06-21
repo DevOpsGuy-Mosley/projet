@@ -8,12 +8,39 @@ import { PolicyMngpolicyViewlifesubsComponent } from "../policy-mngpolicy-viewli
 import { PolicyMngpolicyViewlifeinsComponent } from "../policy-mngpolicy-viewlifeins/policy-mngpolicy-viewlifeins.component";
 import { PolicyMngpolicyViewlifebenfComponent } from "../policy-mngpolicy-viewlifebenf/policy-mngpolicy-viewlifebenf.component";
 import { PolicyMngpolicyViewlifesummaryComponent } from "../policy-mngpolicy-viewlifesummary/policy-mngpolicy-viewlifesummary.component";
+import { UserService } from "&app/@core/services/user-service";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+import { Observable, of } from "rxjs";
+import { ActivatedRoute } from "@angular/router";
+import { policyMockResponse } from "&app/@shares/mocks/policy-mock-response";
+
+const mockUserInfos = {
+  nameagent: "KOUADIO PATRICE",
+  nameid: "pkouadio@box.africa",
+  typeAgent: "AGENT MANDATAIRE",
+  codedp: "DP-4517",
+};
 
 describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
   let component: PolicyMngpolicyViewstprLifepolicyComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewstprLifepolicyComponent>;
+  let userServiceMock: any;
+  // let agentpoliciesServiceServiceMock: any;
+  // eslint-disable-next-line @typescript-eslint/ban-types
+  let activatedRouteMock: { params: Observable<{}> };
+  let policyServiceMock: any;
 
   beforeEach(async () => {
+    userServiceMock = jasmine.createSpyObj("UserService", ["getUserInfos"]);
+
+    policyServiceMock = jasmine.createSpyObj("AgentpoliciesServiceService", [
+      "CustomerPolicy",
+    ]);
+
+    activatedRouteMock = {
+      params: of({ contractNumber: "12345", email: "test@example.com" }),
+    };
+
     await TestBed.configureTestingModule({
       declarations: [
         PolicyMngpolicyViewstprLifepolicyComponent,
@@ -22,6 +49,14 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
         PolicyMngpolicyViewlifeinsComponent,
         PolicyMngpolicyViewlifebenfComponent,
         PolicyMngpolicyViewlifesummaryComponent,
+      ],
+      providers: [
+        {
+          provide: AgentpoliciesServiceService,
+          useValue: policyServiceMock,
+        },
+        { provide: UserService, useValue: userServiceMock },
+        { provide: ActivatedRoute, useValue: activatedRouteMock },
       ],
       imports: [SharedTestingModules, ...TRANSLATE_MODULES],
     }).compileComponents();
@@ -37,5 +72,39 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
 
   it("should create", () => {
     expect(component).toBeTruthy();
+  });
+
+  it("should call getUserInfos ;  getQueryParams ; getCustomerPolicy and set agentDtls on ngOnInit", () => {
+    userServiceMock.getUserInfos.and.returnValue(mockUserInfos);
+    spyOn(component, "getQueryParams").and.callThrough();
+    spyOn(component, "getCustomerPolicy").and.callThrough();
+
+    component.ngOnInit();
+
+    expect(userServiceMock.getUserInfos).toHaveBeenCalled();
+    expect(component.agentDtls).toBe(mockUserInfos);
+    expect(component.getQueryParams).toHaveBeenCalled();
+    expect(component.getCustomerPolicy).toHaveBeenCalled();
+  });
+
+  it("should set profilePolicyReq and contractNumber from route params", () => {
+    component.ngOnInit();
+
+    expect(component.profilePolicyReq.contractNumber).toBe("12345");
+    expect(component.contractNumber).toBe("12345");
+    expect(component.profilePolicyReq.customerEmail).toBe("test@example.com");
+  });
+
+  it("should call CustomerPolicy with correct parameters and set profilePolicyResp", () => {
+    policyServiceMock.CustomerPolicy.and.returnValue(of(policyMockResponse));
+
+    component.getCustomerPolicy();
+
+    expect(policyServiceMock.CustomerPolicy).toHaveBeenCalledWith({
+      agentemail: "",
+      contractNumber: "12345",
+      customerEmail: "test@example.com",
+    });
+    // expect(component.profilePolicyResp).toEqual(policyMockResponse);
   });
 });

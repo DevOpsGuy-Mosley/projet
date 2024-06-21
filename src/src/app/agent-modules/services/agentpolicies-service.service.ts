@@ -45,7 +45,7 @@ export class AgentpoliciesServiceService {
     private userService: UserService,
   ) {
     this.agentDtls = this.userService.getUserInfos();
-    this.getagentPolicyReq.agentEmail = this.agentDtls.nameid;
+    this.getagentPolicyReq.agentEmail = this.agentDtls?.nameid;
     this.getAgentPolicy(this.getagentPolicyReq).subscribe();
   }
 
@@ -74,7 +74,7 @@ export class AgentpoliciesServiceService {
       );
   }
 
-  CustomerPolicy(value: ProfilePolicyReq) {
+  CustomerPolicy(value: ProfilePolicyReq): Observable<ProfilePolicyResp> {
     return this.apiService
       ._post<
         ProfilePolicyReq,

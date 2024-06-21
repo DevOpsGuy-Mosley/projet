@@ -1,5 +1,5 @@
 export interface UserModule {
-  active: string;
+  active?: string;
   nameagent: string;
   nameid: string;
   typeAgent: string;

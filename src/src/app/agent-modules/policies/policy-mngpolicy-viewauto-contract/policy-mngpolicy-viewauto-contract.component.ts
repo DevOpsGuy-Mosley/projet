@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { PolicyMngpolicyViewautoContModifyComponent } from "../policy-mngpolicy-viewauto-cont-modify/policy-mngpolicy-viewauto-cont-modify.component";
@@ -17,7 +17,9 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
   templateUrl: "./policy-mngpolicy-viewauto-contract.component.html",
   styleUrls: ["./policy-mngpolicy-viewauto-contract.component.scss"],
 })
-export class PolicyMngpolicyViewautoContractComponent implements OnInit {
+export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
+  @Input() profilePolicyResp: ProfilePolicyResp;
+
   hideRequired = true;
   option = true;
 
@@ -28,7 +30,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
   Contractduration: string;
   guaranteeSubscribed: string;
   optionSubscribed: string;
-  profilePolicyResp: ProfilePolicyResp;
+
   contactinfo: EditContactChangeInfo[] = [];
   editContractCustDtls: EditContractCustDtls = {
     eMail: "",
@@ -69,9 +71,8 @@ export class PolicyMngpolicyViewautoContractComponent implements OnInit {
     private currencypipe: CurrencyPipe,
   ) {}
 
-  ngOnInit() {
-    this.profilePolicyResp =
-      this.agentpoliciesservice.getCustomerPolicyDetails();
+  ngOnChanges(changes: SimpleChanges): void {
+    this.profilePolicyResp = changes.profilePolicyResp.currentValue;
 
     if (this.profilePolicyResp?.nonLifeMotorPolicies?.dateOfEffect) {
       this.formContractInfo.patchValue({
