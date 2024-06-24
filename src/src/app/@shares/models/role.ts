@@ -1,7 +1,7 @@
 export enum Role {
   SUPERUSER = "su",
-  ADMIN = "Admin",
+  ADMIN = "AGENT MANDATAIRE",
   USER = "user",
-  CHAP_CHAP = "ChapChap",
+  CHAP_CHAP = "AGENT CHAP CHAP",
   UNKNOWN = "Unknown",
 }
