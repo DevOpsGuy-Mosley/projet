@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.7.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.3.1...v1.7.0) (2024-06-25)
+
+
+### Features
+
+* **auto-simulation:** auto simulation view implementation ([1a0ca3f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1a0ca3f95d5ab23a2825ae6aa3cc08198753cde8))
+* **customer-query:** navigate to queries lists after create a query ([9a5d465](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9a5d46529701cc509c7f59491b3abb3b7ef7fb2c))
+* **moto-simulation:** moto simulation view implementation ([a38e261](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a38e261e7a5946b0d63a2b514fd0c934d58a8a09))
+* **moto-view:** displaying moto all details implemantion ([b3d9ffa](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b3d9ffa73f4b6e5ed1b13af751f4925ca6cdd988))
+
+
+### Bug Fixes
+
+* **auto-subscription:** fixing grey card upload anomalies ([d38d080](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d38d080603df8d6b5c08f6a3e794c14444b5f94f))
+* **quote-subscription:** fixing status anomalies ([8732dfe](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8732dfe4bbb8972f919d6108c653d72e1a737be6))
+* **simulation:** fixing anomalie simulation apa /auto  creation ([d8af4a4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d8af4a470e5a8d729123061f861b5d678d375143))
+* **testing:** fixing error testing ([0b1f2cc](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0b1f2cc1a276cedabfdbc87bd89e806f2877f427))
+* **view-simulation:** fixing view simulation tile message errors ([7ee7906](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7ee7906f915a638539be6335ea7ab6bcd40e92f1))
+
 ## [1.6.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.3.1...v1.6.0) (2024-06-25)
 
 
