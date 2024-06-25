@@ -185,12 +185,8 @@
           >{{ "male" | translate }}
         </mat-option>
       </mat-select>
-      <mat-error
-        *ngIf="
-          newCustomerForm.get('gender')?.touched &&
-          newCustomerForm.get('gender')?.errors
-        ">
-        {{ "form_gender_warning" | translate }}
+      <mat-error *ngIf="phoneNoFormControlErrors">
+        {{ phoneNoFormControlErrors | translate }}
       </mat-error>
     </mat-form-field>
 

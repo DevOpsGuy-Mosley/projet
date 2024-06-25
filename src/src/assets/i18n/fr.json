@@ -1092,6 +1092,7 @@
   "email_required": "L'e-mail est obligatoire",
   "email_in_use": "Cet email existe déjà sur un autre compte",
   "phone_number_warning": "Veuillez saisir un numero téléphone à 10 chiffres",
+  "allow_only_number_warning": "Veuillez saisir que des ici chiffres",
   "form_gender_warning": "Veuillez sélectionner le sexe",
   "form_lastname_warning": "Veuillez saisir le prénom",
   "form_firstname_warning": "Veuillez saisir le nom de famille",

@@ -1097,6 +1097,7 @@
   "email_required": "E-mail is required",
   "email_in_use": "This email is already exist on other account",
   "phone_number_warning": "Please enter a 10-digit telephone number",
+  "allow_only_number_warning": "Please enter only numbers here",
   "form_gender_warning": "Please select gender",
   "form_lastname_warning": "Please enter the last name",
   "form_firstname_warning": "Please enter the first name",

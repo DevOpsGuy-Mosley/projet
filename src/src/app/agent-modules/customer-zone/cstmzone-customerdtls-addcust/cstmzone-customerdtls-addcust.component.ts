@@ -195,13 +195,35 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
     return;
   }
 
+  get phoneNoFormControlErrors() {
+    const field = this.newCustomerForm?.get("phone");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field.errors?.["pattern"]) {
+        return "allow_only_number_warning";
+      } else if (field.errors?.["minlength"]) {
+        return "phone_number_warning";
+      }
+    }
+    return;
+  }
+
   handleForm() {
     this.newCustomerForm = this.formBuilder.group({
       firstname: ["", Validators.required],
       lastname: ["", Validators.required],
       birthdate: ["", Validators.required],
       birthplace: ["", Validators.required],
-      phone: ["", Validators.required],
+      phone: [
+        "",
+        [
+          Validators.required,
+          Validators.pattern("^[0-9]*$"),
+          Validators.minLength(10),
+          Validators.maxLength(10),
+        ],
+      ],
       email: [
         "",
         {

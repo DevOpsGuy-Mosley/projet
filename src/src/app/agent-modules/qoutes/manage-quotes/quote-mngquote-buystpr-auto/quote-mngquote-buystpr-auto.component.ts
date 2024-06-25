@@ -334,7 +334,15 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         reeciptidFormControl: [""],
         paymntFormControl: ["", Validators.required],
         paymentmethodFormControl: ["", Validators.required],
-        phoneNoFormControl: ["", Validators.required],
+        phoneNoFormControl: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
       }),
     });
   }

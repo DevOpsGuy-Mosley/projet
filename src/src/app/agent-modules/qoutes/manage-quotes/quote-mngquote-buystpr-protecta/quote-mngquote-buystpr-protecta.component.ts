@@ -403,7 +403,15 @@ export class QuoteMngquoteBuystprProtectaComponent
         txtReciptId: [""],
         datePaymnt: ["", Validators.required],
         ddnPaymentMethod: ["", Validators.required],
-        phnPhoneNo: ["", Validators.required],
+        phnPhoneNo: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
       }),
     });
   }

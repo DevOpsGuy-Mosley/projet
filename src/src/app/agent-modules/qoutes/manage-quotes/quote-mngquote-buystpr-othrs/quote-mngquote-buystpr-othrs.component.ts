@@ -251,7 +251,15 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
         reeciptid: [""],
         paymnt: ["", Validators.required],
         paymentmethod: ["", Validators.required],
-        phoneNo: ["", Validators.required],
+        phoneNo: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
         operatorfee: [""],
       }),
     });

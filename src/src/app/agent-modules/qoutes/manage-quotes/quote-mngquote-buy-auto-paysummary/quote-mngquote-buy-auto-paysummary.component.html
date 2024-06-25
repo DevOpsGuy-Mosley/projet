@@ -157,9 +157,12 @@
           matInput
           type="text"
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="phoneNoFormControl"
           maxlength="10"
-          minlength="10" />
+          minlength="10"
+          formControlName="phoneNoFormControl" />
+        <mat-error *ngIf="phoneNoFormControlErrors">
+          {{ phoneNoFormControlErrors | translate }}
+        </mat-error>
       </mat-form-field>
     </div>
 

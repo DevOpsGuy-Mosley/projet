@@ -101,6 +101,22 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
     payementMethod,
   ) => payementMethod.value;
 
+  get phoneNoFormControlErrors() {
+    const field = this.quoteApaSteperForms
+      ?.get("paySummaryForms")
+      ?.get("phoneNoFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field.errors?.["pattern"]) {
+        return "allow_only_number_warning";
+      } else if (field.errors?.["minlength"]) {
+        return "phone_number_warning";
+      }
+    }
+    return;
+  }
+
   onSaveSubmited() {
     const { paySummaryForms } = this.quoteApaSteperForms.value;
 

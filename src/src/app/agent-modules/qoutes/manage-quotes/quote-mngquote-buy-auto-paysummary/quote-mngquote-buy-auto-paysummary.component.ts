@@ -284,6 +284,22 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     }
   }
 
+  get phoneNoFormControlErrors() {
+    const field = this.quoteAutoSteperForms
+      ?.get("autopaySummaryForms")
+      ?.get("phoneNoFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field.errors?.["pattern"]) {
+        return "allow_only_number_warning";
+      } else if (field.errors?.["minlength"]) {
+        return "phone_number_warning";
+      }
+    }
+    return;
+  }
+
   handlePaymentData(): { paymentMethodType: number; channelCode: string } {
     const { autopaySummaryForms } = this.quoteAutoSteperForms.value;
 

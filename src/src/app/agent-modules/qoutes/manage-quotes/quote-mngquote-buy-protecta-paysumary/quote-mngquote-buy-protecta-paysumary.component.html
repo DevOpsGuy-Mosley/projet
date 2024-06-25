@@ -172,6 +172,9 @@
           formControlName="phnPhoneNo"
           maxlength="10"
           minlength="10" />
+        <mat-error *ngIf="phoneNoFormControlErrors">
+          {{ phoneNoFormControlErrors | translate }}
+        </mat-error>
       </mat-form-field>
 
       <div class="row m-0 flex-fill justify-content-end">
