@@ -7,6 +7,7 @@ const ROOTS_AGENT_CORNER = "AgentCorner";
 const ROOTS_CLAIMS = "Claims";
 const ROOTS_QUOTES = "Quotes";
 const ROOTS_POLICIES = "Policies";
+const ROOTS_CUSTOMER = "CustomerZone";
 
 export function dynamicPath(root = "Dashboard") {
   const lang = localStorage.getItem("lang") || "fr";
@@ -104,4 +105,11 @@ export const PATH_PLOLICIES = {
     path(ROOTS_POLICIES, `/ManagePolicyViewAPA/${contratNumber}`),
   managePolicyViewAuto: (contratNumber: string) =>
     path(ROOTS_POLICIES, `/ManagePolicyViewAuto/${contratNumber}`),
+};
+
+export const PATH_CUSTOMER = {
+  root: ROOTS_CUSTOMER,
+  customerList: path(ROOTS_CUSTOMER, "/Customer"),
+  queries: path(ROOTS_CUSTOMER, "/Queries"),
+  changeRequests: path(ROOTS_CLAIMS, "/ChangeRequests"),
 };

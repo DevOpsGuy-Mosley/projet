@@ -1,4 +1,5 @@
 import { UserService } from "&app/@core/services/user-service";
+import { PATH_CUSTOMER } from "&app/@core/utils";
 import { QuotecustomerquryData, UserModule } from "&app/@shares";
 import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
@@ -9,6 +10,7 @@ import { QueryServiceService } from "&app/agent-modules/services/query-service.s
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 
 @Component({
@@ -71,6 +73,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder,
     private queryService: QueryServiceService,
+    private route: Router,
     private messageService: MessageService,
     private userService: UserService,
     @Inject(MAT_DIALOG_DATA) public data: QuotecustomerquryData,
@@ -114,6 +117,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
     this.queryService.SubmitQuery(data).subscribe(async (data) => {
       this.submitaQueryResp = data;
       if (this.submitaQueryResp.apiStatus) {
+        this.route.navigate([PATH_CUSTOMER.queries]);
         this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
       }
     });
