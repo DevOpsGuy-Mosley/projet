@@ -102,9 +102,11 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   }
 
   itemClick(event: EventItemClick, items: MenuItem[]) {
-    const arrurlSplit = this.removeInvalidCharacters();
-    const navigateToUrl = this.buildNavigateUrl(event, items, arrurlSplit);
-    this.router.navigate([navigateToUrl]);
+    if (!event.item.label.includes("AZ")) {
+      const arrurlSplit = this.removeInvalidCharacters();
+      const navigateToUrl = this.buildNavigateUrl(event, items, arrurlSplit);
+      this.router.navigate([navigateToUrl]);
+    }
   }
 
   removeInvalidCharacters(): string[] {
@@ -133,11 +135,11 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
           } else if (index === concatedCount) {
             navigateToUrl = `${navigateToUrl.concat(arrurlSplit[i])}`;
           }
+
           concatedCount += 1;
         }
       }
     });
-
     return navigateToUrl;
   }
 
