@@ -21,7 +21,7 @@ import { PolicyMngpolicyShareComponent } from "../policy-mngpolicy-share/policy-
 
 import { AgentpoliciesServiceService } from "../../services/agentpolicies-service.service";
 import { Table } from "primeng/table";
-import { POLICIES } from "&app/@shares/fakeData/policy-fake";
+// import { POLICIES } from "&app/@shares/fakeData/policy-fake";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_PLOLICIES } from "&app/@core/utils";
@@ -194,10 +194,6 @@ export class PolicyMngpolicyComponent implements OnInit {
   ondisplaySpecificAcount(policyStatus: string) {
     if (this.policyDetailsList.length !== 0) {
       this.policyDetailsNewList = this.policyDetailsList.filter(
-        (policy) => policy.policyStatus.label === policyStatus,
-      );
-    } else {
-      this.policyDetailsNewList = POLICIES.filter(
         (policy) => policy.policyStatus.label === policyStatus,
       );
     }
