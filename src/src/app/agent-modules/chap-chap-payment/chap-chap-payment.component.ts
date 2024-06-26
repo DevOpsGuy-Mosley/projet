@@ -3,7 +3,10 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
 import { PaymentFormsContentComponent } from "./payment-forms-content/payment-forms-content.component";
-import { CotationMotorcycleResp } from "../models/chap-chap.model";
+import {
+  CotationMotorcycleResp,
+  Garantie2roues,
+} from "../models/chap-chap.model";
 
 @Component({
   selector: "app-chap-chap-payment",
@@ -29,14 +32,14 @@ export class ChapChapPaymentComponent implements OnInit {
     this.handleFormGroup();
   }
 
-  aftersubmit(cotationMotorcycleResp: CotationMotorcycleResp) {
-    if (cotationMotorcycleResp) {
+  aftersubmit(motorGarantie2roues: Garantie2roues[]) {
+    this.myStepper.selectedIndex = 1;
+    if (motorGarantie2roues?.length !== 0) {
       setTimeout(() => {
         this.isSubmited = true;
         this.paymentFormsContentComponent.handlePaymentView(
-          cotationMotorcycleResp,
+          motorGarantie2roues,
         );
-        this.myStepper.selectedIndex = 1;
       }, 1);
     } else {
       this.isSubmited = false;

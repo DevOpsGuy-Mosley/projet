@@ -2,6 +2,10 @@ import { UserService } from "&app/@core/services/user-service";
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { UserModule } from "&app/@shares";
 import {
+  CHAP_CHAP_CONTRACT_DURATIONS,
+  CUBIC_CAPACITIES,
+} from "&app/@shares/constants";
+import {
   GetVechDetailsParam,
   VechDetails,
   Vehicle,
@@ -34,21 +38,8 @@ export class SubscriptionFormsContentComponent implements OnInit {
     new EventEmitter<CotationMotorcycleResp>();
   cotationData: CotationMotorcycleResp;
   quotationselection = "1";
-  cubicCapacities = [
-    { label: "C50", value: "C50" },
-    { label: "cubicCapacity_C51_99", value: "C51_99" },
-    { label: "cubicCapacity_C100_175", value: "C100_175" },
-    { label: "cubicCapacity_C176_350", value: "C176_350" },
-    { label: "cubicCapacity_CPLUS350", value: "CPLUS350" },
-  ];
-
-  contractDurations = [
-    // { label: "mnth", value: "MONTHLY", type: "1" },
-    // { label: "mnth", value: "QUARTERLY", type: "3" },
-    // { label: "mnth", value: "SEMESTERLY", type: "6" },
-    { label: "mnth", value: "YEARLY", type: "12" },
-  ];
-
+  cubicCapacities = CUBIC_CAPACITIES;
+  contractDurations = CHAP_CHAP_CONTRACT_DURATIONS;
   getVechDetailsParam: GetVechDetailsParam = {
     agentID: "",
     type: 0,
@@ -62,6 +53,7 @@ export class SubscriptionFormsContentComponent implements OnInit {
   isSubmited = false;
   agentDtls: UserModule;
   vechDetails: VechDetails;
+
   vehicleDtls: Vehicle[] = [
     {
       make: "",
@@ -75,7 +67,7 @@ export class SubscriptionFormsContentComponent implements OnInit {
     private cotationService: CotationService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
     this.getVechDetailsParam.agentID = this.agentDtls.codedp;
     this.vehicleList();

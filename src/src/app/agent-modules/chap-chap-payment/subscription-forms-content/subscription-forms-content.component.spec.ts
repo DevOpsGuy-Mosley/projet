@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-
-import { SubscriptionFormsContentComponent } from "./subscription-forms-content/subscription-forms-content.component";
+import { SubscriptionFormsContentComponent } from "./subscription-forms-content.component";
 
 describe("SubscriptionFormsContentComponent", () => {
   let component: SubscriptionFormsContentComponent;

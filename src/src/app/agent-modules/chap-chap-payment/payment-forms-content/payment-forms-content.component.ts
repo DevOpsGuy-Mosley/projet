@@ -5,7 +5,7 @@ import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-
 import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
-import { MotorTotalValuse } from "&app/agent-modules/models";
+import { Garantie2roues, MotorTotalValuse } from "&app/agent-modules/models";
 import { CotationMotorcycleResp } from "&app/agent-modules/models/chap-chap.model";
 import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -51,12 +51,8 @@ export class PaymentFormsContentComponent {
     private dialog: MatDialog,
   ) {}
 
-  handlePaymentView(cotationMotorcycleResp: CotationMotorcycleResp) {
-    console.log("cotationMotorcycleResp", cotationMotorcycleResp);
-
-    this.totalValuseSlected = motorcycleGranties(
-      cotationMotorcycleResp.garantie2roues,
-    );
+  handlePaymentView(motorGarantie2roues: Garantie2roues[]) {
+    this.totalValuseSlected = motorcycleGranties(motorGarantie2roues);
   }
 
   linkCorrectInfo() {

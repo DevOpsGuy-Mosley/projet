@@ -1,3 +1,5 @@
+import { CotationMotorcycleResp } from "&app/agent-modules/models/chap-chap.model";
+
 export const beneficiaryMock = [
   {
     gender: "male",
@@ -287,3 +289,33 @@ export const policyMockResponse = {
     errorrMessage: "",
   },
 };
+
+export const mockResponse: CotationMotorcycleResp = {
+  amountFGA: 0,
+  annexeQuotationMotorcycle: {
+    bonus: "",
+    bonusCible: "",
+    cylinder: "",
+    profession: "",
+    redComm: "",
+  },
+  contributingAccessory: 0,
+  cotationNumber: "",
+  feesAccessory: 0,
+  formula: "",
+  garantie2roues: [
+    { acronym: "xsdd", amount: 0, guarantee: "xxx", refs: "azee" },
+  ],
+  nombreMois: "",
+  periodicity: "",
+  premiumAnnualHT: 0,
+  premiumTotalPayer: 0,
+  primeRC: 0,
+  taxes: 0,
+  totalPremium: 0,
+  typeClient: "",
+};
+
+export const mocksGarantie2roues = [
+  { acronym: "xsdd", amount: 0, guarantee: "xxx", refs: "azee" },
+];

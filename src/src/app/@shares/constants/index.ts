@@ -104,3 +104,14 @@ export type PaymentMethodeType =
   | "MP003"
   | "MP003"
   | "MP004";
+
+export const CHAP_CHAP_CONTRACT_DURATIONS = [
+  { label: "mnth", value: "YEARLY", type: "12" },
+];
+
+export const CONTRACT_DURATIONS = [
+  { label: "mnth", value: "MONTHLY", type: "1" },
+  { label: "mnth", value: "QUARTERLY", type: "3" },
+  { label: "mnth", value: "SEMESTERLY", type: "6" },
+  { label: "mnth", value: "YEARLY", type: "12" },
+];
