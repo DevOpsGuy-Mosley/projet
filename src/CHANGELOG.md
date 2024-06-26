@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.7.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.7.0...v1.7.1) (2024-06-26)
+
+
+### Bug Fixes
+
+* **header:** fixing breadcumb redirection errors ([70b90f9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/70b90f9f235834632177d39579073fb3b9944b26))
+
 ## [1.7.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.3.1...v1.7.0) (2024-06-25)
 
 
