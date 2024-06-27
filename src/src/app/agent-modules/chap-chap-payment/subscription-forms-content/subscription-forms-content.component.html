@@ -2,13 +2,15 @@
   <div class="row mb-0 flex-fill">
     <h5 class="header mb-3">{{ "chap_chap_auto_motoh_header" | translate }}</h5>
   </div>
-  <form [formGroup]="chapChapForms">
-    <div class="form-group-field flex m-0 flex-fill flex-fill gap-5">
+
+  <div
+    [formGroup]="chapChapForms"
+    class="form-group flex m-0 flex-fill flex-fill gap-5">
+    <div
+      formGroupName="subscriptionForms"
+      class="form-group-field flex m-0 flex-fill flex-fill gap-5">
       <div class="row form-group flex-fill mb-0">
-        <mat-form-field
-          class="col-sm-6 col-lg-3"
-          appearance="fill"
-          formGroupName="subscriptionForms">
+        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "cub_cap" | translate }}</mat-label>
 
           <mat-select
@@ -27,10 +29,7 @@
           </mat-select>
         </mat-form-field>
 
-        <mat-form-field
-          class="col-sm-6 col-lg-3"
-          appearance="fill"
-          formGroupName="subscriptionForms">
+        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "cont_length" | translate }}</mat-label>
 
           <mat-select
@@ -50,10 +49,7 @@
           </mat-select>
         </mat-form-field>
 
-        <mat-form-field
-          class="col-sm-6 col-lg-3"
-          appearance="fill"
-          formGroupName="subscriptionForms">
+        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "rgstrn_no_orchassis" | translate }}</mat-label>
           <input
             matInput
@@ -63,19 +59,14 @@
             required />
           <mat-error
             *ngIf="
-              chapChapForms.get('subscriptionForms')?.get('registrationNumber')
-                ?.touched &&
-              chapChapForms.get('subscriptionForms')?.get('registrationNumber')
-                ?.errors
+              subscriptionForms?.get('registrationNumber')?.touched &&
+              subscriptionForms?.get('registrationNumber')?.errors
             ">
             {{ "req_field" | translate }}
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field
-          class="col-sm-6 col-lg-3"
-          appearance="fill"
-          formGroupName="subscriptionForms">
+        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "mke" | translate }}</mat-label>
 
           <mat-select
@@ -93,10 +84,7 @@
       </div>
 
       <div class="row flex-fill my-0" style="background-color: transparent">
-        <mat-form-field
-          class="col-sm-6 col-lg-3"
-          appearance="fill"
-          formGroupName="subscriptionForms">
+        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "mdl" | translate }}</mat-label>
           <input
             matInput
@@ -105,9 +93,8 @@
             formControlName="modelMotor" />
           <mat-error
             *ngIf="
-              chapChapForms.get('subscriptionForms')?.get('modelMotor')
-                ?.touched &&
-              chapChapForms.get('subscriptionForms')?.get('modelMotor')?.errors
+              subscriptionForms?.get('modelMotor')?.touched &&
+              subscriptionForms?.get('modelMotor')?.errors
             ">
             {{ "req_field" | translate }}
           </mat-error>
@@ -131,10 +118,7 @@
             hidden />
         </mat-form-field>
 
-        <mat-form-field
-          class="col-sm-6 col-lg-3"
-          appearance="fill"
-          formGroupName="subscriptionForms">
+        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "owners_fullname" | translate }}</mat-label>
           <input
             matInput
@@ -143,18 +127,14 @@
             formControlName="fullName" />
           <mat-error
             *ngIf="
-              chapChapForms.get('subscriptionForms')?.get('fullName')
-                ?.touched &&
-              chapChapForms.get('subscriptionForms')?.get('fullName')?.errors
+              subscriptionForms?.get('fullName')?.touched &&
+              subscriptionForms?.get('fullName')?.errors
             ">
             {{ "req_field" | translate }}
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field
-          class="col-sm-6 col-lg-3"
-          appearance="fill"
-          formGroupName="subscriptionForms">
+        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "owner_contact" | translate }}</mat-label>
           <input
             matInput
@@ -166,10 +146,7 @@
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field
-          class="col-sm-6 col-lg-3"
-          appearance="fill"
-          formGroupName="subscriptionForms">
+        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "efft_date" | translate }}</mat-label>
           <input
             matInput
@@ -187,7 +164,7 @@
       <div class="row forms-group-button mb-5 flex-fill justify-content-end">
         <button
           [ngClass]="{ 'valid-form': isValidForm() }"
-          [disabled]="chapChapForms?.get('subscriptionForms')?.invalid"
+          [disabled]="subscriptionForms?.invalid"
           mat-flat-button
           class="nextbtn col-md-1"
           style="margin-top: 5%"
@@ -196,5 +173,5 @@
         </button>
       </div>
     </div>
-  </form>
+  </div>
 </div>

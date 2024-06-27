@@ -4,7 +4,7 @@ import { ChapChapPaymentRoutingModule } from "./chap-chap-payment-routing.module
 import { ChapChapPaymentComponent } from "./chap-chap-payment.component";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { HttpLoaderFactory } from "&app/app.module";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpClientModule } from "@angular/common/http";
 import { ReactiveFormsModule } from "@angular/forms";
 import { MatDialogModule } from "@angular/material/dialog";
 import { CustomMaterialModule } from "&app/@shares";
@@ -41,6 +41,7 @@ import { SharedModule } from "&app/@shares/share.module";
     MatChipsModule,
     CdkAccordionModule,
     MatDialogModule,
+    HttpClientModule,
     SharedModule,
     TranslateModule.forRoot({
       loader: {
@@ -54,6 +55,7 @@ import { SharedModule } from "&app/@shares/share.module";
     TranslationService,
     ValidateDateOfBirthService,
     CurrencyPipe,
+    HttpClient,
     DecimalPipe,
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
   ],

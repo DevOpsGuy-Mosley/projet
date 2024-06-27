@@ -10,10 +10,7 @@ import {
   VechDetails,
   Vehicle,
 } from "&app/agent-modules/models/InfoServiceDS";
-import {
-  CotationMotorcycleDto,
-  CotationMotorcycleResp,
-} from "&app/agent-modules/models/chap-chap.model";
+import { CotationMotorcycleResp } from "&app/agent-modules/models/chap-chap.model";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CotationService } from "&app/agent-modules/services/chap-chap/cotation/cotation.service";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
@@ -21,19 +18,34 @@ import {
   Component,
   EventEmitter,
   Input,
+  OnChanges,
   OnInit,
   Output,
+  SimpleChanges,
   TrackByFunction,
 } from "@angular/core";
-import { FormGroup } from "@angular/forms";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 @Component({
   selector: "app-subscription-forms-content",
   templateUrl: "./subscription-forms-content.component.html",
   styleUrls: ["./subscription-forms-content.component.scss"],
 })
-export class SubscriptionFormsContentComponent implements OnInit {
-  @Input() chapChapForms: FormGroup;
+export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
+  @Input() chapChapForms: FormGroup = this.fb.group({
+    subscriptionForms: this.fb.group({
+      cubcapFormControl: ["C50", Validators.required],
+      contractDuration: ["YEARLY", Validators.required],
+      registrationNumber: ["", Validators.required],
+      modelMotor: ["", Validators.required],
+      makeMotor: ["", Validators.required],
+      fullName: ["", Validators.required],
+      uploadFiles: ["", Validators.required],
+      ownerContact: ["", Validators.required],
+      effDate: ["", Validators.required],
+    }),
+  });
+
   @Output() aftersubmit: EventEmitter<CotationMotorcycleResp> =
     new EventEmitter<CotationMotorcycleResp>();
   cotationData: CotationMotorcycleResp;
@@ -44,6 +56,18 @@ export class SubscriptionFormsContentComponent implements OnInit {
     agentID: "",
     type: 0,
   };
+
+  subscriptionForms = this.fb.group({
+    cubcapFormControl: ["C50", Validators.required],
+    contractDuration: ["YEARLY", Validators.required],
+    registrationNumber: ["", Validators.required],
+    modelMotor: ["", Validators.required],
+    makeMotor: ["", Validators.required],
+    fullName: ["", Validators.required],
+    uploadFiles: ["", Validators.required],
+    ownerContact: ["", Validators.required],
+    effDate: ["", Validators.required],
+  });
 
   minDate: Date = new Date();
 
@@ -65,24 +89,28 @@ export class SubscriptionFormsContentComponent implements OnInit {
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
     private cotationService: CotationService,
+    private fb: FormBuilder,
   ) {}
+
+  ngOnChanges(changes: SimpleChanges) {
+    this.subscriptionForms =
+      changes.chapChapForms.currentValue.controls["subscriptionForms"];
+  }
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    this.getVechDetailsParam.agentID = this.agentDtls.codedp;
+    this.getVechDetailsParam.agentID = this.agentDtls?.codedp;
     this.vehicleList();
   }
 
   vehicleList() {
     this.getVechDetailsParam.type = 1;
-    this.infoservice
-      .VehicleList(this.getVechDetailsParam)
-      .subscribe(async (data) => {
-        this.vechDetails = data;
-        if (this.vechDetails.apistatus) {
-          this.vehicleDtls = this.vechDetails.vehicleDtls as Vehicle[];
-        }
-      });
+    this.infoservice.VehicleList(this.getVechDetailsParam).subscribe((data) => {
+      this.vechDetails = data;
+      if (this.vechDetails.apistatus) {
+        this.vehicleDtls = this.vechDetails.vehicleDtls as Vehicle[];
+      }
+    });
   }
 
   vehiculeDetailsTrackBy: TrackByFunction<{ make: string; model: string[] }> = (
@@ -97,17 +125,20 @@ export class SubscriptionFormsContentComponent implements OnInit {
   }> = (index, status) => status.value;
 
   onUploadFile(event: Event) {
-    this.fileUploade = uploadFile(event);
-    this.filename = this.fileUploade.name;
-    this.chapChapForms?.get("subscriptionForms")?.patchValue({
-      uploadFiles: this.fileUploade,
-    });
+    const input = event.target as HTMLInputElement;
+    if (!input.files || input.files.length === 0) {
+      throw new Error("No files selected");
+    } else {
+      this.fileUploade = uploadFile(event);
+      this.filename = this.fileUploade.name;
+      this.chapChapForms?.get("subscriptionForms")?.patchValue({
+        uploadFiles: this.fileUploade,
+      });
+    }
   }
 
   get phoneErrors() {
-    const field = this.chapChapForms
-      .get("subscriptionForms")
-      ?.get("ownerContact");
+    const field = this.subscriptionForms?.get("ownerContact");
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "req_field";
@@ -126,16 +157,19 @@ export class SubscriptionFormsContentComponent implements OnInit {
 
   onSubmit() {
     this.isSubmited = true;
-    const formsData = {};
-    this.cotationService
-      .postChapChapCotation(formsData as CotationMotorcycleDto)
-      .subscribe((res) => {
-        this.cotationData = res;
-        this.aftersubmit.emit(res);
-      });
+    console.log("chapChapForms", this.chapChapForms.value);
+    console.log("subscriptionForms", this.subscriptionForms.value);
+    this.aftersubmit.emit(this.subscriptionForms.value);
+    // const formsData = {};
+    // this.cotationService
+    //   .postChapChapCotation(formsData as CotationMotorcycleDto)
+    //   .subscribe((res) => {
+    //     this.cotationData = res;
+    //     this.aftersubmit.emit(res);
+    //   });
   }
 
   isValidForm() {
-    return this.chapChapForms?.get("subscriptionForms")?.valid;
+    return this.subscriptionForms?.valid;
   }
 }
