@@ -2,13 +2,12 @@
   .payment-methode-container {
     .mat-chip-list {
       @media (max-width: 1070px) {
-        display: grid;
         height: 50%;
         gap: 10px;
         .mat-chip {
-          margin: 2rem !important;
-          height: 10px !important;
-          background-color: #017d8c;
+          background-color: #fff;
+          margin: 0.2rem !important;
+          width: 25% !important;
         }
       }
       .mat-chip {
@@ -44,8 +43,8 @@
         align-items: center;
         cursor: default;
         @media (max-width: 1050px) {
-          max-height: 54% !important;
-          max-width: 15% !important;
+          max-height: 99% !important;
+          max-width: 25% !important;
         }
       }
     }
