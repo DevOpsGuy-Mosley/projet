@@ -117,7 +117,7 @@ export class AuthService {
             this.userService.decodeToken(token);
             const user = this.userService.getUserInfos();
             this.sujectUser.next(user);
-            this.permissionManagerService.authAs(Role.CHAP_CHAP);
+            this.permissionManagerService.authAs(user.typeAgent as Role);
           }
         }),
         shareReplay(),

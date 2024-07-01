@@ -63,53 +63,6 @@ export class AgentLoginComponent implements OnInit {
     this.translationService.handleTranslation();
   }
 
-  ValidateOTP() {
-    const { email, phone, otp } = this.myFormLogin.value;
-
-    this.validateOtpReq = {
-      emailID: email,
-      agentID: 0,
-      phoneNumber: phone,
-      otp: otp,
-      otpType: ContactInfoType.Email,
-      agnetCode: this.loginResp?.agentDtls.codedp as string,
-    };
-
-    if (this.myFormLogin.valid) {
-      this.authService.ValidateOTP(this.validateOtpReq).subscribe({
-        next: (validateOtpResp: ValidateOtpResp) => {
-          const { apiStatus, otpStatus, token } = validateOtpResp;
-          if (apiStatus && otpStatus && !!token) {
-            this.otperrorcolor = "black";
-            this.authService.setGuardFlagPayment(
-              this.loginResp?.paymentFlag as boolean,
-            );
-            this.handleRedirectTo();
-          } else {
-            this.otperrorcolor = "red";
-          }
-        },
-        error: (err) => {
-          this.otperrorcolor = "red";
-          this.translateErrorsMessage("validate_otp_warning");
-
-          if (err.status === 400) {
-            this.showTopCenter("warn", "Avertissement", this.warningMessage);
-          }
-        },
-      });
-    }
-  }
-
-  handleRedirectTo() {
-    const role = this.permissionManagerService.getRole();
-    if (role === Role.ADMIN) {
-      this.router.navigate(["/Admin/Leads"]);
-    } else if (role === Role.CHAP_CHAP) {
-      this.router.navigate(["/Payment/ChapChap"]);
-    }
-  }
-
   async generateOTP() {
     if (!this.isGenerateOTPUnenable()) {
       this.agentLoginReq.emailID = this.myFormLogin.value.email;
@@ -138,6 +91,60 @@ export class AgentLoginComponent implements OnInit {
     }
   }
 
+  ValidateOTP() {
+    const { email, phone, otp } = this.myFormLogin.value;
+
+    this.validateOtpReq = {
+      emailID: email,
+      agentID: 0,
+      phoneNumber: phone,
+      otp: otp,
+      otpType: this.getOtpType(),
+      agnetCode: this.loginResp?.agentDtls.codedp as string,
+    };
+
+    console.log("validateOtpReq", this.validateOtpReq);
+
+    if (this.myFormLogin.valid) {
+      this.authService.ValidateOTP(this.validateOtpReq).subscribe({
+        next: (validateOtpResp: ValidateOtpResp) => {
+          const { apiStatus, otpStatus, token } = validateOtpResp;
+          if (apiStatus && otpStatus && !!token) {
+            this.otperrorcolor = "black";
+            this.authService.setGuardFlagPayment(
+              this.loginResp?.paymentFlag as boolean,
+            );
+            this.handleRedirectTo();
+          } else {
+            this.otperrorcolor = "red";
+          }
+        },
+        error: (err) => {
+          this.otperrorcolor = "red";
+          this.translateErrorsMessage("validate_otp_warning");
+
+          if (err.status === 400) {
+            this.showTopCenter("warn", "Avertissement", this.warningMessage);
+          }
+        },
+      });
+    }
+  }
+
+  getOtpType() {
+    return this.loginResp?.agentDtls.typeAgent === Role.CHAP_CHAP
+      ? ContactInfoType.Phone
+      : ContactInfoType.Email;
+  }
+
+  handleRedirectTo() {
+    const role = this.permissionManagerService.getRole();
+    if (role === Role.ADMIN) {
+      this.router.navigate(["/Admin/Leads"]);
+    } else if (role === Role.CHAP_CHAP) {
+      this.router.navigate(["/Payment/ChapChap"]);
+    }
+  }
   translateErrorsMessage(value: string) {
     this.translationService.handleTranslateMessage(value).subscribe((value) => {
       this.warningMessage = value;
