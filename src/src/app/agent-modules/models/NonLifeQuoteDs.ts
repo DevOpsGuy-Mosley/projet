@@ -377,7 +377,7 @@ export interface InputsMotorcycleDto {
   profession: string;
   cylinder: string;
   typeClient: string;
-  periodicity: number;
+  periodicity: string;
   seniority: string;
   effectiveDate: string;
   authorClaim: string;

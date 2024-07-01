@@ -3,7 +3,7 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
 import { PaymentFormsContentComponent } from "./payment-forms-content/payment-forms-content.component";
-import { Garantie2roues } from "../models/chap-chap.model";
+import { CotationMotorcycleResp } from "../models/chap-chap.model";
 
 @Component({
   selector: "app-chap-chap-payment",
@@ -29,13 +29,13 @@ export class ChapChapPaymentComponent implements OnInit {
     this.handleFormGroup();
   }
 
-  aftersubmit(motorGarantie2roues: Garantie2roues[]) {
+  aftersubmit(cotationMotorcycles: CotationMotorcycleResp) {
     this.myStepper.selectedIndex = 1;
-    if (motorGarantie2roues?.length !== 0) {
+    if (cotationMotorcycles.garantie2roues?.length !== 0) {
       setTimeout(() => {
         this.isSubmited = true;
         this.paymentFormsContentComponent.handlePaymentView(
-          motorGarantie2roues,
+          cotationMotorcycles,
         );
       }, 1);
     } else {
@@ -53,8 +53,16 @@ export class ChapChapPaymentComponent implements OnInit {
         modelMotor: ["", Validators.required],
         makeMotor: ["", Validators.required],
         fullName: ["", Validators.required],
-        uploadFiles: ["", Validators.required],
-        ownerContact: ["", Validators.required],
+        // uploadFiles: ["", Validators.required],
+        ownerContact: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
         effDate: ["", Validators.required],
       }),
 
@@ -63,7 +71,12 @@ export class ChapChapPaymentComponent implements OnInit {
         acceptCorrectInfo: [""],
         paymentNumber: [
           "",
-          [Validators.required, Validators.pattern("[0-9]\\d{9}")],
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
         ],
       }),
     });

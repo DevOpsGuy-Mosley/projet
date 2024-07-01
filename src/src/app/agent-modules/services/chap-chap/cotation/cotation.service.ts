@@ -10,6 +10,7 @@ import { map } from "rxjs";
   providedIn: "root",
 })
 export class CotationService {
+  endPointQuote = "api/Quote";
   constructor(private apiService: ApiService) {}
 
   postChapChapCotation(data: CotationMotorcycleDto) {
@@ -17,7 +18,7 @@ export class CotationService {
       ._post<
         CotationMotorcycleDto,
         CotationMotorcycleResp
-      >("api/cotation", data)
+      >(`${this.endPointQuote}/CalcQuoteMotorcycles`, data)
       .pipe(map((responses) => responses));
   }
 }

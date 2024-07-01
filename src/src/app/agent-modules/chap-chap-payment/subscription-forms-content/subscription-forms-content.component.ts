@@ -10,10 +10,14 @@ import {
   VechDetails,
   Vehicle,
 } from "&app/agent-modules/models/InfoServiceDS";
-import { CotationMotorcycleResp } from "&app/agent-modules/models/chap-chap.model";
+import {
+  CotationMotorcycleDto,
+  CotationMotorcycleResp,
+} from "&app/agent-modules/models/chap-chap.model";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CotationService } from "&app/agent-modules/services/chap-chap/cotation/cotation.service";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
+import { DatePipe } from "@angular/common";
 import {
   Component,
   EventEmitter,
@@ -70,6 +74,31 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
   });
 
   minDate: Date = new Date();
+  cotationMotorcycleData: CotationMotorcycleDto = {
+    customerEmail: "",
+    inputsMotorcycle: {
+      profession: "",
+      cylinder: "",
+      typeClient: "",
+      periodicity: "",
+      seniority: "",
+      effectiveDate: "",
+      authorClaim: "",
+      email: "",
+    },
+    inputsChapChapMotorCycle: {
+      cylinder: "",
+      periodicity: "",
+      effectiveDate: "",
+      identifiant: "",
+      nomProprietaire: "",
+      prenomsProprietaire: "",
+      telephone: "",
+      marque: "",
+      modele: "",
+      emailAgent: "",
+    },
+  };
 
   filename = "Sélectionnez le fichier";
   fileUploade: Files;
@@ -89,6 +118,7 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
     private cotationService: CotationService,
+    private datepipe: DatePipe,
     private fb: FormBuilder,
   ) {}
 
@@ -142,11 +172,11 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "req_field";
-      } else if (field?.errors?.["pattern"]) {
+      } else if (field.errors?.["pattern"]) {
+        return "allow_only_number_warning";
+      } else if (field.errors?.["minlength"]) {
         return "phone_number_warning";
       }
-    } else if (field?.errors && (!field.touched || !field.dirty)) {
-      return "req_field";
     }
     return undefined;
   }
@@ -157,16 +187,31 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
 
   onSubmit() {
     this.isSubmited = true;
-    console.log("chapChapForms", this.chapChapForms.value);
-    console.log("subscriptionForms", this.subscriptionForms.value);
-    this.aftersubmit.emit(this.subscriptionForms.value);
-    // const formsData = {};
-    // this.cotationService
-    //   .postChapChapCotation(formsData as CotationMotorcycleDto)
-    //   .subscribe((res) => {
-    //     this.cotationData = res;
-    //     this.aftersubmit.emit(res);
-    //   });
+    const { subscriptionForms } = this.chapChapForms.value;
+    const effectiveDate =
+      this.datepipe.transform(subscriptionForms.effDate, "yyyy-MM-dd") || "";
+
+    this.cotationMotorcycleData.customerEmail = this.agentDtls.nameid ?? "";
+    this.cotationMotorcycleData.inputsChapChapMotorCycle = {
+      cylinder: subscriptionForms.cubcapFormControl,
+      periodicity: subscriptionForms.contractDuration,
+      effectiveDate: effectiveDate,
+      identifiant: subscriptionForms.registrationNumber,
+      nomProprietaire: subscriptionForms.fullName,
+      prenomsProprietaire: subscriptionForms.fullName,
+      telephone: subscriptionForms.ownerContact,
+      marque: subscriptionForms.makeMotor,
+      modele: subscriptionForms.modelMotor,
+      emailAgent: this.agentDtls.nameid,
+    };
+
+    this.cotationService
+      .postChapChapCotation(this.cotationMotorcycleData)
+      .subscribe((res) => {
+        this.cotationData = res;
+        console.log("postChapChapCotation res", res);
+        this.aftersubmit.emit(res);
+      });
   }
 
   isValidForm() {

@@ -1,16 +1,21 @@
 import { PaymentMethodeType } from "&app/@shares/constants";
+import { InputsMotorcycleDto } from "./NonLifeQuoteDs";
 
 export interface CotationMotorcycleDto {
-  cylinder: string;
-  periodicity: string;
-  effectiveDate: string;
-  identifiant: string;
-  nomProprietaire: string;
-  prenomsProprietaire: string;
-  telephone: string;
-  marque: string;
-  modele: string;
-  emailAgent: string;
+  customerEmail: string;
+  inputsMotorcycle: InputsMotorcycleDto;
+  inputsChapChapMotorCycle: {
+    cylinder: string;
+    periodicity: string;
+    effectiveDate: string;
+    identifiant: string;
+    nomProprietaire: string;
+    prenomsProprietaire: string;
+    telephone: string;
+    marque: string;
+    modele: string;
+    emailAgent: string;
+  };
 }
 
 export interface CotationMotorcycleResp {

@@ -5,7 +5,7 @@ import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-
 import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
-import { Garantie2roues, MotorTotalValuse } from "&app/agent-modules/models";
+import { MotorTotalValuse } from "&app/agent-modules/models";
 import { CotationMotorcycleResp } from "&app/agent-modules/models/chap-chap.model";
 import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -26,7 +26,7 @@ export class PaymentFormsContentComponent {
   isValidPhoneNumber: boolean;
   isMethodeSelected: boolean;
   isWave: boolean;
-
+  totalPremium: number;
   items = [
     {
       label: "gurant_incld",
@@ -51,8 +51,11 @@ export class PaymentFormsContentComponent {
     private dialog: MatDialog,
   ) {}
 
-  handlePaymentView(motorGarantie2roues: Garantie2roues[]) {
-    this.totalValuseSlected = motorcycleGranties(motorGarantie2roues);
+  handlePaymentView(cotationMotorcycles: CotationMotorcycleResp) {
+    this.totalPremium = cotationMotorcycles.totalPremium;
+    this.totalValuseSlected = motorcycleGranties(
+      cotationMotorcycles.garantie2roues,
+    );
   }
 
   linkCorrectInfo() {
@@ -69,7 +72,9 @@ export class PaymentFormsContentComponent {
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "req_field";
-      } else if (field?.errors?.["pattern"]) {
+      } else if (field.errors?.["pattern"]) {
+        return "allow_only_number_warning";
+      } else if (field.errors?.["minlength"]) {
         return "phone_number_warning";
       }
     }

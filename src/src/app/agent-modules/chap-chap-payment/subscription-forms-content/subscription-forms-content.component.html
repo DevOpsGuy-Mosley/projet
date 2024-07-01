@@ -100,7 +100,7 @@
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field appearance="fill" class="col-sm-6 col-lg-3">
+        <!-- <mat-form-field appearance="fill" class="col-sm-6 col-lg-3">
           <mat-label>{{
             "upload_card_or_purchase_receipt" | translate
           }}</mat-label>
@@ -116,7 +116,7 @@
             id="fileControlInput"
             (change)="onUploadFile($event)"
             hidden />
-        </mat-form-field>
+        </mat-form-field> -->
 
         <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
           <mat-label>{{ "owners_fullname" | translate }}</mat-label>
@@ -140,6 +140,8 @@
             matInput
             type="text"
             placeholder="{{ 'type_here' | translate }}"
+            maxlength="10"
+            minlength="10"
             formControlName="ownerContact" />
           <mat-error *ngIf="phoneErrors">
             {{ phoneErrors | translate }}

@@ -36,6 +36,7 @@ import { CustomerInfos } from "&app/@shares";
 import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { CotationMotorcycleDto } from "&app/agent-modules/models/chap-chap.model";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",
@@ -191,6 +192,32 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     nombreMois: "",
     primeRC: 0,
     periodicity: 0,
+  };
+
+  cotationMotorcycleData: CotationMotorcycleDto = {
+    customerEmail: "",
+    inputsMotorcycle: {
+      profession: "",
+      cylinder: "",
+      typeClient: "",
+      periodicity: "",
+      seniority: "",
+      effectiveDate: "",
+      authorClaim: "",
+      email: "",
+    },
+    inputsChapChapMotorCycle: {
+      cylinder: "",
+      periodicity: "",
+      effectiveDate: "",
+      identifiant: "",
+      nomProprietaire: "",
+      prenomsProprietaire: "",
+      telephone: "",
+      marque: "",
+      modele: "",
+      emailAgent: "",
+    },
   };
 
   constructor(
@@ -687,33 +714,35 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     this.calcInputsMotorcycle.inputsMotorcycle.periodicity =
       autoSubscriptionForms.contlengthFormControl;
 
-    const data = {
-      customerEmail: email ? email : customerEtudesForms.emailID,
-      inputsMotorcycle: {
-        email: email ? email : customerEtudesForms.emailID,
-        profession: autoSubscriptionForms.employmentFormControl,
-        cylinder: autoSubscriptionForms.cubcapFormControl,
-        typeClient: this.calcInputsMotorcycle.inputsMotorcycle.typeClient,
-        periodicity: this.calcInputsMotorcycle.inputsMotorcycle.periodicity,
-        seniority: this.calcInputsMotorcycle.inputsMotorcycle.seniority,
-        effectiveDate: this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "",
-        authorClaim: "NO",
-      },
-    };
-
-    this.QuoteCalcAutoService.MotorCycleQuoteCalc(data).subscribe({
-      next: (resp) => {
-        this.underwriterMotor = resp;
-        this.basicLoaderService.handleBundleLoading(false);
-        this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
-          resp as unknown as Motorcyclequotation,
-          false,
-        );
-        this.aftersubmit.emit(true);
-      },
-      error: () => {
-        this.basicLoaderService.handleBundleLoading(false);
-      },
-    });
+    this.cotationMotorcycleData.customerEmail = email
+      ? email
+      : customerEtudesForms.emailID;
+    (this.cotationMotorcycleData.inputsMotorcycle = {
+      email: email ? email : customerEtudesForms.emailID,
+      profession: autoSubscriptionForms.employmentFormControl,
+      cylinder: autoSubscriptionForms.cubcapFormControl,
+      typeClient: this.calcInputsMotorcycle.inputsMotorcycle.typeClient,
+      periodicity:
+        this.calcInputsMotorcycle.inputsMotorcycle.periodicity.toString(),
+      seniority: this.calcInputsMotorcycle.inputsMotorcycle.seniority,
+      effectiveDate: this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "",
+      authorClaim: "NO",
+    }),
+      this.QuoteCalcAutoService.MotorCycleQuoteCalc(
+        this.cotationMotorcycleData,
+      ).subscribe({
+        next: (resp) => {
+          this.underwriterMotor = resp;
+          this.basicLoaderService.handleBundleLoading(false);
+          this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
+            resp as unknown as Motorcyclequotation,
+            false,
+          );
+          this.aftersubmit.emit(true);
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+      });
   }
 }
