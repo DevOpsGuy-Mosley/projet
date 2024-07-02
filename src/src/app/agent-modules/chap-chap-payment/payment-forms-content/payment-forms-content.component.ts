@@ -1,13 +1,21 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { UserService } from "&app/@core/services/user-service";
 import { motorcycleGranties } from "&app/@core/utils/motorcycleGuarantees";
+import { UserModule } from "&app/@shares";
 import { MotorsOverallConditionComponent } from "&app/@shares/components/motors-overall-condition/motors-overall-condition.component";
 import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-process-modales/payment-process-modales.component";
 import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
 import { MotorTotalValuse } from "&app/agent-modules/models";
-import { CotationMotorcycleResp } from "&app/agent-modules/models/chap-chap.model";
-import { Component, Input } from "@angular/core";
+import {
+  ChapChapSaveBeforPaymentDto,
+  CotationMotorcycleResp,
+  SubscriptionMotorcycleDto,
+} from "&app/agent-modules/models/chap-chap.model";
+import { SubscriptionService } from "&app/agent-modules/services/chap-chap/subscription/subscription.service";
+import { DatePipe } from "@angular/common";
+import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 
@@ -16,13 +24,14 @@ import { MatDialog } from "@angular/material/dialog";
   templateUrl: "./payment-forms-content.component.html",
   styleUrls: ["./payment-forms-content.component.scss"],
 })
-export class PaymentFormsContentComponent {
+export class PaymentFormsContentComponent implements AfterViewInit {
   @Input() chapChapForms: FormGroup;
   @Input() isSubmited: boolean;
 
+  cotationMotorcyclesResp: CotationMotorcycleResp;
   paymentmethodeData: PaymentMethodeResponse;
   startPaymentData: StartMobilePaymentDto;
-
+  startSaveBeforPaymentData: ChapChapSaveBeforPaymentDto;
   isValidPhoneNumber: boolean;
   isMethodeSelected: boolean;
   isWave: boolean;
@@ -45,14 +54,27 @@ export class PaymentFormsContentComponent {
   ];
   expandedIndex = 0;
   totalValuseSlected: MotorTotalValuse;
+  agentDtls: UserModule;
+  paymentDate: string;
 
   constructor(
     public formateNumbeService: FormateNumbeService,
     private dialog: MatDialog,
+    private subscriptionService: SubscriptionService,
+    private userService: UserService,
+    private datepipe: DatePipe,
   ) {}
 
+  ngAfterViewInit(): void {
+    this.agentDtls = this.userService.getUserInfos();
+
+    this.paymentDate = this.datepipe.transform(new Date(), "yyyy-MM-dd") || "";
+  }
+
   handlePaymentView(cotationMotorcycles: CotationMotorcycleResp) {
+    this.cotationMotorcyclesResp = cotationMotorcycles;
     this.totalPremium = cotationMotorcycles.totalPremium;
+
     this.totalValuseSlected = motorcycleGranties(
       cotationMotorcycles.garantie2roues,
     );
@@ -84,15 +106,42 @@ export class PaymentFormsContentComponent {
   onSubmitPayment() {
     console.log("form payment value", this.chapChapForms.value);
     const formValues = this.chapChapForms.value;
-    const data = {
-      formValues,
-      paymentmethodeData: this.paymentmethodeData,
+
+    this.startSaveBeforPaymentData = {
+      inputsChapChapSuscription: {
+        numeroCotation: "",
+        email: "",
+        payment: {
+          paymentID: "",
+          amount: 0,
+          date: "",
+          status: "",
+          channelCode: "",
+        },
+      },
+      CustomerEmail: this.agentDtls.nameid,
+      ...this.cotationMotorcyclesResp,
     };
-    const dialogRef = this.dialog.open(PaymentProcessModalesComponent, {
-      data,
-      width: "35%",
-      disableClose: true,
-    });
+
+    let dialogRef: any;
+    this.subscriptionService
+      .postSaveBeforePaymentChapChapMotor(this.startSaveBeforPaymentData)
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+          const paymentProcessData = {
+            formValues,
+            numeroCotation: this.cotationMotorcyclesResp.cotationNumber,
+            response: response.details,
+            paymentmethodeData: this.paymentmethodeData,
+          };
+          dialogRef = this.dialog.open(PaymentProcessModalesComponent, {
+            data: paymentProcessData,
+            width: "35%",
+            disableClose: true,
+          });
+        },
+      });
 
     dialogRef.afterClosed().subscribe(() => {
       console.log("afterClosed...");

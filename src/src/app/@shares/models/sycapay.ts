@@ -118,3 +118,9 @@ export interface StartPaymentResp {
   transactionID: string;
   orderId: string;
 }
+
+export interface ChapChapContratNumberDto {
+  numeroCotation: string;
+  paymentRef: string;
+  subscriptionProductType: number;
+}

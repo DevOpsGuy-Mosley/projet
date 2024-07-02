@@ -30,13 +30,13 @@ export class ChapChapPaymentComponent implements OnInit {
   }
 
   aftersubmit(cotationMotorcycles: CotationMotorcycleResp) {
-    this.myStepper.selectedIndex = 1;
     if (cotationMotorcycles.garantie2roues?.length !== 0) {
       setTimeout(() => {
         this.isSubmited = true;
         this.paymentFormsContentComponent.handlePaymentView(
           cotationMotorcycles,
         );
+        this.myStepper.selectedIndex = 1;
       }, 1);
     } else {
       this.isSubmited = false;

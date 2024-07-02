@@ -1,3 +1,4 @@
+import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import {
   StartMobilePaymentDto,
   StartPaymentResp,
@@ -7,6 +8,16 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { Subscription, interval } from "rxjs";
 
+interface PaymentProcessData {
+  formValues: any;
+  numeroCotation: string;
+  response: {
+    orderID: string;
+    ussdOrange: string;
+    ussdMtn: string;
+  };
+  paymentmethodeData: PaymentMethodeResponse;
+}
 @Component({
   selector: "app-payment-process-modales",
   templateUrl: "./payment-process-modales.component.html",
@@ -44,20 +55,40 @@ export class PaymentProcessModalesComponent implements OnInit {
     subscriptionProductType: 0,
   };
 
+  isStartOrangePayment = false;
+
   startPaymentData: StartMobilePaymentDto;
+  timeoutId: any;
   contractNumber: number;
+  paymentNumber: string;
   estimatedTime = 1000;
   endTime = 80000;
   minutes: number;
   seconds: number;
+
+  getChapChapContratNumber = {
+    numeroCotation: "",
+    paymentRef: "",
+    subscriptionProductType: 0,
+  };
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
     @Inject(MAT_DIALOG_DATA)
-    public data: any,
+    public data: PaymentProcessData,
   ) {}
 
   ngOnInit() {
+    console.log("data", this.data);
+    console.log(
+      "isTimeout && !isValeblePaymentStatus",
+      this.isTimeout && !this.isValeblePaymentStatus,
+    );
+    const { formValues, numeroCotation } = this.data;
+    this.getChapChapContratNumber.numeroCotation = numeroCotation;
+    console.log("numeroCotation", numeroCotation);
+    this.paymentNumber = formValues.paymentForms.paymentNumber;
+
     const { isOrange, isWave, isMoov, isMtn } = this.data.paymentmethodeData;
     this.isOrange = isOrange;
     this.isWave = isWave;
@@ -74,7 +105,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   }
 
   handleEstimatedTime() {
-    setInterval(() => {
+    this.timeoutId = setInterval(() => {
       this.endTime = this.endTime - this.estimatedTime++;
       const totalSeconds = Math.floor(this.endTime / 1000);
       this.minutes = Math.floor(totalSeconds / 60);
@@ -84,8 +115,9 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   goBack() {
     this.isOrange = false;
-    this.intervalSubscription.unsubscribe();
     this.onClose();
+    clearTimeout(this.timeoutId);
+    this.intervalSubscription.unsubscribe();
   }
 
   onAcceptInfo() {
@@ -96,25 +128,32 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   onStartOrangePayment(data: { otp: string }) {
     this.otpOrange = data;
-    this.startPaymentData.otp = Number(data.otp);
     this.startMobilePayment();
+    this.isStartOrangePayment = true;
   }
 
   handleStartPaymentData() {
+    const { formValues, response } = this.data;
+    const fullName = formValues.subscriptionForms.fullName;
+    this.paymentNumber = formValues.paymentForms.paymentNumber;
     this.startPaymentData = {
-      telephone: "",
-      name: "",
-      pname: "",
+      telephone: this.paymentNumber,
+      name: fullName,
+      pname: fullName,
       montant: "5",
       currency: "XOF",
-      numcommande: "",
-      productType: 0,
+      numcommande: response.orderID,
+      productType: 2,
       paymentMethodType: 0,
     };
 
     if (this.isWave) {
       this.startPaymentData.operateurs = "WaveSN";
       this.startPaymentData.pays = "CI";
+    }
+
+    if (this.isOrange) {
+      this.startPaymentData.otp = Number(this.otpOrange.otp);
     }
   }
 
@@ -129,7 +168,9 @@ export class PaymentProcessModalesComponent implements OnInit {
           this.waveScannerUrl = data.url;
         }
         const referenceData = { paymentRef: data.transactionID };
-        this.contratNumberLife.paymentRef = data.transactionID;
+
+        this.getChapChapContratNumber.paymentRef = data.transactionID;
+        console.log("getChapChapContratNumber", this.getChapChapContratNumber);
         this.getCheckPaymentStatus(referenceData);
       },
       error: () => {
@@ -147,8 +188,9 @@ export class PaymentProcessModalesComponent implements OnInit {
             this.isCheckPaymentStatusSucess = true;
             this.isPaymentFailed = false;
             if (response.code === 0) {
+              clearTimeout(this.timeoutId);
               this.isValeblePaymentStatus = true;
-
+              this.isStartOrangePayment = false;
               this.intervalSubscription.unsubscribe();
               this.getContratNumberLife();
               return;
@@ -156,6 +198,7 @@ export class PaymentProcessModalesComponent implements OnInit {
           },
           error: () => {
             this.isPaymentFailed = true;
+            clearTimeout(this.timeoutId);
             this.isStartMobilePaymentSucess = false;
             this.intervalSubscription.unsubscribe();
           },
@@ -166,10 +209,17 @@ export class PaymentProcessModalesComponent implements OnInit {
 
     setTimeout(() => {
       this.intervalSubscription.unsubscribe();
+      clearTimeout(this.timeoutId);
       if (!this.isValeblePaymentStatus) {
         this.isTimeout = true;
       }
     }, 80000);
+  }
+
+  isValidatPaymentInfosDisplayed(): boolean {
+    return (
+      this.isValeblePaymentStatus || this.isPaymentFailed || this.isTimeout
+    );
   }
 
   getContratNumberLife() {
@@ -183,9 +233,11 @@ export class PaymentProcessModalesComponent implements OnInit {
     //   this.sycapayPaymentValueFrmForms.quoteId,
     // );
 
+    console.log("getChapChapContratNumber", this.getChapChapContratNumber);
+
     setTimeout(() => {
       this.quoteBuyService
-        .getContratNumberLife(this.contratNumberLife)
+        .getChapChapContratNumber(this.getChapChapContratNumber)
         .subscribe({
           next: (resp: { apiStatus: boolean; contractNumber: number }) => {
             if (resp.apiStatus) {
@@ -199,6 +251,12 @@ export class PaymentProcessModalesComponent implements OnInit {
           },
         });
     }, 2000);
+  }
+
+  isTimeRemaining() {
+    return this.isOrange
+      ? this.isStartOrangePayment
+      : !this.isCheckPaymentStatusSucess || !this.isPaymentFailed;
   }
   onGenerationSuccess() {
     this.onClose();

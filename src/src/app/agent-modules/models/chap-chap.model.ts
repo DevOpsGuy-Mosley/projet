@@ -1,5 +1,6 @@
 import { PaymentMethodeType } from "&app/@shares/constants";
 import { InputsMotorcycleDto } from "./NonLifeQuoteDs";
+import { Errors } from "./commonDS";
 
 export interface CotationMotorcycleDto {
   customerEmail: string;
@@ -52,10 +53,45 @@ export interface Garantie2roues {
 }
 
 export interface SubscriptionMotorcycleDto {
-  numeroCotation: string;
-  email: string;
-  payment: Payment;
-  sign: string;
+  CustomerEmail: string;
+  ProductCode: string;
+  quoteid: string;
+  InputsChapChapSuscription: {
+    numeroCotation: string;
+    email: string;
+    payment: {
+      paymentID: string;
+      amount: number;
+      date: string;
+      channelCode: string;
+      status: string;
+    };
+  };
+}
+
+export type ChapChapSaveBeforPaymentDto = {
+  inputsChapChapSuscription: {
+    numeroCotation: string;
+    email: string;
+    payment: {
+      paymentID: string;
+      amount: number;
+      date: string;
+      status: string;
+      channelCode: string;
+    };
+  };
+  CustomerEmail: string;
+} & CotationMotorcycleResp;
+
+export interface ChapChapSaveBeforPaymentResp {
+  details: {
+    orderID: string;
+    ussdOrange: string;
+    ussdMtn: string;
+  };
+  apiStatus: boolean;
+  apiErrorDtls: Errors;
 }
 
 export interface Payment {

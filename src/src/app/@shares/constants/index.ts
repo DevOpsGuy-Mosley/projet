@@ -68,10 +68,10 @@ export const PAYMENT_METHODS = [
 
 export const CUBIC_CAPACITIES = [
   { label: "C50", value: "C50" },
-  { label: "cubicCapacity_C51_99", value: "C51_99" },
-  { label: "cubicCapacity_C100_175", value: "C100_175" },
-  { label: "cubicCapacity_C176_350", value: "C176_350" },
-  { label: "cubicCapacity_CPLUS350", value: "CPLUS350" },
+  { label: "cubicCapacity_C51_125", value: "C51_125" },
+  { label: "cubicCapacity_C126_175", value: "C126_175" },
+  { label: "cubicCapacity_CPLUS175", value: "CPLUS175" },
+  { label: "cubicCapacity_TRICYCLE", value: "TRICYCLE" },
 ];
 
 export const KEYENCRYPT = "mGGd4A0X5HZnu6IY9F0ZVKMTmaKOBKHf";

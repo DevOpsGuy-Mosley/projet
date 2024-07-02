@@ -209,7 +209,6 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
       .postChapChapCotation(this.cotationMotorcycleData)
       .subscribe((res) => {
         this.cotationData = res;
-        console.log("postChapChapCotation res", res);
         this.aftersubmit.emit(res);
       });
   }
