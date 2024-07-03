@@ -11,7 +11,6 @@ import { MotorTotalValuse } from "&app/agent-modules/models";
 import {
   ChapChapSaveBeforPaymentDto,
   CotationMotorcycleResp,
-  SubscriptionMotorcycleDto,
 } from "&app/agent-modules/models/chap-chap.model";
 import { SubscriptionService } from "&app/agent-modules/services/chap-chap/subscription/subscription.service";
 import { DatePipe } from "@angular/common";

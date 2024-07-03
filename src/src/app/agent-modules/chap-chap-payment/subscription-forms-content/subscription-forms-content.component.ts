@@ -151,7 +151,7 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
   handleTrackBy: TrackByFunction<{
     label: string;
     value: string;
-    type: string;
+    type?: string;
   }> = (index, status) => status.value;
 
   onUploadFile(event: Event) {

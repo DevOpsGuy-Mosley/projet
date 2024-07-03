@@ -13,7 +13,11 @@ export class GuarantieesIncludedViewComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  chckTheftChange(event: MatCheckboxChange) {}
+  chckTheftChange(event: MatCheckboxChange) {
+    console.log(event);
+  }
 
-  chckBoxFireChange(event: MatCheckboxChange) {}
+  chckBoxFireChange(event: MatCheckboxChange) {
+    console.log(event);
+  }
 }

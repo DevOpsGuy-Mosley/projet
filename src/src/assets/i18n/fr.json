@@ -515,7 +515,7 @@
   "act_acnt": "Activer le compte",
   "gent_otp": "Générez un OTP pour votre e-mail et votre numéro de téléphone pour activer le compte",
   "entr_otp": "Entrez OTP reçu sur votre e-mail et votre numéro de téléphone pour terminer l'activation du compte",
-  "entr_otp_mail": "Entrez l'OTP reçu sur votre email",
+  "entr_otp_mail": "Entrez l'OTP reçu sur votre téléphone",
   "entr_otp_phn": "Entrez l'OTP reçu sur votre téléphone",
   "actvte": "Activer",
 

@@ -7,7 +7,7 @@ const ROOTS_ADMIN = `/Admin`;
 const ROOTS_PAYMENT = "/Payment";
 const ROOTS_AGENT_CORNER = "AgentCorner";
 const ROOTS_CLAIMS = "Claims";
-const ROOTS_CUSTOMER = "CustomerZone";
+// const ROOTS_CUSTOMER = "CustomerZone";
 const ROOTS_QUOTES = `${ROOTS_ADMIN}/Quotes`;
 const ROOTS_POLICIES = `${ROOTS_ADMIN}/Policies`;
 

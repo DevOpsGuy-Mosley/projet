@@ -13,8 +13,6 @@ describe("QuoteMngquoteViewAutoComponent", () => {
   let component: QuoteMngquoteViewAutoComponent;
   let fixture: ComponentFixture<QuoteMngquoteViewAutoComponent>;
   let customerServiceService: CustomerServiceService;
-
-  let route: ActivatedRoute;
   let paramsSubject: Subject<any>;
   const customerResponse: CustomerResp = {
     customerdetails: {
@@ -60,7 +58,7 @@ describe("QuoteMngquoteViewAutoComponent", () => {
     fixture = TestBed.createComponent(QuoteMngquoteViewAutoComponent);
     component = fixture.componentInstance;
     customerServiceService = TestBed.inject(CustomerServiceService);
-    route = TestBed.inject(ActivatedRoute);
+    TestBed.inject(ActivatedRoute);
     fixture.detectChanges();
   });
 

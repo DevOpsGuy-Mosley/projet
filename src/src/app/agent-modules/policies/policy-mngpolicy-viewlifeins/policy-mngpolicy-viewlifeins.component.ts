@@ -1,11 +1,9 @@
 import { DatePipe } from "@angular/common";
 import {
-  AfterViewInit,
   Component,
   Inject,
   Input,
   OnChanges,
-  OnInit,
   SimpleChanges,
 } from "@angular/core";
 import { FormBuilder, FormControl, Validators } from "@angular/forms";
