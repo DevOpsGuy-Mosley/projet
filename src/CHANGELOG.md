@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.8.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.1...v1.8.2) (2024-07-03)
+
+
+### Bug Fixes
+
+* **chap-chap-payment:** fixing chap chap payment ([876f2d5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/876f2d56935b407ee2b27ffaca63832e33ef66c3))
+* **config:** fixing app content ([69fa5a6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/69fa5a6dc7667e59e8abbe526f2510d2fbd9278d))
+* **loader:** fixing height loader ([a835e1a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a835e1ad575b9dadeac331ffb283102c02832a57))
+* **login:** fixing login resposible ([c58f753](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c58f75380cfac49763de59e9ec949532b7737889))
+
 ### [1.8.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.0...v1.8.1) (2024-07-03)
 
 ## [1.8.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.7.1...v1.8.0) (2024-07-03)
