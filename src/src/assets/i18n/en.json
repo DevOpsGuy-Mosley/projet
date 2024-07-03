@@ -448,7 +448,7 @@
   "enter_phone_mail": "Enter your phone number and email to continue with login.",
   "phone_no": "Phone number",
   "gen_otp": "Generate OTP",
-  "enter_otp_recvd": "Enter the OTP received on your email",
+  "enter_otp_recvd": "Enter the OTP received on your phone",
 
   "agent_portal_login": "Agent Portal - Login",
   "logout": "Log out",

@@ -447,7 +447,7 @@
   "enter_phone_mail": "Entrez votre numéro de téléphone et votre e-mail pour continuer la connexion.",
   "phone_no": "Numéro de téléphone",
   "gen_otp": "Générer OTP",
-  "enter_otp_recvd": "Entrez l'OTP reçu sur votre email",
+  "enter_otp_recvd": "Entrez l'OTP reçu sur votre téléphone",
 
   "agent_portal_login": "Portail des agents - Connexion",
   "logout": "Se déconnecter",

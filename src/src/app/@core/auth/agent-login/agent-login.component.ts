@@ -34,7 +34,7 @@ export class AgentLoginComponent implements OnInit {
   };
 
   validateOtpReq: ValidateOtpReq = {
-    otpType: ContactInfoType.Email,
+    otpType: ContactInfoType.Phone,
     agentID: 0,
     emailID: "",
     phoneNumber: "",
@@ -99,11 +99,9 @@ export class AgentLoginComponent implements OnInit {
       agentID: 0,
       phoneNumber: phone,
       otp: otp,
-      otpType: this.getOtpType(),
+      otpType: ContactInfoType.Phone,
       agnetCode: this.loginResp?.agentDtls.codedp as string,
     };
-
-    console.log("validateOtpReq", this.validateOtpReq);
 
     if (this.myFormLogin.valid) {
       this.authService.ValidateOTP(this.validateOtpReq).subscribe({
