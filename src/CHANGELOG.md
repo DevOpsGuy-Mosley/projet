@@ -2,6 +2,52 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.8.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.7.1...v1.8.0) (2024-07-03)
+
+
+### Features
+
+* **auth:** implementation of otp reception by telephone ([8611209](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8611209cb2d1212182526c6185a4ced64263d43c))
+* **chap-chap-forms:** chap cahp paymen forms implementation ([63597d5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/63597d5b65e0813e7e0afc65c1fe26c8205c5e11))
+* **chap-chap-module:** chap chap modules creation and config ([7cf3983](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7cf39833b94337c8716166de8bd16a70397e0937))
+* **chap-chap:** chap chap form updated ([de7a123](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/de7a1231afead272bf9af6d31179f23fa30bb2dc))
+* **chap-chap:** chap chap pament intagration api integration ([d5ba702](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d5ba702facef1704824c386c47a5782d03a365ab))
+* **chap-chap:** cotation service implementation ([443003a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/443003a078be4f7de3c44a6fd165a876a6518b5c))
+* **chap-chap:** models  implementation ([a0b61ee](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a0b61eea95a30414d8484ae542b2e90de1553c7d))
+* **chap-chap:** payment forms implementation ([bcd0e57](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bcd0e57f55986ed70c7b1cf23d328ae7fff9b4c8))
+* **chap-chap:** register acount  service implementation ([1083a84](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1083a84366bfab7dd1a5d22b62ecd5f1813dfbaa))
+* **chap-chap:** souscription forms content implementation ([33c83d6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/33c83d6d0b4a03099a18a084eb19a168915f7f02))
+* **chap-chap:** souscription forms implementation ([582ad74](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/582ad74328a35d22e60b66cc0e27596f2e74a791))
+* **chap-chap:** suscription service implementation ([174cd90](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/174cd90611b0f71b6540ffb7d16a9c410a037137))
+* **chap-chap:** update chap-chap module and forms ([7bf647e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7bf647ebb31ca886dbcc12a7433eb387c28da622))
+* **config:** add new translate essage implementation ([c8d00bc](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c8d00bcae221848f9a6f30f75ed21e99669536da))
+* **header:** header bar respontibility implementation ([08d5c9b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/08d5c9b08582cff3ecf55cc8fa86ec60ce6d501a))
+* **login:** login page respontibility implementation ([fd49799](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fd4979937df4f2276f284dd6e6723b69fb3dee0d))
+* **model-config:** payment type created ([c1bee42](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c1bee4292254ef2fbf5488ea04f5a4485c2923a9))
+* **payment-forms:** invalible phone number waring implementation ([c1e2185](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c1e2185650e96bd8558eadc563fb9b00a20cf656))
+* **payment-methode:** payment methode selected implementation ([9054d4b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9054d4b82b2e4c6267c2dd05a3858d74a4d192d9))
+* **payment-method:** utile payment method implementation ([a24ff79](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a24ff79592c6a6e24ec388efbce7592f44e8b796))
+* **payment-process:** operation estimated time implementation ([690ad35](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/690ad356b1522103df9ff4f41e0f9b094a5cbdcf))
+* **payment-process:** stop process when click cancel implementation ([5ef50aa](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5ef50aa04afeac2a4b0dea292b00527614dc76ff))
+* **payments:** payment  mtn prosess  implementation ([5ac577a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5ac577ac85343cda1eab0dfa37cde746a4c1348c))
+* **payments:** payment failed view implementation ([dcdaa06](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dcdaa069d7773269b48641290dafba0d69e0b191))
+* **payments:** payment forms content implementation ([61f0582](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/61f0582a97fb27a1a68302935f9508861caf1952))
+* **payments:** payment method view  implementation ([a9e0e80](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a9e0e8002dfe85cfec34b21f215d6d49265104ec))
+* **payments:** payment moov prosess  implementation ([9e7121a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9e7121aa17aa6d389f2c984699100df3a7334fbb))
+* **payments:** payment orange prosess  implementation ([5a3b678](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5a3b6785453314b2c09c1b196322f49d84bdfd78))
+* **payments:** payment prosess modale implementation ([95b586c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/95b586cfb2c6a02317bf015a06ec95d07bfefed5))
+* **payments:** payment shared module updated ([80b797b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/80b797b570cc986304ade1fa27204f5ec599693b))
+* **payments:** payment wave  prosess  implementation ([c122832](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c122832165b477eeecddc89c0461f4f0efe3843a))
+* **shared-components:** orverall condition implementation ([8adee01](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8adee0110db9f728a9e99442a8f310aae73ff383))
+* **shared-components:** orverall condition implementation ([7b165cb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7b165cb8335651291bca7b9f83fefd10b9ca4f22))
+* **shared-components:** payment type selected validator implementation ([8cfbbc0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8cfbbc0ee4e206d0e80920fc4dd9c6c05b809dbc))
+
+
+### Bug Fixes
+
+* **payment:** fixing payment logique ([d501851](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d50185198b4458c3a09e2aa9b738ebe5a28399b9))
+* **slint:** fixing slint waring ([06ac437](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/06ac4373df122d56d3ee637f7c3af17f302a4a58))
+
 ### [1.7.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.7.0...v1.7.1) (2024-06-26)
 
 
