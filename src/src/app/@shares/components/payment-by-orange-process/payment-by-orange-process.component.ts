@@ -23,7 +23,6 @@ export class PaymentByOrangeProcessComponent {
   onSendOtp(form: NgForm) {
     if (form.valid) {
       this.sendStartPayment.emit(form.value);
-      this.goBack();
     }
   }
 }

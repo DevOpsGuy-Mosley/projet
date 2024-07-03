@@ -103,7 +103,6 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   }
 
   onSubmitPayment() {
-    console.log("form payment value", this.chapChapForms.value);
     const formValues = this.chapChapForms.value;
 
     this.startSaveBeforPaymentData = {
@@ -122,29 +121,27 @@ export class PaymentFormsContentComponent implements AfterViewInit {
       ...this.cotationMotorcyclesResp,
     };
 
-    let dialogRef: any;
     this.subscriptionService
       .postSaveBeforePaymentChapChapMotor(this.startSaveBeforPaymentData)
       .subscribe({
         next: (response) => {
-          console.log(response);
           const paymentProcessData = {
             formValues,
             numeroCotation: this.cotationMotorcyclesResp.cotationNumber,
             response: response.details,
             paymentmethodeData: this.paymentmethodeData,
           };
-          dialogRef = this.dialog.open(PaymentProcessModalesComponent, {
+          const dialogRef = this.dialog.open(PaymentProcessModalesComponent, {
             data: paymentProcessData,
             width: "35%",
             disableClose: true,
           });
+
+          dialogRef.afterClosed().subscribe(() => {
+            console.log("afterClosed...");
+          });
         },
       });
-
-    dialogRef.afterClosed().subscribe(() => {
-      console.log("afterClosed...");
-    });
   }
 
   getpaymentmethodeData(data: PaymentMethodeResponse) {

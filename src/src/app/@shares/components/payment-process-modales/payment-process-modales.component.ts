@@ -94,9 +94,10 @@ export class PaymentProcessModalesComponent implements OnInit {
     this.isWave = isWave;
     this.isMoov = isMoov;
     this.isMtn = isMtn;
-    this.handleEstimatedTime();
+
     if (!isOrange) {
       this.startMobilePayment();
+      this.handleEstimatedTime();
     }
   }
 
@@ -114,7 +115,6 @@ export class PaymentProcessModalesComponent implements OnInit {
   }
 
   goBack() {
-    this.isOrange = false;
     this.onClose();
     clearTimeout(this.timeoutId);
     this.intervalSubscription.unsubscribe();
@@ -170,7 +170,6 @@ export class PaymentProcessModalesComponent implements OnInit {
         const referenceData = { paymentRef: data.transactionID };
 
         this.getChapChapContratNumber.paymentRef = data.transactionID;
-        console.log("getChapChapContratNumber", this.getChapChapContratNumber);
         this.getCheckPaymentStatus(referenceData);
       },
       error: () => {
@@ -223,18 +222,6 @@ export class PaymentProcessModalesComponent implements OnInit {
   }
 
   getContratNumberLife() {
-    // this.contratNumberLife.customerID =
-    //   this.sycapayPaymentValueFrmForms.customerID;
-
-    // this.contratNumberLife.subscriptionProductType =
-    //   this.sycapayPaymentValueFrmForms.productType;
-
-    // this.contratNumberLife.quoteId = Number(
-    //   this.sycapayPaymentValueFrmForms.quoteId,
-    // );
-
-    console.log("getChapChapContratNumber", this.getChapChapContratNumber);
-
     setTimeout(() => {
       this.quoteBuyService
         .getChapChapContratNumber(this.getChapChapContratNumber)
@@ -258,7 +245,9 @@ export class PaymentProcessModalesComponent implements OnInit {
       ? this.isStartOrangePayment
       : !this.isCheckPaymentStatusSucess || !this.isPaymentFailed;
   }
+
   onGenerationSuccess() {
+    window.location.reload();
     this.onClose();
   }
 }
