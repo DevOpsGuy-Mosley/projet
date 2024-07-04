@@ -218,7 +218,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
           this.quoteDetails = data.quoteDetails;
           this.quotenewDetailsList = this.quoteDetails;
           this.totalcount = data.totalquoteCount;
-          this.expiredcount = data.expiredquoteCount;
 
           this.handleCountByStatus();
 
@@ -237,6 +236,9 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     const activecount = this.quoteDetails.filter((quoteDetail) => {
       return quoteDetail.status !== "3";
     });
+    const expiredcountData = this.quoteDetails.filter((quoteDetail) => {
+      return quoteDetail.status === "3";
+    });
 
     const pendingCount = this.quoteDetails.filter((quoteDetail) => {
       return quoteDetail.status === "0";
@@ -253,6 +255,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.convertedcount = convertedcount.length;
     this.activecount = activecount.length;
     this.pendingCount = pendingCount.length;
+    this.expiredcount = expiredcountData.length;
   }
 
   handleSimulationStatusSelected(status: string) {
