@@ -7,6 +7,7 @@ import {
   FaqDetailsRep,
   FaqListParam,
   GetVechDetailsParam,
+  QueriesDetails,
   QueriesDetailsRep,
   QueriesListParam,
   SubmitAPAClaimInfo,
@@ -16,12 +17,16 @@ import {
   VechDetails,
 } from "../models/InfoServiceDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { Observable, map, shareReplay } from "rxjs";
+import { BehaviorSubject, Observable, map, shareReplay, tap } from "rxjs";
 
 @Injectable({
   providedIn: "root",
 })
 export class InfoserviceServiceService {
+  queriesDetailsSuject = new BehaviorSubject<QueriesDetailsRep>(null);
+  queriesDetails$: Observable<QueriesDetailsRep> =
+    this.queriesDetailsSuject.asObservable();
+
   infoServiceEndpoint = "api/InfoService";
 
   constructor(
@@ -63,7 +68,14 @@ export class InfoserviceServiceService {
         QueriesListParam,
         QueriesDetailsRep
       >(`${this.infoServiceEndpoint}/GetQueriesList `, value)
-      .pipe(map((responses) => responses));
+      .pipe(
+        map((responses) => responses),
+        // tap((queriesList) => this.queriesDetailsSuject.next(queriesList)),
+      );
+  }
+
+  getQueriesListByStore(): Observable<QueriesDetailsRep> {
+    return this.queriesDetails$.pipe(map((queriesDetails) => queriesDetails));
   }
 
   ClaimsList(vlue: ClaimsListParam) {

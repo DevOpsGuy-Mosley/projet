@@ -15,6 +15,7 @@ import { QueryServiceService } from "&app/agent-modules/services/query-service.s
 import { UserModule } from "&app/@shares";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { Table } from "primeng/table";
 
 @Component({
   selector: "app-cstmzone-cstmqueries",
@@ -86,20 +87,11 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     this.getQueriesList();
   }
 
-  chkShowall(chkshowall: boolean) {
-    if (chkshowall === true) {
-      this.queriesListParam.date = "";
-      this.infoservice
-        .QueriesList(this.queriesListParam)
-        .subscribe(async (data) => {
-          this.queriesDetailsRep = data;
-
-          this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
-          this.searchqueriesDetails = [];
-          this.searchqueriesDetails = this.queriesDetails;
-          this.queryServiceService.setQueryDetails(this.queriesDetailsRep);
-        });
-    } else if (chkshowall === false) {
+  chkShowall(checked: boolean, table: Table) {
+    if (checked) {
+      this.getQueriesList();
+      table._sortOrder = -1;
+    } else if (!checked) {
       this.searchqueriesDetails = [];
     }
   }

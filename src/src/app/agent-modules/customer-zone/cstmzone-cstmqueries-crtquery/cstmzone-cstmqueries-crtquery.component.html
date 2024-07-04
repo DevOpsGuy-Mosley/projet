@@ -108,7 +108,7 @@
       type="submit"
       class="submitbtn"
       (click)="onSubmit()"
-      [disabled]="this.submitdisable">
+      [disabled]="myFormCreateNewQuery.invalid || submitdisable">
       {{ "submit" | translate }}
     </button>
   </div>

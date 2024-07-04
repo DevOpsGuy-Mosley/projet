@@ -24,14 +24,13 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
 
   searchInput = new FormControl("", [Validators.required]);
   myFormCreateNewQuery = this.formBuilder.group({
-    queryTypFormControl: new FormControl("", [Validators.required]),
-    firstNameFormControl: new FormControl("", [Validators.required]),
-    lastNameFormControl: new FormControl("", [Validators.required]),
-    phNoFormControl: new FormControl("", [Validators.required]),
-    emailFormControl: new FormControl("", [Validators.required]),
-    policyNoFormContol: new FormControl("", [Validators.required]),
-    queryFormContol: new FormControl("", [Validators.required]),
-    slaCategory: new FormControl("", [Validators.required]),
+    firstNameFormControl: ["", Validators.required],
+    lastNameFormControl: ["", Validators.required],
+    phNoFormControl: ["", Validators.required],
+    emailFormControl: ["", Validators.required],
+    policyNoFormContol: ["", Validators.required],
+    queryFormContol: ["", Validators.required],
+    slaCategory: ["", Validators.required],
   });
 
   customerdetails: CustomerDetails[] = [];
