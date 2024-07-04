@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.8.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.2...v1.8.3) (2024-07-04)
+
+
+### Bug Fixes
+
+* **order-list:** fixing order list by check-box anomalie ([81c3a3a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/81c3a3a31e33a7ae74db9d2441682578cfc2777b))
+* **product-brochure:** fixing product brochure button style ([7c33fef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c33fefd92e063a110e5fb9118f1bb50a8a68f25))
+* **quote-buy-summary:** fixing quote subscription summary clear sign button style ([90c3839](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/90c38399456e4229ec94e95ebaf491edcc805ecb))
+* **status-count:** fixing margin button anomalie ([fe0ed92](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe0ed92df2d7b309b66b5fd1c37960cd3d94ec94))
+* **status-count:** fixing queries customer  anomalie ([7bd5e14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7bd5e142e34ff37aac03929ba013d162c5f0f27a))
+* **status-count:** fixing status count anomalie ([324f1f4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/324f1f4df7221cb2ad78df58a8cb6a5f68f3b65d))
+* **status-count:** fixing status count anomalie ([191cd4f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/191cd4f2c3e60d4c1d94c92fa734f69cb41e26f1))
+
 ### [1.8.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.1...v1.8.2) (2024-07-03)
 
 
