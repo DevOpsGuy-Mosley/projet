@@ -155,7 +155,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   fnCheckShowall(checked: boolean, table: Table) {
     if (checked) {
       table.reset();
-      table._sortField = "email";
+      table._sortField = "idDiapazon";
       table._sortOrder = -1;
       this.getCustomersByStore();
     } else {
