@@ -67,10 +67,9 @@
   color: #000000;
 }
 .label2 {
-  margin-left: 1em;
-  font-weight: 700;
+  font-weight: 600 !important;
   font-size: 24px;
-  font-family: "AllianzNeo-Bold";
+  font-family: "AllianzNeo-Light";
   color: #417505;
 }
 .bodystyle {
@@ -124,4 +123,12 @@
 
   font-family: "AllianzNeo-Bold";
   color: #017d8c;
+}
+
+.label-content {
+  margin-top: 1em;
+  font-weight: 600 !important;
+  font-size: 13px;
+  font-family: "AllianzNeo-Light";
+  color: #000000;
 }

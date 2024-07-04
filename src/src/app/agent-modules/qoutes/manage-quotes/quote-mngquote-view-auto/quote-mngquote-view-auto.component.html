@@ -18,19 +18,10 @@
       </mat-form-field>
     </div>
 
-    <!-- <div class="row m-0 flex-fill" style="background-color: transparent">
-      <label class="label"> F.CFA </label>
-    </div>
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <label class="label2">
-        {{ totalAmount | currency: "CFA" : "symbol" : "1.0-0" : "fr" }}
-      </label>
-    </div> -->
-
     <div class="row m-0 flex-fill">
       <div class="col-xs-6 col-sm-4 col-md-2">
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <label class="label"> Frs.CFA </label>
+          <label class="label"> {{ "prem_amt" | translate }} </label>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <label class="label2">
@@ -44,7 +35,7 @@
           <label class="label"> Profession</label>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <label class="">
+          <label class="label-content">
             {{ inptsMotor.profession.toLocaleLowerCase() | translate }}
           </label>
         </div>
@@ -55,7 +46,7 @@
           <label class="label">{{ "start_date" | translate }} </label>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <label class="">
+          <label class="label-content">
             {{ inptsMotor.effectiveDate }}
           </label>
         </div>
@@ -66,7 +57,7 @@
           <label class="label"> {{ "periodcty" | translate }}</label>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <label class="">
+          <label class="label-content">
             {{ inptsMotor.periodicity.toString() | translate }}
           </label>
         </div>
@@ -77,7 +68,7 @@
           <label class="label">{{ "seniority" | translate }} </label>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <label class="">
+          <label class="label-content">
             {{ seniority | translate }}
           </label>
         </div>
@@ -88,7 +79,7 @@
           <label class="label"> {{ "typeClient" | translate }}</label>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
-          <label class="">
+          <label class="label-content">
             {{ typeClient | translate }}
           </label>
         </div>

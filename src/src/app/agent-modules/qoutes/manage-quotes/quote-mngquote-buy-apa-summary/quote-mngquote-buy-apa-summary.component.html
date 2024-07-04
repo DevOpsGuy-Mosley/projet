@@ -340,7 +340,7 @@
 
   <div style="margin-top: 15px"></div>
 
-  <div class="row m-0 flex-fill">
+  <div class="column-gap-4 m-0 flex-fill">
     <div class="col-md-4" *ngIf="this.signselection === '1'">
       <signature-pad
         (drawStart)="signPadDraw()"
@@ -348,10 +348,11 @@
         #signature
         style="background-color: white"
         [options]="this.signaturePadOptions"></signature-pad>
+    </div>
+    <div class="col-md-1">
       <button
         mat-flat-button
-        class="nextbtn col-md-2"
-        style="margin-top: 5%"
+        class="clearbtn col-md-1"
         (click)="btnClearSign()">
         {{ "clear" | translate }}
       </button>
