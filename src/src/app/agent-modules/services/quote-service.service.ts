@@ -93,9 +93,7 @@ export class QuoteServiceService {
       .pipe(
         map((response) => {
           response.quoteDetails = response.quoteDetails.sort(
-            (a, b) =>
-              new Date(b.createdDate).getTime() -
-              new Date(a.createdDate).getTime(),
+            (a, b) => b.quoteID - a.quoteID,
           );
           return response;
         }),

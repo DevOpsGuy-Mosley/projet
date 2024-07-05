@@ -1,5 +1,7 @@
-import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
+import { CONTACT_ALLIANZ, EMAIL_ALLIANZ } from "&app/@shares/constants";
 import {
+  PaymentProcessData,
+  StartCommitionMobilePaymentResp,
   StartMobilePaymentDto,
   StartPaymentResp,
 } from "&app/@shares/models/sycapay";
@@ -8,16 +10,6 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { Subscription, interval } from "rxjs";
 
-interface PaymentProcessData {
-  formValues: any;
-  numeroCotation: string;
-  response: {
-    orderID: string;
-    ussdOrange: string;
-    ussdMtn: string;
-  };
-  paymentmethodeData: PaymentMethodeResponse;
-}
 @Component({
   selector: "app-payment-process-modales",
   templateUrl: "./payment-process-modales.component.html",
@@ -31,21 +23,23 @@ export class PaymentProcessModalesComponent implements OnInit {
   isWave: boolean;
   isMoov: boolean;
   isMtn: boolean;
-  isStartMobilePaymentSucess = false;
+  isStartMobilePaymentSucess = true;
   isCheckPaymentStatusFailed = false;
   isStartMobilePayment = false;
   isPaymentFailed = false;
   otpOrange: { otp: string };
-  isValeblePaymentStatus = false;
-  isCheckPaymentStatusSucess = false;
+  isValeblePaymentStatus = true;
+  isCheckPaymentStatusSucess = true;
   isFileGenerationFailed = false;
   isFileGenerationSuccess = false;
-  isContractGenerated = false;
+  isContractGenerated = true;
+  isRetrocommussionSeccess = true;
+  isRetrocommussionFailed = false;
   isTimeout = false;
   waveScannerUrl: string;
   isAcceptInfo = false;
-  emailAllianz = "azci-crc@this.emailAllianz.com";
-
+  emailAllianz = EMAIL_ALLIANZ;
+  contactAllianz = CONTACT_ALLIANZ;
   startMobilePaymentBaseData: { otp: number };
 
   contratNumberLife = {
@@ -71,6 +65,10 @@ export class PaymentProcessModalesComponent implements OnInit {
     paymentRef: "",
     subscriptionProductType: 0,
   };
+  numeroCotation: string;
+  paymentRef: string;
+
+  startCommitionMobilePaymentResp: StartCommitionMobilePaymentResp;
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
@@ -79,14 +77,10 @@ export class PaymentProcessModalesComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log("data", this.data);
-    console.log(
-      "isTimeout && !isValeblePaymentStatus",
-      this.isTimeout && !this.isValeblePaymentStatus,
-    );
     const { formValues, numeroCotation } = this.data;
+    this.numeroCotation = numeroCotation;
     this.getChapChapContratNumber.numeroCotation = numeroCotation;
-    console.log("numeroCotation", numeroCotation);
+
     this.paymentNumber = formValues.paymentForms.paymentNumber;
 
     const { isOrange, isWave, isMoov, isMtn } = this.data.paymentmethodeData;
@@ -97,7 +91,6 @@ export class PaymentProcessModalesComponent implements OnInit {
 
     if (!isOrange) {
       this.startMobilePayment();
-      this.handleEstimatedTime();
     }
   }
 
@@ -164,6 +157,9 @@ export class PaymentProcessModalesComponent implements OnInit {
       next: (data: StartPaymentResp) => {
         this.isStartMobilePaymentSucess = true;
         this.isPaymentFailed = false;
+        if (!this.isOrange) {
+          this.handleEstimatedTime();
+        }
         if (this.isWave) {
           this.waveScannerUrl = data.url;
         }
@@ -183,15 +179,23 @@ export class PaymentProcessModalesComponent implements OnInit {
       this.quoteBuyService
         .getCheckPaymentStatus(checkPaymentStatusData)
         .subscribe({
-          next: (response: { code: number }) => {
+          next: (response) => {
             this.isCheckPaymentStatusSucess = true;
             this.isPaymentFailed = false;
             if (response.code === 0) {
               clearTimeout(this.timeoutId);
+              this.intervalSubscription.unsubscribe();
+
               this.isValeblePaymentStatus = true;
               this.isStartOrangePayment = false;
-              this.intervalSubscription.unsubscribe();
+              const paymentData = {
+                paymentID: response.paiementID,
+                orderID: response.orderId,
+                paymentRef: response.transactionID,
+              };
+
               this.getContratNumberLife();
+              this.postStartCommitionMobilePayment(paymentData);
               return;
             }
           },
@@ -221,6 +225,20 @@ export class PaymentProcessModalesComponent implements OnInit {
     );
   }
 
+  isPaymentInProgress(): boolean {
+    const isFirstConditionMet =
+      !this.isValeblePaymentStatus &&
+      this.isCheckPaymentStatusSucess &&
+      !this.isTimeout;
+
+    const isSecondConditionMet =
+      !this.isContractGenerated &&
+      !this.isFileGenerationFailed &&
+      !this.isTimeout;
+
+    return isFirstConditionMet || isSecondConditionMet;
+  }
+
   getContratNumberLife() {
     setTimeout(() => {
       this.quoteBuyService
@@ -229,7 +247,7 @@ export class PaymentProcessModalesComponent implements OnInit {
           next: (resp: { apiStatus: boolean; contractNumber: number }) => {
             if (resp.apiStatus) {
               this.isContractGenerated = true;
-
+              this.isCheckPaymentStatusSucess = false;
               this.contractNumber = resp.contractNumber;
             }
           },
@@ -238,6 +256,34 @@ export class PaymentProcessModalesComponent implements OnInit {
           },
         });
     }, 2000);
+  }
+
+  postStartCommitionMobilePayment(paymentData: {
+    paymentID: string;
+    orderID: string;
+    paymentRef: string;
+  }) {
+    const startCommitiondata = {
+      cotationNumber: this.numeroCotation,
+      paymentID: paymentData.paymentID,
+      orderID: paymentData.orderID,
+      paymentRef: paymentData.paymentRef,
+      subscriptionProductType: 0,
+    };
+
+    this.quoteBuyService
+      .postStartCommitionMobilePayment(startCommitiondata)
+      .subscribe({
+        next: (data) => {
+          if (data.code === 200) {
+            this.isRetrocommussionSeccess = true;
+            this.startCommitionMobilePaymentResp = data;
+          } else {
+            this.isRetrocommussionFailed = true;
+          }
+          console.log(data);
+        },
+      });
   }
 
   isTimeRemaining() {

@@ -5,6 +5,6 @@
 export const environment = {
   production: false,
   serverUrl: "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
-  // serverUrl: "http://localhost:8000/",
+  // serverUrl: "http://localhost:8050/",
   sycapayUrl: "https://dev.sycapay.net/api/",
 };

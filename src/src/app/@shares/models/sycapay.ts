@@ -1,3 +1,5 @@
+import { PaymentMethodeResponse } from "./payment.module";
+
 export interface SycapayPaymentDTO {
   marchandid: string;
   token: string;
@@ -82,6 +84,18 @@ export interface StartMobilePaymentResp {
   url: string;
 }
 
+export interface PaymentProcessData {
+  formValues: any;
+  numeroCotation: string;
+  premiumTotalPayer: number;
+  response: {
+    orderID: string;
+    ussdOrange: string;
+    ussdMtn: string;
+  };
+  paymentmethodeData: PaymentMethodeResponse;
+}
+
 export interface CheckPaymentStatusRes {
   code: number;
   message: string;
@@ -123,4 +137,24 @@ export interface ChapChapContratNumberDto {
   numeroCotation: string;
   paymentRef: string;
   subscriptionProductType: number;
+}
+
+export interface StartCommitionMobilePaymentDto {
+  cotationNumber: string;
+  paymentID: string;
+  orderID: string;
+  paymentRef: string;
+  subscriptionProductType: number;
+}
+
+export interface StartCommitionMobilePaymentResp {
+  code: number;
+  status: string;
+  datetransfer: string;
+  service: string;
+  montant: string;
+  referenceid: string;
+  transactionid: string;
+  contact: string;
+  orderId: string;
 }

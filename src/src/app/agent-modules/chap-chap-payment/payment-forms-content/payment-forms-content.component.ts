@@ -127,6 +127,7 @@ export class PaymentFormsContentComponent implements AfterViewInit {
         next: (response) => {
           const paymentProcessData = {
             formValues,
+            premiumTotalPayer: this.cotationMotorcyclesResp.premiumTotalPayer,
             numeroCotation: this.cotationMotorcyclesResp.cotationNumber,
             response: response.details,
             paymentmethodeData: this.paymentmethodeData,

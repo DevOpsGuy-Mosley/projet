@@ -26,6 +26,8 @@ import {
   ChapChapContratNumberDto,
   CheckPaymentStatusRes,
   ContratNumberLifeDto,
+  StartCommitionMobilePaymentDto,
+  StartCommitionMobilePaymentResp,
   StartMobilePaymentDto,
   StartMobilePaymentResp,
 } from "&app/@shares/models/sycapay";
@@ -249,6 +251,15 @@ export class QuoteBuyServiceService {
         ChapChapContratNumberDto,
         any
       >(`${this.subscriptionEnpoint}/GetChapChapContratNumber`, data)
+      .pipe(map((responses) => responses));
+  }
+
+  postStartCommitionMobilePayment(data: StartCommitionMobilePaymentDto) {
+    return this.apiService
+      ._post<
+        StartCommitionMobilePaymentDto,
+        StartCommitionMobilePaymentResp
+      >(`${this.subscriptionEnpoint}/StartCommitionMobilePayment`, data)
       .pipe(map((responses) => responses));
   }
 

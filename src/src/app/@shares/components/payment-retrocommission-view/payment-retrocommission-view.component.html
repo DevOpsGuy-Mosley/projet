@@ -1,0 +1,89 @@
+<div class="body-retrocommission-view">
+  <div *ngIf="isRetrocommussionSeccess" class="retrocommussion-succesfull">
+    <div class="content-retrocommussion-sucess d-flex justify-content-center">
+      <h4 class="d-flex align-items-center mb-3">
+        {{ "retrocommissionSeccessFull" | translate }}
+      </h4>
+    </div>
+
+    <div
+      class="content-retrocommussion-sucess row d-flex justify-content-center">
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center">
+            <span> {{ "retrocommission_amount" | translate }} : </span>
+            <span> {{ startCommitionMobilePaymentResp?.montant }}</span>
+          </p>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center">
+            <span> {{ "date_transfer" | translate }} : </span>
+            <span>
+              {{ startCommitionMobilePaymentResp?.datetransfer }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center">
+            <span> {{ "referenceid" | translate }} : </span>
+            <span> {{ startCommitionMobilePaymentResp?.referenceid }} </span>
+          </p>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center">
+            <span> {{ "Code" | translate }} : </span>
+            <span> {{ startCommitionMobilePaymentResp?.code }} </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center">
+            <span> {{ "order_id" | translate }} : </span>
+            <span> {{ startCommitionMobilePaymentResp?.orderId }} </span>
+          </p>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center">
+            <span> {{ "referenceid" | translate }} : </span>
+            <span> {{ startCommitionMobilePaymentResp?.transactionid }} </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center">
+            <span> {{ "transation_contact" | translate }} : </span>
+            <span> {{ startCommitionMobilePaymentResp?.contact }} </span>
+          </p>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center">
+            <span> {{ "Service" | translate }} : </span>
+            <span> {{ startCommitionMobilePaymentResp?.service }} </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="isRetrocommussionFailed" class="retrocommussion-failed-failed">
+    <div
+      class="d-flex flex-column justify-content-center retrocommussion-failed-content">
+      <div class="header-content d-flex justify-content-center mt-3">
+        <h4 class="d-flex align-items-center retrocommussion-failed-header">
+          {{ "retrocommissionSeccess_failed" | translate }}
+        </h4>
+      </div>
+
+      <div class="retrocommussion-failed-second_infos gap-3 my-3">
+        <h5>{{ "retrocommissionSeccess_failed_infos" | translate }}</h5>
+      </div>
+    </div>
+  </div>
+</div>

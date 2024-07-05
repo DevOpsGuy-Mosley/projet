@@ -62,6 +62,8 @@ import { SouscriptionMotorsCorrectInfosComponent } from "./components/souscripti
 import { MotorsOverallConditionComponent } from "./components/motors-overall-condition/motors-overall-condition.component";
 
 import { GuarantieesIncludedViewComponent } from "./components/guarantiees-included-view/guarantiees-included-view.component";
+import { PaymentContractGenerationViewComponent } from "./components/payment-contract-generation-view/payment-contract-generation-view.component";
+import { PaymentRetrocommissionViewComponent } from './components/payment-retrocommission-view/payment-retrocommission-view.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -139,10 +141,11 @@ const COMPONENTS_MODULES = [
   SouscriptionMotorsCorrectInfosComponent,
   MotorsOverallConditionComponent,
   GuarantieesIncludedViewComponent,
+  PaymentContractGenerationViewComponent,
 ];
 
 @NgModule({
-  declarations: [...COMPONENTS_MODULES],
+  declarations: [...COMPONENTS_MODULES, PaymentRetrocommissionViewComponent],
   imports: [...MAT_MODULES, ...AUTHER_MODULES, ...TRANSLATE_MODULES],
   exports: [...MAT_MODULES, ...AUTHER_MODULES, ...COMPONENTS_MODULES],
   providers: [DatePipe, QuoteBuyServiceService],

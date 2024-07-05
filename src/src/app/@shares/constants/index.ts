@@ -115,3 +115,7 @@ export const CONTRACT_DURATIONS = [
   { label: "mnth", value: "SEMESTERLY", type: "6" },
   { label: "mnth", value: "YEARLY", type: "12" },
 ];
+
+export const CONTACT_ALLIANZ = ["+225 27 20 23 50 50", "+225 27 20 30 40 00"];
+
+export const EMAIL_ALLIANZ = "azci-crc@this.emailAllianz.com";
