@@ -8,7 +8,7 @@ const routes: Routes = [
     children: [
       { path: "", redirectTo: "/Auth/Login", pathMatch: "full" },
       {
-        path: "Agent",
+        path: "",
         loadChildren: () =>
           import("./agent-modules/agent-modules.module").then(
             (m) => m.AgentModulesModule,

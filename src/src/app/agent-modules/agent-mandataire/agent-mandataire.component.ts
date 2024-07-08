@@ -1,12 +1,12 @@
-import { TranslationService } from "&app/@core/utils";
+import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { Component } from "@angular/core";
 
 @Component({
-  selector: "app-agent-admin",
+  selector: "app-agent-mandataire",
   template: `<router-outlet></router-outlet>`,
-  styleUrls: ["./agent-admin.component.scss"],
+  styleUrls: ["./agent-mandataire.component.scss"],
 })
-export class AgentAdminComponent {
+export class AgentMandataireComponent {
   constructor(private translationService: TranslationService) {
     this.translationService.handleTranslation();
   }

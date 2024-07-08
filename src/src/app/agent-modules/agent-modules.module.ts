@@ -4,7 +4,7 @@ import { MatTableModule } from "@angular/material/table";
 import { AgentModulesRoutingModule } from "./agent-modules-routing.module";
 import { AgentModulesComponent } from "./agent-modules.component";
 
-import { FaqComponent } from "./faq/faq.component";
+import { FaqComponent } from "./agent-mandataire/faq/faq.component";
 import { NavbarComponent } from "./navbar/navbar.component";
 import { ChartModule } from "primeng/chart";
 
@@ -26,7 +26,7 @@ import { BreadcrumbModule } from "primeng/breadcrumb";
 import { AgentCornerComponent } from "./agent-corner/agent-corner.component";
 import { ClaimMngclaimIntApaComponent } from "./claim-mngclaim-int-apa/claim-mngclaim-int-apa.component";
 import { ClaimMngclaimIntLifeComponent } from "./claim-mngclaim-int-life/claim-mngclaim-int-life.component";
-import { FaqNameListComponent } from "./faq-name-list/faq-name-list.component";
+import { FaqNameListComponent } from "./agent-mandataire/faq-name-list/faq-name-list.component";
 import { HttpLoaderFactory } from "&app/@core/utils";
 import { UserService } from "&app/@core/services/user-service";
 import { CookieService } from "ngx-cookie-service";
@@ -43,12 +43,10 @@ import { CstmzoneCstmpayatagentComponent } from "./customer-zone/cstmzone-cstmpa
 @NgModule({
   declarations: [
     AgentModulesComponent,
-    FaqComponent,
     NavbarComponent,
     HeaderbarComponent,
     PolicyMngpolicyComponent,
     ClaimMngclaimComponent,
-    FaqNameListComponent,
     ClaimMngclaimIntApaComponent,
     ClaimMngclaimIntLifeComponent,
     DlgCommonPaymentStatusComponent,

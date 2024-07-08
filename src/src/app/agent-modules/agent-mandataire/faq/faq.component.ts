@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 
-import { FaqSectionInfo, FaqTypeInfo } from "../models/InfoServiceDS";
-import { InfoserviceServiceService } from "../services/infoservice-service.service";
+import { FaqSectionInfo, FaqTypeInfo } from "../../models/InfoServiceDS";
+import { InfoserviceServiceService } from "../../services/infoservice-service.service";
 
 @Component({
   selector: "app-faq",

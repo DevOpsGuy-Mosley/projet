@@ -4,8 +4,8 @@ import {
   FaqListParam,
   FaqDetailsRep,
   FaqTypeInfo,
-} from "../models/InfoServiceDS";
-import { InfoserviceServiceService } from "../services/infoservice-service.service";
+} from "../../models/InfoServiceDS";
+import { InfoserviceServiceService } from "../../services/infoservice-service.service";
 import { PATH_FAQ } from "&app/@core/utils/pathsConfig";
 import { TranslationService } from "&app/@core/utils";
 

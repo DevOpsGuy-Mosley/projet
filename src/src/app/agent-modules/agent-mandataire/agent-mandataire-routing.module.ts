@@ -1,14 +1,14 @@
+import { AdminAuthorizeGuard } from "&app/@core/guards/admin-authorize/admin-authorize.guard";
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { AgentAdminComponent } from "./agent-admin.component";
-import { AdminAuthorizeGuard } from "&app/@core/guards/admin-authorize/admin-authorize.guard";
-import { FaqNameListComponent } from "../faq-name-list/faq-name-list.component";
-import { FaqComponent } from "../faq/faq.component";
+import { FaqNameListComponent } from "./faq-name-list/faq-name-list.component";
+import { FaqComponent } from "./faq/faq.component";
+import { AgentMandataireComponent } from "./agent-mandataire.component";
 
 const routes: Routes = [
   {
     path: "",
-    component: AgentAdminComponent,
+    component: AgentMandataireComponent,
     canActivate: [AdminAuthorizeGuard],
     children: [
       { path: "", redirectTo: "/Agent/Admin/Leads", pathMatch: "full" },
@@ -83,4 +83,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class AgentAdminRoutingModule {}
+export class AgentMandataireRoutingModule {}

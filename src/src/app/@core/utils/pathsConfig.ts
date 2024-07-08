@@ -3,13 +3,14 @@ export const AUTHS = "Auth";
 const ROOTS_AUTH = "/Auth";
 const ROOTS_AGENT = "/Agent";
 const ROOTS_DASHBOARD = `${ROOTS_AGENT}/Dashboard`;
-const ROOTS_ADMIN = `/Admin`;
+// const ROOTS_ADMIN = `/Admin`;
+const ROOTS_MANDATAIRE = `/Mandataire`;
 const ROOTS_PAYMENT = "/Payment";
 const ROOTS_AGENT_CORNER = "AgentCorner";
 const ROOTS_CLAIMS = "Claims";
 // const ROOTS_CUSTOMER = "CustomerZone";
-const ROOTS_QUOTES = `${ROOTS_ADMIN}/Quotes`;
-const ROOTS_POLICIES = `${ROOTS_ADMIN}/Policies`;
+const ROOTS_QUOTES = `${ROOTS_MANDATAIRE}/Quotes`;
+const ROOTS_POLICIES = `${ROOTS_MANDATAIRE}/Policies`;
 
 export function dynamicPath(root = "Dashboard") {
   const lang = localStorage.getItem("lang") || "fr";
@@ -29,43 +30,43 @@ export const PATH_AUTH = {
 
 export const PATH_ANGENT_MODUELES = {
   dashboard: ROOTS_DASHBOARD,
-  admin: ROOTS_ADMIN,
+  admin: ROOTS_MANDATAIRE,
 };
 
 export const PATH_LEAD = {
-  root: path(ROOTS_ADMIN, "/Leads"),
+  root: path(ROOTS_MANDATAIRE, "/Leads"),
 };
 
 export const PATH_PRODUCT = {
-  root: path(ROOTS_ADMIN, "/Products"),
-  brochureware: path(ROOTS_ADMIN, "/Products/Brochureware"),
-  productBenefits: path(ROOTS_ADMIN, "/Products/product-benefits"),
+  root: path(ROOTS_MANDATAIRE, "/Products"),
+  brochureware: path(ROOTS_MANDATAIRE, "/Products/Brochureware"),
+  productBenefits: path(ROOTS_MANDATAIRE, "/Products/product-benefits"),
   productBenefitsAzetudes: path(
-    ROOTS_ADMIN,
+    ROOTS_MANDATAIRE,
     "/Products/product-benefits-azetudes",
   ),
   productBrochureViewAzetudes: path(
-    ROOTS_ADMIN,
+    ROOTS_MANDATAIRE,
     "/Products/Brochureware/product-brochure-view-azetudes",
   ),
   productBrochureViewAzSolidas: path(
-    ROOTS_ADMIN,
+    ROOTS_MANDATAIRE,
     "/Products/Brochureware/product-brochure-view-azsolidas",
   ),
   productBrochureViewAzRetraite: path(
-    ROOTS_ADMIN,
+    ROOTS_MANDATAIRE,
     "/Products/Brochureware/product-brochure-view-azretraite",
   ),
   productBrochureViewAzApa: path(
-    ROOTS_ADMIN,
+    ROOTS_MANDATAIRE,
     "/Products/Brochureware/product-brochure-view-azapa",
   ),
   productBrochureViewAzProtecta: path(
-    ROOTS_ADMIN,
+    ROOTS_MANDATAIRE,
     "/Products/Brochureware/product-brochure-view-azprotecta",
   ),
   productBrochureViewAzAuto: path(
-    ROOTS_ADMIN,
+    ROOTS_MANDATAIRE,
     "/Products/Brochureware/product-brochure-view-azauto",
   ),
 };
@@ -111,10 +112,10 @@ export const PATH_QUOTES = {
 };
 
 export const PATH_CUSTOMER_ZONE = {
-  root: path(ROOTS_ADMIN, "/CustomerZone"),
-  list: path(ROOTS_ADMIN, "/CustomerZone/Customer"),
-  queries: path(ROOTS_ADMIN, "/CustomerZone/Queries"),
-  changeRequests: path(ROOTS_ADMIN, "/CustomerZone/ChangeRequests"),
+  root: path(ROOTS_MANDATAIRE, "/CustomerZone"),
+  list: path(ROOTS_MANDATAIRE, "/CustomerZone/Customer"),
+  queries: path(ROOTS_MANDATAIRE, "/CustomerZone/Queries"),
+  changeRequests: path(ROOTS_MANDATAIRE, "/CustomerZone/ChangeRequests"),
 };
 
 export const PATH_PLOLICIES = {
@@ -142,8 +143,8 @@ export const PATH_PLOLICIES = {
 };
 
 export const PATH_FAQ = {
-  root: `${ROOTS_ADMIN}/FAQ`,
-  FAQDetails: `${ROOTS_ADMIN}/FAQDetails`,
+  root: `${ROOTS_MANDATAIRE}/FAQ`,
+  FAQDetails: `${ROOTS_MANDATAIRE}/FAQDetails`,
 };
 
 export const PATH_ANGENT_CORNER = {

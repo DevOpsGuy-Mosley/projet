@@ -13,10 +13,10 @@ const routes: Routes = [
     children: [
       { path: "", redirectTo: "/Auth/Login", pathMatch: "full" },
       {
-        path: "Admin",
+        path: "Mandataire",
         loadChildren: () =>
-          import("./agent-admin/agent-admin.module").then(
-            (m) => m.AgentAdminModule,
+          import("./agent-mandataire/agent-mandataire.module").then(
+            (m) => m.AgentMandataireModule,
           ),
       },
       {
