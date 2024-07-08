@@ -5,6 +5,7 @@ import {
   StartMobilePaymentDto,
   StartPaymentResp,
 } from "&app/@shares/models/sycapay";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, Inject, OnInit } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
@@ -23,17 +24,17 @@ export class PaymentProcessModalesComponent implements OnInit {
   isWave: boolean;
   isMoov: boolean;
   isMtn: boolean;
-  isStartMobilePaymentSucess = true;
+  isStartMobilePaymentSucess = false;
   isCheckPaymentStatusFailed = false;
   isStartMobilePayment = false;
   isPaymentFailed = false;
   otpOrange: { otp: string };
-  isValeblePaymentStatus = true;
-  isCheckPaymentStatusSucess = true;
+  isValeblePaymentStatus = false;
+  isCheckPaymentStatusSucess = false;
   isFileGenerationFailed = false;
   isFileGenerationSuccess = false;
-  isContractGenerated = true;
-  isRetrocommussionSeccess = true;
+  isContractGenerated = false;
+  isRetrocommussionSeccess = false;
   isRetrocommussionFailed = false;
   isTimeout = false;
   waveScannerUrl: string;
@@ -74,6 +75,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
     @Inject(MAT_DIALOG_DATA)
     public data: PaymentProcessData,
+    private basicLoaderService: BasicLoaderService,
   ) {}
 
   ngOnInit() {
@@ -148,6 +150,15 @@ export class PaymentProcessModalesComponent implements OnInit {
     if (this.isOrange) {
       this.startPaymentData.otp = Number(this.otpOrange.otp);
     }
+  }
+
+  onPaymentReload() {
+    this.isPaymentFailed = false;
+    this.isStartMobilePayment = false;
+    this.isStartMobilePaymentSucess = false;
+    this.isCheckPaymentStatusSucess = false;
+    this.isTimeout = false;
+    this.startMobilePayment();
   }
 
   startMobilePayment() {
@@ -263,6 +274,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     orderID: string;
     paymentRef: string;
   }) {
+    this.basicLoaderService.handleBundleLoading(true);
     const startCommitiondata = {
       cotationNumber: this.numeroCotation,
       paymentID: paymentData.paymentID,
@@ -275,6 +287,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       .postStartCommitionMobilePayment(startCommitiondata)
       .subscribe({
         next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
           if (data.code === 200) {
             this.isRetrocommussionSeccess = true;
             this.startCommitionMobilePaymentResp = data;
@@ -282,6 +295,9 @@ export class PaymentProcessModalesComponent implements OnInit {
             this.isRetrocommussionFailed = true;
           }
           console.log(data);
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
         },
       });
   }
