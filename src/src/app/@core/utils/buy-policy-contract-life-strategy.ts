@@ -1,6 +1,6 @@
 import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.interface";
 import { BuyPolicyContractLife } from "&app/agent-modules/models/subscriptionDS";
-import { QuoteMngquoteBuySuccessmsgComponent } from "&app/agent-modules/qoutes/manage-quotes/quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
+import { QuoteMngquoteBuySuccessmsgComponent } from "src/app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Injectable } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";

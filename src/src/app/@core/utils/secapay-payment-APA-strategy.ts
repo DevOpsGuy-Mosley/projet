@@ -1,4 +1,4 @@
-import { DlgCommonPaymentComponent } from "&app/agent-modules/payments/dlg-common-payment/dlg-common-payment.component";
+import { DlgCommonPaymentComponent } from "&app/agent-modules/agent-mandataire/payments/dlg-common-payment/dlg-common-payment.component";
 import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.interface";
 import { GetPolicyContractnoLifeReq } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";

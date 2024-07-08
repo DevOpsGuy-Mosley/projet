@@ -16,13 +16,14 @@ export class FaqComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     const selectedFaqItem = this.infoservice.fn_gGetFaqName();
-    this.faqTypeInfoList = JSON.parse(this.infoservice.fn_gGetFaqItems());
+    if (this.infoservice.fn_gGetFaqItems()) {
+      this.faqTypeInfoList = JSON.parse(this.infoservice.fn_gGetFaqItems());
 
-    console.log(this.faqTypeInfoList);
-    this.faqTypeInfoList.forEach((x) => {
-      if (x.name == selectedFaqItem) {
-        this.faqSectionInfoList = x.faqSectionInfoList;
-      }
-    });
+      this.faqTypeInfoList.forEach((x) => {
+        if (x.name == selectedFaqItem) {
+          this.faqSectionInfoList = x.faqSectionInfoList;
+        }
+      });
+    }
   }
 }

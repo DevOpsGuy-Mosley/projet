@@ -1,6 +1,6 @@
 import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.interface";
 import { SycapaycontentDTO } from "&app/agent-modules/models/subscriptionDS";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/payments/dlg-common-payment/dlg-common-payment.component";
+import { DlgCommonPaymentComponent } from "&app/agent-modules/agent-mandataire/payments/dlg-common-payment/dlg-common-payment.component";
 
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Injectable } from "@angular/core";

@@ -29,7 +29,8 @@
       "&env/*": ["src/environments/*"],
       "&services": ["src/app/@core/services/*"],
       "&utils/*": ["src/app/@core/utils/*"],
-      "&guards": ["src/app/@core/guards/*"]
+      "&guards": ["src/app/@core/guards/*"],
+      "&agent-mandataire": ["src/app/agent-modules/agent-mandataire/*"]
     }
   },
   "angularCompilerOptions": {

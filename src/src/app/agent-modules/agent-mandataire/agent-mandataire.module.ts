@@ -26,9 +26,21 @@ import { UserService } from "&app/@core/services/user-service";
 import { CookieService } from "ngx-cookie-service";
 import { MatListModule } from "@angular/material/list";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
+import { DlgCommonPaymentFailerstatusComponent } from "./payments/dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
+import { DlgCommonPaymentStatusComponent } from "./payments/dlg-common-payment-status/dlg-common-payment-status.component";
+import { DlgCommonPaymentComponent } from "./payments/dlg-common-payment/dlg-common-payment.component";
+import { PaymentsContentsComponent } from "./payments/payments-contents/payments-contents.component";
 
 @NgModule({
-  declarations: [AgentMandataireComponent, FaqComponent, FaqNameListComponent],
+  declarations: [
+    AgentMandataireComponent,
+    FaqComponent,
+    FaqNameListComponent,
+    DlgCommonPaymentStatusComponent,
+    DlgCommonPaymentFailerstatusComponent,
+    DlgCommonPaymentComponent,
+    PaymentsContentsComponent,
+  ],
   imports: [
     CommonModule,
     AgentMandataireRoutingModule,
