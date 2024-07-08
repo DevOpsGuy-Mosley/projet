@@ -30,6 +30,9 @@ import { DlgCommonPaymentFailerstatusComponent } from "./payments/dlg-common-pay
 import { DlgCommonPaymentStatusComponent } from "./payments/dlg-common-payment-status/dlg-common-payment-status.component";
 import { DlgCommonPaymentComponent } from "./payments/dlg-common-payment/dlg-common-payment.component";
 import { PaymentsContentsComponent } from "./payments/payments-contents/payments-contents.component";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatIconModule } from "@angular/material/icon";
 
 @NgModule({
   declarations: [
@@ -47,6 +50,9 @@ import { PaymentsContentsComponent } from "./payments/payments-contents/payments
     ThousandsSeparatorModule,
     DropdownModule,
     MatExpansionModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
     TableModule,
     MatTableModule,
     FormsModule,

@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.9.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.3...v1.9.0) (2024-07-08)
+
+
+### Features
+
+* **chap-chap-payment:** retrocommission design implementation ([3e9671a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e9671a132fd30d6c8c0f9a6897fc6478c240688))
+
+
+### Bug Fixes
+
+* **faq-name-list:** fixing faq name list anomalie ([c509f5d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c509f5dc2f6f5abb008f266a1f3a20191db3c94f))
+* **quotes-subscription:** fixing order quotes subscription list ([ba6d033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba6d033a1b3f6cc3460cdbd95cab3acc8a31a5d7))
+
 ### [1.8.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.2...v1.8.3) (2024-07-04)
 
 
