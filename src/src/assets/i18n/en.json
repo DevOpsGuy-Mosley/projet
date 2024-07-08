@@ -837,7 +837,7 @@
   "clm_id": "Claim ID",
   "clm_dt": "Claim Date",
   "clm_typ": "Claim Type",
-  "frqntly_ask_que": "Frequently Asked Questions",
+  "frqntly_asked_que": "Frequently Asked Questions",
   "fst_lst_phn": "First name/Last name/Email/Phone",
   "sub_claims": "Submitted Claims",
   "srch_quot_prdct_crtedt": "Search Name/QuoteNumber/ProductName/CreatedDate",

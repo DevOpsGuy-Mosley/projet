@@ -6,6 +6,8 @@ import {
   FaqTypeInfo,
 } from "../models/InfoServiceDS";
 import { InfoserviceServiceService } from "../services/infoservice-service.service";
+import { PATH_FAQ } from "&app/@core/utils/pathsConfig";
+import { TranslationService } from "&app/@core/utils";
 
 @Component({
   selector: "app-faq-name-list",
@@ -20,27 +22,29 @@ export class FaqNameListComponent implements OnInit {
   faqTypeInfoList: FaqTypeInfo[];
 
   onselect = false;
+
   constructor(
     private infoservice: InfoserviceServiceService,
+    private translationService: TranslationService,
     private router: Router,
-  ) {}
+  ) {
+    this.translationService.handleTranslation();
+  }
 
-  async ngOnInit(): Promise<void> {
-    (await this.infoservice.GetFaqInfo(this.faqListParam)).subscribe(
-      async (data) => {
-        this.faqDetailsRep = data;
-        if (this.faqDetailsRep.apistatus) {
-          this.faqTypeInfoList = this.faqDetailsRep.faqMaster.faqTypeInfoList;
+  ngOnInit() {
+    this.infoservice.GetFaqInfo(this.faqListParam).subscribe(async (data) => {
+      this.faqDetailsRep = data;
+      if (this.faqDetailsRep.apistatus) {
+        this.faqTypeInfoList = this.faqDetailsRep.faqMaster.faqTypeInfoList;
 
-          this.infoservice.fn_gSetFaqItems(
-            JSON.stringify(this.faqDetailsRep.faqMaster.faqTypeInfoList),
-          );
-        }
-      },
-    );
+        this.infoservice.fn_gSetFaqItems(
+          JSON.stringify(this.faqDetailsRep.faqMaster.faqTypeInfoList),
+        );
+      }
+    });
   }
   btnFaqname(faqName: string) {
     this.infoservice.fn_gSetFaqName(faqName);
-    this.router.navigate(["FAQDetails"]);
+    this.router.navigate([PATH_FAQ.FAQDetails]);
   }
 }
