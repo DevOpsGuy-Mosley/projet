@@ -126,6 +126,13 @@
             class="inactive">
             {{ "mnge_quot" | translate }}
           </a>
+          <a
+            mat-list-item
+            [routerLink]="pathChapChap.realise"
+            routerLinkActive="list-item-active"
+            class="inactive">
+            {{ "Souscriptions_chap_chap" | translate }}
+          </a>
         </mat-expansion-panel>
 
         <!-- Policies -->
@@ -210,7 +217,7 @@
               [routerLink]="pathChapChap.realise"
               routerLinkActive="list-item-active"
               class="inactive">
-              {{ "Souscriptions" | translate }}
+              {{ "ChapChap subscription" | translate }}
             </a>
           </mat-panel-title>
         </mat-expansion-panel-header>

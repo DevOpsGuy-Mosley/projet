@@ -1312,5 +1312,7 @@
   "correct_infos_message_02": " Nous vous invitons à renseigner des Informations précises pour bénéficier d'une bonne couverture d'assurance.",
   "correct_infos_header_": "Informations Exactes",
   "minutes_and": "minutes et",
-  "time_remaining": "Il vous reste"
+  "time_remaining": "Il vous reste",
+  "Souscriptions_chap_chap": "Souscription chapchap",
+  "numero_payment_valid_warning": "Desolé!! Vous ne pouvez pas effectuer de souscription Chapchap. Car votre compte n'est pas associé à un numméro de paiement retrocommision valide"
 }

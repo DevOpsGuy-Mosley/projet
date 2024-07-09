@@ -15,6 +15,8 @@ export class TokenStorageService {
     nameid: "",
     typeAgent: "",
     codedp: "",
+    reseauPaiement: null,
+    numeroPaiement: null,
   });
 
   userInfos = this.suject.asObservable();

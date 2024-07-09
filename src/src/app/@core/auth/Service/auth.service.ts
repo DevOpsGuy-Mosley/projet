@@ -25,12 +25,14 @@ export class AuthService {
   AUTH_DATA = "CURRENT_USER";
   authEndpoint = "api/Auth";
 
-  defaultUserValue = {
+  defaultUserValue: UserModule = {
     active: "",
     nameagent: "",
     nameid: "",
     typeAgent: "",
     codedp: "",
+    reseauPaiement: null,
+    numeroPaiement: null,
   };
 
   private sujectUser = new BehaviorSubject<UserModule>(this.defaultUserValue);

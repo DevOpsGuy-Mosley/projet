@@ -16,7 +16,7 @@ export class CommonToasterService {
 
   showToast(toast: toastPayload) {
     const timeIc = {
-      timeOut: 5000,
+      timeOut: toast.timeOut ? toast.timeOut : 5000,
       closeButton: true,
     } as IndividualConfig;
 

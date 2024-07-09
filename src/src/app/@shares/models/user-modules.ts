@@ -4,6 +4,8 @@ export interface UserModule {
   nameid: string;
   typeAgent: string;
   codedp: string;
+  reseauPaiement: string | null;
+  numeroPaiement: string | null;
 }
 
 export interface customer {

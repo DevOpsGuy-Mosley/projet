@@ -21,6 +21,7 @@ import { MatDividerModule } from "@angular/material/divider";
 import { MatChipsModule } from "@angular/material/chips";
 import { CdkAccordionModule } from "@angular/cdk/accordion";
 import { SharedModule } from "&app/@shares/share.module";
+import { MessageService } from "primeng/api";
 
 @NgModule({
   declarations: [
@@ -54,6 +55,7 @@ import { SharedModule } from "&app/@shares/share.module";
   providers: [
     TranslationService,
     ValidateDateOfBirthService,
+    MessageService,
     CurrencyPipe,
     HttpClient,
     DecimalPipe,

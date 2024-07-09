@@ -14,18 +14,22 @@ export class UserService {
       nameid: userInfos.nameid,
       typeAgent: userInfos.typeAgent,
       codedp: userInfos.codedp,
+      reseauPaiement: userInfos.reseauPaiement,
+      numeroPaiement: userInfos.numeroPaiement,
     };
 
     localStorage.setItem("CURRENT_USER", JSON.stringify(user));
   }
 
   getUserInfos(): UserModule {
-    let user = {
+    let user: UserModule = {
       active: "",
       nameagent: "",
       nameid: "",
       typeAgent: "",
       codedp: "",
+      reseauPaiement: null,
+      numeroPaiement: null,
     };
     const currentUser = localStorage.getItem("CURRENT_USER");
     if (currentUser) {

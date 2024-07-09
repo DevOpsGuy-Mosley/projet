@@ -120,6 +120,8 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
     nameid: "",
     typeAgent: "",
     codedp: "",
+    reseauPaiement: null,
+    numeroPaiement: null,
   };
   seniority: string;
   typeClient: string;

@@ -18,7 +18,7 @@ export class PermissionsFactory {
         case Role.SUPERUSER:
           this.instance = new SuperuserPermission();
           break;
-        case Role.ADMIN:
+        case Role.MANDATAIRE:
           this.instance = new AdminPermission();
           break;
         case Role.USER:
