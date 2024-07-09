@@ -258,7 +258,6 @@ export class PaymentProcessModalesComponent implements OnInit {
           next: (resp: { apiStatus: boolean; contractNumber: number }) => {
             if (resp.apiStatus) {
               this.isContractGenerated = true;
-              this.isCheckPaymentStatusSucess = false;
               this.contractNumber = resp.contractNumber;
             }
           },
