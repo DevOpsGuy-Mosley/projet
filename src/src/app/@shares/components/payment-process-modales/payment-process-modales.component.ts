@@ -294,9 +294,9 @@ export class PaymentProcessModalesComponent implements OnInit {
           } else {
             this.isRetrocommussionFailed = true;
           }
-          console.log(data);
         },
         error: () => {
+          this.isRetrocommussionFailed = true;
           this.basicLoaderService.handleBundleLoading(false);
         },
       });

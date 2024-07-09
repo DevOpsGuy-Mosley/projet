@@ -68,6 +68,11 @@ export class PaymentFormsContentComponent implements AfterViewInit {
     this.agentDtls = this.userService.getUserInfos();
 
     this.paymentDate = this.datepipe.transform(new Date(), "yyyy-MM-dd") || "";
+
+    // this.dialog.open(PaymentProcessModalesComponent, {
+    //   width: "35%",
+    //   disableClose: true,
+    // });
   }
 
   handlePaymentView(cotationMotorcycles: CotationMotorcycleResp) {
