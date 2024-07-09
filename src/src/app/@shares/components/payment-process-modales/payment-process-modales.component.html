@@ -43,6 +43,12 @@
 
   <ng-template #loading>
     <div class="start-mobile-payment-succes" *ngIf="isStartMobilePaymentSucess">
+      <div
+        *ngIf="isPaymentInProgress()"
+        class="payment-in-progress p-3 d-flex justify-content-center align-items-center">
+        <p>{{ "payment_in_progress" | translate }}</p>
+      </div>
+
       <div *ngIf="isValeblePaymentStatus" class="contrat-generation">
         <app-payment-contract-generation-view
           [isContractGenerated]="isContractGenerated"
@@ -95,11 +101,6 @@
             {{ "close" | translate }}
           </button>
         </div>
-      </div>
-      <div
-        *ngIf="isPaymentInProgress()"
-        class="payment-in-progress p-3 d-flex justify-content-center align-items-center">
-        <p>{{ "payment_in_progress" | translate }}</p>
       </div>
     </div>
 
