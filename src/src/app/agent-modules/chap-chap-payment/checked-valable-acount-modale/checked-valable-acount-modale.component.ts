@@ -1,5 +1,6 @@
 import { EMAIL_ALLIANZ, CONTACT_ALLIANZ } from "&app/@shares/constants";
 import { Component } from "@angular/core";
+import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 
 @Component({
@@ -11,11 +12,18 @@ export class CheckedValableAcountModaleComponent {
   emailAllianz = EMAIL_ALLIANZ;
   contactAllianz = CONTACT_ALLIANZ;
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private dialogRef: MatDialogRef<CheckedValableAcountModaleComponent>,
+  ) {}
 
   reloadView() {
     this.router.navigate([this.router.url]).then(() => {
       window.location.reload();
     });
+  }
+
+  onclose() {
+    this.dialogRef.close();
   }
 }

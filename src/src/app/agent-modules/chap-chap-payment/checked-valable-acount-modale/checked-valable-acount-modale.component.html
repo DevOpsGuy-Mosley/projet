@@ -1,5 +1,13 @@
 <div
   class="body-valable-acount-modale d-flex flex-column justify-content-center">
+  <div class="button-close-contente d-flex justify-content-end">
+    <button
+      type="button"
+      class="btn-close"
+      (click)="onclose()"
+      data-bs-dismiss="toast"
+      aria-label="Close"></button>
+  </div>
   <h5>{{ "numero_payment_valid_warning01" | translate }}</h5>
   <p>{{ "numero_payment_valid_warning02" | translate }}</p>
   <p>{{ "numero_payment_valid_warning03" | translate }}</p>
