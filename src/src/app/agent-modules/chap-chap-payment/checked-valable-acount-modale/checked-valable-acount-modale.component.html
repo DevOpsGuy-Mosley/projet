@@ -18,5 +18,14 @@
       <mat-icon class="me-3"> local_post_office</mat-icon>
       <a>{{ emailAllianz }}</a>
     </div>
+
+    <div class="row forms-group-button mt-2 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        class="btn-cancel col-md-1"
+        (click)="reloadView()">
+        {{ "btn_return" | translate }}
+      </button>
+    </div>
   </div>
 </div>
