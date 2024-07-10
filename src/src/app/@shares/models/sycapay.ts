@@ -150,11 +150,22 @@ export interface StartCommitionMobilePaymentDto {
 export interface StartCommitionMobilePaymentResp {
   code: number;
   status: string;
+  description: string;
+  amount: number;
+  currency: string;
+  referencetransfer: string;
+  orderID: string;
+}
+
+export interface CheckChapChapPaymentResp {
+  code: 0;
+  status: string;
   datetransfer: string;
   service: string;
   montant: string;
   referenceid: string;
   transactionid: string;
   contact: string;
-  orderId: string;
+  orderid: string;
+  details: string;
 }

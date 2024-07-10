@@ -22,12 +22,14 @@ import { MatChipsModule } from "@angular/material/chips";
 import { CdkAccordionModule } from "@angular/cdk/accordion";
 import { SharedModule } from "&app/@shares/share.module";
 import { MessageService } from "primeng/api";
+import { CheckedValableAcountModaleComponent } from "./checked-valable-acount-modale/checked-valable-acount-modale.component";
 
 @NgModule({
   declarations: [
     ChapChapPaymentComponent,
     SubscriptionFormsContentComponent,
     PaymentFormsContentComponent,
+    CheckedValableAcountModaleComponent,
   ],
   imports: [
     CommonModule,

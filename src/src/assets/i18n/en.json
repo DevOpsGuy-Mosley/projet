@@ -1321,5 +1321,8 @@
   "minutes_and": "minutes and",
   "time_remaining": "You're left with",
   "Souscriptions_chap_chap": "Chap-Chap subscription",
-  "numero_payment_valid_warning": "Sorry! You cannot subscribe to Chapchap because your account is not associated with a valid retrocommision payment number."
+  "numero_payment_valid_warning": "Sorry! You cannot subscribe to Chapchap because your account is not associated with a valid retrocommision payment number.",
+  "numero_payment_valid_warning01": "You can't make a Chap-Chap payment!",
+  "numero_payment_valid_warning02": "Your account is not associated with a valid retrocommision payment number.",
+  "numero_payment_valid_warning03": "Please contact us at the number and address below:"
 }

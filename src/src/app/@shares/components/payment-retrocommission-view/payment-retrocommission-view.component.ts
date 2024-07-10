@@ -1,4 +1,4 @@
-import { StartCommitionMobilePaymentResp } from "&app/@shares/models/sycapay";
+import { CheckChapChapPaymentResp } from "&app/@shares/models/sycapay";
 import { Component, Input } from "@angular/core";
 
 @Component({
@@ -7,7 +7,9 @@ import { Component, Input } from "@angular/core";
   styleUrls: ["./payment-retrocommission-view.component.scss"],
 })
 export class PaymentRetrocommissionViewComponent {
-  @Input() isRetrocommussionSeccess: boolean;
-  @Input() startCommitionMobilePaymentResp: StartCommitionMobilePaymentResp;
+  @Input() startCommitionMobilePaymentResp: CheckChapChapPaymentResp;
   @Input() isRetrocommussionFailed: boolean;
+  @Input() isCheckChapChapPaymentStatusFailed: boolean;
+  @Input() isCheckChapChapPaymentStatusTimeout: boolean;
+  @Input() isCheckChapChapPaymentStatusSucces: boolean;
 }

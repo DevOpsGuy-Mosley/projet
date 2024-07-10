@@ -46,16 +46,17 @@ export class ChapChapAuthorizeGuard implements CanActivate {
 
     const isReseauPaiementValid = reseauPaiement && reseauPaiement !== "N/D";
 
-    if (isValidRole && isNumeroPaiementValid && isReseauPaiementValid) {
+    if (isValidRole) {
       return true;
-    } else if (!isNumeroPaiementValid || !isReseauPaiementValid) {
-      this.commonToasterService.showToast({
-        messageKey: "numero_payment_valid_warning",
-        title: `Erreur`,
-        type: "warning",
-        timeOut: 8000,
-      });
     }
+    // else if (!isNumeroPaiementValid || !isReseauPaiementValid) {
+    //   this.commonToasterService.showToast({
+    //     messageKey: "numero_payment_valid_warning",
+    //     title: `Erreur`,
+    //     type: "warning",
+    //     timeOut: 8000,
+    //   });
+    // }
     return false;
   }
 }

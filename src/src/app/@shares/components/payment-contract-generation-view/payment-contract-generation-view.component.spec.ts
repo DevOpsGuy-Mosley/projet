@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PaymentContractGenerationViewComponent } from './payment-contract-generation-view.component';
+import { PaymentContractGenerationViewComponent } from "./payment-contract-generation-view.component";
 
-describe('PaymentContractGenerationViewComponent', () => {
+describe("PaymentContractGenerationViewComponent", () => {
   let component: PaymentContractGenerationViewComponent;
   let fixture: ComponentFixture<PaymentContractGenerationViewComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PaymentContractGenerationViewComponent ]
-    })
-    .compileComponents();
+      declarations: [PaymentContractGenerationViewComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PaymentContractGenerationViewComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -806,7 +806,7 @@
   "edt_gol": "MODIFIER L'OBJECTIF",
   "rst_gol": "RÉINITIALISER L'OBJECTIF",
   "sbmtd_qres": "Requêtes soumises",
-  "thnk_u": "Merci d'avoir choisi Allianz. Vous pouvez accéder les détails de la police dans la section Mes polices. Dans en cas de questions ou d'assistance, veuillez contacter nous en utilisant les détails ci-dessous.",
+  "thnk_u": "Merci d'avoir choisi Allianz. Vous pouvez accéder les détails de la police dans la section Mes polices. Dans en cas de questions ou d'assistance, veuillez nous contacter  en utilisant les détails ci-dessous.",
   "polcy_no": "Police non",
   "pymnt_sucsfl": "Paiement réussi",
   "prpsl_frm": "Formulaire de souscription",
@@ -1314,5 +1314,8 @@
   "minutes_and": "minutes et",
   "time_remaining": "Il vous reste",
   "Souscriptions_chap_chap": "Souscription Chap-Chap",
-  "numero_payment_valid_warning": "Desolé!! Vous ne pouvez pas effectuer de souscription Chapchap. Car votre compte n'est pas associé à un numméro de paiement retrocommision valide"
+  "numero_payment_valid_warning": "Vous ne pouvez pas faire de paiment Chap-Chap. Car votre compte n'est pas associé à un numméro de paiement retrocommision valide",
+  "numero_payment_valid_warning01": "Vous ne pouvez pas faire de paiment Chap-Chap !!",
+  "numero_payment_valid_warning02": "Votre compte n'est pas associé à un numméro de paiement retrocommision valide",
+  "numero_payment_valid_warning03": "Veuillez nous contacter au numero et adresse ci-dessous:"
 }

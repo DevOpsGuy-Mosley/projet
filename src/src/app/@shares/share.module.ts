@@ -63,7 +63,7 @@ import { MotorsOverallConditionComponent } from "./components/motors-overall-con
 
 import { GuarantieesIncludedViewComponent } from "./components/guarantiees-included-view/guarantiees-included-view.component";
 import { PaymentContractGenerationViewComponent } from "./components/payment-contract-generation-view/payment-contract-generation-view.component";
-import { PaymentRetrocommissionViewComponent } from './components/payment-retrocommission-view/payment-retrocommission-view.component';
+import { PaymentRetrocommissionViewComponent } from "./components/payment-retrocommission-view/payment-retrocommission-view.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);

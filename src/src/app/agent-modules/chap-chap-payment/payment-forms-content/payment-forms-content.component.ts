@@ -17,6 +17,8 @@ import { DatePipe } from "@angular/common";
 import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
+import { CheckedValableAcountModaleComponent } from "../checked-valable-acount-modale/checked-valable-acount-modale.component";
+import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 
 @Component({
   selector: "app-payment-forms-content",
@@ -62,20 +64,32 @@ export class PaymentFormsContentComponent implements AfterViewInit {
     private subscriptionService: SubscriptionService,
     private userService: UserService,
     private datepipe: DatePipe,
+    private quoteBuyService: QuoteBuyServiceService,
   ) {}
 
   ngAfterViewInit(): void {
     this.agentDtls = this.userService.getUserInfos();
 
     this.paymentDate = this.datepipe.transform(new Date(), "yyyy-MM-dd") || "";
+  }
 
-    // this.dialog.open(PaymentProcessModalesComponent, {
-    //   width: "35%",
-    //   disableClose: true,
-    // });
+  checkedValableAcount() {
+    const { reseauPaiement, numeroPaiement } = this.userService.getUserInfos();
+
+    const isNumeroPaiementValid = numeroPaiement && numeroPaiement !== "N/D";
+
+    const isReseauPaiementValid = reseauPaiement && reseauPaiement !== "N/D";
+
+    if (!isNumeroPaiementValid && !isReseauPaiementValid) {
+      this.dialog.open(CheckedValableAcountModaleComponent, {
+        width: "25%",
+        disableClose: true,
+      });
+    }
   }
 
   handlePaymentView(cotationMotorcycles: CotationMotorcycleResp) {
+    this.checkedValableAcount();
     this.cotationMotorcyclesResp = cotationMotorcycles;
     this.totalPremium = cotationMotorcycles.totalPremium;
 

@@ -24,6 +24,7 @@ import { ApiService } from "&app/@core/services/api.service";
 import { catchError, map, shareReplay, throwError } from "rxjs";
 import {
   ChapChapContratNumberDto,
+  CheckChapChapPaymentResp,
   CheckPaymentStatusRes,
   ContratNumberLifeDto,
   StartCommitionMobilePaymentDto,
@@ -233,6 +234,15 @@ export class QuoteBuyServiceService {
         { paymentRef: string },
         CheckPaymentStatusRes
       >(`${this.subscriptionEnpoint}/CheckPaymentStatus`, checkPaymentStatusData)
+      .pipe(map((responses) => responses));
+  }
+
+  getCheckChapChapPaymentStatus(checkPaymentStatusData: any) {
+    return this.apiService
+      ._post<
+        any,
+        CheckChapChapPaymentResp
+      >(`${this.subscriptionEnpoint}/CheckChapChapPaymentStatus`, checkPaymentStatusData)
       .pipe(map((responses) => responses));
   }
 

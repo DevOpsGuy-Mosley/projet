@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { PaymentRetrocommissionViewComponent } from './payment-retrocommission-view.component';
+import { PaymentRetrocommissionViewComponent } from "./payment-retrocommission-view.component";
 
-describe('PaymentRetrocommissionViewComponent', () => {
+describe("PaymentRetrocommissionViewComponent", () => {
   let component: PaymentRetrocommissionViewComponent;
   let fixture: ComponentFixture<PaymentRetrocommissionViewComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PaymentRetrocommissionViewComponent ]
-    })
-    .compileComponents();
+      declarations: [PaymentRetrocommissionViewComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('PaymentRetrocommissionViewComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

@@ -1,7 +1,8 @@
+// import { jsonToUrlEncoded } from "&app/@core/utils/jsonToUrlEncoded";
 import { CONTACT_ALLIANZ, EMAIL_ALLIANZ } from "&app/@shares/constants";
 import {
+  CheckChapChapPaymentResp,
   PaymentProcessData,
-  StartCommitionMobilePaymentResp,
   StartMobilePaymentDto,
   StartPaymentResp,
 } from "&app/@shares/models/sycapay";
@@ -36,7 +37,10 @@ export class PaymentProcessModalesComponent implements OnInit {
   isContractGenerated = false;
   isRetrocommussionSeccess = false;
   isRetrocommussionFailed = false;
+  isCheckChapChapPaymentStatusSucces = false;
+  isCheckChapChapPaymentStatusFailed = false;
   isTimeout = false;
+  isCheckChapChapPaymentStatusTimeout = false;
   waveScannerUrl: string;
   isAcceptInfo = false;
   emailAllianz = EMAIL_ALLIANZ;
@@ -68,8 +72,12 @@ export class PaymentProcessModalesComponent implements OnInit {
   };
   numeroCotation: string;
   paymentRef: string;
+  checkChapChapPaymentData = {
+    paymentRef: "",
+    subscriptionProductType: 2,
+  };
 
-  startCommitionMobilePaymentResp: StartCommitionMobilePaymentResp;
+  startCommitionMobilePaymentResp: CheckChapChapPaymentResp;
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
@@ -135,7 +143,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       telephone: this.paymentNumber,
       name: fullName,
       pname: fullName,
-      montant: "5",
+      montant: "100",
       currency: "XOF",
       numcommande: response.orderID,
       productType: 2,
@@ -287,18 +295,49 @@ export class PaymentProcessModalesComponent implements OnInit {
       .subscribe({
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
-          if (data.code === 200) {
-            this.isRetrocommussionSeccess = true;
-            this.startCommitionMobilePaymentResp = data;
-          } else {
-            this.isRetrocommussionFailed = true;
-          }
+          this.isRetrocommussionSeccess = true;
+          console.log("data.orderID", data.orderID);
+          this.checkChapChapPaymentData = {
+            paymentRef: data.orderID,
+            subscriptionProductType: 2,
+          };
         },
         error: () => {
           this.isRetrocommussionFailed = true;
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
+
+    this.getCheckChapChapPaymentStatus();
+  }
+
+  getCheckChapChapPaymentStatus() {
+    this.intervalSubscription = interval(5000).subscribe(() => {
+      this.quoteBuyService
+        .getCheckChapChapPaymentStatus(this.checkChapChapPaymentData)
+        .subscribe({
+          next: (response) => {
+            if (response.code === 0) {
+              this.isCheckChapChapPaymentStatusSucces = true;
+              this.isCheckChapChapPaymentStatusFailed = false;
+              this.startCommitionMobilePaymentResp = response;
+              this.intervalSubscription.unsubscribe();
+              return;
+            }
+          },
+          error: () => {
+            this.isCheckChapChapPaymentStatusFailed = true;
+            // this.intervalSubscription.unsubscribe();
+          },
+        });
+    });
+
+    setTimeout(() => {
+      this.intervalSubscription.unsubscribe();
+      if (!this.isCheckChapChapPaymentStatusSucces) {
+        this.isCheckChapChapPaymentStatusTimeout = true;
+      }
+    }, 300000);
   }
 
   isTimeRemaining() {
