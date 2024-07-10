@@ -10,10 +10,10 @@
 
   <form [formGroup]="chapChapForms">
     <div class="small-screen">
-      <cdk-accordion class="accordion">
+      <cdk-accordion class="accordion gap-4">
         <cdk-accordion-item
           #fristaccordionItem="cdkAccordionItem"
-          class="accordion-item"
+          class="accordion-item my-4"
           role="button"
           tabindex="0"
           [attr.id]="'accordion-header-' + 0"
@@ -21,7 +21,7 @@
           <div
             class="d-flex flex-row accordion-item-header"
             (click)="fristaccordionItem.toggle()">
-            <h5 class="header mb-3">{{ "gurant_incld" | translate }}</h5>
+            <h5 class="header">{{ "gurant_incld" | translate }}</h5>
             <span class="accordion-item-description ms-2">
               {{
                 fristaccordionItem.expanded ? "Fermer" : ("view" | translate)
@@ -34,26 +34,11 @@
             [style.display]="fristaccordionItem.expanded ? '' : 'none'"
             [attr.id]="'accordion-body-' + 0"
             [attr.aria-labelledby]="'accordion-header-' + 0">
-            <div class="section-gorup m-0 flex-fill">
-              <section
-                class="section row m-0 flex-fill"
-                style="background-color: transparent">
-                <mat-checkbox
-                  [checked]="true"
-                  class="mat-checkbox col-lg-3"
-                  [disabled]="true"
-                  appearance="fill"
-                  >{{ "public_liability" | translate }}
-                </mat-checkbox>
-
-                <mat-checkbox
-                  [checked]="true"
-                  class="mat-checkbox col-lg-3"
-                  [disabled]="true"
-                  appearance="fill"
-                  >{{ "def_appeal" | translate }}
-                </mat-checkbox>
-              </section>
+            <div class="section-gorup m-0 flex-fill mb-3">
+              <app-guarantiees-included-view
+                [totalValuseSlected]="
+                  totalValuseSlected
+                "></app-guarantiees-included-view>
             </div>
           </div>
         </cdk-accordion-item>
@@ -86,11 +71,29 @@
             <div class="section-gorup m-0 flex-fill">
               <section
                 class="section row m-0 flex-fill"
-                style="background-color: transparent">
-                <app-guarantiees-included-view
-                  [totalValuseSlected]="
-                    totalValuseSlected
-                  "></app-guarantiees-included-view>
+                style="background-color: transparent"
+                formGroupName="paymentForms">
+                <mat-checkbox
+                  [checked]="true"
+                  [disabled]="true"
+                  class="mat-checkbox col-12"
+                  appearance="fill">
+                  {{ "hv_prvd" | translate
+                  }}<a (click)="linkCorrectInfo()"
+                    ><u class="terms"> {{ "correct_info" | translate }}</u></a
+                  >
+                </mat-checkbox>
+
+                <mat-checkbox
+                  [checked]="true"
+                  [disabled]="true"
+                  class="mat-checkbox col-12"
+                  #checkaccept>
+                  {{ "acpt_trms" | translate
+                  }}<a (click)="linkTerms()"
+                    ><u class="terms"> {{ "terms" | translate }}</u></a
+                  >
+                </mat-checkbox>
               </section>
             </div>
           </div>
@@ -100,7 +103,7 @@
 
     <div class="large-screen">
       <div class="section-gorup my-5 flex-fill agreement-content">
-        <!-- <h5 class="header mb-3">{{ "gurant_incld" | translate }}</h5> -->
+        <h5 class="header mb-3">{{ "gurant_incld" | translate }}</h5>
         <app-guarantiees-included-view
           [totalValuseSlected]="
             totalValuseSlected
@@ -116,7 +119,7 @@
           <mat-checkbox
             [checked]="true"
             [disabled]="true"
-            class="mat-checkbox col-lg-3"
+            class="mat-checkbox col-sm-12 col-md-6 col-lg-3"
             appearance="fill">
             {{ "hv_prvd" | translate
             }}<a (click)="linkCorrectInfo()"
@@ -127,7 +130,7 @@
           <mat-checkbox
             [checked]="true"
             [disabled]="true"
-            class="mat-checkbox col-lg-3"
+            class="mat-checkbox col-sm-12 col-md-6 col-lg-3"
             #checkaccept>
             {{ "acpt_trms" | translate
             }}<a (click)="linkTerms()"
