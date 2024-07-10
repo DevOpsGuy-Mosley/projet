@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.11.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.3...v1.11.0) (2024-07-10)
+
+
+### Features
+
+* **chap-chap-payment:** retrocommission design implementation ([3e9671a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e9671a132fd30d6c8c0f9a6897fc6478c240688))
+* **chap-chap:** retrocommission integration ([fc4ff6b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fc4ff6b6659a96c433f8f3eb4ed308f1858c4c56))
+* **chap-chap:** retrocommission integration ([40218f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40218f857812437cfc4cf0b3049fb24037f51b68))
+* **mandatair-rolr:** agent mandatair addition permission implementation ([abefc5f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/abefc5fdc3a183b8b0cee9d9b5427b5e4805a02f))
+
+
+### Bug Fixes
+
+* **chap-chap:** fixing payement resposible ([526ebc6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/526ebc61e97f3a2d6441a8ac577cbaf202cbcde8))
+* **faq-name-list:** fixing faq name list anomalie ([c509f5d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c509f5dc2f6f5abb008f266a1f3a20191db3c94f))
+* **hearder:** fixing header resposible ([9ec919e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ec919e37b02d95497b25ff662784a941a3c3aa3))
+* **mandatair:** module mandataire ([ad09a50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ad09a50d628151bd387345572c500ecd1266bd65))
+* **quotes-subscription:** fixing order quotes subscription list ([ba6d033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba6d033a1b3f6cc3460cdbd95cab3acc8a31a5d7))
+
 ## [1.10.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.3...v1.10.0) (2024-07-10)
 
 
