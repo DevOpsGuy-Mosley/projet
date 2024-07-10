@@ -167,6 +167,7 @@
     </div>
     <app-payment-methode-view
       [isValideNumber]="!!paymentNumberErrors"
+      [isRetrocommissionNumberValid]="!isRetrocommissionNumberValid"
       (getpaymentmethodeData)="getpaymentmethodeData($event)"
       [phoneNumber]="
         chapChapForms.get('paymentForms').get('paymentNumber').value

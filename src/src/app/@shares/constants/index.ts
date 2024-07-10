@@ -118,4 +118,4 @@ export const CONTRACT_DURATIONS = [
 
 export const CONTACT_ALLIANZ = ["+225 27 20 23 50 50", "+225 27 20 30 40 00"];
 
-export const EMAIL_ALLIANZ = "azci-crc@this.emailAllianz.com";
+export const EMAIL_ALLIANZ = "saci-reclamations@sanlamallianz.com";

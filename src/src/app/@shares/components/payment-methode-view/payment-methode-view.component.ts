@@ -12,6 +12,7 @@ export class PaymentMethodeViewComponent {
   // isValideNumber = false;
   @Input() phoneNumber: string;
   @Input() isValideNumber: boolean;
+  @Input() isRetrocommissionNumberValid: boolean;
   @Output() getpaymentmethodeData = new EventEmitter<PaymentMethodeResponse>();
 
   paymentMethodeSelected(value: string) {

@@ -18,7 +18,6 @@ import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { CheckedValableAcountModaleComponent } from "../checked-valable-acount-modale/checked-valable-acount-modale.component";
-import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 
 @Component({
   selector: "app-payment-forms-content",
@@ -37,26 +36,12 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   isMethodeSelected: boolean;
   isWave: boolean;
   totalPremium: number;
-  items = [
-    {
-      label: "gurant_incld",
-      itemValues: {
-        firstValue: "public_liability",
-        secondValue: "def_appeal",
-      },
-    },
-    {
-      label: "General_conditions",
-      itemValues: {
-        firstValue: "public_liability",
-        secondValue: "def_appeal",
-      },
-    },
-  ];
+
   expandedIndex = 0;
   totalValuseSlected: MotorTotalValuse;
   agentDtls: UserModule;
   paymentDate: string;
+  isRetrocommissionNumberValid = false;
 
   constructor(
     public formateNumbeService: FormateNumbeService,
@@ -64,12 +49,10 @@ export class PaymentFormsContentComponent implements AfterViewInit {
     private subscriptionService: SubscriptionService,
     private userService: UserService,
     private datepipe: DatePipe,
-    private quoteBuyService: QuoteBuyServiceService,
   ) {}
 
   ngAfterViewInit(): void {
     this.agentDtls = this.userService.getUserInfos();
-
     this.paymentDate = this.datepipe.transform(new Date(), "yyyy-MM-dd") || "";
   }
 
@@ -79,8 +62,10 @@ export class PaymentFormsContentComponent implements AfterViewInit {
     const isNumeroPaiementValid = numeroPaiement && numeroPaiement !== "N/D";
 
     const isReseauPaiementValid = reseauPaiement && reseauPaiement !== "N/D";
+    this.isRetrocommissionNumberValid =
+      isNumeroPaiementValid && isReseauPaiementValid;
 
-    if (!isNumeroPaiementValid && !isReseauPaiementValid) {
+    if (!this.isRetrocommissionNumberValid) {
       this.dialog.open(CheckedValableAcountModaleComponent, {
         width: "25%",
         disableClose: true,
@@ -151,14 +136,10 @@ export class PaymentFormsContentComponent implements AfterViewInit {
             response: response.details,
             paymentmethodeData: this.paymentmethodeData,
           };
-          const dialogRef = this.dialog.open(PaymentProcessModalesComponent, {
+          this.dialog.open(PaymentProcessModalesComponent, {
             data: paymentProcessData,
             width: "35%",
             disableClose: true,
-          });
-
-          dialogRef.afterClosed().subscribe(() => {
-            console.log("afterClosed...");
           });
         },
       });
@@ -172,6 +153,10 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   }
 
   isValidForm() {
-    return this.chapChapForms?.valid && !!this.paymentmethodeData;
+    return (
+      this.chapChapForms?.valid &&
+      !!this.paymentmethodeData &&
+      this.isRetrocommissionNumberValid
+    );
   }
 }

@@ -1314,8 +1314,9 @@
   "minutes_and": "minutes et",
   "time_remaining": "Il vous reste",
   "Souscriptions_chap_chap": "Souscription Chap-Chap",
-  "numero_payment_valid_warning": "Vous ne pouvez pas faire de paiment Chap-Chap. Car votre compte n'est pas associé à un numméro de paiement retrocommision valide",
-  "numero_payment_valid_warning01": "Vous ne pouvez pas faire de paiment Chap-Chap !!",
-  "numero_payment_valid_warning02": "Votre compte n'est pas associé à un numméro de paiement retrocommision valide",
-  "numero_payment_valid_warning03": "Veuillez nous contacter au numero et adresse ci-dessous:"
+  "numero_payment_valid_warning": "Vous ne pouvez pas faire de paiement Chap-Chap. Car votre compte n'est pas associé à un numméro de paiement commision valide",
+  "numero_payment_valid_warning01": "Vous ne pouvez pas faire de paiement Chap-Chap !!",
+  "numero_payment_valid_warning02": "Veuillez contacter SanlamAllianz pour la mise à jour de votre compte de commission.",
+  "numero_payment_valid_warning03": "Veuillez nous contacter au numéro et adresse ci-dessous:",
+  "Payment": "Paiement"
 }
