@@ -172,7 +172,14 @@
         chapChapForms.get('paymentForms').get('paymentNumber').value
       "></app-payment-methode-view>
 
-    <div class="row forms-group-button mb-5 flex-fill justify-content-end">
+    <div
+      class="row forms-group-button gap-4 mb-5 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-md-1">
+        {{ "previs" | translate }}
+      </button>
       <button
         [ngClass]="{ 'valid-form': isValidForm() }"
         [disabled]="!isValidForm()"

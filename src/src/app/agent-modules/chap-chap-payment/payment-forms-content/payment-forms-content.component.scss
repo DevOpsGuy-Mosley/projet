@@ -85,11 +85,13 @@
     }
 
     .forms-group-button {
-      .valid-form {
+      .valid-form,
+      .previousbtnview {
         background-color: #017d8c;
       }
 
-      .submited {
+      .submited,
+      .previousbtnview {
         color: white;
         font-family: "AllianzNeo-Light";
         height: 33px !important;

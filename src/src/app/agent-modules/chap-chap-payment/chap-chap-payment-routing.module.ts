@@ -12,6 +12,7 @@ const routes: Routes = [
     //   { path: "", redirectTo: "/Agent/Payment/ChapChap", pathMatch: "full" },
     // ],
   },
+  { path: "", redirectTo: "/Payment/ChapChap", pathMatch: "full" },
 ];
 
 @NgModule({
