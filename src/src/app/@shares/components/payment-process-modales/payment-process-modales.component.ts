@@ -297,24 +297,26 @@ export class PaymentProcessModalesComponent implements OnInit {
           this.basicLoaderService.handleBundleLoading(false);
           this.isRetrocommussionSeccess = true;
           console.log("data.orderID", data.orderID);
-          this.checkChapChapPaymentData = {
+          const checkChapChapPaymentData = {
             paymentRef: data.orderID,
             subscriptionProductType: 2,
           };
+          this.getCheckChapChapPaymentStatus(checkChapChapPaymentData);
         },
         error: () => {
           this.isRetrocommussionFailed = true;
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
-
-    this.getCheckChapChapPaymentStatus();
   }
 
-  getCheckChapChapPaymentStatus() {
+  getCheckChapChapPaymentStatus(checkChapChapPaymentData: {
+    paymentRef: string;
+    subscriptionProductType: number;
+  }) {
     this.intervalSubscription = interval(5000).subscribe(() => {
       this.quoteBuyService
-        .getCheckChapChapPaymentStatus(this.checkChapChapPaymentData)
+        .getCheckChapChapPaymentStatus(checkChapChapPaymentData)
         .subscribe({
           next: (response) => {
             if (response.code === 0) {
