@@ -32,6 +32,7 @@ export class NavbarComponent implements OnInit {
 
   panelOpenState = false;
   isChapChapCustomer = false;
+  isExpanded = true;
   constructor(
     private navService: NavbarServiceService,
     private authService: AuthService,

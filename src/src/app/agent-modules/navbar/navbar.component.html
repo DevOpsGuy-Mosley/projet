@@ -214,24 +214,27 @@
               src="assets\images\menu_payment.svg"
               style="margin-right: 15px" />
             <a
-              [routerLink]="pathChapChap.realise"
+              [routerLink]="pathChapChap.root"
               routerLinkActive="list-item-active"
               class="inactive">
               {{ "Souscriptions_chap_chap" | translate }}
             </a>
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <!-- <a
+        <a
           mat-list-item
           [routerLink]="pathChapChap.realise"
           routerLinkActive="list-item-active"
           class="inactive">
-          {{ "chap_chap_simulation" | translate }}
-        </a> -->
-
-        <!-- <a mat-list-item routerLink="" routerLinkActive="list-item-active">
-          Product comparisons
-         </a> -->
+          {{ "chap_chap_create_souscription" | translate }}
+        </a>
+        <a
+          mat-list-item
+          [routerLink]="pathChapChap.contracts"
+          routerLinkActive="list-item-active"
+          class="inactive">
+          {{ "ChapChapContracts" | translate }}
+        </a>
       </mat-expansion-panel>
     </div>
   </mat-nav-list>

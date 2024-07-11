@@ -23,6 +23,9 @@ import { CdkAccordionModule } from "@angular/cdk/accordion";
 import { SharedModule } from "&app/@shares/share.module";
 import { MessageService } from "primeng/api";
 import { CheckedValableAcountModaleComponent } from "./checked-valable-acount-modale/checked-valable-acount-modale.component";
+import { ChapChapContractsComponent } from "./chap-chap-contracts/chap-chap-contracts.component";
+import { MatTableModule } from "@angular/material/table";
+import { TableModule } from "primeng/table";
 
 @NgModule({
   declarations: [
@@ -30,6 +33,7 @@ import { CheckedValableAcountModaleComponent } from "./checked-valable-acount-mo
     SubscriptionFormsContentComponent,
     PaymentFormsContentComponent,
     CheckedValableAcountModaleComponent,
+    ChapChapContractsComponent,
   ],
   imports: [
     CommonModule,
@@ -45,6 +49,8 @@ import { CheckedValableAcountModaleComponent } from "./checked-valable-acount-mo
     CdkAccordionModule,
     MatDialogModule,
     HttpClientModule,
+    TableModule,
+    MatTableModule,
     SharedModule,
     TranslateModule.forRoot({
       loader: {

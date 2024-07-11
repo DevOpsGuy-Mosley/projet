@@ -164,4 +164,5 @@ export const PATH_CLAIMS = {
 export const PATH_CHAP_CHAP = {
   root: ROOTS_PAYMENT,
   realise: path(ROOTS_PAYMENT, "/ChapChap"),
+  contracts: path(ROOTS_PAYMENT, "/ChapChapContracts"),
 };
