@@ -53,10 +53,8 @@
           <div
             class="d-flex flex-row accordion-item-header"
             (click)="secondaccordionItem.toggle()">
-            <h5 class="header mb-3">
-              {{ "General_conditions" | translate }}
-            </h5>
-            <span class="accordion-item-description ms-2">
+            <h5 class="header">{{ "General_conditions" | translate }}</h5>
+            <span class="accordion-item-description ms-2 mt-0">
               {{
                 secondaccordionItem.expanded ? "Fermer" : ("view" | translate)
               }}
@@ -131,6 +129,7 @@
             [checked]="true"
             [disabled]="true"
             class="mat-checkbox col-sm-12 col-md-6 col-lg-3"
+            appearance="fill"
             #checkaccept>
             {{ "acpt_trms" | translate
             }}<a (click)="linkTerms()"
@@ -178,14 +177,14 @@
       <button
         mat-flat-button
         matStepperPrevious
-        class="previousbtnview col-md-1">
+        class="previousbtnview col-sm-2 col-md-1">
         {{ "previs" | translate }}
       </button>
       <button
         [ngClass]="{ 'valid-form': isValidForm() }"
         [disabled]="!isValidForm()"
         mat-flat-button
-        class="submited col-md-1"
+        class="submited col-sm-2 col-md-1"
         (click)="onSubmitPayment()">
         {{ "btn_pay" | translate }}
       </button>

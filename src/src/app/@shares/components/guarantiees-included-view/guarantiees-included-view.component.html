@@ -1,9 +1,12 @@
 <div class="guarantiees-body">
   <!-- <h5 class="header">{{ "gurant_incld" | translate }}</h5> -->
-  <section class="example-section">
+  <section
+    class="section row m-0 flex-fill"
+    style="background-color: transparent">
     <mat-checkbox
       [checked]="this.totalValuseSlected?.totalPublicLiabalityobligatoire"
-      class="example-margin col-md-2"
+      class="mat-checkbox col-md-2"
+      appearance="fill"
       [disabled]="this.totalValuseSlected?.totalPublicLiabalityobligatoire"
       *ngIf="this.totalValuseSlected?.totalPublicLiabalityVisible"
       >{{ "public_liability" | translate }}</mat-checkbox
@@ -11,7 +14,8 @@
 
     <mat-checkbox
       [checked]="this.totalValuseSlected?.totalDefenceobligatoire"
-      class="example-margin col-md-2"
+      class="mat-checkbox col-md-2"
+      appearance="fill"
       [disabled]="this.totalValuseSlected?.totalDefenceobligatoire"
       *ngIf="this.totalValuseSlected?.totalDefenceVisible"
       >{{ "def_appeal" | translate }}</mat-checkbox
@@ -19,7 +23,8 @@
 
     <mat-checkbox
       [checked]="this.totalValuseSlected?.totalFireobligatoire"
-      class="example-margin col-md-2"
+      class="mat-checkbox col-md-2"
+      appearance="fill"
       (change)="chckBoxFireChange($event)"
       [disabled]="this.totalValuseSlected?.totalFireobligatoire"
       *ngIf="this.totalValuseSlected?.totalFireVisible"
@@ -27,7 +32,8 @@
     >
 
     <mat-checkbox
-      class="example-margin col-md-2"
+      class="mat-checkbox col-md-2"
+      appearance="fill"
       [checked]="this.totalValuseSlected?.totalTheftobligatoire"
       (change)="chckTheftChange($event)"
       [disabled]="this.totalValuseSlected?.totalTheftobligatoire"
