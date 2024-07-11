@@ -25,14 +25,14 @@ export class PaymentProcessModalesComponent implements OnInit {
   isWave: boolean;
   isMoov: boolean;
   isMtn: boolean;
-  isStartMobilePaymentSucess = false;
+  isStartMobilePaymentSucess = true;
   isCheckPaymentStatusFailed = false;
   isStartMobilePayment = false;
   isPaymentFailed = false;
   otpOrange: { otp: string };
-  isValeblePaymentStatus = false;
-  isCheckPaymentStatusSucess = false;
-  isFileGenerationFailed = false;
+  isValeblePaymentStatus = true;
+  isCheckPaymentStatusSucess = true;
+  isFileGenerationFailed = true;
   isFileGenerationSuccess = false;
   isContractGenerated = false;
   isRetrocommussionSeccess = false;
