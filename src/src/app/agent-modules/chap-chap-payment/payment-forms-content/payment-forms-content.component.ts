@@ -54,11 +54,6 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.agentDtls = this.userService.getUserInfos();
     this.paymentDate = this.datepipe.transform(new Date(), "yyyy-MM-dd") || "";
-
-    this.dialog.open(PaymentProcessModalesComponent, {
-      width: "35%",
-      disableClose: true,
-    });
   }
 
   checkedValableAcount() {

@@ -25,14 +25,14 @@ export class PaymentProcessModalesComponent implements OnInit {
   isWave: boolean;
   isMoov: boolean;
   isMtn: boolean;
-  isStartMobilePaymentSucess = true;
+  isStartMobilePaymentSucess = false;
   isCheckPaymentStatusFailed = false;
   isStartMobilePayment = false;
   isPaymentFailed = false;
   otpOrange: { otp: string };
-  isValeblePaymentStatus = true;
-  isCheckPaymentStatusSucess = true;
-  isFileGenerationFailed = true;
+  isValeblePaymentStatus = false;
+  isCheckPaymentStatusSucess = false;
+  isFileGenerationFailed = false;
   isFileGenerationSuccess = false;
   isContractGenerated = false;
   isRetrocommussionSeccess = false;
@@ -137,7 +137,7 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   handleStartPaymentData() {
     const { formValues, response } = this.data;
-    const fullName = formValues.subscriptionForms.fullName;
+    const fullName: string = formValues.subscriptionForms.fullName;
     this.paymentNumber = formValues.paymentForms.paymentNumber;
     this.startPaymentData = {
       telephone: this.paymentNumber,
