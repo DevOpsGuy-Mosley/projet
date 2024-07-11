@@ -5,7 +5,7 @@
     </mat-sidenav>
 
     <mat-sidenav-content class="mat-sidenav-content">
-      <div class="header" #header>
+      <div class="header" #header [ngClass]="{ 'side-bar-open': !sideBarOpen }">
         <app-headerbar (toggleSideBarEvt)="sideBarToggle()"></app-headerbar>
       </div>
       <div class="content my-5 pt-5" #main>

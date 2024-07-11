@@ -33,6 +33,12 @@
           width: 85%;
         }
       }
+      .side-bar-open {
+        width: 100% !important;
+        @media (min-width: 1330px) {
+          width: 100% !important;
+        }
+      }
 
       .footer {
         position: fixed;
