@@ -104,7 +104,9 @@
         }
 
         @media (max-width: 550px) {
+          justify-items: center;
           width: 100% !important;
+          height: 35px !important;
         }
       }
     }
