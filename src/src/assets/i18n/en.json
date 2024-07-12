@@ -1319,6 +1319,7 @@
   "correct_infos_message_02": "We invite you to provide us with precise information to ensure insurance coverage.",
   "correct_infos_header_": "Exact information",
   "minutes_and": "minutes and",
+  "seconds": "second(s)",
   "time_remaining": "You're left with",
   "Souscriptions_chap_chap": "Chap-Chap subscription",
   "numero_payment_valid_warning": "Sorry! You cannot subscribe to Chapchap because your account is not associated with a valid retrocommision payment number.",
