@@ -3,6 +3,7 @@ import { CONTACT_ALLIANZ, EMAIL_ALLIANZ } from "&app/@shares/constants";
 import {
   CheckChapChapPaymentResp,
   PaymentProcessData,
+  StartCommitionMobilePaymentResp,
   StartMobilePaymentDto,
   StartPaymentResp,
 } from "&app/@shares/models/sycapay";
@@ -19,6 +20,7 @@ import { Subscription, interval } from "rxjs";
 })
 export class PaymentProcessModalesComponent implements OnInit {
   private intervalSubscription: Subscription;
+  private chapChapIntervalSubscription: Subscription;
   private counter = 0;
 
   isOrange: boolean;
@@ -60,8 +62,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   timeoutId: any;
   contractNumber: number;
   paymentNumber: string;
-  estimatedTime = 1000;
-  endTime = 80000;
+
   minutes: number;
   seconds: number;
 
@@ -78,6 +79,12 @@ export class PaymentProcessModalesComponent implements OnInit {
   };
 
   startCommitionMobilePaymentResp: CheckChapChapPaymentResp;
+
+  estimatedTime = 1000;
+  endTime = 80000;
+  threeMinutsToMillisecond = 180000;
+  oneMinutsThirtythree = 80000;
+
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
@@ -119,8 +126,9 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   goBack() {
     this.onClose();
-    clearTimeout(this.timeoutId);
     this.intervalSubscription.unsubscribe();
+    this.chapChapIntervalSubscription.unsubscribe();
+    clearTimeout(this.timeoutId);
   }
 
   onAcceptInfo() {
@@ -235,7 +243,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       if (!this.isValeblePaymentStatus) {
         this.isTimeout = true;
       }
-    }, 80000);
+    }, this.oneMinutsThirtythree);
   }
 
   isValidatPaymentInfosDisplayed(): boolean {
@@ -281,62 +289,67 @@ export class PaymentProcessModalesComponent implements OnInit {
     orderID: string;
     paymentRef: string;
   }) {
-    this.basicLoaderService.handleBundleLoading(true);
-    const startCommitiondata = {
-      cotationNumber: this.numeroCotation,
-      paymentID: paymentData.paymentID,
-      orderID: paymentData.orderID,
-      paymentRef: paymentData.paymentRef,
-      subscriptionProductType: 0,
-    };
+    setTimeout(() => {
+      this.basicLoaderService.handleBundleLoading(true);
+      const startCommitiondata = {
+        cotationNumber: this.numeroCotation,
+        paymentID: paymentData.paymentID,
+        orderID: paymentData.orderID,
+        paymentRef: paymentData.paymentRef,
+        subscriptionProductType: 0,
+      };
 
-    this.quoteBuyService
-      .postStartCommitionMobilePayment(startCommitiondata)
-      .subscribe({
-        next: (data) => {
-          this.basicLoaderService.handleBundleLoading(false);
-          this.isRetrocommussionSeccess = true;
+      this.quoteBuyService
+        .postStartCommitionMobilePayment(startCommitiondata)
+        .subscribe({
+          next: (data: StartCommitionMobilePaymentResp) => {
+            this.isRetrocommussionSeccess = true;
 
-          this.checkChapChapPaymentData = {
-            paymentRef: data.orderID,
-            subscriptionProductType: 2,
-          };
-          // this.getCheckChapChapPaymentStatus();
-        },
-        error: () => {
-          this.isRetrocommussionFailed = true;
-          this.basicLoaderService.handleBundleLoading(false);
-        },
-      });
+            const checkChapChapPaymentData = {
+              paymentRef: data.orderID,
+              subscriptionProductType: 2,
+            };
+            this.getCheckChapChapPaymentStatus(checkChapChapPaymentData);
+          },
+          error: () => {
+            this.isRetrocommussionFailed = true;
+            this.basicLoaderService.handleBundleLoading(false);
+          },
+        });
+    }, 2000);
   }
 
-  getCheckChapChapPaymentStatus() {
-    this.intervalSubscription = interval(5000).subscribe(() => {
+  getCheckChapChapPaymentStatus(checkChapChapPaymentData: {
+    paymentRef: string;
+    subscriptionProductType: number;
+  }) {
+    this.chapChapIntervalSubscription = interval(5000).subscribe(() => {
       this.quoteBuyService
-        .getCheckChapChapPaymentStatus(this.checkChapChapPaymentData)
+        .getCheckChapChapPaymentStatus(checkChapChapPaymentData)
         .subscribe({
           next: (response) => {
             if (response.code === 0) {
+              this.basicLoaderService.handleBundleLoading(false);
               this.isCheckChapChapPaymentStatusSucces = true;
               this.isCheckChapChapPaymentStatusFailed = false;
               this.startCommitionMobilePaymentResp = response;
-              this.intervalSubscription.unsubscribe();
+              this.chapChapIntervalSubscription.unsubscribe();
               return;
             }
           },
           error: () => {
             this.isCheckChapChapPaymentStatusFailed = true;
-            // this.intervalSubscription.unsubscribe();
           },
         });
     });
 
     setTimeout(() => {
-      this.intervalSubscription.unsubscribe();
+      this.chapChapIntervalSubscription.unsubscribe();
+      this.basicLoaderService.handleBundleLoading(false);
       if (!this.isCheckChapChapPaymentStatusSucces) {
         this.isCheckChapChapPaymentStatusTimeout = true;
       }
-    }, 300000);
+    }, this.threeMinutsToMillisecond);
   }
 
   isTimeRemaining() {
@@ -346,7 +359,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   }
 
   onGenerationSuccess() {
+    this.goBack();
     window.location.reload();
-    this.onClose();
   }
 }
