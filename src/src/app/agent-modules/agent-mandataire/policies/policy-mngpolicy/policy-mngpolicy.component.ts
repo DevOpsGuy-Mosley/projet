@@ -25,6 +25,8 @@ import { Table } from "primeng/table";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_PLOLICIES } from "&app/@core/utils";
+import { DatePipe } from "@angular/common";
+import { formatToStandartDate } from "&app/@core/utils/format-date";
 
 @Component({
   selector: "app-policy-mngpolicy",
@@ -145,6 +147,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     private messageService: MessageService,
     private formBuilder: FormBuilder,
     private userService: UserService,
+    private datepipe: DatePipe,
   ) {}
 
   ngOnInit() {
@@ -159,36 +162,48 @@ export class PolicyMngpolicyComponent implements OnInit {
       .getAgentPolicy(this.getagentPolicyReq)
       .subscribe((data) => {
         if (data) {
-          this.policyDetailsList = JSON.parse(data);
+          if (data) {
+            this.handlerPolicyDetailsFormat(data);
+          }
         }
-
-        this.policyDetailsNewList = this.policyDetailsList;
-        this.policyDetailsList = this.policyDetailsList.sort(
-          (a, b) =>
-            new Date(a.policyStatus.creation).getTime() -
-            new Date(b.policyStatus.creation).getTime(),
-        );
-
-        this.policyDetailsList = this.policyDetailsList.reverse();
-        this.activecount = this.policyDetailsList.length;
       });
   }
 
   getAgentPolicyByStore() {
     this.agentpoliciesservice.getAgentPolicyByStore().subscribe((data) => {
       if (data) {
-        this.policyDetailsList = JSON.parse(data);
+        this.handlerPolicyDetailsFormat(data);
       }
-      this.policyDetailsNewList = this.policyDetailsList;
-      this.policyDetailsList = this.policyDetailsList.sort(
-        (a, b) =>
-          new Date(a.policyStatus.creation).getTime() -
-          new Date(b.policyStatus.creation).getTime(),
-      );
-
-      this.policyDetailsList = this.policyDetailsList.reverse();
-      this.activecount = this.policyDetailsList.length;
     });
+  }
+
+  handlerPolicyDetailsFormat(data: string) {
+    this.policyDetailsList = JSON.parse(data);
+    this.policyDetailsList.map((value: PolicyDetails) => {
+      value.customer.birthdate = formatToStandartDate(
+        value.customer.birthdate,
+        this.datepipe,
+      ) as string;
+
+      value.dateOfEffect = formatToStandartDate(
+        value.dateOfEffect,
+        this.datepipe,
+      ) as string;
+
+      value.dateEndEffect = formatToStandartDate(
+        value.dateEndEffect,
+        this.datepipe,
+      ) as string;
+
+      return value;
+    });
+
+    this.activecount = this.policyDetailsList.length;
+    this.policyDetailsList = this.policyDetailsList.sort(
+      (a, b) => Number(b.id) - Number(a.id),
+    );
+
+    this.policyDetailsNewList = this.policyDetailsList;
   }
 
   ondisplaySpecificAcount(policyStatus: string) {

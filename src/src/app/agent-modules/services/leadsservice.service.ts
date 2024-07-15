@@ -6,7 +6,7 @@ import {
   AddleadResp,
   AddleadUploadcsvInfo,
   AddleadUploadcsvResp,
-  GetAllleadResp,
+  GetAllLeadResp,
   LeadsModels,
   leadConvertInfo,
   leadConvertInforesp,
@@ -17,6 +17,8 @@ import {
 } from "../models/LeadsDS";
 import { ApiService } from "&app/@core/services/api.service";
 import { BehaviorSubject, Observable, map, tap } from "rxjs";
+import { formatToStandartDate } from "&app/@core/utils/format-date";
+import { DatePipe } from "@angular/common";
 
 @Injectable({
   providedIn: "root",
@@ -28,7 +30,7 @@ export class LeadsserviceService {
   customerEndpoint = "api/customer";
 
   addleadResp: AddleadResp;
-  getAllleadResp: GetAllleadResp;
+  getAllleadResp: GetAllLeadResp;
   leadID: string;
   addleadUploadcsvResp: AddleadUploadcsvResp;
   filecount: string;
@@ -37,15 +39,23 @@ export class LeadsserviceService {
   constructor(
     private http: HttpClient,
     private apiService: ApiService,
+    private datepipe: DatePipe,
   ) {
     this.getAllLeads().subscribe();
   }
 
   getAllLeads() {
     return this.apiService
-      ._get<GetAllleadResp>(`${this.customerEndpoint}/GetAllLeads`)
+      ._get<GetAllLeadResp>(`${this.customerEndpoint}/GetAllLeads`)
       .pipe(
         map((response) => {
+          console.log("response", response);
+          response.leadDetailslist.map((value) => {
+            return (value.dateforContact = formatToStandartDate(
+              value.dateforContact,
+              this.datepipe,
+            ) as string);
+          });
           response.leadDetailslist = response.leadDetailslist.sort(
             (a: { leadID: string }, b: { leadID: string }) =>
               Number(b.leadID) - Number(a.leadID),
@@ -106,7 +116,7 @@ export class LeadsserviceService {
     return this.addleadResp;
   }
 
-  setAllLeadsData(value: GetAllleadResp) {
+  setAllLeadsData(value: GetAllLeadResp) {
     this.getAllleadResp = value;
   }
   getAllLeadsData() {

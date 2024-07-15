@@ -297,7 +297,7 @@ export interface FaqMaster {
 
 export interface QueriesDetails {
   requestID: string;
-  requestDate: Date;
+  requestDate: string | Date;
   category: string;
   subCategory: string;
   customerName: string;

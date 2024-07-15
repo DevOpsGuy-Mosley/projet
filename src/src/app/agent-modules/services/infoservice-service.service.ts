@@ -18,6 +18,8 @@ import {
 } from "../models/InfoServiceDS";
 import { ApiService } from "&app/@core/services/api.service";
 import { BehaviorSubject, Observable, map, shareReplay, tap } from "rxjs";
+import { formatToStandartDate } from "&app/@core/utils/format-date";
+import { DatePipe } from "@angular/common";
 
 @Injectable({
   providedIn: "root",
@@ -32,6 +34,7 @@ export class InfoserviceServiceService {
   constructor(
     private http: HttpClient,
     private apiService: ApiService,
+    private datepipe: DatePipe,
   ) {}
 
   LifeClaimSubmit(vlue: SubmitClaimInfo) {
@@ -61,16 +64,27 @@ export class InfoserviceServiceService {
   }
 
   QueriesList(value: QueriesListParam) {
-    // const urls = environment.serverUrl + "api/InfoService/GetQueriesList";
-    // const response = this.http.post<QueriesDetailsRep>(urls, vlue);
     return this.apiService
       ._post<
         QueriesListParam,
         QueriesDetailsRep
       >(`${this.infoServiceEndpoint}/GetQueriesList `, value)
       .pipe(
-        map((responses) => responses),
-        // tap((queriesList) => this.queriesDetailsSuject.next(queriesList)),
+        map((responses) => {
+          responses.queriesDetailsList.map((value) => {
+            return (value.requestDate = formatToStandartDate(
+              value.requestDate,
+              this.datepipe,
+            ) as string);
+          });
+
+          responses.queriesDetailsList.sort(
+            (a, b) => Number(b.requestID) - Number(a.requestID),
+          );
+
+          return responses;
+        }),
+        tap((queriesList) => this.queriesDetailsSuject.next(queriesList)),
       );
   }
 

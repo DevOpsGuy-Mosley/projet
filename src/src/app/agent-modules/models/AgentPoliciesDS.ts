@@ -23,8 +23,8 @@ export interface PolicyDetails {
   contractNumber: string;
   contributorFees: number;
   customer: CustomerDetails;
-  dateEndEffect: Date;
-  dateOfEffect: Date;
+  dateEndEffect: string | Date;
+  dateOfEffect: string | Date;
   expiration: Date;
   formula: string;
   id: number;
@@ -39,7 +39,7 @@ export interface PolicyDetails {
 }
 
 export interface CustomerDetails {
-  birthdate: Date;
+  birthdate: string | Date;
   email: string;
   firstname: string;
   gender: string;

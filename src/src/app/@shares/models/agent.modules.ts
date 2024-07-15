@@ -27,3 +27,8 @@ export interface Agence {
   pointService: string;
   synchronisationStatus: boolean;
 }
+
+export enum DateTypeFormat {
+  FR = "fr",
+  EN = "en",
+}

@@ -7,7 +7,7 @@ import { LeadsAddleadComponent } from "./leads-addlead/leads-addlead.component";
 import {
   AddleadInfo,
   GetAllleadReq,
-  GetAllleadResp,
+  GetAllLeadResp,
   LeadsModels,
   LeadsSatus,
 } from "../../models/LeadsDS";
@@ -39,7 +39,7 @@ export class LeadsComponent implements OnInit {
   searchinput = "";
   satus: LeadsSatus;
 
-  getAllleadResp: GetAllleadResp;
+  getAllLeadResp: GetAllLeadResp;
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
   statusClassValue = "";
@@ -72,9 +72,9 @@ export class LeadsComponent implements OnInit {
     this.leadsservice.getAllLeads().subscribe({
       next: (data) => {
         this.basicLoaderService.handleBundleLoading(false);
-        this.getAllleadResp = data;
-        if (this.getAllleadResp.apistatus) {
-          this.leadsList = this.getAllleadResp.leadDetailslist;
+        this.getAllLeadResp = data;
+        if (this.getAllLeadResp.apistatus) {
+          this.leadsList = this.getAllLeadResp.leadDetailslist;
           this.leadsAllnewList = this.leadsList;
           this.totalLeads = this.leadsList.length;
         }
@@ -163,7 +163,7 @@ export class LeadsComponent implements OnInit {
   }
 
   fnView(leadID: string) {
-    this.leadsservice.setAllLeadsData(this.getAllleadResp);
+    this.leadsservice.setAllLeadsData(this.getAllLeadResp);
     this.leadsservice.setLeadID(leadID);
     const dialogRef = this.dialog.open(LeadsViewleadComponent, {
       width: "100%",

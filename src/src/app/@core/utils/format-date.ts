@@ -1,3 +1,6 @@
+import { DateTypeFormat } from "&app/@shares";
+import { DatePipe } from "@angular/common";
+
 export function getDateFormatString(_locale: string): string {
   if (_locale === "en-GB") {
     return "YYYY-MM-DD";
@@ -7,7 +10,11 @@ export function getDateFormatString(_locale: string): string {
   return "";
 }
 
-export function dateFormat(dobString: string, isLead: boolean, datepipe: any) {
+export function dateFormat(
+  dobString: string,
+  isLead: boolean,
+  datepipe: DatePipe,
+) {
   let formattedDate = "";
   if (dobString && isLead) {
     const parts = dobString.split("-");
@@ -20,4 +27,45 @@ export function dateFormat(dobString: string, isLead: boolean, datepipe: any) {
     formattedDate = datepipe.transform(dobString, "yyyy-MM-dd");
   }
   return formattedDate;
+}
+
+export function formatToStandartDate(
+  dateValue: string | Date,
+  datepipe: DatePipe,
+) {
+  const selectedLang = localStorage.getItem("lang") || "fr";
+  const dateType =
+    selectedLang === DateTypeFormat.EN ? "yyyy/MM/dd" : "dd/MM/yyyy";
+
+  if (!dateValue) {
+    return null;
+  }
+
+  if (dateValue instanceof Date) {
+    return datepipe.transform(dateValue, dateType);
+  }
+
+  const dataSplit = dateValue.split("-");
+
+  if (dataSplit.length !== 3) {
+    console.error("Invalid date string format:", dateValue);
+    return null;
+  }
+
+  const [part1, part2, part3] = dataSplit;
+
+  if (part1.length === 4) {
+    // ISO format: YYYY-MM-DD
+    return datepipe.transform(dateValue, dateType);
+  } else if (part1.length === 2) {
+    // Custom format: DD-MM-YYYY or MM-DD-YYYY
+    const formattedDate =
+      selectedLang === DateTypeFormat.EN
+        ? `${part3}/${part2}/${part1}`
+        : `${part1}/${part2}/${part3}`;
+    return formattedDate;
+  } else {
+    console.error("Invalid date string format:", dateValue);
+    return null;
+  }
 }

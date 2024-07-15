@@ -14,7 +14,7 @@ import { CommonService } from "&app/agent-modules/commonutilservices/common.serv
 import {
   AddleadInfo,
   AddleadResp,
-  GetAllleadResp,
+  GetAllLeadResp,
   LeadsModels,
   leadSendOtpInfo,
   leadSendOtpresp,
@@ -76,7 +76,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     lastRecallDate: "",
   };
   addleadResp: AddleadResp;
-  getAllleadResp: GetAllleadResp;
+  getAllLeadResp: GetAllLeadResp;
   addleadInfo: AddleadInfo[] = [];
   leadsList: LeadsModels[] = [];
   leadsAllnewList: LeadsModels[] = [];
@@ -123,8 +123,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.translationService.handleTranslation();
     this.idlead = this.leadsservice.getLeadID();
-    this.getAllleadResp = this.leadsservice.getAllLeadsData();
-    this.leadsList = this.getAllleadResp?.leadDetailslist;
+    this.getAllLeadResp = this.leadsservice.getAllLeadsData();
+    this.leadsList = this.getAllLeadResp?.leadDetailslist;
     this.leadsAllnewList = this.leadsList;
 
     this.handleInitialFormData();

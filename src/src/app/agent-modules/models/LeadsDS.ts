@@ -81,7 +81,7 @@ export interface GetAllleadReq {
   agentEmailID: string;
 }
 
-export interface GetAllleadResp {
+export interface GetAllLeadResp {
   leadDetailslist: LeadsModels[];
   apistatus: boolean;
   apiErrorDtls: Errors;

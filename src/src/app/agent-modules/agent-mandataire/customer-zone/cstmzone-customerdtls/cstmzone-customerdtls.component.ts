@@ -14,7 +14,6 @@ import {
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { Subject, take, takeUntil } from "rxjs";
 import {
-  // CUSTOMER,
   CustomerShareService,
   QuotecustomerquryData,
   UserModule,
@@ -80,7 +79,6 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
           this.customerdetails = data;
-
           this.customernewdetails = this.customerdetails;
           this.loading = false;
         },

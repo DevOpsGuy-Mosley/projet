@@ -15,6 +15,8 @@ import {
 import { BehaviorSubject, Observable, map, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { HttpParams } from "@angular/common/http";
+import { formatToStandartDate } from "&app/@core/utils/format-date";
+import { DatePipe } from "@angular/common";
 // import boolean from "@fakerjs/boolean";
 
 @Injectable({
@@ -36,7 +38,10 @@ export class CustomerServiceService {
 
   customernewdetails: CustomerDetails[] = [];
 
-  constructor(private apiService: ApiService) {
+  constructor(
+    private apiService: ApiService,
+    private datepipe: DatePipe,
+  ) {
     this.getCustomers().subscribe();
   }
 
@@ -44,9 +49,18 @@ export class CustomerServiceService {
     return this.apiService
       ._get<CustomerDetails[]>(`${this.agentEndpoint}/GetCustomers`)
       .pipe(
-        map((response) =>
-          response.sort((a, b) => Number(b.idDiapazon) - Number(a.idDiapazon)),
-        ),
+        map((response) => {
+          response.map((value) => {
+            return (value.birthdate = formatToStandartDate(
+              value.birthdate,
+              this.datepipe,
+            ) as string);
+          });
+
+          return response.sort(
+            (a, b) => Number(b.idDiapazon) - Number(a.idDiapazon),
+          );
+        }),
         tap((customers) => this.customersSuject.next(customers)),
       );
   }

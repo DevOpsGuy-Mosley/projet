@@ -51,7 +51,7 @@
             <mat-checkbox
               class="show"
               formControlName="searchFormControl"
-              [(ngModel)]="isChecked"
+              [ngModel]="isChecked"
               (change)="fnCheckShowall($event.checked, dt1)">
               {{ "shw_al" | translate }}
             </mat-checkbox>
@@ -101,9 +101,7 @@
               }}</span>
             </td>
             <td>
-              <span>{{
-                customernewdetails.birthdate | date: "dd-MM-yyyy"
-              }}</span>
+              <span>{{ customernewdetails.birthdate }}</span>
             </td>
 
             <td>

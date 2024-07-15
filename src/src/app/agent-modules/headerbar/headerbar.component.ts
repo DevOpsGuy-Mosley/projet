@@ -64,6 +64,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
     );
 
     this.slctdLang = localStorage.getItem("lang") || "fr";
+    console.log("slctdLang", this.slctdLang);
     if (this.slctdLang === "en") {
       this.languageSlected = "EN";
     } else {
