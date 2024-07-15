@@ -2,9 +2,54 @@
   .form-group {
     .row {
       .card-content {
-        font-family: "AllianzNeo-Light";
         .mat-card {
+          font-size: 1em;
+          font-family: "AllianzNeo-Light";
           border-radius: 4%;
+
+          .num {
+            font-size: 25px;
+            font-weight: 700;
+            font-family: "AllianzNeo-Bold";
+          }
+
+          .renew-value {
+            color: #e36272;
+          }
+
+          .active-value {
+            color: #00ab38;
+          }
+
+          .mature-value {
+            color: #0005077a;
+          }
+
+          .content {
+            font-size: 13px;
+            font-weight: 600;
+            font-family: "AllianzNeo-Light";
+          }
+        }
+        .card-act-pol {
+          &:hover {
+            background-color: rgb(0, 171, 56, 0.1);
+            cursor: pointer;
+          }
+        }
+
+        .card-near-renew {
+          &:hover {
+            background-color: rgb(227, 98, 114, 0.1);
+            cursor: pointer;
+          }
+        }
+
+        .card-mature-pol {
+          &:hover {
+            background-color: rgb(33, 37, 41, 0.1);
+            cursor: pointer;
+          }
         }
       }
     }

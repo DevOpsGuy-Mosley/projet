@@ -11,7 +11,7 @@
           <mat-card-title class="content">{{
             "act_pol" | translate
           }}</mat-card-title>
-          <mat-card-content class="num count_four">
+          <mat-card-content class="num active-value">
             <p>{{ activecount }}</p>
           </mat-card-content>
         </mat-card>
@@ -24,7 +24,7 @@
           <mat-card-title class="content">{{
             "near_renew" | translate
           }}</mat-card-title>
-          <mat-card-content class="num count_one">
+          <mat-card-content class="num renew-value">
             <p>{{ renewalcount }}</p>
           </mat-card-content>
         </mat-card>
@@ -39,7 +39,7 @@
           <mat-card-title class="content">{{
             "mature_pol" | translate
           }}</mat-card-title>
-          <mat-card-content class="num">
+          <mat-card-content class="num mature-value">
             <p>{{ maturecount }}</p>
           </mat-card-content>
         </mat-card>
@@ -49,167 +49,13 @@
     <div style="margin-top: 15px"></div>
 
     <div class="col-lg-12 table-container">
-      <p-table
-        class="p-table"
-        #dt1
-        [value]="policyDetailsNewList"
-        dataKey="id"
-        [rows]="25"
-        [showCurrentPageReport]="true"
-        [paginator]="true"
-        [globalFilterFields]="[
-          'customer.firstname',
-          'customer.lastname',
-          'phone',
-          'productModel.label',
-        ]">
-        <ng-template pTemplate="caption">
-          <div class="flex search-control-content">
-            <span class="p-input-icon-left ml-auto">
-              <mat-form-field class="search-form">
-                <mat-label>{{ "search" | translate }}</mat-label>
-                <input
-                  matInput
-                  pInputText
-                  type="text"
-                  (click)="onClickInputSerach()"
-                  (input)="fnInputSerach($event)"
-                  (input)="dt1.filterGlobal(searchinput, 'contains')"
-                  placeholder="{{ 'fst_lst_phn_pdt' | translate }}" />
-              </mat-form-field>
-            </span>
-
-            <mat-checkbox
-              class="show"
-              formControlName="searchFormControl"
-              [checked]="isChecked"
-              (change)="fnCheckShowall($event.checked, dt1)">
-              {{ "shw_al" | translate }}
-            </mat-checkbox>
-          </div>
-        </ng-template>
-
-        <ng-template pTemplate="header">
-          <tr class="head">
-            <th class="sr">{{ "srno" | translate }}</th>
-
-            <th pSortableColumn="contractNumber">
-              {{ "pol_no" | translate
-              }}<p-sortIcon field="contractNumber"> </p-sortIcon>
-              <p-columnFilter
-                type="text"
-                field="contractNumber"
-                display="menu"></p-columnFilter>
-            </th>
-            <th pSortableColumn="customer.firstname">
-              {{ "cust_name" | translate
-              }}<p-sortIcon field="customer.firstname"></p-sortIcon>
-              <p-columnFilter
-                type="text"
-                field="customer.firstname"
-                display="menu"></p-columnFilter>
-            </th>
-            <th pSortableColumn="customer.birthdate">
-              {{ "d_o_b" | translate
-              }}<p-sortIcon field="customer.birthdate"></p-sortIcon>
-              <p-columnFilter
-                type="text"
-                field="customer.birthdate"
-                display="menu"></p-columnFilter>
-            </th>
-            <th pSortableColumn="customer.phone">
-              {{ "ph_no" | translate
-              }}<p-sortIcon field="customer.phone"> </p-sortIcon>
-              <p-columnFilter
-                type="text"
-                field="customer.phone"
-                display="menu"></p-columnFilter>
-            </th>
-            <th pSortableColumn="productModel.label">
-              {{ "product" | translate
-              }}<p-sortIcon field="productModel.label"></p-sortIcon>
-              <p-columnFilter
-                type="text"
-                field="productModel.label"
-                display="menu"></p-columnFilter>
-            </th>
-            <th pSortableColumn="dateOfEffect">
-              {{ "pol_init" | translate
-              }}<p-sortIcon field="dateOfEffect"> </p-sortIcon>
-              <p-columnFilter
-                type="text"
-                field="dateOfEffect"
-                display="menu"></p-columnFilter>
-            </th>
-            <th>{{ "view_pol" | translate }}</th>
-            <th>{{ "sharee" | translate }}</th>
-            <th>{{ "status" | translate }}</th>
-          </tr>
-        </ng-template>
-
-        <ng-template
-          pTemplate="body"
-          let-rowIndex="rowIndex"
-          let-policyDetailsNewList>
-          <tr class="content">
-            <td>
-              <span class="p-column-title">srno</span>
-              <span>{{ rowIndex + 1 }}</span>
-            </td>
-            <td>
-              <span class="p-column-title">{{ "polcy_no" | translate }}</span>
-              <span>{{ policyDetailsNewList?.contractNumber }}</span>
-            </td>
-            <td>
-              <span class="p-column-title">{{ "cust_name" | translate }}</span>
-              <span>{{
-                policyDetailsNewList?.customer?.firstname +
-                  " " +
-                  policyDetailsNewList?.customer?.lastname
-              }}</span>
-            </td>
-            <td>
-              <span class="p-column-title">D.O.B</span>
-              <span>{{
-                policyDetailsNewList.customer?.birthdate | date: "dd-MM-yyyy"
-              }}</span>
-            </td>
-            <td>
-              <span class="p-column-title">{{ "ph_no" | translate }}</span>
-              <span>{{ policyDetailsNewList?.customer?.phone }}</span>
-            </td>
-            <td>
-              <span class="p-column-title">{{ "pdt" | translate }}</span>
-              <span>{{ policyDetailsNewList?.productModel?.label }}</span>
-            </td>
-            <td>
-              <span class="p-column-title">{{ "pol_init" | translate }}</span>
-              <span>{{ policyDetailsNewList?.dateOfEffect }}</span>
-            </td>
-            <td>
-              <a class="view hover">{{ "cnslt" | translate }}</a>
-            </td>
-            <td>
-              <a class="view hover">{{ "sharee" | translate }}</a>
-            </td>
-            <td>
-              <span class="p-column-title">{{ "status" | translate }}</span>
-              <span
-                class="actif-contrat"
-                *ngIf="
-                  policyDetailsNewList.policyStatus?.label === 'CONTRAT ACTIF'
-                "
-                >{{ "act" | translate }}</span
-              >
-              <span
-                class="mature-contrat"
-                *ngIf="policyDetailsNewList?.policyStatus?.active === false"
-                >{{ "mature" | translate }}</span
-              >
-            </td>
-          </tr>
-        </ng-template>
-      </p-table>
+      <app-tables
+        [colunms]="cols"
+        [data]="policies"
+        [filterFields]="filterFields"
+        [rowsSize]="25"
+        (fieldClick)="onFieldClick($event)">
+      </app-tables>
     </div>
   </form>
 </div>

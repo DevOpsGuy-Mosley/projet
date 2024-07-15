@@ -1,3 +1,5 @@
+import { TranslationService } from "&app/@core/utils";
+import { PoliciesService } from "&app/agent-modules/services/chap-chap/policies/policies.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { Table } from "primeng/table";
@@ -19,9 +21,34 @@ export class ChapChapContractsComponent implements OnInit {
   maturecount = 0;
   searchinput = "";
 
-  constructor(private formBuilder: FormBuilder) {}
+  cols = [
+    { field: "contractNumber", header: "pol_no", columnFilter: true },
+    { field: "firstname", header: "cust_name", columnFilter: true },
+    { field: "birthdate", header: "d_o_b", columnFilter: false },
+    { field: "phone", header: "ph_no", columnFilter: true },
+    { field: "productModel", header: "product", columnFilter: false },
+    { field: "dateOfEffect", header: "pol_init", columnFilter: true },
+    { field: "cnslt", header: "view_pol", columnFilter: false },
+    { field: "sharee", header: "sharee", columnFilter: false },
+    { field: "status", header: "status", columnFilter: false },
+  ];
+  policies: any[];
+  filterFields = ["firstname", "lastname", "phone", "productModel"];
 
-  ngOnInit(): void {}
+  constructor(
+    private formBuilder: FormBuilder,
+    private translationService: TranslationService,
+    private policiesService: PoliciesService,
+  ) {
+    this.translationService.handleTranslation();
+  }
+
+  ngOnInit(): void {
+    this.policiesService.getChapChapPolicy().subscribe((data) => {
+      console.log("data", data.data);
+      this.policies = data.data;
+    });
+  }
 
   ondisplaySpecificAcount(policyStatus: string) {
     console.log("policyStatus", policyStatus);
@@ -40,5 +67,10 @@ export class ChapChapContractsComponent implements OnInit {
   fnInputSerach(event: Event) {
     const value = (event.target as HTMLTextAreaElement).value;
     console.log("values", value);
+  }
+
+  onFieldClick(event: any): void {
+    console.log("Field clicked:", event);
+    // Add your custom logic here
   }
 }

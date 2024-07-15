@@ -1,0 +1,39 @@
+<div class="row table-container m-0">
+  <p-table
+    #dt1
+    [columns]="colunms"
+    [value]="data"
+    dataKey="id"
+    [rows]="rowsSize"
+    [showCurrentPageReport]="true"
+    [paginator]="true"
+    [globalFilterFields]="filterFields"
+    sortField="id"
+    [sortOrder]="-1">
+    <ng-template pTemplate="header" let-columns>
+      <tr>
+        <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+          {{ col.header | translate }}
+          <p-sortIcon [field]="col.field" *ngIf="col.columnFilter">
+          </p-sortIcon>
+          <p-columnFilter
+            *ngIf="col.columnFilter"
+            type="text"
+            [field]="col.field"
+            display="menu"></p-columnFilter>
+        </th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-rowData let-columns="columns">
+      <tr>
+        <td
+          *ngFor="let col of columns"
+          [ngClass]="{ clickable: col.field === 'cnslt' }"
+          (click)="col.field === 'cnslt' && onFieldClick(rowData, col.field)">
+          {{ rowData[col.field] ?? col.field | translate }}
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
