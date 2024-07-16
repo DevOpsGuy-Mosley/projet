@@ -50,8 +50,9 @@
 
     <div class="col-lg-12 table-container">
       <app-tables
-        [colunms]="cols"
+        [colunms]="colunms"
         [data]="policies"
+        [clickableFields]="clickableFields"
         [filterFields]="filterFields"
         [rowsSize]="25"
         (fieldClick)="onFieldClick($event)">

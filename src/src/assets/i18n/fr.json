@@ -328,6 +328,7 @@
   "d_o_b": "Date de naissance",
   "region": "Région",
   "product": "Produit",
+  "products_list": "Produits",
   "quote_gen": "Date de simulation",
   "view": "Voir",
   "sharee": "Partager",
@@ -838,7 +839,7 @@
   "sub_claims": "Suivre les Prestations",
   "srch_quot_prdct_crtedt": "Nom de recherche/Numéro de devis/Nom du produit/Date de création",
   "cnslt": "Consulter",
-
+  "Consult_policy": "Consulter",
   "viewdtls": "Détails simulation",
   "viewcnslt": "Consulter",
 
@@ -1320,5 +1321,15 @@
   "numero_payment_valid_warning01": "Vous ne pouvez pas faire de paiement Chap-Chap !!",
   "numero_payment_valid_warning02": "Veuillez contacter SanlamAllianz pour la mise à jour de votre compte de commission.",
   "numero_payment_valid_warning03": "Veuillez nous contacter au numéro et adresse ci-dessous:",
-  "Payment": "Paiement"
+  "Payment": "Paiement",
+  "CONTAINS": "Contient",
+  "NOT_CONTAINS": "Ne contient pas",
+  "STARTS_WITH": "Commence par",
+  "ENDS_WITH": "Se termine par",
+  "EQUALS": "Égal à",
+  "NOT_EQUALS": "Différent de",
+  "MATCH_ALL": "Tout correspondre",
+  "ADD_CONDITION": "Ajouter une condition",
+  "CLEAR": "Effacer",
+  "APPLY": "Appliquer"
 }

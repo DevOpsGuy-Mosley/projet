@@ -6,6 +6,7 @@ import { Observable, of } from "rxjs";
   providedIn: "root",
 })
 export class TranslationService {
+  translateValue = "";
   constructor(public translationService: TranslateService) {}
 
   handleTranslation() {
@@ -32,6 +33,15 @@ export class TranslationService {
       tiletTranslate = message;
     });
     return tiletTranslate;
+  }
+
+  handleTranslateInstant(translateKey: string) {
+    this.handleTranslateMessage(translateKey).subscribe((value) => {
+      console.log("value", value);
+      this.translateValue = value;
+    });
+    console.log("translateValue", this.translateValue);
+    return this.translateValue;
   }
 }
 

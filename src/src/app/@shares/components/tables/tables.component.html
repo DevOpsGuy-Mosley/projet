@@ -12,6 +12,7 @@
     [sortOrder]="-1">
     <ng-template pTemplate="header" let-columns>
       <tr>
+        <th class="sr">{{ "srno" | translate }}</th>
         <th *ngFor="let col of columns" [pSortableColumn]="col.field">
           {{ col.header | translate }}
           <p-sortIcon [field]="col.field" *ngIf="col.columnFilter">
@@ -20,17 +21,30 @@
             *ngIf="col.columnFilter"
             type="text"
             [field]="col.field"
-            display="menu"></p-columnFilter>
+            [showOperator]="true"
+            [matchModeOptions]="filterOptions"
+            display="menu">
+          </p-columnFilter>
         </th>
       </tr>
     </ng-template>
 
-    <ng-template pTemplate="body" let-rowData let-columns="columns">
+    <ng-template
+      pTemplate="body"
+      let-rowIndex="rowIndex"
+      let-rowData
+      let-columns="columns">
       <tr>
+        <td>
+          <span class="p-column-title">srno</span>
+          <span>{{ rowIndex + 1 }}</span>
+        </td>
         <td
           *ngFor="let col of columns"
-          [ngClass]="{ clickable: col.field === 'cnslt' }"
-          (click)="col.field === 'cnslt' && onFieldClick(rowData, col.field)">
+          [ngClass]="{ clickable: isClickableField(col.field) }"
+          (click)="
+            isClickableField(col.field) && onFieldClick(rowData, col.field)
+          ">
           {{ rowData[col.field] ?? col.field | translate }}
         </td>
       </tr>

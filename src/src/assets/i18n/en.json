@@ -842,7 +842,7 @@
   "sub_claims": "Submitted Claims",
   "srch_quot_prdct_crtedt": "Search Name/QuoteNumber/ProductName/CreatedDate",
   "cnslt": "View Policy",
-
+  "Consult_policy": "View Policy",
   "viewdtls": "View",
   "viewcnslt": "View",
 
@@ -850,7 +850,7 @@
   "quotess": "Quotes",
   "cnsltr": "View",
   "info_client": "View",
-
+  "products_list": "Products",
   "bank_name": "Name of the Bank",
   "acc_num": "Bank Account Number (RIB on 24)",
   "tot_clm_sbmtd": "Total Claims Submitted",
@@ -1327,5 +1327,15 @@
   "numero_payment_valid_warning01": "You can't make a Chap-Chap payment!",
   "numero_payment_valid_warning02": "Please contact SanlamSanlamAllianz to update your commission account.",
   "numero_payment_valid_warning03": "Please contact us at the number and address below:",
-  "Payment": "Payment"
+  "Payment": "Payment",
+  "CONTAINS": "Contains",
+  "NOT_CONTAINS": "Not Contains",
+  "STARTS_WITH": "Starts with",
+  "ENDS_WITH": "Ends with",
+  "EQUALS": "Equals",
+  "NOT_EQUALS": "Not Equals",
+  "MATCH_ALL": "Match all",
+  "ADD_CONDITION": "Add Condition",
+  "CLEAR": "Clear",
+  "APPLY": "Apply"
 }

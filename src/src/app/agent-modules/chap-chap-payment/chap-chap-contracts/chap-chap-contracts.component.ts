@@ -21,19 +21,21 @@ export class ChapChapContractsComponent implements OnInit {
   maturecount = 0;
   searchinput = "";
 
-  cols = [
+  colunms = [
     { field: "contractNumber", header: "pol_no", columnFilter: true },
     { field: "firstname", header: "cust_name", columnFilter: true },
     { field: "birthdate", header: "d_o_b", columnFilter: false },
     { field: "phone", header: "ph_no", columnFilter: true },
-    { field: "productModel", header: "product", columnFilter: false },
+    { field: "productModel", header: "products_list", columnFilter: false },
     { field: "dateOfEffect", header: "pol_init", columnFilter: true },
-    { field: "cnslt", header: "view_pol", columnFilter: false },
+    { field: "Consult_policy", header: "view_pol", columnFilter: false },
     { field: "sharee", header: "sharee", columnFilter: false },
     { field: "status", header: "status", columnFilter: false },
   ];
-  policies: any[];
   filterFields = ["firstname", "lastname", "phone", "productModel"];
+  clickableFields = ["Consult_policy", "sharee", "status"];
+
+  policies: any[];
 
   constructor(
     private formBuilder: FormBuilder,

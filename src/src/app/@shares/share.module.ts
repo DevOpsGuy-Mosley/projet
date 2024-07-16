@@ -65,6 +65,8 @@ import { GuarantieesIncludedViewComponent } from "./components/guarantiees-inclu
 import { PaymentContractGenerationViewComponent } from "./components/payment-contract-generation-view/payment-contract-generation-view.component";
 import { PaymentRetrocommissionViewComponent } from "./components/payment-retrocommission-view/payment-retrocommission-view.component";
 import { TablesComponent } from "./components/tables/tables.component";
+import { DropdownModule } from "primeng/dropdown";
+import { InputTextModule } from "primeng/inputtext";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -98,6 +100,9 @@ const MAT_MODULES = [
   MatListModule,
   MatExpansionModule,
   MatAutocompleteModule,
+  DropdownModule,
+  ButtonModule,
+  InputTextModule,
 ];
 
 const AUTHER_MODULES = [
@@ -106,6 +111,7 @@ const AUTHER_MODULES = [
   ThousandsSeparatorModule,
   ReactiveFormsModule,
   ToastModule,
+  DropdownModule,
   ButtonModule,
   RippleModule,
   ChartModule,
