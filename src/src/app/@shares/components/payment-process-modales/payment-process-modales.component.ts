@@ -72,6 +72,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     subscriptionProductType: 0,
   };
   numeroCotation: string;
+  premiumTotalPayer: string;
   paymentRef: string;
   checkChapChapPaymentData = {
     paymentRef: "",
@@ -94,7 +95,8 @@ export class PaymentProcessModalesComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    const { formValues, numeroCotation } = this.data;
+    const { formValues, numeroCotation, premiumTotalPayer } = this.data;
+    this.premiumTotalPayer = premiumTotalPayer.toString();
     this.numeroCotation = numeroCotation;
     this.getChapChapContratNumber.numeroCotation = numeroCotation;
 
@@ -151,7 +153,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       telephone: this.paymentNumber,
       name: fullName,
       pname: fullName,
-      montant: "100",
+      montant: this.premiumTotalPayer,
       currency: "XOF",
       numcommande: response.orderID,
       productType: 2,
