@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.14.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.13.3...v1.14.0) (2024-07-17)
+
+
+### Features
+
+* **card-config:** dynamic cards implementation ([3113e3c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3113e3cfab43b8e8d4b67718a9e3839e14b6a054))
+* **payment:** added real payment value ([7723499](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/772349914850298e7a2e8b422e7ed2206176955c))
+* **table-config:** overview table implamentation ([3db8c28](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3db8c28745311dc1cc78dad3fbf614431bba9aba))
+* **table-config:** overview table implamentation ([c8b9fb1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c8b9fb12c7c9cf1cd6dbc69e1beea9d41699b415))
+* **table-config:** overview table implamentation ([a96e619](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a96e619c8a591b88d22256a45a8feab6e295c7e1))
+* **table-config:** table customer implementation ([fee50b6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fee50b626ca4f733e8a7c76ae5ba020ebb6785d5))
+
 ### [1.13.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.13.2...v1.13.3) (2024-07-12)
 
 
