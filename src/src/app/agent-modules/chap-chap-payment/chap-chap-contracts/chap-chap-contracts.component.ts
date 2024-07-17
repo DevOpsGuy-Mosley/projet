@@ -63,14 +63,13 @@ export class ChapChapContractsComponent implements OnInit {
     this.isChecked = true;
   }
 
-  fnCheckShowall(isChecked: boolean, table: Table) {
+  fnCheckShowall(isChecked: boolean) {
     this.isChecked = isChecked;
-    console.log("table", table);
     console.log("is isChecked", this.isChecked);
     this.getChapChapPolicy();
   }
 
-  fnInputSerach(event: Event) {
+  fnInputSerach(event: boolean) {
     console.log("fnInputSerach event", event);
     this.getChapChapPolicy();
   }
