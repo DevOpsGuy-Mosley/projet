@@ -1,0 +1,58 @@
+.card-body {
+  background-color: transparent;
+  padding-top: 1em;
+  padding-left: 2.5em;
+  padding-right: 1em;
+  justify-content: end;
+
+  .card-content {
+    margin-top: 0.5em;
+
+    .mat-card {
+      font-size: 1em;
+      font-family: "AllianzNeo-Light";
+      border-radius: 4%;
+
+      .num {
+        font-size: 25px;
+        font-weight: 700;
+        font-family: "AllianzNeo-Bold";
+      }
+
+      .content {
+        font-size: 13px;
+        font-weight: 600;
+        font-family: "AllianzNeo-Light";
+      }
+    }
+    .active-card {
+      .item-value {
+        color: #00ab38;
+      }
+      &:hover {
+        background-color: rgb(0, 171, 56, 0.1);
+        cursor: pointer;
+      }
+    }
+
+    .renew-card {
+      .item-value {
+        color: #e36272;
+      }
+      &:hover {
+        background-color: rgb(227, 98, 114, 0.1);
+        cursor: pointer;
+      }
+    }
+
+    .mature-card {
+      .item-value {
+        color: #0005077a;
+      }
+      &:hover {
+        background-color: rgb(33, 37, 41, 0.1);
+        cursor: pointer;
+      }
+    }
+  }
+}
