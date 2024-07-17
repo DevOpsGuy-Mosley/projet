@@ -1,50 +1,5 @@
 <div class="chap-chap-contract-body">
   <form class="form-group" [formGroup]="searchContractForms">
-    <div style="margin-top: 15px"></div>
-    <!-- <div
-      class="row m-0 flex-fill"
-      style="background-color: transparent; justify-content: end">
-      <div style="margin-top: 0.5em" class="card-content col-md-2">
-        <mat-card
-          class="mat-card card-act-pol"
-          (click)="ondisplaySpecificAcount('CONTRAT ACTIF')">
-          <mat-card-title class="content">{{
-            "act_pol" | translate
-          }}</mat-card-title>
-          <mat-card-content class="num active-value">
-            <p>{{ activecount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div style="margin-top: 0.5em" class="col-md-2 card-content">
-        <mat-card
-          class="mat-card card-near-renew"
-          (click)="ondisplaySpecificAcount('NEXT RENEWALS')">
-          <mat-card-title class="content">{{
-            "near_renew" | translate
-          }}</mat-card-title>
-          <mat-card-content class="num renew-value">
-            <p>{{ renewalcount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div
-        style="margin-top: 0.5em; justify-content: end"
-        class="col-md-2 card-content">
-        <mat-card
-          class="mat-card card-mature-pol"
-          (click)="ondisplaySpecificAcount('CONTRAT UNDERWRITTEN')">
-          <mat-card-title class="content">{{
-            "mature_pol" | translate
-          }}</mat-card-title>
-          <mat-card-content class="num mature-value">
-            <p>{{ maturecount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-    </div> -->
     <app-cards
       [cardsData]="cardsData"
       (handleCheckAcount)="ondisplaySpecificAcount($event)">

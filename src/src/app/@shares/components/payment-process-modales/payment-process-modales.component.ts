@@ -153,7 +153,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       telephone: this.paymentNumber,
       name: fullName,
       pname: fullName,
-      montant: this.premiumTotalPayer,
+      montant: "100",
       currency: "XOF",
       numcommande: response.orderID,
       productType: 2,

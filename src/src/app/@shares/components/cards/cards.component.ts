@@ -7,7 +7,7 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
   styleUrls: ["./cards.component.scss"],
 })
 export class CardsComponent {
-  @Input() cardsData: { label: string; value: number; type: string };
+  @Input() cardsData: { label: string; value: number; type: string }[];
   @Output() handleCheckAcount = new EventEmitter<{ acoutSelected: string }>();
 
   ondisplaySpecificAcount(value: string) {
