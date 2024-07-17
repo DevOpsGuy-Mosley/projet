@@ -34,7 +34,7 @@ export class ChapChapContractsComponent implements OnInit {
   ];
   filterFields = ["firstname", "lastname", "phone", "productModel"];
   clickableFields = ["Consult_policy", "sharee", "status"];
-
+  sortField = "id";
   policies: any[];
 
   constructor(
@@ -46,6 +46,10 @@ export class ChapChapContractsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.getChapChapPolicy();
+  }
+
+  getChapChapPolicy() {
     this.policiesService.getChapChapPolicy().subscribe((data) => {
       console.log("data", data.data);
       this.policies = data.data;
@@ -64,11 +68,12 @@ export class ChapChapContractsComponent implements OnInit {
     this.isChecked = isChecked;
     console.log("table", table);
     console.log("is isChecked", this.isChecked);
+    this.getChapChapPolicy();
   }
 
   fnInputSerach(event: Event) {
-    const value = (event.target as HTMLTextAreaElement).value;
-    console.log("values", value);
+    console.log("fnInputSerach event", event);
+    this.getChapChapPolicy();
   }
 
   onFieldClick(event: any): void {

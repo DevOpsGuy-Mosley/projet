@@ -55,7 +55,10 @@
         [clickableFields]="clickableFields"
         [filterFields]="filterFields"
         [rowsSize]="25"
-        (fieldClick)="onFieldClick($event)">
+        [sortField]="sortField"
+        (fieldClick)="onFieldClick($event)"
+        (checkShowall)="fnCheckShowall($event)"
+        (inputSerach)="fnInputSerach($event)">
       </app-tables>
     </div>
   </form>

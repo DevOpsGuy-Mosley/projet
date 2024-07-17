@@ -1,5 +1,7 @@
 import { TranslationService } from "&app/@core/utils";
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { FormBuilder, FormGroup } from "@angular/forms";
+import { Table } from "primeng/table";
 
 interface Column {
   field: string;
@@ -17,8 +19,16 @@ export class TablesComponent implements OnInit {
   @Input() filterFields: string[];
   @Input() rowsSize: number;
   @Input() clickableFields: string[];
-
+  @Input() sortField: string;
   @Output() fieldClick = new EventEmitter<{ item: any; field: string }>();
+  @Output() checkShowall = new EventEmitter<boolean>();
+  @Output() inputSerach = new EventEmitter<boolean>();
+
+  searchinput = "";
+  isChecked = true;
+  searchContractForms: FormGroup = this.formBuilder.group({
+    searchFormControl: [""],
+  });
 
   filterOptions: {
     label: string;
@@ -47,7 +57,10 @@ export class TablesComponent implements OnInit {
     { label: "APPLY", value: "button" },
   ];
 
-  constructor(private translationService: TranslationService) {
+  constructor(
+    private translationService: TranslationService,
+    private formBuilder: FormBuilder,
+  ) {
     this.translationService.handleTranslation();
   }
 
@@ -76,12 +89,6 @@ export class TablesComponent implements OnInit {
                 label: valueTranslate,
                 value: optionValues.value,
               });
-            } else if (optionValues.label === "ADD_CONDITION") {
-              this.buttons["addCondition"] = valueTranslate;
-            } else if (optionValues.label === "CLEAR") {
-              this.buttons["clear"] = valueTranslate;
-            } else if (optionValues.label === "APPLY") {
-              this.buttons["apply"] = valueTranslate;
             } else {
               this.filterOptions.push({
                 label: valueTranslate,
@@ -91,5 +98,27 @@ export class TablesComponent implements OnInit {
           });
       },
     );
+  }
+
+  onClickInputSerach() {
+    this.isChecked = false;
+  }
+
+  fnInputSerach(event: Event) {
+    const value = (event.target as HTMLTextAreaElement).value;
+    if (value.length > 0) {
+      this.searchinput = value;
+      this.inputSerach.emit(true);
+    }
+  }
+
+  fnCheckShowall(checked: boolean, table: Table) {
+    this.isChecked = checked;
+    if (checked) {
+      table.reset();
+      table._sortField = this.sortField;
+      table._sortOrder = -1;
+      this.checkShowall.emit(true);
+    }
   }
 }
