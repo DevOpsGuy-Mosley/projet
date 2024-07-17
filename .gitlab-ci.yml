@@ -1,21 +1,32 @@
+default:
+  cache:
+    - &cache
+      key: ${CI_COMMIT_REF_NAME}
+      paths:
+        - /usr/src/app
+      policy: pull
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+
 stages:
-  - analysis
   - build
+  - test
+  - analysis
   - deploy
 
 variables:
-    CI_REGISTRY: harbor.box.africa/azci
-    CI_REGISTRY_USER: admin
-    CI_REGISTRY_PASSWORD: Harbor12345
+    APP_NAME: azci
+    CI_REGISTRY: ${HARBOR_HOST}/${APP_NAME}
     environment: integration
     APP_PORT: 9095
-    APP_NAME: azci
     APP_DOMAINE: azci-web-portal-agent-front-end.box.africa
     REPLICAS: 1
 
 init:
   stage: .pre
-  image: alpine
+  image: harbor.box.africa/docker-registry/alpine
   script:
     - CI_PROJECT_PATH_SLUG=$(echo $CI_PROJECT_PATH_SLUG | sed 's/box-africa-//')
     - CI_REGISTRY_IMAGE=$CI_REGISTRY/$(echo $CI_PROJECT_PATH/dev | sed 's/box-africa\/azci\///')
@@ -25,6 +36,26 @@ init:
     paths:
       - ci_project_path_slug.txt
       - ci_registry_image.txt
+  interruptible: true 
+
+build:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.14.0-debug
+    entrypoint: [""]
+  before_script:
+    - CI_REGISTRY_IMAGE=$(cat ci_registry_image.txt)
+    - echo "{\"auths\":{\"${HARBOR_HOST}\":{\"auth\":\"$(echo -n ${HARBOR_USERNAME}:${HARBOR_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
+  script:
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/docker/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}"
+      --skip-tls-verify
+  needs:
+    - job: init
+  interruptible: true 
+
 
 sonarqube:
   stage: analysis
@@ -41,30 +72,10 @@ sonarqube:
     - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.sourceEncoding=utf-8 -Dsonar.projectKey=${CI_PROJECT_PATH_SLUG}
   allow_failure: true
 
-build:
-  stage: build
-  image:
-    name: gcr.io/kaniko-project/executor:v1.14.0-debug
-    entrypoint: [""]
-  before_script:
-    - CI_REGISTRY_IMAGE=$(cat ci_registry_image.txt)
-    - echo "{\"auths\":{\"${HARBOR_HOST}\":{\"auth\":\"$(echo -n ${HARBOR_USERNAME}:${HARBOR_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
-  script:
-    - if [ "$CI_COMMIT_BRANCH" == "dev" ]; then CAN_PUSH=""; else CAN_PUSH="--no-push"; fi
-    - /kaniko/executor
-      --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/docker/Dockerfile"
-      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}"
-      --skip-tls-verify
-      ${CAN_PUSH}
-  needs:
-    - job: init
 
 deploy:
   stage: deploy
-  image: registry.gitlab.com/robconnolly/docker-ansible:latest
-  before_script:
-    - apt update -yqq ; apt-get install gettext-base git curl  -yqq
+  image: harbor.box.africa/gitlab-registry/robconnolly/docker-ansible:latest
   script:
     - CI_REGISTRY_IMAGE=$(cat ci_registry_image.txt)
     - CI_PROJECT_PATH_SLUG=$(cat ci_project_path_slug.txt)
@@ -78,3 +89,4 @@ deploy:
   needs:
     - job: init
     - job: build
+  interruptible: true         
