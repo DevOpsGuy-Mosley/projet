@@ -1,4 +1,11 @@
 import { TranslationService } from "&app/@core/utils";
+import {
+  CARDS_DATA,
+  CLICKABLE_FIELDS,
+  COLUNMS,
+  FILTER_FIELDS,
+  SORT_FIELD,
+} from "&app/@shares/constants/policies";
 import { PoliciesService } from "&app/agent-modules/services/chap-chap/policies/policies.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
@@ -21,20 +28,12 @@ export class ChapChapContractsComponent implements OnInit {
   maturecount = 0;
   searchinput = "";
 
-  colunms = [
-    { field: "contractNumber", header: "pol_no", columnFilter: true },
-    { field: "firstname", header: "cust_name", columnFilter: true },
-    { field: "birthdate", header: "d_o_b", columnFilter: false },
-    { field: "phone", header: "ph_no", columnFilter: true },
-    { field: "productModel", header: "products_list", columnFilter: false },
-    { field: "dateOfEffect", header: "pol_init", columnFilter: true },
-    { field: "Consult_policy", header: "view_pol", columnFilter: false },
-    { field: "sharee", header: "sharee", columnFilter: false },
-    { field: "status", header: "status", columnFilter: false },
-  ];
-  filterFields = ["firstname", "lastname", "phone", "productModel"];
-  clickableFields = ["Consult_policy", "sharee", "status"];
-  sortField = "id";
+  cardsData = CARDS_DATA;
+  colunms = COLUNMS;
+  filterFields = FILTER_FIELDS;
+  clickableFields = CLICKABLE_FIELDS;
+  sortField = SORT_FIELD;
+
   policies: any[];
 
   constructor(
@@ -45,7 +44,7 @@ export class ChapChapContractsComponent implements OnInit {
     this.translationService.handleTranslation();
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getChapChapPolicy();
   }
 
@@ -56,7 +55,7 @@ export class ChapChapContractsComponent implements OnInit {
     });
   }
 
-  ondisplaySpecificAcount(policyStatus: string) {
+  ondisplaySpecificAcount(policyStatus: { acoutSelected: string }) {
     console.log("policyStatus", policyStatus);
   }
 

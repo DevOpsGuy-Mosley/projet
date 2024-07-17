@@ -1,5 +1,11 @@
 import { TranslationService } from "&app/@core/utils";
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { Table } from "primeng/table";
 
@@ -13,7 +19,7 @@ interface Column {
   templateUrl: "./tables.component.html",
   styleUrls: ["./tables.component.scss"],
 })
-export class TablesComponent implements OnInit {
+export class TablesComponent implements AfterViewInit {
   @Input() colunms: Column[];
   @Input() data: any[];
   @Input() filterFields: string[];
@@ -63,8 +69,7 @@ export class TablesComponent implements OnInit {
   ) {
     this.translationService.handleTranslation();
   }
-
-  ngOnInit(): void {
+  ngAfterViewInit() {
     this.updateFilterOptions();
   }
 

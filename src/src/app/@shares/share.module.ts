@@ -67,6 +67,7 @@ import { PaymentRetrocommissionViewComponent } from "./components/payment-retroc
 import { TablesComponent } from "./components/tables/tables.component";
 import { DropdownModule } from "primeng/dropdown";
 import { InputTextModule } from "primeng/inputtext";
+import { CardsComponent } from "./components/cards/cards.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -151,6 +152,7 @@ const COMPONENTS_MODULES = [
   PaymentContractGenerationViewComponent,
   PaymentRetrocommissionViewComponent,
   TablesComponent,
+  CardsComponent,
 ];
 
 @NgModule({
