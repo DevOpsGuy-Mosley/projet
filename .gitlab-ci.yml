@@ -84,8 +84,6 @@ deploy:
     - envsubst < templates/front-end.yaml > templates/front-end-deploy.yaml
     - rm -rf templates/front-end.yaml 
     - ansible-playbook deploy.yml -u deploy --private-key=id_rsa --ssh-extra-args='-o StrictHostKeyChecking=no' -i 40.40.40.10,
-  only:
-    - dev
   needs:
     - job: init
     - job: build
