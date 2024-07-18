@@ -56,7 +56,6 @@ build:
     - job: init
   interruptible: true 
 
-
 sonarqube:
   stage: analysis
   image: 
