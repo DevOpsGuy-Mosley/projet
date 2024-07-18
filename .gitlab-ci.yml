@@ -25,7 +25,7 @@ variables:
   NG_WORKSPACE_DIR: .
 
   # Default Docker image for ANGULAR CLI (can be overridden)
-  NG_CLI_IMAGE: "registry.hub.docker.com/trion/ng-cli-karma:latest"
+  NG_CLI_IMAGE: "node:16.10.0-alpine"
 
   # Angular lint
   NG_LINT_ARGS: "lint"
