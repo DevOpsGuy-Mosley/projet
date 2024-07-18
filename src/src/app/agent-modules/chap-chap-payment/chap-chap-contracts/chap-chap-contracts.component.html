@@ -1,23 +1,20 @@
 <div class="chap-chap-contract-body">
-  <form class="form-group" [formGroup]="searchContractForms">
-    <app-cards
-      [cardsData]="cardsData"
-      (handleCheckAcount)="ondisplaySpecificAcount($event)">
-    </app-cards>
-    <div style="margin-top: 15px"></div>
+  <app-cards
+    [cardsData]="cardsData"
+    (handleCheckAcount)="ondisplaySpecificAcount($event)">
+  </app-cards>
 
-    <div class="col-lg-12 table-container">
-      <app-tables
-        [colunms]="colunms"
-        [data]="policies"
-        [clickableFields]="clickableFields"
-        [filterFields]="filterFields"
-        [rowsSize]="25"
-        [sortField]="sortField"
-        (fieldClick)="onFieldClick($event)"
-        (checkShowall)="fnCheckShowall($event)"
-        (inputSerach)="fnInputSerach($event)">
-      </app-tables>
-    </div>
-  </form>
+  <div class="col-lg-12 table-container">
+    <app-tables
+      [colunms]="colunms"
+      [data]="policies"
+      [clickableFields]="clickableFields"
+      [filterFields]="filterFields"
+      [rowsSize]="25"
+      [sortField]="sortField"
+      (fieldClick)="onFieldClick($event)"
+      (checkShowall)="fnCheckShowall($event)"
+      (inputSerach)="fnInputSerach($event)">
+    </app-tables>
+  </div>
 </div>

@@ -76,7 +76,31 @@
               isClickableField(col.field) && onFieldClick(rowData, col.field)
             ">
             <span class="p-column-title">{{ col.header | translate }}</span>
-            <span class="p-column-item">
+            <span
+              class="p-column-item status-content"
+              *ngIf="col.field === 'status'"
+              [ngClass]="getStatusClass(rowData[col.field])">
+              {{
+                (getStatusClass(rowData[col.field]) | translate) ?? col.field
+                  | translate
+              }}</span
+            >
+            <span
+              class="p-column-item status-content"
+              *ngIf="col.field === 'uploadbtn'">
+              <button
+                class="upload-btn"
+                type="button"
+                mat-flat-button
+                (click)="onFieldClick(rowData, col.field)">
+                <mat-icon style="font-size: 24px; color: #017d8c">
+                  get_app
+                </mat-icon>
+              </button>
+            </span>
+            <span
+              class="p-column-item"
+              *ngIf="col.field !== 'status' && col.field !== 'uploadbtn'">
               {{ rowData[col.field] ?? col.field | translate }}</span
             >
           </td>

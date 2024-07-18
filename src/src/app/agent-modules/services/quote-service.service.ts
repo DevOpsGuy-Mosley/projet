@@ -74,17 +74,54 @@ export class QuoteServiceService {
     ],
   };
 
+  paidQuotesByAgentInitialValue = {
+    quoteDetails: [
+      {
+        createdDate: "",
+        customerID: 0,
+        customerName: "",
+        expirationDate: "",
+        guaranteedCapital: "",
+        orderId: "",
+        productCode: 0,
+        productName: "",
+        quoteID: 0,
+        quoteNumber: "",
+        status: "",
+      },
+    ],
+    apiStatus: false,
+    apiErrorDtls: {
+      actualError: "",
+      errorrCode: 0,
+      errorrMessage: "",
+      errorrTitle: "",
+    },
+    totalquoteCount: 0,
+    activequoteCount: 0,
+    expiredquoteCount: 0,
+    expiringquoteCount: 0,
+    convertedquoteCount: 0,
+  };
+
   newEmail: string;
 
   agentQuotesSuject = new BehaviorSubject<QuoteDetailsResp>(this.defaultData);
   agentQuotes$: Observable<QuoteDetailsResp> =
     this.agentQuotesSuject.asObservable();
 
+  paidQuotesByAgentSuject = new BehaviorSubject<PaidQuoteDetailsResp>(
+    this.paidQuotesByAgentInitialValue,
+  );
+  paidQuotesByAgent$: Observable<PaidQuoteDetailsResp> =
+    this.paidQuotesByAgentSuject.asObservable();
+
   constructor(
     private http: HttpClient,
     private apiService: ApiService,
   ) {
     this.getAgentQuotes().subscribe();
+    this.getPaidQuotesByAgent().subscribe();
   }
 
   getAgentQuotes(): Observable<AgentQuotes> {
@@ -214,7 +251,18 @@ export class QuoteServiceService {
   getPaidQuotesByAgent() {
     return this.apiService
       ._get<PaidQuoteDetailsResp>(`${this.quoteEndpoint}/GetPaidQuotesByAgent`)
-      .pipe(map((responses) => responses));
+      .pipe(
+        map((responses) => responses),
+        tap((paidQuotesByAgent) =>
+          this.paidQuotesByAgentSuject.next(paidQuotesByAgent),
+        ),
+      );
+  }
+
+  getPaidQuotesByStore(): Observable<PaidQuoteDetailsResp> {
+    return this.paidQuotesByAgent$.pipe(
+      map((paidQuotesByAgent) => paidQuotesByAgent),
+    );
   }
 
   get newSimulationEmail() {

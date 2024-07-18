@@ -32,3 +32,9 @@ export enum DateTypeFormat {
   FR = "fr",
   EN = "en",
 }
+
+export interface HeadingCardData {
+  label: string;
+  value: number;
+  type: string;
+}

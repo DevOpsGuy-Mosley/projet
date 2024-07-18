@@ -16,120 +16,16 @@
 </div>
 
 <div style="margin-top: 15px"></div>
-<div
-  class="row m-0"
-  style="
-    background-color: transparent;
-    padding-left: 2.5em;
-    padding-right: 1em;
-  ">
-  <div class="col-lg-12">
-    <p-table
-      styleClass="p-datatable-customers"
-      [rows]="10"
-      [value]="quoteDetails"
-      [autoLayout]="true"
-      [paginator]="true">
-      <ng-template pTemplate="header">
-        <tr class="head">
-          <th class="sr">{{ "srno" | translate }}</th>
-
-          <th pSortableColumn="quoteNumber">
-            {{ "quote_number" | translate }}<p-sortIcon field=""></p-sortIcon>
-            <p-columnFilter
-              type="text"
-              field="quoteNumber"
-              display="menu"></p-columnFilter>
-          </th>
-          <th style="width: 15%" pSortableColumn="customerName">
-            {{ "name" | translate }}<p-sortIcon field=""></p-sortIcon>
-            <p-columnFilter
-              type="text"
-              field="customerName"
-              display="menu"></p-columnFilter>
-          </th>
-          <th pSortableColumn="birthDate">
-            {{ "d_o_b" | translate }}<p-sortIcon field=""></p-sortIcon>
-            <p-columnFilter
-              type="text"
-              field="birthDate"
-              display="menu"></p-columnFilter>
-          </th>
-          <th style="width: 11%" pSortableColumn="policy">
-            {{ "policy" | translate }}<p-sortIcon field=""></p-sortIcon>
-            <p-columnFilter
-              type="text"
-              field="policy"
-              display="menu"></p-columnFilter>
-          </th>
-          <th style="width: 11%" pSortableColumn="startDate">
-            {{ "pol_start_date" | translate }}<p-sortIcon field=""></p-sortIcon>
-            <p-columnFilter
-              type="text"
-              field="startDate"
-              display="menu"></p-columnFilter>
-          </th>
-          <th style="width: 11%" pSortableColumn="expirationDate">
-            {{ "expiration_date" | translate
-            }}<p-sortIcon field=""></p-sortIcon>
-            <p-columnFilter
-              type="text"
-              field="expirationDate"
-              display="menu"></p-columnFilter>
-          </th>
-          <th pSortableColumn="email">
-            {{ "email" | translate }}<p-sortIcon field=""></p-sortIcon>
-            <p-columnFilter
-              type="text"
-              field="email"
-              display="menu"></p-columnFilter>
-          </th>
-          <th>
-            {{ "download_doc" | translate }}
-          </th>
-          <!-- <th>{{ "share_doc" | translate }}</th> -->
-        </tr>
-      </ng-template>
-
-      <ng-template pTemplate="body" let-rowIndex="rowIndex" let-quoteDetail>
-        <tr>
-          <td>
-            <span>{{ rowIndex + 1 }}</span>
-          </td>
-          <td>
-            <span>{{ quoteDetail?.quoteNumber }}</span>
-          </td>
-          <td>
-            <span>{{ quoteDetail.customerName }}</span>
-          </td>
-          <td>
-            <span>{{ quoteDetail?.birthDate }}</span>
-          </td>
-          <td>
-            <span> {{ quoteDetail.productName }}</span>
-          </td>
-          <td>
-            <span> {{ quoteDetail.createdDate }}</span>
-          </td>
-          <td>
-            <span> {{ quoteDetail.expirationDate }}</span>
-          </td>
-          <td>
-            <span>{{ quoteDetail?.emailID }}</span>
-          </td>
-          <td>
-            <button
-              class="col-md-3 uploadbtn"
-              type="button"
-              mat-flat-button
-              (click)="downloadDoc(quoteDetail)">
-              <mat-icon style="font-size: 24px; color: #017d8c"
-                >get_app</mat-icon
-              >
-            </button>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </div>
+<div class="col-lg-12 table-container">
+  <app-tables
+    [colunms]="colunms"
+    [data]="quoteDetails"
+    [clickableFields]="clickableFields"
+    [filterFields]="filterFields"
+    [rowsSize]="25"
+    [sortField]="sortField"
+    (fieldClick)="handleFieldClick($event)"
+    (checkShowall)="fnCheckShowall($event)"
+    (inputSerach)="fnInputSerach($event)">
+  </app-tables>
 </div>

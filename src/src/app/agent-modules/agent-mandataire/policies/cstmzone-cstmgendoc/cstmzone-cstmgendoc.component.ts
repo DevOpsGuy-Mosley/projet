@@ -1,5 +1,11 @@
 import { getSubscriptionProductType } from "&app/@core/utils/get-subscription-product-type";
 import {
+  CUSTOMER_DOC_COLUNMS,
+  CUSTOMER_DOC_FILTER_FIELDS,
+  CUSTOMER_DOC_CLICKABLE_FIELDS,
+  CUSTOMER_DOC_SORT_FIELD,
+} from "&app/@shares/constants/policies";
+import {
   CustomerDocumentsResp,
   PaidQuotesByAgentDetails,
 } from "&app/agent-modules/models";
@@ -15,6 +21,12 @@ import { Component, OnInit } from "@angular/core";
 export class CstmzoneCstmgendocComponent implements OnInit {
   quoteDetails: PaidQuotesByAgentDetails[];
 
+  colunms = CUSTOMER_DOC_COLUNMS;
+  filterFields = CUSTOMER_DOC_FILTER_FIELDS;
+  clickableFields = CUSTOMER_DOC_CLICKABLE_FIELDS;
+  sortField = CUSTOMER_DOC_SORT_FIELD;
+  policyDetailsToTable: any;
+
   constructor(
     private customerServiceService: CustomerServiceService,
     private quoteServiceService: QuoteServiceService,
@@ -28,6 +40,20 @@ export class CstmzoneCstmgendocComponent implements OnInit {
     this.quoteServiceService.getPaidQuotesByAgent().subscribe((data) => {
       this.quoteDetails = data.quoteDetails;
     });
+  }
+
+  getPaidQuotesByStore() {
+    this.quoteServiceService.getPaidQuotesByStore().subscribe((data) => {
+      this.quoteDetails = data.quoteDetails;
+    });
+  }
+  handleFieldClick(policySelected: {
+    item: PaidQuotesByAgentDetails;
+    field: string;
+  }) {
+    if (policySelected.field === "uploadbtn") {
+      this.downloadDoc(policySelected.item);
+    }
   }
 
   downloadDoc(quoteDetail: { orderId: string; productCode: number }) {
@@ -65,5 +91,19 @@ export class CstmzoneCstmgendocComponent implements OnInit {
       int8Array[i] = byteString.charCodeAt(i);
     }
     return new Blob([arrayBuffer], { type: "application/octet-stream" });
+  }
+
+  fnInputSerach(isSearch: boolean) {
+    if (isSearch) {
+      this.getPaidQuotesByStore();
+    }
+  }
+
+  fnCheckShowall(isChecked: boolean) {
+    if (isChecked) {
+      this.getPaidQuotesByStore();
+    } else {
+      this.quoteDetails = [];
+    }
   }
 }

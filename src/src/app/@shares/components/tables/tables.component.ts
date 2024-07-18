@@ -1,4 +1,5 @@
 import { TranslationService } from "&app/@core/utils";
+import { handleStatus } from "&app/@core/utils/handleSatus";
 import {
   AfterViewInit,
   Component,
@@ -73,7 +74,7 @@ export class TablesComponent implements AfterViewInit {
     this.updateFilterOptions();
   }
 
-  onFieldClick(item: any, field: string): void {
+  onFieldClick(item: unknown, field: string): void {
     this.fieldClick.emit({ item, field });
   }
 
@@ -125,5 +126,10 @@ export class TablesComponent implements AfterViewInit {
       table._sortOrder = -1;
       this.checkShowall.emit(true);
     }
+  }
+
+  getStatusClass(status: string) {
+    const { statusClassValue } = handleStatus(status);
+    return statusClassValue;
   }
 }

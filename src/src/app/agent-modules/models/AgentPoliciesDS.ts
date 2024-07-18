@@ -25,7 +25,7 @@ export interface PolicyDetails {
   customer: CustomerDetails;
   dateEndEffect: string | Date;
   dateOfEffect: string | Date;
-  expiration: Date;
+  expiration: string | Date;
   formula: string;
   id: number;
   email: string;
@@ -405,4 +405,28 @@ export enum SubscriptionProductType {
   SaveAPA = 7,
   PunctualPayThirdParty = 8,
   PunctualPayMyContract = 9,
+}
+
+export enum PolicyStatusEnum {
+  ACTIF = "CONTRAT ACTIF",
+  RENEWALS = "NEXT RENEWALS",
+  UNDERWRITTEN = "CONTRAT UNDERWRITTEN",
+}
+
+export interface PolicyDetailsToTableData {
+  id: number;
+  contractNumber: string;
+  dateOfEffect: string;
+  idDiapazon: string;
+  dateEndEffect: string;
+  productModelCode: number;
+  nonLifeProduct: boolean;
+  status: string;
+  expiration: string;
+  productModel: string;
+  firstname: string;
+  lastname: string;
+  birthdate: string;
+  phone: string;
+  email: string;
 }

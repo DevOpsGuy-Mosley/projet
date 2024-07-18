@@ -1,4 +1,5 @@
 import { cardDynamicClass } from "&app/@core/utils/card-dynamic-class";
+import { HeadingCardData } from "&app/@shares";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 @Component({
@@ -7,11 +8,11 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
   styleUrls: ["./cards.component.scss"],
 })
 export class CardsComponent {
-  @Input() cardsData: { label: string; value: number; type: string }[];
-  @Output() handleCheckAcount = new EventEmitter<{ acoutSelected: string }>();
+  @Input() cardsData: HeadingCardData[];
+  @Output() handleCheckAcount = new EventEmitter<string>();
 
   ondisplaySpecificAcount(value: string) {
-    this.handleCheckAcount.emit({ acoutSelected: value });
+    this.handleCheckAcount.emit(value);
   }
 
   getCardDynamicClass(status: string) {
