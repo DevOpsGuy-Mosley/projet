@@ -8,7 +8,7 @@ metadata:
     component: ${CI_PROJECT_PATH_SLUG}
     component_version: ${CI_COMMIT_BRANCH}
     environment: ${environment}
-    namespace: ${environment}
+  namespace: ${environment}
 spec:
   replicas: ${REPLICAS}
   selector:
@@ -51,7 +51,7 @@ metadata:
     component: ${CI_PROJECT_PATH_SLUG}
     component_version: ${CI_COMMIT_BRANCH}
     environment: ${environment}
-    namespace: ${environment}
+  namespace: ${environment}
 spec:
   ports:
     - port: ${APP_PORT}
