@@ -7,7 +7,7 @@ RUN npm install --prefer-offline && \
     npm run build:staging
 
 
-FROM nginx:1.23.2-alpine
+FROM nginx
 
 WORKDIR /usr/share/nginx/html
 
