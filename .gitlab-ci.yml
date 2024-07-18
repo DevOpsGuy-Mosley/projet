@@ -244,6 +244,7 @@ ng-build:
   stage: build
   image: $NG_CLI_IMAGE
   script:
+    - npm install --prefer-offline
     - cd src
     - *ng-cli-scripts
     - run_ng_build_for_libraries
