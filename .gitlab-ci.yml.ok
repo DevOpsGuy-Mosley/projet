@@ -1,0 +1,89 @@
+default:
+  cache:
+    - &cache
+      key: ${CI_COMMIT_REF_NAME}
+      paths:
+        - /usr/src/app
+      policy: pull
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+
+stages:
+  - build
+  - test
+  - analysis
+  - deploy
+
+variables:
+    APP_NAME: azci
+    CI_REGISTRY: ${HARBOR_HOST}/${APP_NAME}
+    environment: integration
+    APP_PORT: 9095
+    APP_DOMAINE: azci-web-portal-agent-front-end.box.africa
+    REPLICAS: 1
+
+init:
+  stage: .pre
+  image: harbor.box.africa/docker-registry/alpine
+  script:
+    - CI_PROJECT_PATH_SLUG=$(echo $CI_PROJECT_PATH_SLUG | sed 's/box-africa-//')
+    - CI_REGISTRY_IMAGE=$CI_REGISTRY/$(echo $CI_PROJECT_PATH/dev | sed 's/box-africa\/azci\///')
+    - echo "$CI_PROJECT_PATH_SLUG" > ci_project_path_slug.txt
+    - echo "$CI_REGISTRY_IMAGE" > ci_registry_image.txt
+  artifacts:
+    paths:
+      - ci_project_path_slug.txt
+      - ci_registry_image.txt
+  interruptible: true 
+
+build:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.14.0-debug
+    entrypoint: [""]
+  before_script:
+    - CI_REGISTRY_IMAGE=$(cat ci_registry_image.txt)
+    - echo "{\"auths\":{\"${HARBOR_HOST}\":{\"auth\":\"$(echo -n ${HARBOR_USERNAME}:${HARBOR_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
+  script:
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/docker/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}"
+      --skip-tls-verify
+  needs:
+    - job: init
+  interruptible: true 
+
+sonarqube:
+  stage: analysis
+  image: 
+    name: sonarsource/sonar-scanner-cli:latest
+    entrypoint: [""]
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    GIT_DEPTH: "0"
+    SONAR_HOST_URL: http://sonar.box.africa
+    SONAR_TOKEN: squ_c799c99302b753a82c9bd9ad16b9e16b351d9c6a
+    SONAR_SOURCES: ./src
+  script: 
+    - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.sourceEncoding=utf-8 -Dsonar.projectKey=${CI_PROJECT_PATH_SLUG}
+  allow_failure: true
+
+
+deploy:
+  stage: deploy
+  image: harbor.box.africa/gitlab-registry/robconnolly/docker-ansible:latest
+  script:
+    - CI_REGISTRY_IMAGE=$(cat ci_registry_image.txt)
+    - CI_PROJECT_PATH_SLUG=$(cat ci_project_path_slug.txt)
+    - cd ansible
+    - chmod 600 id_rsa
+    - envsubst < templates/front-end.yaml > templates/front-end-deploy.yaml
+    - rm -rf templates/front-end.yaml 
+    - ansible-playbook deploy.yml -u deploy --private-key=id_rsa --ssh-extra-args='-o StrictHostKeyChecking=no' -i 40.40.40.10,
+  needs:
+    - job: init
+    - job: build
+  interruptible: true         
