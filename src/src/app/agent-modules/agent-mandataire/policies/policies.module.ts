@@ -58,6 +58,7 @@ import { PolicyValidateOtpPopupComponent } from "./policy-validate-otp-popup/pol
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
+import { SharedModule } from "../../../@shares/share.module";
 
 @NgModule({
   declarations: [
@@ -130,6 +131,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
         deps: [HttpClient],
       },
     }),
+    SharedModule,
   ],
   providers: [TranslationService, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
 })

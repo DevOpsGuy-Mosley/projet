@@ -1,11 +1,13 @@
+import { PolicyStatusEnum } from "&app/agent-modules/models";
+
 export const CARDS_DATA = [
   {
     label: "act_pol",
     value: 0,
-    type: "CONTRAT_ACTIF",
+    type: PolicyStatusEnum.ACTIF,
   },
-  { label: "near_renew", value: 0, type: "NEXT_RENEWALS" },
-  { label: "mature_pol", value: 0, type: "CONTRAT_UNDERWRITTEN" },
+  { label: "near_renew", value: 0, type: PolicyStatusEnum.RENEWALS },
+  { label: "mature_pol", value: 0, type: PolicyStatusEnum.UNDERWRITTEN },
 ];
 
 export const COLUNMS = [
@@ -22,3 +24,27 @@ export const COLUNMS = [
 export const FILTER_FIELDS = ["firstname", "lastname", "phone", "productModel"];
 export const CLICKABLE_FIELDS = ["Consult_policy", "sharee", "status"];
 export const SORT_FIELD = "id";
+
+export const CUSTOMER_DOC_COLUNMS = [
+  { field: "quoteNumber", header: "quote_number", columnFilter: true },
+  { field: "customerName", header: "name", columnFilter: true },
+  { field: "birthDate", header: "d_o_b", columnFilter: true },
+  { field: "policy", header: "policy", columnFilter: true },
+  { field: "createdDate", header: "pol_start_date", columnFilter: true },
+  { field: "expirationDate", header: "expiration_date", columnFilter: true },
+  { field: "emailID", header: "email", columnFilter: true },
+  { field: "uploadbtn", header: "download_doc", columnFilter: false },
+  { field: "status", header: "status", columnFilter: false },
+];
+
+export const CUSTOMER_DOC_FILTER_FIELDS = [
+  "quoteNumber",
+  "customerName",
+  "birthDate",
+  "policy",
+  "startDate",
+  "expirationDate",
+  "email",
+];
+export const CUSTOMER_DOC_CLICKABLE_FIELDS = ["uploadbtn"];
+export const CUSTOMER_DOC_SORT_FIELD = "quoteID";

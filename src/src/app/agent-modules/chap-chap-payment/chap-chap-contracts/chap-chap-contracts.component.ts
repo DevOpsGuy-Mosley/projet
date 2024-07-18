@@ -9,7 +9,6 @@ import {
 import { PoliciesService } from "&app/agent-modules/services/chap-chap/policies/policies.service";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
-import { Table } from "primeng/table";
 
 @Component({
   selector: "app-chap-chap-contracts",
@@ -55,7 +54,7 @@ export class ChapChapContractsComponent implements OnInit {
     });
   }
 
-  ondisplaySpecificAcount(policyStatus: { acoutSelected: string }) {
+  ondisplaySpecificAcount(policyStatus: string) {
     console.log("policyStatus", policyStatus);
   }
 

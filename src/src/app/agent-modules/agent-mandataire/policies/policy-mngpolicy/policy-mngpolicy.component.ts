@@ -10,8 +10,10 @@ import {
   LifeNonlife,
   OperationEntity,
   PolicyDetails,
+  PolicyDetailsToTableData,
   PolicyotpGenerateReq,
   Policystatus,
+  PolicyStatusEnum,
   ProductModel,
   ProductType,
   ProfilePolicyReq,
@@ -20,13 +22,18 @@ import {
 import { PolicyMngpolicyShareComponent } from "../policy-mngpolicy-share/policy-mngpolicy-share.component";
 
 import { AgentpoliciesServiceService } from "../../../services/agentpolicies-service.service";
-import { Table } from "primeng/table";
-// import { POLICIES } from "&app/@shares/fakeData/policy-fake";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_PLOLICIES } from "&app/@core/utils";
 import { DatePipe } from "@angular/common";
 import { formatToStandartDate } from "&app/@core/utils/format-date";
+import {
+  CARDS_DATA,
+  COLUNMS,
+  FILTER_FIELDS,
+  CLICKABLE_FIELDS,
+  SORT_FIELD,
+} from "&app/@shares/constants/policies";
 
 @Component({
   selector: "app-policy-mngpolicy",
@@ -90,6 +97,8 @@ export class PolicyMngpolicyComponent implements OnInit {
   };
 
   policyDetailsList: PolicyDetails[] = [];
+  policyDetailsToTable: PolicyDetailsToTableData[] = [];
+
   policyDetails: PolicyDetails = {
     accessoryFees: 0,
     annualPremium: 0,
@@ -139,6 +148,12 @@ export class PolicyMngpolicyComponent implements OnInit {
   myFormCustomerSrch = this.formBuilder.group({
     searchFormControl: new FormControl(""),
   });
+
+  cardsData = CARDS_DATA;
+  colunms = COLUNMS;
+  filterFields = FILTER_FIELDS;
+  clickableFields = CLICKABLE_FIELDS;
+  sortField = SORT_FIELD;
 
   constructor(
     private agentpoliciesservice: AgentpoliciesServiceService,
@@ -202,8 +217,77 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.policyDetailsList = this.policyDetailsList.sort(
       (a, b) => Number(b.id) - Number(a.id),
     );
-
     this.policyDetailsNewList = this.policyDetailsList;
+
+    this.policyDetailsList.forEach((value) => {
+      this.handlePoliciesToTableData(value);
+    });
+
+    this.filterPoliciesDetails();
+  }
+
+  handlePoliciesToTableData(policyDetails: PolicyDetails) {
+    const status =
+      policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
+        ? "act"
+        : policyDetails.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN
+          ? "mature"
+          : PolicyStatusEnum.RENEWALS
+            ? "renew"
+            : "";
+    const newData = {
+      id: policyDetails.id ?? 0,
+      contractNumber: policyDetails.contractNumber ?? "",
+      dateOfEffect: (policyDetails.dateEndEffect as string) ?? "",
+      dateEndEffect: (policyDetails.dateOfEffect as string) ?? "",
+      idDiapazon: policyDetails.customer.idDiapazon,
+      nonLifeProduct: policyDetails.nonLifeProduct,
+      productModelCode: policyDetails.productModel.code,
+      status: status,
+      expiration: (policyDetails.expiration as string) ?? "",
+      productModel: policyDetails.productModel.label ?? "",
+      firstname:
+        `${policyDetails.customer.firstname}  ${policyDetails.customer.lastname}` ??
+        "",
+      lastname: policyDetails.customer.lastname ?? "",
+      birthdate: (policyDetails.customer.birthdate as string) ?? "",
+      phone: policyDetails.customer.phone ?? "",
+      email: policyDetails.email ?? "",
+    };
+
+    this.policyDetailsToTable = [...this.policyDetailsToTable, ...[newData]];
+  }
+
+  filterPoliciesDetails() {
+    const contractActif = this.policyDetailsList.filter(
+      (policy) => policy.policyStatus.label === PolicyStatusEnum.ACTIF,
+    );
+
+    const nextRenewals = this.policyDetailsList.filter(
+      (policy) => policy.policyStatus.label === PolicyStatusEnum.RENEWALS,
+    );
+
+    const contractUnderWritten = this.policyDetailsList.filter(
+      (policy) => policy.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN,
+    );
+
+    this.activecount = contractActif.length;
+    this.renewalcount = nextRenewals.length;
+    this.maturecount = contractUnderWritten.length;
+
+    this.handleCardsData();
+  }
+
+  handleCardsData() {
+    this.cardsData.map((value) => {
+      if (value.type === PolicyStatusEnum.ACTIF) {
+        return (value.value = this.activecount);
+      } else if (value.type === PolicyStatusEnum.RENEWALS) {
+        return (value.value = this.renewalcount);
+      } else if (value.type === PolicyStatusEnum.UNDERWRITTEN) {
+        return (value.value = this.maturecount);
+      }
+    });
   }
 
   ondisplaySpecificAcount(policyStatus: string) {
@@ -224,46 +308,15 @@ export class PolicyMngpolicyComponent implements OnInit {
     });
   }
 
-  viewrouterto(policyDetailsList: {
-    contractNumber: string;
-    nonLifeProduct: boolean;
-    productModel?: { label: string; code: number };
-    customer?: {
-      email: string;
-      idDiapazon: string;
-      firstname: string;
-      phone: string;
-    };
+  handleFieldClick(policySelected: {
+    item: PolicyDetailsToTableData;
+    field: string;
   }) {
-    const { customer, productModel, nonLifeProduct, contractNumber } =
-      policyDetailsList;
-    sessionStorage.setItem("viewdiapazonid", customer.idDiapazon);
-    sessionStorage.setItem("viewemail", customer.email);
-    sessionStorage.setItem("productName", productModel.label);
-    sessionStorage.setItem("productcode", productModel.code.toString());
-    sessionStorage.setItem("phone", customer.phone);
-    sessionStorage.setItem("name", customer.firstname);
-
-    this.agentpoliciesservice.setContractNum(policyDetailsList.contractNumber);
-    this.profilePolicyReq.contractNumber = policyDetailsList.contractNumber;
-    this.profilePolicyReq.customerEmail = customer.email;
-    this.profilePolicyReq.agentemail = this.agentDtls.nameid;
-
-    if (!nonLifeProduct) {
-      this.router.navigate([
-        PATH_PLOLICIES.managePolicyViewLife(contractNumber),
-        { email: customer.email },
-      ]);
-    } else if (productModel.label === "AZ APA") {
-      this.router.navigate([
-        PATH_PLOLICIES.managePolicyViewAPA(contractNumber),
-        { email: customer.email },
-      ]);
-    } else if (productModel.label === "AZ ASSUR AUTO") {
-      this.router.navigate([
-        PATH_PLOLICIES.managePolicyViewAuto(contractNumber),
-        { email: customer.email },
-      ]);
+    console.log("policySelected", policySelected);
+    if (policySelected.field === "Consult_policy") {
+      this.viewrouterto(policySelected.item);
+    } else if (policySelected.field === "sharee") {
+      this.onShare(policySelected.item.contractNumber);
     }
   }
 
@@ -276,6 +329,40 @@ export class PolicyMngpolicyComponent implements OnInit {
     dialogRef.afterClosed().subscribe(() => {
       this.getAgentPolicy();
     });
+  }
+
+  viewrouterto(policyDetailsList: PolicyDetailsToTableData) {
+    sessionStorage.setItem("viewdiapazonid", policyDetailsList.idDiapazon);
+    sessionStorage.setItem("viewemail", policyDetailsList.email);
+    sessionStorage.setItem("productName", policyDetailsList.productModel);
+    sessionStorage.setItem(
+      "productcode",
+      policyDetailsList.productModelCode.toString(),
+    );
+    sessionStorage.setItem("phone", policyDetailsList.phone);
+    sessionStorage.setItem("name", policyDetailsList.firstname);
+
+    this.agentpoliciesservice.setContractNum(policyDetailsList.contractNumber);
+    this.profilePolicyReq.contractNumber = policyDetailsList.contractNumber;
+    this.profilePolicyReq.customerEmail = policyDetailsList.email;
+    this.profilePolicyReq.agentemail = this.agentDtls.nameid;
+
+    if (!policyDetailsList.nonLifeProduct) {
+      this.router.navigate([
+        PATH_PLOLICIES.managePolicyViewLife(policyDetailsList.contractNumber),
+        { email: policyDetailsList.email },
+      ]);
+    } else if (policyDetailsList.productModel === "AZ APA") {
+      this.router.navigate([
+        PATH_PLOLICIES.managePolicyViewAPA(policyDetailsList.contractNumber),
+        { email: policyDetailsList.email },
+      ]);
+    } else if (policyDetailsList.productModel === "AZ ASSUR AUTO") {
+      this.router.navigate([
+        PATH_PLOLICIES.managePolicyViewAuto(policyDetailsList.contractNumber),
+        { email: policyDetailsList.email },
+      ]);
+    }
   }
 
   onClaim(
@@ -333,17 +420,14 @@ export class PolicyMngpolicyComponent implements OnInit {
       });
   }
 
-  fnInputSerach(event: Event) {
-    const value = (event.target as HTMLTextAreaElement).value;
-    if (value.length > 0) {
-      this.searchinput = value;
-      this.datavisibilty = true;
+  fnInputSerach(isSearch: boolean) {
+    if (isSearch) {
       if (this.policyDetailsList.length === 0) {
         this.getAgentPolicyByStore();
       } else {
         this.policyDetailsNewList = this.policyDetailsList;
       }
-    } else if (value.length === 0) {
+    } else if (!isSearch) {
       this.datavisibilty = false;
     }
   }
@@ -352,12 +436,9 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.isChecked = false;
   }
 
-  fnCheckShowall(isChecked: boolean, table: Table) {
+  fnCheckShowall(isChecked: boolean) {
     this.isChecked = isChecked;
     if (isChecked) {
-      table.reset();
-      table._sortField = "id";
-      table._sortOrder = -1;
       this.getAgentPolicyByStore();
     } else {
       this.policyDetailsNewList = [];

@@ -1331,5 +1331,8 @@
   "MATCH_ALL": "Tout correspondre",
   "ADD_CONDITION": "Ajouter une condition",
   "CLEAR": "Effacer",
-  "APPLY": "Appliquer"
+  "APPLY": "Appliquer",
+  "active-status": "Actif",
+  "renew-status": "Renouvellement",
+  "mature-status": "Mûri"
 }

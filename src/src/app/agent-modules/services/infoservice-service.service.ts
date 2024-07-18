@@ -7,7 +7,6 @@ import {
   FaqDetailsRep,
   FaqListParam,
   GetVechDetailsParam,
-  QueriesDetails,
   QueriesDetailsRep,
   QueriesListParam,
   SubmitAPAClaimInfo,

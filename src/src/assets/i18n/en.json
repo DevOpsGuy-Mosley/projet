@@ -1337,5 +1337,8 @@
   "MATCH_ALL": "Match all",
   "ADD_CONDITION": "Add Condition",
   "CLEAR": "Clear",
-  "APPLY": "Apply"
+  "APPLY": "Apply",
+  "active-status": "Actif",
+  "renew-status": "Renewal",
+  "mature-status": "Mature"
 }

@@ -11,7 +11,6 @@ import { DropdownModule } from "primeng/dropdown";
 import { CustomMaterialModule } from "../@shares/modules/custom-material-ui.module";
 import { HeaderbarComponent } from "./headerbar/headerbar.component";
 import { PolicyMngpolicyComponent } from "./agent-mandataire/policies/policy-mngpolicy/policy-mngpolicy.component";
-import { ClaimMngclaimComponent } from "./agent-mandataire/claims/claim-mngclaim/claim-mngclaim.component";
 import { MatExpansionModule } from "@angular/material/expansion";
 import { TableModule } from "primeng/table";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
@@ -19,12 +18,9 @@ import { HttpClient, HttpClientModule } from "@angular/common/http";
 
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
-import { DlgCommonPaymentStatusComponent } from "./agent-mandataire/payments/dlg-common-payment-status/dlg-common-payment-status.component";
-import { DlgCommonPaymentFailerstatusComponent } from "./agent-mandataire/payments/dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
 import { BreadcrumbModule } from "primeng/breadcrumb";
 import { AgentCornerComponent } from "./agent-mandataire/agent-corner/agent-corner.component";
-import { ClaimMngclaimIntApaComponent } from "./agent-mandataire/claims/claim-mngclaim-int-apa/claim-mngclaim-int-apa.component";
-import { ClaimMngclaimIntLifeComponent } from "./agent-mandataire/claims/claim-mngclaim-int-life/claim-mngclaim-int-life.component";
+
 import { HttpLoaderFactory } from "&app/@core/utils";
 import { UserService } from "&app/@core/services/user-service";
 import { CookieService } from "ngx-cookie-service";
