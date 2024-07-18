@@ -225,8 +225,6 @@ variables:
     done
   }
 
-  unscope_variables
-
   # ENDSCRIPT
 
 # init:
