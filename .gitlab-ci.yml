@@ -244,6 +244,7 @@ variables:
 
 ng-build:
   stage: build
+  image: $NG_CLI_IMAGE
   script:
     - cd src
     - *ng-cli-scripts
