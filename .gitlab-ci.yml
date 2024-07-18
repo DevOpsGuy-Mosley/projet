@@ -88,7 +88,6 @@ variables:
     libs=$(node -pe "Object.entries(require('${angular_json}').projects).filter(entry => entry[1].projectType === 'library').map(entry => entry[0]).join(' ')")
     if [ -n "${libs}" ]; then
       for lib in ${libs}; do
-        log_debug "building library ${lib}"
         # shellcheck disable=SC2086
         ng $NG_BUILD_ARGS "${lib}"
       done
@@ -101,7 +100,6 @@ variables:
     apps=$(node -pe "Object.entries(require('${angular_json}').projects).filter(entry => entry[1].projectType === 'application').map(entry => entry[0]).join(' ')")
     if [ -n "${apps}" ]; then
       for app in ${apps}; do
-        log_debug "building application ${app}"
         # shellcheck disable=SC2086
         ng ${NG_BUILD_ARGS} --no-progress "${app}"
       done
