@@ -68,6 +68,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { PaymentContext } from "&app/@core/utils/payment-context";
 import { MatChipsModule } from "@angular/material/chips";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
+import { SharedModule } from "&app/@shares/share.module";
 @NgModule({
   declarations: [
     ManageQuotesComponent,
@@ -136,6 +137,7 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     TableModule,
     MatChipsModule,
     MatTableModule,
+    SharedModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

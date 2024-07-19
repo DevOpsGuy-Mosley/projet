@@ -215,5 +215,7 @@ export enum QuoteStatus {
   PENDING = "0", // en cours
   BUY_WITHOUT_CONTRAT = "1", // payer sans contrat
   BUY_WITH_CONTRAT = "2", // payer avec contrat
-  EXPIRED = " 3",
+  EXPIRED = "3",
+  ALL = "ALL",
+  ACTIVE = "ACTIVE",
 }

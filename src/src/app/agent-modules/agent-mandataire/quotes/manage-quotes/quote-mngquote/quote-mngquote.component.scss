@@ -1,53 +1,53 @@
 .agent-qoutes-container {
   .agent-qoutes-forms {
-    .row {
-      background-color: transparent;
-      justify-content: end;
-      .col-md-2 {
-        .card {
-          font-family: "AllianzNeo-Light";
-          border-radius: 4%;
-          margin-top: 0.5em;
+    // .row {
+    //   background-color: transparent;
+    //   justify-content: end;
+    //   .col-md-2 {
+    //     .card {
+    //       font-family: "AllianzNeo-Light";
+    //       border-radius: 4%;
+    //       margin-top: 0.5em;
 
-          .content {
-            font-size: 14px;
-            font-weight: 700;
-            font-family: "AllianzNeo-Light";
-          }
+    //       .content {
+    //         font-size: 14px;
+    //         font-weight: 700;
+    //         font-family: "AllianzNeo-Light";
+    //       }
 
-          .num {
-            font-size: 25px;
-            font-weight: 700;
-            font-family: "AllianzNeo-Bold";
-          }
+    //       .num {
+    //         font-size: 25px;
+    //         font-weight: 700;
+    //         font-family: "AllianzNeo-Bold";
+    //       }
 
-          .buy-with-contrat {
-            color: #018c596e;
-          }
+    //       .buy-with-contrat {
+    //         color: #018c596e;
+    //       }
 
-          .in-progress {
-            color: #7395ac;
-          }
+    //       .in-progress {
+    //         color: #7395ac;
+    //       }
 
-          .count_total_quotes {
-            color: #017d8c;
-          }
-          .count_converted_quotes {
-            color: #018c0557;
-          }
-          .count_active_quotes {
-            color: rgb(0, 132, 255);
-          }
+    //       .count_total_quotes {
+    //         color: #017d8c;
+    //       }
+    //       .count_converted_quotes {
+    //         color: #018c0557;
+    //       }
+    //       .count_active_quotes {
+    //         color: rgb(0, 132, 255);
+    //       }
 
-          .count_expired_quotes {
-            color: rgb(245 144 36 / 46%);
-          }
-          // .count_expired_quotes {
-          //   color: red;
-          // }
-        }
-      }
-    }
+    //       .count_expired_quotes {
+    //         color: rgb(245 144 36 / 46%);
+    //       }
+    //       // .count_expired_quotes {
+    //       //   color: red;
+    //       // }
+    //     }
+    //   }
+    // }
 
     .table-container {
       background-color: transparent;

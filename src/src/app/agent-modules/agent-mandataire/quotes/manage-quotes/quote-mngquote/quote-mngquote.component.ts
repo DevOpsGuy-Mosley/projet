@@ -46,11 +46,17 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
-import { ProductCode, ProductName } from "&app/agent-modules/models";
+import {
+  PolicyStatusEnum,
+  ProductCode,
+  ProductName,
+} from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { AMOUN_TO_CLOSE_SUBSCRIPTION } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { agentQouteStatus } from "&app/@core/utils/agent-quote-status";
+import { CARDS_DATA } from "&app/@shares/constants/policies";
+import { QOUTES_HEADING_CARDS_DATA } from "&app/@shares/constants/qoutes";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -174,6 +180,8 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
   quoteStatus = QuoteStatus;
 
+  cardsData = QOUTES_HEADING_CARDS_DATA;
+
   constructor(
     private dialog: MatDialog,
     private quoteservice: QuoteServiceService,
@@ -201,7 +209,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
         this.totalcount = data.totalquoteCount;
         this.expiredcount = data.expiredquoteCount;
-
+        this.handleCountByStatus();
         this.quoteservice.setQuoteDetails(data);
       });
   }
@@ -256,19 +264,40 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.activecount = activecount.length;
     this.pendingCount = pendingCount.length;
     this.expiredcount = expiredcountData.length;
+
+    this.handleCardsData();
   }
 
-  handleSimulationStatusSelected(status: string) {
+  handleCardsData() {
+    this.cardsData.map((value) => {
+      if (value.type === QuoteStatus.ALL) {
+        return (value.value = this.totalcount);
+      } else if (value.type === QuoteStatus.ACTIVE) {
+        return (value.value = this.activecount);
+      } else if (value.type === QuoteStatus.PENDING) {
+        return (value.value = this.pendingCount);
+      } else if (value.type === QuoteStatus.BUY_WITHOUT_CONTRAT) {
+        return (value.value = this.convertedcount);
+      } else if (value.type === QuoteStatus.BUY_WITH_CONTRAT) {
+        return (value.value = this.paidCount);
+      } else if (value.type === QuoteStatus.EXPIRED) {
+        return (value.value = this.expiredcount);
+      }
+    });
+  }
+
+  handleSimulationStatusSelected(policyStatus: any) {
+    console.log("policyStatus", policyStatus);
     if (this.quoteDetails.length !== 0) {
-      if (status === "ALL") {
+      if (policyStatus === "ALL") {
         this.quotenewDetailsList = this.quoteDetails;
-      } else if (status === "ACTIVE") {
+      } else if (policyStatus === "ACTIVE") {
         this.quotenewDetailsList = this.quoteDetails.filter((quoteDetail) => {
           return quoteDetail.status !== "3";
         });
       } else {
         this.quotenewDetailsList = this.quoteDetails.filter((quoteDetail) => {
-          return quoteDetail.status === status;
+          return quoteDetail.status === policyStatus;
         });
       }
     }
