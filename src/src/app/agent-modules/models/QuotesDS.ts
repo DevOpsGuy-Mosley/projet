@@ -209,6 +209,9 @@ export interface PaidQuotesByAgentDetails {
   quoteID: number;
   quoteNumber: string;
   status: string;
+  emailID: string;
+  birthDate: string;
+  contratNumber: string;
 }
 
 export enum QuoteStatus {
