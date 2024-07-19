@@ -6,11 +6,8 @@ import { Router } from "@angular/router";
 import { CstmzoneCstmqueriesCrtqueryComponent } from "../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MessageService } from "primeng/api";
-import { Table } from "primeng/table";
-import {
-  Customer,
-  CustomerDetails,
-} from "&app/agent-modules/models/AgentPoliciesDS";
+
+import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { Subject, take, takeUntil } from "rxjs";
 import {
@@ -26,6 +23,13 @@ import { DatePipe } from "@angular/common";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { CstmzoneCustomerdtlsViewpopupComponent } from "../cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import {
+  CUSTOMER_COLUNMS,
+  CUSTOMER_FILTER_FIELDS,
+  CUSTOMER_CLICKABLE_FIELDS,
+  CUSTOMER_SORT_FIELD,
+} from "&app/@shares/constants/customer";
+import { changeDateSeparator } from "&app/@core/utils/format-date";
 
 @Component({
   selector: "app-cstmzone-customerdtls",
@@ -48,8 +52,14 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     searchFormControl: new FormControl(""),
   });
 
-  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+  colunms = CUSTOMER_COLUNMS;
+  filterFields = CUSTOMER_FILTER_FIELDS;
+  clickableFields = CUSTOMER_CLICKABLE_FIELDS;
+  sortField = CUSTOMER_SORT_FIELD;
+
   countries: CountryModel[];
+
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
 
   constructor(
     private dialog: MatDialog,
@@ -114,9 +124,28 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       });
   }
 
+  handleFieldClick(customerDetailsSelected: {
+    item: CustomerDetails;
+    field: string;
+  }) {
+    if (customerDetailsSelected.field === "get_quot") {
+      this.onQuote(customerDetailsSelected.item);
+    } else if (customerDetailsSelected.field === "qry") {
+      this.onQuery(customerDetailsSelected.item);
+    } else if (customerDetailsSelected.field === "cnsltr") {
+      this.onEditeCustomer(customerDetailsSelected.item);
+    } else if (customerDetailsSelected.field === "transfer") {
+      this.handleTransfar(customerDetailsSelected.item);
+    }
+  }
+
   onQuote(customer: CustomerDetails) {
     const birthDate = customer?.birthdate ?? "";
-    const dateofBirth = this.datepipe.transform(birthDate, "yyyy-MM-dd");
+    const dateofBirth = changeDateSeparator(
+      birthDate,
+      this.datepipe,
+      "yyyy-MM-dd",
+    );
 
     const customerData = {
       firstName: customer.firstname,
@@ -131,6 +160,18 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.CustomerService.setnavigatio("czone");
     this.CustomerService.setDob(dateofBirth as string);
     this.router.navigate([PATH_QUOTES.getQuote]);
+  }
+
+  onQuery(quotecustomerquryData: QuotecustomerquryData) {
+    this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent, {
+      data: {
+        firstname: quotecustomerquryData.firstname,
+        lastname: quotecustomerquryData.lastname,
+        phone: quotecustomerquryData.phone,
+        email: quotecustomerquryData.email,
+        idDiapazon: quotecustomerquryData.idDiapazon,
+      },
+    });
   }
 
   onEditeCustomer(customerData?: CustomerDetails) {
@@ -150,11 +191,19 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     });
   }
 
-  fnCheckShowall(checked: boolean, table: Table) {
+  handleTransfar(customer: CustomerDetails) {
+    const dialogRef = this.dialog.open(CustomerTransferComponent, {
+      data: customer,
+      width: "35%",
+    });
+
+    dialogRef.afterClosed().subscribe(() => {
+      this.getCustomer();
+    });
+  }
+
+  fnCheckShowall(checked: boolean) {
     if (checked) {
-      table.reset();
-      table._sortField = "idDiapazon";
-      table._sortOrder = -1;
       this.getCustomersByStore();
     } else {
       this.customernewdetails = [];
@@ -162,10 +211,8 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.datavisibilty = checked;
   }
 
-  fnInputSerach(event: Event) {
-    const value = (event.target as HTMLTextAreaElement).value;
-    if (value.length > 0) {
-      this.searchinput = value;
+  fnInputSerach(isSearch: boolean) {
+    if (isSearch) {
       this.datavisibilty = true;
       if (this.customerdetails.length === 0) {
         this.getCustomersByStore();
@@ -186,29 +233,6 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       summary: summary,
       detail: detail,
       life: 1000,
-    });
-  }
-
-  onQuery(quotecustomerquryData: QuotecustomerquryData) {
-    this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent, {
-      data: {
-        firstname: quotecustomerquryData.firstname,
-        lastname: quotecustomerquryData.lastname,
-        phone: quotecustomerquryData.phone,
-        email: quotecustomerquryData.email,
-        idDiapazon: quotecustomerquryData.idDiapazon,
-      },
-    });
-  }
-
-  handleTransfar(customer: Customer) {
-    const dialogRef = this.dialog.open(CustomerTransferComponent, {
-      data: customer,
-      width: "35%",
-    });
-
-    dialogRef.afterClosed().subscribe(() => {
-      this.getCustomer();
     });
   }
 
