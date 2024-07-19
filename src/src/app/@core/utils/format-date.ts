@@ -69,3 +69,40 @@ export function formatToStandartDate(
     return null;
   }
 }
+
+export function changeDateSeparator(
+  dateValue: string | Date,
+  datepipe: DatePipe,
+  dateType: string,
+) {
+  if (!dateValue) {
+    return null;
+  }
+
+  if (dateValue instanceof Date) {
+    return datepipe.transform(dateValue, dateType);
+  }
+  const isDateIncludedSlash = dateValue.includes("/");
+
+  if (isDateIncludedSlash) {
+    const dataSplit = dateValue.split("/");
+    if (dataSplit.length !== 3) {
+      console.error("Invalid date string format:", dateValue);
+      return null;
+    }
+    const [part1, part2, part3] = dataSplit;
+
+    const formattedDate = `${part1}-${part2}-${part3}`;
+    return formattedDate;
+  } else {
+    const dataSplit = dateValue.split("-");
+    if (dataSplit.length !== 3) {
+      console.error("Invalid date string format:", dateValue);
+      return null;
+    }
+    const [part1, part2, part3] = dataSplit;
+
+    const formattedDate = `${part1}/${part2}/${part3}`;
+    return formattedDate;
+  }
+}
