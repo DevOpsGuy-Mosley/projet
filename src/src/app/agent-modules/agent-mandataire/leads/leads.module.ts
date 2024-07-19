@@ -28,6 +28,7 @@ import {
   MatCheckboxDefaultOptions,
   MatCheckboxModule,
 } from "@angular/material/checkbox";
+import { SharedModule } from "&app/@shares/share.module";
 
 @NgModule({
   declarations: [
@@ -54,6 +55,7 @@ import {
     TableModule,
     MatCheckboxModule,
     MatTableModule,
+    SharedModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
