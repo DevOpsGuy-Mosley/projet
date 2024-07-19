@@ -2,7 +2,6 @@ import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
-import { Table } from "primeng/table";
 import { LeadsAddleadComponent } from "./leads-addlead/leads-addlead.component";
 import {
   AddleadInfo,
@@ -19,6 +18,12 @@ import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
 import { StatusClass } from "&app/@core/utils/hanndle-status-class";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import {
+  LEAD_COLUNMS,
+  LEAD_FILTER_FIELDS,
+  LEAD_CLICKABLE_FIELDS,
+  LEAD_SORT_FIELD,
+} from "&app/@shares/constants/lead";
 
 @Component({
   selector: "app-leads",
@@ -28,6 +33,11 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 })
 export class LeadsComponent implements OnInit {
   datavisibilty = false;
+  colunms = LEAD_COLUNMS;
+  filterFields = LEAD_FILTER_FIELDS;
+  clickableFields = LEAD_CLICKABLE_FIELDS;
+  sortField = LEAD_SORT_FIELD;
+
   totalLeads: number;
 
   agentDtls: UserModule;
@@ -102,10 +112,17 @@ export class LeadsComponent implements OnInit {
     this.isChecked = false;
   }
 
-  fnInputSerach(event: Event) {
-    const value = (event.target as HTMLTextAreaElement).value;
-    if (value.length > 0) {
-      this.searchinput = value;
+  handleFieldClick(customerDetailsSelected: {
+    item: LeadsModels;
+    field: string;
+  }) {
+    if (customerDetailsSelected.field === "view") {
+      this.handleLeadView(customerDetailsSelected.item.leadID);
+    }
+  }
+
+  handleInputSerach(isSearchTrigger: boolean) {
+    if (isSearchTrigger) {
       this.datavisibilty = true;
       if (this.leadsList.length === 0) {
         this.getAllleadReq.agentEmailID = this.agentDtls.nameid;
@@ -113,18 +130,15 @@ export class LeadsComponent implements OnInit {
       } else {
         this.leadsAllnewList = this.leadsList;
       }
-    } else if (value.length === 0) {
+    } else if (!isSearchTrigger) {
       this.datavisibilty = false;
     }
   }
 
-  fnCheckShowall(checked: boolean, table: Table) {
+  handleCheckShowall(checked: boolean) {
     this.isChecked = checked;
 
     if (checked) {
-      table.reset();
-      table._sortField = "leadID";
-      table._sortOrder = -1;
       this.getLeadsByStore();
     } else {
       this.leadsAllnewList = [];
@@ -162,7 +176,7 @@ export class LeadsComponent implements OnInit {
     });
   }
 
-  fnView(leadID: string) {
+  handleLeadView(leadID: string) {
     this.leadsservice.setAllLeadsData(this.getAllLeadResp);
     this.leadsservice.setLeadID(leadID);
     const dialogRef = this.dialog.open(LeadsViewleadComponent, {

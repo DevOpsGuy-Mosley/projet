@@ -1,120 +1,37 @@
 .body-leads {
-  .forms-container {
-    padding-top: 15px;
-    .row {
-      .uploadbtn {
-        font-size: 14px;
-        height: 33px !important;
-        text-align: right;
-        margin-right: 2em;
-        background-color: transparent;
-        font-family: AllianzNeo-SemiBold !important;
-        color: #017d8c;
-      }
-      .addbtn {
-        font-size: 14px;
-        height: 33px !important;
-        text-align: left;
-        // margin-right: 2em;
-        background-color: transparent;
-        font-family: AllianzNeo-SemiBold !important;
-        color: #017d8c;
+  .button-group {
+    padding-top: 1em;
+    padding-left: 2.5em;
+    padding-right: 1em;
+    .edit-btn,
+    .uploadbtn {
+      font-size: 14px;
+      height: 33px !important;
+      background-color: transparent;
+      font-weight: 700;
+      font-family: AllianzNeo-SemiBold !important;
+      color: #017d8c;
+
+      &:hover {
+        background-color: rgb(98, 129, 133, 0.2);
+        cursor: pointer;
       }
     }
 
-    .table-container {
-      background-color: transparent;
-      padding-top: 1em;
-      padding-left: 2.5em;
-      padding-right: 1em;
-
-      p-table {
-        .header-table {
-          span {
-            .search-form {
-              width: 150%;
-              font-weight: 500;
-              font-family: "AllianzNeo-Light";
-              color: #ababab;
-              font-size: 13px;
-
-              margin-top: 1.5em;
-            }
-          }
-          .show {
-            margin-left: 10em;
-            font-size: 14px;
-            font-family: "AllianzNeo-Light";
-          }
-        }
-        .head {
-          font-size: 14px;
-          font-weight: 700;
-          font-family: "AllianzNeo-Bold";
-        }
-
-        .content {
-          font-size: 13px;
-          font-weight: 600;
-          font-family: "AllianzNeo-Light";
-
-          td {
-            .interested-status {
-              background-color: #459dd2;
-              padding: 7px;
-              border-radius: 20px;
-            }
-
-            .waiting-status {
-              background-color: #d9ebf7;
-              padding: 7px;
-              border-radius: 20px;
-            }
-
-            .reflecting-status {
-              background-color: #fff1c6;
-              padding: 7px;
-              border-radius: 20px;
-            }
-            .lead-converted-status {
-              background-color: #affafa;
-              padding: 7px;
-              border-radius: 20px;
-            }
-            .abondoned-status {
-              background-color: #ffbe00;
-              padding: 7px;
-              border-radius: 20px;
-            }
-
-            .not-interested-status {
-              background-color: #f7adad;
-              padding: 7px;
-              border-radius: 20px;
-            }
-
-            .view {
-              color: #173e7e;
-            }
-            .quote {
-              color: #173e7e;
-            }
-            .hover {
-              cursor: pointer;
-            }
-          }
-        }
+    @media (max-width: 1220px) {
+      .edit-btn,
+      .uploadbtn {
+        display: block !important;
+        margin-bottom: 1em;
+        font-size: medium;
+        margin-right: 3em;
+        margin-left: 2em;
+        width: 50%;
       }
     }
   }
-  ::ng-deep {
-    .mat-checkbox-checked.mat-accent .mat-checkbox-background,
-    .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
-      background-color: #017d8c;
-    }
-    .col-md-3 {
-      flex: 0 0 auto;
-      width: 20%;
-    }
+
+  .table-container {
+    margin-top: 1rem;
   }
 }

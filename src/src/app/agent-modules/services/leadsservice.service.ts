@@ -49,7 +49,6 @@ export class LeadsserviceService {
       ._get<GetAllLeadResp>(`${this.customerEndpoint}/GetAllLeads`)
       .pipe(
         map((response) => {
-          console.log("response", response);
           response.leadDetailslist.map((value) => {
             return (value.dateforContact = formatToStandartDate(
               value.dateforContact,
