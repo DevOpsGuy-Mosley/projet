@@ -1,9 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { ActivatedRoute, Params, Router } from "@angular/router";
 import { MessageService } from "primeng/api";
-import { Table } from "primeng/table";
 import { Subject, Subscription, take, takeUntil } from "rxjs";
 
 import { QuoteGetquoteProtectaConcludepopupComponent } from "../../get-quotes/quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component";
@@ -46,17 +44,18 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { UserModule } from "&app/@shares";
 import { QuoteBuyData } from "&app/agent-modules/models/QueryDS";
-import {
-  PolicyStatusEnum,
-  ProductCode,
-  ProductName,
-} from "&app/agent-modules/models";
+import { ProductCode, ProductName } from "&app/agent-modules/models";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { AMOUN_TO_CLOSE_SUBSCRIPTION } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { agentQouteStatus } from "&app/@core/utils/agent-quote-status";
-import { CARDS_DATA } from "&app/@shares/constants/policies";
-import { QOUTES_HEADING_CARDS_DATA } from "&app/@shares/constants/qoutes";
+import {
+  QOUTES_HEADING_CARDS_DATA,
+  QUOTES_TABLE_CLICKABLE_FIELDS,
+  QUOTES_TABLE_COLUNMS,
+  QUOTES_TABLE_FILTER_FIELDS,
+  QUOTES_TABLE_SORT_FIELD,
+} from "&app/@shares/constants/qoutes";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -96,10 +95,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   activecount = 0;
   expiringcount = 0;
   expiredcount = 0;
-
-  myFormCustomerSrch = this.formBuilder.group({
-    searchFormControl: new FormControl(""),
-  });
 
   datavisibilty = false;
   buypolicyDocuments: BuypolicyDocuments = {
@@ -177,15 +172,19 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   pendingCount = 0;
   paidCount = 0;
   searchinput = "";
-  private unsubscribe: Subject<unknown> = new Subject<unknown>();
   quoteStatus = QuoteStatus;
 
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
   cardsData = QOUTES_HEADING_CARDS_DATA;
+  colunms = QUOTES_TABLE_COLUNMS;
+  filterFields = QUOTES_TABLE_FILTER_FIELDS;
+  clickableFields = QUOTES_TABLE_CLICKABLE_FIELDS;
+  sortField = QUOTES_TABLE_SORT_FIELD;
 
   constructor(
     private dialog: MatDialog,
     private quoteservice: QuoteServiceService,
-    private formBuilder: FormBuilder,
     private router: Router,
     private messageService: MessageService,
     private quoteBuyService: QuoteBuyServiceService,
@@ -240,6 +239,39 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       });
   }
 
+  getPurchasePolicyDetails() {
+    this.sub = this.route.queryParams.subscribe((params: Params) => {
+      this.oderID = params["oderid"] || "";
+    });
+
+    if (this.oderID !== "") {
+      this.PurchasePolicyDetailsReq.orderid = this.oderID;
+
+      this.quoteBuyService
+        .GetPurchasePolicyDetails(this.PurchasePolicyDetailsReq)
+        .subscribe({
+          next: (data: GetPurchasePolicyDetailsResp) => {
+            this.PurchasePolicyDetailsResp = data;
+            if (this.PurchasePolicyDetailsResp.apiStatus) {
+              this.quoteBuyService.setPurchasePolicyDetailsResp(
+                this.PurchasePolicyDetailsResp,
+              );
+              this.dialog.open(DlgCommonPaymentStatusComponent, {
+                height: "60%",
+                width: "60%",
+              });
+            }
+          },
+          error: () => {
+            this.dialog.open(DlgCommonPaymentFailerstatusComponent, {
+              height: "60%",
+              width: "60%",
+            });
+          },
+        });
+    }
+  }
+
   handleCountByStatus() {
     const activecount = this.quoteDetails.filter((quoteDetail) => {
       return quoteDetail.status !== "3";
@@ -287,7 +319,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   }
 
   handleSimulationStatusSelected(policyStatus: any) {
-    console.log("policyStatus", policyStatus);
     if (this.quoteDetails.length !== 0) {
       if (policyStatus === "ALL") {
         this.quotenewDetailsList = this.quoteDetails;
@@ -305,7 +336,6 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
   getStatusClass(status: string) {
     const { statusClassValue } = agentQouteStatus(status);
-    // this.statusClassValue = statusClassValue;
     return statusClassValue;
   }
 
@@ -335,36 +365,14 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     );
   }
 
-  getPurchasePolicyDetails() {
-    this.sub = this.route.queryParams.subscribe((params: Params) => {
-      this.oderID = params["oderid"] || "";
-    });
-
-    if (this.oderID !== "") {
-      this.PurchasePolicyDetailsReq.orderid = this.oderID;
-
-      this.quoteBuyService
-        .GetPurchasePolicyDetails(this.PurchasePolicyDetailsReq)
-        .subscribe({
-          next: (data: GetPurchasePolicyDetailsResp) => {
-            this.PurchasePolicyDetailsResp = data;
-            if (this.PurchasePolicyDetailsResp.apiStatus) {
-              this.quoteBuyService.setPurchasePolicyDetailsResp(
-                this.PurchasePolicyDetailsResp,
-              );
-              this.dialog.open(DlgCommonPaymentStatusComponent, {
-                height: "60%",
-                width: "60%",
-              });
-            }
-          },
-          error: () => {
-            this.dialog.open(DlgCommonPaymentFailerstatusComponent, {
-              height: "60%",
-              width: "60%",
-            });
-          },
-        });
+  handleFieldClick(quoteDetailsSelected: {
+    item: QuoteDetails;
+    field: string;
+  }) {
+    if (quoteDetailsSelected.field === "viewcnslt") {
+      this.viewrouterto(quoteDetailsSelected.item);
+    } else if (quoteDetailsSelected.field === "buy") {
+      this.onBuy(quoteDetailsSelected.item);
     }
   }
 
@@ -372,27 +380,22 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     this.isChecked = false;
   }
 
-  fnInputSerach(event: Event) {
-    const value = (event.target as HTMLTextAreaElement).value;
-    if (value.length > 0) {
-      this.searchinput = value;
+  fnInputSerach(isChecked: boolean) {
+    if (isChecked) {
       this.datavisibilty = true;
       if (!this.quoteDetailsList.length) {
         this.getAgentQuotesByStore();
       } else {
         this.quotenewDetailsList = this.quoteDetailsList;
       }
-    } else if (!value.length) {
+    } else if (!isChecked) {
       this.datavisibilty = false;
     }
   }
 
-  fnCheckShowall(checked: boolean, table: Table) {
+  fnCheckShowall(checked: boolean) {
     this.isChecked = checked;
     if (checked) {
-      table.reset();
-      table._sortField = "quoteID";
-      table._sortOrder = -1;
       this.getAgentQuotesByStore();
     } else {
       this.quotenewDetailsList = [];
@@ -448,7 +451,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     productCode: number,
     productName: string,
     guaranteedCapital: string,
-  ): void {
+  ) {
     sessionStorage.setItem("custmrname", customerName);
     sessionStorage.setItem("mail", emailID);
     sessionStorage.setItem("custmrid", customerID?.toString());
