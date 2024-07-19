@@ -43,7 +43,10 @@
       <ng-template pTemplate="header" let-columns>
         <tr class="head">
           <th class="sr">{{ "srno" | translate }}</th>
-          <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+          <th
+            *ngFor="let col of columns"
+            [pSortableColumn]="col.field"
+            [ngClass]="{ statusHeader: col.field === 'status' }">
             {{ col.header | translate }}
             <p-sortIcon [field]="col.field" *ngIf="col.columnFilter">
             </p-sortIcon>
