@@ -1,3 +1,4 @@
+import { formatToStandartDate } from "&app/@core/utils/format-date";
 import { getSubscriptionProductType } from "&app/@core/utils/get-subscription-product-type";
 import {
   CUSTOMER_DOC_COLUNMS,
@@ -11,6 +12,7 @@ import {
 } from "&app/agent-modules/models";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 
 @Component({
@@ -30,6 +32,7 @@ export class CstmzoneCstmgendocComponent implements OnInit {
   constructor(
     private customerServiceService: CustomerServiceService,
     private quoteServiceService: QuoteServiceService,
+    private datepipe: DatePipe,
   ) {}
 
   ngOnInit() {
@@ -39,6 +42,12 @@ export class CstmzoneCstmgendocComponent implements OnInit {
   getPaidQuotesByAgent() {
     this.quoteServiceService.getPaidQuotesByAgent().subscribe((data) => {
       this.quoteDetails = data.quoteDetails;
+      this.quoteDetails.map((value: PaidQuotesByAgentDetails) => {
+        value.birthDate =
+          formatToStandartDate(value.birthDate, this.datepipe) ?? "";
+
+        return value;
+      });
     });
   }
 
