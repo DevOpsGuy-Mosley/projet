@@ -25,6 +25,7 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
 import { CustomerTransferComponent } from "./customer-transfer/customer-transfer.component";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
+import { SharedModule } from "&app/@shares/share.module";
 
 @NgModule({
   declarations: [
@@ -52,6 +53,7 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     TableModule,
     MatTableModule,
     MatAutocompleteModule,
+    SharedModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
