@@ -23,6 +23,12 @@
         font-family: "AllianzNeo-Light";
       }
     }
+    @media (min-width: 992px) {
+      .col-lg-2 {
+        flex: 0 0 auto;
+        width: 14.666667%;
+      }
+    }
     .active-card {
       .item-value {
         color: #00ab38;
@@ -49,6 +55,67 @@
       }
       &:hover {
         background-color: rgb(33, 37, 41, 0.1);
+        cursor: pointer;
+      }
+    }
+
+    .buy-with-contrat {
+      .item-value {
+        color: rgba(1, 140, 89, 0.431);
+      }
+      &:hover {
+        background-color: rgba(73, 151, 123, 0.2);
+        cursor: pointer;
+      }
+    }
+
+    .in-progress {
+      .item-value {
+        color: #7395ac;
+      }
+      &:hover {
+        background-color: rgb(151, 165, 175, 0.2);
+        cursor: pointer;
+      }
+    }
+
+    .count-total-quotes {
+      .item-value {
+        color: rgb(1, 125, 140);
+      }
+      &:hover {
+        background-color: rgb(1, 125, 140, 0.2);
+        cursor: pointer;
+      }
+    }
+    .count-converted-quotes {
+      .item-value {
+        color: rgba(1, 140, 5, 0.341);
+      }
+
+      &:hover {
+        background-color: rgba(89, 139, 91, 0.2);
+        cursor: pointer;
+      }
+    }
+    .count-active-quotes {
+      .item-value {
+        color: rgb(0, 132, 255);
+      }
+
+      &:hover {
+        background-color: rgb(0, 132, 255, 0.2);
+        cursor: pointer;
+      }
+    }
+
+    .count-expired-quotes {
+      .item-value {
+        color: rgba(245, 144, 36, 0.46);
+      }
+
+      &:hover {
+        background-color: rgba(211, 166, 118, 0.2);
         cursor: pointer;
       }
     }

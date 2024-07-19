@@ -1,76 +1,13 @@
 <div class="agent-qoutes-container">
   <p-toast position="top-center" key="tc"></p-toast>
   <form class="agent-qoutes-forms" [formGroup]="myFormCustomerSrch">
-    <div class="row m-0">
-      <div class="col-md-2">
-        <mat-card class="card" (click)="handleSimulationStatusSelected('ALL')">
-          <mat-card-title class="content">
-            {{ "total_quot" | translate }}
-          </mat-card-title>
-          <mat-card-content class="num count_total_quotes">
-            <p>{{ totalcount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div class="col-md-2">
-        <mat-card
-          class="card"
-          (click)="handleSimulationStatusSelected('ACTIVE')">
-          <mat-card-title class="content">
-            {{ "quote_active" | translate }}
-          </mat-card-title>
-          <mat-card-content class="num count_active_quotes">
-            <p>{{ activecount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div class="col-md-2">
-        <mat-card class="card" (click)="handleSimulationStatusSelected('0')">
-          <mat-card-title class="content"
-            >{{ "pending_simulation" | translate }}
-          </mat-card-title>
-          <mat-card-content class="num in-progress">
-            <p>{{ pendingCount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div class="col-md-2">
-        <mat-card class="card" (click)="handleSimulationStatusSelected('1')">
-          <mat-card-title class="content">
-            {{ "convertd_quot" | translate }}
-          </mat-card-title>
-          <mat-card-content class="num count_converted_quotes">
-            <p>{{ convertedcount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div class="col-md-2">
-        <mat-card class="card" (click)="handleSimulationStatusSelected('2')">
-          <mat-card-title class="content">
-            {{ "paid_simulation" | translate }}
-          </mat-card-title>
-          <mat-card-content class="num buy-with-contrat">
-            <p>{{ paidCount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div style="justify-content: end" class="col-md-2">
-        <mat-card class="card" (click)="handleSimulationStatusSelected('3')">
-          <mat-card-title class="content">
-            {{ "exp_quote" | translate }}
-          </mat-card-title>
-          <mat-card-content class="num count_expired_quotes">
-            <p>{{ expiredcount }}</p>
-          </mat-card-content>
-        </mat-card>
-      </div>
+    <p-toast position="top-center" key="tc"></p-toast>
+    <div class="col-lg-12 cards-container my-3">
+      <app-cards
+        [cardsData]="cardsData"
+        (handleCheckAcount)="handleSimulationStatusSelected($event)">
+      </app-cards>
     </div>
-    <div style="margin-top: 15px"></div>
 
     <div class="table-container m-0">
       <p-table
