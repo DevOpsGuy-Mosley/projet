@@ -312,7 +312,6 @@ export class PolicyMngpolicyComponent implements OnInit {
     item: PolicyDetailsToTableData;
     field: string;
   }) {
-    console.log("policySelected", policySelected);
     if (policySelected.field === "Consult_policy") {
       this.viewrouterto(policySelected.item);
     } else if (policySelected.field === "sharee") {
