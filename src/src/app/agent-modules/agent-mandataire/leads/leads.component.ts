@@ -1,6 +1,5 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
 import { LeadsAddleadComponent } from "./leads-addlead/leads-addlead.component";
 import {
@@ -24,6 +23,7 @@ import {
   LEAD_CLICKABLE_FIELDS,
   LEAD_SORT_FIELD,
 } from "&app/@shares/constants/lead";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-leads",
@@ -63,11 +63,11 @@ export class LeadsComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private dialog: MatDialog,
     private leadsservice: LeadsserviceService,
     private messageService: MessageService,
     private translationService: TranslationService,
     private userService: UserService,
+    private _dialogService: DialogService,
     private basicLoaderService: BasicLoaderService,
   ) {}
 
@@ -157,10 +157,7 @@ export class LeadsComponent implements OnInit {
   }
 
   addLead() {
-    const dialogRef = this.dialog.open(LeadsAddleadComponent, {
-      width: "100%",
-      disableClose: true,
-    });
+    const dialogRef = this._dialogService.showDialog(LeadsAddleadComponent);
 
     dialogRef.afterClosed().subscribe((isUpdateData) => {
       if (isUpdateData) {
@@ -170,19 +167,14 @@ export class LeadsComponent implements OnInit {
   }
 
   uploaddLead() {
-    this.dialog.open(LeadsUploadleadComponent, {
-      width: "40%",
-      disableClose: true,
-    });
+    this._dialogService.showDialog(LeadsUploadleadComponent);
   }
 
   handleLeadView(leadID: string) {
     this.leadsservice.setAllLeadsData(this.getAllLeadResp);
     this.leadsservice.setLeadID(leadID);
-    const dialogRef = this.dialog.open(LeadsViewleadComponent, {
-      width: "100%",
-      disableClose: true,
-    });
+
+    const dialogRef = this._dialogService.showDialog(LeadsViewleadComponent);
 
     dialogRef.afterClosed().subscribe((isUpdateData) => {
       if (isUpdateData) {

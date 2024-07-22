@@ -69,6 +69,7 @@ import { DropdownModule } from "primeng/dropdown";
 import { InputTextModule } from "primeng/inputtext";
 import { CardsComponent } from "./components/cards/cards.component";
 import { DialogComponent } from "./components/dialog/dialog.component";
+import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -161,7 +162,7 @@ const COMPONENTS_MODULES = [
   declarations: [...COMPONENTS_MODULES],
   imports: [...MAT_MODULES, ...AUTHER_MODULES, ...TRANSLATE_MODULES],
   exports: [...MAT_MODULES, ...AUTHER_MODULES, ...COMPONENTS_MODULES],
-  providers: [DatePipe, QuoteBuyServiceService],
+  providers: [DatePipe, QuoteBuyServiceService, ValidateDateOfBirthService],
 })
 export class SharedModule {
   static forRoot(): ModuleWithProviders<SharedModule> {
