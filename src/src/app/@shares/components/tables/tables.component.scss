@@ -1,5 +1,6 @@
 .table-container {
   background-color: transparent;
+  overflow-x: hidden;
   padding-top: 1em;
   padding-left: 2.5em;
   padding-right: 1em;
@@ -116,6 +117,10 @@
 
     .p-datatable-header {
       padding: 0.2rem 1rem !important;
+    }
+
+    .mat-drawer-content {
+      overflow-x: hidden !important;
     }
   }
 }
