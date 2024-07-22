@@ -1,115 +1,122 @@
-<p-toast position="top-center" key="tc"></p-toast>
-<form [formGroup]="myFormCreateNewQuery">
-  <div style="margin-top: 15px"></div>
+<div class="customer-query-body p-2">
+  <p-toast position="top-center" key="tc"></p-toast>
+  <form [formGroup]="myFormCreateNewQuery">
+    <div style="margin-top: 15px"></div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <h5 class="header">{{ "crt_nw_qry" | translate }}</h5>
-  </div>
+    <div
+      class="row header-content m-0 flex-fill"
+      style="background-color: transparent">
+      <h5 class="header">{{ "crt_nw_qry" | translate }}</h5>
+    </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "fst_name" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="firstNameFormControl" />
-    </mat-form-field>
+    <div
+      class="row form-control-group m-0 flex-fill"
+      style="background-color: transparent">
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-4 mat-form-field"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "fst_name" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          formControlName="firstNameFormControl" />
+      </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "lst_name" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="lastNameFormControl" />
-    </mat-form-field>
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-4 mat-form-field"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "lst_name" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          formControlName="lastNameFormControl" />
+      </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "ph_no" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        maxlength="10"
-        type="text"
-        formControlName="phNoFormControl" />
-    </mat-form-field>
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-4 mat-form-field"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "ph_no" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          maxlength="10"
+          type="text"
+          formControlName="phNoFormControl" />
+      </mat-form-field>
 
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "mail" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="email"
-        formControlName="emailFormControl" />
-    </mat-form-field>
-  </div>
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-lg-3"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "poli_no" | translate }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-4 mat-form-field"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "mail" | translate }}</mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="email"
+          formControlName="emailFormControl" />
+      </mat-form-field>
 
-      <input matInput formControlName="policyNoFormContol" />
-    </mat-form-field>
-    <mat-form-field class="col-lg-3" appearance="fill">
-      <mat-label>{{ "SLACategory" | translate }}</mat-label>
-      <mat-select
-        class="list_style"
-        matNativeControl
-        formControlName="slaCategory"
-        required>
-        <mat-option
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-4 mat-form-field"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "poli_no" | translate }}</mat-label>
+        <input matInput formControlName="policyNoFormContol" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-4 mat-form-field"
+        appearance="fill">
+        <mat-label>{{ "SLACategory" | translate }}</mat-label>
+        <mat-select
           class="list_style"
-          *ngFor="
-            let slaCategory of slaCategories;
-            trackBy: handleStatusTrackBy
-          "
-          [value]="slaCategory.value"
-          >{{ slaCategory.label | translate }}</mat-option
-        >
-      </mat-select>
-    </mat-form-field>
-  </div>
+          matNativeControl
+          formControlName="slaCategory"
+          required>
+          <mat-option
+            class="list_style"
+            *ngFor="
+              let slaCategory of slaCategories;
+              trackBy: handleStatusTrackBy
+            "
+            [value]="slaCategory.value"
+            >{{ slaCategory.label | translate }}</mat-option
+          >
+        </mat-select>
+      </mat-form-field>
+    </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-md-6"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "ur_qury" | translate }}</mat-label>
-      <textarea
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="queryFormContol"></textarea>
-    </mat-form-field>
-  </div>
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-md-6 mat-form-field"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "ur_qury" | translate }}</mat-label>
+        <textarea
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          formControlName="queryFormContol"></textarea>
+      </mat-form-field>
+    </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
-    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
-      {{ "cancel" | translate }}
-    </button>
-    <button
-      mat-flat-button
-      type="submit"
-      class="submitbtn"
-      (click)="onSubmit()"
-      [disabled]="myFormCreateNewQuery.invalid || submitdisable">
-      {{ "submit" | translate }}
-    </button>
-  </div>
-</form>
+    <div class="d-flex button-group m-0 flex-fill justify-content-end">
+      <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+        {{ "cancel" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        type="submit"
+        class="submitbtn"
+        (click)="onSubmit()"
+        [disabled]="myFormCreateNewQuery.invalid || submitdisable">
+        {{ "submit" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

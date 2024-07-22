@@ -1,20 +1,48 @@
-form {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700 !important;
-  font-size: 15px;
-}
+.customer-query-body {
+  form {
+    font-family: "AllianzNeo-Light";
+    font-weight: 700 !important;
+    font-size: 15px;
 
-.header {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700 !important;
-  font-size: 15px;
-}
+    .header-content {
+      .header {
+        font-family: "AllianzNeo-Light";
+        font-weight: 700 !important;
+        font-size: 15px;
+      }
+    }
+    .form-control-group {
+      .mat-form-field {
+        .list_style {
+          font-family: "AllianzNeo-Light";
+          font-weight: 700;
+          font-size: 13px;
+        }
+      }
+    }
+    .button-group {
+      .cancelbtn {
+        color: white;
+        background-color: #017d8c;
+        margin-top: 30px;
+        height: 33px !important;
+        font-size: 12px;
+        font-family: "AllianzNeo-Light";
+        overflow: hidden;
+      }
 
-.subheader {
-  margin-top: 1em;
-  font-family: "AllianzNeo-Light";
-  font-weight: 600 !important;
-  font-size: 13px;
+      .submitbtn {
+        background-color: #017d8c;
+        color: white;
+        margin-left: 2em;
+        margin-top: 30px;
+        height: 33px !important;
+        font-size: 12px;
+        font-family: "AllianzNeo-Light";
+        overflow: hidden;
+      }
+    }
+  }
 }
 
 ::ng-deep {
@@ -29,37 +57,4 @@ form {
     border-radius: 4px 4px 0 0 !important;
     padding: 0.75em 0.75em 0 0 !important;
   }
-}
-
-.cancelbtn {
-  color: white;
-  background-color: #017d8c;
-  // margin-left: 80em;
-  margin-top: 30px;
-  height: 33px !important;
-  font-size: 12px;
-  font-family: "AllianzNeo-Light";
-  overflow: hidden;
-  width: 12%;
-}
-
-.submitbtn {
-  background-color: #017d8c;
-  color: white;
-  margin-left: 2em;
-  margin-top: 30px;
-  height: 33px !important;
-  font-size: 12px;
-  font-family: "AllianzNeo-Light";
-  overflow: hidden;
-  width: 12%;
-}
-
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
-}
-.searchBtn {
-  margin-top: 5px;
 }

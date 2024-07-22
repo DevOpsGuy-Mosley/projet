@@ -172,31 +172,17 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.router.navigate([PATH_QUOTES.getQuote]);
   }
 
-  private onQuery(quotecustomerquryData: QuotecustomerquryData) {
-    this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent, {
-      data: {
-        firstname: quotecustomerquryData.firstname,
-        lastname: quotecustomerquryData.lastname,
-        phone: quotecustomerquryData.phone,
-        email: quotecustomerquryData.email,
-        idDiapazon: quotecustomerquryData.idDiapazon,
-      },
-    });
-  }
-
-  private async showQueryForms(
-    quotecustomerquryData: QuotecustomerquryData,
-  ): Promise<void> {
+  private async onQuery(quotecustomerquryData: QuotecustomerquryData) {
     const data = {
-      firstname: quotecustomerquryData.firstname,
-      lastname: quotecustomerquryData.lastname,
-      phone: quotecustomerquryData.phone,
-      email: quotecustomerquryData.email,
-      idDiapazon: quotecustomerquryData.idDiapazon,
+      firstname: quotecustomerquryData?.firstname ?? "",
+      lastname: quotecustomerquryData?.lastname ?? "",
+      phone: quotecustomerquryData?.phone ?? "",
+      email: quotecustomerquryData?.email ?? "",
+      idDiapazon: quotecustomerquryData?.idDiapazon ?? "",
     };
-    const dialogRef = this._dialogService.showDialog<QueyFormsInitValue, any>(
+    const dialogRef = this._dialogService.showDialog<any, QueyFormsInitValue>(
       CstmzoneCstmqueriesCrtqueryComponent,
-      data as any,
+      data as QueyFormsInitValue,
     );
     const result = await dialogRef.afterClosed().toPromise();
     console.log(result);
