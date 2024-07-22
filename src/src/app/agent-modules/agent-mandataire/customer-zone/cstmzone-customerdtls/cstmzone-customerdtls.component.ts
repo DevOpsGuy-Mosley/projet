@@ -30,6 +30,15 @@ import {
   CUSTOMER_SORT_FIELD,
 } from "&app/@shares/constants/customer";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+
+interface QueyFormsInitValue {
+  firstname: string;
+  lastname: string;
+  phone: string;
+  email: string;
+  idDiapazon: string;
+}
 
 @Component({
   selector: "app-cstmzone-customerdtls",
@@ -72,6 +81,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     private customerShareService: CustomerShareService,
     private basicLoaderService: BasicLoaderService,
     private datepipe: DatePipe,
+    private _dialogService: DialogService,
   ) {}
 
   ngOnInit() {
@@ -162,7 +172,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     this.router.navigate([PATH_QUOTES.getQuote]);
   }
 
-  onQuery(quotecustomerquryData: QuotecustomerquryData) {
+  private onQuery(quotecustomerquryData: QuotecustomerquryData) {
     this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent, {
       data: {
         firstname: quotecustomerquryData.firstname,
@@ -172,6 +182,24 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
         idDiapazon: quotecustomerquryData.idDiapazon,
       },
     });
+  }
+
+  private async showQueryForms(
+    quotecustomerquryData: QuotecustomerquryData,
+  ): Promise<void> {
+    const data = {
+      firstname: quotecustomerquryData.firstname,
+      lastname: quotecustomerquryData.lastname,
+      phone: quotecustomerquryData.phone,
+      email: quotecustomerquryData.email,
+      idDiapazon: quotecustomerquryData.idDiapazon,
+    };
+    const dialogRef = this._dialogService.showDialog<QueyFormsInitValue, any>(
+      CstmzoneCstmqueriesCrtqueryComponent,
+      data as any,
+    );
+    const result = await dialogRef.afterClosed().toPromise();
+    console.log(result);
   }
 
   onEditeCustomer(customerData?: CustomerDetails) {
