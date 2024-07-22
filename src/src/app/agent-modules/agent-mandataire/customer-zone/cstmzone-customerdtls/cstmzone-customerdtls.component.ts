@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { CstmzoneCustomerdtlsAddcustComponent } from "../cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
 import { Router } from "@angular/router";
@@ -71,7 +70,6 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
 
   constructor(
-    private dialog: MatDialog,
     private CustomerService: CustomerServiceService,
     private router: Router,
     private formBuilder: FormBuilder,
@@ -180,39 +178,43 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       email: quotecustomerquryData?.email ?? "",
       idDiapazon: quotecustomerquryData?.idDiapazon ?? "",
     };
-    const dialogRef = this._dialogService.showDialog<any, QueyFormsInitValue>(
+
+    this._dialogService.showDialog<unknown, QueyFormsInitValue>(
       CstmzoneCstmqueriesCrtqueryComponent,
-      data as QueyFormsInitValue,
+      data,
     );
-    const result = await dialogRef.afterClosed().toPromise();
-    console.log(result);
   }
 
   onEditeCustomer(customerData?: CustomerDetails) {
-    let dialogRef: MatDialogRef<unknown>;
     if (customerData?.idDiapazon) {
-      dialogRef = this.dialog.open(CstmzoneCustomerdtlsViewpopupComponent, {
-        data: customerData,
+      const dialogRef = this._dialogService.showDialog<
+        unknown,
+        CustomerDetails
+      >(CstmzoneCustomerdtlsViewpopupComponent, customerData);
+
+      dialogRef.afterClosed().subscribe((isUpdateData) => {
+        if (isUpdateData) {
+          this.getCustomer();
+        }
       });
     } else {
-      dialogRef = this.dialog.open(CstmzoneCustomerdtlsAddcustComponent);
+      this._dialogService.showDialog<unknown, CustomerDetails>(
+        CstmzoneCustomerdtlsAddcustComponent,
+        customerData,
+      );
     }
+  }
+
+  handleTransfar(customer: CustomerDetails) {
+    const dialogRef = this._dialogService.showDialog<unknown, CustomerDetails>(
+      CustomerTransferComponent,
+      customer,
+    );
 
     dialogRef.afterClosed().subscribe((isUpdateData) => {
       if (isUpdateData) {
         this.getCustomer();
       }
-    });
-  }
-
-  handleTransfar(customer: CustomerDetails) {
-    const dialogRef = this.dialog.open(CustomerTransferComponent, {
-      data: customer,
-      width: "35%",
-    });
-
-    dialogRef.afterClosed().subscribe(() => {
-      this.getCustomer();
     });
   }
 

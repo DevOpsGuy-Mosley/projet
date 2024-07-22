@@ -15,10 +15,10 @@ import { EmailValidatorsService } from "&app/agent-modules/services/email-valida
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
 import {
+  AfterViewInit,
   Component,
   Inject,
   OnDestroy,
-  OnInit,
   TrackByFunction,
 } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
@@ -32,7 +32,9 @@ import { Subject, takeUntil } from "rxjs";
   templateUrl: "./cstmzone-customerdtls-addcust.component.html",
   styleUrls: ["./cstmzone-customerdtls-addcust.component.scss"],
 })
-export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
+export class CstmzoneCustomerdtlsAddcustComponent
+  implements AfterViewInit, OnDestroy
+{
   hideRequired = "true";
   newCustomerForm: FormGroup;
   unsubscribe = new Subject();
@@ -45,7 +47,9 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
 
   countryLabel = "Pays";
   isSubmitedLoading = false;
+
   getDateFormatString = getDateFormatString;
+
   constructor(
     private datepipe: DatePipe,
     private formBuilder: FormBuilder,
@@ -62,8 +66,7 @@ export class CstmzoneCustomerdtlsAddcustComponent implements OnInit, OnDestroy {
   ) {
     this.handleForm();
   }
-
-  ngOnInit() {
+  ngAfterViewInit() {
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
     this.getProducts();

@@ -1,14 +1,16 @@
-<form [formGroup]="leadUpdateForm">
+<form [formGroup]="leadUpdateForm" class="form-container p-2">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <h5 class="header">{{ "view_lead" | translate }}</h5>
   </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
+  <!-- <div class="row m-0 flex-fill" style="background-color: transparent">
     <h6 class="subheader">{{ "lead_dtls_view" | translate }}</h6>
-  </div>
+  </div> -->
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label> {{ "fst_name" | translate }} </mat-label>
       <input
         matInput
@@ -25,7 +27,9 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label> {{ "lst_name" | translate }} </mat-label>
       <input
         matInput
@@ -42,7 +46,9 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label> {{ "gender" | translate }} </mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -68,7 +74,9 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label class="color"> {{ "ph_no" | translate }} </mat-label>
       <input
         type="text"
@@ -89,7 +97,9 @@
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label> {{ "mail" | translate }} </mat-label>
       <input
         matInput
@@ -101,7 +111,9 @@
       <mat-error *ngIf="emailErrors"> {{ emailErrors | translate }} </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label>{{ "dob" | translate }} </mat-label>
       <input
         matInput
@@ -131,7 +143,9 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label>{{ "first_date_contact" | translate }} </mat-label>
       <input
         matInput
@@ -155,7 +169,9 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label> {{ "last_date_contact" | translate }} </mat-label>
       <input
         matInput
@@ -181,7 +197,9 @@
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
       <mat-label> {{ "next_date_contact" | translate }} </mat-label>
       <input
         matInput
@@ -204,7 +222,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "profesion" | translate }} </mat-label>
@@ -216,7 +234,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "company" | translate }} </mat-label>
@@ -228,7 +246,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "maritalstatus" | translate }}</mat-label>
@@ -255,7 +273,7 @@
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "no_children" | translate }}</mat-label>
@@ -267,7 +285,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "estmtd_monthbudgt" | translate }}</mat-label>
@@ -280,7 +298,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "property" | translate }}</mat-label>
@@ -292,7 +310,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "other_insurer" | translate }}</mat-label>
@@ -317,7 +335,7 @@
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "pdt_intrstd" | translate }} 1</mat-label>
@@ -342,7 +360,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "pdt_intrstd" | translate }} 2</mat-label>
@@ -366,7 +384,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "pdt_intrstd" | translate }} 3</mat-label>
@@ -390,7 +408,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "status" | translate }}</mat-label>
@@ -413,7 +431,7 @@
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
       *ngIf="this.otherinsurerselection === 'Yes'">
@@ -432,7 +450,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "time_contact" | translate }}</mat-label>
@@ -446,7 +464,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
       *ngIf="this.otherinsurerselection === 'Yes'">
@@ -459,7 +477,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill"
       [hideRequiredMarker]="hideRequired"
       *ngIf="this.otherinsurerselection === 'Yes'">
@@ -496,7 +514,7 @@
   <div class="row m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
-      class="cancelbtn"
+      class="cancelbtn col-md-3 col-lg-2"
       type="reset"
       [disabled]="isSubmitedQuoteCreationLoading || isSubmitedLoading"
       (click)="cancel()">
@@ -504,7 +522,7 @@
     </button>
     <button
       mat-flat-button
-      class="submitbtn_1"
+      class="submitbtn_1 col-md-3 col-lg-2"
       [class.spinner]="isSubmitedQuoteCreationLoading"
       (click)="handleCreateQuote()"
       [disabled]="
@@ -516,7 +534,7 @@
     </button>
     <button
       mat-flat-button
-      class="submitbtn"
+      class="submitbtn col-md-3 col-lg-2"
       [disabled]="
         leadUpdateForm.invalid ||
         isSubmitedQuoteCreationLoading ||

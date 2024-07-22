@@ -1,14 +1,19 @@
-.header {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700 !important;
-  font-size: 15px;
-}
+.form-container {
+  width: 100%;
+  .row {
+    .header {
+      font-family: "AllianzNeo-Light";
+      font-weight: 700 !important;
+      font-size: 15px;
+    }
 
-.subheader {
-  margin-top: 1em;
-  font-family: "AllianzNeo-Light";
-  font-weight: 600 !important;
-  font-size: 13px;
+    .subheader {
+      margin-top: 1em;
+      font-family: "AllianzNeo-Light";
+      font-weight: 600 !important;
+      font-size: 13px;
+    }
+  }
 }
 
 ::ng-deep {
@@ -42,7 +47,6 @@
   font-size: 12px;
   font-family: "AllianzNeo-Light";
   overflow: hidden;
-  width: 12%;
 }
 
 .submitbtn {
@@ -54,7 +58,6 @@
   font-size: 12px;
   font-family: "AllianzNeo-Light";
   overflow: hidden;
-  width: 12%;
 }
 
 .list_style {

@@ -56,7 +56,8 @@ export class CustomerTransferComponent implements OnInit {
     private customerService: CustomerServiceService,
     private agentService: AgentpoliciesServiceService,
     public dialogRef: MatDialogRef<unknown>,
-    @Inject(MAT_DIALOG_DATA) public customer: Customer,
+    @Inject(MAT_DIALOG_DATA)
+    public customer: { component: unknown; data: Customer },
   ) {
     this.handleForm();
   }
@@ -118,27 +119,27 @@ export class CustomerTransferComponent implements OnInit {
     this.isSubmitedLoading = true;
 
     const data: TransfertCustomerDTO = {
-      customerId: this.customer.user.id,
+      customerId: this.customer.data.user.id,
       customerDetails: {
-        diapazonId: this.customer.idDiapazon ?? "",
-        idDiapazon: this.customer.idDiapazon ?? "",
-        idCardType: this.customer.idCardType ?? "",
-        idNumber: this.customer.idNumber ?? "",
-        firstname: this.customer.firstname ?? "",
-        gender: this.customer.gender ?? "",
-        lastname: this.customer.lastname ?? "",
-        birthdate: this.customer.birthdate ?? "",
-        birthplace: this.customer.birthplace ?? "",
-        phone: this.customer.phone ?? "",
-        email: this.customer.email ?? "",
-        accountNumber: this.customer.accountNumber ?? 0,
+        diapazonId: this.customer.data.idDiapazon ?? "",
+        idDiapazon: this.customer.data.idDiapazon ?? "",
+        idCardType: this.customer.data.idCardType ?? "",
+        idNumber: this.customer.data.idNumber ?? "",
+        firstname: this.customer.data.firstname ?? "",
+        gender: this.customer.data.gender ?? "",
+        lastname: this.customer.data.lastname ?? "",
+        birthdate: this.customer.data.birthdate ?? "",
+        birthplace: this.customer.data.birthplace ?? "",
+        phone: this.customer.data.phone ?? "",
+        email: this.customer.data.email ?? "",
+        accountNumber: this.customer.data.accountNumber ?? 0,
         agentCode: agentCode ?? "",
-        address: this.customer.address ?? "",
-        employer: this.customer.employer ?? "",
-        profession: this.customer.profession ?? "",
-        matrimonialstatus: this.customer.matrimonialstatus ?? "",
-        postalAddress: this.customer.postalAddress ?? "",
-        rib: this.customer.rib ?? "",
+        address: this.customer.data.address ?? "",
+        employer: this.customer.data.employer ?? "",
+        profession: this.customer.data.profession ?? "",
+        matrimonialstatus: this.customer.data.matrimonialstatus ?? "",
+        postalAddress: this.customer.data.postalAddress ?? "",
+        rib: this.customer.data.rib ?? "",
       },
     };
 
