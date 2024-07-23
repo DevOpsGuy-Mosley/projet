@@ -1,8 +1,8 @@
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
-import { CustomerShareService } from "&app/@shares";
-// import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
+import { CUSTOMER, CustomerShareService } from "&app/@shares";
+import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
 import { CustomerInfos, UserModule } from "&app/@shares/models/user-modules";
 import {
   CustomerDetails,
@@ -43,8 +43,8 @@ export class QuoteCreatingConditionsDialogComponent
   isLead = false;
   userInfos: UserModule;
   isSelected = false;
-  leadDetailslist: LeadsModels[] = [];
-  customerList: CustomerDetails[] = [];
+  leadDetailslist: LeadsModels[] = LEADS_LIST;
+  customerList: CustomerDetails[] = CUSTOMER;
   unsubscribe = new Subject();
   suscriberSelected: CustomerInfos;
   souscriberType = SouscriberType;
@@ -104,11 +104,9 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   onValidate() {
-    this.dialogRef.close();
+    this.dialogRef.close(true);
 
     this.customerShareService.setCustomer(this.suscriberSelected);
-
-    this.dialogRef.close();
   }
 
   getLeadsByStore() {
@@ -131,7 +129,7 @@ export class QuoteCreatingConditionsDialogComponent
 
   onDialogClose() {
     this.router.navigate([PATH_QUOTES.getQuote]);
-    this.dialogRef.close();
+    this.dialogRef.close(false);
   }
 
   trackByList(index: number) {
