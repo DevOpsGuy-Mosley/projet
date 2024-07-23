@@ -1,13 +1,18 @@
-<div class="dialog-container">
+<div class="dialog-container p-2">
   <h5 class="dialog-header">{{ "simulation_message_required" | translate }}</h5>
   <mat-radio-group
-    class="radio-group"
+    class="radio-group row justify-content-between gap-2"
     aria-label="Select an option"
     (change)="onChange($event)">
-    <mat-radio-button [checked]="true" value="{{ souscriberType.Customer }}">
+    <mat-radio-button
+      class="col-sm-12 col-md-5 col-lg-5 align-items-center"
+      [checked]="true"
+      value="{{ souscriberType.Customer }}">
       {{ "simulation_required_radio_customer_label" | translate }}
     </mat-radio-button>
-    <mat-radio-button value="{{ souscriberType.LEAD }}">
+    <mat-radio-button
+      class="col-sm-12 col-md-6 col-lg-6 align-items-center"
+      value="{{ souscriberType.LEAD }}">
       {{ "simulation_required_radio_prospect_label" | translate }}
     </mat-radio-button>
   </mat-radio-group>
@@ -39,7 +44,9 @@
             class="list_style"
             [value]="lead"
             *ngFor="let lead of leadDetailslist; trackBy: trackByList">
-            {{ lead.firstName }} {{ lead.lastName }} {{ lead.emailID }}
+            <span>{{ lead.firstName }}</span>
+            <span>{{ lead.lastName }}</span>
+            <span>{{ lead.emailID }}</span>
           </mat-option>
         </ng-template>
 
