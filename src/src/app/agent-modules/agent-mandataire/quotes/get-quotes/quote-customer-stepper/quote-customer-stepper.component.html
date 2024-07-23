@@ -1,52 +1,54 @@
-<form
-  id="customer-etudes"
-  [formGroup]="quoteEtudeForm"
-  class="row m-0 flex-fill"
-  style="background-color: transparent">
-  <mat-form-field
-    class="col-lg-3"
-    appearance="fill"
-    formGroupName="customerEtudesForms">
-    <mat-label>{{ "FirstName" | translate }}</mat-label>
-    <input matInput formControlName="firstName" readonly />
-  </mat-form-field>
+<div class="customer-etude-container">
+  <form
+    id="customer-etudes"
+    [formGroup]="quoteEtudeForm"
+    class="row mt-3 flex-fill customer-etude-formgroup"
+    style="background-color: transparent">
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="customerEtudesForms">
+      <mat-label>{{ "FirstName" | translate }}</mat-label>
+      <input matInput formControlName="firstName" readonly />
+    </mat-form-field>
 
-  <mat-form-field
-    class="col-lg-3"
-    appearance="fill"
-    formGroupName="customerEtudesForms">
-    <mat-label>{{ "LastName" | translate }}</mat-label>
-    <input matInput formControlName="lastName" readonly />
-  </mat-form-field>
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="customerEtudesForms">
+      <mat-label>{{ "LastName" | translate }}</mat-label>
+      <input matInput formControlName="lastName" readonly />
+    </mat-form-field>
 
-  <mat-form-field
-    class="col-lg-3"
-    appearance="fill"
-    formGroupName="customerEtudesForms">
-    <mat-label>{{ "Phone_No" | translate }} </mat-label>
-    <input matInput formControlName="phoneNumber" readonly />
-  </mat-form-field>
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="customerEtudesForms">
+      <mat-label>{{ "Phone_No" | translate }} </mat-label>
+      <input matInput formControlName="phoneNumber" readonly />
+    </mat-form-field>
 
-  <mat-form-field
-    class="col-lg-3"
-    appearance="fill"
-    formGroupName="customerEtudesForms">
-    <mat-label>{{ "email" | translate }}</mat-label>
-    <input
-      matInput
-      placeholder="kone@gmail.com"
-      formControlName="emailID"
-      readonly />
-  </mat-form-field>
-</form>
-<div class="row m-0 flex-fill justify-content-end">
-  <button
-    type="submit"
-    mat-flat-button
-    matStepperNext
-    class="nextbtn col-md-1"
-    style="margin-top: 5%"
-    type="button">
-    {{ "next" | translate }}
-  </button>
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="customerEtudesForms">
+      <mat-label>{{ "email" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="kone@gmail.com"
+        formControlName="emailID"
+        readonly />
+    </mat-form-field>
+  </form>
+  <div class="row m-0 flex-fill justify-content-end">
+    <button
+      type="submit"
+      mat-flat-button
+      matStepperNext
+      class="nextbtn col-md-1"
+      style="margin-top: 5%"
+      type="button">
+      {{ "next" | translate }}
+    </button>
+  </div>
 </div>

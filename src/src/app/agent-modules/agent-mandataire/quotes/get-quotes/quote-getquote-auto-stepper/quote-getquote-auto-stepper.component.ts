@@ -10,11 +10,11 @@ import { SaveAutoQuoteCalcValuesResp } from "&app/agent-modules/models/NonLifeQu
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { QuoteGetquoteAutoViewquoteComponent } from "../quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
-import { MatDialog } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-auto-stepper",
@@ -50,7 +50,7 @@ export class QuoteGetquoteAutoStepperComponent
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
     private translationService: TranslationService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
   ) {
     this.handleQuoteAutoForms();
   }
@@ -80,12 +80,14 @@ export class QuoteGetquoteAutoStepperComponent
 
   onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      const dialogRef = this.dialog.open(
+      const dialogRef = this._dialogService.showDialog(
         QuoteCreatingConditionsDialogComponent,
       );
 
-      dialogRef?.afterClosed().subscribe(() => {
-        this.getCustomerSubscript();
+      dialogRef.afterClosed().subscribe((isUpdateData) => {
+        if (isUpdateData) {
+          this.getCustomerSubscript();
+        }
       });
     } else {
       this.getCustomerSubscript();
