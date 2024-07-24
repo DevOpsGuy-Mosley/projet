@@ -68,4 +68,9 @@ export class AgentModulesComponent implements OnInit, AfterViewInit {
   sideNavBarToggle() {
     this.sideBarOpen = !this.sideBarOpen;
   }
+
+  calculateClasses() {
+    const value = !this.sideBarOpen ? "side-bar-open" : "side-bar-close";
+    return value;
+  }
 }
