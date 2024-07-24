@@ -66,8 +66,8 @@ export class QuoteCreatingConditionsDialogComponent
   ngOnInit() {
     this.translationService.handleTranslation();
     this.userInfos = this.userService.getUserInfos();
-    this.getCustomerList();
-    this.getLeadsByStore();
+    // this.getCustomerList();
+    // this.getLeadsByStore();
   }
 
   onChange(event: { value: string }) {

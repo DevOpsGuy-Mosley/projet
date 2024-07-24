@@ -17,28 +17,23 @@
         position: fixed;
         top: 0;
         z-index: 0.99999999999;
-
-        @media (min-width: 800px) {
-          width: 80%;
-        }
-
-        @media (max-width: 800px) {
-          min-width: 100%;
-        }
-
-        @media (min-width: 1330px) {
-          width: 85%;
-          padding-right: 20px;
-        }
-
-        @media (max-width: 420px) {
-          width: 85%;
-        }
       }
       .side-bar-open {
+        background-color: aqua;
         width: 100% !important;
         @media (min-width: 1330px) {
           width: 100% !important;
+        }
+      }
+
+      .side-bar-close {
+        background-color: bisque;
+        width: 85%;
+        @media (max-width: 1267px) {
+          max-width: 76% !important;
+        }
+        @media (max-width: 1118px) {
+          max-width: 73% !important;
         }
       }
 
