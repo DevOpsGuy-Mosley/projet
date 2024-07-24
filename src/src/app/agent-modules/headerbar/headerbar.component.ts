@@ -3,6 +3,7 @@ import {
   AfterViewInit,
   Component,
   EventEmitter,
+  Input,
   OnInit,
   Output,
 } from "@angular/core";
@@ -29,7 +30,7 @@ interface EventItemClick {
 })
 export class HeaderbarComponent implements OnInit, AfterViewInit {
   @Output() toggleSideBarEvt: EventEmitter<boolean> = new EventEmitter();
-
+  @Input() sideBarOpen: boolean;
   items: MenuItem[];
   home: MenuItem;
   viewnavBtn: string;
@@ -38,6 +39,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   languageSlected: string;
   userInfos: UserModule;
   isLoading = false;
+  isBreadcrumbVisibility = false;
 
   constructor(
     private translate: TranslateService,
@@ -158,6 +160,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     setTimeout(() => {
       this.observer.observe(["(max-width:800px)"]).subscribe((res) => {
+        console.log("res", res);
         if (res.matches) {
           this.navService.changeMessage("visible");
         }
@@ -176,5 +179,13 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
         this.navService.changeMessage("hidden");
       }
     }
+
+    this.observer.observe(["(max-width:1022px)"]).subscribe((res) => {
+      if (res.matches && this.sideBarOpen) {
+        this.isBreadcrumbVisibility = true;
+      } else {
+        this.isBreadcrumbVisibility = false;
+      }
+    });
   }
 }
