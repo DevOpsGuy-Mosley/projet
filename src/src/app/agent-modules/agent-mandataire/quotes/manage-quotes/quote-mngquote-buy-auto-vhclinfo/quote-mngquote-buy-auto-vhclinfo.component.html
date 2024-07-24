@@ -1,8 +1,10 @@
-<div style="margin-top: 15px"></div>
-<form id="vehicle-info-forms" [formGroup]="quoteAutoSteperForms">
+<form
+  id="vehicle-info-forms"
+  [formGroup]="quoteAutoSteperForms"
+  class="vehicle-info-forms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="vehicleInfoForms">
       <mat-label>{{ "mke" | translate }}</mat-label>
@@ -20,7 +22,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="vehicleInfoForms">
       <mat-label>{{ "mdl" | translate }}</mat-label>
@@ -32,7 +34,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="vehicleInfoForms">
       <mat-label>{{ "rgstrn_no" | translate }}</mat-label>
@@ -42,8 +44,9 @@
         placeholder="{{ 'type_here' | translate }}"
         formControlName="txtRegistrationno" />
     </mat-form-field>
+
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="vehicleInfoForms">
       <mat-label>{{ "chsis_no" | translate }}</mat-label>
@@ -53,11 +56,9 @@
         placeholder="{{ 'type_here' | translate }}"
         formControlName="txtChassisno" />
     </mat-form-field>
-  </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="vehicleInfoForms">
       <mat-label>{{ "crtfct_pruf" | translate }}</mat-label>
@@ -83,7 +84,10 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field class="col-lg-3" appearance="fill" *ngIf="this.selectfile">
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      *ngIf="this.selectfile">
       <mat-label>{{ "upld_crfct" | translate }}</mat-label>
       <mat-toolbar>
         <input matInput [value]="this.filename" readonly name="File" />
@@ -98,20 +102,20 @@
         (change)="inpFileChange($event)" />
     </mat-form-field>
   </div>
-  <div class="row m-0 flex-fill justify-content-end">
+
+  <div class="row mt-4 gap-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
+
     <button
       mat-flat-button
       [disabled]="quoteAutoSteperForms?.get('vehicleInfoForms')?.invalid"
       matStepperNext
-      class="nextbtn col-md-1"
-      style="margin-top: 5%">
+      class="nextbtn col-sm-2 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>
   </div>

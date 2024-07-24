@@ -66,7 +66,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
     );
 
     this.slctdLang = localStorage.getItem("lang") || "fr";
-    console.log("slctdLang", this.slctdLang);
+
     if (this.slctdLang === "en") {
       this.languageSlected = "EN";
     } else {
@@ -160,7 +160,6 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     setTimeout(() => {
       this.observer.observe(["(max-width:800px)"]).subscribe((res) => {
-        console.log("res", res);
         if (res.matches) {
           this.navService.changeMessage("visible");
         }

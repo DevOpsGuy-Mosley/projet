@@ -1,10 +1,11 @@
-<div style="margin-top: 15px"></div>
-
-<form id="driver-info-forms" [formGroup]="quoteAutoSteperForms">
+<form
+  id="driver-info-forms"
+  [formGroup]="quoteAutoSteperForms"
+  class="driver-info-forms">
   <div class="row m-0 flex-fill">
     <mat-label class="label">{{ "r_u_usl_drvr" | translate }}</mat-label>
     <div style="margin-top: 15px"></div>
-    <mat-radio-group (change)="ddUsualDriver($event)">
+    <mat-radio-group (change)="ddUsualDriver($event)" class="mat-radio-group">
       <mat-radio-button class="radio-option" [value]="true" [checked]="true">
         {{ "yes" | translate }}
       </mat-radio-button>
@@ -17,7 +18,7 @@
   <div *ngIf="usualdriver">
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "ctgry" | translate }}</mat-label>
@@ -40,7 +41,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "num" | translate }}</mat-label>
@@ -52,7 +53,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "dt_obtning" | translate }}</mat-label>
@@ -70,7 +71,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "plc_obtning" | translate }}</mat-label>
@@ -103,7 +104,7 @@
     </div>
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "ttl" | translate }}</mat-label>
@@ -127,7 +128,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "lst_nme" | translate }}</mat-label>
@@ -139,7 +140,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "fst_name" | translate }}</mat-label>
@@ -151,7 +152,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>Contact</mat-label>
@@ -165,7 +166,7 @@
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "ctgry" | translate }}</mat-label>
@@ -186,7 +187,7 @@
         </mat-select>
       </mat-form-field>
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "num" | translate }}</mat-label>
@@ -197,7 +198,7 @@
           formControlName="txtNumberno" />
       </mat-form-field>
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "dt_obtning" | translate }}</mat-label>
@@ -215,7 +216,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3"
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "plc_obtning" | translate }}</mat-label>
@@ -242,7 +243,7 @@
     </div>
   </div>
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-lg-3" appearance="fill">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label>{{ "upld_gry_crd" | translate }}</mat-label>
       <mat-toolbar>
         <input matInput [value]="this.filename" readonly name="File" />
@@ -257,20 +258,18 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row gap-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
       matStepperNext
       [disabled]="quoteAutoSteperForms?.get('driverInfoForms')?.invalid"
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
       (click)="handleUsualDriverSubmited()">
       {{ "next" | translate }}
     </button>
