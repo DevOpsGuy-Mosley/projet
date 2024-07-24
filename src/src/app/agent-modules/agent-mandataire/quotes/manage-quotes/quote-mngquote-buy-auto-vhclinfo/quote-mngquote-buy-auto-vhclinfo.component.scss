@@ -1,58 +1,38 @@
-::ng-deep {
-  .mat-form-field .mat-form-field-flex {
-    background-color: transparent;
-    font-family: "AllianzNeo-Light";
-    font-weight: 700;
-    margin-top: 0.5em;
-    font-size: 13px;
-  }
+.vehicle-info-forms {
+  .row {
+    mat-form-field {
+      .list_style {
+        font-family: "AllianzNeo-Light";
+        font-weight: 700;
+        font-size: 13px;
+      }
 
-  .mat-form-field-appearance-fill .mat-form-field-flex {
-    border-radius: 4px 4px 0 0 !important;
-    padding: 0.75em 0.75em 0 0 !important;
-  }
-  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-    background-color: transparent;
-  }
+      #fileControlInput {
+        position: absolute;
+        cursor: pointer;
+        z-index: 10;
+        opacity: 0;
+        height: 100%;
+        width: 100%;
+        left: 0px;
+        top: 0px;
+      }
+    }
 
-  .mat-toolbar-single-row {
-    background-color: transparent;
-    font-family: "AllianzNeo-Light";
-    font-weight: 700;
-    margin-top: 0.5em;
-    font-size: 13px;
-    height: 0.5em;
+    .nextbtn {
+      background-color: #017d8c;
+      color: white;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+    }
+
+    .previousbtnview {
+      background-color: #017d8c;
+      color: white;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+    }
   }
-}
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
-}
-
-#fileControlInput {
-  position: absolute;
-  cursor: pointer;
-  z-index: 10;
-  opacity: 0;
-  height: 100%;
-  width: 100%;
-  left: 0px;
-  top: 0px;
-}
-
-.nextbtn {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-.previousbtnview {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-  margin-right: 1.5em;
 }

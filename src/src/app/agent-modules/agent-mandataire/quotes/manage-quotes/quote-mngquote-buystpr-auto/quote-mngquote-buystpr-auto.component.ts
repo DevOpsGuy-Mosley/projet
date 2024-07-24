@@ -25,8 +25,8 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES } from "&app/@core/utils";
-import { MatDialog } from "@angular/material/dialog";
 import { formatMount } from "&app/@core/utils/formatMount";
+import { BreakpointObserver } from "@angular/cdk/layout";
 // import { DlgCommonPaymentComponent } from "&app/agent-modules/payments/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
@@ -68,10 +68,10 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     private userService: UserService,
     private quoteservice: QuoteServiceService,
     private route: ActivatedRoute,
-    private dialog: MatDialog,
     private customerservice: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
+    private breakpointObserver: BreakpointObserver,
   ) {
     this.handleQuoteAutoForms();
   }
@@ -82,15 +82,6 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     this.handleQuoteAutoForms();
     this.getCustomerDetail();
     this.date = new Date();
-    // this.dialog.open(DlgCommonPaymentComponent, {
-    //   data: {
-    //     secapayresp: {},
-    //     formValues: { totamt: "ssss" },
-    //   },
-
-    //   width: "35%",
-    //   disableClose: true,
-    // });
   }
 
   getQueryParams() {
@@ -126,7 +117,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
           }
         },
         error: () => {
-          this.router.navigate([PATH_QUOTES.manageQuotes]);
+          // this.router.navigate([PATH_QUOTES.manageQuotes]);
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
@@ -152,7 +143,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
           });
         },
         error: () => {
-          this.router.navigate([PATH_QUOTES.manageQuotes]);
+          // this.router.navigate([PATH_QUOTES.manageQuotes]);
           this.basicLoaderService.handleBundleLoading(false);
         },
       });

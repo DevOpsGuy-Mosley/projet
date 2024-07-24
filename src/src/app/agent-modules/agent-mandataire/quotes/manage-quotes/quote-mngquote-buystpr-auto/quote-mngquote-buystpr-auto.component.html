@@ -1,78 +1,154 @@
-<div style="margin-top: 15px"></div>
 <form
   class="form-container"
   id="quote-manager-steper-forms"
   [formGroup]="quoteAutoSteperForms">
-  <mat-horizontal-stepper
-    linear
-    #stepper
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
-    <mat-step
-      formGroupName="agentInfoForms"
-      [stepControl]="quoteAutoSteperForms.get('agentInfoForms')!"
-      label="{{ 'agnt_inf' | translate }}">
-      <app-quote-mngquote-buy-auto-agentinfo
-        [quoteAutoSteperForms]="
-          quoteAutoSteperForms
-        "></app-quote-mngquote-buy-auto-agentinfo>
-    </mat-step>
+  <div class="d-none d-md-block d-lg-block">
+    <mat-horizontal-stepper linear #stepper class="mat-horizontal-stepper">
+      <mat-step
+        class="mat-step"
+        formGroupName="agentInfoForms"
+        [stepControl]="quoteAutoSteperForms.get('agentInfoForms')!"
+        label="{{ 'agnt_inf' | translate }}">
+        <app-quote-mngquote-buy-auto-agentinfo
+          [quoteAutoSteperForms]="
+            quoteAutoSteperForms
+          "></app-quote-mngquote-buy-auto-agentinfo>
+      </mat-step>
 
-    <mat-step
-      formGroupName="ownerInfoForms"
-      [stepControl]="quoteAutoSteperForms.get('ownerInfoForms')!"
-      label="{{ 'ownr_inf' | translate }}">
-      <app-quote-mngquote-buy-auto-ownerinfo
-        [quoteAutoSteperForms]="
-          quoteAutoSteperForms
-        "></app-quote-mngquote-buy-auto-ownerinfo>
-    </mat-step>
+      <mat-step
+        formGroupName="ownerInfoForms"
+        [stepControl]="quoteAutoSteperForms.get('ownerInfoForms')!"
+        label="{{ 'ownr_inf' | translate }}">
+        <app-quote-mngquote-buy-auto-ownerinfo
+          [quoteAutoSteperForms]="
+            quoteAutoSteperForms
+          "></app-quote-mngquote-buy-auto-ownerinfo>
+      </mat-step>
 
-    <mat-step
-      formGroupName="vehicleInfoForms"
-      [stepControl]="quoteAutoSteperForms.get('vehicleInfoForms')!"
-      label="{{ 'vhcl_inf' | translate }}">
-      <app-quote-mngquote-buy-auto-vhclinfo
-        [quoteAutoSteperForms]="
-          quoteAutoSteperForms
-        "></app-quote-mngquote-buy-auto-vhclinfo>
-    </mat-step>
+      <mat-step
+        formGroupName="vehicleInfoForms"
+        [stepControl]="quoteAutoSteperForms.get('vehicleInfoForms')!"
+        label="{{ 'vhcl_inf' | translate }}">
+        <app-quote-mngquote-buy-auto-vhclinfo
+          [quoteAutoSteperForms]="
+            quoteAutoSteperForms
+          "></app-quote-mngquote-buy-auto-vhclinfo>
+      </mat-step>
 
-    <mat-step
-      formGroupName="driverInfoForms"
-      [stepControl]="quoteAutoSteperForms.get('driverInfoForms')!"
-      label="{{ 'drvr_inf' | translate }}">
-      <app-quote-mngquote-buy-auto-drvrinfo
-        [customerDS]="customerdetails"
-        [quoteAutoSteperForms]="quoteAutoSteperForms"
-        (handleUpdateSummaryForms)="
-          handleUpdateSummaryForms()
-        "></app-quote-mngquote-buy-auto-drvrinfo>
-    </mat-step>
+      <mat-step
+        formGroupName="driverInfoForms"
+        [stepControl]="quoteAutoSteperForms.get('driverInfoForms')!"
+        label="{{ 'drvr_inf' | translate }}">
+        <app-quote-mngquote-buy-auto-drvrinfo
+          [customerDS]="customerdetails"
+          [quoteAutoSteperForms]="quoteAutoSteperForms"
+          (handleUpdateSummaryForms)="
+            handleUpdateSummaryForms()
+          "></app-quote-mngquote-buy-auto-drvrinfo>
+      </mat-step>
 
-    <mat-step
-      formGroupName="autoSummaryForms"
-      [stepControl]="quoteAutoSteperForms.get('autoSummaryForms')!"
-      label="{{ 'sumary' | translate }}">
-      <app-quote-mngquote-buy-auto-summary
-        [quoteAutoSteperForms]="quoteAutoSteperForms"
-        (EditEvent)="stepperIndexChange($event)"
-        (AcceptEvent)="
-          Checkaccept($event)
-        "></app-quote-mngquote-buy-auto-summary>
-    </mat-step>
+      <mat-step
+        formGroupName="autoSummaryForms"
+        [stepControl]="quoteAutoSteperForms.get('autoSummaryForms')!"
+        label="{{ 'sumary' | translate }}">
+        <app-quote-mngquote-buy-auto-summary
+          [quoteAutoSteperForms]="quoteAutoSteperForms"
+          (EditEvent)="stepperIndexChange($event)"
+          (AcceptEvent)="
+            Checkaccept($event)
+          "></app-quote-mngquote-buy-auto-summary>
+      </mat-step>
 
-    <mat-step
-      formGroupName="autopaySummaryForms"
-      [stepControl]="quoteAutoSteperForms.get('autopaySummaryForms')!"
-      label="{{ 'payment' | translate }}">
-      <app-quote-mngquote-buy-auto-paysummary
-        [viewAutoQuoteResp]="viewAutoQuoteResp"
-        [viewMotorcycleQuoteResp]="viewMotorcycleQuoteResp"
-        [customerDetails]="customerdetails"
-        [productCode]="productCode"
-        [quoteAutoSteperForms]="
-          quoteAutoSteperForms
-        "></app-quote-mngquote-buy-auto-paysummary>
-    </mat-step>
-  </mat-horizontal-stepper>
+      <mat-step
+        formGroupName="autopaySummaryForms"
+        [stepControl]="quoteAutoSteperForms.get('autopaySummaryForms')!"
+        label="{{ 'payment' | translate }}">
+        <app-quote-mngquote-buy-auto-paysummary
+          [viewAutoQuoteResp]="viewAutoQuoteResp"
+          [viewMotorcycleQuoteResp]="viewMotorcycleQuoteResp"
+          [customerDetails]="customerdetails"
+          [productCode]="productCode"
+          [quoteAutoSteperForms]="
+            quoteAutoSteperForms
+          "></app-quote-mngquote-buy-auto-paysummary>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+
+  <div class="d-block d-sm-block d-sm-block d-md-none d-lg-none d-xl-none mt-3">
+    <mat-horizontal-stepper
+      orientation="vertical"
+      linear
+      #stepper
+      class="mat-horizontal-stepper">
+      <mat-step
+        class="mat-step"
+        formGroupName="agentInfoForms"
+        [stepControl]="quoteAutoSteperForms.get('agentInfoForms')!"
+        label="{{ 'agnt_inf' | translate }}">
+        <app-quote-mngquote-buy-auto-agentinfo
+          [quoteAutoSteperForms]="
+            quoteAutoSteperForms
+          "></app-quote-mngquote-buy-auto-agentinfo>
+      </mat-step>
+
+      <mat-step
+        formGroupName="ownerInfoForms"
+        [stepControl]="quoteAutoSteperForms.get('ownerInfoForms')!"
+        label="{{ 'ownr_inf' | translate }}">
+        <app-quote-mngquote-buy-auto-ownerinfo
+          [quoteAutoSteperForms]="
+            quoteAutoSteperForms
+          "></app-quote-mngquote-buy-auto-ownerinfo>
+      </mat-step>
+
+      <mat-step
+        formGroupName="vehicleInfoForms"
+        [stepControl]="quoteAutoSteperForms.get('vehicleInfoForms')!"
+        label="{{ 'vhcl_inf' | translate }}">
+        <app-quote-mngquote-buy-auto-vhclinfo
+          [quoteAutoSteperForms]="
+            quoteAutoSteperForms
+          "></app-quote-mngquote-buy-auto-vhclinfo>
+      </mat-step>
+
+      <mat-step
+        formGroupName="driverInfoForms"
+        [stepControl]="quoteAutoSteperForms.get('driverInfoForms')!"
+        label="{{ 'drvr_inf' | translate }}">
+        <app-quote-mngquote-buy-auto-drvrinfo
+          [customerDS]="customerdetails"
+          [quoteAutoSteperForms]="quoteAutoSteperForms"
+          (handleUpdateSummaryForms)="
+            handleUpdateSummaryForms()
+          "></app-quote-mngquote-buy-auto-drvrinfo>
+      </mat-step>
+
+      <mat-step
+        formGroupName="autoSummaryForms"
+        [stepControl]="quoteAutoSteperForms.get('autoSummaryForms')!"
+        label="{{ 'sumary' | translate }}">
+        <app-quote-mngquote-buy-auto-summary
+          [quoteAutoSteperForms]="quoteAutoSteperForms"
+          (EditEvent)="stepperIndexChange($event)"
+          (AcceptEvent)="
+            Checkaccept($event)
+          "></app-quote-mngquote-buy-auto-summary>
+      </mat-step>
+
+      <mat-step
+        formGroupName="autopaySummaryForms"
+        [stepControl]="quoteAutoSteperForms.get('autopaySummaryForms')!"
+        label="{{ 'payment' | translate }}">
+        <app-quote-mngquote-buy-auto-paysummary
+          [viewAutoQuoteResp]="viewAutoQuoteResp"
+          [viewMotorcycleQuoteResp]="viewMotorcycleQuoteResp"
+          [customerDetails]="customerdetails"
+          [productCode]="productCode"
+          [quoteAutoSteperForms]="
+            quoteAutoSteperForms
+          "></app-quote-mngquote-buy-auto-paysummary>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
 </form>

@@ -1,86 +1,69 @@
-.nextbtn {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-
-.previousbtnsub {
-  background-color: #017d8c;
-  color: white;
-  margin-right: 1.5em;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-
-.previousbtnview {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-  margin-right: 1.5em;
-}
-
-.savebtn {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-  margin-right: 1.5em;
-}
-.savesharebtn {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-  padding-left: 0.1em;
-  padding-right: 0.1em;
-}
-
-label {
-  font-family: "AllianzNeo-Light" !important;
-  height: 33px !important;
-  font-size: 12px;
-}
-
-::ng-deep {
-  .mat-step-header .mat-step-icon-selected,
-  .mat-step-header .mat-step-icon-state-done,
-  .mat-step-header .mat-step-icon-state-edit {
-    background-color: #017d8c;
-    color: #fff;
+.form-container {
+  .mat-horizontal-stepper {
+    padding: 2em;
   }
-  .mat-step-icon {
-    border-radius: 0% !important;
-    height: 24px;
-    width: 24px;
-    flex-shrink: 0;
-    position: relative;
+
+  ::ng-deep {
+    .mat-step-header .mat-step-icon-selected,
+    .mat-step-header .mat-step-icon-state-done,
+    .mat-step-header .mat-step-icon-state-edit {
+      background-color: #017d8c;
+      color: #fff;
+    }
+    .mat-step-icon {
+      border-radius: 0% !important;
+      height: 24px;
+      width: 24px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .mat-step-text-label {
+      text-overflow: ellipsis;
+      overflow: hidden;
+      color: #017d8c;
+    }
+    .mat-stepper-vertical,
+    .mat-stepper-horizontal {
+      font-family: "AllianzNeo-Semibold" !important;
+      font-size: 14px !important;
+    }
+    .mat-drawer-container {
+      background-color: transparent;
+      color: rgba(0, 0, 0, 0.87);
+    }
+
+    .mat-form-field-appearance-fill .mat-form-field-flex {
+      border-radius: 4px 4px 0 0 !important;
+      padding: 0.75em 0.75em 0 0 !important;
+    }
+    .mat-form-field-appearance-fill.mat-form-field-disabled
+      .mat-form-field-flex {
+      background-color: transparent;
+    }
+
+    .mat-toolbar-single-row {
+      background-color: transparent;
+      font-family: "AllianzNeo-Light";
+      font-weight: 700;
+      margin-top: 0.5em;
+      font-size: 13px;
+      height: 0.5em;
+    }
   }
-  .mat-step-text-label {
-    text-overflow: ellipsis;
-    overflow: hidden;
-    color: #017d8c;
-  }
-  .mat-stepper-vertical,
-  .mat-stepper-horizontal {
-    font-family: "AllianzNeo-Semibold" !important;
-    font-size: 14px !important;
-  }
-  .mat-drawer-container {
+
+  .mat-form-field .mat-form-field-flex {
     background-color: transparent;
-    color: rgba(0, 0, 0, 0.87);
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
+    font-size: 13px;
   }
-}
-.contbtn {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
+
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    padding: 0.75em 0.75em 0 0 !important;
+  }
+  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+    background-color: transparent;
+  }
 }

@@ -1,6 +1,7 @@
-<div style="margin-top: 15px"></div>
-
-<form id="owner-info-forms" [formGroup]="quoteAutoSteperForms">
+<form
+  id="owner-info-forms"
+  [formGroup]="quoteAutoSteperForms"
+  class="owner-info-form-group">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
@@ -36,20 +37,18 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       [disabled]="quoteAutoSteperForms?.get('ownerInfoForms')?.invalid"
       mat-flat-button
       matStepperNext
-      class="nextbtn col-md-1"
-      style="margin-top: 5%">
+      class="nextbtn col-sm-2 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>
   </div>

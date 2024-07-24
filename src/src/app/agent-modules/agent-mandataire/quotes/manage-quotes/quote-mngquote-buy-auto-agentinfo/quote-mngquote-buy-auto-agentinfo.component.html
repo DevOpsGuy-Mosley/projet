@@ -1,6 +1,7 @@
-<div style="margin-top: 15px"></div>
-
-<form id="agent-info-forms" [formGroup]="quoteAutoSteperForms">
+<form
+  id="agent-info-forms"
+  [formGroup]="quoteAutoSteperForms"
+  class="agent-info-form">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
@@ -20,8 +21,7 @@
     <button
       mat-flat-button
       matStepperNext
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
       [disabled]="quoteAutoSteperForms?.get('agentInfoForms')?.invalid">
       {{ "next" | translate }}
     </button>

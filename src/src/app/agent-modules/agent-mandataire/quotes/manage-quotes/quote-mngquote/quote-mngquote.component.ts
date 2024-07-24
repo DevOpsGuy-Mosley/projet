@@ -56,6 +56,7 @@ import {
   QUOTES_TABLE_FILTER_FIELDS,
   QUOTES_TABLE_SORT_FIELD,
 } from "&app/@shares/constants/qoutes";
+import { QUOTE_DETAILS } from "&app/@shares/fakeData/qoute-list";
 
 @Component({
   selector: "app-quote-mngquote",
@@ -73,7 +74,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = [];
+  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
