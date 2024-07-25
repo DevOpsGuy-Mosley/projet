@@ -1,46 +1,27 @@
-.header {
-  margin-top: 1em;
-  margin-bottom: 1em;
-  font-weight: 700;
-  font-size: 14px;
-  font-family: "AllianzNeo-Bold";
-  color: #000000;
-}
+.apa-contract-info-forms {
+  .row {
+    mat-form-field {
+      .color {
+        color: #000000;
+      }
+    }
 
-.color {
-  color: #000000;
-}
-
-::ng-deep {
-  .mat-form-field .mat-form-field-flex {
-    background-color: transparent;
-    font-family: "AllianzNeo-Light";
-    font-weight: 700;
-    margin-top: 0.5em;
-    font-size: 13px;
+    .nextbtn {
+      background-color: #017d8c;
+      color: white;
+      position: relative;
+      right: 10px;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+    }
+    .previousbtnview {
+      background-color: #017d8c;
+      color: white;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+      margin-right: 1.5em;
+    }
   }
-  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-    background-color: transparent;
-  }
-  .mat-select-arrow {
-    border: none !important;
-  }
-}
-
-.nextbtn {
-  background-color: #017d8c;
-  color: white;
-  position: relative;
-  right: 10px;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-.previousbtnview {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-  margin-right: 1.5em;
 }

@@ -1,8 +1,8 @@
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
-import { CUSTOMER, CustomerShareService } from "&app/@shares";
-import { LEADS_LIST } from "&app/@shares/fakeData/leadsList";
+import { CustomerShareService } from "&app/@shares";
+
 import { CustomerInfos, UserModule } from "&app/@shares/models/user-modules";
 import {
   CustomerDetails,
@@ -43,8 +43,8 @@ export class QuoteCreatingConditionsDialogComponent
   isLead = false;
   userInfos: UserModule;
   isSelected = false;
-  leadDetailslist: LeadsModels[] = LEADS_LIST;
-  customerList: CustomerDetails[] = CUSTOMER;
+  leadDetailslist: LeadsModels[] = [];
+  customerList: CustomerDetails[] = [];
   unsubscribe = new Subject();
   suscriberSelected: CustomerInfos;
   souscriberType = SouscriberType;

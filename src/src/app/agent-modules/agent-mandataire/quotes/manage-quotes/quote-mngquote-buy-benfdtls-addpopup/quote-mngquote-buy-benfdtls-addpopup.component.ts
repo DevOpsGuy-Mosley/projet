@@ -142,7 +142,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
       JSON.stringify(this.arbeneficiary),
     );
 
-    this.dialogRef.close(QuoteMngquoteBuyBenfdtlsAddpopupComponent);
+    this.dialogRef.close(true);
   }
 
   handlePercentValidations(event: number) {
@@ -158,7 +158,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
   }
 
   OnCancel() {
-    this.dialogRef.close(QuoteMngquoteBuyBenfdtlsAddpopupComponent);
+    this.dialogRef.close(false);
   }
 
   get percentageOfDistributionValidators() {

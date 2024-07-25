@@ -14,7 +14,6 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Subject, switchMap, take, takeUntil } from "rxjs";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 
 import { DatePipe } from "@angular/common";
@@ -47,7 +46,6 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
     private quoteservice: QuoteServiceService,
     public loaderSrvice: BasicLoaderService,
     public datepipe: DatePipe,
-    private commonService: CommonService,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
     private translationService: TranslationService,
