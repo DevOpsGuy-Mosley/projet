@@ -1,4 +1,7 @@
-<div id="agent-info-forms" [formGroup]="quoteApaSteperForms">
+<div
+  id="agent-info-forms"
+  [formGroup]="quoteApaSteperForms"
+  class="apa-agent-info-forms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
@@ -12,16 +15,14 @@
         formControlName="agentcodeFormControl"
         readonly />
     </mat-form-field>
-
-    <div class="row m-0 flex-fill justify-content-end">
-      <button
-        mat-button
-        class="nextbtn col-md-1"
-        style="margin-top: 5%"
-        matStepperNext
-        [disabled]="quoteApaSteperForms?.get('agentcodeFormControl')?.invalid">
-        {{ "next" | translate }}
-      </button>
-    </div>
+  </div>
+  <div class="row gap-4 m-0 flex-fill justify-content-end">
+    <button
+      mat-button
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
+      matStepperNext
+      [disabled]="quoteApaSteperForms?.get('agentcodeFormControl')?.invalid">
+      {{ "next" | translate }}
+    </button>
   </div>
 </div>

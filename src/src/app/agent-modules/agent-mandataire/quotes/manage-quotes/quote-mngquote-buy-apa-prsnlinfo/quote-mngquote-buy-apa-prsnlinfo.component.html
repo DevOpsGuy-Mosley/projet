@@ -1,9 +1,10 @@
-<div style="margin-top: 15px"></div>
-
-<div id="personal-info-forms" [formGroup]="quoteApaSteperForms">
+<div
+  id="apa-personal-info-forms"
+  [formGroup]="quoteApaSteperForms"
+  class="apa-personal-info-forms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
       <mat-label>{{ "pho_no" | translate }}</mat-label>
@@ -15,7 +16,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
       <mat-label>{{ "mail" | translate }}</mat-label>
@@ -27,7 +28,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
       <mat-label>{{ "gndr" | translate }}</mat-label>
@@ -39,16 +40,16 @@
         matNativeControl
         formControlName="genderFormControl">
         <mat-option class="list_style" value="Male">
-          {{ "ml" | translate }}
+          {{ "male" | translate }}
         </mat-option>
         <mat-option class="list_style" value="Female">
-          {{ "fml" | translate }}
+          {{ "female" | translate }}
         </mat-option>
       </mat-select>
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
       <mat-label>{{ "dob" | translate }}</mat-label>
@@ -65,11 +66,9 @@
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdob></mat-datepicker>
     </mat-form-field>
-  </div>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
       <mat-label>{{ "ntre_id_doc" | translate }}</mat-label>
@@ -93,7 +92,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
       <mat-label>{{ "id_no" | translate }}</mat-label>
@@ -105,7 +104,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
       <mat-label>{{ "iddocumentNameRecto" | translate }}</mat-label>
@@ -122,7 +121,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-6 col-lg-3"
       appearance="fill"
       formGroupName="personalInfoForms">
       <mat-label>{{ "iddocumentNameVerso" | translate }}</mat-label>
@@ -138,20 +137,18 @@
         (change)="onChange($event, 'verso')" />
     </mat-form-field>
 
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row button-group gap-4 m-0 flex-fill justify-content-end">
       <button
         mat-flat-button
         matStepperPrevious
-        class="previousbtnview col-md-1"
-        style="margin-top: 5%">
+        class="previousbtnview col-sm-2 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
         matStepperNext
-        class="nextbtn col-md-1"
-        [disabled]="quoteApaSteperForms?.get('personalInfoForms')?.invalid"
-        style="margin-top: 5%">
+        class="nextbtn col-sm-2 col-md-2 col-lg-1"
+        [disabled]="quoteApaSteperForms?.get('personalInfoForms')?.invalid">
         {{ "next" | translate }}
       </button>
     </div>

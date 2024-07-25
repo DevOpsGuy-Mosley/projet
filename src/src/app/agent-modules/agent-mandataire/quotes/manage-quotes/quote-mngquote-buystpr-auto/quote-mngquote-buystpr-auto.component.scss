@@ -36,10 +36,6 @@
       border-radius: 4px 4px 0 0 !important;
       padding: 0.75em 0.75em 0 0 !important;
     }
-    .mat-form-field-appearance-fill.mat-form-field-disabled
-      .mat-form-field-flex {
-      background-color: transparent;
-    }
 
     .mat-toolbar-single-row {
       background-color: transparent;
@@ -57,13 +53,5 @@
     font-weight: 700;
     margin-top: 0.5em;
     font-size: 13px;
-  }
-
-  .mat-form-field-appearance-fill .mat-form-field-flex {
-    border-radius: 4px 4px 0 0 !important;
-    padding: 0.75em 0.75em 0 0 !important;
-  }
-  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-    background-color: transparent;
   }
 }

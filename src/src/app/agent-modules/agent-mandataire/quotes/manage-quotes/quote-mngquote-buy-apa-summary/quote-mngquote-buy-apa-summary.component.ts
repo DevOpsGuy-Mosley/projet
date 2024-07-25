@@ -18,6 +18,11 @@ import { ViewapaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { uploadFile } from "&app/@core/utils/upload-file";
+import {
+  BENEFICIARE_TABLE_COLUNMS,
+  BENEFICIARE_TABLE_CLICKABLE_FIELDS,
+  BENEFICIARE_TABLE_SORT_FIELD,
+} from "&app/@shares/constants/beneficiair";
 
 @Component({
   selector: "app-quote-mngquote-buy-apa-summary",
@@ -69,6 +74,10 @@ export class QuoteMngquoteBuyApaSummaryComponent {
   sign = false;
   upload = false;
   isAccepted = false;
+
+  colunms = BENEFICIARE_TABLE_COLUNMS;
+  clickableFields = BENEFICIARE_TABLE_CLICKABLE_FIELDS;
+  sortField = BENEFICIARE_TABLE_SORT_FIELD;
 
   constructor(private dialog: MatDialog) {}
 
