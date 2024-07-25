@@ -1,10 +1,11 @@
 <div
-  id="aPa-subscription-forms "
+  id="aPa-subscription-forms"
   style="background-color: transparent"
+  class="aPa-subscription-forms"
   [formGroup]="quoteApaForms">
   <div class="row m-0 flex-fill">
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms">
       <mat-label style="text-align: justify">
@@ -30,7 +31,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms"
       required>
@@ -72,7 +73,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms">
       <mat-label>{{ "pro_sport" | translate }}</mat-label>
@@ -104,7 +105,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       *ngIf="!this.isProfessionnal()"
       formGroupName="aPASubscriptionForms">
@@ -137,7 +138,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       *ngIf="!this.isProfessionnal() && this.illnessselection === 'No'"
       formGroupName="aPASubscriptionForms">
@@ -162,7 +163,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       *ngIf="!this.isProfessionnal() && this.illnessselection === 'No'"
       formGroupName="aPASubscriptionForms">
@@ -185,7 +186,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms"
       *ngIf="!this.isProfessionnal() && this.illnessselection === 'No'">
@@ -209,7 +210,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms"
       *ngIf="!this.isProfessionnal() && this.illnessselection === 'No'">
@@ -239,7 +240,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms"
       *ngIf="!this.isProfessionnal() && this.illnessselection === 'No'">
@@ -271,7 +272,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms"
       *ngIf="
@@ -312,7 +313,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="aPASubscriptionForms"
       *ngIf="
@@ -352,18 +353,18 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row my-3 gap-3 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbutton col-md-1"
+      class="previousbutton col-sm-2 col-md-2 col-lg-1"
       style="margin-top: 5%">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
       [disabled]="quoteApaForms?.get('aPASubscriptionForms')?.invalid"
-      class="nextbtn col-md-1"
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
       style="margin-top: 5%"
       (click)="onSubmit()">
       {{ "next" | translate }}
