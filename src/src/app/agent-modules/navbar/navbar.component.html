@@ -29,6 +29,7 @@
           {{ "dashboard" | translate }}
         </a> -->
         <a
+          (click)="onMenuClecked()"
           mat-list-item
           [routerLink]="pathLead.root"
           routerLinkActive="list-item-active"
@@ -53,6 +54,7 @@
             </mat-panel-title>
           </mat-expansion-panel-header>
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathCustomeZone.list"
             routerLinkActive="list-item-active"
@@ -60,6 +62,7 @@
             {{ "search_cust" | translate }}
           </a>
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathCustomeZone.queries"
             routerLinkActive="list-item-active"
@@ -83,6 +86,7 @@
             </mat-panel-title>
           </mat-expansion-panel-header>
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathProduct.brochureware"
             routerLinkActive="list-item-active"
@@ -90,6 +94,7 @@
             {{ "brochure" | translate }}
           </a>
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathProduct.productBenefits"
             routerLinkActive="list-item-active"
@@ -113,6 +118,7 @@
             </mat-panel-title>
           </mat-expansion-panel-header>
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathQuote.getQuote"
             routerLinkActive="list-item-active"
@@ -120,6 +126,7 @@
             {{ "get_quot" | translate }}
           </a>
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathQuote.manageQuotes"
             routerLinkActive="list-item-active"
@@ -127,6 +134,7 @@
             {{ "mnge_quot" | translate }}
           </a>
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathChapChap.realise"
             routerLinkActive="list-item-active"
@@ -151,6 +159,7 @@
             </mat-panel-title>
           </mat-expansion-panel-header>
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathPolicies.managePolicies"
             routerLinkActive="list-item-active"
@@ -159,6 +168,7 @@
           </a>
 
           <a
+            (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathPolicies.generateDocuments"
             routerLinkActive="list-item-active">
@@ -185,6 +195,7 @@
         </mat-expansion-panel> -->
         <!-- FAQ-->
         <a
+          (click)="onMenuClecked()"
           mat-list-item
           [routerLink]="pathFAQ.root"
           routerLinkActive="list-item-active"
@@ -222,6 +233,7 @@
           </mat-panel-title>
         </mat-expansion-panel-header>
         <a
+          (click)="onMenuClecked()"
           mat-list-item
           [routerLink]="pathChapChap.realise"
           routerLinkActive="list-item-active"
@@ -229,6 +241,7 @@
           {{ "chap_chap_create_souscription" | translate }}
         </a>
         <a
+          (click)="onMenuClecked()"
           mat-list-item
           [routerLink]="pathChapChap.contracts"
           routerLinkActive="list-item-active"
