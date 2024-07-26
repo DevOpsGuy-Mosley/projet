@@ -157,9 +157,31 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
     });
   }
 
-  handleBeneficiaryEdition() {
+  showToast() {
+    this.commonToasterService.showToast({
+      messageKey: "Capital_percentage_warning",
+      title: "Infos!",
+      type: "warning",
+    });
+  }
+
+  handleFieldClick(beneficiarySelected: { item: Beneficiary; field: string }) {
+    console.log("beneficiarySelected", beneficiarySelected);
+    if (beneficiarySelected.field === "edit") {
+      this.btnEdit(beneficiarySelected.item);
+    } else if (beneficiarySelected.field === "delete") {
+      this.btnDelete(beneficiarySelected.item);
+    }
+  }
+
+  btnEdit(quoteDetailsSelected: Beneficiary) {
+    this.quoteBuyServiceService.setemail(quoteDetailsSelected.email);
+    this.quoteBuyServiceService.setfirstname(quoteDetailsSelected.firstname);
+    this.quoteBuyServiceService.setlastname(quoteDetailsSelected.lastname);
+
     const dialogRef = this._dialogService.showDialog(
       QuoteMngquoteBuyBenfdtlsAddpopupComponent,
+      quoteDetailsSelected,
     );
 
     dialogRef.afterClosed().subscribe((isUpdateData) => {
@@ -190,31 +212,6 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
         }
       }
     });
-  }
-
-  showToast() {
-    this.commonToasterService.showToast({
-      messageKey: "Capital_percentage_warning",
-      title: "Infos!",
-      type: "warning",
-    });
-  }
-
-  handleFieldClick(beneficiarySelected: { item: Beneficiary; field: string }) {
-    console.log("beneficiarySelected", beneficiarySelected);
-    if (beneficiarySelected.field === "edit") {
-      this.btnEdit(beneficiarySelected.item);
-    } else if (beneficiarySelected.field === "delete") {
-      this.btnDelete(beneficiarySelected.item);
-    }
-  }
-
-  btnEdit(quoteDetailsSelected: Beneficiary) {
-    this.quoteBuyServiceService.setemail(quoteDetailsSelected.email);
-    this.quoteBuyServiceService.setfirstname(quoteDetailsSelected.firstname);
-    this.quoteBuyServiceService.setlastname(quoteDetailsSelected.lastname);
-
-    this.onBeneficiaryAdded();
   }
 
   btnDelete(quoteDetailsSelected: Beneficiary) {

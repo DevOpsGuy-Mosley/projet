@@ -1,8 +1,8 @@
 import { DatePipe } from "@angular/common";
-import { Component, Inject, TrackByFunction } from "@angular/core";
+import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialogRef } from "@angular/material/dialog";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 import {
   Beneficiary,
@@ -19,7 +19,7 @@ import { beneficiaryValidators } from "&app/@core/utils";
   templateUrl: "./quote-mngquote-buy-benfdtls-addpopup.component.html",
   styleUrls: ["./quote-mngquote-buy-benfdtls-addpopup.component.scss"],
 })
-export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
+export class QuoteMngquoteBuyBenfdtlsAddpopupComponent implements OnInit {
   payment: Payment = {
     paymentID: "",
     amount: 0,
@@ -101,11 +101,31 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
     public dialogRef: MatDialogRef<unknown>,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    @Inject(MAT_DIALOG_DATA)
+    public data: { component: unknown; data: Beneficiary },
   ) {
     this.handleBenefiaryForms();
     this.dateAdapter.setLocale("en-GB");
+  }
+  ngOnInit(): void {
+    const { data } = this.data;
+    if (data) {
+      const relationShipsFinded = this.relationShips.find(
+        (value) => value.label === data.relationshipCode,
+      );
+
+      this.beneficiaryForms.patchValue({
+        firstnameFormControl: data.firstname,
+        lastnameFormControl: data.lastname,
+        genderFormControl: data.gender === "male" ? "MALE" : "FEMALE",
+        dobFormControl: data.birthdate,
+        relationFormControl: relationShipsFinded.value,
+        percentageOfDistribution: data.percentageOfDistribution,
+        emailFormControl: data.email,
+        phoneFormControl: data.phone,
+      });
+    }
   }
 
   relationshipTrackBy: TrackByFunction<{ value: string; label: string }> = (
@@ -119,7 +139,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
       this.datepipe.transform(dobFormControl, "yyyy-MM-dd") || "";
 
     const tempbeneficiary: Beneficiary = {
-      id: Math.random().toString(36).substr(2, 9),
+      id: this.data?.data?.id ?? Math.random().toString(36).substr(2, 9),
       gender: this.beneficiaryForms.value.genderFormControl,
       firstname: this.beneficiaryForms.value.firstnameFormControl,
       lastname: this.beneficiaryForms.value.lastnameFormControl,
@@ -137,7 +157,17 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
       );
     }
 
-    this.arbeneficiary.push(tempbeneficiary);
+    if (this.data?.data?.id) {
+      this.arbeneficiary.forEach((item, index) => {
+        if (item.id === this.data?.data?.id) {
+          item = tempbeneficiary;
+          this.arbeneficiary[index] = tempbeneficiary;
+        }
+      });
+    } else {
+      this.arbeneficiary.push(tempbeneficiary);
+    }
+
     sessionStorage.setItem(
       "arbenificiarylife",
       JSON.stringify(this.arbeneficiary),
@@ -205,4 +235,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
       },
     );
   }
+}
+function item(value: Beneficiary, index: number, array: Beneficiary[]): void {
+  throw new Error("Function not implemented.");
 }
