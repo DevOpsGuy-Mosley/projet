@@ -35,5 +35,15 @@
       background-color: transparent;
       color: rgba(0, 0, 0, 0.87);
     }
+
+    .mat-radio-button.mat-accent .mat-radio-inner-circle {
+      background-color: #017d8c;
+    }
+    .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+      border-color: #017d8c;
+    }
+    .mat-radio-outer-circle {
+      border-color: #017d8c;
+    }
   }
 }
