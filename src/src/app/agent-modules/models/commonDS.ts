@@ -31,6 +31,7 @@ export enum IDCardType {
 }
 
 export interface Beneficiary {
+  id?: number;
   gender: string;
   firstname: string;
   lastname: string;
