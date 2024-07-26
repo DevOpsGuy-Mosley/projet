@@ -36,7 +36,7 @@ export class EditLeadToCustomerComponent implements OnInit {
     private userService: UserService,
     private basicLoaderService: BasicLoaderService,
     private emailValidatorsService: EmailValidatorsService,
-    @Inject(MAT_DIALOG_DATA) public data: { email: string },
+    @Inject(MAT_DIALOG_DATA) public data: { data: { email: string } },
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
@@ -50,7 +50,8 @@ export class EditLeadToCustomerComponent implements OnInit {
   }
 
   getLeadByEmail() {
-    this.leadService.getLeadByEmail(this.data.email).subscribe((data) => {
+    console.log("data", this.data);
+    this.leadService.getLeadByEmail(this.data.data.email).subscribe((data) => {
       this.lead = data;
       this.handleDefaultFormsValue();
     });

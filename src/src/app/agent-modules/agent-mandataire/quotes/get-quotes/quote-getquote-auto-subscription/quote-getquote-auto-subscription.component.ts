@@ -37,6 +37,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { CotationMotorcycleDto } from "&app/agent-modules/models/chap-chap.model";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",
@@ -231,6 +232,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     private _adapter: DateAdapter<any>,
     private quoteServiceService: QuoteServiceService,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    private _dialogService: DialogService,
   ) {
     this.dateAdapter.setLocale("en-GB");
     this._locale = "fr";
@@ -643,11 +645,10 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
-          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-            data: { email: this.customer.emailID },
-            width: "50%",
-            disableClose: true,
-          });
+          const dialogRef = this._dialogService.showDialog(
+            EditLeadToCustomerComponent,
+            { email: this.customer.emailID },
+          );
 
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
