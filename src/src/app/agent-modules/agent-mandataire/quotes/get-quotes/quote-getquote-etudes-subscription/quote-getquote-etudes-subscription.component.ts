@@ -8,7 +8,7 @@ import {
 } from "&app/agent-modules/models/LifeQuoteCalcDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import {
   AfterViewInit,
   Component,
@@ -81,8 +81,6 @@ export class QuoteGetquoteEtudesSubscriptionComponent
     private CustomerService: CustomerServiceService,
     private lifequotecalcservice: LifequotecalcServiceService,
     private datepipe: DatePipe,
-    private currencypipe: CurrencyPipe,
-    private dateAdapter: DateAdapter<Date>,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     public formateNumbeService: FormateNumbeService,
     private _adapter: DateAdapter<any>,

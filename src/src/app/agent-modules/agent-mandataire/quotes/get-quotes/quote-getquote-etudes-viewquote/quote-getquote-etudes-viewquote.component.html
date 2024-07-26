@@ -1,8 +1,7 @@
-<div *ngIf="lifeQuoteCalcResponseValues !== null">
-  <div
-    [formGroup]="quoteEtudeForm"
-    class="row m-0 flex-fill"
-    style="background-color: transparent">
+<div
+  *ngIf="lifeQuoteCalcResponseValues !== null"
+  class="quote-etude-form-container">
+  <div [formGroup]="quoteEtudeForm" class="row m-0 flex-fill quote-etude-form">
     <div style="margin-top: 15px"></div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -23,14 +22,16 @@
       </mat-form-field>
     </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
+    <div
+      class="row header-content m-0 flex-fill"
+      style="background-color: transparent">
       <h5 class="header">{{ "contbn_amt" | translate }}</h5>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <div *ngIf="this.exstpolicy">
+      <div *ngIf="this.exstpolicy" class="exstpolicy">
         <mat-form-field
-          class="col-md-3"
+          class="col-sm-4 col-md-3 col-lg-2"
           appearance="fill"
           formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "curnt_contbn" | translate }}</mat-label>
@@ -41,7 +42,7 @@
         </mat-form-field>
 
         <mat-form-field
-          class="col-md-3"
+          class="col-sm-4 col-md-3 col-lg-2"
           appearance="fill"
           formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "new_contbn" | translate }}</mat-label>
@@ -52,7 +53,7 @@
         </mat-form-field>
 
         <mat-form-field
-          class="col-md-3"
+          class="col-sm-4 col-md-3 col-lg-2"
           appearance="fill"
           formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "diff" | translate }}</mat-label>
@@ -64,7 +65,7 @@
       </div>
 
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         formGroupName="quoteEtudesViewForm"
         *ngIf="!this.exstpolicy">
@@ -76,14 +77,16 @@
       </mat-form-field>
     </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
+    <div
+      class="row header-content m-0 flex-fill"
+      style="background-color: transparent">
       <h5 class="header">{{ "term_svg" | translate }}</h5>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
-      <div *ngIf="this.exstpolicy">
+      <div *ngIf="this.exstpolicy" class="exstpolicy">
         <mat-form-field
-          class="col-md-3"
+          class="col-sm-4 col-md-3 col-lg-2"
           appearance="fill"
           formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
@@ -94,7 +97,7 @@
         </mat-form-field>
 
         <mat-form-field
-          class="col-md-3"
+          class="col-sm-4 col-md-3 col-lg-2"
           appearance="fill"
           formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "with_new" | translate }}</mat-label>
@@ -105,7 +108,7 @@
         </mat-form-field>
 
         <mat-form-field
-          class="col-md-3"
+          class="col-sm-4 col-md-3 col-lg-2"
           appearance="fill"
           formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "diff" | translate }}</mat-label>
@@ -117,7 +120,7 @@
       </div>
 
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         *ngIf="!this.exstpolicy"
         formGroupName="quoteEtudesViewForm">
@@ -129,15 +132,17 @@
       </mat-form-field>
     </div>
 
-    <div *ngIf="this.radioselection">
-      <div class="row m-0 flex-fill" style="background-color: transparent">
+    <div *ngIf="this.radioselection" class="radioselection">
+      <div
+        class="row header-content m-0 flex-fill"
+        style="background-color: transparent">
         <h5 class="header">{{ "total_contbn" | translate }}</h5>
       </div>
 
       <div class="row m-0 flex-fill" style="background-color: transparent">
         <div *ngIf="this.exstpolicy">
           <mat-form-field
-            class="col-md-3"
+            class="col-sm-4 col-md-3 col-lg-2"
             appearance="fill"
             formGroupName="quoteEtudesViewForm">
             <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
@@ -148,7 +153,7 @@
           </mat-form-field>
 
           <mat-form-field
-            class="col-md-3"
+            class="col-sm-4 col-md-3 col-lg-2"
             appearance="fill"
             formGroupName="quoteEtudesViewForm">
             <mat-label class="color">{{ "with_new" | translate }}</mat-label>
@@ -159,7 +164,7 @@
           </mat-form-field>
 
           <mat-form-field
-            class="col-md-3"
+            class="col-sm-4 col-md-3 col-lg-2"
             appearance="fill"
             formGroupName="quoteEtudesViewForm">
             <mat-label class="color">{{ "diff" | translate }}</mat-label>
@@ -171,7 +176,7 @@
         </div>
 
         <mat-form-field
-          class="col-md-3"
+          class="col-sm-4 col-md-3 col-lg-2"
           appearance="fill"
           formGroupName="quoteEtudesViewForm"
           *ngIf="!this.exstpolicy">
@@ -184,13 +189,15 @@
       </div>
     </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
+    <div
+      class="row header-content m-0 flex-fill"
+      style="background-color: transparent">
       <h5 class="header">{{ "details" | translate }}</h5>
     </div>
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "gender" | translate }}</mat-label>
@@ -198,7 +205,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "age" | translate }}</mat-label>
@@ -206,7 +213,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "anual_death" | translate }}</mat-label>
@@ -214,7 +221,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "term_cont" | translate }}</mat-label>
@@ -224,7 +231,7 @@
 
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "remn_mnth" | translate }}</mat-label>
@@ -232,7 +239,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "ldg_rate" | translate }}</mat-label>
@@ -240,7 +247,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-md-3"
+        class="col-sm-4 col-md-3 col-lg-2"
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "revln_rate" | translate }}</mat-label>
@@ -252,19 +259,17 @@
     </div>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row button-group gap-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
       type="submit"
-      class="savebtn col-md-1"
-      style="margin-top: 5%"
+      class="savebtn col-sm-2 col-md-2 col-lg-1"
       (click)="SaveQuote()"
       disabled="{{ quoteEtudeForm?.get('quoteEtudesViewForm')?.invalid }}">
       {{ "save" | translate }}
@@ -272,8 +277,7 @@
     <button
       mat-flat-button
       type="submit"
-      class="savesharebtn col-md-1"
-      style="margin-top: 5%"
+      class="savesharebtn col-sm-2 col-md-2 col-lg-1"
       disabled>
       {{ "save_share" | translate }}
     </button>
