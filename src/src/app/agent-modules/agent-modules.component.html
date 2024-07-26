@@ -1,7 +1,7 @@
 <div class="agent-module-container">
   <mat-sidenav-container class="mat-sidenav-container">
     <mat-sidenav class="mat-sidenav" [opened]="sideBarOpen">
-      <app-navbar></app-navbar>
+      <app-navbar (toggleSideBarEvt)="sideBarToggle()"></app-navbar>
     </mat-sidenav>
 
     <mat-sidenav-content class="mat-sidenav-content">

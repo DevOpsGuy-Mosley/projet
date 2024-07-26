@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, EventEmitter, OnInit, Output } from "@angular/core";
 import { AuthService } from "&app/@core/auth/Service/auth.service";
 import { NavbarServiceService } from "../services/navbar-service.service";
 import {
@@ -13,6 +13,7 @@ import {
 } from "&app/@core/utils";
 import { PermissionManagerService } from "&app/@core/services/permission-manager/permission-manager.service";
 import { Role } from "&app/@shares/models/role";
+import { BreakpointObserver } from "@angular/cdk/layout";
 
 @Component({
   selector: "app-navbar",
@@ -20,6 +21,8 @@ import { Role } from "&app/@shares/models/role";
   styleUrls: ["./navbar.component.scss"],
 })
 export class NavbarComponent implements OnInit {
+  @Output() toggleSideBarEvt: EventEmitter<boolean> = new EventEmitter();
+
   paymentGuard = false;
   viewnavBtn: string;
   pathLead = PATH_LEAD;
@@ -38,6 +41,7 @@ export class NavbarComponent implements OnInit {
     private authService: AuthService,
     private translationService: TranslationService,
     private permissionManagerService: PermissionManagerService,
+    private breakpointObserver: BreakpointObserver,
   ) {
     this.translationService.handleTranslation();
   }
@@ -49,5 +53,17 @@ export class NavbarComponent implements OnInit {
     this.paymentGuard = this.authService.getGuardFlagPayment;
     this.isChapChapCustomer =
       this.permissionManagerService.getRole() === Role.CHAP_CHAP;
+  }
+
+  onMenuClecked() {
+    setTimeout(() => {
+      this.breakpointObserver
+        .observe(["(max-width:800px)"])
+        .subscribe((res: { matches: boolean }) => {
+          if (res.matches) {
+            this.toggleSideBarEvt.emit();
+          }
+        });
+    }, 0);
   }
 }
