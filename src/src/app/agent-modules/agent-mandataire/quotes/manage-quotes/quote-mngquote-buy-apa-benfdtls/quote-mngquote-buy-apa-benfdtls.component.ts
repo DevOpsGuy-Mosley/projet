@@ -217,15 +217,16 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
   }
 
   btnDelete(quoteDetailsSelected: Beneficiary) {
-    this.artblBenificiary.map((element, index) => {
-      if (
+    const index = this.artblBenificiary.findIndex(
+      (element) =>
         element.email === quoteDetailsSelected.email &&
         element.firstname === quoteDetailsSelected.firstname &&
-        element.lastname === quoteDetailsSelected.lastname
-      )
-        this.artblBenificiary.splice(index, 1);
-      return element;
-    });
+        element.lastname === quoteDetailsSelected.lastname,
+    );
+
+    if (index !== -1) {
+      this.artblBenificiary.splice(index, 1);
+    }
 
     let beneficiarypercentage = 0;
 
