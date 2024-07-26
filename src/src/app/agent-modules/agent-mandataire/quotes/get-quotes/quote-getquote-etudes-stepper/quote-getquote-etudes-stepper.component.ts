@@ -5,7 +5,6 @@ import { MatStepper } from "@angular/material/stepper";
 import { QuoteGetquoteEtudesViewquoteComponent } from "../quote-getquote-etudes-viewquote/quote-getquote-etudes-viewquote.component";
 import { MessageService } from "primeng/api";
 
-import { MatDialog } from "@angular/material/dialog";
 import {
   LifeQuoteCalcinputs,
   QuoteReferenceValues,
@@ -20,7 +19,6 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
-import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import { formatWord } from "&app/@core/utils/format-words";
 import {
   actualAgeCalculation,
@@ -29,6 +27,7 @@ import {
 import { DatePipe } from "@angular/common";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { dateFormat } from "&app/@core/utils/format-date";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-etudes-stepper",
@@ -170,13 +169,12 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
   minactage: number;
 
   constructor(
-    private dialog: MatDialog,
     private customerShareService: CustomerShareService,
     private customerService: CustomerServiceService,
     private fb: FormBuilder,
     private translationService: TranslationService,
-    private commonService: CommonService,
     public datepipe: DatePipe,
+    private _dialogService: DialogService,
   ) {
     this.handleQuoteEtudeForms();
   }
@@ -226,9 +224,8 @@ export class QuoteGetquoteEtudesStepperComponent implements OnInit, OnDestroy {
 
   onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      const dialogRef = this.dialog.open(
+      const dialogRef = this._dialogService.showDialog(
         QuoteCreatingConditionsDialogComponent,
-        { disableClose: true },
       );
 
       dialogRef?.afterClosed().subscribe(() => {

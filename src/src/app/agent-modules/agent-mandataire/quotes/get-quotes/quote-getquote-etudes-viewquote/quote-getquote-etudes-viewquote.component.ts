@@ -21,6 +21,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-etudes-viewquote",
@@ -183,10 +184,10 @@ export class QuoteGetquoteEtudesViewquoteComponent {
   saveLifeQuoteValuesResp: SaveLifeQuoteValuesResp;
 
   constructor(
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     private datePipe: DatePipe,
     private lifequotecalcservice: LifequotecalcServiceService,
-    private currencypipe: CurrencyPipe,
+
     private customerShareService: CustomerShareService,
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
@@ -632,11 +633,10 @@ export class QuoteGetquoteEtudesViewquoteComponent {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
-          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-            data: { email: this.customer.emailID },
-            width: "50%",
-            disableClose: true,
-          });
+          const dialogRef = this._dialogService.showDialog(
+            EditLeadToCustomerComponent,
+            { email: this.customer.emailID },
+          );
 
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
@@ -684,7 +684,8 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           });
 
           this.isSubmitedLoading = false;
-          this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+
+          this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
         }
       },
       error: () => {

@@ -1,33 +1,32 @@
 <div
   id="customer-etudes row m-0 flex-fill"
   [formGroup]="quoteEtudeForm"
-  style="background-color: transparent">
-  <div style="margin-top: 15px"></div>
-  <div class="row m-0 flex-fill">
-    <mat-radio-group (change)="handleSimulationTyepCheckout($event)">
+  class="customer-etudes-form-group">
+  <div class="row mt-5 m-0 flex-fill">
+    <mat-radio-group
+      class="gap-3 row"
+      (change)="handleSimulationTyepCheckout($event)">
       <mat-radio-button
-        class="radio-option"
+        class="radio-option col-lg-4"
         value="CONTRIBUTION"
         [checked]="true">
         {{ "defnd_contrbn" | translate }}
       </mat-radio-button>
-      <mat-radio-button class="radio-option" value="SAVINGS">
+      <mat-radio-button class="radio-option col-lg-4" value="SAVINGS">
         {{ "defnd_benft" | translate }}
       </mat-radio-button>
     </mat-radio-group>
   </div>
-  <div style="margin-top: 15px"></div>
 
-  <div class="row m-0 flex-fill" style="padding-left: 2em; padding-right: 2em">
-    <div class="col-lg-2">
-      <h1 class="heading" style="margin-left: 5px">
+  <div class="row mt-5 gap-2 m-0 flex-fill ps-2">
+    <div class="col-lg-4 heading-content">
+      <h1 class="heading">
         {{ "selct_dutn_annuit" | translate }}
       </h1>
     </div>
 
     <div
-      class="col-lg-3"
-      style="margin-top: 25px"
+      class="col-lg-4 mat-radio-group-container"
       formGroupName="subscriptionEtudesForms">
       <mat-radio-group formControlName="durationFormControl">
         <mat-radio-button class="radio-option2" value="5yr" [checked]="true">
@@ -41,16 +40,15 @@
     </div>
   </div>
 
-  <div class="row m-0 flex-fill" style="padding-left: 2em; padding-right: 2em">
-    <div class="col-lg-2">
-      <h1 class="heading" style="margin-left: 5px">
+  <div class="row mt-5 gap-2 m-0 flex-fill ps-2">
+    <div class="col-lg-4 heading-content">
+      <h1 class="heading">
         {{ "selct_amt_annuit" | translate }}
       </h1>
     </div>
 
     <div
-      class="col-lg-4"
-      style="margin-top: 25px"
+      class="col-lg-6 mat-radio-group-container"
       formGroupName="subscriptionEtudesForms">
       <mat-radio-group formControlName="amountFormControl">
         <mat-radio-button class="radio-option2" value="one" [checked]="true">
@@ -66,12 +64,10 @@
     </div>
   </div>
 
-  <div style="margin-top: 15px"></div>
-
-  <div>
+  <div class="form-content my-5">
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         formGroupName="subscriptionEtudesForms">
         <mat-label>{{ "gender" | translate }}</mat-label>
@@ -100,7 +96,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         formGroupName="subscriptionEtudesForms">
         <mat-label>{{ "intl_contbn" | translate }}</mat-label>
@@ -121,7 +117,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         formGroupName="subscriptionEtudesForms">
         <mat-label>{{ "dob" | translate }}</mat-label>
@@ -150,7 +146,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         formGroupName="subscriptionEtudesForms">
         <mat-label>{{ "cont_length" | translate }}</mat-label>
@@ -171,7 +167,7 @@
 
       <mat-form-field
         *ngIf="!isTermSavings"
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         formGroupName="subscriptionEtudesForms">
         <mat-label>{{ "exst_etudes" | translate }}</mat-label>
@@ -194,7 +190,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         *ngIf="this.contractselection === 'Yes' && !isTermSavings"
         formGroupName="subscriptionEtudesForms">
@@ -207,7 +203,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         *ngIf="this.contractselection === 'Yes' && !isTermSavings"
         formGroupName="subscriptionEtudesForms">
@@ -220,7 +216,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         *ngIf="this.contractselection === 'No' && !isTermSavings"
         formGroupName="subscriptionEtudesForms">
@@ -233,7 +229,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         formGroupName="subscriptionEtudesForms">
         <mat-label>{{ "contbn_date" | translate }}</mat-label>
@@ -261,7 +257,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-lg-3"
+        class="col-sm-12 col-md-6 col-lg-3"
         appearance="fill"
         formGroupName="subscriptionEtudesForms"
         *ngIf="isTermSavings">
@@ -275,18 +271,16 @@
     </div>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end buttons-group">
+  <div class="row gap-4 m-0 flex-fill justify-content-end buttons-group">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnsub col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnsub col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
       (click)="onSubmit()"
       disabled="{{ subscriptionEtudesForms?.invalid }}">
       {{ "next" | translate }}
