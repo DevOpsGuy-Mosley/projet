@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.14.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.4...v1.14.5) (2024-07-26)
+
+
+### Bug Fixes
+
+* **apa-subscription:** fixing subscription apa benefical added anomalie ([15b9f78](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/15b9f7852f2647c54a1c125a1e19dc84b128de57))
+* **auto-quote:** fixing check box style ([ca0e0d4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ca0e0d4629604661dc82aa3d2506e380608dc93c))
+
 ### [1.14.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.3...v1.14.4) (2024-07-26)
 
 ### [1.14.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.0...v1.14.3) (2024-07-26)
