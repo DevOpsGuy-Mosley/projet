@@ -119,6 +119,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent {
       this.datepipe.transform(dobFormControl, "yyyy-MM-dd") || "";
 
     const tempbeneficiary: Beneficiary = {
+      id: Math.random().toString(36).substr(2, 9),
       gender: this.beneficiaryForms.value.genderFormControl,
       firstname: this.beneficiaryForms.value.firstnameFormControl,
       lastname: this.beneficiaryForms.value.lastnameFormControl,

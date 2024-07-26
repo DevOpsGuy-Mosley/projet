@@ -249,6 +249,7 @@ export interface ApaUnderwriter {
 }
 
 export interface Beneficiary {
+  id?: string;
   gender: string;
   firstname: string;
   lastname: string;

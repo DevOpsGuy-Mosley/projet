@@ -201,6 +201,7 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
   }
 
   handleFieldClick(beneficiarySelected: { item: Beneficiary; field: string }) {
+    console.log("beneficiarySelected", beneficiarySelected);
     if (beneficiarySelected.field === "edit") {
       this.btnEdit(beneficiarySelected.item);
     } else if (beneficiarySelected.field === "delete") {
@@ -217,19 +218,13 @@ export class QuoteMngquoteBuyApaBenfdtlsComponent implements OnDestroy {
   }
 
   btnDelete(quoteDetailsSelected: Beneficiary) {
-    const index = this.artblBenificiary.findIndex(
-      (element) =>
-        element.email === quoteDetailsSelected.email &&
-        element.firstname === quoteDetailsSelected.firstname &&
-        element.lastname === quoteDetailsSelected.lastname,
+    console.log("artblBenificiary", this.artblBenificiary);
+    this.artblBenificiary = this.artblBenificiary.filter(
+      (element) => element.id !== quoteDetailsSelected.id,
     );
 
-    if (index !== -1) {
-      this.artblBenificiary.splice(index, 1);
-    }
-
     let beneficiarypercentage = 0;
-
+    console.log("artblBenificiary ===>>", this.artblBenificiary);
     this.artblBenificiary.map((element) => {
       beneficiarypercentage += element?.percentageOfDistribution;
       element.gender = formatGender(element?.gender);
