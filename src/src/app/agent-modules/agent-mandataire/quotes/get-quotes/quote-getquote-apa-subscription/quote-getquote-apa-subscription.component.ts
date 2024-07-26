@@ -32,6 +32,7 @@ import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-apa-subscription",
@@ -108,7 +109,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     private datepipe: DatePipe,
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
     private currencypipe: CurrencyPipe,
-    private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     public dialog: MatDialog,
     private customerServiceService: CustomerServiceService,
@@ -116,6 +116,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     private quoteServiceService: QuoteServiceService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    private _dialogService: DialogService,
   ) {
     translateCalendar(this._locale, this._adapter);
   }
@@ -167,13 +168,16 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
           ]),
         );
     } else if (this.isProfessionnal()) {
-      const dialogRef = this.dialog.open(StandartDialogComponent, {
-        disableClose: true,
-        data: { name: "apa_profectional_alert_message" },
-      });
+      const dialogRef = this._dialogService.showDialog(
+        StandartDialogComponent,
+        {
+          disableClose: true,
+          data: { name: "apa_profectional_alert_message" },
+        },
+      );
 
-      dialogRef.afterClosed().subscribe((result) => {
-        if (result) {
+      dialogRef.afterClosed().subscribe((isUpdateData) => {
+        if (isUpdateData) {
           this.router.navigate([PATH_QUOTES?.getQuote]);
         } else {
           this.quoteApaForms?.get("aPASubscriptionForms")?.patchValue({
@@ -367,10 +371,13 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
         ?.get("reasonFormControl")
         ?.updateValueAndValidity();
 
-      const dialogRef = this.dialog.open(StandartDialogComponent, {
-        disableClose: true,
-        data: { name: "apa_chronic_illnesses_alert_message" },
-      });
+      const dialogRef = this._dialogService.showDialog(
+        StandartDialogComponent,
+        {
+          disableClose: true,
+          data: { name: "apa_profectional_alert_message" },
+        },
+      );
       dialogRef.afterClosed().subscribe((result) => {
         if (result) {
           this.router.navigate([PATH_QUOTES?.getQuote]);
@@ -647,15 +654,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     this.apaQuoteCalcReq.inputsAPAObj.effectiveDate =
       this.datepipe.transform(effdts, "yyyy-MM-dd") || "";
 
-    // this.nonlifeapaservice
-    //   .subscribeQuoteCalcApa(this.apaQuoteCalcReq)
-    //   .subscribe(async (data) => {
-    //     this.apaQuoteCalcResp = data;
-
-    //     await this.nonlifeapaservice.setAPASubDetails(this.apaQuoteCalcResp);
-    //     this.aftersubmit.emit(true);
-    //   });
-
     this.checkCustomerEmailValidators();
 
     this.saveApaQuoteCalcValuesReq.apaQuoteCalcReqObj.inputsAPAObj.mainActivity =
@@ -867,11 +865,10 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
-          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-            data: { email: this.customer.emailID },
-            width: "50%",
-            disableClose: true,
-          });
+          const dialogRef = this._dialogService.showDialog(
+            EditLeadToCustomerComponent,
+            { email: this.customer.emailID },
+          );
 
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {

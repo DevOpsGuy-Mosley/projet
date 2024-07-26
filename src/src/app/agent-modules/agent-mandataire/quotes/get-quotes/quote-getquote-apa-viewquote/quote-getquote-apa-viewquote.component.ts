@@ -11,11 +11,11 @@ import {
 import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
 import { Component, Input, OnInit } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-apa-viewquote",
@@ -84,7 +84,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
     private nonlifeapaservice: NonlifequotecalcapaServiceService,
     private customerShareService: CustomerShareService,
     private userService: UserService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     private basicLoaderService: BasicLoaderService,
     private formateNumbeService: FormateNumbeService,
     private quoteServiceService: QuoteServiceService,
@@ -199,7 +199,7 @@ export class QuoteGetquoteApaViewquoteComponent implements OnInit {
             this.isSubmitedLoading = false;
             this.quoteServiceService.newSimulationEmail = undefined;
             this.basicLoaderService.handleBundleLoading(false);
-            this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+            this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
           }
         },
         error: () => {

@@ -4,12 +4,12 @@ import { MatStepper } from "@angular/material/stepper";
 import { QuoteGetquoteApaSubscriptionComponent } from "../quote-getquote-apa-subscription/quote-getquote-apa-subscription.component";
 import { QuoteGetquoteApaViewquoteComponent } from "../quote-getquote-apa-viewquote/quote-getquote-apa-viewquote.component";
 import { MessageService } from "primeng/api";
-import { MatDialog } from "@angular/material/dialog";
 import { CustomerInfos, CustomerShareService, UserModule } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { UserService } from "&app/@core/services/user-service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-apa-stepper",
@@ -34,11 +34,11 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
   minDate: Date;
 
   constructor(
-    private dialog: MatDialog,
     private userService: UserService,
     private fb: FormBuilder,
     private customerShareService: CustomerShareService,
     private translationService: TranslationService,
+    private _dialogService: DialogService,
   ) {}
 
   ngOnInit() {
@@ -71,9 +71,7 @@ export class QuoteGetquoteApaStepperComponent implements OnInit, OnDestroy {
 
   onQuoteCreating() {
     if (this.customer.emailID === "") {
-      this.dialog.open(QuoteCreatingConditionsDialogComponent, {
-        disableClose: true,
-      });
+      this._dialogService.showDialog(QuoteCreatingConditionsDialogComponent);
     }
   }
 

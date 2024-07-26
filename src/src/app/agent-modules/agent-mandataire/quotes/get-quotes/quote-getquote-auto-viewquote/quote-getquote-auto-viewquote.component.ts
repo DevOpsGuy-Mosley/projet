@@ -33,6 +33,7 @@ import { FormGroup } from "@angular/forms";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -340,6 +341,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     private quoteServiceService: QuoteServiceService,
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
+    private _dialogService: DialogService,
   ) {}
 
   onView() {
@@ -724,6 +726,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
             });
             this.quoteServiceService.newSimulationEmail = undefined;
             this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+            this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
           }
         },
         error: () => {
@@ -752,7 +755,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
           this.basicLoaderService.handleBundleLoading(false);
           if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
-            this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+            this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
           }
         },
         error: () => {
