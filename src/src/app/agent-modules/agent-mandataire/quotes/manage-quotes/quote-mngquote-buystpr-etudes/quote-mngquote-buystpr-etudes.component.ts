@@ -16,7 +16,6 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { Subject, take, takeUntil } from "rxjs";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
@@ -55,7 +54,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private customerservice: CustomerServiceService,
     private quoteservice: QuoteServiceService,
-    private dialog: MatDialog,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
     public formateNumbeService: FormateNumbeService,
@@ -70,15 +68,6 @@ export class QuoteMngquoteBuystprEtudesComponent implements OnInit, OnDestroy {
     this.getCustomerDetail();
     this.handleQuoteEtudeForms();
     this.date = new Date();
-    // this.dialog.open(DlgCommonPaymentComponent, {
-    //   data: {
-    //     secapayresp: {},
-    //     formValues: { totamt: "ssss" },
-    //   },
-
-    //   width: "35%",
-    //   disableClose: true,
-    // });
   }
 
   getQueryParams() {

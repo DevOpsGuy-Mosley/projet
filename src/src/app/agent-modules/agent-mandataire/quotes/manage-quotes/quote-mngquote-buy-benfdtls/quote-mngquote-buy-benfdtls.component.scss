@@ -1,100 +1,25 @@
-.header {
-  margin-top: 1em;
-  margin-bottom: 1em;
-  font-weight: 700;
-  font-size: 14px;
-  font-family: "AllianzNeo-Bold";
-  color: #000000;
-}
+.beneficiary-info-forms {
+  .row {
+    .add_btn {
+      color: #017d8c;
+      margin-top: 1.5em;
+      font-family: "AllianzNeo-Semibold";
+    }
 
-.color {
-  color: #000000;
-}
-.delete {
-  color: #ef8995;
-  font-family: "AllianzNeo-Light";
-  font-size: 14px;
-  font-weight: 600;
-  padding-left: 8em;
-}
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
-}
-.add_btn {
-  color: #017d8c;
+    .nextbtn {
+      background-color: #017d8c;
+      color: white;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+    }
 
-  margin-top: 1.5em;
-  font-family: "AllianzNeo-Semibold";
-}
-
-::ng-deep {
-  .mat-form-field .mat-form-field-flex {
-    background-color: transparent;
-    font-family: "AllianzNeo-Light";
-    font-weight: 700;
-    margin-top: 0.5em;
-    font-size: 13px;
+    .previousbtnview {
+      background-color: #017d8c;
+      color: white;
+      font-family: "AllianzNeo-Light";
+      height: 33px !important;
+      font-size: 12px;
+    }
   }
-  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-    background-color: transparent;
-  }
-  .mat-select-arrow {
-    border: none !important;
-  }
-
-  .p-datatable .p-datatable-thead > tr > th {
-    padding: 1rem 0 0 1rem !important;
-    font-family: "AllianzNeo-Light";
-    font-size: 14px;
-  }
-
-  .p-datatable .p-datatable-tbody > tr > td {
-    font-family: "AllianzNeo-Light";
-    font-size: 16px;
-  }
-}
-
-.view {
-  color: #173e7e;
-}
-
-.hover {
-  cursor: pointer;
-}
-
-.nextbtn {
-  background-color: #017d8c;
-  color: white;
-  position: relative;
-  right: 10px;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-.contbtn {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-
-.previousbtnsub {
-  background-color: #017d8c;
-  color: white;
-  margin-right: 1.5em;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-
-.previousbtnview {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-  margin-right: 1.5em;
 }

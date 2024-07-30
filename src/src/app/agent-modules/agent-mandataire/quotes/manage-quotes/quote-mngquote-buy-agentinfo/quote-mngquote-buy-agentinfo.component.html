@@ -1,4 +1,7 @@
-<div id="agent-info-ormscustomer" [formGroup]="quoteManagerSteperForms">
+<div
+  id="agent-info-ormscustomer"
+  class="quote-agent-info-ormscustomer my-4"
+  [formGroup]="quoteManagerSteperForms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
@@ -14,12 +17,11 @@
         required />
     </mat-form-field>
   </div>
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row m-0 mt-3 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperNext
-      class="nextbtn col-md-1"
-      style="margin-top: 5%">
+      class="nextbtn col-sm-2 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>
   </div>

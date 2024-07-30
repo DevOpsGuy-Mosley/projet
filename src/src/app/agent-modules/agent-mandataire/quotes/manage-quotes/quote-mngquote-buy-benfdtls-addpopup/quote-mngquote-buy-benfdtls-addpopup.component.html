@@ -1,9 +1,9 @@
 <div class="row m-0 flex-fill" style="background-color: transparent">
   <h6>{{ "ad_bnfsry" | translate }}</h6>
 </div>
-<form [formGroup]="beneficiaryForms">
+<form [formGroup]="beneficiaryForms" class="beneficiary-forms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label> {{ "frst_nme" | translate }}</mat-label>
       <input matInput class="color" formControlName="firstnameFormControl" />
 
@@ -16,7 +16,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label> {{ "scnd_nme" | translate }}</mat-label>
       <input matInput class="color" formControlName="lastnameFormControl" />
 
@@ -29,7 +29,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label>{{ "gender" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
@@ -55,7 +55,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label> {{ "dte_o_brth" | translate }}</mat-label>
       <input
         matInput
@@ -80,7 +80,7 @@
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label> {{ "relatnshp" | translate }}</mat-label>
 
       <mat-error *ngIf="beneficiaryForms.invalid">
@@ -105,7 +105,7 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3" appearance="fill">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label>{{ "benf_per" | translate }}</mat-label>
       <input
         matInput
@@ -118,7 +118,9 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field class="col-md-3 flex-fill" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3 flex-fill"
+      appearance="fill">
       <mat-label>{{ "email" | translate }}</mat-label>
       <input
         #txtEmail
@@ -128,7 +130,9 @@
         formControlName="emailFormControl" />
     </mat-form-field>
 
-    <mat-form-field class="col-md-3 flex-fill" appearance="fill">
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3 flex-fill"
+      appearance="fill">
       <mat-label>{{ "phno" | translate }}</mat-label>
       <input
         #txtPhoneNumber
@@ -148,18 +152,16 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row mt-3 gap-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
-      class="Cancel col-md-1"
-      style="margin-top: 5%"
+      class="Cancel col-sm-2 col-md-2 col-lg-1"
       (click)="OnCancel()">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
-      class="add col-md-1"
-      style="margin-top: 5%"
+      class="add col-sm-2 col-md-2 col-lg-1"
       [disabled]="beneficiaryForms.invalid"
       (click)="onSubmited()">
       {{ "add" | translate }}

@@ -7,9 +7,7 @@ import {
   Output,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyBenfdtlsAddpopupComponent } from "../quote-mngquote-buy-benfdtls-addpopup/quote-mngquote-buy-benfdtls-addpopup.component";
-import { QuoteMngquoteBuyBenfdtlsEditpopupComponent } from "../quote-mngquote-buy-benfdtls-editpopup/quote-mngquote-buy-benfdtls-editpopup.component";
 
 import { DatePipe } from "@angular/common";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
@@ -17,6 +15,14 @@ import { BeneficiaryType } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import {
+  BENEFICIARE_TABLE_COLUNMS,
+  BENEFICIARE_TABLE_CLICKABLE_FIELDS,
+  BENEFICIARE_TABLE_SORT_FIELD,
+} from "&app/@shares/constants/beneficiair";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { formatGender } from "&app/@core/utils/formatGender";
+import { getRelationshipDescription } from "&app/@core/utils/getRelationshipDescription";
 
 @Component({
   selector: "app-quote-mngquote-buy-benfdtls",
@@ -27,52 +33,70 @@ import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 export class QuoteMngquoteBuyBenfdtlsComponent implements OnDestroy {
   @Output() handleSumaryInitialValue = new EventEmitter<boolean>();
 
+  ngSelect = "LEGAL";
+  colunms = BENEFICIARE_TABLE_COLUNMS;
+  clickableFields = BENEFICIARE_TABLE_CLICKABLE_FIELDS;
+  sortField = BENEFICIARE_TABLE_SORT_FIELD;
+
   isBeneficiaire = false;
   artblBenificiary: Beneficiary[] = [];
-  ngSelect = "LEGAL";
-
   isPercentageReached = false;
 
   @Input() quoteManagerSteperForms: FormGroup;
 
   constructor(
-    private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private commonToasterService: CommonToasterService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    private _dialogService: DialogService,
   ) {
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
   }
 
   AddBenefy() {
-    let beneficiarypercentage = 0;
-
-    const dialogRef = this.dialog.open(
+    const dialogRef = this._dialogService.showDialog(
       QuoteMngquoteBuyBenfdtlsAddpopupComponent,
     );
 
-    dialogRef.afterClosed().subscribe(() => {
-      if (sessionStorage.getItem("arbenificiarylife") !== null) {
+    dialogRef.afterClosed().subscribe((isUpdateData) => {
+      if (isUpdateData) {
         this.artblBenificiary = JSON.parse(
           sessionStorage.getItem("arbenificiarylife") || "",
         );
-      }
+        if (this.artblBenificiary.length !== 0) {
+          let beneficiarypercentage = 0;
 
-      this.artblBenificiary.forEach((element) => {
-        beneficiarypercentage += element.percentageOfDistribution;
-      });
+          this.artblBenificiary.map((element) => {
+            beneficiarypercentage += element?.percentageOfDistribution;
+            element.gender = formatGender(element?.gender);
+            element.relationshipCode = getRelationshipDescription(
+              element?.relationshipCode,
+            );
+            return element;
+          });
 
-      if (beneficiarypercentage === 100) {
-        this.isPercentageReached = false;
-      } else if (beneficiarypercentage > 100) {
-        this.showToast();
-        this.isPercentageReached = true;
-      } else {
-        this.isPercentageReached = true;
+          if (beneficiarypercentage === 100) {
+            this.isPercentageReached = false;
+          } else if (beneficiarypercentage > 100) {
+            this.showToast();
+            this.isPercentageReached = true;
+          } else {
+            this.isPercentageReached = true;
+          }
+        }
       }
     });
+  }
+
+  handleFieldClick(beneficiarySelected: { item: Beneficiary; field: string }) {
+    console.log("beneficiarySelected", beneficiarySelected);
+    if (beneficiarySelected.field === "edit") {
+      this.btnEdit(beneficiarySelected.item);
+    } else if (beneficiarySelected.field === "delete") {
+      this.btnDelete(beneficiarySelected.item);
+    }
   }
 
   showToast() {
@@ -82,6 +106,7 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnDestroy {
       type: "warning",
     });
   }
+
   onbenefchange(value: string) {
     if (value === BeneficiaryType.LEGAL) {
       this.isBeneficiaire = false;
@@ -96,52 +121,70 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnDestroy {
     }
   }
 
-  btnDelete(firstname: string, lastname: string) {
+  btnDelete(fquoteDetailsSelected: Beneficiary) {
     let beneficiarypercentage = 0;
+    this.artblBenificiary = this.artblBenificiary.filter(
+      (element) => element.id !== fquoteDetailsSelected.id,
+    );
 
-    this.artblBenificiary.forEach((element, index) => {
-      if (element.firstname === firstname && element.lastname === lastname) {
-        this.artblBenificiary.splice(index, 1);
-      }
-      beneficiarypercentage += element.percentageOfDistribution;
+    this.artblBenificiary.map((element) => {
+      beneficiarypercentage += element?.percentageOfDistribution;
+      element.gender = formatGender(element?.gender);
+      element.relationshipCode = getRelationshipDescription(
+        element?.relationshipCode,
+      );
+      return element;
     });
+
     if (beneficiarypercentage === 100) {
       this.isPercentageReached = false;
     } else {
       this.isPercentageReached = true;
     }
+
     sessionStorage.setItem(
       "arbenificiarylife",
-      JSON.stringify(this.artblBenificiary ?? ""),
+      JSON.stringify(this.artblBenificiary),
     );
   }
 
-  btnEdit(email: string, firstname: string, lastname: string) {
+  btnEdit(quoteDetailsSelected: Beneficiary) {
     this.isPercentageReached = true;
-    this.quoteBuyServiceService.setemail(email);
-    this.quoteBuyServiceService.setfirstname(firstname);
-    this.quoteBuyServiceService.setlastname(lastname);
+    this.quoteBuyServiceService.setemail(quoteDetailsSelected.email);
+    this.quoteBuyServiceService.setfirstname(quoteDetailsSelected.firstname);
+    this.quoteBuyServiceService.setlastname(quoteDetailsSelected.lastname);
 
-    let beneficiarypercentage = 0;
-    this.artblBenificiary.forEach((element) => {
-      beneficiarypercentage += element.percentageOfDistribution;
-    });
-
-    const dialogRef = this.dialog.open(
-      QuoteMngquoteBuyBenfdtlsEditpopupComponent,
+    const dialogRef = this._dialogService.showDialog(
+      QuoteMngquoteBuyBenfdtlsAddpopupComponent,
+      quoteDetailsSelected,
     );
 
-    dialogRef.afterClosed().subscribe(() => {
-      if (sessionStorage.getItem("arbenificiarylife") !== null) {
+    dialogRef.afterClosed().subscribe((isUpdateData) => {
+      if (isUpdateData) {
         this.artblBenificiary = JSON.parse(
           sessionStorage.getItem("arbenificiarylife") || "",
         );
-      }
+        if (this.artblBenificiary.length !== 0) {
+          let beneficiarypercentage = 0;
 
-      if (beneficiarypercentage === 100) {
-        this.isPercentageReached = false;
-      } else {
-        this.isPercentageReached = true;
+          this.artblBenificiary.map((element) => {
+            beneficiarypercentage += element?.percentageOfDistribution;
+            element.gender = formatGender(element?.gender);
+            element.relationshipCode = getRelationshipDescription(
+              element?.relationshipCode,
+            );
+            return element;
+          });
+
+          if (beneficiarypercentage === 100) {
+            this.isPercentageReached = false;
+          } else if (beneficiarypercentage > 100) {
+            this.showToast();
+            this.isPercentageReached = true;
+          } else {
+            this.isPercentageReached = true;
+          }
+        }
       }
     });
   }

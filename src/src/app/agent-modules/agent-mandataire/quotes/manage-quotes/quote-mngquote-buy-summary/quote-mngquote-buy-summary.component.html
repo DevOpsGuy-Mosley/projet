@@ -1,36 +1,38 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
-<div id="buy-summary-forms" [formGroup]="quoteManagerSteperForms">
-  <div>
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
-          <mat-panel-title
-            class="question"
-            style="justify-content: space-between">
-            {{ "agnt_inf" | translate }}
+<div
+  id="buy-summary-forms"
+  class="quote-buy-summary-forms"
+  [formGroup]="quoteManagerSteperForms">
+  <mat-accordion multi>
+    <mat-expansion-panel class="color">
+      <mat-expansion-panel-header>
+        <mat-panel-title
+          class="question"
+          style="justify-content: space-between">
+          {{ "agnt_inf" | translate }}
 
-            <button mat-flat-button class="heading2" (click)="onEdit(0)">
-              {{ "edt" | translate }}
-            </button>
-          </mat-panel-title>
-        </mat-expansion-panel-header>
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field
-            class="col-lg-12"
-            appearance="fill"
-            formGroupName="buySummaryForms">
-            <mat-label>Code agent</mat-label>
-            <input
-              class="color"
-              matInput
-              formControlName="agentFormControl"
-              readonly />
-          </mat-form-field>
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
-  </div>
+          <button mat-flat-button class="heading2" (click)="onEdit(0)">
+            {{ "edt" | translate }}
+          </button>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-lg-12"
+          appearance="fill"
+          formGroupName="buySummaryForms">
+          <mat-label>Code agent</mat-label>
+          <input
+            class="color"
+            matInput
+            formControlName="agentFormControl"
+            readonly />
+        </mat-form-field>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
   <hr class="accordion" />
   <div style="margin-top: 0.5em">
     <mat-accordion multi>
@@ -349,7 +351,7 @@
   </div>
   <div style="margin-top: 15px"></div>
 
-  <div class="row m-0 flex-fill" formGroupName="buySummaryForms">
+  <div class="row gap-3 m-0 flex-fill" formGroupName="buySummaryForms">
     <mat-radio-group
       (change)="onChange($event)"
       formControlName="accptFormControl"
@@ -364,7 +366,7 @@
   </div>
   <div style="margin-top: 15px"></div>
 
-  <div class="column-gap-4 m-0 flex-fill">
+  <div class="clearbtn-container column-gap-4 m-0 flex-fill">
     <div class="col-md-4" *ngIf="this.signselection === '1'">
       <signature-pad
         #signature
@@ -373,10 +375,10 @@
         (drawStart)="drawStart()"
         (drawEnd)="drawComplete()"></signature-pad>
     </div>
-    <div class="col-md-1">
+    <div class="col-sm-2 col-md-2 col-lg-1">
       <button
         mat-flat-button
-        class="clearbtn col-md-1"
+        class="clearbtn col-sm-2 col-md-2 col-lg-1"
         (click)="btnClearSign()">
         {{ "clear" | translate }}
       </button>
@@ -385,42 +387,39 @@
 
   <div style="margin-top: 15px"></div>
 
-  <div
-    style="margin-left: 1em; margin-top: 2em"
-    *ngIf="this.signselection === '2'">
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        formGroupName="buySummaryForms">
-        <mat-label> {{ "upload_sgn" | translate }}</mat-label>
-        <mat-toolbar>
-          <input
-            matInput
-            [value]="this.signfilename"
-            readonly
-            name="File"
-            formControlName="signatureField" />
-          <img src="assets/images/upload.svg" />
-        </mat-toolbar>
+  <div class="row m-0 flex-fill" *ngIf="this.signselection === '2'">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="buySummaryForms">
+      <mat-label> {{ "upload_sgn" | translate }}</mat-label>
+      <mat-toolbar>
         <input
-          type="file"
-          accept=".jng, .jpeg, .jpg, .pdf"
-          #uploadControl
-          id="fileControlInput"
-          (change)="signUploadChange($event)" />
-      </mat-form-field>
-    </div>
+          matInput
+          [value]="this.signfilename"
+          readonly
+          name="File"
+          formControlName="signatureField" />
+        <img src="assets/images/upload.svg" />
+      </mat-toolbar>
+      <input
+        type="file"
+        accept=".jng, .jpeg, .jpg, .pdf"
+        #uploadControl
+        id="fileControlInput"
+        (change)="signUploadChange($event)" />
+    </mat-form-field>
   </div>
   <div
     style="margin-left: 1em; margin-top: 2em"
-    *ngIf="this.sign || this.upload">
+    *ngIf="this.sign || this.upload"
+    class="mat-checkbox-container">
     <div
       class="row m-0 flex-fill"
       formGroupName="buySummaryForms"
       style="background-color: transparent">
       <mat-checkbox
-        class="example-margin label2 col-md-3"
+        class="mat-checkbox col-sm-12 col-md-3"
         #checkaccept
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">
@@ -431,20 +430,18 @@
       </mat-checkbox>
     </div>
   </div>
-  <div class="row m-0 flex-fill justify-content-end">
+
+  <div class="row gap-4 mt-3 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtn col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
-    <!-- *ngIf="this.checkaccpt" -->
     <button
       mat-flat-button
       matStepperNext
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
       [disabled]="!this.isAccepted"
       (click)="onSubmitSumary()">
       {{ "next" | translate }}
@@ -453,8 +450,7 @@
       mat-flat-button
       [disabled]="true"
       *ngIf="this.isAccepted"
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
       (click)="onSubmitConclude()">
       {{ "conclude" | translate }}
     </button>

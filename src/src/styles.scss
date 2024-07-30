@@ -57,6 +57,51 @@ body {
     border: none !important;
   }
 
+  .mat-toolbar-single-row {
+    background-color: transparent;
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    margin-top: 0.5em;
+    font-size: 13px;
+    height: 0.5em;
+  }
+
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 4px 4px 0 0 !important;
+    padding: 0.75em 0.75em 0 0 !important;
+
+    .mat-expansion-panel-header {
+      font-family: "AllianzNeo-Light";
+    }
+    .mat-expansion-panel:not([class*="mat-elevation-z"]) {
+      box-shadow: none;
+    }
+    .mat-expansion-panel:not(.mat-expanded)
+      .mat-expansion-panel-header:not([aria-disabled="true"]):hover {
+      background: transparent;
+    }
+  }
+
+  .mat-select {
+    font-family: "AllianzNeo-Light";
+  }
+  .mat-primary .mat-pseudo-checkbox-checked,
+  .mat-primary .mat-pseudo-checkbox-indeterminate {
+    background: #017d8c;
+  }
+
+  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+    background-color: transparent;
+  }
+
+  .mat-select-arrow {
+    border: none !important;
+  }
+
+  .mat-expansion-panel-header {
+    font-family: "AllianzNeo-Light";
+  }
+
   @import "./themes/dialog.scss";
   @import "./themes/mat-step.scss";
 }

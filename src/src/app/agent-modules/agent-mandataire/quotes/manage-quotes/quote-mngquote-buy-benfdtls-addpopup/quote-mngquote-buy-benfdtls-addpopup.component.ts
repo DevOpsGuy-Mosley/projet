@@ -236,6 +236,3 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent implements OnInit {
     );
   }
 }
-function item(value: Beneficiary, index: number, array: Beneficiary[]): void {
-  throw new Error("Function not implemented.");
-}
