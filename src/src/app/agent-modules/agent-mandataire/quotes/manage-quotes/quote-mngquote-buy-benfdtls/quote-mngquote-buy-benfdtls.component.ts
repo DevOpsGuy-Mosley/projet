@@ -91,7 +91,6 @@ export class QuoteMngquoteBuyBenfdtlsComponent implements OnDestroy {
   }
 
   handleFieldClick(beneficiarySelected: { item: Beneficiary; field: string }) {
-    console.log("beneficiarySelected", beneficiarySelected);
     if (beneficiarySelected.field === "edit") {
       this.btnEdit(beneficiarySelected.item);
     } else if (beneficiarySelected.field === "delete") {

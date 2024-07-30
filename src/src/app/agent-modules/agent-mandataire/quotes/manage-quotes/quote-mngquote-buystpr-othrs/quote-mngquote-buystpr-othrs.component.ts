@@ -20,7 +20,6 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
-import { MatDialog } from "@angular/material/dialog";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { formatMount } from "&app/@core/utils/formatMount";
 import { PERSONAL_TITLE } from "&app/@shares/constants";
@@ -60,7 +59,6 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
     private quoteservice: QuoteServiceService,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
-    private dialog: MatDialog,
     private translationService: TranslationService,
     public formateNumbeService: FormateNumbeService,
   ) {
@@ -70,7 +68,7 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
     this.date = new Date();
     this.agentDetails = this.userService.getUserInfos();
     this.getQueryParams();
-    this.getCustomerDetail();
+    // this.getCustomerDetail();
   }
 
   getQueryParams() {

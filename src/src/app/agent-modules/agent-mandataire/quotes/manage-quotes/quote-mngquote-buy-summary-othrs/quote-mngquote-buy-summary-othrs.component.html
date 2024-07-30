@@ -1,31 +1,33 @@
 <div style="margin-top: 15px"></div>
-<div id="form-buy-summary-others" [formGroup]="quoteManagerSteperForms">
-  <div>
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
-          <mat-panel-title
-            class="question"
-            style="justify-content: space-between">
-            {{ "agnt_inf" | translate }}
+<div
+  id="form-buy-summary-others"
+  [formGroup]="quoteManagerSteperForms"
+  class="form-buy-summary-others">
+  <mat-accordion multi>
+    <mat-expansion-panel class="color">
+      <mat-expansion-panel-header>
+        <mat-panel-title
+          class="question"
+          style="justify-content: space-between">
+          {{ "agnt_inf" | translate }}
 
-            <button mat-flat-button class="heading2" (click)="onEdit(0)">
-              {{ "edt" | translate }}
-            </button>
-          </mat-panel-title>
-        </mat-expansion-panel-header>
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field
-            class="col-lg-12"
-            appearance="fill"
-            formGroupName="buySummaryForms">
-            <mat-label>Code agent</mat-label>
-            <input class="color" matInput formControlName="agentFormControl" />
-          </mat-form-field>
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
-  </div>
+          <button mat-flat-button class="heading2" (click)="onEdit(0)">
+            {{ "edt" | translate }}
+          </button>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-lg-12"
+          appearance="fill"
+          formGroupName="buySummaryForms">
+          <mat-label>Code agent</mat-label>
+          <input class="color" matInput formControlName="agentFormControl" />
+        </mat-form-field>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+
   <hr class="accordion" />
   <div style="margin-top: 0.5em">
     <mat-accordion multi>
@@ -196,7 +198,8 @@
     <label>{{ "ur_sign" | translate }}</label>
   </div>
   <div style="margin-top: 15px"></div>
-  <div class="row m-0 flex-fill">
+
+  <div class="row gap-3 mt-3 m-0 flex-fill">
     <mat-radio-group (change)="onChange($event)">
       <mat-radio-button class="radio-option" value="1" [checked]="true">
         {{ "sign_here" | translate }}
@@ -208,22 +211,22 @@
   </div>
   <div style="margin-top: 15px"></div>
 
-  <div class="row m-0 flex-fill">
-    <div class="col-md-4" *ngIf="this.signselection === '1'">
-      <signature-pad
-        #signature
-        style="background-color: white"
-        [options]="this.signaturePadOptions"
-        (drawStart)="signPadDraw()"
-        (drawEnd)="drawComplete()"></signature-pad>
-      <button
-        mat-flat-button
-        class="nextbtn col-md-2"
-        style="margin-top: 5%"
-        (click)="btnClearSign()">
-        {{ "clear" | translate }}
-      </button>
-    </div>
+  <div class="column-gap-4 m-0 flex-fill" *ngIf="this.signselection === '1'">
+    <signature-pad
+      class="col-md-4"
+      #signature
+      style="background-color: white"
+      [options]="this.signaturePadOptions"
+      (drawStart)="signPadDraw()"
+      (drawEnd)="drawComplete()">
+    </signature-pad>
+
+    <button
+      mat-flat-button
+      class="nextbtn mt-3 col-sm-2 col-md-2 col-lg-1"
+      (click)="btnClearSign()">
+      {{ "clear" | translate }}
+    </button>
   </div>
 
   <div style="margin-top: 15px"></div>
@@ -271,12 +274,11 @@
     </section>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtn col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
 
@@ -284,16 +286,14 @@
       mat-flat-button
       matStepperNext
       [disabled]="!isAccepted"
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
       (click)="onSubmitSumary()">
       {{ "next" | translate }}
     </button>
     <button
       mat-flat-button
       [disabled]="true"
-      class="nextbtn col-md-1"
-      style="margin-top: 5%">
+      class="nextbtn col-sm-2 col-md-2 col-lg-1">
       {{ "conclude" | translate }}
     </button>
   </div>

@@ -31,7 +31,7 @@ export class AdminAuthorizeGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-    if (this.permissionManagerService.getRole() === Role.MANDATAIRE) {
+    if (!(this.permissionManagerService.getRole() === Role.MANDATAIRE)) {
       return true;
     }
     this.authService.logout();

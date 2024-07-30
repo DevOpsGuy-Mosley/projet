@@ -2,101 +2,28 @@
   overflow: hidden;
   margin-left: 1.5em;
   margin-top: 15px;
-}
+  .row {
+    .header1 {
+      margin-top: 1em;
+      margin-bottom: 1em;
+      font-weight: 400;
+      font-size: 26px;
+      font-family: "AllianzNeo-Light";
+      color: #000000;
+    }
 
-.header1 {
-  margin-top: 1em;
-  margin-bottom: 1em;
-  font-weight: 400;
-  font-size: 26px;
-  font-family: "AllianzNeo-Light";
-  color: #000000;
-}
-
-.header2 {
-  margin-top: 1em;
-  margin-bottom: 1em;
-  font-weight: 700;
-  font-size: 14px;
-  font-family: "AllianzNeo-Bold";
-  color: #000000;
-}
-
-.color {
-  color: #000000;
-}
-
-::ng-deep {
-  .mat-radio-button.mat-accent .mat-radio-inner-circle {
-    background-color: #017d8c;
+    .header2 {
+      margin-top: 1em;
+      margin-bottom: 1em;
+      font-weight: 700;
+      font-size: 14px;
+      font-family: "AllianzNeo-Bold";
+      color: #000000;
+    }
+    mat-form-field {
+      .color {
+        color: #000000;
+      }
+    }
   }
-  .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-    border-color: #017d8c;
-  }
-  .mat-radio-outer-circle {
-    border-color: #017d8c;
-  }
-  .mat-form-field .mat-form-field-flex {
-    background-color: transparent;
-    font-family: "AllianzNeo-Light";
-    font-weight: 700;
-    margin-top: 0.5em;
-    font-size: 13px;
-  }
-  .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-    background-color: transparent;
-  }
-  .mat-select-arrow {
-    border: none !important;
-  }
-}
-
-.radio-option {
-  margin-left: 1em;
-  font-family: "AllianzNeo-Light";
-  font-weight: 700 !important;
-  font-size: 16px;
-}
-
-.paybtn {
-  background-color: #017d8c;
-  color: white;
-  margin-top: 30px;
-  margin-bottom: 5em;
-  margin-right: 2em;
-  height: 33px !important;
-  font-size: 12px;
-  font-family: "AllianzNeo-Light";
-  overflow: hidden;
-  width: 8%;
-}
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.nextbtn {
-  background-color: #017d8c;
-  position: relative;
-  right: 10px;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-.contbtn {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-.previousbtn {
-  background-color: #017d8c;
-  color: white;
-  margin-right: 1.5em;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
 }
