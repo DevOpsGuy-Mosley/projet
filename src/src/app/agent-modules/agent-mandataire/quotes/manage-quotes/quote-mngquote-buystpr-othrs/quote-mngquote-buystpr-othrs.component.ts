@@ -68,7 +68,7 @@ export class QuoteMngquoteBuystprOthrsComponent implements OnInit, OnDestroy {
     this.date = new Date();
     this.agentDetails = this.userService.getUserInfos();
     this.getQueryParams();
-    // this.getCustomerDetail();
+    this.getCustomerDetail();
   }
 
   getQueryParams() {

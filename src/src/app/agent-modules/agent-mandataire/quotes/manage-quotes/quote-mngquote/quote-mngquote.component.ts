@@ -74,7 +74,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   quoteDetailsResp: QuoteDetailsResp;
   quoteDetails: QuoteDetails[] = [];
   quoteDetailsList: QuoteDetails[] = [];
-  quotenewDetailsList: QuoteDetails[] = QUOTE_DETAILS;
+  quotenewDetailsList: QuoteDetails[] = [];
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -194,7 +194,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    // this.getQoutesList();
+    this.getQoutesList();
     this.getPurchasePolicyDetails();
   }
 
