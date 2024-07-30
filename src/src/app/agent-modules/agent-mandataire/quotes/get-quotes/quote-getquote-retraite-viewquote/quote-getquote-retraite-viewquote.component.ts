@@ -11,13 +11,12 @@ import {
 import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
-import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";

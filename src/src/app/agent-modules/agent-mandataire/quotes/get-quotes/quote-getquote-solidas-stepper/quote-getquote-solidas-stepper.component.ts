@@ -3,7 +3,6 @@ import { MatStepper } from "@angular/material/stepper";
 import { QuoteGetquoteSolidasSubscriptionComponent } from "../quote-getquote-solidas-subscription/quote-getquote-solidas-subscription.component";
 import { QuoteGetquoteSolidasViewquoteComponent } from "../quote-getquote-solidas-viewquote/quote-getquote-solidas-viewquote.component";
 import { MessageService } from "primeng/api";
-import { MatDialog } from "@angular/material/dialog";
 import {
   AZAssurProductQouteCalcs,
   Gender,
@@ -17,10 +16,9 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
-import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import {
   actualAgeCalculation,
   calculateMinAge,

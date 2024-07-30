@@ -8,11 +8,9 @@ import { Router } from "@angular/router";
 import { SaveLifeQuoteValuesResp } from "&app/agent-modules/models/LifeQuoteCalcDS";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
-import { MatDialog } from "@angular/material/dialog";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
-import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import {
   actualAgeCalculation,
   calculateMinAge,
@@ -52,7 +50,6 @@ export class QuoteGetquoteRetraiteStepperComponent
     private messageService: MessageService,
     private router: Router,
     private customerShareService: CustomerShareService,
-    private dialog: MatDialog,
     private datepipe: DatePipe,
     private fb: FormBuilder,
     private _dialogService: DialogService,
