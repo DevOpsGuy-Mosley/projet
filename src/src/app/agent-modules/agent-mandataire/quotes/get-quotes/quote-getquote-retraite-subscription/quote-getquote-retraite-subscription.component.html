@@ -1,17 +1,17 @@
-<div class="row m-0 flex-fill">
-  <mat-radio-group (change)="onChange($event)">
-    <mat-radio-button class="radio-option" value="1" checked="true">
-      {{ "defnd_contrbn" | translate }}
-    </mat-radio-button>
-    <mat-radio-button class="radio-option" value="2">
-      {{ "defnd_benft" | translate }}
-    </mat-radio-button>
-  </mat-radio-group>
-</div>
-<form [formGroup]="quoteRetraiteForm">
+<form [formGroup]="quoteRetraiteForm" class="quote-retraite-form">
+  <div class="row m-0 flex-fill">
+    <mat-radio-group (change)="onChange($event)">
+      <mat-radio-button class="radio-option" value="1" checked="true">
+        {{ "defnd_contrbn" | translate }}
+      </mat-radio-button>
+      <mat-radio-button class="radio-option" value="2">
+        {{ "defnd_benft" | translate }}
+      </mat-radio-button>
+    </mat-radio-group>
+  </div>
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms">
       <mat-label>{{ "gender" | translate }}</mat-label>
@@ -45,7 +45,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms">
       <mat-label>{{ "initial_savings_amount" | translate }}</mat-label>
@@ -68,7 +68,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms">
       <mat-label>{{ "dob" | translate }}</mat-label>
@@ -100,7 +100,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms"
       [hideRequiredMarker]="hideRequired">
@@ -122,7 +122,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       *ngIf="quotationselection === '1'"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms"
@@ -159,7 +159,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms"
       *ngIf="this.contractselection === 'Yes' && quotationselection === '1'"
@@ -183,7 +183,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms"
       *ngIf="this.contractselection === 'Yes' && quotationselection === '1'"
@@ -207,7 +207,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms"
       *ngIf="this.contractselection === 'No' && quotationselection === '1'"
@@ -216,7 +216,8 @@
       <input
         matInput
         placeholder="{{ 'type_here' | translate }}"
-        formControlName="monthlycontrbtnFormControl" />
+        formControlName="monthlycontrbtnFormControl"
+        required />
       <mat-error
         *ngIf="
           quoteRetraiteForm
@@ -231,7 +232,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms">
       <mat-label>{{ "contbn_date" | translate }}</mat-label>
@@ -262,7 +263,7 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-lg-3"
+      class="col-sm-12 col-md-4 col-lg-3"
       *ngIf="quotationselection === '2'"
       appearance="fill"
       formGroupName="retraiteSubscriptionForms">
@@ -286,19 +287,17 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       [disabled]="quoteRetraiteForm?.get('retraiteSubscriptionForms')?.invalid"
       mat-flat-button
-      class="nextbtn col-md-1"
-      style="margin-top: 5%"
+      class="nextbtn col-sm-2 col-md-2 col-lg-1"
       (click)="onSubmit()">
       {{ "next" | translate }}
     </button>

@@ -20,6 +20,7 @@ import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-
 import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-retraite-viewquote",
@@ -163,13 +164,12 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
   constructor(
     private datePipe: DatePipe,
     private lifequotecalcservice: LifequotecalcServiceService,
-    private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
     private messageService: MessageService,
     private router: Router,
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     public formateNumbeService: FormateNumbeService,
   ) {}
 
@@ -504,11 +504,10 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
-          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-            data: { email: this.customer.emailID },
-            width: "50%",
-            disableClose: true,
-          });
+          const dialogRef = this._dialogService.showDialog(
+            EditLeadToCustomerComponent,
+            { email: this.customer.emailID },
+          );
 
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {

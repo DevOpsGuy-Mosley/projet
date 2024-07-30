@@ -256,30 +256,19 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
+  <div class="row mt-4 gap-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview col-md-1"
-      style="margin-top: 5%">
+      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
-    <!-- <button
-      mat-flat-button
-      type="submit"
-      *ngIf="this.quote == true"
-      class="savebtn col-md-1"
-      style="margin-top: 5%"
-      (click)="SaveQuote()"
-    >
-      {{ "save" | translate }}
-    </button> -->
     <button
       mat-flat-button
       [disabled]="quoteRetraiteForm?.get('retraiteViewQuoteForms')?.invalid"
+      [ngClass]="{ spinner: isSubmitedLoading }"
       type="submit"
-      class="savebtn col-md-1"
-      style="margin-top: 5%"
+      class="savebtn col-sm-2 col-md-2 col-lg-1"
       (click)="SaveQuote()">
       {{ "save" | translate }}
     </button>

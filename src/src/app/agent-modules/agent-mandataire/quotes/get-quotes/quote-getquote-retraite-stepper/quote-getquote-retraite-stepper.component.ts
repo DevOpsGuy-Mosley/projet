@@ -20,6 +20,7 @@ import {
 import { DatePipe } from "@angular/common";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { dateFormat } from "&app/@core/utils/format-date";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-retraite-stepper",
@@ -54,7 +55,7 @@ export class QuoteGetquoteRetraiteStepperComponent
     private dialog: MatDialog,
     private datepipe: DatePipe,
     private fb: FormBuilder,
-    private commonService: CommonService,
+    private _dialogService: DialogService,
     private customerService: CustomerServiceService,
   ) {
     this.handleQuoteEtudeForms();
@@ -105,14 +106,13 @@ export class QuoteGetquoteRetraiteStepperComponent
 
   onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      const dialogRef = this.dialog.open(
+      const dialogRef = this._dialogService.showDialog(
         QuoteCreatingConditionsDialogComponent,
-        {
-          disableClose: true,
-        },
       );
-      dialogRef?.afterClosed().subscribe(() => {
-        this.getCustomerSubscript();
+      dialogRef.afterClosed().subscribe((isUpdateData) => {
+        if (isUpdateData) {
+          this.getCustomerSubscript();
+        }
       });
     } else {
       this.getCustomerSubscript();
@@ -168,7 +168,7 @@ export class QuoteGetquoteRetraiteStepperComponent
         exstretFormControl: ["No"],
         currentcontrbtnFormControl: [""],
         newcontrbtnFormControl: ["10000"],
-        monthlycontrbtnFormControl: ["10000"],
+        monthlycontrbtnFormControl: ["10000", Validators.required],
         contrbtndateFormControl: [""],
         defndbnftFormControl: [""],
       }),
