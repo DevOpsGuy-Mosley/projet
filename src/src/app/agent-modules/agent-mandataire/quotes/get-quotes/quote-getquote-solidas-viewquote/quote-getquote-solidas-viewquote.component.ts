@@ -13,11 +13,11 @@ import { Errors } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
-import { MatDialog } from "@angular/material/dialog";
 import { SouscriberType } from "&app/agent-modules/models";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-viewquote",
@@ -163,7 +163,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
   constructor(
     private lifequotecalcservice: LifequotecalcServiceService,
     private customerShareService: CustomerShareService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
   ) {}
@@ -173,11 +173,10 @@ export class QuoteGetquoteSolidasViewquoteComponent {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
-          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-            data: { email: this.customer.emailID },
-            width: "50%",
-            disableClose: true,
-          });
+          const dialogRef = this._dialogService.showDialog(
+            EditLeadToCustomerComponent,
+            { email: this.customer.emailID },
+          );
 
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
@@ -219,7 +218,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
             phoneNumber: "",
             dateofBirth: "",
           });
-          this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+          this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
         }
       },
       error: () => {

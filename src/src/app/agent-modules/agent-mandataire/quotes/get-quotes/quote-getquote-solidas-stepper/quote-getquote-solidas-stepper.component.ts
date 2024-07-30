@@ -28,6 +28,7 @@ import {
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { dateFormat } from "&app/@core/utils/format-date";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-solidas-stepper",
@@ -168,14 +169,12 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
   minactage: number;
 
   constructor(
-    private dialog: MatDialog,
-    private currencypipe: CurrencyPipe,
     private datePipe: DatePipe,
     private lifequotecalcservice: LifequotecalcServiceService,
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
     private translationService: TranslationService,
-    private commonService: CommonService,
+    private _dialogService: DialogService,
     private formateNumbeService: FormateNumbeService,
     private customerService: CustomerServiceService,
     public datepipe: DatePipe,
@@ -230,15 +229,14 @@ export class QuoteGetquoteSolidasStepperComponent implements OnInit, OnDestroy {
 
   onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      const dialogRef = this.dialog.open(
+      const dialogRef = this._dialogService.showDialog(
         QuoteCreatingConditionsDialogComponent,
-        {
-          disableClose: true,
-        },
       );
 
-      dialogRef?.afterClosed().subscribe(() => {
-        this.getCustomerSubscript();
+      dialogRef.afterClosed().subscribe((isUpdateData) => {
+        if (isUpdateData) {
+          this.getCustomerSubscript();
+        }
       });
     } else {
       this.getCustomerSubscript();
