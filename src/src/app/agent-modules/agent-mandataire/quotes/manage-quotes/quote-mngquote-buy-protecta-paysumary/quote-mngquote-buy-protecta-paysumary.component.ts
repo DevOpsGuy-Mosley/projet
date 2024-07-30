@@ -20,7 +20,6 @@ import {
 } from "&app/agent-modules/models/QuotesDS";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import {
   SycapaycontentDTO,
   SycapayHtmlDetealis,
@@ -161,7 +160,6 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private quoteBuyService: QuoteBuyServiceService,
-    private quoteservice: QuoteServiceService,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
     private paymentContext: PaymentContext,

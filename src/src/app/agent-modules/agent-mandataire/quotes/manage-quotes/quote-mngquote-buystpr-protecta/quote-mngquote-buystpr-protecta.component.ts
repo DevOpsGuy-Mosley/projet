@@ -78,7 +78,6 @@ export class QuoteMngquoteBuystprProtectaComponent
     this.getQueryParams();
     this.handleQuoteProtectaForms();
     this.agentDetails = this.userService.getUserInfos();
-    // console.log(" this.agentDetails", this.agentDetails);
     this.date = new Date();
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
@@ -139,6 +138,7 @@ export class QuoteMngquoteBuystprProtectaComponent
       numAnualPremium: formatMount(
         protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
       ),
+
       numGuranteedCapital: formatMount(
         protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti,
       ),

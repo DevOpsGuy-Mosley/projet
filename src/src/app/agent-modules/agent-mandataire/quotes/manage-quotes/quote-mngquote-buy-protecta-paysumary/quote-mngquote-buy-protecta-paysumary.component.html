@@ -1,207 +1,180 @@
-<p-toast position="top-center" key="tc"></p-toast>
-<div style="margin-top: 15px"></div>
+<div
+  [formGroup]="quoteManagerSteperForms"
+  class="protecta-subscrtion-payment-forms">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h5 class="header1">{{ "prpsl_frm" | translate }}</h5>
+  </div>
 
-<div style="overflow: hidden; margin-left: 1.5em">
-  <div [formGroup]="quoteManagerSteperForms">
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <h5 class="header1">{{ "prpsl_frm" | translate }}</h5>
-    </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h5 class="header2">{{ "payment_summary" | translate }}</h5>
+  </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <h5 class="header2">{{ "payment_summary" | translate }}</h5>
-    </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="paySummaryForms">
+      <mat-label class="color">{{ "pdt_name" | translate }}</mat-label>
+      <input class="color" matInput readonly formControlName="txtProductName" />
+    </mat-form-field>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        formGroupName="paySummaryForms">
-        <mat-label class="color">{{ "pdt_name" | translate }}</mat-label>
-        <input
-          class="color"
-          matInput
-          readonly
-          formControlName="txtProductName" />
-      </mat-form-field>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="paySummaryForms">
+      <mat-label class="color">{{ "amt" | translate }}</mat-label>
+      <input
+        class="color"
+        readonly
+        appThousandsSeparator
+        matInput
+        formControlName="numAmount" />
+    </mat-form-field>
 
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        formGroupName="paySummaryForms">
-        <mat-label class="color">{{ "amt" | translate }}</mat-label>
-        <input
-          class="color"
-          readonly
-          appThousandsSeparator
-          matInput
-          formControlName="numAmount" />
-      </mat-form-field>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="paySummaryForms">
+      <mat-label class="color">{{ "mem_fees" | translate }}</mat-label>
+      <input
+        class="color"
+        appThousandsSeparator
+        readonly
+        matInput
+        formControlName="numMembershipFee" />
+    </mat-form-field>
 
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        formGroupName="paySummaryForms">
-        <mat-label class="color">{{ "mem_fees" | translate }}</mat-label>
-        <input
-          class="color"
-          appThousandsSeparator
-          readonly
-          matInput
-          formControlName="numMembershipFee" />
-      </mat-form-field>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="paySummaryForms">
+      <mat-label class="color">{{ "operator_fee" | translate }}</mat-label>
+      <input class="color" readonly matInput formControlName="numOperatorFee" />
+    </mat-form-field>
+  </div>
 
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        formGroupName="paySummaryForms">
-        <mat-label class="color">{{ "operator_fee" | translate }}</mat-label>
-        <input
-          class="color"
-          readonly
-          matInput
-          formControlName="numOperatorFee" />
-      </mat-form-field>
-    </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      formGroupName="paySummaryForms">
+      <mat-label class="color">{{ "tot_pay_amt" | translate }}</mat-label>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        formGroupName="paySummaryForms">
-        <mat-label class="color">{{ "tot_pay_amt" | translate }}</mat-label>
+      <input
+        class="color"
+        readonly
+        appThousandsSeparator
+        matInput
+        formControlName="numTotalAmount" />
+    </mat-form-field>
+  </div>
 
-        <input
-          class="color"
-          readonly
-          appThousandsSeparator
-          matInput
-          formControlName="numTotalAmount" />
-      </mat-form-field>
-    </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h5 class="header2">{{ "pymnt_dtls" | translate }}</h5>
+  </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <h5 class="header2">{{ "pymnt_dtls" | translate }}</h5>
-    </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      style="margin-top: 1em"
+      formGroupName="paySummaryForms">
+      <mat-label>{{ "agncy_cde" | translate }}</mat-label>
+      <input
+        matInput
+        readonly
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="txtAgencyCode" />
+    </mat-form-field>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        style="margin-top: 1em"
-        formGroupName="paySummaryForms">
-        <mat-label>{{ "agncy_cde" | translate }}</mat-label>
-        <input
-          matInput
-          readonly
-          type="text"
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtAgencyCode" />
-      </mat-form-field>
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      style="margin-top: 1em"
+      formGroupName="paySummaryForms">
+      <mat-label>{{ "dt_o_pymnt" | translate }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        [matDatepicker]="pickerdob"
+        formControlName="datePaymnt"
+        [min]="minDate" />
 
-      <!-- <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        style="margin-top: 1em"
-        formGroupName="paySummaryForms">
-        <mat-label>{{ "rcpt_id" | translate }}</mat-label>
-        <input
-          matInput
-          type="text"
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtReciptId" />
-      </mat-form-field> -->
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob></mat-datepicker>
+    </mat-form-field>
 
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        style="margin-top: 1em"
-        formGroupName="paySummaryForms">
-        <mat-label>{{ "dt_o_pymnt" | translate }}</mat-label>
-        <input
-          matInput
-          (click)="pickerdob.open()"
-          (keydown)="(false)"
-          autocomplete="off"
-          [matDatepicker]="pickerdob"
-          formControlName="datePaymnt"
-          [min]="minDate" />
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      style="margin-top: 1em"
+      formGroupName="paySummaryForms">
+      <mat-label>{{ "typ_o_pymnt" | translate }}</mat-label>
 
-        <mat-datepicker-toggle matSuffix [for]="pickerdob">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdob></mat-datepicker>
-      </mat-form-field>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnPaymentMethod">
+        <mat-option
+          [value]="paymentMothod.value"
+          *ngFor="
+            let paymentMothod of paymentmethods;
+            trackBy: paymentMethodeTrackBy
+          ">
+          {{ paymentMothod.label | translate }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
 
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        style="margin-top: 1em"
-        formGroupName="paySummaryForms">
-        <mat-label>{{ "typ_o_pymnt" | translate }}</mat-label>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      style="margin-top: 1em"
+      formGroupName="paySummaryForms">
+      <mat-label>{{ "phn" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="phnPhoneNo"
+        maxlength="10"
+        minlength="10" />
+      <mat-error *ngIf="phoneNoFormControlErrors">
+        {{ phoneNoFormControlErrors | translate }}
+      </mat-error>
+    </mat-form-field>
 
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-select
-          class="list_style"
-          matNativeControl
-          formControlName="ddnPaymentMethod">
-          <mat-option
-            [value]="paymentMothod.value"
-            *ngFor="
-              let paymentMothod of paymentmethods;
-              trackBy: paymentMethodeTrackBy
-            ">
-            {{ paymentMothod.label | translate }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        style="margin-top: 1em"
-        formGroupName="paySummaryForms">
-        <mat-label>{{ "phn" | translate }}</mat-label>
-        <input
-          matInput
-          type="text"
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="phnPhoneNo"
-          maxlength="10"
-          minlength="10" />
-        <mat-error *ngIf="phoneNoFormControlErrors">
-          {{ phoneNoFormControlErrors | translate }}
-        </mat-error>
-      </mat-form-field>
-
-      <div class="row m-0 flex-fill justify-content-end">
-        <button
-          mat-flat-button
-          matStepperPrevious
-          class="previousbtnview col-md-1"
-          style="margin-top: 5%">
-          {{ "previs" | translate }}
-        </button>
-        <button
-          mat-flat-button
-          type="submit"
-          class="nextbtn col-md-1"
-          style="margin-top: 5%">
-          {{ "cncl" | translate }}
-        </button>
-        <button
-          mat-flat-button
-          type="submit"
-          class="contbtn col-md-1"
-          [disabled]="quoteManagerSteperForms?.get('paySummaryForms')?.invalid"
-          style="margin-top: 5%"
-          (click)="handleSubmit()">
-          {{ "save" | translate }}
-        </button>
-      </div>
+    <div class="row gap-4 mt-3 m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview col-sm-2 col-md-2 col-lg-1">
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        type="submit"
+        class="nextbtn col-sm-2 col-md-2 col-lg-1">
+        {{ "cncl" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        type="submit"
+        class="nextbtn col-sm-2 col-md-2 col-lg-1"
+        [disabled]="quoteManagerSteperForms?.get('paySummaryForms')?.invalid"
+        (click)="handleSubmit()">
+        {{ "save" | translate }}
+      </button>
     </div>
   </div>
 </div>

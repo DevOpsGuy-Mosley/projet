@@ -2,89 +2,176 @@
 <div style="margin-top: 15px"></div>
 
 <form
-  class="form-container"
+  class="quote-forms-container"
   id="quote-manager-steper-forms"
   [formGroup]="quoteManagerSteperForms">
-  <mat-horizontal-stepper
-    #stepper
-    [selectedIndex]="this.selectedIndex"
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
-    <mat-step
-      formGroupName="agentInfoForms"
-      [stepControl]="quoteManagerSteperForms.get('agentInfoForms')!"
-      label="{{ 'agnt_inf' | translate }}">
-      <app-quote-mngquote-buy-agentinfo
-        [quoteManagerSteperForms]="
-          quoteManagerSteperForms
-        "></app-quote-mngquote-buy-agentinfo>
-    </mat-step>
+  <div class="d-none d-md-block d-lg-block">
+    <mat-horizontal-stepper
+      [selectedIndex]="this.selectedIndex"
+      linear
+      #stepper>
+      <mat-step
+        formGroupName="agentInfoForms"
+        [stepControl]="quoteManagerSteperForms.get('agentInfoForms')!"
+        label="{{ 'agnt_inf' | translate }}">
+        <app-quote-mngquote-buy-agentinfo
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-agentinfo>
+      </mat-step>
 
-    <mat-step
-      formGroupName="personalInfoForms"
-      [stepControl]="quoteManagerSteperForms.get('personalInfoForms')!"
-      label="{{ 'prsnl_inf' | translate }}">
-      <app-quote-mngquote-buy-prsnlinfo
-        [customerdetails]="customerdetails"
-        [quoteManagerSteperForms]="
-          quoteManagerSteperForms
-        "></app-quote-mngquote-buy-prsnlinfo>
-    </mat-step>
+      <mat-step
+        formGroupName="personalInfoForms"
+        [stepControl]="quoteManagerSteperForms.get('personalInfoForms')!"
+        label="{{ 'prsnl_inf' | translate }}">
+        <app-quote-mngquote-buy-prsnlinfo
+          [customerdetails]="customerdetails"
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-prsnlinfo>
+      </mat-step>
 
-    <mat-step
-      formGroupName="contractInfoForms"
-      [stepControl]="quoteManagerSteperForms.get('contractInfoForms')!"
-      label="{{ 'cntct_inf' | translate }}">
-      <app-quote-mngquote-buy-protecta-continfo
-        [quoteManagerSteperForms]="
-          quoteManagerSteperForms
-        "></app-quote-mngquote-buy-protecta-continfo>
-    </mat-step>
+      <mat-step
+        formGroupName="contractInfoForms"
+        [stepControl]="quoteManagerSteperForms.get('contractInfoForms')!"
+        label="{{ 'cntct_inf' | translate }}">
+        <app-quote-mngquote-buy-protecta-continfo
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-protecta-continfo>
+      </mat-step>
 
-    <mat-step
-      formGroupName="healthDetailsForms"
-      [stepControl]="quoteManagerSteperForms.get('healthDetailsForms')!"
-      label="{{ 'mdcl_dtls' | translate }}">
-      <app-quote-mngquote-buy-protecta-medicdtls
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (CancerHeartValueEvent)="CancerHeartValueChange($event)">
-      </app-quote-mngquote-buy-protecta-medicdtls>
-    </mat-step>
+      <mat-step
+        formGroupName="healthDetailsForms"
+        [stepControl]="quoteManagerSteperForms.get('healthDetailsForms')!"
+        label="{{ 'mdcl_dtls' | translate }}">
+        <app-quote-mngquote-buy-protecta-medicdtls
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (CancerHeartValueEvent)="CancerHeartValueChange($event)">
+        </app-quote-mngquote-buy-protecta-medicdtls>
+      </mat-step>
 
-    <mat-step
-      formGroupName="beneficiaryInfoForms"
-      [stepControl]="quoteManagerSteperForms.get('beneficiaryInfoForms')!"
-      label="{{ 'bnfishry_dtls' | translate }}">
-      <app-quote-mngquote-buy-benfdtls
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (handleSumaryInitialValue)="
-          handleSumaryInitialValue()
-        "></app-quote-mngquote-buy-benfdtls>
-    </mat-step>
+      <mat-step
+        formGroupName="beneficiaryInfoForms"
+        [stepControl]="quoteManagerSteperForms.get('beneficiaryInfoForms')!"
+        label="{{ 'bnfishry_dtls' | translate }}">
+        <app-quote-mngquote-buy-benfdtls
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (handleSumaryInitialValue)="
+            handleSumaryInitialValue()
+          "></app-quote-mngquote-buy-benfdtls>
+      </mat-step>
 
-    <mat-step
-      formGroupName="buySummaryForms"
-      [stepControl]="quoteManagerSteperForms.get('buySummaryForms')!"
-      label="{{ 'sumary' | translate }}">
-      <app-quote-mngquote-buy-protecta-summary
-        [viewprotectaQuoteResp]="viewprotectaQuoteResp"
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (EditEvent)="stepperIndexChange($event)"
-        (AcceptEvent)="Checkaccept($event)"
-        (handleInitialPaySummaryForms)="handleInitialPaySummaryForms()"
-        (CancerValueEvent)="CancerValueChange($event)">
-      </app-quote-mngquote-buy-protecta-summary>
-    </mat-step>
+      <mat-step
+        formGroupName="buySummaryForms"
+        [stepControl]="quoteManagerSteperForms.get('buySummaryForms')!"
+        label="{{ 'sumary' | translate }}">
+        <app-quote-mngquote-buy-protecta-summary
+          [viewprotectaQuoteResp]="viewprotectaQuoteResp"
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (EditEvent)="stepperIndexChange($event)"
+          (AcceptEvent)="Checkaccept($event)"
+          (handleInitialPaySummaryForms)="handleInitialPaySummaryForms()"
+          (CancerValueEvent)="CancerValueChange($event)">
+        </app-quote-mngquote-buy-protecta-summary>
+      </mat-step>
 
-    <mat-step
-      formGroupName="paySummaryForms"
-      [stepControl]="quoteManagerSteperForms.get('paySummaryForms')!"
-      label="{{ 'payment' | translate }}">
-      <app-quote-mngquote-buy-protecta-paysumary
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        [viewprotectaQuoteResp]="viewprotectaQuoteResp"
-        [customerResp]="
-          customerResp
-        "></app-quote-mngquote-buy-protecta-paysumary>
-    </mat-step>
-  </mat-horizontal-stepper>
+      <mat-step
+        formGroupName="paySummaryForms"
+        [stepControl]="quoteManagerSteperForms.get('paySummaryForms')!"
+        label="{{ 'payment' | translate }}">
+        <app-quote-mngquote-buy-protecta-paysumary
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          [viewprotectaQuoteResp]="viewprotectaQuoteResp"
+          [customerResp]="
+            customerResp
+          "></app-quote-mngquote-buy-protecta-paysumary>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+  <div class="d-block d-sm-block d-sm-block d-md-none d-lg-none d-xl-none mt-3">
+    <mat-horizontal-stepper
+      [selectedIndex]="this.selectedIndex"
+      linear
+      #stepper
+      orientation="vertical">
+      <mat-step
+        formGroupName="agentInfoForms"
+        [stepControl]="quoteManagerSteperForms.get('agentInfoForms')!"
+        label="{{ 'agnt_inf' | translate }}">
+        <app-quote-mngquote-buy-agentinfo
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-agentinfo>
+      </mat-step>
+
+      <mat-step
+        formGroupName="personalInfoForms"
+        [stepControl]="quoteManagerSteperForms.get('personalInfoForms')!"
+        label="{{ 'prsnl_inf' | translate }}">
+        <app-quote-mngquote-buy-prsnlinfo
+          [customerdetails]="customerdetails"
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-prsnlinfo>
+      </mat-step>
+
+      <mat-step
+        formGroupName="contractInfoForms"
+        [stepControl]="quoteManagerSteperForms.get('contractInfoForms')!"
+        label="{{ 'cntct_inf' | translate }}">
+        <app-quote-mngquote-buy-protecta-continfo
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-protecta-continfo>
+      </mat-step>
+
+      <mat-step
+        formGroupName="healthDetailsForms"
+        [stepControl]="quoteManagerSteperForms.get('healthDetailsForms')!"
+        label="{{ 'mdcl_dtls' | translate }}">
+        <app-quote-mngquote-buy-protecta-medicdtls
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (CancerHeartValueEvent)="CancerHeartValueChange($event)">
+        </app-quote-mngquote-buy-protecta-medicdtls>
+      </mat-step>
+
+      <mat-step
+        formGroupName="beneficiaryInfoForms"
+        [stepControl]="quoteManagerSteperForms.get('beneficiaryInfoForms')!"
+        label="{{ 'bnfishry_dtls' | translate }}">
+        <app-quote-mngquote-buy-benfdtls
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (handleSumaryInitialValue)="
+            handleSumaryInitialValue()
+          "></app-quote-mngquote-buy-benfdtls>
+      </mat-step>
+
+      <mat-step
+        formGroupName="buySummaryForms"
+        [stepControl]="quoteManagerSteperForms.get('buySummaryForms')!"
+        label="{{ 'sumary' | translate }}">
+        <app-quote-mngquote-buy-protecta-summary
+          [viewprotectaQuoteResp]="viewprotectaQuoteResp"
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (EditEvent)="stepperIndexChange($event)"
+          (AcceptEvent)="Checkaccept($event)"
+          (handleInitialPaySummaryForms)="handleInitialPaySummaryForms()"
+          (CancerValueEvent)="CancerValueChange($event)">
+        </app-quote-mngquote-buy-protecta-summary>
+      </mat-step>
+
+      <mat-step
+        formGroupName="paySummaryForms"
+        [stepControl]="quoteManagerSteperForms.get('paySummaryForms')!"
+        label="{{ 'payment' | translate }}">
+        <app-quote-mngquote-buy-protecta-paysumary
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          [viewprotectaQuoteResp]="viewprotectaQuoteResp"
+          [customerResp]="
+            customerResp
+          "></app-quote-mngquote-buy-protecta-paysumary>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
 </form>
