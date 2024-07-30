@@ -3,67 +3,130 @@
 <div style="margin-top: 15px"></div>
 <form
   id="quote-manager-steper-forms"
-  id="quote-manager-steper-forms"
+  class="quote-manager-steper-forms"
   [formGroup]="quoteManagerSteperForms">
-  <mat-horizontal-stepper
-    #stepper
-    [selectedIndex]="this.selectedIndex"
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
-    <mat-step label="{{ 'agnt_inf' | translate }}">
-      <app-quote-mngquote-buy-agentinfo
-        [quoteManagerSteperForms]="
-          quoteManagerSteperForms
-        "></app-quote-mngquote-buy-agentinfo>
-    </mat-step>
+  <div class="d-none d-md-block d-lg-block stepper-container">
+    <mat-horizontal-stepper #stepper [selectedIndex]="this.selectedIndex">
+      <mat-step label="{{ 'agnt_inf' | translate }}">
+        <app-quote-mngquote-buy-agentinfo
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-agentinfo>
+      </mat-step>
 
-    <mat-step label="{{ 'prsnl_inf' | translate }}">
-      <app-quote-mngquote-buy-prsnlinfo
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        [customerdetails]="customerdetails">
-      </app-quote-mngquote-buy-prsnlinfo>
-    </mat-step>
-    <mat-step label="{{ 'cntct_inf' | translate }}">
-      <app-quote-mngquote-buy-continfo
-        [viewLifeQuoteResp]="viewLifeQuoteResp"
-        [quoteManagerSteperForms]="
-          quoteManagerSteperForms
-        "></app-quote-mngquote-buy-continfo>
-    </mat-step>
+      <mat-step label="{{ 'prsnl_inf' | translate }}">
+        <app-quote-mngquote-buy-prsnlinfo
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          [customerdetails]="customerdetails">
+        </app-quote-mngquote-buy-prsnlinfo>
+      </mat-step>
+      <mat-step label="{{ 'cntct_inf' | translate }}">
+        <app-quote-mngquote-buy-continfo
+          [viewLifeQuoteResp]="viewLifeQuoteResp"
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-continfo>
+      </mat-step>
 
-    <mat-step label="{{ 'mdcl_dtls' | translate }}">
-      <app-quote-mngquote-buy-medicdtls
-        [quoteManagerSteperForms]="
-          quoteManagerSteperForms
-        "></app-quote-mngquote-buy-medicdtls>
-    </mat-step>
+      <mat-step label="{{ 'mdcl_dtls' | translate }}">
+        <app-quote-mngquote-buy-medicdtls
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-medicdtls>
+      </mat-step>
 
-    <mat-step label="{{ 'bnfishry_dtls' | translate }}">
-      <app-quote-mngquote-buy-benfdtls
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (BeneficiaryEvent)="BeneficiaryValidation($event)"
-        (handleSumaryInitialValue)="
-          handleSumaryInitialValue()
-        "></app-quote-mngquote-buy-benfdtls>
-    </mat-step>
+      <mat-step label="{{ 'bnfishry_dtls' | translate }}">
+        <app-quote-mngquote-buy-benfdtls
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (BeneficiaryEvent)="BeneficiaryValidation($event)"
+          (handleSumaryInitialValue)="
+            handleSumaryInitialValue()
+          "></app-quote-mngquote-buy-benfdtls>
+      </mat-step>
 
-    <mat-step label="{{ 'sumary' | translate }}">
-      <app-quote-mngquote-buy-summary
-        [viewLifeQuoteResp]="viewLifeQuoteResp"
-        [customerResp]="customerResp"
-        [quoteManagerSteperForms]="quoteManagerSteperForms"
-        (EditEvent)="stepperIndexChange($event)"
-        (handleInitialPaySummaryForms)="
-          handleInitialPaySummaryForms()
-        "></app-quote-mngquote-buy-summary>
-    </mat-step>
+      <mat-step label="{{ 'sumary' | translate }}">
+        <app-quote-mngquote-buy-summary
+          [viewLifeQuoteResp]="viewLifeQuoteResp"
+          [customerResp]="customerResp"
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (EditEvent)="stepperIndexChange($event)"
+          (handleInitialPaySummaryForms)="
+            handleInitialPaySummaryForms()
+          "></app-quote-mngquote-buy-summary>
+      </mat-step>
 
-    <mat-step label="{{ 'payment' | translate }}">
-      <app-quote-mngquote-buy-paysummary-life
-        [viewLifeQuoteResp]="viewLifeQuoteResp"
-        [customerResp]="customerResp"
-        [quoteManagerSteperForms]="
-          quoteManagerSteperForms
-        "></app-quote-mngquote-buy-paysummary-life>
-    </mat-step>
-  </mat-horizontal-stepper>
+      <mat-step label="{{ 'payment' | translate }}">
+        <app-quote-mngquote-buy-paysummary-life
+          [viewLifeQuoteResp]="viewLifeQuoteResp"
+          [customerResp]="customerResp"
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-paysummary-life>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+  <div
+    class="d-block d-sm-block d-sm-block d-md-none d-lg-none d-xl-none mt-3 stepper-container">
+    <mat-horizontal-stepper
+      #stepper
+      orientation="vertical"
+      [selectedIndex]="this.selectedIndex">
+      <mat-step label="{{ 'agnt_inf' | translate }}">
+        <app-quote-mngquote-buy-agentinfo
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-agentinfo>
+      </mat-step>
+
+      <mat-step label="{{ 'prsnl_inf' | translate }}">
+        <app-quote-mngquote-buy-prsnlinfo
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          [customerdetails]="customerdetails">
+        </app-quote-mngquote-buy-prsnlinfo>
+      </mat-step>
+      <mat-step label="{{ 'cntct_inf' | translate }}">
+        <app-quote-mngquote-buy-continfo
+          [viewLifeQuoteResp]="viewLifeQuoteResp"
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-continfo>
+      </mat-step>
+
+      <mat-step label="{{ 'mdcl_dtls' | translate }}">
+        <app-quote-mngquote-buy-medicdtls
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-medicdtls>
+      </mat-step>
+
+      <mat-step label="{{ 'bnfishry_dtls' | translate }}">
+        <app-quote-mngquote-buy-benfdtls
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (BeneficiaryEvent)="BeneficiaryValidation($event)"
+          (handleSumaryInitialValue)="
+            handleSumaryInitialValue()
+          "></app-quote-mngquote-buy-benfdtls>
+      </mat-step>
+
+      <mat-step label="{{ 'sumary' | translate }}">
+        <app-quote-mngquote-buy-summary
+          [viewLifeQuoteResp]="viewLifeQuoteResp"
+          [customerResp]="customerResp"
+          [quoteManagerSteperForms]="quoteManagerSteperForms"
+          (EditEvent)="stepperIndexChange($event)"
+          (handleInitialPaySummaryForms)="
+            handleInitialPaySummaryForms()
+          "></app-quote-mngquote-buy-summary>
+      </mat-step>
+
+      <mat-step label="{{ 'payment' | translate }}">
+        <app-quote-mngquote-buy-paysummary-life
+          [viewLifeQuoteResp]="viewLifeQuoteResp"
+          [customerResp]="customerResp"
+          [quoteManagerSteperForms]="
+            quoteManagerSteperForms
+          "></app-quote-mngquote-buy-paysummary-life>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
 </form>
