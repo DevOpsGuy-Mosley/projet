@@ -31,7 +31,6 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
 import { BuyPolicyContractAPAStrategy } from "&app/@core/utils/buy-policy-contract-apa-strategy";
 import { SecapayApaPaymentStrategy } from "&app/@core/utils/secapay-apa-payments-strategy";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
-import { ActivatedRoute } from "@angular/router";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 
 @Component({

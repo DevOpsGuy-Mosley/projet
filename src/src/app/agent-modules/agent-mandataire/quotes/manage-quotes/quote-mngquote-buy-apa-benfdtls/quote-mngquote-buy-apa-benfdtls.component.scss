@@ -1,30 +1,4 @@
 .beneficiary-info-forms {
-  .row {
-    mat-form-field {
-      .list_style {
-        font-family: "AllianzNeo-Light";
-        font-weight: 700;
-        font-size: 13px;
-      }
-    }
-    .nextbtn {
-      background-color: #017d8c;
-      color: white;
-      position: relative;
-      right: 10px;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
-      font-size: 12px;
-    }
-    .previousbtnview {
-      background-color: #017d8c;
-      color: white;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
-      font-size: 12px;
-      margin-right: 1.5em;
-    }
-  }
   .beneficiary-table {
     .row {
       .add_btn {
@@ -33,45 +7,6 @@
         margin-top: 1.5em;
         font-family: "AllianzNeo-Semibold";
       }
-      .table {
-        tr {
-          td {
-            .view {
-              color: #173e7e;
-            }
-            .hover {
-              cursor: pointer;
-            }
-          }
-        }
-      }
     }
   }
 }
-
-// ::ng-deep {
-//   .mat-form-field .mat-form-field-flex {
-//     background-color: transparent;
-//     font-family: "AllianzNeo-Light";
-//     font-weight: 700;
-//     margin-top: 0.5em;
-//     font-size: 13px;
-//   }
-//   .mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
-//     background-color: transparent;
-//   }
-//   .mat-select-arrow {
-//     border: none !important;
-//   }
-
-//   .p-datatable .p-datatable-thead > tr > th {
-//     padding: 1rem 0 0 1rem !important;
-//     font-family: "AllianzNeo-Light";
-//     font-size: 14px;
-//   }
-
-//   .p-datatable .p-datatable-tbody > tr > td {
-//     font-family: "AllianzNeo-Light";
-//     font-size: 16px;
-//   }
-// }
