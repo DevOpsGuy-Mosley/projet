@@ -1,10 +1,10 @@
 <p-toast position="top-center" key="tc"></p-toast>
 <div style="margin-top: 15px"></div>
-<form class="form-container" id="regForm" [formGroup]="quoteProtectaForms">
-  <mat-horizontal-stepper
-    linear
-    #stepper
-    style="margin-left: 2.5em; margin-right: 2.5em; margin-top: 1em">
+<form
+  class="quote-protecta-form-container"
+  id="regForm"
+  [formGroup]="quoteProtectaForms">
+  <mat-horizontal-stepper linear #stepper>
     <mat-step
       formGroupName="customerEtudesForms"
       [stepControl]="quoteProtectaForms.get('customerEtudesForms')!">

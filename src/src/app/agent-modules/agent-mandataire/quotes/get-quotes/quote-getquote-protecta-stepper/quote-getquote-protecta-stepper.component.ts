@@ -20,14 +20,14 @@ import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { TranslationService } from "&app/@core/utils";
-import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import { formatWord } from "&app/@core/utils/format-words";
 import { initialContributionValidator } from "&app/@core/utils/initialContributionValidator";
 import { ProductName } from "&app/agent-modules/models";
-import { CurrencyPipe, DatePipe } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { dateFormat } from "&app/@core/utils/format-date";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-protecta-stepper",
@@ -114,11 +114,10 @@ export class QuoteGetquoteProtectaStepperComponent
     private customerShareService: CustomerShareService,
     private translationService: TranslationService,
     private fb: FormBuilder,
-    private currencypipe: CurrencyPipe,
-    private commonService: CommonService,
     private formateNumbeService: FormateNumbeService,
     private customerService: CustomerServiceService,
     public datepipe: DatePipe,
+    private _dialogService: DialogService,
   ) {
     this.handleQuoteProtectaForms();
   }
@@ -157,11 +156,8 @@ export class QuoteGetquoteProtectaStepperComponent
 
   onSelecteSubscriber() {
     if (this.customer.emailID === "") {
-      const dialogRef = this.dialog.open(
+      const dialogRef = this._dialogService.showDialog(
         QuoteCreatingConditionsDialogComponent,
-        {
-          disableClose: true,
-        },
       );
 
       dialogRef?.afterClosed().subscribe(() => {

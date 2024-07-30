@@ -1,5 +1,5 @@
 <div
-  class="protecta-view"
+  class="quote-protecta-view"
   id="protecta-view-quote"
   [formGroup]="quoteProtectaForms">
   <div style="margin-top: 15px"></div>
@@ -67,19 +67,17 @@
         formControlName="capitalFormControl" />
     </mat-form-field>
 
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row gap-4 mt-3 m-0 flex-fill justify-content-end">
       <button
         mat-flat-button
         matStepperPrevious
-        class="previousbtnview col-md-1"
-        style="margin-top: 5%">
+        class="previousbtnview col-sm-2 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
         type="submit"
-        class="savebtn col-md-1"
-        style="margin-top: 5%"
+        class="savebtn col-sm-2 col-md-2 col-lg-1"
         (click)="saveQuote()">
         {{ "save" | translate }}
       </button>

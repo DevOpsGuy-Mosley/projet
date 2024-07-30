@@ -9,15 +9,14 @@ import {
 } from "&app/agent-modules/models/LifeQuoteCalcProtDS";
 import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
-import { CurrencyPipe } from "@angular/common";
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
-import { MatDialog } from "@angular/material/dialog";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-getquote-protecta-viewquote",
@@ -97,9 +96,8 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
 
   constructor(
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
-    private currencypipe: CurrencyPipe,
     private customerShareService: CustomerShareService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
     private formateNumbeService: FormateNumbeService,
@@ -204,11 +202,10 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
-          const dialogRef = this.dialog.open(EditLeadToCustomerComponent, {
-            data: { email: this.customer.emailID },
-            width: "50%",
-            disableClose: true,
-          });
+          const dialogRef = this._dialogService.showDialog(
+            EditLeadToCustomerComponent,
+            { email: this.customer.emailID },
+          );
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
               this.lifeQuoteCalcProtSave(value?.email);
@@ -241,7 +238,7 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
               phoneNumber: "",
               dateofBirth: "",
             });
-            this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+            this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
             this.isSubmitedLoading = false;
           }
         },
