@@ -70,7 +70,7 @@ export class AgentModulesComponent implements OnInit, AfterViewInit {
   }
 
   calculateClasses() {
-    const value = !this.sideBarOpen ? "side-bar-open" : "side-bar-close";
+    const value = !this.sideBarOpen ? "side-bar-close" : "side-bar-open";
     return value;
   }
 }

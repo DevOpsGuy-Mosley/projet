@@ -19,21 +19,26 @@
         z-index: 0.99999999999;
       }
       .side-bar-open {
-        background-color: aqua;
-        width: 100% !important;
+        width: 85% !important;
         @media (min-width: 1330px) {
-          width: 100% !important;
+          width: 85% !important;
+        }
+
+        @media (max-width: 930px) {
+          width: 80% !important;
         }
       }
 
       .side-bar-close {
-        background-color: bisque;
-        width: 85%;
+        width: 100%;
         @media (max-width: 1267px) {
-          max-width: 76% !important;
+          max-width: 100% !important;
         }
         @media (max-width: 1118px) {
-          max-width: 73% !important;
+          max-width: 100% !important;
+        }
+        @media (max-width: 930px) {
+          width: 100% !important;
         }
       }
 

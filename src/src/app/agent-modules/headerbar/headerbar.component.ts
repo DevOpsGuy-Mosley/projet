@@ -39,7 +39,6 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   languageSlected: string;
   userInfos: UserModule;
   isLoading = false;
-  isBreadcrumbVisibility = false;
 
   constructor(
     private translate: TranslateService,
@@ -77,7 +76,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   handleRouteEvent() {
     const url = window.location.href;
     this.setupItems.call(this, url);
-
+    console.log("items", this.items);
     // Subscribe to router events
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
@@ -93,6 +92,29 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
     for (let i = 4; i < arrurl.length; i++) {
       this.items.push({
         label: this.processUrlSegment.call(this, arrurl[i]),
+      });
+    }
+    if (this.items.length > 3 && this.sideBarOpen) {
+      const lastItems = this.items.length - 3;
+
+      this.observer.observe(["(max-width:1143px)"]).subscribe((res) => {
+        let itemSlice: MenuItem[] = [];
+        const lastValue = this.items;
+        if (res.matches) {
+          itemSlice = this.items.slice(0, -lastItems);
+        }
+
+        this.items = itemSlice.length !== 0 ? itemSlice : lastValue;
+      });
+    } else if (this.sideBarOpen && this.items.length === 3) {
+      this.observer.observe(["(max-width:930px)"]).subscribe((res) => {
+        let itemSlice: MenuItem[] = [];
+        const lastValue = this.items;
+
+        if (res.matches) {
+          itemSlice = this.items.slice(0, -1);
+        }
+        this.items = itemSlice.length !== 0 ? itemSlice : lastValue;
       });
     }
   }
@@ -178,13 +200,5 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
         this.navService.changeMessage("hidden");
       }
     }
-
-    this.observer.observe(["(max-width:1022px)"]).subscribe((res) => {
-      if (res.matches && this.sideBarOpen) {
-        this.isBreadcrumbVisibility = true;
-      } else {
-        this.isBreadcrumbVisibility = false;
-      }
-    });
   }
 }

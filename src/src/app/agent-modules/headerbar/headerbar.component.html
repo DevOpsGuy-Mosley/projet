@@ -7,7 +7,6 @@
         </p-button>
 
         <p-breadcrumb
-          *ngIf="isBreadcrumbVisibility"
           [model]="items"
           (onItemClick)="itemClick($event, items)"
           class="breadcrumb"></p-breadcrumb>
