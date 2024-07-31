@@ -76,6 +76,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
   minactage: number;
   dobfounddobformcontrol = false;
   retage: number;
+  isSubmitedLoading = false;
 
   constructor(
     private CustomerService: CustomerServiceService,
@@ -384,6 +385,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
   }
 
   onSubmit() {
+    this.isSubmitedLoading = true;
     this.subscriptionEtudesForms?.get("genderFormControl")?.markAsTouched();
     this.subscriptionEtudesForms
       ?.get("genderFormControl")
@@ -620,14 +622,20 @@ export class QuoteGetquoteEtudesSubscriptionComponent
 
     this.lifequotecalcservice
       .LifeQuoteCalc(this.lifeQuoteCalcRequest)
-      .subscribe((data) => {
-        this.lifeQuoteCalcResponseValues = data;
-        if (this.lifeQuoteCalcResponseValues.apiStatus) {
-          this.lifequotecalcservice.setEtudesSubDetails(
-            this.lifeQuoteCalcResponseValues,
-          );
-          this.aftersubmit.emit(true);
-        }
+      .subscribe({
+        next: (data) => {
+          this.isSubmitedLoading = false;
+          this.lifeQuoteCalcResponseValues = data;
+          if (this.lifeQuoteCalcResponseValues.apiStatus) {
+            this.lifequotecalcservice.setEtudesSubDetails(
+              this.lifeQuoteCalcResponseValues,
+            );
+            this.aftersubmit.emit(true);
+          }
+        },
+        error: () => {
+          this.isSubmitedLoading = false;
+        },
       });
   }
 

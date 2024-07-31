@@ -53,13 +53,13 @@
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview col-sm-2 col-md-2 col-lg-1">
+      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
       matStepperNext
-      class="nextbtn col-sm-2 col-md-2 col-lg-1"
+      class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       [disabled]="isPercentageReached"
       (click)="handleBeneficiary()">
       {{ "next" | translate }}

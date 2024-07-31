@@ -353,19 +353,18 @@
     </mat-form-field>
   </div>
 
-  <div class="row my-3 gap-3 flex-fill justify-content-end">
+  <div class="row my-3 gap-4 flex-fill justify-content-end">
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbutton col-sm-2 col-md-2 col-lg-1"
-      style="margin-top: 5%">
+      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
       [disabled]="quoteApaForms?.get('aPASubscriptionForms')?.invalid"
-      class="nextbtn col-sm-2 col-md-2 col-lg-1"
-      style="margin-top: 5%"
+      [class.spinner]="isSubmitedLoading"
+      class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="onSubmit()">
       {{ "next" | translate }}
     </button>

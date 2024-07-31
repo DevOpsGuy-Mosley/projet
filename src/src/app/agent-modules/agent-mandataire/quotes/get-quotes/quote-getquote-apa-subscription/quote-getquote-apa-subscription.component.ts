@@ -104,6 +104,8 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
   @Input() customer: CustomerInfos;
   @Input() quoteApaForms: FormGroup;
 
+  isSubmitedLoading = false;
+
   constructor(
     private router: Router,
     private datepipe: DatePipe,
@@ -458,7 +460,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
   }
 
   onSubmit() {
-    console.log("customer", this.customer);
+    this.isSubmitedLoading = true;
     this.apaQuoteCalcReq.customerEmail = this.customer.emailID;
     this.apaQuoteCalcReq.agentEmail = this.agentDtls.nameid;
     this.apaQuoteCalcReq.inputsAPAObj.email = this.customer.emailID;
@@ -890,17 +892,19 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
       : this.customer.emailID;
 
     this.basicLoaderService.handleBundleLoading(true);
+    this.isSubmitedLoading = true;
     this.nonlifeapaservice
       .subscribeQuoteCalcApa(this.apaQuoteCalcReq)
       .subscribe({
         next: (data) => {
           this.apaQuoteCalcResp = data;
-
+          this.isSubmitedLoading = false;
           this.nonlifeapaservice.setAPASubDetails(this.apaQuoteCalcResp);
           this.aftersubmit.emit(true);
           this.basicLoaderService.handleBundleLoading(false);
         },
         error: () => {
+          this.isSubmitedLoading = false;
           this.basicLoaderService.handleBundleLoading(false);
         },
       });

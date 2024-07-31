@@ -220,6 +220,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       emailAgent: "",
     },
   };
+  isSubmitedLoading = false;
 
   constructor(
     private currencypipe: CurrencyPipe,
@@ -547,6 +548,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   }
 
   onSubmit() {
+    this.isSubmitedLoading = true;
     const { autoSubscriptionForms } = this.quoteAutoForms.value;
 
     if (autoSubscriptionForms.ownershipFormControl === "Yes") {
@@ -680,6 +682,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     this.basicLoaderService.handleBundleLoading(true);
     this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe({
       next: (data) => {
+        this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
         this.underwriterMotor = data;
 
@@ -690,6 +693,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
         this.aftersubmit.emit(true);
       },
       error: () => {
+        this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
       },
     });
@@ -734,6 +738,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       ).subscribe({
         next: (resp) => {
           this.underwriterMotor = resp;
+          this.isSubmitedLoading = false;
           this.basicLoaderService.handleBundleLoading(false);
           this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
             resp as unknown as Motorcyclequotation,
@@ -742,6 +747,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
           this.aftersubmit.emit(true);
         },
         error: () => {
+          this.isSubmitedLoading = false;
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
