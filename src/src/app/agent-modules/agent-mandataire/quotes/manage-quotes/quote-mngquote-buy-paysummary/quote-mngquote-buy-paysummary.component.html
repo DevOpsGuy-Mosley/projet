@@ -158,6 +158,7 @@
     <button
       mat-flat-button
       type="submit"
+      [class.spinner]="isSubmitedLoading"
       class="savebtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       [disabled]="quoteApaSteperForms?.invalid"
       (click)="onSaveSubmited()">

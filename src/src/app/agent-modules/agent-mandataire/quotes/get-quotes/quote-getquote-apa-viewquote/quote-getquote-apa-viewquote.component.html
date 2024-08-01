@@ -98,7 +98,9 @@
       type="submit"
       class="savebtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       [class.spinner]="isSubmitedLoading"
-      [disabled]="quoteApaForms?.get('quoteApaViewFroms')?.invalid"
+      [disabled]="
+        quoteApaForms?.get('quoteApaViewFroms')?.invalid || isSubmitedLoading
+      "
       (click)="saveQuote()">
       {{ "save" | translate }}
     </button>

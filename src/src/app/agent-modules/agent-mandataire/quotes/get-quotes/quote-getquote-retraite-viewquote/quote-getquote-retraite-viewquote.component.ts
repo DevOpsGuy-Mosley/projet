@@ -499,6 +499,7 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
   }
 
   SaveQuote() {
+    this.isSubmitedLoading = true;
     this.customerServiceService
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
@@ -511,6 +512,8 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
               this.lifeQuoteCalcSave(value?.email);
+            } else {
+              this.isSubmitedLoading = false;
             }
           });
         },

@@ -25,6 +25,7 @@ export class EditLeadToCustomerComponent implements OnInit {
   newCustomerForm: FormGroup;
   lead: LeadsModels;
   currentUser: UserModule;
+  isSubmitedLoading = false;
   getDateFormatString = getDateFormatString;
 
   constructor(
@@ -88,12 +89,14 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
-
+    this.isSubmitedLoading = true;
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
         this.checkIsLeadExist(formValue.email);
       },
-      error: () => {},
+      error: () => {
+        this.isSubmitedLoading = false;
+      },
     });
   }
 
@@ -103,6 +106,7 @@ export class EditLeadToCustomerComponent implements OnInit {
       next: () => {
         this.dialogRef.close({ isUpdateData: true, email: email });
         this.basicLoaderService.handleBundleLoading(false);
+        this.isSubmitedLoading = false;
       },
       error: () => {
         this.setLeadStatusToClient();
@@ -115,10 +119,12 @@ export class EditLeadToCustomerComponent implements OnInit {
       .setLeadStatusToClient({ emailID: this.lead?.emailID })
       .subscribe({
         next: () => {
+          this.isSubmitedLoading = false;
           this.basicLoaderService.handleBundleLoading(false);
           this.dialogRef.close({ isUpdateData: true });
         },
         error: () => {
+          this.isSubmitedLoading = false;
           this.basicLoaderService.handleBundleLoading(false);
         },
       });

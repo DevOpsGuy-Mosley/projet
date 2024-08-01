@@ -293,7 +293,11 @@
     </button>
     <button
       mat-flat-button
-      [disabled]="quoteSolidasForm?.get('solidasViewQuoteForms')?.invalid"
+      [class.spinner]="isSubmitedLoading"
+      [disabled]="
+        quoteSolidasForm?.get('solidasViewQuoteForms')?.invalid ||
+        isSubmitedLoading
+      "
       type="submit"
       class="savebtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="SaveQuote()">

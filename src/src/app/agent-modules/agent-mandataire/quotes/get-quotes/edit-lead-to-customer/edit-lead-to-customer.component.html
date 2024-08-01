@@ -303,6 +303,7 @@
         type="submit"
         (click)="handleSubmitForm()"
         class="submitbtn col-md-1"
+        [class.spinner]="isSubmitedLoading"
         [class.from-valid]="newCustomerForm.valid"
         disabled="{{ newCustomerForm.invalid }}">
         {{ "btn_validate" | translate }}

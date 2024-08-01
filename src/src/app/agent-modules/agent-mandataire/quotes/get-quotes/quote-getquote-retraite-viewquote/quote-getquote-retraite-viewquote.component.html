@@ -265,8 +265,11 @@
     </button>
     <button
       mat-flat-button
-      [disabled]="quoteRetraiteForm?.get('retraiteViewQuoteForms')?.invalid"
-      [ngClass]="{ spinner: isSubmitedLoading }"
+      [disabled]="
+        quoteRetraiteForm?.get('retraiteViewQuoteForms')?.invalid ||
+        isSubmitedLoading
+      "
+      [class.spinner]="isSubmitedLoading"
       type="submit"
       class="savebtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="SaveQuote()">

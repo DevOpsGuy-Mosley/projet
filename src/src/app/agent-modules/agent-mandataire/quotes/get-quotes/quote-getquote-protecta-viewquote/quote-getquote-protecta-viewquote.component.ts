@@ -185,18 +185,17 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       });
     }, 1);
 
-    this.isSubmitedLoading = true;
     this.lifeQuoteProtectaresp =
       this.lifequotecalcprotservice.getProtSubDetails() as LifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.customerEmail = this.customer.emailID || "";
 
-    this.isSubmitedLoading = true;
     this.lifeQuoteProtectaresp =
       this.lifequotecalcprotservice.getProtSubDetails() as LifeQuoteProtectaresp;
     this.saveProtectaQuoteValuesReq.lifeQuoteProtectarespObj =
       this.lifeQuoteProtectaresp;
+    this.isSubmitedLoading = true;
 
     this.customerServiceService
       .uniqueCustomerEmailValidators(this.customer.emailID)
@@ -209,6 +208,8 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
               this.lifeQuoteCalcProtSave(value?.email);
+            } else {
+              this.isSubmitedLoading = false;
             }
           });
         },

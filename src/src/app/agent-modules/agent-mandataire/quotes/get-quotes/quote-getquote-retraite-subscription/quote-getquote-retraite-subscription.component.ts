@@ -78,6 +78,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   dobform: boolean;
   retageValidated = true;
   subscpnstatus = false;
+  isSubmitedLoading = false;
 
   @Output()
   RetAgeValidation: EventEmitter<boolean> = new EventEmitter<boolean>();
@@ -767,6 +768,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   }
 
   onSubmit() {
+    this.isSubmitedLoading = true;
     const { retraiteSubscriptionForms } = this.quoteRetraiteForm.value;
 
     if (retraiteSubscriptionForms.genderFormControl === "Female") {
@@ -833,14 +835,20 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
 
     this.lifequotecalcservice
       .LifeQuoteCalc(this.lifeQuoteCalcRequest)
-      .subscribe(async (data) => {
-        this.lifeQuoteCalcResponseValues = data;
-        if (this.lifeQuoteCalcResponseValues.apiStatus) {
-          await this.lifequotecalcservice.setRetraiteSubDetails(
-            this.lifeQuoteCalcResponseValues,
-          );
-          this.aftersubmit.emit(true);
-        }
+      .subscribe({
+        next: (data) => {
+          this.isSubmitedLoading = false;
+          this.lifeQuoteCalcResponseValues = data;
+          if (this.lifeQuoteCalcResponseValues.apiStatus) {
+            this.lifequotecalcservice.setRetraiteSubDetails(
+              this.lifeQuoteCalcResponseValues,
+            );
+            this.aftersubmit.emit(true);
+          }
+        },
+        error: () => {
+          this.isSubmitedLoading = false;
+        },
       });
   }
 

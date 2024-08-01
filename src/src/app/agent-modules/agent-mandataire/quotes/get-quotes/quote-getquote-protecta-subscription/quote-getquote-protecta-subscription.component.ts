@@ -37,6 +37,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
 
   hideRequired = "true";
   maxDate1: Date = new Date();
+  isSubmitedLoading = false;
 
   lifeQuoteProtectarespReq: LifeQuoteProtectarespReq = {
     agentId: 0,
@@ -127,6 +128,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
   }
 
   onSubmit() {
+    this.isSubmitedLoading = true;
     const protectaSubscriptionFromsVAlue =
       this.quoteProtectaForms.value.protectaSubscriptionForms;
     const genderType =
@@ -155,9 +157,9 @@ export class QuoteGetquoteProtectaSubscriptionComponent
       dob: this.datepipe.transform(berthOfDate, "yyyy-MM-dd") || "",
     };
 
-    this.lifequotecalcprotservice
-      .LifeQuoteCalcProt(protectaData)
-      .subscribe((data) => {
+    this.lifequotecalcprotservice.LifeQuoteCalcProt(protectaData).subscribe({
+      next: (data) => {
+        this.isSubmitedLoading = false;
         this.lifeQuoteProtectaresp = data;
         if (this.lifeQuoteProtectaresp.apiStatus) {
           this.lifequotecalcprotservice.setProtSubDetails(
@@ -165,7 +167,11 @@ export class QuoteGetquoteProtectaSubscriptionComponent
           );
           this.aftersubmit.emit(data);
         }
-      });
+      },
+      error: () => {
+        this.isSubmitedLoading = false;
+      },
+    });
   }
 
   ngOnDestroy() {

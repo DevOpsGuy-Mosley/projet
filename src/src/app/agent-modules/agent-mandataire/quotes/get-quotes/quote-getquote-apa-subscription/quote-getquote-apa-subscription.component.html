@@ -362,7 +362,9 @@
     </button>
     <button
       mat-flat-button
-      [disabled]="quoteApaForms?.get('aPASubscriptionForms')?.invalid"
+      [disabled]="
+        quoteApaForms?.get('aPASubscriptionForms')?.invalid || isSubmitedLoading
+      "
       [class.spinner]="isSubmitedLoading"
       class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="onSubmit()">

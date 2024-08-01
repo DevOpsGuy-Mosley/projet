@@ -222,6 +222,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
         }
       },
       error: () => {
+        this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
       },
     });

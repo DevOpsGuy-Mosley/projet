@@ -64,6 +64,7 @@ export class QuoteBuyServiceService {
   paymentType: number;
   buyAutoReq: GetPolicyContractnoautoNonLifeReq | undefined;
   paymentValueFrmForms: PaymentValueFrmForms;
+  isPaymentSubmited = false;
 
   constructor(
     private http: HttpClient,
@@ -613,5 +614,13 @@ export class QuoteBuyServiceService {
 
   set sycapayPaymentValueFrmForms(values: PaymentValueFrmForms) {
     this.paymentValueFrmForms = values;
+  }
+
+  get isStartPaymentSubmited() {
+    return this.isPaymentSubmited;
+  }
+
+  set isStartPaymentSubmited(value: boolean) {
+    this.isPaymentSubmited = value;
   }
 }

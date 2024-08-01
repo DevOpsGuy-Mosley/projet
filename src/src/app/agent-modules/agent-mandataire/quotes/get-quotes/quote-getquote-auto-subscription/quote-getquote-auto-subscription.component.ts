@@ -660,6 +660,8 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
               } else if (this.quotationselection === "2") {
                 this.handleMotorCycleQuoteCalc(value?.email);
               }
+            } else {
+              this.isSubmitedLoading = false;
             }
           });
         },

@@ -65,6 +65,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
 
   paymentmethods = PAYMENT_METHODS;
   quoteSelectedId = "";
+  isSubmitedLoading = false;
   constructor(
     private dialog: MatDialog,
     private quoteBuyServiceService: QuoteBuyServiceService,
@@ -81,6 +82,10 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
+    console.log(
+      "this.quoteBuyServiceService.isStartPaymentSubmited",
+      this.quoteBuyServiceService.isStartPaymentSubmited,
+    );
     this.agentDetails = this.userService.getUserInfos();
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.customrId = sessionStorage.getItem("custmrid") || "";
@@ -116,6 +121,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
   }
 
   onSaveSubmited() {
+    this.quoteBuyServiceService.isStartPaymentSubmited = true;
     const { paySummaryForms } = this.quoteApaSteperForms.value;
 
     this.customerReq.customerId = Number(this.customrId);

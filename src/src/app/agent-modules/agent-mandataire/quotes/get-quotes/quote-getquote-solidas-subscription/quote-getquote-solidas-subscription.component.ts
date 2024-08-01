@@ -38,6 +38,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input()
   load: QuoteGetquoteSolidasViewquoteComponent;
+  isSubmitedLoading = false;
 
   ngSelect = "No";
   quotationselection = "1";
@@ -111,7 +112,6 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     private lifequotecalcservice: LifequotecalcServiceService,
     private datepipe: DatePipe,
     private currencypipe: CurrencyPipe,
-    private dateAdapter: DateAdapter<Date>,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
@@ -982,6 +982,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   }
 
   onSolidasSubmited() {
+    this.isSubmitedLoading = true;
     const { formSolidasSubscription } = this.quoteSolidasForm.value;
     const dateOfBirth =
       this.datepipe.transform(
@@ -1098,14 +1099,20 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     }
     this.lifequotecalcservice
       .LifeQuoteCalc(this.lifeQuoteCalcRequest)
-      .subscribe(async (data) => {
-        this.lifeQuoteCalcResponseValues = data;
-        if (this.lifeQuoteCalcResponseValues.apiStatus) {
-          await this.lifequotecalcservice.setSolidasSubDetails(
-            this.lifeQuoteCalcResponseValues,
-          );
-          this.aftersubmit.emit(true);
-        }
+      .subscribe({
+        next: (data) => {
+          this.isSubmitedLoading = false;
+          this.lifeQuoteCalcResponseValues = data;
+          if (this.lifeQuoteCalcResponseValues.apiStatus) {
+            this.lifequotecalcservice.setSolidasSubDetails(
+              this.lifeQuoteCalcResponseValues,
+            );
+            this.aftersubmit.emit(true);
+          }
+        },
+        error: () => {
+          this.isSubmitedLoading = false;
+        },
       });
   }
 }

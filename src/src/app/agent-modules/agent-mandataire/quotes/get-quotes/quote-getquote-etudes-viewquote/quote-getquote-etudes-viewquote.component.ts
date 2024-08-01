@@ -1,4 +1,3 @@
-import { CurrencyPipe } from "@angular/common";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
@@ -16,7 +15,6 @@ import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
-import { MatDialog } from "@angular/material/dialog";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
@@ -629,6 +627,7 @@ export class QuoteGetquoteEtudesViewquoteComponent {
   }
 
   SaveQuote() {
+    this.isSubmitedLoading = true;
     this.customerServiceService
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
@@ -641,6 +640,8 @@ export class QuoteGetquoteEtudesViewquoteComponent {
           dialogRef.afterClosed().subscribe((value) => {
             if (value.isUpdateData) {
               this.lifeQuoteCalcSave(value?.email);
+            } else {
+              this.isSubmitedLoading = false;
             }
           });
         },

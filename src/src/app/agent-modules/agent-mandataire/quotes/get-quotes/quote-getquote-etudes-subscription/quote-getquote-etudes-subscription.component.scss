@@ -41,23 +41,6 @@
   }
 
   .buttons-group {
-    .nextbtn {
-      background-color: #017d8c;
-      color: white;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
-      font-size: 12px;
-      overflow: hidden;
-    }
-    .previousbtnsub {
-      background-color: #017d8c;
-      color: white;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
-      font-size: 12px;
-      overflow: hidden;
-    }
-
     @keyframes spinner {
       to {
         transform: rotate(360deg);

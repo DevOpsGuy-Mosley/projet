@@ -18,7 +18,7 @@
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "plan" | translate }}</mat-label>
-        <input class="color" matInput formControlName="planFormControl" />
+        <input class="coloramount" matInput formControlName="planFormControl" />
       </mat-form-field>
     </div>
 
@@ -36,7 +36,7 @@
           formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "curnt_contbn" | translate }}</mat-label>
           <input
-            class="color"
+            class="coloramount"
             matInput
             formControlName="currentcontrbnFormControl" />
         </mat-form-field>
@@ -47,7 +47,7 @@
           formGroupName="quoteEtudesViewForm">
           <mat-label class="color">{{ "new_contbn" | translate }}</mat-label>
           <input
-            class="color"
+            class="coloramount"
             matInput
             formControlName="newcontrbnFormControl" />
         </mat-form-field>
@@ -217,7 +217,10 @@
         appearance="fill"
         formGroupName="quoteEtudesViewForm">
         <mat-label class="color">{{ "anual_death" | translate }}</mat-label>
-        <input class="color" matInput formControlName="deathFormControl" />
+        <input
+          class="coloramount"
+          matInput
+          formControlName="deathFormControl" />
       </mat-form-field>
 
       <mat-form-field
@@ -269,9 +272,12 @@
     <button
       mat-flat-button
       type="submit"
+      [class.spinner]="isSubmitedLoading"
       class="savebtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="SaveQuote()"
-      disabled="{{ quoteEtudeForm?.get('quoteEtudesViewForm')?.invalid }}">
+      [disabled]="
+        quoteEtudeForm?.get('quoteEtudesViewForm')?.invalid || isSubmitedLoading
+      ">
       {{ "save" | translate }}
     </button>
   </div>
