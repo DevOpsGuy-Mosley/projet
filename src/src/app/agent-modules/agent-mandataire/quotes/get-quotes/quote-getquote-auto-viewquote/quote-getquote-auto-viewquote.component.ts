@@ -726,7 +726,6 @@ export class QuoteGetquoteAutoViewquoteComponent {
             });
             this.quoteServiceService.newSimulationEmail = undefined;
             this.dialog.open(QuoteGetquoteSuccesspopupComponent);
-            this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
           }
         },
         error: () => {
