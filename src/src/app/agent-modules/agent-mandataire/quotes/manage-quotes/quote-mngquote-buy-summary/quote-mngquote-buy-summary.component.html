@@ -355,11 +355,17 @@
     <mat-radio-group
       (change)="onChange($event)"
       formControlName="accptFormControl"
+      class="row gap-2"
       readonly>
-      <mat-radio-button class="radio-option" value="1" [checked]="true">
+      <mat-radio-button
+        class="radio-option col-sm-12 col-md-4 col-lg-2"
+        value="1"
+        [checked]="true">
         {{ "sign_here" | translate }}
       </mat-radio-button>
-      <mat-radio-button class="radio-option" value="2">
+      <mat-radio-button
+        class="radio-option col-sm-12 col-md-6 col-lg-2"
+        value="2">
         {{ "upload_sign" | translate }}
       </mat-radio-button>
     </mat-radio-group>

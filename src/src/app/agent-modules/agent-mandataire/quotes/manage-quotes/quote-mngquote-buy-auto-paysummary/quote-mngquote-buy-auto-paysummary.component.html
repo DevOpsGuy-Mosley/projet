@@ -166,12 +166,11 @@
       </mat-form-field>
     </div>
 
-    <div class="row m-0 gap-4 flex-fill justify-content-end">
+    <div class="row mt-3 m-0 gap-4 flex-fill justify-content-end">
       <button
         mat-flat-button
         matStepperPrevious
-        class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
-        style="margin-top: 5%">
+        class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
       <button
@@ -179,8 +178,11 @@
         type="submit"
         class="save-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         (click)="handleSaveSubmited()"
-        style="margin-top: 5%"
-        [disabled]="quoteAutoSteperForms?.get('autopaySummaryForms')?.invalid">
+        [class.spinner]="isSubmitedLoading"
+        [disabled]="
+          quoteAutoSteperForms?.get('autopaySummaryForms')?.invalid ||
+          isSubmitedLoading
+        ">
         {{ "save" | translate }}
       </button>
     </div>

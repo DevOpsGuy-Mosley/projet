@@ -3,25 +3,25 @@ import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.inte
 import { GetPolicyContractnoLifeReq } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Injectable } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
 import { EncryptionService } from "../services/encryption/encryption.service";
 import { KEYENCRYPT } from "&app/@shares/constants";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Injectable()
 export class SecapayPaymentAutoStrategy implements PaymentStrategy {
   constructor(
     private quoteBuyServiceService: QuoteBuyServiceService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     private encryptionService: EncryptionService,
   ) {}
   processPayment(secapayData: GetPolicyContractnoLifeReq): void {
     const newData = { data: this.encryptData(secapayData) };
     this.quoteBuyServiceService.BuyNoLife(newData).subscribe((data) => {
       if (data.apiStatus) {
-        this.dialog.open(DlgCommonPaymentComponent, {
+        this._dialogService.showDialog(DlgCommonPaymentComponent, {
           data: data,
-          width: "35%",
-          disableClose: true,
+          sycapayPaymentValueFrmForms:
+            this.quoteBuyServiceService.sycapayPaymentValueFrmForms,
         });
       }
     });

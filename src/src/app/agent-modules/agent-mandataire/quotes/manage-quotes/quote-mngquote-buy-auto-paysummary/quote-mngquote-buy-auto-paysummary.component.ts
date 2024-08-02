@@ -48,6 +48,7 @@ import { EncryptionService } from "&app/@core/services/encryption/encryption.ser
 import { ActivatedRoute } from "@angular/router";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { ProductCode } from "&app/agent-modules/models";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",
@@ -202,9 +203,10 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   paymentmethods = PAYMENT_METHODS;
   date: Date;
   quoteSelectedId = "";
+  isSubmitedLoading = false;
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
     private route: ActivatedRoute,
@@ -237,6 +239,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   async handleSaveSubmited() {
     const { autopaySummaryForms, driverInfoForms } =
       this.quoteAutoSteperForms.value;
+    this.isSubmitedLoading = true;
 
     this.MotorcycleGuaranteeSelected.periodicity = 0;
 
@@ -260,12 +263,16 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       this.paymentContext.setPaymentStrategy(
         new SecapayPaymentAutoStrategy(
           this.quoteBuyService,
-          this.dialog,
+          this._dialogService,
           this.encryptionService,
         ),
       );
 
       this.paymentContext.processPayment(this.getPolicyContractnoautoNonLife());
+
+      setTimeout(() => {
+        this.isSubmitedLoading = false;
+      }, 4000);
     } else {
       (
         await this.quoteBuyService.BuyAuto(
@@ -274,7 +281,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       ).subscribe(async (data) => {
         this.getPolicyContractNoResp = data;
         if (this.getPolicyContractNoResp.apiStatus) {
-          this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
+          this._dialogService.showDialog(QuoteMngquoteBuySuccessmsgComponent);
           sessionStorage.setItem(
             "policynum",
             this.getPolicyContractNoResp.contractNumber,
