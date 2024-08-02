@@ -8,7 +8,6 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialog } from "@angular/material/dialog";
 import { CustomerResp } from "&app/agent-modules/models/CustomerDS";
 import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
@@ -21,6 +20,7 @@ import { SecapayPaymentStrategy } from "&app/@core/utils/secapay-payment-strateg
 import { formatSecapaycontentPensionData } from "&app/@core/utils/format-life-souscription-data";
 import { ActivatedRoute } from "@angular/router";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary-life",
@@ -38,9 +38,10 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
   date: Date;
   minDate: Date;
   quoteSelectedId = "";
+  isSubmitedLoading = false;
 
   constructor(
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private dateAdapter: DateAdapter<Date>,
     private paymentContext: PaymentContext,
@@ -85,6 +86,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
   ) => payementMethod.value;
 
   handlePaymentSubmited() {
+    this.isSubmitedLoading = true;
     const { paySummaryForms, personalInfoForms } =
       this.quoteManagerSteperForms.value;
     if (this.viewLifeQuoteResp.apistatus) {
@@ -117,10 +119,17 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
         };
 
         this.paymentContext.setPaymentStrategy(
-          new SecapayPaymentStrategy(this.quoteBuyServiceService, this.dialog),
+          new SecapayPaymentStrategy(
+            this.quoteBuyServiceService,
+            this._dialogService,
+          ),
         );
 
         this.paymentContext.processPayment(newPaymenrValues);
+
+        setTimeout(() => {
+          this.isSubmitedLoading = false;
+        }, 4000);
       } else {
         const buyLifeData = formatBuyLifeData({
           newFormsValues: this.quoteManagerSteperForms?.value,
@@ -131,7 +140,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
         this.paymentContext.setPaymentStrategy(
           new BuyPolicyContractLifeStrategy(
             this.quoteBuyServiceService,
-            this.dialog,
+            this._dialogService,
           ),
         );
 

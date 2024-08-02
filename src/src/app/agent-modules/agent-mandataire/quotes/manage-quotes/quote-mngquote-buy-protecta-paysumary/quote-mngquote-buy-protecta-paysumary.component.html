@@ -161,16 +161,17 @@
         class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
-      <button
+      <!-- <button
         mat-flat-button
         type="submit"
         class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
         {{ "cncl" | translate }}
-      </button>
+      </button> -->
       <button
         mat-flat-button
         type="submit"
-        class="nextbtn col-sm-2 col-md-2 col-lg-1"
+        class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+        [class.spinner]="isSubmitedLoading"
         [disabled]="quoteManagerSteperForms?.get('paySummaryForms')?.invalid"
         (click)="handleSubmit()">
         {{ "save" | translate }}

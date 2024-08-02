@@ -17,8 +17,6 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 
 import { DatePipe } from "@angular/common";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/agent-mandataire/payments/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-apa",

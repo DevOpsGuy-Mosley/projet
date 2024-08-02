@@ -8,7 +8,6 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialog } from "@angular/material/dialog";
 import {
   CustomerReq,
   CustomerResp,
@@ -41,6 +40,7 @@ import { formatSycapayProtectatLifeQuote } from "&app/@core/utils/format-sycapay
 import { formatProtectatPaymetData } from "&app/@core/utils/format-Protectat-paymet-data";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-mngquote-buy-protecta-paysumary",
@@ -156,9 +156,10 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
   @Input() quoteManagerSteperForms: FormGroup;
 
   paymentmethods = PAYMENT_METHODS;
+  isSubmitedLoading = false;
 
   constructor(
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
     private quoteBuyService: QuoteBuyServiceService,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
@@ -204,7 +205,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
 
   async handleSubmit() {
     const { paySummaryForms } = this.quoteManagerSteperForms.value;
-
+    this.isSubmitedLoading = true;
     const customrId = sessionStorage.getItem("custmrid") || "";
     const quoteid = sessionStorage.getItem("quotid") || "";
     this.customerReq.customerId = Number(customrId);
@@ -223,10 +224,16 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
           });
 
           this.paymentContext.setPaymentStrategy(
-            new SecapayPaymentStrategy(this.quoteBuyService, this.dialog),
+            new SecapayPaymentStrategy(
+              this.quoteBuyService,
+              this._dialogService,
+            ),
           );
 
           this.paymentContext.processPayment(newPaymenrValues);
+          setTimeout(() => {
+            this.isSubmitedLoading = false;
+          }, 4000);
         } else {
           const buyLifeData = formatProtectatPaymetData({
             newFormsValues: this.quoteManagerSteperForms?.value,
@@ -237,7 +244,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
           this.paymentContext.setPaymentStrategy(
             new BuyPolicyContractLifeStrategy(
               this.quoteBuyService,
-              this.dialog,
+              this._dialogService,
             ),
           );
 

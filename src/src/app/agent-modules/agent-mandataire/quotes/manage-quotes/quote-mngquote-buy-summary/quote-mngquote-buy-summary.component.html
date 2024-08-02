@@ -435,24 +435,24 @@
     <button
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview order-1 order-sm-1 order-md-0 order-lg-0 col-sm-12 col-md-2 col-lg-1">
+      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
       matStepperNext
-      class="nextbtn order-sm-0 order-md-1 order-lg-1 col-sm-12 col-md-2 col-lg-1"
+      class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       [disabled]="!this.isAccepted"
       (click)="onSubmitSumary()">
       {{ "next" | translate }}
     </button>
-    <button
+    <!-- <button
       mat-flat-button
       [disabled]="true"
       *ngIf="this.isAccepted"
       class="nextbtn col-sm-12 col-md-2 col-lg-1"
       (click)="onSubmitConclude()">
       {{ "conclude" | translate }}
-    </button>
+    </button> -->
   </div>
 </div>

@@ -4,24 +4,23 @@ import { DlgCommonPaymentComponent } from "&app/agent-modules/agent-mandataire/p
 
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Injectable } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Injectable()
 export class SecapayPaymentStrategy implements PaymentStrategy {
-  getSycapaycontentResp: any;
   constructor(
     private quoteBuyServiceService: QuoteBuyServiceService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
   ) {}
   processPayment(secapayData: SycapaycontentDTO): void {
     this.quoteBuyServiceService
       .saveBeforePayment(secapayData)
       .subscribe((data) => {
         if (data.apiStatus) {
-          this.dialog.open(DlgCommonPaymentComponent, {
+          this._dialogService.showDialog(DlgCommonPaymentComponent, {
             data: data,
-            width: "35%",
-            disableClose: true,
+            sycapayPaymentValueFrmForms:
+              this.quoteBuyServiceService.sycapayPaymentValueFrmForms,
           });
         }
       });
