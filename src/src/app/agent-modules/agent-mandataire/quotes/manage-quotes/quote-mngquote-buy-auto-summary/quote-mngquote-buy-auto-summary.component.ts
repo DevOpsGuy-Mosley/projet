@@ -66,7 +66,8 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
   usualdrvrno: boolean;
 
   @Output() AcceptEvent = new EventEmitter<boolean>();
-
+  isCorrectInfoAccepted = false;
+  isAccepted = false;
   _signature = "";
 
   hideRequired = true;
@@ -258,6 +259,7 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
   }
 
   chkaccept(checkaccept: boolean) {
+    this.isAccepted = checkaccept;
     if (checkaccept === true && (this.sign === true || this.upload === true)) {
       this.AcceptEvent.emit(true);
     } else if (
@@ -267,6 +269,19 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
       this.AcceptEvent.emit(false);
     }
   }
+
+  chkAcceptCorrectInfo(checkaccept: boolean) {
+    this.isCorrectInfoAccepted = checkaccept;
+    if (checkaccept === true && (this.sign === true || this.upload === true)) {
+      this.AcceptEvent.emit(true);
+    } else if (
+      checkaccept === false &&
+      (this.sign === false || this.upload === false)
+    ) {
+      this.AcceptEvent.emit(false);
+    }
+  }
+
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;

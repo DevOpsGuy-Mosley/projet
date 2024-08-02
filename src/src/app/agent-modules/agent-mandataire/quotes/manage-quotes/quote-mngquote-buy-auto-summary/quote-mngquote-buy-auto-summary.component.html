@@ -412,8 +412,9 @@
       formGroupName="autoSummaryForms">
       <mat-checkbox
         class="mat-checkbox col-md-3"
+        #checkacceptInfo
         formControlName="chkAcceptCorrectInfo"
-        (change)="chkaccept(checkaccept.checked)">
+        (change)="chkAcceptCorrectInfo(checkacceptInfo.checked)">
         {{ "hv_prvd" | translate
         }}<a (click)="linkCorrectInfo()"
           ><u class="terms"> {{ "correct_info" | translate }}</u></a
@@ -446,10 +447,15 @@
       {{ "previs" | translate }}
     </button>
     <button
-      [disabled]="quoteAutoSteperForms?.get('autoSummaryForms')?.invalid"
       mat-flat-button
       matStepperNext
+      [class.unvaled]="!isAccepted || !isCorrectInfoAccepted"
       class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      [disabled]="
+        quoteAutoSteperForms?.get('autoSummaryForms')?.invalid ||
+        !isAccepted ||
+        !isCorrectInfoAccepted
+      "
       (click)="handleSummarySubmited()">
       {{ "next" | translate }}
     </button>
