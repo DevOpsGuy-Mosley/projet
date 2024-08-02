@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.14.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.8...v1.14.9) (2024-08-02)
+
+
+### Bug Fixes
+
+* **auto-moto:** fixing anomalie ([9ae16e8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ae16e8339c5c2334c8a63066bf04697a843c563))
+* **subscrition:** fixing anomalie ([363389a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/363389ae2d8df9fd6c49c24e008e3997f4b1a570))
+
 ### [1.14.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.7...v1.14.8) (2024-08-02)
 
 ### [1.14.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.6...v1.14.7) (2024-07-31)
