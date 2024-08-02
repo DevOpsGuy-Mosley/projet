@@ -1,15 +1,15 @@
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { QuoteMngquoteBuySuccessmsgComponent } from "&app/agent-modules/agent-mandataire/quotes/manage-quotes/quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
 import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.interface";
 import { GetPolicyContractnoApaReq } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Injectable } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
 
 @Injectable()
 export class BuyPolicyContractAPAStrategy implements PaymentStrategy {
   constructor(
     private quoteBuyServiceService: QuoteBuyServiceService,
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
   ) {}
 
   processPayment(buyPolicyContractLifeValue: GetPolicyContractnoApaReq) {
@@ -17,7 +17,7 @@ export class BuyPolicyContractAPAStrategy implements PaymentStrategy {
       .BuyApa(buyPolicyContractLifeValue)
       .subscribe(async (data) => {
         if (data.apiStatus) {
-          this.dialog.open(QuoteMngquoteBuySuccessmsgComponent);
+          this._dialogService.showDialog(QuoteMngquoteBuySuccessmsgComponent);
 
           sessionStorage.setItem("policynum", data.contractNumber);
         }

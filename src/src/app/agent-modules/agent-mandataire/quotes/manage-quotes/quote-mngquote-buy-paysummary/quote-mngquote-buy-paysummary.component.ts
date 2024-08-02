@@ -7,7 +7,6 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
 import {
   CustomerReq,
@@ -32,6 +31,8 @@ import { BuyPolicyContractAPAStrategy } from "&app/@core/utils/buy-policy-contra
 import { SecapayApaPaymentStrategy } from "&app/@core/utils/secapay-apa-payments-strategy";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary",
@@ -67,7 +68,8 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
   quoteSelectedId = "";
   isSubmitedLoading = false;
   constructor(
-    private dialog: MatDialog,
+    private _dialogService: DialogService,
+    private basicLoaderService: BasicLoaderService,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private datePipeTransformService: DatePipeTransformService,
     private dateAdapter: DateAdapter<Date>,
@@ -122,6 +124,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
 
   onSaveSubmited() {
     this.quoteBuyServiceService.isStartPaymentSubmited = true;
+    this.isSubmitedLoading = true;
     const { paySummaryForms } = this.quoteApaSteperForms.value;
 
     this.customerReq.customerId = Number(this.customrId);
@@ -145,9 +148,10 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
         (paymentMethod) =>
           paymentMethod.value === paySummaryForms.paymentmethodFormControl,
       );
+
       this.quoteBuyServiceService.sycapayPaymentValueFrmForms = {
-        totamt: paySummaryForms.totamtFormControl.replace(/\s/g, ""),
-        montant: paySummaryForms.amtFormControl.replace(/\s/g, ""),
+        totamt: paySummaryForms.totamtFormControl,
+        montant: paySummaryForms.amtFormControl,
         quoteId: this.quoteid,
         customerID: this.customerResp.customerdetails.customerID,
         telephone: paySummaryForms.phoneNoFormControl,
@@ -157,24 +161,29 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
         productname: paySummaryForms.offernameFormControl,
         paymentMethodType: paymentType.type as number,
         operatorfee: 0,
-        membershipFee: paySummaryForms.memfeeFormControl.replace(/\s/g, ""),
+        membershipFee: paySummaryForms.memfeeFormControl,
         productType: 3,
       };
 
       this.paymentContext.setPaymentStrategy(
         new SecapayApaPaymentStrategy(
           this.quoteBuyServiceService,
-          this.dialog,
+          this._dialogService,
           this.encryptionService,
+          this.basicLoaderService,
         ),
       );
 
       this.paymentContext.processPayment(apaPaymenrData);
+
+      setTimeout(() => {
+        this.isSubmitedLoading = false;
+      }, 4000);
     } else {
       this.paymentContext.setPaymentStrategy(
         new BuyPolicyContractAPAStrategy(
           this.quoteBuyServiceService,
-          this.dialog,
+          this._dialogService,
         ),
       );
       const apaPaymenrData = formatBuyApaData({

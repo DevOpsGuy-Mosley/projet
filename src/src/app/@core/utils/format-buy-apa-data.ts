@@ -38,7 +38,7 @@ export function formatBuyApaData({
     sign: buySummaryForms.sign?.split(",")[1],
   };
 
-  const amount = Number(paySummaryForms.amtFormControl.replace(/\s/g, ""));
+  const amount = Number(paySummaryForms.amtFormControl);
 
   const paymentValue = {
     paymentID: paySummaryForms.reeciptidFormControl ?? "",

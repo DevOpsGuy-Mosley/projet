@@ -262,11 +262,16 @@
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill">
-    <mat-radio-group (change)="radioSignSelection($event)" class="gap-4">
-      <mat-radio-button class="radio-option" value="1" [checked]="true">
+    <mat-radio-group (change)="radioSignSelection($event)" class="row gap-2">
+      <mat-radio-button
+        class="radio-option col-sm-12 col-md-4 col-lg-2"
+        value="1"
+        [checked]="true">
         {{ "sign_here" | translate }}
       </mat-radio-button>
-      <mat-radio-button class="radio-option" value="2">
+      <mat-radio-button
+        class="radio-option col-sm-12 col-md-4 col-lg-4"
+        value="2">
         {{ "upload_sign" | translate }}
       </mat-radio-button>
     </mat-radio-group>
