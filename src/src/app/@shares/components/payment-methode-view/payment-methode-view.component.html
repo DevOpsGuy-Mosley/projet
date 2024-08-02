@@ -1,15 +1,15 @@
 <div class="payment-content">
   <h5 class="header">{{ "payment" | translate }}</h5>
-  <div class="row mt-3 flex-fill payment-methode-container">
+  <div class="container-fluid mt-3 payment-methode-container">
     <mat-chip-list
-      class="mat-chip-list gap-5"
+      class="mat-chip-list row gap-4"
       aria-label="Fish selection"
       [disabled]="
         isValideNumber || !phoneNumber || isRetrocommissionNumberValid
       ">
       <mat-chip
         (click)="paymentMethodeSelected('WAVE')"
-        class="col-lg-3 d-flex mat-chip justify-content-center chip-wave">
+        class="col-sm-6 col-md-4 col-lg-3 mat-chip justify-content-center chip-wave">
         <img
           height="90"
           width="90"
@@ -18,7 +18,7 @@
       </mat-chip>
       <mat-chip
         (click)="paymentMethodeSelected('ORANGE')"
-        class="col-md-12 col-lg-3 mat-chip d-flex justify-content-center chip-orange">
+        class="col-sm-6 col-md-4 col-lg-3 mat-chip justify-content-center chip-orange">
         <img
           height="80"
           width="80"
@@ -28,7 +28,7 @@
 
       <mat-chip
         (click)="paymentMethodeSelected('MOOV')"
-        class="col-md-12 col-lg-3 d-flex mat-chip justify-content-center chip-moov">
+        class="col-sm-6 col-md-4 col-lg-3 mat-chip justify-content-center chip-moov">
         <img
           height="80"
           width="80"
@@ -37,7 +37,7 @@
       </mat-chip>
       <mat-chip
         (click)="paymentMethodeSelected('MTN')"
-        class="col-lg-3 d-flex mat-chip justify-content-center chip-mtn">
+        class="col-sm-6 col-md-4 col-lg-3 mat-chip justify-content-center chip-mtn">
         <img
           height="80"
           width="80"

@@ -1,22 +1,38 @@
 .payment-content {
   .payment-methode-container {
     .mat-chip-list {
+      width: 100%;
       @media (max-width: 1070px) {
-        height: 50%;
         gap: 10px;
         .mat-chip {
           background-color: #fff;
           margin: 0.2rem !important;
-          width: 25% !important;
+          width: 23% !important;
+          height: 25% !important;
         }
       }
       .mat-chip {
         background-color: #fff;
-        height: 30%;
-        width: 10%;
+        height: 56%;
+        width: 18%;
         margin: 1rem;
         img {
           clip-path: circle(45%);
+        }
+        @media (max-width: 541px) {
+          margin: 1rem !important;
+          width: 30% !important;
+          height: 30% !important;
+          max-height: 33% !important;
+          max-width: 38% !important;
+        }
+
+        @media (max-width: 333px) {
+          margin: 0.9rem !important;
+          width: 32% !important;
+          height: 5% !important;
+          max-height: 7% !important;
+          max-width: 33% !important;
         }
       }
 

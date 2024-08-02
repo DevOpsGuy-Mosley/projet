@@ -1,4 +1,6 @@
 // import { jsonToUrlEncoded } from "&app/@core/utils/jsonToUrlEncoded";
+import { UserService } from "&app/@core/services/user-service";
+import { UserModule } from "&app/@shares";
 import { CONTACT_ALLIANZ, EMAIL_ALLIANZ } from "&app/@shares/constants";
 import {
   CheckChapChapPaymentResp,
@@ -85,6 +87,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   endTime = 80000;
   threeMinutsToMillisecond = 180000;
   oneMinutsThirtythree = 80000;
+  agentDetails: UserModule;
 
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
@@ -92,9 +95,11 @@ export class PaymentProcessModalesComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA)
     public data: PaymentProcessData,
     private basicLoaderService: BasicLoaderService,
+    private userService: UserService,
   ) {}
 
   ngOnInit() {
+    this.agentDetails = this.userService?.getUserInfos();
     const { formValues, numeroCotation, premiumTotalPayer } = this.data;
     this.premiumTotalPayer = premiumTotalPayer.toString();
     this.numeroCotation = numeroCotation;

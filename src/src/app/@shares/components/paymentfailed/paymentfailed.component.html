@@ -1,5 +1,5 @@
 <div
-  class="paiement-failed-body d-flex flex-column mb-3 mx-5 justify-content-center gap-4">
+  class="paiement-failed-body d-flex flex-column mb-3 justify-content-center gap-4">
   <h4 class="d-flex align-items-center">
     {{ "paiement_failed_header" | translate }}
   </h4>
@@ -31,15 +31,13 @@
     <button
       mat-flat-button
       (click)="goBack()"
-      class="button-close btn col-md-1"
-      style="margin-top: 5%">
+      class="button-close order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "btn_return" | translate }}
     </button>
     <button
       mat-flat-button
       (click)="onRetry()"
-      class="button-retry btn col-md-1"
-      style="margin-top: 5%">
+      class="button-retry order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "retry_btn" | translate }}
     </button>
   </div>

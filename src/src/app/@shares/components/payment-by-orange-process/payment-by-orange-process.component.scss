@@ -1,5 +1,9 @@
 .payment-by-orange-process-body {
   .otp-content {
+    .orange-paiement-header {
+      font-family: AllianzNeo-Bold;
+      font-weight: 700;
+    }
     .row {
       form {
         .button-container {
@@ -31,6 +35,10 @@
     }
   }
   .orange-paiement-accept {
+    .orange-paiement-header {
+      font-family: AllianzNeo-Bold;
+      font-weight: 700;
+    }
     .button-container {
       .accept-btn {
         color: #fff;
