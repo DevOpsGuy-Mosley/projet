@@ -1,14 +1,8 @@
-<div class="paiement-container">
+<div class="paiement-container p-4">
   <form
     *ngIf="!isPaymentFailed && !ispaymentSucessfull"
     class="form-group mt-3"
     [formGroup]="sycapaymentForms">
-    <!-- <app-payments-contents
-      [telephoneErrors]="telephoneErrors"
-      [isOrangePaymentformSubmited]="isOrangePaymentformSubmited"
-      [sycapayPaymentValueFrmForms]="sycapayPaymentValueFrmForms"
-      [isStartMobilePaymentSucess]="isStartMobilePaymentSucess">
-    </app-payments-contents> -->
     <div
       *ngIf="!isStartMobilePaymentSucess && !isOrangePaymentformSubmited"
       class="startPayment-container">
@@ -50,7 +44,9 @@
         </div>
       </div>
 
-      <div class="row m-0 flex-fill" style="background-color: transparent">
+      <div
+        class="column-gap-3 m-0 flex-fill"
+        style="background-color: transparent">
         <mat-form-field class="col-md-6" appearance="fill">
           <mat-label>
             {{ "Cell_phone_number_for_payment" | translate }}</mat-label
@@ -67,8 +63,8 @@
           </mat-error>
         </mat-form-field>
         <div
-          *ngIf="isIncorrectNumber"
-          class="p-1 alert alert-danger"
+          *ngIf="isMethodeSelected && !isValidPhoneNumber && !isWave"
+          class="p-1 alert alert-danger unvalible-phoneNumber col-sm-12 col-md-6 col-lg-8"
           role="alert">
           {{ "incorrect_payment_errorMessage" | translate }}
         </div>
@@ -78,56 +74,20 @@
         <h6>{{ "payment_methods" | translate }}</h6>
       </div>
 
-      <div
-        *ngIf="paymentMethodType === 0"
-        class="row mt-3 flex-fill payment-methode-container">
-        <mat-chip-list class="mat-chip-list gap-5" aria-label="Fish selection">
-          <mat-chip
-            (click)="paymentMethodeSelected('ORANGE')"
-            class="col-md-2 d-flex justify-content-center chip-orange">
-            <img
-              height="80"
-              width="80"
-              src="assets/images/orange_money.png"
-              alt="Orange money" />
-          </mat-chip>
-
-          <mat-chip
-            (click)="paymentMethodeSelected('MOOV')"
-            class="col-md-2 d-flex justify-content-center chip-moov">
-            <img
-              height="80"
-              width="80"
-              src="assets/images/moov_money.png"
-              alt="Moov money" />
-          </mat-chip>
-          <mat-chip
-            (click)="paymentMethodeSelected('MTN')"
-            class="col-md-2 d-flex justify-content-center chip-mtn">
-            <img
-              height="80"
-              width="80"
-              src="assets/images/mtn_money.png"
-              alt="Mtn money" />
-          </mat-chip>
-
-          <mat-chip
-            (click)="paymentMethodeSelected('WAVE')"
-            class="col-md-2 d-flex justify-content-center chip-wave">
-            <img
-              height="90"
-              width="90"
-              src="assets/images/wave_money.png"
-              alt="Wave" />
-          </mat-chip>
-        </mat-chip-list>
+      <div *ngIf="paymentMethodType === 0" class="payment-methode-container">
+        <app-payment-methode-view
+          [isValideNumber]="!!telephoneErrors"
+          (getpaymentmethodeData)="getpaymentmethodeData($event)"
+          [phoneNumber]="
+            sycapaymentForms.get('telephone').value
+          "></app-payment-methode-view>
       </div>
 
       <div
         *ngIf="paymentMethodType !== 0"
         class="row mt-3 flex-fill payment-methode-container">
         <mat-chip-list
-          class="row m-0 gap-4 flex-fill mat-chip-list"
+          class="row m-0 gap-3 flex-fill mat-chip-list"
           aria-label="Fish selection">
           <div class="visa-content">
             <mat-chip
@@ -177,20 +137,24 @@
           </div>
         </mat-chip-list>
       </div>
-      <div class="row m-0 gap-5 justify-content-end">
+
+      <div class="row gap-4 mt-3 m-0 justify-content-end">
         <button
           mat-flat-button
           (click)="onGoBackToPaymentsouscriptionForms()"
-          class="btn-cancel btn col-md-1"
-          style="margin-top: 5%">
+          class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
           {{ "btn_return" | translate }}
         </button>
         <button
           mat-flat-button
           type="button"
-          class="submit-btn col-md-1"
-          [disabled]="sycapaymentForms.invalid || !isPaymentSelected"
-          style="margin-top: 5%"
+          class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+          [disabled]="
+            sycapaymentForms.invalid ||
+            !isMethodeSelected ||
+            isStartMobileSubmited
+          "
+          [class.spinner]="isStartMobileSubmited"
           (click)="onSubmited()">
           {{ "btn_pay" | translate }}
         </button>
@@ -202,56 +166,11 @@
         !isStartMobilePaymentSucess && isOrangePaymentformSubmited && isOrange
       "
       class="orange-page">
-      <div class="orange_paiement" *ngIf="isAcceptOrangePayment">
-        <h5>{{ "orange_paiement_header" | translate }}</h5>
-        <div class="d-flex justify-content-center">
-          <p>
-            {{ "orange_paiement_message" | translate }}
-          </p>
-        </div>
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-md-6" appearance="fill">
-            <mat-label> {{ "orange_otp_infos" | translate }}</mat-label>
-            <input matInput class="color" formControlName="otp" />
-          </mat-form-field>
-        </div>
-        <div
-          class="row m-0 gap-5 justify-content-end orange-page-button-container">
-          <button
-            mat-flat-button
-            (click)="goBackToPayment()"
-            class="btn-cancel btn col-md-1"
-            style="margin-top: 5%">
-            {{ "cancel" | translate }}
-          </button>
-          <button
-            mat-flat-button
-            type="button"
-            class="submit-btn col-md-1"
-            style="margin-top: 5%"
-            (click)="onSubmited()">
-            Ok
-          </button>
-        </div>
-      </div>
-      <div class="orange_paiement_accept" *ngIf="!isAcceptOrangePayment">
-        <h5>{{ "orange_paiement_header" | translate }}</h5>
-        <div class="d-flex justify-content-center">
-          <p>
-            {{ "orange_paiement_accept_message" | translate }}
-          </p>
-        </div>
-        <div
-          class="row m-0 gap-5 justify-content-end orange-page-button-container">
-          <button
-            mat-flat-button
-            (click)="onAcceptOrangePayment()"
-            class="button-close btn col-md-1"
-            style="margin-top: 5%">
-            Ok
-          </button>
-        </div>
-      </div>
+      <app-payment-by-orange-process
+        (sendStartPayment)="onStartOrangePayment($event)"
+        (goBackEvent)="
+          onGoBackToPaymentsouscriptionForms()
+        "></app-payment-by-orange-process>
     </div>
 
     <div
@@ -259,20 +178,9 @@
         isStartMobilePaymentSucess && isWave && !isOrangePaymentformSubmited
       "
       class="wave-cur-code-page">
-      <iframe
-        [src]="getWaveScannerSafeUrl()"
-        width="98%"
-        height="90%"
-        frameborder="0"></iframe>
-      <div class="row m-0 gap-5 justify-content-end">
-        <button
-          mat-flat-button
-          (click)="goBackToPayment()"
-          class="btn-cancel btn col-md-1"
-          style="margin-top: 5%">
-          {{ "cancel" | translate }}
-        </button>
-      </div>
+      <app-payment-bywave-process
+        [waveScannerUrl]="waveScannerUrl"
+        (goBackEvent)="goBackToPayment()"></app-payment-bywave-process>
     </div>
 
     <div
@@ -280,45 +188,18 @@
       *ngIf="
         isStartMobilePaymentSucess && isMtn && !isOrangePaymentformSubmited
       ">
-      <h5>{{ "mtn_paiement_header" | translate }}</h5>
-      <div class="d-flex justify-content-center">
-        <p>
-          {{ "mtn_paiement_message" | translate }}
-        </p>
-      </div>
-      <div
-        class="row m-0 gap-5 justify-content-end orange-page-button-container">
-        <button
-          mat-flat-button
-          (click)="goBackToPayment()"
-          class="btn-close btn col-md-1"
-          style="margin-top: 5%">
-          {{ "close" | translate }}
-        </button>
-      </div>
+      <app-payment-by-mtn-process
+        (goBackEvent)="goBackToPayment()"></app-payment-by-mtn-process>
     </div>
     <div
       class="moov-page"
       *ngIf="
         isStartMobilePaymentSucess && isMoov && !isOrangePaymentformSubmited
       ">
-      <h5>{{ "moov_paiement_header" | translate }}</h5>
-      <div class="d-flex justify-content-center">
-        <p>
-          {{ "moov_paiement_message" | translate }}
-        </p>
-      </div>
-      <div
-        class="row m-0 gap-5 justify-content-end orange-page-button-container">
-        <button
-          mat-flat-button
-          (click)="goBackToPayment()"
-          class="btn-close btn col-md-1"
-          style="margin-top: 5%">
-          {{ "close" | translate }}
-        </button>
-      </div>
+      <app-payment-bymoov-process
+        (goBackEvent)="goBackToPayment()"></app-payment-bymoov-process>
     </div>
+
     <div
       *ngIf="paymentInProgress"
       class="payment-in-progress p-3 d-flex justify-content-center align-items-center">
@@ -328,46 +209,13 @@
   <div
     class="paiement-failed-page d-flex flex-column mb-3 mx-5 justify-content-center gap-4"
     *ngIf="isPaymentFailed && !ispaymentSucessfull">
-    <h4 class="d-flex align-items-center">
-      {{ "paiement_failed_header" | translate }}
-    </h4>
-
-    <div
-      class="paiement-failed-content d-flex flex-column mb-3 justify-content-center gap-4">
-      <h5 class="d-flex align-items-center">
-        {{ "reload_message" | translate }}
-      </h5>
-      <p class="d-flex align-items-center">
-        <img
-          class="d-flex align-items-center"
-          height="80"
-          width="100"
-          src="assets/images/payment_failed.png"
-          alt="Orange money" />
-      </p>
-      <div class="paiment-failed-message">
-        <p class="d-flex align-items-center">
-          {{ "paiement_failed_message" | translate }}
-        </p>
-        <p class="d-flex align-items-center">
-          {{ "reload_message" | translate }}
-        </p>
-      </div>
-    </div>
-    <div
-      class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
-      <button
-        mat-flat-button
-        (click)="goBackToPayment()"
-        class="button-close btn col-md-1"
-        style="margin-top: 5%">
-        {{ "btn_return" | translate }}
-      </button>
-    </div>
+    <app-paymentfailed
+      (goBackEvent)="goBackToPayment()"
+      (reTryEvent)="onPaymentReload()"></app-paymentfailed>
   </div>
 
   <div
-    class="paiement-sucess-page_container d-flex flex-column mb-3 mx-5 justify-content-center gap-4"
+    class="paiement-sucess-page_container d-flex flex-column mb-3 justify-content-center gap-4"
     *ngIf="!isPaymentFailed && ispaymentSucessfull">
     <div
       *ngIf="
@@ -390,7 +238,7 @@
         <button
           mat-flat-button
           (click)="onCancel()"
-          class="button-close btn col-md-1"
+          class="button-close btn col-sm-12 col-md-2 col-lg-1"
           style="margin-top: 5%">
           {{ "close" | translate }}
         </button>
@@ -405,7 +253,7 @@
       "
       class="file-generation-inProgress">
       <div *ngIf="isFileGenerationInProgress && !isFileGenerationSuccesfull">
-        <div class="d-flex justify-content-center">
+        <div class="d-flex justify-content-center my-2">
           Génération de fichier encours ...
         </div>
         <div
@@ -413,7 +261,7 @@
           <button
             mat-flat-button
             (click)="onCancel()"
-            class="button-close btn col-md-1"
+            class="button-close btn col-sm-12 col-md-2 col-lg-1"
             style="margin-top: 5%">
             {{ "close" | translate }}
           </button>
@@ -442,11 +290,11 @@
         </p>
       </div>
       <div
-        class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+        class="row button-content mt-3 m-0 gap-5 justify-content-end orange-page-button-container">
         <button
           mat-flat-button
           (click)="onGenerationSuccess()"
-          class="button-close btn col-md-1"
+          class="button-close btn col-sm-12 col-md-2 col-lg-1"
           style="margin-top: 5%">
           {{ "close" | translate }}
         </button>
@@ -492,11 +340,11 @@
           </div>
         </div>
         <div
-          class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+          class="row button-content mt-2 m-0 gap-5 justify-content-end orange-page-button-container">
           <button
             mat-flat-button
             (click)="onClose()"
-            class="button-close btn col-md-1"
+            class="button-close btn col-sm-12 col-md-2 col-lg-1"
             style="margin-top: 5%">
             {{ "close" | translate }}
           </button>

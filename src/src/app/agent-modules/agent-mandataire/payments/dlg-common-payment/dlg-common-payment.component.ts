@@ -6,19 +6,19 @@ import { Subject, Subscription, interval } from "rxjs";
 
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
-import { MobileTypePayment } from "../../../models";
 import { Errors } from "../../../models/commonDS";
 import {
   SycapayDetails,
   GetSycapaycontentResp,
   SycapaycontentDTO,
   PaymentValueFrmForms,
-  GetSycapaycontent,
 } from "../../../models/subscriptionDS";
 import { QuoteBuyServiceService } from "../../../services/quote-buy-service.service";
 import { Router } from "@angular/router";
 import { PATH_QUOTES } from "&app/@core/utils";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -53,7 +53,6 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   sycapayPaymentValueFrmForms: PaymentValueFrmForms;
   mobilePaymentMethodeSelected: string;
   isAcceptOrangePayment = false;
-  isPaymentSelected = false;
   isMoovMonney = false;
   isOrange = false;
   isOrangePaymentformSubmited = false;
@@ -85,23 +84,30 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     subscriptionProductType: 0,
   };
   newData: StartMobilePaymentDto;
+  paymentmethodeData: PaymentMethodeResponse;
+  isMethodeSelected: boolean;
+  isValidPhoneNumber: boolean;
+  isStartMobileSubmited = false;
 
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
+    private basicLoaderService: BasicLoaderService,
     private fb: FormBuilder,
     private router: Router,
     public dialogRef: MatDialogRef<DlgCommonPaymentComponent>,
     private sanitizer: DomSanitizer,
     @Inject(MAT_DIALOG_DATA)
-    public data: GetSycapaycontent,
+    public getSycapaycontent: { data: any },
     public formateNumbeService: FormateNumbeService,
   ) {
     this.handleForms();
   }
 
   ngOnInit() {
-    this.sycapayPaymentValueFrmForms =
-      this.quoteBuyService.sycapayPaymentValueFrmForms;
+    const { data } = this.getSycapaycontent;
+    this.sycapayDetealis = data.data.details;
+    this.sycapayPaymentValueFrmForms = data.sycapayPaymentValueFrmForms;
+
     const { totamt, membershipFee, montant } = this.sycapayPaymentValueFrmForms;
     this.handleInitialeForm();
     this.totalMont = Number(totamt);
@@ -111,7 +117,6 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   handleInitialeForm() {
     this.paymentMethodType = this.sycapayPaymentValueFrmForms.paymentMethodType;
-    this.sycapayDetealis = this.data?.details;
 
     this.sycapaymentForms.patchValue({
       telephone: this.sycapayPaymentValueFrmForms.telephone,
@@ -124,50 +129,16 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     });
   }
 
-  // Encode the Stringvar encodedString = btoa(string);console.log(encodedString); // Outputs: "SGVsbG8gV29ybGQh"
-
-  paymentMethodeSelected(value: string) {
-    const { telephone } = this.sycapaymentForms.value;
-    this.firstTwoTelephone = telephone.substring(0, 2);
-    this.mobilePaymentMethodeSelected = value;
-    // Reset flags
-    this.resetPaymentFlags();
-
-    // Set payment method specific flags
-    switch (value) {
-      case MobileTypePayment.Moov:
-        this.isMoov = true;
-        this.isIncorrectNumber = this.firstTwoTelephone !== "01";
-        break;
-      case MobileTypePayment.ORANGE:
-        this.isOrange = true;
-        this.isIncorrectNumber = this.firstTwoTelephone !== "07";
-        break;
-      case MobileTypePayment.MTN:
-        this.isMtn = true;
-        this.isIncorrectNumber = this.firstTwoTelephone !== "05";
-        break;
-      case MobileTypePayment.WAVE:
-        this.isWave = true;
-        break;
-    }
-
-    // Patch value for typepaie
-    this.sycapaymentForms.patchValue({
-      typepaie: value,
-    });
-
-    // Update isPaymentSelected
-    this.isPaymentSelected =
-      this.isMoov || this.isOrange || this.isWave || this.isMtn;
-  }
-
-  resetPaymentFlags() {
-    this.isMoov = false;
-    this.isOrange = false;
-    this.isMtn = false;
-    this.isWave = false;
-    this.isIncorrectNumber = false;
+  getpaymentmethodeData(data: PaymentMethodeResponse) {
+    this.paymentmethodeData = data;
+    this.isMethodeSelected = true;
+    this.isWave = this.paymentmethodeData.isWave;
+    this.isValidPhoneNumber = this.paymentmethodeData.isValidPhoneNumber;
+    const { isOrange, isWave, isMoov, isMtn } = this.paymentmethodeData;
+    this.isOrange = isOrange;
+    this.isWave = isWave;
+    this.isMoov = isMoov;
+    this.isMtn = isMtn;
   }
 
   get telephoneErrors() {
@@ -196,57 +167,66 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   }
 
   onSubmited() {
-    const { telephone, amount, otp } = this.sycapaymentForms.value;
-
-    if (
-      this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE &&
-      !this.isAcceptOrangePayment
-    ) {
-      this.onOrangePayment();
+    if (this.isOrange) {
+      this.isOrangePaymentformSubmited = true;
     } else {
-      this.newData = {
-        telephone: telephone,
-        name: this.sycapayPaymentValueFrmForms?.firstname,
-        pname: this.sycapayPaymentValueFrmForms?.lastname,
-        montant: amount,
-        currency: "XOF",
-        numcommande: this.sycapayDetealis?.orderID ?? "",
-        productType: this.sycapayPaymentValueFrmForms?.productType,
-        paymentMethodType: this.sycapayPaymentValueFrmForms?.paymentMethodType,
-      };
-
-      if (this.mobilePaymentMethodeSelected === MobileTypePayment.WAVE) {
-        this.newData.operateurs = "WaveSN";
-        this.newData.pays = "CI";
-      } else if (
-        this.mobilePaymentMethodeSelected === MobileTypePayment.ORANGE
-      ) {
-        this.newData.otp = Number(otp);
-      }
       this.paymentInProgress = true;
-      this.quoteBuyService.startMobilePayment(this.newData).subscribe({
-        next: (data: {
-          url: string;
-          transactionID: string;
-          orderId: string;
-        }) => {
-          this.paymentInProgress = false;
-          this.isStartMobilePaymentSucess = true;
-          this.isOrangePaymentformSubmited = false;
-          if (this.mobilePaymentMethodeSelected === MobileTypePayment.WAVE) {
-            this.waveScannerUrl = data.url;
-          }
+      this.handleStartMobilePayment();
+    }
+  }
 
-          const referenceData = { paymentRef: data.transactionID };
+  handleStartMobilePayment() {
+    this.handleStartPaymentData();
+    this.isStartMobileSubmited = true;
+    this.basicLoaderService.handleBundleLoading(true);
+    this.quoteBuyService.startMobilePayment(this.newData).subscribe({
+      next: (data: { url: string; transactionID: string; orderId: string }) => {
+        this.paymentInProgress = false;
+        this.isStartMobilePaymentSucess = true;
+        this.isStartMobileSubmited = false;
+        this.basicLoaderService.handleBundleLoading(false);
+        this.isOrangePaymentformSubmited = false;
+        if (this.isWave) {
+          this.waveScannerUrl = data.url;
+        }
 
-          this.contratNumberLife.paymentRef = data.transactionID;
+        const referenceData = { paymentRef: data.transactionID };
 
-          this.getCheckPaymentStatus(referenceData);
-        },
-        error: () => {
-          this.isPaymentFailed = true;
-        },
-      });
+        this.contratNumberLife.paymentRef = data.transactionID;
+
+        this.getCheckPaymentStatus(referenceData);
+      },
+      error: () => {
+        this.basicLoaderService.handleBundleLoading(false);
+        this.isPaymentFailed = true;
+        this.isStartMobileSubmited = false;
+      },
+    });
+  }
+
+  onStartOrangePayment(data: { otp: string }) {
+    this.newData.otp = Number(data.otp);
+    this.handleStartPaymentData();
+  }
+
+  handleStartPaymentData() {
+    const { telephone, amount, otp } = this.sycapaymentForms.value;
+    this.newData = {
+      telephone: telephone,
+      name: this.sycapayPaymentValueFrmForms?.firstname,
+      pname: this.sycapayPaymentValueFrmForms?.lastname,
+      montant: amount,
+      currency: "XOF",
+      numcommande: this.sycapayDetealis?.orderID ?? "",
+      productType: this.sycapayPaymentValueFrmForms?.productType,
+      paymentMethodType: this.sycapayPaymentValueFrmForms?.paymentMethodType,
+    };
+
+    if (this.isWave) {
+      this.newData.operateurs = "WaveSN";
+      this.newData.pays = "CI";
+    } else if (this.isOrange) {
+      this.newData.otp = Number(otp);
     }
   }
 
@@ -317,13 +297,6 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     }, 2000);
   }
 
-  private onOrangePayment() {
-    this.isOrangePaymentformSubmited = true;
-    this.sycapaymentForms
-      ?.get("otp")
-      ?.setValidators([Validators.required, Validators.pattern("[0-9]\\d{5}")]);
-  }
-
   onAcceptOrangePayment() {
     this.isAcceptOrangePayment = true;
   }
@@ -346,6 +319,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     delete this.newData.operateurs;
     delete this.newData.pays;
     this.intervalSubscription.unsubscribe();
+  }
+
+  onPaymentReload() {
+    this.goBackToPayment();
+    this.handleStartMobilePayment();
   }
 
   getWaveScannerSafeUrl(): SafeResourceUrl {

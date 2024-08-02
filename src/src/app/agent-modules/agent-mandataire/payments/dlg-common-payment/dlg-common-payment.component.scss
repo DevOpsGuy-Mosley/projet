@@ -1,4 +1,18 @@
 .paiement-container {
+  ::ng-deep {
+    .mat-form-field-appearance-fill.mat-form-field-disabled
+      .mat-form-field-flex {
+      background-color: transparent;
+    }
+    .mat-select-arrow {
+      border: none !important;
+    }
+    .readonly-field {
+      .mat-form-field-underline {
+        display: none;
+      }
+    }
+  }
   .form-group {
     .startPayment-container {
       font-size: 1em;
@@ -71,27 +85,9 @@
             background-color: #017d8c;
           }
         }
-      }
 
-      ::ng-deep {
-        .mat-form-field .mat-form-field-flex {
-          background-color: transparent;
+        .unvalible-phoneNumber {
           font-family: "AllianzNeo-Light";
-          font-weight: 700;
-          margin-top: 0.5em;
-          font-size: 13px;
-        }
-        .mat-form-field-appearance-fill.mat-form-field-disabled
-          .mat-form-field-flex {
-          background-color: transparent;
-        }
-        .mat-select-arrow {
-          border: none !important;
-        }
-        .readonly-field {
-          .mat-form-field-underline {
-            display: none;
-          }
         }
       }
     }
@@ -180,8 +176,8 @@
     }
   }
   .wave-cur-code-page {
-    height: 80vh;
-    width: 100%;
+    height: 80vh !important;
+    width: 100% !important;
     padding: 0 !important;
 
     .row {

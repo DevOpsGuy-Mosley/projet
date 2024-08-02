@@ -17,7 +17,6 @@ import {
 import { MatExpansionModule } from "@angular/material/expansion";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { MatTableModule } from "@angular/material/table";
-import { SharedModule } from "primeng/api";
 import { BreadcrumbModule } from "primeng/breadcrumb";
 import { ChartModule } from "primeng/chart";
 import { DropdownModule } from "primeng/dropdown";
@@ -33,6 +32,7 @@ import { PaymentsContentsComponent } from "./payments/payments-contents/payments
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatIconModule } from "@angular/material/icon";
+import { SharedModule } from "&app/@shares/share.module";
 
 @NgModule({
   declarations: [
@@ -63,6 +63,7 @@ import { MatIconModule } from "@angular/material/icon";
     MatProgressSpinnerModule,
     BreadcrumbModule,
     MatListModule,
+    SharedModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -70,7 +71,6 @@ import { MatIconModule } from "@angular/material/icon";
         deps: [HttpClient],
       },
     }),
-    SharedModule,
   ],
   providers: [
     TranslationService,
