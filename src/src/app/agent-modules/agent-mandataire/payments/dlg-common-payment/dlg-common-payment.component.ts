@@ -73,6 +73,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isFileGenerationSuccesfull = false;
   isFileGenerationFailed = false;
   paymentInProgress = false;
+
   contractNumber: number;
   totalMont: number;
   montant: number;
@@ -88,6 +89,12 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isMethodeSelected: boolean;
   isValidPhoneNumber: boolean;
   isStartMobileSubmited = false;
+
+  estimatedTime = 1000;
+  endTime = 80000;
+  minutesRemaining: number;
+  secondsRemaining: number;
+  timeoutIdPaymentDeadlines: NodeJS.Timeout;
 
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
@@ -105,8 +112,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     const { data } = this.getSycapaycontent;
-    this.sycapayDetealis = data.data.details;
-    this.sycapayPaymentValueFrmForms = data.sycapayPaymentValueFrmForms;
+    this.sycapayDetealis = data?.data?.details;
+    this.sycapayPaymentValueFrmForms = data?.sycapayPaymentValueFrmForms;
 
     const { totamt, membershipFee, montant } = this.sycapayPaymentValueFrmForms;
     this.handleInitialeForm();
@@ -184,7 +191,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         this.paymentInProgress = false;
         this.isStartMobilePaymentSucess = true;
         this.isStartMobileSubmited = false;
-        this.basicLoaderService.handleBundleLoading(false);
+
         this.isOrangePaymentformSubmited = false;
         if (this.isWave) {
           this.waveScannerUrl = data.url;
@@ -194,6 +201,10 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
         this.contratNumberLife.paymentRef = data.transactionID;
 
+        this.basicLoaderService.handleBundleLoading(false);
+
+        this.paymentDeadlines(this.estimatedTime, this.endTime);
+
         this.getCheckPaymentStatus(referenceData);
       },
       error: () => {
@@ -202,6 +213,15 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         this.isStartMobileSubmited = false;
       },
     });
+  }
+
+  paymentDeadlines(estimatedTime: number, endTime: number) {
+    this.timeoutIdPaymentDeadlines = setInterval(() => {
+      endTime = endTime - estimatedTime++;
+      const totalSeconds = Math.floor(endTime / 1000);
+      this.minutesRemaining = Math.floor(totalSeconds / 60);
+      this.secondsRemaining = totalSeconds % 60;
+    }, 1000);
   }
 
   onStartOrangePayment(data: { otp: string }) {
@@ -238,6 +258,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
           next: (response: { code: number }) => {
             if (response.code === 0) {
               this.ispaymentSucessfull = true;
+              clearTimeout(this.timeoutIdPaymentDeadlines);
               this.intervalSubscription.unsubscribe();
               this.isPaymentFailed = false;
               this.getContratNumberLife();
@@ -247,6 +268,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
           error: () => {
             this.isPaymentFailed = true;
             this.intervalSubscription.unsubscribe();
+            clearTimeout(this.timeoutIdPaymentDeadlines);
           },
         });
 
@@ -257,6 +279,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       this.intervalSubscription.unsubscribe();
       if (!this.ispaymentSucessfull) {
         this.isPaymentFailed = true;
+        clearTimeout(this.timeoutIdPaymentDeadlines);
       }
     }, 80000);
   }
