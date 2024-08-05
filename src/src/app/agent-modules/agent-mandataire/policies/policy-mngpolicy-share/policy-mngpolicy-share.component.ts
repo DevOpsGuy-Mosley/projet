@@ -88,7 +88,7 @@ export class PolicyMngpolicyShareComponent implements OnInit {
       paySchedule: PayScheduleFormControl ? "payment schedule" : "",
       schedule: scheduleFormControl,
     };
-    console.log("shareValues", this.shareValues);
+
     this.isSubmitToContinue = true;
   }
   handlePrint() {

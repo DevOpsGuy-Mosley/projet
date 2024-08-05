@@ -1,4 +1,4 @@
-<div class="share-form-container">
+<div class="share-form-container p-2">
   <div class="header-container container gap-3">
     <h5>{{ "share_pol_dtls" | translate }} - {{ policynumber }}</h5>
     <p class="text-content">
@@ -144,18 +144,25 @@
     </div>
   </div>
   <div class="form-sommary-content"></div>
-  <div class="row m-0 flex-fill button-container justify-content-end">
-    <button mat-flat-button class="cancelbtn" (click)="OnCancel()">
+  <div
+    class="row gap-4 mt-4 m-0 flex-fill button-container justify-content-end">
+    <button
+      mat-flat-button
+      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-2"
+      (click)="OnCancel()">
       {{ !isSubmitToContinue ? ("cancel" | translate) : ("back" | translate) }}
     </button>
     <button
       *ngIf="isSubmitToContinue"
       mat-flat-button
-      class="continuebtn"
+      class="submitbtn col-sm-12 col-md-3 col-lg-2"
       (click)="handlePrint()">
       {{ "print" | translate }}
     </button>
-    <button mat-flat-button class="continuebtn" (click)="onSubmited()">
+    <button
+      mat-flat-button
+      class="submitbtn col-sm-12 col-md-3 col-lg-2"
+      (click)="onSubmited()">
       {{ !isSubmitToContinue ? ("contnu" | translate) : ("send" | translate) }}
     </button>
   </div>

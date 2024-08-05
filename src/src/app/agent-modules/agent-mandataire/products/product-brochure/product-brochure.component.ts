@@ -1,5 +1,4 @@
 import { Component } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
 import { ProductShare } from "../../../models/commonDS";
 import { ProductBrochureShareComponent } from "../product-brochure-share/product-brochure-share.component";
@@ -19,7 +18,6 @@ export class ProductBrochureComponent {
     ProductCode: "",
   };
   constructor(
-    private dialog: MatDialog,
     private brochureShareServiceService: BrochureShareServiceService,
     private _dialogService: DialogService,
   ) {}
