@@ -59,7 +59,7 @@ build:1:
       - ${ARTIFACTS_DIR}/clients/box-africa/
     expire_in: 1 day
   needs:
-    - job: init-frontend
+    - job: init
   interruptible: true 
 
 build:2:
