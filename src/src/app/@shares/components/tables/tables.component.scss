@@ -115,6 +115,11 @@
       caret-color: #017d8c;
     }
 
+    .p-datatable-tbody > tr > td > .p-column-title {
+      display: block;
+      color: #000000;
+    }
+
     .p-datatable-header {
       padding: 0.2rem 1rem !important;
     }
