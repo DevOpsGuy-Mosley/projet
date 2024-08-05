@@ -44,7 +44,7 @@ init:
  
 ### build ###
 
-build-frontend:1:
+build:1:
   stage: build
   variables:
     ARTIFACTS_DIR: ${CI_PROJECT_DIR}/src
@@ -62,7 +62,7 @@ build-frontend:1:
     - job: init-frontend
   interruptible: true 
 
-build-frontend:2:
+build:2:
   stage: build
   image:
     name: gcr.io/kaniko-project/executor:v1.22.0-debug
@@ -83,7 +83,7 @@ build-frontend:2:
   interruptible: true 
   <<: *rules_common
 
-test-frontend:
+test:
   image: node:14.21.3-alpine
   stage: tests
   variables:
@@ -121,7 +121,7 @@ sonarqube:
   interruptible: true
   <<: *rules_common
 
-deploy-frontend:
+deploy:
   stage: deploy
   variables:
     APP_PORT: 80
@@ -142,7 +142,7 @@ deploy-frontend:
     - job: build:2
   <<: *rules_common
 
-upload_bom-frontend:
+upload_bom:
   stage: upload
   image: harbor.box.africa/docker-registry/curlimages/curl:8.8.0
   variables:
