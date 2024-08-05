@@ -12,8 +12,6 @@ workflow:
 
 
 stages:
-  - build
-  - tests
   - analysis
   - deploy
   - upload
@@ -39,6 +37,25 @@ init:
     paths:
       - ci_project_path_slug.txt
       - ci_registry_image.txt
+  interruptible: true 
+
+build:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:v1.14.0-debug
+    entrypoint: [""]
+  before_script:
+    - CI_REGISTRY_IMAGE=$(cat ci_registry_image.txt)
+    - echo "{\"auths\":{\"${HARBOR_HOST}\":{\"auth\":\"$(echo -n ${HARBOR_USERNAME}:${HARBOR_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
+  script:
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/docker/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}"
+      --skip-tls-verify
+  needs:
+    - job: init
+  interruptible: true 
 
   interruptible: true 
  
@@ -135,8 +152,8 @@ deploy:
     - envsubst < templates/${CI_PROJECT_NAME}.yaml > templates/${CI_PROJECT_NAME}-deploy.yaml
     - rm -rf templates/${CI_PROJECT_NAME}.yaml
     - ansible-playbook deploy.yml -u deploy --private-key=id_rsa --ssh-extra-args='-o StrictHostKeyChecking=no' -i 40.40.40.10,
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "true-pipeline"'
+  only:
+    - dev
   needs:
     - job: init
     - job: build:2
