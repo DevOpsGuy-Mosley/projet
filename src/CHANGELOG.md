@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.14.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.9...v1.14.10) (2024-08-05)
+
+
+### Bug Fixes
+
+* **table-header:** fixing table header color ([e2781af](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e2781aff7d39fce7ef2bb86698e447ac3d23670b))
+
 ### [1.14.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.8...v1.14.9) (2024-08-02)
 
 
