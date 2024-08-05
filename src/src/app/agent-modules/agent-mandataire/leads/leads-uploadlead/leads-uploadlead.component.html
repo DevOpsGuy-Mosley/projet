@@ -1,7 +1,5 @@
 <!-- <p-toast position="top-center" key="tc"></p-toast> -->
-<form [formGroup]="FGUploadLead" class="form-container p-2">
-  <div style="margin-top: 15px"></div>
-
+<form [formGroup]="FGUploadLead" class="form-container p-4">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <h5 class="header">{{ "upload_lead" | translate }}</h5>
   </div>
@@ -26,14 +24,17 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
-    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+  <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
+    <button
+      (click)="onCancel()"
+      mat-flat-button
+      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-2">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
       type="submit"
-      class="submitbtn"
+      class="submitbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-3 col-lg-2"
       (click)="btnUploadLead()">
       {{ "upload" | translate }}
     </button>

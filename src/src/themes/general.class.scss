@@ -5,7 +5,8 @@
   height: 33px !important;
   font-size: 12px;
 }
-.previousbtnview {
+.previousbtnview,
+.cancelbtn {
   background-color: #017d8c;
   color: white;
   font-family: "AllianzNeo-Light";
@@ -35,7 +36,8 @@
   color: #417505;
 }
 
-.savebtn {
+.savebtn,
+.submitbtn {
   background-color: #017d8c;
   color: white;
   font-family: "AllianzNeo-Light";

@@ -1,11 +1,8 @@
-<form [formGroup]="customerTransferForm" class="form-container">
-  <div class="row m-0 flex-fill header-container">
-    <h5 class="header">{{ "customer_transfer" | translate }}</h5>
-  </div>
-
-  <div class="row m-0 flex-fill header-container">
+<form [formGroup]="customerTransferForm" class="form-container p-3">
+  <div class="row m-0 flex-fill header-container my-2">
     <h6 class="header">{{ "customer_transfer_label" | translate }}</h6>
   </div>
+
   <div class="m-0 form-group">
     <mat-form-field class="example-full-width">
       <mat-label> {{ "search" | translate }} </mat-label>
@@ -30,25 +27,28 @@
     </span>
   </div>
 
-  <div class="m-0 form-group check-box-container">
+  <div class="m-0 d-flex check-box-container">
     <mat-checkbox
-      class="check-box"
+      class="check-box flex-fill"
       (change)="handleChecked($event.checked)"
       formControlName="degree"
-      >{{ "customer_transfer_warning" | translate }}</mat-checkbox
+      ><span>{{ "customer_transfer_warning" | translate }}</span></mat-checkbox
     >
   </div>
 
-  <div class="row m-0 flex-fill button-group justify-content-end">
-    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+  <div class="row mt-3 gap-3 m-0 flex-fill button-group justify-content-end">
+    <button
+      (click)="onCancel()"
+      mat-flat-button
+      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
       [class.spinner]="isSubmitedLoading"
-      *ngIf="!customerTransferForm.invalid && isACCepted"
+      [disabled]="customerTransferForm.invalid || !isACCepted"
       (click)="handleSubmit()"
-      class="submitbtn">
+      class="savebtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "btn_validate" | translate }}
     </button>
   </div>

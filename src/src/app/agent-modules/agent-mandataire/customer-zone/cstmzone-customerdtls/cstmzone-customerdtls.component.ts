@@ -206,7 +206,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   }
 
   handleTransfar(customer: CustomerDetails) {
-    const dialogRef = this._dialogService.showDialog<unknown, CustomerDetails>(
+    const dialogRef = this._dialogService.showDialog(
       CustomerTransferComponent,
       customer,
     );

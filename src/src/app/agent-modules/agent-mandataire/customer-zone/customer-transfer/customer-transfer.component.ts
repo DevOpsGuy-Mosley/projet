@@ -65,6 +65,7 @@ export class CustomerTransferComponent implements OnInit {
   ngOnInit() {
     this.getAgents();
     this.handleAgentSearch();
+    console.log("customer", this.customer);
   }
 
   getAgents() {

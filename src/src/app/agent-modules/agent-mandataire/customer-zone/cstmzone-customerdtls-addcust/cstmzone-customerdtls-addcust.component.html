@@ -315,14 +315,18 @@
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <button type="reset" (click)="onCancel()" mat-flat-button class="cancelbtn">
+    <button
+      type="reset"
+      (click)="onCancel()"
+      mat-flat-button
+      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
       type="submit"
       (click)="handleSubmitForm()"
-      class="submitbtn"
+      class="submitbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       [class.spinner]="isSubmitedLoading"
       disabled="{{ newCustomerForm.invalid }}">
       {{ labelButton | translate }}

@@ -96,6 +96,13 @@
     padding-top: 0;
     padding-left: 0;
     padding-right: 0;
+
+    ::ng-deep {
+      .p-datatable-tbody > tr > td > .p-column-title {
+        display: block;
+        color: #000000;
+      }
+    }
   }
 
   ::ng-deep {
@@ -113,11 +120,6 @@
 
     .mat-input-element {
       caret-color: #017d8c;
-    }
-
-    .p-datatable-tbody > tr > td > .p-column-title {
-      display: block;
-      color: #000000;
     }
 
     .p-datatable-header {
