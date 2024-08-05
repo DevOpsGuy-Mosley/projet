@@ -1,17 +1,15 @@
-<div style="margin-top: 15px"></div>
-
-<div>
-  <div>
-    <h4>{{ "share_heading" | translate }}{{ this.shareitem }}</h4>
-  </div>
-  <div>
-    <p>{{ "share_subheading" | translate }}</p>
-  </div>
-</div>
-
 <form
   [formGroup]="myFormProduct"
-  (ngSubmit)="myFormProduct.valid && btnSendsubmitForm()">
+  (ngSubmit)="myFormProduct.valid && btnSendsubmitForm()"
+  class="p-4">
+  <div>
+    <div>
+      <h4>{{ "share_heading" | translate }}{{ this.shareitem }}</h4>
+    </div>
+    <div>
+      <p>{{ "share_subheading" | translate }}</p>
+    </div>
+  </div>
   <div>
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field
@@ -55,8 +53,11 @@
       </mat-form-field>
     </div>
 
-    <div class="row m-0 flex-fill justify-content-end">
-      <button mat-flat-button class="cancelbtn" (click)="OnCancel()">
+    <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-2"
+        (click)="OnCancel()">
         {{ "cancel" | translate }}
       </button>
       <button
@@ -64,7 +65,7 @@
         [disabled]="loading"
         [class.spinner]="loading"
         type="submit"
-        class="sendbtn">
+        class="submitbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-3 col-lg-2">
         {{ "send" | translate }}
       </button>
     </div>
