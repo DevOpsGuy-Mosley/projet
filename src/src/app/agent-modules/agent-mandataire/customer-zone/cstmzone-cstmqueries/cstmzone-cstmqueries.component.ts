@@ -15,7 +15,13 @@ import { QueryServiceService } from "&app/agent-modules/services/query-service.s
 import { UserModule } from "&app/@shares";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
-import { Table } from "primeng/table";
+import {
+  CUSTOMER_QUERY_CLICKABLE_FIELDS,
+  CUSTOMER_QUERY_COLUNMS,
+  CUSTOMER_QUERY_FILTER_FIELDS,
+  CUSTOMER_QUERY_SORT_FIELD,
+} from "&app/@shares/constants/customer";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-cstmzone-cstmqueries",
@@ -38,6 +44,11 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     dateFormControl: new FormControl(""),
   });
 
+  colunms = CUSTOMER_QUERY_COLUNMS;
+  filterFields = CUSTOMER_QUERY_FILTER_FIELDS;
+  clickableFields = CUSTOMER_QUERY_CLICKABLE_FIELDS;
+  sortField = CUSTOMER_QUERY_SORT_FIELD;
+
   constructor(
     private dialog: MatDialog,
     private formBuilder: FormBuilder,
@@ -45,6 +56,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     private infoservice: InfoserviceServiceService,
     private messageService: MessageService,
     private queryServiceService: QueryServiceService,
+    private _dialogService: DialogService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
@@ -87,12 +99,21 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     this.getQueriesList();
   }
 
-  chkShowall(checked: boolean, table: Table) {
+  chkShowall(checked: boolean) {
     if (checked) {
       this.getQueriesList();
-      table._sortOrder = -1;
     } else if (!checked) {
       this.searchqueriesDetails = [];
+    }
+  }
+
+  handleFieldClick(customerDetailsSelected: {
+    item: QueriesDetails;
+    field: string;
+  }) {
+    console.log("customerDetailsSelected", customerDetailsSelected);
+    if (customerDetailsSelected.field === "view") {
+      this.viewQuery(customerDetailsSelected.item.requestID);
     }
   }
 
@@ -105,8 +126,9 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
       life: 1000,
     });
   }
+
   viewQuery(requestID: string) {
-    this.dialog.open(CstmzoneCstmqueriesViewComponent, { width: "100%" });
+    this._dialogService.showDialog(CstmzoneCstmqueriesViewComponent);
     this.queryServiceService.setQueryDetails(this.queriesDetailsRep);
     this.queryServiceService.setReqId(requestID);
   }

@@ -1,4 +1,4 @@
-<form [formGroup]="FGviewQuery">
+<form [formGroup]="FGviewQuery" class="p-4">
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -62,8 +62,11 @@
     <div class="label_1" [innerHTML]="query"></div>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
-    <button (click)="onCancel()" mat-flat-button class="cancelbtn">
+  <div class="row mt-4 m-0 flex-fill justify-content-end">
+    <button
+      (click)="onCancel()"
+      mat-flat-button
+      class="cancelbtn col-sm-12 col-md-3 col-lg-2">
       {{ "cancel" | translate }}
     </button>
   </div>
