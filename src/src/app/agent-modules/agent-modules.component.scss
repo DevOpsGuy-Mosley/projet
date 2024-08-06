@@ -19,15 +19,39 @@
         z-index: 0.99999999999;
       }
       .side-bar-open {
-        width: 85% !important;
-        @media (min-width: 1330px) {
+        width: 85%;
+        @media (max-width: 1330px) {
           width: 85% !important;
         }
 
         @media (max-width: 930px) {
-          width: 80% !important;
+          width: 67% !important;
         }
 
+        @media (max-width: 1790px) {
+          width: 84% !important;
+        }
+        @media (max-width: 1660px) {
+          width: 82% !important;
+        }
+        @media (max-width: 1480px) {
+          width: 80% !important;
+        }
+        @media (max-width: 1330px) {
+          width: 78% !important;
+        }
+        @media (max-width: 1330px) {
+          width: 75% !important;
+        }
+        @media (max-width: 1070px) {
+          width: 72% !important;
+        }
+        @media (max-width: 952px) {
+          width: 68% !important;
+        }
+        @media (max-width: 824px) {
+          width: 63% !important;
+        }
         @media (max-width: 800px) {
           width: 100% !important;
         }

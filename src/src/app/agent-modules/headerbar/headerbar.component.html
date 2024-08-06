@@ -6,10 +6,12 @@
           <img src="assets/images/menu_icon.svg" />
         </p-button>
 
+        <!-- <div class="breadcrumb-container"> -->
         <p-breadcrumb
           [model]="items"
           (onItemClick)="itemClick($event, items)"
-          class="breadcrumb"></p-breadcrumb>
+          class="breadcrumb d-none d-sm-block"></p-breadcrumb>
+        <!-- </div> -->
       </div>
     </div>
 
