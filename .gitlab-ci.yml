@@ -31,7 +31,7 @@ build:
   image: node:16.10.0-alpine
   script:
     - cd src/
-    - npm install --prefer-offline
+    - npm -x install --prefer-offline 
     - npm run test
   # artifacts:
   #   when: always
