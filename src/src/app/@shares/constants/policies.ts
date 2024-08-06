@@ -12,7 +12,7 @@ export const CARDS_DATA = [
 
 export const COLUNMS = [
   { field: "contractNumber", header: "pol_no", columnFilter: true },
-  { field: "firstname", header: "cust_name", columnFilter: true },
+  { field: "fullname", header: "cust_name", columnFilter: true },
   { field: "birthdate", header: "d_o_b", columnFilter: false },
   { field: "phone", header: "ph_no", columnFilter: true },
   { field: "productModel", header: "products_list", columnFilter: false },
@@ -21,7 +21,7 @@ export const COLUNMS = [
   { field: "sharee", header: "sharee", columnFilter: false },
   { field: "status", header: "status", columnFilter: false },
 ];
-export const FILTER_FIELDS = ["firstname", "lastname", "phone", "productModel"];
+export const FILTER_FIELDS = ["fullname", "phone", "productModel"];
 export const CLICKABLE_FIELDS = ["Consult_policy", "sharee", "status"];
 export const SORT_FIELD = "id";
 

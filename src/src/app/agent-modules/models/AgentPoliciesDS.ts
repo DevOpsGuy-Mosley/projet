@@ -426,6 +426,7 @@ export interface PolicyDetailsToTableData {
   productModel: string;
   firstname: string;
   lastname: string;
+  fullname: string;
   birthdate: string;
   phone: string;
   email: string;

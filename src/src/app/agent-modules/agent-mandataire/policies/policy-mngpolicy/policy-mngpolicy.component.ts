@@ -246,13 +246,14 @@ export class PolicyMngpolicyComponent implements OnInit {
       status: status,
       expiration: (policyDetails.expiration as string) ?? "",
       productModel: policyDetails.productModel.label ?? "",
-      firstname:
+      fullname:
         `${policyDetails.customer.firstname}  ${policyDetails.customer.lastname}` ??
         "",
+      firstname: policyDetails.customer.firstname ?? "",
       lastname: policyDetails.customer.lastname ?? "",
       birthdate: (policyDetails.customer.birthdate as string) ?? "",
       phone: policyDetails.customer.phone ?? "",
-      email: policyDetails.email ?? "",
+      email: policyDetails.customer.email ?? "",
     };
 
     this.policyDetailsToTable = [...this.policyDetailsToTable, ...[newData]];
