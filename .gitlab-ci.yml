@@ -17,6 +17,7 @@ stages:
   - analysis
   - package
   - scan-package
+  - deploy
 
 variables:
   CI_REGISTRY: ${HARBOR_HOST}/${APP_NAME}
