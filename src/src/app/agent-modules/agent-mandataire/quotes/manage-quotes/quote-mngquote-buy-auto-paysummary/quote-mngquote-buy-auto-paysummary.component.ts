@@ -7,7 +7,6 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialog } from "@angular/material/dialog";
 
 import { QuoteMngquoteBuySuccessmsgComponent } from "../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
 import { CustomerReq, CustomerDS } from "&app/agent-modules/models/CustomerDS";

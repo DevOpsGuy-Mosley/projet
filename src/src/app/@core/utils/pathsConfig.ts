@@ -140,6 +140,8 @@ export const PATH_PLOLICIES = {
     path(ROOTS_POLICIES, `/ManagePolicyViewAPA/${contratNumber}`),
   managePolicyViewAuto: (contratNumber: string) =>
     path(ROOTS_POLICIES, `/ManagePolicyViewAuto/${contratNumber}`),
+  managePolicyViewMoto: (contratNumber: string) =>
+    path(ROOTS_POLICIES, `/ManagePolicyViewMoto/${contratNumber}`),
 };
 
 export const PATH_FAQ = {

@@ -1,0 +1,50 @@
+<form
+  class="moto-view-form-container"
+  id="quote-manager-steper-forms"
+  [formGroup]="managerViewMotoSteperForms">
+  <div class="moto-view-form-contente">
+    <mat-horizontal-stepper
+      class="mat-horizontal-stepper"
+      [selectedIndex]="selectedIndex">
+      <mat-step
+        formGroupName="formContractInfo"
+        [stepControl]="managerViewMotoSteperForms.get('formContractInfo')!"
+        label="{{ 'cntct_info' | translate }}">
+        <app-contract-info-forms
+          [managerViewMotoSteperForms]="
+            managerViewMotoSteperForms
+          "></app-contract-info-forms>
+      </mat-step>
+
+      <mat-step
+        formGroupName="fgSubscriberInfo"
+        [stepControl]="managerViewMotoSteperForms.get('fgSubscriberInfo')!"
+        label="{{ 'subsriber_info' | translate }}">
+        <app-subscriber-info-forms
+          [managerViewMotoSteperForms]="
+            managerViewMotoSteperForms
+          "></app-subscriber-info-forms>
+      </mat-step>
+
+      <mat-step
+        formGroupName="insuredInfoForms"
+        [stepControl]="managerViewMotoSteperForms.get('insuredInfoForms')!"
+        label="{{ 'insured_info' | translate }}">
+        <app-insured-info-forms
+          [managerViewMotoSteperForms]="
+            managerViewMotoSteperForms
+          "></app-insured-info-forms>
+      </mat-step>
+
+      <mat-step
+        formGroupName="sommaryMotoForms"
+        [stepControl]="managerViewMotoSteperForms.get('sommaryMotoForms')!"
+        label="{{ 'sumary' | translate }}">
+        <app-sommary-moto-view
+          [managerViewMotoSteperForms]="
+            managerViewMotoSteperForms
+          "></app-sommary-moto-view>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+</form>

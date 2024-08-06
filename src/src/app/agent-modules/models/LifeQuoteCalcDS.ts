@@ -61,6 +61,7 @@ export enum QuoteSubscriptionType {
 export enum Gender {
   Male,
   Female,
+  Default,
 }
 
 export interface QuoteReferenceValues {

@@ -362,6 +362,11 @@ export class PolicyMngpolicyComponent implements OnInit {
         PATH_PLOLICIES.managePolicyViewAuto(policyDetailsList.contractNumber),
         { email: policyDetailsList.email },
       ]);
+    } else if (policyDetailsList.productModel === "AZ MOTO") {
+      this.router.navigate([
+        PATH_PLOLICIES.managePolicyViewMoto(policyDetailsList.contractNumber),
+        { email: policyDetailsList.email },
+      ]);
     }
   }
 

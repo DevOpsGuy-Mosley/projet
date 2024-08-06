@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { PolicyMngpolicyViewautoContModifyComponent } from "../policy-mngpolicy-viewauto-cont-modify/policy-mngpolicy-viewauto-cont-modify.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
@@ -19,6 +19,7 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
 })
 export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
   @Input() profilePolicyResp: ProfilePolicyResp;
+  @Input() managerViewMotoSteperForms: FormGroup;
 
   hideRequired = true;
   option = true;

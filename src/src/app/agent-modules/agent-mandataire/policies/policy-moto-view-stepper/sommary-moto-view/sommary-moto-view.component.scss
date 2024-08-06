@@ -1,0 +1,18 @@
+.forms-group {
+  .sommary-moto-forms {
+    mat-accordion {
+      mat-expansion-panel {
+        mat-panel-title {
+          .heading2 {
+            font-weight: 700;
+            font-size: 14px;
+            font-family: "AllianzNeo-Light";
+            justify-content: end;
+            color: #017d8c;
+            padding-right: 2em;
+          }
+        }
+      }
+    }
+  }
+}

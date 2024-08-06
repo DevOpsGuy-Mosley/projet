@@ -394,6 +394,7 @@ export interface PolicyStatus {
 export interface Profile {
   birthdate: string;
   contractNumber: string;
+  accountNumber: string;
   creation: string;
   email: string;
   firstname: string;

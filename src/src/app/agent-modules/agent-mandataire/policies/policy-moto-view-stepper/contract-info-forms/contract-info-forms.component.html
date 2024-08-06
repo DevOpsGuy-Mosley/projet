@@ -1,0 +1,162 @@
+<form [formGroup]="managerViewMotoSteperForms" class="form-container">
+  <div formGroupName="formContractInfo" class="forms-contente">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "Insurer" | translate }} </mat-label>
+        <input readonly matInput class="color" formControlName="txtInsurer" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "cont_no" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="txtContractNumber" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "prdct_nme" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="txtProductName" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "optn_subs" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          [readonly]="!option"
+          formControlName="txtOptionSubscribed" />
+      </mat-form-field>
+      <label class="col-lg-1 label-text" (click)="onOptionModify(option)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "formula_amount" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="txtFormulaAmount" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "efft_date" | translate }} </mat-label>
+        <input matInput class="color" formControlName="txtEffectiveDate" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "expiration_date" | translate }} </mat-label>
+        <input matInput class="color" formControlName="dateEndEffect" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "durn_o_cntrct" | translate }} </mat-label>
+        <input
+          matInput
+          type="number"
+          class="color"
+          [readonly]="this.duratncontrt"
+          formControlName="txtDurationOfTheContract" />
+      </mat-form-field>
+      <label
+        class="col-lg-1 label-text"
+        (click)="onDurationContractModify(this.duratncontrt)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-lg-2"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "guarantees" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="txtGuarantees" />
+      </mat-form-field>
+      <label class="col-lg-1 label-text" (click)="onGuaranteeModify(guarantee)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "assistance_formula" | translate }} </mat-label>
+        <input
+          matInput
+          class="color"
+          readonly
+          formControlName="txtAssistanceFormula" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label> {{ "payment_method" | translate }} </mat-label>
+        <input matInput class="color" formControlName="methodOfPaymentLabel" />
+      </mat-form-field>
+
+      <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+        <mat-label>{{ "mdl" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="txtModel" />
+      </mat-form-field>
+
+      <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+        <mat-label>{{ "mke" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="marque" />
+      </mat-form-field>
+    </div>
+    <div class="row gap-4 mt-3 m-0 flex-fill justify-content-end">
+      <button
+        mat-button
+        class="nextbtn col-sm-2 col-md-2 col-lg-1"
+        matStepperNext
+        [disabled]="
+          managerViewMotoSteperForms?.get('formContractInfo')?.invalid
+        ">
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </div>
+</form>

@@ -59,6 +59,11 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { SharedModule } from "../../../@shares/share.module";
+import { PolicyMotoViewStepperComponent } from "./policy-moto-view-stepper/policy-moto-view-stepper.component";
+import { ContractInfoFormsComponent } from "./policy-moto-view-stepper/contract-info-forms/contract-info-forms.component";
+import { SubscriberInfoFormsComponent } from "./policy-moto-view-stepper/subscriber-info-forms/subscriber-info-forms.component";
+import { InsuredInfoFormsComponent } from "./policy-moto-view-stepper/insured-info-forms/insured-info-forms.component";
+import { SommaryMotoViewComponent } from "./policy-moto-view-stepper/sommary-moto-view/sommary-moto-view.component";
 
 @NgModule({
   declarations: [
@@ -112,6 +117,12 @@ import { SharedModule } from "../../../@shares/share.module";
     PolicyMngpolicyViewprotectaSumryComponent,
 
     CstmzoneCstmgendocComponent,
+    PolicyMotoViewStepperComponent,
+    ContractInfoFormsComponent,
+    SubscriberInfoFormsComponent,
+    InsuredInfoFormsComponent,
+
+    SommaryMotoViewComponent,
   ],
   imports: [
     CommonModule,

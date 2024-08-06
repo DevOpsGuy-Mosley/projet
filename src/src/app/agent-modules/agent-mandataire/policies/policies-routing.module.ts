@@ -10,6 +10,7 @@ import { PolicyMngpolicyViewstprProtectaComponent } from "./policy-mngpolicy-vie
 import { PolicyMngpolicyViewstprComponent } from "./policy-mngpolicy-viewstpr/policy-mngpolicy-viewstpr.component";
 import { PolicyMngpolicyViewstprautoComponent } from "./policy-mngpolicy-viewstprauto/policy-mngpolicy-viewstprauto.component";
 import { CstmzoneCstmgendocComponent } from "./cstmzone-cstmgendoc/cstmzone-cstmgendoc.component";
+import { PolicyMotoViewStepperComponent } from "./policy-moto-view-stepper/policy-moto-view-stepper.component";
 
 const routes: Routes = [
   {
@@ -29,6 +30,7 @@ const routes: Routes = [
         path: "ManagePolicyViewLife/:contractNumber",
         component: PolicyMngpolicyViewstprLifepolicyComponent,
       },
+
       {
         path: "ManagePolicyViewAPA/:contractNumber",
         component: PolicyMngpolicyViewstprComponent,
@@ -51,6 +53,10 @@ const routes: Routes = [
       {
         path: "ManagePolicyInitiateClaimAuto",
         component: ClaimMngclaimIntAutostprComponent,
+      },
+      {
+        path: "ManagePolicyViewMoto/:contractNumber",
+        component: PolicyMotoViewStepperComponent,
       },
       {
         path: "ManagePolicyInitiateClaimLife",

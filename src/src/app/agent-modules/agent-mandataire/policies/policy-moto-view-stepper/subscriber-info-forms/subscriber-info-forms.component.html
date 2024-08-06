@@ -1,0 +1,160 @@
+<form [formGroup]="managerViewMotoSteperForms" class="subscriber-info-forms">
+  <div formGroupName="fgSubscriberInfo" class="forms-contente">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "lst_nme" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="lastname"
+          formControlName="lastnameFormControl" />
+      </mat-form-field>
+      <label
+        class="col-lg-1 modify-labe"
+        (click)="btnModifyLastName(this.lastname)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "frst_nme" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="firstname"
+          formControlName="firstnameFormControl" />
+      </mat-form-field>
+      <label
+        class="col-lg-1 modify-labe"
+        (click)="btnModifyFirstName(this.firstname)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "dte_o_brth" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          (click)="pickerdob.open()"
+          (keydown)="(false)"
+          autocomplete="off"
+          [matDatepicker]="pickerdob"
+          formControlName="dobFormControl" />
+
+        <mat-datepicker-toggle matSuffix [for]="pickerdob">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #pickerdob></mat-datepicker>
+      </mat-form-field>
+
+      <label class="col-lg-1 modify-labe" (click)="btnModifyDob()">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "sex" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.sex"
+          formControlName="sexFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1 modify-labe" (click)="btnModifySex(this.sex)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "ph_no" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.phone"
+          formControlName="phoneFormControl"
+          minlength="10"
+          maxlength="10" />
+      </mat-form-field>
+      <label class="col-lg-1 modify-labe" (click)="btnModifyPhone(this.phone)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "email_add" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.email"
+          formControlName="emailFormControl" />
+      </mat-form-field>
+      <label class="col-lg-1 modify-labe" (click)="btnModifyEmail(this.email)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "agncy" | translate }} </mat-label>
+        <input
+          matInput
+          [readonly]="this.agency"
+          formControlName="agencyFormControl" />
+      </mat-form-field>
+      <label
+        class="col-lg-1 modify-labe"
+        (click)="btnModifyAgency(this.agency)">
+        {{ "modify" | translate }}
+      </label>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label class="color"> {{ "bnk_acc_idy" | translate }} </mat-label>
+        <input
+          class="color"
+          matInput
+          [readonly]="this.bankaccid"
+          formControlName="bankaccidFormControl"
+          minlength="24"
+          maxlength="24" />
+      </mat-form-field>
+      <label
+        class="col-lg-1 modify-labe"
+        (click)="btnModifyBankAccId(this.bankaccid)">
+        {{ "modify" | translate }}
+      </label>
+    </div>
+
+    <div class="row button-group gap-4 mt-3 m-0 flex-fill justify-content-end">
+      <button
+        mat-flat-button
+        matStepperPrevious
+        class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        matStepperNext
+        class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </div>
+</form>

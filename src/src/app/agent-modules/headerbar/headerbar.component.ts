@@ -76,7 +76,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   handleRouteEvent() {
     const url = window.location.href;
     this.setupItems.call(this, url);
-    console.log("items", this.items);
+
     // Subscribe to router events
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
