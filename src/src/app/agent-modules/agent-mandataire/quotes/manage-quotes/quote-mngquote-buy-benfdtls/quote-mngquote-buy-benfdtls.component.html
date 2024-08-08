@@ -8,9 +8,6 @@
       appearance="fill"
       formGroupName="beneficiaryInfoForms">
       <mat-label>{{ "slct_benf_typ" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         matNativeControl
@@ -25,6 +22,9 @@
           {{ "ad_bnfsry" | translate }}
         </mat-option>
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
 

@@ -47,10 +47,10 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-sm-12 col-md-12 col-lg-6"
+      class="col-sm-12 col-md-12 col-lg-12"
       appearance="fill"
       formGroupName="healthDetailsForms">
-      <mat-label>{{ "cancer" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4">{{ "cancer" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -72,10 +72,12 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-sm-12 col-md-12 col-lg-6"
+      class="col-sm-12 col-md-12 col-lg-12"
       appearance="fill"
       formGroupName="healthDetailsForms">
-      <mat-label>{{ "heart_disease" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4">{{
+        "heart_disease" | translate
+      }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -97,14 +99,13 @@
     </mat-form-field>
 
     <mat-form-field
-      class="list_style col-sm-12 col-md-12 col-lg-6"
+      class="list_style col-sm-12 col-md-12 col-lg-12"
       appearance="fill"
       formGroupName="healthDetailsForms"
       *ngIf="heartdisease.value === 'Yes'">
-      <mat-label>{{ "Select_disease" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
+      <mat-label class="text-wrap mb-4">{{
+        "Select_disease" | translate
+      }}</mat-label>
       <mat-select
         multiple
         formControlName="ddnSelectHeartDisease"
@@ -123,13 +124,18 @@
           {{ "Arteritis" | translate }}</mat-option
         >
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
-      class="col-sm-12 col-md-12 col-lg-6"
+      class="col-sm-12 col-md-12 col-lg-12"
       appearance="fill"
       formGroupName="healthDetailsForms">
-      <mat-label>{{ "common_disease" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4">{{
+        "common_disease" | translate
+      }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -151,11 +157,13 @@
     </mat-form-field>
 
     <mat-form-field
-      class="list_style col-sm-12 col-md-12 col-lg-6"
+      class="list_style col-sm-12 col-md-12 col-lg-12"
       appearance="fill"
       formGroupName="healthDetailsForms"
       *ngIf="commondisease.value === 'Yes'">
-      <mat-label>{{ "Select_disease" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4">{{
+        "Select_disease" | translate
+      }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -176,10 +184,12 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-sm-12 col-md-12 col-lg-6"
+      class="col-sm-12 col-md-12 col-lg-12"
       appearance="fill"
       formGroupName="healthDetailsForms">
-      <mat-label>{{ "pulmonary_disease" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4">{{
+        "pulmonary_disease" | translate
+      }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
@@ -200,14 +210,13 @@
     </mat-form-field>
 
     <mat-form-field
-      class="list_style col-sm-12 col-md-12 col-lg-6"
+      class="list_style col-sm-12 col-md-12 col-lg-12"
       appearance="fill"
       formGroupName="healthDetailsForms"
       *ngIf="pulmonarydisease.value === 'Yes'">
-      <mat-label>{{ "Select_disease" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
+      <mat-label class="text-wrap mb-4">{{
+        "Select_disease" | translate
+      }}</mat-label>
       <mat-select
         multiple
         formControlName="pulmonarydisease"
@@ -231,16 +240,16 @@
     </mat-form-field>
 
     <mat-form-field
-      class="col-sm-12 col-md-12 col-lg-6"
+      class="col-sm-12 col-md-12 col-lg-12"
       appearance="fill"
       formGroupName="healthDetailsForms">
-      <mat-label>{{ "hiv" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4">{{ "hiv" | translate }}</mat-label>
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
 
       <mat-select
-        class="list_style col-sm-12 col-md-12 col-lg-6"
+        class="list_style col-sm-12 col-md-12 col-lg-12"
         #hiv
         matNativeControl
         (selectionChange)="ddnQuestionAnswer(hiv.value, 'HQ031')"
@@ -252,6 +261,9 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
 

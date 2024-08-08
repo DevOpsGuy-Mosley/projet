@@ -34,6 +34,9 @@
         </mat-option>
         <mat-option class="list_style" value="Theft">Theft</mat-option>
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
@@ -118,7 +121,7 @@
         class="list_style"
         #injured
         matNativeControl
-        [(ngModel)]="ngSelect"
+        [ngModel]="ngSelect"
         formControlName="injuredpeopleFormControl"
         (ngModelChange)="onInjured(injured.value)">
         <mat-option class="list_style" value="Yes">{{
@@ -128,6 +131,9 @@
           "no" | translate
         }}</mat-option>
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
 

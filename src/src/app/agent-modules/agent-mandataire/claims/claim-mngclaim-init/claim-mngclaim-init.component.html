@@ -33,16 +33,14 @@
         <!-- <mat-error *ngIf="myFormEtudesSubscription.invalid">
             {{'req_field' | translate}}
         </mat-error> -->
-        <mat-datepicker-toggle matSuffix [for]="dropdown">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
+
         <mat-datepicker #dropdown></mat-datepicker>
         <mat-select
           class="list_style"
           #claimtype
           matNativeControl
           (ngModelChange)="onClaimTypeChange(claimtype.value)"
-          [(ngModel)]="ngSelect"
+          [ngModel]="ngSelect"
           formControlName="claimtypeFormControl">
           <mat-option class="list_style" value="Total redemption">{{
             "tot_redemp" | translate
@@ -51,6 +49,9 @@
             "part_buyback" | translate
           }}</mat-option>
         </mat-select>
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
       </mat-form-field>
 
       <mat-form-field

@@ -147,6 +147,9 @@
             {{ "Other" | translate }}
           </mat-option>
         </mat-select>
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
         <mat-error
           *ngIf="
             newCustomerForm.get('idCardType')?.touched &&
@@ -189,6 +192,9 @@
             >{{ "male" | translate }}
           </mat-option>
         </mat-select>
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
         <mat-error
           *ngIf="
             newCustomerForm.get('gender')?.touched &&
@@ -215,6 +221,9 @@
             {{ "divorced" | translate }}
           </mat-option>
         </mat-select>
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
         <mat-error
           *ngIf="
             newCustomerForm.get('matrimonialstatus')?.touched &&

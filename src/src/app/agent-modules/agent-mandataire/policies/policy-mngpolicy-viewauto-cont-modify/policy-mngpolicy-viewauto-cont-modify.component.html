@@ -33,6 +33,9 @@
           "all_risk" | translate
         }}</mat-option>
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
       <mat-error *ngIf="fgContractModify.invalid">
         {{ "req_field" | translate }}
       </mat-error>
@@ -104,6 +107,9 @@
           "no" | translate
         }}</mat-option>
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
       <mat-error *ngIf="fgContractModify.invalid">
         {{ "req_field" | translate }}
       </mat-error>
@@ -142,6 +148,9 @@
           >{{ value.garantie }}</mat-option
         >
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
     </mat-form-field>
     <mat-form-field
       class="col-md-6"

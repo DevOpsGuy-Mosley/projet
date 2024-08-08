@@ -32,7 +32,7 @@
         class="list_style"
         matNativeControl
         #benf
-        [(ngModel)]="ngSelect"
+        [ngModel]="ngSelect"
         (ngModelChange)="onbenefchange(benf.value)"
         formControlName="ddnbenficiary">
         <mat-option class="list_style" value="LEGAL">{{
@@ -45,6 +45,9 @@
           "no_changes" | translate
         }}</mat-option>
       </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
 
