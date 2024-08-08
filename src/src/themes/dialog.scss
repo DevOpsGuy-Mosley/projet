@@ -1,4 +1,5 @@
 .cdk-overlay-pane {
+  overflow-y: auto !important;
   @media (max-width: 960px) {
     overflow-y: scroll !important;
   }
