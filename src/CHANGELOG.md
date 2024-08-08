@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.15.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.5...v1.15.0) (2024-08-08)
+
+
+### Features
+
+* **policy-moto:** implementation policy view ([687602e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/687602ebbb8e1765299ae3b464f3722a0b956fd8))
+
+
+### Bug Fixes
+
+* **apa-subscription:** fixing subscription apa benefical added anomalie ([68b2a6b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/68b2a6bf75ac89c53f23663ecfe13483972c9ada))
+* **auto-moto:** fixing anomalie ([5c98fef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5c98fef4a59f207521cce895b4fb0d1ab8ca118b))
+* **auto-quote:** fixing check box style ([61af197](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/61af197dee523972565d9990e7f2c9cb203ec20a))
+* **build:** fixing build anomalie ([12331f9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/12331f90b1a319d25aabf212ea3949bd87db9a9d))
+* **ci:** job was no in the stages ([049c76d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/049c76d93d3cca39f27f79bc0f75349b9d21351d))
+* **policie-doc:** fixing policy doc date formate anomalie ([9191a78](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9191a78f97c30de962edfc2b639cccadc75a7ad6))
+* **policies:** fixing agent policy view anomalie ([f24a694](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f24a6941c179d0ad0d18dc02712b89c9b6438d77))
+* **subscrition:** fixing anomalie ([0aa1808](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0aa18086af5b8e84cdc3ca69ca3f03807218301f))
+* **table-header:** fixing table header color ([b0c00eb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b0c00eb1b0c3a34e2c28864c3edbf2ddd68238e2))
+* **tables:** fixing over flow -x anomalie ([fb5d047](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fb5d0476188ef88c1a76330a90460e6c0366ad83))
+
 ### [1.14.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.9...v1.14.10) (2024-08-05)
 
 
