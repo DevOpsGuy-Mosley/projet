@@ -1,6 +1,9 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { getDateFormatString } from "&app/@core/utils/format-date";
+import {
+  dateFormatSlashTodash,
+  getDateFormatString,
+} from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
 import {
   Customer,
@@ -47,12 +50,17 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.customerlist = this.CustomerService.getCustomerList();
     this.currentUser = this.userService.getUserInfos();
     this.handleInitialeValue();
-
+    console.log(" this.currentUser ", this.currentUser);
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
   }
 
   handleInitialeValue() {
+    const formatToStandartDateValue = dateFormatSlashTodash(
+      this.customerData.data.birthdate,
+      this.datepipe,
+    );
+
     const matrimonialstatus =
       this.customerData.data.matrimonialstatus === "Célibataire"
         ? "Single"
@@ -65,7 +73,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.viewCustomerForm.patchValue({
       firstname: this.customerData.data.firstname ?? "",
       lastname: this.customerData.data.lastname ?? "",
-      birthdate: this.customerData.data.birthdate ?? "",
+      birthdate: formatToStandartDateValue ?? "",
       birthplace: this.customerData.data.birthplace ?? "",
       phone: this.customerData.data.phone ?? "",
       email: this.customerData.data.email ?? "",
@@ -95,7 +103,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     newCustomerValue.birthdate =
       this.datepipe.transform(newCustomerValue.birthdate, "yyyy-MM-dd") || "";
     const newData = {
-      customerId: this.customerData.data.user.id,
+      customerId: this.customerData.data?.user?.id,
       customerDetails: newCustomerValue,
     };
     this.CustomerService.updateCustomer(newData).subscribe({

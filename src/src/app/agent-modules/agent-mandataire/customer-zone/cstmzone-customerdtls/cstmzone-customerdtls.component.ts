@@ -99,6 +99,10 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
           this.customerdetails = data;
           this.customernewdetails = this.customerdetails;
           this.loading = false;
+          this.customernewdetails.map((customer) => {
+            customer.firstname = `${customer.firstname} ${customer.lastname} `;
+            return customer;
+          });
         },
         error: () => {
           this.basicLoaderService.handleBundleLoading(false);
@@ -198,10 +202,15 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
         }
       });
     } else {
-      this._dialogService.showDialog<unknown, CustomerDetails>(
+      const dialogRef = this._dialogService.showDialog(
         CstmzoneCustomerdtlsAddcustComponent,
-        customerData,
       );
+
+      dialogRef.afterClosed().subscribe((isUpdateData) => {
+        if (isUpdateData) {
+          this.getCustomer();
+        }
+      });
     }
   }
 

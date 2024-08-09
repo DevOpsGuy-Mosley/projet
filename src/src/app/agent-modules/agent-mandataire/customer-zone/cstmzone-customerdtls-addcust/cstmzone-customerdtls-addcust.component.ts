@@ -1,6 +1,9 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { getDateFormatString } from "&app/@core/utils/format-date";
+import {
+  dateFormatSlashTodash,
+  getDateFormatString,
+} from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
 import {
   Customer,
@@ -59,7 +62,8 @@ export class CstmzoneCustomerdtlsAddcustComponent
     private countriesService: CountriesService,
     private customerService: CustomerServiceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    @Inject(MAT_DIALOG_DATA) public customerData: Customer,
+    @Inject(MAT_DIALOG_DATA)
+    public customerData: { component: unknown; data: Customer },
     private emailValidatorsService: EmailValidatorsService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
@@ -77,7 +81,7 @@ export class CstmzoneCustomerdtlsAddcustComponent
       agentCode: this.currentUser.codedp,
     });
 
-    if (this.customerData?.idDiapazon) {
+    if (this.customerData?.data.idDiapazon) {
       this.labelButton = "btn_validate";
       this.handleInitialeValue();
     }
@@ -87,24 +91,38 @@ export class CstmzoneCustomerdtlsAddcustComponent
   }
 
   handleInitialeValue() {
+    const formatToStandartDateValue = dateFormatSlashTodash(
+      this.customerData?.data.birthdate,
+      this.datepipe,
+    );
+
+    const matrimonialstatus =
+      this.customerData.data.matrimonialstatus === "Célibataire"
+        ? "Single"
+        : this.customerData.data.matrimonialstatus === "Marié(e)"
+          ? "Married"
+          : this.customerData.data.matrimonialstatus === "Divorcé(e)"
+            ? "Divorced"
+            : this.customerData.data.matrimonialstatus;
+
     this.newCustomerForm.patchValue({
-      firstname: this.customerData.firstname ?? "",
-      lastname: this.customerData.lastname ?? "",
-      birthdate: this.customerData.birthdate ?? "",
-      birthplace: this.customerData.birthplace ?? "",
-      phone: this.customerData.phone ?? "",
-      email: this.customerData.email ?? "",
-      matrimonialstatus: this.customerData.matrimonialstatus ?? "",
-      idCardType: this.customerData.idCardType ?? "",
-      idNumber: this.customerData.idNumber ?? "",
-      gender: this.customerData.gender ?? "",
+      firstname: this.customerData?.data.firstname ?? "",
+      lastname: this.customerData?.data.lastname ?? "",
+      birthdate: formatToStandartDateValue ?? "",
+      birthplace: this.customerData?.data.birthplace ?? "",
+      phone: this.customerData?.data.phone ?? "",
+      email: this.customerData?.data.email ?? "",
+      matrimonialstatus: matrimonialstatus ?? "",
+      idCardType: this.customerData?.data.idCardType ?? "",
+      idNumber: this.customerData?.data.idNumber ?? "",
+      gender: this.customerData?.data.gender ?? "",
       agentCode: this.currentUser.codedp,
-      address: this.customerData.address ?? "",
-      postalAddress: this.customerData.postalAddress ?? "",
-      accountNumber: this.customerData.accountNumber ?? "",
-      profession: this.customerData.profession ?? "",
-      employer: this.customerData.employer ?? "",
-      rib: this.customerData.rib ?? "",
+      address: this.customerData?.data.address ?? "",
+      postalAddress: this.customerData?.data.postalAddress ?? "",
+      accountNumber: this.customerData?.data.accountNumber ?? "",
+      profession: this.customerData?.data.profession ?? "",
+      employer: this.customerData?.data.employer ?? "",
+      rib: this.customerData?.data.rib ?? "",
     });
   }
 
@@ -151,9 +169,9 @@ export class CstmzoneCustomerdtlsAddcustComponent
     newCustomerValue.birthdate =
       this.datepipe.transform(newCustomerValue.birthdate, "yyyy-MM-dd") || "";
 
-    if (!this.customerData?.idDiapazon) {
+    if (!this.customerData?.data.idDiapazon) {
       this.handleCreateCustomer(newCustomerValue);
-    } else if (this.customerData?.idDiapazon) {
+    } else if (this.customerData?.data.idDiapazon) {
       this.handleUpdateCustomer(newCustomerValue);
     }
   }
