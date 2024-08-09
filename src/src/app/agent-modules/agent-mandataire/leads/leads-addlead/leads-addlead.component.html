@@ -47,9 +47,6 @@
       class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
       appearance="fill">
       <mat-label> {{ "gender" | translate }} </mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         matNativeControl
@@ -251,10 +248,6 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "maritalstatus" | translate }}</mat-label>
-
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         matNativeControl
@@ -318,9 +311,6 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "other_insurer" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         #otherinsurer
@@ -346,9 +336,6 @@
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "pdt_intrstd" | translate }} 1</mat-label>
 
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select class="list_style" formControlName="ddnProduct1">
         <mat-option *ngIf="productsList.length === 0"
           >{{ "No_products_available" | translate }}
@@ -370,9 +357,6 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "pdt_intrstd" | translate }} 2</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select class="list_style" formControlName="ddnProduct2">
         <mat-option
           *ngIf="productsList.length === 0"
@@ -396,9 +380,6 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "pdt_intrstd" | translate }} 3</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select class="list_style" formControlName="ddnProduct3">
         <mat-option *ngIf="productsList.length === 0">
           {{ "No_products_available" | translate }}
@@ -420,9 +401,6 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "status" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         matNativeControl
@@ -460,10 +438,6 @@
       [hideRequiredMarker]="hideRequired"
       *ngIf="this.otherinsurerselection === 'Yes'">
       <mat-label>{{ "pdt_other_insr" | translate }}</mat-label>
-
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select class="list_style" formControlName="ddnProductOtherInsurer">
         <mat-label style="margin-left: 1em; margin-top: 1em"
           >{{ "individual" | translate }}
