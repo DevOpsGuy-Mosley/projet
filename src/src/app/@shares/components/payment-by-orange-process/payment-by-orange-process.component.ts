@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+} from "@angular/core";
 import { NgForm } from "@angular/forms";
 
 @Component({
@@ -6,11 +13,17 @@ import { NgForm } from "@angular/forms";
   templateUrl: "./payment-by-orange-process.component.html",
   styleUrls: ["./payment-by-orange-process.component.scss"],
 })
-export class PaymentByOrangeProcessComponent {
+export class PaymentByOrangeProcessComponent implements OnChanges {
   @Output() sendStartPayment = new EventEmitter<{ otp: string }>();
   @Output() goBackEvent = new EventEmitter<boolean>();
+  @Input() isSubmited: boolean;
+  iscurrentSubmited = false;
 
   isAcceptOrangePayment = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    this.iscurrentSubmited = changes.isSubmited.currentValue;
+  }
 
   onAcceptOrangePayment() {
     this.isAcceptOrangePayment = true;

@@ -32,6 +32,8 @@
           <button
             mat-flat-button
             type="submit"
+            [disabled]="iscurrentSubmited"
+            [class.spinner]="iscurrentSubmited"
             class="submit-btn col-md-1"
             style="margin-top: 5%">
             Ok

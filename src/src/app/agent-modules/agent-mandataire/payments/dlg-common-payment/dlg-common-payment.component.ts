@@ -73,7 +73,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isFileGenerationSuccesfull = false;
   isFileGenerationFailed = false;
   paymentInProgress = false;
-
+  isOrangeStartPayment = false;
   contractNumber: number;
   totalMont: number;
   montant: number;
@@ -188,11 +188,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.basicLoaderService.handleBundleLoading(true);
     this.quoteBuyService.startMobilePayment(this.newData).subscribe({
       next: (data: { url: string; transactionID: string; orderId: string }) => {
-        this.paymentInProgress = false;
         this.isStartMobilePaymentSucess = true;
         this.isStartMobileSubmited = false;
-
+        this.paymentInProgress = true;
         this.isOrangePaymentformSubmited = false;
+
         if (this.isWave) {
           this.waveScannerUrl = data.url;
         }
@@ -225,7 +225,10 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   }
 
   onStartOrangePayment(data: { otp: string }) {
-    this.newData.otp = Number(data.otp);
+    this.sycapaymentForms.patchValue({
+      otp: data.otp,
+    });
+    this.isOrangeStartPayment = true;
     this.handleStartMobilePayment();
   }
 
@@ -256,6 +259,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         .getCheckPaymentStatus(checkPaymentStatusData)
         .subscribe({
           next: (response: { code: number }) => {
+            this.isOrangeStartPayment = false;
             if (response.code === 0) {
               this.ispaymentSucessfull = true;
               clearTimeout(this.timeoutIdPaymentDeadlines);
@@ -267,6 +271,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
           },
           error: () => {
             this.isPaymentFailed = true;
+            this.isOrangeStartPayment = false;
             this.intervalSubscription.unsubscribe();
             clearTimeout(this.timeoutIdPaymentDeadlines);
           },
@@ -279,6 +284,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       this.intervalSubscription.unsubscribe();
       if (!this.ispaymentSucessfull) {
         this.isPaymentFailed = true;
+        this.paymentInProgress = false;
         clearTimeout(this.timeoutIdPaymentDeadlines);
       }
     }, 80000);
@@ -302,6 +308,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         .subscribe({
           next: (resp: { apiStatus: boolean; contractNumber: number }) => {
             if (resp.apiStatus) {
+              this.paymentInProgress = false;
               this.isFileGenerationSuccesfull = true;
               this.isFileGenerationInProgress = false;
               this.contractNumber = resp.contractNumber;
@@ -309,12 +316,14 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
               this.isFileGenerationInProgress = false;
               this.isFileGenerationSuccesfull = false;
               this.isFileGenerationFailed = true;
+              this.paymentInProgress = false;
             }
           },
           error: () => {
             this.isFileGenerationInProgress = false;
             this.isFileGenerationSuccesfull = false;
             this.isFileGenerationFailed = true;
+            this.paymentInProgress = false;
           },
         });
     }, 2000);
