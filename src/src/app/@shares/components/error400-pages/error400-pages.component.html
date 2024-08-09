@@ -1,7 +1,7 @@
 <div class="cont_principal">
   <h1>Oops!!</h1>
   <p>{{ "error_400_massage" | translate }}</p>
-  <a routerLink="/Dashboard" routerLinkActive="list-item-active">
-    {{ "home_page" | translate }}
-  </a>
+  <p-button (click)="goBack()">
+    {{ "btn_return" | translate }}
+  </p-button>
 </div>
