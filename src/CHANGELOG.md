@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.16.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.15.3...v1.16.0) (2024-08-09)
+
+
+### Features
+
+* **config:** date format slash todash implemetation ([a9bf902](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a9bf9022264fdb7f29bfd7867b80950b370f6751))
+* **customer:** update customer refactoring ([769ec91](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/769ec9147f00d205480c7d32b73be49f976a9870))
+
+
+### Bug Fixes
+
+* **error400:** fixing error page redirection ([f751eab](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f751eab60ff808ef338918cbdc0aa7383c745d42))
+* **payment:** fixing payment anomalie ([139edee](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/139edee2f8cd4ff71bf4aa14a3e792e4c5ee66bd))
+
 ### [1.15.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.15.2...v1.15.3) (2024-08-09)
 
 ### [1.15.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.15.1...v1.15.2) (2024-08-08)
