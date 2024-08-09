@@ -89,7 +89,7 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-4"
         appearance="fill"
         formGroupName="autoSubscriptionForms"
         *ngIf="quotationselection === '1' && contractselection === 'Yes'">
@@ -130,10 +130,10 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
+        class="col-sm-12 col-md-12 col-lg-6 accdnt-form-field"
         appearance="fill"
         formGroupName="autoSubscriptionForms">
-        <mat-label>{{ "accdnt" | translate }}</mat-label>
+        <mat-label class="text-wrap mb-4">{{ "accdnt" | translate }}</mat-label>
 
         <mat-datepicker-toggle matSuffix>
           <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
