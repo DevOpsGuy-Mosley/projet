@@ -29,6 +29,29 @@ export function dateFormat(
   return formattedDate;
 }
 
+export function dateFormatSlashTodash(dataValue: string, datepipe: DatePipe) {
+  let formattedDate = "";
+  const isDateIncludedSlash = dataValue.includes("/");
+
+  if (isDateIncludedSlash) {
+    const parts = dataValue.split("/");
+
+    if (parts.length !== 3) {
+      console.error("Invalid date string format:", dataValue);
+      return null;
+    }
+    const [part1, part2, part3] = parts;
+    if (part1.length === 4) {
+      // ISO format: YYYY-MM-DD
+      return datepipe.transform(dataValue, "yyyy-MM-dd");
+    }
+
+    formattedDate = `${part3}-${part2}-${part1}`;
+  }
+
+  return formattedDate;
+}
+
 export function formatToStandartDate(
   dateValue: string | Date,
   datepipe: DatePipe,
