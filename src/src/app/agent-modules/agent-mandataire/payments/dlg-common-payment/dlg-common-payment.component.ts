@@ -15,7 +15,7 @@ import {
 } from "../../../models/subscriptionDS";
 import { QuoteBuyServiceService } from "../../../services/quote-buy-service.service";
 import { Router } from "@angular/router";
-import { PATH_QUOTES } from "&app/@core/utils";
+import { PATH_PLOLICIES, PATH_QUOTES } from "&app/@core/utils";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
@@ -226,7 +226,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   onStartOrangePayment(data: { otp: string }) {
     this.newData.otp = Number(data.otp);
-    this.handleStartPaymentData();
+    this.handleStartMobilePayment();
   }
 
   handleStartPaymentData() {
@@ -368,7 +368,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   onGenerationSuccess() {
     this.dialogRef.close();
-    this.router.navigate(["/Policies"]);
+    this.router.navigate([PATH_PLOLICIES.managePolicies]);
   }
 
   handleForms() {
