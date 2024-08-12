@@ -190,7 +190,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   }
 
   onEditeCustomer(customerData?: CustomerDetails) {
-    if (customerData?.idDiapazon) {
+    if (customerData) {
       const dialogRef = this._dialogService.showDialog<
         unknown,
         CustomerDetails
