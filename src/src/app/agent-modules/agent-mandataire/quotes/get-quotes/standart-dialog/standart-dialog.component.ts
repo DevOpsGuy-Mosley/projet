@@ -7,10 +7,13 @@ import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
   styleUrls: ["./standart-dialog.component.scss"],
 })
 export class StandartDialogComponent {
+  alertMessage: any;
   constructor(
     public dialogRef: MatDialogRef<unknown>,
     @Inject(MAT_DIALOG_DATA) public data: { data: { name: string } },
-  ) {}
+  ) {
+    this.alertMessage = data.data.name;
+  }
 
   onClose() {
     this.dialogRef.close(StandartDialogComponent);

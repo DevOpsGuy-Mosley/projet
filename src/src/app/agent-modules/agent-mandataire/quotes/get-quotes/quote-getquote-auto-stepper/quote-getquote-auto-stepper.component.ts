@@ -127,8 +127,8 @@ export class QuoteGetquoteAutoStepperComponent
         noseatFormControl: [""],
         effdateFormControl: ["", Validators.required],
         contlengthFormControl: ["10", Validators.required],
-        newvalFormControl: [""],
-        marktvalFormControl: [""],
+        newvalFormControl: ["", Validators.required],
+        marktvalFormControl: ["", Validators.required],
         cubcapFormControl: [""],
 
         inssinceFormControl: [""],

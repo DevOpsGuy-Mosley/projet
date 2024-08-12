@@ -412,6 +412,7 @@
       formGroupName="autoSummaryForms">
       <mat-checkbox
         class="mat-checkbox col-md-3"
+        [ngModel]="isCorrectInfoAccepted"
         #checkacceptInfo
         formControlName="chkAcceptCorrectInfo"
         (change)="chkAcceptCorrectInfo(checkacceptInfo.checked)">
@@ -428,6 +429,7 @@
       formGroupName="autoSummaryForms">
       <mat-checkbox
         class="mat-checkbox col-md-3"
+        [ngModel]="isAccepted"
         #checkaccept
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">

@@ -1,6 +1,6 @@
 <div style="margin-top: 15px"></div>
 
-<form [formGroup]="fgDeclaration">
+<form [formGroup]="fgDeclaration" class="p-2">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-4"
@@ -91,13 +91,16 @@
     </mat-form-field>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end">
-    <button mat-flat-button class="Cancel col-md-2" (click)="btnCancel()">
+  <div class="row gap-4 mt-3 m-0 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
+      (click)="btnCancel()">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
-      class="Cancel col-md-2"
+      class="savebtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="btnConfirm(encode.value)">
       {{ "confirm" | translate }}
     </button>

@@ -1,21 +1,24 @@
-<div class="diolog-container">
+<div
+  class="header-diolog-container d-flex flex-column justify-content-center p-3">
   <div mat-dialog-content class="header-messages">
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row m-0 flex-fill d-flex justify-content-center">
       <span class="material-icons"> warning </span>
     </div>
 
-    <h6>{{ data.data.name | translate }}</h6>
+    <h6 class="d-flex justify-content-center">
+      {{ alertMessage | translate }}
+    </h6>
   </div>
 
-  <mat-dialog-actions align="end" class="form-group">
-    <button mat-button mat-dialog-close class="black-btn">
+  <mat-dialog-actions align="end" class="form-group gap-3">
+    <button mat-button mat-dialog-close class="cancelbtn">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-button
       [mat-dialog-close]="true"
       cdkFocusInitial
-      class="valide-btn">
+      class="savebtn">
       {{ "btn_confirm" | translate }}
     </button>
   </mat-dialog-actions>

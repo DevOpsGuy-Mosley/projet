@@ -285,6 +285,8 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
+    this.isAccepted = !this.isAccepted;
+    this.isCorrectInfoAccepted = !this.isCorrectInfoAccepted;
   }
   signPadDraw() {
     this.sign = true;

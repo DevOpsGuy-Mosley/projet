@@ -173,8 +173,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
       const dialogRef = this._dialogService.showDialog(
         StandartDialogComponent,
         {
-          disableClose: true,
-          data: { name: "apa_profectional_alert_message" },
+          name: "apa_profectional_alert_message",
         },
       );
 
@@ -376,8 +375,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
       const dialogRef = this._dialogService.showDialog(
         StandartDialogComponent,
         {
-          disableClose: true,
-          data: { name: "apa_profectional_alert_message" },
+          name: "apa_profectional_alert_message",
         },
       );
       dialogRef.afterClosed().subscribe((result) => {
