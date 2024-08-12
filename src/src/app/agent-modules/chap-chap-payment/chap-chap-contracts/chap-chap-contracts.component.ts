@@ -1,4 +1,10 @@
+import { UserService } from "&app/@core/services/user-service";
 import { TranslationService } from "&app/@core/utils";
+import {
+  filterPoliciesDetails,
+  // handlePoliciesToTableData,
+  handlerPolicyDetailsFormat,
+} from "&app/@core/utils/handler-policy-details-format";
 import {
   CARDS_DATA,
   CLICKABLE_FIELDS,
@@ -6,7 +12,15 @@ import {
   FILTER_FIELDS,
   SORT_FIELD,
 } from "&app/@shares/constants/policies";
-import { PoliciesService } from "&app/agent-modules/services/chap-chap/policies/policies.service";
+import { UserModule } from "&app/@shares/models";
+import {
+  GetagentPolicyReq,
+  PolicyDetails,
+  // PolicyStatusEnum,
+} from "&app/agent-modules/models/AgentPoliciesDS";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
+// import { PoliciesService } from "&app/agent-modules/services/chap-chap/policies/policies.service";
+import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 
@@ -19,6 +33,11 @@ export class ChapChapContractsComponent implements OnInit {
   searchContractForms: FormGroup = this.formBuilder.group({
     searchFormControl: [""],
   });
+
+  getagentPolicyReq: GetagentPolicyReq = {
+    agentEmail: "",
+    agentID: 0,
+  };
 
   isChecked = false;
   policyDetailsNewList: any = [];
@@ -34,28 +53,58 @@ export class ChapChapContractsComponent implements OnInit {
   sortField = SORT_FIELD;
 
   policies: any[];
+  agentDetails: UserModule;
+  policyDetailsList: PolicyDetails[] = [];
 
   constructor(
     private formBuilder: FormBuilder,
     private translationService: TranslationService,
-    private policiesService: PoliciesService,
+    private userService: UserService,
+    private agentpoliciesservice: AgentpoliciesServiceService,
+    private datepipe: DatePipe,
   ) {
     this.translationService.handleTranslation();
   }
 
   ngOnInit() {
+    this.agentDetails = this.userService.getUserInfos();
+    this.getagentPolicyReq.agentEmail = this.agentDetails.nameid;
     this.getChapChapPolicy();
   }
 
   getChapChapPolicy() {
-    this.policiesService.getChapChapPolicy().subscribe((data) => {
-      console.log("data", data.data);
-      this.policies = data.data;
-    });
+    this.agentpoliciesservice
+      .getAgentPolicy(this.getagentPolicyReq)
+      .subscribe((data) => {
+        const { PoliciesToTableData, policyDetailsList } =
+          handlerPolicyDetailsFormat(data, this.datepipe);
+        this.policies = PoliciesToTableData;
+        this.policyDetailsList = policyDetailsList;
+
+        const {
+          contractActif,
+          nextRenewals,
+          contractUnderWritten,
+          cardsDatas,
+        } = filterPoliciesDetails(policyDetailsList, this.cardsData);
+        this.activecount = contractActif.length;
+        this.renewalcount = nextRenewals.length;
+        this.maturecount = contractUnderWritten.length;
+        this.cardsData = cardsDatas;
+      });
   }
 
   ondisplaySpecificAcount(policyStatus: string) {
     console.log("policyStatus", policyStatus);
+    if (this.policies.length !== 0) {
+      // const policyDetails = this.policies.filter(
+      //   (policy) => policy.policyStatus.label === policyStatus,
+      // );
+      // policyDetails.map((value) => {
+      //   this.policies = handlePoliciesToTableData(value);
+      // });
+    }
+    console.log("policies", this.policies);
   }
 
   onClickInputSerach() {

@@ -1,5 +1,6 @@
 // import { jsonToUrlEncoded } from "&app/@core/utils/jsonToUrlEncoded";
 import { UserService } from "&app/@core/services/user-service";
+import { PATH_CHAP_CHAP } from "&app/@core/utils/pathsConfig";
 import { UserModule } from "&app/@shares";
 import { CONTACT_ALLIANZ, EMAIL_ALLIANZ } from "&app/@shares/constants";
 import {
@@ -13,6 +14,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, Inject, OnInit } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { Router } from "@angular/router";
 import { Subscription, interval } from "rxjs";
 
 @Component({
@@ -96,6 +98,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     public data: PaymentProcessData,
     private basicLoaderService: BasicLoaderService,
     private userService: UserService,
+    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -367,6 +370,6 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   onGenerationSuccess() {
     this.goBack();
-    window.location.reload();
+    this.router.navigate([PATH_CHAP_CHAP.contracts]);
   }
 }

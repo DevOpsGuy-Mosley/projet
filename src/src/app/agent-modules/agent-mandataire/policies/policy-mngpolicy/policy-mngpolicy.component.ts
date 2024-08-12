@@ -34,6 +34,7 @@ import {
   CLICKABLE_FIELDS,
   SORT_FIELD,
 } from "&app/@shares/constants/policies";
+import { handlerPolicyDetailsFormat } from "&app/@core/utils/handler-policy-details-format";
 
 @Component({
   selector: "app-policy-mngpolicy",
@@ -178,7 +179,7 @@ export class PolicyMngpolicyComponent implements OnInit {
       .subscribe((data) => {
         if (data) {
           if (data) {
-            this.handlerPolicyDetailsFormat(data);
+            this.handlerPolicyDetailsFormats(data);
           }
         }
       });
@@ -187,31 +188,17 @@ export class PolicyMngpolicyComponent implements OnInit {
   getAgentPolicyByStore() {
     this.agentpoliciesservice.getAgentPolicyByStore().subscribe((data) => {
       if (data) {
-        this.handlerPolicyDetailsFormat(data);
+        this.handlerPolicyDetailsFormats(data);
       }
     });
   }
 
-  handlerPolicyDetailsFormat(data: string) {
-    this.policyDetailsList = JSON.parse(data);
-    this.policyDetailsList.map((value: PolicyDetails) => {
-      value.customer.birthdate = formatToStandartDate(
-        value.customer.birthdate,
-        this.datepipe,
-      ) as string;
+  handlerPolicyDetailsFormats(data: string) {
+    const { PoliciesToTableData, policyDetailsList } =
+      handlerPolicyDetailsFormat(data, this.datepipe);
+    this.policyDetailsToTable = PoliciesToTableData;
 
-      value.dateOfEffect = formatToStandartDate(
-        value.dateOfEffect,
-        this.datepipe,
-      ) as string;
-
-      value.dateEndEffect = formatToStandartDate(
-        value.dateEndEffect,
-        this.datepipe,
-      ) as string;
-
-      return value;
-    });
+    this.policyDetailsList = policyDetailsList;
 
     this.activecount = this.policyDetailsList.length;
     this.policyDetailsList = this.policyDetailsList.sort(

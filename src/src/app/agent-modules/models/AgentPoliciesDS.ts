@@ -18,6 +18,7 @@ export interface GetCustomersReq {
 }
 
 export interface PolicyDetails {
+  status?: PolicyStatusEnum;
   accessoryFees: number;
   annualPremium: number;
   contractNumber: string;
