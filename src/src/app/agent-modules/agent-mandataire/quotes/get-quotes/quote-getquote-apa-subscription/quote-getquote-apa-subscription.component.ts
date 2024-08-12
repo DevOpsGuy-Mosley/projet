@@ -375,7 +375,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
       const dialogRef = this._dialogService.showDialog(
         StandartDialogComponent,
         {
-          name: "apa_profectional_alert_message",
+          name: "apa_chronic_illnesses_alert_message",
         },
       );
       dialogRef.afterClosed().subscribe((result) => {
