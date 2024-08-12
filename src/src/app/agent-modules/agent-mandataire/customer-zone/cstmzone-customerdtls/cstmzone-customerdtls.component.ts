@@ -194,7 +194,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       const dialogRef = this._dialogService.showDialog<
         unknown,
         CustomerDetails
-      >(CstmzoneCustomerdtlsViewpopupComponent, customerData);
+      >(CstmzoneCustomerdtlsAddcustComponent, customerData);
 
       dialogRef.afterClosed().subscribe((isUpdateData) => {
         if (isUpdateData) {
