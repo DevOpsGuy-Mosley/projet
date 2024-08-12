@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.17.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.16.1...v1.17.0) (2024-08-12)
+
+
+### Features
+
+* **chap-chap:** policies liste integration ([663cb1a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/663cb1ae0c68a9b72a1974c06232dd7600afc28a))
+
+
+### Bug Fixes
+
+* **payment:** orange payment subscription ([ed44a88](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ed44a885b46a25a0c2aa0d0d052b20cc19795a86))
+
 ### [1.16.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.16.0...v1.16.1) (2024-08-09)
 
 ## [1.16.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.15.3...v1.16.0) (2024-08-09)
