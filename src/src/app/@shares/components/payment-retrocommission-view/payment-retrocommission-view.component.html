@@ -11,15 +11,18 @@
     <div
       class="content-retrocommussion-sucess row d-flex justify-content-center">
       <div class="row">
-        <div class="col-12 col-sm-12 col-md-6">
+        <div class="col-12 col-sm-12 col-md-12">
           <p class="d-flex align-items-center">
-            <span> {{ "retrocommission_amount" | translate }} : </span>
+            <span class="title">
+              {{ "retrocommission_amount" | translate }} </span
+            ><span class="title">:</span>
             <span> {{ startCommitionMobilePaymentResp?.montant }}</span>
           </p>
         </div>
-        <div class="col-12 col-sm-12 col-md-6">
+        <div class="col-12 col-sm-12 col-md-12">
           <p class="d-flex align-items-center">
-            <span> {{ "date_transfer" | translate }} : </span>
+            <span class="title"> {{ "date_transfer" | translate }} </span
+            ><span class="title">:</span>
             <span>
               {{ startCommitionMobilePaymentResp?.datetransfer }}
             </span>
@@ -28,25 +31,34 @@
       </div>
 
       <div class="row">
-        <div class="col-12 col-sm-12 col-md-6">
+        <div class="col-12 col-sm-12 col-md-12">
           <p class="d-flex align-items-center">
-            <span> {{ "referenceid" | translate }} : </span>
-            <span> {{ startCommitionMobilePaymentResp?.referenceid }} </span>
+            <span class="title"> {{ "referenceid" | translate }} </span
+            ><span class="title">:</span>
+            <span>
+              {{ startCommitionMobilePaymentResp?.referenceid }}
+            </span>
           </p>
         </div>
-        <div class="col-12 col-sm-12 col-md-6">
+        <div class="col-12 col-sm-12 col-md-12">
           <p class="d-flex align-items-center">
-            <span> {{ "order_id" | translate }} : </span>
-            <span> {{ startCommitionMobilePaymentResp?.orderid }} </span>
+            <span class="title"> {{ "order_id" | translate }} </span
+            ><span class="title">:</span>
+            <span>
+              {{ startCommitionMobilePaymentResp?.orderid }}
+            </span>
           </p>
         </div>
       </div>
 
       <div class="row">
-        <div class="col-12 col-sm-12 col-md-6">
+        <div class="col-12 col-sm-12 col-md-12">
           <p class="d-flex align-items-center">
-            <span> {{ "transaction_id" | translate }} : </span>
-            <span> {{ startCommitionMobilePaymentResp?.transactionid }} </span>
+            <span class="title"> {{ "transaction_id" | translate }} </span>
+            <span class="title">:</span>
+            <span>
+              {{ startCommitionMobilePaymentResp?.transactionid }}
+            </span>
           </p>
         </div>
       </div>

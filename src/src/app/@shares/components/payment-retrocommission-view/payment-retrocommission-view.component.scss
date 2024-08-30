@@ -13,6 +13,19 @@
       h4 {
         color: #417505;
       }
+
+      .row {
+        .col-12 {
+          p {
+            .title {
+              counter-reset: #000;
+              font-weight: 600;
+              margin-right: 5px;
+              font-family: "AllianzNeo-Bold";
+            }
+          }
+        }
+      }
     }
   }
 }

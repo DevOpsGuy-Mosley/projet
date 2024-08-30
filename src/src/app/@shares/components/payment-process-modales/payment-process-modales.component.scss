@@ -31,29 +31,3 @@
     }
   }
 }
-::ng-deep {
-  .mat-dialog-container {
-    background-color: #fff;
-    display: block;
-    padding: 4%;
-    padding-right: 0;
-    padding-bottom: 0;
-    border-radius: 4px;
-    box-sizing: border-box;
-    overflow: auto;
-    outline: 0;
-    width: 95%;
-    height: 100%;
-    min-height: inherit;
-    max-height: inherit;
-    overflow-x: hidden;
-  }
-  .cdk-overlay-pane {
-    @media (max-width: 960px) {
-      max-width: 95vw !important;
-      width: 95% !important;
-      overflow-y: scroll;
-      position: static !important;
-    }
-  }
-}
