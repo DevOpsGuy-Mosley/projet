@@ -1,6 +1,6 @@
 ::ng-deep {
   .mat-dialog-container {
-    background-color: rgb(224, 165, 55);
+    background-color: #e97132;
     display: block;
     padding: 4%;
     padding-right: 0;
@@ -26,7 +26,7 @@
 }
 
 .body-valable-acount-modale {
-  background-color: rgb(224, 165, 55);
+  background-color: #e97132;
   padding: 10px;
   color: #ffff;
   font-family: "AllianzNeo-Light";
@@ -34,7 +34,8 @@
 
 .forms-group-button {
   .btn-cancel {
-    background-color: #bedbdf;
+    background-color: #ffff;
+    color: #e97132;
     width: 20%;
   }
 }
@@ -44,5 +45,8 @@
     color: #ffff;
     position: relative;
     bottom: 1em;
+  }
+  h5 {
+    line-height: 1.5 !important;
   }
 }

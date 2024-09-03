@@ -65,7 +65,7 @@ export class PaymentFormsContentComponent implements AfterViewInit {
     this.isRetrocommissionNumberValid =
       isNumeroPaiementValid && isReseauPaiementValid;
 
-    if (!this.isRetrocommissionNumberValid) {
+    if (this.isRetrocommissionNumberValid) {
       this.dialog.open(CheckedValableAcountModaleComponent, {
         width: "25%",
         disableClose: true,
