@@ -31,7 +31,9 @@ export class DialogComponent implements OnDestroy, AfterViewInit {
       component: any;
       data: any;
     },
-  ) {}
+  ) {
+    this.dialogRef.disableClose = true;
+  }
 
   ngAfterViewInit() {
     //create component dynamically
