@@ -1,5 +1,6 @@
 .cdk-overlay-pane {
   overflow-y: auto !important;
+  overflow-x: hidden;
   @media (max-width: 960px) {
     max-width: 95vw !important;
     width: 95% !important;
