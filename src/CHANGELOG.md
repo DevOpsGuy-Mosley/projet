@@ -11,20 +11,18 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.17.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.15...v1.17.17) (2024-09-12)
 
-
 ### Bug Fixes
 
-* **policy:** display productName ([1f4c279](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1f4c279842ce44694b93ca031a4c37766c23e679))
+- **policy:** display productName ([1f4c279](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1f4c279842ce44694b93ca031a4c37766c23e679))
 
 ### [1.17.16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.15...v1.17.16) (2024-09-11)
 
 ### [1.17.15](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.14...v1.17.15) (2024-09-11)
 
-
 ### Bug Fixes
 
-* **chap-chap:** fixing contract list ([577c772](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/577c7721fafb43172db0c658f705c4f01fd3a8d3))
-* **policy:** display productName ([fe72b4f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe72b4f9ac23827e17d439cb390df565e41308cd))
+- **chap-chap:** fixing contract list ([577c772](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/577c7721fafb43172db0c658f705c4f01fd3a8d3))
+- **policy:** display productName ([fe72b4f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe72b4f9ac23827e17d439cb390df565e41308cd))
 
 ### [1.17.14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.13...v1.17.14) (2024-09-11)
 
