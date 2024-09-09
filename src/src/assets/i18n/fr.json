@@ -1338,5 +1338,14 @@
   "renew-status": "Renouvellement",
   "mature-status": "Mûri",
   "contrat_generation_in_progress": "Génération de contrat en cours de traitement...",
-  "invalid_otp_message": "Veuillez saisir le code OTP correct."
+  "invalid_otp_message": "Veuillez saisir le code OTP correct.",
+  "quote-getquote-voyage": "AZ Assurance Voyage",
+  "departure_date": "Date de depart",
+  "eturn_date": "Date de retourn",
+  "Select_country": "Sélectionnez le pays",
+  "travel_destination": "Destination du voyageur",
+  "departureDate_warning_message": "Date de depart est obligatoire",
+  "minDate_warning_message": "Veuillez saisir la date superieur ou égale à la date du jour",
+  "validity_period": "Période de validité",
+  "guaranteesincluded_maximum": "Plafond de Garantiesincluses"
 }

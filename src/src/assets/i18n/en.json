@@ -1346,5 +1346,14 @@
   "renew-status": "Renewal",
   "mature-status": "Mature",
   "contrat_generation_in_progress": "Contrat generation in progress",
-  "invalid_otp_message": "Your OTP code is incorrect! Please enter the correct OTP"
+  "invalid_otp_message": "Your OTP code is incorrect! Please enter the correct OTP",
+  "quote-getquote-voyage": "AZ Assurance Voyage",
+  "departure_date": "Departure date",
+  "eturn_date": "Eturn date",
+  "Select_country": "Select country",
+  "travel_destination": "Travel destination",
+  "departureDate_warning_message": "Departure date is required",
+  "minDate_warning_message": "Please enter the date greater than or equal to today's date",
+  "validity_period": "Validity period",
+  "guaranteesincluded_maximum": "Guaranteesincluded maximum"
 }
