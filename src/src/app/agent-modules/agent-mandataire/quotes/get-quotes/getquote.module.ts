@@ -94,5 +94,6 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     DecimalPipe,
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
   ],
+  exports: [QuoteCustomerStepperComponent],
 })
 export class GetquoteModule {}
