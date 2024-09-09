@@ -1,0 +1,113 @@
+<div
+  id="vayage-subscription-forms"
+  style="background-color: transparent"
+  class="aPa-subscription-forms"
+  [formGroup]="quoteVoyageForms">
+  <div class="row m-0 flex-fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-4"
+      appearance="fill"
+      formGroupName="vayageSubscriptionForms">
+      <mat-label for="departureDate">{{
+        "departure_date" | translate
+      }}</mat-label>
+      <input
+        id="departureDate"
+        matInput
+        (click)="departuredate.open()"
+        autocomplete="off"
+        [matDatepicker]="departuredate"
+        [min]="minDate"
+        formControlName="departureDate" />
+      <mat-datepicker-toggle matSuffix [for]="departuredate">
+      </mat-datepicker-toggle>
+      <mat-datepicker #departuredate></mat-datepicker>
+      <mat-error *ngIf="departureDateErrors">
+        {{ departureDateErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-4"
+      appearance="fill"
+      formGroupName="vayageSubscriptionForms">
+      <mat-label for="eturnDate">{{ "eturn_date" | translate }}</mat-label>
+      <input
+        id="eturnDate"
+        matInput
+        (click)="eturndate.open()"
+        autocomplete="off"
+        [matDatepicker]="eturndate"
+        [min]="minDate"
+        formControlName="eturnDate" />
+      <mat-datepicker-toggle matSuffix [for]="eturndate">
+      </mat-datepicker-toggle>
+      <mat-datepicker id="eturndate" #eturndate></mat-datepicker>
+      <mat-error *ngIf="eturnDateErrors">
+        {{ eturnDateErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-4"
+      appearance="fill"
+      formGroupName="vayageSubscriptionForms">
+      <mat-label for="dateOfBirth">{{ "dob" | translate }}</mat-label>
+      <input
+        id="dateOfBirth"
+        matInput
+        (click)="dateofbirth.open()"
+        autocomplete="off"
+        [matDatepicker]="dateofbirth"
+        [min]="minDate"
+        formControlName="dateOfBirth" />
+      <mat-datepicker-toggle matSuffix [for]="dateofbirth">
+      </mat-datepicker-toggle>
+      <mat-datepicker id="dateofbirth" #dateofbirth></mat-datepicker>
+      <mat-error *ngIf="dateOfBirthErrors">
+        {{ dateOfBirthErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-4"
+      appearance="fill"
+      formGroupName="vayageSubscriptionForms">
+      <mat-label for="travelDestination">{{
+        "travel_destination" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="travelDestination">
+        <mat-option
+          id="country"
+          class="list_style"
+          *ngFor="let country of countries; trackBy: vehiculeDetailsTrackBy"
+          [value]="country">
+          {{ country.name_fr }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon id="travel-destination-icon" matDatepickerToggleIcon
+          >keyboard_arrow_down</mat-icon
+        >
+      </mat-datepicker-toggle>
+    </mat-form-field>
+  </div>
+
+  <div class="row my-3 gap-4 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      matStepperNext
+      class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+      {{ "next" | translate }}
+    </button>
+  </div>
+</div>
