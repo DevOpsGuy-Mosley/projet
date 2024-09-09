@@ -44,6 +44,11 @@ const routes: Routes = [
         path: "quote-getquote-apa",
         component: QuoteGetquoteApaStepperComponent,
       },
+      {
+        path: "quote-getquote-voyage",
+        loadChildren: () =>
+          import("./az-voyage/az-voyage.module").then((m) => m.AzVoyageModule),
+      },
     ],
   },
 ];

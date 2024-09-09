@@ -1,0 +1,87 @@
+import { TranslationService } from "&app/@core/utils";
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { CountryModel } from "&app/agent-modules/models";
+import { CountriesService } from "&app/agent-modules/services/countries.service";
+import { Component, OnInit, ViewChild } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatStepper } from "@angular/material/stepper";
+import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+
+@Component({
+  selector: "app-az-voyage",
+  templateUrl: "./az-voyage.component.html",
+  styleUrls: ["./az-voyage.component.scss"],
+})
+export class AzVoyageComponent implements OnInit {
+  @ViewChild("stepper") myStepper: MatStepper;
+  quoteVoyageForms: FormGroup;
+
+  customer: CustomerInfos;
+  countries: CountryModel[] = [];
+  lang = "";
+
+  constructor(
+    private fb: FormBuilder,
+    private translationService: TranslationService,
+    private countriesService: CountriesService,
+    private customerShareService: CustomerShareService,
+    private _dialogService: DialogService,
+  ) {
+    this.handleQuoteVoyageForms();
+  }
+
+  ngOnInit(): void {
+    this.translationService.handleTranslation();
+    this.handleQuoteVoyageForms();
+    this.getCountries();
+    this.lang = localStorage.getItem("lang") || "fr";
+    this.getCustomerSubscript();
+  }
+
+  getCountries() {
+    this.countriesService.getCountriesByStore().subscribe((counties) => {
+      this.countries = counties;
+    });
+  }
+
+  getCustomerSubscript() {
+    this.customerShareService.getCustomer().subscribe((currentCustomer) => {
+      this.customer = currentCustomer;
+      this.onQuoteCreating();
+    });
+  }
+
+  onQuoteCreating() {
+    if (this.customer.emailID === "") {
+      this._dialogService.showDialog(QuoteCreatingConditionsDialogComponent);
+    }
+  }
+
+  handleQuoteVoyageForms() {
+    this.quoteVoyageForms = this.fb.group({
+      customerEtudesForms: this.fb.group({
+        firstName: ["", Validators.required],
+        lastName: ["", Validators.required],
+        emailID: ["", [Validators.required, Validators.email]],
+        phoneNumber: ["", Validators.required],
+      }),
+
+      vayageSubscriptionForms: this.fb.group({
+        eturnDate: ["", Validators.required],
+        departureDate: ["", Validators.required],
+        dateOfBirth: ["", Validators.required],
+        travelDestination: ["", Validators.required],
+      }),
+      quoteVoyageViewFroms: this.fb.group({
+        productFormControl: [""],
+        premiumFormControl: [""],
+        deathFormControl: [""],
+        disabilityFormControl: [""],
+        medicalFormControl: [""],
+        effdateFormControl: [""],
+        enddateFormControl: [""],
+      }),
+    });
+  }
+}

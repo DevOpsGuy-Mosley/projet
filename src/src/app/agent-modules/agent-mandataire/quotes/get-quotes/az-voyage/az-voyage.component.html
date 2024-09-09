@@ -1,0 +1,35 @@
+<div data-testId="az-assur-voyage-page" class="az-assur-voyage mt-5">
+  <form
+    class="qoute-apa-form-container"
+    id="regForm"
+    [formGroup]="quoteVoyageForms">
+    <mat-horizontal-stepper class="mat-horizontal-stepper" linear #stepper>
+      <mat-step
+        id="custor-stepper"
+        formGroupName="customerEtudesForms"
+        [stepControl]="quoteVoyageForms.get('customerEtudesForms')!"
+        label="{{ 'custor_stepper' | translate }}">
+        <app-quote-customer-stepper
+          [quoteEtudeForm]="quoteVoyageForms"
+          [customer]="customer"></app-quote-customer-stepper>
+      </mat-step>
+
+      <mat-step
+        formGroupName="vayageSubscriptionForms"
+        [stepControl]="quoteVoyageForms.get('vayageSubscriptionForms')!"
+        label="{{ 'Sub_modl' | translate }}">
+        <app-az-voyage-forms
+          [countries]="countries"
+          [quoteVoyageForms]="quoteVoyageForms"></app-az-voyage-forms>
+      </mat-step>
+
+      <mat-step
+        label="{{ 'view_quot' | translate }}"
+        [stepControl]="quoteVoyageForms.get('quoteVoyageViewFroms')!"
+        formGroupName="quoteVoyageViewFroms">
+        <app-az-voyage-views
+          [quoteVoyageForms]="quoteVoyageForms"></app-az-voyage-views>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
+</div>
