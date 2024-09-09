@@ -44,9 +44,9 @@
             class="list_style"
             [value]="lead"
             *ngFor="let lead of leadDetailslist; trackBy: trackByList">
-            <span>{{ lead.firstName }}</span>
-            <span>{{ lead.lastName }}</span>
-            <span>{{ lead.emailID }}</span>
+            <span> {{ lead.firstName }} </span>
+            <span> {{ lead.lastName }} </span>
+            <span> {{ lead.emailID }} </span>
           </mat-option>
         </ng-template>
 
@@ -80,9 +80,11 @@
         <mat-option
           class="list_style"
           [value]="leadList"
-          *ngFor="let leadList of leadDetailslist; trackBy: trackByList"
-          >{{ leadList.emailID }}</mat-option
-        >
+          *ngFor="let leadList of leadDetailslist; trackBy: trackByList">
+          <span> {{ leadList.firstName }} </span>
+          <span> {{ leadList.lastName }} </span>
+          <span> {{ leadList.emailID }} </span>
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
