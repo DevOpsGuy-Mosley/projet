@@ -1,0 +1,52 @@
+.az-vayage-view {
+  .az-voyage-content {
+    font-family: "AllianzNeo-Light";
+    font-weight: 700;
+    font-size: 16px;
+
+    h4 {
+      font-weight: 700;
+      font-size: 24px;
+      font-family: "AllianzNeo-Bold";
+    }
+    .dates-content {
+      .col-md-3 {
+        span {
+          color: #017d8c;
+        }
+      }
+    }
+    .row {
+      .totl-premium-pay-count {
+        color: #417505;
+      }
+    }
+
+    .garantie-incluses {
+      ul {
+        list-style-type: none;
+        color: #017d8c;
+      }
+      ul li::before {
+        content: "– ";
+        margin-right: 10px;
+      }
+    }
+    .guaranteesincluded-ceiling {
+      .row {
+        .guaranteesincluded-ceiling-count {
+          color: #417505;
+        }
+      }
+    }
+    .guaranteesincluded-ceiling,
+    .garantie-incluses {
+      .title {
+        font-weight: 700;
+        font-size: 20px;
+        font-family: "AllianzNeo-Bold";
+        margin-bottom: 1em;
+      }
+    }
+  }
+}
