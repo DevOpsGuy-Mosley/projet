@@ -1347,5 +1347,6 @@
   "departureDate_warning_message": "Date de depart est obligatoire",
   "minDate_warning_message": "Veuillez saisir la date superieur ou égale à la date du jour",
   "validity_period": "Période de validité",
-  "guaranteesincluded_maximum": "Plafond de Garantiesincluses"
+  "guaranteesincluded_maximum": "Plafond de Garantiesincluses",
+  "subscriptionAzVayage": "Az Assurance Vayage"
 }

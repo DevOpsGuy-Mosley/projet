@@ -69,6 +69,7 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
 import { MatChipsModule } from "@angular/material/chips";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { SharedModule } from "&app/@shares/share.module";
+import { SubscriptionVoyageModule } from "./subscription-voyage/subscription-voyage.module";
 @NgModule({
   declarations: [
     ManageQuotesComponent,
@@ -138,6 +139,7 @@ import { SharedModule } from "&app/@shares/share.module";
     MatChipsModule,
     MatTableModule,
     SharedModule,
+    // SubscriptionVoyageModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -146,6 +148,8 @@ import { SharedModule } from "&app/@shares/share.module";
       },
     }),
   ],
+
+  exports: [QuoteMngquoteBuyAgentinfoComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 
   providers: [

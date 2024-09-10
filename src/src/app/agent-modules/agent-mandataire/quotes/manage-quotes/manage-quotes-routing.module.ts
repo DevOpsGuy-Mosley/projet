@@ -153,6 +153,13 @@ const routes: Routes = [
           },
         ],
       },
+      {
+        path: "subscriptionAzVayage/:quoteId",
+        loadChildren: () =>
+          import("./subscription-voyage/subscription-voyage.module").then(
+            (m) => m.SubscriptionVoyageModule,
+          ),
+      },
     ],
   },
 ];

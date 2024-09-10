@@ -1355,5 +1355,6 @@
   "departureDate_warning_message": "Departure date is required",
   "minDate_warning_message": "Please enter the date greater than or equal to today's date",
   "validity_period": "Validity period",
-  "guaranteesincluded_maximum": "Guaranteesincluded maximum"
+  "guaranteesincluded_maximum": "Guaranteesincluded maximum",
+  "subscriptionAzVayage": "Az Assurance Vayage"
 }
