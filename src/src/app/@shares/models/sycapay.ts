@@ -131,6 +131,20 @@ export interface StartPaymentResp {
   url: string;
   transactionID: string;
   orderId: string;
+  purchaseinfo: string;
+  code: number;
+  message: string;
+  paiementID: string;
+  mobile: string;
+  amount: string;
+  provider: string;
+  timestampp: string;
+  status: string;
+  montant: string;
+  contact: string;
+  token: string;
+  reference: string;
+  operator: string;
 }
 
 export interface ChapChapContratNumberDto {

@@ -4,7 +4,10 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 
 import { Subject, Subscription, interval } from "rxjs";
 
-import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
+import {
+  StartMobilePaymentDto,
+  StartPaymentResp,
+} from "&app/@shares/models/sycapay";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { Errors } from "../../../models/commonDS";
 import {
@@ -27,7 +30,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 })
 export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
-  emailAllianz = "azci-crc@this.emailAllianz.com";
+  emailAllianz = "saci-relationclient@sanlamallianz.com";
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -74,6 +77,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isFileGenerationFailed = false;
   paymentInProgress = false;
   isOrangeStartPayment = false;
+  invalidOTP = false;
   contractNumber: number;
   totalMont: number;
   montant: number;
@@ -187,25 +191,35 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.isStartMobileSubmited = true;
     this.basicLoaderService.handleBundleLoading(true);
     this.quoteBuyService.startMobilePayment(this.newData).subscribe({
-      next: (data: { url: string; transactionID: string; orderId: string }) => {
+      next: (data: StartPaymentResp) => {
         this.isStartMobilePaymentSucess = true;
         this.isStartMobileSubmited = false;
         this.paymentInProgress = true;
         this.isOrangePaymentformSubmited = false;
 
-        if (this.isWave) {
-          this.waveScannerUrl = data.url;
-        }
-
         const referenceData = { paymentRef: data.transactionID };
-
-        this.contratNumberLife.paymentRef = data.transactionID;
 
         this.basicLoaderService.handleBundleLoading(false);
 
-        this.paymentDeadlines(this.estimatedTime, this.endTime);
+        if (this.isOrange) {
+          if (data.message === "CODE OTP INCORRECT") {
+            this.invalidOTP = true;
+            this.isOrangeStartPayment = false;
+          } else {
+            this.invalidOTP = false;
+            this.getCheckPaymentStatus(referenceData);
+          }
+        } else {
+          if (this.isWave) {
+            this.waveScannerUrl = data.url;
+          }
 
-        this.getCheckPaymentStatus(referenceData);
+          this.paymentDeadlines(this.estimatedTime, this.endTime);
+
+          this.contratNumberLife.paymentRef = data.transactionID;
+
+          this.getCheckPaymentStatus(referenceData);
+        }
       },
       error: () => {
         this.basicLoaderService.handleBundleLoading(false);

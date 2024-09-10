@@ -61,7 +61,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   };
 
   isStartOrangePayment = false;
-
+  invalidOTP = false;
   startPaymentData: StartMobilePaymentDto;
   timeoutId: any;
   contractNumber: number;
@@ -87,7 +87,7 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   estimatedTime = 1000;
   endTime = 80000;
-  threeMinutsToMillisecond = 180000;
+  twentySecondsToMillisecond = 20000;
   oneMinutsThirtythree = 80000;
   agentDetails: UserModule;
 
@@ -195,16 +195,24 @@ export class PaymentProcessModalesComponent implements OnInit {
       next: (data: StartPaymentResp) => {
         this.isStartMobilePaymentSucess = true;
         this.isPaymentFailed = false;
-        if (!this.isOrange) {
-          this.handleEstimatedTime();
-        }
-        if (this.isWave) {
-          this.waveScannerUrl = data.url;
-        }
         const referenceData = { paymentRef: data.transactionID };
+        if (this.isOrange) {
+          if (data.message === "CODE OTP INCORRECT") {
+            this.invalidOTP = true;
+            this.isStartOrangePayment = false;
+          } else {
+            this.invalidOTP = false;
+            this.getCheckPaymentStatus(referenceData);
+          }
+        } else {
+          this.handleEstimatedTime();
+          if (this.isWave) {
+            this.waveScannerUrl = data.url;
+          }
 
-        this.getChapChapContratNumber.paymentRef = data.transactionID;
-        this.getCheckPaymentStatus(referenceData);
+          this.getChapChapContratNumber.paymentRef = data.transactionID;
+          this.getCheckPaymentStatus(referenceData);
+        }
       },
       error: () => {
         this.isPaymentFailed = true;
@@ -340,11 +348,11 @@ export class PaymentProcessModalesComponent implements OnInit {
         .subscribe({
           next: (response) => {
             if (response.code === 0) {
-              this.basicLoaderService.handleBundleLoading(false);
               this.isCheckChapChapPaymentStatusSucces = true;
               this.isCheckChapChapPaymentStatusFailed = false;
               this.startCommitionMobilePaymentResp = response;
               this.chapChapIntervalSubscription.unsubscribe();
+              this.basicLoaderService.handleBundleLoading(false);
               return;
             }
           },
@@ -360,7 +368,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       if (!this.isCheckChapChapPaymentStatusSucces) {
         this.isCheckChapChapPaymentStatusTimeout = true;
       }
-    }, this.threeMinutsToMillisecond);
+    }, this.twentySecondsToMillisecond);
   }
 
   isTimeRemaining() {

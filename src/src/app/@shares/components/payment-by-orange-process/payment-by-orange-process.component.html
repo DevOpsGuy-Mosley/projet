@@ -21,6 +21,13 @@
             ngModel
             required />
         </mat-form-field>
+        <div
+          *ngIf="isInvalidOTP"
+          class="d-flex justify-content-start invalid-otp"
+          role="alert">
+          {{ "invalid_otp_message" | translate }}
+        </div>
+
         <div class="row m-0 gap-5 justify-content-end button-container">
           <button
             mat-flat-button

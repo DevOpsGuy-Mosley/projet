@@ -168,6 +168,7 @@
       class="orange-page">
       <app-payment-by-orange-process
         (sendStartPayment)="onStartOrangePayment($event)"
+        [invalidOTP]="invalidOTP"
         [isSubmited]="isOrangeStartPayment"
         (goBackEvent)="
           onGoBackToPaymentsouscriptionForms()

@@ -10,6 +10,8 @@
 
     <div *ngIf="isOrange">
       <app-payment-by-orange-process
+        [invalidOTP]="invalidOTP"
+        [isSubmited]="isStartOrangePayment"
         (sendStartPayment)="onStartOrangePayment($event)"
         (goBackEvent)="goBack()"></app-payment-by-orange-process>
     </div>

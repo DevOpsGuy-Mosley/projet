@@ -57,10 +57,10 @@ export class DlgCommonPaymentStatusComponent implements OnInit {
     ) {
       if (this.getSycapaycontentReq.subscriptionProductType === 0) {
         this.message =
-          "Merci d’avoir choisi Allianz. Vous pourrez accéder aux détails de votre Police d’Assurance dans la section « Mes Contrats ».";
+          "Merci d’avoir choisi SanlamAllianz. Vous pourrez accéder aux détails de votre Police d’Assurance dans la section « Mes Contrats ».";
       } else {
         this.message =
-          "Merci d’avoir choisi Allianz. Vous serez très rapidement contacté par notre Centre de Relation Client pour la livraison de votre attestation.Vous pourrez accéder aux détails de votre Police d’Assurance dans la section « Mes Contrats ».";
+          "Merci d’avoir choisi SanlamAllianz. Vous serez très rapidement contacté par notre Centre de Relation Client pour la livraison de votre attestation.Vous pourrez accéder aux détails de votre Police d’Assurance dans la section « Mes Contrats ».";
       }
     }
 
