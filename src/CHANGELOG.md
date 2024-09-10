@@ -16,48 +16,42 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.17.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.2...v1.17.3) (2024-08-30)
 
-
 ### Bug Fixes
 
-* **customer:** added customer anomale ([8e3fa5e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8e3fa5e3e8743f1d6c224e8b2a9fc34a35509511))
-* **pament-view:** fixing payment view anomalies ([b770a94](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b770a9440d9542af63c7cee3bfb77c38fe0bffa0))
+- **customer:** added customer anomale ([8e3fa5e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8e3fa5e3e8743f1d6c224e8b2a9fc34a35509511))
+- **pament-view:** fixing payment view anomalies ([b770a94](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b770a9440d9542af63c7cee3bfb77c38fe0bffa0))
 
 ### [1.17.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.1...v1.17.2) (2024-08-12)
 
-
 ### Bug Fixes
 
-* **customer:** added customer anomale ([05a9023](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/05a9023027fbdcc2834547e49f35cb8deaebd4b0))
+- **customer:** added customer anomale ([05a9023](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/05a9023027fbdcc2834547e49f35cb8deaebd4b0))
 
 ### [1.17.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.0...v1.17.1) (2024-08-12)
 
 ## [1.17.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.16.1...v1.17.0) (2024-08-12)
 
-
 ### Features
 
-* **chap-chap:** policies liste integration ([663cb1a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/663cb1ae0c68a9b72a1974c06232dd7600afc28a))
-
+- **chap-chap:** policies liste integration ([663cb1a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/663cb1ae0c68a9b72a1974c06232dd7600afc28a))
 
 ### Bug Fixes
 
-* **payment:** orange payment subscription ([ed44a88](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ed44a885b46a25a0c2aa0d0d052b20cc19795a86))
+- **payment:** orange payment subscription ([ed44a88](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ed44a885b46a25a0c2aa0d0d052b20cc19795a86))
 
 ### [1.16.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.16.0...v1.16.1) (2024-08-09)
 
 ## [1.16.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.15.3...v1.16.0) (2024-08-09)
 
-
 ### Features
 
-* **config:** date format slash todash implemetation ([a9bf902](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a9bf9022264fdb7f29bfd7867b80950b370f6751))
-* **customer:** update customer refactoring ([769ec91](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/769ec9147f00d205480c7d32b73be49f976a9870))
-
+- **config:** date format slash todash implemetation ([a9bf902](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a9bf9022264fdb7f29bfd7867b80950b370f6751))
+- **customer:** update customer refactoring ([769ec91](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/769ec9147f00d205480c7d32b73be49f976a9870))
 
 ### Bug Fixes
 
-* **error400:** fixing error page redirection ([f751eab](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f751eab60ff808ef338918cbdc0aa7383c745d42))
-* **payment:** fixing payment anomalie ([139edee](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/139edee2f8cd4ff71bf4aa14a3e792e4c5ee66bd))
+- **error400:** fixing error page redirection ([f751eab](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f751eab60ff808ef338918cbdc0aa7383c745d42))
+- **payment:** fixing payment anomalie ([139edee](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/139edee2f8cd4ff71bf4aa14a3e792e4c5ee66bd))
 
 ### [1.15.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.15.2...v1.15.3) (2024-08-09)
 
@@ -67,39 +61,35 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.15.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.5...v1.15.0) (2024-08-08)
 
-
 ### Features
 
-* **policy-moto:** implementation policy view ([687602e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/687602ebbb8e1765299ae3b464f3722a0b956fd8))
-
+- **policy-moto:** implementation policy view ([687602e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/687602ebbb8e1765299ae3b464f3722a0b956fd8))
 
 ### Bug Fixes
 
-* **apa-subscription:** fixing subscription apa benefical added anomalie ([68b2a6b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/68b2a6bf75ac89c53f23663ecfe13483972c9ada))
-* **auto-moto:** fixing anomalie ([5c98fef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5c98fef4a59f207521cce895b4fb0d1ab8ca118b))
-* **auto-quote:** fixing check box style ([61af197](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/61af197dee523972565d9990e7f2c9cb203ec20a))
-* **build:** fixing build anomalie ([12331f9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/12331f90b1a319d25aabf212ea3949bd87db9a9d))
-* **ci:** job was no in the stages ([049c76d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/049c76d93d3cca39f27f79bc0f75349b9d21351d))
-* **policie-doc:** fixing policy doc date formate anomalie ([9191a78](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9191a78f97c30de962edfc2b639cccadc75a7ad6))
-* **policies:** fixing agent policy view anomalie ([f24a694](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f24a6941c179d0ad0d18dc02712b89c9b6438d77))
-* **subscrition:** fixing anomalie ([0aa1808](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0aa18086af5b8e84cdc3ca69ca3f03807218301f))
-* **table-header:** fixing table header color ([b0c00eb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b0c00eb1b0c3a34e2c28864c3edbf2ddd68238e2))
-* **tables:** fixing over flow -x anomalie ([fb5d047](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fb5d0476188ef88c1a76330a90460e6c0366ad83))
+- **apa-subscription:** fixing subscription apa benefical added anomalie ([68b2a6b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/68b2a6bf75ac89c53f23663ecfe13483972c9ada))
+- **auto-moto:** fixing anomalie ([5c98fef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5c98fef4a59f207521cce895b4fb0d1ab8ca118b))
+- **auto-quote:** fixing check box style ([61af197](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/61af197dee523972565d9990e7f2c9cb203ec20a))
+- **build:** fixing build anomalie ([12331f9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/12331f90b1a319d25aabf212ea3949bd87db9a9d))
+- **ci:** job was no in the stages ([049c76d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/049c76d93d3cca39f27f79bc0f75349b9d21351d))
+- **policie-doc:** fixing policy doc date formate anomalie ([9191a78](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9191a78f97c30de962edfc2b639cccadc75a7ad6))
+- **policies:** fixing agent policy view anomalie ([f24a694](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f24a6941c179d0ad0d18dc02712b89c9b6438d77))
+- **subscrition:** fixing anomalie ([0aa1808](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0aa18086af5b8e84cdc3ca69ca3f03807218301f))
+- **table-header:** fixing table header color ([b0c00eb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b0c00eb1b0c3a34e2c28864c3edbf2ddd68238e2))
+- **tables:** fixing over flow -x anomalie ([fb5d047](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fb5d0476188ef88c1a76330a90460e6c0366ad83))
 
 ### [1.14.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.9...v1.14.10) (2024-08-05)
 
-
 ### Bug Fixes
 
-* **table-header:** fixing table header color ([e2781af](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e2781aff7d39fce7ef2bb86698e447ac3d23670b))
+- **table-header:** fixing table header color ([e2781af](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e2781aff7d39fce7ef2bb86698e447ac3d23670b))
 
 ### [1.14.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.8...v1.14.9) (2024-08-02)
 
-
 ### Bug Fixes
 
-* **auto-moto:** fixing anomalie ([9ae16e8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ae16e8339c5c2334c8a63066bf04697a843c563))
-* **subscrition:** fixing anomalie ([363389a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/363389ae2d8df9fd6c49c24e008e3997f4b1a570))
+- **auto-moto:** fixing anomalie ([9ae16e8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ae16e8339c5c2334c8a63066bf04697a843c563))
+- **subscrition:** fixing anomalie ([363389a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/363389ae2d8df9fd6c49c24e008e3997f4b1a570))
 
 ### [1.14.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.7...v1.14.8) (2024-08-02)
 
@@ -109,99 +99,88 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.14.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.4...v1.14.5) (2024-07-26)
 
-
 ### Bug Fixes
 
-* **apa-subscription:** fixing subscription apa benefical added anomalie ([15b9f78](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/15b9f7852f2647c54a1c125a1e19dc84b128de57))
-* **auto-quote:** fixing check box style ([ca0e0d4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ca0e0d4629604661dc82aa3d2506e380608dc93c))
+- **apa-subscription:** fixing subscription apa benefical added anomalie ([15b9f78](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/15b9f7852f2647c54a1c125a1e19dc84b128de57))
+- **auto-quote:** fixing check box style ([ca0e0d4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ca0e0d4629604661dc82aa3d2506e380608dc93c))
 
 ### [1.14.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.3...v1.14.4) (2024-07-26)
 
 ### [1.14.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.0...v1.14.3) (2024-07-26)
 
-
 ### Bug Fixes
 
-* **build:** fixing build anomalie ([00a021a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/00a021aac89a4f3fbf353f082ed6aa941f136e9a))
-* **policie-doc:** fixing policy doc date formate anomalie ([7c47a96](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c47a962a46376521c8942dce359461d5a4a11fa))
-* **tables:** fixing over flow -x anomalie ([d0cba50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d0cba50ab91c491b5edac059a80cedbd61ff5898))
+- **build:** fixing build anomalie ([00a021a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/00a021aac89a4f3fbf353f082ed6aa941f136e9a))
+- **policie-doc:** fixing policy doc date formate anomalie ([7c47a96](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c47a962a46376521c8942dce359461d5a4a11fa))
+- **tables:** fixing over flow -x anomalie ([d0cba50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d0cba50ab91c491b5edac059a80cedbd61ff5898))
 
 ### [1.14.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.0...v1.14.2) (2024-07-26)
 
-
 ### Bug Fixes
 
-* **build:** fixing build anomalie ([00a021a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/00a021aac89a4f3fbf353f082ed6aa941f136e9a))
-* **policie-doc:** fixing policy doc date formate anomalie ([7c47a96](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c47a962a46376521c8942dce359461d5a4a11fa))
-* **tables:** fixing over flow -x anomalie ([d0cba50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d0cba50ab91c491b5edac059a80cedbd61ff5898))
+- **build:** fixing build anomalie ([00a021a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/00a021aac89a4f3fbf353f082ed6aa941f136e9a))
+- **policie-doc:** fixing policy doc date formate anomalie ([7c47a96](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c47a962a46376521c8942dce359461d5a4a11fa))
+- **tables:** fixing over flow -x anomalie ([d0cba50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d0cba50ab91c491b5edac059a80cedbd61ff5898))
 
 ### [1.14.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.14.0...v1.14.1) (2024-07-26)
 
-
 ### Bug Fixes
 
-* **build:** fixing build anomalie ([00a021a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/00a021aac89a4f3fbf353f082ed6aa941f136e9a))
-* **policie-doc:** fixing policy doc date formate anomalie ([7c47a96](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c47a962a46376521c8942dce359461d5a4a11fa))
-* **tables:** fixing over flow -x anomalie ([d0cba50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d0cba50ab91c491b5edac059a80cedbd61ff5898))
+- **build:** fixing build anomalie ([00a021a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/00a021aac89a4f3fbf353f082ed6aa941f136e9a))
+- **policie-doc:** fixing policy doc date formate anomalie ([7c47a96](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c47a962a46376521c8942dce359461d5a4a11fa))
+- **tables:** fixing over flow -x anomalie ([d0cba50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d0cba50ab91c491b5edac059a80cedbd61ff5898))
 
 ## [1.14.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.13.3...v1.14.0) (2024-07-17)
 
-
 ### Features
 
-* **card-config:** dynamic cards implementation ([3113e3c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3113e3cfab43b8e8d4b67718a9e3839e14b6a054))
-* **payment:** added real payment value ([7723499](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/772349914850298e7a2e8b422e7ed2206176955c))
-* **table-config:** overview table implamentation ([3db8c28](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3db8c28745311dc1cc78dad3fbf614431bba9aba))
-* **table-config:** overview table implamentation ([c8b9fb1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c8b9fb12c7c9cf1cd6dbc69e1beea9d41699b415))
-* **table-config:** overview table implamentation ([a96e619](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a96e619c8a591b88d22256a45a8feab6e295c7e1))
-* **table-config:** table customer implementation ([fee50b6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fee50b626ca4f733e8a7c76ae5ba020ebb6785d5))
+- **card-config:** dynamic cards implementation ([3113e3c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3113e3cfab43b8e8d4b67718a9e3839e14b6a054))
+- **payment:** added real payment value ([7723499](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/772349914850298e7a2e8b422e7ed2206176955c))
+- **table-config:** overview table implamentation ([3db8c28](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3db8c28745311dc1cc78dad3fbf614431bba9aba))
+- **table-config:** overview table implamentation ([c8b9fb1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c8b9fb12c7c9cf1cd6dbc69e1beea9d41699b415))
+- **table-config:** overview table implamentation ([a96e619](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a96e619c8a591b88d22256a45a8feab6e295c7e1))
+- **table-config:** table customer implementation ([fee50b6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fee50b626ca4f733e8a7c76ae5ba020ebb6785d5))
 
 ### [1.13.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.13.2...v1.13.3) (2024-07-12)
 
-
 ### Bug Fixes
 
-* **chap-chap:** fixing payment view ([1dc0255](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1dc02555390d9a25b5f038ad604cdfc86fedfd4e))
-* **chap-chap:** fixing retrocommission payment process ([55dc85b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/55dc85b676746f8f3c68c520c4ddac908b418b16))
+- **chap-chap:** fixing payment view ([1dc0255](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1dc02555390d9a25b5f038ad604cdfc86fedfd4e))
+- **chap-chap:** fixing retrocommission payment process ([55dc85b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/55dc85b676746f8f3c68c520c4ddac908b418b16))
 
 ### [1.13.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.13.1...v1.13.2) (2024-07-12)
 
 ### [1.13.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.13.0...v1.13.1) (2024-07-12)
 
-
 ### Bug Fixes
 
-* **chap-chap:** fixing payment view ([75ccd47](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/75ccd47692d6939d3ca84b98cb67d7106b11ed6a))
+- **chap-chap:** fixing payment view ([75ccd47](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/75ccd47692d6939d3ca84b98cb67d7106b11ed6a))
 
 ## [1.13.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.10.0...v1.13.0) (2024-07-12)
 
-
 ### Features
 
-* **chap-chap:** retrocommission integration ([fe9eeef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe9eeef17b44194bbca194e2ad15625fd34fe5f8))
-
+- **chap-chap:** retrocommission integration ([fe9eeef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe9eeef17b44194bbca194e2ad15625fd34fe5f8))
 
 ### Bug Fixes
 
-* **chap-chap:** fixing payement resposible ([514d544](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/514d54491ec9500f4d1a8efb4e40f599f57559e4))
-* **chap-chap:** fixing payment view ([331221f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/331221f3c8db1a8f421be7bc09fb125c57cd7532))
-* **chap-chap:** fixing payment view ([e07ad33](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e07ad33e1e18928982d153fba9369f48adb2d440))
-* **chap-chap:** fixing payment view ([f9aa35c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f9aa35c2ecf686f4cd16ed175590ca98066ef877))
-* **hearder:** fixing header resposible ([1ba44a0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1ba44a05037572738b684e08fe5631ad5e6c5e67))
+- **chap-chap:** fixing payement resposible ([514d544](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/514d54491ec9500f4d1a8efb4e40f599f57559e4))
+- **chap-chap:** fixing payment view ([331221f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/331221f3c8db1a8f421be7bc09fb125c57cd7532))
+- **chap-chap:** fixing payment view ([e07ad33](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e07ad33e1e18928982d153fba9369f48adb2d440))
+- **chap-chap:** fixing payment view ([f9aa35c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f9aa35c2ecf686f4cd16ed175590ca98066ef877))
+- **hearder:** fixing header resposible ([1ba44a0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1ba44a05037572738b684e08fe5631ad5e6c5e67))
 
 ## [1.12.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.10.0...v1.12.0) (2024-07-11)
 
-
 ### Features
 
-* **chap-chap:** retrocommission integration ([fe9eeef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe9eeef17b44194bbca194e2ad15625fd34fe5f8))
-
+- **chap-chap:** retrocommission integration ([fe9eeef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe9eeef17b44194bbca194e2ad15625fd34fe5f8))
 
 ### Bug Fixes
 
-* **chap-chap:** fixing payement resposible ([514d544](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/514d54491ec9500f4d1a8efb4e40f599f57559e4))
-* **chap-chap:** fixing payment view ([f9aa35c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f9aa35c2ecf686f4cd16ed175590ca98066ef877))
-* **hearder:** fixing header resposible ([1ba44a0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1ba44a05037572738b684e08fe5631ad5e6c5e67))
+- **chap-chap:** fixing payement resposible ([514d544](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/514d54491ec9500f4d1a8efb4e40f599f57559e4))
+- **chap-chap:** fixing payment view ([f9aa35c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f9aa35c2ecf686f4cd16ed175590ca98066ef877))
+- **hearder:** fixing header resposible ([1ba44a0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1ba44a05037572738b684e08fe5631ad5e6c5e67))
 
 ### [1.11.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.11.2...v1.11.3) (2024-07-11)
 
@@ -209,74 +188,66 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.11.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.3...v1.11.0) (2024-07-10)
 
-
 ### Features
 
-* **chap-chap-payment:** retrocommission design implementation ([3e9671a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e9671a132fd30d6c8c0f9a6897fc6478c240688))
-* **chap-chap:** retrocommission integration ([fc4ff6b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fc4ff6b6659a96c433f8f3eb4ed308f1858c4c56))
-* **chap-chap:** retrocommission integration ([40218f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40218f857812437cfc4cf0b3049fb24037f51b68))
-* **mandatair-rolr:** agent mandatair addition permission implementation ([abefc5f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/abefc5fdc3a183b8b0cee9d9b5427b5e4805a02f))
-
+- **chap-chap-payment:** retrocommission design implementation ([3e9671a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e9671a132fd30d6c8c0f9a6897fc6478c240688))
+- **chap-chap:** retrocommission integration ([fc4ff6b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fc4ff6b6659a96c433f8f3eb4ed308f1858c4c56))
+- **chap-chap:** retrocommission integration ([40218f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40218f857812437cfc4cf0b3049fb24037f51b68))
+- **mandatair-rolr:** agent mandatair addition permission implementation ([abefc5f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/abefc5fdc3a183b8b0cee9d9b5427b5e4805a02f))
 
 ### Bug Fixes
 
-* **chap-chap:** fixing payement resposible ([526ebc6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/526ebc61e97f3a2d6441a8ac577cbaf202cbcde8))
-* **faq-name-list:** fixing faq name list anomalie ([c509f5d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c509f5dc2f6f5abb008f266a1f3a20191db3c94f))
-* **hearder:** fixing header resposible ([9ec919e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ec919e37b02d95497b25ff662784a941a3c3aa3))
-* **mandatair:** module mandataire ([ad09a50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ad09a50d628151bd387345572c500ecd1266bd65))
-* **quotes-subscription:** fixing order quotes subscription list ([ba6d033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba6d033a1b3f6cc3460cdbd95cab3acc8a31a5d7))
+- **chap-chap:** fixing payement resposible ([526ebc6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/526ebc61e97f3a2d6441a8ac577cbaf202cbcde8))
+- **faq-name-list:** fixing faq name list anomalie ([c509f5d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c509f5dc2f6f5abb008f266a1f3a20191db3c94f))
+- **hearder:** fixing header resposible ([9ec919e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ec919e37b02d95497b25ff662784a941a3c3aa3))
+- **mandatair:** module mandataire ([ad09a50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ad09a50d628151bd387345572c500ecd1266bd65))
+- **quotes-subscription:** fixing order quotes subscription list ([ba6d033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba6d033a1b3f6cc3460cdbd95cab3acc8a31a5d7))
 
 ## [1.10.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.3...v1.10.0) (2024-07-10)
 
-
 ### Features
 
-* **chap-chap-payment:** retrocommission design implementation ([3e9671a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e9671a132fd30d6c8c0f9a6897fc6478c240688))
-* **chap-chap:** retrocommission integration ([40218f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40218f857812437cfc4cf0b3049fb24037f51b68))
-* **mandatair-rolr:** agent mandatair addition permission implementation ([abefc5f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/abefc5fdc3a183b8b0cee9d9b5427b5e4805a02f))
-
+- **chap-chap-payment:** retrocommission design implementation ([3e9671a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e9671a132fd30d6c8c0f9a6897fc6478c240688))
+- **chap-chap:** retrocommission integration ([40218f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40218f857812437cfc4cf0b3049fb24037f51b68))
+- **mandatair-rolr:** agent mandatair addition permission implementation ([abefc5f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/abefc5fdc3a183b8b0cee9d9b5427b5e4805a02f))
 
 ### Bug Fixes
 
-* **faq-name-list:** fixing faq name list anomalie ([c509f5d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c509f5dc2f6f5abb008f266a1f3a20191db3c94f))
-* **mandatair:** module mandataire ([ad09a50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ad09a50d628151bd387345572c500ecd1266bd65))
-* **quotes-subscription:** fixing order quotes subscription list ([ba6d033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba6d033a1b3f6cc3460cdbd95cab3acc8a31a5d7))
+- **faq-name-list:** fixing faq name list anomalie ([c509f5d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c509f5dc2f6f5abb008f266a1f3a20191db3c94f))
+- **mandatair:** module mandataire ([ad09a50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ad09a50d628151bd387345572c500ecd1266bd65))
+- **quotes-subscription:** fixing order quotes subscription list ([ba6d033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba6d033a1b3f6cc3460cdbd95cab3acc8a31a5d7))
 
 ## [1.9.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.3...v1.9.0) (2024-07-08)
 
-
 ### Features
 
-* **chap-chap-payment:** retrocommission design implementation ([3e9671a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e9671a132fd30d6c8c0f9a6897fc6478c240688))
-
+- **chap-chap-payment:** retrocommission design implementation ([3e9671a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e9671a132fd30d6c8c0f9a6897fc6478c240688))
 
 ### Bug Fixes
 
-* **faq-name-list:** fixing faq name list anomalie ([c509f5d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c509f5dc2f6f5abb008f266a1f3a20191db3c94f))
-* **quotes-subscription:** fixing order quotes subscription list ([ba6d033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba6d033a1b3f6cc3460cdbd95cab3acc8a31a5d7))
+- **faq-name-list:** fixing faq name list anomalie ([c509f5d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c509f5dc2f6f5abb008f266a1f3a20191db3c94f))
+- **quotes-subscription:** fixing order quotes subscription list ([ba6d033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ba6d033a1b3f6cc3460cdbd95cab3acc8a31a5d7))
 
 ### [1.8.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.2...v1.8.3) (2024-07-04)
 
-
 ### Bug Fixes
 
-* **order-list:** fixing order list by check-box anomalie ([81c3a3a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/81c3a3a31e33a7ae74db9d2441682578cfc2777b))
-* **product-brochure:** fixing product brochure button style ([7c33fef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c33fefd92e063a110e5fb9118f1bb50a8a68f25))
-* **quote-buy-summary:** fixing quote subscription summary clear sign button style ([90c3839](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/90c38399456e4229ec94e95ebaf491edcc805ecb))
-* **status-count:** fixing margin button anomalie ([fe0ed92](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe0ed92df2d7b309b66b5fd1c37960cd3d94ec94))
-* **status-count:** fixing queries customer  anomalie ([7bd5e14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7bd5e142e34ff37aac03929ba013d162c5f0f27a))
-* **status-count:** fixing status count anomalie ([324f1f4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/324f1f4df7221cb2ad78df58a8cb6a5f68f3b65d))
-* **status-count:** fixing status count anomalie ([191cd4f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/191cd4f2c3e60d4c1d94c92fa734f69cb41e26f1))
+- **order-list:** fixing order list by check-box anomalie ([81c3a3a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/81c3a3a31e33a7ae74db9d2441682578cfc2777b))
+- **product-brochure:** fixing product brochure button style ([7c33fef](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c33fefd92e063a110e5fb9118f1bb50a8a68f25))
+- **quote-buy-summary:** fixing quote subscription summary clear sign button style ([90c3839](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/90c38399456e4229ec94e95ebaf491edcc805ecb))
+- **status-count:** fixing margin button anomalie ([fe0ed92](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe0ed92df2d7b309b66b5fd1c37960cd3d94ec94))
+- **status-count:** fixing queries customer anomalie ([7bd5e14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7bd5e142e34ff37aac03929ba013d162c5f0f27a))
+- **status-count:** fixing status count anomalie ([324f1f4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/324f1f4df7221cb2ad78df58a8cb6a5f68f3b65d))
+- **status-count:** fixing status count anomalie ([191cd4f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/191cd4f2c3e60d4c1d94c92fa734f69cb41e26f1))
 
 ### [1.8.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.1...v1.8.2) (2024-07-03)
 
-
 ### Bug Fixes
 
-* **chap-chap-payment:** fixing chap chap payment ([876f2d5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/876f2d56935b407ee2b27ffaca63832e33ef66c3))
-* **config:** fixing app content ([69fa5a6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/69fa5a6dc7667e59e8abbe526f2510d2fbd9278d))
-* **loader:** fixing height loader ([a835e1a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a835e1ad575b9dadeac331ffb283102c02832a57))
-* **login:** fixing login resposible ([c58f753](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c58f75380cfac49763de59e9ec949532b7737889))
+- **chap-chap-payment:** fixing chap chap payment ([876f2d5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/876f2d56935b407ee2b27ffaca63832e33ef66c3))
+- **config:** fixing app content ([69fa5a6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/69fa5a6dc7667e59e8abbe526f2510d2fbd9278d))
+- **loader:** fixing height loader ([a835e1a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a835e1ad575b9dadeac331ffb283102c02832a57))
+- **login:** fixing login resposible ([c58f753](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c58f75380cfac49763de59e9ec949532b7737889))
 
 ### [1.8.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.8.0...v1.8.1) (2024-07-03)
 
@@ -497,7 +468,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Features
 
-- **az-etude:** product benefits az apa improve ([27deedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/27deedfb5422cc26a2b4d8168e3795b40341a8e6))
+- **az-etude:** product benefits Assurance Individuel Accident improve ([27deedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/27deedfb5422cc26a2b4d8168e3795b40341a8e6))
 - **az-etude:** product benefits az etude improve ([a6e7248](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a6e724806ad042cfac45a1e7054d3cc08b144467))
 - **az-etude:** product benefits az protecta improve ([218234b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/218234b4b28a54adbf989d119e16b22a98bd51fe))
 - **az-etude:** product benefits az solidas improve ([5113ec7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5113ec78647b6d2552d2c36a16bbc3e89f22d1fd))
@@ -588,7 +559,7 @@ All notable changes to this project will be documented in this file. See [standa
 - **navbar:** hide nav bar menus itmes ([42ff189](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/42ff189211addbabba4c58f6f2e3e90dcd423aaa))
 - **payment:** files generation view implementation ([9a8216d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9a8216de3f1b28195d24615be6b3d1a0dbbf4f89))
 - **payment:** fixing orange otp value to number ([96036c9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/96036c9699c087cfbc48d7ffe6347809f62822c7))
-- **simulation-apa:** Formatting Simulation for AZ APA insurance ([c9d295d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c9d295d49e798b8a682572e9f25c4d82027bcd7b)), closes [#43](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/43)
+- **simulation-apa:** Formatting Simulation for Assurance Individuel Accident insurance ([c9d295d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c9d295d49e798b8a682572e9f25c4d82027bcd7b)), closes [#43](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/43)
 - **simulation:** add loader without the validation request being completed ([b93d257](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b93d25779dd491eb0ec863a8b61e4bc14422a06d))
 - **souscription:** add loader on qoute details ([2eda4c1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2eda4c1a9f1938c0543b996c90f749a222a15e32))
 - **souscription:** fixing format mount function name ([43b5575](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/43b5575d51024527fd0a4b6b9de1248226d26eff))
@@ -596,7 +567,7 @@ All notable changes to this project will be documented in this file. See [standa
 - **souscription:** Formatting simulation for AZ Protectat insurance ([382f952](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/382f952ae024f702d92dbc47d9934ffa047ac3c5)), closes [#41](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/41)
 - **souscription:** Formatting simulation for AZ retrait insurance ([0be24f1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0be24f107ff4f54730805f4fa60f45b2114e9c81)), closes [#37](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/37)
 - **souscription:** Formatting simulation for AZ solidas insurance ([224d6ad](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/224d6adb588474ac2f1b97606a0edb9df08e208b)), closes [#39](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/39)
-- **souscription:** Formatting souscription for AZ APA insurance ([40885c9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40885c99866e36168331ac88b85804601b5e4106)), closes [#843](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/843)
+- **souscription:** Formatting souscription for Assurance Individuel Accident insurance ([40885c9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40885c99866e36168331ac88b85804601b5e4106)), closes [#843](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/843)
 - **souscription:** Formatting souscription for AZ insurance auto ([c8bbc6d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c8bbc6dc3b91ac3fe38453712569ecc6e3cfb61f)), closes [#34](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/34)
 - **souscription:** Formatting souscription for AZ Protectat insurance ([cede870](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cede87059f6339ddc94968b018c45c6c3c0f2157)), closes [#42](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/42)
 - **souscription:** Formatting souscription for AZ retrait insurance ([f60a8e8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f60a8e8458b388bc3051f6569697b7dc4e1e9f3a)), closes [#33](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/issues/33)
