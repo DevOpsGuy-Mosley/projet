@@ -289,7 +289,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   isPaymentInProgress(): boolean {
     const isFirstCondition =
       !this.isValeblePaymentStatus &&
-      !this.isCheckPaymentStatusSucess &&
+      this.isCheckPaymentStatusSucess &&
       !this.isTimeout;
 
     return isFirstCondition;
@@ -297,9 +297,8 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   isContractGeneratInProgress() {
     const isSecondCondition =
-      !this.isContractGenerated &&
-      !this.isFileGenerationFailed &&
-      !this.isTimeout;
+      !this.isContractGenerated && this.isValeblePaymentStatus;
+    !this.isFileGenerationFailed && !this.isTimeout;
     return isSecondCondition;
   }
 
