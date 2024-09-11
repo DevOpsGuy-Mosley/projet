@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.17.15](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.14...v1.17.15) (2024-09-11)
+
+
+### Bug Fixes
+
+* **chap-chap:** fixing contract list ([577c772](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/577c7721fafb43172db0c658f705c4f01fd3a8d3))
+* **policy:** display productName ([fe72b4f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe72b4f9ac23827e17d439cb390df565e41308cd))
+
 ### [1.17.14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.13...v1.17.14) (2024-09-11)
 
 ### [1.17.13](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.12...v1.17.13) (2024-09-11)
