@@ -50,6 +50,11 @@
         class="payment-in-progress p-3 d-flex justify-content-center align-items-center">
         <p>{{ "payment_in_progress" | translate }}</p>
       </div>
+      <div
+        *ngIf="isContractGeneratInProgress()"
+        class="payment-in-progress p-3 d-flex justify-content-center align-items-center">
+        <p>{{ "contrat_generation_in_progress" | translate }}</p>
+      </div>
 
       <div *ngIf="isValeblePaymentStatus" class="contrat-generation">
         <app-payment-contract-generation-view

@@ -11,7 +11,9 @@
     <div
       class="content-retrocommussion-sucess row d-flex justify-content-center">
       <div class="row">
-        <div class="col-12 col-sm-12 col-md-12">
+        <div
+          class="col-12 col-sm-12 col-md-12"
+          *ngIf="!!startCommitionMobilePaymentResp?.montant">
           <p class="d-flex align-items-center">
             <span class="title">
               {{ "retrocommission_amount" | translate }} </span
@@ -19,7 +21,9 @@
             <span> {{ startCommitionMobilePaymentResp?.montant }}</span>
           </p>
         </div>
-        <div class="col-12 col-sm-12 col-md-12">
+        <div
+          class="col-12 col-sm-12 col-md-12"
+          *ngIf="!!startCommitionMobilePaymentResp?.datetransfer">
           <p class="d-flex align-items-center">
             <span class="title"> {{ "date_transfer" | translate }} </span
             ><span class="title">:</span>
@@ -31,7 +35,9 @@
       </div>
 
       <div class="row">
-        <div class="col-12 col-sm-12 col-md-12">
+        <div
+          class="col-12 col-sm-12 col-md-12"
+          *ngIf="!!startCommitionMobilePaymentResp?.referenceid">
           <p class="d-flex align-items-center">
             <span class="title"> {{ "referenceid" | translate }} </span
             ><span class="title">:</span>
@@ -40,7 +46,9 @@
             </span>
           </p>
         </div>
-        <div class="col-12 col-sm-12 col-md-12">
+        <div
+          class="col-12 col-sm-12 col-md-12"
+          *ngIf="!!startCommitionMobilePaymentResp?.orderid">
           <p class="d-flex align-items-center">
             <span class="title"> {{ "order_id" | translate }} </span
             ><span class="title">:</span>
@@ -52,7 +60,9 @@
       </div>
 
       <div class="row">
-        <div class="col-12 col-sm-12 col-md-12">
+        <div
+          class="col-12 col-sm-12 col-md-12"
+          *ngIf="!!startCommitionMobilePaymentResp?.transactionid">
           <p class="d-flex align-items-center">
             <span class="title"> {{ "transaction_id" | translate }} </span>
             <span class="title">:</span>
