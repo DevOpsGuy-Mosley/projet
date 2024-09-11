@@ -21,6 +21,17 @@ export const COLUNMS = [
   { field: "sharee", header: "sharee", columnFilter: false },
   { field: "status", header: "status", columnFilter: false },
 ];
+export const COLUNMS_CHAP_CHAP = [
+  { field: "contractNumber", header: "pol_no", columnFilter: true },
+  { field: "fullname", header: "cust_name", columnFilter: true },
+  { field: "phone", header: "ph_no", columnFilter: true },
+  { field: "productModel", header: "products_list", columnFilter: false },
+  { field: "dateOfEffect", header: "start_date", columnFilter: true },
+  { field: "dateEndEffect", header: "expiration_date", columnFilter: false },
+  { field: "Consult_policy", header: "view_pol", columnFilter: false },
+  { field: "sharee", header: "sharee", columnFilter: false },
+  { field: "status", header: "status", columnFilter: false },
+];
 export const FILTER_FIELDS = ["fullname", "phone", "productModel"];
 export const CLICKABLE_FIELDS = ["Consult_policy", "sharee", "status"];
 export const SORT_FIELD = "id";

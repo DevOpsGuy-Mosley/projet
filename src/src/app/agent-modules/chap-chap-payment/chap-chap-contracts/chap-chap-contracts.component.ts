@@ -9,6 +9,7 @@ import {
   CARDS_DATA,
   CLICKABLE_FIELDS,
   COLUNMS,
+  COLUNMS_CHAP_CHAP,
   FILTER_FIELDS,
   SORT_FIELD,
 } from "&app/@shares/constants/policies";
@@ -54,7 +55,7 @@ export class ChapChapContractsComponent implements OnInit {
   datavisibilty = false;
 
   cardsData = CARDS_DATA;
-  colunms = COLUNMS;
+  colunms = COLUNMS_CHAP_CHAP;
   filterFields = FILTER_FIELDS;
   clickableFields = CLICKABLE_FIELDS;
   sortField = SORT_FIELD;
