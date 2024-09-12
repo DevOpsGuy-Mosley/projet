@@ -1,36 +1,38 @@
 .quote-container {
   background-color: transparent;
   font-family: "AllianzNeo-Light";
-  .mat-card {
-    .mat-card-actions {
-      display: inline-flex;
-      width: 100%;
-      justify-content: space-between;
+  .card-content {
+    .mat-card {
+      .mat-card-actions {
+        display: inline-flex;
+        width: 100%;
+        justify-content: space-between;
 
-      .btn-creat {
-        color: #017d8c;
-        font-family: "AllianzNeo-Light";
-        font-size: 14px;
-        font-weight: 600;
+        .btn-creat {
+          color: #017d8c;
+          font-family: "AllianzNeo-Light";
+          font-size: 14px;
+          font-weight: 600;
+        }
       }
-    }
-    .title {
-      font-family: "AllianzNeo-Light";
-      font-size: 16px;
-      font-weight: 600;
-      padding-left: 0.5em;
-    }
+      .title {
+        font-family: "AllianzNeo-Light";
+        font-size: 16px;
+        font-weight: 600;
+        padding-left: 0.5em;
+      }
 
-    .subtitle {
-      font-size: 12px;
-      font-family: "AllianzNeo-Light";
-      font-weight: 300;
-      padding-left: 0.5em;
-    }
+      .subtitle {
+        font-size: 12px;
+        font-family: "AllianzNeo-Light";
+        font-weight: 300;
+        padding-left: 0.5em;
+      }
 
-    @media (max-width: 575px) {
-      position: relative;
-      right: 0.8em !important;
+      @media (max-width: 575px) {
+        position: relative;
+        right: 0.8em !important;
+      }
     }
   }
 }
