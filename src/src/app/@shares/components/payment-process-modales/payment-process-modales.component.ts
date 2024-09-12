@@ -23,8 +23,8 @@ import { Subscription, interval } from "rxjs";
   styleUrls: ["./payment-process-modales.component.scss"],
 })
 export class PaymentProcessModalesComponent implements OnInit {
-  private intervalSubscription: Subscription;
-  private chapChapIntervalSubscription: Subscription;
+  intervalSubscription: Subscription;
+  chapChapIntervalSubscription: Subscription;
   private counter = 0;
 
   isOrange: boolean;
@@ -108,20 +108,22 @@ export class PaymentProcessModalesComponent implements OnInit {
 
     this.agentDetails = this.userService?.getUserInfos();
     const { formValues, numeroCotation, premiumTotalPayer } = this.data;
-    this.premiumTotalPayer = premiumTotalPayer.toString();
+    this.premiumTotalPayer = premiumTotalPayer?.toString();
     this.numeroCotation = numeroCotation;
     this.getChapChapContratNumber.numeroCotation = numeroCotation;
 
-    this.paymentNumber = formValues.paymentForms.paymentNumber;
+    this.paymentNumber = formValues?.paymentForms?.paymentNumber;
 
-    const { isOrange, isWave, isMoov, isMtn } = this.data.paymentmethodeData;
-    this.isOrange = isOrange;
-    this.isWave = isWave;
-    this.isMoov = isMoov;
-    this.isMtn = isMtn;
+    if (this.data.paymentmethodeData) {
+      const { isOrange, isWave, isMoov, isMtn } = this.data.paymentmethodeData;
+      this.isOrange = isOrange;
+      this.isWave = isWave;
+      this.isMoov = isMoov;
+      this.isMtn = isMtn;
 
-    if (!isOrange) {
-      this.startMobilePayment();
+      if (!isOrange) {
+        this.startMobilePayment();
+      }
     }
   }
 
@@ -168,8 +170,8 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   handleStartPaymentData() {
     const { formValues, response } = this.data;
-    const fullName: string = formValues.subscriptionForms.fullName;
-    this.paymentNumber = formValues.paymentForms.paymentNumber;
+    const fullName: string = formValues?.subscriptionForms?.fullName;
+    this.paymentNumber = formValues?.paymentForms?.paymentNumber;
     this.startPaymentData = {
       telephone: this.paymentNumber,
       name: fullName,
@@ -177,7 +179,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       // montant: this.premiumTotalPayer,
       montant: "100",
       currency: "XOF",
-      numcommande: response.orderID,
+      numcommande: response?.orderID ?? "",
       productType: 2,
       paymentMethodType: 0,
     };
@@ -188,7 +190,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     }
 
     if (this.isOrange) {
-      this.startPaymentData.otp = Number(this.otpOrange.otp);
+      this.startPaymentData.otp = Number(this.otpOrange?.otp);
     }
   }
 

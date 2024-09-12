@@ -293,11 +293,11 @@ export const policyMockResponse = {
 export const mockResponse: CotationMotorcycleResp = {
   amountFGA: 0,
   annexeQuotationMotorcycle: {
-    bonus: "",
-    bonusCible: "",
-    cylinder: "",
-    profession: "",
-    redComm: "",
+    bonus: "bbbbbb",
+    bonusCible: "ssss",
+    cylinder: "www",
+    profession: "eeee",
+    redComm: "rrrrr",
   },
   contributingAccessory: 0,
   cotationNumber: "",
@@ -317,5 +317,36 @@ export const mockResponse: CotationMotorcycleResp = {
 };
 
 export const mocksGarantie2roues = [
-  { acronym: "xsdd", amount: 0, guarantee: "xxx", refs: "azee" },
+  {
+    acronym: "xsdd",
+    amount: 0,
+    guarantee: "xxx",
+    refs: "azee",
+    amountFGA: 0,
+    annexeQuotationMotorcycle: {
+      bonus: "bbbbbb",
+      bonusCible: "ssss",
+      cylinder: "www",
+      profession: "eeee",
+      redComm: "rrrrr",
+    },
+    contributingAccessory: 0,
+    cotationNumber: "12254",
+    feesAccessory: 0,
+    formula: "FFFF",
+    garantie2roues: {
+      acronym: "AAA",
+      amount: 10000,
+      guarantee: "gggggg",
+      refs: "rrrrrr",
+    },
+    nombreMois: "12",
+    periodicity: "05",
+    premiumAnnualHT: 12,
+    premiumTotalPayer: 100,
+    primeRC: 0,
+    taxes: 0,
+    totalPremium: 1000,
+    typeClient: "xxxxxxx bbbb",
+  },
 ];

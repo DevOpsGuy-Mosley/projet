@@ -1,0 +1,32 @@
+export const mockStartMobilePaymentResponse = {
+  purchaseinfo: "xxxxxx",
+  code: 0,
+  message: "TRANSACTION SEND",
+  url: "waveUrl",
+  transactionID: "SPMOMO-5690240911d160635",
+  paiementID: "TVEKHCDNKUI",
+  mobile: "2250556890013",
+  orderId: "250.638616675759573053",
+  amount: "100",
+  provider: "Orange",
+  timestampp: "xxxx",
+  status: "xxxxx",
+  montant: "100",
+  contact: "0578410245",
+  token: "xxxxxxx",
+  reference: "xxxxxx",
+  operator: "MtnCI",
+};
+
+export const mockCheckPaymentStatusResponse = {
+  code: 0,
+  message: "xxxx",
+  montant: "100",
+  amount: "100",
+  orderId: "281.638555956701344229",
+  transactionID: "SPMOMO-7225240703D092817",
+  paiementID: "9905732411",
+  mobile: "0154258745",
+  date: "2024-09-12",
+  operator: "Orange",
+};

@@ -6,6 +6,8 @@ export const userInfosMock = {
   nameid: "yaokouame@gmail.con",
   typeAgent: "AGENT MANDATAIRE",
   codedp: "12345",
+  reseauPaiement: "",
+  numeroPaiement: "",
 };
 
 export const vehicleDetailsMock: VechDetails = {

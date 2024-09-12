@@ -85,7 +85,10 @@ export interface StartMobilePaymentResp {
 }
 
 export interface PaymentProcessData {
-  formValues: any;
+  formValues: {
+    paymentForms: { paymentNumber: string };
+    subscriptionForms: { fullName: string };
+  };
   numeroCotation: string;
   premiumTotalPayer: number;
   response: {
