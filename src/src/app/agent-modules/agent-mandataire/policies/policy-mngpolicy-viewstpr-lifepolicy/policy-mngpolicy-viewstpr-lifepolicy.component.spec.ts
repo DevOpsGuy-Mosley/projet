@@ -13,13 +13,7 @@ import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpo
 import { Observable, of } from "rxjs";
 import { ActivatedRoute } from "@angular/router";
 import { policyMockResponse } from "&app/@shares/mocks/policy-mock-response";
-
-const mockUserInfos = {
-  nameagent: "KOUADIO PATRICE",
-  nameid: "pkouadio@box.africa",
-  typeAgent: "AGENT MANDATAIRE",
-  codedp: "DP-4517",
-};
+import { userInfosMock } from "&app/@shares/mocks";
 
 describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
   let component: PolicyMngpolicyViewstprLifepolicyComponent;
@@ -75,14 +69,14 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
   });
 
   it("should call getUserInfos ;  getQueryParams ; getCustomerPolicy and set agentDtls on ngOnInit", () => {
-    userServiceMock.getUserInfos.and.returnValue(mockUserInfos);
+    userServiceMock.getUserInfos.and.returnValue(userInfosMock);
     spyOn(component, "getQueryParams").and.callThrough();
     spyOn(component, "getCustomerPolicy").and.callThrough();
 
     component.ngOnInit();
 
     expect(userServiceMock.getUserInfos).toHaveBeenCalled();
-    expect(component.agentDtls).toBe(mockUserInfos);
+    expect(component.agentDtls).toBe(userInfosMock);
     expect(component.getQueryParams).toHaveBeenCalled();
     expect(component.getCustomerPolicy).toHaveBeenCalled();
   });

@@ -212,12 +212,15 @@ export class AgentDashboardComponent implements OnInit {
   handleDoughnutChart(agentDashboarData: AgentDashBoardResp) {
     this.QuotationsCreatedData = {
       labels: [
-        parseInt(agentDashboarData?.totalQuotesEtudes) + " AZ Assur Etudes",
-        parseInt(agentDashboarData?.totalQuotesRetire) + " AZ Assur Retraite",
-        parseInt(agentDashboarData?.totalQuotesSolidas) + " AZ Assur Solidas",
-        parseInt(agentDashboarData?.totalQuotesAutoOnly) + " AZ Assurance Auto",
-        parseInt(agentDashboarData?.totalQuotesProtecta) + " AZ Assur Protecta",
-        parseInt(agentDashboarData?.totalQuotesAPA) + " AZ APA",
+        parseInt(agentDashboarData?.totalQuotesEtudes) + "Assurance Etudes",
+        parseInt(agentDashboarData?.totalQuotesRetire) + "Assurance Retraite",
+        parseInt(agentDashboarData?.totalQuotesSolidas) +
+          " Assurance Obsèques Solidas",
+        parseInt(agentDashboarData?.totalQuotesAutoOnly) +
+          "Assurance Auto/ 2 & 3 roues",
+        parseInt(agentDashboarData?.totalQuotesProtecta) + " Prévoyance Décès",
+        parseInt(agentDashboarData?.totalQuotesAPA) +
+          " Assurance Individuel Accident",
       ],
       datasets: [
         {

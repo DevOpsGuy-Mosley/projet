@@ -1,26 +1,3 @@
-export const PRODUCTS_LIST: string[] = [
-  "AZ Assistance Voyage",
-  "AZ Assur Etudes",
-  "AZ Assur Solidas",
-  "AZ Assur Retraite",
-  "AZ Assur Santé",
-  "AZ Assurance Scolaire",
-  "AZ Bancassurance",
-  "AZ MR Pro",
-  "AZ Assur APA",
-  "AZ Assur Protecta",
-  "AZenLife",
-  "AZ Flotte Auto",
-  "AZ Tous Risques Chantier",
-  "AZ Multrisque Habitation",
-  "AZ Assur Homme Clé",
-  "AZ Assurance Transport",
-  "AZ Prévoyance Décès Entreprises",
-  "AZ Retraite Entreprise",
-  "AZ Assur IFC",
-  "AZ Assurance Auto",
-];
-
 export const OTHER_PRODUCT_LIST: string[] = [
   "Assistance Voyage",
   "Assurance Etudes",

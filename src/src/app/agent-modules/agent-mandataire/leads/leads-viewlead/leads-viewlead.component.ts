@@ -142,7 +142,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
         const { funeral, saving } = products.directProducts;
         const productsValues = [...funeral, ...saving];
         this.productsList = productsValues.filter((data) =>
-          filterProducts(data.productName),
+          filterProducts(data.productKey),
         );
       });
   }

@@ -106,7 +106,7 @@ export class LeadsAddleadComponent implements OnInit {
         const { funeral, saving } = products.directProducts;
         const productsValues = [...funeral, ...saving];
         this.productsList = productsValues.filter((data) =>
-          filterProducts(data.productName),
+          filterProducts(data.productKey),
         );
       });
   }

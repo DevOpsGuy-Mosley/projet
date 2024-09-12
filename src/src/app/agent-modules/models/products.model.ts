@@ -33,6 +33,19 @@ export enum ProductName {
   AZ_ASSUR_VOYAGE = "AZ ASSUR VOYAGE",
 }
 
+export enum ProductKey {
+  AZ_ASSURE_PROTECT = "63_4__9",
+  AZ_EPARGNE_RETRAITE = "107_8__",
+  AZ_ASSUR_ETUDES = "48_3_1_1",
+  AZ_ASSUR_SOLIDAS = "56_2_5_",
+  AZ_ASSUR_AUTO = "na",
+  // AZ_ASSUR_MOTOR = "AZ ASSUR MOTOR",
+  AZ_ASSUR_APA = "na",
+  AZ_ASSUR_RETRAITE = "30_1__",
+  // AZ_ASSUR_VOYAGE = "AZ_ASSUR_VOYAGE",
+  // AZ_ASSUR_VOYAGE = "AZ ASSUR VOYAGE",
+}
+
 export enum ProductCode {
   AZ_ASSURE_PROTECT = 11,
   AZ_EPARGNE_RETRAITE = 1,

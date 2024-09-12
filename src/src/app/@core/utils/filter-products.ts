@@ -1,12 +1,11 @@
-export const filterProducts = (productName: string): boolean => {
+export const filterProducts = (productKey: string): boolean => {
   const productsName: string[] = [
-    "AZ ASSUR ETUDES",
-    "AZ ASSUR SOLIDAS",
-    "AZ ASSUR PROTECTA",
-    "AZ ASSUR RETRAITE",
-    "AZ ASSUR APA",
-    "AZ ASSUR AUTO",
-    "AZ ASSUR VOYAGE",
+    "107_8__",
+    "30_1__",
+    "48_3_1_1",
+    "56_2_5_",
+    "na",
+    "63_4__9",
   ];
-  return productsName.includes(productName);
+  return productsName.includes(productKey);
 };

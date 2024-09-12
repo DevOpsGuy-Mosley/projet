@@ -94,8 +94,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isValidPhoneNumber: boolean;
   isStartMobileSubmited = false;
 
-  estimatedTime = 1000;
-  endTime = 80000;
+  estimatedTime: number;
+  endTime: number;
   minutesRemaining: number;
   secondsRemaining: number;
   timeoutIdPaymentDeadlines: NodeJS.Timeout;
@@ -230,12 +230,20 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   }
 
   paymentDeadlines(estimatedTime: number, endTime: number) {
+    this.handleInitialeTime();
     this.timeoutIdPaymentDeadlines = setInterval(() => {
       endTime = endTime - estimatedTime++;
       const totalSeconds = Math.floor(endTime / 1000);
       this.minutesRemaining = Math.floor(totalSeconds / 60);
       this.secondsRemaining = totalSeconds % 60;
     }, 1000);
+  }
+
+  handleInitialeTime() {
+    this.estimatedTime = 1000;
+    this.endTime = 84000;
+    this.minutesRemaining = 0;
+    this.secondsRemaining = 0;
   }
 
   onStartOrangePayment(data: { otp: string }) {
@@ -364,6 +372,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     delete this.newData.otp;
     delete this.newData.operateurs;
     delete this.newData.pays;
+    this.handleInitialeTime();
     this.intervalSubscription.unsubscribe();
   }
 

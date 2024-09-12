@@ -1,14 +1,9 @@
 import { UserService } from "&app/@core/services/user-service";
-import { PATH_PLOLICIES, TranslationService } from "&app/@core/utils";
-import {
-  filterPoliciesDetails,
-  // handlePoliciesToTableData,
-  handlerPolicyDetailsFormat,
-} from "&app/@core/utils/handler-policy-details-format";
+import { TranslationService } from "&app/@core/utils";
+import { handlerPolicyDetailsFormat } from "&app/@core/utils/handler-policy-details-format";
 import {
   CARDS_DATA,
   CLICKABLE_FIELDS,
-  COLUNMS,
   COLUNMS_CHAP_CHAP,
   FILTER_FIELDS,
   SORT_FIELD,

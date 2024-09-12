@@ -21,7 +21,8 @@
             <mat-option
               class="list_style"
               *ngFor="let product of productsList; trackBy: handleStatusTrackBy"
-              [value]="product?.productName"
+              [value]="product.productName"
+              (onSelectionChange)="onChange(product)"
               >{{ product?.productName }}</mat-option
             >
           </mat-select>
@@ -32,25 +33,37 @@
       </div>
     </div>
   </form>
-  <form *ngIf="selected === productName.AZ_ASSUR_ETUDES">
+  <form *ngIf="productSelected.productKey === productKey.AZ_ASSUR_ETUDES">
     <app-product-benefits-azetudes></app-product-benefits-azetudes>
   </form>
-  <form *ngIf="selected === productName.AZ_ASSUR_SOLIDAS">
+  <form *ngIf="productSelected.productKey === productKey.AZ_ASSUR_SOLIDAS">
     <app-product-benefits-azsolidas></app-product-benefits-azsolidas>
   </form>
-  <form *ngIf="selected === productName.AZ_ASSUR_RETRAITE">
+  <form
+    *ngIf="
+      productSelected.productKey === productKey.AZ_EPARGNE_RETRAITE ||
+      productSelected.productKey === productKey.AZ_ASSUR_RETRAITE
+    ">
     <app-product-benefits-azretraite></app-product-benefits-azretraite>
   </form>
-  <form *ngIf="selected === productName.AZ_ASSURE_PROTECT">
+  <form *ngIf="productSelected.productKey === productKey.AZ_ASSURE_PROTECT">
     <app-product-benefits-azprotecta></app-product-benefits-azprotecta>
   </form>
-  <form *ngIf="selected === productName.AZ_ASSUR_AUTO">
+  <form
+    *ngIf="
+      productSelected.productKey === productKey.AZ_ASSUR_AUTO &&
+      productSelected.productCode === 505
+    ">
     <app-product-benefits-azauto></app-product-benefits-azauto>
   </form>
-  <form *ngIf="selected === productName.AZ_ASSUR_APA">
+  <form
+    *ngIf="
+      productSelected.productKey === productKey.AZ_ASSUR_APA &&
+      productSelected.productCode === 510
+    ">
     <app-product-benefits-apa></app-product-benefits-apa>
   </form>
-  <form *ngIf="selected === productName.AZ_ASSUR_VOYAGE">
+  <!-- <form *ngIf="selected.productKey === productKey.AZ_ASSUR_VOYAGE">
     <app-product-benefits-voyage></app-product-benefits-voyage>
-  </form>
+  </form> -->
 </div>

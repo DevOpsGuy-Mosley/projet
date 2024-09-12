@@ -1,6 +1,10 @@
 import { filterProducts } from "&app/@core/utils/filter-products";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
-import { ProductName, ProductsItem } from "&app/agent-modules/models";
+import {
+  ProductKey,
+  ProductName,
+  ProductsItem,
+} from "&app/agent-modules/models";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import {
   Component,
@@ -21,13 +25,21 @@ import { Subject, takeUntil } from "rxjs";
 })
 export class ProductBenefitsComponent implements OnInit, OnDestroy {
   productName = ProductName;
+  productKey = ProductKey;
 
   azassuretudes = false;
+  productSelected = {
+    category: "NOLIFE",
+    productCode: 510,
+    productKey: "na",
+    productName: "AZ ASSUR APA",
+  };
+  initialeSelected = this.productName.AZ_ASSUR_APA;
   selected = this.productName.AZ_ASSUR_APA;
   hideRequired = true;
 
   fgBenefits = this.formBuilder.group({
-    ddnPdtSelection: new FormControl(""),
+    ddnPdtSelection: new FormControl("AZ ASSUR APA"),
   });
 
   unsubscribe = new Subject();
@@ -64,13 +76,17 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
         const { funeral, saving } = products.directProducts;
         this.productsList = [...funeral, ...saving];
         this.productsList = this.productsList.filter((data) =>
-          filterProducts(data.productName),
+          filterProducts(data.productKey),
         );
       });
   }
 
   onSelected(event: MatSelectChange) {
     this.selected = event.value;
+  }
+
+  onChange(product: any) {
+    this.productSelected = product;
   }
 
   ngOnDestroy(): void {

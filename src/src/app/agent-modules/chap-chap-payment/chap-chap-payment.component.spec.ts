@@ -11,7 +11,7 @@ import { TranslateModule } from "@ngx-translate/core";
 import { PaymentFormsContentComponent } from "./payment-forms-content/payment-forms-content.component";
 import { MAT_DIALOG_DATA, MatDialogModule } from "@angular/material/dialog";
 import { CdkAccordionModule } from "@angular/cdk/accordion";
-import { mocksGarantie2roues } from "&app/@shares/mocks/policy-mock-response";
+import { mockResponse } from "&app/@shares/mocks/policy-mock-response";
 import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 
@@ -53,7 +53,7 @@ describe("ChapChapPaymentComponent", () => {
   });
 
   it("should set isSubmited to true and call handlePaymentView if cotationMotorcycleResp is provided", fakeAsync(() => {
-    component.aftersubmit(mocksGarantie2roues);
+    component.aftersubmit(mockResponse);
     tick(1);
 
     expect(component.isSubmited).toBeTrue();
