@@ -29,9 +29,14 @@
         padding-left: 0.5em;
       }
 
-      @media (max-width: 575px) {
-        position: relative;
-        right: 0.8em !important;
+      @media (max-width: 1800px) {
+        .mat-card-image {
+          width: calc(100% + 32px);
+          margin: 0 -16px 16px -16px;
+          display: block;
+          overflow: hidden;
+          height: 16vh;
+        }
       }
     }
   }

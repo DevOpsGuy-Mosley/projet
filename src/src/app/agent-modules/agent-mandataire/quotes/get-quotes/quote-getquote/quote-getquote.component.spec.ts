@@ -1,10 +1,7 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteComponent } from "./quote-getquote.component";
-import { MatFormFieldModule } from "@angular/material/form-field";
-import { MatInputModule } from "@angular/material/input";
 import { MatCardModule } from "@angular/material/card";
-import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { RouterTestingModule } from "@angular/router/testing";
 import { By } from "@angular/platform-browser";
 import {
@@ -25,11 +22,8 @@ describe("QuoteGetquoteComponent", () => {
     await TestBed.configureTestingModule({
       declarations: [QuoteGetquoteComponent],
       imports: [
-        MatFormFieldModule,
         MatCardModule,
-        MatInputModule,
         RouterTestingModule,
-        HttpClientTestingModule,
         TranslateModule.forRoot({
           loader: { provide: TranslateLoader, useClass: TranslateFakeLoader },
         }),
@@ -85,7 +79,7 @@ describe("QuoteGetquoteComponent", () => {
         ).nativeElement;
 
         // Check the src attribute of the image element
-        expect(titleElement.textContent).toBe("AZ Assur Etudes");
+        expect(titleElement.textContent).toBe("Assurance Etudes");
       });
 
       it("should display az etude subtitle  text in French", () => {
@@ -127,7 +121,7 @@ describe("QuoteGetquoteComponent", () => {
       });
     });
 
-    describe("AZ Assur Solidas card view testing ", () => {
+    describe("Assurance Obsèques Solidas card view testing ", () => {
       it("should have AZ Assur Solidas the correct image source", () => {
         // Find the image element by its id
         const imgElement = fixture.debugElement.query(
@@ -140,17 +134,17 @@ describe("QuoteGetquoteComponent", () => {
         );
       });
 
-      it("should have AZ Assur Solidas the correct text title", () => {
+      it("should have Assurance Obsèques Solidas the correct text title", () => {
         // Find the image element by its id
         const titleElement = fixture.debugElement.query(
           By.css("#az-assur-solidas-title"),
         ).nativeElement;
 
         // Check the src attribute of the image element
-        expect(titleElement.textContent).toBe("AZ Assur Solidas");
+        expect(titleElement.textContent).toBe("Assurance Obsèques Solidas");
       });
 
-      it("should display AZ Assur Solidas subtitle  text in French", () => {
+      it("should display Assurance Obsèques Solidas subtitle  text in French", () => {
         const subtitleElement = fixture.debugElement.query(
           By.css("#az-assur-solidas-subtitle"),
         ).nativeElement;
@@ -190,7 +184,7 @@ describe("QuoteGetquoteComponent", () => {
       });
     });
 
-    describe("AZ Assur Retraite card view testing ", () => {
+    describe("Assurance Retraite card view testing ", () => {
       it("should have AZ Assur Solidas the correct image source", () => {
         // Find the image element by its id
         const imgElement = fixture.debugElement.query(
@@ -210,7 +204,7 @@ describe("QuoteGetquoteComponent", () => {
         ).nativeElement;
 
         // Check the src attribute of the image element
-        expect(titleElement.textContent).toBe("AZ Assur Retraite");
+        expect(titleElement.textContent).toBe("Assurance Retraite");
       });
 
       it("should display AZ Assur Solidas subtitle  text in French", () => {
@@ -253,8 +247,8 @@ describe("QuoteGetquoteComponent", () => {
       });
     });
 
-    describe("AZ APA card view testing ", () => {
-      it("should have AZ APA the correct image source", () => {
+    describe("Assurance Individuel Accidentcard view testing ", () => {
+      it("should have Assurance Individuel Accident the correct image source", () => {
         // Find the image element by its id
         const imgElement = fixture.debugElement.query(
           By.css("#az-apa-img"),
@@ -266,17 +260,19 @@ describe("QuoteGetquoteComponent", () => {
         );
       });
 
-      it("should have AZ APA the correct text title", () => {
+      it("should have Assurance Individuel Accident the correct text title", () => {
         // Find the image element by its id
         const titleElement = fixture.debugElement.query(
           By.css("#az-apa-title"),
         ).nativeElement;
 
         // Check the src attribute of the image element
-        expect(titleElement.textContent.trim()).toBe("AZ APA");
+        expect(titleElement.textContent.trim()).toBe(
+          "Assurance Individuel Accident",
+        );
       });
 
-      it("should display AZ APA subtitle  text in French", () => {
+      it("should display Assurance Individuel Accident subtitle  text in French", () => {
         const subtitleElement = fixture.debugElement.query(
           By.css("#az-apa-subtitle"),
         ).nativeElement;
@@ -285,14 +281,14 @@ describe("QuoteGetquoteComponent", () => {
         );
       });
 
-      it("should display AZ APA button text in French", () => {
+      it("should display Assurance Individuel Accident button text in French", () => {
         const subtitleElement = fixture.debugElement.query(
           By.css("#az-apa-button"),
         ).nativeElement;
         expect(subtitleElement.textContent.trim()).toBe("CRÉER UN DEVIS");
       });
 
-      it("should navigate to create qoute AZ APA on button click", () => {
+      it("should navigate to create qoute Assurance Individuel Accident on button click", () => {
         spyOn(router, "navigateByUrl");
 
         const button =
@@ -315,8 +311,8 @@ describe("QuoteGetquoteComponent", () => {
       });
     });
 
-    describe("AZ Assurance Auto card view testing ", () => {
-      it("should have AZ Assurance Auto the correct image source", () => {
+    describe("Assurance Auto/ 2 & 3 roues card view testing ", () => {
+      it("should have Assurance Auto/ 2 & 3 roues the correct image source", () => {
         // Find the image element by its id
         const imgElement = fixture.debugElement.query(
           By.css("#az-assur-auto-img"),
@@ -328,17 +324,19 @@ describe("QuoteGetquoteComponent", () => {
         );
       });
 
-      it("should have AZ Assurance Auto the correct text title", () => {
+      it("should have Assurance Auto/ 2 & 3 roues the correct text title", () => {
         // Find the image element by its id
         const titleElement = fixture.debugElement.query(
           By.css("#az-assur-auto-title"),
         ).nativeElement;
 
         // Check the src attribute of the image element
-        expect(titleElement.textContent.trim()).toBe("AZ Assurance Auto");
+        expect(titleElement.textContent.trim()).toBe(
+          "Assurance Auto/ 2 & 3 roues",
+        );
       });
 
-      it("should display AZ Assurance Auto subtitle  text in French", () => {
+      it("should display Assurance Auto/ 2 & 3 roues subtitle  text in French", () => {
         const subtitleElement = fixture.debugElement.query(
           By.css("#az-assur-auto-subtitle"),
         ).nativeElement;
@@ -347,14 +345,14 @@ describe("QuoteGetquoteComponent", () => {
         );
       });
 
-      it("should display AZ Assurance Auto button text in French", () => {
+      it("should display Assurance Auto/ 2 & 3 roues button text in French", () => {
         const subtitleElement = fixture.debugElement.query(
           By.css("#az-assur-auto-button"),
         ).nativeElement;
         expect(subtitleElement.textContent.trim()).toBe("CRÉER UN DEVIS");
       });
 
-      it("should navigate to create qoute AZ Assurance Auto on button click", () => {
+      it("should navigate to create qoute Assurance Auto/ 2 & 3 roues on button click", () => {
         spyOn(router, "navigateByUrl");
 
         const button = fixture.debugElement.nativeElement.querySelector(
@@ -398,7 +396,7 @@ describe("QuoteGetquoteComponent", () => {
         ).nativeElement;
 
         // Check the src attribute of the image element
-        expect(titleElement.textContent.trim()).toBe("AZ Assur Protecta");
+        expect(titleElement.textContent.trim()).toBe("Prévoyance Décès");
       });
 
       it("should display AZ Assurance protecta subtitle  text in French", () => {
@@ -461,7 +459,7 @@ describe("QuoteGetquoteComponent", () => {
         ).nativeElement;
 
         // Check the src attribute of the image element
-        expect(titleElement.textContent.trim()).toBe("AZ Assurance Vayage");
+        expect(titleElement.textContent.trim()).toBe("Assurance Voyage");
       });
 
       it("should display AZ Assurance protecta subtitle  text in French", () => {
@@ -489,7 +487,7 @@ describe("QuoteGetquoteComponent", () => {
         button.click();
 
         const expectedUrlTree: UrlTree = router.createUrlTree([
-          component.pathQuotes.quoteGetquoteAuto,
+          component.pathQuotes.quoteGetQuoteVoyage,
         ]);
 
         // Use jasmine.objectContaining to match the options object
