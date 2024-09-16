@@ -1341,12 +1341,21 @@
   "invalid_otp_message": "Veuillez saisir le code OTP correct.",
   "quote-getquote-voyage": "AZ Assurance Voyage",
   "departure_date": "Date de depart",
-  "eturn_date": "Date de retourn",
+  "return_date": "Date de retourn",
   "Select_country": "Sélectionnez le pays",
   "travel_destination": "Destination du voyageur",
   "departureDate_warning_message": "Date de depart est obligatoire",
   "minDate_warning_message": "Veuillez saisir la date superieur ou égale à la date du jour",
   "validity_period": "Période de validité",
   "guaranteesincluded_maximum": "Plafond de Garantiesincluses",
-  "subscriptionAzVayage": "Az Assurance Vayage"
+  "subscriptionAzVayage": "Az Assurance Vayage",
+  "traveler_information": "Informations sur le voyageur",
+  "passport_number": "Numéro du passeport",
+  "traveler_ontact": "Contact téléphonique du voyageur",
+  "contract_information": "Informations contrat",
+  "full_name": "Nom et prénoms",
+  "destination": "Destination",
+  "telephone_no": "N°téléphone",
+  "passport_no": "N°passeport",
+  "premium_payable": "Prime à régler"
 }
