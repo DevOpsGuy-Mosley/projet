@@ -1,4 +1,4 @@
-import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
+import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
 import { SubscriptionVoyageRoutingModule } from "./subscription-voyage-routing.module";
@@ -24,6 +24,10 @@ import { MatIconModule } from "@angular/material/icon";
 import { ContractInfosComponent } from "./contract-infos/contract-infos.component";
 import { FormsSommaryComponent } from "./forms-sommary/forms-sommary.component";
 import { MatExpansionModule } from "@angular/material/expansion";
+import { MatRadioModule } from "@angular/material/radio";
+import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { MatCheckboxModule } from "@angular/material/checkbox";
 
 @NgModule({
   declarations: [
@@ -44,11 +48,14 @@ import { MatExpansionModule } from "@angular/material/expansion";
     MatFormFieldModule,
     MatInputModule,
     MatNativeDateModule,
+    MatCheckboxModule,
     MatIconModule,
     MatDatepickerModule,
     MatExpansionModule,
     MatStepperModule,
+    MatRadioModule,
     MatToolbarModule,
+    AngularSignaturePadModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -58,6 +65,10 @@ import { MatExpansionModule } from "@angular/material/expansion";
     }),
     ManageQuotesModule,
   ],
-  providers: [TranslationService, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
+  providers: [
+    TranslationService,
+    DialogService,
+    { provide: MAT_DATE_LOCALE, useValue: "fr" },
+  ],
 })
 export class SubscriptionVoyageModule {}

@@ -1,20 +1,21 @@
 <form
-  id="auto-summary-forms"
+  id="summary-forms"
   [formGroup]="subscriptionSteperForms"
-  class="auto-summary-forms">
-  <!-- <div class="row m-0 flex-fill" style="background-color: transparent">
+  class="summary-forms">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-3"
       appearance="fill"
       formGroupName="formsSummary">
-      <mat-label>{{ "efft_date" | translate }}</mat-label>
+      <mat-label for="effectiveDate">{{ "efft_date" | translate }}</mat-label>
       <input
         matInput
+        id="effectiveDate"
         (click)="pickerdob.open()"
         (keydown)="(false)"
         autocomplete="off"
         [matDatepicker]="pickerdob"
-        formControlName="effdateFormControl"
+        formControlName="effectiveDate"
         [min]="minDate"
         [max]="maxDate" />
 
@@ -24,7 +25,7 @@
     </mat-form-field>
   </div>
 
-  <div class="accordion-container">
+  <div class="accordion-container mt-4">
     <mat-accordion multi class="mat-accordion">
       <mat-expansion-panel class="color mat-expansion-panel">
         <mat-expansion-panel-header class="mat-expansion-panel-header">
@@ -43,35 +44,23 @@
             appearance="fill"
             formGroupName="formsSummary">
             <mat-label>Code agent</mat-label>
-            <input class="color" matInput formControlName="agentFormControl" />
+            <input class="color" matInput formControlName="agentcode" />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
     </mat-accordion>
-  </div> -->
-  <!-- <hr class="accordion" /> -->
-  <!-- <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
-          <mat-panel-title
-            class="question"
-            style="justify-content: space-between">
-            {{ "info_gurnts" | translate }}
-          </mat-panel-title>
-        </mat-expansion-panel-header>
-      </mat-expansion-panel>
-    </mat-accordion>
-  </div> -->
+  </div>
+
   <hr class="accordion" />
-  <!-- <div class="accordion-container" style="margin-top: 0.5em">
+
+  <div class="accordion-container" style="margin-top: 0.5em">
     <mat-accordion multi>
       <mat-expansion-panel class="color">
         <mat-expansion-panel-header>
           <mat-panel-title
             class="question"
             style="justify-content: space-between">
-            {{ "ownr_inf" | translate }}
+            {{ "traveler_information" | translate }}
             <button mat-flat-button class="heading2" (click)="handleEdition(1)">
               {{ "edt" | translate }}
             </button>
@@ -82,8 +71,8 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="formsSummary">
-            <mat-label>{{ "gogrphc_addrs" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtAddress" />
+            <mat-label>{{ "passport_number" | translate }}</mat-label>
+            <input class="color" matInput formControlName="passportNumber" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -91,22 +80,46 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="formsSummary">
-            <mat-label>{{ "cty" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtCity" />
+            <mat-label>{{ "traveler_ontact" | translate }}</mat-label>
+            <input class="color" matInput formControlName="contact" />
+          </mat-form-field>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="formsSummary">
+            <mat-label>{{ "postal_address" | translate }}</mat-label>
+            <input class="color" matInput formControlName="postalAddress" />
+          </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="formsSummary">
+            <mat-label>{{ "iddocumentNameRecto" | translate }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="iddocumentNameRecto" />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
     </mat-accordion>
-  </div> -->
+  </div>
+
   <hr class="accordion" />
-  <!-- <div class="accordion-container" style="margin-top: 0.5em">
+
+  <div class="accordion-container" style="margin-top: 0.5em">
     <mat-accordion multi>
       <mat-expansion-panel class="color">
         <mat-expansion-panel-header>
           <mat-panel-title
             class="question"
             style="justify-content: space-between">
-            {{ "vhcl_inf" | translate }}
+            {{ "contract_information" | translate }}
             <button mat-flat-button class="heading2" (click)="handleEdition(2)">
               {{ "edt" | translate }}
             </button>
@@ -117,8 +130,8 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="formsSummary">
-            <mat-label>{{ "mke" | translate }}</mat-label>
-            <input class="color" matInput formControlName="ddnMake" />
+            <mat-label>{{ "start_date" | translate }}</mat-label>
+            <input class="color" matInput formControlName="startDate" />
           </mat-form-field>
         </div>
         <div
@@ -126,8 +139,8 @@
           style="background-color: transparent"
           formGroupName="formsSummary">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "mdl" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtModel" />
+            <mat-label>{{ "return_date" | translate }}</mat-label>
+            <input class="color" matInput formControlName="returnDate" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -135,8 +148,8 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="formsSummary">
-            <mat-label>{{ "rgstrn_no" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtRegistrationno" />
+            <mat-label>{{ "expiration_date" | translate }}</mat-label>
+            <input class="color" matInput formControlName="expirationDate" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -144,8 +157,8 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="formsSummary">
-            <mat-label>{{ "chsis_no" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtChassisno" />
+            <mat-label>{{ "cont_length" | translate }}</mat-label>
+            <input class="color" matInput formControlName="contLength" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -153,11 +166,8 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="formsSummary">
-            <mat-label>{{ "crtfct_pruf" | translate }}</mat-label>
-            <input
-              class="color"
-              matInput
-              formControlName="ddnCertificateProof" />
+            <mat-label>{{ "full_name" | translate }}</mat-label>
+            <input class="color" matInput formControlName="full_name" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -165,150 +175,19 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="formsSummary">
-            <mat-label>{{ "upld_crfct" | translate }}</mat-label>
-            <input class="color" matInput formControlName="fileName" />
+            <mat-label>{{ "dob" | translate }}</mat-label>
+            <input class="color" matInput formControlName="dob" />
           </mat-form-field>
-        </div>
-      </mat-expansion-panel>
-    </mat-accordion>
-  </div> -->
-  <hr class="accordion" />
-  <!-- <div class="accordion-container" style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
-          <mat-panel-title
-            class="question"
-            style="justify-content: space-between">
-            {{ "drvr_inf" | translate }}
-            <button mat-flat-button class="heading2" (click)="handleEdition(3)">
-              {{ "edt" | translate }}
-            </button>
-          </mat-panel-title>
-        </mat-expansion-panel-header>
-
-        <div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "ctgry" | translate }}</mat-label>
-              <input class="color" matInput formControlName="ddnCategoryyes" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "num" | translate }}</mat-label>
-              <input class="color" matInput formControlName="txtNumberyes" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "dt_obtning" | translate }}</mat-label>
-              <input
-                class="color"
-                matInput
-                formControlName="txtDateofobtainingyes" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "plc_obtning" | translate }}</mat-label>
-              <input
-                class="color"
-                matInput
-                formControlName="ddnPlaceofobtainingyes" />
-            </mat-form-field>
-          </div>
         </div>
 
-        <div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
           <div class="row m-0 flex-fill" style="background-color: transparent">
             <mat-form-field
               class="col-lg-12"
               appearance="fill"
               formGroupName="formsSummary">
-              <mat-label>{{ "ttl" | translate }}</mat-label>
-              <input class="color" matInput formControlName="ddnTitle" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "lst_nme" | translate }}</mat-label>
-              <input class="color" matInput formControlName="txtLastname" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "fst_name" | translate }}</mat-label>
-              <input class="color" matInput formControlName="txtFirstname" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>Contact</mat-label>
-              <input class="color" matInput formControlName="txtContact" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "ctgry" | translate }}</mat-label>
-              <input class="color" matInput formControlName="ddnCategoryno" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "num" | translate }}</mat-label>
-              <input class="color" matInput formControlName="txtNumberno" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "dt_obtning" | translate }}</mat-label>
-              <input
-                class="color"
-                matInput
-                formControlName="txtDateofobtainingno" />
-            </mat-form-field>
-          </div>
-          <div class="row m-0 flex-fill" style="background-color: transparent">
-            <mat-form-field
-              class="col-lg-12"
-              appearance="fill"
-              formGroupName="formsSummary">
-              <mat-label>{{ "plc_obtning" | translate }}</mat-label>
-              <input
-                class="color"
-                matInput
-                formControlName="ddnPlaceofobtainingno" />
+              <mat-label>{{ "destination" | translate }}</mat-label>
+              <input class="color" matInput formControlName="destination" />
             </mat-form-field>
           </div>
         </div>
@@ -318,16 +197,57 @@
             class="col-lg-12"
             appearance="fill"
             formGroupName="formsSummary">
-            <mat-label>{{ "upld_gry_crd" | translate }}</mat-label>
-            <input class="color" matInput formControlName="fileNameGreyCard" />
+            <mat-label>{{ "telephone_no" | translate }}</mat-label>
+            <input class="color" matInput formControlName="telephoneNo" />
+          </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="formsSummary">
+            <mat-label>{{ "postal_address" | translate }}</mat-label>
+            <input class="color" matInput formControlName="postalAddress" />
+          </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="formsSummary">
+            <mat-label>{{ "postal_address" | translate }}</mat-label>
+            <input class="color" matInput formControlName="postalAddress" />
+          </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="formsSummary">
+            <mat-label>{{ "postal_address" | translate }}</mat-label>
+            <input class="color" matInput formControlName="passportNo" />
+          </mat-form-field>
+        </div>
+
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <mat-form-field
+            class="col-lg-12"
+            appearance="fill"
+            formGroupName="formsSummary">
+            <mat-label>{{ "premium_payable" | translate }}</mat-label>
+            <input class="color" matInput formControlName="premiumPayable" />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
     </mat-accordion>
   </div>
-  <hr class="accordion" /> -->
 
-  <!-- <div style="margin-top: 15px"></div>
+  <hr class="accordion" />
+
+  <div style="margin-top: 15px"></div>
   <div class="row m-0 flex-fill labelone">
     <label>{{ "ur_sign" | translate }}</label>
   </div>
@@ -406,7 +326,7 @@
         [ngModel]="isCorrectInfoAccepted"
         #checkacceptInfo
         formControlName="chkAcceptCorrectInfo"
-        (change)="chkAcceptCorrectInfo(checkacceptInfo.checked)">
+        (change)="chkAcceptCorrectInfo(checkacceptInfo)">
         {{ "hv_prvd" | translate
         }}<a (click)="linkCorrectInfo()"
           ><u class="terms"> {{ "correct_info" | translate }}</u></a
@@ -423,7 +343,7 @@
         [ngModel]="isAccepted"
         #checkaccept
         formControlName="accptFormControl"
-        (change)="chkaccept(checkaccept.checked)">
+        (change)="chkaccept(checkaccept)">
         {{ "acpt_trms" | translate
         }}<a (click)="linkTerms()"
           ><u class="terms"> {{ "terms" | translate }}</u></a
@@ -445,12 +365,11 @@
       [class.unvaled]="!isAccepted || !isCorrectInfoAccepted"
       class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       [disabled]="
-        quoteAutoSteperForms?.get('formsSummary')?.invalid ||
+        subscriptionSteperForms?.get('formsSummary')?.invalid ||
         !isAccepted ||
         !isCorrectInfoAccepted
-      "
-      (click)="handleSummarySubmited()">
+      ">
       {{ "next" | translate }}
     </button>
-  </div> -->
+  </div>
 </form>
