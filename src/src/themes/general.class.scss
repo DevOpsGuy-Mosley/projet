@@ -1,4 +1,5 @@
-.nextbtn {
+.nextbtn,
+.btn-next {
   background-color: #017d8c;
   color: white;
   font-family: "AllianzNeo-Light";
@@ -6,6 +7,8 @@
   font-size: 12px;
 }
 .previousbtnview,
+.btn-previous,
+.btn-cancel,
 .cancelbtn {
   background-color: #017d8c;
   color: white;
@@ -28,6 +31,11 @@
   color: #417505;
 }
 
+.significant-values {
+  font-family: "AllianzNeo-Bold";
+  color: #5ca508;
+}
+
 .coloramount {
   margin-bottom: 1em;
   font-weight: 700;
@@ -37,7 +45,8 @@
 }
 
 .savebtn,
-.submitbtn {
+.btn-save,
+.btn-submit .submitbtn {
   background-color: #017d8c;
   color: white;
   font-family: "AllianzNeo-Light";
