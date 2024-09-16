@@ -1,16 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { SubscriptionVoyageComponent } from './subscription-voyage.component';
+import { SubscriptionVoyageComponent } from "./subscription-voyage.component";
 
-describe('SubscriptionVoyageComponent', () => {
+describe("SubscriptionVoyageComponent", () => {
   let component: SubscriptionVoyageComponent;
   let fixture: ComponentFixture<SubscriptionVoyageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SubscriptionVoyageComponent ]
-    })
-    .compileComponents();
+      declarations: [SubscriptionVoyageComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {
@@ -19,7 +18,7 @@ describe('SubscriptionVoyageComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

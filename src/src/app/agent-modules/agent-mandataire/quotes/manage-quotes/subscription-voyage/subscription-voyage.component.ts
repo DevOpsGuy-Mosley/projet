@@ -30,59 +30,22 @@ export class SubscriptionVoyageComponent implements OnInit {
         agentcode: ["", Validators.required],
       }),
 
-      personalInfoForms: this.fb.group({
-        title: ["", Validators.required],
-        lastname: ["", Validators.required],
-        firstname: ["", Validators.required],
-        gender: ["", Validators.required],
-        iddoc: ["", Validators.required],
-        docno: ["", Validators.required],
-        iddocumentNameVerso: ["", Validators.required],
-        iddocumentNameRecto: ["", Validators.required],
+      travelerInformationForms: this.fb.group({
+        passportNumber: [""],
+        contact: [""],
+        postalAddress: [""],
+        // iddocumentNameVerso: ["", Validators.required],
+        iddocumentNameRecto: [""],
       }),
 
       contractInfoForms: this.fb.group({
-        numAnualPremium: ["", Validators.required],
-        numGuranteedCapital: ["", Validators.required],
-        ddnEffectiveDate: ["", Validators.required],
+        numAnualPremium: [""],
+        numGuranteedCapital: [""],
+        ddnEffectiveDate: [""],
         ddnDueDate: [""],
       }),
 
-      healthDetailsForms: this.fb.group({
-        numHeight: [
-          "",
-          [
-            Validators.required,
-            Validators.minLength(1),
-            Validators.maxLength(3),
-            Validators.pattern("^[0-9]*$"),
-          ],
-        ],
-        numWeight: [
-          "",
-          [
-            Validators.required,
-            Validators.minLength(1),
-            Validators.maxLength(3),
-            Validators.pattern("^[0-9]*$"),
-          ],
-        ],
-        numBP: ["", Validators.required],
-        ddnCancer: ["No", Validators.required],
-        ddnHeartDisease: ["No", Validators.required],
-        ddnHiv: ["No", Validators.required],
-        ddnSelectHeartDisease: ["No"],
-        ddnCommonDisease: ["No"],
-        commondisease: ["No"],
-        ddnPulmonryDisease: ["No"],
-        healthResponses: [[]],
-      }),
-
-      beneficiaryInfoForms: this.fb.group({
-        beneficiary: ["LEGAL", Validators.required],
-      }),
-
-      buySummaryForms: this.fb.group({
+      formsSummary: this.fb.group({
         txtAgent: [""],
         txtTitle: [""],
         txtFirstname: [""],

@@ -69,7 +69,7 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
 import { MatChipsModule } from "@angular/material/chips";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { SharedModule } from "&app/@shares/share.module";
-import { SubscriptionVoyageModule } from "./subscription-voyage/subscription-voyage.module";
+
 @NgModule({
   declarations: [
     ManageQuotesComponent,

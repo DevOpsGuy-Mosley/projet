@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
 import { SubscriptionVoyageRoutingModule } from "./subscription-voyage-routing.module";
@@ -14,12 +14,24 @@ import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MatButtonModule } from "@angular/material/button";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
-import { MatProgressBarModule } from "@angular/material/progress-bar";
 import { MatStepperModule } from "@angular/material/stepper";
 import { ManageQuotesModule } from "../manage-quotes.module";
+import { TravelInfosFormsComponent } from "./travel-infos-forms/travel-infos-forms.component";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatToolbarModule } from "@angular/material/toolbar";
+import { MatIconModule } from "@angular/material/icon";
+import { ContractInfosComponent } from "./contract-infos/contract-infos.component";
+import { FormsSommaryComponent } from "./forms-sommary/forms-sommary.component";
+import { MatExpansionModule } from "@angular/material/expansion";
 
 @NgModule({
-  declarations: [SubscriptionVoyageComponent],
+  declarations: [
+    SubscriptionVoyageComponent,
+    TravelInfosFormsComponent,
+    ContractInfosComponent,
+    FormsSommaryComponent,
+  ],
   imports: [
     CommonModule,
     SubscriptionVoyageRoutingModule,
@@ -29,10 +41,14 @@ import { ManageQuotesModule } from "../manage-quotes.module";
     ReactiveFormsModule,
     MatSelectModule,
     MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
     MatNativeDateModule,
+    MatIconModule,
     MatDatepickerModule,
+    MatExpansionModule,
     MatStepperModule,
-    MatProgressBarModule,
+    MatToolbarModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
