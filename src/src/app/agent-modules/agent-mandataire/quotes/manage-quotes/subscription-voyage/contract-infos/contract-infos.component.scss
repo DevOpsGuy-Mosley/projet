@@ -1,0 +1,25 @@
+.contract-infos {
+  font-family: "AllianzNeo-Light", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #333; /* Couleur du texte par défaut, modifiable selon le design */
+
+  /* Styling for the container within contract-infos */
+  .container {
+    padding: 1rem; /* Padding for better spacing within the container */
+    max-width: 1200px; /* Ensures the container doesn't stretch too wide */
+  }
+
+  /* Specific styling for date content */
+  .dates-content {
+    .item-value {
+      font-weight: normal; /* Ensure item values are less prominent than titles */
+      color: #666; /* Slightly lighter color for item values */
+    }
+
+    /* Styling for different classes used */
+    .totl-premium-pay-count {
+      font-weight: bold; /* Emphasize premium pay count */
+    }
+  }
+}
