@@ -57,7 +57,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     customerID: 0,
     quoteId: 0,
     paymentRef: "",
-    subscriptionProductType: 0,
+    subscriptionProductType: 2,
   };
 
   isStartOrangePayment = false;
@@ -73,7 +73,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   getChapChapContratNumber = {
     numeroCotation: "",
     paymentRef: "",
-    subscriptionProductType: 0,
+    subscriptionProductType: 2,
   };
   numeroCotation: string;
   premiumTotalPayer: string;
