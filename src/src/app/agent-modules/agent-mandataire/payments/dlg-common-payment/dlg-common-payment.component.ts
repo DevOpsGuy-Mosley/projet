@@ -22,6 +22,8 @@ import { PATH_PLOLICIES, PATH_QUOTES } from "&app/@core/utils";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { env } from "&env/.env";
+import { environment } from "&env/environment";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -31,6 +33,8 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
   emailAllianz = "saci-relationclient@sanlamallianz.com";
+
+  defaultAmount = env.othersProductsAmountDev ?? "";
   errors: Errors = {
     errorrCode: "",
     actualError: "",
@@ -131,13 +135,18 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
     this.sycapaymentForms.patchValue({
       telephone: this.sycapayPaymentValueFrmForms.telephone,
-      amount: this.sycapayPaymentValueFrmForms.totamt,
-      // amount: "5",
+      amount: this.getCurrentPaymentAmount(),
       montant: this.sycapayPaymentValueFrmForms.montant,
       productname: this.sycapayPaymentValueFrmForms.productname ?? "",
       membershipfee:
         Number(this.sycapayPaymentValueFrmForms.membershipFee) ?? 0,
     });
+  }
+
+  getCurrentPaymentAmount() {
+    return environment?.devPaymentAmount !== ""
+      ? environment?.devPaymentAmount
+      : this.sycapayPaymentValueFrmForms.totamt;
   }
 
   getpaymentmethodeData(data: PaymentMethodeResponse) {
@@ -214,7 +223,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
             this.waveScannerUrl = data.url;
           }
 
-          this.paymentDeadlines(this.estimatedTime, this.endTime);
+          this.paymentDeadlines();
 
           this.contratNumberLife.paymentRef = data.transactionID;
 
@@ -229,11 +238,11 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     });
   }
 
-  paymentDeadlines(estimatedTime: number, endTime: number) {
+  paymentDeadlines() {
     this.handleInitialeTime();
     this.timeoutIdPaymentDeadlines = setInterval(() => {
-      endTime = endTime - estimatedTime++;
-      const totalSeconds = Math.floor(endTime / 1000);
+      this.endTime = this.endTime - this.estimatedTime++;
+      const totalSeconds = Math.floor(this.endTime / 1000);
       this.minutesRemaining = Math.floor(totalSeconds / 60);
       this.secondsRemaining = totalSeconds % 60;
     }, 1000);

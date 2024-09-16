@@ -11,6 +11,7 @@ import {
 } from "&app/@shares/models/sycapay";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import { environment } from "&env/environment";
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
@@ -176,8 +177,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       telephone: this.paymentNumber,
       name: fullName,
       pname: fullName,
-      // montant: this.premiumTotalPayer,
-      montant: "100",
+      montant: this.getCurrentPaymentAmount(),
       currency: "XOF",
       numcommande: response?.orderID ?? "",
       productType: 2,
@@ -192,6 +192,12 @@ export class PaymentProcessModalesComponent implements OnInit {
     if (this.isOrange) {
       this.startPaymentData.otp = Number(this.otpOrange?.otp);
     }
+  }
+
+  getCurrentPaymentAmount() {
+    return environment?.devChapChapPaymentAmount !== ""
+      ? environment?.devChapChapPaymentAmount
+      : this.premiumTotalPayer;
   }
 
   onPaymentReload() {
