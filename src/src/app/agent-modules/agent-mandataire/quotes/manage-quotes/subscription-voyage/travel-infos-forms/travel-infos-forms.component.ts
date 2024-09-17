@@ -1,7 +1,7 @@
 import { TranslationService } from "&app/@core/utils";
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
-import { Component, Input } from "@angular/core";
+import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -9,19 +9,22 @@ import { FormGroup } from "@angular/forms";
   templateUrl: "./travel-infos-forms.component.html",
   styleUrls: ["./travel-infos-forms.component.scss"],
 })
-export class TravelInfosFormsComponent {
+export class TravelInfosFormsComponent implements AfterViewInit {
   @Input() subscriptionSteperForms: FormGroup;
 
   travelerInformationForms: FormGroup;
 
   idfile: Files;
   iddocRectofilename = "Sélectionnez le fichier";
-  constructor(private translationService: TranslationService) {
-    this.translationService.handleTranslation();
+  constructor(private translationService: TranslationService) {}
 
-    this.travelerInformationForms = this.subscriptionSteperForms?.get(
-      "travelerInformationForms",
-    ) as FormGroup;
+  ngAfterViewInit() {
+    this.translationService.handleTranslation();
+    setTimeout(() => {
+      this.travelerInformationForms = this.subscriptionSteperForms?.get(
+        "travelerInformationForms",
+      ) as FormGroup;
+    });
   }
 
   onChange(event: Event) {

@@ -13,8 +13,8 @@ import {
   ViewChild,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { QuoteMngquoteBuyAutoTermsComponent } from "../../quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component";
 import { MatDialog } from "@angular/material/dialog";
+import { QuoteMngquoteBuyAutoTermsComponent } from "../../quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component";
 import { QuoteMngquoteBuyAutoCorrectinfoComponent } from "../../quote-mngquote-buy-auto-correctinfo/quote-mngquote-buy-auto-correctinfo.component";
 
 @Component({
@@ -26,7 +26,6 @@ export class FormsSommaryComponent implements OnInit {
   @Input() subscriptionSteperForms: FormGroup;
 
   @Output() EditEvent = new EventEmitter<number>();
-  @Output() AcceptEvent = new EventEmitter<boolean>();
 
   @ViewChild("signature")
   public signaturePad: SignaturePadComponent;
@@ -45,13 +44,13 @@ export class FormsSommaryComponent implements OnInit {
   isCorrectInfoAccepted = false;
   isAccepted = false;
   _signature = "";
-
+  signed = false;
   signfilename = "Sélectionnez le fichier";
   idfile: Files;
   upload = false;
   tempfile: Files;
 
-  // constructor(private dialog: MatDialog) {}
+  constructor(private dialog: MatDialog) {}
 
   ngOnInit() {
     this.handleDateOptimale();
@@ -74,17 +73,25 @@ export class FormsSommaryComponent implements OnInit {
 
   drawComplete() {
     this.signValue = this.signaturePad?.toDataURL();
+
+    this.signed = true;
+    this.subscriptionSteperForms.get("formsSummary").patchValue({
+      sign: this.signValue,
+    });
   }
 
   onChange(value: { value: string }) {
     this.signselection = value.value;
+    this.upload = false;
+    this.signed = false;
   }
 
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
-    this.isAccepted = !this.isAccepted;
-    this.isCorrectInfoAccepted = !this.isCorrectInfoAccepted;
+    this.signed = false;
+    this.isAccepted = false;
+    this.isCorrectInfoAccepted = false;
   }
 
   signuploadChange(event: Event) {
@@ -98,33 +105,17 @@ export class FormsSommaryComponent implements OnInit {
 
   chkaccept(checkaccept: any) {
     this.isAccepted = checkaccept;
-    if (checkaccept === true && (this.sign === true || this.upload === true)) {
-      this.AcceptEvent.emit(true);
-    } else if (
-      checkaccept === false &&
-      (this.sign === false || this.upload === false)
-    ) {
-      this.AcceptEvent.emit(false);
-    }
   }
 
   chkAcceptCorrectInfo(checkaccept: any) {
     this.isCorrectInfoAccepted = checkaccept;
-    if (checkaccept === true && (this.sign === true || this.upload === true)) {
-      this.AcceptEvent.emit(true);
-    } else if (
-      checkaccept === false &&
-      (this.sign === false || this.upload === false)
-    ) {
-      this.AcceptEvent.emit(false);
-    }
   }
 
   linkTerms() {
-    // this.dialog.open(QuoteMngquoteBuyAutoTermsComponent);
+    this.dialog.open(QuoteMngquoteBuyAutoTermsComponent);
   }
 
   linkCorrectInfo() {
-    // this.dialog.open(QuoteMngquoteBuyAutoCorrectinfoComponent);
+    this.dialog.open(QuoteMngquoteBuyAutoCorrectinfoComponent);
   }
 }

@@ -16,12 +16,11 @@ export class SubscriptionVoyageComponent implements OnInit {
   constructor(
     private translationService: TranslationService,
     private fb: FormBuilder,
-  ) {
-    this.handlesubscriptionSteperFormsForms();
-  }
+  ) {}
 
   ngOnInit(): void {
     this.translationService.handleTranslation();
+    this.handlesubscriptionSteperFormsForms();
   }
 
   handlesubscriptionSteperFormsForms() {
@@ -31,10 +30,10 @@ export class SubscriptionVoyageComponent implements OnInit {
       }),
 
       travelerInformationForms: this.fb.group({
-        passportNumber: [""],
-        contact: [""],
-        postalAddress: [""],
-        iddocumentNameRecto: [""],
+        passportNumber: ["", Validators.required],
+        contact: ["", Validators.required],
+        postalAddress: ["", Validators.required],
+        iddocumentNameRecto: ["", Validators.required],
       }),
 
       contractInfoForms: this.fb.group({
@@ -52,7 +51,7 @@ export class SubscriptionVoyageComponent implements OnInit {
       }),
 
       formsSummary: this.fb.group({
-        effectiveDate: [""],
+        effectiveDate: ["", Validators.required],
         agentcode: [""],
         passportNumber: [""],
         contact: [""],
@@ -69,8 +68,9 @@ export class SubscriptionVoyageComponent implements OnInit {
         passportNo: [""],
         premiumPayable: [""],
         beneficiaries: [""],
-        accept: [""],
-        sign: [""],
+        accptFormControl: [false, Validators.required],
+        chkAcceptCorrectInfo: [false, Validators.required],
+        sign: ["", Validators.required],
       }),
 
       paySummaryForms: this.fb.group({
