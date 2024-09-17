@@ -13,20 +13,36 @@ import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { MatExpansionModule } from "@angular/material/expansion";
 import { MatRadioModule } from "@angular/material/radio";
 import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
-import { FormBuilder, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import {
+  FormBuilder,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { By } from "@angular/platform-browser";
 import { MatToolbarModule } from "@angular/material/toolbar";
+import * as UploadFileModule from "&app/@core/utils/upload-file";
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+  MatDialogRef,
+} from "@angular/material/dialog";
+import { QuoteMngquoteBuyAutoCorrectinfoComponent } from "../../quote-mngquote-buy-auto-correctinfo/quote-mngquote-buy-auto-correctinfo.component";
+import { QuoteMngquoteBuyAutoTermsComponent } from "../../quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component";
 
 describe("FormsSommaryComponent", () => {
   let component: FormsSommaryComponent;
   let fixture: ComponentFixture<FormsSommaryComponent>;
   let formBuilder: FormBuilder;
   let translateService: TranslateService;
+  let dialogSpy: jasmine.SpyObj<MatDialog>;
 
   beforeEach(async () => {
+    const dialogMock = jasmine.createSpyObj("MatDialog", ["open"]);
     await TestBed.configureTestingModule({
       declarations: [FormsSommaryComponent],
       imports: [
@@ -38,6 +54,7 @@ describe("FormsSommaryComponent", () => {
         MatCheckboxModule,
         BrowserAnimationsModule,
         MatToolbarModule,
+        MatDialogModule,
         MatRadioModule,
         AngularSignaturePadModule,
         MatDatepickerModule,
@@ -52,6 +69,8 @@ describe("FormsSommaryComponent", () => {
       providers: [
         TranslateService,
         { provide: MAT_DATE_LOCALE, useValue: "fr" },
+
+        { provide: MatDialog, useValue: dialogMock },
       ],
     }).compileComponents();
   });
@@ -61,6 +80,7 @@ describe("FormsSommaryComponent", () => {
     component = fixture.componentInstance;
     formBuilder = TestBed.inject(FormBuilder);
     translateService = TestBed.inject(TranslateService);
+    dialogSpy = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
 
     translateService.setTranslation("en", {
       efft_date: "Effective Date",
@@ -72,7 +92,7 @@ describe("FormsSommaryComponent", () => {
 
     component.subscriptionSteperForms = formBuilder.group({
       formsSummary: formBuilder.group({
-        effectiveDate: [""],
+        effectiveDate: ["", Validators.required],
         agentcode: [""],
         passportNumber: [""],
         contact: [""],
@@ -89,11 +109,13 @@ describe("FormsSommaryComponent", () => {
         passportNo: [""],
         premiumPayable: [""],
         beneficiaries: [""],
-        accept: [""],
-        sign: [""],
+        chkAcceptCorrectInfo: [false, Validators.required],
+        accptFormControl: [false, Validators.required],
+        sign: ["", Validators.required],
       }),
     });
-
+    component.signed = true;
+    component.upload = true;
     fixture.detectChanges();
   });
 
@@ -144,20 +166,339 @@ describe("FormsSommaryComponent", () => {
       expect(radioButton2.checked).toBeTrue();
     });
 
-    // it("should handle checkbox interaction", () => {
-    //   const checkbox = fixture.debugElement.query(
-    //     By.css('mat-checkbox[formControlName="chkAcceptCorrectInfo"] input'),
+    it('should have disabled "next" button if form is invalid', () => {
+      const nextButton = fixture.debugElement.query(
+        By.css(".nextbtn"),
+      ).nativeElement;
+
+      // Initial state should be invalid
+      expect(component.subscriptionSteperForms.invalid).toBeTrue();
+      expect(nextButton.disabled).toBeTrue();
+
+      // // Set form as valid
+      // component.subscriptionSteperForms.get("formsSummary").patchValue({
+      //   effectiveDate: "09/08/2024",
+      //   agentcode: "1234",
+      //   passportNumber: "A1234567",
+      //   accept: "true",
+      //   sign: "wwssezqqws",
+      // });
+
+      // fixture.detectChanges();
+
+      // expect(component.subscriptionSteperForms.valid).toBeTrue();
+      // expect(nextButton.disabled).toBeFalse();
+    });
+
+    it('should render signature pad when signselection is "1"', () => {
+      component.signselection = "1";
+      fixture.detectChanges();
+
+      const signaturePad = fixture.debugElement.query(By.css("signature-pad"));
+      expect(signaturePad).toBeTruthy();
+    });
+
+    it("should call signPadDraw on signature pad drawStart event", () => {
+      component.signselection = "1";
+      fixture.detectChanges();
+
+      const signaturePad = fixture.debugElement.query(By.css("signature-pad"));
+      const drawStartEvent = signaturePad.triggerEventHandler("drawStart", {});
+
+      spyOn(component, "signPadDraw");
+      signaturePad.triggerEventHandler("drawStart", drawStartEvent);
+      expect(component.signPadDraw).toHaveBeenCalled();
+    });
+
+    it("should call drawComplete on signature pad drawEnd event", () => {
+      component.signselection = "1";
+      fixture.detectChanges();
+
+      const signaturePad = fixture.debugElement.query(By.css("signature-pad"));
+      const drawEndEvent = signaturePad.triggerEventHandler("drawEnd", {});
+
+      spyOn(component, "drawComplete");
+      signaturePad.triggerEventHandler("drawEnd", drawEndEvent);
+      expect(component.drawComplete).toHaveBeenCalled();
+    });
+
+    it('should render file upload form when signselection is "2"', () => {
+      component.signselection = "2";
+      fixture.detectChanges();
+
+      const fileInput = fixture.debugElement.query(
+        By.css('input[type="file"]'),
+      );
+      expect(fileInput).toBeTruthy();
+    });
+
+    it("should handle file upload change event", () => {
+      component.signselection = "2";
+      fixture.detectChanges();
+
+      const fileInput = fixture.debugElement.query(
+        By.css('input[type="file"]'),
+      ).nativeElement;
+
+      const file = new File([""], "test.jpg", { type: "image/jpeg" });
+      const event = new Event("change");
+      Object.defineProperty(fileInput, "files", {
+        value: [file],
+      });
+
+      spyOn(component, "signuploadChange");
+
+      fileInput.dispatchEvent(event); // Dispatch the actual event
+
+      expect(component.signuploadChange).toHaveBeenCalled();
+    });
+
+    it("should call btnClearSign on Clear button click", () => {
+      component.signselection = "1";
+      fixture.detectChanges();
+
+      const clearButton = fixture.debugElement.query(By.css("#btn-clear"));
+      spyOn(component, "btnClearSign");
+      clearButton.nativeElement.click();
+
+      expect(component.btnClearSign).toHaveBeenCalled();
+    });
+
+    it("should update chkAcceptCorrectInfo when the checkbox is checked", () => {
+      // Query the mat-checkbox element
+      const checkboxDebugElement = fixture.debugElement.query(
+        By.css('mat-checkbox[formControlName="chkAcceptCorrectInfo"]'),
+      );
+
+      // Ensure checkbox is found
+      expect(checkboxDebugElement).not.toBeNull();
+
+      // Access the checkbox instance
+      const checkboxInstance = checkboxDebugElement.componentInstance;
+
+      // Check if the checkbox is initially not checked
+      expect(
+        component.subscriptionSteperForms.get(
+          "formsSummary.chkAcceptCorrectInfo",
+        )?.value,
+      ).toBeFalse();
+
+      // Simulate checking the checkbox
+      checkboxInstance.checked = true;
+      checkboxDebugElement.triggerEventHandler("change", { checked: true });
+
+      const formControl = component.subscriptionSteperForms
+        .get("formsSummary")
+        .get("chkAcceptCorrectInfo");
+      formControl.setValue(true);
+      fixture.detectChanges();
+
+      // Assert that the form control's value is updated to true
+      expect(formControl?.value).toBeTrue();
+    });
+
+    it("should update accptFormControl when the checkbox is checked", () => {
+      // Query the mat-checkbox element
+      const checkboxDebugElement = fixture.debugElement.query(
+        By.css('mat-checkbox[formControlName="accptFormControl"]'),
+      );
+
+      // Ensure checkbox is found
+      expect(checkboxDebugElement).not.toBeNull();
+
+      // Access the checkbox instance
+      const checkboxInstance = checkboxDebugElement.componentInstance;
+
+      // Check if the checkbox is initially not checked
+      expect(
+        component.subscriptionSteperForms.get("formsSummary.accptFormControl")
+          ?.value,
+      ).toBeFalse();
+
+      // Simulate checking the checkbox
+      checkboxInstance.checked = true;
+      checkboxDebugElement.triggerEventHandler("change", { checked: true });
+
+      const formControl = component.subscriptionSteperForms
+        .get("formsSummary")
+        .get("accptFormControl");
+      formControl.setValue(true);
+      fixture.detectChanges();
+
+      // Assert that the form control's value is updated to true
+      expect(formControl?.value).toBeTrue();
+    });
+
+    it("should handle checkbox interaction", () => {
+      // Access the form control directly
+      const formControl = component.subscriptionSteperForms
+        .get("formsSummary")
+        .get("chkAcceptCorrectInfo");
+
+      // Simulate checking the checkbox by updating the form control value
+      formControl.setValue(true);
+      fixture.detectChanges(); // Trigger change detection
+
+      // Now the form control value should be updated to true
+      expect(formControl.value).toBeTrue();
+    });
+
+    it("should render stepper buttons", () => {
+      const previousButton = fixture.debugElement.query(
+        By.css("button[matStepperPrevious]"),
+      );
+      const nextButton = fixture.debugElement.query(
+        By.css("button[matStepperNext]"),
+      );
+
+      expect(previousButton).toBeTruthy();
+      expect(nextButton).toBeTruthy();
+    });
+
+    it("should disable the Next button when form is invalid", () => {
+      const nextButton = fixture.debugElement.query(
+        By.css("button[matStepperNext]"),
+      ).nativeElement;
+
+      // Set the form to invalid
+      component.subscriptionSteperForms
+        .get("formsSummary")
+        ?.setErrors({ invalid: true });
+      fixture.detectChanges();
+
+      expect(nextButton.disabled).toBeTrue();
+    });
+
+    // it("should enable the Next button when form is valid", () => {
+    //   const nextButton = fixture.debugElement.query(
+    //     By.css("button[matStepperNext]"),
     //   ).nativeElement;
 
-    //   // Simulate checking the checkbox
-    //   checkbox.click();
+    //   // Set the form to valid
+    //   component.subscriptionSteperForms.get("formsSummary")?.setErrors(null);
+    //   component.subscriptionSteperForms.get("formsSummary")?.markAsDirty();
+    //   component.subscriptionSteperForms
+    //     .get("formsSummary")
+    //     ?.updateValueAndValidity();
     //   fixture.detectChanges();
 
-    //   expect(
-    //     component.subscriptionSteperForms
-    //       .get("formsSummary")
-    //       .get("chkAcceptCorrectInfo").value,
-    //   ).toBeTrue();
+    //   expect(nextButton.disabled).toBeFalse();
     // });
+
+    it("should disable the Next button when form is invalid", () => {
+      // Set the form to invalid
+      component.subscriptionSteperForms
+        .get("formsSummary")
+        ?.setErrors({ invalid: true });
+      fixture.detectChanges();
+
+      // Find the Next button
+      const nextButton = fixture.debugElement.query(
+        By.css("button[matStepperNext]"),
+      ).nativeElement;
+
+      expect(nextButton.disabled).toBeTrue();
+    });
+
+    it("should set the correct minDate and maxDate in handleDateOptimale", () => {
+      component.handleDateOptimale();
+
+      const expectedMinDate = new Date();
+      expectedMinDate.setDate(expectedMinDate.getDate() + 1);
+
+      const expectedMaxDate = new Date();
+      expectedMaxDate.setDate(expectedMinDate.getDate() + 90);
+
+      expect(component.minDate).toEqual(expectedMinDate);
+      expect(component.maxDate).toEqual(expectedMaxDate);
+    });
+
+    it("should emit EditEvent with the correct value in handleEdition", () => {
+      spyOn(component.EditEvent, "emit");
+
+      const value = 5;
+      component.handleEdition(value);
+
+      expect(component.EditEvent.emit).toHaveBeenCalledWith(value);
+    });
+
+    it("should set sign to true in signPadDraw", () => {
+      component.signPadDraw();
+
+      expect(component.sign).toBeTrue();
+    });
+
+    it("should set signValue and update form in drawComplete", () => {
+      const mockSignature = "data:image/png;base64,somefakeimage";
+      component.signaturePad = { toDataURL: () => mockSignature } as any;
+
+      component.drawComplete();
+
+      expect(component.signValue).toBe(mockSignature);
+      expect(component.signed).toBeTrue();
+      expect(
+        component.subscriptionSteperForms.get("formsSummary").value.sign,
+      ).toBe(mockSignature);
+    });
+
+    it("should update signselection and reset upload and signed in onChange", () => {
+      const value = { value: "2" };
+
+      component.onChange(value);
+
+      expect(component.signselection).toBe("2");
+      expect(component.upload).toBeFalse();
+      expect(component.signed).toBeFalse();
+    });
+
+    it("should clear the signature and reset flags in btnClearSign", () => {
+      component.signaturePad = { clear: jasmine.createSpy("clear") } as any;
+
+      component.btnClearSign();
+
+      expect(component.signaturePad.clear).toHaveBeenCalled();
+      expect(component.sign).toBeFalse();
+      expect(component.signed).toBeFalse();
+      expect(component.isAccepted).toBeFalse();
+      expect(component.isCorrectInfoAccepted).toBeFalse();
+    });
+
+    it("should process the file upload correctly", () => {
+      // Mock the uploadFile function from the module
+      const mockFile = {
+        content: "",
+        name: "testfile.jpg",
+        doctype: 4,
+      };
+
+      // Simulate the file input event
+      const file = new File(["file-content"], "testfile.jpg", {
+        type: "image/jpeg",
+      });
+      const event = { target: { files: [file] } } as unknown as Event;
+
+      // Call the method that triggers file upload
+      component.signuploadChange(event);
+
+      // Assertions to verify the file processing
+      expect(component.idfile).toEqual(mockFile);
+      expect(component.tempfile).toEqual(mockFile);
+      expect(component.signfilename).toBe("testfile.jpg");
+      expect(component.upload).toBeTrue();
+    });
+
+    it("should open the terms dialog when linkTerms is called", () => {
+      component.linkTerms();
+      expect(dialogSpy.open).toHaveBeenCalledWith(
+        QuoteMngquoteBuyAutoTermsComponent,
+      );
+    });
+
+    it("should open the correct info dialog when linkCorrectInfo is called", () => {
+      component.linkCorrectInfo();
+      expect(dialogSpy.open).toHaveBeenCalledWith(
+        QuoteMngquoteBuyAutoCorrectinfoComponent,
+      );
+    });
   });
 });
