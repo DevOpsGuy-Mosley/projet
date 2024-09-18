@@ -17,3 +17,14 @@ variables:
 include:
 #   # Dependency Track template
   - component: "$CI_SERVER_FQDN/to-be-continuous/angular/gitlab-ci-angular@4.9.1"
+
+ng-build:
+  before_script:
+    - !reference [.ng-cli-scripts]
+    - cd ${NG_WORKSPACE_DIR}
+    - install_ca_certs "${CUSTOM_CA_CERTS:-$DEFAULT_CA_CERTS}"
+    # NPM_CONFIG_REGISTRY is not supported by old npm versions: force with cli
+    - if [[ "$NPM_CONFIG_REGISTRY" ]]; then npm config set registry $NPM_CONFIG_REGISTRY; fi
+    - configure_gitlab_instance_level_npm_registry_auth
+    - configure_scoped_registries
+    - npm  --cache .npm --prefer-offline $NG_INSTALL_EXTRA_OPTS
