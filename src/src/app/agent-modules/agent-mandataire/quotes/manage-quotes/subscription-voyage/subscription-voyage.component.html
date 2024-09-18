@@ -48,6 +48,16 @@
               subscriptionSteperForms
             "></app-forms-sommary>
         </mat-step>
+
+        <mat-step
+          formGroupName="paySummaryForms"
+          [stepControl]="subscriptionSteperForms.get('paySummaryForms')!"
+          label="{{ 'payment' | translate }}">
+          <app-payment-forms
+            [subscriptionSteperForms]="
+              subscriptionSteperForms
+            "></app-payment-forms>
+        </mat-step>
       </mat-horizontal-stepper>
     </div>
 
@@ -98,6 +108,16 @@
             [subscriptionSteperForms]="
               subscriptionSteperForms
             "></app-forms-sommary>
+        </mat-step>
+
+        <mat-step
+          formGroupName="paySummaryForms"
+          [stepControl]="subscriptionSteperForms.get('paySummaryForms')!"
+          label="{{ 'payment' | translate }}">
+          <app-payment-forms
+            [subscriptionSteperForms]="
+              subscriptionSteperForms
+            "></app-payment-forms>
         </mat-step>
       </mat-horizontal-stepper>
     </div>

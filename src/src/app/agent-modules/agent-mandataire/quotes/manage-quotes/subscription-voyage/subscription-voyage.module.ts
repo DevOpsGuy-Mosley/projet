@@ -28,6 +28,7 @@ import { MatRadioModule } from "@angular/material/radio";
 import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MatCheckboxModule } from "@angular/material/checkbox";
+import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
 
 @NgModule({
   declarations: [
@@ -35,6 +36,7 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
     TravelInfosFormsComponent,
     ContractInfosComponent,
     FormsSommaryComponent,
+    PaymentFormsComponent,
   ],
   imports: [
     CommonModule,
@@ -56,6 +58,7 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
     MatRadioModule,
     MatToolbarModule,
     AngularSignaturePadModule,
+    MatInputModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
