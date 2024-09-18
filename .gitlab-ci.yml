@@ -27,4 +27,4 @@ ng-build:
     - if [[ "$NPM_CONFIG_REGISTRY" ]]; then npm config set registry $NPM_CONFIG_REGISTRY; fi
     - configure_gitlab_instance_level_npm_registry_auth
     - configure_scoped_registries
-    - npm  --cache .npm --prefer-offline $NG_INSTALL_EXTRA_OPTS
+    - npm  install --cache .npm --prefer-offline $NG_INSTALL_EXTRA_OPTS
