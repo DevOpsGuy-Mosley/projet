@@ -16,5 +16,4 @@ variables:
 # # included templates
 include:
 #   # Dependency Track template
-  - component: "$CI_SERVER_FQDN/to-be-continuous/angular/gitlab-ci-dependency-track@4.9.1"
-                
+  - component: "$CI_SERVER_FQDN/to-be-continuous/angular/gitlab-ci-angular@4.9.1"
