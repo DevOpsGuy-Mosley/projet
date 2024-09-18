@@ -31,5 +31,5 @@ ng-build:
   script:
     - run_ng_build_for_libraries
     - run_ng_build_for_applications
-    - ng run test
+    - ng test  --code-coverage
     - merge_coverage
