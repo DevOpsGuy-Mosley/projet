@@ -1,134 +1,19 @@
-default:
-  cache:
-    - &cache
-      key: ${CI_COMMIT_REF_NAME}
-      paths:
-        - /usr/src/app
-      policy: pull
-
-workflow:
-  auto_cancel:
-    on_new_commit: interruptible
-
-
-stages:
-  - build
-  - tests
-  - analysis
-  - package
-  - scan-package
-  - deploy
-
 variables:
+  SRC_DIR: src
+  CI_REGISTRY_USER: ${HARBOR_USERNAME}
+  CI_REGISTRY_PASSWORD: ${HARBOR_PASSWORD}
   CI_REGISTRY: ${HARBOR_HOST}/${APP_NAME}
+  CI_REGISTRY_IMAGE: $CI_REGISTRY/$CI_PROJECT_PATH
+  DOCKER_FILE: ${CI_PROJECT_DIR}/docker/Dockerfile
+  NODE_PROJECT_DIR: ${CI_PROJECT_DIR}/${SRC_DIR}
+  NODE_LINT_ENABLED: false
+  NODE_OUTDATED_DISABLED: true
+  NODE_SEMGREP_DOWNLOAD_RULES_ENABLED: false
+  NODE_SEMGREP_DISABLED: true
+  NODE_AUDIT_DISABLED: true
+  SONAR_BASE_ARGS: "-Dsonar.exclusions=**/*.java"
 
-.rules_common: &rules_common
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"'
-    - if: '$CI_COMMIT_TAG =~ /^rc/ || $CI_COMMIT_TAG =~ /^v/'
-
-build:
-  stage: build
-  variables:
-    ARTIFACTS_DIR: ${CI_PROJECT_DIR}/src
-  image: node:16.10.0-alpine
-  script:
-    - cd src/
-    - npm install --prefer-offline --loglevel=silly
-  artifacts:
-    when: always
-    name: "$CI_JOB_NAME artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
-    paths:
-      - ${ARTIFACTS_DIR}/node_modules
-    expire_in: 1 day
-  interruptible: true 
-  <<: *rules_common
-
-test:
-  image: node:16.10.0-alpine
-  stage: tests
-  variables:
-    ARTIFACTS_DIR: ${CI_PROJECT_DIR}/src
-  script:
-    - cd src/
-    - npm run test
-  # artifacts:
-  #   when: always
-  #   paths:
-  #     - "${ARTIFACTS_DIR}"
-  needs:
-    - build     
-  interruptible: true
-  <<: *rules_common
-
-sonarqube:
-  stage: analysis
-  image: 
-    name: harbor.box.africa/public-registry/sonarsource/sonar-scanner-cli:latest
-    entrypoint: [""]
-  variables:
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
-    GIT_DEPTH: "0"
-    SONAR_SOURCES: ./
-  script: 
-    - sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.sourceEncoding=utf-8 -Dsonar.projectKey=${CI_PROJECT_PATH_SLUG} -Dsonar.exclusions=**/*.java
-  needs:
-    - test
-  interruptible: true
-  <<: *rules_common
-
-package:
-  stage: package
-  image:
-    name: gcr.io/kaniko-project/executor:v1.14.0-debug
-    entrypoint: [""]
-  before_script:
-    - echo "{\"auths\":{\"${HARBOR_HOST}\":{\"auth\":\"$(echo -n ${HARBOR_USERNAME}:${HARBOR_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
-  script:
-    - /kaniko/executor
-      --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/docker/Dockerfile"
-      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}"
-      --skip-tls-verify
-  needs:
-    - sonarqube      
-  interruptible: true 
-  <<: *rules_common
-
-scan-package:
-  stage: scan-package
-  image: harbor.box.africa/docker-registry/curlimages/curl:8.8.0
-  variables:
-    ARTIFACTS_DIR: ${CI_PROJECT_DIR}/src
-    DEP_TRACK_URL: https://dep-api.box.africa/api/v1/bom
-    DEP_TOKEN: odt_ezvGVyHPOlgrOTWilQ6cbSe4PYdYqIRZ
-  script:
-    - |
-      curl -X POST "${DEP_TRACK_URL}" \
-          -H "Content-Type: multipart/form-data" \
-          -H "X-Api-Key: ${DEP_TOKEN}" \
-          -F "autoCreate=true" \
-          -F "projectName=${CI_PROJECT_NAME}" \
-          -F "bom=@${ARTIFACTS_DIR}/coverage-final.json" \
-          -k -v
-  needs:
-    - package
-  interruptible: true 
-  <<: *rules_common
-
-deploy:
-  stage: deploy
-  variables:
-    APP_PORT: 80
-    APP_DOMAINE: ${APP_NAME}-aam-${CI_PROJECT_NAME}-box.africa
-  image: harbor.box.africa/gitlab-registry/robconnolly/docker-ansible:latest
-  script:
-    - cd ansible
-    - chmod 600 id_rsa
-    - envsubst < templates/${CI_PROJECT_NAME}.yaml > templates/${CI_PROJECT_NAME}-deploy.yaml
-    - rm -rf templates/${CI_PROJECT_NAME}.yaml
-    - ansible-playbook deploy.yml -u deploy --private-key=id_rsa --ssh-extra-args='-o StrictHostKeyChecking=no' -i 40.40.40.10,
-  needs:
-    - scan-package
-  <<: *rules_common
-
+# # included templates
+include:
+#   # Dependency Track template
+  - component: "$CI_SERVER_FQDN/ci-cd-internal/pipeline-templates/gitlab-ci-angular@master"
