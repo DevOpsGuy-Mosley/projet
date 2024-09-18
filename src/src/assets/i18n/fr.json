@@ -1357,5 +1357,12 @@
   "destination": "Destination",
   "telephone_no": "N°téléphone",
   "passport_no": "N°passeport",
-  "premium_payable": "Prime à régler"
+  "premium_payable": "Prime à régler",
+  "productFieldRequired": "Le Nom du produit est requis",
+  "amountFieldRequired": "Le Montant est requis",
+  "totalAmountFieldRequired": "Le Montant total est requis",
+  "agentCodeFieldRequired": "Code agent est requis",
+  "datePaymntFieldRequired": "La date de paiement est requis",
+  "phoneNoRequired": "Le Numéro de téléphone est requis",
+  "paymentMethodFieldRequired": "Le Type de paiement est requis"
 }

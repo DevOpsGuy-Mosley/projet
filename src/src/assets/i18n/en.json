@@ -1365,5 +1365,12 @@
   "destination": "Destination",
   "telephone_no": "Telephone no",
   "passport_no": "passport no",
-  "premium_payable": "Premium payable"
+  "premium_payable": "Premium payable",
+  "productFieldRequired": "Product name is required",
+  "amountFieldRequired": "Amount is  required",
+  "totalAmountFieldRequired": "Total amount is  required",
+  "agentCodeFieldRequired": "Agent code is required",
+  "datePaymntFieldRequired": "Payment date is required",
+  "phoneNoRequired": "Phone No is required",
+  "paymentMethodFieldRequired": "Payment method is Required"
 }
