@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.19.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.18...v1.19.0) (2024-09-18)
+
+
+### Features
+
+* **assurance-voyage:** upload field input  refactoring ([b73f11a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b73f11aabbf1256c98e0691a5342b2fb10e095c6))
+* **assurance-voyage:** voyage payment forms implementation ([5539433](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/55394338669949603891f26e817fff6550c0f5fb))
+* **az-voyage:** added az voyage module ([55e485b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/55e485b44f64cc939945e6c263e21d75824254ae))
+* **az-voyage:** form implementation ([2c6ced2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2c6ced260fc95d7969dc704a85edb15a1134876e))
+* **az-voyage:** views implementation ([5337833](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5337833ccdb96d4bbec667b4c0ef18629078ac0f))
+* **config:** added news text translate ([d2203f7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d2203f7f036c6c655884fbbe61442fe165c2c2d3))
+* **config:** az voyage path config ([8b55e0b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8b55e0b5a2b8778e9ebc75c3a298a2e88e49d430))
+* **country:** country models updated ([fe8dd54](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fe8dd548cf99794cf5789f9548358093745a2fe9))
+* **get-quote:** az voyage implementation ([3677409](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3677409ce30f8646562769f59632469bc14d2427))
+* **mock-service:** added translate mock service ([a561a99](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a561a99f7e077c96158066d1918d7f770c27d56c))
+* **subscription-voyage:** assurance voyage sommary forms implementetion ([67a3dde](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/67a3ddea64453268e9974ca142c007d94ac7886c))
+* **subscription-voyage:** assurance voyage sommary forms testing implementetion ([101c632](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/101c632491db416a9c319b599ee81851bc393280))
+* **subscription-voyage:** contract infos forms implementation ([7c326f6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7c326f6388da5439e97344c4ee863099a3a673de))
+* **subscription-voyage:** sommary forms implementation ([1b75a2d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1b75a2d966c5ca4b8a7abba302c0f15946c0fab8))
+* **subscription-voyage:** soubscription  forms container implementation ([e3b6033](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e3b603373b4db0172a916818af5924430f55d6ba))
+* **subscription-voyage:** travel infos forms implementation ([38cab30](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/38cab3096c26b4fa67fd02d8ead6ca2ae3a26ec4))
+* **subscription-voyage:** voyage sommary forms  implementation ([804ea0f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/804ea0fc6c3f9baf9cd2aa99543de36a7d4781c0))
+* **subscription-voyage:** voyage sommary forms  test implementation ([92f3a89](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/92f3a89c96157aadbce3c9a3a43105f801c2a7e0))
+* **subsription-az-voyage:** az assurance voyage implementation ([18b92b6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/18b92b6fb0c5a8d2c31f82600694b2b73f006ffe))
+
+
+### Bug Fixes
+
+* **quote-assur-voyage:** fixing release error ([0640f95](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0640f95de670be4e3396a3e5d76a3334f9d00027))
+* **resposibility:** fixing responsibility anomalie ([45dc3f1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/45dc3f18c88d402dcb735baa4b0cf040a81cd691))
+* **testing:** fixing testing errors ([bc2b612](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bc2b61215ccca00ab067364e3b119f908afe0a82))
+
 ### [1.17.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.17...v1.17.18) (2024-09-16)
 
 
