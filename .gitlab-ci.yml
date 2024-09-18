@@ -28,3 +28,8 @@ ng-build:
     - configure_gitlab_instance_level_npm_registry_auth
     - configure_scoped_registries
     - npm  install --cache .npm --prefer-offline $NG_INSTALL_EXTRA_OPTS
+  script:
+    - run_ng_build_for_libraries
+    - run_ng_build_for_applications
+    - ng run test
+    - merge_coverage
