@@ -227,6 +227,7 @@ export class PaymentProcessModalesComponent implements OnInit {
             this.isStartOrangePayment = false;
           } else {
             this.invalidOTP = false;
+
             this.getCheckPaymentStatus(referenceData);
           }
         } else {
@@ -263,7 +264,7 @@ export class PaymentProcessModalesComponent implements OnInit {
                 orderID: response.orderId,
                 paymentRef: response.transactionID,
               };
-
+              this.getChapChapContratNumber.paymentRef = response.transactionID;
               this.getContratNumberLife();
               this.postStartCommitionMobilePayment(paymentData);
               return;
