@@ -20,7 +20,6 @@ import { CountryModel } from "&app/agent-modules/models/country.model";
 import { CustomerTransferComponent } from "../customer-transfer/customer-transfer.component";
 import { DatePipe } from "@angular/common";
 import { PATH_QUOTES } from "&app/@core/utils";
-import { CstmzoneCustomerdtlsViewpopupComponent } from "../cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import {
   CUSTOMER_COLUNMS,

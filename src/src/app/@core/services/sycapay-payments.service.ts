@@ -14,10 +14,7 @@ import { HttpClient, HttpHeaders } from "@angular/common/http";
 export class SycapayPaymentsService {
   url: string = environment.sycapayUrl;
 
-  constructor(
-    private apiService: ApiService,
-    private http: HttpClient,
-  ) {}
+  constructor(private apiService: ApiService, private http: HttpClient) {}
 
   autheSycapay({
     data,

@@ -64,10 +64,10 @@ export class InfoserviceServiceService {
 
   QueriesList(value: QueriesListParam) {
     return this.apiService
-      ._post<
-        QueriesListParam,
-        QueriesDetailsRep
-      >(`${this.infoServiceEndpoint}/GetQueriesList `, value)
+      ._post<QueriesListParam, QueriesDetailsRep>(
+        `${this.infoServiceEndpoint}/GetQueriesList `,
+        value,
+      )
       .pipe(
         map((responses) => {
           responses.queriesDetailsList.map((value) => {
@@ -99,10 +99,10 @@ export class InfoserviceServiceService {
 
   VehicleList(value: GetVechDetailsParam): Observable<VechDetails> {
     return this.apiService
-      ._post<
-        GetVechDetailsParam,
-        VechDetails
-      >(`${this.infoServiceEndpoint}/VechDetails`, value)
+      ._post<GetVechDetailsParam, VechDetails>(
+        `${this.infoServiceEndpoint}/VechDetails`,
+        value,
+      )
       .pipe(
         map((response) => response),
         shareReplay(),

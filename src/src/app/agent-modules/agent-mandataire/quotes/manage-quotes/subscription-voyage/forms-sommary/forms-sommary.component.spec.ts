@@ -137,9 +137,7 @@ describe("FormsSommaryComponent", () => {
     });
 
     it("should render radio buttons and handle selection", () => {
-      const radioGroup = fixture.debugElement.query(
-        By.css("mat-radio-group"),
-      ).nativeElement;
+      fixture.debugElement.query(By.css("mat-radio-group")).nativeElement;
       const radioButton1 = fixture.debugElement.query(
         By.css('mat-radio-button[value="1"] input'),
       ).nativeElement;

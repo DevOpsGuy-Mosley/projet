@@ -122,10 +122,10 @@ export class ChapChapContractsComponent implements OnInit {
       policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
         ? "act"
         : policyDetails.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN
-          ? "mature"
-          : PolicyStatusEnum.RENEWALS
-            ? "renew"
-            : "";
+        ? "mature"
+        : PolicyStatusEnum.RENEWALS
+        ? "renew"
+        : "";
     const newData = {
       id: policyDetails.id ?? 0,
       contractNumber: policyDetails.contractNumber ?? "",

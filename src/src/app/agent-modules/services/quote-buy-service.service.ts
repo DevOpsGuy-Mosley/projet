@@ -66,17 +66,14 @@ export class QuoteBuyServiceService {
   paymentValueFrmForms: PaymentValueFrmForms;
   isPaymentSubmited = false;
 
-  constructor(
-    private http: HttpClient,
-    private apiService: ApiService,
-  ) {}
+  constructor(private http: HttpClient, private apiService: ApiService) {}
 
   GetPurchasePolicyDetails(value: GetPurchasePolicyDetailsReq) {
     return this.apiService
-      ._post<
-        GetPurchasePolicyDetailsReq,
-        GetPurchasePolicyDetailsResp
-      >(`${this.subscriptionEnpoint}/GetPurchasePolicyDetails`, value)
+      ._post<GetPurchasePolicyDetailsReq, GetPurchasePolicyDetailsResp>(
+        `${this.subscriptionEnpoint}/GetPurchasePolicyDetails`,
+        value,
+      )
       .pipe(
         map((responses) => responses),
         shareReplay(),
@@ -126,10 +123,10 @@ export class QuoteBuyServiceService {
 
   BuyLife(values: BuyPolicyContractLife) {
     return this.apiService
-      ._post<
-        BuyPolicyContractLife,
-        GetPolicyContractNoResp
-      >(`${this.subscriptionEnpoint}/SaveBeforePaymentLife`, values)
+      ._post<BuyPolicyContractLife, GetPolicyContractNoResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePaymentLife`,
+        values,
+      )
       .pipe(
         map((responses) => responses),
         catchError((error) => throwError(() => new Error(error))),
@@ -139,10 +136,10 @@ export class QuoteBuyServiceService {
 
   BuyNoLife(values: { data: string }) {
     return this.apiService
-      ._post<
-        { data: string },
-        GetPolicyContractNoResp
-      >(`${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeMotors`, values)
+      ._post<{ data: string }, GetPolicyContractNoResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeMotors`,
+        values,
+      )
       .pipe(
         map((responses) => responses),
         catchError((error) => throwError(() => new Error(error))),
@@ -151,10 +148,10 @@ export class QuoteBuyServiceService {
   }
   BuyApANoLife(values: GetPolicyContractnoLifeReq) {
     return this.apiService
-      ._post<
-        GetPolicyContractnoLifeReq,
-        GetPolicyContractNoResp
-      >(`${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeMotors`, values)
+      ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeMotors`,
+        values,
+      )
       .pipe(
         map((responses) => responses),
         catchError((error) => throwError(() => new Error(error))),
@@ -164,10 +161,10 @@ export class QuoteBuyServiceService {
 
   BuyPolicyContractnoLife(values: GetPolicyContractnoLifeReq) {
     return this.apiService
-      ._post<
-        GetPolicyContractnoLifeReq,
-        GetPolicyContractNoResp
-      >(`${this.subscriptionEnpoint}/GetPolicyContractnoLife`, values)
+      ._post<GetPolicyContractnoLifeReq, GetPolicyContractNoResp>(
+        `${this.subscriptionEnpoint}/GetPolicyContractnoLife`,
+        values,
+      )
       .pipe(
         map((responses) => responses),
         catchError((error) => throwError(() => new Error(error))),
@@ -184,10 +181,10 @@ export class QuoteBuyServiceService {
 
   saveBeforePaymentAuto(value: GetPolicyContractnoautoNonLifeReq) {
     return this.apiService
-      ._post<
-        GetPolicyContractnoautoNonLifeReq,
-        SaveBeforePaymentResp
-      >(`${this.subscriptionEnpoint}/GetPolicyContractnoNonLife`, value)
+      ._post<GetPolicyContractnoautoNonLifeReq, SaveBeforePaymentResp>(
+        `${this.subscriptionEnpoint}/GetPolicyContractnoNonLife`,
+        value,
+      )
       .pipe(
         map((responses) => responses),
         shareReplay(),
@@ -196,10 +193,10 @@ export class QuoteBuyServiceService {
 
   saveBeforePayment(value: SycapaycontentDTO) {
     return this.apiService
-      ._post<
-        SycapaycontentDTO,
-        SaveBeforePaymentResp
-      >(`${this.subscriptionEnpoint}/SaveBeforePaymentLife`, value)
+      ._post<SycapaycontentDTO, SaveBeforePaymentResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePaymentLife`,
+        value,
+      )
       .pipe(
         map((responses) => responses),
         shareReplay(),
@@ -208,10 +205,10 @@ export class QuoteBuyServiceService {
 
   saveBeforePaymentApa(value: { data: string }) {
     return this.apiService
-      ._post<
-        { data: string },
-        SaveBeforePaymentResp
-      >(`${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeApa`, value)
+      ._post<{ data: string }, SaveBeforePaymentResp>(
+        `${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeApa`,
+        value,
+      )
       .pipe(
         map((responses) => responses),
         shareReplay(),
@@ -219,10 +216,10 @@ export class QuoteBuyServiceService {
   }
   startMobilePayment(data: any) {
     return this.apiService
-      ._post<
-        StartMobilePaymentDto,
-        StartMobilePaymentResp
-      >(`${this.subscriptionEnpoint}/StartMobilePayment`, data)
+      ._post<StartMobilePaymentDto, StartMobilePaymentResp>(
+        `${this.subscriptionEnpoint}/StartMobilePayment`,
+        data,
+      )
       .pipe(
         map((responses) => responses),
         shareReplay(),
@@ -231,46 +228,46 @@ export class QuoteBuyServiceService {
 
   getCheckPaymentStatus(checkPaymentStatusData: { paymentRef: string }) {
     return this.apiService
-      ._post<
-        { paymentRef: string },
-        CheckPaymentStatusRes
-      >(`${this.subscriptionEnpoint}/CheckPaymentStatus`, checkPaymentStatusData)
+      ._post<{ paymentRef: string }, CheckPaymentStatusRes>(
+        `${this.subscriptionEnpoint}/CheckPaymentStatus`,
+        checkPaymentStatusData,
+      )
       .pipe(map((responses) => responses));
   }
 
   getCheckChapChapPaymentStatus(checkPaymentStatusData: any) {
     return this.apiService
-      ._post<
-        any,
-        CheckChapChapPaymentResp
-      >(`${this.subscriptionEnpoint}/CheckChapChapPaymentStatus`, checkPaymentStatusData)
+      ._post<any, CheckChapChapPaymentResp>(
+        `${this.subscriptionEnpoint}/CheckChapChapPaymentStatus`,
+        checkPaymentStatusData,
+      )
       .pipe(map((responses) => responses));
   }
 
   getContratNumberLife(data: ContratNumberLifeDto) {
     return this.apiService
-      ._post<
-        ContratNumberLifeDto,
-        any
-      >(`${this.subscriptionEnpoint}/GetContratNumber`, data)
+      ._post<ContratNumberLifeDto, any>(
+        `${this.subscriptionEnpoint}/GetContratNumber`,
+        data,
+      )
       .pipe(map((responses) => responses));
   }
 
   getChapChapContratNumber(data: ChapChapContratNumberDto) {
     return this.apiService
-      ._post<
-        ChapChapContratNumberDto,
-        any
-      >(`${this.subscriptionEnpoint}/GetChapChapContratNumber`, data)
+      ._post<ChapChapContratNumberDto, any>(
+        `${this.subscriptionEnpoint}/GetChapChapContratNumber`,
+        data,
+      )
       .pipe(map((responses) => responses));
   }
 
   postStartCommitionMobilePayment(data: StartCommitionMobilePaymentDto) {
     return this.apiService
-      ._post<
-        StartCommitionMobilePaymentDto,
-        StartCommitionMobilePaymentResp
-      >(`${this.subscriptionEnpoint}/StartCommitionMobilePayment`, data)
+      ._post<StartCommitionMobilePaymentDto, StartCommitionMobilePaymentResp>(
+        `${this.subscriptionEnpoint}/StartCommitionMobilePayment`,
+        data,
+      )
       .pipe(map((responses) => responses));
   }
 

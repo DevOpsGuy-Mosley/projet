@@ -11,10 +11,7 @@ import { Router } from "@angular/router";
 export class ClaimMngclaimViewModifyComponent {
   hideRequired = true;
 
-  constructor(
-    private router: Router,
-    private formBuilder: FormBuilder,
-  ) {}
+  constructor(private router: Router, private formBuilder: FormBuilder) {}
 
   MyFormModify = this.formBuilder.group({
     lastNameFormControl: new FormControl({ value: "", disabled: true }),

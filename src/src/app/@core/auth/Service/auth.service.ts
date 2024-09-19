@@ -106,10 +106,10 @@ export class AuthService {
 
   ValidateOTP(value: ValidateOtpReq) {
     return this.apiService
-      ._post<
-        ValidateOtpReq,
-        ValidateOtpResp
-      >(`${this.authEndpoint}/ValidateOTP`, value)
+      ._post<ValidateOtpReq, ValidateOtpResp>(
+        `${this.authEndpoint}/ValidateOTP`,
+        value,
+      )
       .pipe(
         map((validateOtpResp) => validateOtpResp),
         tap((response: ValidateOtpResp) => {

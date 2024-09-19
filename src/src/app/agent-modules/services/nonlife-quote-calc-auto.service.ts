@@ -286,10 +286,10 @@ export class NonlifeQuoteCalcAutoService {
     this.inputsMotorcycle = value?.inputsMotorcycle;
 
     return this.apiService
-      ._post<
-        InputsMotorcycleDto,
-        UnderwriterMotor
-      >(`${this.endPointQuote}/CalcQuoteMotorcycles`, value)
+      ._post<InputsMotorcycleDto, UnderwriterMotor>(
+        `${this.endPointQuote}/CalcQuoteMotorcycles`,
+        value,
+      )
       .pipe(map((responses) => responses));
   }
 
@@ -439,10 +439,10 @@ export class NonlifeQuoteCalcAutoService {
     this.inputsMotor = value.inputsMotor;
     this.autoCalculation = true;
     return this.apiService
-      ._post<
-        CalcInputsMotor,
-        UnderwriterMotor
-      >(`${this.endPointQuote}/CalcQuoteMotors`, value)
+      ._post<CalcInputsMotor, UnderwriterMotor>(
+        `${this.endPointQuote}/CalcQuoteMotors`,
+        value,
+      )
       .pipe(map((responses) => responses));
   }
 

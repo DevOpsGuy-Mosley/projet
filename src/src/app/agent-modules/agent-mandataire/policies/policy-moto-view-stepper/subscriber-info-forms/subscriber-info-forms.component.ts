@@ -34,22 +34,50 @@ export class SubscriberInfoFormsComponent implements OnInit {
 
   ngOnInit() {}
 
-  btnModifyLastName(value: boolean) {}
+  btnModifyLastName(value: boolean) {
+    console.log(value);
+  }
 
-  btnModifyFirstName(value: boolean) {}
+  btnModifyFirstName(value: boolean) {
+    console.log(value);
+  }
 
   btnModifyDob() {}
-  btnModifySex(value: boolean) {}
-  btnModifyIDCardNature(value: boolean) {}
-  btnModifyIdNum(value: boolean) {}
-  btnModifyPhone(value: boolean) {}
-  btnModifyEmail(value: boolean) {}
-  btnModifyGeoAddress(value: boolean) {}
+  btnModifySex(value: boolean) {
+    console.log(value);
+  }
+  btnModifyIDCardNature(value: boolean) {
+    console.log(value);
+  }
+  btnModifyIdNum(value: boolean) {
+    console.log(value);
+  }
+  btnModifyPhone(value: boolean) {
+    console.log(value);
+  }
+  btnModifyEmail(value: boolean) {
+    console.log(value);
+  }
+  btnModifyGeoAddress(value: boolean) {
+    console.log(value);
+  }
 
-  btnModifyMatrimonialStatus(value: boolean) {}
-  btnModifyProfession(value: boolean) {}
-  btnModifyStructure(value: boolean) {}
-  btnModifyBank(value: boolean) {}
-  btnModifyAgency(value: boolean) {}
-  btnModifyBankAccId(value: boolean) {}
+  btnModifyMatrimonialStatus(value: boolean) {
+    console.log(value);
+  }
+  btnModifyProfession(value: boolean) {
+    console.log(value);
+  }
+  btnModifyStructure(value: boolean) {
+    console.log(value);
+  }
+  btnModifyBank(value: boolean) {
+    console.log(value);
+  }
+  btnModifyAgency(value: boolean) {
+    console.log(value);
+  }
+  btnModifyBankAccId(value: boolean) {
+    console.log(value);
+  }
 }

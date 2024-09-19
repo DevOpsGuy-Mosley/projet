@@ -65,10 +65,10 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
       this.customerData.data.matrimonialstatus === "Célibataire"
         ? "Single"
         : this.customerData.data.matrimonialstatus === "Marié(e)"
-          ? "Married"
-          : this.customerData.data.matrimonialstatus === "Divorcé(e)"
-            ? "Divorced"
-            : this.customerData.data.matrimonialstatus;
+        ? "Married"
+        : this.customerData.data.matrimonialstatus === "Divorcé(e)"
+        ? "Divorced"
+        : this.customerData.data.matrimonialstatus;
 
     this.viewCustomerForm.patchValue({
       firstname: this.customerData.data.firstname ?? "",

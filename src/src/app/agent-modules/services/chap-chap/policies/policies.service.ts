@@ -7,10 +7,7 @@ import { map } from "rxjs";
   providedIn: "root",
 })
 export class PoliciesService {
-  constructor(
-    private apiService: ApiService,
-    private http: HttpClient,
-  ) {}
+  constructor(private apiService: ApiService, private http: HttpClient) {}
 
   getChapChapPolicy() {
     return this.http

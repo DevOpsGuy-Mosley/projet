@@ -15,10 +15,10 @@ export class SubscriptionService {
 
   postSaveBeforePaymentChapChapMotor(data: ChapChapSaveBeforPaymentDto) {
     return this.apiService
-      ._post<
-        ChapChapSaveBeforPaymentDto,
-        ChapChapSaveBeforPaymentResp
-      >(`${this.endPoint}/SaveBeforePaymentChapChapMotor`, data)
+      ._post<ChapChapSaveBeforPaymentDto, ChapChapSaveBeforPaymentResp>(
+        `${this.endPoint}/SaveBeforePaymentChapChapMotor`,
+        data,
+      )
       .pipe(map((responses) => responses));
   }
 }

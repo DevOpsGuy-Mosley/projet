@@ -26,7 +26,6 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { PATH_PLOLICIES } from "&app/@core/utils";
 import { DatePipe } from "@angular/common";
-import { formatToStandartDate } from "&app/@core/utils/format-date";
 import {
   CARDS_DATA,
   COLUNMS,
@@ -218,10 +217,10 @@ export class PolicyMngpolicyComponent implements OnInit {
       policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
         ? "act"
         : policyDetails.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN
-          ? "mature"
-          : PolicyStatusEnum.RENEWALS
-            ? "renew"
-            : "";
+        ? "mature"
+        : PolicyStatusEnum.RENEWALS
+        ? "renew"
+        : "";
     const newData = {
       id: policyDetails.id ?? 0,
       contractNumber: policyDetails.contractNumber ?? "",
