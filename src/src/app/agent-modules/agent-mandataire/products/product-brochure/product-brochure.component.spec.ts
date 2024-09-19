@@ -1,36 +1,397 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ProductBrochureComponent } from "./product-brochure.component";
-import { SharedTestingModules } from "&app/@shares";
+
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { BrochureShareServiceService } from "&app/agent-modules/services/brochure-share-service.service";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
 import { MatCardModule } from "@angular/material/card";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { RouterTestingModule } from "@angular/router/testing";
+import { ToastModule } from "primeng/toast";
+import { By } from "@angular/platform-browser";
+import { TranslateService } from "@ngx-translate/core";
 
 describe("ProductBrochureComponent", () => {
   let component: ProductBrochureComponent;
   let fixture: ComponentFixture<ProductBrochureComponent>;
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
+  let translateService: TranslateService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ProductBrochureComponent],
       providers: [
         BrochureShareServiceService,
+        DialogService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [MatCardModule, ...TRANSLATE_MODULES],
+      imports: [
+        MatCardModule,
+        MatDialogModule,
+        RouterTestingModule,
+        HttpClientTestingModule,
+        ToastModule,
+        ...TRANSLATE_MODULES,
+      ],
     }).compileComponents();
   });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ProductBrochureComponent);
     component = fixture.componentInstance;
+    translateService = TestBed.inject(TranslateService);
+
+    translateService.setTranslation("fr", {
+      etudes_subtitle: "Préserver leur avenir maintenant",
+      view_prod: "CONSULTER",
+      share: "PARTAGER",
+      solidas_subtitle: "Anticipez les frais funéraires dès aujourd'hui",
+      retraite_subtitle: "Souriez, restez zen ! Vous êtes assuré de A à Z",
+      apa_subtitle: "A vos côtés pour chaque défi routier",
+      auto_subtitle: "Nous vous assurons à chaque kilomètre !",
+      protecta_subtitle: "Anticiper et vivre en paix",
+      voyage_subtitle: "Voyagez , rassuré SanlamAllianz s'occupe de tout",
+    });
+
+    translateService.use("fr");
+
     fixture.detectChanges();
   });
 
   it("should create", () => {
     expect(component).toBeTruthy();
+  });
+
+  describe("Assurance Etudes card view testing ", () => {
+    it("should have az etude the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#product-edutes-image"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/product_edutes.png",
+      );
+    });
+
+    it("should have az etude the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-etude-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent).toBe("Assurance Etudes");
+    });
+
+    it("should display az etude subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-etude-subtile-title"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "Préserver leur avenir maintenant",
+      );
+    });
+
+    it("should display assurance etude view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-etude-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display assurance etude view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-etude-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
+  });
+
+  describe("Assurance Solidas card view testing ", () => {
+    it("should have az etude the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#product-solidas-image"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/product_solidas.png",
+      );
+    });
+
+    it("should have az etude the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-solidas-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent).toBe("Assurance Obsèques Solidas");
+    });
+
+    it("should display az solidas subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-solidas-subtile-title"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "Anticipez les frais funéraires dès aujourd'hui",
+      );
+    });
+
+    it("should display assurance solidas view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-solidas-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display assurance solidas view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-solidas-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
+  });
+
+  describe("Assurance retraite  card view testing ", () => {
+    it("should have az etude the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#product-retraite-image"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/product_retraite.png",
+      );
+    });
+
+    it("should have az etude the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-retraite-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent).toBe("Assurance Retraite");
+    });
+
+    it("should display Assurance Retraite subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-retraite-subtile-title"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "Souriez, restez zen ! Vous êtes assuré de A à Z",
+      );
+    });
+
+    it("should display assurance retraite view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-retraite-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display assurance retraite view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-retraite-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
+  });
+
+  describe("Assurance Individuel Accident card view testing ", () => {
+    it("should have az etude the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#product-apa-image"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/product_apa.png",
+      );
+    });
+
+    it("should have az etude the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-apa-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent.trim()).toBe(
+        "Assurance Individuel Accident",
+      );
+    });
+
+    it("should display Assurance Individuel Accident subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-apa-subtile-title"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "A vos côtés pour chaque défi routier",
+      );
+    });
+
+    it("should displayAssurance Individuel Accident view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-apa-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display Assurance Individuel Accident button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-apa-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
+  });
+
+  describe("Assurance Prévoyance Décès card view testing ", () => {
+    it("should have Prévoyance Décès the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#product-protecta-image"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/product_protecta.png",
+      );
+    });
+
+    it("should have Prévoyance Décès  the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-protecta-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent.trim()).toBe("Prévoyance Décès");
+    });
+
+    it("should display Prévoyance Décès subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-protecta-subtile-title"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "Anticiper et vivre en paix",
+      );
+    });
+
+    it("should displayAssurance Prévoyance Décès  view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-protecta-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display Assurance Prévoyance Décès  button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-protecta-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
+  });
+
+  describe("Assurance Individuel Accident card view testing ", () => {
+    it("should have Assurance Auto/ 2 & 3 roues the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#product-auto-image"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/product_auto.png",
+      );
+    });
+
+    it("should have Assurance Auto/ 2 & 3 roues the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-auto-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent.trim()).toBe(
+        "Assurance Auto/ 2 & 3 roues",
+      );
+    });
+
+    it("should display Assurance Auto/ 2 & 3 roues subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-auto-subtile-title"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "Nous vous assurons à chaque kilomètre !",
+      );
+    });
+
+    it("should display Assurance Assurance Auto/ 2 & 3 roues  view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-auto-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display Assurance Assurance Auto/ 2 & 3 roues  button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-auto-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
+  });
+
+  describe("Assurance Individuel Accident card view testing ", () => {
+    it("should have Assurance Voyage the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#product-voyage-image"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/az-voyage-image.png",
+      );
+    });
+
+    it("should have Assurance Voyage the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-voyage-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent.trim()).toBe("Assurance Voyage");
+    });
+
+    it("should display Assurance Voyage subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-voyage-subtile-title"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "Voyagez , rassuré SanlamAllianz s'occupe de tout",
+      );
+    });
+
+    it("should display Assurance Voyage  view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-voyage-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display Assurance Voyage button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-voyage-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
   });
 });

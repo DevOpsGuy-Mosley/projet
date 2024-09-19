@@ -6,10 +6,13 @@
     <mat-card>
       <img
         mat-card-image
+        id="product-edutes-image"
         src="assets\images\product_edutes.png"
         style="padding: 1px" />
-      <mat-card-title class="title">Assurance Etudes</mat-card-title>
-      <mat-card-subtitle class="subtitle">{{
+      <mat-card-title class="title" id="assurance-etude-title"
+        >Assurance Etudes</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="assurance-etude-subtile-title">{{
         "etudes_subtitle" | translate
       }}</mat-card-subtitle>
 
@@ -20,12 +23,14 @@
           justify-content: space-between;
         ">
         <button
+          id="assurance-etude-view-button"
           class="footer_view"
           mat-button
           [routerLink]="['product-brochure-view-azetudes']">
           {{ "view_prod" | translate }}
         </button>
         <button
+          id="assurance-etude-share-button"
           class="footer_share"
           mat-button
           (click)="onShare('Assurance Etudes', '91')">
@@ -38,13 +43,18 @@
   <div style="margin-top: 0.5em" class="col-lg-3">
     <mat-card>
       <img
+        id="product-solidas-image"
         mat-card-image
         src="assets\images\product_solidas.png"
         style="padding: 1px" />
-      <mat-card-title class="title">Assurance Obsèques Solidas</mat-card-title>
-      <mat-card-subtitle class="subtitle">{{
-        "solidas_subtitle" | translate
-      }}</mat-card-subtitle>
+      <mat-card-title class="title" id="assurance-solidas-title"
+        >Assurance Obsèques Solidas</mat-card-title
+      >
+      <mat-card-subtitle
+        class="subtitle"
+        id="assurance-solidas-subtile-title"
+        >{{ "solidas_subtitle" | translate }}</mat-card-subtitle
+      >
 
       <mat-card-actions
         style="
@@ -53,12 +63,14 @@
           justify-content: space-between;
         ">
         <button
+          id="assurance-solidas-view-button"
           class="footer_view"
           mat-button
           [routerLink]="['product-brochure-view-azsolidas']">
           {{ "view_prod" | translate }}
         </button>
         <button
+          id="assurance-solidas-share-button"
           class="footer_share"
           mat-button
           (click)="onShare('Assurance Obsèques Solidas', '92')">
@@ -71,13 +83,18 @@
   <div style="margin-top: 0.5em" class="col-lg-3">
     <mat-card>
       <img
+        id="product-retraite-image"
         mat-card-image
         src="assets\images\product_retraite.png"
         style="padding: 1px" />
-      <mat-card-title class="title">Assurance Retraite</mat-card-title>
-      <mat-card-subtitle class="subtitle">{{
-        "retraite_subtitle" | translate
-      }}</mat-card-subtitle>
+      <mat-card-title class="title" id="assurance-retraite-title"
+        >Assurance Retraite</mat-card-title
+      >
+      <mat-card-subtitle
+        class="subtitle"
+        id="assurance-retraite-subtile-title"
+        >{{ "retraite_subtitle" | translate }}</mat-card-subtitle
+      >
 
       <mat-card-actions
         style="
@@ -86,12 +103,14 @@
           justify-content: space-between;
         ">
         <button
+          id="assurance-retraite-view-button"
           class="footer_view"
           mat-button
           [routerLink]="['product-brochure-view-azretraite']">
           {{ "view_prod" | translate }}
         </button>
         <button
+          id="assurance-retraite-share-button"
           class="footer_share"
           mat-button
           (click)="onShare('Assurance Retraite', '12')">
@@ -104,13 +123,14 @@
   <div style="margin-top: 0.5em" class="col-lg-3">
     <mat-card>
       <img
+        id="product-apa-image"
         mat-card-image
         src="assets\images\product_apa.png"
         style="padding: 1px" />
-      <mat-card-title class="title"
+      <mat-card-title class="title" id="assurance-apa-title"
         >Assurance Individuel Accident
       </mat-card-title>
-      <mat-card-subtitle class="subtitle">{{
+      <mat-card-subtitle class="subtitle" id="assurance-apa-subtile-title">{{
         "apa_subtitle" | translate
       }}</mat-card-subtitle>
 
@@ -121,12 +141,14 @@
           justify-content: space-between;
         ">
         <button
+          id="assurance-apa-view-button"
           class="footer_view"
           mat-button
           [routerLink]="['product-brochure-view-azapa']">
           {{ "view_prod" | translate }}
         </button>
         <button
+          id="assurance-apa-share-button"
           class="footer_share"
           mat-button
           (click)="onShare('Assurance Individuel Accident', '510')">
@@ -136,17 +158,23 @@
     </mat-card>
   </div>
 </div>
+
 <div class="row m-0 flex-fill bodystyle">
   <div style="margin-top: 1em" class="col-lg-3">
     <mat-card>
       <img
+        id="product-protecta-image"
         mat-card-image
         src="assets\images\product_protecta.png"
         style="padding: 1px" />
-      <mat-card-title class="title">Prévoyance Décès</mat-card-title>
-      <mat-card-subtitle class="subtitle">{{
-        "protecta_subtitle" | translate
-      }}</mat-card-subtitle>
+      <mat-card-title class="title" id="assurance-protecta-title"
+        >Prévoyance Décès</mat-card-title
+      >
+      <mat-card-subtitle
+        class="subtitle"
+        id="assurance-protecta-subtile-title"
+        >{{ "protecta_subtitle" | translate }}</mat-card-subtitle
+      >
 
       <mat-card-actions
         style="
@@ -155,12 +183,14 @@
           justify-content: space-between;
         ">
         <button
+          id="assurance-protecta-view-button"
           class="footer_view"
           mat-button
           [routerLink]="['product-brochure-view-azprotecta']">
           {{ "view_prod" | translate }}
         </button>
         <button
+          id="assurance-protecta-share-button"
           class="footer_share"
           mat-button
           (click)="onShare('Prévoyance Décès', '11')">
@@ -173,13 +203,14 @@
   <div style="margin-top: 1em" class="col-lg-3">
     <mat-card>
       <img
+        id="product-auto-image"
         mat-card-image
         src="assets\images\product_auto.png"
         style="padding: 1px" />
-      <mat-card-title class="title"
+      <mat-card-title class="title" id="assurance-auto-title"
         >Assurance Auto/ 2 & 3 roues
       </mat-card-title>
-      <mat-card-subtitle class="subtitle">{{
+      <mat-card-subtitle class="subtitle" id="assurance-auto-subtile-title">{{
         "auto_subtitle" | translate
       }}</mat-card-subtitle>
       <mat-card-actions
@@ -189,12 +220,14 @@
           justify-content: space-between;
         ">
         <button
+          id="assurance-auto-view-button"
           class="footer_view"
           mat-button
           [routerLink]="['product-brochure-view-azauto']">
           {{ "view_prod" | translate }}
         </button>
         <button
+          id="assurance-auto-share-button"
           class="footer_share"
           mat-button
           (click)="onShare('Assurance Auto/ 2 & 3 roues', '500')">
@@ -207,14 +240,17 @@
   <div style="margin-top: 1em" class="col-lg-3">
     <mat-card>
       <img
+        id="product-voyage-image"
         mat-card-image
         src="assets\images\az-voyage-image.png"
         width="100"
         height="110"
         style="padding: 1px" />
-      <mat-card-title class="title">Assurance Voyage </mat-card-title>
-      <mat-card-subtitle class="subtitle">{{
-        "auto_subtitle" | translate
+      <mat-card-title class="title" id="assurance-voyage-title"
+        >Assurance Voyage
+      </mat-card-title>
+      <mat-card-subtitle class="subtitle" id="assurance-voyage-subtile-title">{{
+        "voyage_subtitle" | translate
       }}</mat-card-subtitle>
       <mat-card-actions
         style="
@@ -223,12 +259,14 @@
           justify-content: space-between;
         ">
         <button
+          id="assurance-voyage-view-button"
           class="footer_view"
           mat-button
           [routerLink]="['product-brochure-view-azauto']">
           {{ "view_prod" | translate }}
         </button>
         <button
+          id="assurance-voyage-share-button"
           class="footer_share"
           mat-button
           (click)="onShare('Assurance Auto/ 2 & 3 roues', '500')">
