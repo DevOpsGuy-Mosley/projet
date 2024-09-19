@@ -28,6 +28,7 @@ import { ProductBrochureViewAzprotectaComponent } from "./product-brochure-view-
 import { ProductBrochureViewAzretraiteComponent } from "./product-brochure-view-azretraite/product-brochure-view-azretraite.component";
 import { ProductBrochureViewAzsolidasPopuponeComponent } from "./product-brochure-view-azsolidas-popupone/product-brochure-view-azsolidas-popupone.component";
 import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-azsolidas/product-brochure-view-azsolidas.component";
+import { ProductBrochureViewVoyageComponent } from "./product-brochure-view-voyage/product-brochure-view-voyage.component";
 
 @NgModule({
   declarations: [
@@ -39,6 +40,7 @@ import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-a
     ProductBrochureViewAzprotectaComponent,
     ProductBrochureViewAzautoComponent,
     ProductBrochureViewAzsolidasPopuponeComponent,
+    ProductBrochureViewVoyageComponent,
   ],
 
   imports: [
