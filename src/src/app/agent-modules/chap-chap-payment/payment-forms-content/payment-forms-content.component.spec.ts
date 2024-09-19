@@ -2,15 +2,18 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { PaymentFormsContentComponent } from "./payment-forms-content.component";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 
 describe("PaymentFormsContentComponent", () => {
   let component: PaymentFormsContentComponent;
   let fixture: ComponentFixture<PaymentFormsContentComponent>;
+  const dialogMock = jasmine.createSpyObj("MatDialog", ["open"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PaymentFormsContentComponent],
-      providers: [FormBuilder],
+      providers: [FormBuilder, { provide: MatDialog, useValue: dialogMock }],
+      imports: [MatDialogModule],
     }).compileComponents();
   });
 

@@ -7,13 +7,21 @@ import {
 
 import { ChapChapPaymentComponent } from "./chap-chap-payment.component";
 import { ReactiveFormsModule } from "@angular/forms";
-import { TranslateModule } from "@ngx-translate/core";
+import {
+  TranslateFakeLoader,
+  TranslateLoader,
+  TranslateModule,
+  TranslateService,
+} from "@ngx-translate/core";
 import { PaymentFormsContentComponent } from "./payment-forms-content/payment-forms-content.component";
 import { MAT_DIALOG_DATA, MatDialogModule } from "@angular/material/dialog";
 import { CdkAccordionModule } from "@angular/cdk/accordion";
 import { mockResponse } from "&app/@shares/mocks/policy-mock-response";
 import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { DatePipe } from "@angular/common";
+import { RouterTestingModule } from "@angular/router/testing";
 
 describe("ChapChapPaymentComponent", () => {
   let component: ChapChapPaymentComponent;
@@ -30,13 +38,25 @@ describe("ChapChapPaymentComponent", () => {
       declarations: [ChapChapPaymentComponent, PaymentFormsContentComponent],
       imports: [
         ReactiveFormsModule,
-        TranslateModule.forRoot(),
+
         MatDialogModule,
         CdkAccordionModule,
         BrowserAnimationsModule,
+        HttpClientTestingModule,
         MatStepperModule,
+        RouterTestingModule,
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useClass: TranslateFakeLoader,
+          },
+        }),
       ],
-      providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
+      providers: [
+        DatePipe,
+        TranslateService,
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+      ],
     }).compileComponents();
   });
 

@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { PolicyMotoViewStepperComponent } from "./policy-moto-view-stepper.component";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 
 describe("PolicyMotoViewStepperComponent", () => {
   let component: PolicyMotoViewStepperComponent;
@@ -9,6 +11,8 @@ describe("PolicyMotoViewStepperComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PolicyMotoViewStepperComponent],
+      imports: [HttpClientTestingModule],
+      providers: [AgentpoliciesServiceService],
     }).compileComponents();
   });
 

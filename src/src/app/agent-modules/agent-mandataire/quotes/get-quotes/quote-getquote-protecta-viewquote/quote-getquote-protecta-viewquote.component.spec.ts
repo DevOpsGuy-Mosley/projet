@@ -4,7 +4,7 @@ import { QuoteGetquoteProtectaViewquoteComponent } from "./quote-getquote-protec
 import { CustomerShareService } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
-import { CurrencyPipe } from "@angular/common";
+import { CurrencyPipe, DatePipe } from "@angular/common";
 import {
   MatDialogRef,
   MAT_DIALOG_DATA,
@@ -27,6 +27,7 @@ describe("QuoteGetquoteProtectaViewquoteComponent", () => {
         LifequotecalcprotServiceService,
         CurrencyPipe,
         CustomerShareService,
+        DatePipe,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],

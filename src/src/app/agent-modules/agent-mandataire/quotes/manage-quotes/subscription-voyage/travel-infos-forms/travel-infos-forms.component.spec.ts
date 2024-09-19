@@ -117,7 +117,7 @@ describe("TravelInfosFormsComponent", () => {
     describe("buttons test", () => {
       it("should display the previous button", () => {
         const previousButton = fixture.debugElement.query(
-          By.css(".previousbtnview"),
+          By.css(".btn-previous"),
         ).nativeElement;
 
         // Check if the button text is translated correctly
@@ -130,7 +130,7 @@ describe("TravelInfosFormsComponent", () => {
 
       it("should display the next button", () => {
         const nextButton = fixture.debugElement.query(
-          By.css(".nextbtn"),
+          By.css(".btn-save"),
         ).nativeElement;
 
         // Check if the button text is translated correctly

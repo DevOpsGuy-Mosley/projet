@@ -1,6 +1,12 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { SubscriberInfoFormsComponent } from "./subscriber-info-forms.component";
+import {
+  TranslateModule,
+  TranslateLoader,
+  TranslateFakeLoader,
+  TranslateService,
+} from "@ngx-translate/core";
 
 describe("SubscriberInfoFormsComponent", () => {
   let component: SubscriberInfoFormsComponent;
@@ -9,6 +15,15 @@ describe("SubscriberInfoFormsComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [SubscriberInfoFormsComponent],
+      imports: [
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useClass: TranslateFakeLoader,
+          },
+        }),
+      ],
+      providers: [TranslateService],
     }).compileComponents();
   });
 

@@ -20,7 +20,8 @@ export class PaymentsContentsComponent implements AfterViewInit {
   constructor(public formateNumbeService: FormateNumbeService) {}
 
   ngAfterViewInit(): void {
-    const { totamt, membershipFee, montant } = this.sycapayPaymentValueFrmForms;
+    const { totamt, membershipFee, montant } = this
+      .sycapayPaymentValueFrmForms as PaymentValueFrmForms;
 
     this.totalMont = Number(totamt);
     this.membershipFeeMont = Number(membershipFee);

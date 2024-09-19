@@ -15,6 +15,9 @@ import {
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter } from "@angular/material/core";
+import { RouterTestingModule } from "@angular/router/testing";
+import { ActivatedRoute } from "@angular/router";
+import { of } from "rxjs";
 
 describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
   let component: QuoteMngquoteBuyAutoPaysummaryComponent;
@@ -34,10 +37,19 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
         DatePipeTransformService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            params: of({ id: "123" }), // Mock route params
+            queryParams: of({ query: "test" }), // Mock query params
+            data: of({ someData: "mockData" }), // Mock route data (if used)
+          },
+        },
       ],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
+        RouterTestingModule,
         NoopAnimationsModule,
         ...TRANSLATE_MODULES,
       ],
