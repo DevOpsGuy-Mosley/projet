@@ -374,10 +374,9 @@ export class PaymentProcessModalesComponent implements OnInit {
               this.isCheckChapChapPaymentStatusSucces = true;
               this.isCheckChapChapPaymentStatusFailed = false;
 
-              if (this.isFileGenerationFailed || this.isContractGenerated) {
-                this.basicLoaderService.handleBundleLoading(false);
-              }
-            } else {
+              this.basicLoaderService.handleBundleLoading(false);
+              this.chapChapIntervalSubscription.unsubscribe();
+            } else if (data.code === 200) {
               const checkChapChapPaymentData = {
                 paymentRef: data.orderID,
                 subscriptionProductType: 2,
@@ -403,9 +402,8 @@ export class PaymentProcessModalesComponent implements OnInit {
         .subscribe({
           next: (response) => {
             if (response.code === 0) {
-              if (this.isFileGenerationFailed || this.isContractGenerated) {
-                this.basicLoaderService.handleBundleLoading(false);
-              }
+              this.basicLoaderService.handleBundleLoading(false);
+
               this.isCheckChapChapPaymentStatusSucces = true;
               this.isCheckChapChapPaymentStatusFailed = false;
               this.startCommitionMobilePaymentResp = response;
@@ -415,22 +413,21 @@ export class PaymentProcessModalesComponent implements OnInit {
           },
           error: () => {
             this.isCheckChapChapPaymentStatusFailed = true;
-            if (this.isFileGenerationFailed || this.isContractGenerated) {
-              this.basicLoaderService.handleBundleLoading(false);
-            }
+            this.chapChapIntervalSubscription.unsubscribe();
+            this.basicLoaderService.handleBundleLoading(false);
           },
         });
     });
 
     setTimeout(() => {
       this.chapChapIntervalSubscription.unsubscribe();
-      if (this.isFileGenerationFailed || this.isContractGenerated) {
-        this.basicLoaderService.handleBundleLoading(false);
-      }
+
+      this.basicLoaderService.handleBundleLoading(false);
+
       if (!this.isCheckChapChapPaymentStatusSucces) {
         this.isCheckChapChapPaymentStatusTimeout = true;
       }
-    }, this.thirteenSecondsToMillisecond);
+    }, 13000);
   }
 
   isTimeRemaining() {

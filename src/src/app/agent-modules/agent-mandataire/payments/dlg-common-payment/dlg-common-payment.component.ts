@@ -198,7 +198,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         this.isOrangePaymentformSubmited = false;
 
         const referenceData = { paymentRef: data.transactionID };
-
+        this.contratNumberLife.paymentRef = data.transactionID;
         this.basicLoaderService.handleBundleLoading(false);
 
         if (this.isOrange) {
