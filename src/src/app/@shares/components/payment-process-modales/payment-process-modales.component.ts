@@ -213,6 +213,7 @@ export class PaymentProcessModalesComponent implements OnInit {
         this.isStartMobilePaymentSucess = true;
         this.isPaymentFailed = false;
         const referenceData = { paymentRef: data.transactionID };
+        this.getChapChapContratNumber.paymentRef = data.transactionID;
         if (this.isOrange) {
           if (data.message === "CODE OTP INCORRECT") {
             this.invalidOTP = true;
@@ -227,7 +228,6 @@ export class PaymentProcessModalesComponent implements OnInit {
             this.waveScannerUrl = data.url;
           }
 
-          this.getChapChapContratNumber.paymentRef = data.transactionID;
           this.getCheckPaymentStatus(referenceData);
         }
       },
@@ -256,7 +256,7 @@ export class PaymentProcessModalesComponent implements OnInit {
                 orderID: response.orderId,
                 paymentRef: response.transactionID,
               };
-
+              this.getChapChapContratNumber.paymentRef = response.transactionID;
               this.getContratNumberLife();
               this.postStartCommitionMobilePayment(paymentData);
               return;
@@ -375,13 +375,17 @@ export class PaymentProcessModalesComponent implements OnInit {
               this.isCheckChapChapPaymentStatusFailed = false;
 
               this.basicLoaderService.handleBundleLoading(false);
-              this.chapChapIntervalSubscription.unsubscribe();
             } else if (data.code === 200) {
               const checkChapChapPaymentData = {
                 paymentRef: data.orderID,
                 subscriptionProductType: 2,
               };
               this.getCheckChapChapPaymentStatus(checkChapChapPaymentData);
+            } else {
+              this.isCheckChapChapPaymentStatusSucces = false;
+              this.isCheckChapChapPaymentStatusFailed = true;
+
+              this.basicLoaderService.handleBundleLoading(false);
             }
           },
           error: () => {
@@ -413,8 +417,6 @@ export class PaymentProcessModalesComponent implements OnInit {
           },
           error: () => {
             this.isCheckChapChapPaymentStatusFailed = true;
-            this.chapChapIntervalSubscription.unsubscribe();
-            this.basicLoaderService.handleBundleLoading(false);
           },
         });
     });
