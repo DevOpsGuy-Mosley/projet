@@ -3,6 +3,11 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { PaymentFormsContentComponent } from "./payment-forms-content.component";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import { HttpClientJsonpModule } from "@angular/common/http";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { UserService } from "&app/@core/services/user-service";
+import { SubscriptionService } from "&app/agent-modules/services/chap-chap/subscription/subscription.service";
+import { DatePipe } from "@angular/common";
 
 describe("PaymentFormsContentComponent", () => {
   let component: PaymentFormsContentComponent;
@@ -12,8 +17,14 @@ describe("PaymentFormsContentComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PaymentFormsContentComponent],
-      providers: [FormBuilder, { provide: MatDialog, useValue: dialogMock }],
-      imports: [MatDialogModule],
+      providers: [
+        FormBuilder,
+        DatePipe,
+        UserService,
+        SubscriptionService,
+        { provide: MatDialog, useValue: dialogMock },
+      ],
+      imports: [MatDialogModule, HttpClientTestingModule],
     }).compileComponents();
   });
 

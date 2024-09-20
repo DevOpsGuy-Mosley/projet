@@ -11,6 +11,7 @@ import {
 } from "@angular/material/dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { DatePipe } from "@angular/common";
 
 describe("QuoteGetquoteSolidasViewquoteComponent", () => {
   let component: QuoteGetquoteSolidasViewquoteComponent;
@@ -22,6 +23,7 @@ describe("QuoteGetquoteSolidasViewquoteComponent", () => {
       declarations: [QuoteGetquoteSolidasViewquoteComponent],
       providers: [
         LifequotecalcServiceService,
+        DatePipe,
         CustomerShareService,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
