@@ -1040,6 +1040,7 @@
   "product-brochure-view-azapa": "Assurance Individuel Accident",
   "product-brochure-view-azprotecta": "Prévoyance Décès",
   "product-brochure-view-azauto": "Assurance Auto/ 2 & 3 roues",
+  "product-brochure-view-voyage": "Assurance voyage",
   "product-benefits": "Formules/Avantages",
   "CustomerZone": "Espace client",
   "Customer": "Mon portefeuille",
@@ -1364,5 +1365,18 @@
   "agentCodeFieldRequired": "Code agent est requis",
   "datePaymntFieldRequired": "La date de paiement est requis",
   "phoneNoRequired": "Le Numéro de téléphone est requis",
-  "paymentMethodFieldRequired": "Le Type de paiement est requis"
+  "paymentMethodFieldRequired": "Le Type de paiement est requis",
+  "voyage_offer_infos": "Le contrat Assurance Voyage offer lors de vos séjous à l'étranger (mission, seminaire, voyage dagrément...) des garanties d'assistance médicale en cas de maladie ou d'accident.",
+  "travel_insurance_offer_question": "Assurance Voyage offre quelles garanties?",
+  "who_can_subscribe_question": "Qui peut souscrire?",
+  "necessary_information_question": "Quelles sont les informations nécessaires",
+  "necessary_information_text1": "Copie de la première page du passeport en cours de validité",
+  "necessary_information_text2": "Adresse postale et contact téléphonique en Côte d'Ivoire",
+  "necessary_information_text3": "Destination",
+  "necessary_information_text4": "Date de départ et de retour",
+  "who_can_subscribe_text": "Toutes personnes âgées de 0 à 60 ans révolus",
+  "travel_insurance_offer_text01": "Paiement des frais médicaux, d'hospitalisation et chirugicaux",
+  "travel_insurance_offer_text02": "Assistance-rapatriement en cas de maladie ou d'accident",
+  "travel_insurance_offer_text03": "Paiement de soins dentaires d'urgence",
+  "travel_insurance_offer_text04": "Rapatriement en cas de décès de la'assuré"
 }

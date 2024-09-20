@@ -349,8 +349,8 @@ describe("ProductBrochureComponent", () => {
     });
   });
 
-  describe("Assurance Individuel Accident card view testing ", () => {
-    it("should have Assurance Voyage the correct image source", () => {
+  describe("Assurance travel insurance card view testing ", () => {
+    it("should have travel insurance the correct image source", () => {
       // Find the image element by its id
       const imgElement = fixture.debugElement.query(
         By.css("#product-voyage-image"),
@@ -362,17 +362,17 @@ describe("ProductBrochureComponent", () => {
       );
     });
 
-    it("should have Assurance Voyage the correct text title", () => {
+    it("should have travel insurance the correct text title", () => {
       // Find the image element by its id
       const titleElement = fixture.debugElement.query(
         By.css("#assurance-voyage-title"),
       ).nativeElement;
 
       // Check the src attribute of the image element
-      expect(titleElement.textContent.trim()).toBe("Assurance Voyage");
+      expect(titleElement.textContent.trim()).toBe("travel insurance");
     });
 
-    it("should display Assurance Voyage subtitle  text in French", () => {
+    it("should display travel insurance subtitle  text in French", () => {
       const subtitleElement = fixture.debugElement.query(
         By.css("#assurance-voyage-subtile-title"),
       ).nativeElement;
@@ -381,13 +381,13 @@ describe("ProductBrochureComponent", () => {
       );
     });
 
-    it("should display Assurance Voyage  view button text in French", () => {
+    it("should display travel insurance  view button text in French", () => {
       const subtitleElement = fixture.debugElement.query(
         By.css("#assurance-voyage-view-button"),
       ).nativeElement;
       expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
     });
-    it("should display Assurance Voyage button text in French", () => {
+    it("should display travel insurance button text in French", () => {
       const subtitleElement = fixture.debugElement.query(
         By.css("#assurance-voyage-share-button"),
       ).nativeElement;

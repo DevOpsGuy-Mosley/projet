@@ -1,0 +1,40 @@
+.brochure-view-voyage {
+  font-family: "AllianzNeo-Light";
+  .heading {
+    padding-left: 2.5em;
+    .title {
+      font-weight: 700;
+    }
+    .subtitle {
+      font-weight: 600;
+    }
+  }
+  .accordion-container {
+    .mat-accordion {
+      .mat-expansion-panel {
+        background-color: transparent;
+        .header {
+          .title {
+            font-size: 16px;
+            font-family: "AllianzNeo-Light";
+            font-weight: 600;
+          }
+        }
+        .label {
+          font-family: "AllianzNeo-Light";
+          ul {
+            list-style-type: none;
+          }
+          ul li::before {
+            content: "– ";
+            margin-right: 0.5em;
+          }
+        }
+      }
+    }
+    .accordion-separator {
+      color: #017d8c;
+      height: 3px;
+    }
+  }
+}

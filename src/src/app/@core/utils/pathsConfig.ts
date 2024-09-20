@@ -69,6 +69,11 @@ export const PATH_PRODUCT = {
     ROOTS_MANDATAIRE,
     "/Products/Brochureware/product-brochure-view-azauto",
   ),
+
+  productBrochureViewVoyage: path(
+    ROOTS_MANDATAIRE,
+    "/Products/Brochureware/product-brochure-view-voyage",
+  ),
 };
 
 export const PATH_QUOTES = {

@@ -4,6 +4,7 @@ import { ProductShare } from "../../../models/commonDS";
 import { ProductBrochureShareComponent } from "../product-brochure-share/product-brochure-share.component";
 import { BrochureShareServiceService } from "../../../services/brochure-share-service.service";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { PATH_PRODUCT } from "&app/@core/utils";
 
 @Component({
   selector: "app-product-brochure",
@@ -17,6 +18,8 @@ export class ProductBrochureComponent {
     productName: "",
     ProductCode: "",
   };
+
+  pathProducts = PATH_PRODUCT;
   constructor(
     private brochureShareServiceService: BrochureShareServiceService,
     private _dialogService: DialogService,

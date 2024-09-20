@@ -1,1 +1,100 @@
-<p>product-brochure-view-voyage works!</p>
+<div class="brochure-view-voyage mt-3">
+  <div class="row m-0 flex-fill heading">
+    <h3 class="title" id="title">Assurance Voyage</h3>
+    <div class="d-flex justify-content-end gap-4">
+      <button data-testId="share" class="btn-save" mat-flat-button>
+        {{ "share" | translate }}
+      </button>
+
+      <button data-testId="getQuote" class="btn-save" mat-flat-button>
+        {{ "get_quote" | translate }}
+      </button>
+    </div>
+
+    <h6 id="subtitle" class="subtitle">{{ "voyage_subtitle" | translate }}</h6>
+  </div>
+  <div
+    data-testId="offer-infos"
+    class="offer-infos d-flex justify-content-start p-5">
+    {{ "voyage_offer_infos" | translate }}
+  </div>
+
+  <div class="accordion-container ps-4">
+    <mat-accordion class="mat-accordion" multi>
+      <mat-expansion-panel class="mat-expansion-panel">
+        <mat-expansion-panel-header class="header">
+          <mat-panel-title
+            data-testId="travel-insurance-offer-question"
+            class="title">
+            {{ "travel_insurance_offer_question" | translate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-label class="label">
+          <ul class="d-flex flex-column gap-3">
+            <li id="travel-insurance-offer-text01">
+              {{ "travel_insurance_offer_text01" | translate }}
+            </li>
+            <li id="travel-insurance-offer-text02">
+              {{ "travel_insurance_offer_text02" | translate }}
+            </li>
+            <li id="travel-insurance-offer-text03">
+              {{ "travel_insurance_offer_text03" | translate }}
+            </li>
+            <li id="travel-insurance-offer-text04">
+              {{ "travel_insurance_offer_text04" | translate }}
+            </li>
+          </ul>
+        </mat-label>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <hr class="accordion-separator" />
+
+    <mat-accordion class="mat-accordion" multi>
+      <mat-expansion-panel class="mat-expansion-panel">
+        <mat-expansion-panel-header class="header">
+          <mat-panel-title
+            data-testId="who-can-subscribe-question"
+            class="title">
+            {{ "who_can_subscribe_question" | translate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-label class="label">
+          <p id="who-can-subscribe-text" class="ps-5">
+            {{ "who_can_subscribe_text" | translate }}
+          </p>
+        </mat-label>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <hr class="accordion-separator" />
+
+    <mat-accordion class="mat-accordion" multi>
+      <mat-expansion-panel class="mat-expansion-panel">
+        <mat-expansion-panel-header class="header">
+          <mat-panel-title
+            data-testId="necessary-information-question"
+            class="title">
+            {{ "necessary_information_question" | translate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-label class="label">
+          <ul class="d-flex flex-column gap-3">
+            <li id="necessary-information-text1">
+              {{ "necessary_information_text1" | translate }}
+            </li>
+            <li id="necessary-information-text2">
+              {{ "necessary_information_text2" | translate }}
+            </li>
+            <li id="necessary-information-text3">
+              {{ "necessary_information_text3" | translate }}
+            </li>
+            <li id="necessary-information-text4">
+              {{ "necessary_information_text4" | translate }}
+            </li>
+          </ul>
+        </mat-label>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+</div>
