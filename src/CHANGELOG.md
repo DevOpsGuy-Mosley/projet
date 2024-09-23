@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.19.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.19.0...v1.19.1) (2024-09-23)
+
+
+### Bug Fixes
+
+* **config:** fixing build anomalies ([e9965ee](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e9965ee04f722b0ed17d99242dbf16902d021b79))
+* **config:** fixing building anomalies ([79b3f93](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/79b3f93877fc73183d178ed4654bd7d13b9e3880))
+* **payment-process:** fixing payment process anomalie ([b72bf1f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b72bf1fa45bcbc7175149eba220ffb4954541922))
+
 ## [1.19.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.17.18...v1.19.0) (2024-09-18)
 
 
