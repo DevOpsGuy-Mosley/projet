@@ -219,6 +219,7 @@ export class PaymentProcessModalesComponent implements OnInit {
         this.isStartMobilePaymentSucess = true;
         this.isPaymentFailed = false;
         const referenceData = { paymentRef: data.transactionID };
+        this.getChapChapContratNumber.paymentRef = data.transactionID;
         if (this.isOrange) {
           if (data.message === "CODE OTP INCORRECT") {
             this.invalidOTP = true;
@@ -233,7 +234,6 @@ export class PaymentProcessModalesComponent implements OnInit {
             this.waveScannerUrl = data.url;
           }
 
-          this.getChapChapContratNumber.paymentRef = data.transactionID;
           this.getCheckPaymentStatus(referenceData);
         }
       },
@@ -380,15 +380,17 @@ export class PaymentProcessModalesComponent implements OnInit {
               this.isCheckChapChapPaymentStatusSucces = true;
               this.isCheckChapChapPaymentStatusFailed = false;
 
-              if (this.isFileGenerationFailed || this.isContractGenerated) {
-                this.basicLoaderService.handleBundleLoading(false);
-              }
-            } else {
+              this.basicLoaderService.handleBundleLoading(false);
+            } else if (data.code === 200) {
               const checkChapChapPaymentData = {
                 paymentRef: data.orderID,
                 subscriptionProductType: 2,
               };
               this.getCheckChapChapPaymentStatus(checkChapChapPaymentData);
+            } else {
+              this.isCheckChapChapPaymentStatusFailed = true;
+              this.isCheckChapChapPaymentStatusSucces = false;
+              this.basicLoaderService.handleBundleLoading(false);
             }
           },
           error: () => {
@@ -409,9 +411,8 @@ export class PaymentProcessModalesComponent implements OnInit {
         .subscribe({
           next: (response) => {
             if (response.code === 0) {
-              if (this.isFileGenerationFailed || this.isContractGenerated) {
-                this.basicLoaderService.handleBundleLoading(false);
-              }
+              this.basicLoaderService.handleBundleLoading(false);
+
               this.isCheckChapChapPaymentStatusSucces = true;
               this.isCheckChapChapPaymentStatusFailed = false;
               this.startCommitionMobilePaymentResp = response;
@@ -421,9 +422,7 @@ export class PaymentProcessModalesComponent implements OnInit {
           },
           error: () => {
             this.isCheckChapChapPaymentStatusFailed = true;
-            if (this.isFileGenerationFailed || this.isContractGenerated) {
-              this.basicLoaderService.handleBundleLoading(false);
-            }
+            this.isCheckChapChapPaymentStatusSucces = false;
           },
         });
     });
