@@ -92,7 +92,7 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   }
 
   get paymentNumberErrors() {
-    const field = this.chapChapForms?.get("paymentForms").get("paymentNumber");
+    const field = this.chapChapForms?.get("paymentForms")?.get("paymentNumber");
 
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {

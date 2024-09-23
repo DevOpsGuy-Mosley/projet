@@ -2,6 +2,7 @@ import { TestBed } from "@angular/core/testing";
 
 import { LeadsserviceService } from "./leadsservice.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { DatePipe } from "@angular/common";
 
 describe("LeadsserviceService", () => {
   let service: LeadsserviceService;
@@ -9,7 +10,7 @@ describe("LeadsserviceService", () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [LeadsserviceService],
+      providers: [LeadsserviceService, DatePipe],
     });
     service = TestBed.inject(LeadsserviceService);
   });

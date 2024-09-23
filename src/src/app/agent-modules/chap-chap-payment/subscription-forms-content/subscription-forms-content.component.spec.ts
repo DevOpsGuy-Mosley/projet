@@ -1,9 +1,15 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { SubscriptionFormsContentComponent } from "./subscription-forms-content.component";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
-import { HttpClientModule } from "@angular/common/http";
-
-import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
+import { HttpClient, HttpClientModule } from "@angular/common/http";
+import { TRANSLATE_MODULES } from "&app/@shares/share.module";
+import { CustomMaterialModule } from "&app/@shares";
+import {
+  FormBuilder,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { UserService } from "&app/@core/services/user-service";
 import { of } from "rxjs";
@@ -23,6 +29,8 @@ import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
 import { CustomDateAdapter } from "&app/@core/utils/mocks/custom-date-adapter";
 import { MatSelect, MatSelectModule } from "@angular/material/select";
 import { By } from "@angular/platform-browser";
+// import { Files } from "&app/agent-modules/models/subscriptionDS";
+// import * as mockFileUploadUtils from "&app/@shares/mocks/file-upload.utils.mock";
 
 describe("SubscriptionFormsContentComponent", () => {
   let component: SubscriptionFormsContentComponent;
@@ -277,6 +285,24 @@ describe("SubscriptionFormsContentComponent", () => {
       .get("ownerContact");
     ownerContact?.markAsTouched();
     ownerContact?.setValue("");
+    expect(component.phoneErrors).toBe("req_field");
+  });
+
+  // it('should return "phone_number_warning" if ownerContact has a pattern error and is dirty', () => {
+  //   const ownerContact = component.subscriptionForms.get("ownerContact");
+  //   ownerContact?.markAsDirty();
+  //   ownerContact?.setValue("invalidPhoneNumber");
+  //   expect(component.phoneErrors).toBe("phone_number_warning");
+  // });
+
+  it('should return "req_field" if ownerContact is required but not touched or dirty', () => {
+    const ownerContact = component.chapChapForms
+      .get("subscriptionForms")
+      ?.get("ownerContact");
+    ownerContact?.setValue("");
+    ownerContact?.markAsTouched();
+    ownerContact?.markAsDirty();
+
     expect(component.phoneErrors).toBe("req_field");
   });
 

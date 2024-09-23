@@ -225,7 +225,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productcodeToNumber = Number(this.productcode);
 
-    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+    this.quoteSelectedId = this.route?.snapshot?.paramMap?.get("quoteId") ?? "";
 
     this.date = new Date();
   }

@@ -28,7 +28,6 @@ import { TranslationService } from "&app/@core/utils/translation/translation.ser
 import { DlgCommonPaymentFailerstatusComponent } from "./payments/dlg-common-payment-failerstatus/dlg-common-payment-failerstatus.component";
 import { DlgCommonPaymentStatusComponent } from "./payments/dlg-common-payment-status/dlg-common-payment-status.component";
 import { DlgCommonPaymentComponent } from "./payments/dlg-common-payment/dlg-common-payment.component";
-import { PaymentsContentsComponent } from "./payments/payments-contents/payments-contents.component";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatIconModule } from "@angular/material/icon";
@@ -42,7 +41,6 @@ import { SharedModule } from "&app/@shares/share.module";
     DlgCommonPaymentStatusComponent,
     DlgCommonPaymentFailerstatusComponent,
     DlgCommonPaymentComponent,
-    PaymentsContentsComponent,
   ],
   imports: [
     CommonModule,

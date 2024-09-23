@@ -21,11 +21,10 @@ import { Observable } from "rxjs";
 export class ChapChapAuthorizeGuard implements CanActivate {
   warningMessage = "";
   constructor(
-    private authService: AuthService,
-    private router: Router,
+    // private authService: AuthService,
+    // private router: Router,
     private permissionManagerService: PermissionManagerService,
-    private userService: UserService,
-    private commonToasterService: CommonToasterService,
+    private userService: UserService, // private commonToasterService: CommonToasterService,
   ) {}
 
   canActivate(

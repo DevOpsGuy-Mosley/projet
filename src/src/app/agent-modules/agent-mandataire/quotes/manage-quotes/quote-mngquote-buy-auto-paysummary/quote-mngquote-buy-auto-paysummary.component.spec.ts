@@ -14,15 +14,33 @@ import {
 } from "@angular/material/dialog";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
 import { RouterTestingModule } from "@angular/router/testing";
 import { ActivatedRoute } from "@angular/router";
 import { of } from "rxjs";
+import { PaymentContext } from "&app/@core/utils/payment-context";
+import {
+  TranslateFakeLoader,
+  TranslateLoader,
+  TranslateModule,
+} from "@ngx-translate/core";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatSelectModule } from "@angular/material/select";
+import { CustomDateAdapter } from "../../../../../@shares/mocks/CustomDateAdapterL";
+import {
+  FormBuilder,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 
 describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
   let component: QuoteMngquoteBuyAutoPaysummaryComponent;
   let fixture: ComponentFixture<QuoteMngquoteBuyAutoPaysummaryComponent>;
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
+  let formBuilder: FormBuilder;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -35,8 +53,11 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
         DatePipe,
         DateAdapter,
         DatePipeTransformService,
+        PaymentContext,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MAT_DATE_FORMATS, useValue: {} },
+        { provide: DateAdapter, useClass: CustomDateAdapter },
         {
           provide: ActivatedRoute,
           useValue: {
@@ -50,8 +71,19 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
         MatDialogModule,
         HttpClientTestingModule,
         RouterTestingModule,
+        ReactiveFormsModule,
+        FormsModule,
         NoopAnimationsModule,
-        ...TRANSLATE_MODULES,
+        MatFormFieldModule,
+        MatSelectModule,
+        MatInputModule,
+        MatDatepickerModule,
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useClass: TranslateFakeLoader, // Fake loader for testing
+          },
+        }),
       ],
     }).compileComponents();
   });
@@ -59,6 +91,28 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(QuoteMngquoteBuyAutoPaysummaryComponent);
     component = fixture.componentInstance;
+    formBuilder = TestBed.inject(FormBuilder);
+    component.quoteAutoSteperForms = formBuilder.group({
+      autopaySummaryForms: formBuilder.group({
+        offernameFormControl: [""],
+        amtFormControl: [""],
+        memfeeFormControl: [""],
+        totamtFormControl: [""],
+        agencycodeFormControl: [""],
+        reeciptidFormControl: [""],
+        paymntFormControl: ["", Validators.required],
+        paymentmethodFormControl: ["", Validators.required],
+        phoneNoFormControl: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+      }),
+    });
     fixture.detectChanges();
   });
 
