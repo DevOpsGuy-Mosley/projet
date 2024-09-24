@@ -369,7 +369,7 @@ describe("ProductBrochureComponent", () => {
       ).nativeElement;
 
       // Check the src attribute of the image element
-      expect(titleElement.textContent.trim()).toBe("travel insurance");
+      expect(titleElement.textContent.trim()).toBe("Assurance Voyage");
     });
 
     it("should display travel insurance subtitle  text in French", () => {

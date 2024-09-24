@@ -12,7 +12,7 @@ export class StandartDialogComponent {
     public dialogRef: MatDialogRef<unknown>,
     @Inject(MAT_DIALOG_DATA) public data: { data: { name: string } },
   ) {
-    this.alertMessage = data.data.name;
+    this.alertMessage = data?.data?.name;
   }
 
   onClose() {

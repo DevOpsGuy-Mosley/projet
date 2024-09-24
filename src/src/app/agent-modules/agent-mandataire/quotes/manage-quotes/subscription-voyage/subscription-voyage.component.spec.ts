@@ -1,14 +1,78 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { SubscriptionVoyageComponent } from "./subscription-voyage.component";
+import {
+  TranslateModule,
+  TranslateLoader,
+  TranslateFakeLoader,
+} from "@ngx-translate/core";
+import { ReactiveFormsModule } from "@angular/forms";
+import { FormsSommaryComponent } from "./forms-sommary/forms-sommary.component";
+import { MatStepperModule } from "@angular/material/stepper";
+import { TravelInfosFormsComponent } from "./travel-infos-forms/travel-infos-forms.component";
+import { QuoteMngquoteBuyAgentinfoComponent } from "../quote-mngquote-buy-agentinfo/quote-mngquote-buy-agentinfo.component";
+import { ContractInfosComponent } from "./contract-infos/contract-infos.component";
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from "@angular/material/dialog";
+import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
+import { MAT_DATE_FORMATS, DateAdapter } from "@angular/material/core";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
+import { MatSelectModule } from "@angular/material/select";
+import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
+import { MatRadioModule } from "@angular/material/radio";
+import { MatExpansionModule } from "@angular/material/expansion";
+import { MatToolbarModule } from "@angular/material/toolbar";
 
 describe("SubscriptionVoyageComponent", () => {
   let component: SubscriptionVoyageComponent;
   let fixture: ComponentFixture<SubscriptionVoyageComponent>;
+  const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [SubscriptionVoyageComponent],
+      declarations: [
+        SubscriptionVoyageComponent,
+        FormsSommaryComponent,
+        ContractInfosComponent,
+        TravelInfosFormsComponent,
+        QuoteMngquoteBuyAgentinfoComponent,
+        PaymentFormsComponent,
+      ],
+      imports: [
+        ReactiveFormsModule,
+        MatStepperModule,
+        NoopAnimationsModule,
+        MatRadioModule,
+        MatExpansionModule,
+        MatToolbarModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatCheckboxModule,
+        MatDatepickerModule,
+        AngularSignaturePadModule,
+        MatSelectModule,
+        MatDialogModule,
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useClass: TranslateFakeLoader,
+          },
+        }),
+      ],
+      providers: [
+        { provide: MatDialogRef, useValue: fakeMatDialogRef },
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: MAT_DATE_FORMATS, useValue: {} },
+        { provide: DateAdapter, useClass: CustomDateAdapter },
+      ],
     }).compileComponents();
   });
 

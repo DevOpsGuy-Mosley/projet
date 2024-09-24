@@ -1,4 +1,10 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import {
+  ChangeDetectorRef,
+  Component,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
 import { QuoteGetquoteRetraiteSubscriptionComponent } from "../quote-getquote-retraite-subscription/quote-getquote-retraite-subscription.component";
 import { QuoteGetquoteRetraiteViewquoteComponent } from "../quote-getquote-retraite-viewquote/quote-getquote-retraite-viewquote.component";
@@ -9,7 +15,7 @@ import { SaveLifeQuoteValuesResp } from "&app/agent-modules/models/LifeQuoteCalc
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { PATH_QUOTES } from "&app/@core/utils";
+import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
 import {
   actualAgeCalculation,
@@ -45,6 +51,7 @@ export class QuoteGetquoteRetraiteStepperComponent
   customer: CustomerInfos;
   quoteRetraiteForm: FormGroup;
   minactage: number;
+  someDate: Date;
 
   constructor(
     private messageService: MessageService,
@@ -54,13 +61,18 @@ export class QuoteGetquoteRetraiteStepperComponent
     private fb: FormBuilder,
     private _dialogService: DialogService,
     private customerService: CustomerServiceService,
-  ) {
-    this.handleQuoteEtudeForms();
-  }
+    private cdr: ChangeDetectorRef,
+    private translationService: TranslationService,
+  ) {}
 
   ngOnInit() {
+    this.someDate = new Date();
+    this.translationService.handleTranslation();
+    this.handleQuoteEtudeForms();
     this.getCustomerSubscript();
     this.onSelecteSubscriber();
+
+    this.cdr.detectChanges();
   }
 
   getCustomerSubscript() {

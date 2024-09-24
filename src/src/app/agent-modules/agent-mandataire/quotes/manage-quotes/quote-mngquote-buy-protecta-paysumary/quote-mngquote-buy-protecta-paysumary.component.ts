@@ -177,9 +177,16 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     this.productcodeTonumber = Number(this.productcode);
     this.agentDetails = this.userService.getUserInfos();
     this.date = new Date();
-    this.quoteManagerSteperForms?.get("paySummaryForms")?.patchValue({
-      datePaymnt: this.datepipe.transform(this.date, "yyyy-MM-dd") || "",
-    });
+
+    const datePaymntControl = this.quoteManagerSteperForms
+      ?.get("paySummaryForms")
+      ?.get("datePaymnt");
+    //  / Log this to ensure the control exists
+    if (datePaymntControl) {
+      this.quoteManagerSteperForms?.get("paySummaryForms")?.patchValue({
+        datePaymnt: this.datepipe.transform(this.date, "yyyy-MM-dd") || "",
+      });
+    }
   }
 
   get phoneNoFormControlErrors() {

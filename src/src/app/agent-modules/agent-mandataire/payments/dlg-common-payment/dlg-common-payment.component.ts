@@ -123,11 +123,15 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.sycapayDetealis = data?.data?.details;
     this.sycapayPaymentValueFrmForms = data?.sycapayPaymentValueFrmForms;
 
-    const { totamt, membershipFee, montant } = this.sycapayPaymentValueFrmForms;
-    this.handleInitialeForm();
-    this.totalMont = Number(totamt);
-    this.membershipFeeMont = Number(membershipFee);
-    this.montant = montant;
+    if (this.sycapayPaymentValueFrmForms) {
+      const { totamt, membershipFee, montant } =
+        this.sycapayPaymentValueFrmForms;
+
+      this.handleInitialeForm();
+      this.totalMont = Number(totamt);
+      this.membershipFeeMont = Number(membershipFee);
+      this.montant = montant;
+    }
   }
 
   handleInitialeForm() {

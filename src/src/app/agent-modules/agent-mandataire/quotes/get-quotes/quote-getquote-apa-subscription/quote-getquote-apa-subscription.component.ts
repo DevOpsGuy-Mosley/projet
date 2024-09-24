@@ -14,6 +14,7 @@ import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/n
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   EventEmitter,
   Inject,
@@ -119,6 +120,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
     private _dialogService: DialogService,
+    private cdr: ChangeDetectorRef,
   ) {
     translateCalendar(this._locale, this._adapter);
   }
@@ -126,6 +128,7 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
     this.agentDtls = this.userService?.getUserInfos();
     this.minDate = new Date();
     this.minDate.setDate(this.minDate?.getDate() + 1);
+    this.cdr.detectChanges();
   }
 
   onProChange(value: string) {

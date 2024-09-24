@@ -52,10 +52,12 @@ export class EditLeadToCustomerComponent implements OnInit {
 
   getLeadByEmail() {
     console.log("data", this.data);
-    this.leadService.getLeadByEmail(this.data.data.email).subscribe((data) => {
-      this.lead = data;
-      this.handleDefaultFormsValue();
-    });
+    this.leadService
+      .getLeadByEmail(this.data?.data?.email)
+      .subscribe((data) => {
+        this.lead = data;
+        this.handleDefaultFormsValue();
+      });
   }
 
   handleDefaultFormsValue() {

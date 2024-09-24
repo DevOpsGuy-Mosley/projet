@@ -9,11 +9,23 @@ import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { DateAdapter } from "@angular/material/core";
+import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
+import {
+  TranslateModule,
+  TranslateLoader,
+  TranslateFakeLoader,
+} from "@ngx-translate/core";
+import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
+import { MatSelectModule } from "@angular/material/select";
 
 describe("QuoteGetquoteSolidasSubscriptionComponent", () => {
   let component: QuoteGetquoteSolidasSubscriptionComponent;
   let fixture: ComponentFixture<QuoteGetquoteSolidasSubscriptionComponent>;
+  let formBuilder: FormBuilder;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -22,15 +34,26 @@ describe("QuoteGetquoteSolidasSubscriptionComponent", () => {
         CustomerServiceService,
         LifequotecalcServiceService,
         DatePipe,
-        DateAdapter,
         CurrencyPipe,
         ValidateDateOfBirthService,
+        { provide: MAT_DATE_FORMATS, useValue: {} },
+        { provide: DateAdapter, useClass: CustomDateAdapter },
       ],
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
-        ...TRANSLATE_MODULES,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatDatepickerModule,
+        TranslateModule.forRoot({
+          loader: {
+            provide: TranslateLoader,
+            useClass: TranslateFakeLoader,
+          },
+        }),
       ],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
@@ -41,6 +64,23 @@ describe("QuoteGetquoteSolidasSubscriptionComponent", () => {
       QuoteGetquoteSolidasSubscriptionComponent,
     );
     component = fixture.componentInstance;
+    formBuilder = TestBed.inject(FormBuilder);
+
+    component.quoteSolidasForm = formBuilder.group({
+      formSolidasSubscription: formBuilder.group({
+        genderFormControl: ["", Validators.required],
+        initcontrbtnFormControl: ["", Validators.required],
+        dobFormControl: ["", Validators.required],
+        contlengthFormControl: ["", Validators.required],
+        deathFormControl: ["", Validators.required],
+        exstsolidasFormControl: [""],
+        currentcontrbtnFormControl: [""],
+        newcontrbtnFormControl: [""],
+        monthlycontrbtnFormControl: [""],
+        contrbtndateFormControl: [""],
+        termsvgFormControl: [""],
+      }),
+    });
     fixture.detectChanges();
   });
 

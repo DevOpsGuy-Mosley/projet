@@ -54,7 +54,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+    this.quoteSelectedId = this.route.snapshot.paramMap?.get("quoteId") ?? "";
 
     setTimeout(() => {
       this.date = new Date();

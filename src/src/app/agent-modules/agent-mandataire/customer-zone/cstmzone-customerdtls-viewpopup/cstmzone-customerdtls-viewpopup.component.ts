@@ -27,7 +27,15 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   idDiapazon = "";
   isSubmitedLoading = false;
   viewCustomerForm: FormGroup;
-  currentUser: UserModule;
+  currentUser: UserModule = {
+    active: "",
+    nameagent: "",
+    nameid: "",
+    typeAgent: "",
+    codedp: "",
+    reseauPaiement: "",
+    numeroPaiement: "",
+  };
   getDateFormatString = getDateFormatString;
 
   constructor(
@@ -50,46 +58,46 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.customerlist = this.CustomerService.getCustomerList();
     this.currentUser = this.userService.getUserInfos();
     this.handleInitialeValue();
-    console.log(" this.currentUser ", this.currentUser);
+
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
   }
 
   handleInitialeValue() {
     const formatToStandartDateValue = dateFormatSlashTodash(
-      this.customerData.data.birthdate,
+      this.customerData?.data?.birthdate,
       this.datepipe,
     );
 
     const matrimonialstatus =
-      this.customerData.data.matrimonialstatus === "Célibataire"
+      this.customerData?.data?.matrimonialstatus === "Célibataire"
         ? "Single"
-        : this.customerData.data.matrimonialstatus === "Marié(e)"
+        : this.customerData?.data?.matrimonialstatus === "Marié(e)"
         ? "Married"
-        : this.customerData.data.matrimonialstatus === "Divorcé(e)"
+        : this.customerData?.data?.matrimonialstatus === "Divorcé(e)"
         ? "Divorced"
-        : this.customerData.data.matrimonialstatus;
+        : this.customerData?.data?.matrimonialstatus;
 
     this.viewCustomerForm.patchValue({
-      firstname: this.customerData.data.firstname ?? "",
-      lastname: this.customerData.data.lastname ?? "",
+      firstname: this.customerData?.data?.firstname ?? "",
+      lastname: this.customerData?.data?.lastname ?? "",
       birthdate: formatToStandartDateValue ?? "",
-      birthplace: this.customerData.data.birthplace ?? "",
-      phone: this.customerData.data.phone ?? "",
-      email: this.customerData.data.email ?? "",
+      birthplace: this.customerData?.data?.birthplace ?? "",
+      phone: this.customerData?.data?.phone ?? "",
+      email: this.customerData?.data?.email ?? "",
       matrimonialstatus: matrimonialstatus,
-      idCardType: this.customerData.data.idCardType ?? "",
-      idNumber: this.customerData.data.idNumber ?? "",
-      gender: this.customerData.data.gender ?? "",
-      agentCode: this.currentUser.codedp,
-      address: this.customerData.data.address ?? "",
-      postalAddress: this.customerData.data.postalAddress ?? "",
-      accountNumber: this.customerData.data.accountNumber ?? "",
-      profession: this.customerData.data.profession ?? "",
-      employer: this.customerData.data.employer ?? "",
-      rib: this.customerData.data.rib ?? "",
-      diapazonId: this.customerData.data.idDiapazon,
-      idDiapazon: this.customerData.data.idDiapazon,
+      idCardType: this.customerData?.data?.idCardType ?? "",
+      idNumber: this.customerData?.data?.idNumber ?? "",
+      gender: this.customerData?.data?.gender ?? "",
+      agentCode: this.currentUser?.codedp,
+      address: this.customerData?.data?.address ?? "",
+      postalAddress: this.customerData?.data?.postalAddress ?? "",
+      accountNumber: this.customerData?.data?.accountNumber ?? "",
+      profession: this.customerData?.data?.profession ?? "",
+      employer: this.customerData?.data?.employer ?? "",
+      rib: this.customerData?.data?.rib ?? "",
+      diapazonId: this.customerData?.data?.idDiapazon,
+      idDiapazon: this.customerData?.data?.idDiapazon,
     });
   }
 
@@ -103,7 +111,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     newCustomerValue.birthdate =
       this.datepipe.transform(newCustomerValue.birthdate, "yyyy-MM-dd") || "";
     const newData = {
-      customerId: this.customerData.data?.user?.id,
+      customerId: this.customerData?.data?.user?.id,
       customerDetails: newCustomerValue,
     };
     this.CustomerService.updateCustomer(newData).subscribe({

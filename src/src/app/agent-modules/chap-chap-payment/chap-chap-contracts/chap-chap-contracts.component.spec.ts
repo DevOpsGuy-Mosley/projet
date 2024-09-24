@@ -14,6 +14,15 @@ import {
 } from "@ngx-translate/core";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { DatePipe } from "@angular/common";
+import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
+import { MAT_DATE_FORMATS, DateAdapter } from "@angular/material/core";
+import { RouterTestingModule } from "@angular/router/testing";
+import { TablesComponent } from "&app/@shares/components/tables/tables.component";
+import { MatPaginatorModule } from "@angular/material/paginator";
+import { TableModule } from "primeng/table";
+import { MatSelectModule } from "@angular/material/select";
+import { MatCheckboxModule } from "@angular/material/checkbox";
 
 describe("ChapChapContractsComponent", () => {
   let component: ChapChapContractsComponent;
@@ -21,16 +30,21 @@ describe("ChapChapContractsComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ChapChapContractsComponent],
+      declarations: [ChapChapContractsComponent, TablesComponent],
       imports: [
         MatFormFieldModule,
         MatInputModule,
+        MatPaginatorModule,
+        TableModule,
         FormsModule,
         BrowserAnimationsModule,
+        MatSelectModule,
+        MatCheckboxModule,
         MatDialogModule,
         ReactiveFormsModule,
         HttpClientTestingModule,
         MatDialogModule,
+        RouterTestingModule,
         TranslateModule.forRoot({
           loader: {
             provide: TranslateLoader,
@@ -38,7 +52,13 @@ describe("ChapChapContractsComponent", () => {
           },
         }),
       ],
-      providers: [TranslationService, AgentpoliciesServiceService],
+      providers: [
+        TranslationService,
+        AgentpoliciesServiceService,
+        DatePipe,
+        { provide: MAT_DATE_FORMATS, useValue: {} },
+        { provide: DateAdapter, useClass: CustomDateAdapter },
+      ],
     }).compileComponents();
   });
 

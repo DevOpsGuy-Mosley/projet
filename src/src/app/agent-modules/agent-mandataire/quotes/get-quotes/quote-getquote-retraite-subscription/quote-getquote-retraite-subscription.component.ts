@@ -1,6 +1,7 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   EventEmitter,
   Inject,
@@ -91,6 +92,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    private cdRef: ChangeDetectorRef,
   ) {
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
@@ -211,6 +213,8 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
           );
         }
       });
+
+    this.cdRef.detectChanges();
   }
 
   onChange(value: { value: string }) {

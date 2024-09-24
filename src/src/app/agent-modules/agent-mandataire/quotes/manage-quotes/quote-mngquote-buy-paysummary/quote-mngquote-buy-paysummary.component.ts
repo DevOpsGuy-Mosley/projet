@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   Inject,
   Input,
@@ -78,21 +79,19 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
     private encryptionService: EncryptionService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
-  ) {
-    this.dateAdapter.setLocale("en-GB");
-    translateCalendar(this._locale, this._adapter);
-  }
+    private cdr: ChangeDetectorRef,
+  ) {}
 
   ngAfterViewInit() {
-    console.log(
-      "this.quoteBuyServiceService.isStartPaymentSubmited",
-      this.quoteBuyServiceService.isStartPaymentSubmited,
-    );
+    this.handleSetMinDAte();
+    this.dateAdapter.setLocale("en-GB");
+    translateCalendar(this._locale, this._adapter);
     this.agentDetails = this.userService.getUserInfos();
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.customrId = sessionStorage.getItem("custmrid") || "";
     this.quoteid = sessionStorage.getItem("quotid") || "";
-    this.handleSetMinDAte();
+
+    this.cdr.detectChanges();
   }
 
   handleSetMinDAte() {

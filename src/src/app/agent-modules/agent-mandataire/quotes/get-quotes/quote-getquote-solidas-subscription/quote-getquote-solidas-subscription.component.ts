@@ -1,6 +1,7 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   EventEmitter,
   Inject,
@@ -115,10 +116,12 @@ export class QuoteGetquoteSolidasSubscriptionComponent
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    private cdRef: ChangeDetectorRef,
   ) {
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
   }
+
   ngAfterViewInit(): void {
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
@@ -225,6 +228,8 @@ export class QuoteGetquoteSolidasSubscriptionComponent
           );
         }
       });
+
+    this.cdRef.detectChanges();
   }
   annualDeathGrantsTrackBy: TrackByFunction<{ label: string; value: string }> =
     (_, deatGrants) => deatGrants;

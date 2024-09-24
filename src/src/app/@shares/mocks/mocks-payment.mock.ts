@@ -30,3 +30,36 @@ export const mockCheckPaymentStatusResponse = {
   date: "2024-09-12",
   operator: "Orange",
 };
+
+export const mockCotationMotorcycleResp = {
+  garantie2roues: [
+    {
+      guarantee: "RESPONSABILITÉ CIVILE",
+      acronym: "RC",
+      refs: "G-001",
+      amount: 7234,
+    },
+  ],
+  typeClient: "NOUVEAU CLIENT",
+  formula: "2/3 Roues CHAP-CHAP",
+  premiumAnnualHT: 7234,
+  feesAccessory: 500,
+  contributingAccessory: 0,
+  taxes: 1121,
+  amountFGA: 145,
+  primeRC: 7234,
+  taux: "16.04%",
+  totalPremium: 9000,
+  commission: 1160,
+  premiumTotalPayer: 9000,
+  periodicity: "YEARLY",
+  nombreMois: "12 Mois",
+  annexeQuotationMotorcycle: {
+    profession: "FONCTIONNAIRE / SALARIÉ",
+    cylinder: "JUSQU'À 50",
+    bonus: "0%",
+    bonusCible: "0%",
+    redComm: "0%",
+  },
+  cotationNumber: "DP19538QCHP2R",
+};

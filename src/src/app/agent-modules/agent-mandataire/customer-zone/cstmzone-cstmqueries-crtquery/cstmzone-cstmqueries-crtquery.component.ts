@@ -82,11 +82,11 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   ngOnInit(): void {
     this.agentDtls = this.userService.getUserInfos();
     this.myFormCreateNewQuery.patchValue({
-      firstNameFormControl: this.data.data.firstname ?? "",
-      lastNameFormControl: this.data.data.lastname ?? "",
-      phNoFormControl: this.data.data.phone ?? "",
-      emailFormControl: this.data.data.email ?? "",
-      policyNoFormContol: this.data.data.idDiapazon ?? "",
+      firstNameFormControl: this.data?.data?.firstname ?? "",
+      lastNameFormControl: this.data?.data?.lastname ?? "",
+      phNoFormControl: this.data?.data?.phone ?? "",
+      emailFormControl: this.data?.data?.email ?? "",
+      policyNoFormContol: this.data?.data?.idDiapazon ?? "",
     });
   }
 
@@ -108,7 +108,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
 
     const { slaCategory, queryFormContol } = this.myFormCreateNewQuery.value;
     const data = {
-      customerEmail: this.data.data.email,
+      customerEmail: this?.data?.data?.email,
       customerQuery: queryFormContol,
       queriesType: 1,
       slaCategory: Number(slaCategory),

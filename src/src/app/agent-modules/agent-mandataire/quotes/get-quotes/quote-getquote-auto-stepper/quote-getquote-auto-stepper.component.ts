@@ -83,12 +83,13 @@ export class QuoteGetquoteAutoStepperComponent
       const dialogRef = this._dialogService.showDialog(
         QuoteCreatingConditionsDialogComponent,
       );
-
-      dialogRef.afterClosed().subscribe((isUpdateData) => {
-        if (isUpdateData) {
-          this.getCustomerSubscript();
-        }
-      });
+      if (dialogRef) {
+        dialogRef.afterClosed().subscribe((isUpdateData) => {
+          if (isUpdateData) {
+            this.getCustomerSubscript();
+          }
+        });
+      }
     } else {
       this.getCustomerSubscript();
     }

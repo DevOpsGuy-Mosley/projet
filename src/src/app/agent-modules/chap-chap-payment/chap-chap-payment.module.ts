@@ -54,6 +54,13 @@ import { MatSelectModule } from "@angular/material/select";
     MatTableModule,
     MatSelectModule,
     SharedModule,
+    TranslateModule.forChild({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient],
+      },
+    }),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

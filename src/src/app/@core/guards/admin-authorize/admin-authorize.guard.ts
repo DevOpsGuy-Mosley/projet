@@ -5,7 +5,6 @@ import { Injectable } from "@angular/core";
 import {
   ActivatedRouteSnapshot,
   CanActivate,
-  Router,
   RouterStateSnapshot,
   UrlTree,
 } from "@angular/router";
@@ -17,7 +16,6 @@ import { Observable } from "rxjs";
 export class AdminAuthorizeGuard implements CanActivate {
   constructor(
     private authService: AuthService,
-    private router: Router,
     private permissionManagerService: PermissionManagerService,
   ) {}
 

@@ -3,14 +3,15 @@ import { DateAdapter } from "@angular/material/core";
 
 @Injectable()
 export class CustomDateAdapter extends DateAdapter<Date> {
-  override getYear(date: Date): number {
-    throw new Error("Method not implemented.");
+  getYear(date: Date): number {
+    return date.getFullYear();
   }
-  override getMonth(date: Date): number {
-    throw new Error("Method not implemented.");
+  getMonth(date: Date): number {
+    return date.getMonth();
   }
-  override getDate(date: Date): number {
-    throw new Error("Method not implemented.");
+
+  getDate(date: Date): number {
+    return date.getDate();
   }
   override getDayOfWeek(date: Date): number {
     throw new Error("Method not implemented.");
@@ -57,11 +58,9 @@ export class CustomDateAdapter extends DateAdapter<Date> {
   override addCalendarDays(date: Date, days: number): Date {
     throw new Error("Method not implemented.");
   }
-  override toIso8601(date: Date): string {
-    throw new Error("Method not implemented.");
-  }
-  override isValid(date: Date): boolean {
-    throw new Error("Method not implemented.");
+
+  isValid(date: Date): boolean {
+    return date instanceof Date && !isNaN(date.getTime());
   }
 
   isDateInstance(obj: any): obj is Date {
@@ -86,4 +85,12 @@ export class CustomDateAdapter extends DateAdapter<Date> {
     return value ? new Date(value) : null;
   }
   // Add other required methods...
+
+  toIso8601(date: Date): string {
+    if (!date) {
+      throw Error("Invalid date object");
+    }
+
+    return date.toISOString(); // Converts the date object to ISO 8601 string
+  }
 }

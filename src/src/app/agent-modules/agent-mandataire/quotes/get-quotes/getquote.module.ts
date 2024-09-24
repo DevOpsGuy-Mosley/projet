@@ -79,6 +79,7 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
     TableModule,
     MatTableModule,
     MatDialogModule,
+    TranslateModule.forChild(),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

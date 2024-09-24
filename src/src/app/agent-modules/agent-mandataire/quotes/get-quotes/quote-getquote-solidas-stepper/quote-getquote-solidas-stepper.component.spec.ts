@@ -7,14 +7,18 @@ import { CurrencyPipe, DatePipe } from "@angular/common";
 import { TranslateModule } from "@ngx-translate/core";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatDialog, MatDialogModule } from "@angular/material/dialog";
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+} from "@angular/material/dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 
 describe("QuoteGetquoteSolidasStepperComponent", () => {
   let component: QuoteGetquoteSolidasStepperComponent;
   let fixture: ComponentFixture<QuoteGetquoteSolidasStepperComponent>;
-  const matDialogSpy = jasmine.createSpyObj("MatDialog", ["open"]);
+  const matDialogSpy = jasmine.createSpyObj("MatDialog", ["open", "close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -24,7 +28,7 @@ describe("QuoteGetquoteSolidasStepperComponent", () => {
         DatePipe,
         LifequotecalcServiceService,
         CustomerShareService,
-
+        { provide: MAT_DIALOG_DATA, useValue: {} },
         { provide: MatDialog, useValue: matDialogSpy },
       ],
       imports: [

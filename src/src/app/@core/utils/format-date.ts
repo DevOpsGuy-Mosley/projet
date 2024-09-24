@@ -31,7 +31,7 @@ export function dateFormat(
 
 export function dateFormatSlashTodash(dataValue: string, datepipe: DatePipe) {
   let formattedDate = "";
-  const isDateIncludedSlash = dataValue.includes("/");
+  const isDateIncludedSlash = dataValue?.includes("/");
 
   if (isDateIncludedSlash) {
     const parts = dataValue.split("/");

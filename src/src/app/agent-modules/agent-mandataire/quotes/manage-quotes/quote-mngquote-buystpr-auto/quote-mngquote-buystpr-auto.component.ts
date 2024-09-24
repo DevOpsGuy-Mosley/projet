@@ -253,12 +253,6 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       agentInfoForms: this.fb.group({
         txtAgentcode: [""],
       }),
-
-      ownerInfoForms: this.fb.group({
-        txtAddress: ["", Validators.required],
-        txtCity: ["", Validators.required],
-      }),
-
       vehicleInfoForms: this.fb.group({
         ddnMake: [""],
         txtModel: ["", Validators.required],
@@ -266,6 +260,10 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         txtChassisno: ["", [Validators.required]],
         ddnCertificateProof: ["", Validators.required],
         fileUpload: [[]],
+      }),
+      ownerInfoForms: this.fb.group({
+        txtAddress: ["", Validators.required],
+        txtCity: ["", Validators.required],
       }),
 
       driverInfoForms: this.fb.group({

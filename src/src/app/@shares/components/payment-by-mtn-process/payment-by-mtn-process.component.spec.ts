@@ -36,4 +36,12 @@ describe("PaymentByMtnProcessComponent", () => {
   it("should create", () => {
     expect(component).toBeTruthy();
   });
+
+  it("should emit goBackEvent with true when goBack is called", () => {
+    spyOn(component.goBackEvent, "emit");
+
+    component.goBack();
+
+    expect(component.goBackEvent.emit).toHaveBeenCalledWith(true);
+  });
 });

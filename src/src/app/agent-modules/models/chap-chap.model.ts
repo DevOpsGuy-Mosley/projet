@@ -3,6 +3,7 @@ import { InputsMotorcycleDto } from "./NonLifeQuoteDs";
 import { Errors } from "./commonDS";
 
 export interface CotationMotorcycleDto {
+  periodicity?: string;
   customerEmail: string;
   inputsMotorcycle: InputsMotorcycleDto;
   inputsChapChapMotorCycle: {

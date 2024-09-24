@@ -19,15 +19,28 @@ import { QuoteCustomerStepperComponent } from "../quote-customer-stepper/quote-c
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { By } from "@angular/platform-browser";
-import { CountriesService } from "&app/agent-modules/services/countries.service";
-import { CustomerShareService } from "&app/@shares";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { mockData } from "&app/@core/utils/mocks/dialog-mocks";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
+import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { DatePipe } from "@angular/common";
+import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
+import { MAT_DATE_FORMATS, DateAdapter } from "@angular/material/core";
 
 describe("AzVoyageComponent", () => {
   let component: AzVoyageComponent;
   let fixture: ComponentFixture<AzVoyageComponent>;
   let router: Router;
   let translateService: TranslateService;
+  let matDialogRefSpy: jasmine.SpyObj<
+    MatDialogRef<QuoteCreatingConditionsDialogComponent>
+  >;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -37,13 +50,25 @@ describe("AzVoyageComponent", () => {
         AzVoyageViewsComponent,
         QuoteCustomerStepperComponent,
       ],
+      providers: [
+        // CountriesService,
+        DialogService,
+        // CustomerShareService,
+        DatePipe,
+        { provide: MatDialogRef, useValue: matDialogRefSpy },
+        { provide: MAT_DIALOG_DATA, useValue: mockData },
+        // { provide: MAT_DATE_FORMATS, useValue: {} },
+        // { provide: DateAdapter, useClass: CustomDateAdapter },
+      ],
       imports: [
         RouterTestingModule,
         MatStepperModule,
         ReactiveFormsModule,
-        // HttpClientTestingModule,
+        HttpClientTestingModule,
         MatFormFieldModule,
         MatInputModule,
+        MatDialogModule,
+        // MatDatepickerModule,
         BrowserAnimationsModule,
         TranslateModule.forRoot({
           loader: {
@@ -52,7 +77,6 @@ describe("AzVoyageComponent", () => {
           },
         }),
       ],
-      providers: [CountriesService, DialogService, CustomerShareService],
     }).compileComponents();
   });
 

@@ -81,7 +81,7 @@ export class CstmzoneCustomerdtlsAddcustComponent
       agentCode: this.currentUser.codedp,
     });
 
-    if (this.customerData?.data.idDiapazon) {
+    if (this.customerData?.data?.idDiapazon) {
       this.labelButton = "btn_validate";
       this.handleInitialeValue();
     }
