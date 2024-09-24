@@ -8,7 +8,6 @@ import {
   MatDialogModule,
   MatDialogRef,
 } from "@angular/material/dialog";
-import { of } from "rxjs";
 
 describe("DialogComponent", () => {
   let component: DialogComponent;

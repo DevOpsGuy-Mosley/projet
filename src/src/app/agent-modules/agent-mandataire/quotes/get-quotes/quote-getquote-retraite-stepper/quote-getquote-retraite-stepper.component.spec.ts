@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteRetraiteStepperComponent } from "./quote-getquote-retraite-stepper.component";
 import { CustomerShareService } from "&app/@shares";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import {
   MatDialog,
   MatDialogModule,

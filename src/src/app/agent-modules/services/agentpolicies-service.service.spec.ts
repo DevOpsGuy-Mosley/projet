@@ -1,8 +1,5 @@
 import { TestBed } from "@angular/core/testing";
-import {
-  HttpClientTestingModule,
-  HttpTestingController,
-} from "@angular/common/http/testing";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 import { AgentpoliciesServiceService } from "./agentpolicies-service.service";
 import { ApiService } from "&app/@core/services/api.service";
