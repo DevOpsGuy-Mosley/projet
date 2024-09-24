@@ -10,6 +10,7 @@ import {
   StartPaymentResp,
 } from "&app/@shares/models/sycapay";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { SUBSCRIPTION_PRODUCT_TYPE } from "&app/agent-modules/models";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { environment } from "&env/environment";
 import { DatePipe } from "@angular/common";
@@ -58,7 +59,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     customerID: 0,
     quoteId: 0,
     paymentRef: "",
-    subscriptionProductType: 2,
+    subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
   };
 
   isStartOrangePayment = false;
@@ -74,14 +75,14 @@ export class PaymentProcessModalesComponent implements OnInit {
   getChapChapContratNumber = {
     numeroCotation: "",
     paymentRef: "",
-    subscriptionProductType: 2,
+    subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
   };
   numeroCotation: string;
   premiumTotalPayer: string;
   paymentRef: string;
   checkChapChapPaymentData = {
     paymentRef: "",
-    subscriptionProductType: 2,
+    subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
   };
 
   startCommitionMobilePaymentResp: CheckChapChapPaymentResp;
@@ -180,7 +181,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       montant: this.getCurrentPaymentAmount(),
       currency: "XOF",
       numcommande: response?.orderID ?? "",
-      productType: 2,
+      productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
       paymentMethodType: 0,
     };
 
@@ -353,7 +354,7 @@ export class PaymentProcessModalesComponent implements OnInit {
         paymentID: paymentData.paymentID,
         orderID: paymentData.orderID,
         paymentRef: paymentData.paymentRef,
-        subscriptionProductType: 0,
+        subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
       };
 
       this.quoteBuyService
@@ -384,7 +385,8 @@ export class PaymentProcessModalesComponent implements OnInit {
             } else if (data.code === 200) {
               const checkChapChapPaymentData = {
                 paymentRef: data.orderID,
-                subscriptionProductType: 2,
+                subscriptionProductType:
+                  SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
               };
               this.getCheckChapChapPaymentStatus(checkChapChapPaymentData);
             } else {

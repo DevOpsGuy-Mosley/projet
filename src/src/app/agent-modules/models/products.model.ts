@@ -82,4 +82,5 @@ export enum SUBSCRIPTION_PRODUCT_TYPE {
   SaveAPA = 7,
   PunctualPayThirdParty = 8,
   PunctualPayMyContract = 9,
+  CHAP_CHAP_MOTOCYCLE = 10,
 }
