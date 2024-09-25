@@ -22,36 +22,24 @@ import {
   Component,
   EventEmitter,
   Input,
-  OnChanges,
   OnInit,
   Output,
-  SimpleChanges,
   TrackByFunction,
 } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { FormGroup } from "@angular/forms";
+import { map, Observable, startWith } from "rxjs";
 
 @Component({
   selector: "app-subscription-forms-content",
   templateUrl: "./subscription-forms-content.component.html",
   styleUrls: ["./subscription-forms-content.component.scss"],
 })
-export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
-  @Input() chapChapForms: FormGroup = this.fb.group({
-    subscriptionForms: this.fb.group({
-      cubcapFormControl: ["C50", Validators.required],
-      contractDuration: ["YEARLY", Validators.required],
-      registrationNumber: ["", Validators.required],
-      modelMotor: ["", Validators.required],
-      makeMotor: ["", Validators.required],
-      fullName: ["", Validators.required],
-      uploadFiles: ["", Validators.required],
-      ownerContact: ["", Validators.required],
-      effDate: ["", Validators.required],
-    }),
-  });
+export class SubscriptionFormsContentComponent implements OnInit {
+  @Input() chapChapForms: FormGroup;
 
   @Output() aftersubmit: EventEmitter<CotationMotorcycleResp> =
     new EventEmitter<CotationMotorcycleResp>();
+
   cotationData: CotationMotorcycleResp;
   quotationselection = "1";
   cubicCapacities = CUBIC_CAPACITIES;
@@ -60,18 +48,6 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
     agentID: "",
     type: 0,
   };
-
-  subscriptionForms = this.fb.group({
-    cubcapFormControl: ["C50", Validators.required],
-    contractDuration: ["YEARLY", Validators.required],
-    registrationNumber: ["", Validators.required],
-    modelMotor: ["", Validators.required],
-    makeMotor: ["", Validators.required],
-    fullName: ["", Validators.required],
-    uploadFiles: ["", Validators.required],
-    ownerContact: ["", Validators.required],
-    effDate: ["", Validators.required],
-  });
 
   minDate: Date = new Date();
   cotationMotorcycleData: CotationMotorcycleDto = {
@@ -114,18 +90,14 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
     },
   ];
 
+  filteredOptions: Observable<Vehicle[]>;
+
   constructor(
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
     private cotationService: CotationService,
     private datepipe: DatePipe,
-    private fb: FormBuilder,
   ) {}
-
-  ngOnChanges(changes: SimpleChanges) {
-    this.subscriptionForms =
-      changes.chapChapForms.currentValue.controls["subscriptionForms"];
-  }
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
@@ -139,8 +111,26 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
       this.vechDetails = data;
       if (this.vechDetails.apistatus) {
         this.vehicleDtls = this.vechDetails.vehicleDtls as Vehicle[];
+        this.handleFilteredOptions();
       }
     });
+  }
+
+  handleFilteredOptions() {
+    this.filteredOptions = this.chapChapForms
+      ?.get("subscriptionForms")
+      ?.get("makeMotor")
+      .valueChanges.pipe(
+        startWith(""),
+        map((value) => this._filter(value)),
+      );
+  }
+
+  private _filter(value: string): Vehicle[] {
+    const filterValue = value.toLowerCase();
+    return this.vehicleDtls.filter((option) =>
+      option.make.toLowerCase().includes(filterValue),
+    );
   }
 
   vehiculeDetailsTrackBy: TrackByFunction<{ make: string; model: string[] }> = (
@@ -168,7 +158,9 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
   }
 
   get phoneErrors() {
-    const field = this.subscriptionForms?.get("ownerContact");
+    const field = this.chapChapForms
+      ?.get("subscriptionForms")
+      ?.get("ownerContact");
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "req_field";
@@ -177,6 +169,43 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
       } else if (field.errors?.["minlength"]) {
         return "phone_number_warning";
       }
+    }
+    return undefined;
+  }
+
+  get fullNameErrors() {
+    const field = this.chapChapForms?.get("subscriptionForms")?.get("fullName");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+    return undefined;
+  }
+
+  get modelMotorErrors() {
+    const field = this.chapChapForms
+      ?.get("subscriptionForms")
+      ?.get("modelMotor");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+    return undefined;
+  }
+  get registrationNumberErrors() {
+    const field = this.chapChapForms
+      ?.get("subscriptionForms")
+      ?.get("registrationNumber");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+    return undefined;
+  }
+
+  get makeMotorErrors() {
+    const field = this.chapChapForms
+      ?.get("subscriptionForms")
+      ?.get("makeMotor");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
     }
     return undefined;
   }
@@ -214,6 +243,6 @@ export class SubscriptionFormsContentComponent implements OnInit, OnChanges {
   }
 
   isValidForm() {
-    return this.subscriptionForms?.valid;
+    return this.chapChapForms?.get("subscriptionForms")?.valid;
   }
 }

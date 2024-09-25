@@ -4,14 +4,18 @@
   </div>
 
   <div
+    id="subscription-forms"
     [formGroup]="chapChapForms"
     class="form-group flex m-0 flex-fill flex-fill gap-5">
-    <div
-      formGroupName="subscriptionForms"
-      class="form-group-field flex m-0 flex-fill flex-fill gap-5">
+    <div class="form-group-field flex m-0 flex-fill flex-fill gap-5">
       <div class="row form-group flex-fill mb-0">
-        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
-          <mat-label>{{ "cub_cap" | translate }}</mat-label>
+        <mat-form-field
+          formGroupName="subscriptionForms"
+          class="col-sm-6 col-lg-3"
+          appearance="fill">
+          <mat-label for="cubcapFormControl">{{
+            "cub_cap" | translate
+          }}</mat-label>
 
           <mat-select
             class="list_style"
@@ -32,15 +36,22 @@
           </mat-datepicker-toggle>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
-          <mat-label>{{ "cont_length" | translate }}</mat-label>
+        <mat-form-field
+          formGroupName="subscriptionForms"
+          class="col-sm-6 col-lg-3"
+          appearance="fill">
+          <mat-label for="contractDuration">{{
+            "cont_length" | translate
+          }}</mat-label>
 
           <mat-select
             class="list_style"
+            id="contractDuration"
             matNativeControl
             formControlName="contractDuration">
             <mat-option
               class="list_style"
+              id="contractDuration"
               *ngFor="
                 let contractDuration of contractDurations;
                 trackBy: handleTrackBy
@@ -55,7 +66,10 @@
           </mat-datepicker-toggle>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
+        <mat-form-field
+          formGroupName="subscriptionForms"
+          class="col-sm-6 col-lg-3"
+          appearance="fill">
           <mat-label>{{ "rgstrn_no_orchassis" | translate }}</mat-label>
           <input
             matInput
@@ -63,88 +77,80 @@
             placeholder="{{ 'type_here' | translate }}"
             formControlName="registrationNumber"
             required />
-          <mat-error
-            *ngIf="
-              subscriptionForms?.get('registrationNumber')?.touched &&
-              subscriptionForms?.get('registrationNumber')?.errors
-            ">
-            {{ "req_field" | translate }}
+          <mat-error *ngIf="registrationNumberErrors">
+            {{ registrationNumberErrors | translate }}
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
+        <mat-form-field
+          formGroupName="subscriptionForms"
+          class="col-sm-6 col-lg-3"
+          appearance="fill">
           <mat-label>{{ "mke" | translate }}</mat-label>
-
-          <mat-select
-            class="list_style"
-            matNativeControl
-            formControlName="makeMotor">
+          <input
+            type="text"
+            placeholder="Selection une marque"
+            aria-label="makeMotor"
+            matInput
+            required
+            formControlName="makeMotor"
+            [matAutocomplete]="auto" />
+          <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
             <mat-option
-              class="list_style"
-              *ngFor="let value of vehicleDtls; trackBy: vehiculeDetailsTrackBy"
-              value="{{ value?.make }}"
-              >{{ value?.make }}</mat-option
-            >
-          </mat-select>
-          <mat-datepicker-toggle matSuffix>
-            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-          </mat-datepicker-toggle>
+              *ngFor="
+                let option of filteredOptions | async;
+                trackBy: vehiculeDetailsTrackBy
+              "
+              value="{{ option?.make }} ">
+              {{ option?.make }}
+            </mat-option>
+          </mat-autocomplete>
+          <mat-error *ngIf="makeMotorErrors">
+            {{ makeMotorErrors | translate }}
+          </mat-error>
         </mat-form-field>
       </div>
 
       <div class="row flex-fill my-0" style="background-color: transparent">
-        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
+        <mat-form-field
+          formGroupName="subscriptionForms"
+          class="col-sm-6 col-lg-3"
+          appearance="fill">
           <mat-label>{{ "mdl" | translate }}</mat-label>
           <input
             matInput
             type="text"
             placeholder="{{ 'type_here' | translate }}"
             formControlName="modelMotor" />
-          <mat-error
-            *ngIf="
-              subscriptionForms?.get('modelMotor')?.touched &&
-              subscriptionForms?.get('modelMotor')?.errors
-            ">
-            {{ "req_field" | translate }}
+          <mat-error *ngIf="modelMotorErrors">
+            {{ modelMotorErrors | translate }}
           </mat-error>
         </mat-form-field>
 
-        <!-- <mat-form-field appearance="fill" class="col-sm-6 col-lg-3">
-          <mat-label>{{
-            "upload_card_or_purchase_receipt" | translate
+        <mat-form-field
+          formGroupName="subscriptionForms"
+          class="col-sm-6 col-lg-3"
+          appearance="fill">
+          <mat-label for="fullName">{{
+            "owners_fullname" | translate
           }}</mat-label>
-          <input matInput [value]="filename" readonly required />
-          <button mat-button matSuffix (click)="fileInput.click()">
-            <img src="assets/images/upload.svg" />
-          </button>
-          <input
-            type="file"
-            accept=".jng, .jpeg, .jpg, .pdf"
-            capture="environment"
-            #fileInput
-            id="fileControlInput"
-            (change)="onUploadFile($event)"
-            hidden />
-        </mat-form-field> -->
-
-        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
-          <mat-label>{{ "owners_fullname" | translate }}</mat-label>
           <input
             matInput
             type="text"
             placeholder="{{ 'type_here' | translate }}"
             formControlName="fullName" />
-          <mat-error
-            *ngIf="
-              subscriptionForms?.get('fullName')?.touched &&
-              subscriptionForms?.get('fullName')?.errors
-            ">
-            {{ "req_field" | translate }}
+          <mat-error *ngIf="fullNameErrors">
+            {{ fullNameErrors | translate }}
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
-          <mat-label>{{ "owner_contact" | translate }}</mat-label>
+        <mat-form-field
+          formGroupName="subscriptionForms"
+          class="col-sm-6 col-lg-3"
+          appearance="fill">
+          <mat-label for="ownerContact">{{
+            "owner_contact" | translate
+          }}</mat-label>
           <input
             matInput
             type="text"
@@ -157,8 +163,11 @@
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-6 col-lg-3" appearance="fill">
-          <mat-label>{{ "efft_date" | translate }}</mat-label>
+        <mat-form-field
+          formGroupName="subscriptionForms"
+          class="col-sm-6 col-lg-3"
+          appearance="fill">
+          <mat-label for="effDate">{{ "efft_date" | translate }}</mat-label>
           <input
             matInput
             (click)="pickerdob3.open()"
@@ -175,7 +184,7 @@
       <div class="row forms-group-button mb-5 flex-fill justify-content-end">
         <button
           [ngClass]="{ 'valid-form': isValidForm() }"
-          [disabled]="subscriptionForms?.invalid"
+          [disabled]="this.chapChapForms?.get('subscriptionForms')?.invalid"
           mat-flat-button
           class="nextbtn col-md-1"
           style="margin-top: 5%"

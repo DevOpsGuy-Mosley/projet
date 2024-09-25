@@ -7,7 +7,6 @@ import { HttpLoaderFactory } from "&app/app.module";
 import { HttpClient, HttpClientModule } from "@angular/common/http";
 import { ReactiveFormsModule } from "@angular/forms";
 import { MatDialogModule } from "@angular/material/dialog";
-import { CustomMaterialModule } from "&app/@shares";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { TranslationService } from "&app/@core/utils";
@@ -26,6 +25,8 @@ import { CheckedValableAcountModaleComponent } from "./checked-valable-acount-mo
 import { ChapChapContractsComponent } from "./chap-chap-contracts/chap-chap-contracts.component";
 import { MatTableModule } from "@angular/material/table";
 import { TableModule } from "primeng/table";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { MatSelectModule } from "@angular/material/select";
 
 @NgModule({
   declarations: [
@@ -40,7 +41,7 @@ import { TableModule } from "primeng/table";
     ChapChapPaymentRoutingModule,
     ReactiveFormsModule,
     ThousandsSeparatorModule,
-    CustomMaterialModule,
+    MatAutocompleteModule,
     MatButtonModule,
     MatDividerModule,
     MatIconModule,
@@ -51,6 +52,7 @@ import { TableModule } from "primeng/table";
     HttpClientModule,
     TableModule,
     MatTableModule,
+    MatSelectModule,
     SharedModule,
     TranslateModule.forRoot({
       loader: {

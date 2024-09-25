@@ -1,10 +1,13 @@
 <div class="chap-chap-body container-fluid mt-5">
-  <form class="form-container row" id="regForm" [formGroup]="chapChapForms">
+  <form
+    class="form-container row"
+    id="chap-chap-forms"
+    [formGroup]="chapChapForms">
     <mat-horizontal-stepper linear #stepper class="form-stepper-container">
       <mat-step
         formGroupName="subscriptionForms"
-        [stepControl]="chapChapForms.get('subscriptionForms')!">
-        <ng-template matStepLabel>{{ "Sub_modl" | translate }}</ng-template>
+        [stepControl]="chapChapForms.get('subscriptionForms')!"
+        label="{{ 'Sub_modl' | translate }}">
         <app-subscription-forms-content
           [chapChapForms]="chapChapForms"
           (aftersubmit)="aftersubmit($event)"></app-subscription-forms-content>
