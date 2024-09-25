@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.20.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.19.1...v1.20.0) (2024-09-25)
+
+
+### Features
+
+* **product:** addind assurance voyage ([d21b27c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d21b27cc20632dd019c1024384144e569684cdaa))
+* **product:** assurance voyage views ([0f24d18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0f24d1881072760b2cb62d98fcc75fb0c105b2c4))
+* **vaoyag-brochure-view:** voyage brochure view implementation ([6fe2261](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6fe2261ba5489974c0a47faad927fffb182b55fb))
+
+
+### Bug Fixes
+
+* **testing:** iniliation testing all components ([d94bfbc](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d94bfbca956529ee1fcfc2838deb4a7e50050727))
+
 ### [1.19.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.19.0...v1.19.1) (2024-09-23)
 
 
