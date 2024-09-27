@@ -26,10 +26,12 @@ export function handlerPolicyDetailsFormat(
   }
 
   policyDetailsList.map((value: PolicyDetails) => {
-    value.customer.birthdate = formatToStandartDate(
-      value.customer.birthdate,
-      datepipe,
-    ) as string;
+    if (value.customer?.birthdate !== null && value.customer?.birthdate) {
+      value.customer.birthdate = formatToStandartDate(
+        value?.customer?.birthdate,
+        datepipe,
+      ) as string;
+    }
 
     value.dateOfEffect = formatToStandartDate(
       value.dateOfEffect,
@@ -81,23 +83,23 @@ export function handlePoliciesToTableData(policyDetails: PolicyDetails) {
 
   const newData = {
     id: policyDetails.id ?? 0,
-    contractNumber: policyDetails.contractNumber ?? "",
-    dateOfEffect: (policyDetails.dateEndEffect as string) ?? "",
-    dateEndEffect: (policyDetails.dateOfEffect as string) ?? "",
-    idDiapazon: policyDetails.customer.idDiapazon,
-    nonLifeProduct: policyDetails.nonLifeProduct,
-    productModelCode: policyDetails.productModel.code,
+    contractNumber: policyDetails?.contractNumber ?? "",
+    dateOfEffect: (policyDetails?.dateEndEffect as string) ?? "",
+    dateEndEffect: (policyDetails?.dateOfEffect as string) ?? "",
+    idDiapazon: policyDetails?.customer?.idDiapazon ?? "",
+    nonLifeProduct: policyDetails?.nonLifeProduct,
+    productModelCode: policyDetails?.productModel?.code,
     status: status,
-    expiration: (policyDetails.expiration as string) ?? "",
-    productModel: policyDetails.productModel.label ?? "",
+    expiration: (policyDetails?.expiration as string) ?? "",
+    productModel: policyDetails?.productModel?.label ?? "",
     fullname:
-      `${policyDetails.customer.firstname}  ${policyDetails.customer.lastname}` ??
+      `${policyDetails?.customer?.firstname}  ${policyDetails?.customer?.lastname}` ??
       "",
-    firstname: policyDetails.customer.firstname ?? "",
-    lastname: policyDetails.customer.lastname ?? "",
-    birthdate: (policyDetails.customer.birthdate as string) ?? "",
-    phone: policyDetails.customer.phone ?? "",
-    email: policyDetails.customer.email ?? "",
+    firstname: policyDetails?.customer?.firstname ?? "",
+    lastname: policyDetails?.customer?.lastname ?? "",
+    birthdate: (policyDetails?.customer?.birthdate as string) ?? "",
+    phone: policyDetails?.customer?.phone ?? "",
+    email: policyDetails?.customer?.email ?? "",
   };
 
   policyDetailsToTable = [...policyDetailsToTable, ...[newData]];
