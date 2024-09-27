@@ -175,7 +175,7 @@ export interface StartCommitionMobilePaymentResp {
 }
 
 export interface CheckChapChapPaymentResp {
-  code: 0;
+  code: number;
   status: string;
   datetransfer: string;
   service: string;

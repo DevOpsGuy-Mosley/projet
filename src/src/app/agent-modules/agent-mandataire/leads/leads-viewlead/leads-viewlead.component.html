@@ -512,7 +512,7 @@
   <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
     <button
       mat-flat-button
-      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-2"
+      class="btn-cancel order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-2"
       type="reset"
       [disabled]="isSubmitedQuoteCreationLoading || isSubmitedLoading"
       (click)="cancel()">
@@ -520,7 +520,7 @@
     </button>
     <button
       mat-flat-button
-      class="submitbtn col-sm-12 col-md-3 col-lg-2"
+      class="btn-save col-sm-12 col-md-3 col-lg-2"
       [class.spinner]="isSubmitedQuoteCreationLoading"
       (click)="handleCreateQuote()"
       [disabled]="
@@ -533,7 +533,7 @@
 
     <button
       mat-flat-button
-      class="submitbtn col-sm-12 col-md-3 col-lg-2"
+      class="btn-save col-sm-12 col-md-3 col-lg-2"
       [disabled]="
         leadUpdateForm.invalid ||
         isSubmitedQuoteCreationLoading ||
