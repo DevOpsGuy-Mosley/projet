@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.21.6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.5...v1.21.6) (2024-09-27)
+
 ### [1.21.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.4...v1.21.5) (2024-09-27)
 
 ### [1.21.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.3...v1.21.4) (2024-09-27)
