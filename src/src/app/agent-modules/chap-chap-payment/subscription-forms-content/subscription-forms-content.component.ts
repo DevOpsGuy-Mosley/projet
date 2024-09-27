@@ -1,4 +1,5 @@
 import { UserService } from "&app/@core/services/user-service";
+import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { UserModule } from "&app/@shares";
 import {
@@ -27,7 +28,7 @@ import {
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { map, Observable, startWith } from "rxjs";
+import { Observable } from "rxjs";
 
 @Component({
   selector: "app-subscription-forms-content",
@@ -111,25 +112,20 @@ export class SubscriptionFormsContentComponent implements OnInit {
       this.vechDetails = data;
       if (this.vechDetails.apistatus) {
         this.vehicleDtls = this.vechDetails.vehicleDtls as Vehicle[];
-        this.handleFilteredOptions();
+
+        this.handleAutocompletion(this.vehicleDtls);
       }
     });
   }
 
-  handleFilteredOptions() {
-    this.filteredOptions = this.chapChapForms
+  handleAutocompletion(vehiculeDetails: Vehicle[]) {
+    const makeMotorField = this.chapChapForms
       ?.get("subscriptionForms")
-      ?.get("makeMotor")
-      .valueChanges.pipe(
-        startWith(""),
-        map((value) => this._filter(value)),
-      );
-  }
+      ?.get("makeMotor");
 
-  private _filter(value: string): Vehicle[] {
-    const filterValue = value.toLowerCase();
-    return this.vehicleDtls.filter((option) =>
-      option.make.toLowerCase().includes(filterValue),
+    this.filteredOptions = handleAutocompletionFilteredOptions(
+      makeMotorField,
+      vehiculeDetails,
     );
   }
 

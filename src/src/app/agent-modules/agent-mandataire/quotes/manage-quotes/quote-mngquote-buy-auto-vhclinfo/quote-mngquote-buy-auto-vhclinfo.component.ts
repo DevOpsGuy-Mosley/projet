@@ -37,6 +37,8 @@ import { UserService } from "&app/@core/services/user-service";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { uploadFile } from "&app/@core/utils/upload-file";
+import { Observable } from "rxjs";
+import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-vhclinfo",
@@ -175,6 +177,8 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     },
   ];
 
+  filteredOptions: Observable<Vehicle[]>;
+
   agentDtls: UserModule;
 
   tempfiles: Files;
@@ -216,8 +220,20 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
         this.vechDetails = data;
         if (this.vechDetails.apistatus) {
           this.vehicleDtls = this.vechDetails.vehicleDtls as Vehicle[];
+          this.handleAutocompletion(this.vehicleDtls);
         }
       });
+  }
+
+  handleAutocompletion(vehiculeDetails: Vehicle[]) {
+    const makeAbstractControl = this.quoteAutoSteperForms
+      ?.get("vehicleInfoForms")
+      ?.get("ddnMake");
+
+    this.filteredOptions = handleAutocompletionFilteredOptions(
+      makeAbstractControl,
+      vehiculeDetails,
+    );
   }
 
   vehiculeDetailsTrackBy: TrackByFunction<{ make: string; model: string[] }> = (
@@ -270,5 +286,15 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
 
   btnDeclaration() {
     this.dialog.open(QuoteMngquoteBuyAutoDeclarationComponent);
+  }
+
+  get makeMotorErrors() {
+    const field = this.quoteAutoSteperForms
+      ?.get("vehicleInfoForms")
+      ?.get("ddnMake");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+    return undefined;
   }
 }

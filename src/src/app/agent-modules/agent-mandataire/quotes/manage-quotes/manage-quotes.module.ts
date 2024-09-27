@@ -69,6 +69,7 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
 import { MatChipsModule } from "@angular/material/chips";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { SharedModule } from "&app/@shares/share.module";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
 
 @NgModule({
   declarations: [
@@ -139,6 +140,7 @@ import { SharedModule } from "&app/@shares/share.module";
     MatChipsModule,
     MatTableModule,
     SharedModule,
+    MatAutocompleteModule,
     // SubscriptionVoyageModule,
     TranslateModule.forRoot({
       loader: {

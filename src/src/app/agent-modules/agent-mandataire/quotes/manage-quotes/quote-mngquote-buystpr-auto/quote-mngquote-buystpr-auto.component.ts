@@ -89,6 +89,8 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       this.productCode = params.productCode;
       this.customerReq.customerId = Number(this.customerId);
     });
+
+    console.log("productCode", this.productCode);
   }
 
   getCustomerDetail() {

@@ -8,17 +8,27 @@
       appearance="fill"
       formGroupName="vehicleInfoForms">
       <mat-label>{{ "mke" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-      <mat-select class="list_style" matNativeControl formControlName="ddnMake">
+      <input
+        type="text"
+        placeholder="Selection une marque"
+        aria-label="ddnMake"
+        matInput
+        required
+        formControlName="ddnMake"
+        [matAutocomplete]="auto" />
+      <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
         <mat-option
-          class="list_style"
-          *ngFor="let value of vehicleDtls; trackBy: vehiculeDetailsTrackBy"
-          value="{{ value?.make }}"
-          >{{ value?.make }}</mat-option
-        >
-      </mat-select>
+          *ngFor="
+            let option of filteredOptions | async;
+            trackBy: vehiculeDetailsTrackBy
+          "
+          value="{{ option?.make }} ">
+          {{ option?.make }}
+        </mat-option>
+      </mat-autocomplete>
+      <mat-error *ngIf="makeMotorErrors">
+        {{ makeMotorErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field
