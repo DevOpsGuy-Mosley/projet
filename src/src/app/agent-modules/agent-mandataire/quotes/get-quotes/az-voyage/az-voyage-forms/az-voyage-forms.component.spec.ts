@@ -278,7 +278,6 @@ describe("AzVoyageFormsComponent", () => {
           By.css("mat-datepicker[id=dateofbirth]"),
         ).componentInstance;
 
-        // Spy on the open method of the datepicker
         spyOn(datepickerElement, "open").and.callThrough();
 
         // Simulate click event

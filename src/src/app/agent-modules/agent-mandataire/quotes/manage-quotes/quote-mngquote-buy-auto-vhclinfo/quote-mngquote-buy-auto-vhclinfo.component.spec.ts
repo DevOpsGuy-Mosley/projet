@@ -30,6 +30,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatInputModule } from "@angular/material/input";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
 
 describe("QuoteMngquoteBuyAutoVhclinfoComponent", () => {
   let component: QuoteMngquoteBuyAutoVhclinfoComponent;
@@ -59,6 +60,7 @@ describe("QuoteMngquoteBuyAutoVhclinfoComponent", () => {
         MatNativeDateModule,
         MatSelectModule,
         MatFormFieldModule,
+        MatAutocompleteModule,
         MatInputModule,
         ReactiveFormsModule,
         TranslateModule.forRoot({

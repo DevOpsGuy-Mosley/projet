@@ -54,16 +54,7 @@ export class CustomDateAdapter extends DateAdapter<Date> {
   override today(): Date {
     throw new Error("Method not implemented.");
   }
-  override parse(value: any, parseFormat: any): Date {
-    console.log(value);
-    console.log(parseFormat);
-    throw new Error("Method not implemented.");
-  }
-  override format(date: Date, displayFormat: any): string {
-    console.log(date);
-    console.log(displayFormat);
-    throw new Error("Method not implemented.");
-  }
+
   override addCalendarYears(date: Date, years: number): Date {
     console.log(date);
     console.log(years);
@@ -81,8 +72,8 @@ export class CustomDateAdapter extends DateAdapter<Date> {
   }
 
   override isValid(date: Date): boolean {
-    console.log(date);
-    throw new Error("Method not implemented.");
+    // Example validation logic (you can adjust this based on your needs)
+    return date instanceof Date && !isNaN(date.getTime());
   }
 
   isDateInstance(obj: any): obj is Date {
@@ -115,4 +106,19 @@ export class CustomDateAdapter extends DateAdapter<Date> {
 
     return date.toISOString(); // Converts the date object to ISO 8601 string
   }
+
+  // Implement the required methods
+
+  // Implement other methods like parse, format, etc.
+  parse(value: any): Date | null {
+    // Custom parsing logic
+    return value ? new Date(value) : null;
+  }
+
+  format(date: Date, displayFormat: string): string {
+    // Custom formatting logic
+    return date ? date.toLocaleDateString() : "";
+  }
+
+  // Additional methods required by DateAdapter
 }

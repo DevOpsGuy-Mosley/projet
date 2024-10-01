@@ -27,9 +27,7 @@ export class AzVoyageComponent implements OnInit {
     private countriesService: CountriesService,
     private customerShareService: CustomerShareService,
     private _dialogService: DialogService,
-  ) {
-    this.handleQuoteVoyageForms();
-  }
+  ) {}
 
   ngOnInit(): void {
     this.translationService.handleTranslation();
