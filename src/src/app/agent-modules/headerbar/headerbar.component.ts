@@ -94,7 +94,6 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
         label: this.processUrlSegment.call(this, arrurl[i]),
       });
     }
-    console.log("items", this.items);
     if (this.items.length > 3 && this.sideBarOpen) {
       const lastItems = this.items.length - 3;
 
