@@ -94,6 +94,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
         label: this.processUrlSegment.call(this, arrurl[i]),
       });
     }
+    console.log("items", this.items);
     if (this.items.length > 3 && this.sideBarOpen) {
       const lastItems = this.items.length - 3;
 
@@ -127,7 +128,15 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
   }
 
   itemClick(event: EventItemClick, items: MenuItem[]) {
-    if (!event.item.label.includes("AZ")) {
+    const itemsLength = this.items.length;
+
+    if (Number(this.items[itemsLength - 1].label)) {
+      if (event.item.label !== this.items[itemsLength - 2].label) {
+        const arrurlSplit = this.removeInvalidCharacters();
+        const navigateToUrl = this.buildNavigateUrl(event, items, arrurlSplit);
+        this.router.navigate([navigateToUrl]);
+      }
+    } else {
       const arrurlSplit = this.removeInvalidCharacters();
       const navigateToUrl = this.buildNavigateUrl(event, items, arrurlSplit);
       this.router.navigate([navigateToUrl]);
