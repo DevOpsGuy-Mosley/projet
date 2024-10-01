@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.21.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.8...v1.21.10) (2024-10-01)
+
+
+### Bug Fixes
+
+* **header-bar:** fixing breadcrumb anomalie ([50cc9c5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/50cc9c5c6f429f9f84aed5241a83fc8be47ddb1d))
+* **header-bar:** fixing breadcrumb anomalie ([9cc6eb0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9cc6eb08702396b5ab433ed50f3e355d27fc4642))
+
 ### [1.21.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.8...v1.21.9) (2024-10-01)
 
 
