@@ -2,11 +2,19 @@
   <div class="row m-0 flex-fill heading">
     <h3 class="title" id="title">Assurance Voyage</h3>
     <div class="d-flex justify-content-end gap-4">
-      <button data-testId="share" class="btn-save" mat-flat-button>
+      <button
+        data-testId="share"
+        class="btn-save"
+        mat-flat-button
+        (click)="onShare('Assurance Voyage', '500')">
         {{ "share" | translate }}
       </button>
 
-      <button data-testId="getQuote" class="btn-save" mat-flat-button>
+      <button
+        data-testId="getQuote"
+        class="btn-save"
+        mat-flat-button
+        [routerLink]="[pathQuotes.quoteGetquoteSolidas]">
         {{ "get_quote" | translate }}
       </button>
     </div>
@@ -29,7 +37,7 @@
             {{ "travel_insurance_offer_question" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <mat-label class="label">
+        <div class="label">
           <ul class="d-flex flex-column gap-3">
             <li id="travel-insurance-offer-text01">
               {{ "travel_insurance_offer_text01" | translate }}
@@ -44,7 +52,7 @@
               {{ "travel_insurance_offer_text04" | translate }}
             </li>
           </ul>
-        </mat-label>
+        </div>
       </mat-expansion-panel>
     </mat-accordion>
 
@@ -59,11 +67,11 @@
             {{ "who_can_subscribe_question" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <mat-label class="label">
+        <div class="label">
           <p id="who-can-subscribe-text" class="ps-5">
             {{ "who_can_subscribe_text" | translate }}
           </p>
-        </mat-label>
+        </div>
       </mat-expansion-panel>
     </mat-accordion>
 
@@ -78,7 +86,7 @@
             {{ "necessary_information_question" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <mat-label class="label">
+        <div class="label">
           <ul class="d-flex flex-column gap-3">
             <li id="necessary-information-text1">
               {{ "necessary_information_text1" | translate }}
@@ -93,8 +101,9 @@
               {{ "necessary_information_text4" | translate }}
             </li>
           </ul>
-        </mat-label>
+        </div>
       </mat-expansion-panel>
     </mat-accordion>
+    <hr class="accordion-separator" />
   </div>
 </div>
