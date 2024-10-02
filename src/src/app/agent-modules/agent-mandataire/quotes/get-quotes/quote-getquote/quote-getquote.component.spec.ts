@@ -47,6 +47,7 @@ describe("QuoteGetquoteComponent", () => {
       auto_subtitle: "Nous vous assurons à chaque kilomètre !",
       protecta_subtitle: "Anticiper et vivre en paix",
       voyage_subtitle: "Voyagez , rassuré SanlamAllianz s'occupe de tout",
+      assurance_mrh_subtitle: "Sécurisez votre maison et vos biens",
     });
 
     // Use the default language
@@ -450,9 +451,12 @@ describe("QuoteGetquoteComponent", () => {
         expect(imgElement.src).toBe(
           "http://localhost:9877/assets/images/az-voyage-image.png",
         );
+        expect(imgElement.getAttribute("width")).toBe("100");
+        expect(imgElement.getAttribute("height")).toBe("110");
+        expect(imgElement.style.padding).toBe("1px");
       });
 
-      it("should have AZ Assurance Protecta the correct text title", () => {
+      it("should have AZ Assurance Vayage the correct text title", () => {
         // Find the image element by its id
         const titleElement = fixture.debugElement.query(
           By.css("#az-assur-voyage-title"),
@@ -462,7 +466,7 @@ describe("QuoteGetquoteComponent", () => {
         expect(titleElement.textContent.trim()).toBe("Assurance Voyage");
       });
 
-      it("should display AZ Assurance protecta subtitle  text in French", () => {
+      it("should display AZ Assurance Vayage subtitle  text in French", () => {
         const subtitleElement = fixture.debugElement.query(
           By.css("#az-assur-voyage-subtitle"),
         ).nativeElement;
@@ -471,18 +475,85 @@ describe("QuoteGetquoteComponent", () => {
         );
       });
 
-      it("should display AZ Assurance voyage button text in French", () => {
+      it("should display AZ Assurance Vayage button text in French", () => {
         const subtitleElement = fixture.debugElement.query(
           By.css("#az-assur-voyage-button"),
         ).nativeElement;
         expect(subtitleElement.textContent.trim()).toBe("CRÉER UN DEVIS");
       });
 
-      it("should navigate to create qoute AZ Assurance protecta on button click", () => {
+      it("should navigate to create qoute AZ Assurance Vayage on button click", () => {
         spyOn(router, "navigateByUrl");
 
         const button = fixture.debugElement.nativeElement.querySelector(
           "#az-assur-voyage-button",
+        );
+        button.click();
+
+        const expectedUrlTree: UrlTree = router.createUrlTree([
+          component.pathQuotes.quoteGetQuoteVoyage,
+        ]);
+
+        // Use jasmine.objectContaining to match the options object
+        expect(router.navigateByUrl).toHaveBeenCalledWith(
+          expectedUrlTree,
+          jasmine.objectContaining({
+            skipLocationChange: false,
+            replaceUrl: false,
+            state: undefined,
+          }),
+        );
+      });
+    });
+
+    describe("AZ Multirisque Habitation card view testing ", () => {
+      it("should have Multirisque Habitation the correct image source", () => {
+        // Find the image element by its id
+        const imgElement = fixture.debugElement.query(
+          By.css("#assurance-mrh-img"),
+        ).nativeElement;
+
+        // Check the src attribute of the image element
+        expect(imgElement.src).toBe(
+          "http://localhost:9877/assets/images/assurance-mrh-image002.jpg",
+        );
+
+        expect(imgElement.getAttribute("width")).toBe("100");
+        expect(imgElement.getAttribute("height")).toBe("110");
+        expect(imgElement.style.padding).toBe("1px");
+      });
+
+      it("should have Multirisque Habitationthe correct text title", () => {
+        // Find the image element by its id
+        const titleElement = fixture.debugElement.query(
+          By.css("#assurance-mrh-title"),
+        ).nativeElement;
+
+        // Check the src attribute of the image element
+        expect(titleElement.textContent.trim()).toBe("Multirisque Habitation");
+      });
+
+      it("should display Multirisque Habitation subtitle  text in French", () => {
+        const subtitleElement = fixture.debugElement.query(
+          By.css("#assurance-mrh-subtitle"),
+        ).nativeElement;
+        expect(subtitleElement.textContent.trim()).toBe(
+          "Sécurisez votre maison et vos biens",
+        );
+      });
+
+      it("should display Multirisque Habitation button text in French", () => {
+        const subtitleElement = fixture.debugElement.query(
+          By.css("#assurance-mrh-button"),
+        ).nativeElement;
+        expect(subtitleElement.textContent.trim()).toBe("CRÉER UN DEVIS");
+      });
+
+      it("should navigate to create qoute Multirisque Habitation  on button click", () => {
+        spyOn(router, "navigateByUrl");
+
+        const button = fixture.debugElement.nativeElement.querySelector(
+          "#assurance-mrh-button",
         );
         button.click();
 

@@ -1388,5 +1388,6 @@
   "not-interested": "Pas intéressé",
   "abandoned": "Abandonné",
   "active_acount_warning": "Ce compte est introuvable ! Veuillez vous assurer que vous entrez les bonnes informations.",
-  "update_Customer_warning": "Impossible de mettre à jour ce client!! L'email existe déjà"
+  "update_Customer_warning": "Impossible de mettre à jour ce client!! L'email existe déjà",
+  "assurance_mrh_subtitle": "Sécurisez votre maison et vos biens"
 }

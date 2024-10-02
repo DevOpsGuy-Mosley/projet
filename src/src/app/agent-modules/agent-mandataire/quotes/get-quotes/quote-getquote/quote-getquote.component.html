@@ -164,7 +164,7 @@
     </mat-card>
   </div>
 
-  <!-- <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
+  <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
     <mat-card class="mat-card">
       <img
         id="az-assur-voyage-img"
@@ -189,5 +189,32 @@
         </button>
       </mat-card-actions>
     </mat-card>
-  </div> -->
+  </div>
+
+  <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="assurance-mrh-img"
+        mat-card-image
+        src="assets\images\assurance-mrh-image002.jpg"
+        width="100"
+        height="110"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="assurance-mrh-title"
+        >Multirisque Habitation</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="assurance-mrh-subtitle">{{
+        "assurance_mrh_subtitle" | translate
+      }}</mat-card-subtitle>
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="assurance-mrh-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetQuoteVoyage]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
 </div>

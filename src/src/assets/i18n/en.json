@@ -1396,5 +1396,6 @@
   "not-interested": "Not interested",
   "abandoned": "Abandoned",
   "active_acount_warning": "This account cannot be found! Please make sure you enter the correct information.",
-  "update_Customer_warning": "Impossible to update this client!! the email already exists"
+  "update_Customer_warning": "Impossible to update this client!! the email already exists",
+  "assurance_mrh_subtitle": "Secure your home and belongings"
 }
