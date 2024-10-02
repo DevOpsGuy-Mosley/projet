@@ -20,6 +20,10 @@ export interface CotationMotorcycleDto {
   };
 }
 
+export interface SaveBeforePaymentChapChapMotorDto {
+  cotationNumber: string;
+}
+
 export interface CotationMotorcycleResp {
   amountFGA: number;
   annexeQuotationMotorcycle: AnnexeQuotationMotorcycle;

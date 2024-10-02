@@ -11,6 +11,7 @@ import { MotorTotalValuse } from "&app/agent-modules/models";
 import {
   ChapChapSaveBeforPaymentDto,
   CotationMotorcycleResp,
+  SaveBeforePaymentChapChapMotorDto,
 } from "&app/agent-modules/models/chap-chap.model";
 import { SubscriptionService } from "&app/agent-modules/services/chap-chap/subscription/subscription.service";
 import { DatePipe } from "@angular/common";
@@ -31,7 +32,7 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   cotationMotorcyclesResp: CotationMotorcycleResp;
   paymentmethodeData: PaymentMethodeResponse;
   startPaymentData: StartMobilePaymentDto;
-  startSaveBeforPaymentData: ChapChapSaveBeforPaymentDto;
+  startSaveBeforPaymentData: SaveBeforePaymentChapChapMotorDto;
   isValidPhoneNumber: boolean;
   isMethodeSelected: boolean;
   isWave: boolean;
@@ -77,6 +78,9 @@ export class PaymentFormsContentComponent implements AfterViewInit {
     this.checkedValableAcount();
     this.cotationMotorcyclesResp = cotationMotorcycles;
     this.totalPremium = cotationMotorcycles.totalPremium;
+    this.startSaveBeforPaymentData = {
+      cotationNumber: cotationMotorcycles.cotationNumber,
+    };
 
     this.totalValuseSlected = motorcycleGranties(
       cotationMotorcycles.garantie2roues,
@@ -108,22 +112,6 @@ export class PaymentFormsContentComponent implements AfterViewInit {
 
   onSubmitPayment() {
     const formValues = this.chapChapForms.value;
-
-    this.startSaveBeforPaymentData = {
-      inputsChapChapSuscription: {
-        numeroCotation: "",
-        email: "",
-        payment: {
-          paymentID: "",
-          amount: 0,
-          date: "",
-          status: "",
-          channelCode: "",
-        },
-      },
-      CustomerEmail: this.agentDtls.nameid,
-      ...this.cotationMotorcyclesResp,
-    };
 
     this.subscriptionService
       .postSaveBeforePaymentChapChapMotor(this.startSaveBeforPaymentData)
