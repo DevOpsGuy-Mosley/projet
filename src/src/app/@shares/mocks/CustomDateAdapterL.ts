@@ -14,48 +14,67 @@ export class CustomDateAdapter extends DateAdapter<Date> {
     return date.getDate();
   }
   override getDayOfWeek(date: Date): number {
+    console.log(date);
     throw new Error("Method not implemented.");
   }
   override getMonthNames(style: "long" | "short" | "narrow"): string[] {
+    console.log(style);
     throw new Error("Method not implemented.");
   }
   override getDateNames(): string[] {
     throw new Error("Method not implemented.");
   }
   override getDayOfWeekNames(style: "long" | "short" | "narrow"): string[] {
+    console.log(style);
     throw new Error("Method not implemented.");
   }
   override getYearName(date: Date): string {
+    console.log(date);
     throw new Error("Method not implemented.");
   }
   override getFirstDayOfWeek(): number {
     throw new Error("Method not implemented.");
   }
   override getNumDaysInMonth(date: Date): number {
+    console.log(date);
     throw new Error("Method not implemented.");
   }
   override clone(date: Date): Date {
+    console.log(date);
     throw new Error("Method not implemented.");
   }
   override createDate(year: number, month: number, date: number): Date {
+    console.log(year);
+    console.log(date);
+    console.log(month);
     throw new Error("Method not implemented.");
   }
   override today(): Date {
     throw new Error("Method not implemented.");
   }
   override parse(value: any, parseFormat: any): Date {
+    console.log(value);
+    console.log(parseFormat);
     throw new Error("Method not implemented.");
   }
   override format(date: Date, displayFormat: any): string {
+    console.log(date);
+    console.log(displayFormat);
     throw new Error("Method not implemented.");
   }
   override addCalendarYears(date: Date, years: number): Date {
+    console.log(date);
+    console.log(years);
     throw new Error("Method not implemented.");
   }
   override addCalendarMonths(date: Date, months: number): Date {
+    console.log(date);
+    console.log(months);
     throw new Error("Method not implemented.");
   }
   override addCalendarDays(date: Date, days: number): Date {
+    console.log(date);
+    console.log(days);
     throw new Error("Method not implemented.");
   }
 

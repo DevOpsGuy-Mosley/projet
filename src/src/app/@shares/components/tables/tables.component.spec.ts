@@ -6,7 +6,7 @@ import {
   TranslateLoader,
   TranslateFakeLoader,
 } from "@ngx-translate/core";
-import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
+import { ReactiveFormsModule } from "@angular/forms";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatPaginatorModule } from "@angular/material/paginator";
@@ -17,7 +17,6 @@ import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 describe("TablesComponent", () => {
   let component: TablesComponent;
   let fixture: ComponentFixture<TablesComponent>;
-  let formBuilder: FormBuilder;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -43,7 +42,7 @@ describe("TablesComponent", () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TablesComponent);
     component = fixture.componentInstance;
-    formBuilder = TestBed.inject(FormBuilder);
+
     fixture.detectChanges();
   });
 

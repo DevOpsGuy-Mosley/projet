@@ -3,7 +3,6 @@ import { TestBed } from "@angular/core/testing";
 import { AgentAuthorizeGuard } from "./agent-authorize.guard";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { AuthService } from "&app/@core/auth/Service/auth.service";
-import { MockAuthService } from "&app/@core/auth/Service/mock-auth.service";
 import {
   ActivatedRouteSnapshot,
   Router,
@@ -14,7 +13,7 @@ import { RouterTestingModule } from "@angular/router/testing";
 describe("AgentAuthorizeGuard", () => {
   let guard: AgentAuthorizeGuard;
   let authService: jasmine.SpyObj<AuthService>;
-  let router: Router;
+
   beforeEach(() => {
     const authServiceSpy = jasmine.createSpyObj("AuthService", [
       "isAuthenticated",
@@ -30,7 +29,7 @@ describe("AgentAuthorizeGuard", () => {
     guard = TestBed.inject(AgentAuthorizeGuard);
 
     authService = TestBed.inject(AuthService) as jasmine.SpyObj<AuthService>;
-    router = TestBed.inject(Router);
+    TestBed.inject(Router);
   });
 
   it("should be created", () => {
@@ -51,11 +50,6 @@ describe("AgentAuthorizeGuard", () => {
   it("should redirect to login if the user is not authenticated", () => {
     guard.isAuthenticated = false;
     // spyOn(router, "parseUrl").and.returnValue("/login");
-
-    const result = guard.canActivate(
-      {} as ActivatedRouteSnapshot,
-      {} as RouterStateSnapshot,
-    );
 
     // expect(result).toEqual("/login");
     expect(authService.logout).toHaveBeenCalled();

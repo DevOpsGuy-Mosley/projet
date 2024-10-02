@@ -19,7 +19,6 @@ import {
   TranslateModule,
   TranslateLoader,
   TranslateFakeLoader,
-  TranslateService,
 } from "@ngx-translate/core";
 import { of } from "rxjs";
 import { ToastModule } from "primeng/toast";

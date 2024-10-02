@@ -9,7 +9,6 @@ import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
 import { MotorTotalValuse } from "&app/agent-modules/models";
 import {
-  ChapChapSaveBeforPaymentDto,
   CotationMotorcycleResp,
   SaveBeforePaymentChapChapMotorDto,
 } from "&app/agent-modules/models/chap-chap.model";

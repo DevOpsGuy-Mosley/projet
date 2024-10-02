@@ -1,15 +1,9 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { SubscriptionFormsContentComponent } from "./subscription-forms-content.component";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
-import { HttpClient, HttpClientModule } from "@angular/common/http";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { CustomMaterialModule } from "&app/@shares";
-import {
-  FormBuilder,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from "@angular/forms";
+import { HttpClientModule } from "@angular/common/http";
+
+import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { UserService } from "&app/@core/services/user-service";
 import { of } from "rxjs";

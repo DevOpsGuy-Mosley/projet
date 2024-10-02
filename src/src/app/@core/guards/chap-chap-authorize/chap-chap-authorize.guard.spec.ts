@@ -1,7 +1,6 @@
 import { TestBed } from "@angular/core/testing";
 
 import { ChapChapAuthorizeGuard } from "./chap-chap-authorize.guard";
-import { ActivatedRouteSnapshot, RouterStateSnapshot } from "@angular/router";
 import { MockAuthService } from "&app/@core/auth/Service/mock-auth.service";
 import { AuthService } from "&app/@core/auth/Service/auth.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
@@ -9,7 +8,7 @@ import { RouterTestingModule } from "@angular/router/testing";
 
 describe("ChapChapAuthorizeGuard", () => {
   let guard: ChapChapAuthorizeGuard;
-  let authService: MockAuthService;
+
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
@@ -20,7 +19,7 @@ describe("ChapChapAuthorizeGuard", () => {
       imports: [HttpClientTestingModule, RouterTestingModule],
     });
     guard = TestBed.inject(ChapChapAuthorizeGuard);
-    authService = TestBed.inject(AuthService) as any;
+    TestBed.inject(AuthService) as any;
   });
 
   it("should be created", () => {

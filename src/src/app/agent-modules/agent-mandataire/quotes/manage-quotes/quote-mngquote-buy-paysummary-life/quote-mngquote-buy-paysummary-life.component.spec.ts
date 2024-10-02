@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyPaysummaryLifeComponent } from "./quote-mngquote-buy-paysummary-life.component";
 import { UserService } from "&app/@core/services/user-service";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";

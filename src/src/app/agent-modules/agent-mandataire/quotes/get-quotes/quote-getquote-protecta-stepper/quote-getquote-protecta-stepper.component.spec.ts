@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteGetquoteProtectaStepperComponent } from "./quote-getquote-protecta-stepper.component";
 import { CustomerShareService } from "&app/@shares";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LifequotecalcprotServiceService } from "&app/agent-modules/services/lifequotecalcprot-service.service";
 import { MatDialogModule, MatDialog } from "@angular/material/dialog";
 import { TranslationService } from "&app/@core/utils";

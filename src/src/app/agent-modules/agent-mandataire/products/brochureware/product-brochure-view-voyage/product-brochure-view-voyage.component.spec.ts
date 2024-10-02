@@ -22,7 +22,6 @@ describe("ProductBrochureViewVoyageComponent", () => {
   let brochureShareServiceService: jasmine.SpyObj<BrochureShareServiceService>;
   let dialog: jasmine.SpyObj<MatDialog>;
   let shareButton: DebugElement;
-  let getQuoteButton: DebugElement;
   let translateService: TranslateService;
 
   beforeEach(async () => {
@@ -86,9 +85,7 @@ describe("ProductBrochureViewVoyageComponent", () => {
     shareButton = fixture.debugElement.query(
       By.css('button[data-testId="share"]'),
     );
-    getQuoteButton = fixture.debugElement.query(
-      By.css('button[data-testId="getQuote"]'),
-    );
+
     fixture.detectChanges();
   });
 

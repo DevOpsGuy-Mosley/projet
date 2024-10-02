@@ -117,6 +117,7 @@ export class CustomDateAdapter extends DateAdapter<Date> {
 
   format(date: Date, displayFormat: string): string {
     // Custom formatting logic
+    console.log(displayFormat);
     return date ? date.toLocaleDateString() : "";
   }
 

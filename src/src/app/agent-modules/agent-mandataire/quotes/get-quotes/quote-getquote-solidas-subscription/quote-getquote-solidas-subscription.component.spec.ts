@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteGetquoteSolidasSubscriptionComponent } from "./quote-getquote-solidas-subscription.component";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LifequotecalcServiceService } from "&app/agent-modules/services/lifequotecalc-service.service";

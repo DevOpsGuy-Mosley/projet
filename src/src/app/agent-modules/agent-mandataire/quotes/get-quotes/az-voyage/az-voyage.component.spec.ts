@@ -7,7 +7,6 @@ import { PATH_QUOTES } from "&app/@core/utils";
 import { MatStepperModule } from "@angular/material/stepper";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import {
-  TranslateFakeLoader,
   TranslateLoader,
   TranslateModule,
   TranslateService,
@@ -18,27 +17,22 @@ import { AzVoyageViewsComponent } from "./az-voyage-views/az-voyage-views.compon
 import { QuoteCustomerStepperComponent } from "../quote-customer-stepper/quote-customer-stepper.component";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
-import { By } from "@angular/platform-browser";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { mockData } from "&app/@core/utils/mocks/dialog-mocks";
 import {
-  MatDialogRef,
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialog,
 } from "@angular/material/dialog";
-import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
-import { MatDatepickerModule } from "@angular/material/datepicker";
 import { DatePipe } from "@angular/common";
-import { MAT_DATE_FORMATS, DateAdapter } from "@angular/material/core";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
-import { CustomDateAdapter } from "&app/@core/utils/mocks/custom-date-adapter";
 import { of } from "rxjs";
 import { MatSelectModule } from "@angular/material/select";
 
 export class FakeLoader implements TranslateLoader {
   getTranslation(lang: string) {
+    console.log(lang);
     return of({}); // Return an empty object or mock translations
   }
 }
@@ -48,7 +42,7 @@ describe("AzVoyageComponent", () => {
   let fixture: ComponentFixture<AzVoyageComponent>;
   let router: Router;
   let translateService: TranslateService;
-  let mockDialogService: jasmine.SpyObj<MatDialog>;
+
   let formBuilder: FormBuilder;
   beforeEach(async () => {
     // Create a mock dialog service
@@ -96,7 +90,7 @@ describe("AzVoyageComponent", () => {
     fixture = TestBed.createComponent(AzVoyageComponent);
     component = fixture.componentInstance;
     translateService = TestBed.inject(TranslateService);
-    mockDialogService = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
+    TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
     formBuilder = TestBed.inject(FormBuilder);
 
     component.quoteVoyageForms = formBuilder.group({

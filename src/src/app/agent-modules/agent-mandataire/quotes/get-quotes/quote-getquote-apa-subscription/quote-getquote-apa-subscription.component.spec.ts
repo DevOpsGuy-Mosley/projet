@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { QuoteGetquoteApaSubscriptionComponent } from "./quote-getquote-apa-subscription.component";
 import { UserService } from "&app/@core/services/user-service";
 import { CustomerShareService } from "&app/@shares";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { NonlifequotecalcapaServiceService } from "&app/agent-modules/services/nonlifequotecalcapa-service.service";
 import { DatePipe, CurrencyPipe } from "@angular/common";
 import {

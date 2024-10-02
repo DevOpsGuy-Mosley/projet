@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { QuoteMngquoteBuyAutoVhclinfoComponent } from "./quote-mngquote-buy-auto-vhclinfo.component";
 import { UserService } from "&app/@core/services/user-service";
-import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import {
