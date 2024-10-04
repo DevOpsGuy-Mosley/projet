@@ -19,10 +19,6 @@ describe("ChapChapAuthorizeGuard", () => {
       imports: [HttpClientTestingModule, RouterTestingModule],
     });
     guard = TestBed.inject(ChapChapAuthorizeGuard);
-<<<<<<< HEAD
-    TestBed.inject(AuthService) as any;
-=======
->>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
   });
 
   it("should be created", () => {

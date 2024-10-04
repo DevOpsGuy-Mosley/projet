@@ -22,10 +22,6 @@ describe("ProductBrochureViewVoyageComponent", () => {
   let brochureShareServiceService: jasmine.SpyObj<BrochureShareServiceService>;
   let dialog: jasmine.SpyObj<MatDialog>;
   let shareButton: DebugElement;
-<<<<<<< HEAD
-=======
-
->>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
   let translateService: TranslateService;
 
   beforeEach(async () => {
@@ -89,11 +85,7 @@ describe("ProductBrochureViewVoyageComponent", () => {
     shareButton = fixture.debugElement.query(
       By.css('button[data-testId="share"]'),
     );
-<<<<<<< HEAD
-
-=======
     fixture.debugElement.query(By.css('button[data-testId="getQuote"]'));
->>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
     fixture.detectChanges();
   });
 

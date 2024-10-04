@@ -25,10 +25,6 @@ import {
   MatDialogModule,
   MatDialog,
 } from "@angular/material/dialog";
-<<<<<<< HEAD
-=======
-
->>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
 import { DatePipe } from "@angular/common";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { of } from "rxjs";
@@ -46,10 +42,6 @@ describe("AzVoyageComponent", () => {
   let fixture: ComponentFixture<AzVoyageComponent>;
   let router: Router;
   let translateService: TranslateService;
-<<<<<<< HEAD
-
-=======
->>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
   let formBuilder: FormBuilder;
   beforeEach(async () => {
     // Create a mock dialog service
