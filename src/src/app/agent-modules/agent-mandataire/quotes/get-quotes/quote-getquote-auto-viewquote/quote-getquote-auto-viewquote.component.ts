@@ -757,6 +757,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
           }
         },
         error: () => {
+          this.isSubmitedLoading = false;
           this.basicLoaderService.handleBundleLoading(false);
         },
       });

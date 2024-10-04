@@ -49,6 +49,10 @@ const routes: Routes = [
         loadChildren: () =>
           import("./az-voyage/az-voyage.module").then((m) => m.AzVoyageModule),
       },
+      {
+        path: "quote-getquote-mrh",
+        loadChildren: () => import("./mrh/mrh.module").then((m) => m.MrhModule),
+      },
     ],
   },
 ];

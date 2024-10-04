@@ -42,7 +42,11 @@ describe("TablesComponent", () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TablesComponent);
     component = fixture.componentInstance;
+<<<<<<< HEAD
 
+=======
+    TestBed.inject(FormBuilder);
+>>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
     fixture.detectChanges();
   });
 

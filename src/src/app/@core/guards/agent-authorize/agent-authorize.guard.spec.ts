@@ -3,11 +3,15 @@ import { TestBed } from "@angular/core/testing";
 import { AgentAuthorizeGuard } from "./agent-authorize.guard";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { AuthService } from "&app/@core/auth/Service/auth.service";
+<<<<<<< HEAD
 import {
   ActivatedRouteSnapshot,
   Router,
   RouterStateSnapshot,
 } from "@angular/router";
+=======
+import { ActivatedRouteSnapshot, RouterStateSnapshot } from "@angular/router";
+>>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
 import { RouterTestingModule } from "@angular/router/testing";
 
 describe("AgentAuthorizeGuard", () => {
@@ -29,7 +33,10 @@ describe("AgentAuthorizeGuard", () => {
     guard = TestBed.inject(AgentAuthorizeGuard);
 
     authService = TestBed.inject(AuthService) as jasmine.SpyObj<AuthService>;
+<<<<<<< HEAD
     TestBed.inject(Router);
+=======
+>>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
   });
 
   it("should be created", () => {

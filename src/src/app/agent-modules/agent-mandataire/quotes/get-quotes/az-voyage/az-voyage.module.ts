@@ -42,6 +42,7 @@ import { MatIconModule } from "@angular/material/icon";
     MatSelectModule,
     MatButtonModule,
     MatIconModule,
+    GetquoteModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -49,7 +50,6 @@ import { MatIconModule } from "@angular/material/icon";
         deps: [HttpClient],
       },
     }),
-    GetquoteModule,
   ],
 
   providers: [

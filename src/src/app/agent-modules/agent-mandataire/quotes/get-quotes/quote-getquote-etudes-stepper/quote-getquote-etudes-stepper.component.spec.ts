@@ -129,48 +129,4 @@ describe("QuoteGetquoteEtudesStepperComponent", () => {
 
     fixture.detectChanges();
   });
-
-  // it("should create", () => {
-  //   expect(component).toBeTruthy();
-  // });
-
-  // it("should create the form with the correct controls", () => {
-  //   expect(component.quoteEtudeForm).toBeTruthy();
-  //   expect(component.quoteEtudeForm.contains("customerEtudesForms")).toBeTrue();
-  //   expect(
-  //     component.quoteEtudeForm.contains("subscriptionEtudesForms"),
-  //   ).toBeTrue();
-  //   expect(component.quoteEtudeForm.contains("quoteEtudesViewForm")).toBeTrue();
-  // });
-
-  // it("should proceed to next step on valid form submission", () => {
-  //   // Mock form values and set them to valid
-  //   component.quoteEtudeForm.get("customerEtudesForms")?.setValue({
-  //     /* valid values */
-  //   });
-
-  //   // Trigger the stepper next action
-  //   component.myStepper.next(); // Make sure to access the myStepper instance
-
-  //   expect(component.myStepper.selectedIndex).toBe(1); // Check if it moved to the next step
-  // });
-
-  // it("should emit aftersubmit event when subscription form is submitted", () => {
-  //   spyOn(component, "aftersubmit");
-
-  //   // Simulate form submission
-  //   // Assuming the child component has a method to submit the form
-  //   component.quoteEtudeForm.get("subscriptionEtudesForms")?.setValue({
-  //     /* valid values */
-  //   });
-  //   component.quoteEtudeForm
-  //     .get("subscriptionEtudesForms")
-  //     ?.updateValueAndValidity();
-
-  //   // You can also trigger the submission method if it exists
-  //   // component.someSubmitMethod();
-
-  //   // Check if the event was emitted
-  //   // expect(component.aftersubmit).toHaveBeenCalledWith();
-  // });
 });

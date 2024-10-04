@@ -45,8 +45,13 @@ export class CustomDateAdapter extends DateAdapter<Date> {
   }
   override createDate(year: number, month: number, date: number): Date {
     console.log(year);
+<<<<<<< HEAD
     console.log(date);
     console.log(month);
+=======
+    console.log(month);
+    console.log(date);
+>>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
     throw new Error("Method not implemented.");
   }
   override today(): Date {

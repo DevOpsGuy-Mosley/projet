@@ -22,6 +22,10 @@ describe("ProductBrochureViewVoyageComponent", () => {
   let brochureShareServiceService: jasmine.SpyObj<BrochureShareServiceService>;
   let dialog: jasmine.SpyObj<MatDialog>;
   let shareButton: DebugElement;
+<<<<<<< HEAD
+=======
+
+>>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
   let translateService: TranslateService;
 
   beforeEach(async () => {
@@ -85,7 +89,11 @@ describe("ProductBrochureViewVoyageComponent", () => {
     shareButton = fixture.debugElement.query(
       By.css('button[data-testId="share"]'),
     );
+<<<<<<< HEAD
 
+=======
+    fixture.debugElement.query(By.css('button[data-testId="getQuote"]'));
+>>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
     fixture.detectChanges();
   });
 
@@ -264,13 +272,6 @@ describe("ProductBrochureViewVoyageComponent", () => {
     // Assert that onShare was called with the correct arguments
     expect(component.onShare).toHaveBeenCalledWith("Assurance Voyage", "500");
   });
-
-  // it("should have correct routerLink for the get quote button", () => {
-  //   const routerLink = getQuoteButton.attributes["ng-reflect-router-link"];
-
-  //   // Verify that the routerLink contains the expected partial path
-  //   expect(routerLink).toContain("quote-getquote-solidas");
-  // });
 
   it("should render translated questions and texts", () => {
     // Check the text content of the first panel

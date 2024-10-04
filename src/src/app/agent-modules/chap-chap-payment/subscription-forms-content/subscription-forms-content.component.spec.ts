@@ -23,8 +23,6 @@ import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
 import { CustomDateAdapter } from "&app/@core/utils/mocks/custom-date-adapter";
 import { MatSelect, MatSelectModule } from "@angular/material/select";
 import { By } from "@angular/platform-browser";
-// import { Files } from "&app/agent-modules/models/subscriptionDS";
-// import * as mockFileUploadUtils from "&app/@shares/mocks/file-upload.utils.mock";
 
 describe("SubscriptionFormsContentComponent", () => {
   let component: SubscriptionFormsContentComponent;
@@ -140,26 +138,6 @@ describe("SubscriptionFormsContentComponent", () => {
       expect(input).toBeTruthy();
       expect(label?.textContent).toContain("cont_length");
     });
-
-    // it("should populate mat-select options", () => {
-    //   component.contractDurations = [
-    //     { value: "MONTHLY", type: "Monthly", label: "1 month" },
-    //     { value: "YEARLY", type: "Yearly", label: "1 year" },
-    //   ];
-
-    //   fixture.detectChanges();
-
-    //   const fieldElement = fixture.nativeElement as HTMLElement;
-    //   const options = fieldElement.querySelectorAll(
-    //     "mat-option[id='contractDuration']",
-    //   );
-
-    //   expect(options.length).toBe(2); // Ensure 2 options are rendered
-
-    //   // Check the content of the options
-    //   expect(options[0].textContent).toContain("Monthly"); // Test first option label
-    //   expect(options[1].textContent).toContain("Yearly");
-    // });
 
     it("should update the form control value when a new option is selected", async () => {
       // Get reference to the MatSelect instance
@@ -281,13 +259,6 @@ describe("SubscriptionFormsContentComponent", () => {
     ownerContact?.setValue("");
     expect(component.phoneErrors).toBe("req_field");
   });
-
-  // it('should return "phone_number_warning" if ownerContact has a pattern error and is dirty', () => {
-  //   const ownerContact = component.subscriptionForms.get("ownerContact");
-  //   ownerContact?.markAsDirty();
-  //   ownerContact?.setValue("invalidPhoneNumber");
-  //   expect(component.phoneErrors).toBe("phone_number_warning");
-  // });
 
   it('should return "req_field" if ownerContact is required but not touched or dirty', () => {
     const ownerContact = component.chapChapForms

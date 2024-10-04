@@ -25,6 +25,10 @@ import {
   MatDialogModule,
   MatDialog,
 } from "@angular/material/dialog";
+<<<<<<< HEAD
+=======
+
+>>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
 import { DatePipe } from "@angular/common";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { of } from "rxjs";
@@ -42,7 +46,10 @@ describe("AzVoyageComponent", () => {
   let fixture: ComponentFixture<AzVoyageComponent>;
   let router: Router;
   let translateService: TranslateService;
+<<<<<<< HEAD
 
+=======
+>>>>>>> b21350b0 (fix(clean-code): fixing slint warning)
   let formBuilder: FormBuilder;
   beforeEach(async () => {
     // Create a mock dialog service
@@ -135,44 +142,6 @@ describe("AzVoyageComponent", () => {
   });
 
   describe("AzVoyageComponent  form groups", () => {
-    // it("should create form groups", () => {
-    //   expect(component.quoteVoyageForms).toBeTruthy();
-    //   expect(
-    //     component.quoteVoyageForms.get("customerEtudesForms"),
-    //   ).toBeTruthy();
-    //   expect(
-    //     component.quoteVoyageForms.get("vayageSubscriptionForms"),
-    //   ).toBeTruthy();
-    //   expect(
-    //     component.quoteVoyageForms.get("quoteVoyageViewFroms"),
-    //   ).toBeTruthy();
-    // });
-    // it("should display az etude subtitle text in French", async () => {
-    //   // Wait for async operations (like translations, animations, etc.)
-    //   await fixture.whenStable();
-
-    //   // Set the step to active if needed
-    //   component.myStepper.selectedIndex = 0; // Assuming this is the first step
-
-    //   // Trigger change detection to apply the changes
-    //   fixture.detectChanges();
-
-    //   // Now try querying the element
-    //   const stepperLabelElement = fixture.debugElement.query(
-    //     By.css("#custor-stepper .mat-step-text-label"),
-    //   )?.nativeElement as HTMLElement; // Use optional chaining to avoid errors
-
-    //   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-
-    //   if (stepperLabelElement) {
-    //     expect(stepperLabelElement).toBeTruthy();
-    //     // Ensure element exists
-    //     expect(stepperLabelElement.textContent.trim()).toBe(
-    //       "Information du client",
-    //     );
-    //   }
-    // });
-
     describe("Routing", () => {
       it(`Displays AZ-Assur-Voyage at ${PATH_QUOTES.quoteGetQuoteVoyage}`, async () => {
         await router.navigate(["/"]);
