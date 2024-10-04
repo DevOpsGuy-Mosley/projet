@@ -35,7 +35,6 @@ describe("MrhSimulationFormsComponent", () => {
   let overlayContainer: OverlayContainer;
   let formBuilder: FormBuilder;
   let loader: HarnessLoader;
-  let timeoutHandle: any;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -88,13 +87,6 @@ describe("MrhSimulationFormsComponent", () => {
 
   afterEach(() => {
     overlayContainer.ngOnDestroy();
-    fixture.destroy();
-
-    clearTimeout(timeoutHandle);
-  });
-
-  afterAll(() => {
-    TestBed.resetTestingModule();
   });
 
   it("should create", () => {
