@@ -558,7 +558,7 @@ describe("QuoteGetquoteComponent", () => {
         button.click();
 
         const expectedUrlTree: UrlTree = router.createUrlTree([
-          component.pathQuotes.quoteGetQuoteVoyage,
+          component.pathQuotes.quoteGetQuoteMrh,
         ]);
 
         // Use jasmine.objectContaining to match the options object

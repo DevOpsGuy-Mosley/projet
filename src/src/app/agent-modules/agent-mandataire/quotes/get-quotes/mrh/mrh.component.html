@@ -1,0 +1,29 @@
+<div class="mrh-container">
+  <form class="qoute-mrh-form-container" id="mrh-form" [formGroup]="mrhForms">
+    <mat-horizontal-stepper
+      id="horizontal-stepper"
+      class="mat-horizontal-stepper"
+      linear
+      #stepper>
+      <mat-step
+        id="mrh-simulation-forms"
+        formGroupName="mrhSimulationForms"
+        [stepControl]="mrhForms.get('mrhSimulationForms')!">
+        <ng-template id="sub-modl" matStepLabel>{{
+          "Sub_modl" | translate
+        }}</ng-template>
+        <app-mrh-simulation-forms
+          [mrhForms]="mrhForms"></app-mrh-simulation-forms>
+      </mat-step>
+
+      <mat-step
+        id="mrh-simulation-forms"
+        formGroupName="mrhSimulationForms"
+        [stepControl]="mrhForms.get('mrhSimulationForms')!"
+        label="{{ 'view_quot' | translate }}">
+        <app-mrh-simulation-views
+          [mrhForms]="mrhForms"></app-mrh-simulation-views>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
+</div>

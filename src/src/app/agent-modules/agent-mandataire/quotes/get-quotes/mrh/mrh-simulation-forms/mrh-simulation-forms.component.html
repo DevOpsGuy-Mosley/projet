@@ -1,0 +1,249 @@
+<form
+  id="mrh-simulation-forms"
+  [formGroup]="mrhForms"
+  class="row mt-3 flex-fill customer-etude-formgroup"
+  style="background-color: transparent">
+  <div class="row mt-3 flex-fill" formGroupName="mrhSimulationForms">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3"
+      appearance="fill"
+      required>
+      <mat-label class="text-wrap mb-4" for="contract-duretion">{{
+        "cont_length" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="contractDuretion">
+        <mat-option
+          id="contractDuretion-option"
+          class="list_style"
+          *ngFor="
+            let contractDuration of contractDurations;
+            trackBy: contractDurationTrackBy
+          "
+          [value]="contractDuration.value">
+          {{ contractDuration.label | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon
+          matDatepickerToggleIcon
+          data-testId="contractDuretion-select-icon"
+          >keyboard_arrow_down</mat-icon
+        >
+      </mat-datepicker-toggle>
+      <mat-error
+        data-testId="contractDuretion-validation"
+        *ngIf="contractDurationErrors">
+        {{ contractDurationErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3"
+      appearance="fill"
+      required>
+      <mat-label class="text-wrap mb-4" for="insured-quality">{{
+        "insured_quality" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="insuredQuality">
+        <mat-option
+          data-testId="insuredQuality-option"
+          class="list_style"
+          *ngFor="
+            let insuredQuality of insuredQualites;
+            trackBy: insuredQualitesTrackBy
+          "
+          [value]="insuredQuality.value">
+          {{ insuredQuality.label | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-error
+        data-testId="insuredQuality-validation"
+        *ngIf="insuredQualityErrors">
+        {{ insuredQualityErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3"
+      appearance="fill"
+      required>
+      <mat-label class="text-wrap mb-4" for="room-description">{{
+        "room_description" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="roomDescription">
+        <mat-option
+          data-testId="roomDescriptionTrackBy"
+          class="list_style"
+          *ngFor="
+            let roomDescription of roomDescriptions;
+            trackBy: roomDescriptionTrackBy
+          "
+          [value]="roomDescription.value">
+          {{ roomDescription.label | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-error
+        data-testId="roomDescription-validation"
+        *ngIf="roomDescriptionErrors">
+        {{ roomDescriptionErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      data-testId="floor-no-control"
+      *ngIf="isAppartement"
+      class="col-sm-12 col-md-6 col-lg-3"
+      appearance="fill">
+      <mat-label
+        class="text-wrap mb-4"
+        for="floor-no"
+        style="text-align: justify">
+        {{ "floor_no" | translate }}
+      </mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="floorNo"
+        required />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3"
+      appearance="fill"
+      required>
+      <mat-label class="text-wrap mb-4" for="part-no">{{
+        "parts_no" | translate
+      }}</mat-label>
+      <mat-select class="list_style" matNativeControl formControlName="partsNo">
+        <mat-option
+          id="partsNo-option"
+          class="list_style"
+          *ngFor="let partNo of partsNo; trackBy: partNoTrackBy"
+          [value]="partNo.value">
+          {{ partNo.label | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-error data-testId="partsNo-validation" *ngIf="partsNoErrors">
+        {{ partsNoErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-3" appearance="fill">
+      <mat-label
+        class="text-wrap mb-4"
+        for="monthly-rent-value-label"
+        style="text-align: justify">
+        {{ "monthlyRent_or_value" | translate }}
+      </mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="monthlyRentOrValue"
+        required />
+      <mat-error
+        data-testId="monthlyRentOrValue-validation"
+        *ngIf="monthlyRentOrValueErrors">
+        {{ monthlyRentOrValueErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-3" appearance="fill">
+      <mat-label
+        class="text-wrap mb-4"
+        for="total-content-labe"
+        style="text-align: justify">
+        {{ "total_content" | translate }}
+      </mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="totalContent"
+        required />
+      <mat-error
+        data-testId="totalContent-validation"
+        *ngIf="totalContentErrors">
+        {{ totalContentErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-4" appearance="fill">
+      <mat-label
+        class="text-wrap mb-4"
+        for="all-it-risks-label"
+        style="text-align: justify">
+        {{ "all_it_risks" | translate }}
+      </mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        type="text"
+        formControlName="allITRisks"
+        required />
+
+      <mat-error data-testId="allITRisks-validation" *ngIf="allITRisksErrors">
+        {{ allITRisksErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-3" appearance="fill">
+      <mat-label class="text-wrap mb-4" for="effectiveDateLabel">{{
+        "contbn_date" | translate
+      }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob2.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        [matDatepicker]="pickerdob2"
+        [min]="minDate"
+        [max]="maxDate"
+        required
+        formControlName="effectiveDate" />
+      <mat-datepicker-toggle matSuffix [for]="pickerdob2">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob2></mat-datepicker>
+
+      <mat-error
+        data-testId="effectiveDate-validation"
+        *ngIf="effectiveDateErrors">
+        {{ effectiveDateErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row my-3 gap-4 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="btn-previous order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      matStepperNext
+      class="btn-next order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+      {{ "next" | translate }}
+    </button>
+  </div>
+</form>

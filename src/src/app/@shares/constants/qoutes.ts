@@ -32,3 +32,13 @@ export const QUOTES_TABLE_FILTER_FIELDS = [
 ];
 export const QUOTES_TABLE_CLICKABLE_FIELDS = ["viewcnslt", "buy"];
 export const QUOTES_TABLE_SORT_FIELD = "quoteID";
+
+// export const CONTRACT_DURETION = [
+//   { labe: "for_1year" , value:"ZERO_YEAR"},
+//   { labe: "for_1year" , value:"ZERO_YEAR"},
+//   { labe: "for_1year" , value:"ZERO_YEAR"},
+//   { labe: "for_1year" , value:"ZERO_YEAR"},
+//   { labe: "for_1year" , value:"ZERO_YEAR"},
+//   { labe: "for_1year" , value:"ZERO_YEAR"},
+//    { labe: "for_1year" , value:"ZERO_YEAR"},
+// ];

@@ -82,13 +82,6 @@ export const AGENT_QUOTE_STATUS = [
   { label: "ms", value: PersonalTitle.MISS },
 ];
 
-export const PERIODICITY = [
-  { label: "mnth", value: "MONTH", type: 1 },
-  { label: "mnth", value: "QUARTERLY", type: 3 },
-  { label: "mnth", value: "SEMESTERLY", type: 6 },
-  { label: "mnth", value: "YEARLY", type: 12 },
-];
-
 export const SEGNORITIES = [
   { label: "for_1year", value: "ZERO_YEAR" },
   { label: "sinc_1year", value: "ONE_YEAR" },
@@ -110,12 +103,36 @@ export const CHAP_CHAP_CONTRACT_DURATIONS = [
 ];
 
 export const CONTRACT_DURATIONS = [
-  { label: "mnth", value: "MONTHLY", type: "1" },
-  { label: "mnth", value: "QUARTERLY", type: "3" },
-  { label: "mnth", value: "SEMESTERLY", type: "6" },
-  { label: "mnth", value: "YEARLY", type: "12" },
+  { label: "MONTH", value: "MONTHLY", type: 1 },
+  { label: "QUARTERLY", value: "QUARTERLY", type: 3 },
+  { label: "SEMESTERLY", value: "SEMESTERLY", type: 6 },
+  { label: "YEARLY", value: "YEARLY", type: 12 },
 ];
 
 export const CONTACT_ALLIANZ = ["+225 27 20 23 50 50", "+225 27 20 30 40 00"];
 
 export const EMAIL_ALLIANZ = "saci-relationclient@sanlamallianz.com";
+
+export const INSURED_QUALITIES = [
+  { label: "tenant", value: "01" },
+  { label: "owner_occupier", value: "02" },
+  { label: "Non_occupant_owner", value: "03" },
+];
+
+export const ROOM_DESCRIPTION = [
+  { label: "apartment", value: "Appartement" },
+  { label: "single_groundFloor_villa", value: "single ground-floor villa" },
+  { label: "duplex_villa", value: "Duplex villa" },
+];
+
+export const PARTS_NO = [
+  { label: "1", value: 1 },
+  { label: "2", value: 2 },
+  { label: "3", value: 3 },
+  { label: "4", value: 4 },
+  { label: "5", value: 5 },
+  { label: "6", value: 6 },
+  { label: "7", value: 7 },
+  { label: "8", value: 8 },
+  { label: "9", value: 9 },
+];
