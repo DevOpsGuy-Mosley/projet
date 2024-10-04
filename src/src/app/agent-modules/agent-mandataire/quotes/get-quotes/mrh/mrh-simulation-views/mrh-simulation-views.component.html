@@ -1,1 +1,43 @@
-<p>mrh-simulation-views works!</p>
+<div class="mrh-simulation-views">
+  <div class="row mb-4 dates-content">
+    <div class="col-md-4 p-4">
+      <h5 id="effective-date-title">{{ "start_date" | translate }}</h5>
+      <h6 class="ms-1" id="effective-date-value">{{ "09/08/2024" }}</h6>
+    </div>
+    <div class="col-md-4 p-4">
+      <h5 id="expiration-date-title">{{ "expiration_date" | translate }}</h5>
+      <h6 id="eturn-date-value" class="ms-1">{{ "09/08/2024 " }}</h6>
+    </div>
+    <div class="col-md-4 p-4">
+      <h5 id="total-premium-paid-title">
+        {{ "total_premium_paid" | translate }}
+      </h5>
+      <h6 class="ms-1" id="effecte-date-value">{{ "100 000 0000" }}</h6>
+    </div>
+  </div>
+
+  <div class="insured-benefits">
+    <h6 class="ms-1" id="insured-benefits-title">
+      {{ "insured_benefits" | translate }}
+    </h6>
+    <ul class="d-flex flex-column gap-3">
+      <li id="travel-insurance-offer-text01">Incendies et annexes</li>
+      <li id="travel-insurance-offer-text02">Dommage électriques</li>
+      <li id="travel-insurance-offer-text03">Brise de glaces et annexes</li>
+      <li id="travel-insurance-offer-text04">Dégâts des eaux</li>
+      <li id="travel-insurance-offer-text04">Vol et annexes</li>
+      <li id="travel-insurance-offer-text04">
+        RC chef de famille, vie privée ou chef de famille et annexes
+      </li>
+      <li id="travel-insurance-offer-text04">
+        RC propriétaire d'immeuble réservée aux propriétaire occupants
+        exclusivement
+      </li>
+
+      <li id="travel-insurance-offer-text04">
+        TI: Tous risques informatiques, afficher uniquement si cette option est
+        sélectionnée
+      </li>
+    </ul>
+  </div>
+</div>

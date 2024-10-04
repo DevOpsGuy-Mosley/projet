@@ -1418,5 +1418,7 @@
   "allITRisks_warning_message": "Please understand IT risks",
   "parts_no_errors_warning_message": "Please select the number of pieces",
   "monthlyRent_or_value_warning_message": "Please enter the monthly rent or value",
-  "totalContent_warning_message": "Please enter the total amount"
+  "totalContent_warning_message": "Please enter the total amount",
+  "total_premium_paid": "Total premium to be paid",
+  "insured_benefits": "Insured benefits"
 }

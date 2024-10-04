@@ -17,6 +17,7 @@ import { TranslationService } from "&app/@core/utils";
 import { MAT_DATE_LOCALE, MatOptionModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MrhSimulationViewsComponent } from "./mrh-simulation-views/mrh-simulation-views.component";
+import { ThousandsSeparatorModule } from "&app/@core/directives";
 
 @NgModule({
   declarations: [
@@ -35,6 +36,7 @@ import { MrhSimulationViewsComponent } from "./mrh-simulation-views/mrh-simulati
     MatInputModule,
     MatStepperModule,
     MatDatepickerModule,
+    ThousandsSeparatorModule,
     MatIconModule,
     TranslateModule.forRoot({
       loader: {

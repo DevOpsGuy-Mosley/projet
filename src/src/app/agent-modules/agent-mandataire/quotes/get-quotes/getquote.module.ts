@@ -33,7 +33,6 @@ import { QuoteGetquoteAutoViewquoteComponent } from "./quote-getquote-auto-viewq
 import { QuoteCreatingConditionsDialogComponent } from "./quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { QuoteCustomerStepperComponent } from "./quote-customer-stepper/quote-customer-stepper.component";
 import { StandartDialogComponent } from "./standart-dialog/standart-dialog.component";
-import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { EditLeadToCustomerComponent } from "./edit-lead-to-customer/edit-lead-to-customer.component";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
@@ -73,7 +72,6 @@ import { MatTableModule } from "@angular/material/table";
     RouterModule,
     FormsModule,
     ReactiveFormsModule,
-    ThousandsSeparatorModule,
     HttpClientModule,
     CustomMaterialModule,
     TableModule,

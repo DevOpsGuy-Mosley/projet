@@ -47,6 +47,11 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
           .get("mrhSimulationForms")
           ?.get("floorNo")
           ?.removeValidators([Validators.required]);
+
+        this.mrhForms
+          ?.get("mrhSimulationForms")
+          ?.get("floorNo")
+          ?.updateValueAndValidity();
       }
     });
 

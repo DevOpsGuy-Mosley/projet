@@ -1410,5 +1410,7 @@
   "allITRisks_warning_message": "Veuillez saisir les risques informatiques",
   "parts_no_errors_warning_message": "Veuillez selectionné  le nombre de pièces",
   "monthlyRent_or_value_warning_message": "Veuillez saisir le montant du loyer mensuel ou la valeur",
-  "totalContent_warning_message": "Veuillez saisir le montant du total contenu"
+  "totalContent_warning_message": "Veuillez saisir le montant du total contenu",
+  "total_premium_paid": "Prime totale à payer",
+  "insured_benefits": "Garanties assurées"
 }
