@@ -31,7 +31,10 @@ import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CustomerShareService } from "&app/@shares";
 import { Router } from "@angular/router";
 import { filterProducts } from "&app/@core/utils/filter-products";
-import { getDateFormatString } from "&app/@core/utils/format-date";
+import {
+  dateFormatSlashTodash,
+  getDateFormatString,
+} from "&app/@core/utils/format-date";
 
 @Component({
   selector: "app-leads-viewlead",
@@ -159,10 +162,9 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   handleInitialFormData() {
     this.leadsAllnewList?.forEach((element) => {
       if (element.leadID === this.idlead) {
-        const datetime = this.commonService.stringToDate(
+        const datetime = dateFormatSlashTodash(
           element.dateforContact,
-          "dd-MM-yyyy",
-          "-",
+          this.datepipe,
         );
 
         const dateofBirth = this.commonService.stringToDate(
@@ -295,6 +297,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     }
 
     this.updateleadInfo.leadID = this.leadsservice.getLeadID();
+    const txtMonthBudget =
+      parseFloat(this.leadUpdateForm.value.txtMonthBudget) ?? 0;
 
     this.updateleadInfo.firstName = this.leadUpdateForm.value.txtFirstName;
     this.updateleadInfo.lastName = this.leadUpdateForm.value.txtLastName;
@@ -307,8 +311,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       this.leadUpdateForm.value.ddnMaritalStatus;
     this.updateleadInfo.numberChildrenCharge =
       this.leadUpdateForm.value.txtNoOfChildren;
-    this.updateleadInfo.estimatedMonthlyBudget =
-      this.leadUpdateForm.value.txtMonthBudget;
+    this.updateleadInfo.estimatedMonthlyBudget = txtMonthBudget.toString();
     this.updateleadInfo.property = this.leadUpdateForm.value.txtProperty;
     this.updateleadInfo.productInterested1 =
       this.leadUpdateForm.value.ddnProduct1;

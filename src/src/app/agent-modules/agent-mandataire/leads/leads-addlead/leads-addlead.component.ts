@@ -129,6 +129,11 @@ export class LeadsAddleadComponent implements OnInit {
 
   btnAddLead() {
     this.isSubmitedLoading = true;
+
+    const txtMonthBudget = parseFloat(
+      this.leadAddForm.value.txtMonthBudget.replace(",", "."),
+    );
+
     const dateNextContact: Date = this.leadAddForm.value.dateNextContact;
     this.addleadInfo.dateforContact =
       this.datepipe.transform(dateNextContact, "dd-MM-yyyy") || "";
@@ -165,8 +170,7 @@ export class LeadsAddleadComponent implements OnInit {
     this.addleadInfo.maritalStatus = this.leadAddForm.value.ddnMaritalStatus;
     this.addleadInfo.numberChildrenCharge =
       this.leadAddForm.value.txtNoOfChildren.toString();
-    this.addleadInfo.estimatedMonthlyBudget =
-      this.leadAddForm.value.txtMonthBudget.toString();
+    this.addleadInfo.estimatedMonthlyBudget = txtMonthBudget.toString();
     this.addleadInfo.property = this.leadAddForm.value.txtProperty;
     this.addleadInfo.otherInsurer = this.leadAddForm.value.txtOtherInsurer;
     this.addleadInfo.nameOtherInsurer =
@@ -193,6 +197,7 @@ export class LeadsAddleadComponent implements OnInit {
         }
       },
       error: (error: { errorrMessage: string; status: number }) => {
+        this.isSubmitedLoading = false;
         if (error.status === 404) {
           const timeIc = {
             timeOut: 5000,
