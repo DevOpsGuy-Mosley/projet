@@ -27,6 +27,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
   isAppartement = false;
 
   minDate: Date = new Date();
+  minCurrentDate: Date = new Date();
   maxDate: Date = new Date();
   maxDate1: Date = new Date();
 
