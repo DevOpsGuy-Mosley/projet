@@ -1378,5 +1378,10 @@
   "travel_insurance_offer_text01": "Paiement des frais médicaux, d'hospitalisation et chirugicaux",
   "travel_insurance_offer_text02": "Assistance-rapatriement en cas de maladie ou d'accident",
   "travel_insurance_offer_text03": "Paiement de soins dentaires d'urgence",
-  "travel_insurance_offer_text04": "Rapatriement en cas de décès de la'assuré"
+  "travel_insurance_offer_text04": "Rapatriement en cas de décès de la'assuré",
+  "converted": "Convertie",
+  "reflecting": "En réflexion",
+  "interested": "Intéressés",
+  "not-interested": "Pas intéressé",
+  "abandoned": "Abandonné"
 }

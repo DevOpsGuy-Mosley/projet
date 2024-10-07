@@ -1386,5 +1386,10 @@
   "travel_insurance_offer_text01": "Payment of medical, hospital and surgical expenses",
   "travel_insurance_offer_text02": "Repatriation assistance in the event of illness or accident",
   "travel_insurance_offer_text03": "Payment for emergency dental care",
-  "travel_insurance_offer_text04": "Repatriation in the event of the insured's death"
+  "travel_insurance_offer_text04": "Repatriation in the event of the insured's death",
+  "converted": "Converted",
+  "reflecting": "Reflecting",
+  "interested": "Interested",
+  "not-interested": "Not interested",
+  "abandoned": "Abandoned"
 }

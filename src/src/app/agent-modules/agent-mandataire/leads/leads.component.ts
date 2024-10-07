@@ -185,7 +185,6 @@ export class LeadsComponent implements OnInit {
 
   getStatusClass(status: string) {
     const { statusClassValue } = StatusClass(status);
-
     this.statusClassValue = statusClassValue;
     return statusClassValue;
   }

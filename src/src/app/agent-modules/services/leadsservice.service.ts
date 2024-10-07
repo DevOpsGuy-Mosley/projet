@@ -16,7 +16,7 @@ import {
   leadValidateOtpresp,
 } from "../models/LeadsDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { BehaviorSubject, Observable, map, tap } from "rxjs";
+import { BehaviorSubject, Observable, filter, map, tap } from "rxjs";
 import { formatToStandartDate } from "&app/@core/utils/format-date";
 import { DatePipe } from "@angular/common";
 
@@ -61,13 +61,23 @@ export class LeadsserviceService {
           );
           return response;
         }),
-        tap((leads) => this.leadsSuject.next(leads.leadDetailslist)),
+
+        tap((leads) => {
+          leads.leadDetailslist = leads.leadDetailslist.filter(
+            (lead) =>
+              lead.status !== "Customer Exists" &&
+              lead.status !== "Lead Converted",
+          );
+          return this.leadsSuject.next(leads.leadDetailslist);
+        }),
       );
   }
 
   getLeadsByStore(): Observable<LeadsModels[]> {
     return this.leads$.pipe(
-      map((leads) => leads.sort((a, b) => Number(b.leadID) - Number(a.leadID))),
+      map((leads) => {
+        return leads.sort((a, b) => Number(b.leadID) - Number(a.leadID));
+      }),
     );
   }
 
