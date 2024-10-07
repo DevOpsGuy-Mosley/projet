@@ -12,25 +12,11 @@ import { LeadsModels } from "&app/agent-modules/models/LeadsDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 import { Router } from "@angular/router";
-import { Subject, takeUntil } from "rxjs";
-
-interface DataSelected {
-  firstname: string;
-  lastname: string;
-  phone: string;
-  email: string;
-  birthdate: string;
-  emailID: string;
-  firstName: string;
-  lastName: string;
-  phoneNumber: string;
-  dob: string;
-  gender: string;
-  sex?: string;
-}
+import { map, Observable, startWith, Subject, takeUntil } from "rxjs";
 
 @Component({
   selector: "app-quote-creating-conditions-dialog",
@@ -49,7 +35,13 @@ export class QuoteCreatingConditionsDialogComponent
   suscriberSelected: CustomerInfos;
   souscriberType = SouscriberType;
 
+  customerSelecteForms: FormGroup;
+
+  filteredLeadsOptions: Observable<LeadsModels[]>;
+  filteredCustomerOptions: Observable<CustomerDetails[]>;
+
   constructor(
+    private fb: FormBuilder,
     private leadsservice: LeadsserviceService,
     private userService: UserService,
     private router: Router,
@@ -64,6 +56,7 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   ngOnInit() {
+    this.handleForm();
     this.translationService.handleTranslation();
     this.userInfos = this.userService.getUserInfos();
     this.getCustomerList();
@@ -72,39 +65,63 @@ export class QuoteCreatingConditionsDialogComponent
 
   onChange(event: { value: string }) {
     this.isLead = event.value === this.souscriberType.LEAD;
+    if (this.isLead) {
+      this.customerSelecteForms
+        ?.get("leadSelected")
+        ?.setValidators([Validators.required]);
+
+      this.customerSelecteForms
+        ?.get("customerSelected")
+        ?.updateValueAndValidity();
+    } else {
+      this.customerSelecteForms
+        ?.get("customerSelected")
+        ?.setValidators([Validators.required]);
+
+      this.customerSelecteForms?.get("leadSelected ")?.updateValueAndValidity();
+    }
+
     this.isSelected = false;
     this.customerShareService.souscriberTypeSelected = event.value;
   }
 
-  handleSelected(dataSelected: { value: DataSelected }) {
+  onValidate() {
     this.customerService.isLeadSelected = this.isLead;
     if (this.isLead) {
+      const leadSelectedValue =
+        this.customerSelecteForms?.get("leadSelected").value;
+
+      const leadSelected = this.leadDetailslist.find(
+        (value) => value.emailID.toString() === leadSelectedValue.toString(),
+      );
+
       this.suscriberSelected = {
-        firstName: dataSelected.value?.firstName,
-        lastName: dataSelected.value?.lastName,
-        phoneNumber: dataSelected.value?.phoneNumber,
-        emailID: dataSelected.value?.emailID,
-        dateofBirth: dataSelected.value?.dob,
-        gender: dataSelected.value.sex,
+        firstName: leadSelected?.firstName,
+        lastName: leadSelected?.lastName,
+        phoneNumber: leadSelected?.phoneNumber,
+        emailID: leadSelected?.emailID,
+        dateofBirth: leadSelected?.dob,
+        gender: leadSelected.sex,
       };
     } else {
+      const customerSelectedValue =
+        this.customerSelecteForms?.get("customerSelected").value;
+
+      const customerSelected = this.customerList.find(
+        (value) => value.email.toString() === customerSelectedValue.toString(),
+      );
+
       this.suscriberSelected = {
-        firstName: dataSelected.value?.firstname,
-        lastName: dataSelected.value?.lastname,
-        phoneNumber: dataSelected.value?.phone,
-        emailID: dataSelected.value?.email,
-        dateofBirth: dataSelected.value?.birthdate,
-        gender: dataSelected.value?.gender,
+        firstName: customerSelected?.firstname,
+        lastName: customerSelected?.lastname,
+        phoneNumber: customerSelected?.phone,
+        emailID: customerSelected?.email,
+        dateofBirth: customerSelected?.birthdate as string,
+        gender: customerSelected?.gender,
       };
     }
 
-    this.isSelected = dataSelected.value?.email
-      ? !!dataSelected.value?.email
-      : !!dataSelected.value?.emailID;
-  }
-
-  onValidate() {
-    this.dialogRef.close(true);
+    this.isSelected = !!this.suscriberSelected?.emailID;
 
     this.customerShareService.setCustomer(this.suscriberSelected);
   }
@@ -115,7 +132,27 @@ export class QuoteCreatingConditionsDialogComponent
       .pipe(takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
         this.leadDetailslist = data;
+        this.handleLeadsAutocompletion();
       });
+  }
+
+  handleLeadsAutocompletion() {
+    this.filteredLeadsOptions = this.customerSelecteForms
+      ?.get("leadSelected")
+      .valueChanges.pipe(
+        startWith(""),
+        map((value) => this._filter(value || "")),
+      );
+  }
+
+  private _filter(value: string): LeadsModels[] {
+    const filterValue = value.toLowerCase();
+    return this.leadDetailslist.filter(
+      (option) =>
+        option.firstName.toLowerCase().includes(filterValue) ||
+        option.lastName.toLowerCase().includes(filterValue) ||
+        option.emailID.toLowerCase().includes(filterValue),
+    );
   }
 
   getCustomerList() {
@@ -124,7 +161,27 @@ export class QuoteCreatingConditionsDialogComponent
       .pipe(takeUntil(this.unsubscribe))
       .subscribe(async (data) => {
         this.customerList = data;
+        this.handleCustomerAutocompletion();
       });
+  }
+
+  handleCustomerAutocompletion() {
+    this.filteredCustomerOptions = this.customerSelecteForms
+      ?.get("customerSelected")
+      .valueChanges.pipe(
+        startWith(""),
+        map((value) => this._filterCustomer(value || "")),
+      );
+  }
+
+  private _filterCustomer(value: string): CustomerDetails[] {
+    const filterValue = value.toLowerCase();
+    return this.customerList.filter(
+      (option) =>
+        option.firstname.toLowerCase().includes(filterValue) ||
+        option.lastname.toLowerCase().includes(filterValue) ||
+        option.email.toLowerCase().includes(filterValue),
+    );
   }
 
   onDialogClose() {
@@ -139,5 +196,12 @@ export class QuoteCreatingConditionsDialogComponent
   ngOnDestroy() {
     this.unsubscribe.next(null);
     this.unsubscribe.complete();
+  }
+
+  handleForm() {
+    this.customerSelecteForms = this.fb.group({
+      leadSelected: [""],
+      customerSelected: [""],
+    });
   }
 }

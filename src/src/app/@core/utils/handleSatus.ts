@@ -9,6 +9,12 @@ export function handleStatus(status: string) {
     act: "active-status",
     renew: "renew-status",
     mature: "mature-status",
+    "Lead Converted": "converted",
+    Reflecting: "reflecting",
+    Interested: "interested",
+    "Customer Exists": "converted",
+    "Not Interested": "not-interested",
+    Abandoned: "abandoned",
   };
   if (statusOption[status]) {
     statusClassValue = statusOption[status];

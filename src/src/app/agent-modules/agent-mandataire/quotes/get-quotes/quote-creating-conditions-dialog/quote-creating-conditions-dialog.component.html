@@ -17,36 +17,31 @@
     </mat-radio-button>
   </mat-radio-group>
 
-  <div class="row m-0 flex-fill">
+  <div class="row m-0 flex-fill" [formGroup]="customerSelecteForms">
     <mat-form-field class="col-lg-12" appearance="fill" *ngIf="!isLead">
       <mat-label>{{ "customer_select" | translate }}</mat-label>
-
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-      <mat-select
-        class="list_style"
-        matNativeControl
-        (selectionChange)="handleSelected($event)">
+      <input
+        type="text"
+        placeholder="Selection une marque"
+        aria-label="makeMotor"
+        matInput
+        required
+        formControlName="customerSelected"
+        [matAutocomplete]="customerMatField" />
+      <mat-autocomplete
+        autoActiveFirstOption
+        #customerMatField="matAutocomplete">
         <ng-template #isCustomer>
           <mat-option
             class="list_style"
-            [value]="customer"
-            *ngFor="let customer of customerList; trackBy: trackByList">
+            [value]="customer.email"
+            *ngFor="
+              let customer of filteredCustomerOptions | async;
+              trackBy: trackByList
+            ">
             <span> {{ customer.firstname }} </span>
             <span> {{ customer.lastname }} </span>
             <span> {{ customer.email }} </span>
-          </mat-option>
-        </ng-template>
-
-        <ng-template #isLeadlist>
-          <mat-option
-            class="list_style"
-            [value]="lead"
-            *ngFor="let lead of leadDetailslist; trackBy: trackByList">
-            <span> {{ lead.firstName }} </span>
-            <span> {{ lead.lastName }} </span>
-            <span> {{ lead.emailID }} </span>
           </mat-option>
         </ng-template>
 
@@ -58,34 +53,48 @@
 
         <ng-container
           *ngTemplateOutlet="
-            customerList.length !== 0 && !isLead
-              ? isCustomer
-              : leadDetailslist.length !== 0 && isLead
-              ? isLeadlist
-              : isAllEmpty
+            customerList.length !== 0 ? isCustomer : isAllEmpty
           ">
         </ng-container>
-      </mat-select>
+      </mat-autocomplete>
     </mat-form-field>
 
     <mat-form-field class="col-lg-12" appearance="fill" *ngIf="isLead">
-      <mat-label>{{ "prospect_select" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-      <mat-select
-        class="list_style"
-        matNativeControl
-        (selectionChange)="handleSelected($event)">
-        <mat-option
-          class="list_style"
-          [value]="leadList"
-          *ngFor="let leadList of leadDetailslist; trackBy: trackByList">
-          <span> {{ leadList.firstName }} </span>
-          <span> {{ leadList.lastName }} </span>
-          <span> {{ leadList.emailID }} </span>
-        </mat-option>
-      </mat-select>
+      <mat-label>{{ "mke" | translate }}</mat-label>
+      <input
+        type="text"
+        placeholder="Selection une marque"
+        aria-label="makeMotor"
+        matInput
+        required
+        formControlName="leadSelected"
+        [matAutocomplete]="lead" />
+      <mat-autocomplete autoActiveFirstOption #lead="matAutocomplete">
+        <ng-template #isLeadExist>
+          <mat-option
+            class="list_style"
+            [value]="leadList.emailID"
+            *ngFor="
+              let leadList of filteredLeadsOptions | async;
+              trackBy: trackByList
+            ">
+            <span> {{ leadList.firstName }} </span>
+            <span> {{ leadList.lastName }} </span>
+            <span> {{ leadList.emailID }} </span>
+          </mat-option>
+        </ng-template>
+        <ng-template #isAllEmpty>
+          <mat-option class="list_style" value="empty">
+            {{ "emptyCustomerMessage" | translate }}</mat-option
+          >
+        </ng-template>
+
+        <ng-container
+          *ngTemplateOutlet="
+            customerList.length !== 0 ? isLeadExist : isAllEmpty
+          ">
+        </ng-container>
+      </mat-autocomplete>
     </mat-form-field>
   </div>
   <div class="button-group">
@@ -102,9 +111,9 @@
       mat-flat-button
       [mat-dialog-close]="true"
       cdkFocusInitial
-      class="valide-btn col-md-1"
+      [disabled]="this.customerSelecteForms.invalid"
+      class="btn-save col-md-1"
       style="margin-top: 5%"
-      [disabled]="!isSelected"
       (click)="onValidate()">
       {{ "btn_validate" | translate }}
     </button>

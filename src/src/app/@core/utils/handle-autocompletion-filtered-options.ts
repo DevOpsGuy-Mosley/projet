@@ -4,8 +4,9 @@ import { map, startWith } from "rxjs";
 
 export function handleAutocompletionFilteredOptions(
   formsAbstractControl: AbstractControl,
-  filterData: Vehicle[],
+  filterData: any[],
 ) {
+  console.log("filterData", filterData);
   const filteredOptions = formsAbstractControl.valueChanges.pipe(
     startWith(""),
     map((value: string) => _filter(value, filterData)),
@@ -14,9 +15,13 @@ export function handleAutocompletionFilteredOptions(
   return filteredOptions;
 }
 
-export function _filter(value: string, filterData: Vehicle[]): Vehicle[] {
-  const filterValue = value.toLowerCase();
-  return filterData.filter((option) =>
-    option.make.toLowerCase().includes(filterValue),
+export function _filter(value: string, filterData: any[]): any[] {
+  console.log("value", value);
+  const filterValue = value?.toLowerCase();
+  return filterData.filter(
+    (option) =>
+      option?.make?.toLowerCase().includes(filterValue) &&
+      option?.email?.toLowerCase().includes(filterValue) &&
+      option?.emailID?.toLowerCase().includes(filterValue),
   );
 }
