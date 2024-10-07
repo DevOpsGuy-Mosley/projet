@@ -169,6 +169,8 @@ export class CstmzoneCustomerdtlsAddcustComponent
     newCustomerValue.birthdate =
       this.datepipe.transform(newCustomerValue.birthdate, "yyyy-MM-dd") || "";
 
+    newCustomerValue.accountNumber = newCustomerValue.accountNumber ?? "0";
+
     if (!this.customerData?.data?.idDiapazon) {
       this.handleCreateCustomer(newCustomerValue);
     } else if (this.customerData?.data?.idDiapazon) {
