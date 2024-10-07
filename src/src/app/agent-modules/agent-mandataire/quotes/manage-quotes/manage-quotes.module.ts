@@ -162,7 +162,6 @@ import { DialogService } from "&app/@shares/services/dialog/dialog.service";
     DialogService,
     CurrencyPipe,
     DecimalPipe,
-
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
     {
       provide: MAT_SELECT_CONFIG,

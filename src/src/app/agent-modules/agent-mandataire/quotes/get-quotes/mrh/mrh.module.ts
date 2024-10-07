@@ -36,6 +36,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
     MatInputModule,
     MatStepperModule,
     MatDatepickerModule,
+    ThousandsSeparatorModule,
     MatIconModule,
     TranslateModule.forRoot({
       loader: {

@@ -157,6 +157,7 @@
         matInput
         placeholder="{{ 'type_here' | translate }}"
         type="text"
+        appThousandsSeparator
         formControlName="monthlyRentOrValue"
         required />
       <mat-error
@@ -177,6 +178,7 @@
         matInput
         placeholder="{{ 'type_here' | translate }}"
         type="text"
+        appThousandsSeparator
         formControlName="totalContent"
         required />
       <mat-error
@@ -198,6 +200,7 @@
         placeholder="{{ 'type_here' | translate }}"
         type="text"
         formControlName="allITRisks"
+        appThousandsSeparator
         required />
 
       <mat-error data-testId="allITRisks-validation" *ngIf="allITRisksErrors">
