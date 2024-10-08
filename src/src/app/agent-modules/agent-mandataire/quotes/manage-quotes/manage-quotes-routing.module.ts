@@ -160,6 +160,13 @@ const routes: Routes = [
             (m) => m.SubscriptionVoyageModule,
           ),
       },
+      {
+        path: "SubscriptionMrh/:quoteId",
+        loadChildren: () =>
+          import("./subscription-mrh/subscription-mrh.module").then(
+            (m) => m.SubscriptionMrhModule,
+          ),
+      },
     ],
   },
 ];

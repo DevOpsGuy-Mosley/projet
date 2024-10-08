@@ -72,7 +72,6 @@ describe("AzVoyageComponent", () => {
         MatInputModule,
         MatDialogModule,
         MatSelectModule,
-
         BrowserAnimationsModule,
         TranslateModule.forRoot({
           loader: {

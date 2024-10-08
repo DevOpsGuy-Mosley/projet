@@ -1,0 +1,74 @@
+<div
+  id="mrh-insured-information"
+  class="mrh-insured-information my-4"
+  [formGroup]="subscriptionSteperForms">
+  <div
+    formGroupName="insuredInformationForms"
+    class="row gap-3 m-0 flex-fill"
+    style="background-color: transparent">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label>{{ "ttl" | translate }}</mat-label>
+
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="title"
+        required>
+        <mat-option
+          class="list_style"
+          *ngFor="let title of personalTitle; trackBy: handleTitleTrackBy"
+          [value]="title.value"
+          >{{ title.label | translate }}</mat-option
+        >
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="fullName">{{ "full_name" | translate }}</mat-label>
+      <input
+        id="fullName"
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="fullName"
+        required />
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="phone">{{ "phone_no" | translate }}</mat-label>
+      <input
+        id="phone"
+        matInput
+        type="tel"
+        pattern="[0-9]*"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="phone"
+        required />
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="email">{{ "email" | translate }}</mat-label>
+      <input
+        id="email"
+        matInput
+        type="tex"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="email"
+        required />
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="email">{{ "email" | translate }}</mat-label>
+      <input
+        id="email"
+        matInput
+        type="tex"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="BirthOfDate"
+        required />
+    </mat-form-field>
+  </div>
+</div>

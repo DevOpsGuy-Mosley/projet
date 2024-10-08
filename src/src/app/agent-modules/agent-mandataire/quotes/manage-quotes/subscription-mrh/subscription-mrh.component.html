@@ -1,0 +1,33 @@
+<div class="subscription-mrh mt-5">
+  <form
+    class="quote-forms-container"
+    id="subscription-mrh-steper-forms"
+    [formGroup]="subscriptionSteperForms">
+    <mat-horizontal-stepper class="mat-horizontal-stepper" linear #stepper>
+      <mat-step
+        id="agent-info-forms"
+        formGroupName="agentInfoForms"
+        [stepControl]="subscriptionSteperForms.get('agentInfoForms')!">
+        <ng-template matStepLabel data-testId="agntinfos-label-text">{{
+          "agnt_inf" | translate
+        }}</ng-template>
+        <app-quote-mngquote-buy-agentinfo
+          [quoteManagerSteperForms]="
+            subscriptionSteperForms
+          "></app-quote-mngquote-buy-agentinfo>
+      </mat-step>
+      <mat-step
+        id="agent-info-forms"
+        formGroupName="insuredInformationForms"
+        [stepControl]="subscriptionSteperForms.get('insuredInformationForms')!">
+        <ng-template matStepLabel data-testId="insuredInformation-label-text">{{
+          "insurer_info" | translate
+        }}</ng-template>
+        <app-mrh-insured-information
+          [subscriptionSteperForms]="
+            subscriptionSteperForms
+          "></app-mrh-insured-information>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
+</div>
