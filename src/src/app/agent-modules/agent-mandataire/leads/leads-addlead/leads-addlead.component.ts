@@ -129,10 +129,12 @@ export class LeadsAddleadComponent implements OnInit {
 
   btnAddLead() {
     this.isSubmitedLoading = true;
+    const valueTxtMonthBudget =
+      this.leadAddForm.value.txtMonthBudget.trim() ?? "0";
 
-    const txtMonthBudget = parseFloat(
-      this.leadAddForm.value.txtMonthBudget.replace(",", "."),
-    );
+    const monthBudget = valueTxtMonthBudget !== "" ? valueTxtMonthBudget : "0";
+
+    const txtMonthBudget = parseFloat(monthBudget.replace(",", "."));
 
     const dateNextContact: Date = this.leadAddForm.value.dateNextContact;
     this.addleadInfo.dateforContact =
@@ -253,7 +255,7 @@ export class LeadsAddleadComponent implements OnInit {
       txtCompany: [""],
       ddnMaritalStatus: [""],
       txtNoOfChildren: ["0"],
-      txtMonthBudget: ["0", Validators.required],
+      txtMonthBudget: ["0"],
       txtProperty: [""],
       txtOtherInsurer: [""],
       txtNameOtherInsurer: [""],
