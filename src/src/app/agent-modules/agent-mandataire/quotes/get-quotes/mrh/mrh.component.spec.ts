@@ -55,6 +55,7 @@ describe("MrhComponent", () => {
         totalContent: ["", Validators.required],
         allITRisks: ["", Validators.required],
         effectiveDate: ["", Validators.required],
+        hasSwimming: [""],
       }),
     });
 

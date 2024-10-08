@@ -1420,5 +1420,6 @@
   "monthlyRent_or_value_warning_message": "Please enter the monthly rent or value",
   "totalContent_warning_message": "Please enter the total amount",
   "total_premium_paid": "Total premium to be paid",
-  "insured_benefits": "Insured benefits"
+  "insured_benefits": "Insured benefits",
+  "has_swimming": "Do you have a swimming pool"
 }

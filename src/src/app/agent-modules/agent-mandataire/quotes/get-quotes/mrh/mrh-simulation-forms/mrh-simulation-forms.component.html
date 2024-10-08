@@ -189,6 +189,24 @@
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-6 col-lg-4" appearance="fill">
+      <mat-label>{{ "has_swimming" | translate }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="hasSwimming">
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-4" appearance="fill">
       <mat-label
         class="text-wrap mb-4"
         for="all-it-risks-label"
@@ -200,12 +218,7 @@
         placeholder="{{ 'type_here' | translate }}"
         type="text"
         formControlName="allITRisks"
-        appThousandsSeparator
-        required />
-
-      <mat-error data-testId="allITRisks-validation" *ngIf="allITRisksErrors">
-        {{ allITRisksErrors | translate }}
-      </mat-error>
+        appThousandsSeparator />
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-6 col-lg-3" appearance="fill">

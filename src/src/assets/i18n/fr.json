@@ -1412,5 +1412,6 @@
   "monthlyRent_or_value_warning_message": "Veuillez saisir le montant du loyer mensuel ou la valeur",
   "totalContent_warning_message": "Veuillez saisir le montant du total contenu",
   "total_premium_paid": "Prime totale à payer",
-  "insured_benefits": "Garanties assurées"
+  "insured_benefits": "Garanties assurées",
+  "has_swimming": "Avez vous une piscine"
 }

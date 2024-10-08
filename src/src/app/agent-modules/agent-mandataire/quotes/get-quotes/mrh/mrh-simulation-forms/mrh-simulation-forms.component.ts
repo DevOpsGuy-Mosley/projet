@@ -133,15 +133,6 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
 
     return;
   }
-  get allITRisksErrors() {
-    const field = this.mrhForms?.get("mrhSimulationForms")?.get("allITRisks");
-    // console.log("field", field);
-    if (field?.errors && (field.touched || field.dirty)) {
-      return "allITRisks_warning_message";
-    }
-
-    return;
-  }
 
   get monthlyRentOrValueErrors() {
     const field = this.mrhForms

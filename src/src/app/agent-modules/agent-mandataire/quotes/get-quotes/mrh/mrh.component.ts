@@ -30,8 +30,9 @@ export class MrhComponent implements OnInit {
         partsNo: ["", Validators.required],
         monthlyRentOrValue: ["", Validators.required],
         totalContent: ["", Validators.required],
-        allITRisks: ["", Validators.required],
+        allITRisks: [""],
         effectiveDate: ["", Validators.required],
+        hasSwimming: ["No"],
       }),
     });
   }
