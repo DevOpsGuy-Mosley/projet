@@ -369,10 +369,12 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     item: QuoteDetails;
     field: string;
   }) {
-    if (quoteDetailsSelected.field === "viewcnslt") {
-      this.viewrouterto(quoteDetailsSelected.item);
-    } else if (quoteDetailsSelected.field === "buy") {
-      this.onBuy(quoteDetailsSelected.item);
+    if (quoteDetailsSelected.item.status !== "2") {
+      if (quoteDetailsSelected.field === "viewcnslt") {
+        this.viewrouterto(quoteDetailsSelected.item);
+      } else if (quoteDetailsSelected.field === "buy") {
+        this.onBuy(quoteDetailsSelected.item);
+      }
     }
   }
 
