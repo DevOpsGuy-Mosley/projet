@@ -33,7 +33,7 @@
         #customerMatField="matAutocomplete">
         <ng-template #isCustomer>
           <mat-option
-            class="list_style"
+            class="list-style"
             [value]="customer.email"
             *ngFor="
               let customer of filteredCustomerOptions | async;
@@ -46,7 +46,7 @@
         </ng-template>
 
         <ng-template #isAllEmpty>
-          <mat-option class="list_style" value="empty">
+          <mat-option class="list-style" value="empty">
             {{ "emptyCustomerMessage" | translate }}</mat-option
           >
         </ng-template>
@@ -72,7 +72,7 @@
       <mat-autocomplete autoActiveFirstOption #lead="matAutocomplete">
         <ng-template #isLeadExist>
           <mat-option
-            class="list_style"
+            class="list-style"
             [value]="leadList.emailID"
             *ngFor="
               let leadList of filteredLeadsOptions | async;
@@ -84,7 +84,7 @@
           </mat-option>
         </ng-template>
         <ng-template #isAllEmpty>
-          <mat-option class="list_style" value="empty">
+          <mat-option class="list-style" value="empty">
             {{ "emptyCustomerMessage" | translate }}</mat-option
           >
         </ng-template>
