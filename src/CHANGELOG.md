@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.21.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.16...v1.21.17) (2024-10-08)
+
+
+### Bug Fixes
+
+* **leads:** fixing create leads prospect ([f2f2035](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f2f203537dd422b0d7f750a841f1a58bd9bf6860))
+
 ### [1.21.16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.15...v1.21.16) (2024-10-08)
 
 
