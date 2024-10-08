@@ -297,8 +297,13 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     }
 
     this.updateleadInfo.leadID = this.leadsservice.getLeadID();
-    const txtMonthBudget =
-      parseFloat(this.leadUpdateForm.value.txtMonthBudget) ?? 0;
+
+    const valueTxtMonthBudget =
+      this.leadUpdateForm.value.txtMonthBudget.trim() ?? "0";
+
+    const monthBudget = valueTxtMonthBudget !== "" ? valueTxtMonthBudget : "0";
+
+    const txtMonthBudget = parseFloat(monthBudget.replace(",", "."));
 
     this.updateleadInfo.firstName = this.leadUpdateForm.value.txtFirstName;
     this.updateleadInfo.lastName = this.leadUpdateForm.value.txtLastName;
