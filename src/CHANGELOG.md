@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.21.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.17...v1.21.18) (2024-10-09)
+
+
+### Bug Fixes
+
+* **quote-customer:** fixing customer selected field validator anomalies ([583ea51](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/583ea515af1eb28adc45950f2b406b4e734609c8))
+
 ### [1.21.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.16...v1.21.17) (2024-10-08)
 
 
