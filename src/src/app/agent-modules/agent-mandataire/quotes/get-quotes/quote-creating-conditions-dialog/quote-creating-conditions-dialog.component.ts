@@ -69,7 +69,9 @@ export class QuoteCreatingConditionsDialogComponent
       this.customerSelecteForms
         ?.get("leadSelected")
         ?.setValidators([Validators.required]);
-
+      this.customerSelecteForms
+        ?.get("customerSelected")
+        ?.removeValidators([Validators.required]);
       this.customerSelecteForms
         ?.get("customerSelected")
         ?.updateValueAndValidity();
@@ -77,7 +79,9 @@ export class QuoteCreatingConditionsDialogComponent
       this.customerSelecteForms
         ?.get("customerSelected")
         ?.setValidators([Validators.required]);
-
+      this.customerSelecteForms
+        ?.get("leadSelected")
+        ?.removeValidators([Validators.required]);
       this.customerSelecteForms?.get("leadSelected ")?.updateValueAndValidity();
     }
 
@@ -201,7 +205,7 @@ export class QuoteCreatingConditionsDialogComponent
   handleForm() {
     this.customerSelecteForms = this.fb.group({
       leadSelected: [""],
-      customerSelected: [""],
+      customerSelected: ["", Validators.required],
     });
   }
 }
