@@ -92,6 +92,9 @@ export class EditLeadToCustomerComponent implements OnInit {
   handleSubmitForm() {
     const formValue = this.newCustomerForm.value;
     this.isSubmitedLoading = true;
+
+    formValue.accountNumber = formValue.accountNumber ?? "0";
+
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
         this.checkIsLeadExist(formValue.email);
