@@ -628,6 +628,7 @@
   "ad_bnfsry": "Add Beneficiary",
   "edit_beneficiary": "Edit",
   "ttl": "Title",
+  "title": "Title",
   "mstr": "MISTER",
   "miss": "MISSES",
   "ms": "MISS",
@@ -1421,5 +1422,17 @@
   "totalContent_warning_message": "Please enter the total amount",
   "total_premium_paid": "Total premium to be paid",
   "insured_benefits": "Insured benefits",
-  "has_swimming": "Do you have a swimming pool"
+  "has_swimming": "Do you have a swimming pool",
+  "commune": "Commune",
+  "exact_location": "Exact location",
+  "part_type": "Part type",
+  "part_no": "Part no",
+  "title_warning_message": "Please select title",
+  "fullname_warning_message": "Please enter fullname",
+  "phone_warning_message": "Please enter phone no",
+  "birthOfDate_warning_message": "Date of birth is mandatory",
+  "commune_warning_message": "Please select the commune",
+  "exact_location_warning_message": "Please enter the exact location",
+  "part_type_warning_message": "Please select the type of part",
+  "part_no_warning_message": "Please enter part number"
 }

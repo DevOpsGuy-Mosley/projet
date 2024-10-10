@@ -1,19 +1,17 @@
 <div
   id="mrh-insured-information"
-  class="mrh-insured-information my-4"
+  class="mrh-insured-information container-fluid my-4"
   [formGroup]="subscriptionSteperForms">
   <div
     formGroupName="insuredInformationForms"
-    class="row gap-3 m-0 flex-fill"
+    class="row m-0 flex-fill"
     style="background-color: transparent">
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
-      <mat-label>{{ "ttl" | translate }}</mat-label>
+      <mat-label for="titleLabel" class="text-wrap mb-4">{{
+        "title" | translate
+      }}</mat-label>
 
-      <mat-select
-        class="list_style"
-        matNativeControl
-        formControlName="title"
-        required>
+      <mat-select class="list_style" matNativeControl formControlName="title">
         <mat-option
           class="list_style"
           *ngFor="let title of personalTitle; trackBy: handleTitleTrackBy"
@@ -24,10 +22,16 @@
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
+
+      <mat-error data-testId="title-validation" *ngIf="titleErrors">
+        {{ titleErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
-      <mat-label for="fullName">{{ "full_name" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4" for="fullName">{{
+        "full_name" | translate
+      }}</mat-label>
       <input
         id="fullName"
         matInput
@@ -35,10 +39,16 @@
         placeholder="{{ 'type_here' | translate }}"
         formControlName="fullName"
         required />
+
+      <mat-error data-testId="fullname-validation" *ngIf="fullnameErrors">
+        {{ fullnameErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
-      <mat-label for="phone">{{ "phone_no" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4" for="phone">{{
+        "phone_no" | translate
+      }}</mat-label>
       <input
         id="phone"
         matInput
@@ -47,10 +57,15 @@
         placeholder="{{ 'type_here' | translate }}"
         formControlName="phone"
         required />
+      <mat-error data-testId="phone-validation" *ngIf="phoneErrors">
+        {{ phoneErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
-      <mat-label for="email">{{ "email" | translate }}</mat-label>
+      <mat-label class="text-wrap mb-4" for="email">{{
+        "email" | translate
+      }}</mat-label>
       <input
         id="email"
         matInput
@@ -58,17 +73,180 @@
         placeholder="{{ 'type_here' | translate }}"
         formControlName="email"
         required />
+      <mat-error data-testId="email-validation" *ngIf="emailErrors">
+        {{ emailErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+      appearance="fill">
+      <mat-label for="birthOfDate" class="text-wrap mb-4">{{
+        "dob" | translate
+      }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob.open()"
+        #dateValue
+        (keydown)="(false)"
+        autocomplete="off"
+        [max]="maxDate"
+        [matDatepicker]="pickerdob"
+        formControlName="birthOfDate"
+        required />
+
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      </mat-datepicker-toggle>
+      <mat-datepicker data-testId="birthOfDate" #pickerdob></mat-datepicker>
+
+      <mat-error data-testId="birthOfDate-validation" *ngIf="dateOfBirthErrors">
+        {{ dateOfBirthErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
-      <mat-label for="email">{{ "email" | translate }}</mat-label>
+      <mat-label for="commune" class="text-wrap mb-4">{{
+        "commune" | translate
+      }}</mat-label>
+
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="commune"
+        required>
+        <mat-option
+          class="list_style"
+          *ngFor="let commune of communeList; trackBy: handleTitleTrackBy"
+          [value]="commune.value"
+          >{{ commune.label | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-error data-testId="commune-validation" *ngIf="communeErrors">
+        {{ communeErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label
+        for="exactLocation"
+        class="text-wrap mb-4"
+        for="exactLocation"
+        >{{ "exact_location" | translate }}</mat-label
+      >
       <input
-        id="email"
+        id="exactLocation"
         matInput
         type="tex"
         placeholder="{{ 'type_here' | translate }}"
-        formControlName="BirthOfDate"
+        formControlName="exactLocation"
         required />
+      <mat-error
+        data-testId="exactLocation-validation"
+        *ngIf="exactLocationErrors">
+        {{ exactLocationErrors | translate }}
+      </mat-error>
     </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="partType" class="text-wrap mb-4">{{
+        "part_type" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="partType"
+        required>
+        <mat-option
+          class="list_style"
+          *ngFor="
+            let identityDocument of identityDocuments;
+            trackBy: handleTitleTrackBy
+          "
+          [value]="identityDocument.value"
+          >{{ identityDocument.label | translate }}</mat-option
+        >
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-error data-testId="partType-validation" *ngIf="partTypeErrors">
+        {{ partTypeErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="partNo" class="text-wrap mb-4" for="partNo">{{
+        "part_no" | translate
+      }}</mat-label>
+      <input
+        id="partNo"
+        matInput
+        type="tex"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="partNo"
+        required />
+      <mat-error data-testId="partNo-validation" *ngIf="partNoErrors">
+        {{ partNoErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="iddocumentNameRecto" class="text-wrap mb-4">{{
+        "iddocumentNameRecto" | translate
+      }}</mat-label>
+      <mat-toolbar>
+        <input
+          matInput
+          readonly
+          name="iddocumentNameRecto"
+          [value]="iddocRectofilename" />
+        <img src="assets/images/upload.svg" />
+      </mat-toolbar>
+
+      <input
+        type="file"
+        accept=".jng, .jpeg, .jpg, .pdf"
+        #uploadRectoControl
+        class="fileControlInput"
+        (change)="onChange($event, 'recto')" />
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="iddocumentNameVerso" class="text-wrap mb-4">{{
+        "iddocumentNameVerso" | translate
+      }}</mat-label>
+      <mat-toolbar>
+        <input
+          [value]="iddocVersofilename"
+          matInput
+          readonly
+          name="iddocumentNameVerso" />
+        <img src="assets/images/upload.svg" />
+      </mat-toolbar>
+      <input
+        type="file"
+        accept=".jng, .jpeg, .jpg, .pdf"
+        #uploadVersoControl
+        class="fileControlInput"
+        (change)="onChange($event, 'verso')" />
+    </mat-form-field>
+  </div>
+
+  <div class="row my-3 gap-4 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="btn-previous order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      matStepperNext
+      class="btn-next order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+      {{ "next" | translate }}
+    </button>
   </div>
 </div>

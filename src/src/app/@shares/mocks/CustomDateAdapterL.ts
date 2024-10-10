@@ -10,28 +10,68 @@ export class CustomDateAdapter extends DateAdapter<Date> {
     return date.getMonth();
   }
 
+  // Implement all abstract methods required by DateAdapter
+  override today(): Date {
+    return new Date(); // Return the current date
+  }
+
+  // Override other required methods here
+
+  override addCalendarDays(date: Date, days: number): Date {
+    const newDate = new Date(date);
+    newDate.setDate(date.getDate() + days);
+    return newDate;
+  }
+
   getDate(date: Date): number {
     return date.getDate();
+  }
+
+  override addCalendarYears(date: Date, years: number): Date {
+    const newDate = new Date(date);
+    newDate.setFullYear(date.getFullYear() + years);
+    return newDate;
+  }
+
+  override getMonthNames(style: "long" | "short" | "narrow"): string[] {
+    // Customize based on locale or other requirements
+    return [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ];
+  }
+
+  override getYearName(date: Date): string {
+    return date.getFullYear().toString();
+  }
+
+  override getDateNames(): string[] {
+    return Array.from({ length: 31 }, (_, i) => (i + 1).toString());
+  }
+
+  override clone(date: Date): Date {
+    return new Date(date.getTime());
   }
   override getDayOfWeek(date: Date): number {
     console.log(date);
     throw new Error("Method not implemented.");
   }
-  override getMonthNames(style: "long" | "short" | "narrow"): string[] {
-    console.log(style);
-    throw new Error("Method not implemented.");
-  }
-  override getDateNames(): string[] {
-    throw new Error("Method not implemented.");
-  }
+
   override getDayOfWeekNames(style: "long" | "short" | "narrow"): string[] {
     console.log(style);
     throw new Error("Method not implemented.");
   }
-  override getYearName(date: Date): string {
-    console.log(date);
-    throw new Error("Method not implemented.");
-  }
+
   override getFirstDayOfWeek(): number {
     throw new Error("Method not implemented.");
   }
@@ -39,19 +79,14 @@ export class CustomDateAdapter extends DateAdapter<Date> {
     console.log(date);
     throw new Error("Method not implemented.");
   }
-  override clone(date: Date): Date {
-    console.log(date);
-    throw new Error("Method not implemented.");
-  }
+
   override createDate(year: number, month: number, date: number): Date {
     console.log(year);
     console.log(month);
     console.log(date);
     throw new Error("Method not implemented.");
   }
-  override today(): Date {
-    throw new Error("Method not implemented.");
-  }
+
   override parse(value: any, parseFormat: any): Date {
     console.log(value);
     console.log(parseFormat);
@@ -62,19 +97,10 @@ export class CustomDateAdapter extends DateAdapter<Date> {
     console.log(displayFormat);
     throw new Error("Method not implemented.");
   }
-  override addCalendarYears(date: Date, years: number): Date {
-    console.log(date);
-    console.log(years);
-    throw new Error("Method not implemented.");
-  }
+
   override addCalendarMonths(date: Date, months: number): Date {
     console.log(date);
     console.log(months);
-    throw new Error("Method not implemented.");
-  }
-  override addCalendarDays(date: Date, days: number): Date {
-    console.log(date);
-    console.log(days);
     throw new Error("Method not implemented.");
   }
 

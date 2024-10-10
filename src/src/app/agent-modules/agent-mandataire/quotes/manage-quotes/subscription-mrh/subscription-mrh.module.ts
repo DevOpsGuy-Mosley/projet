@@ -15,9 +15,19 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { MatIconModule } from "@angular/material/icon";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatToolbarModule } from "@angular/material/toolbar";
+import { MatButtonModule } from "@angular/material/button";
+import { MatRadioModule } from "@angular/material/radio";
+import { MatNativeDateModule } from "@angular/material/core";
+import { MainInsuredQuestionnaireComponent } from "./main-insured-questionnaire/main-insured-questionnaire.component";
 
 @NgModule({
-  declarations: [SubscriptionMrhComponent, MrhInsuredInformationComponent],
+  declarations: [
+    SubscriptionMrhComponent,
+    MrhInsuredInformationComponent,
+    MainInsuredQuestionnaireComponent,
+  ],
   providers: [TranslationService],
   imports: [
     CommonModule,
@@ -29,6 +39,12 @@ import { MatIconModule } from "@angular/material/icon";
     MatIconModule,
     MatInputModule,
     ManageQuotesModule,
+    MatDatepickerModule,
+    MatToolbarModule,
+    MatButtonModule,
+    MatRadioModule,
+    MatNativeDateModule,
+    MatToolbarModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
