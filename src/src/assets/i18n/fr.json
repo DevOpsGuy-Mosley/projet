@@ -1099,7 +1099,7 @@
   "form_gender_warning": "Veuillez sélectionner le sexe",
   "form_lastname_warning": "Veuillez saisir le prénom",
   "form_firstname_warning": "Veuillez saisir le nom de famille",
-  "form_date_warning": "Veuillez saisir une date valide",
+  "form_date_warning": "Veuillez saisir la date valide",
   "form_initial_contributor_warning": "Veuillez saisir l'apport initial",
   "form_primary_act_warning": "Veuillez saisir l'activité principale",
   "form_manual_work_warning": "Veuillez qualifier le travail manuel par rapport votre activité",
@@ -1426,5 +1426,13 @@
   "commune_warning_message": "Veuillez sélectionner la commune",
   "exact_location_warning_message": "Veuillez saisir la localité exacte",
   "part_type_warning_message": "Veuillez sélectionner le type de pièce",
-  "part_no_warning_message": "Veuillez saisir numéro de pièce"
+  "part_no_warning_message": "Veuillez saisir numéro de pièce",
+  "presence_of_bay_windows": "Présence de baies vitrées?",
+  "presence_pets_or_non_domestic_animals": "Présence d'animaux de compagnies ou non domestiques?",
+  "presence_of_generator": "Présence d'un groupe électrogène?",
+  "presence_alarm_system_subscription_alarm_service": "Présence d'un système d'alarme ou abonnement à un service d'alarme?",
+  "presence_surveillance_camera": "Présence d'une caméra de surveillance?",
+  "presence_security_lock": "Présence d'une serrure de sécurité?",
+  "home_photos": "Photos de l'habitation",
+  "main_insured_questionnaire": "Questionnaire Assuré principale"
 }

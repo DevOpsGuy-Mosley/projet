@@ -35,6 +35,7 @@ export class CustomDateAdapter extends DateAdapter<Date> {
 
   override getMonthNames(style: "long" | "short" | "narrow"): string[] {
     // Customize based on locale or other requirements
+    console.log("style", style);
     return [
       "January",
       "February",

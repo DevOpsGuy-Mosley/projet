@@ -1,4 +1,5 @@
 import { VechDetails } from "&app/agent-modules/models/InfoServiceDS";
+import { EventEmitter } from "@angular/core";
 
 export const userInfosMock = {
   active: "true",
@@ -18,5 +19,20 @@ export const vehicleDetailsMock: VechDetails = {
     actualError: "null",
     errorrTitle: "null",
     errorrMessage: "null",
+  },
+};
+
+export const mockMatDatepickerInput = {
+  dateInput: new EventEmitter<Date>(),
+  _formatValue: jasmine.createSpy("_formatValue"),
+};
+
+export const MY_DATE_FORMATS = {
+  parse: { dateInput: "LL" },
+  display: {
+    dateInput: "LL",
+    monthYearLabel: "MMM YYYY",
+    dateA11yLabel: "LL",
+    monthYearA11yLabel: "MMMM YYYY",
   },
 };

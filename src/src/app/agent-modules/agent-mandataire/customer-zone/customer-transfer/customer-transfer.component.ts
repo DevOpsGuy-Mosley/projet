@@ -127,7 +127,7 @@ export class CustomerTransferComponent implements OnInit {
     );
 
     const data: TransfertCustomerDTO = {
-      customerId: this.customer.data.user.id,
+      customerId: this.customer.data?.user?.id,
       customerDetails: {
         diapazonId: this.customer.data.idDiapazon ?? "",
         idDiapazon: this.customer.data.idDiapazon ?? "",

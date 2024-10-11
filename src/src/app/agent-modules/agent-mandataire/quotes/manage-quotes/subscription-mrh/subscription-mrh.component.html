@@ -3,7 +3,7 @@
     class="quote-forms-container"
     id="subscription-mrh-steper-forms"
     [formGroup]="subscriptionSteperForms">
-    <mat-horizontal-stepper class="mat-horizontal-stepper" linear #stepper>
+    <mat-horizontal-stepper class="mat-horizontal-stepper">
       <mat-step
         id="agent-info-forms"
         formGroupName="agentInfoForms"
@@ -17,7 +17,7 @@
           "></app-quote-mngquote-buy-agentinfo>
       </mat-step>
       <mat-step
-        id="agent-info-forms"
+        id="insured-information-forms"
         formGroupName="insuredInformationForms"
         [stepControl]="subscriptionSteperForms.get('insuredInformationForms')!">
         <ng-template matStepLabel data-testId="insuredInformation-label-text">{{
@@ -27,6 +27,38 @@
           [subscriptionSteperForms]="
             subscriptionSteperForms
           "></app-mrh-insured-information>
+      </mat-step>
+      <mat-step
+        id="mainInsuredQuestionnaireForms"
+        formGroupName="mainInsuredQuestionnaireForms"
+        [stepControl]="
+          subscriptionSteperForms.get('mainInsuredQuestionnaireForms')!
+        ">
+        <ng-template
+          matStepLabel
+          data-testId="mainInsuredQuestionnaireForms-label-text"
+          >{{ "main_insured_questionnaire" | translate }}</ng-template
+        >
+        <app-main-insured-questionnaire
+          [subscriptionSteperForms]="
+            subscriptionSteperForms
+          "></app-main-insured-questionnaire>
+      </mat-step>
+      <mat-step
+        id="mrhSubscriptionFormsSummary"
+        formGroupName="mrhSubscriptionFormsSummary"
+        [stepControl]="
+          subscriptionSteperForms.get('mrhSubscriptionFormsSummary')!
+        ">
+        <ng-template
+          matStepLabel
+          data-testId="mrhSubscriptionFormsSummary-label-text"
+          >{{ "sumary" | translate }}</ng-template
+        >
+        <app-mrh-subscription-forms-summary
+          [subscriptionSteperForms]="
+            subscriptionSteperForms
+          "></app-mrh-subscription-forms-summary>
       </mat-step>
     </mat-horizontal-stepper>
   </form>

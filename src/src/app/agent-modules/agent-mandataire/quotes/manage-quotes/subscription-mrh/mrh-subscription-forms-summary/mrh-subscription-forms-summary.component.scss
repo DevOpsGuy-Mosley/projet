@@ -1,0 +1,21 @@
+.mrh-subscription-forms-summary {
+  .row {
+    .mat-accordion {
+      .mat-expansion-panel {
+        .row {
+          .insured-benefits {
+            ul {
+              list-style-type: none;
+            }
+            ul li::before {
+              content: "✓";
+              margin-right: 0.5em;
+              color: #017d8c;
+              font-size: 1.5em;
+            }
+          }
+        }
+      }
+    }
+  }
+}

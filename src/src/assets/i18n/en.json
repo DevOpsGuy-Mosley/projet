@@ -1434,5 +1434,13 @@
   "commune_warning_message": "Please select the commune",
   "exact_location_warning_message": "Please enter the exact location",
   "part_type_warning_message": "Please select the type of part",
-  "part_no_warning_message": "Please enter part number"
+  "part_no_warning_message": "Please enter part number",
+  "presence_of_bay_windows": "Presence of bay windows",
+  "presence_pets_or_non_domestic_animals": "Presence of pets or non-domestic animals",
+  "presence_of_generator": "Presence of a generator",
+  "presence_alarm_system_subscription_alarm_service": "Presence of an alarm system or subscription to an alarm service",
+  "presence_surveillance_camera": "Presence of a surveillance camera",
+  "presence_security_lock": " Presence of a security lock",
+  "home_photos": "Home photos",
+  "main_insured_questionnaire": "Main insured questionnaire"
 }

@@ -1,1 +1,197 @@
-<p>main-insured-questionnaire works!</p>
+<div
+  id="mainInsuredQuestionnaireForms"
+  class="main-insured-questionnaire container-fluid my-4"
+  [formGroup]="subscriptionSteperForms">
+  <div
+    formGroupName="mainInsuredQuestionnaireForms"
+    class="row m-0 flex-fill"
+    style="background-color: transparent">
+    <div class="col-sm-12 col-md-12 col-lg-12">
+      <mat-form-field class="col-sm-12 col-md-4 col-lg-4" appearance="fill">
+        <mat-label class="text-wrap mb-4" for="effectiveDateLabel">{{
+          "contbn_date" | translate
+        }}</mat-label>
+        <input
+          matInput
+          (click)="pickerdob2.open()"
+          (keydown)="(false)"
+          autocomplete="off"
+          [matDatepicker]="pickerdob2"
+          [min]="minCurrentDate"
+          required
+          formControlName="effectiveDate" />
+        <mat-datepicker-toggle matSuffix [for]="pickerdob2">
+        </mat-datepicker-toggle>
+        <mat-datepicker id="effectiveDate" #pickerdob2></mat-datepicker>
+
+        <mat-error
+          data-testId="effectiveDate-validation"
+          *ngIf="effectiveDateErrors">
+          {{ effectiveDateErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
+      <mat-label class="text-wrap mb-4" for="presenceDayWindows">{{
+        "presence_of_bay_windows" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="presenceDayWindows">
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
+      <mat-label class="text-wrap mb-4" for="haspetsOrNonDomesticAnimals">{{
+        "presence_pets_or_non_domestic_animals" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="haspetsOrNonDomesticAnimals">
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
+      <mat-label class="text-wrap mb-4" for="hasGenerator">{{
+        "presence_of_generator" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="hasGenerator">
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
+      <mat-label
+        class="text-wrap mb-4"
+        for="hasAlarmSystemOrSubscriptionsService"
+        >{{
+          "presence_alarm_system_subscription_alarm_service" | translate
+        }}</mat-label
+      >
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="hasAlarmSystemOrSubscriptionsService">
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
+      <mat-label class="text-wrap mb-4" for="hasSurveillanceCamera">{{
+        "presence_surveillance_camera" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="hasSurveillanceCamera">
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
+      <mat-label class="text-wrap mb-4" for="hasSecurityLock">{{
+        "presence_security_lock" | translate
+      }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="hasSecurityLock">
+        <mat-option class="list_style" value="Yes">
+          {{ "yes" | translate }}
+        </mat-option>
+        <mat-option class="list_style" value="No">
+          {{ "no" | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+
+    <div class="col-sm-12 col-md-12 col-lg-12">
+      <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+        <mat-label for="uploadPhotos" class="text-wrap mb-4">{{
+          "home_photos" | translate
+        }}</mat-label>
+        <mat-toolbar>
+          <input
+            [value]="labelSelectPhoto"
+            matInput
+            multiple
+            readonly
+            name="uploadPhotos" />
+          <img id="uploadPhotos" src="assets/images/upload.svg" />
+        </mat-toolbar>
+        <input
+          type="file"
+          accept=".jng, .jpeg, .jpg, .pdf"
+          #uploadVersoControl
+          class="fileControlInput"
+          (change)="onChange($event)" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row my-3 gap-4 flex-fill justify-content-end">
+    <button
+      mat-flat-button
+      matStepperPrevious
+      class="btn-previous order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      matStepperNext
+      class="btn-next order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+      {{ "next" | translate }}
+    </button>
+  </div>
+</div>

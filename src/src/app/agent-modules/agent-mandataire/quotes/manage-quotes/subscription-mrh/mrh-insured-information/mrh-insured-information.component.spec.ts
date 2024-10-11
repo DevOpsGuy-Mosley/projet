@@ -23,7 +23,7 @@ import { By } from "@angular/platform-browser";
 import { HarnessLoader } from "@angular/cdk/testing";
 import { TestbedHarnessEnvironment } from "@angular/cdk/testing/testbed";
 import { MatSelectHarness } from "@angular/material/select/testing";
-import { DebugElement, EventEmitter } from "@angular/core";
+import { EventEmitter } from "@angular/core";
 
 const mockMatDatepickerInput = {
   dateInput: new EventEmitter<Date>(),

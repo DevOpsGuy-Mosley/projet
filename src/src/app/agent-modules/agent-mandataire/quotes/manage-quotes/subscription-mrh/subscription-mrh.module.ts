@@ -19,16 +19,19 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { MatButtonModule } from "@angular/material/button";
 import { MatRadioModule } from "@angular/material/radio";
-import { MatNativeDateModule } from "@angular/material/core";
+import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MainInsuredQuestionnaireComponent } from "./main-insured-questionnaire/main-insured-questionnaire.component";
+import { MrhSubscriptionFormsSummaryComponent } from "./mrh-subscription-forms-summary/mrh-subscription-forms-summary.component";
+import { MatExpansionModule } from "@angular/material/expansion";
 
 @NgModule({
   declarations: [
     SubscriptionMrhComponent,
     MrhInsuredInformationComponent,
     MainInsuredQuestionnaireComponent,
+    MrhSubscriptionFormsSummaryComponent,
   ],
-  providers: [TranslationService],
+  providers: [TranslationService, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
   imports: [
     CommonModule,
     SubscriptionMrhRoutingModule,
@@ -45,6 +48,7 @@ import { MainInsuredQuestionnaireComponent } from "./main-insured-questionnaire/
     MatRadioModule,
     MatNativeDateModule,
     MatToolbarModule,
+    MatExpansionModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
