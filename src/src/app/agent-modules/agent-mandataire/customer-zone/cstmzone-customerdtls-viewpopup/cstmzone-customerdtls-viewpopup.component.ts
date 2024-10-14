@@ -38,6 +38,8 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   };
   getDateFormatString = getDateFormatString;
 
+  customerDetails: Customer;
+
   constructor(
     private CustomerService: CustomerServiceService,
     private formBuilder: FormBuilder,
@@ -61,6 +63,17 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
 
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
+    this.getCustomerDetails();
+    console.log("customerData", this.customerData.data);
+  }
+
+  getCustomerDetails() {
+    const customerId = { customerId: this.customerData?.data?.user?.id };
+    this.CustomerService.getCustomerDetails(customerId).subscribe(
+      (customerDetails) => {
+        console.log("customerDetails", customerDetails);
+      },
+    );
   }
 
   handleInitialeValue() {
@@ -110,10 +123,18 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     const newCustomerValue = this.viewCustomerForm.value;
     newCustomerValue.birthdate =
       this.datepipe.transform(newCustomerValue.birthdate, "yyyy-MM-dd") || "";
+
+    newCustomerValue.accountNumber =
+      newCustomerValue.accountNumber === "" ||
+      newCustomerValue.accountNumber === null
+        ? "0"
+        : newCustomerValue.accountNumber;
+
     const newData = {
       customerId: this.customerData?.data?.user?.id,
       customerDetails: newCustomerValue,
     };
+
     this.CustomerService.updateCustomer(newData).subscribe({
       next: () => {
         this.isSubmitedLoading = false;

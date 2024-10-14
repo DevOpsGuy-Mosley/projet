@@ -29,6 +29,7 @@ import {
 } from "&app/@shares/constants/customer";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { CstmzoneCustomerdtlsViewpopupComponent } from "../cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
 
 interface QueyFormsInitValue {
   firstname: string;
@@ -193,7 +194,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       const dialogRef = this._dialogService.showDialog<
         unknown,
         CustomerDetails
-      >(CstmzoneCustomerdtlsAddcustComponent, customerData);
+      >(CstmzoneCustomerdtlsViewpopupComponent, customerData);
 
       dialogRef.afterClosed().subscribe((isUpdateData) => {
         if (isUpdateData) {
