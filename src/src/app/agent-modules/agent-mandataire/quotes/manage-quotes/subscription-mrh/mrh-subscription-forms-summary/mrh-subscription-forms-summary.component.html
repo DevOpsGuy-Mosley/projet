@@ -227,13 +227,13 @@
 
     <hr class="accordion" />
 
-    <!-- <mat-accordion multi>
+    <mat-accordion multi>
       <mat-expansion-panel class="color">
         <mat-expansion-panel-header>
           <mat-panel-title
             class="question"
             style="justify-content: space-between">
-            {{ "contract_information" | translate }}
+            {{ "main_insured_questionnaire" | translate }}
             <button mat-flat-button class="heading2" (click)="handleEdition(2)">
               {{ "edt" | translate }}
             </button>
@@ -241,86 +241,76 @@
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "start_date" | translate }}</mat-label>
-            <input class="color" matInput formControlName="startDate" />
+            <mat-label>{{ "contbn_date" | translate }}</mat-label>
+            <input class="color" matInput formControlName="effectiveDate" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "return_date" | translate }}</mat-label>
-            <input class="color" matInput formControlName="returnDate" />
+            <mat-label>{{ "presence_of_bay_windows" | translate }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="presenceDayWindows" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "expiration_date" | translate }}</mat-label>
-            <input class="color" matInput formControlName="expirationDate" />
+            <mat-label>{{
+              "presence_pets_or_non_domestic_animals" | translate
+            }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="haspetsOrNonDomesticAnimals" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "cont_length" | translate }}</mat-label>
-            <input class="color" matInput formControlName="contLength" />
+            <mat-label>{{ "presence_of_generator" | translate }}</mat-label>
+            <input class="color" matInput formControlName="hasGenerator" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "full_name" | translate }}</mat-label>
-            <input class="color" matInput formControlName="full_name" />
+            <mat-label>{{
+              "presence_alarm_system_subscription_alarm_service" | translate
+            }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="hasAlarmSystemOrSubscriptionsService" />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "dob" | translate }}</mat-label>
-            <input class="color" matInput formControlName="dob" />
+            <mat-label>{{
+              "presence_surveillance_camera" | translate
+            }}</mat-label>
+            <input
+              class="color"
+              matInput
+              formControlName="hasSurveillanceCamera" />
           </mat-form-field>
         </div>
 
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <div class="row m-0 flex-fill" style="background-color: transparent">
             <mat-form-field class="col-lg-12" appearance="fill">
-              <mat-label>{{ "destination" | translate }}</mat-label>
-              <input class="color" matInput formControlName="destination" />
+              <mat-label>{{ "presence_security_lock" | translate }}</mat-label>
+              <input class="color" matInput formControlName="hasSecurityLock" />
             </mat-form-field>
           </div>
         </div>
 
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "telephone_no" | translate }}</mat-label>
-            <input class="color" matInput formControlName="telephoneNo" />
-          </mat-form-field>
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "postal_address" | translate }}</mat-label>
-            <input class="color" matInput formControlName="postalAddress" />
-          </mat-form-field>
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "postal_address" | translate }}</mat-label>
-            <input class="color" matInput formControlName="postalAddress" />
-          </mat-form-field>
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "postal_address" | translate }}</mat-label>
-            <input class="color" matInput formControlName="passportNo" />
-          </mat-form-field>
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "premium_payable" | translate }}</mat-label>
-            <input class="color" matInput formControlName="premiumPayable" />
+            <mat-label>{{ "home_photos" | translate }}</mat-label>
+            <input class="color" matInput formControlName="homePhotos" />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
-    </mat-accordion> -->
+    </mat-accordion>
 
     <!-- <hr class="accordion" />
 
