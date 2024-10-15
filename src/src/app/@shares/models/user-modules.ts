@@ -43,3 +43,18 @@ export enum Status {
   ABANDONED = "Abandoned",
   NO_INTERESTED = "Not Interested",
 }
+
+export interface CustomerById {
+  customerID: number;
+  title: string;
+  firstName: string;
+  lastName: string;
+  emailId: string;
+  phoneNumber: string;
+  pushMessageIdentifier: string;
+  adminComment: string;
+  applanguage: string;
+  dob: string;
+  diapazonID: string;
+  oSvrson: string;
+}

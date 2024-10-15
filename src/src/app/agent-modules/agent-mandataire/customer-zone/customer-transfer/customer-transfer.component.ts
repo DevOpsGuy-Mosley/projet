@@ -5,6 +5,7 @@ import {
 } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
@@ -55,6 +56,7 @@ export class CustomerTransferComponent implements OnInit {
     private formBuilder: FormBuilder,
     private customerService: CustomerServiceService,
     private agentService: AgentpoliciesServiceService,
+    public datepipe: DatePipe,
     public dialogRef: MatDialogRef<unknown>,
     @Inject(MAT_DIALOG_DATA)
     public customer: { component: unknown; data: Customer },
@@ -65,7 +67,6 @@ export class CustomerTransferComponent implements OnInit {
   ngOnInit() {
     this.getAgents();
     this.handleAgentSearch();
-    console.log("customer", this.customer);
   }
 
   getAgents() {
@@ -118,6 +119,8 @@ export class CustomerTransferComponent implements OnInit {
     const formValues = this.customerTransferForm.value;
     const agentCode = formValues.agentFormName?.codedp;
     this.isSubmitedLoading = true;
+    const birthdate =
+      this.datepipe.transform(this.customer.data.birthdate, "yyyy-MM-dd") || "";
 
     const data: TransfertCustomerDTO = {
       customerId: this.customer.data.user.id,
@@ -129,7 +132,7 @@ export class CustomerTransferComponent implements OnInit {
         firstname: this.customer.data.firstname ?? "",
         gender: this.customer.data.gender ?? "",
         lastname: this.customer.data.lastname ?? "",
-        birthdate: this.customer.data.birthdate ?? "",
+        birthdate: birthdate ?? "",
         birthplace: this.customer.data.birthplace ?? "",
         phone: this.customer.data.phone ?? "",
         email: this.customer.data.email ?? "",

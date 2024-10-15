@@ -4,7 +4,7 @@ import {
   dateFormatSlashTodash,
   getDateFormatString,
 } from "&app/@core/utils/format-date";
-import { UserModule } from "&app/@shares";
+import { CustomerById, UserModule } from "&app/@shares";
 import {
   Customer,
   CustomerDetails,
@@ -38,7 +38,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   };
   getDateFormatString = getDateFormatString;
 
-  customerDetails: Customer;
+  customerDetails: CustomerById;
 
   constructor(
     private CustomerService: CustomerServiceService,
@@ -56,22 +56,22 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.getCustomerDetails();
+
     this.idDiapazon = this.CustomerService.getId();
     this.customerlist = this.CustomerService.getCustomerList();
     this.currentUser = this.userService.getUserInfos();
-    this.handleInitialeValue();
 
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
-    this.getCustomerDetails();
-    console.log("customerData", this.customerData.data);
   }
 
   getCustomerDetails() {
     const customerId = { customerId: this.customerData?.data?.user?.id };
     this.CustomerService.getCustomerDetails(customerId).subscribe(
-      (customerDetails) => {
-        console.log("customerDetails", customerDetails);
+      (customerResponse) => {
+        this.customerDetails = customerResponse.customerdetails;
+        this.handleInitialeValue();
       },
     );
   }
@@ -92,8 +92,8 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
         : this.customerData?.data?.matrimonialstatus;
 
     this.viewCustomerForm.patchValue({
-      firstname: this.customerData?.data?.firstname ?? "",
-      lastname: this.customerData?.data?.lastname ?? "",
+      firstname: this.customerDetails?.firstName ?? "",
+      lastname: this.customerDetails?.lastName ?? "",
       birthdate: formatToStandartDateValue ?? "",
       birthplace: this.customerData?.data?.birthplace ?? "",
       phone: this.customerData?.data?.phone ?? "",
