@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.21.25](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.24...v1.21.25) (2024-10-15)
+
+
+### Bug Fixes
+
+* **cutomer:** fixing cutomer update and transfert  anomalies ([bbd0005](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bbd000539f5ea4228db87dbdce2c07c199bc2bfb))
+
 ### [1.21.24](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.23...v1.21.24) (2024-10-14)
 
 
