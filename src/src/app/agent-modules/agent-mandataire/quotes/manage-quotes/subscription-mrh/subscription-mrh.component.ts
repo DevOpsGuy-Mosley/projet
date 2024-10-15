@@ -1,7 +1,12 @@
 import { TranslationService } from "&app/@core/utils";
 import { CustomerInfos } from "&app/@shares";
-import { Component, OnInit } from "@angular/core";
+import {
+  handlePersonlTitle,
+  handleIdentitiesDocuments,
+} from "&app/@shares/constants";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatStepper } from "@angular/material/stepper";
 
 @Component({
   selector: "app-subscription-mrh",
@@ -12,6 +17,9 @@ export class SubscriptionMrhComponent implements OnInit {
   subscriptionSteperForms: FormGroup;
   customer: CustomerInfos;
 
+  @ViewChild("stepper") myStepper: MatStepper;
+  selectedIndex = 0;
+
   constructor(
     private fb: FormBuilder,
     private translationService: TranslationService,
@@ -20,6 +28,81 @@ export class SubscriptionMrhComponent implements OnInit {
   ngOnInit() {
     this.translationService.handleTranslation();
     this.handlesubscriptionSteperFormsForms();
+  }
+
+  stepperIndexChange(event: number) {
+    console.log(event);
+
+    this.myStepper.selectedIndex = event;
+  }
+
+  handleMrhSubscriptionFormsSummaryValue() {
+    const {
+      agentInfoForms,
+      insuredInformationForms,
+      mainInsuredQuestionnaireForms,
+    } = this.subscriptionSteperForms.value;
+
+    const title = handlePersonlTitle(insuredInformationForms.title);
+    const partType = handleIdentitiesDocuments(
+      insuredInformationForms.partType,
+    );
+
+    const presenceDayWindows = this.gethandleTranslateMessage(
+      mainInsuredQuestionnaireForms.presenceDayWindows.toLowerCase(),
+    );
+    const haspetsOrNonDomesticAnimals = this.gethandleTranslateMessage(
+      mainInsuredQuestionnaireForms.haspetsOrNonDomesticAnimals.toLowerCase(),
+    );
+
+    const hasGenerator = this.gethandleTranslateMessage(
+      mainInsuredQuestionnaireForms.hasGenerator.toLowerCase(),
+    );
+    const hasAlarmSystemOrSubscriptionsService = this.gethandleTranslateMessage(
+      mainInsuredQuestionnaireForms.hasAlarmSystemOrSubscriptionsService.toLowerCase(),
+    );
+
+    const hasSurveillanceCamera = this.gethandleTranslateMessage(
+      mainInsuredQuestionnaireForms.hasSurveillanceCamera.toLowerCase(),
+    );
+    const hasSecurityLock = this.gethandleTranslateMessage(
+      mainInsuredQuestionnaireForms.hasSecurityLock.toLowerCase(),
+    );
+
+    this.subscriptionSteperForms
+      .get("mrhSubscriptionFormsSummary")
+      ?.patchValue({
+        agentcode: agentInfoForms.agentcode,
+        title: this.gethandleTranslateMessage(title),
+        fullName: insuredInformationForms.fullName,
+        phone: insuredInformationForms.phone,
+        email: insuredInformationForms.email,
+        birthOfDate: insuredInformationForms.birthOfDate,
+        commune: insuredInformationForms.commune,
+        exactLocation: insuredInformationForms.exactLocation,
+        partType: this.gethandleTranslateMessage(partType),
+        partNo: insuredInformationForms.partNo?.name,
+        rectoPart: insuredInformationForms.rectoPart?.name,
+        backPart: insuredInformationForms.backPart?.name,
+        presenceDayWindows: presenceDayWindows,
+        haspetsOrNonDomesticAnimals: haspetsOrNonDomesticAnimals,
+        hasGenerator: hasGenerator,
+        hasAlarmSystemOrSubscriptionsService:
+          hasAlarmSystemOrSubscriptionsService,
+        hasSurveillanceCamera: hasSurveillanceCamera,
+        hasSecurityLock: hasSecurityLock,
+        homePhotos: mainInsuredQuestionnaireForms.homePhotos?.name,
+      });
+  }
+
+  gethandleTranslateMessage(value: string) {
+    let tiletTranslate = "";
+    this.translationService
+      .handleTranslateMessage(value)
+      .subscribe((message) => {
+        tiletTranslate = message;
+      });
+    return tiletTranslate;
   }
 
   handlesubscriptionSteperFormsForms() {
@@ -50,7 +133,6 @@ export class SubscriptionMrhComponent implements OnInit {
         backPart: ["", Validators.required],
       }),
       mainInsuredQuestionnaireForms: this.fb.group({
-        effectiveDate: ["", Validators.required],
         presenceDayWindows: ["No", Validators.required],
         haspetsOrNonDomesticAnimals: ["No", Validators.required],
         hasGenerator: ["No", Validators.required],
@@ -82,8 +164,7 @@ export class SubscriptionMrhComponent implements OnInit {
         hasSurveillanceCamera: [""],
         hasSecurityLock: [""],
         homePhotos: [""],
-        accptFormControl: ["", Validators.required],
-        chkAcceptCorrectInfo: ["", Validators.required],
+
         sign: ["", Validators.required],
       }),
 

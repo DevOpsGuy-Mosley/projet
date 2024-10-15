@@ -23,6 +23,9 @@ import {
   MatExpansionModule,
   MatExpansionPanel,
 } from "@angular/material/expansion";
+import { MatRadioModule } from "@angular/material/radio";
+import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
+import { MatToolbarModule } from "@angular/material/toolbar";
 
 describe("MrhSubscriptionFormsSummaryComponent", () => {
   let component: MrhSubscriptionFormsSummaryComponent;
@@ -46,6 +49,9 @@ describe("MrhSubscriptionFormsSummaryComponent", () => {
         NoopAnimationsModule,
         MatExpansionModule,
         MatDatepickerModule,
+        AngularSignaturePadModule,
+        MatToolbarModule,
+        MatRadioModule,
         TranslateModule.forRoot(),
       ],
     }).compileComponents();
@@ -75,6 +81,10 @@ describe("MrhSubscriptionFormsSummaryComponent", () => {
       edt: "Editer",
       agnt_inf: "Informations sur l'agent",
       insurer_info: "Infos Assureur",
+      sign_here: "Signez ici",
+      upload_sign: "Téléchargez la signature",
+      clear: "Reprendre",
+      upload_sgn: "Télécharger le signe",
     });
 
     translateService.use("fr");
@@ -102,11 +112,12 @@ describe("MrhSubscriptionFormsSummaryComponent", () => {
         hasSurveillanceCamera: [""],
         hasSecurityLock: [""],
         homePhotos: [""],
-        accptFormControl: ["", Validators.required],
-        chkAcceptCorrectInfo: ["", Validators.required],
         sign: ["", Validators.required],
       }),
     });
+
+    component.signed = true; // or false based on your test
+    component.upload = true;
 
     fixture.detectChanges();
   });
@@ -307,5 +318,204 @@ describe("MrhSubscriptionFormsSummaryComponent", () => {
         expect(labelElement.nativeElement.textContent).toBe("phone_no");
       });
     });
+
+    it("should emit EditEvent with the correct value when handleEdition is called", () => {
+      // Spy on the EditEvent emitter
+      spyOn(component.EditEvent, "emit");
+
+      // Call handleEdition with a test value
+      const testValue = 1;
+      component.handleEdition(testValue);
+
+      // Check if EditEvent.emit was called with the correct value
+      expect(component.EditEvent.emit).toHaveBeenCalledWith(testValue);
+    });
+
+    it('should initialize signselection with "1"', () => {
+      expect(component.signselection).toBe("1");
+    });
+
+    it("should update signselection when onChange is called", () => {
+      const newValue = { value: "2" };
+      component.onChange(newValue);
+      expect(component.signselection).toBe(newValue.value);
+    });
+  });
+
+  it("should display translated labels for radio buttons", () => {
+    const radioButtons = fixture.debugElement.queryAll(By.css(".radio-option"));
+    expect(radioButtons[0].nativeElement.textContent.trim()).toBe("Signez ici");
+    expect(radioButtons[1].nativeElement.textContent.trim()).toBe(
+      "Téléchargez la signature",
+    );
+  });
+
+  it("should have the first radio button checked by default", () => {
+    const radioButton = fixture.debugElement.query(
+      By.css('mat-radio-button[value="1"] input'),
+    );
+    expect(radioButton.nativeElement.checked).toBeTrue();
+  });
+
+  it('should render signature container only if signselection is "1"', () => {
+    component.signselection = "1";
+
+    fixture.detectChanges();
+
+    const signatureContainer = fixture.debugElement.query(
+      By.css("#signature-container"),
+    );
+
+    const signaturePadElement = fixture.debugElement.query(
+      By.css("signature-pad"),
+    );
+    spyOn(component, "signPadDraw");
+    spyOn(component, "drawComplete");
+    const signaturePad = fixture.debugElement.query(By.css("signature-pad"));
+
+    signaturePad.triggerEventHandler("drawStart", null);
+    signaturePad.triggerEventHandler("drawEnd", null);
+    expect(component.drawComplete).toHaveBeenCalled();
+
+    expect(component.signPadDraw).toHaveBeenCalled();
+
+    expect(signatureContainer).toBeTruthy();
+    expect(signaturePadElement).toBeTruthy();
+
+    component.signselection = "0";
+
+    fixture.detectChanges();
+    const signatureNotContainer = fixture.debugElement.query(
+      By.css("#signature-container"),
+    );
+    expect(signatureNotContainer).toBeFalsy();
+  });
+
+  it("should call signPadDraw and set sign to true", () => {
+    component.signPadDraw();
+    expect(component.signed).toBeTrue();
+  });
+
+  it("should call drawComplete and set signValue and isAccepted", () => {
+    spyOn(component.signaturePad, "toDataURL").and.returnValue(
+      "data:image/png;base64,someFakeImageData",
+    );
+    component.drawComplete();
+
+    expect(component.signValue).toBe("data:image/png;base64,someFakeImageData");
+    expect(component.isAccepted).toBeFalse();
+  });
+
+  it("should call btnClearSign and clear the signature pad", () => {
+    spyOn(component.signaturePad, "clear").and.callThrough();
+    component.btnClearSign();
+
+    expect(component.signed).toBeFalse();
+    expect(component.isAccepted).toBeFalse();
+    expect(component.signaturePad.clear).toHaveBeenCalled();
+  });
+
+  it("should render clear button", () => {
+    const clearButton = fixture.debugElement.query(By.css("#btn-clear"));
+    // const clearButton = fixture.debugElement.query(By.css('#btn-clear')).nativeElement;
+    expect(clearButton.nativeElement.textContent.trim()).toBe("Reprendre");
+    expect(clearButton).toBeTruthy();
+  });
+
+  it("should call btnClearSign when the clear button is clicked", () => {
+    spyOn(component, "btnClearSign");
+
+    const clearButton = fixture.debugElement.query(By.css("#btn-clear"));
+    clearButton.triggerEventHandler("click", null);
+
+    expect(component.btnClearSign).toHaveBeenCalled();
+  });
+
+  it('should display the upload section only if signselection is "2"', () => {
+    component.signselection = "2";
+    fixture.detectChanges();
+    const uploadDiv = fixture.debugElement.query(By.css("#uploadContainer"));
+    expect(uploadDiv).toBeTruthy();
+
+    component.signselection = "1";
+    fixture.detectChanges();
+    expect(fixture.debugElement.query(By.css("#uploadContainer"))).toBeFalsy();
+  });
+
+  it("should display translated text for the mat-label", () => {
+    component.signselection = "2";
+    fixture.detectChanges();
+
+    const matLabel = fixture.debugElement.query(
+      By.css("mat-label[for='uploadSgn']"),
+    ).nativeElement;
+    expect(matLabel.textContent.trim()).toBe("Télécharger le signe");
+  });
+
+  it("should call signuploadChange when file input changes", () => {
+    component.signselection = "2";
+    fixture.detectChanges();
+
+    spyOn(component, "signuploadChange");
+    const fileInput = fixture.debugElement.query(
+      By.css("#fileControlInput"),
+    ).nativeElement;
+
+    // Create a mock event with a file
+    const file = new File(["dummy content"], "test.jpg", {
+      type: "image/jpeg",
+    });
+
+    // Use Object.defineProperty to set the 'files' property on the event
+    const event = new Event("change");
+    Object.defineProperty(event, "target", {
+      value: { files: [file] },
+      writable: false,
+    });
+
+    // Dispatch the event
+    fileInput.dispatchEvent(event);
+    fixture.detectChanges();
+
+    // Check if signuploadChange was called with the correct event
+    expect(component.signuploadChange).toHaveBeenCalledWith(event);
+  });
+
+  it("should call uploadFile and update idfile, signfilename, and upload", () => {
+    // Create a mock event
+    const file = new File(["sample"], "sample.jpg", { type: "image/jpeg" });
+    const mockEvent = { target: { files: [file] } } as unknown as Event;
+
+    // Call signuploadChange with the mock event
+    component.signuploadChange(mockEvent);
+
+    // Assertions
+    expect(component.idfile).toEqual({
+      name: "sample.jpg",
+      content: "",
+      doctype: 4,
+    });
+    expect(component.signfilename).toBe("sample.jpg");
+    expect(component.upload).toBeTrue();
+  });
+
+  it("should disable the Next button if form is invalid", () => {
+    component.subscriptionSteperForms
+      .get("mrhSubscriptionFormsSummary")
+      ?.setErrors({ required: true });
+    fixture.detectChanges();
+
+    const nextButton = fixture.debugElement.query(
+      By.css(".btn-next"),
+    ).nativeElement;
+    expect(nextButton.disabled).toBeTrue();
+  });
+
+  it('should display the "Previous" button and be enabled', () => {
+    const prevButton = fixture.debugElement.query(
+      By.css("button[matStepperPrevious]"),
+    );
+    expect(prevButton).toBeTruthy(); // Button exists
+    expect(prevButton.nativeElement.disabled).toBeFalse(); // Button is enabled
   });
 });

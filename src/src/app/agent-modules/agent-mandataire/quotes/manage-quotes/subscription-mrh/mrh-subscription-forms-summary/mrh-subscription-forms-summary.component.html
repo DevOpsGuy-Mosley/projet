@@ -204,13 +204,6 @@
 
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "part_type" | translate }}</mat-label>
-            <input class="color" matInput formControlName="partNo" />
-          </mat-form-field>
-        </div>
-
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
             <mat-label>{{ "iddocumentNameRecto" | translate }}</mat-label>
             <input class="color" matInput formControlName="rectoPart" />
           </mat-form-field>
@@ -239,12 +232,6 @@
             </button>
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <div class="row m-0 flex-fill" style="background-color: transparent">
-          <mat-form-field class="col-lg-12" appearance="fill">
-            <mat-label>{{ "contbn_date" | translate }}</mat-label>
-            <input class="color" matInput formControlName="effectiveDate" />
-          </mat-form-field>
-        </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <mat-form-field class="col-lg-12" appearance="fill">
             <mat-label>{{ "presence_of_bay_windows" | translate }}</mat-label>
@@ -312,7 +299,7 @@
       </mat-expansion-panel>
     </mat-accordion>
 
-    <!-- <hr class="accordion" />
+    <hr class="accordion" />
 
     <div class="row m-0 flex-fill labelone">
       <label>{{ "ur_sign" | translate }}</label>
@@ -332,12 +319,15 @@
           {{ "upload_sign" | translate }}
         </mat-radio-button>
       </mat-radio-group>
-    </div> -->
+    </div>
 
-    <!-- <div
+    <div
+      id="signature-container"
       class="column-gap-4 row signature-container m-0 flex-fill"
       *ngIf="this.signselection === '1'">
-      <div class="col-sm-2 col-md-3 col-lg-4 signature-content">
+      <div
+        id="signature-content"
+        class="col-sm-2 col-md-3 col-lg-4 signature-content">
         <signature-pad
           (drawStart)="signPadDraw()"
           #signature
@@ -355,14 +345,15 @@
           {{ "clear" | translate }}
         </button>
       </div>
-    </div> -->
+    </div>
 
-    <!-- <div
+    <div
+      id="uploadContainer"
       style="margin-left: 1em; margin-top: 2em"
       *ngIf="this.signselection === '2'">
       <div class="row m-0 flex-fill" style="background-color: transparent">
         <mat-form-field class="col-lg-3" appearance="fill">
-          <mat-label> {{ "upload_sgn" | translate }}</mat-label>
+          <mat-label for="uploadSgn"> {{ "upload_sgn" | translate }}</mat-label>
           <mat-toolbar>
             <input matInput [value]="this.signfilename" readonly name="File" />
             <img src="assets/images/upload.svg" />
@@ -372,56 +363,29 @@
             accept=".jng, .jpeg, .jpg, .pdf"
             #uploadControl
             id="fileControlInput"
+            class="fileControlInput"
             (change)="signuploadChange($event)" />
         </mat-form-field>
       </div>
-    </div> -->
+    </div>
 
-    <!-- <div
-      class="checkbox"
-      style="margin-left: 1em; margin-top: 2em"
-      *ngIf="signed || upload">
-      <section class="row m-0 flex-fill" style="background-color: transparent">
-        <mat-checkbox
-          class="mat-checkbox col-md-3"
-          #checkacceptInfo
-          formControlName="chkAcceptCorrectInfo"
-          (change)="chkAcceptCorrectInfo(checkacceptInfo)">
-          {{ "hv_prvd" | translate
-          }}<a (click)="linkCorrectInfo()"
-            ><u class="terms"> {{ "correct_info" | translate }}</u></a
-          >
-        </mat-checkbox>
-      </section>
-      <div style="margin-top: 15px"></div>
-      <section class="row m-0 flex-fill" style="background-color: transparent">
-        <mat-checkbox
-          class="mat-checkbox col-md-3"
-          #checkaccept
-          formControlName="accptFormControl"
-          (change)="chkaccept(checkaccept)">
-          {{ "acpt_trms" | translate
-          }}<a (click)="linkTerms()"
-            ><u class="terms"> {{ "terms" | translate }}</u></a
-          >
-        </mat-checkbox>
-      </section>
-    </div> -->
-
-    <!-- <div class="row mt-4 gap-4 flex-fill justify-content-end gap-4">
+    <div class="row mt-4 gap-4 flex-fill justify-content-end gap-4">
       <button
         mat-flat-button
         matStepperPrevious
-        class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+        class="btn-previous order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
         matStepperNext
-        class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
-        [disabled]="subscriptionSteperForms?.get('formsSummary')?.invalid">
+        class="btn-next order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+        [disabled]="
+          subscriptionSteperForms?.get('mrhSubscriptionFormsSummary')?.invalid
+        "
+        (click)="onSubmited()">
         {{ "next" | translate }}
       </button>
-    </div> -->
+    </div>
   </div>
 </form>

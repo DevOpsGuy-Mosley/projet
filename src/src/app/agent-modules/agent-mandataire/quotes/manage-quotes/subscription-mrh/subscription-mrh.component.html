@@ -3,7 +3,10 @@
     class="quote-forms-container"
     id="subscription-mrh-steper-forms"
     [formGroup]="subscriptionSteperForms">
-    <mat-horizontal-stepper class="mat-horizontal-stepper">
+    <mat-horizontal-stepper
+      class="mat-horizontal-stepper"
+      [selectedIndex]="this.selectedIndex"
+      #stepper>
       <mat-step
         id="agent-info-forms"
         formGroupName="agentInfoForms"
@@ -40,9 +43,9 @@
           >{{ "main_insured_questionnaire" | translate }}</ng-template
         >
         <app-main-insured-questionnaire
-          [subscriptionSteperForms]="
-            subscriptionSteperForms
-          "></app-main-insured-questionnaire>
+          [subscriptionSteperForms]="subscriptionSteperForms"
+          (summaryPreloadEvent)="handleMrhSubscriptionFormsSummaryValue()">
+        </app-main-insured-questionnaire>
       </mat-step>
       <mat-step
         id="mrhSubscriptionFormsSummary"
@@ -56,8 +59,9 @@
           >{{ "sumary" | translate }}</ng-template
         >
         <app-mrh-subscription-forms-summary
-          [subscriptionSteperForms]="
-            subscriptionSteperForms
+          [subscriptionSteperForms]="subscriptionSteperForms"
+          (EditEvent)="
+            stepperIndexChange($event)
           "></app-mrh-subscription-forms-summary>
       </mat-step>
     </mat-horizontal-stepper>

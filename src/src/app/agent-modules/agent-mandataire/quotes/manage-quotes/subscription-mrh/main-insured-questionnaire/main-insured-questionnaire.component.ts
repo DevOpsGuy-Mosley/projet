@@ -1,6 +1,6 @@
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -10,6 +10,8 @@ import { FormGroup } from "@angular/forms";
 })
 export class MainInsuredQuestionnaireComponent implements OnInit {
   @Input() subscriptionSteperForms: FormGroup;
+
+  @Output() summaryPreloadEvent = new EventEmitter<boolean>();
 
   minCurrentDate: Date = new Date();
   labelSelectPhoto = "Sélectionnez les photos";
@@ -22,7 +24,7 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
     const field = this.subscriptionSteperForms
       ?.get("mainInsuredQuestionnaireForms")
       ?.get("effectiveDate");
-    // console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       return "form_date_warning";
     }
@@ -34,11 +36,15 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
     const tempfile: Files = uploadFile(event);
 
     this.idfile = tempfile;
-
+    this.labelSelectPhoto = tempfile.name;
     this.subscriptionSteperForms
       ?.get("mainInsuredQuestionnaireForms")
       ?.patchValue({
         homePhotos: this.idfile,
       });
+  }
+
+  onClickNext() {
+    this.summaryPreloadEvent.emit(true);
   }
 }

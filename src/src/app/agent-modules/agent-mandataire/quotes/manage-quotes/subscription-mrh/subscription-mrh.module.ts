@@ -23,6 +23,8 @@ import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MainInsuredQuestionnaireComponent } from "./main-insured-questionnaire/main-insured-questionnaire.component";
 import { MrhSubscriptionFormsSummaryComponent } from "./mrh-subscription-forms-summary/mrh-subscription-forms-summary.component";
 import { MatExpansionModule } from "@angular/material/expansion";
+import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
+import { MatCheckboxModule } from "@angular/material/checkbox";
 
 @NgModule({
   declarations: [
@@ -49,6 +51,8 @@ import { MatExpansionModule } from "@angular/material/expansion";
     MatNativeDateModule,
     MatToolbarModule,
     MatExpansionModule,
+    MatCheckboxModule,
+    AngularSignaturePadModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

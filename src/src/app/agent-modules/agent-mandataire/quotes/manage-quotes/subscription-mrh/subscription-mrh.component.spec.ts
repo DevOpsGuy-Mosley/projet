@@ -63,7 +63,6 @@ describe("SubscriptionMrhComponent", () => {
         backPart: ["", Validators.required],
       }),
       mainInsuredQuestionnaireForms: formBuilder.group({
-        effectiveDate: ["", Validators.required],
         presenceDayWindows: ["No", Validators.required],
         haspetsOrNonDomesticAnimals: ["No", Validators.required],
         hasGenerator: ["No", Validators.required],
@@ -94,9 +93,7 @@ describe("SubscriptionMrhComponent", () => {
         hasSurveillanceCamera: [""],
         hasSecurityLock: [""],
         homePhotos: [""],
-        accptFormControl: ["", Validators.required],
-        chkAcceptCorrectInfo: ["", Validators.required],
-        sign: ["", Validators.required],
+        sign: [""],
       }),
     });
 

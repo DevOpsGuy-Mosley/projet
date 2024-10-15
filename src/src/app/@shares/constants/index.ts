@@ -136,3 +136,36 @@ export const PARTS_NO = [
   { label: "8", value: 8 },
   { label: "9", value: 9 },
 ];
+
+export function handlePersonlTitle(value: string) {
+  const option: { [key: string]: string } = {
+    MISTER: "mstr",
+    MISSES: "miss",
+    MISS: "ms",
+  };
+
+  return option[value];
+}
+
+export function handleIdentitiesDocuments(value: string) {
+  const option: { [key: string]: string } = {
+    ID001: "identiy_card",
+    ID002: "identity_certificate",
+    ID005: "residence_permit",
+    ID006: "social_security_card",
+    ID007: "bank_identifier_BIC",
+    ID009: "DUNS_number",
+    ID008: "company_identification",
+    ID011: "National_supplier_ID",
+    ID012: "industrial_classification",
+    ID013: "nace",
+    ID010: "National_tax_ID",
+    ID014: "legal_identity_ID",
+    ID015: "International_maritime_organization",
+    ID097: "International_maritime_organization",
+    ID098: "Other",
+    ID099: "No_information",
+  };
+
+  return option[value];
+}

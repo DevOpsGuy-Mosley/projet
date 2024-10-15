@@ -82,7 +82,6 @@ describe("MainInsuredQuestionnaireComponent", () => {
 
     component.subscriptionSteperForms = formBuilder.group({
       mainInsuredQuestionnaireForms: formBuilder.group({
-        effectiveDate: ["", Validators.required],
         presenceDayWindows: ["No", Validators.required],
         haspetsOrNonDomesticAnimals: ["No", Validators.required],
         hasGenerator: ["No", Validators.required],
@@ -109,54 +108,6 @@ describe("MainInsuredQuestionnaireComponent", () => {
       expect(
         component.subscriptionSteperForms.get("mainInsuredQuestionnaireForms"),
       ).toBeTruthy();
-    });
-
-    describe("should effective date control", () => {
-      it("should initialize  effective date controls and it  as valid if required and not selected", () => {
-        const formGroup = component.subscriptionSteperForms.get(
-          "mainInsuredQuestionnaireForms",
-        );
-        const titleControl = formGroup?.get("effectiveDate");
-
-        const labelElement = fixture.debugElement.query(
-          By.css("mat-label[for=effectiveDateLabel]"),
-        );
-        titleControl?.setValue("");
-
-        expect(titleControl).toBeTruthy(); // Form control exists
-        expect(titleControl?.valid).toBeFalse(); // Initially invalid due to required validator
-        expect(labelElement.nativeElement.textContent.trim()).toBe(
-          "Date d'effet",
-        );
-        expect(titleControl?.valid).toBeFalse(); // Should be invalid initially
-      });
-
-      it("should open effective  date datepicker when input is clicked", () => {
-        const inputElement = fixture.debugElement.query(
-          By.css("input[formControlName=effectiveDate"),
-        ).nativeElement;
-        const datepickerElement = fixture.debugElement.query(
-          By.css("mat-datepicker[id='effectiveDate']"),
-        ).componentInstance;
-
-        const formGroup = component.subscriptionSteperForms.get(
-          "insuredInformationForms",
-        );
-        const effectiveDateControl = formGroup?.get("effectiveDate");
-
-        // Spy on the open method of the datepicker
-        spyOn(datepickerElement, "open").and.callThrough();
-
-        // Simulate click event
-        inputElement.click();
-        effectiveDateControl?.setValue("");
-        effectiveDateControl?.markAsTouched();
-        effectiveDateControl?.markAsDirty();
-        fixture.detectChanges();
-
-        // Verify if datepicker's open method is called
-        expect(datepickerElement.open).toHaveBeenCalled();
-      });
     });
 
     describe("should presence of bay windows control", () => {
