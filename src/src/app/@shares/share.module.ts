@@ -68,6 +68,7 @@ import { PaymentRetrocommissionViewComponent } from "./components/payment-retroc
 import { PaymentfailedComponent } from "./components/paymentfailed/paymentfailed.component";
 import { SouscriptionMotorsCorrectInfosComponent } from "./components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { TablesComponent } from "./components/tables/tables.component";
+import { SubscriptionPaymentFormsComponent } from "./components/subscription-payment-forms/subscription-payment-forms.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -154,6 +155,7 @@ const COMPONENTS_MODULES = [
   TablesComponent,
   CardsComponent,
   DialogComponent,
+  SubscriptionPaymentFormsComponent,
 ];
 
 @NgModule({

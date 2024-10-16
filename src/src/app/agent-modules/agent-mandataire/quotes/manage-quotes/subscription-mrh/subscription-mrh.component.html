@@ -64,6 +64,18 @@
             stepperIndexChange($event)
           "></app-mrh-subscription-forms-summary>
       </mat-step>
+
+      <mat-step
+        id="paymentForms"
+        formGroupName="paymentForms"
+        [stepControl]="subscriptionSteperForms.get('paymentForms')!">
+        <ng-template matStepLabel data-testId="paymentForms-label-text">
+          {{ "payment" | translate }}
+        </ng-template>
+        <app-subscription-payment-forms
+          [subscriptionSteperForms]="subscriptionSteperForms">
+        </app-subscription-payment-forms>
+      </mat-step>
     </mat-horizontal-stepper>
   </form>
 </div>

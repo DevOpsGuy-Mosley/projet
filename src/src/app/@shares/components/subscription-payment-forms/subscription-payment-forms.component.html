@@ -1,0 +1,180 @@
+<form id="subscriptionPaiement" [formGroup]="subscriptionSteperForms">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h5 data-testId="paymentHeader" class="header2">
+      {{ "payment_summary" | translate }}
+    </h5>
+  </div>
+
+  <div
+    class="row m-0 flex-fill"
+    style="background-color: transparent"
+    formGroupName="paymentForms">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="productName">{{ "pdt_name" | translate }}</mat-label>
+      <input
+        class="color"
+        matInput
+        readonly
+        formControlName="productName"
+        readonly />
+      <mat-error data-testId="productName-validation" *ngIf="productNameErrors">
+        {{ productNameErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="amount">{{ "amt" | translate }}</mat-label>
+      <input
+        class="color"
+        ThousandsSeparatorModule
+        readonly
+        matInput
+        formControlName="amount" />
+      <mat-error data-testId="amount-validation" *ngIf="amountErrors">
+        {{ amountErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="operatorFee">{{ "oprte_fee" | translate }}</mat-label>
+      <input
+        class="color"
+        readonly
+        ThousandsSeparatorModule
+        matInput
+        formControlName="operatorFee" />
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="totalAmount">{{ "tot_pay_amt" | translate }}</mat-label>
+      <input
+        class="color"
+        readonly
+        appThousandsSeparator
+        matInput
+        formControlName="totalAmount" />
+      <mat-error data-testId="totalAmount-validation" *ngIf="totalAmountErrors">
+        {{ totalAmountErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h5 data-testId="payment-details" class="header2">
+      {{ "pymnt_dtls" | translate }}
+    </h5>
+  </div>
+
+  <div
+    class="row m-0 flex-fill"
+    style="background-color: transparent"
+    formGroupName="paymentForms">
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      style="margin-top: 1em">
+      <mat-label for="agencyCode">{{ "agncy_cde" | translate }}</mat-label>
+      <input
+        matInput
+        readonly
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="agencyCode" />
+      <mat-error data-testId="agencyCode-validation" *ngIf="agencyCodeErrors">
+        {{ agencyCodeErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      style="margin-top: 1em">
+      <mat-label for="datePaymnt">{{ "dt_o_pymnt" | translate }}</mat-label>
+      <input
+        (click)="pickerdob.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        matInput
+        [matDatepicker]="pickerdob"
+        formControlName="datePaymnt"
+        [min]="minDate" />
+
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      </mat-datepicker-toggle>
+      <mat-datepicker data-testId="datePaymnt" #pickerdob></mat-datepicker>
+      <mat-error data-testId="datePaymnt-validation" *ngIf="datePaymntErrors">
+        {{ datePaymntErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      style="margin-top: 1em">
+      <mat-label for="paymentMethod">{{ "typ_o_pymnt" | translate }}</mat-label>
+
+      <mat-datepicker-toggle matSuffix [for]="dropdown">
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-datepicker #dropdown></mat-datepicker>
+
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="paymentMethod">
+        <mat-option
+          [value]="paymentMothod.value"
+          *ngFor="
+            let paymentMothod of paymentmethods;
+            trackBy: paymentMethodeTrackBy
+          ">
+          {{ paymentMothod.label | translate }}
+        </mat-option>
+      </mat-select>
+      <mat-error
+        data-testId="paymentMethod-validation"
+        *ngIf="paymentMethodErrors">
+        {{ paymentMethodErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      style="margin-top: 1em">
+      <mat-label for="phnPhoneNo">{{ "phone_no" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        maxlength="10"
+        minlength="10"
+        formControlName="phnPhoneNo" />
+      <mat-error data-testId="phnPhoneNo-validation" *ngIf="phnPhoneNoErrors">
+        {{ phnPhoneNoErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row mt-3 m-0 gap-4 flex-fill justify-content-end">
+    <button
+      id="matStepperPrevious"
+      mat-flat-button
+      matStepperPrevious
+      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      class="save-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      (click)="handleSaveSubmited()"
+      [class.spinner]="isSubmitedLoading"
+      [disabled]="
+        subscriptionSteperForms?.get('paymentForms')?.invalid ||
+        isSubmitedLoading
+      ">
+      {{ "save" | translate }}
+    </button>
+  </div>
+</form>

@@ -168,25 +168,25 @@ export class SubscriptionMrhComponent implements OnInit {
         sign: ["", Validators.required],
       }),
 
-      // paySummaryForms: this.fb.group({
-      //   productName: ["", Validators.required],
-      //   amount: ["", [Validators.required]],
-      //   operatorFee: [""],
-      //   totalAmount: ["", [Validators.required]],
-      //   agencyCode: ["", Validators.required],
-      //   reciptId: [""],
-      //   datePaymnt: ["", Validators.required],
-      //   paymentMethod: ["", Validators.required],
-      //   phnPhoneNo: [
-      //     "",
-      //     [
-      //       Validators.required,
-      //       Validators.pattern("^[0-9]*$"),
-      //       Validators.minLength(10),
-      //       Validators.maxLength(10),
-      //     ],
-      //   ],
-      // }),
+      paymentForms: this.fb.group({
+        productName: ["", Validators.required],
+        amount: ["", [Validators.required]],
+        operatorFee: [""],
+        totalAmount: ["", [Validators.required]],
+        agencyCode: ["", Validators.required],
+        reciptId: [""],
+        datePaymnt: ["", Validators.required],
+        paymentMethod: ["", Validators.required],
+        phnPhoneNo: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+      }),
     });
   }
 }
