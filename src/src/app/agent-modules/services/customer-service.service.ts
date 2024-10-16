@@ -11,6 +11,7 @@ import {
   CustomerUpdateDTO,
   CustomerReq,
   CustomerResp,
+  CustomerDetailsByIdDiapazonResp,
 } from "../models/CustomerDS";
 import { BehaviorSubject, Observable, map, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
@@ -105,6 +106,16 @@ export class CustomerServiceService {
         params,
       )
       .pipe(map((responses) => responses));
+  }
+
+  getCustomerDetailsByIdDiapazon(params: { diapazonId: string }) {
+    const option = new HttpParams().set("diapazonId", params.diapazonId);
+    return this.apiService
+      ._get<CustomerDetailsByIdDiapazonResp>(
+        `${this.customerEndpoint}/GetCustomerDetailsByIdDiapazon`,
+        option,
+      )
+      .pipe(map((response) => response));
   }
 
   setDob(data: string) {

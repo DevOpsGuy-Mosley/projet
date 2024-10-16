@@ -1,10 +1,11 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { getDateFormatString } from "&app/@core/utils/format-date";
+import { UserModule } from "&app/@shares";
 import {
-  dateFormatSlashTodash,
-  getDateFormatString,
-} from "&app/@core/utils/format-date";
-import { CustomerById, UserModule } from "&app/@shares";
+  CustomerDetailsByIdDiapazonData,
+  CustomerDetailsByIdDiapazonResp,
+} from "&app/agent-modules/models";
 import {
   Customer,
   CustomerDetails,
@@ -38,7 +39,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   };
   getDateFormatString = getDateFormatString;
 
-  customerDetails: CustomerById;
+  customerDetailsByIdDiapazonData: CustomerDetailsByIdDiapazonData;
 
   constructor(
     private CustomerService: CustomerServiceService,
@@ -56,8 +57,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getCustomerDetails();
-
+    this.getCustomerDetailsByIdDiapazon();
     this.idDiapazon = this.CustomerService.getId();
     this.customerlist = this.CustomerService.getCustomerList();
     this.currentUser = this.userService.getUserInfos();
@@ -66,51 +66,47 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this._adapter.setLocale(this._locale);
   }
 
-  getCustomerDetails() {
-    const customerId = { customerId: this.customerData?.data?.user?.id };
-    this.CustomerService.getCustomerDetails(customerId).subscribe(
-      (customerResponse) => {
-        this.customerDetails = customerResponse.customerdetails;
+  getCustomerDetailsByIdDiapazon() {
+    const idDiapazon = { diapazonId: this.customerData?.data.idDiapazon };
+    this.CustomerService.getCustomerDetailsByIdDiapazon(idDiapazon).subscribe(
+      (customerByIdDiapazon: CustomerDetailsByIdDiapazonResp) => {
+        this.customerDetailsByIdDiapazonData = customerByIdDiapazon.data;
         this.handleInitialeValue();
       },
     );
   }
 
   handleInitialeValue() {
-    const formatToStandartDateValue = dateFormatSlashTodash(
-      this.customerData?.data?.birthdate,
-      this.datepipe,
-    );
-
     const matrimonialstatus =
-      this.customerData?.data?.matrimonialstatus === "Célibataire"
+      this.customerDetailsByIdDiapazonData.matrimonialstatus === "Célibataire"
         ? "Single"
-        : this.customerData?.data?.matrimonialstatus === "Marié(e)"
+        : this.customerDetailsByIdDiapazonData.matrimonialstatus === "Marié(e)"
         ? "Married"
-        : this.customerData?.data?.matrimonialstatus === "Divorcé(e)"
+        : this.customerDetailsByIdDiapazonData.matrimonialstatus ===
+          "Divorcé(e)"
         ? "Divorced"
-        : this.customerData?.data?.matrimonialstatus;
+        : this.customerDetailsByIdDiapazonData.matrimonialstatus;
 
     this.viewCustomerForm.patchValue({
-      firstname: this.customerDetails?.firstName ?? "",
-      lastname: this.customerDetails?.lastName ?? "",
-      birthdate: formatToStandartDateValue ?? "",
-      birthplace: this.customerData?.data?.birthplace ?? "",
-      phone: this.customerData?.data?.phone ?? "",
-      email: this.customerData?.data?.email ?? "",
+      firstname: this.customerDetailsByIdDiapazonData?.firstname ?? "",
+      lastname: this.customerDetailsByIdDiapazonData?.lastname ?? "",
+      birthdate: this.customerDetailsByIdDiapazonData.birthdate ?? "",
+      birthplace: this.customerDetailsByIdDiapazonData?.birthplace ?? "",
+      phone: this.customerDetailsByIdDiapazonData?.phone ?? "",
+      email: this.customerDetailsByIdDiapazonData?.email ?? "",
       matrimonialstatus: matrimonialstatus,
-      idCardType: this.customerData?.data?.idCardType ?? "",
-      idNumber: this.customerData?.data?.idNumber ?? "",
-      gender: this.customerData?.data?.gender ?? "",
+      idCardType: this.customerDetailsByIdDiapazonData?.idCardType ?? "",
+      idNumber: this.customerDetailsByIdDiapazonData?.idNumber ?? "",
+      gender: this.customerDetailsByIdDiapazonData?.gender ?? "",
       agentCode: this.currentUser?.codedp,
       address: this.customerData?.data?.address ?? "",
       postalAddress: this.customerData?.data?.postalAddress ?? "",
-      accountNumber: this.customerData?.data?.accountNumber ?? "",
+      accountNumber: this.customerDetailsByIdDiapazonData?.accountNumber ?? "",
       profession: this.customerData?.data?.profession ?? "",
       employer: this.customerData?.data?.employer ?? "",
       rib: this.customerData?.data?.rib ?? "",
-      diapazonId: this.customerData?.data?.idDiapazon,
-      idDiapazon: this.customerData?.data?.idDiapazon,
+      diapazonId: this.customerDetailsByIdDiapazonData?.idDiapazon,
+      idDiapazon: this.customerDetailsByIdDiapazonData?.idDiapazon,
     });
   }
 

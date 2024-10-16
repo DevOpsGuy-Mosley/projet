@@ -69,3 +69,36 @@ export interface CustomerUpdateDTO {
     rib: string;
   };
 }
+
+export interface CustomerDetailsByIdDiapazonResp {
+  status: boolean;
+  message: string;
+  error: Errors;
+  data: CustomerDetailsByIdDiapazonData;
+}
+
+export interface CustomerDetailsByIdDiapazonData {
+  birthdate: string;
+  email: string;
+  accountNumber: string;
+  firstname: string;
+  gender: string;
+  idDiapazon: string;
+  lastname: string;
+  phone: string;
+  birthplace: string;
+  matrimonialstatus: string;
+  idCardType: string;
+  idNumber: string;
+  user: CustomerDetailsUser;
+}
+
+export interface CustomerDetailsUser {
+  active: true;
+  creation: string;
+  id: number;
+  lastUpdate: string;
+  password: string;
+  roles: string;
+  username: string;
+}

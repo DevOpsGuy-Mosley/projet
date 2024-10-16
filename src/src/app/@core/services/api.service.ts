@@ -17,7 +17,7 @@ export class ApiService {
     params?: HttpParams,
     reqOpts?: { params: HttpParams },
     url?: string,
-  ) {
+  ): Observable<T> {
     if (!reqOpts) {
       reqOpts = {
         params: new HttpParams(),
