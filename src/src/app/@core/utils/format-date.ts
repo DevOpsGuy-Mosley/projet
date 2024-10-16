@@ -43,7 +43,8 @@ export function dateFormatSlashTodash(dataValue: string, datepipe: DatePipe) {
     const [part1, part2, part3] = parts;
     if (part1.length === 4) {
       // ISO format: YYYY-MM-DD
-      return datepipe.transform(dataValue, "yyyy-MM-dd");
+      formattedDate = datepipe.transform(dataValue, "yyyy-MM-dd");
+      return formattedDate;
     }
 
     formattedDate = `${part3}-${part2}-${part1}`;

@@ -1,3 +1,4 @@
+import { dateFormatSlashTodash } from "&app/@core/utils/format-date";
 import { Agent } from "&app/@shares/models";
 import {
   Customer,
@@ -119,8 +120,11 @@ export class CustomerTransferComponent implements OnInit {
     const formValues = this.customerTransferForm.value;
     const agentCode = formValues.agentFormName?.codedp;
     this.isSubmitedLoading = true;
-    const birthdate =
-      this.datepipe.transform(this.customer.data.birthdate, "yyyy-MM-dd") || "";
+
+    const birthdate = dateFormatSlashTodash(
+      this.customer?.data?.birthdate,
+      this.datepipe,
+    );
 
     const data: TransfertCustomerDTO = {
       customerId: this.customer.data.user.id,
