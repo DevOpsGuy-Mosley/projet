@@ -19,13 +19,11 @@ export class ProductBrochureComponent {
     productName: "",
     ProductCode: "",
   };
-
   pathProducts = PATH_PRODUCT;
   constructor(
     private brochureShareServiceService: BrochureShareServiceService,
     private _dialogService: DialogService,
   ) {}
-
   onShare(name: string, code: string) {
     this.productShare.productName = name;
     this.productShare.ProductCode = code;

@@ -9,6 +9,7 @@ import { ProductBrochureViewAzprotectaComponent } from "./product-brochure-view-
 import { ProductBrochureViewAzretraiteComponent } from "./product-brochure-view-azretraite/product-brochure-view-azretraite.component";
 import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-azsolidas/product-brochure-view-azsolidas.component";
 import { ProductBrochureViewVoyageComponent } from "./product-brochure-view-voyage/product-brochure-view-voyage.component";
+import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh/product-brochure-view-mrh.component";
 
 const routes: Routes = [
   {
@@ -43,6 +44,10 @@ const routes: Routes = [
       {
         path: "product-brochure-view-voyage",
         component: ProductBrochureViewVoyageComponent,
+      },
+      {
+        path: "product-brochure-view-mrh",
+        component: ProductBrochureViewMrhComponent,
       },
     ],
   },

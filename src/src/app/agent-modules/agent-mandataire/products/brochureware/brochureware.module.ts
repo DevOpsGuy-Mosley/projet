@@ -1,17 +1,11 @@
 import { NgModule } from "@angular/core";
 import { CommonModule, CurrencyPipe } from "@angular/common";
-
 import { ChartModule } from "primeng/chart";
-
 import { DropdownModule } from "primeng/dropdown";
-
 import { MatExpansionModule } from "@angular/material/expansion";
 import { TableModule } from "primeng/table";
-
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-
 import { HttpClient, HttpClientModule } from "@angular/common/http";
-
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpLoaderFactory } from "&app/app.module";
@@ -29,6 +23,7 @@ import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-a
 import { ProductBrochureViewVoyageComponent } from "./product-brochure-view-voyage/product-brochure-view-voyage.component";
 import { MatTableModule } from "@angular/material/table";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh/product-brochure-view-mrh.component";
 
 @NgModule({
   declarations: [
@@ -41,6 +36,7 @@ import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
     ProductBrochureViewAzautoComponent,
     ProductBrochureViewAzsolidasPopuponeComponent,
     ProductBrochureViewVoyageComponent,
+    ProductBrochureViewMrhComponent,
   ],
 
   imports: [

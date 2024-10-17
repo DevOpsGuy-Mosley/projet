@@ -58,6 +58,7 @@ describe("ProductBrochureComponent", () => {
       auto_subtitle: "Nous vous assurons à chaque kilomètre !",
       protecta_subtitle: "Anticiper et vivre en paix",
       voyage_subtitle: "Voyagez , rassuré SanlamAllianz s'occupe de tout",
+      assurance_mrh_subtitle: "Sécurisez votre maison et vos biens",
     });
 
     translateService.use("fr");
@@ -378,6 +379,52 @@ describe("ProductBrochureComponent", () => {
       ).nativeElement;
       expect(subtitleElement.textContent.trim()).toBe(
         "Voyagez , rassuré SanlamAllianz s'occupe de tout",
+      );
+    });
+
+    it("should display travel insurance  view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-voyage-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display travel insurance button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-voyage-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
+  });
+
+  describe("Assurance MRH card view testing ", () => {
+    it("should have travel insurance the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#assurance-mrh-img"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/assurance-mrh-image002.jpg",
+      );
+    });
+
+    it("should have travel insurance the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-mrh-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent.trim()).toBe("Multirisque Habitation");
+    });
+
+    it("should display travel insurance subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-mrh-subtitle"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "Sécurisez votre maison et vos biens",
       );
     });
 
