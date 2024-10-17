@@ -1428,6 +1428,7 @@
   "part_type_warning_message": "Veuillez sélectionner le type de pièce",
   "part_no_warning_message": "Veuillez saisir numéro de pièce",
   "presence_of_bay_windows": "Présence de baies vitrées?",
+  "question_warning_message": "Veuillez repondre à cette question",
   "presence_pets_or_non_domestic_animals": "Présence d'animaux de compagnies ou non domestiques?",
   "presence_of_generator": "Présence d'un groupe électrogène?",
   "presence_alarm_system_subscription_alarm_service": "Présence d'un système d'alarme ou abonnement à un service d'alarme?",

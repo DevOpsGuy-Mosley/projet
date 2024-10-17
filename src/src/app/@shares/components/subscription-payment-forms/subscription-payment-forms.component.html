@@ -11,12 +11,7 @@
     formGroupName="paymentForms">
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label for="productName">{{ "pdt_name" | translate }}</mat-label>
-      <input
-        class="color"
-        matInput
-        readonly
-        formControlName="productName"
-        readonly />
+      <input class="color" matInput formControlName="productName" />
       <mat-error data-testId="productName-validation" *ngIf="productNameErrors">
         {{ productNameErrors | translate }}
       </mat-error>
@@ -26,8 +21,7 @@
       <mat-label for="amount">{{ "amt" | translate }}</mat-label>
       <input
         class="color"
-        ThousandsSeparatorModule
-        readonly
+        appThousandsSeparator
         matInput
         formControlName="amount" />
       <mat-error data-testId="amount-validation" *ngIf="amountErrors">
@@ -37,19 +31,13 @@
 
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label for="operatorFee">{{ "oprte_fee" | translate }}</mat-label>
-      <input
-        class="color"
-        readonly
-        ThousandsSeparatorModule
-        matInput
-        formControlName="operatorFee" />
+      <input class="color" matInput formControlName="operatorFee" />
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label for="totalAmount">{{ "tot_pay_amt" | translate }}</mat-label>
       <input
         class="color"
-        readonly
         appThousandsSeparator
         matInput
         formControlName="totalAmount" />
@@ -76,7 +64,6 @@
       <mat-label for="agencyCode">{{ "agncy_cde" | translate }}</mat-label>
       <input
         matInput
-        readonly
         type="text"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="agencyCode" />
@@ -161,19 +148,17 @@
       id="matStepperPrevious"
       mat-flat-button
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="btn-previous order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
       type="submit"
-      class="save-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      data-testId="buttonSubmit"
+      class="btn-save order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="handleSaveSubmited()"
       [class.spinner]="isSubmitedLoading"
-      [disabled]="
-        subscriptionSteperForms?.get('paymentForms')?.invalid ||
-        isSubmitedLoading
-      ">
+      [disabled]="subscriptionSteperForms.invalid">
       {{ "save" | translate }}
     </button>
   </div>

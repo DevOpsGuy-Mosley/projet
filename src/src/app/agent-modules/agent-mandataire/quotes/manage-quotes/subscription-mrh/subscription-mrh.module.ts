@@ -25,8 +25,8 @@ import { MrhSubscriptionFormsSummaryComponent } from "./mrh-subscription-forms-s
 import { MatExpansionModule } from "@angular/material/expansion";
 import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { MatCheckboxModule } from "@angular/material/checkbox";
-import { MrhSubscriptionPaiementComponent } from "./mrh-subscription-paiement/mrh-subscription-paiement.component";
 import { SharedModule } from "../../../../../@shares/share.module";
+import { MatListModule } from "@angular/material/list";
 
 @NgModule({
   declarations: [
@@ -34,7 +34,6 @@ import { SharedModule } from "../../../../../@shares/share.module";
     MrhInsuredInformationComponent,
     MainInsuredQuestionnaireComponent,
     MrhSubscriptionFormsSummaryComponent,
-    MrhSubscriptionPaiementComponent,
   ],
   providers: [TranslationService, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
   imports: [
@@ -55,6 +54,7 @@ import { SharedModule } from "../../../../../@shares/share.module";
     MatToolbarModule,
     MatExpansionModule,
     MatCheckboxModule,
+    MatListModule,
     AngularSignaturePadModule,
     TranslateModule.forRoot({
       loader: {

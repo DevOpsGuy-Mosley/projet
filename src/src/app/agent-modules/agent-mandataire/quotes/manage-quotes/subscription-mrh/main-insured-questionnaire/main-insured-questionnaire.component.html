@@ -1,5 +1,5 @@
 <div
-  id="mainInsuredQuestionnaireForms"
+  data-testId="mainInsuredQuestionnaireForms"
   class="main-insured-questionnaire container-fluid my-4"
   [formGroup]="subscriptionSteperForms">
   <div
@@ -24,6 +24,11 @@
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
+      <mat-error
+        data-testId="presenceDayWindows-validation"
+        *ngIf="presenceDayWindowsErrors">
+        {{ presenceDayWindowsErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
@@ -44,6 +49,12 @@
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
+
+      <mat-error
+        data-testId="haspetsOrNonDomesticAnimals-validation"
+        *ngIf="haspetsOrNonDomesticAnimalsErrors">
+        {{ haspetsOrNonDomesticAnimalsErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
@@ -64,6 +75,12 @@
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
+
+      <mat-error
+        data-testId="hasGenerator-validation"
+        *ngIf="hasGeneratorErrors">
+        {{ hasGeneratorErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
@@ -88,6 +105,12 @@
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
+
+      <mat-error
+        data-testId="hasAlarmSystemOrSubscriptionsService-validation"
+        *ngIf="hasAlarmSystemOrSubscriptionsServiceErrors">
+        {{ hasAlarmSystemOrSubscriptionsServiceErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
@@ -108,6 +131,12 @@
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
+
+      <mat-error
+        data-testId="hasSurveillanceCamera-validation"
+        *ngIf="hasSurveillanceCameraErrors">
+        {{ hasSurveillanceCameraErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field class="col-sm-12 col-md-6 col-lg-6" appearance="fill">
@@ -128,6 +157,12 @@
       <mat-datepicker-toggle matSuffix>
         <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
       </mat-datepicker-toggle>
+
+      <mat-error
+        data-testId="hasSecurityLock-validation"
+        *ngIf="hasSecurityLockErrors">
+        {{ hasSecurityLockErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <div class="col-sm-12 col-md-12 col-lg-12">
@@ -138,8 +173,8 @@
         <mat-toolbar>
           <input
             [value]="labelSelectPhoto"
+            required
             matInput
-            multiple
             readonly
             name="uploadPhotos" />
           <img id="uploadPhotos" src="assets/images/upload.svg" />
@@ -148,9 +183,22 @@
           type="file"
           accept=".jng, .jpeg, .jpg, .pdf"
           #uploadVersoControl
+          required
+          multiple
+          id="fileControlInput"
           class="fileControlInput"
           (change)="onChange($event)" />
       </mat-form-field>
+      <mat-card
+        class="col-sm-12 col-md-4 col-lg-3"
+        *ngIf="uploadedFiles.length > 0">
+        <mat-list>
+          <mat-list-item *ngFor="let uploadedFile of uploadedFiles">
+            <mat-icon style="color: #017d8c" mat-list-icon>folder</mat-icon>
+            <div mat-line>{{ uploadedFile.name }}</div>
+          </mat-list-item>
+        </mat-list>
+      </mat-card>
     </div>
   </div>
 
@@ -165,6 +213,9 @@
       mat-flat-button
       matStepperNext
       (click)="onClickNext()"
+      [disabled]="
+        subscriptionSteperForms.get('mainInsuredQuestionnaireForms')?.invalid
+      "
       class="btn-next order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>

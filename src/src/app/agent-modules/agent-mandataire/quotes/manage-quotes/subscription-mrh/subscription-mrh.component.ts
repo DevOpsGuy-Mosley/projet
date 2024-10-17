@@ -105,6 +105,13 @@ export class SubscriptionMrhComponent implements OnInit {
     return tiletTranslate;
   }
 
+  handleSubmited() {
+    console.log(
+      "mrh subscription forms values",
+      this.subscriptionSteperForms.value,
+    );
+  }
+
   handlesubscriptionSteperFormsForms() {
     this.subscriptionSteperForms = this.fb.group({
       agentInfoForms: this.fb.group({
@@ -176,7 +183,7 @@ export class SubscriptionMrhComponent implements OnInit {
         agencyCode: ["", Validators.required],
         reciptId: [""],
         datePaymnt: ["", Validators.required],
-        paymentMethod: ["", Validators.required],
+        paymentMethod: ["MP001", Validators.required],
         phnPhoneNo: [
           "",
           [

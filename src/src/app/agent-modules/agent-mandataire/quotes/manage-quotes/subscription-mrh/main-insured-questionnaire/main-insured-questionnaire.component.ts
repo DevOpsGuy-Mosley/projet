@@ -1,4 +1,4 @@
-import { uploadFile } from "&app/@core/utils/upload-file";
+import { getFileType, isUploadFileMaxSize } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -16,32 +16,132 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
   minCurrentDate: Date = new Date();
   labelSelectPhoto = "Sélectionnez les photos";
   idfile: Files;
+
+  uploadedFiles: {
+    content: string;
+    doctype: number;
+    name: string;
+  }[] = [];
+
   constructor() {}
 
   ngOnInit(): void {}
 
-  get effectiveDateErrors() {
+  get presenceDayWindowsErrors() {
     const field = this.subscriptionSteperForms
       ?.get("mainInsuredQuestionnaireForms")
-      ?.get("effectiveDate");
+      ?.get("presenceDayWindows");
 
     if (field?.errors && (field.touched || field.dirty)) {
-      return "form_date_warning";
+      return "question_warning_message";
+    }
+
+    return;
+  }
+
+  get haspetsOrNonDomesticAnimalsErrors() {
+    const field = this.subscriptionSteperForms
+      ?.get("mainInsuredQuestionnaireForms")
+      ?.get("haspetsOrNonDomesticAnimals");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "question_warning_message";
+    }
+
+    return;
+  }
+
+  get hasGeneratorErrors() {
+    const field = this.subscriptionSteperForms
+      ?.get("mainInsuredQuestionnaireForms")
+      ?.get("hasGenerator");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "question_warning_message";
+    }
+
+    return;
+  }
+
+  get hasAlarmSystemOrSubscriptionsServiceErrors() {
+    const field = this.subscriptionSteperForms
+      ?.get("mainInsuredQuestionnaireForms")
+      ?.get("hasAlarmSystemOrSubscriptionsService");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "question_warning_message";
+    }
+
+    return;
+  }
+
+  get hasSurveillanceCameraErrors() {
+    const field = this.subscriptionSteperForms
+      ?.get("mainInsuredQuestionnaireForms")
+      ?.get("hasSurveillanceCamera");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "question_warning_message";
+    }
+
+    return;
+  }
+
+  get hasSecurityLockErrors() {
+    const field = this.subscriptionSteperForms
+      ?.get("mainInsuredQuestionnaireForms")
+      ?.get("hasSecurityLock");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "question_warning_message";
     }
 
     return;
   }
 
   onChange(event: Event) {
-    const tempfile: Files = uploadFile(event);
+    const tempfiles: Files = {
+      content: "",
+      doctype: 0,
+      name: "",
+    };
 
-    this.idfile = tempfile;
-    this.labelSelectPhoto = tempfile.name;
-    this.subscriptionSteperForms
-      ?.get("mainInsuredQuestionnaireForms")
-      ?.patchValue({
-        homePhotos: this.idfile,
-      });
+    const target = event.target as HTMLInputElement;
+
+    if (target?.files) {
+      for (let i = 0; i < target.files.length; i++) {
+        const file: File = (target.files as FileList)[i];
+        const reader = new FileReader();
+        const currentMaxSize = 5 * 1024 * 1024; // 10 MB
+
+        if (!isUploadFileMaxSize(file.size, currentMaxSize)) {
+          reader.readAsDataURL(file);
+
+          reader.onload = () => {
+            if (reader.result !== null) {
+              tempfiles.content = reader.result.toString() || "";
+            }
+          };
+
+          tempfiles.name = file.name as string;
+          tempfiles.doctype =
+            getFileType(
+              tempfiles?.name?.split(".")?.pop()?.toUpperCase() as string,
+            ) || 0;
+        } else {
+          alert("La taille du fichier ne doit pas dépasse  (5MB)");
+        }
+
+        this.uploadedFiles.push(tempfiles);
+      }
+      setTimeout(() => {
+        this.subscriptionSteperForms
+          ?.get("mainInsuredQuestionnaireForms")
+          ?.patchValue({
+            homePhotos: this.uploadedFiles,
+          });
+      }, 1000);
+    }
   }
 
   onClickNext() {

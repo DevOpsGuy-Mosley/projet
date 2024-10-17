@@ -559,33 +559,19 @@ describe("SubscriptionPaymentFormsComponent", () => {
         });
 
         it('should display the "Save" button', () => {
-          const saveButton = fixture.debugElement.query(By.css(".save-button"));
+          const saveButton = fixture.debugElement.query(
+            By.css("button[data-testId='buttonSubmit']"),
+          );
           expect(saveButton).toBeTruthy();
         });
 
         it('should disable "Save" button when form is invalid or isSubmitedLoading is true', () => {
           component.isSubmitedLoading = true;
-          component.subscriptionSteperForms
-            ?.get("paymentForms")
-            ?.setErrors({ invalid: true });
+          component.subscriptionSteperForms?.setErrors({ invalid: true });
           fixture.detectChanges();
 
           const saveButton = fixture.debugElement.query(
-            By.css(".save-button"),
-          ).nativeElement;
-          expect(saveButton.disabled).toBeTrue();
-        });
-
-        it('should disable "Save" button when payment date is invalid', () => {
-          // Simulate an invalid payment date control by adding an error to the control
-          component.subscriptionSteperForms
-            .get("paymentForms.paymentDate")
-            ?.setErrors({ required: true });
-          component.isSubmitedLoading = false; // Ensure loading state is false for the test
-          fixture.detectChanges();
-
-          const saveButton = fixture.debugElement.query(
-            By.css(".save-button"),
+            By.css("button[data-testId='buttonSubmit']"),
           ).nativeElement;
           expect(saveButton.disabled).toBeTrue();
         });

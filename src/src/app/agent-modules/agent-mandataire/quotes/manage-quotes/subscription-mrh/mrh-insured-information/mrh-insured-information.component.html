@@ -201,6 +201,7 @@
         <input
           matInput
           readonly
+          required
           name="iddocumentNameRecto"
           [value]="iddocRectofilename" />
         <img src="assets/images/upload.svg" />
@@ -211,6 +212,7 @@
         accept=".jng, .jpeg, .jpg, .pdf"
         #uploadRectoControl
         class="fileControlInput"
+        required
         (change)="onChange($event, 'recto')" />
     </mat-form-field>
 
@@ -223,6 +225,7 @@
           [value]="iddocVersofilename"
           matInput
           readonly
+          required
           name="iddocumentNameVerso" />
         <img src="assets/images/upload.svg" />
       </mat-toolbar>
@@ -231,6 +234,7 @@
         accept=".jng, .jpeg, .jpg, .pdf"
         #uploadVersoControl
         class="fileControlInput"
+        required
         (change)="onChange($event, 'verso')" />
     </mat-form-field>
   </div>
@@ -245,6 +249,9 @@
     <button
       mat-flat-button
       matStepperNext
+      [disabled]="
+        subscriptionSteperForms.get('insuredInformationForms')?.invalid
+      "
       class="btn-next order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>

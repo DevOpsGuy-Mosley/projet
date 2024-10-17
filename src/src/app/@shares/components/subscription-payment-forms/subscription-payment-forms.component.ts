@@ -1,5 +1,12 @@
 import { PAYMENT_METHODS } from "&app/@shares/constants";
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -9,7 +16,7 @@ import { FormGroup } from "@angular/forms";
 })
 export class SubscriptionPaymentFormsComponent implements OnInit {
   @Input() subscriptionSteperForms: FormGroup;
-
+  @Output() handleSubmited = new EventEmitter<boolean>();
   minDate = new Date();
 
   paymentmethods = PAYMENT_METHODS;
@@ -102,6 +109,14 @@ export class SubscriptionPaymentFormsComponent implements OnInit {
   }
 
   handleSaveSubmited() {
-    console.log("forms value", this.subscriptionSteperForms.value);
+    console.log(
+      " subscriptionSteperForms?.invalid",
+      this.subscriptionSteperForms.invalid,
+    );
+    console.log(
+      " subscriptionSteperForms?.invalid",
+      this.subscriptionSteperForms?.errors,
+    );
+    this.handleSubmited.emit(true);
   }
 }
