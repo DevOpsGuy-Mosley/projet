@@ -88,3 +88,11 @@ export function queryByCss<T>(
 export function testIdSelector(testId: string): string {
   return `[data-testid="${testId}"]`;
 }
+
+export function expectText<T>(
+  fixture: ComponentFixture<T>,
+  testId: string,
+  text: string,
+): void {
+  expect(getText(fixture, testId)).toBe(text);
+}

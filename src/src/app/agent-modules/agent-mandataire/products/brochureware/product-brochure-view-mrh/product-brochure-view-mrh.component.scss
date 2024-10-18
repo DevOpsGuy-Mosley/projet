@@ -1,0 +1,61 @@
+.brochure-view-mrh {
+  font-family: "AllianzNeo-Light";
+  .header-container {
+    .title {
+      font-weight: 600;
+    }
+    .image-container {
+      #product-mrh-image {
+        width: 100%;
+      }
+    }
+  }
+
+  .brochure-mrh-body {
+    .mat-accordion {
+      .mat-expansion-panel {
+        background-color: transparent;
+        .header {
+          .title {
+            font-size: 1.2em;
+            font-family: "AllianzNeo-Light";
+            font-weight: 600;
+          }
+        }
+        .label {
+          font-family: "AllianzNeo-Light";
+          ul {
+            list-style-type: none;
+          }
+          #basic-guarantees {
+            font-weight: 500;
+            font-size: 1.2em;
+          }
+          #building-owner {
+            margin-top: 10px;
+            font-weight: 500;
+            font-size: 1.2em;
+          }
+
+          #building-owner::before {
+            content: "⋄";
+            margin-right: 0.5em;
+            color: #017d8c;
+          }
+
+          ul #basic-guarantees::before {
+            content: "⋄";
+            margin-right: 0.5em;
+            color: #017d8c;
+          }
+          ul li::before {
+            content: "✓";
+            margin-right: 0.5em;
+            color: #017d8c;
+            font-size: 1.5em;
+          }
+        }
+      }
+    }
+  }
+}
