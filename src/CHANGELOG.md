@@ -24,10 +24,9 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.22.12](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.22.11...v1.22.12) (2024-11-11)
 
-
 ### Bug Fixes
 
-* **leads:** fixing z-index on lead button ([5377ab8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5377ab83b23e36ca50f58721639a6795d2729f79))
+- **leads:** fixing z-index on lead button ([5377ab8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5377ab83b23e36ca50f58721639a6795d2729f79))
 
 ### [1.22.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.40...v1.22.11) (2024-11-11)
 
@@ -37,56 +36,37 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.21.38](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.37...v1.21.38) (2024-11-11)
 
-
 ### Bug Fixes
 
-* **claim:** fixing build errors ([6bde7e7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6bde7e7111c5b269420910941d9b00dd45d7bd3b))
+- **claim:** fixing build errors ([6bde7e7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6bde7e7111c5b269420910941d9b00dd45d7bd3b))
 
 ### [1.21.37](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.36...v1.21.37) (2024-11-11)
 
 ### [1.21.36](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.35...v1.21.36) (2024-10-30)
 
-### [1.21.35](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.34...v1.21.35) (2024-10-30)
+### Features
 
-### [1.21.34](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.33...v1.21.34) (2024-10-30)
-
-### [1.21.33](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.32...v1.21.33) (2024-10-30)
-
-### [1.21.32](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.31...v1.21.32) (2024-10-29)
-
-
-### Bug Fixes
-
-* **lead:** fixing update leads anomalies ([8c8e90c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8c8e90c2c9aed12b04dc0cc3c527565970352d5e))
-
-### [1.21.31](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.30...v1.21.31) (2024-10-25)
-
-
-### Bug Fixes
-
-* **quote:** customer or lead selected for create quote ([9049c59](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9049c5939c00e66225ac7ae3ce3fab2bb5634243))
-
-### [1.21.30](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.29...v1.21.30) (2024-10-25)
-
-### [1.21.29](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.28...v1.21.29) (2024-10-23)
-
+- **mrh-brochure:** mrh brochure view implementation ([196d8ff](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/196d8ff8365f39cab3e9c81d07258076e10b99b6))
+- **mrh-subscription:** insure information implementation ([bcc75c6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bcc75c6564d6487b107706c499fc1b50705b36de))
+- **mrh-subscription:** mhr subscription implementation ([46cea2a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/46cea2a713afa5a4ba53be637957d19fb4fb95c8))
+- **mrh-subscription:** mrh main insured questionaire forms ([c5b5f07](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c5b5f07b47947dae72a79172b6aaf8fb64c70d9e))
+- **mrh-subscription:** mrh main insured questionaire forms ([258e5b8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/258e5b8c5135645489fdc7f1e7fbe41ecd7de78d))
+- **mrh-subscription:** mrh payment forms implementation ([f7ec11b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f7ec11b2f5d8b71d40bb8a49cf2449559ef4b5f5))
+- **mrh-subscription:** payment subscription implementation ([064d2ac](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/064d2ac70305d56dbdea975ecf805899976203ff))
+- **mrh-subscription:** subscription forms sommary ([35c3ccb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/35c3ccb40146553832c45a13aa61b74f396ae984))
+- **mrh:** mrh simulation forms implementation ([4e4052e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4e4052e3e814eedc455b9f644d12e7aac0077123))
+- **mrh:** mrh simulation forms implementation ([e2b778b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e2b778b9b0b9b2207e33b5f6c1e68f0247d42871))
+- **mrh:** quote mrh card view implementation ([d3ca29d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d3ca29d50a176ca13cda6c977718900bb815918f))
+- **product:** mrh brochure implementation ([72085ed](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/72085ed3a226cd232978d28f12caaf38f09c617d))
+- **product:** mrh brochure views implementation ([8435080](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/84350801aedbaac62e7efa673057266cdbf4598e))
+- **quote-mrh:** added thousantds separator on forms ([93e03c6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/93e03c6c9f09dc0ca7d89d951d4d127219a620c6))
+- **quote-mrh:** added thousantds separator on forms ([69c9e9b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/69c9e9bc82c43ce818aa33f9740440ff26e81737))
+- **quote-mrh:** simulation views implementation ([11d8655](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/11d86556656261482e9d1474c035792b2eaab8d5))
+- **quote-mrh:** simulation views implementation ([a723219](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a723219f7f3d133a6a783291de3850e4ddeb2a28))
 
 ### Bug Fixes
 
-* **config:** fixing select field anomalies ([5652456](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/56524565a8897155ba7aca3cc1050117047bea16))
-* **quote:** fixing quote anomalies ([18f0266](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/18f026666e54b825ba014d878b9db341ac8cd46e))
-
-### [1.21.28](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.27...v1.21.28) (2024-10-22)
-
-
-### Bug Fixes
-
-* **auth:** fixing authenticator anomalies ([a5f575f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a5f575f2e02e20338df1cbeddb32311334140b90))
-* **customer:** fixing responsible  modale button  anomalie ([9cf72b2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9cf72b234a050edbdda71ab046fc1267f7d7b806))
-* **loader:** fixing loader anomalies ([30d5299](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/30d52990f4ca6981fcb8ce8328d641a3de16ddfd))
-* **payment-modale:** fixing failled  modale button  anomalie ([145e2eb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/145e2eb069f7fae4bcf96097c3f61cb1ea4091a9))
-* **payment-modale:** fixing payment mtn modale anomalie ([73eb11d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/73eb11df4298a049d0b534e374865d65c93554f1))
-* **quote:** fixing effect date selecte anomalie ([0547cf1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0547cf1838eb3aa54711a36719c67f8d088824b2))
+- **clean-code:** fixing slint warning ([23d1d8f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/23d1d8f2255c3d81823041fed3d96c586fdabc50))
 
 ### [1.21.27](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.25...v1.21.27) (2024-10-16)
 
@@ -94,17 +74,15 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.21.25](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.24...v1.21.25) (2024-10-15)
 
-
 ### Bug Fixes
 
-* **cutomer:** fixing cutomer update and transfert  anomalies ([bbd0005](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bbd000539f5ea4228db87dbdce2c07c199bc2bfb))
+- **cutomer:** fixing cutomer update and transfert anomalies ([bbd0005](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bbd000539f5ea4228db87dbdce2c07c199bc2bfb))
 
 ### [1.21.24](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.23...v1.21.24) (2024-10-14)
 
-
 ### Bug Fixes
 
-* **cutomer:** fixing cutomer update anomalies ([b472cd6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b472cd6250dad0ce8cc421fc9705585f7ee1e872))
+- **cutomer:** fixing cutomer update anomalies ([b472cd6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b472cd6250dad0ce8cc421fc9705585f7ee1e872))
 
 ### [1.21.23](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.22...v1.21.23) (2024-10-11)
 
@@ -114,75 +92,66 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.21.20](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.18...v1.21.20) (2024-10-09)
 
-
 ### Bug Fixes
 
-* **edit-lead-to-customer:** fixing lead to customer anomalie ([f6c63ff](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f6c63ff3b3e8ed4876a8e54e728c4b2e7b7e79f0))
-* **quote-customer:** fixing customer selected field validator anomalies ([e450e11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e450e115c02c84e13771cbf7b5757549e54e0f2a))
+- **edit-lead-to-customer:** fixing lead to customer anomalie ([f6c63ff](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f6c63ff3b3e8ed4876a8e54e728c4b2e7b7e79f0))
+- **quote-customer:** fixing customer selected field validator anomalies ([e450e11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e450e115c02c84e13771cbf7b5757549e54e0f2a))
 
 ### [1.21.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.17...v1.21.18) (2024-10-09)
 
-
 ### Bug Fixes
 
-* **quote-customer:** fixing customer selected field validator anomalies ([583ea51](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/583ea515af1eb28adc45950f2b406b4e734609c8))
+- **quote-customer:** fixing customer selected field validator anomalies ([583ea51](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/583ea515af1eb28adc45950f2b406b4e734609c8))
 
 ### [1.21.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.16...v1.21.17) (2024-10-08)
 
-
 ### Bug Fixes
 
-* **leads:** fixing create leads prospect ([f2f2035](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f2f203537dd422b0d7f750a841f1a58bd9bf6860))
+- **leads:** fixing create leads prospect ([f2f2035](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f2f203537dd422b0d7f750a841f1a58bd9bf6860))
 
 ### [1.21.16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.15...v1.21.16) (2024-10-08)
 
-
 ### Bug Fixes
 
-* **leads:** fixing create leads prospect ([802281c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/802281c04a8d2373926cb87b22e1bb3a1c976f78))
+- **leads:** fixing create leads prospect ([802281c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/802281c04a8d2373926cb87b22e1bb3a1c976f78))
 
 ### [1.21.15](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.14...v1.21.15) (2024-10-08)
 
-
 ### Bug Fixes
 
-* **autocompletion:** fixing autocompletion anomalies ([5e6f027](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5e6f02715d61712382f20f2af033ddbb7ea4f0a9))
+- **autocompletion:** fixing autocompletion anomalies ([5e6f027](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5e6f02715d61712382f20f2af033ddbb7ea4f0a9))
 
 ### [1.21.14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.13...v1.21.14) (2024-10-07)
 
 ### [1.21.13](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.12...v1.21.13) (2024-10-07)
 
-
 ### Bug Fixes
 
-* **customer-create:** fixing customer creation anomalie ([8c18541](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8c18541558b4d84baa0255be64a768a5fc9f9fb7))
-* **leads:** fixing added and update anomalies ([74daaf1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/74daaf1d6a3d00b049434f81db05394c934855a5))
+- **customer-create:** fixing customer creation anomalie ([8c18541](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8c18541558b4d84baa0255be64a768a5fc9f9fb7))
+- **leads:** fixing added and update anomalies ([74daaf1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/74daaf1d6a3d00b049434f81db05394c934855a5))
 
 ### [1.21.12](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.10...v1.21.12) (2024-10-02)
 
-
 ### Bug Fixes
 
-* **config:** fixing slint warning ([dad18be](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dad18be1cacc4c017a45d5723b519907c79621ea))
-* **payment:** fixing chapchap payment anomalies ([59a8e1b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/59a8e1b222088390af49d07fb170f7b097c162c6))
-* **testing:** iniliation testing all components ([ab1936b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ab1936b19cdc436b95c55a74d2f31c58eb3f5f6c))
+- **config:** fixing slint warning ([dad18be](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dad18be1cacc4c017a45d5723b519907c79621ea))
+- **payment:** fixing chapchap payment anomalies ([59a8e1b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/59a8e1b222088390af49d07fb170f7b097c162c6))
+- **testing:** iniliation testing all components ([ab1936b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ab1936b19cdc436b95c55a74d2f31c58eb3f5f6c))
 
 ### [1.21.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.10...v1.21.11) (2024-10-02)
 
 ### [1.21.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.8...v1.21.10) (2024-10-01)
 
-
 ### Bug Fixes
 
-* **header-bar:** fixing breadcrumb anomalie ([50cc9c5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/50cc9c5c6f429f9f84aed5241a83fc8be47ddb1d))
-* **header-bar:** fixing breadcrumb anomalie ([9cc6eb0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9cc6eb08702396b5ab433ed50f3e355d27fc4642))
+- **header-bar:** fixing breadcrumb anomalie ([50cc9c5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/50cc9c5c6f429f9f84aed5241a83fc8be47ddb1d))
+- **header-bar:** fixing breadcrumb anomalie ([9cc6eb0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9cc6eb08702396b5ab433ed50f3e355d27fc4642))
 
 ### [1.21.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.8...v1.21.9) (2024-10-01)
 
-
 ### Bug Fixes
 
-* **header-bar:** fixing breadcrumb anomalie ([9cc6eb0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9cc6eb08702396b5ab433ed50f3e355d27fc4642))
+- **header-bar:** fixing breadcrumb anomalie ([9cc6eb0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9cc6eb08702396b5ab433ed50f3e355d27fc4642))
 
 ### [1.21.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.6...v1.21.8) (2024-10-01)
 
