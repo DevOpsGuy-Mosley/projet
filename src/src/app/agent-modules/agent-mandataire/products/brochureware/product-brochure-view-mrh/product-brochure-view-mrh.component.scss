@@ -27,27 +27,21 @@
           ul {
             list-style-type: none;
           }
-          #basic-guarantees {
-            font-weight: 500;
-            font-size: 1.2em;
-          }
-          #building-owner {
-            margin-top: 10px;
+          #basic-guarantees,
+          #building-owner,
+          #mrh-prospect-actions {
             font-weight: 500;
             font-size: 1.2em;
           }
 
+          #basic-guarantees::before,
+          #mrh-prospect-actions::before,
           #building-owner::before {
             content: "⋄";
             margin-right: 0.5em;
             color: #017d8c;
           }
 
-          ul #basic-guarantees::before {
-            content: "⋄";
-            margin-right: 0.5em;
-            color: #017d8c;
-          }
           ul li::before {
             content: "✓";
             margin-right: 0.5em;

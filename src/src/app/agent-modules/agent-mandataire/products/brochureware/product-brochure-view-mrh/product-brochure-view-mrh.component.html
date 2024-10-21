@@ -34,17 +34,17 @@
     <mat-accordion class="mat-accordion" multi>
       <mat-expansion-panel class="mat-expansion-panel">
         <mat-expansion-panel-header class="header">
-          <mat-panel-title
-            data-testId="necessary-information-question"
-            class="title">
+          <mat-panel-title data-testId="question-risks-covered" class="title">
             {{ "question_risks_covered" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="label">
-          <h5 class="title" data-testid="title ps-4">
+          <h5 class="title" data-testid="insured-benefits-title">
             {{ "insured_benefits" | translate }}
           </h5>
-          <ul class="d-flex flex-column gap-3 ps-4">
+          <ul
+            data-testId="question-risks-covered-list"
+            class="d-flex flex-column gap-3 ps-4">
             <li id="basic-guarantees">
               {{ "basic_guarantees" | translate }}
             </li>
@@ -69,7 +69,7 @@
             <li id="RC-head-of-family">
               {{ "RC_head_of_family" | translate }}
             </li>
-            <li id="building-owner">
+            <li class="mt-2" id="building-owner">
               {{ "building_owner" | translate }}
             </li>
             <li id="extended-warranties">
@@ -86,16 +86,18 @@
       <mat-expansion-panel class="mat-expansion-panel">
         <mat-expansion-panel-header class="header">
           <mat-panel-title
-            data-testId="necessary-information-question"
+            data-testId="who-can-subscribe-question"
             class="title">
             {{ "who_can_subscribe_question" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="label">
-          <h5 class="title" data-testid="title ps-4">
+          <h5 class="title" data-testid="who-can-subscribe-question-title">
             {{ "who_can_subscribe_title" | translate }}
           </h5>
-          <ul class="d-flex flex-column gap-3 ps-4">
+          <ul
+            data-testId="who-can-subscribe-question-list"
+            class="d-flex flex-column gap-3 ps-4">
             <li id="social-housing">
               {{ "social_housing" | translate }}
             </li>
@@ -113,16 +115,18 @@
       <mat-expansion-panel class="mat-expansion-panel">
         <mat-expansion-panel-header class="header">
           <mat-panel-title
-            data-testId="necessary-information-question"
+            data-testId="mrh-subscription-conditions"
             class="title">
             {{ "mrh_subscription_conditions" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="label">
-          <h5 class="title" data-testid="title ps-4">
+          <h5 class="title" data-testid="mrh-subscription-conditions-title">
             {{ "mrh_subscription_conditions_title" | translate }}
           </h5>
-          <ul class="d-flex flex-column gap-3 ps-4">
+          <ul
+            data-testId="mrh-subscription-conditions-list"
+            class="d-flex flex-column gap-3 ps-4">
             <li id="mrh-subscription-conditions01">
               {{ "mrh_subscription_conditions01" | translate }}
             </li>
@@ -148,22 +152,25 @@
     <mat-accordion class="mat-accordion" multi>
       <mat-expansion-panel class="mat-expansion-panel">
         <mat-expansion-panel-header class="header">
-          <mat-panel-title
-            data-testId="necessary-information-question"
-            class="title">
+          <mat-panel-title data-testId="How-do-subscribe-mrh" class="title">
             {{ "How_do_subscribe_mrh" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="label">
-          <h5 class="title" data-testid="title ps-4">
+          <h5 class="title" data-testid="How-do-subscribe-mrh-title">
             {{ "How_do_subscribe_mrh_title" | translate }}
           </h5>
-          <ul class="d-flex flex-column gap-3 ps-4">
+          <ul
+            data-testId="How-do-subscribe-mrh-list"
+            class="d-flex flex-column gap-3 ps-4">
             <li id="How-do-subscribe-mrh01">
               {{ "How_do_subscribe_mrh01" | translate }}
             </li>
             <li id="How-do-subscribe-mrh02">
               {{ "How_do_subscribe_mrh02" | translate }}
+            </li>
+            <li class="mrh-prospect-actions" id="mrh-prospect-actions">
+              {{ "mrh_prospect_actions" | translate }}:
             </li>
             <li id="How-do-subscribe-mrh03">
               {{ "How_do_subscribe_mrh03" | translate }}

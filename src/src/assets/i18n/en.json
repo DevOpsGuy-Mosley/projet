@@ -1472,7 +1472,8 @@
   "How_do_subscribe_mrh": "How do I subscribe ?",
   "How_do_subscribe_mrh_title": "To subscribe to MULTIRISQUE HABITATION",
   "How_do_subscribe_mrh01": "You must be at least 18 years old ",
-  "How_do_subscribe_mrh02": "Subscribe online and pay by mobile money, Visa or MasterCard, the prospect must:",
+  "How_do_subscribe_mrh02": "Subscribe online and pay by mobile money, Visa or MasterCard",
   "How_do_subscribe_mrh03": "Complete a questionnaire sent to you by your SanlamAllianz advisor.",
-  "How_do_subscribe_mrh04": "A quotation will be sent to you with the amount to be paid"
+  "How_do_subscribe_mrh04": "A quotation will be sent to you with the amount to be paid",
+  "mrh_prospect_actions": "The prospect must"
 }

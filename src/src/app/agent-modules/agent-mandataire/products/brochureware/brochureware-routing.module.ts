@@ -11,7 +11,7 @@ import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-a
 import { ProductBrochureViewVoyageComponent } from "./product-brochure-view-voyage/product-brochure-view-voyage.component";
 import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh/product-brochure-view-mrh.component";
 
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: "",
     component: BrochurewareComponent,
