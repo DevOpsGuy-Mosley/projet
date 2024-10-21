@@ -376,25 +376,25 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       "yyyy-MM-dd",
     );
     const receivedDate = this.datePipeTransformService.dateTransfom(
-      driverInfoForms.txtDateofobtainingno,
+      driverInfoForms?.txtDateofobtainingno,
       "yyyy-MM-dd",
     );
     const driving: Driving = {
-      categorieDriving: driverInfoForms.ddnCategoryno ?? "",
-      contact: driverInfoForms.txtContact ?? "",
-      firstNameUserLicence: driverInfoForms.txtFirstname ?? "",
-      lastNameUserLicence: driverInfoForms.txtLastname ?? "",
-      numberLicence: driverInfoForms.txtNumberno ?? "",
-      palceReceived: driverInfoForms.ddnPlaceofobtainingno ?? "",
+      categorieDriving: driverInfoForms?.ddnCategoryno ?? "",
+      contact: driverInfoForms?.txtContact ?? "",
+      firstNameUserLicence: driverInfoForms?.txtFirstname ?? "",
+      lastNameUserLicence: driverInfoForms?.txtLastname ?? "",
+      numberLicence: driverInfoForms?.txtNumberno ?? "",
+      palceReceived: driverInfoForms?.ddnPlaceofobtainingno ?? "",
       receivedDate: receivedDate ?? "",
     };
 
     const paymentValue = {
-      paymentID: autopaySummaryForms.reeciptidFormControl ?? "",
+      paymentID: autopaySummaryForms?.reeciptidFormControl ?? "",
       amount: amount,
       date: datepay,
       status: "SUCCESS",
-      channelCode: autopaySummaryForms.paymentmethodFormControl,
+      channelCode: autopaySummaryForms?.paymentmethodFormControl,
     };
 
     const annexeQuotationMotor = this.viewAutoQuoteResp?.inputsMotor;
@@ -411,7 +411,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     this.motorQuotationSelected.annexeQuotationMotor = {
       profession:
         annexeQuotationMotor?.profession ??
-        annexeQuotationMotorcycle.profession,
+        annexeQuotationMotorcycle?.profession,
       motorPower: annexeQuotationMotor?.motorPower ?? "",
       energy: annexeQuotationMotor?.energie ?? "",
       dmc: annexeQuotationMotor?.dmc ?? "",
@@ -441,9 +441,9 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       this.viewAutoQuoteResp?.inputsMotor?.periodicity;
 
     const inputMotorSubscription: InputMotorSubscriptionObj = {
-      registration: autoSummaryForms.txtRegistrationno ?? "",
-      markVehicle: autoSummaryForms.ddnMake ?? "",
-      modelVehicle: autoSummaryForms.txtModel ?? "",
+      registration: autoSummaryForms?.txtRegistrationno ?? "",
+      markVehicle: autoSummaryForms?.ddnMake ?? "",
+      modelVehicle: autoSummaryForms?.txtModel ?? "",
       dateEffective: effdateFormControl ?? "",
       email: this.customerDetails?.emailId ?? "",
       payment: paymentValue,
@@ -451,22 +451,22 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       subscriptionType:
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       driving: driving,
-      sign: autoSummaryForms.sign?.split(",")[1] ?? "",
-      codeAgent: autoSummaryForms.agentFormControl ?? "",
+      sign: autoSummaryForms?.sign?.split(",")[1] ?? "",
+      codeAgent: autoSummaryForms?.agentFormControl ?? "",
     };
 
     const inputMotorcycleSubscription = {
-      registration: autoSummaryForms.txtRegistrationno ?? "",
-      markVehicle: autoSummaryForms.ddnMake ?? "",
-      modelVehicle: autoSummaryForms.txtModel ?? "",
+      registration: autoSummaryForms?.txtRegistrationno ?? "",
+      markVehicle: autoSummaryForms?.ddnMake ?? "",
+      modelVehicle: autoSummaryForms?.txtModel ?? "",
       dateEffective: effdateFormControl ?? "",
       email: this.customerDetails?.emailId ?? "",
       payment: paymentValue,
       motorcycleGuaranteeSelected: this.MotorcycleGuaranteeSelected,
       subscriptionType:
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
-      sign: autoSummaryForms.sign?.split(",")[1] ?? "",
-      codeAgent: autoSummaryForms.agentFormControl ?? "",
+      sign: autoSummaryForms?.sign?.split(",")[1] ?? "",
+      codeAgent: autoSummaryForms?.agentFormControl ?? "",
     };
 
     const policyContractnoAutoData: GetPolicyContractnoautoNonLifeReq = {

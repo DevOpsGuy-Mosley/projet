@@ -408,6 +408,7 @@
           matInput
           (click)="pickerdob3.open()"
           autocomplete="off"
+          [min]="minDate"
           [matDatepicker]="pickerdob3"
           formControlName="effdateFormControl" />
         <mat-datepicker-toggle matSuffix [for]="pickerdob3">

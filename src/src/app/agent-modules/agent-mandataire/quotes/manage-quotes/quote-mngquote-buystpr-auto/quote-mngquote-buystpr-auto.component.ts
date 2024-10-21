@@ -89,8 +89,6 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       this.productCode = params.productCode;
       this.customerReq.customerId = Number(this.customerId);
     });
-
-    console.log("productCode", this.productCode);
   }
 
   getCustomerDetail() {
@@ -321,7 +319,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         agencycodeFormControl: [""],
         reeciptidFormControl: [""],
         paymntFormControl: ["", Validators.required],
-        paymentmethodFormControl: ["", Validators.required],
+        paymentmethodFormControl: ["MP001", Validators.required],
         phoneNoFormControl: [
           "",
           [

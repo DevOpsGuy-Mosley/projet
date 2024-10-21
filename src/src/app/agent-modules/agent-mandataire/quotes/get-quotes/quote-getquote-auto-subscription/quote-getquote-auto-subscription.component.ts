@@ -51,6 +51,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
 
   @Input() customer: CustomerInfos;
   @Input() quoteAutoForms: FormGroup;
+  minDate = new Date();
 
   quotationselection = "1";
   insuranceselection: string;

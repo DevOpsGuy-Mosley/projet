@@ -72,7 +72,6 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
 
   hideRequired = true;
   minDate: Date;
-  maxDate: Date;
 
   @Output() EditEvent = new EventEmitter<number>();
 
@@ -229,9 +228,6 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     this.productcodeToNumber = Number(this.productcode);
     this.agentDtls = this.userService.getUserInfos();
     this.minDate = new Date();
-    this.maxDate = new Date();
-    this.minDate.setDate(this.minDate.getDate() + 1);
-    this.maxDate.setDate(this.minDate.getDate() + 90);
   }
 
   btnEditAgntInfo() {

@@ -15,8 +15,7 @@
         autocomplete="off"
         [matDatepicker]="pickerdob"
         formControlName="effdateFormControl"
-        [min]="minDate"
-        [max]="maxDate" />
+        [min]="minDate" />
 
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
       </mat-datepicker-toggle>
@@ -46,7 +45,11 @@
             appearance="fill"
             formGroupName="autoSummaryForms">
             <mat-label>Code agent</mat-label>
-            <input class="color" matInput formControlName="agentFormControl" />
+            <input
+              class="color"
+              matInput
+              formControlName="agentFormControl"
+              readonly />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -86,7 +89,11 @@
             appearance="fill"
             formGroupName="autoSummaryForms">
             <mat-label>{{ "gogrphc_addrs" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtAddress" />
+            <input
+              class="color"
+              matInput
+              formControlName="txtAddress"
+              readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -95,7 +102,7 @@
             appearance="fill"
             formGroupName="autoSummaryForms">
             <mat-label>{{ "cty" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtCity" />
+            <input class="color" matInput formControlName="txtCity" readonly />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -124,7 +131,7 @@
             appearance="fill"
             formGroupName="autoSummaryForms">
             <mat-label>{{ "mke" | translate }}</mat-label>
-            <input class="color" matInput formControlName="ddnMake" />
+            <input class="color" matInput formControlName="ddnMake" readonly />
           </mat-form-field>
         </div>
         <div
@@ -133,7 +140,7 @@
           formGroupName="autoSummaryForms">
           <mat-form-field class="col-lg-12" appearance="fill">
             <mat-label>{{ "mdl" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtModel" />
+            <input class="color" matInput formControlName="txtModel" readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -142,7 +149,11 @@
             appearance="fill"
             formGroupName="autoSummaryForms">
             <mat-label>{{ "rgstrn_no" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtRegistrationno" />
+            <input
+              class="color"
+              matInput
+              formControlName="txtRegistrationno"
+              readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -151,7 +162,11 @@
             appearance="fill"
             formGroupName="autoSummaryForms">
             <mat-label>{{ "chsis_no" | translate }}</mat-label>
-            <input class="color" matInput formControlName="txtChassisno" />
+            <input
+              class="color"
+              matInput
+              formControlName="txtChassisno"
+              readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -163,7 +178,8 @@
             <input
               class="color"
               matInput
-              formControlName="ddnCertificateProof" />
+              formControlName="ddnCertificateProof"
+              readonly />
           </mat-form-field>
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -172,7 +188,7 @@
             appearance="fill"
             formGroupName="autoSummaryForms">
             <mat-label>{{ "upld_crfct" | translate }}</mat-label>
-            <input class="color" matInput formControlName="fileName" />
+            <input class="color" matInput formControlName="fileName" readonly />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -203,7 +219,11 @@
               appearance="fill"
               formGroupName="autoSummaryForms">
               <mat-label>{{ "ctgry" | translate }}</mat-label>
-              <input class="color" matInput formControlName="ddnCategoryyes" />
+              <input
+                class="color"
+                matInput
+                formControlName="ddnCategoryyes"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -212,7 +232,11 @@
               appearance="fill"
               formGroupName="autoSummaryForms">
               <mat-label>{{ "num" | translate }}</mat-label>
-              <input class="color" matInput formControlName="txtNumberyes" />
+              <input
+                class="color"
+                matInput
+                formControlName="txtNumberyes"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -224,7 +248,8 @@
               <input
                 class="color"
                 matInput
-                formControlName="txtDateofobtainingyes" />
+                formControlName="txtDateofobtainingyes"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -236,7 +261,8 @@
               <input
                 class="color"
                 matInput
-                formControlName="ddnPlaceofobtainingyes" />
+                formControlName="ddnPlaceofobtainingyes"
+                readonly />
             </mat-form-field>
           </div>
         </div>
@@ -248,7 +274,11 @@
               appearance="fill"
               formGroupName="autoSummaryForms">
               <mat-label>{{ "ttl" | translate }}</mat-label>
-              <input class="color" matInput formControlName="ddnTitle" />
+              <input
+                class="color"
+                matInput
+                formControlName="ddnTitle"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -257,7 +287,11 @@
               appearance="fill"
               formGroupName="autoSummaryForms">
               <mat-label>{{ "lst_nme" | translate }}</mat-label>
-              <input class="color" matInput formControlName="txtLastname" />
+              <input
+                class="color"
+                matInput
+                formControlName="txtLastname"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -266,7 +300,11 @@
               appearance="fill"
               formGroupName="autoSummaryForms">
               <mat-label>{{ "fst_name" | translate }}</mat-label>
-              <input class="color" matInput formControlName="txtFirstname" />
+              <input
+                class="color"
+                matInput
+                formControlName="txtFirstname"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -275,7 +313,11 @@
               appearance="fill"
               formGroupName="autoSummaryForms">
               <mat-label>Contact</mat-label>
-              <input class="color" matInput formControlName="txtContact" />
+              <input
+                class="color"
+                matInput
+                formControlName="txtContact"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -284,7 +326,11 @@
               appearance="fill"
               formGroupName="autoSummaryForms">
               <mat-label>{{ "ctgry" | translate }}</mat-label>
-              <input class="color" matInput formControlName="ddnCategoryno" />
+              <input
+                class="color"
+                matInput
+                formControlName="ddnCategoryno"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -293,7 +339,11 @@
               appearance="fill"
               formGroupName="autoSummaryForms">
               <mat-label>{{ "num" | translate }}</mat-label>
-              <input class="color" matInput formControlName="txtNumberno" />
+              <input
+                class="color"
+                matInput
+                formControlName="txtNumberno"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -305,7 +355,8 @@
               <input
                 class="color"
                 matInput
-                formControlName="txtDateofobtainingno" />
+                formControlName="txtDateofobtainingno"
+                readonly />
             </mat-form-field>
           </div>
           <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -317,7 +368,8 @@
               <input
                 class="color"
                 matInput
-                formControlName="ddnPlaceofobtainingno" />
+                formControlName="ddnPlaceofobtainingno"
+                readonly />
             </mat-form-field>
           </div>
         </div>
@@ -328,7 +380,11 @@
             appearance="fill"
             formGroupName="autoSummaryForms">
             <mat-label>{{ "upld_gry_crd" | translate }}</mat-label>
-            <input class="color" matInput formControlName="fileNameGreyCard" />
+            <input
+              class="color"
+              matInput
+              formControlName="fileNameGreyCard"
+              readonly />
           </mat-form-field>
         </div>
       </mat-expansion-panel>
@@ -358,10 +414,10 @@
   </div>
   <div style="margin-top: 15px"></div>
 
-  <div class="column-gap-4 row signature-container m-0 flex-fill">
-    <div
-      class="col-sm-2 col-md-3 col-lg-4 signature-content"
-      *ngIf="this.signselection === '1'">
+  <div
+    class="column-gap-4 row signature-container m-0 flex-fill"
+    *ngIf="this.signselection === '1'">
+    <div class="col-sm-2 col-md-3 col-lg-4 signature-content">
       <signature-pad
         (drawStart)="signPadDraw()"
         #signature
@@ -396,6 +452,7 @@
           type="file"
           accept=".jng, .jpeg, .jpg, .pdf"
           #uploadControl
+          class="fileControlInput"
           id="fileControlInput"
           (change)="signuploadChange($event)" />
       </mat-form-field>
