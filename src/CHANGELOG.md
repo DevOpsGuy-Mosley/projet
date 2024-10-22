@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.21.28](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.27...v1.21.28) (2024-10-22)
+
+
+### Bug Fixes
+
+* **auth:** fixing authenticator anomalies ([a5f575f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a5f575f2e02e20338df1cbeddb32311334140b90))
+* **customer:** fixing responsible  modale button  anomalie ([9cf72b2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9cf72b234a050edbdda71ab046fc1267f7d7b806))
+* **loader:** fixing loader anomalies ([30d5299](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/30d52990f4ca6981fcb8ce8328d641a3de16ddfd))
+* **payment-modale:** fixing failled  modale button  anomalie ([145e2eb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/145e2eb069f7fae4bcf96097c3f61cb1ea4091a9))
+* **payment-modale:** fixing payment mtn modale anomalie ([73eb11d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/73eb11df4298a049d0b534e374865d65c93554f1))
+* **quote:** fixing effect date selecte anomalie ([0547cf1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0547cf1838eb3aa54711a36719c67f8d088824b2))
+
 ### [1.21.27](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.25...v1.21.27) (2024-10-16)
 
 ### [1.21.26](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.25...v1.21.26) (2024-10-16)
