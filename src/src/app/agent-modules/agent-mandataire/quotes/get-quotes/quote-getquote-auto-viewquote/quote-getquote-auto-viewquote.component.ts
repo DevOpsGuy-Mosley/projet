@@ -334,7 +334,6 @@ export class QuoteGetquoteAutoViewquoteComponent {
   isSubmitedLoading = false;
 
   constructor(
-    private dialog: MatDialog,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
     private quoteServiceService: QuoteServiceService,
@@ -724,7 +723,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
               dateofBirth: "",
             });
             this.quoteServiceService.newSimulationEmail = undefined;
-            this.dialog.open(QuoteGetquoteSuccesspopupComponent);
+            this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
           }
         },
         error: () => {
