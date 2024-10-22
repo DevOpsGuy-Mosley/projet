@@ -244,7 +244,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
   };
   motorAssistanceType: MotorAssistanceType = 0;
   motorProductType: MotorProductType = 0;
-  slectdMotorFormulaType: MotorFormulaType = 0;
+  slectdMotorFormulaType: MotorFormulaType = 1;
 
   asstandEqSelected: AsstandEqSelected = {
     vehiclEquilant: false,
