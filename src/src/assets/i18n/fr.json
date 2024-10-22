@@ -1384,5 +1384,6 @@
   "reflecting": "En réflexion",
   "interested": "Intéressés",
   "not-interested": "Pas intéressé",
-  "abandoned": "Abandonné"
+  "abandoned": "Abandonné",
+  "active_acount_warning": "Ce compte est introuvable ! Veuillez vous assurer que vous entrez les bonnes informations."
 }

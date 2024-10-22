@@ -51,12 +51,19 @@ export class AgentLoginActvtacntComponent implements OnInit {
     otp: "",
     agnetCode: "",
   };
+
   phoneNumber = "";
   validateOtpResp: ValidateOtpResp | undefined;
+
+  emailotp = false;
+  phoneotp = false;
+  emailerrorcolor = "black";
+  phoneerrorcolor = "black";
+
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
-    private messageservice: MessageService,
+    private messageService: MessageService,
     private authService: AuthService,
     private translationService: TranslationService,
   ) {}
@@ -93,8 +100,8 @@ export class AgentLoginActvtacntComponent implements OnInit {
     this.agentLoginReq.agnetCode = this.myFormLogin.value.agentCodeFormControl;
     this.phoneNumber = this.myFormLogin.value.phoneFormControl;
     this.agentLoginReq.phoneNumber = this.phoneNumber.toString();
-    (await this.authService.agentVerifyProfile(this.agentLoginReq)).subscribe(
-      async (data) => {
+    (await this.authService.agentVerifyProfile(this.agentLoginReq)).subscribe({
+      next: async (data) => {
         this.activateResp = data;
         if (this.activateResp.apiStatus) {
           this.actForm = !this.actForm;
@@ -102,7 +109,33 @@ export class AgentLoginActvtacntComponent implements OnInit {
         }
         return data;
       },
-    );
+      error: () => {
+        this.translateErrorsMessage(
+          "warn",
+          "Avertissement",
+          "active_acount_warning",
+        );
+      },
+    });
+  }
+
+  translateErrorsMessage(severity: string, summary: string, value: string) {
+    this.translationService
+      .handleTranslateMessage(value)
+      .subscribe((detail) => {
+        console.log("detail message", detail);
+        this.showTopCenter(severity, summary, detail);
+      });
+  }
+
+  showTopCenter(severity = "info", summary: string, detail: string) {
+    this.messageService.add({
+      key: "tc",
+      severity: severity,
+      summary: summary,
+      detail: detail,
+      life: 3800,
+    });
   }
 
   async onGenerate() {
@@ -120,19 +153,6 @@ export class AgentLoginActvtacntComponent implements OnInit {
       },
     );
   }
-
-  showSuccess() {
-    this.messageservice.add({
-      severity: "success",
-      summary: "Success",
-      detail: "Account successfully activated",
-      life: 1000,
-    });
-  }
-  emailotp = false;
-  phoneotp = false;
-  emailerrorcolor = "black";
-  phoneerrorcolor = "black";
 
   async onActivate() {
     this.validateOtpReq.otp = this.myFormOtp.value.otponeFormControl;
@@ -158,7 +178,11 @@ export class AgentLoginActvtacntComponent implements OnInit {
               this.validateOtpResp = data;
               if (this.validateOtpResp.otpStatus) {
                 this.phoneerrorcolor = "black";
-                this.showSuccess();
+                this.showTopCenter(
+                  "success",
+                  "Success",
+                  "Account successfully activated",
+                );
                 this.router.navigate(["Login"]);
               }
             },
