@@ -76,7 +76,9 @@
             *ngFor="let col of columns"
             [ngClass]="{ clickable: isClickableField(col.field) }"
             (click)="
-              isClickableField(col.field) && onFieldClick(rowData, col.field)
+              isClickableField(col.field) &&
+                !isPayable(rowData.status) &&
+                onFieldClick(rowData, col.field)
             ">
             <span class="p-column-title">{{ col.header | translate }}</span>
             <span
@@ -103,9 +105,17 @@
             </span>
             <span
               class="p-column-item"
-              *ngIf="col.field !== 'status' && col.field !== 'uploadbtn'">
-              {{ rowData[col.field] ?? col.field | translate }}</span
-            >
+              *ngIf="
+                col.field !== 'status' &&
+                col.field !== 'uploadbtn' &&
+                col.field !== 'buy'
+              ">
+              {{ rowData[col.field] ?? col.field | translate }}
+            </span>
+
+            <span class="p-column-item" *ngIf="col.field === 'buy'">
+              {{ hasBuy(rowData.status) | translate }}
+            </span>
           </td>
         </tr>
       </ng-template>

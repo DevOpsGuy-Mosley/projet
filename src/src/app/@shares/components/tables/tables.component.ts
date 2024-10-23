@@ -132,4 +132,14 @@ export class TablesComponent implements AfterViewInit {
     const { statusClassValue } = handleStatus(status);
     return statusClassValue;
   }
+
+  isPayable(status: string): boolean {
+    const isPayableStatuses = ["1", "2", "3"];
+
+    return isPayableStatuses.includes(status);
+  }
+
+  hasBuy(status: string): string {
+    return this.isPayable(status) ? "" : "buy";
+  }
 }
