@@ -70,6 +70,7 @@ import { MatChipsModule } from "@angular/material/chips";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { SharedModule } from "&app/@shares/share.module";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { MAT_SELECT_CONFIG } from "@angular/material/select";
 
 @NgModule({
   declarations: [
@@ -161,6 +162,10 @@ import { MatAutocompleteModule } from "@angular/material/autocomplete";
     DecimalPipe,
 
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
+    {
+      provide: MAT_SELECT_CONFIG,
+      useValue: { overlayPanelClass: "custom-overlay-panel" },
+    },
   ],
 })
 export class ManageQuotesModule {}

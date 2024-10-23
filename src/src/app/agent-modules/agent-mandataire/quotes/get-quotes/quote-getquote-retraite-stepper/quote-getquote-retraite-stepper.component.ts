@@ -38,6 +38,7 @@ export class QuoteGetquoteRetraiteStepperComponent
   @ViewChild("stepper") myStepper: MatStepper;
   @ViewChild(QuoteGetquoteRetraiteSubscriptionComponent)
   childquoteGetquoteRetraiteSubscription: QuoteGetquoteRetraiteSubscriptionComponent;
+
   @ViewChild(QuoteGetquoteRetraiteViewquoteComponent)
   childquoteGetquoteRetraiteViewquote: QuoteGetquoteRetraiteViewquoteComponent;
 
