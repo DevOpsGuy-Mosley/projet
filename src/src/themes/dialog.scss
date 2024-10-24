@@ -1,20 +1,53 @@
-.cdk-overlay-pane {
-  @media (max-width: 960px) {
-    font-size: medium !important;
-    max-width: 95vw !important;
-    width: 95% !important;
-    overflow-y: scroll;
-    position: relative;
-    left: 8em !important;
-  }
-}
-
 .cdk-global-overlay-wrapper {
   .cdk-overlay-pane {
     max-width: 100% !important;
     min-width: 45% !important;
     max-height: 100%;
     min-height: 50%;
+
+    @media (max-width: 960px) {
+      font-size: medium !important;
+      max-width: 95vw !important;
+      width: 95% !important;
+      overflow-y: scroll;
+      position: relative;
+      left: 8em !important;
+    }
+  }
+}
+
+.cdk-overlay-connected-position-bounding-box {
+  .cdk-overlay-pane {
+    position: relative;
+    pointer-events: auto;
+    box-sizing: border-box;
+    z-index: 1000;
+    display: flex;
+    max-width: 100% !important;
+    min-width: 45% !important;
+    max-height: 100%;
+    min-height: 50%;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+  }
+
+  .mat-autocomplete-panel-above {
+    min-height: 50%;
+    position: relative;
+    top: 3% !important;
+  }
+
+  .mat-autocomplete-panel-above .mat-autocomplete-panel {
+    background-color: antiquewhite;
+    margin-top: 48%;
+    min-height: 50%;
+    position: relative;
+    top: 3% !important;
+    min-height: 20vh;
+    /* border-radius: 0; */
+    /* border-top-left-radius: 4px; */
+    /* border-top-right-radius: 4px; */
   }
 }
 
@@ -35,17 +68,6 @@
   overflow-x: hidden;
 }
 
-.cdk-overlay-container,
-.cdk-global-overlay-wrapper {
-  pointer-events: none;
-  top: 0 !important;
-  left: 0 !important;
-  bottom: 0 !important;
-  right: 0 !important;
-  height: 100%;
-  width: 100%;
-}
-
 .mat-select-panel-wrap {
   flex-basis: 100%;
   position: relative;
@@ -58,10 +80,14 @@
 
 .mat-autocomplete-panel {
   visibility: hidden;
-  position: absolute !important;
+  position: relative !important;
   max-height: 256px !important;
   max-width: 95% !important;
   min-width: 90% !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  right: 0 !important;
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
 }

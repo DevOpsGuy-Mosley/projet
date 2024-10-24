@@ -36,8 +36,6 @@ import { Subject, take, takeUntil } from "rxjs";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { formatMount } from "&app/@core/utils/formatMount";
 import { TranslationService } from "&app/@core/utils";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
-import { DlgCommonPaymentComponent } from "&app/agent-modules/agent-mandataire/payments/dlg-common-payment/dlg-common-payment.component";
 
 @Component({
   selector: "app-quote-mngquote-buystpr",
@@ -155,7 +153,6 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     private quoteservice: QuoteServiceService,
     private formateNumbeService: FormateNumbeService,
     private translationService: TranslationService,
-    private _dialogService: DialogService,
   ) {}
 
   ngOnInit() {
@@ -163,8 +160,6 @@ export class QuoteMngquoteBuystprComponent implements OnInit, OnDestroy {
     this.getQueryParams();
     this.getCustomerDetail();
     this.handleQuoteEtudeForms();
-
-    this._dialogService.showDialog(DlgCommonPaymentComponent);
   }
 
   getQueryParams() {

@@ -61,8 +61,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   mobilePaymentMethodeSelected: string;
   isAcceptOrangePayment = false;
   isMoovMonney = false;
-  isOrange = true;
-  isOrangePaymentformSubmited = true;
+  isOrange = false;
+  isOrangePaymentformSubmited = false;
   isMtnPaymentformSubmited = false;
   isMoov = false;
   isMtn = false;
