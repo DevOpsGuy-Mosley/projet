@@ -15,33 +15,39 @@
           <input
             matInput
             class="color"
-            type="text"
+            type="number"
             id="otp"
             name="otp"
             ngModel
+            #otp="ngModel"
             required />
         </mat-form-field>
-        <div
+        <mat-error
+          class="d-flex justify-content-start invalid-otp"
+          *ngIf="otp.invalid && otp.touched && otp.errors?.required">
+          {{ "otp_orange_field_warning" | translate }}
+        </mat-error>
+        <mat-error
           *ngIf="isInvalidOTP"
           class="d-flex justify-content-start invalid-otp"
           role="alert">
           {{ "invalid_otp_message" | translate }}
-        </div>
+        </mat-error>
 
         <div class="row m-0 gap-5 justify-content-end button-container">
           <button
             mat-flat-button
             (click)="goBack()"
-            class="btn-cancel btn col-md-1"
+            class="btn-cancel col-md-1"
             style="margin-top: 5%">
             {{ "cancel" | translate }}
           </button>
           <button
             mat-flat-button
             type="submit"
-            [disabled]="iscurrentSubmited"
+            [disabled]="iscurrentSubmited || myForm.invalid"
             [class.spinner]="iscurrentSubmited"
-            class="submit-btn col-md-1"
+            class="btn-save col-md-1"
             style="margin-top: 5%">
             Ok
           </button>
@@ -50,17 +56,22 @@
     </div>
   </div>
   <div class="orange-paiement-accept" *ngIf="!isAcceptOrangePayment">
-    <h5>{{ "orange_paiement_header" | translate }}</h5>
-    <div class="d-flex justify-content-center">
+    <h5 class="orange-paiement-header">
+      {{ "orange_paiement_header" | translate }}
+    </h5>
+    <div class="content d-flex flex-column justify-content-center">
+      <p class="orange-paiement-accept-message-01">
+        {{ "orange_paiement_accept_message_01" | translate }}
+      </p>
       <p>
-        {{ "orange_paiement_accept_message" | translate }}
+        {{ "orange_paiement_accept_message_02" | translate }}
       </p>
     </div>
     <div class="row m-0 gap-5 justify-content-end button-container">
       <button
         mat-flat-button
         (click)="onAcceptOrangePayment()"
-        class="accept-btn btn col-md-1"
+        class="btn-save col-md-1"
         style="margin-top: 5%">
         Ok
       </button>

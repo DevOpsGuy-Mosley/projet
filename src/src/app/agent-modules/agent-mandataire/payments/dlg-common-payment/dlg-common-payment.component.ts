@@ -61,8 +61,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   mobilePaymentMethodeSelected: string;
   isAcceptOrangePayment = false;
   isMoovMonney = false;
-  isOrange = false;
-  isOrangePaymentformSubmited = false;
+  isOrange = true;
+  isOrangePaymentformSubmited = true;
   isMtnPaymentformSubmited = false;
   isMoov = false;
   isMtn = false;
@@ -70,7 +70,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isIncorrectNumber = false;
   paymentErrorMessage = "";
   isStartMobilePaymentSucess = false;
-  waveScannerUrl = "";
+  waveScannerUrl =
+    "https://pay.wave.com/c/cos-1sd07n88r20pw?a=9000&c=XOF&m=Allianz%20C%C3%B4te%20d%E2%80%99Ivoire%20Assurances";
+
   private intervalSubscription: Subscription;
   private counter = 0;
   firstTwoTelephone = "";

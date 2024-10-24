@@ -1,66 +1,36 @@
 .payment-by-orange-process-body {
+  font-family: "AllianzNeo-Light";
+  font-weight: 400;
+  font-size: 20px;
+
   .otp-content {
     .orange-paiement-header {
-      font-family: AllianzNeo-Bold;
+      font-family: "AllianzNeo-Bold";
       font-weight: 700;
+      font-size: 25px;
     }
     .row {
       form {
         .invalid-otp {
-          color: #f51407;
           font-family: "AllianzNeo-Light";
-          font-weight: 300;
+          font-weight: 400;
           font-size: 14px;
           position: relative;
           top: -1.2em;
-        }
-        .button-container {
-          position: relative;
-          bottom: 1em;
-          .submit-btn,
-          .btn-cancel,
-          .accept-btn {
-            color: #fff;
-            background-color: #6bc1ca;
-            width: 15%;
-            &:hover {
-              color: #fff;
-              background-color: #017d8c;
-            }
-            @media (max-width: 570px) {
-              width: 25%;
-            }
-          }
         }
       }
     }
   }
   .orange-paiement-accept {
     .orange-paiement-header {
-      font-family: AllianzNeo-Bold;
+      font-family: "AllianzNeo-Bold";
       font-weight: 700;
+      font-size: 25px;
     }
-    .button-container {
-      .accept-btn {
-        color: #fff;
-        background-color: #6bc1ca;
-        width: 10%;
-        position: relative;
-        right: 1em;
-        bottom: 1em;
-        &:hover {
-          color: #fff;
-          background-color: #017d8c;
-        }
+    .content {
+      .orange-paiement-accept-message-01 {
+        margin-bottom: 0em;
       }
     }
-  }
-}
-
-::ng-deep {
-  .mat-form-field-appearance-fill .mat-form-field-flex {
-    border-radius: 4px 4px 0 0 !important;
-    background-color: transparent;
-    padding: 0.75em 0.75em 0 0 !important;
   }
 }
