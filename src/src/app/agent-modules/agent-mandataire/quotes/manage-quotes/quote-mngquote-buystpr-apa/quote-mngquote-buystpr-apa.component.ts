@@ -247,7 +247,7 @@ export class QuoteMngquoteBuystprApaComponent implements OnInit, OnDestroy {
         agencycodeFormControl: [""],
         reeciptidFormControl: [""],
         paymntFormControl: ["", Validators.required],
-        paymentmethodFormControl: ["", Validators.required],
+        paymentmethodFormControl: ["MP001", Validators.required],
         phoneNoFormControl: [
           "",
           [

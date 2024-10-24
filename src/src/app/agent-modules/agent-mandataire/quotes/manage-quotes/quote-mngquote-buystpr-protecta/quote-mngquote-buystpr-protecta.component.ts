@@ -402,7 +402,7 @@ export class QuoteMngquoteBuystprProtectaComponent
         txtAgencyCode: ["", Validators.required],
         txtReciptId: [""],
         datePaymnt: ["", Validators.required],
-        ddnPaymentMethod: ["", Validators.required],
+        ddnPaymentMethod: ["MP001", Validators.required],
         phnPhoneNo: [
           "",
           [
