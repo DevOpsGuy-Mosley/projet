@@ -25,6 +25,7 @@ export function formatSecapaycontentPensionData({
     paySummaryForms: PaySummaryForms;
     healthDetailsForms: HealthDetailsForms;
     beneficiaryInfoForms: BeneficiaryInfoForms;
+    contractInfoForms: { paymentfreq: number; payableamt: number };
   };
   quoteid: string;
   customerResp: CustomerResp;
@@ -36,6 +37,7 @@ export function formatSecapaycontentPensionData({
     healthDetailsForms,
     beneficiaryInfoForms,
     personalInfoForms,
+    contractInfoForms,
   } = newFormsValues;
   const { lifeQuoteCalcObj } = viewLifeQuoteResp;
 
@@ -104,7 +106,7 @@ export function formatSecapaycontentPensionData({
     monthlyContribution: lifeQuoteCalcinputsObj.curntMonthContribution,
     annualDeathPremium: lifeQuoteCalcObj.annualdeathpremium,
     guaranteedCapital: lifeQuoteCalcinputsObj.initialContribution,
-    periodicity: 3,
+    periodicity: contractInfoForms.paymentfreq,
     durationOfContribution: lifeQuoteCalcObj.remainingYears,
     retirementAge: lifeQuoteCalcObj.lifeQuoteCalcinputsObj.retirementAge,
     insureds: insured,
