@@ -11,7 +11,14 @@ import {
 import { LeadsModels } from "&app/agent-modules/models/LeadsDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
-import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  Inject,
+  OnDestroy,
+  OnInit,
+} from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
@@ -24,9 +31,9 @@ import { map, Observable, startWith, Subject, takeUntil } from "rxjs";
   styleUrls: ["./quote-creating-conditions-dialog.component.scss"],
 })
 export class QuoteCreatingConditionsDialogComponent
-  implements OnInit, OnDestroy
+  implements OnInit, OnDestroy, AfterViewInit
 {
-  isLead = false;
+  isLead: boolean;
   userInfos: UserModule;
   isSelected = false;
   leadDetailslist: LeadsModels[] = [];
@@ -49,6 +56,7 @@ export class QuoteCreatingConditionsDialogComponent
     private customerShareService: CustomerShareService,
     public dialogRef: MatDialogRef<QuoteCreatingConditionsDialogComponent>,
     private translationService: TranslationService,
+    private cdr: ChangeDetectorRef,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
@@ -63,27 +71,16 @@ export class QuoteCreatingConditionsDialogComponent
     this.getLeadsByStore();
   }
 
+  ngAfterViewInit() {
+    setTimeout(() => {
+      this.isLead = false;
+      this.cdr.detectChanges();
+    }, 0);
+  }
+
   onChange(event: { value: string }) {
     this.isLead = event.value === this.souscriberType.LEAD;
-    if (this.isLead) {
-      this.customerSelecteForms
-        ?.get("leadSelected")
-        ?.setValidators([Validators.required]);
-      this.customerSelecteForms
-        ?.get("customerSelected")
-        ?.removeValidators([Validators.required]);
-      this.customerSelecteForms
-        ?.get("customerSelected")
-        ?.updateValueAndValidity();
-    } else {
-      this.customerSelecteForms
-        ?.get("customerSelected")
-        ?.setValidators([Validators.required]);
-      this.customerSelecteForms
-        ?.get("leadSelected")
-        ?.removeValidators([Validators.required]);
-      this.customerSelecteForms?.get("leadSelected ")?.updateValueAndValidity();
-    }
+    this.customerSelecteForms.reset();
 
     this.isSelected = false;
     this.customerShareService.souscriberTypeSelected = event.value;
@@ -92,11 +89,10 @@ export class QuoteCreatingConditionsDialogComponent
   onValidate() {
     this.customerService.isLeadSelected = this.isLead;
     if (this.isLead) {
-      const leadSelectedValue =
-        this.customerSelecteForms?.get("leadSelected").value;
+      const selectedValue = this.customerSelecteForms?.get("customer").value;
 
       const leadSelected = this.leadDetailslist.find(
-        (value) => value.emailID.toString() === leadSelectedValue.toString(),
+        (value) => value.emailID.toString() === selectedValue.toString(),
       );
 
       this.suscriberSelected = {
@@ -108,11 +104,10 @@ export class QuoteCreatingConditionsDialogComponent
         gender: leadSelected.sex,
       };
     } else {
-      const customerSelectedValue =
-        this.customerSelecteForms?.get("customerSelected").value;
+      const selectedValue = this.customerSelecteForms?.get("customer").value;
 
       const customerSelected = this.customerList.find(
-        (value) => value.email.toString() === customerSelectedValue.toString(),
+        (value) => value.email.toString() === selectedValue.toString(),
       );
 
       this.suscriberSelected = {
@@ -142,7 +137,7 @@ export class QuoteCreatingConditionsDialogComponent
 
   handleLeadsAutocompletion() {
     this.filteredLeadsOptions = this.customerSelecteForms
-      ?.get("leadSelected")
+      ?.get("customer")
       .valueChanges.pipe(
         startWith(""),
         map((value) => this._filter(value || "")),
@@ -171,7 +166,7 @@ export class QuoteCreatingConditionsDialogComponent
 
   handleCustomerAutocompletion() {
     this.filteredCustomerOptions = this.customerSelecteForms
-      ?.get("customerSelected")
+      ?.get("customer")
       .valueChanges.pipe(
         startWith(""),
         map((value) => this._filterCustomer(value || "")),
@@ -204,8 +199,7 @@ export class QuoteCreatingConditionsDialogComponent
 
   handleForm() {
     this.customerSelecteForms = this.fb.group({
-      leadSelected: [""],
-      customerSelected: ["", Validators.required],
+      customer: ["", Validators.required],
     });
   }
 }

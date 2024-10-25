@@ -1,7 +1,9 @@
-<div class="dialog-container p-2">
-  <h5 class="dialog-header">{{ "simulation_message_required" | translate }}</h5>
+<div class="dialog-container p-5">
+  <h5 class="dialog-header mb-4">
+    {{ "simulation_message_required" | translate }}
+  </h5>
   <mat-radio-group
-    class="radio-group row justify-content-between gap-2"
+    class="radio-group row justify-content-between gap-2 mb-3"
     aria-label="Select an option"
     (change)="onChange($event)">
     <mat-radio-button
@@ -25,7 +27,7 @@
         placeholder="Selection une marque"
         aria-label="makeMotor"
         matInput
-        formControlName="customerSelected"
+        formControlName="customer"
         [matAutocomplete]="customerMatField" />
       <mat-autocomplete
         autoActiveFirstOption
@@ -65,7 +67,7 @@
         placeholder="Selection une marque"
         aria-label="makeMotor"
         matInput
-        formControlName="leadSelected"
+        formControlName="customer"
         [matAutocomplete]="lead" />
       <mat-autocomplete autoActiveFirstOption #lead="matAutocomplete">
         <ng-template #isLeadExist>
@@ -109,7 +111,7 @@
       mat-flat-button
       [mat-dialog-close]="true"
       cdkFocusInitial
-      [disabled]="this.customerSelecteForms.invalid"
+      [disabled]="customerSelecteForms.invalid"
       class="btn-save col-md-1"
       style="margin-top: 5%"
       (click)="onValidate()">
