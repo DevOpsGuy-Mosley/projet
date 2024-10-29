@@ -202,7 +202,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
           txtCompany: element.companyName,
           ddnMaritalStatus: element.maritalStatus,
           txtNoOfChildren: element.numberChildrenCharge,
-          txtMonthBudget: element.estimatedMonthlyBudget,
+          txtMonthBudget: element.estimatedMonthlyBudget.toString(),
           txtProperty: element.property,
           txtOtherInsurer: element.otherInsurer,
           txtNameOtherInsurer: element.nameOtherInsurer,
@@ -246,23 +246,6 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.customerShareService.setCustomer(customerData);
     this.dialogRef.close(LeadsOtpPopupComponent);
     this.router.navigate([PATH_QUOTES.getQuote]);
-
-    // this.leadsservice.SendLeadMobileOtp(this.leadSendOtpInfoReq).subscribe({
-    //   next: async (data) => {
-    //     this.leadSendOtpResp = data;
-    //     this.isSubmitedQuoteCreationLoading = false;
-    //     if (this.leadSendOtpResp.apistatus) {
-    //       this.dialog.open(LeadsOtpPopupComponent, {
-    //         data: customerData,
-    //         disableClose: true,
-    //       });
-    //       this.dialogRef.close(LeadsViewleadComponent);
-    //     }
-    //   },
-    //   error: () => {
-    //     this.isSubmitedQuoteCreationLoading = false;
-    //   },
-    // });
   }
 
   handleUpdateLead() {
