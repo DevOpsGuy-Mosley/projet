@@ -322,22 +322,14 @@ export class PaymentProcessModalesComponent implements OnInit {
             if (resp.apiStatus) {
               this.isContractGenerated = true;
               this.contractNumber = resp.contractNumber;
-              if (
-                this.isCheckChapChapPaymentStatusFailed ||
-                this.isCheckChapChapPaymentStatusSucces
-              ) {
-                this.basicLoaderService.handleBundleLoading(false);
-              }
+
+              this.basicLoaderService.handleBundleLoading(false);
             }
           },
           error: () => {
             this.isFileGenerationFailed = true;
-            if (
-              this.isCheckChapChapPaymentStatusFailed ||
-              this.isCheckChapChapPaymentStatusSucces
-            ) {
-              this.basicLoaderService.handleBundleLoading(false);
-            }
+
+            this.basicLoaderService.handleBundleLoading(false);
           },
         });
     }, 1000);

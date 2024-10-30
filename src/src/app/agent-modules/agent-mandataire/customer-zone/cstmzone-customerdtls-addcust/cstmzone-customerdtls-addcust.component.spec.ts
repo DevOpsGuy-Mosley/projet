@@ -15,7 +15,7 @@ import {
 } from "@angular/material/dialog";
 import { TranslateModule } from "@ngx-translate/core";
 import { By } from "@angular/platform-browser";
-import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { FormBuilder, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MAT_DATE_FORMATS, MatNativeDateModule } from "@angular/material/core";
@@ -24,7 +24,6 @@ import { MatInputModule } from "@angular/material/input";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { MatSelectModule } from "@angular/material/select";
 import { DebugElement } from "@angular/core";
-import { Button } from "primeng/button";
 
 export const MY_DATE_FORMATS = {
   parse: {
@@ -46,6 +45,11 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   let element: HTMLElement;
 
   beforeEach(async () => {
+    const emailValidatorMock = {
+      customerEmailValidators: jasmine
+        .createSpy()
+        .and.returnValue(Promise.resolve(null)),
+    };
     await TestBed.configureTestingModule({
       declarations: [CstmzoneCustomerdtlsAddcustComponent],
       providers: [
@@ -59,6 +63,8 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
         { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS },
+        { provide: EmailValidatorsService, useValue: emailValidatorMock },
+        FormBuilder,
       ],
       imports: [
         ReactiveFormsModule,
@@ -141,19 +147,6 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
       component.newCustomerForm.controls["gender"].setValue("Male");
 
       await fixture.whenStable();
-
-      console.log(
-        "Birthdate errors:",
-        component.newCustomerForm.controls["birthdate"].errors,
-      );
-      console.log(
-        "Phone errors:",
-        component.newCustomerForm.controls["phone"].errors,
-      );
-      console.log(
-        "Email errors:",
-        component.newCustomerForm.controls["email"].errors,
-      );
 
       // Check individual control validity
       expect(
