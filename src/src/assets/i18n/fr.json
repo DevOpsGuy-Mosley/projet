@@ -1387,5 +1387,6 @@
   "interested": "Intéressés",
   "not-interested": "Pas intéressé",
   "abandoned": "Abandonné",
-  "active_acount_warning": "Ce compte est introuvable ! Veuillez vous assurer que vous entrez les bonnes informations."
+  "active_acount_warning": "Ce compte est introuvable ! Veuillez vous assurer que vous entrez les bonnes informations.",
+  "update_Customer_warning": "Impossible de mettre à jour ce client!! L'email existe déjà"
 }

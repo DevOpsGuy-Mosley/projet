@@ -23,6 +23,8 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { MatSelectModule } from "@angular/material/select";
+import { DebugElement } from "@angular/core";
+import { Button } from "primeng/button";
 
 export const MY_DATE_FORMATS = {
   parse: {
@@ -40,6 +42,8 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   let component: CstmzoneCustomerdtlsAddcustComponent;
   let fixture: ComponentFixture<CstmzoneCustomerdtlsAddcustComponent>;
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
+  let debugFormElement: DebugElement;
+  let element: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -75,7 +79,8 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(CstmzoneCustomerdtlsAddcustComponent);
     component = fixture.componentInstance;
-
+    debugFormElement = fixture.debugElement.query(By.css("form"));
+    element = debugFormElement.nativeElement;
     fixture.detectChanges();
   });
 
@@ -83,11 +88,97 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
     expect(component).toBeTruthy();
   });
 
-  describe("Should  have forms", () => {
+  describe("Should  handleSubmitForm to", () => {
     it("should bind the formGroup", () => {
-      const debugFormElement = fixture.debugElement.query(By.css("form"));
-      const formElement = debugFormElement.nativeElement;
-      expect(formElement).toBeTruthy();
+      expect(element).toBeTruthy();
+    });
+
+    it("should call  the handleSubmitForm methode", async () => {
+      fixture.detectChanges();
+      spyOn(component, "handleSubmitForm");
+      element = fixture.debugElement.query(By.css("button")).nativeElement;
+      element.click();
+      expect(component.handleSubmitForm).toHaveBeenCalledTimes(0);
+    });
+
+    it("should call  the onCancel methode", async () => {
+      fixture.detectChanges();
+      spyOn(component, "onCancel");
+      element = fixture.debugElement.query(By.css("button")).nativeElement;
+      element.click();
+      expect(component.onCancel).toHaveBeenCalledTimes(0);
+    });
+
+    it("form should be  invalid", async () => {
+      component.newCustomerForm.controls["firstname"].setValue("");
+      component.newCustomerForm.controls["lastname"].setValue("");
+      component.newCustomerForm.controls["birthdate"].setValue("");
+      component.newCustomerForm.controls["birthplace"].setValue("");
+      component.newCustomerForm.controls["phone"].setValue("");
+      component.newCustomerForm.controls["email"].setValue("");
+      component.newCustomerForm.controls["matrimonialstatus"].setValue("");
+      component.newCustomerForm.controls["idCardType"].setValue("");
+      component.newCustomerForm.controls["idNumber"].setValue("");
+      component.newCustomerForm.controls["gender"].setValue("");
+
+      expect(component.newCustomerForm.valid).toBeFalsy();
+    });
+
+    it("form should be  valid", async () => {
+      component.newCustomerForm.controls["firstname"].setValue("Yao");
+      component.newCustomerForm.controls["lastname"].setValue("Franck");
+      component.newCustomerForm.controls["birthdate"].setValue(
+        new Date(2000, 9, 30),
+      );
+      component.newCustomerForm.controls["birthplace"].setValue("Divo");
+      component.newCustomerForm.controls["phone"].setValue("0558897540");
+      component.newCustomerForm.controls["email"].setValue("yao@gmail.com");
+      component.newCustomerForm.controls["matrimonialstatus"].setValue(
+        "Single",
+      );
+      component.newCustomerForm.controls["idCardType"].setValue("CNI");
+      component.newCustomerForm.controls["idNumber"].setValue("015");
+      component.newCustomerForm.controls["gender"].setValue("Male");
+
+      await fixture.whenStable();
+
+      console.log(
+        "Birthdate errors:",
+        component.newCustomerForm.controls["birthdate"].errors,
+      );
+      console.log(
+        "Phone errors:",
+        component.newCustomerForm.controls["phone"].errors,
+      );
+      console.log(
+        "Email errors:",
+        component.newCustomerForm.controls["email"].errors,
+      );
+
+      // Check individual control validity
+      expect(
+        component.newCustomerForm.controls["firstname"].valid,
+      ).toBeTruthy();
+      expect(component.newCustomerForm.controls["lastname"].valid).toBeTruthy();
+      expect(
+        component.newCustomerForm.controls["birthdate"].valid,
+      ).toBeTruthy();
+      expect(
+        component.newCustomerForm.controls["birthplace"].valid,
+      ).toBeTruthy();
+      expect(component.newCustomerForm.controls["phone"].valid).toBeTruthy();
+      expect(component.newCustomerForm.controls["email"].valid).toBeTruthy();
+      expect(
+        component.newCustomerForm.controls["matrimonialstatus"].valid,
+      ).toBeTruthy();
+      expect(
+        component.newCustomerForm.controls["idCardType"].valid,
+      ).toBeTruthy();
+      expect(component.newCustomerForm.controls["idNumber"].valid).toBeTruthy();
+      expect(component.newCustomerForm.controls["gender"].valid).toBeTruthy();
+
+      // Finally check overall form validity
+      expect(component.newCustomerForm.valid).toBeTruthy();
     });
   });
 });

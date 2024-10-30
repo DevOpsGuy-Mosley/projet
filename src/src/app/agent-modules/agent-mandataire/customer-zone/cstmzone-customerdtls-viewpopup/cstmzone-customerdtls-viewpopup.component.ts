@@ -1,5 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { TranslationService } from "&app/@core/utils";
 import { getDateFormatString } from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
 import {
@@ -16,11 +17,13 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { MessageService } from "primeng/api";
 
 @Component({
   selector: "app-cstmzone-customerdtls-viewpopup",
   templateUrl: "./cstmzone-customerdtls-viewpopup.component.html",
   styleUrls: ["./cstmzone-customerdtls-viewpopup.component.scss"],
+  providers: [MessageService],
 })
 export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   hideRequired = true;
@@ -48,6 +51,8 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     public datepipe: DatePipe,
     private userService: UserService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
+    private messageService: MessageService,
+    private translationService: TranslationService,
     @Inject(MAT_DIALOG_DATA)
     public customerData: { component: unknown; data: Customer },
     private _adapter: DateAdapter<any>,
@@ -136,9 +141,34 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
         this.isSubmitedLoading = false;
         this.dialogRef.close(true);
       },
-      error: () => {
+      error: (statusError) => {
+        console.log("err", statusError);
         this.isSubmitedLoading = false;
+        this.translateErrorsMessage(
+          "warn",
+          "Avertissement",
+          "update_Customer_warning",
+        );
       },
+    });
+  }
+
+  translateErrorsMessage(severity: string, summary: string, value: string) {
+    this.translationService
+      .handleTranslateMessage(value)
+      .subscribe((detail) => {
+        console.log("detail message", detail);
+        this.showTopCenter(severity, summary, detail);
+      });
+  }
+
+  showTopCenter(severity = "info", summary: string, detail: string) {
+    this.messageService.add({
+      key: "tc",
+      severity: severity,
+      summary: summary,
+      detail: detail,
+      life: 3800,
     });
   }
 
@@ -149,6 +179,10 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
         return "email_required";
       } else if (field.errors?.["email"]) {
         return "emailvalide_warning";
+      } else if (field.errors["uniqueEmail"]) {
+        return "email_in_use";
+      } else if (field.errors["backend"]) {
+        return field.errors["backend"];
       }
     }
     return;
