@@ -6,6 +6,7 @@ import { UserModule } from "&app/@shares";
 import {
   CustomerDetailsByIdDiapazonData,
   CustomerDetailsByIdDiapazonResp,
+  CustomerUpdateDTO,
 } from "&app/agent-modules/models";
 import {
   Customer,
@@ -131,8 +132,8 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
         ? "0"
         : newCustomerValue.accountNumber;
 
-    const newData = {
-      customerId: this.customerData?.data?.user?.id,
+    const newData: CustomerUpdateDTO = {
+      idDiapazon: Number(this.customerData?.data.idDiapazon),
       customerDetails: newCustomerValue,
     };
 
@@ -141,8 +142,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
         this.isSubmitedLoading = false;
         this.dialogRef.close(true);
       },
-      error: (statusError) => {
-        console.log("err", statusError);
+      error: () => {
         this.isSubmitedLoading = false;
         this.translateErrorsMessage(
           "warn",
@@ -157,7 +157,6 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
     this.translationService
       .handleTranslateMessage(value)
       .subscribe((detail) => {
-        console.log("detail message", detail);
         this.showTopCenter(severity, summary, detail);
       });
   }

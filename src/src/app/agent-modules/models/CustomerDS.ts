@@ -47,7 +47,7 @@ export interface CustomerDTO {
 }
 
 export interface CustomerUpdateDTO {
-  customerId: number;
+  idDiapazon: number;
   customerDetails: {
     idDiapazon: string;
     idCardType: string;

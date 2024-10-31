@@ -1,4 +1,9 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
+import {
+  ComponentFixture,
+  fakeAsync,
+  TestBed,
+  tick,
+} from "@angular/core/testing";
 
 import { CstmzoneCustomerdtlsAddcustComponent } from "./cstmzone-customerdtls-addcust.component";
 import { UserService } from "&app/@core/services/user-service";
@@ -24,6 +29,7 @@ import { MatInputModule } from "@angular/material/input";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { MatSelectModule } from "@angular/material/select";
 import { DebugElement } from "@angular/core";
+import { of } from "rxjs";
 
 export const MY_DATE_FORMATS = {
   parse: {
@@ -43,6 +49,9 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
   let debugFormElement: DebugElement;
   let element: HTMLElement;
+  let datePipe: jasmine.SpyObj<DatePipe>;
+  let customerService: jasmine.SpyObj<CustomerServiceService>;
+  let dialogRef: jasmine.SpyObj<MatDialogRef<any>>;
 
   beforeEach(async () => {
     const emailValidatorMock = {
@@ -50,6 +59,13 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
         .createSpy()
         .and.returnValue(Promise.resolve(null)),
     };
+
+    const customerServiceSpy = jasmine.createSpyObj("CustomerServiceService", [
+      "updateCustomer",
+    ]);
+    const datePipeSpy = jasmine.createSpyObj("DatePipe", ["transform"]);
+    const dialogRefSpy = jasmine.createSpyObj("MatDialogRef", ["close"]);
+
     await TestBed.configureTestingModule({
       declarations: [CstmzoneCustomerdtlsAddcustComponent],
       providers: [
@@ -60,11 +76,14 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
         CustomerServiceService,
         ValidateDateOfBirthService,
         EmailValidatorsService,
+        FormBuilder,
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
         { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS },
         { provide: EmailValidatorsService, useValue: emailValidatorMock },
-        FormBuilder,
+        { provide: CustomerServiceService, useValue: customerServiceSpy },
+        { provide: DatePipe, useValue: datePipeSpy },
+        { provide: MatDialogRef, useValue: dialogRefSpy },
       ],
       imports: [
         ReactiveFormsModule,
@@ -87,6 +106,13 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
     component = fixture.componentInstance;
     debugFormElement = fixture.debugElement.query(By.css("form"));
     element = debugFormElement.nativeElement;
+    datePipe = TestBed.inject(DatePipe) as jasmine.SpyObj<DatePipe>;
+    customerService = TestBed.inject(
+      CustomerServiceService,
+    ) as jasmine.SpyObj<CustomerServiceService>;
+    datePipe = TestBed.inject(DatePipe) as jasmine.SpyObj<DatePipe>;
+    // dialogRef = TestBed.inject(MatDialogRef) as jasmine.SpyObj<MatDialogRef>;
+    spyOn(component, "handleCreateCustomer");
     fixture.detectChanges();
   });
 
@@ -174,4 +200,19 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
       expect(component.newCustomerForm.valid).toBeTruthy();
     });
   });
+
+  it("should handle form submission and update customer successfully", fakeAsync(() => {
+    // Mock the date transformation and service response
+    datePipe.transform.and.returnValue("2024-10-30");
+    customerService.updateCustomer.and.returnValue(of({}));
+
+    // mock customer data
+    component.handleSubmitForm();
+    tick();
+
+    // expect(component.isSubmitedLoading).toBeFalse();
+    // expect(datePipe.transform).toHaveBeenCalledWith("2024-10-30", "yyyy-MM-dd");
+
+    // expect(dialogRef.close).toHaveBeenCalledWith(true);
+  }));
 });

@@ -171,27 +171,11 @@ export class CstmzoneCustomerdtlsAddcustComponent
 
     newCustomerValue.accountNumber = newCustomerValue.accountNumber ?? "0";
 
-    if (!this.customerData?.data?.idDiapazon) {
-      this.handleCreateCustomer(newCustomerValue);
-    } else if (this.customerData?.data?.idDiapazon) {
-      this.handleUpdateCustomer(newCustomerValue);
-    }
+    this.handleCreateCustomer(newCustomerValue);
   }
 
   handleCreateCustomer(formValue: CustomerDTO) {
     this.customerService.postCustomer(formValue).subscribe({
-      next: () => {
-        this.isSubmitedLoading = false;
-        this.dialogRef.close(true);
-      },
-      error: () => {
-        this.isSubmitedLoading = false;
-      },
-    });
-  }
-
-  handleUpdateCustomer(formValue: CustomerUpdateDTO) {
-    this.customerService.updateCustomer(formValue).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
         this.dialogRef.close(true);
