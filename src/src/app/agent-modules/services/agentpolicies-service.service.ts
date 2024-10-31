@@ -51,10 +51,10 @@ export class AgentpoliciesServiceService {
 
   getAgentPolicy(value: GetagentPolicyReq) {
     return this.apiService
-      ._post<GetagentPolicyReq, string>(
-        `${this.agentEndpoint}/GetagentPolicy`,
-        value,
-      )
+      ._post<
+        GetagentPolicyReq,
+        string
+      >(`${this.agentEndpoint}/GetagentPolicy`, value)
       .pipe(
         map((responses) => responses),
         tap((agentPolicies) => this.agentPoliciesSuject.next(agentPolicies)),
@@ -76,19 +76,19 @@ export class AgentpoliciesServiceService {
 
   CustomerPolicy(value: ProfilePolicyReq): Observable<ProfilePolicyResp> {
     return this.apiService
-      ._post<ProfilePolicyReq, ProfilePolicyResp>(
-        `${this.agentEndpoint}/GetCustomerPolicy`,
-        value,
-      )
+      ._post<
+        ProfilePolicyReq,
+        ProfilePolicyResp
+      >(`${this.agentEndpoint}/GetCustomerPolicy`, value)
       .pipe(map((responses) => responses));
   }
 
   AgentDashboardDetails(params: AgentDashBoardReq) {
     return this.apiService
-      ._post<AgentDashBoardReq, AgentDashBoardResp>(
-        `${this.agentEndpoint}/AgentDashBoardDetails`,
-        params,
-      )
+      ._post<
+        AgentDashBoardReq,
+        AgentDashBoardResp
+      >(`${this.agentEndpoint}/AgentDashBoardDetails`, params)
       .pipe(
         map((responses) => responses),
         shareReplay(),
@@ -97,28 +97,28 @@ export class AgentpoliciesServiceService {
 
   DownloadCsv(value: csvstringDashboardReq) {
     return this.apiService
-      ._post<csvstringDashboardReq, csvstringDashboardResp>(
-        `${this.agentEndpoint}/csvstringDashboard`,
-        value,
-      )
+      ._post<
+        csvstringDashboardReq,
+        csvstringDashboardResp
+      >(`${this.agentEndpoint}/csvstringDashboard`, value)
       .pipe(map((responses) => responses));
   }
 
   GenerateOtpForPolicy(value: PolicyotpGenerateReq) {
     return this.apiService
-      ._post<PolicyotpGenerateReq, ValidateOtpResp>(
-        `${this.authEndpoint}/GenerateCustomerotpPhone`,
-        value,
-      )
+      ._post<
+        PolicyotpGenerateReq,
+        ValidateOtpResp
+      >(`${this.authEndpoint}/GenerateCustomerotpPhone`, value)
       .pipe(map((responses) => responses));
   }
 
   async ValidateOtpForPolicy(value: PolicyotpvalidateReq) {
     return this.apiService
-      ._post<PolicyotpvalidateReq, ValidateOtpResp>(
-        `${this.authEndpoint}/ValidateCustomerotpPhone`,
-        value,
-      )
+      ._post<
+        PolicyotpvalidateReq,
+        ValidateOtpResp
+      >(`${this.authEndpoint}/ValidateCustomerotpPhone`, value)
       .pipe(map((responses) => responses));
   }
 

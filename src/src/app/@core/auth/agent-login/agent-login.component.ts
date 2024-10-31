@@ -42,11 +42,7 @@ export class AgentLoginComponent implements OnInit {
     agnetCode: "",
   };
 
-  myFormLogin: FormGroup = this.formBuilder.group({
-    email: ["", [Validators.required, Validators.email]],
-    phone: ["", [Validators.required, Validators.pattern("[0-9]\\d{9}")]],
-    otp: [""],
-  });
+  myFormLogin: FormGroup;
 
   warningMessage = "";
   hideotp = true;
@@ -57,7 +53,9 @@ export class AgentLoginComponent implements OnInit {
     private messageService: MessageService,
     private translationService: TranslationService,
     private permissionManagerService: PermissionManagerService,
-  ) {}
+  ) {
+    this.handleFormLogin();
+  }
 
   ngOnInit() {
     this.translationService.handleTranslation();
@@ -210,5 +208,13 @@ export class AgentLoginComponent implements OnInit {
     } else {
       return !!this.phoneErrors || !!this.emailErrors;
     }
+  }
+
+  handleFormLogin() {
+    this.myFormLogin = this.formBuilder.group({
+      email: ["", [Validators.required, Validators.email]],
+      phone: ["", [Validators.required, Validators.pattern("[0-9]\\d{9}")]],
+      otp: [""],
+    });
   }
 }

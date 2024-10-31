@@ -1,6 +1,11 @@
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MessageService } from "primeng/api";
@@ -49,22 +54,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
   MembershipFees = 0;
   TotalAmount = 0;
 
-  myFormCstmPayAtAgent = this.formBuilder.group({
-    customernameFormControl: new FormControl({ value: "", disabled: true }),
-    contactnoFormControl: new FormControl({ value: "", disabled: true }),
-    productnameFormControl: new FormControl({ value: "", disabled: true }),
-    emailFormControl: new FormControl({ value: "", disabled: true }),
-    phonenoFormControl: new FormControl({ value: "", disabled: true }),
-    deadlinedateFormControl: new FormControl({ value: "", disabled: true }),
-    effectivedateFormControl: new FormControl({ value: "", disabled: true }),
-    agencycodeFormControl: new FormControl("", [Validators.required]),
-    dateofpaymentFormControl: new FormControl(new Date(), [
-      Validators.required,
-    ]),
-    receiptidFormControl: new FormControl("", [Validators.required]),
-    paymentmethodFormControl: new FormControl("", [Validators.required]),
-    amtreceivedFormControl: new FormControl(false, Validators.pattern("true")),
-  });
+  myFormCstmPayAtAgent: FormGroup;
 
   CheckAgencyPolicyResp: CheckAgencyPolicyResp;
 
@@ -80,6 +70,7 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
     private translationService: TranslationService,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormCstmPayAtAgent();
     this.dateAdapter.setLocale("en-GB");
     translateCalendar(this._locale, this._adapter);
     this.translationService.handleTranslation();
@@ -237,5 +228,27 @@ export class CstmzoneCstmpayatagentComponent implements OnInit {
   }
   clear() {
     this.messageService.clear();
+  }
+
+  handleFormCstmPayAtAgent() {
+    this.myFormCstmPayAtAgent = this.formBuilder.group({
+      customernameFormControl: new FormControl({ value: "", disabled: true }),
+      contactnoFormControl: new FormControl({ value: "", disabled: true }),
+      productnameFormControl: new FormControl({ value: "", disabled: true }),
+      emailFormControl: new FormControl({ value: "", disabled: true }),
+      phonenoFormControl: new FormControl({ value: "", disabled: true }),
+      deadlinedateFormControl: new FormControl({ value: "", disabled: true }),
+      effectivedateFormControl: new FormControl({ value: "", disabled: true }),
+      agencycodeFormControl: new FormControl("", [Validators.required]),
+      dateofpaymentFormControl: new FormControl(new Date(), [
+        Validators.required,
+      ]),
+      receiptidFormControl: new FormControl("", [Validators.required]),
+      paymentmethodFormControl: new FormControl("", [Validators.required]),
+      amtreceivedFormControl: new FormControl(
+        false,
+        Validators.pattern("true"),
+      ),
+    });
   }
 }

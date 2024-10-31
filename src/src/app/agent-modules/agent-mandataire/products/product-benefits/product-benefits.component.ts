@@ -13,7 +13,7 @@ import {
   OnInit,
   TrackByFunction,
 } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatLegacySelectChange as MatSelectChange } from "@angular/material/legacy-select";
 import { Subject, takeUntil } from "rxjs";
@@ -38,9 +38,7 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
   selected = this.productName.AZ_ASSUR_APA;
   hideRequired = true;
 
-  fgBenefits = this.formBuilder.group({
-    ddnPdtSelection: new FormControl("AZ ASSUR APA"),
-  });
+  fgBenefits: FormGroup;
 
   unsubscribe = new Subject();
   productsList: ProductsItem[] = [
@@ -62,6 +60,7 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    this.handlefgBenefits();
     this.getProducts();
   }
 
@@ -92,5 +91,11 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.unsubscribe.next(null);
     this.unsubscribe.complete();
+  }
+
+  handlefgBenefits() {
+    this.fgBenefits = this.formBuilder.group({
+      ddnPdtSelection: new FormControl("AZ ASSUR APA"),
+    });
   }
 }

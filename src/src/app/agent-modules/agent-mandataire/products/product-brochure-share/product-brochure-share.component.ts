@@ -1,5 +1,10 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MessageService } from "primeng/api";
 import {
   SharebrochureParam,
@@ -27,7 +32,7 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
   };
   sharebrochureResp: SharebrochureResp;
 
-  myFormProduct:FormGroup
+  myFormProduct: FormGroup;
   productShare: ProductShare;
   loading = false;
 
@@ -37,7 +42,7 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
     public dialogRef: MatDialogRef<unknown>,
     private messageService: MessageService,
   ) {
-    this. handleForms()
+    this.handleForms();
   }
 
   ngOnInit() {
@@ -90,7 +95,7 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
     this.sharebrochureParam = {} as SharebrochureParam;
   }
 
-  handleForms(){
+  handleForms() {
     this.myFormProduct = this.formBuilder.group({
       txtEmail: new FormControl("", [Validators.required]),
       txtemailSubject: new FormControl("", [Validators.required]),

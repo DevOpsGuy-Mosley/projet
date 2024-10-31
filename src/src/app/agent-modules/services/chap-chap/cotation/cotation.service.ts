@@ -15,10 +15,10 @@ export class CotationService {
 
   postChapChapCotation(data: CotationMotorcycleDto) {
     return this.apiService
-      ._post<CotationMotorcycleDto, CotationMotorcycleResp>(
-        `${this.endPointQuote}/CalcQuoteMotorcycles`,
-        data,
-      )
+      ._post<
+        CotationMotorcycleDto,
+        CotationMotorcycleResp
+      >(`${this.endPointQuote}/CalcQuoteMotorcycles`, data)
       .pipe(map((responses) => responses));
   }
 }

@@ -10,7 +10,7 @@ import { Errors } from "&app/agent-modules/models/commonDS";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-quote-mngquote-view-apa",
@@ -77,22 +77,16 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
     apiErrorDtls: this.errors,
     quoteid: "",
   };
-  myFormAPAViewQuote = this.formBuilder.group({
-    productFormControl: new FormControl({ value: "", disabled: true }),
-    premiumFormControl: new FormControl({ value: "", disabled: true }),
-    deathFormControl: new FormControl({ value: "", disabled: true }),
-    disabilityFormControl: new FormControl({ value: "", disabled: true }),
-    medicalFormControl: new FormControl({ value: "", disabled: true }),
-    effdateFormControl: new FormControl({ value: "", disabled: true }),
-    enddateFormControl: new FormControl({ value: "", disabled: true }),
-  });
+  myFormAPAViewQuote: FormGroup;
 
   constructor(
     private datePipe: DatePipe,
     private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
     public formateNumbeService: FormateNumbeService,
-  ) {}
+  ) {
+    this.handleFormAPAViewQuote();
+  }
 
   ngOnInit() {
     if (this.quoteservice.getApaQuoteDetails() !== null) {
@@ -189,6 +183,18 @@ export class QuoteMngquoteViewApaComponent implements OnInit {
       // medicalFormControl:this.viewapaQuoteResp.apaquoteValuesObj.tarificateurAPAObj.medicalFees,
       // effdateFormControl: this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.effectiveDate,
       // enddateFormControl: this.viewapaQuoteResp?.apaquoteValuesObj?.tarificateurAPAObj.endDate
+    });
+  }
+
+  handleFormAPAViewQuote() {
+    this.myFormAPAViewQuote = this.formBuilder.group({
+      productFormControl: new FormControl({ value: "", disabled: true }),
+      premiumFormControl: new FormControl({ value: "", disabled: true }),
+      deathFormControl: new FormControl({ value: "", disabled: true }),
+      disabilityFormControl: new FormControl({ value: "", disabled: true }),
+      medicalFormControl: new FormControl({ value: "", disabled: true }),
+      effdateFormControl: new FormControl({ value: "", disabled: true }),
+      enddateFormControl: new FormControl({ value: "", disabled: true }),
     });
   }
 }

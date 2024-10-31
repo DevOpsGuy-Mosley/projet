@@ -8,7 +8,7 @@ import {
   Output,
   SimpleChanges,
 } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { RepresentativeAgentDto } from "&app/@core/auth/Model/authModelDS";
 import { PolicyMngpolicyViewlifebenfAddpopupComponent } from "../policy-mngpolicy-viewlifebenf-addpopup/policy-mngpolicy-viewlifebenf-addpopup.component";
 import { PolicyMngpolicyViewlifebenfEditpopupComponent } from "../policy-mngpolicy-viewlifebenf-editpopup/policy-mngpolicy-viewlifebenf-editpopup.component";
@@ -76,11 +76,7 @@ export class PolicyMngpolicyViewlifebenfComponent
 
   count = 0;
 
-  myFormInfoBenef = this.formBuilder.group({
-    ddnbenficiary: new FormControl(""),
-    txtbenficiary: new FormControl(""),
-  });
-
+  myFormInfoBenef: FormGroup;
   type = true;
 
   profilePolicyReq: ProfilePolicyReq = {
@@ -114,6 +110,7 @@ export class PolicyMngpolicyViewlifebenfComponent
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormInfoBenef();
     translateCalendar(this._locale, this._adapter);
   }
   ngOnChanges(changes: SimpleChanges): void {
@@ -357,5 +354,12 @@ export class PolicyMngpolicyViewlifebenfComponent
     this.editContractReq.beneficaryInfo.leagalBeneficary = this.legalbenf;
     this.updateservice.g_fnSetViewLifeReq(JSON.stringify(this.editContractReq));
     console.log("req4", this.editContractReq);
+  }
+
+  handleFormInfoBenef() {
+    this.myFormInfoBenef = this.formBuilder.group({
+      ddnbenficiary: new FormControl(""),
+      txtbenficiary: new FormControl(""),
+    });
   }
 }

@@ -5,11 +5,7 @@ import {
   getDateFormatString,
 } from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
-import {
-  Customer,
-  CustomerDTO,
-  CustomerUpdateDTO,
-} from "&app/agent-modules/models";
+import { Customer, CustomerDTO } from "&app/agent-modules/models";
 import { CountryModel } from "&app/agent-modules/models/country.model";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CountriesService } from "&app/agent-modules/services/countries.service";
@@ -100,10 +96,10 @@ export class CstmzoneCustomerdtlsAddcustComponent
       this.customerData.data.matrimonialstatus === "Célibataire"
         ? "Single"
         : this.customerData.data.matrimonialstatus === "Marié(e)"
-        ? "Married"
-        : this.customerData.data.matrimonialstatus === "Divorcé(e)"
-        ? "Divorced"
-        : this.customerData.data.matrimonialstatus;
+          ? "Married"
+          : this.customerData.data.matrimonialstatus === "Divorcé(e)"
+            ? "Divorced"
+            : this.customerData.data.matrimonialstatus;
 
     this.newCustomerForm.patchValue({
       firstname: this.customerData?.data.firstname ?? "",

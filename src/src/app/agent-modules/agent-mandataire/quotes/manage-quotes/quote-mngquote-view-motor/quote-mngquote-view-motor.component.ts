@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 import { Errors } from "&app/agent-modules/models/commonDS";
 
@@ -92,10 +92,7 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
     apiErrorDtls: this.errors,
   };
 
-  FGviewMotoQuote = this.formBuilder.group({
-    radSubscriptionmodl: new FormControl({ value: "", disabled: true }),
-    radAssistanceType: new FormControl({ value: "", disabled: true }),
-  });
+  FGviewMotoQuote: FormGroup;
   viewAutoQuoteResp: ViewMotorcycleQuoteResp;
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
@@ -124,6 +121,7 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.handleFGviewMotoQuote();
     this.agentDetails = this.userService.getUserInfos();
     this.getQueryParams();
     this.getCustomerDetail();
@@ -183,5 +181,12 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
+  }
+
+  handleFGviewMotoQuote() {
+    this.FGviewMotoQuote = this.formBuilder.group({
+      radSubscriptionmodl: new FormControl({ value: "", disabled: true }),
+      radAssistanceType: new FormControl({ value: "", disabled: true }),
+    });
   }
 }

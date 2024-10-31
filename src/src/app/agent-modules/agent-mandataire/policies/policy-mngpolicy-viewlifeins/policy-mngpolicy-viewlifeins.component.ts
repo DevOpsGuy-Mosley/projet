@@ -6,7 +6,12 @@ import {
   OnChanges,
   SimpleChanges,
 } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { PolicyMngpolicyViewlifesubsMdfyBankComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-bank/policy-mngpolicy-viewlifesubs-mdfy-bank.component";
 import { PolicyMngpolicyViewlifesubsMdfyGenderComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-gender/policy-mngpolicy-viewlifesubs-mdfy-gender.component";
 import { PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-idcardnature/policy-mngpolicy-viewlifesubs-mdfy-idcardnature.component";
@@ -80,27 +85,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnChanges {
   idcardnature = "";
   matrimonialstatusvalue = "";
 
-  myFormLifeViewInsured = this.formBuilder.group({
-    lastnameFormControl: new FormControl(""),
-    firstnameFormControl: new FormControl(""),
-    dobFormControl: new FormControl(""),
-    placeofbirthFormControl: new FormControl(""),
-    sexFormControl: new FormControl(""),
-    idnatureFormControl: new FormControl(""),
-    idnumFormControl: new FormControl(""),
-    phoneFormControl: new FormControl("", [Validators.pattern("[0-9]\\d{9}")]),
-    emailFormControl: new FormControl("", [Validators.email]),
-    geoaddressFormControl: new FormControl(""),
-    postaladdressFormControl: new FormControl(""),
-    matrimonialFormControl: new FormControl(""),
-    professionFormControl: new FormControl(""),
-    structureFormControl: new FormControl(""),
-    banknameFormControl: new FormControl(""),
-    agencyFormControl: new FormControl(""),
-    bankaccidFormControl: new FormControl("", [
-      Validators.pattern("[0-9]\\d{23}"),
-    ]),
-  });
+  myFormLifeViewInsured: FormGroup;
 
   dobmodify = false;
 
@@ -113,6 +98,7 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnChanges {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormLifeViewInsured();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -797,5 +783,31 @@ export class PolicyMngpolicyViewlifeinsComponent implements OnChanges {
     this.editContractReq.insuredChangeInfoList = this.insuredInfo;
 
     this.updateservice.g_fnSetViewLifeReq(JSON.stringify(this.editContractReq));
+  }
+
+  handleFormLifeViewInsured() {
+    this.myFormLifeViewInsured = this.formBuilder.group({
+      lastnameFormControl: new FormControl(""),
+      firstnameFormControl: new FormControl(""),
+      dobFormControl: new FormControl(""),
+      placeofbirthFormControl: new FormControl(""),
+      sexFormControl: new FormControl(""),
+      idnatureFormControl: new FormControl(""),
+      idnumFormControl: new FormControl(""),
+      phoneFormControl: new FormControl("", [
+        Validators.pattern("[0-9]\\d{9}"),
+      ]),
+      emailFormControl: new FormControl("", [Validators.email]),
+      geoaddressFormControl: new FormControl(""),
+      postaladdressFormControl: new FormControl(""),
+      matrimonialFormControl: new FormControl(""),
+      professionFormControl: new FormControl(""),
+      structureFormControl: new FormControl(""),
+      banknameFormControl: new FormControl(""),
+      agencyFormControl: new FormControl(""),
+      bankaccidFormControl: new FormControl("", [
+        Validators.pattern("[0-9]\\d{23}"),
+      ]),
+    });
   }
 }

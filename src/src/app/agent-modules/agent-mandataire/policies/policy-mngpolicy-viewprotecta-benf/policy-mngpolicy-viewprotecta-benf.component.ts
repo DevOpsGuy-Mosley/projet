@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Inject, Output } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { PolicyMngpolicyViewlifebenfAddpopupComponent } from "../policy-mngpolicy-viewlifebenf-addpopup/policy-mngpolicy-viewlifebenf-addpopup.component";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
@@ -30,10 +30,7 @@ export class PolicyMngpolicyViewprotectaBenfComponent {
   benfchange = false;
   legalbenf = false;
 
-  fGBenefInfo = this.formBuilder.group({
-    ddnbenficiary: new FormControl(""),
-    txtbenficiary: new FormControl(""),
-  });
+  fGBenefInfo: FormGroup;
 
   benefy: Beneficiary[];
 
@@ -43,6 +40,7 @@ export class PolicyMngpolicyViewprotectaBenfComponent {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handlefGBenefInfo();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -74,5 +72,12 @@ export class PolicyMngpolicyViewprotectaBenfComponent {
 
   onModify(data: boolean) {
     this.type = !data;
+  }
+
+  handlefGBenefInfo() {
+    this.fGBenefInfo = this.formBuilder.group({
+      ddnbenficiary: new FormControl(""),
+      txtbenficiary: new FormControl(""),
+    });
   }
 }

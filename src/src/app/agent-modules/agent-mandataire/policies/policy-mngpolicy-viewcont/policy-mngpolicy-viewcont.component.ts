@@ -9,7 +9,12 @@ import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpo
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 
 @Component({
   selector: "app-policy-mngpolicy-viewcont",
@@ -31,6 +36,8 @@ export class PolicyMngpolicyViewcontComponent implements OnChanges {
     leagalBeneficary: false,
     beneficaryInfoChangeList: [],
   };
+
+  myFormViewContract: FormGroup;
 
   editContractCustDtls: EditContractCustDtls = {
     eMail: "",
@@ -55,19 +62,10 @@ export class PolicyMngpolicyViewcontComponent implements OnChanges {
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private currencypipe: CurrencyPipe,
-  ) {}
+  ) {
+    this.handleFormViewContract();
+  }
 
-  myFormViewContract = this.formBuilder.group({
-    InsurerFormControl: new FormControl("", [Validators.required]),
-    ContractnoFormControl: new FormControl("", [Validators.required]),
-    ProductFormControl: new FormControl("", [Validators.required]),
-    EffectiveDateFormControl: new FormControl("", [Validators.required]),
-    DueDateFormControl: new FormControl("", [Validators.required]),
-    PremiumFormControl: new FormControl("", [Validators.required]),
-    DeathCapitalFormControl: new FormControl("", [Validators.required]),
-    CapitalIPTFormControl: new FormControl("", [Validators.required]),
-    MedicalFeesFormControl: new FormControl("", [Validators.required]),
-  });
   ngOnChanges(changes: SimpleChanges): void {
     this.profilePolicyResp = changes.profilePolicyResp.currentValue;
 
@@ -332,5 +330,19 @@ export class PolicyMngpolicyViewcontComponent implements OnChanges {
 
     this.editApaReq.contractChangeInfoList = this.contactinfo;
     this.updateservice.g_fnSetViewApaReq(JSON.stringify(this.editApaReq));
+  }
+
+  handleFormViewContract() {
+    this.myFormViewContract = this.formBuilder.group({
+      InsurerFormControl: new FormControl("", [Validators.required]),
+      ContractnoFormControl: new FormControl("", [Validators.required]),
+      ProductFormControl: new FormControl("", [Validators.required]),
+      EffectiveDateFormControl: new FormControl("", [Validators.required]),
+      DueDateFormControl: new FormControl("", [Validators.required]),
+      PremiumFormControl: new FormControl("", [Validators.required]),
+      DeathCapitalFormControl: new FormControl("", [Validators.required]),
+      CapitalIPTFormControl: new FormControl("", [Validators.required]),
+      MedicalFeesFormControl: new FormControl("", [Validators.required]),
+    });
   }
 }

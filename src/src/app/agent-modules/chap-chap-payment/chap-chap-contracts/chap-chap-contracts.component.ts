@@ -31,9 +31,7 @@ import { Router } from "@angular/router";
   styleUrls: ["./chap-chap-contracts.component.scss"],
 })
 export class ChapChapContractsComponent implements OnInit {
-  searchContractForms: FormGroup = this.formBuilder.group({
-    searchFormControl: [""],
-  });
+  searchContractForms: FormGroup;
   policyDetailsToTable: PolicyDetailsToTableData[] = [];
 
   getagentPolicyReq: GetagentPolicyReq = {
@@ -72,6 +70,9 @@ export class ChapChapContractsComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.searchContractForms = this.formBuilder.group({
+      searchFormControl: [""],
+    });
     this.agentDetails = this.userService.getUserInfos();
     this.getagentPolicyReq.agentEmail = this.agentDetails.nameid;
     this.getAgentPolicy();
@@ -122,10 +123,10 @@ export class ChapChapContractsComponent implements OnInit {
       policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
         ? "act"
         : policyDetails.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN
-        ? "mature"
-        : PolicyStatusEnum.RENEWALS
-        ? "renew"
-        : "";
+          ? "mature"
+          : PolicyStatusEnum.RENEWALS
+            ? "renew"
+            : "";
     const newData = {
       id: policyDetails.id ?? 0,
       contractNumber: policyDetails.contractNumber ?? "",

@@ -10,7 +10,12 @@ import {
 } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { Router } from "@angular/router";
 import { ValidateOtpResp } from "&app/@core/auth/Model/authModelDS";
 import { MatDialog } from "@angular/material/dialog";
@@ -28,9 +33,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
     customerEmail: "",
     otp: "",
   };
-  myFormOTP = this.formBuilder.group({
-    otpFormControl: new FormControl("", [Validators.required]),
-  });
+  myFormOTP: FormGroup;
 
   policytype = "";
   policyotpGenerateReq: PolicyotpGenerateReq;
@@ -55,6 +58,7 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.handlemyFormOTP();
     this.agentDtls = this.userService.getUserInfos();
     this.policyotpGenerateReq = this.agentpoliciesservice.getOtpGenerateReq();
     this.agentpoliciesservice.getpolicytypefornavigate();
@@ -128,5 +132,11 @@ export class PolicyValidateOtpPopupComponent implements OnInit {
   }
   onCancel() {
     this.dialog.closeAll();
+  }
+
+  handlemyFormOTP() {
+    this.myFormOTP = this.formBuilder.group({
+      otpFormControl: new FormControl("", [Validators.required]),
+    });
   }
 }

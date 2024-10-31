@@ -6,7 +6,12 @@ import { InfoserviceServiceService } from "&app/agent-modules/services/infoservi
 import { PunctualpayServiceService } from "&app/agent-modules/services/punctualpay-service.service";
 import { CurrencyPipe } from "@angular/common";
 import { Component, EventEmitter, OnInit, Output } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 
 @Component({
   selector: "app-puntualpay-payinfo",
@@ -52,22 +57,16 @@ export class PuntualpayPayinfoComponent implements OnInit {
     data: this.data,
   };
 
-  fgPayInfo = this.formBuilder.group({
-    numMonthContribution: new FormControl(),
-    numNoOfContribution: new FormControl(),
-    numAmountPay: new FormControl(),
-    numMonthContribution2: new FormControl(),
-    numMissContribution: new FormControl(),
-    numAmountPay2: new FormControl(),
-    numConfirmAmount: new FormControl(),
-  });
+  fgPayInfo: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     private currencypipe: CurrencyPipe,
     private service: InfoserviceServiceService,
     private punctualservice: PunctualpayServiceService,
-  ) {}
+  ) {
+    this.handlefgPayInfo();
+  }
 
   ngOnInit() {
     this.fgPayInfo
@@ -291,5 +290,17 @@ export class PuntualpayPayinfoComponent implements OnInit {
     });
     this.inputChanged.emit(true);
     this.aftersubmit.emit(true);
+  }
+
+  handlefgPayInfo() {
+    this.fgPayInfo = this.formBuilder.group({
+      numMonthContribution: new FormControl(),
+      numNoOfContribution: new FormControl(),
+      numAmountPay: new FormControl(),
+      numMonthContribution2: new FormControl(),
+      numMissContribution: new FormControl(),
+      numAmountPay2: new FormControl(),
+      numConfirmAmount: new FormControl(),
+    });
   }
 }

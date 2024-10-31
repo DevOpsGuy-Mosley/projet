@@ -1,6 +1,11 @@
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { Component, Inject } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
@@ -32,31 +37,13 @@ export class PolicyMngpolicyViewprotectaInsComponent {
   matrimonialstatusvalue = "";
   dobmodify = false;
 
-  fGViewProtectaInsurer = this.formBuilder.group({
-    txtLastName: new FormControl(""),
-    txtFirstName: new FormControl(""),
-    dateDob: new FormControl(""),
-    txtPlaceofBirth: new FormControl(""),
-    ddnSex: new FormControl(""),
-    ddnIdnature: new FormControl(""),
-    txtIdNumber: new FormControl(""),
-    phnPhone: new FormControl("", [Validators.pattern("[0-9]\\d{9}")]),
-    mailEmail: new FormControl("", [Validators.email]),
-    txtGeoAddress: new FormControl(""),
-    txtPostalAddress: new FormControl(""),
-    ddnMatrimonial: new FormControl(""),
-    txtProfession: new FormControl(""),
-    txtStructure: new FormControl(""),
-    txtBankName: new FormControl(""),
-    txtAgency: new FormControl(""),
-    txtBankaccid: new FormControl("", [Validators.pattern("[0-9]\\d{23}")]),
-  });
-
+  fGViewProtectaInsurer: FormGroup;
   constructor(
     private formBuilder: FormBuilder,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handlefGViewProtectaInsurer();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -126,5 +113,27 @@ export class PolicyMngpolicyViewprotectaInsComponent {
 
   btnModifyBank(bankname: boolean) {
     this.bankname = !bankname;
+  }
+
+  handlefGViewProtectaInsurer() {
+    this.fGViewProtectaInsurer = this.formBuilder.group({
+      txtLastName: new FormControl(""),
+      txtFirstName: new FormControl(""),
+      dateDob: new FormControl(""),
+      txtPlaceofBirth: new FormControl(""),
+      ddnSex: new FormControl(""),
+      ddnIdnature: new FormControl(""),
+      txtIdNumber: new FormControl(""),
+      phnPhone: new FormControl("", [Validators.pattern("[0-9]\\d{9}")]),
+      mailEmail: new FormControl("", [Validators.email]),
+      txtGeoAddress: new FormControl(""),
+      txtPostalAddress: new FormControl(""),
+      ddnMatrimonial: new FormControl(""),
+      txtProfession: new FormControl(""),
+      txtStructure: new FormControl(""),
+      txtBankName: new FormControl(""),
+      txtAgency: new FormControl(""),
+      txtBankaccid: new FormControl("", [Validators.pattern("[0-9]\\d{23}")]),
+    });
   }
 }

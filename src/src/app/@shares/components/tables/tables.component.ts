@@ -33,10 +33,7 @@ export class TablesComponent implements AfterViewInit {
 
   searchinput = "";
   isChecked = true;
-  searchContractForms: FormGroup = this.formBuilder.group({
-    searchFormControl: [""],
-  });
-
+  searchContractForms: FormGroup;
   filterOptions: {
     label: string;
     value: string;
@@ -68,6 +65,9 @@ export class TablesComponent implements AfterViewInit {
     private translationService: TranslationService,
     private formBuilder: FormBuilder,
   ) {
+    this.searchContractForms = this.formBuilder.group({
+      searchFormControl: [""],
+    });
     this.translationService.handleTranslation();
   }
   ngAfterViewInit() {

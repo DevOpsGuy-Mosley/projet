@@ -66,19 +66,19 @@ export function handlePoliciesToTableData(policyDetails: PolicyDetails) {
       policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
         ? "act"
         : policyDetails.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN
-        ? "mature"
-        : PolicyStatusEnum.RENEWALS
-        ? "renew"
-        : "";
+          ? "mature"
+          : PolicyStatusEnum.RENEWALS
+            ? "renew"
+            : "";
   } else {
     status =
       policyDetails?.status === PolicyStatusEnum.ACTIF
         ? "act"
         : policyDetails?.status === PolicyStatusEnum.UNDERWRITTEN
-        ? "mature"
-        : PolicyStatusEnum.RENEWALS
-        ? "renew"
-        : "";
+          ? "mature"
+          : PolicyStatusEnum.RENEWALS
+            ? "renew"
+            : "";
   }
 
   const newData = {

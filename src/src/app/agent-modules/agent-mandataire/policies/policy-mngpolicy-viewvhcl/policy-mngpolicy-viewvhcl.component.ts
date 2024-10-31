@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { PolicyMngpolicyViewvhclModifyComponent } from "../policy-mngpolicy-viewvhcl-modify/policy-mngpolicy-viewvhcl-modify.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
@@ -16,17 +16,7 @@ export class PolicyMngpolicyViewvhclComponent implements OnInit {
   profilePolicyResp: ProfilePolicyResp;
   contractnum: string;
 
-  myFormViewVehicle = this.formBuilder.group({
-    markeFormControl: new FormControl(""),
-    modelFormControl: new FormControl(""),
-    regnumFormControl: new FormControl(""),
-    taxpowerFormControl: new FormControl(""),
-    fuelFormControl: new FormControl(""),
-    numofseatsFormControl: new FormControl(""),
-    newvalueFormControl: new FormControl(""),
-    marketvalueFormControl: new FormControl(""),
-  });
-
+  myFormViewVehicle: FormGroup;
   constructor(
     private formBuilder: FormBuilder,
     private dialog: MatDialog,
@@ -34,6 +24,7 @@ export class PolicyMngpolicyViewvhclComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.handleFormViewVehicle();
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
     this.myFormViewVehicle.patchValue({});
@@ -41,5 +32,18 @@ export class PolicyMngpolicyViewvhclComponent implements OnInit {
 
   onModifyClick() {
     this.dialog.open(PolicyMngpolicyViewvhclModifyComponent);
+  }
+
+  handleFormViewVehicle() {
+    this.myFormViewVehicle = this.formBuilder.group({
+      markeFormControl: new FormControl(""),
+      modelFormControl: new FormControl(""),
+      regnumFormControl: new FormControl(""),
+      taxpowerFormControl: new FormControl(""),
+      fuelFormControl: new FormControl(""),
+      numofseatsFormControl: new FormControl(""),
+      newvalueFormControl: new FormControl(""),
+      marketvalueFormControl: new FormControl(""),
+    });
   }
 }

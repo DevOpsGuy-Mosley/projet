@@ -7,8 +7,13 @@ import {
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -44,33 +49,18 @@ export class PolicyMngpolicyViewbenfEditpopupComponent implements OnInit {
     contractChangeInfoList: [],
   };
 
-  FGEditBeneficiary = this.formBuilder.group({
-    firstnameFormControl: new FormControl("", [Validators.required]),
-    lastnameFormControl: new FormControl("", [Validators.required]),
-    genderFormControl: new FormControl("", [Validators.required]),
-    dobFormControl: new FormControl("", [Validators.required]),
-    relationFormControl: new FormControl("", [Validators.required]),
-    beneficyFormControl: new FormControl("", [Validators.required]),
-    emailFormControl: new FormControl("", [
-      Validators.required,
-      Validators.email,
-    ]),
-    phoneFormControl: new FormControl("", [
-      Validators.required,
-      Validators.pattern("[0-9]\\d{9}"),
-    ]),
-  });
+  FGEditBeneficiary: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
     private agentpolicyservice: AgentpoliciesServiceService,
     private datepipe: DatePipe,
-    private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {}
 
   ngOnInit() {
+    this.handleFGEditBeneficiary();
     this.mail = this.agentpolicyservice.getEditMail();
     if (sessionStorage.getItem("beneficiary")) {
       this.benfInfo = JSON.parse(sessionStorage.getItem("beneficiary") || "");
@@ -133,5 +123,24 @@ export class PolicyMngpolicyViewbenfEditpopupComponent implements OnInit {
 
   btnCancel() {
     this.dialogRef.close(PolicyMngpolicyViewbenfEditpopupComponent);
+  }
+
+  handleFGEditBeneficiary() {
+    this.FGEditBeneficiary = this.formBuilder.group({
+      firstnameFormControl: new FormControl("", [Validators.required]),
+      lastnameFormControl: new FormControl("", [Validators.required]),
+      genderFormControl: new FormControl("", [Validators.required]),
+      dobFormControl: new FormControl("", [Validators.required]),
+      relationFormControl: new FormControl("", [Validators.required]),
+      beneficyFormControl: new FormControl("", [Validators.required]),
+      emailFormControl: new FormControl("", [
+        Validators.required,
+        Validators.email,
+      ]),
+      phoneFormControl: new FormControl("", [
+        Validators.required,
+        Validators.pattern("[0-9]\\d{9}"),
+      ]),
+    });
   }
 }

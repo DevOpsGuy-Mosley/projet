@@ -1,5 +1,10 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 
 import { Router } from "@angular/router";
 import { LeadsOtpFailurepopupComponent } from "../leads-otp-failurepopup/leads-otp-failurepopup.component";
@@ -40,9 +45,9 @@ export class LeadsOtpPopupComponent implements OnInit {
     phoneNumber: "",
   };
   leadConvertInfoResp: leadConvertInforesp;
-  myFormOTP = this.formBuilder.group({
-    otpFormControl: new FormControl("", [Validators.required]),
-  });
+
+  myFormOTP: FormGroup;
+
   isSubmitedLoading = false;
   customerData: CustomerInfos;
 
@@ -58,6 +63,9 @@ export class LeadsOtpPopupComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.myFormOTP = this.formBuilder.group({
+      otpFormControl: new FormControl("", [Validators.required]),
+    });
     this.customerData = this.data;
   }
 

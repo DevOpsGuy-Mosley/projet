@@ -1,6 +1,6 @@
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 import {
@@ -29,10 +29,8 @@ export class ClaimMngclaimComponent implements OnInit {
   searchclaimDetails: ClaimDetails[] = [];
   hideRequired = true;
   maxDate: Date;
-  myFormCustomerClaims = this.formbuilder.group({
-    searchFormControl: new FormControl(""),
-    dateFormControl: new FormControl(""),
-  });
+
+  myFormCustomerClaims: FormGroup;
 
   constructor(
     private router: Router,
@@ -47,6 +45,7 @@ export class ClaimMngclaimComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.handleFormCustomerClaims();
     this.maxDate = new Date();
     this.maxDate.setDate(this.maxDate.getDate());
   }
@@ -99,6 +98,13 @@ export class ClaimMngclaimComponent implements OnInit {
       summary: summary,
       detail: detail,
       life: 1000,
+    });
+  }
+
+  handleFormCustomerClaims() {
+    this.myFormCustomerClaims = this.formbuilder.group({
+      searchFormControl: new FormControl(""),
+      dateFormControl: new FormControl(""),
     });
   }
 }

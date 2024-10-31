@@ -4,7 +4,7 @@ import { PolicyPeriodicity } from "&app/agent-modules/models/commonDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { CurrencyPipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -18,14 +18,8 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
   periodicityy = true;
   contribution = true;
   profilePolicyResp: ProfilePolicyResp;
-  formModifyOthers = this.formBuilder.group({
-    txtOptionName: new FormControl(""),
-    txtDeathCapital: new FormControl(""),
-    txtContribution: new FormControl(""),
-    txtNewContribution: new FormControl(""),
-    ddnPeriodicity: new FormControl(""),
-    txtEffectiveDate: new FormControl(""),
-  });
+
+  formModifyOthers: FormGroup;
 
   hideRequired = true;
 
@@ -37,6 +31,7 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleformModifyOthers();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -144,5 +139,16 @@ export class PolicyMngpolicyViewlifecontMdfyOthersComponent implements OnInit {
 
   btnCancel() {
     this.dialog.close(PolicyMngpolicyViewlifecontMdfyOthersComponent);
+  }
+
+  handleformModifyOthers() {
+    this.formModifyOthers = this.formBuilder.group({
+      txtOptionName: new FormControl(""),
+      txtDeathCapital: new FormControl(""),
+      txtContribution: new FormControl(""),
+      txtNewContribution: new FormControl(""),
+      ddnPeriodicity: new FormControl(""),
+      txtEffectiveDate: new FormControl(""),
+    });
   }
 }

@@ -1,5 +1,10 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MessageService } from "primeng/api";
 import { ProfilePolicyResp } from "../../../models/AgentPoliciesDS";
 import {
@@ -109,24 +114,8 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
   ngSelect = "Total redemption";
   pledge: string;
 
-  myFormManageClaimInit = this.formBuilder.group({
-    lastnameFormControl: new FormControl(""),
-    firstnameFormControl: new FormControl(""),
-    claimtypeFormControl: new FormControl(""),
-    reasonFormControl: new FormControl(""),
-    phoneFormControl: new FormControl(""),
-    savngFormControl: new FormControl(""),
-    pledgeFormControl: new FormControl(),
-    redemptnFormControl: new FormControl(""),
-    bankFormControl: new FormControl(""),
-    agencyFormControl: new FormControl(""),
-    acctnnoFormControl: new FormControl(""),
-    iddocFormControl: new FormControl(""),
-    memFormControl: new FormControl(""),
-    closureFormControl: new FormControl(""),
-    lossFormControl: new FormControl(""),
-    radPaymentChoice: new FormControl(""),
-  });
+  myFormManageClaimInit: FormGroup;
+
   dMWAllProductsDetails: DMWAllProductsDetails;
   bancaProducts: BancaProductDtls[];
   constructor(
@@ -137,6 +126,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormManageClaimInit();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -790,5 +780,26 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
           }
         });
     }
+  }
+
+  handleFormManageClaimInit() {
+    this.myFormManageClaimInit = this.formBuilder.group({
+      lastnameFormControl: new FormControl(""),
+      firstnameFormControl: new FormControl(""),
+      claimtypeFormControl: new FormControl(""),
+      reasonFormControl: new FormControl(""),
+      phoneFormControl: new FormControl(""),
+      savngFormControl: new FormControl(""),
+      pledgeFormControl: new FormControl(),
+      redemptnFormControl: new FormControl(""),
+      bankFormControl: new FormControl(""),
+      agencyFormControl: new FormControl(""),
+      acctnnoFormControl: new FormControl(""),
+      iddocFormControl: new FormControl(""),
+      memFormControl: new FormControl(""),
+      closureFormControl: new FormControl(""),
+      lossFormControl: new FormControl(""),
+      radPaymentChoice: new FormControl(""),
+    });
   }
 }

@@ -1,6 +1,11 @@
 import { DatePipe } from "@angular/common";
 import { Component, EventEmitter, Inject, OnInit, Output } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { ClaimMngclaimIntAutoacdntAddinjuredComponent } from "../claim-mngclaim-int-autoacdnt-addinjured/claim-mngclaim-int-autoacdnt-addinjured.component";
 import {
@@ -82,18 +87,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
 
   ngSelect = "No";
 
-  myFormClaimInitClaimActiveAccident = this.formBuilder.group({
-    typeofclaimFormControl: new FormControl(""),
-    dateFormControl: new FormControl(""),
-    timeFormControl: new FormControl(""),
-    locationFormControl: new FormControl(""),
-    circumstanceFormControl: new FormControl(""),
-    visibledamageFormControl: new FormControl(""),
-    injuredpeopleFormControl: new FormControl(""),
-    crashpicFormControl: new FormControl(""),
-    techvisitFormControl: new FormControl(""),
-    greycardFormControl: new FormControl(""),
-  });
+  myFormClaimInitClaimActiveAccident: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -102,6 +96,7 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormClaimInitClaimActiveAccident();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -210,5 +205,20 @@ export class ClaimMngclaimIntAutoacdntComponent implements OnInit {
       "AccidentInfo",
       JSON.stringify(this.submitAutoClaimInfo),
     );
+  }
+
+  handleFormClaimInitClaimActiveAccident() {
+    this.myFormClaimInitClaimActiveAccident = this.formBuilder.group({
+      typeofclaimFormControl: new FormControl(""),
+      dateFormControl: new FormControl(""),
+      timeFormControl: new FormControl(""),
+      locationFormControl: new FormControl(""),
+      circumstanceFormControl: new FormControl(""),
+      visibledamageFormControl: new FormControl(""),
+      injuredpeopleFormControl: new FormControl(""),
+      crashpicFormControl: new FormControl(""),
+      techvisitFormControl: new FormControl(""),
+      greycardFormControl: new FormControl(""),
+    });
   }
 }

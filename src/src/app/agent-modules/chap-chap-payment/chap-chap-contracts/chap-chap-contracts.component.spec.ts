@@ -17,12 +17,12 @@ import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { DatePipe } from "@angular/common";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { MAT_DATE_FORMATS, DateAdapter } from "@angular/material/core";
-import { RouterTestingModule } from "@angular/router/testing";
 import { TablesComponent } from "&app/@shares/components/tables/tables.component";
 import { MatPaginatorModule } from "@angular/material/paginator";
 import { TableModule } from "primeng/table";
 import { MatSelectModule } from "@angular/material/select";
 import { MatCheckboxModule } from "@angular/material/checkbox";
+import { RouterTestingModule } from "@angular/router/testing";
 
 describe("ChapChapContractsComponent", () => {
   let component: ChapChapContractsComponent;

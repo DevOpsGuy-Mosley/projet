@@ -4,7 +4,12 @@ import {
   SubmitClaimInfoResp,
 } from "&app/agent-modules/models/InfoServiceDS";
 import { Component } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -56,15 +61,14 @@ export class ClaimMngclaimIntAutoacdntAddinjuredComponent {
 
   hideRequired = true;
 
-  myFormAddInjuredDtls = this.formBuilder.group({
-    nameFormControl: new FormControl("", [Validators.required]),
-    addressFormControl: new FormControl("", [Validators.required]),
-  });
+  myFormAddInjuredDtls: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
-  ) {}
+  ) {
+    this.handleFormAddInjuredDtls();
+  }
 
   btnCancel() {
     this.dialogRef.close(ClaimMngclaimIntAutoacdntAddinjuredComponent);
@@ -77,5 +81,12 @@ export class ClaimMngclaimIntAutoacdntAddinjuredComponent {
       this.submitAutoClaimInfo.basicClaimInfo.nameAddressInjuredlist = this
         .myFormAddInjuredDtls.value.addressFormControl as unknown as string[];
     }
+  }
+
+  handleFormAddInjuredDtls() {
+    this.myFormAddInjuredDtls = this.formBuilder.group({
+      nameFormControl: new FormControl("", [Validators.required]),
+      addressFormControl: new FormControl("", [Validators.required]),
+    });
   }
 }

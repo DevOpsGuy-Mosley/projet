@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import {
   PonctualLifePolicyDtls,
   PunctualSrchDtlsResp,
@@ -41,18 +41,14 @@ export class PunctualpayInfocontractComponent implements OnInit {
     data: this.data,
   };
 
-  fGinfoContract = this.formBuilder.group({
-    numContractNo: new FormControl(""),
-    txtPdtName: new FormControl(""),
-    txtLastName: new FormControl(""),
-    txtFirstName: new FormControl(""),
-    numMonthlyContribution: new FormControl(""),
-  });
+  fGinfoContract: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     private punctualservice: PunctualpayServiceService,
-  ) {}
+  ) {
+    this.handlefGinfoContract();
+  }
 
   ngOnInit(): void {
     this.punctualSrchDtlsResp = this.punctualservice.getPunctualPayResponse();
@@ -68,5 +64,15 @@ export class PunctualpayInfocontractComponent implements OnInit {
 
   fnContratctInfo() {
     console.log("form value", this.fGinfoContract.value);
+  }
+
+  handlefGinfoContract() {
+    this.fGinfoContract = this.formBuilder.group({
+      numContractNo: new FormControl(""),
+      txtPdtName: new FormControl(""),
+      txtLastName: new FormControl(""),
+      txtFirstName: new FormControl(""),
+      numMonthlyContribution: new FormControl(""),
+    });
   }
 }

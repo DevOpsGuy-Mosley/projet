@@ -4,7 +4,12 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { SubscriptionServiceService } from "&app/agent-modules/services/subscription-service.service";
 import { Component } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -24,15 +29,15 @@ export class CstmzoneCstmpayatagentOtpComponent {
   hideRequired = true;
   wrongotp = false;
 
-  myFormOTP = this.formBuilder.group({
-    otpFormControl: new FormControl("", [Validators.required]),
-  });
+  myFormOTP: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
     private subscriptionServiceService: SubscriptionServiceService,
-  ) {}
+  ) {
+    this.handleFormOTP();
+  }
 
   onCancel() {
     this.dialogRef.close(CstmzoneCstmpayatagentOtpComponent);
@@ -60,5 +65,11 @@ export class CstmzoneCstmpayatagentOtpComponent {
           this.wrongotp = true;
         },
       );
+  }
+
+  handleFormOTP() {
+    this.myFormOTP = this.formBuilder.group({
+      otpFormControl: new FormControl("", [Validators.required]),
+    });
   }
 }

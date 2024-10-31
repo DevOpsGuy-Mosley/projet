@@ -1,6 +1,11 @@
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -11,10 +16,7 @@ import { MatDialogRef } from "@angular/material/dialog";
 export class PolicyMngpolicyViewlifecontMdfyComponent implements OnInit {
   modifylabel: string;
   hideRequired = true;
-  myFormModifyFormula = this.formBuilder.group({
-    statusFormControl: new FormControl("", [Validators.required]),
-    reasonFormControl: new FormControl("", [Validators.required]),
-  });
+  myFormModifyFormula: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -23,9 +25,17 @@ export class PolicyMngpolicyViewlifecontMdfyComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.handleFormModifyFormula();
     this.modifylabel = this.agentpoliciesservice.getModifyId;
   }
   OnCancel() {
     this.dialogRef.close(PolicyMngpolicyViewlifecontMdfyComponent);
+  }
+
+  handleFormModifyFormula() {
+    this.myFormModifyFormula = this.formBuilder.group({
+      statusFormControl: new FormControl("", [Validators.required]),
+      reasonFormControl: new FormControl("", [Validators.required]),
+    });
   }
 }

@@ -1,5 +1,10 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { Router } from "@angular/router";
 
 import { MessageService } from "primeng/api";
@@ -25,17 +30,10 @@ export class AgentLoginActvtacntComponent implements OnInit {
   actForm = false;
   otpForm = false;
 
-  myFormLogin = this.formBuilder.group({
-    emailFormControl: new FormControl(""),
-    phoneFormControl: new FormControl(""),
-    agentCodeFormControl: new FormControl(""),
-    otpFormControl: new FormControl(""),
-  });
+  myFormLogin: FormGroup;
 
-  myFormOtp = this.formBuilder.group({
-    otponeFormControl: new FormControl(""),
-    otptwoFormControl: new FormControl(""),
-  });
+  myFormOtp: FormGroup;
+
   agentLoginReq: agentLoginReq = {
     emailID: "",
     phoneNumber: "",
@@ -66,7 +64,9 @@ export class AgentLoginActvtacntComponent implements OnInit {
     private messageService: MessageService,
     private authService: AuthService,
     private translationService: TranslationService,
-  ) {}
+  ) {
+    this.handleForms();
+  }
 
   ngOnInit() {
     this.translationService.handleTranslation();
@@ -193,5 +193,19 @@ export class AgentLoginActvtacntComponent implements OnInit {
         }
       },
     );
+  }
+
+  handleForms() {
+    this.myFormLogin = this.formBuilder.group({
+      emailFormControl: new FormControl(""),
+      phoneFormControl: new FormControl(""),
+      agentCodeFormControl: new FormControl(""),
+      otpFormControl: new FormControl(""),
+    });
+
+    this.myFormOtp = this.formBuilder.group({
+      otponeFormControl: new FormControl(""),
+      otptwoFormControl: new FormControl(""),
+    });
   }
 }

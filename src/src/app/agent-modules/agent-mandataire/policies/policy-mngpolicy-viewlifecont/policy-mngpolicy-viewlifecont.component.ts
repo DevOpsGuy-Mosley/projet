@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 import { PolicyMngpolicyViewlifecontMdfyOthersComponent } from "../policy-mngpolicy-viewlifecont-mdfy-others/policy-mngpolicy-viewlifecont-mdfy-others.component";
 import { PolicyMngpolicyViewlifecontMdfyStatusComponent } from "../policy-mngpolicy-viewlifecont-mdfy-status/policy-mngpolicy-viewlifecont-mdfy-status.component";
@@ -63,20 +63,7 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
     contribuitionChangeInfo: this.contributionInfo,
   };
 
-  myFormViewLifeContract = this.formBuilder.group({
-    amountFormControl: new FormControl(""),
-    numofcontrbtnFormControl: new FormControl(""),
-    contractnumFormControl: new FormControl(""),
-    productnameFormControl: new FormControl(""),
-    statusFormControl: new FormControl(""),
-    optsubFormControl: new FormControl(""),
-    deathcapFormControl: new FormControl(""),
-    annualpremiumFormControl: new FormControl(""),
-    contrbtnFormControl: new FormControl(""),
-    periodicityFormControl: new FormControl(""),
-    dateofsubFormControl: new FormControl(""),
-    durationofcontractFormControl: new FormControl(""),
-  });
+  myFormViewLifeContract: FormGroup;
 
   constructor(
     public datepipe: DatePipe,
@@ -85,7 +72,9 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
     private agentpoliciesservice: AgentpoliciesServiceService,
     private updateservice: PolicyUpdateServiceService,
     private currencypipe: CurrencyPipe,
-  ) {}
+  ) {
+    this.handleFormViewLifeContract();
+  }
   ngOnChanges(changes: SimpleChanges): void {
     this.profilePolicyResp = changes.profilePolicyResp.currentValue;
     this.date = this.profilePolicyResp?.lifePolicies?.cir_of_date;
@@ -382,5 +371,22 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
 
     this.editContractReq.contribuitionChangeInfo = this.contributionInfo;
     this.updateservice.g_fnSetViewLifeReq(JSON.stringify(this.editContractReq));
+  }
+
+  handleFormViewLifeContract() {
+    this.myFormViewLifeContract = this.formBuilder.group({
+      amountFormControl: new FormControl(""),
+      numofcontrbtnFormControl: new FormControl(""),
+      contractnumFormControl: new FormControl(""),
+      productnameFormControl: new FormControl(""),
+      statusFormControl: new FormControl(""),
+      optsubFormControl: new FormControl(""),
+      deathcapFormControl: new FormControl(""),
+      annualpremiumFormControl: new FormControl(""),
+      contrbtnFormControl: new FormControl(""),
+      periodicityFormControl: new FormControl(""),
+      dateofsubFormControl: new FormControl(""),
+      durationofcontractFormControl: new FormControl(""),
+    });
   }
 }

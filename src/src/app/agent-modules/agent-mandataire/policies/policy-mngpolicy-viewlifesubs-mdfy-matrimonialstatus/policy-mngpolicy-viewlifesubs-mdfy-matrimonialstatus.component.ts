@@ -1,7 +1,7 @@
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { Component, Inject } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -14,9 +14,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   ],
 })
 export class PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent {
-  formModifyMatrimonialStatus = this.formBuilder.group({
-    ddnMatrimonialStatus: new FormControl(""),
-  });
+  formModifyMatrimonialStatus: FormGroup;
 
   hideRequired = true;
 
@@ -27,6 +25,7 @@ export class PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormModifyMatrimonialStatus();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -43,5 +42,11 @@ export class PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent {
     this.dialog.close(
       PolicyMngpolicyViewlifesubsMdfyMatrimonialstatusComponent,
     );
+  }
+
+  handleFormModifyMatrimonialStatus() {
+    this.formModifyMatrimonialStatus = this.formBuilder.group({
+      ddnMatrimonialStatus: new FormControl(""),
+    });
   }
 }

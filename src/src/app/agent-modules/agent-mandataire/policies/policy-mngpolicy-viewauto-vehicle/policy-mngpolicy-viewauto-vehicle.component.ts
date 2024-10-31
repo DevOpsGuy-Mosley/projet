@@ -8,7 +8,12 @@ import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpo
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { CurrencyPipe } from "@angular/common";
 import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 
 @Component({
   selector: "app-policy-mngpolicy-viewauto-vehicle",
@@ -40,23 +45,16 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnChanges {
     contratDurationChangeInfo: [],
   };
 
-  myFormViewVehicle = this.formBuilder.group({
-    txtMake: new FormControl("", [Validators.required]),
-    txtModel: new FormControl("", [Validators.required]),
-    txtRegistrationNo: new FormControl("", [Validators.required]),
-    txtTax: new FormControl("", [Validators.required]),
-    txtFuel: new FormControl("", [Validators.required]),
-    txtNumberofSeats: new FormControl("", [Validators.required]),
-    txtNewValue: new FormControl("", [Validators.required]),
-    txtMarketValue: new FormControl("", [Validators.required]),
-  });
+  myFormViewVehicle: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     private updateservice: PolicyUpdateServiceService,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private currencypipe: CurrencyPipe,
-  ) {}
+  ) {
+    this.handleFormViewVehicle();
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     this.profilePolicyResp = changes.profilePolicyResp.currentValue;
@@ -161,5 +159,18 @@ export class PolicyMngpolicyViewautoVehicleComponent implements OnChanges {
     this.editAutoReq = JSON.parse(this.updateservice.g_fnGetViewAutoReq());
     this.editAutoReq.vehicleChangeInfoList = this.vehicleInfo;
     this.updateservice.g_fnSetViewAutoReq(JSON.stringify(this.editAutoReq));
+  }
+
+  handleFormViewVehicle() {
+    this.myFormViewVehicle = this.formBuilder.group({
+      txtMake: new FormControl("", [Validators.required]),
+      txtModel: new FormControl("", [Validators.required]),
+      txtRegistrationNo: new FormControl("", [Validators.required]),
+      txtTax: new FormControl("", [Validators.required]),
+      txtFuel: new FormControl("", [Validators.required]),
+      txtNumberofSeats: new FormControl("", [Validators.required]),
+      txtNewValue: new FormControl("", [Validators.required]),
+      txtMarketValue: new FormControl("", [Validators.required]),
+    });
   }
 }

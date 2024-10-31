@@ -20,7 +20,7 @@
     "target": "ES2022",
     "module": "es2020",
     "lib": ["es2020", "dom"],
-    "types": ["node", "@types/body-parser"],
+    "types": ["node", "jasmine", "@types/body-parser"],
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
@@ -30,15 +30,15 @@
       "&env/*": ["src/environments/*"],
       "&services": ["src/app/@core/services/*"],
       "&utils/*": ["src/app/@core/utils/*"],
-<<<<<<< HEAD
       "&guards": ["src/app/@core/guards/*"],
       "&agent-mandataire": ["src/app/agent-modules/agent-mandataire/*"]
-    }
-=======
-      "&guards": ["src/app/@core/guards/*"]
     },
-    "useDefineForClassFields": false
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15)
+
+    "emitDecoratorMetadata": true,
+
+    "mapRoot": "./",
+    "typeRoots": ["node_modules/@types"]
+    // "typeRoots": ["../node_modules/@types"]
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -47,5 +47,13 @@
     "strictTemplates": true,
     "skipLibCheck": true
   },
-  "include": ["../../node_modules/interactjs/index.d.ts", "./**/*"]
+  "include": [
+    "../../node_modules/interactjs/index.d.ts",
+    "./**/*",
+    "src/**/*.ts",
+    "node_modules/@types"
+  ],
+  "atom": {
+    "rewriteTsconfig": false
+  }
 }

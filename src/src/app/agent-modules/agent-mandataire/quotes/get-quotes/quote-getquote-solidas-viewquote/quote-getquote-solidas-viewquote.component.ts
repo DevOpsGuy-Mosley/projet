@@ -200,7 +200,7 @@ export class QuoteGetquoteSolidasViewquoteComponent {
       this.lifeQuoteCalcResponseValues;
     this.saveLifeQuoteValuesReq.customerEmail = email
       ? email
-      : this.customer.emailID ?? "";
+      : (this.customer.emailID ?? "");
 
     (
       await this.lifequotecalcservice.LifeQuoteCalcSave(

@@ -6,7 +6,12 @@ import {
   OnChanges,
   SimpleChanges,
 } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 
 import { PolicyMngpolicyViewlifesubsMdfyBankComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-bank/policy-mngpolicy-viewlifesubs-mdfy-bank.component";
 import { PolicyMngpolicyViewlifesubsMdfyGenderComponent } from "../policy-mngpolicy-viewlifesubs-mdfy-gender/policy-mngpolicy-viewlifesubs-mdfy-gender.component";
@@ -73,33 +78,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnChanges {
     contratDurationChangeInfo: [],
   };
 
-  fgSubscriberInfo = this.formBuilder.group({
-    lastnameFormControl: new FormControl(""),
-    firstnameFormControl: new FormControl(""),
-    dobFormControl: new FormControl(""),
-    sexFormControl: new FormControl(""),
-    idnatureFormControl: new FormControl(""),
-    idnumFormControl: new FormControl(""),
-    phoneFormControl: new FormControl("", [
-      Validators.required,
-      Validators.pattern("[0-9]\\d{9}"),
-    ]),
-    emailFormControl: new FormControl("", [
-      Validators.required,
-      Validators.email,
-    ]),
-    geoaddressFormControl: new FormControl(""),
-    postaladdressFormControl: new FormControl(""),
-    matrimonialFormControl: new FormControl(""),
-    professionFormControl: new FormControl(""),
-    structureFormControl: new FormControl(""),
-    banknameFormControl: new FormControl(""),
-    agencyFormControl: new FormControl(""),
-    bankaccidFormControl: new FormControl("", [
-      Validators.required,
-      Validators.pattern("[0-9]\\d{23}"),
-    ]),
-  });
+  fgSubscriberInfo: FormGroup;
 
   dobmodify = false;
 
@@ -113,6 +92,7 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnChanges {
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     translateCalendar(this._locale, this._adapter);
+    this.handleFgSubscriberInfo();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -770,5 +750,35 @@ export class PolicyMngpolicyViewautoSubscriberComponent implements OnChanges {
     this.editAutoReq.subscriberChangeInfoList = this.subscriberInfo;
 
     this.updateservice.g_fnSetViewAutoReq(JSON.stringify(this.editAutoReq));
+  }
+
+  handleFgSubscriberInfo() {
+    this.fgSubscriberInfo = this.formBuilder.group({
+      lastnameFormControl: new FormControl(""),
+      firstnameFormControl: new FormControl(""),
+      dobFormControl: new FormControl(""),
+      sexFormControl: new FormControl(""),
+      idnatureFormControl: new FormControl(""),
+      idnumFormControl: new FormControl(""),
+      phoneFormControl: new FormControl("", [
+        Validators.required,
+        Validators.pattern("[0-9]\\d{9}"),
+      ]),
+      emailFormControl: new FormControl("", [
+        Validators.required,
+        Validators.email,
+      ]),
+      geoaddressFormControl: new FormControl(""),
+      postaladdressFormControl: new FormControl(""),
+      matrimonialFormControl: new FormControl(""),
+      professionFormControl: new FormControl(""),
+      structureFormControl: new FormControl(""),
+      banknameFormControl: new FormControl(""),
+      agencyFormControl: new FormControl(""),
+      bankaccidFormControl: new FormControl("", [
+        Validators.required,
+        Validators.pattern("[0-9]\\d{23}"),
+      ]),
+    });
   }
 }

@@ -19,7 +19,12 @@ import {
   Output,
   ViewChild,
 } from "@angular/core";
-import { FormBuilder, FormControl, NG_VALUE_ACCESSOR } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  NG_VALUE_ACCESSOR,
+} from "@angular/forms";
 import { PunctalpaySummaryValidationComponent } from "../punctalpay-summary-validation/punctalpay-summary-validation.component";
 import { MatDialog } from "@angular/material/dialog";
 
@@ -96,15 +101,7 @@ export class PuntualpaySummaryComponent implements OnInit {
     data: this.data,
   };
 
-  fgSummary = this.formBuilder.group({
-    numNoContribution: new FormControl(),
-    numMonthContribution: new FormControl(),
-    numRegularContribution: new FormControl(),
-    numNoMissContribution: new FormControl(),
-    numMonthContribution2: new FormControl(),
-    numRegularContribution2: new FormControl(),
-    numExceptnContribution: new FormControl(),
-  });
+  fgSummary: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -113,7 +110,9 @@ export class PuntualpaySummaryComponent implements OnInit {
     private dialog: MatDialog,
     private service: InfoserviceServiceService,
     private punctualservice: PunctualpayServiceService,
-  ) {}
+  ) {
+    this.handlefgSummary();
+  }
 
   ngOnInit() {
     this.punctualSrchDtlsResp = this.punctualservice.getPunctualPayResponse();
@@ -262,5 +261,17 @@ export class PuntualpaySummaryComponent implements OnInit {
     tempfile.doctype = 4;
     this.filesign = [];
     this.filesign.push(tempfile);
+  }
+
+  handlefgSummary() {
+    this.fgSummary = this.formBuilder.group({
+      numNoContribution: new FormControl(),
+      numMonthContribution: new FormControl(),
+      numRegularContribution: new FormControl(),
+      numNoMissContribution: new FormControl(),
+      numMonthContribution2: new FormControl(),
+      numRegularContribution2: new FormControl(),
+      numExceptnContribution: new FormControl(),
+    });
   }
 }

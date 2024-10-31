@@ -1,5 +1,10 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { PolicyMngpolicyViewgaranModifyComponent } from "../policy-mngpolicy-viewgaran-modify/policy-mngpolicy-viewgaran-modify.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
@@ -17,11 +22,7 @@ export class PolicyMngpolicyViewgaranComponent implements OnInit {
 
   contractnum: string;
 
-  myFormViewGarant = this.formBuilder.group({
-    GarantFormControl: new FormControl("", [Validators.required]),
-    FormulaFormControl: new FormControl("", [Validators.required]),
-    EquvalntFormControl: new FormControl("", [Validators.required]),
-  });
+  myFormViewGarant: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -31,6 +32,7 @@ export class PolicyMngpolicyViewgaranComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.handlemyFormViewGarant();
     this.translationService.handleTranslation();
 
     this.profilePolicyResp =
@@ -43,5 +45,13 @@ export class PolicyMngpolicyViewgaranComponent implements OnInit {
   }
   onModify() {
     this.dialog.open(PolicyMngpolicyViewgaranModifyComponent);
+  }
+
+  handlemyFormViewGarant() {
+    this.myFormViewGarant = this.formBuilder.group({
+      GarantFormControl: new FormControl("", [Validators.required]),
+      FormulaFormControl: new FormControl("", [Validators.required]),
+      EquvalntFormControl: new FormControl("", [Validators.required]),
+    });
   }
 }

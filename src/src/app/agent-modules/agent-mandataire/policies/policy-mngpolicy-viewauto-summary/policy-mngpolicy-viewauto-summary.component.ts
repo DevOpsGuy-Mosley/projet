@@ -12,7 +12,7 @@ import {
   SimpleChanges,
   ViewChild,
 } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { PolicyMngpolicyViewSucesspopupComponent } from "../policy-mngpolicy-view-sucesspopup/policy-mngpolicy-view-sucesspopup.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import {
@@ -75,34 +75,8 @@ export class PolicyMngpolicyViewautoSummaryComponent
 
   editContractResponseInfo: EditContractResponseInfo;
 
-  fgSummary = this.formBuilder.group({
-    txtOptionSubscribed: new FormControl({ value: "", disabled: true }),
-    txtDurationOfTheContract: new FormControl({ value: "", disabled: true }),
-    txtGuarantees: new FormControl({ value: "", disabled: true }),
-    txtLastName: new FormControl({ value: "", disabled: true }),
-    txtFirstName: new FormControl({ value: "", disabled: true }),
-    dteDob: new FormControl({ value: "", disabled: true }),
-    txtSex: new FormControl({ value: "", disabled: true }),
-    txtIdCardNature: new FormControl({ value: "", disabled: true }),
-    txtIdCardNo: new FormControl({ value: "", disabled: true }),
-    phnPhoneNo: new FormControl({ value: "", disabled: true }),
-    mailEmailId: new FormControl({ value: "", disabled: true }),
-    txtGeographicalAddress: new FormControl({ value: "", disabled: true }),
-    txtMatrimonialStatus: new FormControl({ value: "", disabled: true }),
-    txtProfession: new FormControl({ value: "", disabled: true }),
-    txtStructure: new FormControl({ value: "", disabled: true }),
-    txtBankName: new FormControl({ value: "", disabled: true }),
-    txtAgency: new FormControl({ value: "", disabled: true }),
-    txtBankAccountID: new FormControl({ value: "", disabled: true }),
-    txtMake: new FormControl({ value: "", disabled: true }),
-    txtModel: new FormControl({ value: "", disabled: true }),
-    txtRegistrationNo: new FormControl({ value: "", disabled: true }),
-    txtTax: new FormControl({ value: "", disabled: true }),
-    txtFuel: new FormControl({ value: "", disabled: true }),
-    txtNoOfSeats: new FormControl({ value: "", disabled: true }),
-    txtNewValue: new FormControl({ value: "", disabled: true }),
-    txtMarketvalue: new FormControl({ value: "", disabled: true }),
-  });
+  fgSummary: FormGroup;
+
   optionsubsribed = "";
   durationofcontract: number;
   guarantee: string;
@@ -115,6 +89,7 @@ export class PolicyMngpolicyViewautoSummaryComponent
   ) {}
 
   ngOnInit() {
+    this.handleFgSummary();
     this.pdtcode = sessionStorage.getItem("productcode") || "";
   }
 
@@ -251,5 +226,36 @@ export class PolicyMngpolicyViewautoSummaryComponent
           this.dialog.open(PolicyMngpolicyViewSucesspopupComponent);
         }
       });
+  }
+
+  handleFgSummary() {
+    this.fgSummary = this.formBuilder.group({
+      txtOptionSubscribed: new FormControl({ value: "", disabled: true }),
+      txtDurationOfTheContract: new FormControl({ value: "", disabled: true }),
+      txtGuarantees: new FormControl({ value: "", disabled: true }),
+      txtLastName: new FormControl({ value: "", disabled: true }),
+      txtFirstName: new FormControl({ value: "", disabled: true }),
+      dteDob: new FormControl({ value: "", disabled: true }),
+      txtSex: new FormControl({ value: "", disabled: true }),
+      txtIdCardNature: new FormControl({ value: "", disabled: true }),
+      txtIdCardNo: new FormControl({ value: "", disabled: true }),
+      phnPhoneNo: new FormControl({ value: "", disabled: true }),
+      mailEmailId: new FormControl({ value: "", disabled: true }),
+      txtGeographicalAddress: new FormControl({ value: "", disabled: true }),
+      txtMatrimonialStatus: new FormControl({ value: "", disabled: true }),
+      txtProfession: new FormControl({ value: "", disabled: true }),
+      txtStructure: new FormControl({ value: "", disabled: true }),
+      txtBankName: new FormControl({ value: "", disabled: true }),
+      txtAgency: new FormControl({ value: "", disabled: true }),
+      txtBankAccountID: new FormControl({ value: "", disabled: true }),
+      txtMake: new FormControl({ value: "", disabled: true }),
+      txtModel: new FormControl({ value: "", disabled: true }),
+      txtRegistrationNo: new FormControl({ value: "", disabled: true }),
+      txtTax: new FormControl({ value: "", disabled: true }),
+      txtFuel: new FormControl({ value: "", disabled: true }),
+      txtNoOfSeats: new FormControl({ value: "", disabled: true }),
+      txtNewValue: new FormControl({ value: "", disabled: true }),
+      txtMarketvalue: new FormControl({ value: "", disabled: true }),
+    });
   }
 }

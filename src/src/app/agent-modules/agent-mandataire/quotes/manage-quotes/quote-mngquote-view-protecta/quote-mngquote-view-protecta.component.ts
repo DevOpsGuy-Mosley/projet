@@ -9,7 +9,7 @@ import { ViewprotectaQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { Errors, Gender } from "&app/agent-modules/models/commonDS";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-quote-mngquote-view-protecta",
@@ -76,13 +76,7 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
     apiErrorDtls: this.errors,
   };
 
-  myFormProtectaViewQuote = this.formBuilder.group({
-    productFormControl: new FormControl({ value: "", disabled: true }),
-    genderFormControl: new FormControl({ value: "", disabled: true }),
-    ageFormControl: new FormControl({ value: "", disabled: true }),
-    premiumFormControl: new FormControl({ value: "", disabled: true }),
-    capitalFormControl: new FormControl({ value: "", disabled: true }),
-  });
+  myFormProtectaViewQuote: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -91,6 +85,7 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.handleFormProtectaViewQuote();
     if (this.quoteservice.getProtectaQuoteDetails()) {
       this.viewprotectaQuoteResp =
         this.quoteservice.getProtectaQuoteDetails() as ViewprotectaQuoteResp;
@@ -156,6 +151,16 @@ export class QuoteMngquoteViewProtectaComponent implements OnInit {
         this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.age_act.toString(),
       // premiumFormControl:this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.prime_annuelle,
       // capitalFormControl:this.viewprotectaQuoteResp.protectaCalcObjresp.lifeQuoteProtectaQouteCalcsobj.capital_garanti
+    });
+  }
+
+  handleFormProtectaViewQuote() {
+    this.myFormProtectaViewQuote = this.formBuilder.group({
+      productFormControl: new FormControl({ value: "", disabled: true }),
+      genderFormControl: new FormControl({ value: "", disabled: true }),
+      ageFormControl: new FormControl({ value: "", disabled: true }),
+      premiumFormControl: new FormControl({ value: "", disabled: true }),
+      capitalFormControl: new FormControl({ value: "", disabled: true }),
     });
   }
 }

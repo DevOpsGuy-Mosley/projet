@@ -18,7 +18,7 @@ import { Errors } from "&app/agent-modules/models/commonDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
 import { Subject, take, takeUntil } from "rxjs";
 
@@ -99,10 +99,7 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
   conventionalValue: boolean;
   replacemnetVehicle: boolean;
 
-  FGviewAutoQuote = this.formBuilder.group({
-    radSubscriptionmodl: new FormControl({ value: "", disabled: true }),
-    radAssistanceType: new FormControl({ value: "", disabled: true }),
-  });
+  FGviewAutoQuote: FormGroup;
 
   viewLifeQuotesReq: ViewLifeQuotesReq = {
     quoteid: "",
@@ -157,7 +154,9 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
     private customerservice: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
-  ) {}
+  ) {
+    this.handleFGviewAutoQuote();
+  }
 
   ngOnInit() {
     this.agentDetails = this.userService.getUserInfos();
@@ -278,5 +277,12 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
+  }
+
+  handleFGviewAutoQuote() {
+    this.FGviewAutoQuote = this.formBuilder.group({
+      radSubscriptionmodl: new FormControl({ value: "", disabled: true }),
+      radAssistanceType: new FormControl({ value: "", disabled: true }),
+    });
   }
 }

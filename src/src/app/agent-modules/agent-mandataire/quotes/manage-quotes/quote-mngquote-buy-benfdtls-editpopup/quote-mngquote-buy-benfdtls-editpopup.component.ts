@@ -2,7 +2,12 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { Beneficiary } from "&app/agent-modules/models/commonDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -20,22 +25,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
 
   hideRequired = true;
 
-  FGEditBeneficiary = this.formBuilder.group({
-    firstnameFormControl: new FormControl("", [Validators.required]),
-    lastnameFormControl: new FormControl("", [Validators.required]),
-    genderFormControl: new FormControl("", [Validators.required]),
-    dobFormControl: new FormControl("", [Validators.required]),
-    relationFormControl: new FormControl("", [Validators.required]),
-    beneficyFormControl: new FormControl("", [Validators.required]),
-    emailFormControl: new FormControl("", [
-      Validators.required,
-      Validators.email,
-    ]),
-    phoneFormControl: new FormControl("", [
-      Validators.required,
-      Validators.pattern("[0-9]\\d{9}"),
-    ]),
-  });
+  formFGEditBeneficiary: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -45,6 +35,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFGEditBeneficiary();
     this.dateAdapter.setLocale("en-GB");
     translateCalendar(this._locale, this._adapter);
   }
@@ -61,7 +52,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
           element.lastname == this.lastname &&
           element.firstname == this.firstname
         ) {
-          this.FGEditBeneficiary.patchValue({
+          this.formFGEditBeneficiary.patchValue({
             firstnameFormControl: element.firstname,
             lastnameFormControl: element.lastname,
             genderFormControl: element.gender,
@@ -92,17 +83,18 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
         element.lastname == this.lastname &&
         element.firstname == this.firstname
       ) {
-        element.firstname = this.FGEditBeneficiary.value.firstnameFormControl;
-        element.lastname = this.FGEditBeneficiary.value.lastnameFormControl;
-        element.gender = this.FGEditBeneficiary.value.genderFormControl;
-        element.birthdate = this.FGEditBeneficiary.value.dobFormControl;
+        element.firstname =
+          this.formFGEditBeneficiary.value.firstnameFormControl;
+        element.lastname = this.formFGEditBeneficiary.value.lastnameFormControl;
+        element.gender = this.formFGEditBeneficiary.value.genderFormControl;
+        element.birthdate = this.formFGEditBeneficiary.value.dobFormControl;
         element.relationshipCode =
-          this.FGEditBeneficiary.value.relationFormControl;
+          this.formFGEditBeneficiary.value.relationFormControl;
         element.percentageOfDistribution = Number(
-          this.FGEditBeneficiary.value.beneficyFormControl,
+          this.formFGEditBeneficiary.value.beneficyFormControl,
         );
-        element.email = this.FGEditBeneficiary.value.emailFormControl;
-        element.phone = this.FGEditBeneficiary.value.phoneFormControl;
+        element.email = this.formFGEditBeneficiary.value.emailFormControl;
+        element.phone = this.formFGEditBeneficiary.value.phoneFormControl;
       }
     });
 
@@ -116,5 +108,24 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
 
   btnCancel() {
     this.dialogRef.close(QuoteMngquoteBuyBenfdtlsEditpopupComponent);
+  }
+
+  handleFGEditBeneficiary() {
+    this.formFGEditBeneficiary = this.formBuilder.group({
+      firstnameFormControl: new FormControl("", [Validators.required]),
+      lastnameFormControl: new FormControl("", [Validators.required]),
+      genderFormControl: new FormControl("", [Validators.required]),
+      dobFormControl: new FormControl("", [Validators.required]),
+      relationFormControl: new FormControl("", [Validators.required]),
+      beneficyFormControl: new FormControl("", [Validators.required]),
+      emailFormControl: new FormControl("", [
+        Validators.required,
+        Validators.email,
+      ]),
+      phoneFormControl: new FormControl("", [
+        Validators.required,
+        Validators.pattern("[0-9]\\d{9}"),
+      ]),
+    });
   }
 }

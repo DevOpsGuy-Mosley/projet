@@ -16,7 +16,10 @@ export class PolicyMngpolicyViewvhclModifyComponent {
 
   policyForms: FormGroup;
 
-  constructor(private dialog: MatDialogRef<unknown>, private fb: FormBuilder) {
+  constructor(
+    private dialog: MatDialogRef<unknown>,
+    private fb: FormBuilder,
+  ) {
     this.handleForms();
   }
 

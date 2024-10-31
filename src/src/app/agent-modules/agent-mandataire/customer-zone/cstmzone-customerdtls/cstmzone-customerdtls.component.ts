@@ -1,10 +1,9 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { MatLegacyDialog as MatDialog, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
 import { CstmzoneCustomerdtlsAddcustComponent } from "../cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
 import { Router } from "@angular/router";
 import { CstmzoneCstmqueriesCrtqueryComponent } from "../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { MessageService } from "primeng/api";
 
 import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
@@ -21,7 +20,6 @@ import { CountryModel } from "&app/agent-modules/models/country.model";
 import { CustomerTransferComponent } from "../customer-transfer/customer-transfer.component";
 import { DatePipe } from "@angular/common";
 import { PATH_QUOTES } from "&app/@core/utils";
-import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import {
   CUSTOMER_COLUNMS,
   CUSTOMER_FILTER_FIELDS,
@@ -50,9 +48,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   searchinput = "";
   isChecked = true;
 
-  myFormCustomerSrch = this.formBuilder.group({
-    searchFormControl: new FormControl(""),
-  });
+  myFormCustomerSrch: FormGroup;
 
   colunms = CUSTOMER_COLUNMS;
   filterFields = CUSTOMER_FILTER_FIELDS;
@@ -77,6 +73,9 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
+    this.myFormCustomerSrch = this.formBuilder.group({
+      searchFormControl: new FormControl(""),
+    });
     this.agentDtls = this.userService.getUserInfos();
     this.getCustomer();
     this.getCountries();
@@ -177,7 +176,7 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
       idDiapazon: quotecustomerquryData?.idDiapazon ?? "",
     };
 
-    this._dialogService.showDialog<unknown, QueyFormsInitValue>(
+    this._dialogService.showDialog<unknown, any>(
       CstmzoneCstmqueriesCrtqueryComponent,
       data,
     );

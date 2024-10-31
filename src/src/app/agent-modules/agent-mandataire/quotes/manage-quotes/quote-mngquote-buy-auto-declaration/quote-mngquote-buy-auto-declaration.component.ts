@@ -1,7 +1,12 @@
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -17,12 +22,7 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
   bonus: string;
   EncodeText: string;
 
-  fgDeclaration = this.formBuilder.group({
-    txtName: new FormControl("", [Validators.required]),
-    ddnCompany: new FormControl("", [Validators.required]),
-    ddnPercentage: new FormControl("10", [Validators.required]),
-    Encode: [""],
-  });
+  fgDeclaration: FormGroup;
 
   constructor(
     private quoteservice: QuoteBuyServiceService,
@@ -31,6 +31,7 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handlefgDeclaration();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -83,5 +84,14 @@ export class QuoteMngquoteBuyAutoDeclarationComponent implements OnInit {
     this.quoteservice.setEncodetext(this.EncodeText);
 
     this.dialogRef.close(QuoteMngquoteBuyAutoDeclarationComponent);
+  }
+
+  handlefgDeclaration() {
+    this.fgDeclaration = this.formBuilder.group({
+      txtName: new FormControl("", [Validators.required]),
+      ddnCompany: new FormControl("", [Validators.required]),
+      ddnPercentage: new FormControl("10", [Validators.required]),
+      Encode: [""],
+    });
   }
 }

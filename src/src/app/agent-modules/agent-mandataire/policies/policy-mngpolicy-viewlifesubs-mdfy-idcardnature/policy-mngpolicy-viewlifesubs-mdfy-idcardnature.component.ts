@@ -1,7 +1,7 @@
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { Component, Inject } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -14,9 +14,7 @@ import { MatDialogRef } from "@angular/material/dialog";
   ],
 })
 export class PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent {
-  formModifyIDCardNature = this.formBuilder.group({
-    ddnIDCardNature: new FormControl(""),
-  });
+  formModifyIDCardNature: FormGroup;
 
   hideRequired = true;
 
@@ -27,6 +25,7 @@ export class PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormModifyIDCardNature();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -39,5 +38,11 @@ export class PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent {
 
   btnCancel() {
     this.dialog.close(PolicyMngpolicyViewlifesubsMdfyIdcardnatureComponent);
+  }
+
+  handleFormModifyIDCardNature() {
+    this.formModifyIDCardNature = this.formBuilder.group({
+      ddnIDCardNature: new FormControl(""),
+    });
   }
 }

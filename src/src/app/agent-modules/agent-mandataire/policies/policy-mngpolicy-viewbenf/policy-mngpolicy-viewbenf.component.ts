@@ -8,7 +8,7 @@ import {
   Output,
   SimpleChanges,
 } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { PolicyMngpolicyViewbenfAddpopupComponent } from "../policy-mngpolicy-viewbenf-addpopup/policy-mngpolicy-viewbenf-addpopup.component";
 import { PolicyMngpolicyViewbenfEditpopupComponent } from "../policy-mngpolicy-viewbenf-editpopup/policy-mngpolicy-viewbenf-editpopup.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
@@ -57,10 +57,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnChanges, OnDestroy {
 
   count = 0;
 
-  myFormInfoBenef = this.formBuilder.group({
-    ddnbenficiary: new FormControl(""),
-    txtbenficiary: new FormControl(""),
-  });
+  myFormInfoBenef: FormGroup;
 
   type = true;
 
@@ -93,6 +90,7 @@ export class PolicyMngpolicyViewbenfComponent implements OnChanges, OnDestroy {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handlemFormInfoBenef();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -292,5 +290,12 @@ export class PolicyMngpolicyViewbenfComponent implements OnChanges, OnDestroy {
 
   ngOnDestroy() {
     sessionStorage.removeItem("beneficiary");
+  }
+
+  handlemFormInfoBenef() {
+    this.myFormInfoBenef = this.formBuilder.group({
+      ddnbenficiary: new FormControl(""),
+      txtbenficiary: new FormControl(""),
+    });
   }
 }

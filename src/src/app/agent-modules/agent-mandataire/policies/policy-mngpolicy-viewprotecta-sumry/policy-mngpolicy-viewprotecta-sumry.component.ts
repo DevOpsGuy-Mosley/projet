@@ -3,7 +3,7 @@ import {
   SignaturePadComponent,
 } from "@almothafar/angular-signature-pad";
 import { Component, EventEmitter, Output, ViewChild } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-policy-mngpolicy-viewprotecta-sumry",
@@ -28,49 +28,10 @@ export class PolicyMngpolicyViewprotectaSumryComponent {
   pdt = "";
   policyno = "";
 
-  fgSummary = this.formBuilder.group({
-    txtStatus: new FormControl({ value: "", disabled: true }),
-    numDeathCapital: new FormControl({ value: "", disabled: true }),
-    numContribution: new FormControl({ value: "", disabled: true }),
-    numPeriodicity: new FormControl({ value: "", disabled: true }),
-    txtLastName: new FormControl({ value: "", disabled: true }),
-    txtFirstName: new FormControl({ value: "", disabled: true }),
-    dteDob: new FormControl({ value: "", disabled: true }),
-    txtPlaceOfBirth: new FormControl({ value: "", disabled: true }),
-    txtSex: new FormControl({ value: "", disabled: true }),
-    txtIdCardNature: new FormControl({ value: "", disabled: true }),
-    txtIdCardNo: new FormControl({ value: "", disabled: true }),
-    phnPhoneNo: new FormControl({ value: "", disabled: true }),
-    mailEmailId: new FormControl({ value: "", disabled: true }),
-    txtGeographicalAddress: new FormControl({ value: "", disabled: true }),
-    txtPostalAddress: new FormControl({ value: "", disabled: true }),
-    txtMatrimonialStatus: new FormControl({ value: "", disabled: true }),
-    txtProfession: new FormControl({ value: "", disabled: true }),
-    txtStructure: new FormControl({ value: "", disabled: true }),
-    txtBankName: new FormControl({ value: "", disabled: true }),
-    txtAgency: new FormControl({ value: "", disabled: true }),
-    txtBankAccID: new FormControl({ value: "", disabled: true }),
-    txtLastName2: new FormControl({ value: "", disabled: true }),
-    txtFirstName2: new FormControl({ value: "", disabled: true }),
-    dteDob2: new FormControl({ value: "", disabled: true }),
-    txtPlaceOfBirth2: new FormControl({ value: "", disabled: true }),
-    txtSex2: new FormControl({ value: "", disabled: true }),
-    txtIdCardNature2: new FormControl({ value: "", disabled: true }),
-    txtIdCardNo2: new FormControl({ value: "", disabled: true }),
-    phnPhoneNo2: new FormControl({ value: "", disabled: true }),
-    mailEmailId2: new FormControl({ value: "", disabled: true }),
-    txtGeographicalAddress2: new FormControl({ value: "", disabled: true }),
-    txtPostalAddress2: new FormControl({ value: "", disabled: true }),
-    txtMatrimonialStatus2: new FormControl({ value: "", disabled: true }),
-    txtProfession2: new FormControl({ value: "", disabled: true }),
-    txtStructure2: new FormControl({ value: "", disabled: true }),
-    txtBankName2: new FormControl({ value: "", disabled: true }),
-    txtAgency2: new FormControl({ value: "", disabled: true }),
-    benfFormControl: new FormControl({ value: "", disabled: true }),
-    txtBankAccID2: new FormControl({ value: "", disabled: true }),
-  });
-
-  constructor(private formBuilder: FormBuilder) {}
+  fgSummary: FormGroup;
+  constructor(private formBuilder: FormBuilder) {
+    this.handleFromfgSummary();
+  }
 
   btnEditContractInfo() {
     this.EditEvent.emit(0);
@@ -113,5 +74,49 @@ export class PolicyMngpolicyViewprotectaSumryComponent {
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
+  }
+
+  handleFromfgSummary() {
+    this.fgSummary = this.formBuilder.group({
+      txtStatus: new FormControl({ value: "", disabled: true }),
+      numDeathCapital: new FormControl({ value: "", disabled: true }),
+      numContribution: new FormControl({ value: "", disabled: true }),
+      numPeriodicity: new FormControl({ value: "", disabled: true }),
+      txtLastName: new FormControl({ value: "", disabled: true }),
+      txtFirstName: new FormControl({ value: "", disabled: true }),
+      dteDob: new FormControl({ value: "", disabled: true }),
+      txtPlaceOfBirth: new FormControl({ value: "", disabled: true }),
+      txtSex: new FormControl({ value: "", disabled: true }),
+      txtIdCardNature: new FormControl({ value: "", disabled: true }),
+      txtIdCardNo: new FormControl({ value: "", disabled: true }),
+      phnPhoneNo: new FormControl({ value: "", disabled: true }),
+      mailEmailId: new FormControl({ value: "", disabled: true }),
+      txtGeographicalAddress: new FormControl({ value: "", disabled: true }),
+      txtPostalAddress: new FormControl({ value: "", disabled: true }),
+      txtMatrimonialStatus: new FormControl({ value: "", disabled: true }),
+      txtProfession: new FormControl({ value: "", disabled: true }),
+      txtStructure: new FormControl({ value: "", disabled: true }),
+      txtBankName: new FormControl({ value: "", disabled: true }),
+      txtAgency: new FormControl({ value: "", disabled: true }),
+      txtBankAccID: new FormControl({ value: "", disabled: true }),
+      txtLastName2: new FormControl({ value: "", disabled: true }),
+      txtFirstName2: new FormControl({ value: "", disabled: true }),
+      dteDob2: new FormControl({ value: "", disabled: true }),
+      txtPlaceOfBirth2: new FormControl({ value: "", disabled: true }),
+      txtSex2: new FormControl({ value: "", disabled: true }),
+      txtIdCardNature2: new FormControl({ value: "", disabled: true }),
+      txtIdCardNo2: new FormControl({ value: "", disabled: true }),
+      phnPhoneNo2: new FormControl({ value: "", disabled: true }),
+      mailEmailId2: new FormControl({ value: "", disabled: true }),
+      txtGeographicalAddress2: new FormControl({ value: "", disabled: true }),
+      txtPostalAddress2: new FormControl({ value: "", disabled: true }),
+      txtMatrimonialStatus2: new FormControl({ value: "", disabled: true }),
+      txtProfession2: new FormControl({ value: "", disabled: true }),
+      txtStructure2: new FormControl({ value: "", disabled: true }),
+      txtBankName2: new FormControl({ value: "", disabled: true }),
+      txtAgency2: new FormControl({ value: "", disabled: true }),
+      benfFormControl: new FormControl({ value: "", disabled: true }),
+      txtBankAccID2: new FormControl({ value: "", disabled: true }),
+    });
   }
 }

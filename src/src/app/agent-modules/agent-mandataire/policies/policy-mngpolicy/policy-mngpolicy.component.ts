@@ -145,7 +145,7 @@ export class PolicyMngpolicyComponent implements OnInit {
   datavisibilty = false;
   isChecked = true;
 
-  myFormCustomerSrch: FormGroup 
+  myFormCustomerSrch: FormGroup;
 
   cardsData = CARDS_DATA;
   colunms = COLUNMS;
@@ -162,7 +162,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     private userService: UserService,
     private datepipe: DatePipe,
   ) {
-   this.myFormCustomerSrch = this.formBuilder.group({
+    this.myFormCustomerSrch = this.formBuilder.group({
       searchFormControl: new FormControl(""),
     });
   }
@@ -219,10 +219,10 @@ export class PolicyMngpolicyComponent implements OnInit {
       policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
         ? "act"
         : policyDetails.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN
-        ? "mature"
-        : PolicyStatusEnum.RENEWALS
-        ? "renew"
-        : "";
+          ? "mature"
+          : PolicyStatusEnum.RENEWALS
+            ? "renew"
+            : "";
     const newData = {
       id: policyDetails.id ?? 0,
       contractNumber: policyDetails?.contractNumber ?? "",

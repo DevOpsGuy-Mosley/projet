@@ -1,5 +1,10 @@
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MessageService } from "primeng/api";
 import {
   Files,
@@ -55,22 +60,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
   };
   submitClaimInfoResp: SubmitClaimInfoResp;
 
-  myFormAPAClaim = this.formBuilder.group({
-    policynoFormControl: new FormControl(""),
-    lastnameFormControl: new FormControl(""),
-    firstnameFormControl: new FormControl(""),
-    accdntFormControl: new FormControl(""),
-    dateFormControl: new FormControl(""),
-    timeFormControl: new FormControl(""),
-    locationFormControl: new FormControl(""),
-    damagesFormControl: new FormControl(""),
-    circumstancesFormControl: new FormControl(""),
-    declarantFormControl: new FormControl(""),
-    contFormControl: new FormControl(""),
-    emailFormControl: new FormControl(""),
-    relationFormControl: new FormControl(""),
-    uploadfileFormControl: new FormControl(""),
-  });
+  myFormAPAClaim: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -79,6 +69,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormAPAClaim();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -250,5 +241,24 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
   }
   clear() {
     this.messageService.clear();
+  }
+
+  handleFormAPAClaim() {
+    this.myFormAPAClaim = this.formBuilder.group({
+      policynoFormControl: new FormControl(""),
+      lastnameFormControl: new FormControl(""),
+      firstnameFormControl: new FormControl(""),
+      accdntFormControl: new FormControl(""),
+      dateFormControl: new FormControl(""),
+      timeFormControl: new FormControl(""),
+      locationFormControl: new FormControl(""),
+      damagesFormControl: new FormControl(""),
+      circumstancesFormControl: new FormControl(""),
+      declarantFormControl: new FormControl(""),
+      contFormControl: new FormControl(""),
+      emailFormControl: new FormControl(""),
+      relationFormControl: new FormControl(""),
+      uploadfileFormControl: new FormControl(""),
+    });
   }
 }

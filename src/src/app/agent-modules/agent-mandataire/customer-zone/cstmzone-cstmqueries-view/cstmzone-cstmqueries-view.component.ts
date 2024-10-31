@@ -6,7 +6,7 @@ import {
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { RepresentativeAgentDto } from "&app/@core/auth/Model/authModelDS";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -52,12 +52,7 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
     apiErrorDtls: this.errors,
   };
 
-  FGviewQuery = this.formBuilder.group({
-    txtCustomerName: new FormControl({ value: "", disabled: true }),
-    numPhone: new FormControl({ value: "", disabled: true }),
-    txtEmail: new FormControl({ value: "", disabled: true }),
-    txtStatus: new FormControl({ value: "", disabled: true }),
-  });
+  FGviewQuery: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -66,6 +61,7 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.handleFGviewQuery();
     this.queriesDetailsRep = this.queryServiceService.getQueryDetails();
     this.reqid = this.queryServiceService.getReqId();
     if (this.queryServiceService.getQueryDetails()) {
@@ -86,5 +82,14 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
   }
   onCancel() {
     this.dialogRef.close(CstmzoneCstmqueriesViewComponent);
+  }
+
+  handleFGviewQuery() {
+    this.FGviewQuery = this.formBuilder.group({
+      txtCustomerName: new FormControl({ value: "", disabled: true }),
+      numPhone: new FormControl({ value: "", disabled: true }),
+      txtEmail: new FormControl({ value: "", disabled: true }),
+      txtStatus: new FormControl({ value: "", disabled: true }),
+    });
   }
 }

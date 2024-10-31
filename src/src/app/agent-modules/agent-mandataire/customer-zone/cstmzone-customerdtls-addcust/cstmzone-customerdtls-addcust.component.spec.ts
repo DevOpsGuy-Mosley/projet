@@ -51,7 +51,6 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   let element: HTMLElement;
   let datePipe: jasmine.SpyObj<DatePipe>;
   let customerService: jasmine.SpyObj<CustomerServiceService>;
-  let dialogRef: jasmine.SpyObj<MatDialogRef<any>>;
 
   beforeEach(async () => {
     const emailValidatorMock = {

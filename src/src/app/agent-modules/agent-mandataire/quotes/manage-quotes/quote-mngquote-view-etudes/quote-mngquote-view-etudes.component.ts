@@ -10,7 +10,7 @@ import { ViewLifeQuoteResp } from "&app/agent-modules/models/QuotesDS";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-quote-mngquote-view-etudes",
@@ -144,36 +144,7 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
     apiErrorDtls: this.errors,
   };
 
-  myFormEtudesViewQuote = this.formBuilder.group({
-    productFormControl: new FormControl({ value: "", disabled: true }),
-    planFormControl: new FormControl({ value: "", disabled: true }),
-    currentcontrbnFormControl: new FormControl({ value: "", disabled: true }),
-    newcontrbnFormControl: new FormControl({ value: "", disabled: true }),
-    difference1FormControl: new FormControl({ value: "", disabled: true }),
-    contrbnFormControl: new FormControl({ value: "", disabled: true }),
-    withcurrentcontrbnFormControl: new FormControl({
-      value: "",
-      disabled: true,
-    }),
-    withnewcontrbnFormControl: new FormControl({ value: "", disabled: true }),
-    difference2FormControl: new FormControl({ value: "", disabled: true }),
-    termsavingsFormControl: new FormControl({ value: "", disabled: true }),
-    withcurrentcontrbn2FormControl: new FormControl({
-      value: "",
-      disabled: true,
-    }),
-
-    withnewcontrbn2FormControl: new FormControl({ value: "", disabled: true }),
-    difference3FormControl: new FormControl({ value: "", disabled: true }),
-    totalcontrbnFormControl: new FormControl({ value: "", disabled: true }),
-    genderFormControl: new FormControl({ value: "", disabled: true }),
-    ageFormControl: new FormControl({ value: "", disabled: true }),
-    deathFormControl: new FormControl({ value: "", disabled: true }),
-    termFormControl: new FormControl({ value: "", disabled: true }),
-    monthFormControl: new FormControl({ value: "", disabled: true }),
-    loadingFormControl: new FormControl({ value: "", disabled: true }),
-    revaluationFormControl: new FormControl({ value: "", disabled: true }),
-  });
+  myFormEtudesViewQuote: FormGroup;
 
   constructor(
     private datePipe: DatePipe,
@@ -183,6 +154,7 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.handleFormEtudesViewQuote();
     if (this.quoteservice.getLifeQuoteDetails()) {
       this.viewLifeQuoteResp =
         this.quoteservice.getLifeQuoteDetails() as ViewLifeQuoteResp;
@@ -610,5 +582,41 @@ export class QuoteMngquoteViewEtudesComponent implements OnInit {
         revaluationFormControl: revaluation,
       });
     }
+  }
+
+  handleFormEtudesViewQuote() {
+    this.myFormEtudesViewQuote = this.formBuilder.group({
+      productFormControl: new FormControl({ value: "", disabled: true }),
+      planFormControl: new FormControl({ value: "", disabled: true }),
+      currentcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+      newcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+      difference1FormControl: new FormControl({ value: "", disabled: true }),
+      contrbnFormControl: new FormControl({ value: "", disabled: true }),
+      withcurrentcontrbnFormControl: new FormControl({
+        value: "",
+        disabled: true,
+      }),
+      withnewcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+      difference2FormControl: new FormControl({ value: "", disabled: true }),
+      termsavingsFormControl: new FormControl({ value: "", disabled: true }),
+      withcurrentcontrbn2FormControl: new FormControl({
+        value: "",
+        disabled: true,
+      }),
+
+      withnewcontrbn2FormControl: new FormControl({
+        value: "",
+        disabled: true,
+      }),
+      difference3FormControl: new FormControl({ value: "", disabled: true }),
+      totalcontrbnFormControl: new FormControl({ value: "", disabled: true }),
+      genderFormControl: new FormControl({ value: "", disabled: true }),
+      ageFormControl: new FormControl({ value: "", disabled: true }),
+      deathFormControl: new FormControl({ value: "", disabled: true }),
+      termFormControl: new FormControl({ value: "", disabled: true }),
+      monthFormControl: new FormControl({ value: "", disabled: true }),
+      loadingFormControl: new FormControl({ value: "", disabled: true }),
+      revaluationFormControl: new FormControl({ value: "", disabled: true }),
+    });
   }
 }

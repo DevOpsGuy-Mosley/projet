@@ -8,7 +8,6 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
 import { MessageService } from "primeng/api";
 import {
   CustomerReq,
@@ -33,6 +32,8 @@ import { BuyPolicyContractAPAStrategy } from "&app/@core/utils/buy-policy-contra
 import { SecapayApaPaymentStrategy } from "&app/@core/utils/secapay-apa-payments-strategy";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-quote-mngquote-buy-paysummary",

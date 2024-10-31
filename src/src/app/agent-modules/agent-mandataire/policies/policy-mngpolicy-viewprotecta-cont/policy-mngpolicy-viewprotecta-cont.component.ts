@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-policy-mngpolicy-viewprotecta-cont",
@@ -22,22 +22,11 @@ export class PolicyMngpolicyViewprotectaContComponent {
   deathcapbind: number;
   contrbtnbind: number;
 
-  fGViewProtectaContract = this.formBuilder.group({
-    numAmount: new FormControl(""),
-    numNoOfContrbtn: new FormControl(""),
-    numContractNum: new FormControl(""),
-    txtProductName: new FormControl(""),
-    txtStatus: new FormControl(""),
-    txtOptionSubcribed: new FormControl(""),
-    numDeathCapital: new FormControl(""),
-    numAnnualPremium: new FormControl(""),
-    numContribution: new FormControl(""),
-    txtPeriodicity: new FormControl(""),
-    dateDateofSubscription: new FormControl(""),
-    numDurationofContract: new FormControl(""),
-  });
+  fGViewProtectaContract: FormGroup;
 
-  constructor(private formBuilder: FormBuilder) {}
+  constructor(private formBuilder: FormBuilder) {
+    this.handlefGViewProtectaContract();
+  }
 
   btnModifyStatus(data: boolean) {
     this.status = !data;
@@ -59,5 +48,22 @@ export class PolicyMngpolicyViewprotectaContComponent {
     this.periodicitymodify = !data;
     this.deathmodify = true;
     this.modify = true;
+  }
+
+  handlefGViewProtectaContract() {
+    this.fGViewProtectaContract = this.formBuilder.group({
+      numAmount: new FormControl(""),
+      numNoOfContrbtn: new FormControl(""),
+      numContractNum: new FormControl(""),
+      txtProductName: new FormControl(""),
+      txtStatus: new FormControl(""),
+      txtOptionSubcribed: new FormControl(""),
+      numDeathCapital: new FormControl(""),
+      numAnnualPremium: new FormControl(""),
+      numContribution: new FormControl(""),
+      txtPeriodicity: new FormControl(""),
+      dateDateofSubscription: new FormControl(""),
+      numDurationofContract: new FormControl(""),
+    });
   }
 }

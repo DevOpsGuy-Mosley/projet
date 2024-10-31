@@ -3,13 +3,12 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { ClaimMngclaimIntApaComponent } from "./claim-mngclaim-int-apa.component";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
-import { MatLegacyDialogRef as MatDialogRef, MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA } from "@angular/material/legacy-dialog";
-import { InfoserviceServiceService } from "../services/infoservice-service.service";
->>>>>>> a1d6890c (refactor(update-to-15): updated angular 14 to 15):src/src/app/agent-modules/claim-mngclaim-int-apa/claim-mngclaim-int-apa.component.spec.ts
+
 import { MessageService } from "primeng/api";
 import { MessagesModule } from "primeng/messages";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { it } from "@faker-js/faker";
+import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 
 describe("ClaimMngclaimIntApaComponent", () => {
   let component: ClaimMngclaimIntApaComponent;

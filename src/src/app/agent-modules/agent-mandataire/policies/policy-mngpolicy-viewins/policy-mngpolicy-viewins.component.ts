@@ -3,7 +3,7 @@ import { IDCardType, Gender } from "&app/agent-modules/models/commonDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { DatePipe } from "@angular/common";
 import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-policy-mngpolicy-viewins",
@@ -14,29 +14,15 @@ export class PolicyMngpolicyViewinsComponent implements OnChanges {
   @Input() profilePolicyResp: ProfilePolicyResp;
 
   hideRequired = true;
-  myFormLifeViewInsured = this.formBuilder.group({
-    lastnameFormControl: new FormControl("null"),
-    firstnameFormControl: new FormControl("null"),
-    dobFormControl: new FormControl("null"),
-    sexFormControl: new FormControl("null"),
-    idnatureFormControl: new FormControl("null"),
-    idnumFormControl: new FormControl("null"),
-    phoneFormControl: new FormControl("null"),
-    emailFormControl: new FormControl("null"),
-    geoaddressFormControl: new FormControl("null"),
-    matrimonialFormControl: new FormControl("null"),
-    professionFormControl: new FormControl("null"),
-    structureFormControl: new FormControl("null"),
-    banknameFormControl: new FormControl("null"),
-    bankaccidFormControl: new FormControl("null"),
-    postaladdressFormControl: new FormControl("null"),
-  });
+  myFormLifeViewInsured: FormGroup;
 
   constructor(
     public datepipe: DatePipe,
     private formBuilder: FormBuilder,
     private agentpoliciesservice: AgentpoliciesServiceService,
-  ) {}
+  ) {
+    this.handleFormLifeViewInsured();
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     this.profilePolicyResp = changes.profilePolicyResp.currentValue;
@@ -169,5 +155,25 @@ export class PolicyMngpolicyViewinsComponent implements OnChanges {
     this.agentpoliciesservice.setBankAccID2(
       this.myFormLifeViewInsured?.value.bankaccidFormControl,
     );
+  }
+
+  handleFormLifeViewInsured() {
+    this.myFormLifeViewInsured = this.formBuilder.group({
+      lastnameFormControl: new FormControl("null"),
+      firstnameFormControl: new FormControl("null"),
+      dobFormControl: new FormControl("null"),
+      sexFormControl: new FormControl("null"),
+      idnatureFormControl: new FormControl("null"),
+      idnumFormControl: new FormControl("null"),
+      phoneFormControl: new FormControl("null"),
+      emailFormControl: new FormControl("null"),
+      geoaddressFormControl: new FormControl("null"),
+      matrimonialFormControl: new FormControl("null"),
+      professionFormControl: new FormControl("null"),
+      structureFormControl: new FormControl("null"),
+      banknameFormControl: new FormControl("null"),
+      bankaccidFormControl: new FormControl("null"),
+      postaladdressFormControl: new FormControl("null"),
+    });
   }
 }

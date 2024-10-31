@@ -28,7 +28,11 @@ import {
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 
 import { it } from "@faker-js/faker";
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from "@angular/material/dialog";
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+} from "@angular/material/dialog";
 
 describe("QuoteGetquoteApaSubscriptionComponent", () => {
   let component: QuoteGetquoteApaSubscriptionComponent;

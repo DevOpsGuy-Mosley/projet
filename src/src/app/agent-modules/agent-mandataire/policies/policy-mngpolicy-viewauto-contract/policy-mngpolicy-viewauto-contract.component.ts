@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from "@angular/common";
 
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from "@angular/core";
+import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { PolicyMngpolicyViewautoContModifyComponent } from "../policy-mngpolicy-viewauto-cont-modify/policy-mngpolicy-viewauto-cont-modify.component";
 import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
@@ -12,7 +12,6 @@ import {
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { MatDialog } from "@angular/material/dialog";
-
 
 @Component({
   selector: "app-policy-mngpolicy-viewauto-contract",
@@ -52,7 +51,7 @@ export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
     contratDurationChangeInfo: [],
   };
 
-  formContractInfo:FormGroup
+  formContractInfo: FormGroup;
 
   constructor(
     private dialog: MatDialog,
@@ -74,7 +73,6 @@ export class PolicyMngpolicyViewautoContractComponent implements OnChanges {
       txtAssistanceFormula: new FormControl(""),
       txtVehicleEquivalent: new FormControl(""),
     });
-  
   }
 
   ngOnChanges(changes: SimpleChanges): void {

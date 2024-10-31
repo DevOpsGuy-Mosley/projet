@@ -1,5 +1,10 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { LeadsUploadleadFailurepopupComponent } from "../leads-uploadlead-failurepopup/leads-uploadlead-failurepopup.component";
 import { LeadsUploadleadSuccesspopupComponent } from "../leads-uploadlead-successpopup/leads-uploadlead-successpopup.component";
 import {
@@ -28,9 +33,7 @@ export class LeadsUploadleadComponent implements OnInit {
   };
   addleadUploadcsvResp: AddleadUploadcsvResp;
 
-  FGUploadLead = this.formBuilder.group({
-    txtComent: new FormControl("", [Validators.required]),
-  });
+  FGUploadLead: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -41,6 +44,10 @@ export class LeadsUploadleadComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.FGUploadLead = this.formBuilder.group({
+      txtComent: new FormControl("", [Validators.required]),
+    });
+
     this.agentDtls = this.userService.getUserInfos();
   }
 

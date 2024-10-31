@@ -8,10 +8,13 @@ import { TranslateModule } from "@ngx-translate/core";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
-
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
-import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from "@angular/material/dialog";
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogModule,
+} from "@angular/material/dialog";
 import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteSolidasStepperComponent", () => {

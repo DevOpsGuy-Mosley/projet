@@ -8,8 +8,14 @@ import {
 } from "&app/agent-modules/models/QueryDS";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { MAT_LEGACY_DIALOG_DATA as MAT_DIALOG_DATA, MatLegacyDialogRef as MatDialogRef } from "@angular/material/legacy-dialog";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 
 @Component({
@@ -22,15 +28,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   submitdisable = false;
 
   searchInput = new FormControl("", [Validators.required]);
-  myFormCreateNewQuery = this.formBuilder.group({
-    firstNameFormControl: ["", Validators.required],
-    lastNameFormControl: ["", Validators.required],
-    phNoFormControl: ["", Validators.required],
-    emailFormControl: ["", Validators.required],
-    policyNoFormContol: ["", Validators.required],
-    queryFormContol: ["", Validators.required],
-    slaCategory: ["", Validators.required],
-  });
+  myFormCreateNewQuery: FormGroup;
 
   customerdetails: CustomerDetails[] = [];
   customerDetails: CustomerDetails = {
@@ -79,6 +77,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.handleFormCreateNewQuery();
     this.agentDtls = this.userService.getUserInfos();
     this.myFormCreateNewQuery.patchValue({
       firstNameFormControl: this.data?.data?.firstname ?? "",
@@ -134,5 +133,17 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
 
   clear() {
     this.messageService.clear();
+  }
+
+  handleFormCreateNewQuery() {
+    this.myFormCreateNewQuery = this.formBuilder.group({
+      firstNameFormControl: ["", Validators.required],
+      lastNameFormControl: ["", Validators.required],
+      phNoFormControl: ["", Validators.required],
+      emailFormControl: ["", Validators.required],
+      policyNoFormContol: ["", Validators.required],
+      queryFormContol: ["", Validators.required],
+      slaCategory: ["", Validators.required],
+    });
   }
 }

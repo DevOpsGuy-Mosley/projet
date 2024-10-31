@@ -7,7 +7,12 @@ import {
 } from "&app/agent-modules/models/PolicyUpate";
 import { DatePipe } from "@angular/common";
 import { Component, Inject } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -43,22 +48,7 @@ export class PolicyMngpolicyViewbenfAddpopupComponent {
 
   hideRequired = true;
 
-  myFormAddBenef = this.formBuilder.group({
-    firstnameFormControl: new FormControl("", [Validators.required]),
-    lastnameFormControl: new FormControl("", [Validators.required]),
-    genderFormControl: new FormControl("", [Validators.required]),
-    dobFormControl: new FormControl("", [Validators.required]),
-    relationFormControl: new FormControl("", [Validators.required]),
-    beneficyFormControl: new FormControl("", [Validators.required]),
-    emailFormControl: new FormControl("", [
-      Validators.required,
-      Validators.email,
-    ]),
-    phoneFormControl: new FormControl("", [
-      Validators.required,
-      Validators.pattern("[0-9]\\d{9}"),
-    ]),
-  });
+  myFormAddBenef: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -68,6 +58,7 @@ export class PolicyMngpolicyViewbenfAddpopupComponent {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormAddBenef();
     this.dateAdapter.setLocale("en-GB");
     translateCalendar(this._locale, this._adapter);
   }
@@ -126,5 +117,24 @@ export class PolicyMngpolicyViewbenfAddpopupComponent {
     );
 
     this.dialogRef.close(PolicyMngpolicyViewbenfAddpopupComponent);
+  }
+
+  handleFormAddBenef() {
+    this.myFormAddBenef = this.formBuilder.group({
+      firstnameFormControl: new FormControl("", [Validators.required]),
+      lastnameFormControl: new FormControl("", [Validators.required]),
+      genderFormControl: new FormControl("", [Validators.required]),
+      dobFormControl: new FormControl("", [Validators.required]),
+      relationFormControl: new FormControl("", [Validators.required]),
+      beneficyFormControl: new FormControl("", [Validators.required]),
+      emailFormControl: new FormControl("", [
+        Validators.required,
+        Validators.email,
+      ]),
+      phoneFormControl: new FormControl("", [
+        Validators.required,
+        Validators.pattern("[0-9]\\d{9}"),
+      ]),
+    });
   }
 }

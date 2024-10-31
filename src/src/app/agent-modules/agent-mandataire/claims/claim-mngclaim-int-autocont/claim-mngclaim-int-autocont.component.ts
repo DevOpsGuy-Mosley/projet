@@ -6,7 +6,12 @@ import {
 } from "&app/agent-modules/models/InfoServiceDS";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { Component, EventEmitter, OnInit, Output } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 
 @Component({
   selector: "app-claim-mngclaim-int-autocont",
@@ -69,14 +74,11 @@ export class ClaimMngclaimIntAutocontComponent implements OnInit {
   drivinglicense = "Sélectionnez le fichier";
   drivinglicensefile: Files;
 
-  myFormClaimInitClaimActiveCont = this.formBuilder.group({
-    contractnumFormControl: new FormControl(""),
-    productnameFormControl: new FormControl(""),
-    regFormControl: new FormControl(""),
-    vehiclebrandFormControl: new FormControl(""),
-  });
+  myFormClaimInitClaimActiveCont: FormGroup;
 
-  constructor(private formBuilder: FormBuilder) {}
+  constructor(private formBuilder: FormBuilder) {
+    this.handleFormClaimInitClaimActiveCont();
+  }
 
   ngOnInit(): void {
     this.myFormClaimInitClaimActiveCont
@@ -124,5 +126,14 @@ export class ClaimMngclaimIntAutocontComponent implements OnInit {
         JSON.stringify(this.submitAutoClaimInfo),
       );
     }
+  }
+
+  handleFormClaimInitClaimActiveCont() {
+    this.myFormClaimInitClaimActiveCont = this.formBuilder.group({
+      contractnumFormControl: new FormControl(""),
+      productnameFormControl: new FormControl(""),
+      regFormControl: new FormControl(""),
+      vehiclebrandFormControl: new FormControl(""),
+    });
   }
 }

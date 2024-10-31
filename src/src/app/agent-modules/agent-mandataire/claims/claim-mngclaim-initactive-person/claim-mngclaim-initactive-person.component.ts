@@ -1,5 +1,5 @@
 import { Component, Inject } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
@@ -10,21 +10,27 @@ import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 export class ClaimMngclaimInitactivePersonComponent {
   hideRequired = true;
 
-  myFormClaimInitClaimActivePerson = this.formBuilder.group({
-    lastnameFormControl: new FormControl(""),
-    firstnameFormControl: new FormControl(""),
-    nameFormControl: new FormControl(""),
-    ageFormControl: new FormControl(""),
-    licensenumFormControl: new FormControl(""),
-    placeFormControl: new FormControl(""),
-    dateFormControl: new FormControl(""),
-    categoryFormControl: new FormControl(""),
-    addressFormControl: new FormControl(""),
-  });
+  myFormClaimInitClaimActivePerson: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
-  ) {}
+  ) {
+    this.handleFormClaimInitClaimActivePerson();
+  }
+
+  handleFormClaimInitClaimActivePerson() {
+    this.myFormClaimInitClaimActivePerson = this.formBuilder.group({
+      lastnameFormControl: new FormControl(""),
+      firstnameFormControl: new FormControl(""),
+      nameFormControl: new FormControl(""),
+      ageFormControl: new FormControl(""),
+      licensenumFormControl: new FormControl(""),
+      placeFormControl: new FormControl(""),
+      dateFormControl: new FormControl(""),
+      categoryFormControl: new FormControl(""),
+      addressFormControl: new FormControl(""),
+    });
+  }
 }

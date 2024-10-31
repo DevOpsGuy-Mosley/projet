@@ -9,7 +9,10 @@ import { Router } from "@angular/router";
   styleUrls: ["./policy-mngpolicy-view-sucesspopup.component.scss"],
 })
 export class PolicyMngpolicyViewSucesspopupComponent {
-  constructor(public dialogRef: MatDialogRef<unknown>, public router: Router) {}
+  constructor(
+    public dialogRef: MatDialogRef<unknown>,
+    public router: Router,
+  ) {}
 
   onDone() {
     this.router.navigate([PATH_PLOLICIES.managePolicies]);

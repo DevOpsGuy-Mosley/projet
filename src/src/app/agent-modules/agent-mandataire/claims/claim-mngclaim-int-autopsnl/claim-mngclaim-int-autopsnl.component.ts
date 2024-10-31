@@ -6,7 +6,12 @@ import {
 } from "&app/agent-modules/models/InfoServiceDS";
 import { DatePipe } from "@angular/common";
 import { Component, EventEmitter, Inject, OnInit, Output } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
@@ -61,16 +66,7 @@ export class ClaimMngclaimIntAutopsnlComponent implements OnInit {
 
   hideRequired = true;
 
-  myFormClaimInitClaimActivePerson = this.formBuilder.group({
-    lastnameFormControl: new FormControl(""),
-    firstnameFormControl: new FormControl(""),
-    nameFormControl: new FormControl(""),
-    ageFormControl: new FormControl(""),
-    licensenumFormControl: new FormControl(""),
-    placeFormControl: new FormControl(""),
-    dateFormControl: new FormControl(""),
-    categoryFormControl: new FormControl(""),
-  });
+  myFormClaimInitClaimActivePerson: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -78,6 +74,7 @@ export class ClaimMngclaimIntAutopsnlComponent implements OnInit {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormClaimInitClaimActivePerson();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -143,5 +140,18 @@ export class ClaimMngclaimIntAutopsnlComponent implements OnInit {
       "PersonalInfo",
       JSON.stringify(this.submitAutoClaimInfo),
     );
+  }
+
+  handleFormClaimInitClaimActivePerson() {
+    this.myFormClaimInitClaimActivePerson = this.formBuilder.group({
+      lastnameFormControl: new FormControl(""),
+      firstnameFormControl: new FormControl(""),
+      nameFormControl: new FormControl(""),
+      ageFormControl: new FormControl(""),
+      licensenumFormControl: new FormControl(""),
+      placeFormControl: new FormControl(""),
+      dateFormControl: new FormControl(""),
+      categoryFormControl: new FormControl(""),
+    });
   }
 }

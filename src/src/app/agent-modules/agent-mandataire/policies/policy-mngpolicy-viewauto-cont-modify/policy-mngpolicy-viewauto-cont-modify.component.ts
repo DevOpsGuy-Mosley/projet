@@ -3,7 +3,7 @@ import { ProfilePolicyResp } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -19,6 +19,7 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
   optionsub = true;
   guaranteechangeselection = "";
   profilePolicyResp: ProfilePolicyResp;
+  fgContractModify: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -30,15 +31,9 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
   ) {
     translateCalendar(this._locale, this._adapter);
   }
-  fgContractModify = this.formBuilder.group({
-    ddnOption: new FormControl(""),
-    ddnDurationOfContract: new FormControl(""),
-    txtEffectiveDate: new FormControl(""),
-    ddnGuaranteeChange: new FormControl(""),
-    ddnGuarantees: new FormControl(""),
-  });
 
   ngOnInit() {
+    this.handlefgContractModify();
     this.profilePolicyResp =
       this.agentpoliciesservice.getCustomerPolicyDetails();
 
@@ -101,5 +96,14 @@ export class PolicyMngpolicyViewautoContModifyComponent implements OnInit {
 
   guaranteeChangeSelection(value: string) {
     this.guaranteechangeselection = value;
+  }
+  handlefgContractModify() {
+    this.fgContractModify = this.formBuilder.group({
+      ddnOption: new FormControl(""),
+      ddnDurationOfContract: new FormControl(""),
+      txtEffectiveDate: new FormControl(""),
+      ddnGuaranteeChange: new FormControl(""),
+      ddnGuarantees: new FormControl(""),
+    });
   }
 }

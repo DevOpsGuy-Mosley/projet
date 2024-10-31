@@ -1,6 +1,11 @@
 import { Component, Inject } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
-import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-claim-mngclaim-init",
@@ -22,18 +27,14 @@ export class ClaimMngclaimInitComponent {
   claimtypeselection: string;
   ngSelect = "Total redemption";
 
-  myFormManageClaimInit = this.formBuilder.group({
-    lastnameFormControl: new FormControl({ value: "", disabled: true }),
-    firstnameFormControl: new FormControl({ value: "", disabled: true }),
-    claimtypeFormControl: new FormControl("", [Validators.required]),
-    reasonFormControl: new FormControl("", [Validators.required]),
-  });
+  myFormManageClaimInit: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
-    private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
-  ) {}
+  ) {
+    this.handleFormManageClaimInit();
+  }
 
   onChangeIDDoc(event: Event) {
     const target = event.target as HTMLInputElement;
@@ -55,5 +56,14 @@ export class ClaimMngclaimInitComponent {
 
   onClaimTypeChange(value: string) {
     this.claimtypeselection = value;
+  }
+
+  handleFormManageClaimInit() {
+    this.myFormManageClaimInit = this.formBuilder.group({
+      lastnameFormControl: new FormControl({ value: "", disabled: true }),
+      firstnameFormControl: new FormControl({ value: "", disabled: true }),
+      claimtypeFormControl: new FormControl("", [Validators.required]),
+      reasonFormControl: new FormControl("", [Validators.required]),
+    });
   }
 }

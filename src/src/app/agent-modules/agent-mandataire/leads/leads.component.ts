@@ -1,6 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
-import { MatLegacyDialog as MatDialog } from "@angular/material/legacy-dialog";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { MessageService } from "primeng/api";
 import { LeadsAddleadComponent } from "./leads-addlead/leads-addlead.component";
 import {
@@ -18,6 +17,13 @@ import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
 import { StatusClass } from "&app/@core/utils/hanndle-status-class";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import {
+  LEAD_COLUNMS,
+  LEAD_FILTER_FIELDS,
+  LEAD_CLICKABLE_FIELDS,
+  LEAD_SORT_FIELD,
+} from "&app/@shares/constants/lead";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-leads",
@@ -49,10 +55,7 @@ export class LeadsComponent implements OnInit {
   statusClassValue = "";
   leadsAllnewList: LeadsModels[] = [];
 
-  FGleads = this.formBuilder.group({
-    searchFormControl: new FormControl(""),
-  });
-
+  FGleads: FormGroup;
   isChecked = true;
 
   constructor(
@@ -66,6 +69,9 @@ export class LeadsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.FGleads = this.formBuilder.group({
+      searchFormControl: new FormControl(""),
+    });
     this.translationService.handleTranslation();
     this.agentDtls = this.userService.getUserInfos();
     this.getLeads();

@@ -1,7 +1,7 @@
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { Component, Inject } from "@angular/core";
-import { FormBuilder, FormControl } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogRef } from "@angular/material/dialog";
 
@@ -13,14 +13,7 @@ import { MatDialogRef } from "@angular/material/dialog";
 export class PolicyMngpolicyViewlifecontMdfyStatusComponent {
   hideRequired = true;
 
-  formModifyStatus = this.formBuilder.group({
-    txtDateOfResprise: new FormControl(""),
-    txtSuspensionStartDate: new FormControl(""),
-    txtSuspensionEndDate: new FormControl(""),
-    txtEffectiveDate: new FormControl(""),
-    txtReasonOfSuspension: new FormControl(""),
-  });
-
+  formModifyStatus: FormGroup;
   statusselection = "1";
   constructor(
     private formBuilder: FormBuilder,
@@ -29,6 +22,7 @@ export class PolicyMngpolicyViewlifecontMdfyStatusComponent {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
+    this.handleFormModifyStatus();
     translateCalendar(this._locale, this._adapter);
   }
 
@@ -43,5 +37,15 @@ export class PolicyMngpolicyViewlifecontMdfyStatusComponent {
 
   btnCancel() {
     this.dialog.close(PolicyMngpolicyViewlifecontMdfyStatusComponent);
+  }
+
+  handleFormModifyStatus() {
+    this.formModifyStatus = this.formBuilder.group({
+      txtDateOfResprise: new FormControl(""),
+      txtSuspensionStartDate: new FormControl(""),
+      txtSuspensionEndDate: new FormControl(""),
+      txtEffectiveDate: new FormControl(""),
+      txtReasonOfSuspension: new FormControl(""),
+    });
   }
 }

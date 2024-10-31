@@ -1,5 +1,10 @@
 import { Component } from "@angular/core";
-import { FormBuilder, FormControl, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  Validators,
+} from "@angular/forms";
 import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
@@ -10,18 +15,24 @@ import { MatDialogRef } from "@angular/material/dialog";
 export class PolicyMngpolicyViewcontModifyComponent {
   hideRequired = true;
 
-  myFormModifyFormula = this.formBuilder.group({
-    reasonFormControl: new FormControl("", [Validators.required]),
-    FormulaFormControl: new FormControl("", [Validators.required]),
-    selectInsurer: new FormControl("", [Validators.required]),
-  });
+  myFormModifyFormula: FormGroup;
 
   constructor(
     private formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
-  ) {}
+  ) {
+    this.handleFormModifyFormula();
+  }
 
   OnCancel() {
     this.dialogRef.close(PolicyMngpolicyViewcontModifyComponent);
+  }
+
+  handleFormModifyFormula() {
+    this.myFormModifyFormula = this.formBuilder.group({
+      reasonFormControl: new FormControl("", [Validators.required]),
+      FormulaFormControl: new FormControl("", [Validators.required]),
+      selectInsurer: new FormControl("", [Validators.required]),
+    });
   }
 }

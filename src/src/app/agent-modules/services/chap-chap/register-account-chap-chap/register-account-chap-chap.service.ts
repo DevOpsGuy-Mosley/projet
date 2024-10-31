@@ -14,10 +14,10 @@ export class RegisterAccountChapChapService {
 
   postRegisterAccount(data: RegisterAccountChapChapDto) {
     return this.apiService
-      ._post<RegisterAccountChapChapDto, RegisterAccountChapChapResp>(
-        "api/Subscription",
-        data,
-      )
+      ._post<
+        RegisterAccountChapChapDto,
+        RegisterAccountChapChapResp
+      >("api/Subscription", data)
       .pipe(map((responses) => responses));
   }
 }
