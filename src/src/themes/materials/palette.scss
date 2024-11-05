@@ -1,0 +1,129 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+
+// Note: Color palettes are generated from primary: #017d8c, secondary: #dee2e6, tertiary: #ffc078
+
+$custom-primary: mat.define-palette(
+  (
+    50: #017d8c,
+    100: #017d8c,
+    200: #017d8c,
+    300: #017d8c,
+    400: #017d8c,
+    500: #017d8c,
+    // main primary color
+    600: #017d8c,
+    700: #017d8c,
+    800: #017d8c,
+    900: #017d8c,
+    A100: #017d8c,
+    A200: #017d8c,
+    A400: #017d8c,
+    A700: #017d8c,
+    contrast: (
+      50: white,
+      100: white,
+      200: white,
+      300: white,
+      400: white,
+      500: white,
+      600: white,
+      700: white,
+      800: white,
+      900: white,
+      A100: white,
+      A200: white,
+      A400: white,
+      A700: white,
+    ),
+  )
+);
+
+$custom-warn: mat.define-palette(
+  (
+    50: #5e0101,
+    100: #700004,
+    200: #8a0108,
+    300: #8f0209,
+    400: #940912,
+    500: #a71e25,
+    600: #ac3232,
+    700: #dd5651,
+    800: #f5746b,
+    900: #ff897d,
+    A100: #ffb4ab,
+    A200: #ffdad6,
+    A300: #ffedea,
+    A400: #fff8f7,
+    A500: #fffbff,
+    A600: #ffffff,
+    contrast: (
+      50: #000,
+      100: #000,
+      200: #000,
+      300: #0000,
+      400: #0000,
+      500: #0000,
+      600: #0000,
+      700: #000000,
+      800: #302d2d,
+      900: #302d2d,
+      A100: #302d2d,
+      A200: #302d2d,
+      A400: #302d2d,
+      A700: #302d2d,
+    ),
+  )
+);
+
+// $custom-warn: mat.define-palette(mat.$red-palette);
+
+$custom-accent: mat.define-palette(
+  (
+    50: #03635b,
+    100: #02746a,
+    200: #03857a,
+    300: #039e91,
+    400: #05b1a2,
+    500: #04b3a4,
+    // main primary color
+    600: #23afa4,
+    700: #3baaa1,
+    800: #51a59e,
+    900: hsl(175, 25%, 50%),
+    A100: #6b9692,
+    A200: #86a19f,
+    A400: #bccccb,
+    A700: #f3f7f6,
+    contrast: (
+      50: #ffff,
+      100: #ffffff,
+      200: #ffffff,
+      300: #ffffff,
+      400: #ffffff,
+      500: #ffffff,
+      600: #ffff,
+      700: #ffff,
+      800: #fff,
+      900: #fff,
+      A100: #fff,
+      A200: #ffff,
+      A400: #fff,
+      A700: #ffff,
+    ),
+  )
+);
+
+$custom-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $custom-primary,
+      accent: $custom-accent,
+      warn: $custom-warn,
+    ),
+    typography: mat.define-typography-config(),
+    density: 0,
+  )
+);
+
+@include mat.all-component-themes($custom-theme);

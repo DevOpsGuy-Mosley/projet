@@ -1,16 +1,16 @@
 .nextbtn,
 .btn-next {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
+  background-color: #017d8c !important;
+  color: white !important;
+  font-family: "AllianzNeo-Light" !important;
   height: 33px !important;
-  font-size: 12px;
+  font-size: 12px !important;
 }
 .previousbtnview,
 .btn-previous,
 .btn-cancel,
 .cancelbtn {
-  background-color: #017d8c;
+  background-color: #017d8c !important;
   color: white;
   font-family: "AllianzNeo-Light";
   height: 33px !important;
@@ -61,11 +61,11 @@
 .savebtn,
 .btn-save,
 .btn-submit .submitbtn {
-  background-color: #017d8c;
-  color: white;
-  font-family: "AllianzNeo-Light";
+  background-color: #017d8c !important;
+  color: white !important;
+  font-family: "AllianzNeo-Light" !important;
   height: 33px !important;
-  font-size: 12px;
+  font-size: 12px !important;
 }
 
 .terms {
@@ -117,4 +117,10 @@
   width: 100%;
   left: 0px;
   top: 0px;
+}
+
+.header-content {
+  font-family: "AllianzNeo-Light";
+  font-weight: 700;
+  font-size: 1.3em;
 }

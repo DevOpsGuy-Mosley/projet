@@ -1,94 +1,65 @@
-.logo {
-  vertical-align: center;
-  margin-bottom: 2.2em;
-  margin-left: 0;
-  margin-top: 0;
-  height: 5em;
-  img {
-    width: 12em;
-    margin-left: 2em;
-    margin-top: 0.7em;
-  }
-}
-
-.mat-list-item {
-  margin-top: 0.5em;
-  color: white;
-  font-size: 15px;
-  // height: 4em !important;
-  margin-bottom: 4px;
-  border-radius: 5px;
-  font-family: "AllianzNeo-Light";
-  &:hover {
-    background: #05e2ff50 !important;
-  }
-}
-
-.list-item-active {
-  font-size: 15px;
-  font-family: "AllianzNeo-Bold";
-  ::ng-deep {
-    .mat-list-item-content {
-      background: #0290a0 !important;
+.navbar-container {
+  .mat-nav-list {
+    .logo {
+      vertical-align: center;
+      margin-bottom: 2.2em;
+      margin-left: 0;
+      margin-top: 0;
+      height: 5em;
+      img {
+        width: 12em;
+        margin-left: 2em;
+        margin-top: 0.7em;
+      }
     }
-  }
-}
-.list-item-active_2 {
-  font-size: 15px;
-  font-family: "AllianzNeo-Bold";
-}
-.inactive {
-  color: #dddddd;
-  .ship-conten {
-    background-color: #5402a0;
-    border-radius: 20px;
-    font-size: 0.8em;
-    padding: 0.3em;
-    border-radius: 20px;
-    size: 10px;
-  }
-}
 
-.mat-expansion-panel {
-  background: #017d8c !important;
-  color: white !important;
-  margin-bottom: 4px;
-  border-radius: 5px;
+    .admin-container {
+      .mat-accordion {
+        .mat-elevation-z0 {
+          background: #017d8c !important;
+          color: white !important;
+          margin-bottom: 4px;
+          border-radius: 5px;
+          .mat-expansion-panel-header {
+            display: flex;
+            padding: 0 18px;
+            border-radius: inherit;
+            height: 4em;
 
-  .mat-list-item {
-    margin-left: 2em;
-    font-size: 14px;
-  }
-  .mat-expansion-panel-header {
-    display: flex;
-    padding: 0 18px;
-    border-radius: inherit;
-    height: 4em;
-    .mat-icon {
-      color: red;
-    }
-    &:hover {
-      background: #05e2ff50 !important;
-    }
-  }
-  ::ng-deep {
-    .mat-expansion-panel-header-description,
-    .mat-expansion-indicator::after {
-      color: white !important;
-    }
-  }
-  .mat-expansion-panel-header-title {
-    color: white;
-    font-size: 15px;
-    font-family: AllianzNeo-Light;
-    font-family: AllianzNeo-Light;
-  }
-  .list-item-active {
-    font-size: 14px;
-    font-family: AllianzNeo-Bold;
-    ::ng-deep {
-      .mat-list-item-content {
-        background: #0290a0 !important;
+            .mat-panel-title {
+              margin-top: 0.5em;
+              color: #fff !important;
+              margin-bottom: 4px;
+              border-radius: 5px;
+              font-weight: 400;
+              font-family: "AllianzNeo-Light";
+
+              a {
+                font-size: 16px;
+                color: #ffffff !important;
+                text-decoration: none;
+              }
+            }
+            &:hover {
+              background: #05e2ff50 !important;
+            }
+          }
+
+          .inactive {
+            font-size: 16px !important;
+            color: #ffffff !important;
+            text-decoration: none;
+            margin-left: 1em !important;
+            font-weight: 400 !important;
+            font-family: "AllianzNeo-Light" !important;
+          }
+        }
+
+        .only-mat-panel-title {
+          &:hover {
+            background: #05e2ff50 !important;
+          }
+        }
       }
     }
   }

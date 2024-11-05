@@ -8,14 +8,7 @@ import { AgentLoginHeaderbarComponent } from "./agent-login-headerbar/agent-logi
 import { AgentLoginComponent } from "./agent-login/agent-login.component";
 import { HttpClient } from "@angular/common/http";
 import { ReactiveFormsModule } from "@angular/forms";
-import { MatLegacyButtonModule as MatButtonModule } from "@angular/material/legacy-button";
-import { MatLegacyCardModule as MatCardModule } from "@angular/material/legacy-card";
-import { MatLegacyFormFieldModule as MatFormFieldModule } from "@angular/material/legacy-form-field";
-import { MatLegacyInputModule as MatInputModule } from "@angular/material/legacy-input";
-import { MatLegacyMenuModule as MatMenuModule } from "@angular/material/legacy-menu";
-import { MatLegacyProgressBarModule as MatProgressBarModule } from "@angular/material/legacy-progress-bar";
-import { MatLegacyProgressSpinnerModule as MatProgressSpinnerModule } from "@angular/material/legacy-progress-spinner";
-import { MatLegacySelectModule as MatSelectModule } from "@angular/material/legacy-select";
+
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { BreadcrumbModule } from "primeng/breadcrumb";
 import { ToastModule } from "primeng/toast";
@@ -24,6 +17,14 @@ import { TokenStorageService } from "../services/token-service/token-storage.ser
 import { TranslationService } from "../utils";
 import { CookieService } from "ngx-cookie-service";
 import { MatIconModule } from "@angular/material/icon";
+import { MatButtonModule } from "@angular/material/button";
+import { MatCardModule } from "@angular/material/card";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatMenuModule } from "@angular/material/menu";
+import { MatProgressBarModule } from "@angular/material/progress-bar";
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { MatSelectModule } from "@angular/material/select";
 
 @NgModule({
   declarations: [

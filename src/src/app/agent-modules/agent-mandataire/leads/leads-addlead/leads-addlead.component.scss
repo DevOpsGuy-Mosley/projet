@@ -1,88 +1,16 @@
-.leads-header {
-  font-family: AllianzNeo-Bold;
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.subheader {
-  margin-top: 1em;
-  font-family: "AllianzNeo-Light";
-  font-weight: 600 !important;
-  font-size: 13px;
-}
-
-::ng-deep {
-  .mat-form-field .mat-form-field-flex {
-    background-color: transparent;
-    font-family: "AllianzNeo-Light";
-    font-weight: 700;
-    margin-top: 0.5em;
-    font-size: 13px;
+.add-lead-form-container {
+  .row {
+    .mat-form-field {
+      background-color: transparent;
+      font-family: "AllianzNeo-Light";
+      font-weight: 700;
+      margin-top: 0.5em;
+      font-size: 13px;
+      .list_style {
+        font-family: "AllianzNeo-Light";
+        font-weight: 700;
+        font-size: 13px;
+      }
+    }
   }
-  .mat-form-field-appearance-fill .mat-form-field-flex {
-    border-radius: 4px 4px 0 0 !important;
-    padding: 0.75em 0.75em 0 0 !important;
-  }
-
-  .mat-select-arrow {
-    border-right: 0 !important;
-    border-top: 0 !important;
-  }
-}
-
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
-}
-.searchBtn {
-  margin-top: 5px;
-}
-
-input#session-time::-webkit-calendar-picker-indicator {
-  display: inline-block;
-  position: relative;
-}
-
-// input[type="time"]::-webkit-calendar-picker-indicator {
-//     background: transparent;
-//     bottom: 0;
-//     color: transparent;
-//     cursor: pointer;
-//     height: auto;
-//     left: 0;
-//     position: absolute;
-//     right: 0;
-//     top: 0;
-//     width: auto;
-// }
-input#session-time::-webkit-calendar-picker-indicator {
-  display: block;
-  top: 0;
-  left: 0;
-  background: #0000;
-  position: absolute;
-  transform: scale(12);
-}
-
-@keyframes spinner {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.spinner:before {
-  content: "";
-  box-sizing: border-box;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 20px;
-  height: 20px;
-  margin-top: -10px;
-  margin-left: -10px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  border-top-color: #000000;
-  animation: spinner 0.8s linear infinite;
 }

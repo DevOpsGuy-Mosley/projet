@@ -1,13 +1,27 @@
 <div
-  class="row m-0 flex-fill"
+  class="row m-0 flex-fill navbar-container"
   style="background-color: transparent; overflow: hidden">
-  <mat-nav-list style="overflow: hidden">
+  <mat-nav-list style="overflow: hidden" class="mat-nav-list">
     <div class="logo">
       <img src="assets/images/diapazon_logo.svg" />
     </div>
     <div class="admin-container" *ngIf="!isChapChapCustomer">
       <!-- Customer Zone -->
-      <mat-accordion displayMode="flat" multi="true">
+      <mat-accordion displayMode="flat" multi="true" class="mat-accordion">
+        <mat-panel-title class="only-mat-panel-title">
+          <a
+            (click)="onMenuClecked()"
+            mat-list-item
+            [routerLink]="pathLead.root"
+            routerLinkActive="list-item-active"
+            hideToggle
+            class="inactive">
+            <img
+              src="assets\images\leads.svg"
+              style="margin-right: 14px; margin-left: 0.5em" />
+            {{ "leads" | translate }}
+          </a>
+        </mat-panel-title>
         <!-- <a
           mat-list-item
           routerLink="/Dashboard"
@@ -28,21 +42,10 @@
             style="margin-right: 15px" />
           {{ "dashboard" | translate }}
         </a> -->
-        <a
-          (click)="onMenuClecked()"
-          mat-list-item
-          [routerLink]="pathLead.root"
-          routerLinkActive="list-item-active"
-          hideToggle
-          class="inactive">
-          <img
-            src="assets\images\leads.svg"
-            style="margin-right: 14px; margin-left: 0.5em" />
-          {{ "leads" | translate }}
-        </a>
+
         <mat-expansion-panel class="mat-elevation-z0">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
+          <mat-expansion-panel-header class="mat-expansion-panel-header">
+            <mat-panel-title class="mat-panel-title">
               <img
                 src="assets/images/menu_cust_zone.svg"
                 style="margin-right: 15px" />
@@ -72,8 +75,8 @@
         </mat-expansion-panel>
 
         <mat-expansion-panel class="mat-elevation-z0">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
+          <mat-expansion-panel-header class="mat-expansion-panel-header">
+            <mat-panel-title class="mat-panel-title">
               <img
                 src="assets/images/menu_products.svg"
                 style="margin-right: 15px" />
@@ -104,8 +107,8 @@
         </mat-expansion-panel>
         <!-- Quotes -->
         <mat-expansion-panel class="mat-elevation-z0">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
+          <mat-expansion-panel-header class="mat-expansion-panel-header">
+            <mat-panel-title class="mat-panel-title">
               <img
                 src="assets/images/menu_quotes.svg"
                 style="margin-right: 15px" />
@@ -145,8 +148,8 @@
 
         <!-- Policies -->
         <mat-expansion-panel class="mat-elevation-z0">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
+          <mat-expansion-panel-header class="mat-expansion-panel-header">
+            <mat-panel-title class="mat-panel-title">
               <img
                 src="assets/images/menu_policies.svg"
                 style="margin-right: 15px" />
@@ -194,16 +197,18 @@
           </a>
         </mat-expansion-panel> -->
         <!-- FAQ-->
-        <a
-          (click)="onMenuClecked()"
-          mat-list-item
-          [routerLink]="pathFAQ.root"
-          routerLinkActive="list-item-active"
-          hideToggle
-          class="inactive">
-          <img src="assets/images/menu_faq.svg" style="margin-right: 15px" />
-          {{ "faq" | translate }}
-        </a>
+        <mat-panel-title class="only-mat-panel-title">
+          <a
+            (click)="onMenuClecked()"
+            mat-list-item
+            [routerLink]="pathFAQ.root"
+            routerLinkActive="list-item-active"
+            hideToggle
+            class="inactive">
+            <img src="assets/images/menu_faq.svg" style="margin-right: 15px" />
+            {{ "faq" | translate }}
+          </a>
+        </mat-panel-title>
         <!-- <mat-expansion-panel class="mat-elevation-z0">
           <mat-expansion-panel-header>
             <mat-panel-title>
@@ -219,8 +224,8 @@
     </div>
     <div class="chatchap-container">
       <mat-expansion-panel class="mat-elevation-z0" *ngIf="isChapChapCustomer">
-        <mat-expansion-panel-header>
-          <mat-panel-title>
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
+          <mat-panel-title class="mat-panel-title">
             <img
               src="assets\images\menu_payment.svg"
               style="margin-right: 15px" />

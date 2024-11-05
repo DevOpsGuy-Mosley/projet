@@ -1,8 +1,8 @@
-<form [formGroup]="leadAddForm" class="form-container p-4">
+<form [formGroup]="leadAddForm" class="add-lead-form-container p-4">
   <div style="margin-top: 15px"></div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <h5 class="leads-header">{{ "ad_lead" | translate }}</h5>
+    <h5 class="header-content">{{ "ad_lead" | translate }}</h5>
   </div>
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
@@ -59,9 +59,6 @@
           {{ "male" | translate }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-error
         *ngIf="
           leadAddForm.get('ddnGender')?.touched &&
@@ -262,9 +259,6 @@
           >{{ "divorced" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
   <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -323,9 +317,6 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
   <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -346,9 +337,6 @@
           >{{ product.productName }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
@@ -369,9 +357,6 @@
           {{ product.productName }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
@@ -390,9 +375,6 @@
           >{{ product.productName }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
@@ -411,9 +393,6 @@
           >{{ status.label | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
 
@@ -451,9 +430,6 @@
           >{{ product.productName }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
@@ -493,15 +469,17 @@
       (click)="onCancel()"
       type="reset"
       [disabled]="isSubmitedLoading"
-      mat-flat-button
-      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-2">
+      mat-stroked-button
+      color="primary"
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-2">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       type="submit"
       [disabled]="leadAddForm.invalid"
-      class="btn-save order-sm-first order-md-last order-lg-last col-sm-12 col-md-3 col-lg-2"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-3 col-lg-2"
       (click)="btnAddLead()">
       {{ "addd" | translate }}
     </button>

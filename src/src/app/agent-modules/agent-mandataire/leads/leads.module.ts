@@ -27,8 +27,10 @@ import {
   MAT_CHECKBOX_DEFAULT_OPTIONS,
   MatCheckboxDefaultOptions,
 } from "@angular/material/checkbox";
-import { SharedModule } from "primeng/api";
 import { MatTableModule } from "@angular/material/table";
+import { SharedModule } from "../../../@shares/share.module";
+import { MatDialogModule } from "@angular/material/dialog";
+import { MatButtonModule } from "@angular/material/button";
 
 @NgModule({
   declarations: [
@@ -55,7 +57,8 @@ import { MatTableModule } from "@angular/material/table";
     TableModule,
     MatCheckboxModule,
     MatTableModule,
-    SharedModule,
+    MatDialogModule,
+    MatButtonModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -63,6 +66,7 @@ import { MatTableModule } from "@angular/material/table";
         deps: [HttpClient],
       },
     }),
+    SharedModule,
   ],
   providers: [
     TranslationService,
