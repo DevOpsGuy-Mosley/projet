@@ -1,6 +1,6 @@
-<form [formGroup]="newCustomerForm" class="form-container p-2">
+<form [formGroup]="newCustomerForm" class="form-container p-4">
   <div class="row m-0 flex-fill header-container">
-    <h5 class="header-customer">{{ "add_nw_cust" | translate }}</h5>
+    <h5 class="header-content">{{ "add_nw_cust" | translate }}</h5>
   </div>
 
   <div class="row m-0 flex-fill">
@@ -64,11 +64,9 @@
           )
         "
         required />
-
       <mat-datepicker-toggle matSuffix [for]="pickerdob">
       </mat-datepicker-toggle>
       <mat-datepicker #pickerdob></mat-datepicker>
-
       <mat-error
         *ngIf="
           newCustomerForm.get('birthdate')?.touched &&
@@ -157,9 +155,6 @@
           {{ "Other" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-error
         *ngIf="
           newCustomerForm.get('idCardType')?.touched &&
@@ -206,9 +201,6 @@
           >{{ "male" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-error *ngIf="phoneNoFormControlErrors">
         {{ phoneNoFormControlErrors | translate }}
       </mat-error>
@@ -232,13 +224,8 @@
         <mat-option class="list_style" value="Divorced">
           {{ "divorced" | translate }}
         </mat-option>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
+
       <mat-error
         *ngIf="
           newCustomerForm.get('matrimonialstatus')?.touched &&
@@ -325,19 +312,21 @@
     </mat-form-field>
   </div>
 
-  <div class="row gap-2 m-0 flex-fill justify-content-end">
+  <div class="row p-3 gap-4 m-0 flex-fill justify-content-end">
     <button
+      mat-stroked-button
+      color="primary"
       type="reset"
       (click)="onCancel()"
-      mat-flat-button
-      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1 p-2">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       type="submit"
       (click)="handleSubmitForm()"
-      class="submitbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1 p-2"
       [class.spinner]="isSubmitedLoading"
       disabled="{{ newCustomerForm.invalid }}">
       {{ labelButton | translate }}

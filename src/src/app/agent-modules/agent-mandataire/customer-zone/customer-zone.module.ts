@@ -17,15 +17,16 @@ import { HttpClient, HttpClientModule } from "@angular/common/http";
 import { ReactiveFormsModule } from "@angular/forms";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
-import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 import { TableModule } from "primeng/table";
 import { RouterModule } from "@angular/router";
 import { CustomerZoneComponent } from "./customer-zone.component";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { CustomerTransferComponent } from "./customer-transfer/customer-transfer.component";
-import { MatLegacyAutocompleteModule as MatAutocompleteModule } from "@angular/material/legacy-autocomplete";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { SharedModule } from "&app/@shares/share.module";
+import { MatTableModule } from "@angular/material/table";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { MatDialogModule } from "@angular/material/dialog";
 
 @NgModule({
   declarations: [
@@ -53,6 +54,7 @@ import { SharedModule } from "&app/@shares/share.module";
     TableModule,
     MatTableModule,
     MatAutocompleteModule,
+    MatDialogModule,
     SharedModule,
     TranslateModule.forRoot({
       loader: {

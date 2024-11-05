@@ -83,10 +83,17 @@
   </div>
 
   <div class="row m-0 flex-fill justify-content-end">
-    <button mat-flat-button class="cancelbtn">
+    <button
+      mat-stroked-button
+      color="primary"
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1 p-2">
       {{ "cancel" | translate }}
     </button>
-    <button mat-flat-button type="submit" class="savebtn">
+    <button
+      mat-flat-button
+      color="primary"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1 p-2"
+      type="submit">
       {{ "save" | translate }}
     </button>
   </div>

@@ -1,7 +1,7 @@
-<form [formGroup]="viewCustomerForm" class="form-container p-2">
+<form [formGroup]="viewCustomerForm" class="form-container p-4">
   <p-toast position="top-center" key="tc"></p-toast>
   <div class="row m-0 flex-fill header-container">
-    <h5 class="header-customer">{{ "add_nw_cust" | translate }}</h5>
+    <h5 class="header-content">{{ "add_nw_cust" | translate }}</h5>
   </div>
   <div class="row m-0 flex-fill">
     <mat-form-field
@@ -157,9 +157,6 @@
           {{ "Other" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-error
         *ngIf="
           viewCustomerForm.get('idCardType')?.touched &&
@@ -206,9 +203,6 @@
           >{{ "male" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-error
         *ngIf="
           viewCustomerForm.get('gender')?.touched &&
@@ -237,9 +231,6 @@
           {{ "divorced" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-error
         *ngIf="
           viewCustomerForm.get('matrimonialstatus')?.touched &&
@@ -328,17 +319,19 @@
 
   <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
     <button
+      mat-stroked-button
+      color="primary"
       type="reset"
       (click)="onCancel()"
-      mat-flat-button
-      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1 p-2">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       type="submit"
       (click)="handleSubmit()"
-      class="btn-save order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1 p-2"
       [class.spinner]="isSubmitedLoading"
       disabled="{{ viewCustomerForm.invalid }}">
       {{ "btn_validate" | translate }}
