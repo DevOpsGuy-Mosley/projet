@@ -3,8 +3,8 @@
   width: 100%;
   padding: 5px;
   .dialog-header {
-    font-family: "AllianzNeo-Semibold" !important;
-    font-weight: 400;
+    font-family: "AllianzNeo-Light" !important;
+    font-weight: 600;
     font-size: 1.7em;
   }
 
@@ -13,51 +13,10 @@
     justify-content: flex-end;
     gap: 1rem;
 
-    .valide-btn {
-      background-color: #017d8c;
-      color: white;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
+    .btn {
+      min-width: 20%;
       font-size: 12px;
       overflow: hidden;
-    }
-
-    .black-btn {
-      background-color: #017d8c;
-      color: white;
-      margin-right: 1.5em;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
-      font-size: 12px;
-      overflow: hidden;
-    }
-  }
-
-  ::ng-deep {
-    .mat-radio-button.mat-accent .mat-radio-inner-circle {
-      background-color: #017d8c;
-    }
-    .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
-      border-color: #017d8c;
-    }
-    .mat-radio-outer-circle {
-      border-color: #017d8c;
-    }
-    .mat-label {
-      text-overflow: clip;
-    }
-    .mat-form-field-appearance-fill .mat-form-field-flex {
-      border-radius: 4px 4px 0 0 !important;
-      padding: 0.75em 0.75em 0 0 !important;
-    }
-    input::-webkit-outer-spin-button,
-    input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    input[type="number"] {
-      -moz-appearance: textfield;
     }
   }
 }

@@ -97,22 +97,23 @@
       </mat-autocomplete>
     </mat-form-field>
   </div>
-  <div class="button-group">
+  <div class="button-group gap-4">
     <button
-      class="black-btn col-md-1"
+      class="col-md-1 btn px-4"
       style="margin-top: 5%"
-      mat-flat-button
-      mat-button
+      mat-stroked-button
+      color="primary"
       mat-dialog-close
       (click)="onDialogClose()">
       {{ "btn_back" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       [mat-dialog-close]="true"
       cdkFocusInitial
       [disabled]="customerSelecteForms.invalid"
-      class="btn-save col-md-1"
+      class="col-md-1 px-4 btn"
       style="margin-top: 5%"
       (click)="onValidate()">
       {{ "btn_validate" | translate }}
