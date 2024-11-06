@@ -22,10 +22,6 @@
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "ctgry" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix [for]="pickerdob1">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdob1></mat-datepicker>
         <mat-select
           class="list_style"
           matNativeControl
@@ -75,9 +71,6 @@
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "plc_obtning" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -108,9 +101,6 @@
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "ttl" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -170,9 +160,6 @@
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "ctgry" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -220,9 +207,6 @@
         appearance="fill"
         formGroupName="driverInfoForms">
         <mat-label>{{ "plc_obtning" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -260,16 +244,18 @@
 
   <div class="row gap-4 m-0 flex-fill justify-content-end">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       matStepperNext
       [disabled]="quoteAutoSteperForms?.get('driverInfoForms')?.invalid"
-      class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="handleUsualDriverSubmited()">
       {{ "next" | translate }}
     </button>

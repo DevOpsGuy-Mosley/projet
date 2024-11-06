@@ -51,10 +51,6 @@
       appearance="fill"
       formGroupName="healthDetailsForms">
       <mat-label class="text-wrap mb-4">{{ "cancer" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-select
         class="list_style"
         #cancer
@@ -78,10 +74,6 @@
       <mat-label class="text-wrap mb-4">{{
         "heart_disease" | translate
       }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-select
         class="list_style"
         #heartdisease
@@ -124,9 +116,6 @@
           {{ "Arteritis" | translate }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
@@ -136,9 +125,6 @@
       <mat-label class="text-wrap mb-4">{{
         "common_disease" | translate
       }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
 
       <mat-select
         class="list_style"
@@ -164,9 +150,6 @@
       <mat-label class="text-wrap mb-4">{{
         "Select_disease" | translate
       }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         multiple
         formControlName="commondisease"
@@ -190,10 +173,6 @@
       <mat-label class="text-wrap mb-4">{{
         "pulmonary_disease" | translate
       }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-select
         class="list_style"
         #pulmonarydisease
@@ -258,26 +237,25 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
 
   <div class="row gap-4 m-0 flex-fill justify-content-end">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       matStepperNext
       [disabled]="
         this.quoteManagerSteperForms?.get('healthDetailsForms')?.invalid
       "
-      class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="onSubmitHealthDetails()">
       {{ "next" | translate }}
     </button>

@@ -21,9 +21,6 @@
           >{{ title.label | translate }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
@@ -69,9 +66,6 @@
           {{ "female" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
   </div>
 
@@ -96,9 +90,6 @@
           >{{ identityDocument.label | translate }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
     </mat-form-field>
 
     <mat-form-field
@@ -139,6 +130,7 @@
         type="file"
         accept=".jng, .jpeg, .jpg, .pdf"
         #uploadVersoControl
+        class="fileControlInput"
         id="fileControlInput"
         (change)="onChange($event, 'verso')" />
     </mat-form-field>
@@ -146,17 +138,19 @@
 
   <div class="row m-0 mt-3 gap-4 flex-fill justify-content-end">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
 
     <button
       mat-flat-button
+      color="primary"
       matStepperNext
       [disabled]="quoteManagerSteperForms?.get('personalInfoForms')?.invalid"
-      class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>
   </div>

@@ -85,19 +85,6 @@
           formControlName="agencycodeFormControl" />
       </mat-form-field>
 
-      <!-- <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        style="margin-top: 1em"
-        formGroupName="autopaySummaryForms">
-        <mat-label>{{ "rcpt_id" | translate }}</mat-label>
-        <input
-          matInput
-          type="text"
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="reeciptidFormControl" />
-      </mat-form-field> -->
-
       <mat-form-field
         class="col-lg-3"
         appearance="fill"
@@ -125,12 +112,6 @@
         style="margin-top: 1em"
         formGroupName="autopaySummaryForms">
         <mat-label>{{ "typ_o_pymnt" | translate }}</mat-label>
-
-        <mat-datepicker-toggle matSuffix [for]="dropdown">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-        <mat-datepicker #dropdown></mat-datepicker>
-
         <mat-select
           class="list_style"
           matNativeControl
@@ -168,15 +149,17 @@
 
     <div class="row mt-3 m-0 gap-4 flex-fill justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
+        color="primary"
         type="submit"
-        class="save-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         (click)="handleSaveSubmited()"
         [class.spinner]="isSubmitedLoading"
         [disabled]="

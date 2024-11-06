@@ -7,13 +7,13 @@ import { HttpLoaderFactory } from "&app/@core/utils";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 import { RouterModule } from "@angular/router";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TableModule } from "primeng/table";
 import { QoutesComponent } from "./qoutes.component";
 import { QuoteGetquoteProtectaConcludepopupComponent } from "./get-quotes/quote-getquote-protecta-concludepopup/quote-getquote-protecta-concludepopup.component";
 import { QuoteGetquoteSuccesspopupComponent } from "./get-quotes/quote-getquote-successpopup/quote-getquote-successpopup.component";
+import { MatTableModule } from "@angular/material/table";
 
 @NgModule({
   declarations: [

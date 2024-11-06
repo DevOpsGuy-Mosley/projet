@@ -30,8 +30,6 @@
   .signature-container {
     .button-content {
       .clearbtn {
-        background-color: #017d8c;
-        color: #ffffff;
         font-family: "AllianzNeo-Light";
         height: 33px !important;
         font-size: 12px;
@@ -41,43 +39,27 @@
   .accordion-container {
     .mat-accordion {
       .mat-expansion-panel {
-        color: #000000;
+        background-color: transparent;
         .mat-expansion-panel-header {
           .question {
-            .heading2 {
-              font-weight: 700;
-              font-size: 14px;
-              font-family: "AllianzNeo-Light";
-              justify-content: end;
-              color: #017d8c;
-              padding-right: 2em;
-            }
+            font-family: "AllianzNeo-Light";
+            font-weight: 600;
           }
+        }
+
+        .label {
+          font-size: 16px;
+          font-family: "AllianzNeo-Light";
         }
       }
     }
-  }
 
-  .checkbox {
-    .row {
-      .mat-checkbox {
-        a {
-          .terms {
-            color: #017d8c;
-          }
-        }
-      }
+    .accordion {
+      color: #017d8c;
+      height: 3px;
     }
   }
 
-  .accordion {
-    color: #017d8c;
-    height: 3px;
-  }
-
-  .labelone {
-    padding-left: 1em;
-  }
   ::ng-deep {
     .mat-form-field .mat-form-field-flex {
       background-color: transparent;

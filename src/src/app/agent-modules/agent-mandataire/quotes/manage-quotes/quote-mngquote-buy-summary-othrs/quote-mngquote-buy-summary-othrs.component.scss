@@ -1,31 +1,25 @@
 .form-buy-summary-others {
-  mat-accordion {
-    mat-expansion-panel {
-      .color {
-        color: #000000;
-      }
-      mat-panel-title {
-        .heading2 {
-          font-weight: 700;
-          font-size: 14px;
-          font-family: "AllianzNeo-Light";
-          justify-content: end;
-          color: #017d8c;
-          padding-right: 2em;
-        }
-      }
-
-      .question {
-        font-weight: 600;
-      }
-
-      .row {
-        mat-form-field {
-          .color {
-            background-color: transparent;
+  .accordion-container {
+    .mat-accordion {
+      .mat-expansion-panel {
+        background-color: transparent;
+        .mat-expansion-panel-header {
+          .question {
+            font-family: "AllianzNeo-Light";
+            font-weight: 600;
           }
         }
+
+        .label {
+          font-size: 16px;
+          font-family: "AllianzNeo-Light";
+        }
       }
+    }
+
+    .accordion {
+      color: #017d8c;
+      height: 3px;
     }
   }
   .labelone {

@@ -4,9 +4,9 @@
   id="buy-summary-forms"
   class="quote-buy-summary-forms"
   [formGroup]="quoteManagerSteperForms">
-  <mat-accordion multi>
-    <mat-expansion-panel class="color">
-      <mat-expansion-panel-header>
+  <mat-accordion multi class="mat-accordion">
+    <mat-expansion-panel class="color mat-expansion-panel">
+      <mat-expansion-panel-header class="mat-expansion-panel-header">
         <mat-panel-title
           class="question"
           style="justify-content: space-between">
@@ -35,9 +35,9 @@
 
   <hr class="accordion" />
   <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title
             class="question"
             style="justify-content: space-between">
@@ -156,9 +156,9 @@
   </div>
   <hr class="accordion" />
   <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title
             class="question"
             style="justify-content: space-between">
@@ -199,9 +199,9 @@
   </div>
   <hr class="accordion" />
   <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title
             class="question"
             style="justify-content: space-between">
@@ -316,9 +316,9 @@
   </div>
   <hr class="accordion" />
   <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title
             class="question"
             style="justify-content: space-between">
@@ -384,6 +384,7 @@
     <div class="col-sm-2 col-md-2 col-lg-1">
       <button
         mat-flat-button
+        color="primary"
         class="clearbtn col-sm-2 col-md-2 col-lg-1"
         (click)="btnClearSign()">
         {{ "clear" | translate }}
@@ -439,15 +440,17 @@
 
   <div class="row gap-4 mt-3 m-0 flex-fill justify-content-end">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       matStepperNext
-      class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       [disabled]="!this.isAccepted"
       (click)="onSubmitSumary()">
       {{ "next" | translate }}

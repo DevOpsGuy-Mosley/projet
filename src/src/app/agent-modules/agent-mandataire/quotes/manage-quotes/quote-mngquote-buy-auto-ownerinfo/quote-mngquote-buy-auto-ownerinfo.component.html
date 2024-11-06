@@ -20,9 +20,6 @@
       appearance="fill"
       formGroupName="ownerInfoForms">
       <mat-label>{{ "cty" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select class="list_style" matNativeControl formControlName="txtCity">
         <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
         <mat-option class="list_style" value="Bouake">Bouake</mat-option>
@@ -39,16 +36,18 @@
 
   <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
-      [disabled]="quoteAutoSteperForms?.get('ownerInfoForms')?.invalid"
       mat-flat-button
+      color="primary"
+      [disabled]="quoteAutoSteperForms?.get('ownerInfoForms')?.invalid"
       matStepperNext
-      class="nextbtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>
   </div>

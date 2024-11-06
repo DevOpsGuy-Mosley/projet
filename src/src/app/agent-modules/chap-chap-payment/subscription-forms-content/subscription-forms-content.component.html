@@ -31,9 +31,6 @@
               >{{ cubicCapacity.label | translate }}
             </mat-option>
           </mat-select>
-          <mat-datepicker-toggle matSuffix>
-            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-          </mat-datepicker-toggle>
         </mat-form-field>
 
         <mat-form-field
@@ -61,9 +58,6 @@
               <span>{{ contractDuration.label | translate }}</span>
             </mat-option>
           </mat-select>
-          <mat-datepicker-toggle matSuffix>
-            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-          </mat-datepicker-toggle>
         </mat-form-field>
 
         <mat-form-field
@@ -181,12 +175,14 @@
         </mat-form-field>
       </div>
 
-      <div class="row forms-group-button mb-5 flex-fill justify-content-end">
+      <div
+        class="row forms-group-button mb-5 mt-5 flex-fill justify-content-end">
         <button
           [ngClass]="{ 'valid-form': isValidForm() }"
           [disabled]="this.chapChapForms?.get('subscriptionForms')?.invalid"
           mat-flat-button
-          class="nextbtn col-md-1"
+          color="primary"
+          class="col-md-1"
           style="margin-top: 5%"
           (click)="onSubmit()">
           {{ "calculate" | translate }}

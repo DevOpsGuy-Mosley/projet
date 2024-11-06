@@ -173,18 +173,20 @@
       "></app-payment-methode-view>
 
     <div
-      class="row forms-group-button gap-4 mb-5 flex-fill justify-content-end">
+      class="row forms-group-button gap-4 mb-5 mt-5 flex-fill justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview col-sm-2 col-md-1">
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
       <button
         [ngClass]="{ 'valid-form': isValidForm() }"
         [disabled]="!isValidForm()"
         mat-flat-button
-        class="submited col-sm-2 col-md-1"
+        color="primary"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         (click)="onSubmitPayment()">
         {{ "btn_pay" | translate }}
       </button>

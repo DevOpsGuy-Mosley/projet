@@ -8,7 +8,6 @@ import { HttpLoaderFactory } from "&app/app.module";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 import { RouterModule } from "@angular/router";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TableModule } from "primeng/table";
@@ -66,11 +65,13 @@ import { QuoteMngquoteComponent } from "./quote-mngquote/quote-mngquote.componen
 import { QuoteMngquoteViewSolidasComponent } from "./quote-mngquote-view-solidas/quote-mngquote-view-solidas.component";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
 import { PaymentContext } from "&app/@core/utils/payment-context";
-import { MatLegacyChipsModule as MatChipsModule } from "@angular/material/legacy-chips";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { SharedModule } from "&app/@shares/share.module";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MAT_SELECT_CONFIG } from "@angular/material/select";
+import { MatChipsModule } from "@angular/material/chips";
+import { MatTableModule } from "@angular/material/table";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @NgModule({
   declarations: [
@@ -158,6 +159,7 @@ import { MAT_SELECT_CONFIG } from "@angular/material/select";
   providers: [
     TranslationService,
     PaymentContext,
+    DialogService,
     CurrencyPipe,
     DecimalPipe,
 
