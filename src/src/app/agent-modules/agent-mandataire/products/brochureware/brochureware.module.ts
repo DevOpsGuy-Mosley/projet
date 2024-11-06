@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 import { CommonModule, CurrencyPipe } from "@angular/common";
-import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 
 import { ChartModule } from "primeng/chart";
 
@@ -14,7 +13,6 @@ import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { HttpClient, HttpClientModule } from "@angular/common/http";
 
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatLegacyProgressSpinnerModule as MatProgressSpinnerModule } from "@angular/material/legacy-progress-spinner";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpLoaderFactory } from "&app/app.module";
 import { BreadcrumbModule } from "primeng/breadcrumb";
@@ -29,6 +27,8 @@ import { ProductBrochureViewAzretraiteComponent } from "./product-brochure-view-
 import { ProductBrochureViewAzsolidasPopuponeComponent } from "./product-brochure-view-azsolidas-popupone/product-brochure-view-azsolidas-popupone.component";
 import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-azsolidas/product-brochure-view-azsolidas.component";
 import { ProductBrochureViewVoyageComponent } from "./product-brochure-view-voyage/product-brochure-view-voyage.component";
+import { MatTableModule } from "@angular/material/table";
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 
 @NgModule({
   declarations: [

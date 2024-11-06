@@ -1,69 +1,68 @@
-<div style="margin-top: 15px"></div>
-
-<div class="row m-0 flex-fill heading">
-  <h3 class="col-md-6 auto">Assurance Auto/ 2 & 3 roues</h3>
-  <div class="col-md-6 gap-5">
-    <button
-      class="sharebtn"
-      mat-flat-button
-      (click)="onShare('Assurance Auto/ 2 & 3 roues', '500')">
-      {{ "share" | translate }}
-    </button>
-    <button class="getquotebtn" mat-flat-button (click)="onGetQuote()">
-      {{ "get_quote" | translate }}
-    </button>
+<div class="product-brochure-auto-view mt-5">
+  <div class="row m-0 flex-fill heading">
+    <h3 class="col-md-6 auto">Assurance Auto/ 2 & 3 roues</h3>
+    <div class="col-md-6 gap-5 button-group">
+      <button
+        class="sharebtn"
+        mat-flat-button
+        (click)="onShare('Assurance Auto/ 2 & 3 roues', '500')">
+        {{ "share" | translate }}
+      </button>
+      <button class="getquotebtn" mat-flat-button (click)="onGetQuote()">
+        {{ "get_quote" | translate }}
+      </button>
+    </div>
   </div>
-</div>
-<div class="row m-0 flex-fill heading">
-  <h6 class="auto">{{ "auto_subtitle" | translate }}</h6>
-</div>
-<div class="row m-0 flex-fill heading">
-  <p style="margin-top: 1.5em">{{ "auto_description" | translate }}</p>
-</div>
-<div class="row m-0 flex-fill heading" style="margin-bottom: 1em">
-  <label>{{ "auto_icon" | translate }}</label>
-</div>
+  <div class="row m-0 flex-fill heading">
+    <h6 class="auto">{{ "auto_subtitle" | translate }}</h6>
+  </div>
+  <div class="row m-0 flex-fill heading">
+    <p style="margin-top: 1.5em">{{ "auto_description" | translate }}</p>
+  </div>
+  <div class="row m-0 flex-fill heading" style="margin-bottom: 1em">
+    <label>{{ "auto_icon" | translate }}</label>
+  </div>
 
-<div class="row m-0 flex-fill">
-  <img
-    src="assets\images\policy_assur_solidas_benefit.svg"
-    width="45"
-    height="45"
-    style="position: relative; right: 10px; margin-left: 1.5em"
-    class="col-md-2" />
-  <img
-    src="assets\images\policy_toying.svg"
-    width="45"
-    height="45"
-    class="col-md-2" />
-</div>
+  <div class="row m-0 flex-fill">
+    <img
+      src="assets\images\policy_assur_solidas_benefit.svg"
+      width="45"
+      height="45"
+      style="position: relative; right: 10px; margin-left: 1.5em"
+      class="col-md-2" />
+    <img
+      src="assets\images\policy_toying.svg"
+      width="45"
+      height="45"
+      class="col-md-2" />
+  </div>
 
-<div class="row m-0 flex-fill" style="margin-bottom: 1em">
-  <label class="col-md-2">{{ "auto_iconlabel1" | translate }}</label>
-  <label class="col-md-2 heading">{{ "auto_iconlabel2" | translate }}</label>
-</div>
+  <div class="row m-0 flex-fill" style="margin-bottom: 1em">
+    <label class="col-md-2">{{ "auto_iconlabel1" | translate }}</label>
+    <label class="col-md-2 heading">{{ "auto_iconlabel2" | translate }}</label>
+  </div>
 
-<div class="row m-0 flex-fill heading" style="margin-bottom: 1em">
-  <label
-    ><b>{{ "auto_header" | translate }}</b></label
-  >
-</div>
+  <div class="row m-0 flex-fill heading" style="margin-bottom: 1em">
+    <label
+      ><b>{{ "auto_header" | translate }}</b></label
+    >
+  </div>
 
-<div class="row m-0 flex-fill heading" style="margin-bottom: 1em">
-  <label>{{ "auto_headdescription" | translate }}</label>
-</div>
+  <div class="row m-0 flex-fill heading" style="margin-bottom: 1em">
+    <label>{{ "auto_headdescription" | translate }}</label>
+  </div>
 
-<div
-  style="
-    margin-top: 2em;
-    margin-bottom: 3em;
-    padding-left: 2.5em;
-    padding-right: 2.5em;
-  ">
-  <div>
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+  <div
+    class="accordion-container"
+    style="
+      margin-top: 2em;
+      margin-bottom: 3em;
+      padding-left: 2.5em;
+      padding-right: 2.5em;
+    ">
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "single_third_party" | translate }}
           </mat-panel-title>
@@ -88,12 +87,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "complete_third_party" | translate }}
           </mat-panel-title>
@@ -129,13 +128,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
 
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "all_risk" | translate }}
           </mat-panel-title>
@@ -152,15 +150,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-</div>
 
-<div style="margin-top: 2em; padding-left: 2.5em; padding-right: 2.5em">
-  <div>
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "auto_ques1" | translate }}
           </mat-panel-title>
@@ -185,12 +180,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "auto_ques2" | translate }}
           </mat-panel-title>
@@ -204,12 +199,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "auto_ques3" | translate }}
           </mat-panel-title>
@@ -269,12 +264,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "auto_ques4" | translate }}
           </mat-panel-title>
@@ -288,12 +283,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em; margin-bottom: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "auto_ques5" | translate }}
           </mat-panel-title>
@@ -316,6 +311,7 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
+
+    <hr class="accordion" />
   </div>
-  <hr class="accordion" />
 </div>

@@ -1,34 +1,34 @@
-<div style="margin-top: 15px"></div>
-
-<div class="row m-0 flex-fill heading">
-  <h3 class="col-md-6 retraite">Assurance Retraite</h3>
-  <div class="col-md-6 gap-5">
-    <button
-      class="sharebtn"
-      mat-flat-button
-      (click)="onShare('Assurance Retraite', '12')">
-      {{ "share" | translate }}
-    </button>
-    <button class="getquotebtn" mat-flat-button (click)="onGetQuote()">
-      {{ "get_quote" | translate }}
-    </button>
+<div class="product-brochure-retraite-view">
+  <div class="row m-0 flex-fill heading mt-5">
+    <h3 class="col-md-6 retraite">Assurance Retraite</h3>
+    <div class="col-md-6 gap-5 button-group">
+      <button
+        class="sharebtn"
+        mat-flat-button
+        (click)="onShare('Assurance Retraite', '12')">
+        {{ "share" | translate }}
+      </button>
+      <button class="getquotebtn" mat-flat-button (click)="onGetQuote()">
+        {{ "get_quote" | translate }}
+      </button>
+    </div>
   </div>
-</div>
-<div class="row m-0 flex-fill heading">
-  <h6 class="retraite">{{ "retraite_subtitle" | translate }}</h6>
-</div>
-<div class="row m-0 flex-fill heading">
-  <p style="margin-top: 1.5em">{{ "retraite_description1" | translate }}</p>
-</div>
-<div class="row m-0 flex-fill heading">
-  <p>{{ "retraite_description2" | translate }}</p>
-</div>
+  <div class="row m-0 flex-fill heading">
+    <h6 class="retraite">{{ "retraite_subtitle" | translate }}</h6>
+  </div>
+  <div class="row m-0 flex-fill heading">
+    <p style="margin-top: 1.5em">{{ "retraite_description1" | translate }}</p>
+  </div>
+  <div class="row m-0 flex-fill heading">
+    <p>{{ "retraite_description2" | translate }}</p>
+  </div>
 
-<div style="margin-top: 2em; padding-left: 2.5em; padding-right: 2.5em">
-  <div>
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+  <div
+    class="accordion-container"
+    style="margin-top: 2em; padding-left: 2.5em; padding-right: 2.5em">
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "retraite_ques1" | translate }}
           </mat-panel-title>
@@ -46,12 +46,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "retraite_ques2" | translate }}
           </mat-panel-title>
@@ -69,12 +69,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "retraite_ques3" | translate }}
           </mat-panel-title>
@@ -86,12 +86,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "retraite_ques4" | translate }}
           </mat-panel-title>
@@ -107,6 +107,7 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
+
+    <hr class="accordion" />
   </div>
-  <hr class="accordion" />
 </div>

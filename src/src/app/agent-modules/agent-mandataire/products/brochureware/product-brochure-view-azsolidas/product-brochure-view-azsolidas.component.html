@@ -1,64 +1,64 @@
-<div style="margin-top: 15px"></div>
-
-<div class="row m-0 flex-fill heading">
-  <h3 class="col-md-6 solidas">Assurance Obsèques Solidas</h3>
-  <div class="col-md-6 gap-5">
-    <button
-      class="sharebtn"
-      mat-flat-button
-      (click)="onShare('Assurance Obsèques Solidas', '92')">
-      {{ "share" | translate }}
-    </button>
-    <button class="getquotebtn" mat-flat-button (click)="onGetQuote()">
-      {{ "get_quote" | translate }}
-    </button>
+<div class="produc-brochure-solidas-view">
+  <div class="row m-0 flex-fill heading mt-5">
+    <h3 class="col-md-6 solidas">Assurance Obsèques Solidas</h3>
+    <div class="col-md-6 gap-5 button-group">
+      <button
+        class="sharebtn"
+        mat-flat-button
+        (click)="onShare('Assurance Obsèques Solidas', '92')">
+        {{ "share" | translate }}
+      </button>
+      <button class="getquotebtn" mat-flat-button (click)="onGetQuote()">
+        {{ "get_quote" | translate }}
+      </button>
+    </div>
   </div>
-</div>
-<div class="row m-0 flex-fill heading">
-  <h6 class="solidas">{{ "solidas_subtitle" | translate }}</h6>
-</div>
-<div class="row m-0 flex-fill heading">
-  <p style="margin-top: 1.5em">{{ "solidas_description1" | translate }}</p>
-</div>
-<div class="row m-0 flex-fill heading">
-  <p>{{ "solidas_description2" | translate }}</p>
-</div>
+  <div class="row m-0 flex-fill heading">
+    <h6 class="solidas">{{ "solidas_subtitle" | translate }}</h6>
+  </div>
+  <div class="row m-0 flex-fill heading">
+    <p style="margin-top: 1.5em">{{ "solidas_description1" | translate }}</p>
+  </div>
+  <div class="row m-0 flex-fill heading">
+    <p>{{ "solidas_description2" | translate }}</p>
+  </div>
 
-<div class="row m-0 flex-fill">
-  <img
-    src="assets\images\policy_assur_solidas_benefit.svg"
-    width="45"
-    height="45"
-    style="position: relative; left: 30px"
-    class="col-md-2" />
-  <img
-    src="assets\images\policy_assur_solidas_advantage.svg"
-    width="45"
-    height="45"
-    class="col-md-2" />
-  <img
-    src="assets\images\policy_assur_solidas_insure.svg"
-    width="45"
-    height="45"
-    class="col-md-2" />
-</div>
-<div class="row m-0 flex-fill">
-  <label class="col-md-2"
-    >{{ "solidas_icon_label1" | translate
-    }}<mat-icon (click)="onClick()"
-      ><img src="assets\images\about_feature.svg" /></mat-icon
-  ></label>
-  <label class="col-md-2 heading">{{
-    "solidas_icon_label2" | translate
-  }}</label>
-  <label class="col-md-2">{{ "solidas_icon_label3" | translate }}</label>
-</div>
+  <div class="row m-0 flex-fill">
+    <img
+      src="assets\images\policy_assur_solidas_benefit.svg"
+      width="45"
+      height="45"
+      style="position: relative; left: 30px"
+      class="col-md-2" />
+    <img
+      src="assets\images\policy_assur_solidas_advantage.svg"
+      width="45"
+      height="45"
+      class="col-md-2" />
+    <img
+      src="assets\images\policy_assur_solidas_insure.svg"
+      width="45"
+      height="45"
+      class="col-md-2" />
+  </div>
+  <div class="row m-0 flex-fill">
+    <label class="col-md-2 ps-5"
+      >{{ "solidas_icon_label1" | translate
+      }}<mat-icon (click)="onClick()"
+        ><img src="assets\images\about_feature.svg" /></mat-icon
+    ></label>
+    <label class="col-md-2 heading">{{
+      "solidas_icon_label2" | translate
+    }}</label>
+    <label class="col-md-2">{{ "solidas_icon_label3" | translate }}</label>
+  </div>
 
-<div style="margin-top: 2em; padding-left: 2.5em; padding-right: 2.5em">
-  <div>
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+  <div
+    class="accordion-container"
+    style="margin-top: 2em; padding-left: 2.5em; padding-right: 2.5em">
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "solidas_ques1" | translate }}
           </mat-panel-title>
@@ -81,12 +81,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header class="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "solidas_ques2" | translate }}
           </mat-panel-title>
@@ -100,11 +100,11 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
         <mat-expansion-panel-header>
           <mat-panel-title class="question">
             {{ "solidas_ques3" | translate }}
@@ -127,12 +127,12 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
-        <mat-expansion-panel-header>
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
+        <mat-expansion-panel-header clas="mat-expansion-panel-header">
           <mat-panel-title class="question">
             {{ "solidas_ques4" | translate }}
           </mat-panel-title>
@@ -148,17 +148,17 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
-  </div>
-  <hr class="accordion" />
-  <div style="margin-top: 0.5em; margin-bottom: 0.5em">
-    <mat-accordion multi>
-      <mat-expansion-panel class="color">
+
+    <hr class="accordion" />
+
+    <mat-accordion multi class="mat-accordion">
+      <mat-expansion-panel class="color mat-expansion-panel">
         <mat-expansion-panel-header>
           <mat-panel-title class="question">
             {{ "solidas_ques5" | translate }}
           </mat-panel-title>
         </mat-expansion-panel-header>
-        <mat-label>
+        <mat-label class="label">
           <div class="table_align">
             <p-table class="table" [value]="data">
               <ng-template pTemplate="header">
@@ -206,6 +206,7 @@
         </mat-label>
       </mat-expansion-panel>
     </mat-accordion>
+
+    <hr class="accordion" />
   </div>
-  <hr class="accordion" />
 </div>

@@ -1,53 +1,51 @@
-.sharebtn {
-  margin-left: 16em;
-  background-color: transparent;
-  font-family: AllianzNeo-SemiBold !important;
-  color: #017d8c;
-}
-.getquotebtn {
-  margin-left: 0.5em;
-  font-size: 14px;
-  position: relative;
-  width: 40%;
-  //   right: 200px;
-  bottom: 3px;
-  background-color: transparent;
-  font-family: AllianzNeo-SemiBold !important;
-  color: #017d8c;
-}
-.bodystyle {
+.product-brochure-etude-view {
   font-family: "AllianzNeo-Light";
-}
-.heading {
-  font-family: "AllianzNeo-Light";
-  padding-left: 2.5em;
-}
-.etudes {
-  font-weight: 600;
-}
-.question {
-  font-weight: 600;
-}
-.color {
-  background-color: transparent;
-}
-.accordion {
-  color: #017d8c;
-  height: 3px;
-}
-.label {
-  font-size: 16px;
-  font-family: "AllianzNeo-Light";
-}
-::ng-deep {
-  .mat-expansion-panel-header {
-    font-family: "AllianzNeo-Light";
+  .heading {
+    padding-left: 2.5em;
+    .etudes {
+      font-weight: 600;
+    }
+    .button-group {
+      .sharebtn {
+        margin-left: 16em;
+        background-color: transparent;
+        font-family: AllianzNeo-SemiBold !important;
+        color: #017d8c;
+      }
+      .getquotebtn {
+        margin-left: 0.5em;
+        font-size: 14px;
+        position: relative;
+        width: 40%;
+        bottom: 3px;
+        background-color: transparent;
+        font-family: AllianzNeo-SemiBold !important;
+        color: #017d8c;
+      }
+    }
   }
-  .mat-expansion-panel:not([class*="mat-elevation-z"]) {
-    box-shadow: none;
-  }
-  .mat-expansion-panel:not(.mat-expanded)
-    .mat-expansion-panel-header:not([aria-disabled="true"]):hover {
-    background: transparent;
+
+  .accordion-container {
+    .mat-accordion {
+      .mat-expansion-panel {
+        background-color: transparent;
+        .mat-expansion-panel-header {
+          .question {
+            font-family: "AllianzNeo-Light";
+            font-weight: 600;
+          }
+        }
+
+        .label {
+          font-size: 16px;
+          font-family: "AllianzNeo-Light";
+        }
+      }
+    }
+
+    .accordion {
+      color: #017d8c;
+      height: 3px;
+    }
   }
 }

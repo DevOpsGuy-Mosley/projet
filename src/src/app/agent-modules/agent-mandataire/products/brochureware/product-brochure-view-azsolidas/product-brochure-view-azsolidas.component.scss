@@ -1,92 +1,71 @@
-.sharebtn {
-  margin-left: 16em;
-  background-color: transparent;
-  font-family: AllianzNeo-SemiBold !important;
-  color: #017d8c;
-}
-.getquotebtn {
-  margin-left: 0.5em;
-  font-size: 14px;
-  position: relative;
-  width: 40%;
-  bottom: 3px;
-  background-color: transparent;
-  font-family: AllianzNeo-SemiBold !important;
-  color: #017d8c;
-}
-.bodystyle {
+.produc-brochure-solidas-view {
   font-family: "AllianzNeo-Light";
-}
-.heading {
-  font-family: "AllianzNeo-Light";
-  padding-left: 2.5em;
-}
-.solidas {
-  font-weight: 600;
-}
-.question {
-  font-weight: 600;
-}
-.accordion {
-  color: #017d8c;
-  height: 3px;
-}
-
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
-}
-.table {
-  font-size: 13px;
-  font-family: "AllianzNeo-Light";
-}
-.common_margin {
-  margin-top: 15px;
-}
-.label2 {
-  padding-left: 2.5em;
-}
-.table_align {
-  padding-left: 2.5em;
-  margin-top: 15px;
-  font-family: "AllianzNeo-Light";
-}
-.label {
-  font-size: 16px;
-  font-family: "AllianzNeo-Light";
-}
-div {
-  font-family: "AllianzNeo-Light";
-}
-th {
-  font-size: 16px;
-  font-family: "AllianzNeo-Light";
-}
-td {
-  font-size: 14px;
-  font-family: "AllianzNeo-Light";
-}
-.color {
-  background-color: transparent;
-}
-
-::ng-deep {
-  .mat-expansion-panel-header {
+  .heading {
     font-family: "AllianzNeo-Light";
+    padding-left: 2.5em;
+    .solidas {
+      font-weight: 600;
+    }
+    .button-group {
+      .sharebtn {
+        margin-left: 16em;
+        background-color: transparent;
+        font-family: AllianzNeo-SemiBold !important;
+        color: #017d8c;
+      }
+      .getquotebtn {
+        margin-left: 0.5em;
+        font-size: 14px;
+        position: relative;
+        width: 40%;
+        bottom: 3px;
+        background-color: transparent;
+        font-family: AllianzNeo-SemiBold !important;
+        color: #017d8c;
+      }
+    }
   }
-  .mat-form-field .mat-form-field-flex {
-    background-color: transparent;
-    font-family: "AllianzNeo-Light";
-    font-weight: 700;
-    margin-top: 0.5em;
-    font-size: 13px;
-  }
-  mat-expansion-panel:not([class*="mat-elevation-z"]) {
-    box-shadow: none;
-  }
-  .mat-expansion-panel:not(.mat-expanded)
-    .mat-expansion-panel-header:not([aria-disabled="true"]):hover {
-    background: transparent;
+  .accordion-container {
+    .mat-accordion {
+      .mat-expansion-panel {
+        background-color: transparent;
+        .mat-expansion-panel-header {
+          .question {
+            font-family: "AllianzNeo-Light";
+            font-weight: 600;
+          }
+        }
+
+        .label {
+          font-size: 16px;
+          font-family: "AllianzNeo-Light";
+
+          .table_align {
+            padding-left: 2.5em;
+            margin-top: 15px;
+            font-family: "AllianzNeo-Light";
+
+            .table {
+              font-size: 13px;
+              font-family: "AllianzNeo-Light";
+              tr {
+                th {
+                  font-size: 16px;
+                  font-family: "AllianzNeo-Light";
+                }
+                td {
+                  font-size: 14px;
+                  font-family: "AllianzNeo-Light";
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    .accordion {
+      color: #017d8c;
+      height: 3px;
+    }
   }
 }
