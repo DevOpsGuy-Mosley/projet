@@ -71,9 +71,7 @@
         appearance="fill"
         formGroupName="subscriptionEtudesForms">
         <mat-label>{{ "gender" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
+
         <mat-select
           class="list_style"
           matNativeControl
@@ -171,9 +169,6 @@
         appearance="fill"
         formGroupName="subscriptionEtudesForms">
         <mat-label>{{ "exst_etudes" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           #exstpolcy
@@ -273,14 +268,16 @@
 
   <div class="row gap-4 m-0 flex-fill justify-content-end buttons-group">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
-      class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      color="primary"
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="onSubmit()"
       [class.spinner]="isSubmitedLoading"
       disabled="{{ subscriptionEtudesForms?.invalid || isSubmitedLoading }}">

@@ -20,10 +20,6 @@
         appearance="fill"
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "ownership" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-
         <mat-select
           class="list_style"
           matNativeControl
@@ -56,11 +52,6 @@
         appearance="fill"
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "insured" | translate }}</mat-label>
-
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-
         <mat-select
           class="list_style"
           matNativeControl
@@ -98,9 +89,6 @@
           *ngIf="quoteAutoForms?.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -134,11 +122,6 @@
         appearance="fill"
         formGroupName="autoSubscriptionForms">
         <mat-label class="text-wrap mb-4">{{ "accdnt" | translate }}</mat-label>
-
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-
         <mat-select
           class="list_style"
           matNativeControl
@@ -170,9 +153,6 @@
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "gender" | translate }}</mat-label>
 
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -203,10 +183,6 @@
         appearance="fill"
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "employment" | translate }}</mat-label>
-
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -259,9 +235,6 @@
         appearance="fill"
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "fuel_energie" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -291,11 +264,6 @@
         appearance="fill"
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "tax" | translate }}</mat-label>
-
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
-
         <mat-select
           class="list_style"
           matNativeControl
@@ -370,9 +338,6 @@
         *ngIf="this.quotationselection === '1'"
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "no_seat" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -433,9 +398,6 @@
         appearance="fill"
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "cont_length" | translate }}</mat-label>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -502,9 +464,6 @@
           *ngIf="quoteAutoForms?.get('autoSubscriptionForms')?.invalid">
           {{ "req_field" | translate }}
         </mat-error>
-        <mat-datepicker-toggle matSuffix>
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-        </mat-datepicker-toggle>
         <mat-select
           class="list_style"
           matNativeControl
@@ -528,9 +487,10 @@
 
     <div class="row m-0 flex-fill justify-content-end gap-4">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
       <button
@@ -539,8 +499,9 @@
           isSubmitedLoading
         "
         mat-flat-button
+        color="primary"
         [class.spinner]="isSubmitedLoading"
-        class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+        class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         (click)="onSubmit()">
         {{ "next" | translate }}
       </button>

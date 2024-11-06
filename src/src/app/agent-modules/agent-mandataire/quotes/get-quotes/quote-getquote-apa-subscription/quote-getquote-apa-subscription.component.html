@@ -56,9 +56,7 @@
           >{{ "tool_expl" | translate }}</mat-option
         >
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
+
       <mat-error
         *ngIf="
           quoteApaForms
@@ -89,9 +87,7 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
+
       <mat-error
         *ngIf="
           quoteApaForms?.get('aPASubscriptionForms')?.get('prosportFormControl')
@@ -118,9 +114,7 @@
         ">
         {{ "req_field" | translate }}
       </mat-error>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
+
       <mat-select
         class="list_style"
         #ill
@@ -244,9 +238,7 @@
       formGroupName="aPASubscriptionForms"
       *ngIf="!this.isProfessionnal() && this.illnessselection === 'No'">
       <mat-label>{{ "personal_acc_ins" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
+
       <mat-select
         class="list_style"
         #ins
@@ -281,9 +273,6 @@
       ">
       <mat-label>{{ "termination" | translate }}</mat-label>
 
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         #termination
@@ -323,10 +312,6 @@
       "
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "reason" | translate }}</mat-label>
-
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         matNativeControl
@@ -354,18 +339,20 @@
 
   <div class="row my-3 gap-4 flex-fill justify-content-end">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       [disabled]="
         quoteApaForms?.get('aPASubscriptionForms')?.invalid || isSubmitedLoading
       "
       [class.spinner]="isSubmitedLoading"
-      class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="onSubmit()">
       {{ "next" | translate }}
     </button>

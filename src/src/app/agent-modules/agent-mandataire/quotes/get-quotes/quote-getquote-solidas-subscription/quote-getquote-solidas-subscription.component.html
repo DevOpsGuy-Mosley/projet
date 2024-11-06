@@ -16,11 +16,6 @@
       appearance="fill"
       formGroupName="formSolidasSubscription">
       <mat-label>{{ "gender" | translate }}</mat-label>
-
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-select
         class="list_style"
         matNativeControl
@@ -131,9 +126,6 @@
       formGroupName="formSolidasSubscription"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "anual_death" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         #deathpremium
@@ -170,9 +162,6 @@
       formGroupName="formSolidasSubscription"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "exst_soldas" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         #exstpolcy
@@ -317,9 +306,10 @@
 
   <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
@@ -328,8 +318,9 @@
         isSubmitedLoading
       "
       mat-flat-button
+      color="primary"
       [class.spinner]="isSubmitedLoading"
-      class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
       (click)="onSolidasSubmited()">
       {{ "next" | translate }}
     </button>

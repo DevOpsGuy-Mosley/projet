@@ -1,5 +1,30 @@
 .quote-etude-form-container {
   .quote-etude-form {
+    ::ng-deep {
+      .mat-form-field .mat-form-field-flex {
+        background-color: transparent;
+        font-family: "AllianzNeo-Light";
+        font-weight: 600;
+        margin-top: 0.5em;
+        font-size: 13px;
+      }
+      .mat-form-field-appearance-fill.mat-form-field-disabled
+        .mat-form-field-flex {
+        background-color: transparent;
+      }
+      .mat-select-arrow {
+        border: none !important;
+      }
+
+      .mdc-line-ripple {
+        display: none;
+      }
+
+      .mdc-text-field--filled.mdc-text-field--disabled {
+        background-color: #ffffff;
+      }
+    }
+
     .row,
     .exstpolicy {
       .header-content {
@@ -34,34 +59,6 @@
           }
         }
       }
-    }
-  }
-
-  .button-group {
-    .previousbtnview {
-      background-color: #017d8c;
-      color: white;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
-      font-size: 12px;
-      overflow: hidden;
-    }
-
-    .savebtn {
-      background-color: #017d8c;
-      color: white;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
-      font-size: 12px;
-      overflow: hidden;
-    }
-    .savesharebtn {
-      background-color: #017d8c;
-      color: white;
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
-      font-size: 12px;
-      overflow: hidden;
     }
   }
 }
