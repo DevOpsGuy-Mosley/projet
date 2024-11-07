@@ -38,7 +38,6 @@
 
     "mapRoot": "./",
     "typeRoots": ["node_modules/@types"]
-    // "typeRoots": ["../node_modules/@types"]
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
