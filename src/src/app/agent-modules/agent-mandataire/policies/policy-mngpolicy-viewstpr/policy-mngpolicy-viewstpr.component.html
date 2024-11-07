@@ -8,8 +8,9 @@
     <div class="row m-0 flex-fill justify-content-end">
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
-        class="nextbtn col-md-1"
+        class="col-md-1"
         style="margin-top: 5%"
         (click)="btnContractInfo()">
         {{ "next" | translate }}
@@ -19,18 +20,20 @@
   <mat-step label="{{ 'insured_info' | translate }}">
     <app-policy-mngpolicy-viewins
       [profilePolicyResp]="profilePolicyResp"></app-policy-mngpolicy-viewins>
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row m-0 gap-4 flex-fill justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview col-md-1"
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
-        class="nextbtn col-md-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%"
         (click)="btnInsuredInfo()">
         {{ "next" | translate }}
@@ -44,19 +47,21 @@
       (SelectBeneficiaryEvent)="
         SelectBeneficiary($event)
       "></app-policy-mngpolicy-viewbenf>
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row m-0 gap-4 flex-fill justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview col-md-1"
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
         *ngIf="this.selectbeneficiary || this.benificiaryvalidation"
-        class="nextbtn col-md-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%"
         (click)="btnBeneficiaryInfo()">
         {{ "next" | translate }}
@@ -70,18 +75,20 @@
       (EditEvent)="
         stepperIndexChange($event)
       "></app-policy-mngpolicy-viewsummary>
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row gap-4 m-0 flex-fill justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview col-md-1"
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
-        class="nextbtn col-md-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%"
         (click)="btnSummarySubmit()">
         {{ "submit" | translate }}

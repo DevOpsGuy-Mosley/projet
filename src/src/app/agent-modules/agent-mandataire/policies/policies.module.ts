@@ -7,7 +7,6 @@ import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClientModule, HttpClient } from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { MatLegacyTableModule as MatTableModule } from "@angular/material/legacy-table";
 import { RouterModule } from "@angular/router";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TableModule } from "primeng/table";
@@ -64,6 +63,9 @@ import { ContractInfoFormsComponent } from "./policy-moto-view-stepper/contract-
 import { SubscriberInfoFormsComponent } from "./policy-moto-view-stepper/subscriber-info-forms/subscriber-info-forms.component";
 import { InsuredInfoFormsComponent } from "./policy-moto-view-stepper/insured-info-forms/insured-info-forms.component";
 import { SommaryMotoViewComponent } from "./policy-moto-view-stepper/sommary-moto-view/sommary-moto-view.component";
+import { MatTableModule } from "@angular/material/table";
+import { MatIconModule } from "@angular/material/icon";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 
 @NgModule({
   declarations: [
@@ -135,6 +137,8 @@ import { SommaryMotoViewComponent } from "./policy-moto-view-stepper/sommary-mot
     CustomMaterialModule,
     TableModule,
     MatTableModule,
+    MatIconModule,
+    MatDatepickerModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

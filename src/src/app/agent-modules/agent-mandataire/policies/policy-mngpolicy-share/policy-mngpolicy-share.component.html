@@ -1,6 +1,8 @@
-<div class="share-form-container p-2">
-  <div class="header-container container gap-3">
-    <h5>{{ "share_pol_dtls" | translate }} - {{ policynumber }}</h5>
+<div class="share-form-container p-4">
+  <div class="header-container container gap-5">
+    <h5 class="header-content">
+      {{ "share_pol_dtls" | translate }} - {{ policynumber }}
+    </h5>
     <p class="text-content">
       {{ "select_doc_to_be_shared" | translate }} <br />
       {{ "pol_share_subtitle" | translate }}
@@ -45,7 +47,7 @@
 
           <mat-datepicker-toggle
             *ngIf="!isSubmitToContinue"
-            matSuffix
+            matIconSuffix
             [for]="pickerdate">
             <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
           </mat-datepicker-toggle>
@@ -68,7 +70,7 @@
             formControlName="TodateFormControl" />
           <mat-datepicker-toggle
             *ngIf="!isSubmitToContinue"
-            matSuffix
+            matIconSuffix
             [for]="pickerdate2">
             <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
           </mat-datepicker-toggle>
@@ -139,9 +141,6 @@
             <mat-option class="list_style" value="0">...</mat-option>
             <!-- <mat-option class="list_style" value="2">...</mat-option> -->
           </mat-select>
-          <mat-datepicker-toggle matSuffix>
-            <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-          </mat-datepicker-toggle>
         </mat-form-field>
       </div>
     </div>
@@ -150,21 +149,24 @@
   <div
     class="row gap-4 mt-4 m-0 flex-fill button-container justify-content-end">
     <button
-      mat-flat-button
-      class="cancelbtn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-2"
+      mat-stroked-button
+      color="primary"
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-2"
       (click)="OnCancel()">
       {{ !isSubmitToContinue ? ("cancel" | translate) : ("back" | translate) }}
     </button>
     <button
       *ngIf="isSubmitToContinue"
       mat-flat-button
-      class="submitbtn col-sm-12 col-md-3 col-lg-2"
+      color="primary"
+      class="col-sm-12 col-md-3 col-lg-2"
       (click)="handlePrint()">
       {{ "print" | translate }}
     </button>
     <button
       mat-flat-button
-      class="submitbtn col-sm-12 col-md-3 col-lg-2"
+      color="primary"
+      class="col-sm-12 col-md-3 col-lg-2"
       (click)="onSubmited()">
       {{ !isSubmitToContinue ? ("contnu" | translate) : ("send" | translate) }}
     </button>

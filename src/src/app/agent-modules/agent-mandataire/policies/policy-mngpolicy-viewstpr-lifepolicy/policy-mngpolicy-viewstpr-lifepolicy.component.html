@@ -10,8 +10,9 @@
     <div class="row m-0 flex-fill justify-content-end">
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
-        class="nextbtn col-md-1"
+        class="col-md-1"
         style="margin-top: 5%"
         (click)="btnContractInfo()">
         {{ "next" | translate }}
@@ -23,18 +24,20 @@
       [profilePolicyResp]="
         profilePolicyResp
       "></app-policy-mngpolicy-viewlifesubs>
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row m-0 flex-fill gap-4 justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview col-md-1"
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
-        class="nextbtn col-md-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%"
         (click)="btnSubscriberInfo()">
         {{ "next" | translate }}
@@ -46,18 +49,20 @@
       [profilePolicyResp]="
         profilePolicyResp
       "></app-policy-mngpolicy-viewlifeins>
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row m-0 flex-fill gap-4 justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview col-md-1"
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
-        class="nextbtn col-md-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%"
         (click)="btnInsurerInfo()">
         {{ "next" | translate }}
@@ -71,11 +76,12 @@
       (SelectBeneficiaryEvent)="
         SelectBeneficiary($event)
       "></app-policy-mngpolicy-viewlifebenf>
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row m-0 flex-fill gap-4 justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview col-md-1"
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
@@ -83,9 +89,10 @@
       <!-- <button mat-flat-button matStepperNext *ngIf="this.benificiaryvalidation" class="nextbtn col-md-1" style="margin-top: 5%;" (click)="btnBeneficiaryInfo()">{{'next' | translate}}</button> -->
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
         *ngIf="this.selectbeneficiary || this.benificiaryvalidation"
-        class="nextbtn col-md-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%"
         (click)="btnBeneficiaryInfo()">
         {{ "next" | translate }}
@@ -99,18 +106,20 @@
       (EditEvent)="
         stepperIndexChange($event)
       "></app-policy-mngpolicy-viewlifesummary>
-    <div class="row m-0 flex-fill justify-content-end">
+    <div class="row m-0 flex-fill gap-4 justify-content-end">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="previousbtnview col-md-1"
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
-        class="nextbtn col-md-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%"
         (click)="btnSummarySubmit()">
         {{ "submit" | translate }}

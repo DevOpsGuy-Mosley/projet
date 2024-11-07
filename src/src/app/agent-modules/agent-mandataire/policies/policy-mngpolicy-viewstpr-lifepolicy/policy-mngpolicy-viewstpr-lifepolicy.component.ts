@@ -54,7 +54,6 @@ export class PolicyMngpolicyViewstprLifepolicyComponent implements OnInit {
 
   ngOnInit() {
     this.agentDtls = this.userService.getUserInfos();
-    console.log("agentDtls", this.agentDtls);
     this.getQueryParams();
     this.getCustomerPolicy();
   }
