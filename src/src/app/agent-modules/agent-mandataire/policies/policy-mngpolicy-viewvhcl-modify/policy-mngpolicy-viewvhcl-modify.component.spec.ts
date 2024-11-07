@@ -4,7 +4,7 @@ import { PolicyMngpolicyViewvhclModifyComponent } from "./policy-mngpolicy-viewv
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { SharedTestingModules } from "&app/@shares";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+
 const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
 describe("PolicyMngpolicyViewvhclModifyComponent", () => {

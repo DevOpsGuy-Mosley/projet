@@ -6,7 +6,7 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { UserService } from "&app/@core/services/user-service";
 import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+
 
 const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 

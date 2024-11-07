@@ -8,7 +8,6 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteAutoStepperComponent", () => {
   let component: QuoteGetquoteAutoStepperComponent;

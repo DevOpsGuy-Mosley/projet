@@ -7,7 +7,7 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+
 
 describe("CstmzoneCustomerdtlsViewpopupComponent", () => {
   let component: CstmzoneCustomerdtlsViewpopupComponent;

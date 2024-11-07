@@ -13,7 +13,6 @@ import {
 } from "@ngx-translate/core";
 
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteCreatingConditionsDialogComponent", () => {
   let component: QuoteCreatingConditionsDialogComponent;

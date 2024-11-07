@@ -6,7 +6,7 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+
 
 describe("LeadsOtpPopupComponent", () => {
   let component: LeadsOtpPopupComponent;

@@ -8,7 +8,6 @@ import { InfoserviceServiceService } from "&app/agent-modules/services/infoservi
 import { PunctualpayServiceService } from "&app/agent-modules/services/punctualpay-service.service";
 import { CurrencyPipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("PuntualpaySummaryComponent", () => {
   let component: PuntualpaySummaryComponent;

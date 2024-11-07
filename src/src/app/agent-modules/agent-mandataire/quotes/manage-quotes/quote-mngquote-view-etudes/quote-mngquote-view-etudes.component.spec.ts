@@ -6,7 +6,6 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DatePipe, CurrencyPipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteViewEtudesComponent", () => {
   let component: QuoteMngquoteViewEtudesComponent;

@@ -8,7 +8,6 @@ import { MatDialogModule } from "@angular/material/dialog";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatTableModule } from "@angular/material/table";
-import { it } from "@faker-js/faker";
 
 describe("QuoteCustomerStepperComponent", () => {
   let component: QuoteCustomerStepperComponent;

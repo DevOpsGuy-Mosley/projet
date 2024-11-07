@@ -6,7 +6,6 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { BrochureShareServiceService } from "&app/agent-modules/services/brochure-share-service.service";
 import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("ProductBrochureShareComponent", () => {
   let component: ProductBrochureShareComponent;

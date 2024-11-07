@@ -5,7 +5,7 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+
 
 describe("LeadsUploadleadSuccesspopupComponent", () => {
   let component: LeadsUploadleadSuccesspopupComponent;

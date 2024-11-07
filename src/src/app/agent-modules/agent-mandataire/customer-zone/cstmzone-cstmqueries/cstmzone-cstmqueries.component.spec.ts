@@ -8,7 +8,6 @@ import { QueryServiceService } from "&app/agent-modules/services/query-service.s
 import { DatePipe } from "@angular/common";
 import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 

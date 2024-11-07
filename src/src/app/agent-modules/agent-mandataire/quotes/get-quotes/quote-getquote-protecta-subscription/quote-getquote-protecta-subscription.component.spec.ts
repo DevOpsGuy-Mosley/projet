@@ -27,7 +27,6 @@ import { MatIconModule } from "@angular/material/icon";
 import { initialContributionValidator } from "&app/@core/utils/initialContributionValidator";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteProtectaSubscriptionComponent", () => {
   let component: QuoteGetquoteProtectaSubscriptionComponent;

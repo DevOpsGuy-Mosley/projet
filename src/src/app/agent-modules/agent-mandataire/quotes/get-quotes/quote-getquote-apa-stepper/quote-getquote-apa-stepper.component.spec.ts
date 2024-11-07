@@ -8,7 +8,6 @@ import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteApaStepperComponent", () => {
   let component: QuoteGetquoteApaStepperComponent;

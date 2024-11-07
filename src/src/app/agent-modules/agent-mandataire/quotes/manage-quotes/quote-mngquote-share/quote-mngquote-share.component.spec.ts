@@ -4,7 +4,6 @@ import { QuoteMngquoteShareComponent } from "./quote-mngquote-share.component";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteShareComponent", () => {
   let component: QuoteMngquoteShareComponent;

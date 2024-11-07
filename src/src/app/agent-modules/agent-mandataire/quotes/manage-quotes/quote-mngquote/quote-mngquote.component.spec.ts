@@ -1,15 +1,13 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-
 import { QuoteMngquoteComponent } from "./quote-mngquote.component";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { MessageService } from "primeng/api";
-
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+
 const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
 describe("QuoteMngquoteComponent", () => {

@@ -7,7 +7,6 @@ import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpo
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("PolicyMngpolicyViewlifesummaryComponent", () => {
   let component: PolicyMngpolicyViewlifesummaryComponent;

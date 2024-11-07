@@ -11,8 +11,6 @@ import { MatStepperModule } from "@angular/material/stepper";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
-import { it } from "@faker-js/faker";
-import { RouterTestingModule } from "@angular/router/testing";
 
 describe("PolicyMngpolicyViewgaranComponent", () => {
   let component: PolicyMngpolicyViewgaranComponent;
@@ -31,7 +29,6 @@ describe("PolicyMngpolicyViewgaranComponent", () => {
         MatDialogModule,
         MatStepperModule,
         HttpClientTestingModule,
-        RouterTestingModule,
         NoopAnimationsModule,
         MatFormFieldModule,
         MatInputModule,

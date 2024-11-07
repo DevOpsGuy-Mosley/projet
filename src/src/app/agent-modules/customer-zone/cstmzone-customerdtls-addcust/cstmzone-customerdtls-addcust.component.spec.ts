@@ -1,6 +1,4 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-
-import { CstmzoneCustomerdtlsAddcustComponent } from "./cstmzone-customerdtls-addcust.component";
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { SharedTestingModules } from "&app/@shares";
@@ -11,7 +9,7 @@ import { EmailValidatorsService } from "&app/agent-modules/services/email-valida
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+import { CstmzoneCustomerdtlsAddcustComponent } from "&app/agent-modules/agent-mandataire/customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
 describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   let component: CstmzoneCustomerdtlsAddcustComponent;

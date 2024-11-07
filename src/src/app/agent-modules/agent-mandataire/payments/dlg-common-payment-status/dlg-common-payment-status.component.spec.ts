@@ -3,10 +3,8 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { DlgCommonPaymentStatusComponent } from "./dlg-common-payment-status.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QuoteBuyServiceService } from "../../../services/quote-buy-service.service";
-import { RouterTestingModule } from "@angular/router/testing";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("DlgCommonPaymentStatusComponent", () => {
   let component: DlgCommonPaymentStatusComponent;
@@ -21,11 +19,7 @@ describe("DlgCommonPaymentStatusComponent", () => {
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
-      imports: [
-        RouterTestingModule,
-        HttpClientTestingModule,
-        ...TRANSLATE_MODULES,
-      ],
+      imports: [HttpClientTestingModule, ...TRANSLATE_MODULES],
     }).compileComponents();
   });
 

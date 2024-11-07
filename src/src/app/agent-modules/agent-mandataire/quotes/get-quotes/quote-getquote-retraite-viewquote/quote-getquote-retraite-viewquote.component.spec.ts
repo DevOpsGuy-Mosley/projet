@@ -9,11 +9,9 @@ import { MessageService } from "primeng/api";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { RouterTestingModule } from "@angular/router/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteRetraiteViewquoteComponent", () => {
   let component: QuoteGetquoteRetraiteViewquoteComponent;
@@ -35,7 +33,6 @@ describe("QuoteGetquoteRetraiteViewquoteComponent", () => {
         MatInputModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
-        RouterTestingModule,
         ...TRANSLATE_MODULES,
       ],
     }).compileComponents();

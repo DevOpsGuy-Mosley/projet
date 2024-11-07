@@ -1,13 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-
-import { CstmzoneCstmqueriesCrtqueryComponent } from "./cstmzone-cstmqueries-crtquery.component";
 import { UserService } from "&app/@core/services/user-service";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+import { CstmzoneCstmqueriesCrtqueryComponent } from "&app/agent-modules/agent-mandataire/customer-zone/cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
 
 describe("CstmzoneCstmqueriesCrtqueryComponent", () => {
   let component: CstmzoneCstmqueriesCrtqueryComponent;

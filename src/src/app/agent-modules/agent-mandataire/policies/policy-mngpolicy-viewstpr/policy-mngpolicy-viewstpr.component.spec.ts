@@ -9,7 +9,6 @@ import { PolicyMngpolicyViewcontComponent } from "../policy-mngpolicy-viewcont/p
 import { PolicyMngpolicyViewbenfComponent } from "../policy-mngpolicy-viewbenf/policy-mngpolicy-viewbenf.component";
 import { PolicyMngpolicyViewsummaryComponent } from "../policy-mngpolicy-viewsummary/policy-mngpolicy-viewsummary.component";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("PolicyMngpolicyViewstprComponent", () => {
   let component: PolicyMngpolicyViewstprComponent;

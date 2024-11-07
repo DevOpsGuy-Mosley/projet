@@ -4,7 +4,6 @@ import { QuoteMngquoteBuyPayComponent } from "./quote-mngquote-buy-pay.component
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyPayComponent", () => {
   let component: QuoteMngquoteBuyPayComponent;

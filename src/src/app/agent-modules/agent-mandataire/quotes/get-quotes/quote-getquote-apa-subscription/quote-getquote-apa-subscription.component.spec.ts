@@ -26,8 +26,6 @@ import {
   Validators,
 } from "@angular/forms";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
-
-import { it } from "@faker-js/faker";
 import {
   MatDialogRef,
   MAT_DIALOG_DATA,

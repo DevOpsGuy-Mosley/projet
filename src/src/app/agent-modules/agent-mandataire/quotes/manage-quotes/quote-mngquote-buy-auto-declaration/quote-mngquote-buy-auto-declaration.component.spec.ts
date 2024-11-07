@@ -5,7 +5,6 @@ import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-se
 import { SharedTestingModules } from "&app/@shares/modules/shares-testing.modules";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyAutoDeclarationComponent", () => {
   let component: QuoteMngquoteBuyAutoDeclarationComponent;

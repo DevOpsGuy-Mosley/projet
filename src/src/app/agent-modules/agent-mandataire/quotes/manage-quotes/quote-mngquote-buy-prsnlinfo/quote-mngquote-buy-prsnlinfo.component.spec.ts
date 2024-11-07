@@ -6,7 +6,6 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyPrsnlinfoComponent", () => {
   let component: QuoteMngquoteBuyPrsnlinfoComponent;

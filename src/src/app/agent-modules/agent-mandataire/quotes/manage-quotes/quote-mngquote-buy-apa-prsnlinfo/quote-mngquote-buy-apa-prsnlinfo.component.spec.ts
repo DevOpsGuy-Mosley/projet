@@ -8,7 +8,6 @@ import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteMngquoteBuyApaPrsnlinfoComponent", () => {
   let component: QuoteMngquoteBuyApaPrsnlinfoComponent;

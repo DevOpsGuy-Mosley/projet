@@ -6,7 +6,6 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("PolicyMngpolicyViewautoSummaryComponent", () => {
   let component: PolicyMngpolicyViewautoSummaryComponent;

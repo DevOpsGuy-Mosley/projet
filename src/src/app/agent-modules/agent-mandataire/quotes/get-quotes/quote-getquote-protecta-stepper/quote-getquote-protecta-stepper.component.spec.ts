@@ -8,7 +8,6 @@ import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatStepperModule } from "@angular/material/stepper";
-import { RouterTestingModule } from "@angular/router/testing";
 import { DatePipe } from "@angular/common";
 import { QuoteCustomerStepperComponent } from "../quote-customer-stepper/quote-customer-stepper.component";
 import { QuoteGetquoteProtectaSubscriptionComponent } from "../quote-getquote-protecta-subscription/quote-getquote-protecta-subscription.component";
@@ -27,7 +26,6 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteProtectaStepperComponent", () => {
   let component: QuoteGetquoteProtectaStepperComponent;
@@ -55,7 +53,6 @@ describe("QuoteGetquoteProtectaStepperComponent", () => {
         MatDialogModule,
         MatStepperModule,
         HttpClientTestingModule,
-        RouterTestingModule,
         NoopAnimationsModule,
         MatFormFieldModule,
         MatInputModule,

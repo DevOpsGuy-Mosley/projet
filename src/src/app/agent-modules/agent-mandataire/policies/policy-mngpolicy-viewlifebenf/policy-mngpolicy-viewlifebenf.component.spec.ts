@@ -6,7 +6,7 @@ import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-u
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
+
 
 describe("PolicyMngpolicyViewlifebenfComponent", () => {
   let component: PolicyMngpolicyViewlifebenfComponent;

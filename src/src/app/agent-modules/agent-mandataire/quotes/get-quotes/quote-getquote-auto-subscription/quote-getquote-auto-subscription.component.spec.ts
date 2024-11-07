@@ -8,7 +8,6 @@ import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter } from "@angular/material/core";
 import { MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteAutoSubscriptionComponent", () => {
   let component: QuoteGetquoteAutoSubscriptionComponent;

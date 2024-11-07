@@ -5,7 +5,6 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { DatePipe } from "@angular/common";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("PolicyMngpolicyViewlifebenfAddpopupComponent", () => {
   let component: PolicyMngpolicyViewlifebenfAddpopupComponent;

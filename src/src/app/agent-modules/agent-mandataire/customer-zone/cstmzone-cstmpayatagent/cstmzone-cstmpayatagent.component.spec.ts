@@ -8,7 +8,6 @@ import { SubscriptionServiceService } from "&app/agent-modules/services/subscrip
 import { DatePipe } from "@angular/common";
 import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("CstmzoneCstmpayatagentComponent", () => {
   let component: CstmzoneCstmpayatagentComponent;

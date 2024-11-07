@@ -20,7 +20,6 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteSolidasSubscriptionComponent", () => {
   let component: QuoteGetquoteSolidasSubscriptionComponent;

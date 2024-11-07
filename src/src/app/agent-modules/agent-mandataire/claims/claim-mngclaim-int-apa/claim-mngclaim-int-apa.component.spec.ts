@@ -7,7 +7,6 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { MessageService } from "primeng/api";
 import { MessagesModule } from "primeng/messages";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 
 describe("ClaimMngclaimIntApaComponent", () => {

@@ -7,9 +7,7 @@ import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { RouterTestingModule } from "@angular/router/testing";
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteAutoViewquoteComponent", () => {
   let component: QuoteGetquoteAutoViewquoteComponent;
@@ -26,7 +24,6 @@ describe("QuoteGetquoteAutoViewquoteComponent", () => {
       ],
       imports: [
         MatDialogModule,
-        RouterTestingModule,
         HttpClientTestingModule,
         NoopAnimationsModule,
         ...TRANSLATE_MODULES,

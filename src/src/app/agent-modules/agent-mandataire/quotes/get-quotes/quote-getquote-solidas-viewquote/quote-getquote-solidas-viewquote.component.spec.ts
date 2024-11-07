@@ -12,7 +12,6 @@ import {
   MAT_DIALOG_DATA,
   MatDialogModule,
 } from "@angular/material/dialog";
-import { it } from "@faker-js/faker";
 
 describe("QuoteGetquoteSolidasViewquoteComponent", () => {
   let component: QuoteGetquoteSolidasViewquoteComponent;
