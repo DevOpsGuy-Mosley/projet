@@ -214,3 +214,13 @@ input::-webkit-inner-spin-button {
   font-size: medium !important;
   color: rgba(0, 0, 0, 0.78) !important;
 }
+
+.mat-mdc-menu-item {
+  .mat-mdc-menu-item-text {
+    color: #017d8c !important;
+    background-color: transparent;
+    font-family: "AllianzNeo-Light" !important;
+    font-weight: 700 !important;
+    font-size: 0.8em !important;
+  }
+}
