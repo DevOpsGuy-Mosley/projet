@@ -59,9 +59,6 @@
             class="question"
             style="justify-content: space-between">
             {{ "cntct_info" | translate }}
-            <!-- <button mat-flat-button class="heading2" (click)="handleEdition(0)">
-              {{ "edt" | translate }}
-            </button> -->
           </mat-panel-title>
         </mat-expansion-panel-header>
         <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -340,7 +337,8 @@
         <button
           id="btn-clear"
           mat-flat-button
-          class="btn-cancel ms-1 col-sm-2 col-md-2 col-lg-1"
+          color="primary"
+          class="ms-1 col-sm-2 col-md-2 col-lg-1"
           (click)="btnClearSign()">
           {{ "clear" | translate }}
         </button>
@@ -371,15 +369,17 @@
 
     <div class="row mt-4 gap-4 flex-fill justify-content-end gap-4">
       <button
-        mat-flat-button
+        mat-stroked-button
+        color="primary"
         matStepperPrevious
-        class="btn-previous order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
         {{ "previs" | translate }}
       </button>
       <button
         mat-flat-button
+        color="primary"
         matStepperNext
-        class="btn-next order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         [disabled]="
           subscriptionSteperForms?.get('mrhSubscriptionFormsSummary')?.invalid
         "

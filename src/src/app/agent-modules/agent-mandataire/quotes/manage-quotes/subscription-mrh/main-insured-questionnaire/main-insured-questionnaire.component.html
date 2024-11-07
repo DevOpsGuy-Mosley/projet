@@ -21,9 +21,6 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-error
         data-testId="presenceDayWindows-validation"
         *ngIf="presenceDayWindowsErrors">
@@ -46,10 +43,6 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-error
         data-testId="haspetsOrNonDomesticAnimals-validation"
         *ngIf="haspetsOrNonDomesticAnimalsErrors">
@@ -72,10 +65,6 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-error
         data-testId="hasGenerator-validation"
         *ngIf="hasGeneratorErrors">
@@ -102,10 +91,6 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-error
         data-testId="hasAlarmSystemOrSubscriptionsService-validation"
         *ngIf="hasAlarmSystemOrSubscriptionsServiceErrors">
@@ -128,10 +113,6 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-error
         data-testId="hasSurveillanceCamera-validation"
         *ngIf="hasSurveillanceCameraErrors">
@@ -154,10 +135,6 @@
           {{ "no" | translate }}
         </mat-option>
       </mat-select>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
-
       <mat-error
         data-testId="hasSecurityLock-validation"
         *ngIf="hasSecurityLockErrors">
@@ -204,19 +181,21 @@
 
   <div class="row my-3 gap-4 flex-fill justify-content-end">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       matStepperPrevious
-      class="btn-previous order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "previs" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       matStepperNext
       (click)="onClickNext()"
       [disabled]="
         subscriptionSteperForms.get('mainInsuredQuestionnaireForms')?.invalid
       "
-      class="btn-next order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>
   </div>

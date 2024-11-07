@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-
 import { QuoteGetquoteEtudesSubscriptionComponent } from "./quote-getquote-etudes-subscription.component";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";

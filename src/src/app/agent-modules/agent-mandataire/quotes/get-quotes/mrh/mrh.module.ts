@@ -18,6 +18,7 @@ import { MAT_DATE_LOCALE, MatOptionModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MrhSimulationViewsComponent } from "./mrh-simulation-views/mrh-simulation-views.component";
 import { ThousandsSeparatorModule } from "&app/@core/directives";
+import { MatButtonModule } from "@angular/material/button";
 
 @NgModule({
   declarations: [
@@ -35,6 +36,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives";
     MatOptionModule,
     MatInputModule,
     MatStepperModule,
+    MatButtonModule,
     MatDatepickerModule,
     ThousandsSeparatorModule,
     MatIconModule,
