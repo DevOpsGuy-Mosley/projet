@@ -32,7 +32,6 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
-import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
