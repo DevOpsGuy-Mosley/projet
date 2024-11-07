@@ -34,20 +34,22 @@
           {{ "invalid_otp_message" | translate }}
         </mat-error>
 
-        <div class="row m-0 gap-5 justify-content-end button-container">
+        <div class="row m-0 mt-4 gap-3 justify-content-end button-container">
           <button
-            mat-flat-button
+            mat-stroked-button
+            color="primary"
             (click)="goBack()"
-            class="btn-cancel col-md-1"
+            class="btn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
             style="margin-top: 5%">
             {{ "cancel" | translate }}
           </button>
           <button
             mat-flat-button
+            color="primary"
             type="submit"
             [disabled]="iscurrentSubmited || myForm.invalid"
             [class.spinner]="iscurrentSubmited"
-            class="btn-save col-md-1"
+            class="btn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-2"
             style="margin-top: 5%">
             Ok
           </button>
@@ -67,11 +69,12 @@
         {{ "orange_paiement_accept_message_02" | translate }}
       </p>
     </div>
-    <div class="row m-0 gap-5 justify-content-end button-container">
+    <div class="row m-0 mt-4 justify-content-end button-container">
       <button
         mat-flat-button
+        color="primary"
         (click)="onAcceptOrangePayment()"
-        class="btn-save col-md-1"
+        class="btn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         style="margin-top: 5%">
         Ok
       </button>

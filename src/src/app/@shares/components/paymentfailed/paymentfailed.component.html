@@ -27,17 +27,19 @@
     </div>
   </div>
   <div
-    class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+    class="row button-content m-0 mt-4 gap-3 justify-content-end orange-page-button-container">
     <button
-      mat-flat-button
+      mat-stroked-button
+      color="primary"
       (click)="goBack()"
-      class="btn-cancel order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="btn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
       {{ "btn_return" | translate }}
     </button>
     <button
       mat-flat-button
+      color="primary"
       (click)="onRetry()"
-      class="btn-cancel order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-2">
+      class="btn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-2">
       {{ "retry_btn" | translate }}
     </button>
   </div>

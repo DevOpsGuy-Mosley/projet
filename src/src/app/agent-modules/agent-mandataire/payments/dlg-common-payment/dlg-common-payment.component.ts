@@ -71,8 +71,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   paymentErrorMessage = "";
   isStartMobilePaymentSucess = false;
   waveScannerUrl =
-    "https://pay.wave.com/c/cos-1sd07n88r20pw?a=9000&c=XOF&m=Allianz%20C%C3%B4te%20d%E2%80%99Ivoire%20Assurances";
-
+    "https://pay.wave.com/c/cos-1snv458sg20h6?a=5&c=XOF&m=Allianz%20C%C3%B4te%20d%E2%80%99Ivoire%20Assurances%20Vie";
   private intervalSubscription: Subscription;
   private counter = 0;
   firstTwoTelephone = "";
@@ -239,6 +238,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         this.basicLoaderService.handleBundleLoading(false);
         this.isPaymentFailed = true;
         this.isStartMobileSubmited = false;
+        this.paymentInProgress = false;
       },
     });
   }
@@ -382,7 +382,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.isOrangePaymentformSubmited = false;
     this.isFileGenerationFailed = false;
     this.ispaymentSucessfull = false;
-
+    this.paymentInProgress = false;
     delete this.newData.otp;
     delete this.newData.operateurs;
     delete this.newData.pays;
@@ -401,6 +401,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   onCancel() {
     this.ispaymentSucessfull = false;
+    this.isFileGenerationInProgress = false;
+    this.paymentInProgress = false;
   }
 
   onGoBackToPaymentsouscriptionForms() {

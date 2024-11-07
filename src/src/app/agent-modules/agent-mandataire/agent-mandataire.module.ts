@@ -62,6 +62,7 @@ import { SharedModule } from "&app/@shares/share.module";
     BreadcrumbModule,
     MatListModule,
     SharedModule,
+    MatChipsModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

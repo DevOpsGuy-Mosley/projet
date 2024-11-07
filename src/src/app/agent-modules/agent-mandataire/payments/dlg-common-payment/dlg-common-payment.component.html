@@ -86,11 +86,13 @@
       <div
         *ngIf="paymentMethodType !== 0"
         class="row mt-3 flex-fill payment-methode-container">
-        <mat-chip-list
-          class="row m-0 gap-3 flex-fill mat-chip-list"
-          aria-label="Fish selection">
+        <mat-chip-listbox
+          aria-label="Fish selection"
+          class="row m-0 gap-3 flex-fill mat-chip-list">
           <div class="visa-content">
-            <mat-chip
+            <mat-chip-option
+              color="accent"
+              selected
               *ngIf="!isVisaSelected"
               (click)="visaSelected(true)"
               class="col-md-2 d-flex justify-content-center">
@@ -99,9 +101,11 @@
                 width="90"
                 src="assets/images/payment_visa_off.png"
                 alt="Wave" />
-            </mat-chip>
+            </mat-chip-option>
 
-            <mat-chip
+            <mat-chip-option
+              color="accent"
+              selected
               *ngIf="isVisaSelected"
               (click)="visaSelected(false)"
               class="col-md-2 d-flex justify-content-center">
@@ -110,11 +114,11 @@
                 width="90"
                 src="assets/images/payment_visa_on.png"
                 alt="Moov money" />
-            </mat-chip>
+            </mat-chip-option>
           </div>
 
           <div class="mastercard-content">
-            <mat-chip
+            <mat-chip-option
               *ngIf="!isMastercardSelected"
               (click)="mastercardSelected(true)"
               class="col-md-2 d-flex justify-content-center">
@@ -123,8 +127,8 @@
                 width="90"
                 src="assets/images/payment_mastercard_off.png"
                 alt="Mtn money" />
-            </mat-chip>
-            <mat-chip
+            </mat-chip-option>
+            <mat-chip-option
               *ngIf="isMastercardSelected"
               class="col-md-2 d-flex justify-content-center"
               (click)="mastercardSelected(false)">
@@ -133,22 +137,24 @@
                 width="90"
                 src="assets/images/payment_mastercard_on.png"
                 alt="Orange money" />
-            </mat-chip>
+            </mat-chip-option>
           </div>
-        </mat-chip-list>
+        </mat-chip-listbox>
       </div>
 
-      <div class="row gap-4 mt-3 m-0 justify-content-end">
+      <div class="row gap-4 mt-5 m-0 justify-content-end">
         <button
-          mat-flat-button
+          mat-stroked-button
+          color="primary"
           (click)="onGoBackToPaymentsouscriptionForms()"
-          class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+          class="btn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
           {{ "btn_return" | translate }}
         </button>
         <button
           mat-flat-button
+          color="primary"
           type="button"
-          class="nextbtn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+          class="btn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
           [disabled]="
             sycapaymentForms.invalid ||
             !isMethodeSelected ||
@@ -248,11 +254,12 @@
         </h4>
       </div>
       <div
-        class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+        class="row button-content m-0 mt-4 gap-5 justify-content-end orange-page-button-container">
         <button
           mat-flat-button
+          color="primary"
           (click)="onCancel()"
-          class="button-close btn col-sm-12 col-md-2 col-lg-1"
+          class="btn col-sm-12 col-md-2 col-lg-1"
           style="margin-top: 5%">
           {{ "close" | translate }}
         </button>
@@ -271,11 +278,12 @@
           Génération de fichier encours ...
         </div>
         <div
-          class="row button-content m-0 gap-5 justify-content-end orange-page-button-container">
+          class="row button-content m-0 mt-4 gap-5 justify-content-end orange-page-button-container">
           <button
             mat-flat-button
+            color="primary"
             (click)="onCancel()"
-            class="button-close btn col-sm-12 col-md-2 col-lg-1"
+            class="btn col-sm-12 col-md-2 col-lg-1"
             style="margin-top: 5%">
             {{ "close" | translate }}
           </button>
@@ -307,8 +315,9 @@
         class="row button-content mt-3 m-0 gap-5 justify-content-end orange-page-button-container">
         <button
           mat-flat-button
+          color="primary"
           (click)="onGenerationSuccess()"
-          class="button-close btn col-sm-12 col-md-2 col-lg-1"
+          class="btn col-sm-12 col-md-2 col-lg-1"
           style="margin-top: 5%">
           {{ "close" | translate }}
         </button>
@@ -354,11 +363,12 @@
           </div>
         </div>
         <div
-          class="row button-content mt-2 m-0 gap-5 justify-content-end orange-page-button-container">
+          class="row button-content mt-4 m-0 gap-5 justify-content-end orange-page-button-container">
           <button
             mat-flat-button
+            color="primary"
             (click)="onClose()"
-            class="button-close btn col-sm-12 col-md-2 col-lg-1"
+            class="btn col-sm-12 col-md-2 col-lg-1"
             style="margin-top: 5%">
             {{ "close" | translate }}
           </button>
