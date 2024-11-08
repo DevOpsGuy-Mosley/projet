@@ -1,35 +1,18 @@
-variables:
-  NG_WORKSPACE_DIR: src
-  CI_REGISTRY_USER: ${HARBOR_USERNAME}
-  CI_REGISTRY_PASSWORD: ${HARBOR_PASSWORD}
-  CI_REGISTRY: ${HARBOR_HOST}/${APP_NAME}
-  CI_REGISTRY_IMAGE: $CI_REGISTRY/$CI_PROJECT_PATH
-  DOCKER_FILE: ${CI_PROJECT_DIR}/docker/Dockerfile
-  NODE_PROJECT_DIR: ${CI_PROJECT_DIR}/${SRC_DIR}
-  NODE_LINT_ENABLED: false
-  NODE_OUTDATED_DISABLED: true
-  NODE_SEMGREP_DOWNLOAD_RULES_ENABLED: false
-  NODE_SEMGREP_DISABLED: true
-  NODE_AUDIT_DISABLED: true
-  SONAR_BASE_ARGS: "-Dsonar.exclusions=**/*.java"
+stages:
+  - analysis
 
-# # included templates
-include:
-#   # Dependency Track template
-  - component: "$CI_SERVER_FQDN/to-be-continuous/angular/gitlab-ci-angular@4.9.1"
-
-ng-build:
-  before_script:
-    - !reference [.ng-cli-scripts]
-    - cd ${NG_WORKSPACE_DIR}
-    - install_ca_certs "${CUSTOM_CA_CERTS:-$DEFAULT_CA_CERTS}"
-    # NPM_CONFIG_REGISTRY is not supported by old npm versions: force with cli
-    - if [[ "$NPM_CONFIG_REGISTRY" ]]; then npm config set registry $NPM_CONFIG_REGISTRY; fi
-    - configure_gitlab_instance_level_npm_registry_auth
-    - configure_scoped_registries
-    - npm  install --cache .npm --prefer-offline $NG_INSTALL_EXTRA_OPTS
-  script:
-    - run_ng_build_for_libraries
-    - run_ng_build_for_applications
-    # - ng test  --code-coverage
-    # - merge_coverage
+sonarqube:
+  stage: analysis
+  image: harbor.box.africa/public-registry/ubuntu:20.04
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar" 
+    GIT_DEPTH: "0" 
+    SONAR_SCANNER_OPTS: "-Xmx512m" 
+  script: 
+    - |
+      sonar-scanner \
+        -Dsonar.projectKey=${CI_PROJECT_PATH_SLUG} \
+        -Dsonar.sources=src \
+        -Dsonar.qualitygate.wait=true \
+        -Dsonar.sourceEncoding=UTF-8
+  allow_failure: true
