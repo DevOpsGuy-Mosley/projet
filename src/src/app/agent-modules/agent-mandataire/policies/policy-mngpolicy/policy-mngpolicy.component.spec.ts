@@ -7,7 +7,6 @@ import { UserService } from "&app/@core/services/user-service";
 import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
 describe("PolicyMngpolicyComponent", () => {

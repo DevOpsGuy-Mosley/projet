@@ -212,7 +212,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
         return "minimum_duration_contract";
       }
     }
-    return;
+    return undefined;
   }
 
   handleSimulationTyepCheckout(value: { value: string }) {

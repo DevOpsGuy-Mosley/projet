@@ -12,7 +12,6 @@ import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 describe("LeadsViewleadComponent", () => {
   let component: LeadsViewleadComponent;
   let fixture: ComponentFixture<LeadsViewleadComponent>;

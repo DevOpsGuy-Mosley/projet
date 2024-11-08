@@ -94,7 +94,7 @@ export class LeadsAddleadComponent implements OnInit {
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
-    index,
+    _,
     status,
   ) => status.value;
 

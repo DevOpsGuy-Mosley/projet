@@ -222,9 +222,7 @@ describe("PaymentFormsComponent", () => {
 
       spyOn(component, "handleSaveSubmited");
 
-      const saveButton = fixture.debugElement.query(
-        By.css("button.save-button"),
-      );
+      const saveButton = fixture.debugElement.query(By.css("#save-button"));
 
       // Trigger the click event
       saveButton.triggerEventHandler("click", null);
@@ -238,7 +236,7 @@ describe("PaymentFormsComponent", () => {
       fixture.detectChanges();
 
       const saveButton = fixture.debugElement.query(
-        By.css("button.save-button"),
+        By.css("#save-button"),
       ).nativeElement;
       expect(saveButton.classList).toContain("spinner");
     });

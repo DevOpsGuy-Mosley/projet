@@ -118,7 +118,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
         return "phone_number_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   onSaveSubmited() {

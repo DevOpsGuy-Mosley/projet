@@ -85,9 +85,9 @@ describe("ContractInfosComponent", () => {
     const compiled = fixture.debugElement.nativeElement;
 
     // Check button translations
-    expect(compiled.querySelector(".btn-previous").textContent.trim()).toBe(
+    expect(compiled.querySelector("#btn-previous").textContent.trim()).toBe(
       "Previous",
     );
-    expect(compiled.querySelector(".btn-save").textContent.trim()).toBe("Save");
+    expect(compiled.querySelector("#btn-save").textContent.trim()).toBe("Save");
   });
 });

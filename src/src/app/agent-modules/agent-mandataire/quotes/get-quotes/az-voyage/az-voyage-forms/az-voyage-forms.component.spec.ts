@@ -396,7 +396,7 @@ describe("AzVoyageFormsComponent", () => {
     describe("buttons test", () => {
       it("should display the previous button", () => {
         const previousButton = fixture.debugElement.query(
-          By.css(".previousbtnview"),
+          By.css("#previousbtnview"),
         ).nativeElement;
 
         // Check if the button text is translated correctly
@@ -409,7 +409,7 @@ describe("AzVoyageFormsComponent", () => {
 
       it("should display the next button", () => {
         const nextButton = fixture.debugElement.query(
-          By.css(".nextbtn"),
+          By.css("#nextbtn"),
         ).nativeElement;
 
         // Check if the button text is translated correctly

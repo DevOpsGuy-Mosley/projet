@@ -59,7 +59,6 @@ export class QuoteGetquoteProtectaSubscriptionComponent
     private CustomerService: CustomerServiceService,
     private lifequotecalcprotservice: LifequotecalcprotServiceService,
     private datepipe: DatePipe,
-    private dateAdapter: DateAdapter<Date>,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
@@ -124,7 +123,7 @@ export class QuoteGetquoteProtectaSubscriptionComponent
         return "value_between_10-7lakh";
       }
     }
-    return;
+    return undefined;
   }
 
   onSubmit() {

@@ -103,6 +103,7 @@ describe("AgentLoginComponent", () => {
         if (fieldName === "phone") {
           return mockField as unknown as AbstractControl;
         }
+        return undefined;
         // Implement mock for other form controls if needed
       });
 
@@ -114,6 +115,7 @@ describe("AgentLoginComponent", () => {
         if (fieldName === "phone") {
           return mockField as unknown as AbstractControl;
         }
+        return undefined;
         // Implement mock for other form controls if needed
       });
 
@@ -125,6 +127,7 @@ describe("AgentLoginComponent", () => {
         if (fieldName === "phone") {
           return mockField as unknown as AbstractControl;
         }
+        return undefined;
         // Implement mock for other form controls if needed
       });
 
@@ -138,6 +141,7 @@ describe("AgentLoginComponent", () => {
         if (fieldName === "phone") {
           return mockPhoneFieldNullErros as unknown as AbstractControl;
         }
+        return undefined;
         // Implement mock for other form controls if needed
       });
 
@@ -151,6 +155,7 @@ describe("AgentLoginComponent", () => {
         if (fieldName === "otp") {
           return mockField as unknown as AbstractControl;
         }
+        return undefined;
         // Implement mock for other form controls if needed
       });
 
@@ -164,6 +169,7 @@ describe("AgentLoginComponent", () => {
         if (fieldName === "otp") {
           return mockField as unknown as AbstractControl;
         }
+        return undefined;
         // Implement mock for other form controls if needed
       });
 
@@ -175,6 +181,7 @@ describe("AgentLoginComponent", () => {
         if (fieldName === "otp") {
           return mockField as unknown as AbstractControl;
         }
+        return undefined;
         // Implement mock for other form controls if needed
       });
 
@@ -188,6 +195,7 @@ describe("AgentLoginComponent", () => {
         if (fieldName === "otp") {
           return mockPhoneFieldNullErros as unknown as AbstractControl;
         }
+        return undefined;
         // Implement mock for other form controls if needed
       });
 

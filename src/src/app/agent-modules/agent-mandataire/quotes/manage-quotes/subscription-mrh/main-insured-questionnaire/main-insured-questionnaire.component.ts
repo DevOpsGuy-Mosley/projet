@@ -36,7 +36,7 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
       return "question_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get haspetsOrNonDomesticAnimalsErrors() {
@@ -48,7 +48,7 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
       return "question_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get hasGeneratorErrors() {
@@ -60,7 +60,7 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
       return "question_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get hasAlarmSystemOrSubscriptionsServiceErrors() {
@@ -72,7 +72,7 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
       return "question_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get hasSurveillanceCameraErrors() {
@@ -84,7 +84,7 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
       return "question_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get hasSecurityLockErrors() {
@@ -96,7 +96,7 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
       return "question_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   onChange(event: Event) {

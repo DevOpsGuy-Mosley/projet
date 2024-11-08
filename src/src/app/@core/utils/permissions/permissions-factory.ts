@@ -17,18 +17,23 @@ export class PermissionsFactory {
       switch (role) {
         case Role.SUPERUSER:
           this.instance = new SuperuserPermission();
+          return this.instance;
           break;
         case Role.MANDATAIRE:
           this.instance = new AdminPermission();
+          return this.instance;
           break;
         case Role.USER:
           this.instance = new UserPermission();
+          return this.instance;
           break;
         case Role.UNKNOWN:
           this.instance = new UnknownPermission();
+          return this.instance;
           break;
         default:
           this.instance = new UnknownPermission();
+          return this.instance;
           break;
       }
     }

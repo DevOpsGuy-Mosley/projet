@@ -303,7 +303,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
         return "phone_number_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   handlePaymentData(): { paymentMethodType: number; channelCode: string } {

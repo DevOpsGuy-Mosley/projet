@@ -78,7 +78,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
         return "phone_number_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (

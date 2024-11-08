@@ -6,7 +6,7 @@ export const beneficiaryValidators: ValidatorFn = () => {
   return (control: AbstractControl): { [key: string]: boolean } | null => {
     const { percentageOfDistribution } = control.value;
     if (percentageOfDistribution <= parseInt(percentMax)) {
-      return null;
+      return undefined;
     }
     return {
       beneficiaryPercentage: true,

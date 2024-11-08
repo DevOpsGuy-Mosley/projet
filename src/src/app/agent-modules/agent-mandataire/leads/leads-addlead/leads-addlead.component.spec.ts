@@ -12,7 +12,6 @@ import { DatePipe } from "@angular/common";
 import { ToastrModule, ToastrService } from "ngx-toastr";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 describe("LeadsAddleadComponent", () => {
   let component: LeadsAddleadComponent;
   let fixture: ComponentFixture<LeadsAddleadComponent>;

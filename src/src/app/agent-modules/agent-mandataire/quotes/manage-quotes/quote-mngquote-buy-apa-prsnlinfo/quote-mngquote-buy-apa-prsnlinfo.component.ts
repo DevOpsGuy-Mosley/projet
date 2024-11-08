@@ -49,8 +49,7 @@ export class QuoteMngquoteBuyApaPrsnlinfoComponent implements AfterViewInit {
     }, 0);
   }
 
-  handleTitleTrackBy: TrackByFunction<SelectValues> = (index, value) =>
-    value.value;
+  handleTitleTrackBy: TrackByFunction<SelectValues> = (_, value) => value.value;
 
   onChange(event: Event, typeDoc: string) {
     const tempfile: Files = uploadFile(event);

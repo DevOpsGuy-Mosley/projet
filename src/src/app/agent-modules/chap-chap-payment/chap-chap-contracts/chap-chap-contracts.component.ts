@@ -15,15 +15,12 @@ import {
   PolicyDetails,
   PolicyDetailsToTableData,
   PolicyStatusEnum,
-  // PolicyStatusEnum,
 } from "&app/agent-modules/models/AgentPoliciesDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
-// import { PoliciesService } from "&app/agent-modules/services/chap-chap/policies/policies.service";
 import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
-import { Router } from "@angular/router";
 
 @Component({
   selector: "app-chap-chap-contracts",
@@ -63,7 +60,6 @@ export class ChapChapContractsComponent implements OnInit {
     private userService: UserService,
     private agentpoliciesservice: AgentpoliciesServiceService,
     private datepipe: DatePipe,
-    private router: Router,
     private dialog: MatDialog,
   ) {
     this.translationService.handleTranslation();
@@ -180,6 +176,7 @@ export class ChapChapContractsComponent implements OnInit {
       } else if (value.type === PolicyStatusEnum.UNDERWRITTEN) {
         return (value.value = this.maturecount);
       }
+      return value;
     });
   }
 

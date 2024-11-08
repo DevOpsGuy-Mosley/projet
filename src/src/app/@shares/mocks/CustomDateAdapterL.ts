@@ -122,7 +122,7 @@ export class CustomDateAdapter extends DateAdapter<Date> {
   // eslint-disable-next-line @typescript-eslint/adjacent-overload-signatures
 
   invalid(): Date | null {
-    return null; // Return a sensible default or handle as required
+    return undefined; // Return a sensible default or handle as required
   }
 
   // Implement other required methods

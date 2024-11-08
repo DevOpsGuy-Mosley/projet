@@ -1,4 +1,3 @@
-import { ApiService } from "&app/@core/services/api.service";
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { map } from "rxjs";
@@ -7,10 +6,7 @@ import { map } from "rxjs";
   providedIn: "root",
 })
 export class PoliciesService {
-  constructor(
-    private apiService: ApiService,
-    private http: HttpClient,
-  ) {}
+  constructor(private http: HttpClient) {}
 
   getChapChapPolicy() {
     return this.http

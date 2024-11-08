@@ -288,6 +288,7 @@
       <button
         mat-stroked-button
         color="primary"
+        id=""
         matStepperPrevious
         class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
         {{ "previs" | translate }}
@@ -296,6 +297,7 @@
         mat-flat-button
         color="primary"
         matStepperNext
+        id="nextbtn"
         class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
         [disabled]="subscriptionSteperForms?.get('formsSummary')?.invalid">
         {{ "next" | translate }}

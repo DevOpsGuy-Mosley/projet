@@ -5,7 +5,6 @@ import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 describe("LeadsOtpFailurepopupComponent", () => {
   let component: LeadsOtpFailurepopupComponent;
   let fixture: ComponentFixture<LeadsOtpFailurepopupComponent>;

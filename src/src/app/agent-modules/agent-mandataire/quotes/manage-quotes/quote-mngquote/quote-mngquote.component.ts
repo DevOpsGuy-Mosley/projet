@@ -316,6 +316,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       } else if (value.type === QuoteStatus.EXPIRED) {
         return (value.value = this.expiredcount);
       }
+      return value;
     });
   }
 

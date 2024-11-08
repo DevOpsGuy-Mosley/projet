@@ -89,7 +89,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: number }> = (
-    index,
+    _,
     status,
   ) => status.value;
 

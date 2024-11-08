@@ -38,7 +38,7 @@ export function dateFormatSlashTodash(dataValue: string, datepipe: DatePipe) {
 
     if (parts.length !== 3) {
       console.error("Invalid date string format:", dataValue);
-      return null;
+      return undefined;
     }
     const [part1, part2, part3] = parts;
     if (part1.length === 4) {
@@ -62,7 +62,7 @@ export function formatToStandartDate(
     selectedLang === DateTypeFormat.EN ? "yyyy/MM/dd" : "dd/MM/yyyy";
 
   if (!dateValue) {
-    return null;
+    return undefined;
   }
 
   if (dateValue instanceof Date) {
@@ -73,7 +73,7 @@ export function formatToStandartDate(
 
   if (dataSplit.length !== 3) {
     console.error("Invalid date string format:", dateValue);
-    return null;
+    return undefined;
   }
 
   const [part1, part2, part3] = dataSplit;
@@ -90,7 +90,7 @@ export function formatToStandartDate(
     return formattedDate;
   } else {
     console.error("Invalid date string format:", dateValue);
-    return null;
+    return undefined;
   }
 }
 
@@ -100,7 +100,7 @@ export function changeDateSeparator(
   dateType: string,
 ) {
   if (!dateValue) {
-    return null;
+    return undefined;
   }
 
   if (dateValue instanceof Date) {
@@ -112,7 +112,7 @@ export function changeDateSeparator(
     const dataSplit = dateValue.split("/");
     if (dataSplit.length !== 3) {
       console.error("Invalid date string format:", dateValue);
-      return null;
+      return undefined;
     }
     const [part1, part2, part3] = dataSplit;
 
@@ -122,7 +122,7 @@ export function changeDateSeparator(
     const dataSplit = dateValue.split("-");
     if (dataSplit.length !== 3) {
       console.error("Invalid date string format:", dateValue);
-      return null;
+      return undefined;
     }
     const [part1, part2, part3] = dataSplit;
 

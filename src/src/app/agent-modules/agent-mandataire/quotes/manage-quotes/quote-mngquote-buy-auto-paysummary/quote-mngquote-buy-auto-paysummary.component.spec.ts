@@ -14,7 +14,6 @@ import {
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
-import { RouterTestingModule } from "@angular/router/testing";
 import { ActivatedRoute } from "@angular/router";
 import { of } from "rxjs";
 import { PaymentContext } from "&app/@core/utils/payment-context";
@@ -69,7 +68,6 @@ describe("QuoteMngquoteBuyAutoPaysummaryComponent", () => {
       imports: [
         MatDialogModule,
         HttpClientTestingModule,
-        RouterTestingModule,
         ReactiveFormsModule,
         FormsModule,
         NoopAnimationsModule,

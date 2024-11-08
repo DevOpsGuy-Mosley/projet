@@ -160,7 +160,7 @@ describe("FormsSommaryComponent", () => {
 
     it('should have disabled "next" button if form is invalid', () => {
       const nextButton = fixture.debugElement.query(
-        By.css(".nextbtn"),
+        By.css("#nextbtn"),
       ).nativeElement;
 
       // Initial state should be invalid

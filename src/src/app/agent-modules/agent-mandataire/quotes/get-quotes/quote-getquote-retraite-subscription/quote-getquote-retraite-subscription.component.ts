@@ -768,7 +768,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
         return "minimum_duration_contract";
       }
     }
-    return;
+    return undefined;
   }
 
   onSubmit() {

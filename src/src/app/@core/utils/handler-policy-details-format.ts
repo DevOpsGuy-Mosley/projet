@@ -155,6 +155,7 @@ export function handleCardsData({
     } else if (value.type === PolicyStatusEnum.UNDERWRITTEN) {
       return (value.value = maturecount);
     }
+    return value;
   });
 
   return cardsData;

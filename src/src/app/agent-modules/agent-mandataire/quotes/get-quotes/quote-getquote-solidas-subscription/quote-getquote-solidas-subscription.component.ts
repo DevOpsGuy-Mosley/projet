@@ -378,7 +378,7 @@ export class QuoteGetquoteSolidasSubscriptionComponent
         return "minimum_duration_contract";
       }
     }
-    return;
+    return undefined;
   }
 
   onPolicyChange(value: string) {

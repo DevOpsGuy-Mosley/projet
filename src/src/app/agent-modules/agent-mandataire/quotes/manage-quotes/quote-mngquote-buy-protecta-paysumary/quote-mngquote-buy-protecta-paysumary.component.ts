@@ -203,7 +203,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
         return "phone_number_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (

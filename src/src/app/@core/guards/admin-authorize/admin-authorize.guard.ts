@@ -21,9 +21,9 @@ export class AdminAuthorizeGuard implements CanActivate {
 
   canActivate(
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    route: ActivatedRouteSnapshot,
+    _route: ActivatedRouteSnapshot,
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    state: RouterStateSnapshot,
+    _state: RouterStateSnapshot,
   ):
     | Observable<boolean | UrlTree>
     | Promise<boolean | UrlTree>

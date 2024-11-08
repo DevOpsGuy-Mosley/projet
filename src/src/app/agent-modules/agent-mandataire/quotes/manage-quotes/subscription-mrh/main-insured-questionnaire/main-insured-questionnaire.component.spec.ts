@@ -593,7 +593,7 @@ describe("MainInsuredQuestionnaireComponent", () => {
     fixture.detectChanges();
 
     const nextButton = fixture.debugElement.query(
-      By.css(".btn-next"),
+      By.css("#btn-next"),
     ).nativeElement;
     expect(nextButton.disabled).toBeTrue();
   });

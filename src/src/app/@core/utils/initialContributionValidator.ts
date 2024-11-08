@@ -13,6 +13,6 @@ export function initialContributionValidator(
     return { hasUppercase: true };
   }
 
-  // Return null if the validation passes
-  return null;
+  // return undefined if the validation passes
+  return undefined;
 }

@@ -8,7 +8,7 @@ import { Injectable } from "@angular/core";
   providedIn: "root",
 })
 export class PermissionManagerService {
-  private permissions: PermissionBase;
+  permissions: PermissionBase;
   constructor() {
     this.permissions = PermissionsFactory.getInstance();
   }

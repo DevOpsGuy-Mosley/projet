@@ -128,7 +128,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent implements OnInit {
   }
 
   relationshipTrackBy: TrackByFunction<{ value: string; label: string }> = (
-    index,
+    _,
     relationShip,
   ) => relationShip.value;
 
@@ -200,7 +200,7 @@ export class QuoteMngquoteBuyBenfdtlsAddpopupComponent implements OnInit {
         return "percentage_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   handleBenefiaryForms() {

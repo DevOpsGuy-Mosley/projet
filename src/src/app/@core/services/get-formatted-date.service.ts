@@ -21,7 +21,7 @@ export class FormattedDateService {
 
     if (!formattedDate) {
       console.error("Unable to parse date:", dateString);
-      return null;
+      return undefined;
     }
     return formattedDate;
   }
@@ -31,7 +31,7 @@ export class FormattedDateService {
     const formatParts = format.split(/[^dMy]/);
 
     if (parts.length !== formatParts.length) {
-      return null;
+      return undefined;
     }
 
     const dateValues: Record<string, number> = {};

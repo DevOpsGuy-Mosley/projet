@@ -89,10 +89,10 @@ describe("QuoteMngquoteBuyAgentinfoComponent", () => {
     expect(inputElement.value).toBe("DP-7693");
   });
 
-  it("should display the next button", () => {
-    const nextButton = fixture.debugElement.query(
-      By.css(".btn-next"),
-    ).nativeElement;
+  it("should display the next button", async () => {
+    await fixture.whenStable();
+    const nextButton = fixture.debugElement.query(By.css("#btn-next"))
+      .nativeElement as HTMLElement;
 
     // Check if the button text is translated correctly
     expect(nextButton.textContent.trim()).toBe("next");

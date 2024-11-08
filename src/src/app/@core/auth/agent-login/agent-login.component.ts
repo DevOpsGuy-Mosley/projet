@@ -198,7 +198,7 @@ export class AgentLoginComponent implements OnInit {
     } else if (field?.errors && (!field.touched || !field.dirty)) {
       return "req_field";
     }
-    return;
+    return undefined;
   }
 
   isGenerateOTPUnenable(): boolean {

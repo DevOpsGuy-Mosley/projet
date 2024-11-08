@@ -34,7 +34,7 @@ import {
   dateFormatSlashTodash,
   getDateFormatString,
 } from "&app/@core/utils/format-date";
-import { MatDialogRef, MatDialog } from "@angular/material/dialog";
+import { MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-leads-viewlead",
@@ -110,7 +110,6 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     private CustomerService: CustomerServiceService,
     public datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private dialog: MatDialog,
     private translationService: TranslationService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private productsService: ProductsService,
@@ -340,7 +339,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
         return "emailvalide_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   handleLeadUpdateForm() {

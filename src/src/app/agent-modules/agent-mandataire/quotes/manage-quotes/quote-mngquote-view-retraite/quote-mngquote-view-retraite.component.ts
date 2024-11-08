@@ -1,4 +1,3 @@
-import { CurrencyPipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { DatePipe } from "@angular/common";
@@ -152,7 +151,6 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
     private datePipe: DatePipe,
     private formBuilder: FormBuilder,
     private quoteservice: QuoteServiceService,
-    private currencypipe: CurrencyPipe,
     public formateNumbeService: FormateNumbeService,
   ) {}
 
@@ -310,19 +308,9 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
 
       this.myFormRetraiteViewQuote.patchValue({
         productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
-        // currentcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr,
-        // newcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.newContr,
-        // difference1FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.contrDifference,
-        // withcurrentcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
-        // withnewcontrbnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthNewContr,
-        // difference2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavDifference,
-        // withcurrentcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
-        // withnewcontrbn2FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthNewContr,
-        // difference3FormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationDifference,
         genderFormControl: gender,
         ageFormControl:
           this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
-        // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
         loadingFormControl: loadingrate,
         revaluationFormControl: revaluationrate,
@@ -399,13 +387,9 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
 
       this.myFormRetraiteViewQuote.patchValue({
         productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
-        // contribnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.curntContr,
-        // termFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termSavWthCurntContr,
-        // accumulationFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.accumulationWthCurntContr,
         genderFormControl: gender,
         ageFormControl:
           this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
-        // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
         monthFormControl: remaining,
         loadingFormControl: loadingrate,
         revaluationFormControl: revaluationrate,
@@ -468,12 +452,11 @@ export class QuoteMngquoteViewRetraiteComponent implements OnInit {
 
       this.myFormRetraiteViewQuote.patchValue({
         productFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.product,
-        // contribnFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitsContr,
-        // termFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.benefitTermSav,
+
         genderFormControl: gender,
         ageFormControl:
           this.viewLifeQuoteResp?.lifeQuoteCalcObj?.actualAge.toString(),
-        // termcontFormControl: this.viewLifeQuoteResp?.lifeQuoteCalcObj?.termofcontract,
+
         monthFormControl: remaining,
         loadingFormControl: loadingrate,
         revaluationFormControl: revaluationrate,

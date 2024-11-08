@@ -38,7 +38,7 @@ export class SubscriptionPaymentFormsComponent implements OnInit {
     if (field?.errors && (field.touched || field.dirty)) {
       return "productFieldRequired";
     }
-    return;
+    return undefined;
   }
 
   get amountErrors() {
@@ -48,7 +48,7 @@ export class SubscriptionPaymentFormsComponent implements OnInit {
     if (field?.errors && (field.touched || field.dirty)) {
       return "amountFieldRequired";
     }
-    return;
+    return undefined;
   }
 
   get totalAmountErrors() {
@@ -58,7 +58,7 @@ export class SubscriptionPaymentFormsComponent implements OnInit {
     if (field?.errors && (field.touched || field.dirty)) {
       return "totalAmountFieldRequired";
     }
-    return;
+    return undefined;
   }
 
   get agencyCodeErrors() {
@@ -68,7 +68,7 @@ export class SubscriptionPaymentFormsComponent implements OnInit {
     if (field?.errors && (field.touched || field.dirty)) {
       return "agentCodeFieldRequired";
     }
-    return;
+    return undefined;
   }
 
   get datePaymntErrors() {
@@ -78,7 +78,7 @@ export class SubscriptionPaymentFormsComponent implements OnInit {
     if (field?.errors && (field.touched || field.dirty)) {
       return "datePaymntFieldRequired";
     }
-    return;
+    return undefined;
   }
 
   get paymentMethodErrors() {
@@ -88,7 +88,7 @@ export class SubscriptionPaymentFormsComponent implements OnInit {
     if (field?.errors && (field.touched || field.dirty)) {
       return "paymentMethodFieldRequired";
     }
-    return;
+    return undefined;
   }
 
   get phnPhoneNoErrors() {
@@ -105,18 +105,10 @@ export class SubscriptionPaymentFormsComponent implements OnInit {
         return "phone_number_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   handleSaveSubmited() {
-    console.log(
-      " subscriptionSteperForms?.invalid",
-      this.subscriptionSteperForms.invalid,
-    );
-    console.log(
-      " subscriptionSteperForms?.invalid",
-      this.subscriptionSteperForms?.errors,
-    );
     this.handleSubmited.emit(true);
   }
 }

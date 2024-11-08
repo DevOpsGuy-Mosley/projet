@@ -106,7 +106,7 @@ export class PaymentFormsContentComponent implements AfterViewInit {
         return "phone_number_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   onSubmitPayment() {

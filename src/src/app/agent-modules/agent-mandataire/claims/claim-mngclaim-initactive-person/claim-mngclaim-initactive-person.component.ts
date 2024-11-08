@@ -1,6 +1,6 @@
 import { Component, Inject } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
-import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
+import { MAT_DATE_LOCALE } from "@angular/material/core";
 
 @Component({
   selector: "app-claim-mngclaim-initactive-person",
@@ -14,7 +14,6 @@ export class ClaimMngclaimInitactivePersonComponent {
 
   constructor(
     private formBuilder: FormBuilder,
-    private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.handleFormClaimInitClaimActivePerson();

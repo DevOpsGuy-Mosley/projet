@@ -10,7 +10,6 @@ import { DatePipe } from "@angular/common";
 import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 describe("CstmzoneCustomerdtlsComponent", () => {
   let component: CstmzoneCustomerdtlsComponent;
   let fixture: ComponentFixture<CstmzoneCustomerdtlsComponent>;

@@ -11,7 +11,6 @@ import { MessageService } from "primeng/api";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { FormBuilder, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { RouterTestingModule } from "@angular/router/testing";
 import { MatNativeDateModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { CurrencyPipe, DatePipe } from "@angular/common";
@@ -35,6 +34,8 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { Router } from "@angular/router";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { MatButtonModule } from "@angular/material/button";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { NO_ERRORS_SCHEMA } from "@angular/compiler";
 
 describe("QuoteGetquoteRetraiteStepperComponent", () => {
   let component: QuoteGetquoteRetraiteStepperComponent;
@@ -57,6 +58,7 @@ describe("QuoteGetquoteRetraiteStepperComponent", () => {
         QuoteGetquoteRetraiteViewquoteComponent,
         QuoteCreatingConditionsDialogComponent,
       ],
+      schemas: [NO_ERRORS_SCHEMA],
       providers: [
         CurrencyPipe, // Add CurrencyPipe here
         DatePipe, // Also provide DatePipe if needed
@@ -83,9 +85,9 @@ describe("QuoteGetquoteRetraiteStepperComponent", () => {
         FormsModule,
         ReactiveFormsModule,
         MatFormFieldModule,
+        MatAutocompleteModule,
         MatInputModule,
         MatStepperModule,
-        RouterTestingModule,
         TranslateModule.forRoot({
           loader: {
             provide: TranslateLoader,

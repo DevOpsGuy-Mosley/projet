@@ -6,7 +6,6 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 describe("CstmzoneCstmqueriesViewComponent", () => {
   let component: CstmzoneCstmqueriesViewComponent;
   let fixture: ComponentFixture<CstmzoneCstmqueriesViewComponent>;

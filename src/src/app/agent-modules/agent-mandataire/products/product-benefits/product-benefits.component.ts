@@ -64,7 +64,7 @@ export class ProductBenefitsComponent implements OnInit, OnDestroy {
     this.getProducts();
   }
 
-  handleStatusTrackBy: TrackByFunction<ProductsItem> = (index, status) =>
+  handleStatusTrackBy: TrackByFunction<ProductsItem> = (_, status) =>
     status.productCode;
 
   getProducts() {

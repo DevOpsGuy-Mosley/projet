@@ -97,7 +97,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
       return "contract_duration_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get insuredQualityErrors() {
@@ -109,7 +109,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
       return "insured_quality_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get roomDescriptionErrors() {
@@ -121,7 +121,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
       return "room_description_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get partsNoErrors() {
@@ -131,7 +131,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
       return "parts_no_errors_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get monthlyRentOrValueErrors() {
@@ -143,7 +143,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
       return "monthlyRent_or_value_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get totalContentErrors() {
@@ -153,7 +153,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
       return "totalContent_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get effectiveDateErrors() {
@@ -165,6 +165,6 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
       return "form_date_warning";
     }
 
-    return;
+    return undefined;
   }
 }

@@ -274,6 +274,7 @@ export class PolicyMngpolicyComponent implements OnInit {
       } else if (value.type === PolicyStatusEnum.UNDERWRITTEN) {
         return (value.value = this.maturecount);
       }
+      return value;
     });
   }
 

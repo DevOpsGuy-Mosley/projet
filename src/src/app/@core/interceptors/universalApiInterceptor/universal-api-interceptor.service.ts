@@ -123,15 +123,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     this.authService.logout();
   }
 
-  private handle403(error: HttpErrorResponse): void {
-    this.commonToasterService.showToast({
-      messageKey: "error_message",
-      title: `Erreur: ${error.status}`,
-      type: "warning",
-    });
-    this.authService.logout();
-  }
-
   private handle500(error: HttpErrorResponse): void {
     this.commonToasterService.showToast({
       messageKey: "500_error_message",
@@ -139,14 +130,6 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       type: "warning",
     });
     this.router.navigate(["Error500Pages"]);
-  }
-
-  private handle504(error: HttpErrorResponse): void {
-    this.commonToasterService.showToast({
-      messageKey: "504_error_message",
-      title: `Erreur: ${error.status}`,
-      type: "warning",
-    });
   }
 
   private handleDefaultError(error: HttpErrorResponse): void {

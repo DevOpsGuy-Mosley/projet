@@ -8,7 +8,6 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 describe("CstmzoneCustomerdtlsViewpopupComponent", () => {
   let component: CstmzoneCustomerdtlsViewpopupComponent;
   let fixture: ComponentFixture<CstmzoneCustomerdtlsViewpopupComponent>;

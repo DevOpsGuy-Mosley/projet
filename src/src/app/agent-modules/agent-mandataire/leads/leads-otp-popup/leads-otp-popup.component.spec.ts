@@ -7,7 +7,6 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
-
 describe("LeadsOtpPopupComponent", () => {
   let component: LeadsOtpPopupComponent;
   let fixture: ComponentFixture<LeadsOtpPopupComponent>;

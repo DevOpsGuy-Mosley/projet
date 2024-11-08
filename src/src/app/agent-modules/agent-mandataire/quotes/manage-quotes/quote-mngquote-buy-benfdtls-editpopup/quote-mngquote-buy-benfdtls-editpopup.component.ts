@@ -47,7 +47,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
     this.artblBenificiary = this.getArbenificiarylife();
 
     if (this.artblBenificiary !== null) {
-      this.artblBenificiary.forEach((element) => {
+      this.artblBenificiary?.forEach((element) => {
         if (
           element.lastname == this.lastname &&
           element.firstname == this.firstname
@@ -71,7 +71,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
     try {
       return JSON.parse(sessionStorage.getItem("arbenificiarylife") || "");
     } catch (error) {
-      return null;
+      return undefined;
     }
   }
 

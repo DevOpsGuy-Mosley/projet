@@ -138,7 +138,7 @@ export class SubscriptionFormsContentComponent implements OnInit {
     label: string;
     value: string;
     type?: string;
-  }> = (index, status) => status.value;
+  }> = (_, status) => status.value;
 
   onUploadFile(event: Event) {
     const input = event.target as HTMLInputElement;

@@ -7,7 +7,6 @@ import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpo
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 describe("CustomerTransferComponent", () => {
   let component: CustomerTransferComponent;
   let fixture: ComponentFixture<CustomerTransferComponent>;

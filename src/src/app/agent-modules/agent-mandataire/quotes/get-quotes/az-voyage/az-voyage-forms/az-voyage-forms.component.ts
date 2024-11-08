@@ -39,7 +39,7 @@ export class AzVoyageFormsComponent implements OnInit {
       }
     }
 
-    return;
+    return undefined;
   }
 
   get eturnDateErrors() {
@@ -52,7 +52,7 @@ export class AzVoyageFormsComponent implements OnInit {
       }
     }
 
-    return;
+    return undefined;
   }
 
   get dateOfBirthErrors() {
@@ -64,6 +64,6 @@ export class AzVoyageFormsComponent implements OnInit {
         return "minDate_warning_message";
       }
     }
-    return;
+    return undefined;
   }
 }

@@ -61,7 +61,7 @@ export class MrhInsuredInformationComponent implements OnInit {
       return "title_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get fullnameErrors() {
@@ -74,7 +74,7 @@ export class MrhInsuredInformationComponent implements OnInit {
       return "fullname_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get phoneErrors() {
@@ -94,7 +94,7 @@ export class MrhInsuredInformationComponent implements OnInit {
         return "phone_number_warning";
       }
     }
-    return;
+    return undefined;
   }
 
   get emailErrors(): string | undefined {
@@ -127,7 +127,7 @@ export class MrhInsuredInformationComponent implements OnInit {
         return "birthOfDate_warning_message";
       }
     }
-    return;
+    return undefined;
   }
 
   get communeErrors() {
@@ -140,7 +140,7 @@ export class MrhInsuredInformationComponent implements OnInit {
       return "commune_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get exactLocationErrors() {
@@ -153,7 +153,7 @@ export class MrhInsuredInformationComponent implements OnInit {
       return "exact_location_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get partTypeErrors() {
@@ -169,7 +169,7 @@ export class MrhInsuredInformationComponent implements OnInit {
       return "part_type_warning_message";
     }
 
-    return;
+    return undefined;
   }
 
   get partNoErrors() {
@@ -182,6 +182,6 @@ export class MrhInsuredInformationComponent implements OnInit {
       return "part_no_warning_message";
     }
 
-    return;
+    return undefined;
   }
 }

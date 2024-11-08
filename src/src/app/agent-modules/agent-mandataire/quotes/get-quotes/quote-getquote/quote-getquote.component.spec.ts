@@ -451,7 +451,7 @@ describe("QuoteGetquoteComponent", () => {
         expect(imgElement.src).toBe(
           "http://localhost:9877/assets/images/az-voyage-image.png",
         );
-        expect(imgElement.getAttribute("width")).toBe("100");
+        expect(imgElement.getAttribute("width")).toBe("100%");
         expect(imgElement.getAttribute("height")).toBe("110");
         expect(imgElement.style.padding).toBe("1px");
       });
@@ -518,7 +518,7 @@ describe("QuoteGetquoteComponent", () => {
           "http://localhost:9877/assets/images/assurance-mrh-image002.jpg",
         );
 
-        expect(imgElement.getAttribute("width")).toBe("100");
+        expect(imgElement.getAttribute("width")).toBe("100%");
         expect(imgElement.getAttribute("height")).toBe("110");
         expect(imgElement.style.padding).toBe("1px");
       });

@@ -70,8 +70,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   isIncorrectNumber = false;
   paymentErrorMessage = "";
   isStartMobilePaymentSucess = false;
-  waveScannerUrl =
-    "https://pay.wave.com/c/cos-1snv458sg20h6?a=5&c=XOF&m=Allianz%20C%C3%B4te%20d%E2%80%99Ivoire%20Assurances%20Vie";
+  waveScannerUrl = "";
   private intervalSubscription: Subscription;
   private counter = 0;
   firstTwoTelephone = "";
@@ -178,7 +177,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     } else if (field?.errors && (!field.touched || !field.dirty)) {
       return "phone_number_warning";
     }
-    return;
+    return undefined;
   }
 
   mastercardSelected(event: boolean) {

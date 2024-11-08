@@ -73,7 +73,7 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   }
 
   getCustomerDetailsByIdDiapazon() {
-    const idDiapazon = { diapazonId: this.customerData?.data.idDiapazon };
+    const idDiapazon = { diapazonId: this.customerData?.data?.idDiapazon };
     this.CustomerService.getCustomerDetailsByIdDiapazon(idDiapazon).subscribe(
       (customerByIdDiapazon: CustomerDetailsByIdDiapazonResp) => {
         this.customerDetailsByIdDiapazonData = customerByIdDiapazon.data;

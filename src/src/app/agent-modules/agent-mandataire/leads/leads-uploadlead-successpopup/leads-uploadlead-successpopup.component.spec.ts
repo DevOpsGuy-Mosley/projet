@@ -6,7 +6,6 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
-
 describe("LeadsUploadleadSuccesspopupComponent", () => {
   let component: LeadsUploadleadSuccesspopupComponent;
   let fixture: ComponentFixture<LeadsUploadleadSuccesspopupComponent>;

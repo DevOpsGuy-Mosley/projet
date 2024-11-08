@@ -8,5 +8,5 @@ export function trimValidator(
     // Update the control value with the trimmed value
     control.setValue(trimmedValue);
   }
-  return null;
+  return undefined;
 }
