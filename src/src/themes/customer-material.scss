@@ -235,9 +235,13 @@ input::-webkit-inner-spin-button {
   }
 }
 
-.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-text-field__input {
-  font-size: medium !important;
-  color: rgba(0, 0, 0, 0.78) !important;
+.mdc-text-field--filled:not(.mdc-text-field--disabled)
+  .mdc-text-field__input
+  .mat-mdc-select-value-text {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: "AllianzNeo-Light";
+  color: #0a0a0a;
 }
 
 .mat-mdc-menu-item {
@@ -248,4 +252,16 @@ input::-webkit-inner-spin-button {
     font-weight: 700 !important;
     font-size: 0.8em !important;
   }
+}
+
+.mat-mdc-form-field:not(.mat-form-field-no-animations) .mdc-text-field__input {
+  font-size: 14px !important;
+  font-weight: 600;
+  font-family: "AllianzNeo-Light" !important;
+  color: #0a0a0a;
+}
+
+.mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-floating-label {
+  top: 20px !important;
+  font-size: 14px !important;
 }
