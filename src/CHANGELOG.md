@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.1.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v2.1.0...v2.1.2) (2024-11-08)
+
+
+### Bug Fixes
+
+* **config:** fixing slint  build errors ([cc4ea14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cc4ea14d6493f7d6d25c92492686ab8334c6c910))
+* **config:** fixing slint  build errors ([360e436](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/360e436c4e2047f55f0deb561133e5c6f801c5ef))
+* **test:** fixing testing errors ([665a871](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/665a871afbd2635c242fd6097abb9ed4e93cfd19))
+
 ### [2.1.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v2.1.0...v2.1.1) (2024-11-07)
 
 
