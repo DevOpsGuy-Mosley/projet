@@ -1,11 +1,11 @@
 <!-- <div *ngIf="lifeQuoteCalcResponseValues!=null"> -->
-<form [formGroup]="myFormEtudesViewQuote">
+<form [formGroup]="myFormEtudesViewQuote" class="my-form-etudes-view-quote">
   <div style="margin-top: 15px"></div>
   <div class="row m-0 flex-fill">
     <label class="label">{{ "Simulation_details" | translate }}</label>
   </div>
   <div style="margin-top: 15px"></div>
-  <div style="margin-left: 2em; margin-right: 2em">
+  <div style="margin-left: 2em; margin-right: 2em" class="form-group">
     <div class="row m-0 flex-fill" style="background-color: transparent">
       <mat-form-field class="col-md-3" appearance="fill">
         <mat-label class="color">{{ "pdt" | translate }}</mat-label>
@@ -22,7 +22,7 @@
       <h5 class="header">{{ "contbn_amt" | translate }}</h5>
     </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
+    <div class="row m-0 flex-fill">
       <div *ngIf="this.exstpolicy">
         <mat-form-field class="col-md-3" appearance="fill">
           <mat-label class="color">{{ "curnt_contbn" | translate }}</mat-label>
@@ -166,7 +166,10 @@
 
       <mat-form-field class="col-md-3" appearance="fill">
         <mat-label class="color">{{ "anual_death" | translate }}</mat-label>
-        <input class="color" matInput formControlName="deathFormControl" />
+        <input
+          class="coloramount"
+          matInput
+          formControlName="deathFormControl" />
       </mat-form-field>
 
       <mat-form-field class="col-md-3" appearance="fill">

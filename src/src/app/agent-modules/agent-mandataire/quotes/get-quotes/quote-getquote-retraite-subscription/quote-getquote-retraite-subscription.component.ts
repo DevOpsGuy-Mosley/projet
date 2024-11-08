@@ -80,6 +80,7 @@ export class QuoteGetquoteRetraiteSubscriptionComponent
   retageValidated = true;
   subscpnstatus = false;
   isSubmitedLoading = false;
+  currentDate = new Date();
 
   @Output()
   RetAgeValidation: EventEmitter<boolean> = new EventEmitter<boolean>();

@@ -164,6 +164,7 @@ export class QuoteMngquoteViewMotorComponent implements OnInit {
       .pipe(take(3), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
           this.viewMotorcycleQuoteResp = data;
           const { inputsMotorcycle } =
             this.viewMotorcycleQuoteResp.saveMotorcycleQutationIbj;

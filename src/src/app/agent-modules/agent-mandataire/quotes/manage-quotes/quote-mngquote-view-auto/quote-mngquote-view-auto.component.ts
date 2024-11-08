@@ -202,6 +202,7 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
       .pipe(take(3), takeUntil(this.unsubscribe))
       .subscribe({
         next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
           this.viewAutoQuoteResp = data;
           if (this.viewAutoQuoteResp.apistatus) {
             this.inptsMotor = this.viewAutoQuoteResp.inputsMotor;

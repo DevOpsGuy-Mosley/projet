@@ -36,7 +36,7 @@
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <label class="label-content">
-            {{ inptsMotor.profession.toLocaleLowerCase() | translate }}
+            {{ inptsMotor?.profession?.toLocaleLowerCase() | translate }}
           </label>
         </div>
       </div>
@@ -47,7 +47,7 @@
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <label class="label-content">
-            {{ inptsMotor.effectiveDate }}
+            {{ inptsMotor?.effectiveDate }}
           </label>
         </div>
       </div>
@@ -58,7 +58,7 @@
         </div>
         <div class="row m-0 flex-fill" style="background-color: transparent">
           <label class="label-content">
-            {{ inptsMotor.periodicity.toString() | translate }}
+            {{ inptsMotor?.periodicity?.toString() | translate }}
           </label>
         </div>
       </div>
