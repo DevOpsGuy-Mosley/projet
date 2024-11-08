@@ -46,13 +46,15 @@
         <mat-expansion-panel class="mat-elevation-z0">
           <mat-expansion-panel-header class="mat-expansion-panel-header">
             <mat-panel-title class="mat-panel-title">
-              <img
-                src="assets/images/menu_cust_zone.svg"
-                style="margin-right: 15px" />
               <a
+                class="title-item"
                 [routerLink]="pathCustomeZone.root"
                 routerLinkActive="list-item-active"
                 class="list-item-title">
+                <img
+                  src="assets/images/menu_cust_zone.svg"
+                  style="margin-right: 15px" />
+
                 {{ "cust_zone" | translate }}
               </a>
             </mat-panel-title>
@@ -78,13 +80,14 @@
         <mat-expansion-panel class="mat-elevation-z0">
           <mat-expansion-panel-header class="mat-expansion-panel-header">
             <mat-panel-title class="mat-panel-title">
-              <img
-                src="assets/images/menu_products.svg"
-                style="margin-right: 15px" />
               <a
+                class="title-item"
                 [routerLink]="pathProduct.brochureware"
                 routerLinkActive="list-item-active"
                 class="list-item-title">
+                <img
+                  src="assets/images/menu_products.svg"
+                  style="margin-right: 15px" />
                 {{ "prdt" | translate }}
               </a>
             </mat-panel-title>
@@ -110,12 +113,14 @@
         <mat-expansion-panel class="mat-elevation-z0">
           <mat-expansion-panel-header class="mat-expansion-panel-header">
             <mat-panel-title class="mat-panel-title">
-              <img
-                src="assets/images/menu_quotes.svg"
-                style="margin-right: 15px" />
               <a
                 [routerLink]="pathQuote.root"
-                routerLinkActive="list-item-active">
+                routerLinkActive="list-item-active"
+                class="title-item">
+                <img
+                  src="assets/images/menu_quotes.svg"
+                  style="margin-right: 15px" />
+
                 {{ "quots" | translate }}
               </a>
             </mat-panel-title>
@@ -150,12 +155,13 @@
         <mat-expansion-panel class="mat-elevation-z0">
           <mat-expansion-panel-header class="mat-expansion-panel-header">
             <mat-panel-title class="mat-panel-title">
-              <img
-                src="assets/images/menu_policies.svg"
-                style="margin-right: 15px" />
               <a
                 [routerLink]="pathPolicies.root"
-                routerLinkActive="list-item-active">
+                routerLinkActive="list-item-active"
+                class="title-item">
+                <img
+                  src="assets/images/menu_policies.svg"
+                  style="margin-right: 15px" />
                 {{ "policies" | translate }}
               </a>
             </mat-panel-title>
@@ -170,6 +176,7 @@
           </a>
 
           <a
+            class="submenu-item"
             (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathPolicies.generateDocuments"
@@ -178,24 +185,6 @@
             {{ "gen_doc" | translate }}
           </a>
         </mat-expansion-panel>
-        <!-- <mat-expansion-panel class="mat-elevation-z0">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
-              <img
-                src="assets/images/menu_admin.svg"
-                style="margin-right: 15px" />
-              {{ "admin" | translate }}
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-          <a mat-list-item routerLinkActive="list-item-active" class="inactive">
-            {{ "admin" | translate }}
-            <mat-chip
-              style="border-radius: 20px; font-size: 0.7em; padding: 0.3em"
-              color="primary"
-              >Pas Disponible</mat-chip
-            >
-          </a>
-        </mat-expansion-panel> -->
         <!-- FAQ-->
         <mat-panel-title class="only-mat-panel-title">
           <a
@@ -211,17 +200,6 @@
             {{ "faq" | translate }}
           </a>
         </mat-panel-title>
-        <!-- <mat-expansion-panel class="mat-elevation-z0">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
-              <img src="assets/images/menu_faq.svg" style="margin-right: 15px;">
-              {{'faq' | translate}}
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-          <a mat-list-item routerLink="/FAQ" routerLinkActive="list-item-active">
-            {{'faq' | translate}}
-          </a>
-        </mat-expansion-panel> -->
       </mat-accordion>
     </div>
     <div class="chatchap-container" *ngIf="isChapChapCustomer">
@@ -229,12 +207,13 @@
         <mat-expansion-panel class="mat-elevation-z0">
           <mat-expansion-panel-header class="mat-expansion-panel-header">
             <mat-panel-title class="mat-panel-title">
-              <img
-                src="assets\images\menu_payment.svg"
-                style="margin-right: 15px" />
               <a
                 [routerLink]="pathChapChap.root"
-                routerLinkActive="list-item-active">
+                routerLinkActive="list-item-active"
+                class="title-item">
+                <img
+                  src="assets\images\menu_payment.svg"
+                  style="margin-right: 15px" />
                 {{ "Souscriptions_chap_chap" | translate }}
               </a>
             </mat-panel-title>
