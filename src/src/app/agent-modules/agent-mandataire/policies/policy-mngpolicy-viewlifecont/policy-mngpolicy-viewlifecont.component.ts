@@ -160,10 +160,10 @@ export class PolicyMngpolicyViewlifecontComponent implements OnChanges {
       contractnumFormControl:
         this.profilePolicyResp?.lifePolicies?.contractNumber,
       productnameFormControl:
-        this.profilePolicyResp?.lifePolicies?.plan.productModel.label,
+        this.profilePolicyResp?.lifePolicies?.plan?.productModel?.label,
       statusFormControl:
         this.profilePolicyResp?.lifePolicies?.policyStatus.label,
-      optsubFormControl: this.profilePolicyResp?.lifePolicies?.option.label,
+      optsubFormControl: this.profilePolicyResp?.lifePolicies?.option?.label,
       // deathcapFormControl: this.profilePolicyResp?.lifePolicies?.guaranteedCapital,
       annualpremiumFormControl:
         this.profilePolicyResp?.lifePolicies?.annualPremium.toString(),
