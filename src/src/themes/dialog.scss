@@ -4,7 +4,7 @@
     min-width: 45% !important;
     max-height: 100%;
     min-height: 50%;
-
+    overflow-y: auto;
     @media (max-width: 960px) {
       font-size: medium !important;
       max-width: 95vw !important;
