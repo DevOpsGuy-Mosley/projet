@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.22.12](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.22.11...v1.22.12) (2024-11-11)
+
+
+### Bug Fixes
+
+* **leads:** fixing z-index on lead button ([5377ab8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5377ab83b23e36ca50f58721639a6795d2729f79))
+
 ### [1.22.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.40...v1.22.11) (2024-11-11)
 
 ### [1.21.40](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.21.39...v1.21.40) (2024-11-11)
