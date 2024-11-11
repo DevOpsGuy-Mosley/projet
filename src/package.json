@@ -1,6 +1,6 @@
 {
   "name": "diapazon-agentportal",
-  "version": "1.21.36",
+  "version": "1.21.37",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --proxy-config src/proxy.conf.json",
