@@ -80,7 +80,10 @@ export class AgentpoliciesServiceService {
         ProfilePolicyReq,
         ProfilePolicyResp
       >(`${this.agentEndpoint}/GetCustomerPolicy`, value)
-      .pipe(map((responses) => responses));
+      .pipe(
+        map((responses) => responses),
+        shareReplay(),
+      );
   }
 
   AgentDashboardDetails(params: AgentDashBoardReq) {
