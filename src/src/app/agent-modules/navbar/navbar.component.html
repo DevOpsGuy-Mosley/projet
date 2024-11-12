@@ -15,7 +15,7 @@
             [routerLink]="pathLead.root"
             routerLinkActive="list-item-active"
             hideToggle
-            class="inactive">
+            class="list-item-title">
             <img
               src="assets\images\leads.svg"
               style="margin-right: 14px; margin-left: 0.5em" />
@@ -51,7 +51,8 @@
                 style="margin-right: 15px" />
               <a
                 [routerLink]="pathCustomeZone.root"
-                routerLinkActive="list-item-active">
+                routerLinkActive="list-item-active"
+                class="list-item-title">
                 {{ "cust_zone" | translate }}
               </a>
             </mat-panel-title>
@@ -61,7 +62,7 @@
             mat-list-item
             [routerLink]="pathCustomeZone.list"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "search_cust" | translate }}
           </a>
           <a
@@ -69,7 +70,7 @@
             mat-list-item
             [routerLink]="pathCustomeZone.queries"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "queries" | translate }}
           </a>
         </mat-expansion-panel>
@@ -83,7 +84,7 @@
               <a
                 [routerLink]="pathProduct.brochureware"
                 routerLinkActive="list-item-active"
-                class="inactive">
+                class="list-item-title">
                 {{ "prdt" | translate }}
               </a>
             </mat-panel-title>
@@ -93,7 +94,7 @@
             mat-list-item
             [routerLink]="pathProduct.brochureware"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "brochure" | translate }}
           </a>
           <a
@@ -101,7 +102,7 @@
             mat-list-item
             [routerLink]="pathProduct.productBenefits"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "benefts" | translate }}
           </a>
         </mat-expansion-panel>
@@ -114,8 +115,7 @@
                 style="margin-right: 15px" />
               <a
                 [routerLink]="pathQuote.root"
-                routerLinkActive="list-item-active"
-                class="inactive">
+                routerLinkActive="list-item-active">
                 {{ "quots" | translate }}
               </a>
             </mat-panel-title>
@@ -125,7 +125,7 @@
             mat-list-item
             [routerLink]="pathQuote.getQuote"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "get_quot" | translate }}
           </a>
           <a
@@ -133,7 +133,7 @@
             mat-list-item
             [routerLink]="pathQuote.manageQuotes"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "mnge_quot" | translate }}
           </a>
           <a
@@ -141,7 +141,7 @@
             mat-list-item
             [routerLink]="pathChapChap.realise"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "Souscriptions_chap_chap" | translate }}
           </a>
         </mat-expansion-panel>
@@ -155,8 +155,7 @@
                 style="margin-right: 15px" />
               <a
                 [routerLink]="pathPolicies.root"
-                routerLinkActive="list-item-active"
-                class="inactive">
+                routerLinkActive="list-item-active">
                 {{ "policies" | translate }}
               </a>
             </mat-panel-title>
@@ -166,7 +165,7 @@
             mat-list-item
             [routerLink]="pathPolicies.managePolicies"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "mng_policies" | translate }}
           </a>
 
@@ -174,7 +173,8 @@
             (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathPolicies.generateDocuments"
-            routerLinkActive="list-item-active">
+            routerLinkActive="list-item-active"
+            class="list-item-child">
             {{ "gen_doc" | translate }}
           </a>
         </mat-expansion-panel>
@@ -204,7 +204,7 @@
             [routerLink]="pathFAQ.root"
             routerLinkActive="list-item-active"
             hideToggle
-            class="inactive">
+            class="list-item-child">
             <img src="assets/images/menu_faq.svg" style="margin-right: 15px" />
             {{ "faq" | translate }}
           </a>
@@ -232,8 +232,7 @@
                 style="margin-right: 15px" />
               <a
                 [routerLink]="pathChapChap.root"
-                routerLinkActive="list-item-active"
-                class="inactive">
+                routerLinkActive="list-item-active">
                 {{ "Souscriptions_chap_chap" | translate }}
               </a>
             </mat-panel-title>
@@ -243,7 +242,7 @@
             mat-list-item
             [routerLink]="pathChapChap.realise"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "chap_chap_create_souscription" | translate }}
           </a>
           <a
@@ -251,7 +250,7 @@
             mat-list-item
             [routerLink]="pathChapChap.contracts"
             routerLinkActive="list-item-active"
-            class="inactive">
+            class="list-item-child">
             {{ "ChapChapContracts" | translate }}
           </a>
         </mat-expansion-panel>
