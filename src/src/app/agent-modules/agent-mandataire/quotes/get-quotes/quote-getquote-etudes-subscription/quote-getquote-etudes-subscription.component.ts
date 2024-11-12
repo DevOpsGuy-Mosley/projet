@@ -48,6 +48,7 @@ export class QuoteGetquoteEtudesSubscriptionComponent
   dobcustomer = false;
 
   minDate: Date = new Date();
+  currentDate = new Date();
   maxDate: Date = new Date();
   maxDate1: Date = new Date();
 

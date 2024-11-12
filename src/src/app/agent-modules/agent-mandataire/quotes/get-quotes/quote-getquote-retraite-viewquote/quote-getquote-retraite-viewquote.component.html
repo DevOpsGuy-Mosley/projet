@@ -26,7 +26,7 @@
         formGroupName="retraiteViewQuoteForms">
         <mat-label class="color">{{ "curnt_contbn" | translate }}</mat-label>
         <input
-          class="color"
+          class="coloramount"
           readonly
           matInput
           formControlName="currentcontrbnFormControl" />
@@ -38,7 +38,10 @@
         readonly
         formGroupName="retraiteViewQuoteForms">
         <mat-label class="color">{{ "new_contbn" | translate }}</mat-label>
-        <input class="color" matInput formControlName="newcontrbnFormControl" />
+        <input
+          class="coloramount"
+          matInput
+          formControlName="newcontrbnFormControl" />
       </mat-form-field>
 
       <mat-form-field
@@ -79,7 +82,7 @@
         formGroupName="retraiteViewQuoteForms">
         <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
         <input
-          class="color"
+          class="coloramount"
           readonly
           matInput
           formControlName="withcurrentcontrbnFormControl" />
@@ -91,7 +94,7 @@
         formGroupName="retraiteViewQuoteForms">
         <mat-label class="color">{{ "with_new" | translate }}</mat-label>
         <input
-          class="color"
+          class="coloramount"
           readonly
           matInput
           formControlName="withnewcontrbnFormControl" />
@@ -135,7 +138,7 @@
           formGroupName="retraiteViewQuoteForms">
           <mat-label class="color">{{ "with_curent" | translate }}</mat-label>
           <input
-            class="color"
+            class="coloramount"
             readonly
             matInput
             formControlName="withcurrentcontrbn2FormControl" />
@@ -147,7 +150,7 @@
           formGroupName="retraiteViewQuoteForms">
           <mat-label class="color">{{ "with_new" | translate }}</mat-label>
           <input
-            class="color"
+            class="coloramount"
             matInput
             readonly
             formControlName="withnewcontrbn2FormControl" />

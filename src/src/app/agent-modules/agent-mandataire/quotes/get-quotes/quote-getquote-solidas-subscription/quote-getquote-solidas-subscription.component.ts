@@ -52,6 +52,8 @@ export class QuoteGetquoteSolidasSubscriptionComponent
   maxDate1: Date = new Date();
   minDate: Date;
   maxDate: Date;
+  currneDate = new Date();
+
   contributionvalue: number;
   lifeQuoteCalcinputsobj: LifeQuoteCalcinputs = {
     gender: 0,
