@@ -87,6 +87,31 @@ input::-webkit-inner-spin-button {
   background: transparent;
 }
 
+.mat-expansion-panel-header-title,
+.mat-expansion-panel-header-description {
+  background-color: transparent;
+  font-family: "AllianzNeo-Light";
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.mat-accordion {
+  .mat-expansion-panel {
+    background-color: transparent;
+    .mat-expansion-panel-header {
+      .question {
+        font-family: "AllianzNeo-Light";
+        font-weight: 600;
+      }
+    }
+
+    .label {
+      font-size: 16px;
+      font-family: "AllianzNeo-Light";
+    }
+  }
+}
+
 .mdc-text-field--filled:not(.mdc-text-field--disabled) {
   background-color: transparent !important;
   font-family: "AllianzNeo-Light";
