@@ -152,6 +152,7 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   productcode: string;
   productCodeToNumber: number;
   tempfiles: Files;
+  maxDate = new Date();
 
   constructor(
     private quoteBuyService: QuoteBuyServiceService,

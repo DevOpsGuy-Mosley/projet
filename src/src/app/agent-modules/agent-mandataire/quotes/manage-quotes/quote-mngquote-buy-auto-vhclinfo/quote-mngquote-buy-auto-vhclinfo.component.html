@@ -84,9 +84,9 @@
         <mat-option
           class="list_style"
           value="Declaration of Honour"
-          (click)="btnDeclaration()"
-          >{{ "dclrn_honr" | translate }}</mat-option
-        >
+          (click)="btnDeclaration()">
+          {{ "dclrn_honr" | translate }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
 
@@ -97,7 +97,7 @@
       <mat-label>{{ "upld_crfct" | translate }}</mat-label>
       <mat-toolbar>
         <input matInput [value]="this.filename" readonly name="File" />
-        <img src="assets/images/upload.svg" />
+        <img src="assets/images/upload.svg" alt="upload" />
       </mat-toolbar>
       <input
         type="file"

@@ -59,6 +59,7 @@
           (keydown)="(false)"
           autocomplete="off"
           [matDatepicker]="pickerdob"
+          [max]="maxDate"
           formControlName="txtDateofobtainingyes" />
 
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
@@ -231,13 +232,13 @@
       <mat-label>{{ "upld_gry_crd" | translate }}</mat-label>
       <mat-toolbar>
         <input matInput [value]="this.filename" readonly name="File" />
-        <img src="assets/images/upload.svg" />
+        <img src="assets/images/upload.svg" alt="upload" />
       </mat-toolbar>
       <input
         type="file"
         accept=".jng, .jpeg, .jpg, .pdf"
         #uploadControl
-        id="fileControlInput"
+        class="fileControlInput"
         (change)="inpfileGreycard($event)" />
     </mat-form-field>
   </div>

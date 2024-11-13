@@ -109,14 +109,14 @@
       <mat-label>{{ "iddocumentNameRecto" | translate }}</mat-label>
       <mat-toolbar>
         <input matInput readonly name="File" [value]="iddocRectofilename" />
-        <img src="assets/images/upload.svg" />
+        <img src="assets/images/upload.svg" alt="upload" />
       </mat-toolbar>
 
       <input
         type="file"
         accept=".jng, .jpeg, .jpg, .pdf"
         #uploadRectoControl
-        id="fileControlInput"
+        class="fileControlInput"
         (change)="onChange($event, 'recto')" />
     </mat-form-field>
 
@@ -124,14 +124,13 @@
       <mat-label>{{ "iddocumentNameVerso" | translate }}</mat-label>
       <mat-toolbar>
         <input [value]="iddocVersofilename" matInput readonly name="File" />
-        <img src="assets/images/upload.svg" />
+        <img src="assets/images/upload.svg" alt="upload" />
       </mat-toolbar>
       <input
         type="file"
         accept=".jng, .jpeg, .jpg, .pdf"
         #uploadVersoControl
         class="fileControlInput"
-        id="fileControlInput"
         (change)="onChange($event, 'verso')" />
     </mat-form-field>
   </div>

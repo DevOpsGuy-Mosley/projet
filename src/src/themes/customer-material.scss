@@ -264,4 +264,15 @@ input::-webkit-inner-spin-button {
 .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-floating-label {
   top: 20px !important;
   font-size: 14px !important;
+  .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined)
+    .mat-mdc-form-field-infix {
+    padding-top: 40px !important;
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
+  .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-floating-label--float-above {
+    font-family: "AllianzNeo-Light" !important;
+    font-size: 15px !important;
+  }
 }

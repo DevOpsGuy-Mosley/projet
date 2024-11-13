@@ -1325,7 +1325,7 @@
   "time_remaining": "Il vous reste",
 
   "numero_payment_valid_warning": "Vous ne pouvez pas faire de paiement Chap-Chap. Car votre compte n'est pas associé à un numméro de paiement commision valide",
-  "numero_payment_valid_warning_title01": "Attention, ce paiement chap-chap sera impossible. Car il semble que votre numéro de téléphone n'est pas lié a un compte de rétrocommission.",
+  "numero_payment_valid_warning_title01": "Attention, ce paiement chap-chap sera impossible. Car il semble que votre numéro de téléphone n'est pas lié à un compte de rétrocommission.",
   "numero_payment_valid_warning_title02": "Car il semble que votre numéro de téléphone n'est pas lié a un compte de rétrocommission.",
   "numero_payment_valid_warning_infos": "Veuillez contacter SanlamAllianz pour la mise à jour de votre compte  aux cordonnés suivantes.",
   "numero_payment_valid_warning03": "Veuillez nous contacter au numéro et adresse ci-dessous:",
