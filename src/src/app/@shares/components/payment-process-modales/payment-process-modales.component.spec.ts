@@ -19,33 +19,71 @@ import {
 } from "@angular/material/dialog";
 import { TranslateModule } from "@ngx-translate/core";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { RouterTestingModule } from "@angular/router/testing";
 import { DatePipe } from "@angular/common";
+
+const fakeStartPaymentResp = {
+  purchaseinfo: "",
+  code: 0,
+  message: "QR en attente de SCAN",
+  url: "https://pay.wave.com/c/cos-1ssr6yfk020wy?a=100&c=XOF&m=Allianz%20C%C3%B4te%20d%E2%80%99Ivoire%20Assurances",
+  transactionID: "WSP8177241113Y115609",
+  paiementID: "",
+  mobile: "0556890013",
+  orderId: "250.638670957503108696",
+  amount: "100",
+  provider: "",
+  timestampp: "",
+  status: "",
+  montant: "",
+  contact: "",
+  token: "",
+  reference: "",
+  operator: "WaveCI",
+};
+
+const fakeCheckPaymentStatusRes = {
+  code: 0,
+  message: "SUCCESS PAYMENT",
+  montant: "100",
+  amount: "100",
+  orderId: "250.638670957503108696",
+  transactionID: "WSP8177241113Y115609",
+  paiementID: "THAILFKNKND7T4PXJ",
+  mobile: "0556890013",
+  date: "2024-11-13 11:56:09",
+  operator: "WaveCI",
+};
 
 describe("PaymentProcessModalesComponent", () => {
   let component: PaymentProcessModalesComponent;
   let fixture: ComponentFixture<PaymentProcessModalesComponent>;
   let quoteBuyService: jasmine.SpyObj<QuoteBuyServiceService>;
-
+  let fakeQuoteBuyServiceService: QuoteBuyServiceService;
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
-    const quoteBuyServiceSpy = jasmine.createSpyObj("QuoteBuyServiceService", [
-      "startMobilePayment",
-      "getCheckPaymentStatus",
-    ]);
+    fakeQuoteBuyServiceService = jasmine.createSpyObj(
+      "QuoteBuyServiceService",
+      {
+        startMobilePayment: of(fakeStartPaymentResp),
+        getCheckPaymentStatus: of(fakeCheckPaymentStatusRes),
+      },
+    );
+
     await TestBed.configureTestingModule({
       declarations: [PaymentProcessModalesComponent],
       providers: [
         DatePipe,
-        { provide: QuoteBuyServiceService, useValue: quoteBuyServiceSpy },
+        {
+          provide: QuoteBuyServiceService,
+          useValue: fakeQuoteBuyServiceService,
+        },
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
 
       imports: [
         BrowserAnimationsModule,
-        RouterTestingModule,
         MatDialogModule,
         TranslateModule.forRoot(),
       ],
