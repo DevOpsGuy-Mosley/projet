@@ -299,7 +299,7 @@
     <hr class="accordion" />
 
     <div class="row m-0 flex-fill labelone">
-      <label>{{ "ur_sign" | translate }}</label>
+      <p>{{ "ur_sign" | translate }}</p>
     </div>
 
     <div class="row m-0 flex-fill">
@@ -354,7 +354,7 @@
           <mat-label for="uploadSgn"> {{ "upload_sgn" | translate }}</mat-label>
           <mat-toolbar>
             <input matInput [value]="this.signfilename" readonly name="File" />
-            <img src="assets/images/upload.svg" />
+            <img src="assets/images/upload.svg" alt="upload" />
           </mat-toolbar>
           <input
             type="file"

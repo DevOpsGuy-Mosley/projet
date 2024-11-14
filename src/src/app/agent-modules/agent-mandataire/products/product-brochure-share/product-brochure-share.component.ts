@@ -37,10 +37,10 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
   loading = false;
 
   constructor(
-    private formBuilder: FormBuilder,
-    private brochureShareServiceService: BrochureShareServiceService,
+    private readonly formBuilder: FormBuilder,
+    private readonly brochureShareServiceService: BrochureShareServiceService,
     public dialogRef: MatDialogRef<unknown>,
-    private messageService: MessageService,
+    private readonly messageService: MessageService,
   ) {
     this.handleForms();
   }
@@ -51,7 +51,7 @@ export class ProductBrochureShareComponent implements OnInit, OnDestroy {
     this.shareitem = this.productShare?.productName;
   }
 
-  showTopCenter(severity = "info", summary: string, detail: string) {
+  showTopCenter(severity: string, summary: string, detail: string) {
     this.messageService.add({
       key: "tc",
       severity: severity,

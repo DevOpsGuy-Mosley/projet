@@ -118,7 +118,6 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     item: QueriesDetails;
     field: string;
   }) {
-    console.log("customerDetailsSelected", customerDetailsSelected);
     if (customerDetailsSelected.field === "view") {
       this.viewQuery(customerDetailsSelected.item.requestID);
     }

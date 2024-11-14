@@ -23,7 +23,7 @@
     "target": "ES2022",
     "module": "es2020",
     "lib": ["es2020", "dom"],
-    "types": ["node", "jasmine", "@types/body-parser"],
+    "types": ["node", "jasmine"],
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,

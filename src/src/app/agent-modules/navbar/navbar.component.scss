@@ -31,7 +31,7 @@
               margin-bottom: 4px;
               border-radius: 5px;
               font-weight: 400;
-              font-family: "AllianzNeo-Light";
+              font-family: "AllianzNeo-Light", sans-serif;
 
               a {
                 font-size: 16px;
@@ -48,14 +48,14 @@
             position: relative;
             left: 2em;
             font-weight: 400 !important;
-            font-family: "AllianzNeo-Light" !important;
+            font-family: "AllianzNeo-Light", sans-serif !important;
           }
         }
 
         .only-mat-panel-title {
           border-radius: 5px;
           font-weight: 600 !important;
-          font-family: "AllianzNeo-Light" !important;
+          font-family: "AllianzNeo-Light", sans-serif !important;
           .list-item-title {
             font-size: 16px;
             color: #ffffff !important;

@@ -1,32 +1,35 @@
-.header {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700 !important;
-  font-size: 15px;
-}
+.fg-view-query {
+  font-family: "AllianzNeo-Light", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  .row {
+    .header {
+      font-family: "AllianzNeo-Light", sans-serif;
+      font-weight: 700 !important;
+      font-size: 15px;
+    }
 
-.subheader {
-  margin-top: 1em;
-  font-family: "AllianzNeo-Light";
-  font-weight: 600 !important;
-  font-size: 13px;
-}
-.color {
-  color: #000000;
-}
-.label_1 {
-  color: #000000;
-  background-color: transparent;
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  margin-top: 0.5em;
-  font-size: 13px;
-}
+    mat-form-field {
+      .color {
+        color: #000000;
+      }
+    }
 
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
-}
-.searchBtn {
-  margin-top: 5px;
+    .header-item {
+      background-color: transparent;
+      font-family: "AllianzNeo-Blod", sans-serif;
+      font-weight: 700;
+      margin-top: 0.5em;
+      font-size: 16px;
+    }
+
+    .label {
+      background-color: transparent;
+      font-family: "AllianzNeo-Light", sans-serif;
+      line-height: 2.5em;
+      font-weight: 700;
+      margin-top: 0.5em;
+      font-size: 15px;
+    }
+  }
 }

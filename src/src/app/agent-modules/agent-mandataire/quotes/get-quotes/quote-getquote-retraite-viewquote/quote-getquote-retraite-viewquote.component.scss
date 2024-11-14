@@ -9,7 +9,7 @@
         margin-bottom: 1em;
         font-weight: 700;
         font-size: 24px;
-        font-family: "AllianzNeo-Bold";
+        font-family: "AllianzNeo-Bold", sans-serif;
         color: #417505 !important;
       }
     }
@@ -19,7 +19,7 @@
       margin-bottom: 1em;
       font-weight: 700;
       font-size: 14px;
-      font-family: "AllianzNeo-Bold";
+      font-family: "AllianzNeo-Bold", sans-serif;
       color: #000000;
     }
 
@@ -49,7 +49,7 @@
   ::ng-deep {
     .mat-form-field .mat-form-field-flex {
       background-color: transparent;
-      font-family: "AllianzNeo-Light";
+      font-family: "AllianzNeo-Light", sans-serif;
       font-weight: 700;
       margin-top: 0.5em;
       font-size: 13px;

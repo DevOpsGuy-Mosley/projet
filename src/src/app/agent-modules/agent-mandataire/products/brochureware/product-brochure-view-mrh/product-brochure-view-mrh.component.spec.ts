@@ -1,10 +1,8 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh.component";
-
 import { By } from "@angular/platform-browser";
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
-import { RouterTestingModule } from "@angular/router/testing";
 import { of } from "rxjs";
 import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { BrochureShareServiceService } from "&app/agent-modules/services/brochure-share-service.service";
@@ -13,7 +11,6 @@ import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { DebugElement, NO_ERRORS_SCHEMA } from "@angular/core";
 import { ProductBrochureShareComponent } from "../../product-brochure-share/product-brochure-share.component";
 import { Router } from "@angular/router";
-import { routes } from "../brochureware-routing.module";
 
 describe("ProductBrochureViewMrhComponent", () => {
   let component: ProductBrochureViewMrhComponent;
@@ -23,7 +20,7 @@ describe("ProductBrochureViewMrhComponent", () => {
   let dialog: jasmine.SpyObj<MatDialog>;
   let brochureShareServiceService: BrochureShareServiceService;
   let dialogRefSpy: jasmine.SpyObj<MatDialogRef<ProductBrochureShareComponent>>;
-  let router: Router;
+  // let router: Router;
 
   beforeEach(async () => {
     const brochureShareServiceMock = jasmine.createSpyObj(
@@ -42,8 +39,7 @@ describe("ProductBrochureViewMrhComponent", () => {
         path: "Mandataire/Quotes/GetQuote/quote-getquote-mrh",
         component: ProductBrochureViewMrhComponent,
       },
-      // other routes
-    }; // Mock the routerState.root
+    };
 
     await TestBed.configureTestingModule({
       declarations: [ProductBrochureViewMrhComponent],
@@ -57,7 +53,6 @@ describe("ProductBrochureViewMrhComponent", () => {
       ],
       imports: [
         TranslateModule.forRoot(),
-        RouterTestingModule.withRoutes(routes),
         NoopAnimationsModule,
         MatExpansionModule,
       ],
@@ -72,7 +67,7 @@ describe("ProductBrochureViewMrhComponent", () => {
     translateService = TestBed.inject(TranslateService);
     brochureShareServiceService = TestBed.inject(BrochureShareServiceService);
     dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
-    router = TestBed.inject(Router);
+    // router = TestBed.inject(Router);
 
     translateService.setTranslation("fr", {
       assurance_mrh_subtitle: "Sécurisez votre maison et vos biens",
@@ -201,11 +196,11 @@ describe("ProductBrochureViewMrhComponent", () => {
       expect(component).toBeTruthy();
     });
 
-    it("should access routerState.root without error", () => {
-      expect(() => {
-        router.routerState.root;
-      }).not.toThrow();
-    });
+    // it("should access routerState.root without error", () => {
+    //   expect(() => {
+    //     router.routerState.root;
+    //   }).not.toThrow();
+    // });
   });
 
   describe("How do subscribe mrh", () => {

@@ -55,9 +55,9 @@ export class CstmzoneCstmqueriesViewComponent implements OnInit {
   FGviewQuery: FormGroup;
 
   constructor(
-    private formBuilder: FormBuilder,
+    private readonly formBuilder: FormBuilder,
     public dialogRef: MatDialogRef<unknown>,
-    private queryServiceService: QueryServiceService,
+    private readonly queryServiceService: QueryServiceService,
   ) {}
 
   ngOnInit(): void {
