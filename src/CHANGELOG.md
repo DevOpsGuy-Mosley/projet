@@ -2,6 +2,41 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.23.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.22.12...v1.23.0) (2024-11-14)
+
+
+### Features
+
+* **mrh-brochure:** mrh brochure view implementation ([7ebbb88](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7ebbb8875d494c3ad013d73aad5e41e572a9aa3c))
+* **mrh-brochure:** mrh brochure view implementation ([0b5e60a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0b5e60a2de0a8d6328ba065100e05b17369a63ab))
+* **mrh-subscription:** insure information implementation ([529b771](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/529b771524ba69df8942753fd0da4eb293391be6))
+* **mrh-subscription:** mhr subscription implementation ([036fe08](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/036fe0802425e5a3713314974ce52e1c09a1913a))
+* **mrh-subscription:** mrh main insured questionaire forms ([5ec8f7c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5ec8f7ca312adf39a03d0bb5ec075e02c7fe6fec))
+* **mrh-subscription:** mrh main insured questionaire forms ([f269f16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f269f16db107ae8bc5f1fc2c4924dbf35d96d789))
+* **mrh-subscription:** mrh payment forms implementation ([cb8ddc4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cb8ddc4bf7ae2cae007a3187e1ed9f775ddd2876))
+* **mrh-subscription:** payment subscription implementation ([ad66692](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ad6669238f94bbaa36d12fc7aad25b49ef2062ba))
+* **mrh-subscription:** subscription forms sommary ([7542f01](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7542f010330d3a73c43e963f7e6a8d0bd1fef93f))
+* **mrh:** mrh simulation forms implementation ([0dfbb51](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0dfbb51d50a09843b77cbe29b234ba6338883673))
+* **mrh:** mrh simulation forms implementation ([7e0b476](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7e0b47662ba63265c38fbcb8f1a3ec99db707bdf))
+* **mrh:** quote mrh card view implementation ([fba2395](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fba2395f320e0e1741db105455f4dffdbba2a3a7))
+* **product:** mrh brochure implementation ([191f363](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/191f363424e8110fdd3d80d702c4e1c18bb36c4b))
+* **product:** mrh brochure views  implementation ([d5330e1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d5330e11d1fc72ce7e0c3f5c6c906b1dfd9b28dd))
+* **quote-mrh:** added thousantds separator on forms ([86791de](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/86791de93965adb5a6dc3c048db187b4330c2d15))
+* **quote-mrh:** added thousantds separator on forms ([73b23cb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/73b23cb626ad9d148f4b83916df4442f8bcdb261))
+* **quote-mrh:** simulation views implementation ([e1dabfe](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e1dabfe9c52194b50b791b41ed5eb4fe4a7a6801))
+* **quote-mrh:** simulation views implementation ([f39237d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f39237d98fac868ece22f1e5a8f75f6366be7e2e))
+
+
+### Bug Fixes
+
+* **clean-code:** fixing slint warning ([4e47eea](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4e47eeadd2111110bf6615d6ff0797376e38ea87))
+* **config:** fixing slint  build errors ([fd27dfa](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fd27dfa5a39eb31d41d815ba3c64917c573cbded))
+* **config:** fixing slint  build errors ([75b9458](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/75b9458437d208b271e954ff57b9a04ac07bbace))
+* **payment:** fixing sucessfull payment redirection ([36603dd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/36603dd706c36c66bb2419a37ec4f5dc00f9c86c))
+* **pull-rebase:** fixing pull rebase anomalies ([85d0f00](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/85d0f00cd46425460d4154e44754aabed63ef45f))
+* **rebase:** fixing rebase anomalies ([0e0dd2f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0e0dd2f18fccc90d0891fb91dd28eeed1c90672e))
+* **test:** fixing testing errors ([8f3b58c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8f3b58c9371f75dff7e933a182dec399105827c0))
+
 ### [1.22.25](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.22.24...v1.22.25) (2024-11-14)
 
 ### [1.22.24](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.22.23...v1.22.24) (2024-11-13)
