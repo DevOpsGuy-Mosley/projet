@@ -12,30 +12,25 @@ export class PermissionsFactory {
   public static getInstance() {
     if (this.instance) {
       return this.instance;
-    } else {
-      const role = localStorage.getItem("role");
-      switch (role) {
-        case Role.SUPERUSER:
-          this.instance = new SuperuserPermission();
-          return this.instance;
-          break;
-        case Role.MANDATAIRE:
-          this.instance = new AdminPermission();
-          return this.instance;
-          break;
-        case Role.USER:
-          this.instance = new UserPermission();
-          return this.instance;
-          break;
-        case Role.UNKNOWN:
-          this.instance = new UnknownPermission();
-          return this.instance;
-          break;
-        default:
-          this.instance = new UnknownPermission();
-          return this.instance;
-          break;
-      }
     }
+
+    const role = localStorage.getItem("role");
+    switch (role) {
+      case Role.SUPERUSER:
+        this.instance = new SuperuserPermission();
+        break;
+      case Role.MANDATAIRE:
+        this.instance = new AdminPermission();
+        break;
+      case Role.USER:
+        this.instance = new UserPermission();
+        break;
+      case Role.UNKNOWN:
+      default:
+        this.instance = new UnknownPermission();
+        break;
+    }
+
+    return this.instance;
   }
 }
