@@ -19,8 +19,8 @@ export class ChapChapPaymentComponent implements OnInit {
   chapChapForms: FormGroup;
 
   constructor(
-    private translationService: TranslationService,
-    private fb: FormBuilder,
+    private readonly translationService: TranslationService,
+    private readonly fb: FormBuilder,
   ) {
     this.translationService.handleTranslation();
   }

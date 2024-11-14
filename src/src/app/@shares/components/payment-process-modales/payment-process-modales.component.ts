@@ -94,14 +94,14 @@ export class PaymentProcessModalesComponent implements OnInit {
   agentDetails: UserModule;
   dateToday: string;
   constructor(
-    private quoteBuyService: QuoteBuyServiceService,
+    private readonly quoteBuyService: QuoteBuyServiceService,
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
     @Inject(MAT_DIALOG_DATA)
     public data: PaymentProcessData,
-    private basicLoaderService: BasicLoaderService,
-    private userService: UserService,
-    private router: Router,
-    private datepipe: DatePipe,
+    private readonly basicLoaderService: BasicLoaderService,
+    private readonly userService: UserService,
+    private readonly router: Router,
+    private readonly datepipe: DatePipe,
   ) {}
 
   ngOnInit() {
@@ -152,8 +152,8 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   goBack() {
     this.onClose();
-    this.intervalSubscription.unsubscribe();
-    this.chapChapIntervalSubscription.unsubscribe();
+    this.intervalSubscription?.unsubscribe();
+    this.chapChapIntervalSubscription?.unsubscribe();
     this.handleInitialeTime();
     clearTimeout(this.timeoutId);
   }
@@ -267,7 +267,7 @@ export class PaymentProcessModalesComponent implements OnInit {
               this.getChapChapContratNumber.paymentRef = response.transactionID;
               this.getContratNumberLife();
               this.postStartCommitionMobilePayment(paymentData);
-              return;
+              return null;
             }
           },
           error: () => {
@@ -307,8 +307,10 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   isContractGeneratInProgress() {
     const isSecondCondition =
-      !this.isContractGenerated && this.isValeblePaymentStatus;
-    !this.isFileGenerationFailed && !this.isTimeout;
+      !this.isContractGenerated &&
+      this.isValeblePaymentStatus &&
+      !this.isFileGenerationFailed &&
+      !this.isTimeout;
     return isSecondCondition;
   }
 
@@ -412,7 +414,7 @@ export class PaymentProcessModalesComponent implements OnInit {
               this.isCheckChapChapPaymentStatusFailed = false;
               this.startCommitionMobilePaymentResp = response;
               this.chapChapIntervalSubscription.unsubscribe();
-              return;
+              return null;
             }
           },
           error: () => {

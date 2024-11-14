@@ -45,10 +45,10 @@ export class PaymentFormsContentComponent implements AfterViewInit {
 
   constructor(
     public formateNumbeService: FormateNumbeService,
-    private dialog: MatDialog,
-    private subscriptionService: SubscriptionService,
-    private userService: UserService,
-    private datepipe: DatePipe,
+    private readonly dialog: MatDialog,
+    private readonly subscriptionService: SubscriptionService,
+    private readonly userService: UserService,
+    private readonly datepipe: DatePipe,
   ) {}
 
   ngAfterViewInit(): void {

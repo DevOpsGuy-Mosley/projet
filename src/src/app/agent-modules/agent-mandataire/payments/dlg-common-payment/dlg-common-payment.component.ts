@@ -31,7 +31,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
   styleUrls: ["./dlg-common-payment.component.scss"],
 })
 export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
-  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+  private readonly unsubscribe: Subject<unknown> = new Subject<unknown>();
   emailAllianz = "saci-relationclient@sanlamallianz.com";
 
   defaultAmount = env.othersProductsAmountDev ?? "";
@@ -105,12 +105,12 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   timeoutIdPaymentDeadlines: NodeJS.Timeout;
 
   constructor(
-    private quoteBuyService: QuoteBuyServiceService,
-    private basicLoaderService: BasicLoaderService,
-    private fb: FormBuilder,
-    private router: Router,
+    private readonly quoteBuyService: QuoteBuyServiceService,
+    private readonly basicLoaderService: BasicLoaderService,
+    private readonly fb: FormBuilder,
+    private readonly router: Router,
     public dialogRef: MatDialogRef<DlgCommonPaymentComponent>,
-    private sanitizer: DomSanitizer,
+    private readonly sanitizer: DomSanitizer,
     @Inject(MAT_DIALOG_DATA)
     public getSycapaycontent: { data: any },
     public formateNumbeService: FormateNumbeService,
@@ -136,14 +136,15 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   handleInitialeForm() {
     this.paymentMethodType = this.sycapayPaymentValueFrmForms.paymentMethodType;
-
+    const membershipfee = Number(
+      this.sycapayPaymentValueFrmForms.membershipFee,
+    );
     this.sycapaymentForms.patchValue({
       telephone: this.sycapayPaymentValueFrmForms.telephone,
       amount: this.getCurrentPaymentAmount(),
       montant: this.sycapayPaymentValueFrmForms.montant,
       productname: this.sycapayPaymentValueFrmForms.productname ?? "",
-      membershipfee:
-        Number(this.sycapayPaymentValueFrmForms.membershipFee) ?? 0,
+      membershipfee: membershipfee ?? 0,
     });
   }
 
@@ -301,7 +302,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
               this.intervalSubscription.unsubscribe();
               this.isPaymentFailed = false;
               this.getContratNumberLife();
-              return;
+              return null;
             }
           },
           error: () => {
