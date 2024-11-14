@@ -440,7 +440,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   }
 
   onGenerationSuccess() {
-    this.goBack();
     this.router.navigate([PATH_CHAP_CHAP.contracts]);
+    this.goBack();
   }
 }
