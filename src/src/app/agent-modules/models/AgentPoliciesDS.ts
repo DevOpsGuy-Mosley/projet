@@ -414,6 +414,12 @@ export enum PolicyStatusEnum {
   UNDERWRITTEN = "CONTRAT UNDERWRITTEN",
 }
 
+export enum MaxAge {
+  Life = 60,
+  auto = 60,
+  moto = 60,
+}
+
 export interface PolicyDetailsToTableData {
   id: number;
   contractNumber: string;

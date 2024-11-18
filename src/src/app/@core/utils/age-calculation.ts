@@ -16,3 +16,17 @@ export function actualAgeCalculation(dateSelected: Date) {
 
   return actualAge;
 }
+
+export function contractDurationCalculation(
+  birthOfDate: Date,
+  maxAge: number,
+): number | undefined {
+  const isDate = birthOfDate instanceof Date;
+  if (isDate) {
+    const age = actualAgeCalculation(birthOfDate);
+    const duration = maxAge - age;
+    return duration;
+  }
+
+  return undefined;
+}
