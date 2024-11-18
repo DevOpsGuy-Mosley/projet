@@ -417,7 +417,6 @@ describe("MrhSubscriptionFormsSummaryComponent", () => {
 
   it("should render clear button", () => {
     const clearButton = fixture.debugElement.query(By.css("#btn-clear"));
-    // const clearButton = fixture.debugElement.query(By.css('#btn-clear')).nativeElement;
     expect(clearButton.nativeElement.textContent.trim()).toBe("Reprendre");
     expect(clearButton).toBeTruthy();
   });

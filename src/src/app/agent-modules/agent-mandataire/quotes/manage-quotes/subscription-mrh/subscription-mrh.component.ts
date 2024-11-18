@@ -11,7 +11,6 @@ import { MatStepper } from "@angular/material/stepper";
 @Component({
   selector: "app-subscription-mrh",
   templateUrl: "./subscription-mrh.component.html",
-  styleUrls: ["./subscription-mrh.component.scss"],
 })
 export class SubscriptionMrhComponent implements OnInit {
   subscriptionSteperForms: FormGroup;

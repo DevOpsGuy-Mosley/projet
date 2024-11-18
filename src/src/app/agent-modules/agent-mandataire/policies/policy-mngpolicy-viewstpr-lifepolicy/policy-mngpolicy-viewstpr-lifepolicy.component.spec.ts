@@ -19,11 +19,9 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
   let component: PolicyMngpolicyViewstprLifepolicyComponent;
   let fixture: ComponentFixture<PolicyMngpolicyViewstprLifepolicyComponent>;
   let userServiceMock: any;
-  // let agentpoliciesServiceServiceMock: any;
-  // eslint-disable-next-line @typescript-eslint/ban-types
-  let activatedRouteMock: { params: Observable<{}> };
 
-  // let agentpoliciesServiceSpy: jasmine.SpyObj<AgentpoliciesServiceService>;
+  let activatedRouteMock: { params: Observable<any> };
+
   let fakeAgentpoliciesService: AgentpoliciesServiceService;
 
   beforeEach(async () => {
@@ -35,10 +33,6 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
     );
 
     userServiceMock = jasmine.createSpyObj("UserService", ["getUserInfos"]);
-
-    // const spy = jasmine.createSpyObj("AgentpoliciesServiceService", [
-    //   "CustomerPolicy",
-    // ]);
 
     activatedRouteMock = {
       params: of({ contractNumber: "12345", email: "test@example.com" }),
@@ -72,10 +66,6 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
 
     component = fixture.componentInstance;
 
-    // agentpoliciesServiceSpy = TestBed.inject(
-    //   AgentpoliciesServiceService,
-    // ) as jasmine.SpyObj<AgentpoliciesServiceService>;
-
     fixture.detectChanges();
   });
 
@@ -86,7 +76,6 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
   it("should call getUserInfos ;  getQueryParams ; getCustomerPolicy and set agentDtls on ngOnInit", () => {
     userServiceMock.getUserInfos.and.returnValue(userInfosMock);
     spyOn(component, "getQueryParams").and.callThrough();
-    // spyOn(component, "getCustomerPolicy").and.callThrough();
 
     component.ngOnInit();
 
@@ -103,17 +92,4 @@ describe("PolicyMngpolicyViewstprLifepolicyComponent", () => {
     expect(component.contractNumber).toBe("12345");
     expect(component.profilePolicyReq.customerEmail).toBe("test@example.com");
   });
-
-  // it("should call CustomerPolicy with correct parameters and set profilePolicyResp", () => {
-  //   // agentpoliciesServiceSpy.CustomerPolicy.and.returnValue(of(policyMockResponse));
-  //   agentpoliciesServiceSpy.CustomerPolicy;
-  //   component.getCustomerPolicy();
-
-  //   // expect(policyServiceMock.CustomerPolicy).toHaveBeenCalledWith({
-  //   //   agentemail: "",
-  //   //   contractNumber: "12345",
-  //   //   customerEmail: "test@example.com",
-  //   // });
-  //   // expect(component.profilePolicyResp).toEqual(policyMockResponse);
-  // });
 });

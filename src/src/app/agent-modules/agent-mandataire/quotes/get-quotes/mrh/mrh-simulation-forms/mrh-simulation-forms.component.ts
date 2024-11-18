@@ -15,7 +15,6 @@ import { FormGroup, Validators } from "@angular/forms";
 @Component({
   selector: "app-mrh-simulation-forms",
   templateUrl: "./mrh-simulation-forms.component.html",
-  styleUrls: ["./mrh-simulation-forms.component.scss"],
 })
 export class MrhSimulationFormsComponent implements AfterViewInit {
   @Input() mrhForms: FormGroup;
@@ -31,12 +30,9 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
   maxDate: Date = new Date();
   maxDate1: Date = new Date();
 
-  constructor() {}
-
   ngAfterViewInit(): void {
     this.mrhForms.get("mrhSimulationForms").valueChanges.subscribe((value) => {
-      this.isAppartement =
-        value.roomDescription === "Appartement" ? true : false;
+      this.isAppartement = value.roomDescription === "Appartement";
 
       if (this.isAppartement) {
         this.mrhForms
@@ -92,7 +88,6 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
     const field = this.mrhForms
       ?.get("mrhSimulationForms")
       ?.get("contractDuretion");
-    // console.log("field", field);
     if (field?.errors && (field.touched || field.dirty)) {
       return "contract_duration_warning_message";
     }
@@ -104,7 +99,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
     const field = this.mrhForms
       ?.get("mrhSimulationForms")
       ?.get("insuredQuality");
-    // console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       return "insured_quality_warning_message";
     }
@@ -116,7 +111,7 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
     const field = this.mrhForms
       ?.get("mrhSimulationForms")
       ?.get("roomDescription");
-    // console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       return "room_description_warning_message";
     }
@@ -126,7 +121,6 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
 
   get partsNoErrors() {
     const field = this.mrhForms?.get("mrhSimulationForms")?.get("partsNo");
-    // console.log("field", field);
     if (field?.errors && (field.touched || field.dirty)) {
       return "parts_no_errors_warning_message";
     }
@@ -138,7 +132,6 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
     const field = this.mrhForms
       ?.get("mrhSimulationForms")
       ?.get("monthlyRentOrValue");
-    // console.log("field", field);
     if (field?.errors && (field.touched || field.dirty)) {
       return "monthlyRent_or_value_warning_message";
     }
@@ -148,7 +141,6 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
 
   get totalContentErrors() {
     const field = this.mrhForms?.get("mrhSimulationForms")?.get("totalContent");
-    // console.log("field", field);
     if (field?.errors && (field.touched || field.dirty)) {
       return "totalContent_warning_message";
     }
@@ -160,7 +152,6 @@ export class MrhSimulationFormsComponent implements AfterViewInit {
     const field = this.mrhForms
       ?.get("mrhSimulationForms")
       ?.get("effectiveDate");
-    // console.log("field", field);
     if (field?.errors && (field.touched || field.dirty)) {
       return "form_date_warning";
     }

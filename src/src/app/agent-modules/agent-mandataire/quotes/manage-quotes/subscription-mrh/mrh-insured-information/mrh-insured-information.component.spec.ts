@@ -404,76 +404,6 @@ describe("MrhInsuredInformationComponent", () => {
       });
     });
 
-    describe("should birthOfDate control testing", () => {
-      // it("should initialize form with BirthOfDate control invalid", () => {
-      //   const formGroup = component.subscriptionSteperForms.get(
-      //     "insuredInformationForms",
-      //   );
-      //   const birthOfDateControl = formGroup?.get("birthOfDate");
-      //   expect(birthOfDateControl.valid).toBeFalsy();
-      // });
-      // it("should render translated label for departure date", () => {
-      //   const labelElement = fixture.debugElement.query(
-      //     By.css("mat-label[for=birthOfDate]"),
-      //   );
-      //   expect(labelElement.nativeElement.textContent).toBe(
-      //     "Date de naissance",
-      //   );
-      // });
-      // it("should open birth of date  datepicker when input is clicked", () => {
-      //   const inputElement = fixture.debugElement.query(
-      //     By.css("input[formControlName=birthOfDate"),
-      //   ).nativeElement;
-      //   const datepickerElement = fixture.debugElement.query(
-      //     By.css("mat-datepicker[data-testId='birthOfDate']"),
-      //   ).componentInstance;
-      //   // Spy on the open method of the datepicker
-      //   spyOn(datepickerElement, "open").and.callThrough();
-      //   // Simulate click event
-      //   inputElement.click();
-      //   fixture.detectChanges();
-      //   // Verify if datepicker's open method is called
-      //   expect(datepickerElement.open).toHaveBeenCalled();
-      // });
-      // it("should validate birth of date control when valid date is entered", () => {
-      //   const formGroup = component.subscriptionSteperForms.get(
-      //     "insuredInformationForms",
-      //   );
-      //   const birthOfDateControl = formGroup?.get("birthOfDate");
-      //   const validDate = new Date(); // Date object, not a string
-      //   birthOfDateControl?.setValue(validDate);
-      //   birthOfDateControl?.markAsTouched();
-      //   birthOfDateControl?.updateValueAndValidity(); // Re-trigger validation
-      //   fixture.detectChanges();
-      //   // Check the validity of the control after setting the date
-      //   expect(birthOfDateControl?.valid).toBeTruthy();
-      //   expect(birthOfDateControl?.errors).toBeNull();
-      // });
-      // it("should return undefined when departureDate is invalid but not touched or dirty", () => {
-      //   const formGroup = component.subscriptionSteperForms.get(
-      //     "insuredInformationForms",
-      //   );
-      //   const birthOfDateControl = formGroup?.get("birthOfDate");
-      //   // Set the control as invalid but not touched or dirty
-      //   birthOfDateControl?.setValue("");
-      //   fixture.detectChanges();
-      //   // Expect no error message
-      //   expect(component.dateOfBirthErrors).toBeUndefined();
-      // });
-      // it("should return undefined when departureDate is valid", () => {
-      //   const departureDateControl =
-      //     component.vayageSubscriptionForms.get("departureDate");
-      //   // Set the control as valid
-      //   const validDate = component.minDate;
-      //   departureDateControl?.setValue(validDate);
-      //   departureDateControl?.markAsTouched();
-      //   departureDateControl?.markAsDirty();
-      //   fixture.detectChanges();
-      //   // Expect no error message
-      //   expect(component.departureDateErrors).toBeUndefined();
-      // });
-    });
-
     describe("should commune control", () => {
       it("should initialize  commune controls and it  as valid if required and not selected", () => {
         const formGroup = component.subscriptionSteperForms.get(
@@ -528,22 +458,6 @@ describe("MrhInsuredInformationComponent", () => {
         );
         expect(validationElement?.textContent).toBeUndefined();
       });
-
-      // it("should commune select an option and update the form control value", async () => {
-      //   const matSelect = await loader.getHarness(MatSelectHarness);
-      //   await matSelect.open(); // Opens the dropdown
-
-      //   const options = await matSelect.getOptions();
-      //   await options[1].click(); // Select the second option
-      //   fixture.detectChanges();
-      //   const formGroup = component.subscriptionSteperForms.get(
-      //     "insuredInformationForms",
-      //   );
-      //   const communeControl = formGroup?.get("commune");
-
-      //   expect(communeControl?.value).toBe(component.communeList[1].value);
-      //   expect(communeControl?.valid).toBeTrue();
-      // });
     });
 
     describe("should exact location control", () => {
@@ -659,22 +573,6 @@ describe("MrhInsuredInformationComponent", () => {
         );
         expect(validationElement?.textContent).toBeUndefined();
       });
-
-      // it("should commune select an option and update the form control value", async () => {
-      //   const matSelect = await loader.getHarness(MatSelectHarness);
-      //   await matSelect.open(); // Opens the dropdown
-
-      //   const options = await matSelect.getOptions();
-      //   await options[1].click(); // Select the second option
-      //   fixture.detectChanges();
-      //   const formGroup = component.subscriptionSteperForms.get(
-      //     "insuredInformationForms",
-      //   );
-      //   const communeControl = formGroup?.get("commune");
-
-      //   expect(communeControl?.value).toBe(component.communeList[1].value);
-      //   expect(communeControl?.valid).toBeTrue();
-      // });
     });
 
     describe("should part no control", () => {

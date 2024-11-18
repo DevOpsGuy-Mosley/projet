@@ -8,7 +8,6 @@ import {
   Component,
   EventEmitter,
   Input,
-  OnInit,
   Output,
   ViewChild,
 } from "@angular/core";
@@ -20,7 +19,7 @@ import { MatCheckboxChange } from "@angular/material/checkbox";
   templateUrl: "./mrh-subscription-forms-summary.component.html",
   styleUrls: ["./mrh-subscription-forms-summary.component.scss"],
 })
-export class MrhSubscriptionFormsSummaryComponent implements OnInit {
+export class MrhSubscriptionFormsSummaryComponent {
   @Input() subscriptionSteperForms: FormGroup;
 
   @Output() EditEvent = new EventEmitter<number>();
@@ -45,10 +44,6 @@ export class MrhSubscriptionFormsSummaryComponent implements OnInit {
   upload = false;
 
   isCorrectInfoAccepted = false;
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   handleEdition(value: number) {
     this.EditEvent.emit(value);

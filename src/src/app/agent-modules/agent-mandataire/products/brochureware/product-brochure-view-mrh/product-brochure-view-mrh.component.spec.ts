@@ -20,7 +20,6 @@ describe("ProductBrochureViewMrhComponent", () => {
   let dialog: jasmine.SpyObj<MatDialog>;
   let brochureShareServiceService: BrochureShareServiceService;
   let dialogRefSpy: jasmine.SpyObj<MatDialogRef<ProductBrochureShareComponent>>;
-  // let router: Router;
 
   beforeEach(async () => {
     const brochureShareServiceMock = jasmine.createSpyObj(
@@ -67,7 +66,6 @@ describe("ProductBrochureViewMrhComponent", () => {
     translateService = TestBed.inject(TranslateService);
     brochureShareServiceService = TestBed.inject(BrochureShareServiceService);
     dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
-    // router = TestBed.inject(Router);
 
     translateService.setTranslation("fr", {
       assurance_mrh_subtitle: "Sécurisez votre maison et vos biens",
@@ -76,11 +74,9 @@ describe("ProductBrochureViewMrhComponent", () => {
 
     translateService.use("fr");
 
-    // Create a spy for the MatDialogRef returned by dialog.open
     dialogRefSpy = jasmine.createSpyObj("MatDialogRef", ["afterClosed"]);
     dialogRefSpy.afterClosed.and.returnValue(of(true)); // Mock the afterClosed method
 
-    // Make the dialog.open spy return the dialogRefSpy
     dialog.open.and.returnValue(dialogRefSpy);
 
     fixture.detectChanges();
@@ -195,12 +191,6 @@ describe("ProductBrochureViewMrhComponent", () => {
     it("should create the component", () => {
       expect(component).toBeTruthy();
     });
-
-    // it("should access routerState.root without error", () => {
-    //   expect(() => {
-    //     router.routerState.root;
-    //   }).not.toThrow();
-    // });
   });
 
   describe("How do subscribe mrh", () => {

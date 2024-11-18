@@ -1,14 +1,13 @@
 import { getFileType, isUploadFileMaxSize } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-main-insured-questionnaire",
   templateUrl: "./main-insured-questionnaire.component.html",
-  styleUrls: ["./main-insured-questionnaire.component.scss"],
 })
-export class MainInsuredQuestionnaireComponent implements OnInit {
+export class MainInsuredQuestionnaireComponent {
   @Input() subscriptionSteperForms: FormGroup;
 
   @Output() summaryPreloadEvent = new EventEmitter<boolean>();
@@ -22,10 +21,6 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
     doctype: number;
     name: string;
   }[] = [];
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   get presenceDayWindowsErrors() {
     const field = this.subscriptionSteperForms
@@ -99,48 +94,85 @@ export class MainInsuredQuestionnaireComponent implements OnInit {
     return undefined;
   }
 
-  onChange(event: Event) {
-    const tempfiles: Files = {
-      content: "",
-      doctype: 0,
-      name: "",
-    };
-
+  async onChange(event: Event) {
     const target = event.target as HTMLInputElement;
 
     if (target?.files) {
-      for (let i = 0; i < target.files.length; i++) {
-        const file: File = (target.files as FileList)[i];
-        const reader = new FileReader();
-        const currentMaxSize = 5 * 1024 * 1024; // 10 MB
+      const files = Array.from(target.files); // Convert FileList to an array
+      const currentMaxSize = 5 * 1024 * 1024; // 5 MB
 
+      const fileProcessingPromises = files.map(async (file) => {
         if (!isUploadFileMaxSize(file.size, currentMaxSize)) {
-          reader.readAsDataURL(file);
-
-          reader.onload = () => {
-            if (reader.result !== null) {
-              tempfiles.content = reader.result.toString() || "";
-            }
-          };
-
-          tempfiles.name = file.name as string;
-          tempfiles.doctype =
-            getFileType(
-              tempfiles?.name?.split(".")?.pop()?.toUpperCase() as string,
-            ) || 0;
-        } else {
-          alert("La taille du fichier ne doit pas dépasse  (5MB)");
+          // File size check failed
+          alert("La taille du fichier ne doit pas dépasser 5MB");
+          return; // Skip this file
         }
 
-        this.uploadedFiles.push(tempfiles);
-      }
-      setTimeout(() => {
-        this.subscriptionSteperForms
-          ?.get("mainInsuredQuestionnaireForms")
-          ?.patchValue({
-            homePhotos: this.uploadedFiles,
-          });
-      }, 1000);
+        const tempFile = await this.processFile(file);
+        this.uploadedFiles.push(tempFile);
+      });
+
+      // Wait for all files to be processed before updating the form
+      await Promise.all(fileProcessingPromises);
+
+      this.updateForm();
+    }
+  }
+
+  // Function to process each file: read its content and determine its type
+  async processFile(file: File): Promise<Files> {
+    const tempFile: Files = {
+      content: "",
+      doctype: 0,
+      name: file.name,
+    };
+
+    const fileContent = await this.readFile(file);
+    tempFile.content = fileContent;
+
+    tempFile.doctype =
+      getFileType(file.name.split(".").pop()?.toUpperCase()) || 0;
+
+    return tempFile;
+  }
+
+  // Function to read the file asynchronously using FileReader
+  async readFile(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const result = reader.result;
+        if (result instanceof ArrayBuffer) {
+          const decoder = new TextDecoder("utf-8");
+          resolve(decoder.decode(result) || "");
+        } else if (typeof result === "string") {
+          resolve(result || "");
+        } else {
+          resolve(String(result) || "");
+        }
+      };
+
+      reader.onerror = (error) => {
+        // Rejecting with an instance of Error to satisfy SonarLint rule
+        reject(
+          new Error(
+            `Failed to read file: ${file.name}, Error: ${error.type || "Unknown error"}`,
+          ),
+        );
+      };
+
+      reader.readAsDataURL(file); // Or use readAsText() based on your file type
+    });
+  }
+
+  updateForm() {
+    if (this.uploadedFiles.length > 0) {
+      this.subscriptionSteperForms
+        ?.get("mainInsuredQuestionnaireForms")
+        ?.patchValue({
+          homePhotos: this.uploadedFiles,
+        });
     }
   }
 

@@ -136,7 +136,7 @@ export const policyMockResponse = {
         creation: "2024-06-19T15:11:19Z",
         id: 121,
         lastUpdate: "2024-06-19T15:11:19Z",
-        password: "x000",
+        password: "",
         roles: "REPRESENTATIVE_AGENT",
         username: "rkouassi@box.africa",
       },

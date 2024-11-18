@@ -3,7 +3,6 @@ import {
   Component,
   EventEmitter,
   Input,
-  OnInit,
   Output,
   TrackByFunction,
 } from "@angular/core";
@@ -12,19 +11,14 @@ import { FormGroup } from "@angular/forms";
 @Component({
   selector: "app-subscription-payment-forms",
   templateUrl: "./subscription-payment-forms.component.html",
-  styleUrls: ["./subscription-payment-forms.component.scss"],
 })
-export class SubscriptionPaymentFormsComponent implements OnInit {
+export class SubscriptionPaymentFormsComponent {
   @Input() subscriptionSteperForms: FormGroup;
   @Output() handleSubmited = new EventEmitter<boolean>();
   minDate = new Date();
 
   paymentmethods = PAYMENT_METHODS;
   isSubmitedLoading = false;
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
     _,

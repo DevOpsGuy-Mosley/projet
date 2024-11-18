@@ -2,15 +2,14 @@ import { uploadFile } from "&app/@core/utils/upload-file";
 import { IDENTITY_DOCUMENTS, PERSONAL_TITLE } from "&app/@shares/constants";
 import { SelectValues } from "&app/agent-modules/models";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import { Component, Input, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
   selector: "app-mrh-insured-information",
   templateUrl: "./mrh-insured-information.component.html",
-  styleUrls: ["./mrh-insured-information.component.scss"],
 })
-export class MrhInsuredInformationComponent implements OnInit {
+export class MrhInsuredInformationComponent {
   @Input() subscriptionSteperForms: FormGroup;
   hideRequired = true;
   personalTitle = PERSONAL_TITLE;
@@ -26,10 +25,6 @@ export class MrhInsuredInformationComponent implements OnInit {
     { value: "03_YOP", label: "Yopougon" },
     { value: "04_Bg", label: "Binger-ville" },
   ];
-
-  constructor() {}
-
-  ngOnInit(): void {}
 
   handleTitleTrackBy: TrackByFunction<SelectValues> = (_, value) => value.value;
 

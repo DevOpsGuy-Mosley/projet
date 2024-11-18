@@ -5,7 +5,6 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 @Component({
   selector: "app-mrh",
   templateUrl: "./mrh.component.html",
-  styleUrls: ["./mrh.component.scss"],
 })
 export class MrhComponent implements OnInit {
   mrhForms: FormGroup;

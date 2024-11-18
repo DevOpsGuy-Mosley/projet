@@ -467,83 +467,6 @@ xdescribe("MrhSimulationFormsComponent", () => {
     expect(await options[1].getText()).toContain("2");
   });
 
-  xdescribe("Validation", () => {
-    //   const testCase = [
-    //     {
-    //       field: "contractDuretion",
-    //       value: "MONTHLY",
-    //       error: "contract_duration_warning_message",
-    //     },
-    //     {
-    //       field: "insuredQuality",
-    //       value: "01",
-    //       error: "insured_quality_warning_message",
-    //     },
-    //     {
-    //       field: "roomDescription",
-    //       value: "Appartement",
-    //       error: "room_description_warning_message",
-    //     },
-    //     {
-    //       field: "partsNo",
-    //       value: "1",
-    //       error: "parts_no_errors_warning_message",
-    //     },
-    //     {
-    //       field: "allITRisks",
-    //       value: "xxxxxxxx",
-    //       error: "allITRisks_warning_message",
-    //     },
-    //     {
-    //       field: "monthlyRentOrValue",
-    //       value: "10000",
-    //       error: "monthlyRent_or_value_warning_message",
-    //     },
-    //     {
-    //       field: "totalContent",
-    //       value: "2000000",
-    //       error: "totalContent_warning_message",
-    //     },
-    //     // {
-    //     //   field: "effectiveDate",
-    //     //   value: "04/10/2024",
-    //     //   error: "form_date_warning",
-    //     // },
-    //   ];
-    //   testCase.forEach(({ field, value, error }) => {
-    //     it(`should return "${error}" when ${field} is invalid and touched`, () => {
-    //       const productNameControl = component.mrhForms
-    //         ?.get("mrhSimulationForms")
-    //         ?.get(field);
-    //       // Set the control to be invalid and touched
-    //       productNameControl?.setValue("");
-    //       productNameControl?.markAsTouched();
-    //       productNameControl?.markAsDirty();
-    //       fixture.detectChanges(); // trigger change detection
-    //       const formField = fixture.nativeElement as HTMLElement;
-    //       const validationElement = formField.querySelector(
-    //         `mat-error[data-testId="${field}-validation"]`,
-    //       );
-    //       expect(validationElement?.textContent.trim()).toBe(error);
-    //     });
-    //     it(`should return undefined when ${field} is valid`, () => {
-    //       const input = component.mrhForms
-    //         ?.get("mrhSimulationForms")
-    //         ?.get(`${field}`);
-    //       // Set the control to be valid
-    //       input?.setValue(value);
-    //       input?.markAsTouched();
-    //       input?.markAsDirty();
-    //       fixture.detectChanges(); // trigger change detection
-    //       const formField = fixture.nativeElement as HTMLElement;
-    //       const validationElement = formField.querySelector(
-    //         `mat-error[data-testId="${field}-validation"]`,
-    //       );
-    //       expect(validationElement?.textContent).toBeUndefined();
-    //     });
-    //   });
-  });
-
   it('should set Validators.required if roomDescription is "Appartement"', () => {
     const roomDescriptionControl = component.mrhForms.get(
       "mrhSimulationForms.roomDescription",
@@ -555,18 +478,6 @@ xdescribe("MrhSimulationFormsComponent", () => {
 
     expect(floorNoControl.hasValidator(Validators.required)).toBeTrue();
   });
-
-  // it('should remove Validators.required if roomDescription is not "Appartement"', () => {
-  //   const roomDescriptionControl = component.mrhForms.get(
-  //     "mrhSimulationForms.roomDescription",
-  //   );
-  //   const floorNoControl = component.mrhForms.get("mrhSimulationForms.floorNo");
-
-  //   roomDescriptionControl.setValue("single ground-floor villa");
-  //   component.ngAfterViewInit();
-
-  //   expect(floorNoControl.hasValidator(Validators.required)).toBeFalse();
-  // });
 
   it("has date paymnt input", () => {
     const effectiveDateField = fixture.nativeElement as HTMLElement;
