@@ -38,7 +38,7 @@ input::-webkit-inner-spin-button {
 
 .mat-form-field .mat-form-field-flex {
   background-color: transparent;
-  font-family: "AllianzNeo-Light", sans-serif;
+  font-family: "AllianzNeo-Light";
   font-weight: 700;
   margin-top: 0.5em;
   font-size: 13px;
@@ -52,7 +52,7 @@ input::-webkit-inner-spin-button {
 
 .mat-toolbar-single-row {
   background-color: transparent;
-  font-family: "AllianzNeo-Light", sans-serif;
+  font-family: "AllianzNeo-Light";
   font-weight: 700;
   margin-top: 0.5em;
   font-size: 13px;
@@ -60,11 +60,23 @@ input::-webkit-inner-spin-button {
 }
 
 .mat-select {
-  font-family: "AllianzNeo-Light", sans-serif;
+  font-family: "AllianzNeo-Light";
 }
 .mat-primary .mat-pseudo-checkbox-checked,
 .mat-primary .mat-pseudo-checkbox-indeterminate {
   background: #017d8c;
+}
+
+.mat-form-field-appearance-fill.mat-form-field-disabled .mat-form-field-flex {
+  background-color: transparent;
+}
+
+.mat-select-arrow {
+  border: none !important;
+}
+
+.mat-expansion-panel-header {
+  font-family: "AllianzNeo-Light";
 }
 
 .mat-expansion-panel:not([class*="mat-elevation-z"]) {
@@ -78,7 +90,7 @@ input::-webkit-inner-spin-button {
 .mat-expansion-panel-header-title,
 .mat-expansion-panel-header-description {
   background-color: transparent;
-  font-family: "AllianzNeo-Light", sans-serif;
+  font-family: "AllianzNeo-Light";
   font-weight: 600;
   font-size: 16px;
 }
@@ -88,21 +100,21 @@ input::-webkit-inner-spin-button {
     background-color: transparent;
     .mat-expansion-panel-header {
       .question {
-        font-family: "AllianzNeo-Light", sans-serif;
+        font-family: "AllianzNeo-Light";
         font-weight: 600;
       }
     }
 
     .label {
       font-size: 16px;
-      font-family: "AllianzNeo-Light", sans-serif;
+      font-family: "AllianzNeo-Light";
     }
   }
 }
 
 .mdc-text-field--filled:not(.mdc-text-field--disabled) {
   background-color: transparent !important;
-  font-family: "AllianzNeo-Light", sans-serif;
+  font-family: "AllianzNeo-Light";
   font-weight: 700;
   margin-top: 0.5em;
   font-size: 13px;
@@ -127,7 +139,7 @@ input::-webkit-inner-spin-button {
   margin-bottom: 4px;
   border-radius: 5px;
   font-weight: 400;
-  font-family: "AllianzNeo-Light", sans-serif;
+  font-family: "AllianzNeo-Light";
 }
 
 .mat-list-item[_ngcontent-ruk-c81] {
@@ -136,16 +148,17 @@ input::-webkit-inner-spin-button {
   font-size: 15px;
   margin-bottom: 4px;
   border-radius: 5px;
-  font-family: "AllianzNeo-Light", sans-serif;
+  font-family: "AllianzNeo-Light";
 }
 
 .mdc-list-item__primary-text {
   color: #ffffff !important;
   font-size: 15px !important;
+  margin-bottom: 4px;
   border-radius: 5px;
   margin-bottom: 10px !important;
   font-weight: 400 !important;
-  font-family: "AllianzNeo-Light", sans-serif !important;
+  font-family: "AllianzNeo-Light" !important;
 }
 
 .mat-expansion-panel-content {
@@ -177,7 +190,7 @@ input::-webkit-inner-spin-button {
 
 .mat-mdc-floating-label {
   background-color: transparent;
-  font-family: "AllianzNeo-Light", sans-serif !important;
+  font-family: "AllianzNeo-Light" !important;
   font-weight: 700 !important;
   margin-top: 0.5em;
   font-size: 13px !important;
@@ -212,12 +225,22 @@ input::-webkit-inner-spin-button {
   height: 0 !important;
 }
 
+.cdk-overlay-pane {
+  .mat-mdc-autocomplete-panel {
+    .mat-mdc-option {
+      .mdc-list-item__primary-text {
+        color: #000000 !important;
+      }
+    }
+  }
+}
+
 .mdc-text-field--filled:not(.mdc-text-field--disabled)
   .mdc-text-field__input
   .mat-mdc-select-value-text {
   font-size: 14px;
   font-weight: 600;
-  font-family: "AllianzNeo-Light", sans-serif;
+  font-family: "AllianzNeo-Light";
   color: #0a0a0a;
 }
 
@@ -225,7 +248,7 @@ input::-webkit-inner-spin-button {
   .mat-mdc-menu-item-text {
     color: #017d8c !important;
     background-color: transparent;
-    font-family: "AllianzNeo-Light", sans-serif !important;
+    font-family: "AllianzNeo-Light" !important;
     font-weight: 700 !important;
     font-size: 0.8em !important;
   }
@@ -234,22 +257,11 @@ input::-webkit-inner-spin-button {
 .mat-mdc-form-field:not(.mat-form-field-no-animations) .mdc-text-field__input {
   font-size: 14px !important;
   font-weight: 600;
-  font-family: "AllianzNeo-Light", sans-serif !important;
+  font-family: "AllianzNeo-Light" !important;
   color: #0a0a0a;
 }
 
 .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-floating-label {
   top: 20px !important;
   font-size: 14px !important;
-  .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined)
-    .mat-mdc-form-field-infix {
-    padding-top: 40px !important;
-  }
-
-  .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
-  .mdc-text-field--filled:not(.mdc-text-field--disabled)
-    .mdc-floating-label--float-above {
-    font-family: "AllianzNeo-Light", sans-serif !important;
-    font-size: 15px !important;
-  }
 }
