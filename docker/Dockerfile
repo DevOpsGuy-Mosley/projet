@@ -1,9 +1,9 @@
-FROM node:16.10.0-alpine AS builder
+FROM node:20.9.0-alpine AS builder
 WORKDIR /usr/src/app
 
 COPY  src .
 
-RUN npm install --prefer-offline && \
+RUN npm install -f && \
     npm run build:staging
 
 
