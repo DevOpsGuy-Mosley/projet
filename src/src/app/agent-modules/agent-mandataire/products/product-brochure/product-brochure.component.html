@@ -256,4 +256,84 @@
       </mat-card-actions>
     </mat-card>
   </div>
+
+  <div style="margin-top: 1em" class="col-lg-3 card-container">
+    <mat-card class="mat-card">
+      <img
+        id="product-voyage-image"
+        mat-card-image
+        src="assets\images\az-voyage-image.png"
+        alt="az-voyage"
+        width="100%"
+        height="110"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="assurance-voyage-title"
+        >Assurance Voyage
+      </mat-card-title>
+      <mat-card-subtitle class="subtitle" id="assurance-voyage-subtile-title">{{
+        "voyage_subtitle" | translate
+      }}</mat-card-subtitle>
+      <mat-card-actions
+        class="mat-card-actions"
+        style="
+          display: inline-flex;
+          width: 100%;
+          justify-content: space-between;
+        ">
+        <button
+          id="assurance-voyage-view-button"
+          class="btn"
+          mat-button
+          color="primary"
+          [routerLink]="[pathProducts.productBrochureViewVoyage]">
+          {{ "view_prod" | translate }}
+        </button>
+        <button
+          id="assurance-voyage-share-button"
+          class="btn"
+          mat-button
+          color="primary"
+          (click)="onShare('Assurance Voyage', '500')">
+          {{ "share" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div style="margin-top: 1em" class="col-lg-3 card-container">
+    <mat-card class="mat-card">
+      <img
+        id="assurance-mrh-img"
+        mat-card-image
+        src="assets\images\assurance-mrh-image002.jpg"
+        alt="assurance-mrh"
+        width="100%"
+        height="110"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="assurance-mrh-title"
+        >Multirisque Habitation</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="assurance-mrh-subtitle">{{
+        "assurance_mrh_subtitle" | translate
+      }}</mat-card-subtitle>
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="assurance-voyage-view-button"
+          class="btn"
+          mat-button
+          color="primary"
+          [routerLink]="['product-brochure-view-mrh']">
+          {{ "view_prod" | translate }}
+        </button>
+        <button
+          id="assurance-voyage-share-button"
+          class="btn"
+          color="primary"
+          mat-button
+          (click)="onShare('MRH', '550')">
+          {{ "share" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
 </div>
