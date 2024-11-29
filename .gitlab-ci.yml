@@ -28,7 +28,7 @@ build:
       fi
         
     - |
-      if [[ "${CI_COMMIT_BRANCH}" != "dev" && "${CI_COMMIT_BRANCH}" != "main" && ! "${CI_COMMIT_BRANCH}" =~ ^release ]]; then 
+      if [[ "${CI_COMMIT_BRANCH}" == "main" || "${CI_COMMIT_BRANCH}" == "dev" || "${CI_COMMIT_BRANCH}" == release* ]]; then
         docker push ${CI_REGISTRY_IMAGE}:${CI_COMMIT_BRANCH}
       else
         echo "Not pushing Docker image. Branch is not 'main', 'develop', or 'release'."
