@@ -21,13 +21,14 @@ import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife
 import { CurrencyPipe, DatePipe } from "@angular/common";
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   EventEmitter,
   Inject,
   Input,
   Output,
 } from "@angular/core";
-import { FormGroup, Validators } from "@angular/forms";
+import { AbstractControl, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
@@ -37,6 +38,10 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { CotationMotorcycleDto } from "&app/agent-modules/models/chap-chap.model";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MatDialog } from "@angular/material/dialog";
+import {
+  removeFormControlValidators,
+  setFormControlValidators,
+} from "&app/@core/utils/forms-validations";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",
@@ -220,7 +225,9 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       emailAgent: "",
     },
   };
+
   isSubmitedLoading = false;
+  isVtcAuto = false;
 
   constructor(
     private currencypipe: CurrencyPipe,
@@ -234,6 +241,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     private quoteServiceService: QuoteServiceService,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
     private _dialogService: DialogService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.dateAdapter.setLocale("en-GB");
     this._locale = "fr";
@@ -274,372 +282,421 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
           );
         }
       });
+
+    this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue({
+      vtcAuto: "NON",
+    });
+
+    this.cdr.detectChanges();
   }
 
   onChange(value: { value: string }) {
     this.quotationselection = value.value;
+    const autoSubscriptionForms = this.quoteAutoForms?.get(
+      "autoSubscriptionForms",
+    );
+    if (!autoSubscriptionForms) return;
+
+    const controls = this.getFormControls(autoSubscriptionForms);
 
     if (this.quotationselection === "1") {
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("fuelFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("fuelFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("taxFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("taxFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("firstuseFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("firstuseFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("noseatFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("noseatFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("newvalFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("newvalFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("marktvalFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("marktvalFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("cubcapFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("cubcapFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.updateValueAndValidity();
+      this.updateValidators(
+        controls,
+        [
+          "fuelFormControl",
+          "taxFormControl",
+          "firstuseFormControl",
+          "noseatFormControl",
+          "newvalFormControl",
+          "marktvalFormControl",
+          "vtcAuto",
+          "toitPanoramique",
+          "protectionGPS",
+        ],
+        ["cubcapFormControl"],
+      );
     } else if (this.quotationselection === "2") {
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("insuredFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("insuredFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("fuelFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("fuelFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("taxFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("taxFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("firstuseFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("firstuseFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("noseatFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("noseatFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("newvalFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("newvalFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("marktvalFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("marktvalFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("cubcapFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("cubcapFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.updateValueAndValidity();
+      this.updateValidators(
+        controls,
+        ["cubcapFormControl"],
+        [
+          "insuredFormControl",
+          "fuelFormControl",
+          "taxFormControl",
+          "firstuseFormControl",
+          "noseatFormControl",
+          "newvalFormControl",
+          "marktvalFormControl",
+          "inssinceFormControl",
+          "accdntFormControl",
+          "vtcAuto",
+          "toitPanoramique",
+          "protectionGPS",
+        ],
+      );
     }
+
+    autoSubscriptionForms.updateValueAndValidity();
   }
 
   onPolicyChange(value: string) {
     this.contractselection = value;
+    const autoSubscriptionForms = this.quoteAutoForms?.get(
+      "autoSubscriptionForms",
+    );
+    if (!autoSubscriptionForms) return;
 
-    if (this.quotationselection === "1" && this.contractselection === "Yes") {
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.updateValueAndValidity();
+    const controls = this.getFormControls(autoSubscriptionForms);
 
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.updateValueAndValidity();
-    } else if (
-      this.quotationselection === "1" &&
-      this.contractselection === "No"
-    ) {
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.updateValueAndValidity();
+    if (this.quotationselection === "1") {
+      this.toggleValidators(
+        controls,
+        ["inssinceFormControl", "accdntFormControl"],
+        this.contractselection === "Yes",
+      );
     }
   }
 
   onInsuranceChange(value: string) {
     this.insuranceselection = value;
-    if (this.quotationselection === "2" && this.insuranceselection === "Yes") {
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.updateValueAndValidity();
+    const autoSubscriptionForms = this.quoteAutoForms?.get(
+      "autoSubscriptionForms",
+    );
+    if (!autoSubscriptionForms) return;
 
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.updateValueAndValidity();
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.updateValueAndValidity();
-    } else if (
-      this.quotationselection === "2" &&
-      this.insuranceselection === "No"
-    ) {
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("inssinceFormControl")
-        ?.updateValueAndValidity();
+    const controls = this.getFormControls(autoSubscriptionForms);
 
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.removeValidators([Validators.required]);
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.get("accdntFormControl")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoForms
-        ?.get("autoSubscriptionForms")
-        ?.updateValueAndValidity();
+    if (this.quotationselection === "2") {
+      this.toggleValidators(
+        controls,
+        ["inssinceFormControl", "accdntFormControl"],
+        this.insuranceselection === "Yes",
+      );
     }
   }
 
-  onSubmit() {
+  private getFormControls(
+    formGroup: AbstractControl,
+  ): Record<string, AbstractControl | null> {
+    return {
+      fuelFormControl: formGroup.get("fuelFormControl"),
+      taxFormControl: formGroup.get("taxFormControl"),
+      firstuseFormControl: formGroup.get("firstuseFormControl"),
+      noseatFormControl: formGroup.get("noseatFormControl"),
+      newvalFormControl: formGroup.get("newvalFormControl"),
+      marktvalFormControl: formGroup.get("marktvalFormControl"),
+      cubcapFormControl: formGroup.get("cubcapFormControl"),
+      insuredFormControl: formGroup.get("insuredFormControl"),
+      inssinceFormControl: formGroup.get("inssinceFormControl"),
+      accdntFormControl: formGroup.get("accdntFormControl"),
+      vtcAuto: formGroup.get("vtcAuto"),
+      toitPanoramique: formGroup.get("toitPanoramique"),
+      protectionGPS: formGroup.get("protectionGPS"),
+    };
+  }
+
+  private updateValidators(
+    controls: Record<string, AbstractControl | null>,
+    addValidators: string[],
+    removeValidators: string[],
+  ) {
+    setFormControlValidators(addValidators, [Validators.required], controls);
+    removeFormControlValidators(removeValidators, controls);
+  }
+
+  private toggleValidators(
+    controls: Record<string, AbstractControl | null>,
+    controlNames: string[],
+    shouldAdd: boolean,
+  ) {
+    if (shouldAdd) {
+      setFormControlValidators(controlNames, [Validators.required], controls);
+    } else {
+      removeFormControlValidators(controlNames, controls);
+    }
+  }
+
+  get ownershipFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("ownershipFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "form_rhetorical_question";
+    }
+
+    return undefined;
+  }
+
+  get vtcAutoErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("vtcAuto");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+
+    return undefined;
+  }
+
+  get insuredFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("insuredFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "form_rhetorical_question";
+    }
+
+    return undefined;
+  }
+
+  get inssinceFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("inssinceFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+
+    return undefined;
+  }
+
+  get accdntFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("accdntFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "form_rhetorical_question";
+    }
+
+    return undefined;
+  }
+
+  get genderFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("genderFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "form_gender_warning";
+    }
+
+    return undefined;
+  }
+
+  get employmentFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("employmentFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "from_employment_type";
+    }
+
+    return undefined;
+  }
+
+  get fuelFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("fuelFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "from_fuel_essence";
+    }
+
+    return undefined;
+  }
+
+  get taxFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("taxFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "form_tax_warning";
+    }
+
+    return undefined;
+  }
+
+  get firstuseFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("firstuseFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "form_date_warning";
+    }
+
+    return undefined;
+  }
+
+  get noseatFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("noseatFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "form_no_seat_warning";
+    }
+
+    return undefined;
+  }
+
+  get effdateFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("effdateFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "form_date_warning";
+    }
+
+    return undefined;
+  }
+
+  get contlengthFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("contlengthFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+
+    return undefined;
+  }
+
+  get newvalFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("newvalFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+
+    return undefined;
+  }
+
+  get marktvalFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("marktvalFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+
+    return undefined;
+  }
+
+  get cubcapFormControlErrors() {
+    const field = this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("cubcapFormControl");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+
+    return undefined;
+  }
+
+  onVtcAutoChange(value: string) {
+    this.isVtcAuto = value === "OUI";
+    console.log("vtc value", this.isVtcAuto);
+  }
+
+  async onSubmit() {
     this.isSubmitedLoading = true;
     const { autoSubscriptionForms } = this.quoteAutoForms.value;
 
-    if (autoSubscriptionForms.ownershipFormControl === "Yes") {
-      this.inputsMotor.profession = "COMPANY";
-    } else {
-      this.inputsMotor.profession = autoSubscriptionForms.employmentFormControl;
-    }
+    this.setProfession(autoSubscriptionForms.ownershipFormControl);
+    this.setClientType(autoSubscriptionForms);
+    this.setEnergyDetails(autoSubscriptionForms);
+    this.setLegalQuality(autoSubscriptionForms);
+    this.setAdditionalDetails(autoSubscriptionForms);
+    this.checkCustomerEmailValidators();
+  }
+
+  private setProfession(ownership: string) {
+    this.inputsMotor.profession = ownership === "Yes" ? "COMPANY" : ownership;
+  }
+
+  private setClientType(autoSubscriptionForms: any) {
     if (autoSubscriptionForms.insuredFormControl === "Yes") {
-      this.inputsMotor.typeClient = "LAST_CUSTOMER";
-      this.calcInputsMotorcycle.inputsMotorcycle.typeClient = "LAST_CUSTOMER";
-      this.calcInputsMotorcycle.inputsMotorcycle.seniority =
-        autoSubscriptionForms.inssinceFormControl;
-      this.inputsMotor.seniority = autoSubscriptionForms.inssinceFormControl;
+      this.updateClientDetails(
+        "LAST_CUSTOMER",
+        autoSubscriptionForms.inssinceFormControl,
+      );
     } else {
-      this.inputsMotor.typeClient = "NEW_CUSTOMER";
-      this.inputsMotor.seniority = "ZERO_YEAR";
-      this.calcInputsMotorcycle.inputsMotorcycle.typeClient = "NEW_CUSTOMER";
-      this.calcInputsMotorcycle.inputsMotorcycle.seniority = "ZERO_YEAR";
+      this.updateClientDetails("NEW_CUSTOMER", "ZERO_YEAR");
     }
+  }
 
+  private updateClientDetails(typeClient: string, seniority: string) {
+    this.inputsMotor.typeClient = typeClient;
+    this.inputsMotor.seniority = seniority;
+    this.calcInputsMotorcycle.inputsMotorcycle.typeClient = typeClient;
+    this.calcInputsMotorcycle.inputsMotorcycle.seniority = seniority;
+  }
+
+  private setEnergyDetails(autoSubscriptionForms: any) {
     this.inputsMotor.energie = autoSubscriptionForms.fuelFormControl;
+
+    this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
+    let powerIndex = this.iselectedTaxidex;
+
     if (this.inputsMotor.energie === "FUEL") {
-      this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
-      const power = MotorPower[this.iselectedTaxidex];
-      this.inputsMotor.motorPower = power.toString();
-      if (this.iselectedTaxidex === 11) {
-        this.inputsMotor.motorPower = MotorPower.P12_FUEL.toString();
+      if (powerIndex === 11) {
+        powerIndex = MotorPower.P12_FUEL;
       }
     } else {
-      this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
-      const idexx = this.iselectedTaxidex + 13;
-      const power = MotorPower[idexx];
-      this.inputsMotor.motorPower = power.toString();
+      powerIndex += 13;
       if (this.iselectedTaxidex > 8) {
-        this.inputsMotor.motorPower = MotorPower.PMG10_GASOLINE.toString();
+        powerIndex = MotorPower.PMG10_GASOLINE;
       }
     }
 
-    if (
-      autoSubscriptionForms.ownershipFormControl === "Yes" &&
-      autoSubscriptionForms.insuredFormControl === "No"
-    ) {
+    this.inputsMotor.motorPower = MotorPower[powerIndex]?.toString() || "";
+  }
+
+  private setLegalQuality(autoSubscriptionForms: any) {
+    const { ownershipFormControl, insuredFormControl } = autoSubscriptionForms;
+
+    if (ownershipFormControl === "Yes" && insuredFormControl === "No") {
       this.inputsMotor.legalQuality = "MORALE";
-    } else if (
-      autoSubscriptionForms.ownershipFormControl === "No" &&
-      autoSubscriptionForms.insuredFormControl === "Yes"
-    ) {
+    } else if (ownershipFormControl === "No" && insuredFormControl === "Yes") {
       this.inputsMotor.legalQuality = "PHYSIQUE";
-    } else if (
-      autoSubscriptionForms.ownershipFormControl === "Yes" &&
-      autoSubscriptionForms.insuredFormControl === "Yes"
-    ) {
+    } else if (ownershipFormControl === "Yes" && insuredFormControl === "Yes") {
       this.inputsMotor.legalQuality = "MORALE";
-    } else if (
-      autoSubscriptionForms.ownershipFormControl === "No" &&
-      autoSubscriptionForms.insuredFormControl === "No"
-    ) {
-      this.inputsMotor.legalQuality = "PHYSIQUE";
     } else {
       this.inputsMotor.legalQuality = "PHYSIQUE";
     }
+  }
+
+  private setAdditionalDetails(autoSubscriptionForms: any) {
     this.inputsMotor.periodicity = autoSubscriptionForms.contlengthFormControl;
     this.inputsMotor.numberSeats = autoSubscriptionForms.noseatFormControl;
 
-    const number = Number(
-      autoSubscriptionForms.newvalFormControl.replace(/[^0-9]+/g, ""),
+    this.inputsMotor.valeurNeuve = this.parseNumber(
+      autoSubscriptionForms.newvalFormControl,
     );
-    this.inputsMotor.valeurNeuve = number;
-
-    const number2 = Number(
-      autoSubscriptionForms.marktvalFormControl.replace(/[^0-9]+/g, ""),
+    this.inputsMotor.valeurVenale = this.parseNumber(
+      autoSubscriptionForms.marktvalFormControl,
     );
-    this.inputsMotor.valeurVenale = number2;
 
-    if (autoSubscriptionForms.accdntFormControl === "YES") {
-      this.inputsMotor.authorClaim = autoSubscriptionForms.accdntFormControl;
-      this.calcInputsMotorcycle.inputsMotorcycle.authorClaim =
-        autoSubscriptionForms.accdntFormControl;
-    } else {
-      this.inputsMotor.authorClaim = "NO";
-      this.calcInputsMotorcycle.inputsMotorcycle.authorClaim = "NO";
-    }
+    this.inputsMotor.authorClaim =
+      autoSubscriptionForms.accdntFormControl === "YES" ? "YES" : "NO";
+    this.calcInputsMotorcycle.inputsMotorcycle.authorClaim =
+      this.inputsMotor.authorClaim;
 
-    const dmc: Date = autoSubscriptionForms.firstuseFormControl;
-    this.inputsMotor.dmc = this.datepipe.transform(dmc, "dd/MM/yyyy") || "";
+    this.inputsMotor.dmc = this.formatDate(
+      autoSubscriptionForms.firstuseFormControl,
+      "dd/MM/yyyy",
+    );
+    this.inputsMotor.effectiveDate = this.formatDate(
+      autoSubscriptionForms.effdateFormControl,
+      "yyyy-MM-dd",
+    );
+  }
 
-    const dtEfective: Date = autoSubscriptionForms.effdateFormControl;
-    this.inputsMotor.effectiveDate =
-      this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "";
+  private parseNumber(value: string): number {
+    return Number(value.replace(/[^0-9]+/g, ""));
+  }
 
-    this.checkCustomerEmailValidators();
+  private formatDate(date: Date, format: string): string {
+    return this.datepipe.transform(date, format) || "";
   }
 
   checkCustomerEmailValidators() {
@@ -703,55 +760,87 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
 
   handleMotorCycleQuoteCalc(email?: string) {
     this.basicLoaderService.handleBundleLoading(true);
+
     const { autoSubscriptionForms, customerEtudesForms } =
       this.quoteAutoForms.value;
+    const resolvedEmail = this.resolveEmail(email, customerEtudesForms.emailID);
 
-    this.calcInputsMotorcycle.customerEmail = email
-      ? email
-      : customerEtudesForms.emailID;
+    this.populateCalcInputsMotorcycle(autoSubscriptionForms, resolvedEmail);
+    this.populateCotationMotorcycleData(autoSubscriptionForms, resolvedEmail);
 
-    this.calcInputsMotorcycle.inputsMotorcycle.profession =
-      autoSubscriptionForms.employmentFormControl;
-    this.calcInputsMotorcycle.inputsMotorcycle.cylinder =
-      autoSubscriptionForms.cubcapFormControl;
-    const dtEfective: Date = autoSubscriptionForms.effdateFormControl;
+    this.QuoteCalcAutoService.MotorCycleQuoteCalc(
+      this.cotationMotorcycleData,
+    ).subscribe({
+      next: (resp) => this.handleSuccess(resp),
+      error: () => this.handleError(),
+    });
+  }
 
-    this.calcInputsMotorcycle.inputsMotorcycle.effectiveDate =
-      this.datepipe.transform(dtEfective, "dd/MM/yyyy") || "";
-    this.calcInputsMotorcycle.inputsMotorcycle.periodicity =
-      autoSubscriptionForms.contlengthFormControl;
+  private resolveEmail(providedEmail?: string, formEmail?: string): string {
+    return providedEmail || formEmail || "";
+  }
 
-    this.cotationMotorcycleData.customerEmail = email
-      ? email
-      : customerEtudesForms.emailID;
-    (this.cotationMotorcycleData.inputsMotorcycle = {
-      email: email ? email : customerEtudesForms.emailID,
+  private populateCalcInputsMotorcycle(
+    autoSubscriptionForms: {
+      employmentFormControl: string;
+      cubcapFormControl: string;
+      contlengthFormControl: number;
+      effdateFormControl: Date;
+    },
+    email: string,
+  ) {
+    const dtEffective: Date = autoSubscriptionForms.effdateFormControl;
+
+    this.calcInputsMotorcycle.customerEmail = email;
+    this.calcInputsMotorcycle.inputsMotorcycle = {
+      profession: autoSubscriptionForms.employmentFormControl,
+      cylinder: autoSubscriptionForms.cubcapFormControl,
+      effectiveDate: this.formatDate(dtEffective, "dd/MM/yyyy"),
+      periodicity: autoSubscriptionForms.contlengthFormControl,
+      typeClient: this.calcInputsMotorcycle.inputsMotorcycle.typeClient,
+      seniority: this.calcInputsMotorcycle.inputsMotorcycle.seniority,
+      authorClaim: "NO",
+    };
+  }
+
+  private populateCotationMotorcycleData(
+    autoSubscriptionForms: {
+      employmentFormControl: string;
+      cubcapFormControl: string;
+      contlengthFormControl: any;
+      effdateFormControl: Date;
+    },
+    email: string,
+  ) {
+    const dtEffective: Date = autoSubscriptionForms.effdateFormControl;
+
+    this.cotationMotorcycleData.customerEmail = email;
+    this.cotationMotorcycleData.inputsMotorcycle = {
+      email,
       profession: autoSubscriptionForms.employmentFormControl,
       cylinder: autoSubscriptionForms.cubcapFormControl,
       typeClient: this.calcInputsMotorcycle.inputsMotorcycle.typeClient,
-      periodicity:
-        this.calcInputsMotorcycle.inputsMotorcycle.periodicity.toString(),
+      periodicity: autoSubscriptionForms.contlengthFormControl.toString(),
       seniority: this.calcInputsMotorcycle.inputsMotorcycle.seniority,
-      effectiveDate: this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "",
+      effectiveDate: this.formatDate(dtEffective, "yyyy-MM-dd"),
       authorClaim: "NO",
-    }),
-      this.QuoteCalcAutoService.MotorCycleQuoteCalc(
-        this.cotationMotorcycleData,
-      ).subscribe({
-        next: (resp) => {
-          this.underwriterMotor = resp;
-          this.isSubmitedLoading = false;
-          this.basicLoaderService.handleBundleLoading(false);
-          this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
-            resp as unknown as Motorcyclequotation,
-            false,
-          );
-          this.aftersubmit.emit(true);
-        },
-        error: () => {
-          this.isSubmitedLoading = false;
-          this.basicLoaderService.handleBundleLoading(false);
-        },
-      });
+    };
+  }
+
+  private handleSuccess(resp: Motorcyclequotation | UnderwriterMotor) {
+    this.underwriterMotor = resp as UnderwriterMotor;
+    this.isSubmitedLoading = false;
+    this.basicLoaderService.handleBundleLoading(false);
+
+    this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
+      resp as Motorcyclequotation,
+      false,
+    );
+    this.aftersubmit.emit(true);
+  }
+
+  private handleError() {
+    this.isSubmitedLoading = false;
+    this.basicLoaderService.handleBundleLoading(false);
   }
 }

@@ -127,13 +127,16 @@ export class QuoteGetquoteAutoStepperComponent
         firstuseFormControl: [""],
         noseatFormControl: [""],
         effdateFormControl: ["", Validators.required],
-        contlengthFormControl: ["10", Validators.required],
+        contlengthFormControl: ["", Validators.required],
         newvalFormControl: ["", Validators.required],
         marktvalFormControl: ["", Validators.required],
         cubcapFormControl: [""],
 
         inssinceFormControl: [""],
         accdntFormControl: [""],
+        vtcAuto: [""],
+        toitPanoramique: [""],
+        protectionGPS: [""],
       }),
 
       autoViewquoteForms: this.fb.group({

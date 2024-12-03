@@ -444,3 +444,29 @@ export enum MEDICAL_EXPENSE {
   MAX_AMOUNT = 10000000,
   MAX_DEATH_VALUE = 1000000,
 }
+
+export interface AutoQuoteCalcMotorDto {
+  customerEmail: string;
+  inputsMotor: NewAutoQuoteInputsMotor;
+}
+
+export interface NewAutoQuoteInputsMotor {
+  legalQuality: string;
+  profession: string;
+  energie: string;
+  puissance: number;
+  nbrePlace: number;
+  dmc: string;
+  valeurNeuve: number;
+  valeurVenale: number;
+  typeClient: string;
+  seniority: string;
+  periodicity: string;
+  effectiveDate: string;
+  authorClaim: string;
+  email: string;
+  vtc: string;
+  toitPanoramique: string;
+  protectionGPS: string;
+  ipt: string;
+}

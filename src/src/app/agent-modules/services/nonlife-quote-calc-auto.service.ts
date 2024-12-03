@@ -226,21 +226,7 @@ export class NonlifeQuoteCalcAutoService {
     totalAFPChecked: false,
     totalSDAcesChecked: false,
   };
-  inputsMotor: InputsMotor = {
-    profession: "",
-    energie: "",
-    motorPower: "",
-    legalQuality: "",
-    dmc: "",
-    valeurNeuve: 0,
-    valeurVenale: 0,
-    numberSeats: 0,
-    typeClient: "",
-    seniority: "",
-    periodicity: 0,
-    effectiveDate: "",
-    authorClaim: "",
-  };
+  inputsMotor: InputsMotor;
   inputsMotorcycle: InputsMotorcycle = {
     profession: "",
     cylinder: "",
