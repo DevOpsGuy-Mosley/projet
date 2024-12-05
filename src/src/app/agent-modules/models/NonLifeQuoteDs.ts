@@ -445,10 +445,35 @@ export enum MEDICAL_EXPENSE {
   MAX_DEATH_VALUE = 1000000,
 }
 
-export interface AutoQuoteCalcMotorDto {
-  customerEmail: string;
-  inputsMotor: NewAutoQuoteInputsMotor;
+export interface NewAutoQuoteCalcMotorDto {
+  legalQuality: string;
+  profession: string;
+  energie: string;
+  puissance: number;
+  nbrePlace: number;
+  dmc: string;
+  valeurNeuve: number;
+  valeurVenale: number;
+  typeClient: string;
+  seniority: string;
+  periodicity: string;
+  effectiveDate: string;
+  authorClaim: string;
+  email: string;
+  vtc: string;
+  toitPanoramique: string;
+  protectionGPS: string;
 }
+
+export enum ASSISTANCE_FORMULAS {
+  PACK_MINI = "PACK MINI",
+  PACK_BASIC = "PACK BASIC",
+  PACK_MEDIUM = "PACK MEDIUM",
+  PACK_SUPPREME = "PACK SUPPREME",
+  PACK_SUPPREME2 = "PACK SUPPREME2",
+}
+
+export type AssistanceFormulas = keyof ASSISTANCE_FORMULAS;
 
 export interface NewAutoQuoteInputsMotor {
   legalQuality: string;
@@ -468,5 +493,82 @@ export interface NewAutoQuoteInputsMotor {
   vtc: string;
   toitPanoramique: string;
   protectionGPS: string;
-  ipt: string;
+}
+
+export interface NewAutoQuotationResp {
+  periodicity: string;
+  annexeQuotationMotor: NewAnnexeQuotationMotor;
+  offer: NewOffres;
+}
+
+export interface NewAnnexeQuotationMotor {
+  profession: string;
+  motorPower: string;
+  energy: string;
+  dmc: string;
+  valeurNeuve: string;
+  valeurVenale: string;
+  numberSeats: string;
+  bonusCible: string;
+  bonus: string;
+  redComm: string;
+  periodicity: string;
+  motorType: string;
+  categorie: string;
+  nbrFormule: string;
+  cotationNumber: string;
+}
+
+export interface NewOffres {
+  formules: NewFormules[];
+}
+
+export interface NewFormules {
+  positionId: number;
+  formula: string;
+  premiumAnnualHT: number;
+  feesAccessory: number;
+  taxes: number;
+  totalPremium: number;
+  amountFGA: number;
+  amountCEDEAO: number;
+  premiumTotalPayer: number;
+  garanties: NewGaranties[];
+  assistance: NewAssistance[];
+  soucrivableId: number;
+  soucrivable: string;
+  codeFormule: string;
+  primeRC: number;
+}
+
+export interface NewAssistance {
+  id: number;
+  indexAA: boolean;
+  assistance: string;
+  montant: number;
+  selectionnable: number;
+  refs: string;
+  mttc: number;
+}
+
+export interface NewGaranties {
+  id: number;
+  garantie: string;
+  montant: number;
+  obligatoire: number;
+}
+
+export interface AutoSubscriptionForms {
+  contlengthFormControl: number;
+  noseatFormControl: number;
+  newvalFormControl: string;
+  marktvalFormControl: string;
+  accdntFormControl: string;
+  firstuseFormControl: Date;
+  effdateFormControl: Date;
+}
+
+export interface HasSucceFullData {
+  isSaved: boolean;
+  isAutoCalculate: boolean;
 }

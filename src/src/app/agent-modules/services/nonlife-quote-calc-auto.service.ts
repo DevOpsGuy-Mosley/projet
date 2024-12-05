@@ -19,6 +19,8 @@ import {
   MotorTotalValuseAssistance,
   MotorTotalValuseVechleoptions,
   MotorType,
+  NewAutoQuotationResp,
+  NewAutoQuoteCalcMotorDto,
   OfferMotor,
   SaveAutoQuoteCalcValuesResp,
   SaveMotorcycleQutationReq,
@@ -110,6 +112,8 @@ export class NonlifeQuoteCalcAutoService {
     offer: this.offerMotor,
     accessory: [],
   };
+
+  newAutoQuotationResp: NewAutoQuotationResp;
 
   formulesMotorSimpleThirdParty: FormulesMotor = {
     positionId: 0,
@@ -432,28 +436,28 @@ export class NonlifeQuoteCalcAutoService {
       .pipe(map((responses) => responses));
   }
 
-  setAutoQuoteCalc(value: UnderwriterMotor, isAuto: boolean) {
-    this.underwriterMotor = value;
-    this.autoCalculation = isAuto;
-    // sessionStorage.setItem(
-    //   "underwriterMotor",
-    //   JSON.stringify(this.underwriterMotor),
-    // );
+  postNewAutoQuoteCalc(data: NewAutoQuoteCalcMotorDto) {
+    this.autoCalculation = true;
+    return this.apiService
+      ._post<
+        NewAutoQuoteCalcMotorDto,
+        NewAutoQuotationResp
+      >(`${this.endPointQuote}/CalcQuoteMotorsV2`, data)
+      .pipe(map((responses) => responses));
   }
 
-  getAutoQuoteCalc() {
-    // const strUndrm = sessionStorage.getItem("underwriterMotor") || "";
-    // if (strUndrm) {
-    //   this.underwriterMotor = JSON.parse(strUndrm);
-    // }
-    // this.autoCalculation = true;
-    return this.underwriterMotor;
+  set setAutoQuoteCalc(value: NewAutoQuotationResp) {
+    this.newAutoQuotationResp = value;
+  }
+
+  get getAutoQuoteCalc() {
+    return this.newAutoQuotationResp;
   }
 
   setAutoQuoteCalcFormulaValues() {
     if (this.underwriterMotor?.offer) {
       for (const item of this.underwriterMotor.offer.formules) {
-        if (item.formula === "TIERS SIMPLES") {
+        if (item.formula === "PACK MINI") {
           this.formulesMotorSimpleThirdParty = item;
           this.bSimpleThirdparty = true;
         }
@@ -469,6 +473,7 @@ export class NonlifeQuoteCalcAutoService {
     }
     this.motorAccessory = this.underwriterMotor?.accessory;
   }
+
   setVechleoptions(formules: FormulesMotor) {
     const teptotalValuseVechleoptions: MotorTotalValuseVechleoptions = {
       replacevehicle: false,

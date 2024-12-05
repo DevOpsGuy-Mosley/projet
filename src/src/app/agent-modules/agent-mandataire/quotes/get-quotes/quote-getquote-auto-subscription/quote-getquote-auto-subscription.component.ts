@@ -1,6 +1,4 @@
 import {
-  InputsMotor,
-  CalcInputsMotor,
   EquivalentMotor,
   AssistanceMotor,
   MotorAccessory,
@@ -15,6 +13,11 @@ import {
   DevisMotorcycle,
   Motorcyclequotation,
   MotorPower,
+  AutoSubscriptionForms,
+  HasSucceFullData,
+  NewAutoQuoteCalcMotorDto,
+  NewAutoQuoteInputsMotor,
+  NewAutoQuotationResp,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { PeriodicityNonLife } from "&app/agent-modules/models/subscriptionDS";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
@@ -42,6 +45,7 @@ import {
   removeFormControlValidators,
   setFormControlValidators,
 } from "&app/@core/utils/forms-validations";
+import { InfoDialogComponent } from "&app/@shares/components/info-dialog/info-dialog.component";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",
@@ -51,7 +55,8 @@ import {
 export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
-  @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
+  @Output() aftersubmit: EventEmitter<HasSucceFullData> =
+    new EventEmitter<HasSucceFullData>();
 
   @Input() customer: CustomerInfos;
   @Input() quoteAutoForms: FormGroup;
@@ -62,25 +67,29 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   contractselection: string;
   hideRequired = true;
   iselectedTaxidex = 0;
-  inputsMotor: InputsMotor = {
+
+  inputsMotor: NewAutoQuoteInputsMotor = {
+    legalQuality: "",
     profession: "",
     energie: "",
-    motorPower: "",
-    legalQuality: "",
+    puissance: 0,
+    nbrePlace: 0,
     dmc: "",
     valeurNeuve: 0,
     valeurVenale: 0,
-    numberSeats: 0,
     typeClient: "",
     seniority: "",
-    periodicity: 0,
+    periodicity: "",
     effectiveDate: "",
     authorClaim: "",
+    email: "",
+    vtc: "",
+    toitPanoramique: "",
+    protectionGPS: "",
   };
-  calcInputsMotor: CalcInputsMotor = {
-    customerEmail: "",
-    inputsMotor: this.inputsMotor,
-  };
+
+  newAutoQuoteCalcMotorReq: NewAutoQuoteCalcMotorDto = this.inputsMotor;
+  newAutoQuotationResp: NewAutoQuotationResp;
 
   equivalentMotor: EquivalentMotor = {
     id: 0,
@@ -248,95 +257,123 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     this._adapter.setLocale(this._locale);
   }
 
-  ngAfterViewInit(): void {
-    this.quoteAutoForms
-      ?.get("autoSubscriptionForms")
-      ?.valueChanges.subscribe((form) => {
-        if (form.newvalFormControl) {
-          this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue(
-            {
-              newvalFormControl: this.currencypipe.transform(
-                form.newvalFormControl.replace(/\D/g, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
-            },
-            { emitEvent: false },
-          );
-        }
-
-        if (form.marktvalFormControl) {
-          this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue(
-            {
-              marktvalFormControl: this.currencypipe.transform(
-                form.marktvalFormControl.replace(/\D/g, ""),
-                "CAD",
-                "",
-                "1.0-0",
-                "fr",
-              ),
-            },
-            { emitEvent: false },
-          );
-        }
-      });
-
-    this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue({
-      vtcAuto: "NON",
-    });
-
-    this.cdr.detectChanges();
-  }
-
-  onChange(value: { value: string }) {
-    this.quotationselection = value.value;
+  ngAfterViewInit() {
     const autoSubscriptionForms = this.quoteAutoForms?.get(
       "autoSubscriptionForms",
     );
     if (!autoSubscriptionForms) return;
 
+    this.initializeAutoSubscriptionForms(autoSubscriptionForms);
+    this.subscribeToFormChanges(autoSubscriptionForms);
+    this.cdr.detectChanges();
+  }
+
+  initializeAutoSubscriptionForms(autoSubscriptionForms: AbstractControl) {
+    autoSubscriptionForms.patchValue({ vtcAuto: "NON" });
+
+    const controls = this.getFormControls(autoSubscriptionForms);
+    this.handleAutoFormValidation(controls);
+  }
+
+  subscribeToFormChanges(autoSubscriptionForms: AbstractControl) {
+    autoSubscriptionForms.valueChanges.subscribe((form) => {
+      this.updateCurrencyField(
+        autoSubscriptionForms,
+        "newvalFormControl",
+        form.newvalFormControl,
+      );
+      this.updateCurrencyField(
+        autoSubscriptionForms,
+        "marktvalFormControl",
+        form.marktvalFormControl,
+      );
+    });
+  }
+
+  private updateCurrencyField(
+    autoSubscriptionForms: AbstractControl,
+    controlName: string,
+    value: string,
+  ) {
+    if (value) {
+      const transformedValue = this.currencypipe.transform(
+        value.replace(/\D/g, ""),
+        "CAD",
+        "",
+        "1.0-0",
+        "fr",
+      );
+
+      if (transformedValue !== null) {
+        autoSubscriptionForms.patchValue(
+          { [controlName]: transformedValue },
+          { emitEvent: false },
+        );
+      }
+    }
+  }
+
+  onChange(value: { value: string }) {
+    this.quotationselection = value.value;
+
+    const autoSubscriptionForms = this.quoteAutoForms?.get(
+      "autoSubscriptionForms",
+    );
+
+    if (!autoSubscriptionForms) return;
+
     const controls = this.getFormControls(autoSubscriptionForms);
 
     if (this.quotationselection === "1") {
-      this.updateValidators(
-        controls,
-        [
-          "fuelFormControl",
-          "taxFormControl",
-          "firstuseFormControl",
-          "noseatFormControl",
-          "newvalFormControl",
-          "marktvalFormControl",
-          "vtcAuto",
-          "toitPanoramique",
-          "protectionGPS",
-        ],
-        ["cubcapFormControl"],
-      );
+      this.handleAutoFormValidation(controls);
     } else if (this.quotationselection === "2") {
-      this.updateValidators(
-        controls,
-        ["cubcapFormControl"],
-        [
-          "insuredFormControl",
-          "fuelFormControl",
-          "taxFormControl",
-          "firstuseFormControl",
-          "noseatFormControl",
-          "newvalFormControl",
-          "marktvalFormControl",
-          "inssinceFormControl",
-          "accdntFormControl",
-          "vtcAuto",
-          "toitPanoramique",
-          "protectionGPS",
-        ],
-      );
+      this.handleMotoCycleFormValidation(controls);
     }
 
     autoSubscriptionForms.updateValueAndValidity();
+  }
+
+  handleAutoFormValidation(
+    controls: Record<string, AbstractControl<any, any>>,
+  ) {
+    this.updateValidators(
+      controls,
+      [
+        "fuelFormControl",
+        "taxFormControl",
+        "firstuseFormControl",
+        "noseatFormControl",
+        "newvalFormControl",
+        "marktvalFormControl",
+        "vtcAuto",
+        "toitPanoramique",
+        "protectionGPS",
+      ],
+      ["cubcapFormControl"],
+    );
+  }
+
+  handleMotoCycleFormValidation(
+    controls: Record<string, AbstractControl<any, any>>,
+  ) {
+    this.updateValidators(
+      controls,
+      ["cubcapFormControl"],
+      [
+        "insuredFormControl",
+        "fuelFormControl",
+        "taxFormControl",
+        "firstuseFormControl",
+        "noseatFormControl",
+        "newvalFormControl",
+        "marktvalFormControl",
+        "inssinceFormControl",
+        "accdntFormControl",
+        "vtcAuto",
+        "toitPanoramique",
+        "protectionGPS",
+      ],
+    );
   }
 
   onPolicyChange(value: string) {
@@ -375,23 +412,23 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     }
   }
 
-  private getFormControls(
+  getFormControls(
     formGroup: AbstractControl,
   ): Record<string, AbstractControl | null> {
     return {
-      fuelFormControl: formGroup.get("fuelFormControl"),
-      taxFormControl: formGroup.get("taxFormControl"),
-      firstuseFormControl: formGroup.get("firstuseFormControl"),
-      noseatFormControl: formGroup.get("noseatFormControl"),
-      newvalFormControl: formGroup.get("newvalFormControl"),
-      marktvalFormControl: formGroup.get("marktvalFormControl"),
-      cubcapFormControl: formGroup.get("cubcapFormControl"),
-      insuredFormControl: formGroup.get("insuredFormControl"),
-      inssinceFormControl: formGroup.get("inssinceFormControl"),
-      accdntFormControl: formGroup.get("accdntFormControl"),
-      vtcAuto: formGroup.get("vtcAuto"),
-      toitPanoramique: formGroup.get("toitPanoramique"),
-      protectionGPS: formGroup.get("protectionGPS"),
+      fuelFormControl: formGroup?.get("fuelFormControl"),
+      taxFormControl: formGroup?.get("taxFormControl"),
+      firstuseFormControl: formGroup?.get("firstuseFormControl"),
+      noseatFormControl: formGroup?.get("noseatFormControl"),
+      newvalFormControl: formGroup?.get("newvalFormControl"),
+      marktvalFormControl: formGroup?.get("marktvalFormControl"),
+      cubcapFormControl: formGroup?.get("cubcapFormControl"),
+      insuredFormControl: formGroup?.get("insuredFormControl"),
+      inssinceFormControl: formGroup?.get("inssinceFormControl"),
+      accdntFormControl: formGroup?.get("accdntFormControl"),
+      vtcAuto: formGroup?.get("vtcAuto"),
+      toitPanoramique: formGroup?.get("toitPanoramique"),
+      protectionGPS: formGroup?.get("protectionGPS"),
     };
   }
 
@@ -594,7 +631,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
 
   onVtcAutoChange(value: string) {
     this.isVtcAuto = value === "OUI";
-    console.log("vtc value", this.isVtcAuto);
   }
 
   async onSubmit() {
@@ -609,11 +645,22 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     this.checkCustomerEmailValidators();
   }
 
-  private setProfession(ownership: string) {
-    this.inputsMotor.profession = ownership === "Yes" ? "COMPANY" : ownership;
+  onSubmitVTCForm() {
+    this.dialog.open(InfoDialogComponent, {
+      width: "35%",
+      disableClose: true,
+    });
   }
 
-  private setClientType(autoSubscriptionForms: any) {
+  private setProfession(ownership: string) {
+    const profession = ownership === "Yes" ? "COMPANY" : ownership;
+    this.inputsMotor.profession = profession;
+  }
+
+  private setClientType(autoSubscriptionForms: {
+    insuredFormControl: string;
+    inssinceFormControl: string;
+  }) {
     if (autoSubscriptionForms.insuredFormControl === "Yes") {
       this.updateClientDetails(
         "LAST_CUSTOMER",
@@ -631,7 +678,10 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     this.calcInputsMotorcycle.inputsMotorcycle.seniority = seniority;
   }
 
-  private setEnergyDetails(autoSubscriptionForms: any) {
+  private setEnergyDetails(autoSubscriptionForms: {
+    fuelFormControl: string;
+    taxFormControl: string;
+  }) {
     this.inputsMotor.energie = autoSubscriptionForms.fuelFormControl;
 
     this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
@@ -648,10 +698,13 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       }
     }
 
-    this.inputsMotor.motorPower = MotorPower[powerIndex]?.toString() || "";
+    this.inputsMotor.puissance = Number(MotorPower[powerIndex]);
   }
 
-  private setLegalQuality(autoSubscriptionForms: any) {
+  private setLegalQuality(autoSubscriptionForms: {
+    ownershipFormControl: string;
+    insuredFormControl: string;
+  }) {
     const { ownershipFormControl, insuredFormControl } = autoSubscriptionForms;
 
     if (ownershipFormControl === "Yes" && insuredFormControl === "No") {
@@ -665,9 +718,10 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     }
   }
 
-  private setAdditionalDetails(autoSubscriptionForms: any) {
-    this.inputsMotor.periodicity = autoSubscriptionForms.contlengthFormControl;
-    this.inputsMotor.numberSeats = autoSubscriptionForms.noseatFormControl;
+  private setAdditionalDetails(autoSubscriptionForms: AutoSubscriptionForms) {
+    this.inputsMotor.periodicity =
+      autoSubscriptionForms.contlengthFormControl.toString();
+    this.inputsMotor.nbrePlace = autoSubscriptionForms.noseatFormControl;
 
     this.inputsMotor.valeurNeuve = this.parseNumber(
       autoSubscriptionForms.newvalFormControl,
@@ -678,6 +732,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
 
     this.inputsMotor.authorClaim =
       autoSubscriptionForms.accdntFormControl === "YES" ? "YES" : "NO";
+
     this.calcInputsMotorcycle.inputsMotorcycle.authorClaim =
       this.inputsMotor.authorClaim;
 
@@ -685,6 +740,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       autoSubscriptionForms.firstuseFormControl,
       "dd/MM/yyyy",
     );
+
     this.inputsMotor.effectiveDate = this.formatDate(
       autoSubscriptionForms.effdateFormControl,
       "yyyy-MM-dd",
@@ -692,7 +748,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   }
 
   private parseNumber(value: string): number {
-    return Number(value.replace(/[^0-9]+/g, ""));
+    return Number(value.replace(/\D+/g, ""));
   }
 
   private formatDate(date: Date, format: string): string {
@@ -733,23 +789,26 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   }
 
   handleAutoQuoteCalc(email?: string) {
-    this.calcInputsMotor.inputsMotor = this.inputsMotor;
-    this.calcInputsMotor.customerEmail = email ? email : this.customer.emailID;
-    this.calcInputsMotor.inputsMotor.email = email
-      ? email
-      : this.customer.emailID;
+    this.newAutoQuoteCalcMotorReq = this.inputsMotor;
+
+    const resolvedEmail = email || this.customer.emailID;
+
+    this.newAutoQuoteCalcMotorReq.email = resolvedEmail;
+
     this.basicLoaderService.handleBundleLoading(true);
-    this.QuoteCalcAutoService.AutoQuoteCalc(this.calcInputsMotor).subscribe({
+    this.QuoteCalcAutoService.postNewAutoQuoteCalc(
+      this.newAutoQuoteCalcMotorReq,
+    ).subscribe({
       next: (data) => {
         this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
-        this.underwriterMotor = data;
+        this.newAutoQuotationResp = data;
 
-        this.QuoteCalcAutoService.setAutoQuoteCalc(
-          this.underwriterMotor as UnderwriterMotor,
-          true,
-        );
-        this.aftersubmit.emit(true);
+        this.QuoteCalcAutoService.setAutoQuoteCalc = this.newAutoQuotationResp;
+
+        const hasSucceFullData = { isSaved: true, isAutoCalculate: true };
+
+        this.aftersubmit.emit(hasSucceFullData);
       },
       error: () => {
         this.isSubmitedLoading = false;
@@ -836,7 +895,8 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       resp as Motorcyclequotation,
       false,
     );
-    this.aftersubmit.emit(true);
+    const hasSucceFullData = { isSaved: true, isAutoCalculate: false };
+    this.aftersubmit.emit(hasSucceFullData);
   }
 
   private handleError() {

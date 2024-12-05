@@ -2,119 +2,93 @@
   <div
     class="row m-0 flex-fill"
     style="background-color: transparent"
-    *ngIf="this.autoCalculation">
+    *ngIf="this.isAutoCalculate">
     <h5 class="header">{{ "formula" | translate }}</h5>
   </div>
 
-  <div class="row m-0 flex-fill" *ngIf="this.autoCalculation">
+  <div class="row m-0 flex-fill">
     <mat-radio-group
+      *ngIf="this.isAutoCalculate"
       [value]="slctedSubscrptionRadioBtn"
-      (change)="SubcrptionFormulaChange($event)">
+      (change)="onFormularchecked($event)">
+      @for (
+        formulaValue of newAssistanceFormulas;
+        track formulaValue.formula;
+        let idx = $index
+      ) {
+        <mat-radio-button
+          class="radio-option col-md-2 mb-1"
+          [checked]="idx === 0"
+          [value]="formulaValue.formula">
+          {{ formulaValue.formula | translate }}
+        </mat-radio-button>
+      } @empty {
+        <div>{{ "empty_assistance_formulas" | translate }}</div>
+      }
+    </mat-radio-group>
+
+    <mat-radio-group
+      *ngIf="!isAutoCalculate"
+      [value]="slctedSubscrptionRadioBtn"
+      (change)="onFormularchecked($event)">
       <mat-radio-button
-        class="radio-option col-md-2"
-        value="2"
-        *ngIf="this.bSimpleThirdpartyVisble">
-        {{ "third_party" | translate }}
-      </mat-radio-button>
-      <mat-radio-button
-        class="radio-option col-md-2"
-        value="3"
-        *ngIf="this.bThirdpartyFullVisble">
-        {{ "third_pty_ful" | translate }}
-      </mat-radio-button>
-      <mat-radio-button
-        class="radio-option col-md-2"
-        value="1"
-        *ngIf="this.bAllriskVisble">
-        {{ "al_risk" | translate }}
+        class="radio-option col-md-2 mb-1"
+        [checked]="true"
+        [value]="motorcyclequotation.formula">
+        {{ motorcyclequotation.formula | translate }}
       </mat-radio-button>
     </mat-radio-group>
   </div>
 
   <div style="margin-top: 15px"></div>
+
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <label class="label"> </label>
   </div>
   <div class="row m-0 flex-fill" style="background-color: transparent">
-    <label class="label2">
+    <label class="label2 ms-5">
       {{ this.formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
     </label>
   </div>
   <div style="margin-top: 15px"></div>
+
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <h5 class="header">{{ "gurant_incld" | translate }}</h5>
-    <section class="section">
-      <mat-checkbox
-        [checked]="this.TotalValuseSlected.totalPublicLiabalityobligatoire"
-        class="mat-checkbox col-md-2"
-        [disabled]="this.TotalValuseSlected.totalPublicLiabalityobligatoire"
-        *ngIf="this.TotalValuseSlected.totalPublicLiabalityVisible"
-        >{{ "public_liability" | translate }}</mat-checkbox
-      >
 
-      <mat-checkbox
-        [checked]="this.TotalValuseSlected.totalDefenceobligatoire"
-        class="mat-checkbox col-md-2"
-        [disabled]="this.TotalValuseSlected.totalDefenceobligatoire"
-        *ngIf="this.TotalValuseSlected.totalDefenceVisible"
-        >{{ "def_appeal" | translate }}</mat-checkbox
-      >
-
-      <mat-checkbox
-        [checked]="this.TotalValuseSlected.totalFireobligatoire"
-        class="mat-checkbox col-md-2"
-        (change)="chckBoxFireChange($event)"
-        [disabled]="this.TotalValuseSlected.totalFireobligatoire"
-        *ngIf="this.TotalValuseSlected.totalFireVisible"
-        >{{ "fire" | translate }}</mat-checkbox
-      >
-
-      <mat-checkbox
-        class="mat-checkbox col-md-2"
-        [checked]="this.TotalValuseSlected.totalTheftobligatoire"
-        (change)="chckTheftChange($event)"
-        [disabled]="this.TotalValuseSlected.totalTheftobligatoire"
-        *ngIf="this.TotalValuseSlected.totalTheftVisible"
-        >{{ "theft_robery" | translate }}</mat-checkbox
-      >
+    <section class="section" *ngIf="isAutoCalculate">
+      @for (
+        newGaranties of newGarantiesAuto;
+        track newGaranties.id;
+        let idx = $index
+      ) {
+        <mat-checkbox
+          [checked]="newGaranties.obligatoire === 1"
+          class="mat-checkbox col-md-2"
+          [disabled]="newGaranties.obligatoire === 1"
+          >{{ newGaranties.garantie | translate }}
+        </mat-checkbox>
+      } @empty {
+        <div>{{ "empty_guarantee" | translate }}</div>
+      }
     </section>
+
     <div style="margin-top: 15px"></div>
-    <section class="section">
-      <mat-checkbox
-        class="mat-checkbox col-md-2"
-        (change)="chckDamageAccidentChange($event)"
-        [checked]="this.TotalValuseSlected.totalDamageAccidentobligatoire"
-        [disabled]="this.TotalValuseSlected.totalDamageAccidentobligatoire"
-        *ngIf="this.TotalValuseSlected.totalDamageAccidentVisible"
-        >{{ "damage_frm" | translate }}</mat-checkbox
-      >
 
-      <mat-checkbox
-        class="mat-checkbox col-md-2"
-        (change)="chckBrokenGlassChange($event)"
-        [checked]="this.TotalValuseSlected.totalBrokenGlassobligatoire"
-        [disabled]="this.TotalValuseSlected.totalBrokenGlassobligatoire"
-        *ngIf="this.TotalValuseSlected.totalBrokenGlassVisible"
-        >{{ "glass" | translate }}</mat-checkbox
-      >
-
-      <mat-checkbox
-        class="mat-checkbox col-md-2"
-        [checked]="this.TotalValuseSlected.totalAnticipatedAppealobligatoire"
-        (change)="chckAnticipatedAppealChange($event)"
-        [disabled]="this.TotalValuseSlected.totalAnticipatedAppealobligatoire"
-        *ngIf="this.TotalValuseSlected.totalAnticipatedAppealVisible"
-        >{{ "antcptd_apl" | translate }}</mat-checkbox
-      >
-
-      <mat-checkbox
-        class="mat-checkbox col-md-2"
-        (change)="chckAFPChange($event)"
-        [checked]="TotalValuseSlected.totalAFPobligatoire"
-        [disabled]="TotalValuseSlected.totalAFPobligatoire"
-        *ngIf="this.TotalValuseSlected.totalAFPVisible"
-        >{{ "afp_twin" | translate }}</mat-checkbox
-      >
+    <section class="section" *ngIf="!isAutoCalculate">
+      @for (
+        newGaranties of garantie2roues;
+        track newGaranties.refs;
+        let idx = $index
+      ) {
+        <mat-checkbox
+          [checked]="true"
+          class="mat-checkbox col-md-2"
+          [disabled]="true"
+          >{{ newGaranties.guarantee | translate }}
+        </mat-checkbox>
+      } @empty {
+        <div>{{ "empty_guarantee" | translate }}</div>
+      }
     </section>
     <div style="margin-top: 15px"></div>
     <section class="section">
@@ -132,57 +106,28 @@
   <div
     class="row m-0 flex-fill"
     style="background-color: transparent"
-    *ngIf="this.autoCalculation">
+    *ngIf="this.isAutoCalculate">
     <h5 class="header">{{ "assist_type" | translate }}</h5>
     <mat-radio-group
+      class="mat-radio-group"
       [value]="slctedAssitanceRadioBtn"
-      (change)="SubcrptionFormulaAssitanceChange($event)">
-      <mat-radio-button class="col-md-2" value="1">
-        {{ "rescue" | translate }}
-      </mat-radio-button>
-      <mat-radio-button
-        class="col-md-2"
-        value="2"
-        *ngIf="this.totalValueAssitance.totalOxygen"
-        >{{ "oxygen" | translate }}</mat-radio-button
-      >
-      <mat-radio-button
-        class="col-md-2"
-        value="3"
-        *ngIf="this.totalValueAssitance.totalZen"
-        >Zen</mat-radio-button
-      >
-      <mat-radio-button
-        class="col-md-2"
-        value="4"
-        *ngIf="this.totalValueAssitance.totalRelax">
-        {{ "relax" | translate }}</mat-radio-button
-      >
+      (change)="onCheckedTypesAssistance($event)">
+      @for (
+        typesAssistance of newTypesAssistance;
+        track typesAssistance.id;
+        let idx = $index
+      ) {
+        <mat-radio-button
+          class="radio-option col-md-2"
+          [value]="typesAssistance">
+          {{ typesAssistance.assistance | translate }}
+        </mat-radio-button>
+      } @empty {
+        <div>{{ "empty_types_ssistance" | translate }}</div>
+      }
     </mat-radio-group>
   </div>
   <div style="margin-top: 15px"></div>
-  <div
-    class="row m-0 flex-fill"
-    style="background-color: transparent"
-    *ngIf="
-      this.autoCalculation &&
-      (totalValuseVechleoptions.replacevehicle ||
-        totalValuseVechleoptions.ConventionalValue)
-    ">
-    <h5 class="header">{{ "opt" | translate }}</h5>
-    <section class="section">
-      <mat-checkbox
-        class="mat-checkbox col-md-2"
-        *ngIf="this.totalValuseVechleoptions.replacevehicle"
-        >{{ "replace_vehicle" | translate }}</mat-checkbox
-      >
-      <mat-checkbox
-        class="mat-checkbox col-md-2"
-        *ngIf="this.totalValuseVechleoptions.ConventionalValue">
-        {{ "conventional_value" | translate }}</mat-checkbox
-      >
-    </section>
-  </div>
 
   <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
     <button

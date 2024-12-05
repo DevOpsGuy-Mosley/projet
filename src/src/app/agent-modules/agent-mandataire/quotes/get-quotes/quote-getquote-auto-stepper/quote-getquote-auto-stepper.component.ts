@@ -6,7 +6,10 @@ import {
   ViewChild,
 } from "@angular/core";
 import { MatStepper } from "@angular/material/stepper";
-import { SaveAutoQuoteCalcValuesResp } from "&app/agent-modules/models/NonLifeQuoteDs";
+import {
+  HasSucceFullData,
+  SaveAutoQuoteCalcValuesResp,
+} from "&app/agent-modules/models/NonLifeQuoteDs";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { QuoteGetquoteAutoViewquoteComponent } from "../quote-getquote-auto-viewquote/quote-getquote-auto-viewquote.component";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
@@ -46,6 +49,7 @@ export class QuoteGetquoteAutoStepperComponent
   customer: CustomerInfos;
   quoteAutoForms: FormGroup;
   quoteSelectedId = "";
+
   constructor(
     private customerShareService: CustomerShareService,
     private fb: FormBuilder,
@@ -67,6 +71,7 @@ export class QuoteGetquoteAutoStepperComponent
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
+      console.log("currentCustomer", currentCustomer);
     });
     this.initialiseFormValues();
   }
@@ -99,9 +104,11 @@ export class QuoteGetquoteAutoStepperComponent
     this.subscpnstatus = data;
   }
 
-  aftersubmit(isSaved: boolean) {
-    if (isSaved) {
-      this.childQuoteGetquoteAutoViewquoteComponent.onView();
+  aftersubmit(hasSucceFullData: HasSucceFullData) {
+    if (hasSucceFullData.isSaved) {
+      this.childQuoteGetquoteAutoViewquoteComponent.onView(
+        hasSucceFullData.isAutoCalculate,
+      );
       setTimeout(() => {
         this.myStepper.selectedIndex = 2;
       }, 1);

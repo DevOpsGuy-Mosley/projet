@@ -25,13 +25,20 @@ import { mockMatDatepickerInput } from "&app/@shares/mocks";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { MatRadioModule } from "@angular/material/radio";
 import { By } from "@angular/platform-browser";
+import { ChangeDetectorRef } from "@angular/core";
+import { Subscription } from "rxjs";
 
 describe("QuoteGetquoteAutoSubscriptionComponent", () => {
   let component: QuoteGetquoteAutoSubscriptionComponent;
   let fixture: ComponentFixture<QuoteGetquoteAutoSubscriptionComponent>;
   let formBuilder: FormBuilder;
+  let cdrSpy: jasmine.SpyObj<ChangeDetectorRef>;
+  let currencyPipeSpy: jasmine.SpyObj<CurrencyPipe>;
 
   beforeEach(async () => {
+    cdrSpy = jasmine.createSpyObj("ChangeDetectorRef", ["detectChanges"]);
+    currencyPipeSpy = jasmine.createSpyObj("CurrencyPipe", ["transform"]);
+
     await TestBed.configureTestingModule({
       declarations: [QuoteGetquoteAutoSubscriptionComponent],
       providers: [
@@ -42,6 +49,8 @@ describe("QuoteGetquoteAutoSubscriptionComponent", () => {
         { provide: MAT_DATE_FORMATS, useValue: {} },
         { provide: MatDatepickerInput, useValue: mockMatDatepickerInput },
         { provide: DateAdapter, useClass: CustomDateAdapter },
+        { provide: ChangeDetectorRef, useValue: cdrSpy },
+        { provide: CurrencyPipe, useValue: currencyPipeSpy },
       ],
       imports: [
         MatDialogModule,
@@ -63,6 +72,9 @@ describe("QuoteGetquoteAutoSubscriptionComponent", () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(QuoteGetquoteAutoSubscriptionComponent);
     component = fixture.componentInstance;
+    currencyPipeSpy = TestBed.inject(
+      CurrencyPipe,
+    ) as jasmine.SpyObj<CurrencyPipe>;
 
     formBuilder = TestBed.inject(FormBuilder);
     component.quoteAutoForms = formBuilder.group({
@@ -88,6 +100,7 @@ describe("QuoteGetquoteAutoSubscriptionComponent", () => {
         protectionGPS: [""],
       }),
     });
+
     fixture.detectChanges();
   });
 
@@ -171,5 +184,127 @@ describe("QuoteGetquoteAutoSubscriptionComponent", () => {
 
       expect(component.onVtcAutoChange).toHaveBeenCalledWith("NON");
     });
+
+    it("should call initializeAutoSubscriptionForms and subscribeToFormChanges, and trigger change detection", () => {
+      spyOn(component, "initializeAutoSubscriptionForms");
+      spyOn(component, "subscribeToFormChanges");
+      const cdrSpy = spyOn(component["cdr"], "detectChanges");
+
+      fixture.detectChanges();
+      component.ngAfterViewInit();
+
+      const autoSubscriptionForms = component.quoteAutoForms?.get(
+        "autoSubscriptionForms",
+      );
+
+      expect(component.initializeAutoSubscriptionForms).toHaveBeenCalledWith(
+        autoSubscriptionForms,
+      );
+      expect(component.subscribeToFormChanges).toHaveBeenCalledWith(
+        autoSubscriptionForms,
+      );
+      expect(cdrSpy).toHaveBeenCalled();
+    });
+
+    it("should call updateCurrencyField on form value changes", () => {
+      const formGroup = component.quoteAutoForms.get("autoSubscriptionForms");
+
+      // Spy on the updateCurrencyField method
+      spyOn(component as any, "updateCurrencyField");
+
+      // Mock valueChanges observable
+      spyOn(formGroup.valueChanges, "subscribe").and.callFake((callback) => {
+        if (typeof callback === "function") {
+          callback({
+            newvalFormControl: "12345",
+            marktvalFormControl: "67890",
+          });
+        } else if (callback && typeof callback.next === "function") {
+          callback.next({
+            newvalFormControl: "12345",
+            marktvalFormControl: "67890",
+          });
+        }
+
+        // Return a mock Subscription object to satisfy the type requirement
+        return {
+          unsubscribe: jasmine.createSpy("unsubscribe"),
+        } as unknown as Subscription;
+      });
+
+      // Call the method
+      component["subscribeToFormChanges"](formGroup);
+
+      // Expect updateCurrencyField to be called with correct arguments
+      expect(component["updateCurrencyField"]).toHaveBeenCalledWith(
+        formGroup,
+        "newvalFormControl",
+        "12345",
+      );
+      expect(component["updateCurrencyField"]).toHaveBeenCalledWith(
+        formGroup,
+        "marktvalFormControl",
+        "67890",
+      );
+    });
+
+    // it("should transform and patch form control values correctly", () => {
+    //   const formGroup = component.quoteAutoForms.get("autoSubscriptionForms");
+    //   // Mock the CurrencyPipe transformation
+    //   // currencyPipeSpy.transform.and.callFake((value: any) => {
+    //   //   if (value) {
+    //   //     return `CAD ${value}`;
+    //   //   }
+    //   //   return "";
+    //   // });
+
+    //   // Spy on patchValue to verify the changes
+    //   spyOn(formGroup, "patchValue");
+
+    //   // Simulate value changes
+    //   formGroup.valueChanges.subscribe(() => {
+    //     component["updateCurrencyField"](
+    //       formGroup,
+    //       "newvalFormControl",
+    //       "12345abc",
+    //     );
+    //     component["updateCurrencyField"](
+    //       formGroup,
+    //       "marktvalFormControl",
+    //       "67890xyz",
+    //     );
+    //   });
+
+    //   // Trigger the valueChanges subscription
+    //   formGroup.patchValue({
+    //     newvalFormControl: "12345abc",
+    //     marktvalFormControl: "67890xyz",
+    //   });
+
+    //   // Expect patchValue to be called with the transformed values
+    //   expect(currencyPipeSpy.transform).toHaveBeenCalledWith(
+    //     "12345",
+    //     "CAD",
+    //     "",
+    //     "1.0-0",
+    //     "fr",
+    //   );
+    //   expect(currencyPipeSpy.transform).toHaveBeenCalledWith(
+    //     "67890",
+    //     "CAD",
+    //     "",
+    //     "1.0-0",
+    //     "fr",
+    //   );
+
+    //   expect(formGroup.patchValue).toHaveBeenCalledWith(
+    //     { newvalFormControl: "CAD 12345" },
+    //     { emitEvent: false },
+    //   );
+    //   expect(formGroup.patchValue).toHaveBeenCalledWith(
+    //     { marktvalFormControl: "CAD 67890" },
+    //     { emitEvent: false },
+    //   );
+    // });
   });
 });

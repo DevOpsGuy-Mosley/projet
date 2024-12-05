@@ -23,6 +23,10 @@ import {
   DevisMotorcycle,
   Motorcyclequotation,
   SaveMotorcycleQutationReq,
+  NewAutoQuotationResp,
+  NewFormules,
+  NewGaranties,
+  NewAssistance,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
@@ -32,6 +36,8 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { Observable } from "rxjs";
+import { Garantie2roues } from "&app/agent-modules/models/chap-chap.model";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -120,6 +126,14 @@ export class QuoteGetquoteAutoViewquoteComponent {
     accessory: [],
     garantie2roues: [],
   };
+
+  newAutoQuotationResp: NewAutoQuotationResp;
+
+  newAssistanceFormulas: NewFormules[];
+  currentAssistanceFormulas: NewFormules;
+
+  newGarantiesAuto: NewGaranties[];
+  newTypesAssistance: NewAssistance[];
 
   formulesMotorSimpleThirdParty: FormulesMotor = {
     positionId: 0,
@@ -290,15 +304,17 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
   totalAmount = 0;
   currentPremiumTotalPayer = 0;
+
   slctedSubscrptionRadioBtn = "2";
   slctedAssitanceRadioBtn: string;
-  autoCalculation = false;
+  isAutoCalculate = true;
   devisMotorcycle: DevisMotorcycle = {
     bonus: "",
     cylinder: "",
     profession: "",
     redComm: "",
   };
+  garantie2roues: Garantie2roues[];
   motorcyclequotation: Motorcyclequotation = {
     garantie2roues: [],
     annexeQuotationMotorcycle: this.devisMotorcycle,
@@ -316,7 +332,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     primeRC: 0,
     periodicity: 0,
   };
-  bAllriskVisble: boolean;
+
   bSimpleThirdpartyVisble: boolean;
   bThirdpartyFullVisble: boolean;
   saveMotorcycleQutationReq: SaveMotorcycleQutationReq = {
@@ -339,87 +355,67 @@ export class QuoteGetquoteAutoViewquoteComponent {
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
     private _dialogService: DialogService,
-  ) {}
+  ) {
+    // const firstAssistanceFormula = this.newAssistanceFormulas[0].formula;
+    // this.currentAssistanceFormulas = this.handleCurrenteAssistanceFormulasFound(
+    //   firstAssistanceFormula,
+    // );
+    // this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
+    // this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
+    // this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
+  }
 
-  onView() {
-    this.autoCalculation = this.QuoteCalcAutoService.autoCalculation;
-    if (this.QuoteCalcAutoService?.autoCalculation) {
-      this.underwriterMotor = this.QuoteCalcAutoService.getAutoQuoteCalc();
-      this.QuoteCalcAutoService.setAutoQuoteCalcFormulaValues();
-      this.bAllriskVisble = this.QuoteCalcAutoService?.bAllrisk;
-      this.bSimpleThirdpartyVisble =
-        this.QuoteCalcAutoService?.bSimpleThirdparty;
-      this.bThirdpartyFullVisble = this.QuoteCalcAutoService?.bThirdpartyFull;
-      if (this.QuoteCalcAutoService?.bAllrisk) {
-        this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
-          this.QuoteCalcAutoService?.formulesMotorAllRisk,
-        );
-        this.totalValueAssitance = this.QuoteCalcAutoService.setAssistance(
-          this.QuoteCalcAutoService?.formulesMotorAllRisk,
-          this.underwriterMotor.annexeQuotationMotor?.dmc,
-        );
-        this.totalValuseVechleoptions =
-          this.QuoteCalcAutoService.setVechleoptions(
-            this.QuoteCalcAutoService?.formulesMotorAllRisk as FormulesMotor,
-          );
-        this.totalAmount =
-          this.QuoteCalcAutoService?.formulesMotorAllRisk?.premiumTotalPayer;
-        this.currentPremiumTotalPayer =
-          this.QuoteCalcAutoService?.formulesMotorAllRisk?.premiumTotalPayer;
-        this.slctedSubscrptionRadioBtn = "1";
-      } else if (this.QuoteCalcAutoService?.bThirdpartyFull) {
-        this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
-          this.QuoteCalcAutoService?.formulesMotorThirdPartyFull,
-        );
-        this.totalValueAssitance = this.QuoteCalcAutoService.setAssistance(
-          this.QuoteCalcAutoService?.formulesMotorThirdPartyFull,
-          this.underwriterMotor?.annexeQuotationMotor?.dmc,
-        );
-        this.totalValuseVechleoptions =
-          this.QuoteCalcAutoService.setVechleoptions(
-            this.QuoteCalcAutoService
-              ?.formulesMotorThirdPartyFull as FormulesMotor,
-          );
+  onView(isAutoCalculate: boolean) {
+    this.isAutoCalculate = isAutoCalculate;
+    if (isAutoCalculate) {
+      this.newAutoQuotationResp = this.QuoteCalcAutoService.getAutoQuoteCalc;
 
-        this.totalAmount =
-          this.QuoteCalcAutoService?.formulesMotorThirdPartyFull?.premiumTotalPayer;
-        this.currentPremiumTotalPayer =
-          this.QuoteCalcAutoService?.formulesMotorThirdPartyFull?.premiumTotalPayer;
-        this.slctedSubscrptionRadioBtn = "3";
-      } else if (this.QuoteCalcAutoService?.bSimpleThirdparty) {
-        this.TotalValuseSlected = this.QuoteCalcAutoService.setGarenties(
-          this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty,
-        );
-        this.totalValueAssitance = this.QuoteCalcAutoService.setAssistance(
-          this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty,
-          this.underwriterMotor?.annexeQuotationMotor?.dmc,
-        );
-        this.totalValuseVechleoptions =
-          this.QuoteCalcAutoService.setVechleoptions(
-            this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty,
-          );
+      this.newAssistanceFormulas = this.newAutoQuotationResp.offer.formules;
 
-        this.totalAmount =
-          this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty?.premiumTotalPayer;
-        this.currentPremiumTotalPayer =
-          this.QuoteCalcAutoService?.formulesMotorSimpleThirdParty?.premiumTotalPayer;
-        this.slctedSubscrptionRadioBtn = "2";
-      }
-      this.slctedAssitanceRadioBtn = "1";
+      const firstAssistanceFormula = this.newAssistanceFormulas[0].formula;
+
+      this.currentAssistanceFormulas =
+        this.handleCurrenteAssistanceFormulasFound(firstAssistanceFormula);
+      this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
+      this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
     } else {
-      const motorCycleQuoteCalc =
+      this.motorcyclequotation =
         this.QuoteCalcAutoService.getMotorCycleQuoteCalc();
-      this.TotalValuseSlected =
-        this.QuoteCalcAutoService.setmotorcycleGranties(motorCycleQuoteCalc);
+      this.TotalValuseSlected = this.QuoteCalcAutoService.setmotorcycleGranties(
+        this.motorcyclequotation,
+      );
       this.totalAmount =
         this.QuoteCalcAutoService?.motorcyclequotation?.premiumTotalPayer;
       this.currentPremiumTotalPayer =
         this.QuoteCalcAutoService?.motorcyclequotation?.premiumTotalPayer;
+
+      this.garantie2roues = this.motorcyclequotation.garantie2roues;
     }
     this.currentAddedAcessoryAmount = 0;
   }
 
-  SubcrptionFormulaChange(event: { value: string }) {
+  onFormularchecked(event: { value: string }) {
+    const formulaChecked = event.value;
+    this.currentAssistanceFormulas =
+      this.handleCurrenteAssistanceFormulasFound(formulaChecked);
+    this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
+    this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
+    this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
+  }
+
+  handleCurrenteAssistanceFormulasFound(currentFormula: string) {
+    return this.newAssistanceFormulas.find(
+      (value) => value.formula === currentFormula,
+    );
+  }
+
+  onCheckedTypesAssistance(event: { value: NewAssistance }) {
+    const newAssistance = event.value;
+    this.totalAmount =
+      this.currentAssistanceFormulas.premiumTotalPayer + newAssistance.mttc;
+  }
+
+  subcrptionFormulaChange(event: { value: string }) {
     this.TotalValuseSlected.totalAFPobligatoire = false;
     this.TotalValuseSlected.totalAnticipatedAppealobligatoire = false;
     this.TotalValuseSlected.totalBrokenGlassobligatoire = false;
@@ -478,6 +474,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
           this.QuoteCalcAutoService
             .formulesMotorSimpleThirdParty as FormulesMotor,
         );
+
       this.totalAmount =
         this.QuoteCalcAutoService.formulesMotorSimpleThirdParty.premiumTotalPayer;
       this.currentPremiumTotalPayer =
@@ -500,7 +497,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
   }
 
   CalculateTotalAmount() {
-    const Garanty = this.CalculateTotalGaranty();
+    const Garanty = this.calculateTotalGaranty();
     const Assitance = this.CalculateTotalAssitance();
     this.totalAmount = Garanty + Assitance;
   }
@@ -558,7 +555,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     this.CalculateTotalAmount();
   }
 
-  CalculateTotalGaranty() {
+  calculateTotalGaranty() {
     let totalAmount = this.currentPremiumTotalPayer;
 
     if (this.garantiesSelected.anticipatedAppeal) {
@@ -662,104 +659,122 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
   saveQuote() {
     this.isSubmitedLoading = true;
+    const customerEmail = this.getCustomerEmail();
 
-    const customerEmail =
-      this.quoteServiceService.newSimulationEmail ?? this.customer.emailID;
-    this.isSubmitedLoading = true;
-    if (this.autoCalculation) {
-      this.saveMotorQutationReq.underwriterMotorObj = this.underwriterMotor;
-      if (this.slctedSubscrptionRadioBtn === "1") {
-        this.saveMotorQutationReq.formulatype = MotorFormulaType.AllRisk;
-        this.saveMotorQutationReq.plancode = 501;
-      } else if (this.slctedSubscrptionRadioBtn === "3") {
-        this.saveMotorQutationReq.formulatype = MotorFormulaType.FullThird;
-        this.saveMotorQutationReq.plancode = 503;
-      } else if (this.slctedSubscrptionRadioBtn === "2") {
-        this.saveMotorQutationReq.formulatype = MotorFormulaType.SimpleThird;
-        this.saveMotorQutationReq.plancode = 502;
-      }
-      this.saveMotorQutationReq.selectedGaranties = this.garantiesSelected;
-      this.saveMotorQutationReq.TotalPayPremium = this.totalAmount;
-      this.saveMotorQutationReq.inputsMotor =
-        this.QuoteCalcAutoService.inputsMotor;
-
-      this.saveMotorQutationReq.selectedGaranties.publicliability =
-        this.TotalValuseSlected.totalPublicLiabalityChecked;
-      this.saveMotorQutationReq.selectedGaranties.defenseandAppeals =
-        this.TotalValuseSlected.totalDefenceChecked;
-      this.saveMotorQutationReq.selectedGaranties.aFPTwin =
-        this.TotalValuseSlected.totalAFPChecked;
-      this.saveMotorQutationReq.selectedGaranties.anticipatedAppeal =
-        this.TotalValuseSlected.totalAnticipatedAppealChecked;
-      this.saveMotorQutationReq.selectedGaranties.brokenGlass =
-        this.TotalValuseSlected.totalBrokenGlassChecked;
-      this.saveMotorQutationReq.selectedGaranties.damageFromAccidents =
-        this.TotalValuseSlected.totalDamageAccidentChecked;
-      this.saveMotorQutationReq.selectedGaranties.theft =
-        this.TotalValuseSlected.totalTheftChecked;
-      this.saveMotorQutationReq.selectedGaranties.sDAccessoryFlight =
-        this.TotalValuseSlected.totalSDAcesChecked;
-      this.saveMotorQutationReq.selectedGaranties.fire =
-        this.TotalValuseSlected.totalFireChecked;
-
-      this.saveMotorQutationReq.customerEmail = customerEmail;
-
-      this.basicLoaderService.handleBundleLoading(true);
-
-      this.QuoteCalcAutoService.AutoQuoteSave(
-        this.saveMotorQutationReq,
-      ).subscribe({
-        next: (data) => {
-          this.basicLoaderService.handleBundleLoading(false);
-          this.saveAutoQuoteCalcValuesResp = data;
-          if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
-            this.isSubmitedLoading = false;
-            this.customerShareService.setCustomer({
-              emailID: "",
-              firstName: "",
-              lastName: "",
-              phoneNumber: "",
-              dateofBirth: "",
-            });
-            this.quoteServiceService.newSimulationEmail = undefined;
-            this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
-          }
-        },
-        error: () => {
-          this.isSubmitedLoading = false;
-          this.basicLoaderService.handleBundleLoading(false);
-        },
-      });
-      return this.saveAutoQuoteCalcValuesResp;
+    if (this.isAutoCalculate) {
+      this.prepareAutoQuotationRequest(customerEmail);
+      this.handleQuotationSave(() =>
+        this.QuoteCalcAutoService.AutoQuoteSave(this.saveMotorQutationReq),
+      );
     } else {
-      this.saveMotorcycleQutationReq.plancode = 506;
-      this.saveMotorcycleQutationReq.customerEmail = customerEmail;
-
-      this.saveMotorcycleQutationReq.inputsMotorcycle =
-        this.QuoteCalcAutoService.inputsMotorcycle;
-
-      this.saveMotorcycleQutationReq.motorcyclequotationObj =
-        this.QuoteCalcAutoService.motorcyclequotation;
-      this.saveMotorcycleQutationReq.totalPayPremium = this.totalAmount;
-
-      this.basicLoaderService.handleBundleLoading(true);
-      this.QuoteCalcAutoService.MotorcycleQuoteSave(
-        this.saveMotorcycleQutationReq,
-      ).subscribe({
-        next: (data) => {
-          this.saveAutoQuoteCalcValuesResp = data;
-
-          this.basicLoaderService.handleBundleLoading(false);
-          if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
-            this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
-          }
-        },
-        error: () => {
-          this.isSubmitedLoading = false;
-          this.basicLoaderService.handleBundleLoading(false);
-        },
-      });
-      return this.saveAutoQuoteCalcValuesResp;
+      this.prepareMotorcycleQuotationRequest(customerEmail);
+      this.handleQuotationSave(() =>
+        this.QuoteCalcAutoService.MotorcycleQuoteSave(
+          this.saveMotorcycleQutationReq,
+        ),
+      );
     }
+  }
+
+  private getCustomerEmail(): string {
+    return this.quoteServiceService.newSimulationEmail ?? this.customer.emailID;
+  }
+
+  private prepareAutoQuotationRequest(customerEmail: string) {
+    this.saveMotorQutationReq.underwriterMotorObj = this.underwriterMotor;
+
+    this.saveMotorQutationReq.formulatype = this.getFormulaType();
+    this.saveMotorQutationReq.plancode = this.getPlanCode();
+    this.saveMotorQutationReq.selectedGaranties = this.getSelectedGaranties();
+    this.saveMotorQutationReq.TotalPayPremium = this.totalAmount;
+    this.saveMotorQutationReq.inputsMotor =
+      this.QuoteCalcAutoService.inputsMotor;
+    this.saveMotorQutationReq.customerEmail = customerEmail;
+  }
+
+  private prepareMotorcycleQuotationRequest(customerEmail: string) {
+    this.saveMotorcycleQutationReq.plancode = 506;
+    this.saveMotorcycleQutationReq.customerEmail = customerEmail;
+    this.saveMotorcycleQutationReq.inputsMotorcycle =
+      this.QuoteCalcAutoService.inputsMotorcycle;
+    this.saveMotorcycleQutationReq.motorcyclequotationObj =
+      this.QuoteCalcAutoService.motorcyclequotation;
+    this.saveMotorcycleQutationReq.totalPayPremium = this.totalAmount;
+  }
+
+  private getFormulaType(): MotorFormulaType {
+    switch (this.slctedSubscrptionRadioBtn) {
+      case "1":
+        return MotorFormulaType.AllRisk;
+      case "3":
+        return MotorFormulaType.FullThird;
+      case "2":
+        return MotorFormulaType.SimpleThird;
+      default:
+        throw new Error("Invalid subscription radio button value.");
+    }
+  }
+
+  private getPlanCode(): number {
+    switch (this.slctedSubscrptionRadioBtn) {
+      case "1":
+        return 501;
+      case "3":
+        return 503;
+      case "2":
+        return 502;
+      default:
+        throw new Error("Invalid subscription radio button value.");
+    }
+  }
+
+  private getSelectedGaranties(): any {
+    return {
+      publicliability: this.TotalValuseSlected.totalPublicLiabalityChecked,
+      defenseandAppeals: this.TotalValuseSlected.totalDefenceChecked,
+      aFPTwin: this.TotalValuseSlected.totalAFPChecked,
+      anticipatedAppeal: this.TotalValuseSlected.totalAnticipatedAppealChecked,
+      brokenGlass: this.TotalValuseSlected.totalBrokenGlassChecked,
+      damageFromAccidents: this.TotalValuseSlected.totalDamageAccidentChecked,
+      theft: this.TotalValuseSlected.totalTheftChecked,
+      sDAccessoryFlight: this.TotalValuseSlected.totalSDAcesChecked,
+      fire: this.TotalValuseSlected.totalFireChecked,
+    };
+  }
+
+  private handleQuotationSave(saveMethod: () => Observable<any>) {
+    this.basicLoaderService.handleBundleLoading(true);
+
+    saveMethod().subscribe({
+      next: (data: SaveAutoQuoteCalcValuesResp) => {
+        this.saveAutoQuoteCalcValuesResp = data;
+        this.basicLoaderService.handleBundleLoading(false);
+
+        if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
+          this.onQuotationSuccess();
+        }
+      },
+      error: () => {
+        this.onQuotationError();
+      },
+    });
+  }
+
+  private onQuotationSuccess() {
+    this.isSubmitedLoading = false;
+    this.customerShareService.setCustomer({
+      emailID: "",
+      firstName: "",
+      lastName: "",
+      phoneNumber: "",
+      dateofBirth: "",
+    });
+    this.quoteServiceService.newSimulationEmail = undefined;
+    this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
+  }
+
+  private onQuotationError() {
+    this.isSubmitedLoading = false;
+    this.basicLoaderService.handleBundleLoading(false);
   }
 }
