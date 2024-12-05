@@ -1,0 +1,26 @@
+<div class="info-class-container p-4">
+  <div class="info-dialog-content gap-4">
+    <h4>{{ "subscription_request" | translate }}</h4>
+    <div class="texts">
+      <p>
+        {{ "request_for_VTC_contract" | translate }}
+      </p>
+      <p>{{ "thank_you" | translate }}</p>
+    </div>
+  </div>
+  <div class="row m-0 flex-fill justify-content-end my-2 gap-4">
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="onClose()"
+      class="p-1 order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-2">
+      {{ "cancel" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      class="p-2 order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-2">
+      {{ "save" | translate }}
+    </button>
+  </div>
+</div>

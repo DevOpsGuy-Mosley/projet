@@ -1479,5 +1479,11 @@
   "vtc_auto": "Is your vehicle a VTC ?",
   "has_toit_panoramique": "Is your vehicle equipped with a panoramic roof ?",
   "has_GPS_protection": "Is your vehicle equipped with GPS protection?",
-  "ipt_field_label": "Please estimate your total permanent disability"
+  "ipt_field_label": "Please estimate your total permanent disability",
+  "subscription_request": "Subscription request",
+  "request_for_VTC_contract": "Your request for a VTC vehicle contract has been processed. A customer advisor will contact you shortly  to help you finalize your request.",
+  "thank_you": "Thank you!",
+  "empty_guarantee": "This assistance package offers no guarantee.",
+  "empty_assistance_formulas": "There are no new assistance formulas.",
+  "empty_types_ssistance": "No type of assistance"
 }

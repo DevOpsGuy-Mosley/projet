@@ -69,6 +69,7 @@ import { PaymentfailedComponent } from "./components/paymentfailed/paymentfailed
 import { SouscriptionMotorsCorrectInfosComponent } from "./components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { TablesComponent } from "./components/tables/tables.component";
 import { SubscriptionPaymentFormsComponent } from "./components/subscription-payment-forms/subscription-payment-forms.component";
+import { InfoDialogComponent } from "./components/info-dialog/info-dialog.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -156,6 +157,7 @@ const COMPONENTS_MODULES = [
   CardsComponent,
   DialogComponent,
   SubscriptionPaymentFormsComponent,
+  InfoDialogComponent,
 ];
 
 @NgModule({

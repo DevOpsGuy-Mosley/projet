@@ -1468,8 +1468,14 @@
   "How_do_subscribe_mrh03": "Renseigner un questionnaire qui vous sera transmis par le conseiller SanlamAllianz",
   "How_do_subscribe_mrh04": "Une cotation vous sera transmise avec le montant à payer",
   "mrh_prospect_actions": "Le prospect devra",
-  "vtc_auto": "Votre véhicule est-il un VTC ?",
-  "has_toit_panoramique": "Votre véhicule est-il équipé d'un toit panoramique ?",
-  "has_GPS_protection": "Votre véhicule est-il équipé d'une protection GPS ?",
-  "ipt_field_label": "Veuillez sélectionner votre invalidité permanente totale "
+  "vtc_auto": "Le véhicule est-il un VTC ?",
+  "has_toit_panoramique": "Le véhicule est-il équipé d'un toit panoramique ?",
+  "has_GPS_protection": "Le véhicule est-il équipé d'une protection GPS ?",
+  "ipt_field_label": "Veuillez sélectionner votre invalidité permanente totale ",
+  "subscription_request": "Demande de souscription",
+  "request_for_VTC_contract": " Votre demande de souscription de contract pour un vehicule à usage VTC a bien été prise en compte. Un conseiller client vous contactera très vite pour vous aider à la finaliser.",
+  "thank_you": "Merci !",
+  "empty_guarantee": "Cette formule d'assistance n'offre aucune garantie.",
+  "empty_assistance_formulas": "Il n'y a aucune nouvelle formule d'assistance.",
+  "empty_types_ssistance": "Aucune type assistance"
 }
