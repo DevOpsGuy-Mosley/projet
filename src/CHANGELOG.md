@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.24.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.23.1...v1.24.0) (2024-12-05)
+
+
+### Features
+
+* **form-validation:** implement forms validation function ([71262ea](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/71262ea3b8c79a989c07c2069f7c3015dffe3270))
+* **info-dialog:** implement dialogue for vtc waring ([b9594ed](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b9594ed0fd1d854ffc655b724f8b08751175c7dc))
+* **new-formulation:** implement new formulation auto ([a7ec107](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a7ec107d96f429f3329cbbdbbbf836059d09e984))
+
+
+### Bug Fixes
+
+* **config:** style ([cebdd36](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cebdd36bdeae9e61da43db0c6a4ee75a03ad3713))
+
 ### [1.23.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.23.1...v1.23.3) (2024-11-28)
 
 
