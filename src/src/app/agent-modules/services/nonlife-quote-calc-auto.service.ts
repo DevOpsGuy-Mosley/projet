@@ -25,6 +25,7 @@ import {
   SaveAutoQuoteCalcValuesResp,
   SaveMotorcycleQutationReq,
   SaveMotorQutationReq,
+  SaveQuoteAutoDto,
   UnderwriterMotor,
   WarrantyMotor,
 } from "../models/NonLifeQuoteDs";
@@ -708,5 +709,14 @@ export class NonlifeQuoteCalcAutoService {
 
     const response = this.http.post<SaveAutoQuoteCalcValuesResp>(urls, vlue);
     return response;
+  }
+
+  postNewAutoQuoteSave(value: SaveQuoteAutoDto) {
+    return this.apiService
+      ._post<
+        SaveQuoteAutoDto,
+        UnderwriterMotor
+      >(`${this.endPointQuote}/SaveCustomerAutoQuotesV2`, value)
+      .pipe(map((responses) => responses));
   }
 }

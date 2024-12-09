@@ -572,3 +572,127 @@ export interface HasSucceFullData {
   isSaved: boolean;
   isAutoCalculate: boolean;
 }
+
+export interface AnnexeQuotationMotor {
+  profession: string;
+  motorPower: string;
+  energy: string;
+  dmc: string;
+  valeurNeuve: string | number;
+  valeurVenale: string | number;
+  numberSeats: string;
+  bonusCible?: string;
+  bonus: string;
+  redComm: string;
+  motorType: string | number;
+  categorie: string;
+  nbrFormule: string;
+  cotationNumber: string;
+}
+
+export interface Assistance {
+  id: number;
+  indexAA: boolean;
+  assistance: string;
+  montant: number;
+  selectionnable: boolean | number;
+  refs: string;
+  mttc: number;
+  mtax?: number;
+}
+
+export interface Garantie {
+  id: number;
+  garantie: string;
+  montant: number;
+  obligatoire: boolean | number;
+  indexGarOP?: boolean;
+  refs: string;
+  mttc: number;
+  mtax?: number;
+  garantieName?: string;
+}
+
+export interface VehiculeOption {
+  id: number;
+  indexVE: boolean;
+  libelle: string;
+  amount: number;
+  selectable: boolean | number;
+  refs: string;
+  mttc: number;
+  mtax?: number;
+}
+
+export interface Formule {
+  positionId: number;
+  formula: string;
+  premiumAnnualHT: number;
+  feesAccessory: number;
+  taxes: number;
+  totalPremium: number;
+  amountFGA: number;
+  amountCEDEAO: number;
+  premiumTotalPayer: number;
+  garanties: Garantie[];
+  assistance: Assistance[];
+  soucrivableId: number;
+  soucrivable: string;
+  primeRC: number;
+  contributingAccessory?: number;
+  vehiculeOption?: VehiculeOption[];
+  codeFormule?: string;
+}
+
+export interface Offer {
+  formules: Formule[];
+  newFormules?: NewFormules[];
+}
+
+export interface SelectedAsstandEq {
+  vehiclEquilant: boolean;
+  replacemnetVehicle: boolean;
+  conventionalValue: boolean;
+  asstnceSelectedType: number;
+}
+
+export interface UnderwriterMotorObj {
+  periodicity: string;
+  annexeQuotationMotor: AnnexeQuotationMotor;
+  offer: Offer;
+}
+
+export interface NewUnderwriterMotorObj {
+  periodicity: string;
+  annexeQuotationMotor: AnnexeQuotationMotor;
+  offer: Offer;
+}
+
+export interface SaveQuoteAutoDto {
+  periodicity: string;
+  effectiveDate: string;
+  formulaType: number;
+  productType: number;
+  customerEmail: string;
+  annexeQuotationMotor: AnnexeQuotationMotor;
+  selectedAsstandEq: SelectedAsstandEq;
+  underwriterMotorObj: NewUnderwriterMotorObj;
+  underwriterMotorUserSelectedObj: UnderwriterMotorObj;
+  offer: Offer;
+}
+
+export interface SaveQuoteAutoBuilder {
+  setPeriodicity(periodicity: string): this;
+  setEffectiveDate(effectiveDate: string): this;
+  setFormulaType(formulaType: number): this;
+  setProductType(productType: number): this;
+  setCustomerEmail(customerEmail: string): this;
+  setAnnexeQuotationMotor(annexeQuotationMotor: AnnexeQuotationMotor): this;
+  setSelectedAsstandEq(selectedAsstandEq: SelectedAsstandEq): this;
+  setUnderwriterMotorObj(underwriterMotorObj: NewUnderwriterMotorObj): this;
+  setUnderwriterMotorUserSelectedObj(
+    underwriterMotorUserSelectedObj: UnderwriterMotorObj,
+  ): this;
+
+  setOffer(offer: Offer): this;
+}
