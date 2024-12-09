@@ -18,7 +18,6 @@ import {
   AsstandEqSelected,
   InputsMotor,
   InputsMotorcycle,
-  SaveMotorQutationReq,
   SaveAutoQuoteCalcValuesResp,
   DevisMotorcycle,
   Motorcyclequotation,
@@ -27,6 +26,10 @@ import {
   NewFormules,
   NewGaranties,
   NewAssistance,
+  SaveQuoteAutoDto,
+  Offer,
+  UnderwriterMotorObj,
+  SelectedAsstandEq,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { CustomerInfos, CustomerShareService } from "&app/@shares";
@@ -38,6 +41,11 @@ import { QuoteServiceService } from "&app/agent-modules/services/quote-service.s
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { Observable } from "rxjs";
 import { Garantie2roues } from "&app/agent-modules/models/chap-chap.model";
+import {
+  SaveQoutAuto,
+  SaveQouteBuilder,
+} from "&app/agent-modules/services/save-quote-builder.service";
+import { DatePipe } from "@angular/common";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -127,7 +135,393 @@ export class QuoteGetquoteAutoViewquoteComponent {
     garantie2roues: [],
   };
 
-  newAutoQuotationResp: NewAutoQuotationResp;
+  newAutoQuotationResp: NewAutoQuotationResp = {
+    periodicity: "YEARLY",
+    annexeQuotationMotor: {
+      profession: "FONCTIONNAIRE / SALARIÉ",
+      motorPower: "10",
+      energy: "ESSENCE",
+      dmc: "2024-12-05",
+      valeurNeuve: "16000000",
+      valeurVenale: "12000000",
+      numberSeats: "5 Place(s)",
+      bonusCible: "0%",
+      bonus: "0%",
+      redComm: "35%",
+      periodicity: "YEARLY",
+      motorType: "PHYSIQUE",
+      categorie: "401/412",
+      nbrFormule:
+        "04 FORMULES - [ BASIC - MEDIUM+ - PACK SUPREME - PACK SUPREME AVEC FRANCHISE ]",
+      cotationNumber: "DP112287QAU",
+    },
+    offer: {
+      formules: [
+        {
+          positionId: 0,
+          formula: "PACK BASIC",
+          premiumAnnualHT: 127661,
+          feesAccessory: 5000,
+          taxes: 19236,
+          totalPremium: 151897,
+          amountFGA: 2294,
+          amountCEDEAO: 1000,
+          premiumTotalPayer: 155191,
+          garanties: [
+            {
+              id: 0,
+              garantie: "RESPONSABILITÉ CIVILE",
+              montant: 114693,
+              obligatoire: 1,
+            },
+            {
+              id: 1,
+              garantie: "DEFENSE/RECOURS",
+              montant: 5168,
+              obligatoire: 1,
+            },
+            {
+              id: 2,
+              garantie: "RECOURS DES TIERS INCENDIE",
+              montant: 0,
+              obligatoire: 1,
+            },
+            {
+              id: 3,
+              garantie: "INDIVIDUEL CONDUCTEUR",
+              montant: 7800,
+              obligatoire: 1,
+            },
+            {
+              id: 4,
+              garantie: "AVANCE SUR RECOURS",
+              montant: 975,
+              obligatoire: 1,
+            },
+          ],
+          assistance: [
+            {
+              id: 0,
+              indexAA: true,
+              assistance: "AVANTAGE",
+              montant: 0,
+              selectionnable: 0,
+              refs: "ASSIST-001",
+              mttc: 0,
+            },
+          ],
+          soucrivableId: 1,
+          soucrivable: "Soucrivable",
+          codeFormule: "BASIC",
+          primeRC: 114693,
+        },
+
+        {
+          positionId: 1,
+          formula: "PACK MEDIUM+",
+          premiumAnnualHT: 323036,
+          feesAccessory: 5000,
+          taxes: 47565,
+          totalPremium: 375601,
+          amountFGA: 2294,
+          amountCEDEAO: 1000,
+          premiumTotalPayer: 378895,
+          garanties: [
+            {
+              id: 0,
+              garantie: "RESPONSABILITÉ CIVILE",
+              montant: 114693,
+              obligatoire: 1,
+            },
+            {
+              id: 1,
+              garantie: "DEFENSE/RECOURS",
+              montant: 5168,
+              obligatoire: 1,
+            },
+            {
+              id: 2,
+              garantie: "RECOURS DES TIERS INCENDIE",
+              montant: 0,
+              obligatoire: 1,
+            },
+            {
+              id: 3,
+              garantie: "INDIVIDUEL CONDUCTEUR",
+              montant: 7800,
+              obligatoire: 1,
+            },
+            {
+              id: 4,
+              garantie: "AVANCE SUR RECOURS",
+              montant: 975,
+              obligatoire: 1,
+            },
+            {
+              id: 5,
+              garantie: "INCENDIE",
+              montant: 31200,
+              obligatoire: 1,
+            },
+            {
+              id: 6,
+              garantie: "VOL + VOL A MAINS ARMEES",
+              montant: 117000,
+              obligatoire: 1,
+            },
+            {
+              id: 7,
+              garantie: "VOL DES ACCESSOIRES (lève-vitres)",
+              montant: 15000,
+              obligatoire: 1,
+            },
+            {
+              id: 8,
+              garantie: "BRIS DE GLACES",
+              montant: 31200,
+              obligatoire: 1,
+            },
+          ],
+          assistance: [
+            {
+              id: 0,
+              indexAA: true,
+              assistance: "AVANTAGE",
+              montant: 0,
+              selectionnable: 0,
+              refs: "ASSIST-001",
+              mttc: 0,
+            },
+            {
+              id: 1,
+              indexAA: false,
+              assistance: "CONFORT",
+              montant: 33188,
+              selectionnable: 1,
+              refs: "ASSIST-002",
+              mttc: 38000,
+            },
+          ],
+          soucrivableId: 1,
+          soucrivable: "Soucrivable",
+          codeFormule: "MEDIUM",
+          primeRC: 114693,
+        },
+        {
+          positionId: 2,
+          formula: "PACK SUPREME",
+          premiumAnnualHT: 8643005,
+          feesAccessory: 5000,
+          taxes: 1253961,
+          totalPremium: 9901966,
+          amountFGA: 2294,
+          amountCEDEAO: 1000,
+          premiumTotalPayer: 9905260,
+          garanties: [
+            {
+              id: 0,
+              garantie: "RESPONSABILITÉ CIVILE",
+              montant: 114693,
+              obligatoire: 1,
+            },
+            {
+              id: 1,
+              garantie: "DEFENSE/RECOURS",
+              montant: 5168,
+              obligatoire: 1,
+            },
+            {
+              id: 2,
+              garantie: "RECOURS DES TIERS INCENDIE",
+              montant: 0,
+              obligatoire: 1,
+            },
+            {
+              id: 3,
+              garantie: "INDIVIDUEL CONDUCTEUR",
+              montant: 7800,
+              obligatoire: 1,
+            },
+            {
+              id: 4,
+              garantie: "AVANCE SUR RECOURS",
+              montant: 975,
+              obligatoire: 1,
+            },
+            {
+              id: 5,
+              garantie: "INCENDIE",
+              montant: 31200,
+              obligatoire: 1,
+            },
+            {
+              id: 6,
+              garantie: "VOL + VOL A MAINS ARMEES",
+              montant: 117000,
+              obligatoire: 1,
+            },
+            {
+              id: 7,
+              garantie: "VOL DES ACCESSOIRES (lève-vitres)",
+              montant: 15000,
+              obligatoire: 1,
+            },
+            {
+              id: 8,
+              garantie: "BRIS DE GLACES",
+              montant: 31200,
+              obligatoire: 1,
+            },
+            {
+              id: 9,
+              garantie: "TIERCE COMPLETE",
+              montant: 8319969,
+              obligatoire: 1,
+            },
+          ],
+          assistance: [
+            {
+              id: 0,
+              indexAA: true,
+              assistance: "AVANTAGE",
+              montant: 0,
+              selectionnable: 0,
+              refs: "ASSIST-001",
+              mttc: 0,
+            },
+            {
+              id: 1,
+              indexAA: false,
+              assistance: "RELAX",
+              montant: 48035,
+              selectionnable: 1,
+              refs: "ASSIST-003",
+              mttc: 55000,
+            },
+            {
+              id: 2,
+              indexAA: false,
+              assistance: "LIBERTE",
+              montant: 69869,
+              selectionnable: 1,
+              refs: "ASSIST-004",
+              mttc: 80000,
+            },
+          ],
+          soucrivableId: 1,
+          soucrivable: "Soucrivable",
+          codeFormule: "SUPREME1",
+          primeRC: 114693,
+        },
+        {
+          positionId: 3,
+          formula: "PACK SUPREME AVEC FRANCHISE",
+          premiumAnnualHT: 6979017,
+          feesAccessory: 5000,
+          taxes: 1012682,
+          totalPremium: 7996699,
+          amountFGA: 2294,
+          amountCEDEAO: 1000,
+          premiumTotalPayer: 7999993,
+          garanties: [
+            {
+              id: 0,
+              garantie: "RESPONSABILITÉ CIVILE",
+              montant: 114693,
+              obligatoire: 1,
+            },
+            {
+              id: 1,
+              garantie: "DEFENSE/RECOURS",
+              montant: 5168,
+              obligatoire: 1,
+            },
+            {
+              id: 2,
+              garantie: "RECOURS DES TIERS INCENDIE",
+              montant: 0,
+              obligatoire: 1,
+            },
+            {
+              id: 3,
+              garantie: "INDIVIDUEL CONDUCTEUR",
+              montant: 7800,
+              obligatoire: 1,
+            },
+            {
+              id: 4,
+              garantie: "AVANCE SUR RECOURS",
+              montant: 975,
+              obligatoire: 1,
+            },
+            {
+              id: 5,
+              garantie: "INCENDIE",
+              montant: 31200,
+              obligatoire: 1,
+            },
+            {
+              id: 6,
+              garantie: "VOL + VOL A MAINS ARMEES",
+              montant: 117000,
+              obligatoire: 1,
+            },
+            {
+              id: 7,
+              garantie: "VOL DES ACCESSOIRES (lève-vitres)",
+              montant: 15000,
+              obligatoire: 1,
+            },
+            {
+              id: 8,
+              garantie: "BRIS DE GLACES",
+              montant: 31200,
+              obligatoire: 1,
+            },
+            {
+              id: 9,
+              garantie: "TIERCE COMPLETE",
+              montant: 6655981,
+              obligatoire: 1,
+            },
+          ],
+          assistance: [
+            {
+              id: 0,
+              indexAA: true,
+              assistance: "AVANTAGE",
+              montant: 0,
+              selectionnable: 0,
+              refs: "ASSIST-001",
+              mttc: 0,
+            },
+            {
+              id: 1,
+              indexAA: false,
+              assistance: "RELAX",
+              montant: 48035,
+              selectionnable: 1,
+              refs: "ASSIST-003",
+              mttc: 55000,
+            },
+            {
+              id: 2,
+              indexAA: false,
+              assistance: "LIBERTE",
+              montant: 69869,
+              selectionnable: 1,
+              refs: "ASSIST-004",
+              mttc: 80000,
+            },
+          ],
+          soucrivableId: 1,
+          soucrivable: "Soucrivable",
+          codeFormule: "SUPREME2",
+          primeRC: 114693,
+        },
+      ],
+    },
+  };
 
   newAssistanceFormulas: NewFormules[];
   currentAssistanceFormulas: NewFormules;
@@ -288,18 +682,206 @@ export class QuoteGetquoteAutoViewquoteComponent {
     effectiveDate: "",
     authorClaim: "",
   };
-  saveMotorQutationReq: SaveMotorQutationReq = {
-    customerEmail: "",
-    producttype: this.motorProductType,
-    formulatype: this.slectdMotorFormulaType,
-    plancode: 0,
-    TotalPayPremium: 0,
-    selectedGaranties: this.garantiesSelected,
-    selectedAsstandEq: this.asstandEqSelected,
-    underwriterMotorObj: this.underwriterMotor,
-    underwriterMotorUserSelectedObj: this.underwriterMotor,
-    inputsMotor: this.inputsMotor,
+
+  annexeQuotationMotor = {
+    profession: "",
+    motorPower: "",
+    energy: "",
+    dmc: "",
+    valeurNeuve: "",
+    valeurVenale: "",
+    numberSeats: "",
+    bonusCible: "",
+    bonus: "",
+    redComm: "",
+    motorType: "",
+    categorie: "",
+    nbrFormule: "",
+    cotationNumber: "",
   };
+
+  selectedAsstandEq = {
+    vehiclEquilant: true,
+
+    replacemnetVehicle: true,
+
+    conventionalValue: true,
+
+    asstnceSelectedType: 0,
+  };
+
+  underwriterMotorObj = {
+    periodicity: "",
+    annexeQuotationMotor: this.annexeQuotationMotor,
+
+    offer: {
+      formules: [
+        {
+          garanties: [
+            {
+              id: 0,
+
+              garantie: "string",
+
+              montant: 0,
+
+              obligatoire: 0,
+
+              indexGarOP: true,
+
+              refs: "string",
+
+              mttc: 0,
+
+              mtax: 0,
+            },
+          ],
+
+          soucrivable: "string",
+
+          soucrivableId: 0,
+
+          primeRC: 0,
+
+          premiumTotalPayer: 0,
+
+          amountCEDEAO: 0,
+
+          assistance: [
+            {
+              id: 0,
+
+              indexAA: true,
+
+              assistance: "string",
+
+              montant: 0,
+
+              selectionnable: 0,
+
+              refs: "string",
+
+              mttc: 0,
+
+              mtax: 0,
+            },
+          ],
+
+          amountFGA: 0,
+
+          taxes: 0,
+
+          contributingAccessory: 0,
+
+          feesAccessory: 0,
+
+          premiumAnnualHT: 0,
+
+          formula: "string",
+
+          positionId: 0,
+
+          totalPremium: 0,
+
+          vehiculeOption: [
+            {
+              id: 0,
+
+              indexVE: true,
+
+              libelle: "string",
+
+              amount: 0,
+
+              selectable: 0,
+
+              refs: "string",
+
+              mttc: 0,
+
+              mtax: 0,
+            },
+          ],
+        },
+      ],
+
+      newFormules: [
+        {
+          positionId: 0,
+
+          formula: "string",
+
+          premiumAnnualHT: 0,
+
+          feesAccessory: 0,
+
+          taxes: 0,
+
+          totalPremium: 0,
+
+          amountFGA: 0,
+
+          amountCEDEAO: 0,
+
+          premiumTotalPayer: 0,
+
+          garanties: [
+            {
+              id: 0,
+
+              garantieName: "string",
+
+              montant: 0,
+
+              obligatoire: true,
+            },
+          ],
+
+          assistance: [
+            {
+              id: 0,
+
+              indexAA: true,
+
+              assistanceName: "string",
+
+              montant: 0,
+
+              selectionnable: true,
+
+              refs: "string",
+
+              mttc: 0,
+            },
+          ],
+
+          soucrivableId: 0,
+
+          soucrivable: "string",
+
+          codeFormule: "string",
+
+          primeRC: 0,
+        },
+      ],
+    },
+  };
+
+  saveMotorQutationReq: SaveQuoteAutoDto;
+  // = {
+  //   periodicity: "",
+  //   effectiveDate: "",
+  //   formulaType: 0,
+  //   productType: 0,
+  //   customerEmail: "",
+
+  //   annexeQuotationMotor: this.annexeQuotationMotor,
+  //   selectedAsstandEq: this.selectedAsstandEq,
+  //   underwriterMotorObj: UnderwriterMotorObj;
+  //   underwriterMotorUserSelectedObj: UnderwriterMotorObj;
+  //   offer: Offer;
+  // };
+
   saveAutoQuoteCalcValuesResp: SaveAutoQuoteCalcValuesResp;
 
   totalAmount = 0;
@@ -348,6 +930,9 @@ export class QuoteGetquoteAutoViewquoteComponent {
   @Input() customer: CustomerInfos;
   isSubmitedLoading = false;
 
+  assistanceType: number;
+  assistanceSelected: NewAssistance;
+
   constructor(
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
@@ -355,14 +940,16 @@ export class QuoteGetquoteAutoViewquoteComponent {
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
     private _dialogService: DialogService,
+    private datepipe: DatePipe,
   ) {
-    // const firstAssistanceFormula = this.newAssistanceFormulas[0].formula;
-    // this.currentAssistanceFormulas = this.handleCurrenteAssistanceFormulasFound(
-    //   firstAssistanceFormula,
-    // );
-    // this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
-    // this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
-    // this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
+    this.newAssistanceFormulas = this.newAutoQuotationResp.offer.formules;
+    const firstAssistanceFormula = this.newAssistanceFormulas[0].formula;
+    this.currentAssistanceFormulas = this.handleCurrenteAssistanceFormulasFound(
+      firstAssistanceFormula,
+    );
+    this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
+    this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
+    this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
   }
 
   onView(isAutoCalculate: boolean) {
@@ -413,6 +1000,8 @@ export class QuoteGetquoteAutoViewquoteComponent {
     const newAssistance = event.value;
     this.totalAmount =
       this.currentAssistanceFormulas.premiumTotalPayer + newAssistance.mttc;
+    this.assistanceType = newAssistance.id;
+    this.assistanceSelected = newAssistance;
   }
 
   subcrptionFormulaChange(event: { value: string }) {
@@ -497,7 +1086,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
   }
 
   CalculateTotalAmount() {
-    const Garanty = this.calculateTotalGaranty();
+    const Garanty = this.calculateTotalAmount();
     const Assitance = this.CalculateTotalAssitance();
     this.totalAmount = Garanty + Assitance;
   }
@@ -555,91 +1144,92 @@ export class QuoteGetquoteAutoViewquoteComponent {
     this.CalculateTotalAmount();
   }
 
-  calculateTotalGaranty() {
-    let totalAmount = this.currentPremiumTotalPayer;
+  private calculateTotalAmount(): number {
+    let totalAmount = 0;
 
-    if (this.garantiesSelected.anticipatedAppeal) {
-      totalAmount =
-        totalAmount + this.TotalValuseSlected.totalAnticipatedAppeal;
-    }
+    // List of guarantees and their corresponding total values
+    const guaranteesToCheck = [
+      {
+        selected: this.garantiesSelected.fire,
+        total: this.TotalValuseSlected.totalFire,
+      },
+      {
+        selected: this.garantiesSelected.theft,
+        total: this.TotalValuseSlected.totalTheft,
+      },
+      {
+        selected: this.garantiesSelected.damageFromAccidents,
+        total: this.TotalValuseSlected.totalDamageAccident,
+      },
+      {
+        selected: this.garantiesSelected.aFPTwin,
+        total: this.TotalValuseSlected.totalAFP,
+      },
+      {
+        selected: this.garantiesSelected.sDAccessoryFlight,
+        total: this.TotalValuseSlected.totalSDAces,
+      },
+    ];
 
-    if (this.garantiesSelected.brokenGlass) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalBrokenGlass;
-    }
+    // Loop through the guaranteesToCheck array to calculate total amount
+    guaranteesToCheck.forEach((guarantee) => {
+      if (guarantee.selected) {
+        totalAmount += guarantee.total;
+      }
+    });
 
-    if (this.garantiesSelected.fire) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalFire;
-    }
+    // Conditions for TotalValuseSlected
+    const totalValuesToCheck = [
+      {
+        checked: this.TotalValuseSlected.totalFireChecked,
+        obligatoire: this.TotalValuseSlected.totalFireobligatoire,
+        total: this.TotalValuseSlected.totalFire,
+      },
+      {
+        checked: this.TotalValuseSlected.totalTheftChecked,
+        obligatoire: this.TotalValuseSlected.totalTheftobligatoire,
+        total: this.TotalValuseSlected.totalTheft,
+      },
+      {
+        checked: this.TotalValuseSlected.totalBrokenGlassChecked,
+        obligatoire: this.TotalValuseSlected.totalBrokenGlassobligatoire,
+        total: this.TotalValuseSlected.totalBrokenGlass,
+      },
+      {
+        checked: this.TotalValuseSlected.totalDamageAccidentChecked,
+        obligatoire: this.TotalValuseSlected.totalDamageAccidentobligatoire,
+        total: this.TotalValuseSlected.totalDamageAccident,
+      },
+      {
+        checked: this.TotalValuseSlected.totalAnticipatedAppealChecked,
+        obligatoire: this.TotalValuseSlected.totalAnticipatedAppealobligatoire,
+        total: this.TotalValuseSlected.totalAnticipatedAppeal,
+      },
+      {
+        checked: this.TotalValuseSlected.totalAFPChecked,
+        obligatoire: this.TotalValuseSlected.totalAFPobligatoire,
+        total: this.TotalValuseSlected.totalAFP,
+      },
+      {
+        checked: this.TotalValuseSlected.totalSDAcesChecked,
+        obligatoire: this.TotalValuseSlected.totalSDAcesobligatoire,
+        total: this.TotalValuseSlected.totalSDAces,
+      },
+    ];
 
-    if (this.garantiesSelected.theft) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalTheft;
-    }
+    // Loop through the totalValuesToCheck array to calculate total amount
+    totalValuesToCheck.forEach((value) => {
+      if (value.checked && !value.obligatoire) {
+        totalAmount += value.total;
+      }
+    });
 
-    if (this.garantiesSelected.damageFromAccidents) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalDamageAccident;
-    }
-
-    if (this.garantiesSelected.theft) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalTheft;
-    }
-
-    if (this.garantiesSelected.aFPTwin) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalAFP;
-    }
-
-    if (this.garantiesSelected.sDAccessoryFlight) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalSDAces;
-    }
-
-    if (
-      this.TotalValuseSlected.totalFireChecked === true &&
-      this.TotalValuseSlected.totalFireobligatoire != true
-    ) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalFire;
-    }
-    if (
-      this.TotalValuseSlected.totalTheftChecked === true &&
-      this.TotalValuseSlected.totalTheftobligatoire != true
-    ) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalTheft;
-    }
-    if (
-      this.TotalValuseSlected.totalBrokenGlassChecked === true &&
-      this.TotalValuseSlected.totalBrokenGlassobligatoire != true
-    ) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalBrokenGlass;
-    }
-    if (
-      this.TotalValuseSlected.totalDamageAccidentChecked === true &&
-      this.TotalValuseSlected.totalDamageAccidentobligatoire != true
-    ) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalDamageAccident;
-    }
-    if (
-      this.TotalValuseSlected.totalAnticipatedAppealChecked === true &&
-      this.TotalValuseSlected.totalAnticipatedAppealobligatoire != true
-    ) {
-      totalAmount =
-        totalAmount + this.TotalValuseSlected.totalAnticipatedAppeal;
-    }
-    if (
-      this.TotalValuseSlected.totalAFPChecked === true &&
-      this.TotalValuseSlected.totalAFPobligatoire != true
-    ) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalAFP;
-    }
-    if (
-      this.TotalValuseSlected.totalSDAcesChecked === true &&
-      this.TotalValuseSlected.totalSDAcesobligatoire != true
-    ) {
-      totalAmount = totalAmount + this.TotalValuseSlected.totalSDAces;
-    }
-
+    // Add accessory amount if required
     if (totalAmount !== this.currentPremiumTotalPayer) {
-      const AddedAcessoryAmount = this.getAcessorys(totalAmount);
-
-      totalAmount = totalAmount + AddedAcessoryAmount;
+      const addedAccessoryAmount = this.getAcessorys(totalAmount);
+      totalAmount += addedAccessoryAmount;
     }
+
     return totalAmount;
   }
 
@@ -660,11 +1250,14 @@ export class QuoteGetquoteAutoViewquoteComponent {
   saveQuote() {
     this.isSubmitedLoading = true;
     const customerEmail = this.getCustomerEmail();
+    this.prepareAutoQuotationRequest(customerEmail);
 
     if (this.isAutoCalculate) {
       this.prepareAutoQuotationRequest(customerEmail);
       this.handleQuotationSave(() =>
-        this.QuoteCalcAutoService.AutoQuoteSave(this.saveMotorQutationReq),
+        this.QuoteCalcAutoService.postNewAutoQuoteSave(
+          this.saveMotorQutationReq,
+        ),
       );
     } else {
       this.prepareMotorcycleQuotationRequest(customerEmail);
@@ -680,16 +1273,149 @@ export class QuoteGetquoteAutoViewquoteComponent {
     return this.quoteServiceService.newSimulationEmail ?? this.customer.emailID;
   }
 
-  private prepareAutoQuotationRequest(customerEmail: string) {
-    this.saveMotorQutationReq.underwriterMotorObj = this.underwriterMotor;
+  private prepareAutoQuotationRequest(customerEmail: string): void {
+    console.log("customerEmail", customerEmail);
 
-    this.saveMotorQutationReq.formulatype = this.getFormulaType();
-    this.saveMotorQutationReq.plancode = this.getPlanCode();
-    this.saveMotorQutationReq.selectedGaranties = this.getSelectedGaranties();
-    this.saveMotorQutationReq.TotalPayPremium = this.totalAmount;
-    this.saveMotorQutationReq.inputsMotor =
-      this.QuoteCalcAutoService.inputsMotor;
-    this.saveMotorQutationReq.customerEmail = customerEmail;
+    const autoSubscriptionForms = this.getAutoSubscriptionForms();
+    const selectedAsstandEq = this.createSelectedAssistanceEquipment();
+    const offer = this.createOffer();
+    const underwriterMotorObj = this.createUnderwriterMotorObject(offer);
+    const effectiveDate = this.formatEffectiveDate(
+      autoSubscriptionForms.effdateFormControl,
+    );
+    const quoteData = this.buildSaveQuoteData(
+      effectiveDate,
+      selectedAsstandEq,
+      underwriterMotorObj,
+      offer,
+    );
+
+    console.log("saveQouteAutoData", quoteData);
+  }
+
+  private getAutoSubscriptionForms(): any {
+    return this.quoteAutoForms.value.autoSubscriptionForms;
+  }
+
+  private createSelectedAssistanceEquipment(): any {
+    return {
+      vehiclEquilant: true,
+      replacemnetVehicle: true,
+      conventionalValue: true,
+      asstnceSelectedType: this.assistanceType ?? 0,
+    };
+  }
+
+  private createOffer(): any {
+    const defaultGarantie = {
+      id: 0,
+      garantie: "",
+      montant: 0,
+      obligatoire: 0,
+      indexGarOP: true,
+      refs: "string",
+      mttc: 0,
+      mtax: 0,
+    };
+
+    const defaultAssistance = {
+      id: 0,
+      indexAA: true,
+      assistance: "",
+      montant: 0,
+      selectionnable: 0,
+      refs: "",
+      mttc: 0,
+      mtax: 0,
+    };
+
+    const defaultVehiculeOption = {
+      id: 0,
+      indexVE: true,
+      libelle: "string",
+      amount: 0,
+      selectable: 0,
+      refs: "string",
+      mttc: 0,
+      mtax: 0,
+    };
+
+    return {
+      formules: [
+        {
+          garanties: [defaultGarantie],
+          assistance: [defaultAssistance],
+          vehiculeOption: [defaultVehiculeOption],
+          soucrivable: "string",
+          soucrivableId: 0,
+          primeRC: 0,
+          premiumTotalPayer: 0,
+          amountCEDEAO: 0,
+          amountFGA: 0,
+          taxes: 0,
+          contributingAccessory: 0,
+          feesAccessory: 0,
+          premiumAnnualHT: 0,
+          formula: "string",
+          positionId: 0,
+          totalPremium: 0,
+        },
+      ],
+      newFormules: [
+        {
+          positionId: this.currentAssistanceFormulas?.positionId ?? 0,
+          formula: this.currentAssistanceFormulas?.formula ?? "",
+          premiumAnnualHT: this.currentAssistanceFormulas?.premiumAnnualHT ?? 0,
+          feesAccessory: this.currentAssistanceFormulas?.feesAccessory ?? 0,
+          taxes: this.currentAssistanceFormulas?.taxes ?? 0,
+          totalPremium: this.currentAssistanceFormulas?.totalPremium ?? 0,
+          amountFGA: this.currentAssistanceFormulas?.amountFGA ?? 0,
+          amountCEDEAO: this.currentAssistanceFormulas?.amountCEDEAO ?? 0,
+          premiumTotalPayer: this.totalAmount ?? 0,
+          garanties: this.currentAssistanceFormulas?.garanties ?? [],
+          assistance: this.currentAssistanceFormulas?.assistance ?? [],
+          soucrivableId: this.currentAssistanceFormulas?.soucrivableId ?? 0,
+          soucrivable: this.currentAssistanceFormulas?.soucrivable ?? "",
+          primeRC: this.currentAssistanceFormulas?.primeRC ?? 0,
+          contributingAccessory: "",
+          vehiculeOption: [this.assistanceSelected ?? {}],
+          codeFormule: this.currentAssistanceFormulas?.codeFormule ?? "",
+        },
+      ],
+    };
+  }
+
+  private createUnderwriterMotorObject(offer: any): any {
+    return {
+      periodicity: this.newAutoQuotationResp?.periodicity ?? 0,
+      annexeQuotationMotor:
+        this.newAutoQuotationResp?.annexeQuotationMotor ?? "",
+      offer,
+    };
+  }
+
+  private formatEffectiveDate(date: Date): string | null {
+    return this.datepipe.transform(date, "dd/MM/yyyy");
+  }
+
+  private buildSaveQuoteData(
+    effectiveDate: string | null,
+    selectedAsstandEq: SelectedAsstandEq,
+    underwriterMotorObj: UnderwriterMotorObj,
+    offer: Offer,
+  ): SaveQoutAuto {
+    return new SaveQouteBuilder()
+      .setCustomerEmail(this.getCustomerEmail())
+      .setEffectiveDate(effectiveDate)
+      .setProductType(0)
+      .setFormulaType(this.currentAssistanceFormulas?.positionId ?? 0)
+      .setAnnexeQuotationMotor(this.newAutoQuotationResp?.annexeQuotationMotor)
+      .setPeriodicity(this.newAutoQuotationResp?.periodicity ?? "")
+      .setSelectedAsstandEq(selectedAsstandEq)
+      .setUnderwriterMotorObj(underwriterMotorObj)
+      .setUnderwriterMotorUserSelectedObj(underwriterMotorObj)
+      .setOffer(offer)
+      .getResult();
   }
 
   private prepareMotorcycleQuotationRequest(customerEmail: string) {
@@ -700,46 +1426,6 @@ export class QuoteGetquoteAutoViewquoteComponent {
     this.saveMotorcycleQutationReq.motorcyclequotationObj =
       this.QuoteCalcAutoService.motorcyclequotation;
     this.saveMotorcycleQutationReq.totalPayPremium = this.totalAmount;
-  }
-
-  private getFormulaType(): MotorFormulaType {
-    switch (this.slctedSubscrptionRadioBtn) {
-      case "1":
-        return MotorFormulaType.AllRisk;
-      case "3":
-        return MotorFormulaType.FullThird;
-      case "2":
-        return MotorFormulaType.SimpleThird;
-      default:
-        throw new Error("Invalid subscription radio button value.");
-    }
-  }
-
-  private getPlanCode(): number {
-    switch (this.slctedSubscrptionRadioBtn) {
-      case "1":
-        return 501;
-      case "3":
-        return 503;
-      case "2":
-        return 502;
-      default:
-        throw new Error("Invalid subscription radio button value.");
-    }
-  }
-
-  private getSelectedGaranties(): any {
-    return {
-      publicliability: this.TotalValuseSlected.totalPublicLiabalityChecked,
-      defenseandAppeals: this.TotalValuseSlected.totalDefenceChecked,
-      aFPTwin: this.TotalValuseSlected.totalAFPChecked,
-      anticipatedAppeal: this.TotalValuseSlected.totalAnticipatedAppealChecked,
-      brokenGlass: this.TotalValuseSlected.totalBrokenGlassChecked,
-      damageFromAccidents: this.TotalValuseSlected.totalDamageAccidentChecked,
-      theft: this.TotalValuseSlected.totalTheftChecked,
-      sDAccessoryFlight: this.TotalValuseSlected.totalSDAcesChecked,
-      fire: this.TotalValuseSlected.totalFireChecked,
-    };
   }
 
   private handleQuotationSave(saveMethod: () => Observable<any>) {

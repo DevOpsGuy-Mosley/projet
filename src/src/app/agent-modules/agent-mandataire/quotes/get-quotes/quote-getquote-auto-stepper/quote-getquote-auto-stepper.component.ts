@@ -71,7 +71,6 @@ export class QuoteGetquoteAutoStepperComponent
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
-      console.log("currentCustomer", currentCustomer);
     });
     this.initialiseFormValues();
   }

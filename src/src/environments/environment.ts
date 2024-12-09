@@ -7,7 +7,7 @@ import { env } from "./.env";
 export const environment = {
   production: false,
   serverUrl: "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
-  // serverUrl: "http://localhost:8050/",
+  // serverUrl: "http://localhost:8080/",
   sycapayUrl: "https://dev.sycapay.net/api/",
   devChapChapPaymentAmount: env.DEV_CHAP_CHAP_PAYMENT_AMOUNT,
   devPaymentAmount: env.DEV_PAYMENT_AMOUNT,
