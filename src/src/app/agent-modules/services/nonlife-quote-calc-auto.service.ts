@@ -25,13 +25,13 @@ import {
   SaveAutoQuoteCalcValuesResp,
   SaveMotorcycleQutationReq,
   SaveMotorQutationReq,
-  SaveQuoteAutoDto,
   UnderwriterMotor,
   WarrantyMotor,
 } from "../models/NonLifeQuoteDs";
 import { PeriodicityNonLife } from "../models/subscriptionDS";
 import { ApiService } from "&app/@core/services/api.service";
 import { map } from "rxjs";
+import { SaveQoutAuto } from "./save-quote-builder.service";
 
 @Injectable({
   providedIn: "root",
@@ -711,10 +711,10 @@ export class NonlifeQuoteCalcAutoService {
     return response;
   }
 
-  postNewAutoQuoteSave(value: SaveQuoteAutoDto) {
+  postNewAutoQuoteSave(value: SaveQoutAuto) {
     return this.apiService
       ._post<
-        SaveQuoteAutoDto,
+        SaveQoutAuto,
         UnderwriterMotor
       >(`${this.endPointQuote}/SaveCustomerAutoQuotesV2`, value)
       .pipe(map((responses) => responses));

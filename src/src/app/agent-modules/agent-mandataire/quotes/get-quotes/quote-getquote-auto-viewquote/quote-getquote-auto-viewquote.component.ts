@@ -868,20 +868,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
   };
 
   saveMotorQutationReq: SaveQuoteAutoDto;
-  // = {
-  //   periodicity: "",
-  //   effectiveDate: "",
-  //   formulaType: 0,
-  //   productType: 0,
-  //   customerEmail: "",
-
-  //   annexeQuotationMotor: this.annexeQuotationMotor,
-  //   selectedAsstandEq: this.selectedAsstandEq,
-  //   underwriterMotorObj: UnderwriterMotorObj;
-  //   underwriterMotorUserSelectedObj: UnderwriterMotorObj;
-  //   offer: Offer;
-  // };
-
+  saveQuoteAutoData: SaveQoutAuto;
   saveAutoQuoteCalcValuesResp: SaveAutoQuoteCalcValuesResp;
 
   totalAmount = 0;
@@ -1250,14 +1237,12 @@ export class QuoteGetquoteAutoViewquoteComponent {
   saveQuote() {
     this.isSubmitedLoading = true;
     const customerEmail = this.getCustomerEmail();
-    this.prepareAutoQuotationRequest(customerEmail);
+    this.prepareAutoQuotationRequest();
 
     if (this.isAutoCalculate) {
-      this.prepareAutoQuotationRequest(customerEmail);
+      this.saveQuoteAutoData = this.prepareAutoQuotationRequest();
       this.handleQuotationSave(() =>
-        this.QuoteCalcAutoService.postNewAutoQuoteSave(
-          this.saveMotorQutationReq,
-        ),
+        this.QuoteCalcAutoService.postNewAutoQuoteSave(this.saveQuoteAutoData),
       );
     } else {
       this.prepareMotorcycleQuotationRequest(customerEmail);
@@ -1273,9 +1258,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     return this.quoteServiceService.newSimulationEmail ?? this.customer.emailID;
   }
 
-  private prepareAutoQuotationRequest(customerEmail: string): void {
-    console.log("customerEmail", customerEmail);
-
+  private prepareAutoQuotationRequest() {
     const autoSubscriptionForms = this.getAutoSubscriptionForms();
     const selectedAsstandEq = this.createSelectedAssistanceEquipment();
     const offer = this.createOffer();
@@ -1291,6 +1274,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     );
 
     console.log("saveQouteAutoData", quoteData);
+    return quoteData;
   }
 
   private getAutoSubscriptionForms(): any {
