@@ -636,8 +636,14 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   async onSubmit() {
     this.isSubmitedLoading = true;
     const { autoSubscriptionForms } = this.quoteAutoForms.value;
-
-    this.setProfession(autoSubscriptionForms.ownershipFormControl);
+    console.log("autoSubscriptionForms", autoSubscriptionForms);
+    this.inputsMotor.vtc = autoSubscriptionForms.vtcAuto;
+    this.inputsMotor.protectionGPS = autoSubscriptionForms.protectionGPS;
+    this.inputsMotor.toitPanoramique = autoSubscriptionForms.toitPanoramique;
+    this.setProfession(
+      autoSubscriptionForms.ownershipFormControl,
+      autoSubscriptionForms.employmentFormControl,
+    );
     this.setClientType(autoSubscriptionForms);
     this.setEnergyDetails(autoSubscriptionForms);
     this.setLegalQuality(autoSubscriptionForms);
@@ -652,8 +658,8 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     });
   }
 
-  private setProfession(ownership: string) {
-    const profession = ownership === "Yes" ? "COMPANY" : ownership;
+  private setProfession(ownership: string, employment: string) {
+    const profession = ownership === "Yes" ? "COMPANY" : employment;
     this.inputsMotor.profession = profession;
   }
 
@@ -692,13 +698,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
         powerIndex = MotorPower.P12_FUEL;
       }
     } else {
-      powerIndex += 13;
       if (this.iselectedTaxidex > 8) {
         powerIndex = MotorPower.PMG10_GASOLINE;
       }
     }
 
-    this.inputsMotor.puissance = Number(MotorPower[powerIndex]);
+    this.inputsMotor.puissance = powerIndex;
   }
 
   private setLegalQuality(autoSubscriptionForms: {
