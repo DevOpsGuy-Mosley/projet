@@ -696,3 +696,14 @@ export interface SaveQuoteAutoBuilder {
 
   setOffer(offer: Offer): this;
 }
+
+export interface BuilderData {
+  effectiveDate: string;
+  selectedAsstandEq: SelectedAsstandEq;
+  underwriterMotorObj: UnderwriterMotorObj;
+  offer: Offer;
+  email: string;
+  positionId: number;
+  annexeQuotationMotor: NewAnnexeQuotationMotor;
+  periodicity: string;
+}

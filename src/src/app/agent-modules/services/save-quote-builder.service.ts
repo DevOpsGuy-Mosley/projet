@@ -1,5 +1,6 @@
 import {
   AnnexeQuotationMotor,
+  BuilderData,
   NewAnnexeQuotationMotor,
   NewUnderwriterMotorObj,
   Offer,
@@ -134,4 +135,19 @@ export class SaveQouteBuilder implements SaveQuoteAutoBuilder {
   public getResult(): SaveQoutAuto {
     return this.saveQuoteAutoData;
   }
+}
+
+export function builderSaveQuoteData(builderData: BuilderData): SaveQoutAuto {
+  return new SaveQouteBuilder()
+    .setCustomerEmail(builderData.email)
+    .setEffectiveDate(builderData.effectiveDate)
+    .setProductType(0)
+    .setFormulaType(builderData.positionId ?? 0)
+    .setAnnexeQuotationMotor(builderData.annexeQuotationMotor)
+    .setPeriodicity(builderData.periodicity ?? "")
+    .setSelectedAsstandEq(builderData.selectedAsstandEq)
+    .setUnderwriterMotorObj(builderData.underwriterMotorObj)
+    .setUnderwriterMotorUserSelectedObj(builderData.underwriterMotorObj)
+    .setOffer(builderData.offer)
+    .getResult();
 }
