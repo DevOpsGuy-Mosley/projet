@@ -27,7 +27,6 @@ import {
   NewGaranties,
   NewAssistance,
   SaveQuoteAutoDto,
-  Offer,
   BuilderData,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
@@ -888,18 +887,32 @@ export class QuoteGetquoteAutoViewquoteComponent {
     const effectiveDate = this.formatEffectiveDate(
       autoSubscriptionForms.effdateFormControl,
     );
+
+    const { periodicity, ...newannexeQuotationMotor } =
+      this.newAutoQuotationResp.annexeQuotationMotor;
+    console.log("newannexeQuotationMotor", newannexeQuotationMotor);
+    console.log("periodicity", periodicity);
+
+    console.log(
+      "this.newAutoQuotationResp?.annexeQuotationMotor",
+      this.newAutoQuotationResp?.annexeQuotationMotor,
+    );
+    const { newFormules, ...rootOffer } = offer;
+
     const builderData = {
       effectiveDate,
       selectedAsstandEq,
       underwriterMotorObj,
-      offer,
+      offer: rootOffer,
       email: this.getCustomerEmail(),
       positionId: this.currentAssistanceFormulas?.positionId ?? 0,
-      annexeQuotationMotor: this.newAutoQuotationResp?.annexeQuotationMotor,
+      annexeQuotationMotor: newannexeQuotationMotor,
       periodicity: this.newAutoQuotationResp?.periodicity ?? "",
     };
 
-    const quoteData = builderSaveQuoteData(builderData as BuilderData);
+    const quoteData = builderSaveQuoteData(
+      builderData as unknown as BuilderData,
+    );
 
     return quoteData;
   }
@@ -943,13 +956,22 @@ export class QuoteGetquoteAutoViewquoteComponent {
     const defaultVehiculeOption = {
       id: 0,
       indexVE: true,
-      libelle: "string",
+      libelle: "",
       amount: 0,
       selectable: 0,
-      refs: "string",
+      refs: "",
       mttc: 0,
       mtax: 0,
     };
+
+    const garanties = this.currentAssistanceFormulas?.garanties.map(
+      (garantie) => ({
+        ...garantie,
+        obligatoire: garantie.obligatoire === 1,
+      }),
+    );
+
+    console.log(garanties);
 
     return {
       formules: [
@@ -957,7 +979,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
           garanties: [defaultGarantie],
           assistance: [defaultAssistance],
           vehiculeOption: [defaultVehiculeOption],
-          soucrivable: "string",
+          soucrivable: "",
           soucrivableId: 0,
           primeRC: 0,
           premiumTotalPayer: 0,
@@ -967,7 +989,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
           contributingAccessory: 0,
           feesAccessory: 0,
           premiumAnnualHT: 0,
-          formula: "string",
+          formula: "",
           positionId: 0,
           totalPremium: 0,
         },
@@ -983,20 +1005,19 @@ export class QuoteGetquoteAutoViewquoteComponent {
           amountFGA: this.currentAssistanceFormulas?.amountFGA ?? 0,
           amountCEDEAO: this.currentAssistanceFormulas?.amountCEDEAO ?? 0,
           premiumTotalPayer: this.totalAmount ?? 0,
-          garanties: this.currentAssistanceFormulas?.garanties ?? [],
+          garanties: garanties ?? [],
           assistance: this.currentAssistanceFormulas?.assistance ?? [],
           soucrivableId: this.currentAssistanceFormulas?.soucrivableId ?? 0,
           soucrivable: this.currentAssistanceFormulas?.soucrivable ?? "",
           primeRC: this.currentAssistanceFormulas?.primeRC ?? 0,
-          contributingAccessory: "",
-          vehiculeOption: [this.assistanceSelected ?? {}],
+          contributingAccessory: 0,
           codeFormule: this.currentAssistanceFormulas?.codeFormule ?? "",
         },
       ],
     };
   }
 
-  private createUnderwriterMotorObject(offer: Offer) {
+  private createUnderwriterMotorObject(offer: any) {
     return {
       periodicity: this.newAutoQuotationResp?.periodicity ?? 0,
       annexeQuotationMotor:

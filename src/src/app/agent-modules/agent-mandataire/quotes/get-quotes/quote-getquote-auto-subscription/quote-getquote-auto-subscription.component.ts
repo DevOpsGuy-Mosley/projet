@@ -636,7 +636,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   async onSubmit() {
     this.isSubmitedLoading = true;
     const { autoSubscriptionForms } = this.quoteAutoForms.value;
-    console.log("autoSubscriptionForms", autoSubscriptionForms);
+
     this.inputsMotor.vtc = autoSubscriptionForms.vtcAuto;
     this.inputsMotor.protectionGPS = autoSubscriptionForms.protectionGPS;
     this.inputsMotor.toitPanoramique = autoSubscriptionForms.toitPanoramique;
@@ -726,7 +726,9 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   private setAdditionalDetails(autoSubscriptionForms: AutoSubscriptionForms) {
     this.inputsMotor.periodicity =
       autoSubscriptionForms.contlengthFormControl.toString();
-    this.inputsMotor.nbrePlace = autoSubscriptionForms.noseatFormControl;
+    this.inputsMotor.nbrePlace = Number(
+      autoSubscriptionForms.noseatFormControl,
+    );
 
     this.inputsMotor.valeurNeuve = this.parseNumber(
       autoSubscriptionForms.newvalFormControl,

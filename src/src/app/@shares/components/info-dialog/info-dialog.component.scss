@@ -1,3 +1,17 @@
 .info-class-container {
+  background-color: #e97132;
+  padding: 10px;
+  color: #ffff;
   font-family: "AllianzNeo-Light";
+
+  .button-close-contente {
+    .btn-close {
+      color: #ffff;
+      position: relative;
+      bottom: 1em;
+    }
+    h5 {
+      line-height: 1.5 !important;
+    }
+  }
 }
