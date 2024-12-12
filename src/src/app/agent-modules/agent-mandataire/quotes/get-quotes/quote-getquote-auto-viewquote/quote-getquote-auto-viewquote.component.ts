@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { QuoteGetquoteSuccesspopupComponent } from "../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import {
@@ -532,6 +533,8 @@ export class QuoteGetquoteAutoViewquoteComponent {
   assistanceType: number;
   assistanceSelected: NewAssistance;
 
+  paskSupremInfo = "L’assureur rembourse intégralement le montant du sinistre.";
+
   constructor(
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
@@ -885,13 +888,8 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
     const { periodicity, ...newannexeQuotationMotor } =
       this.newAutoQuotationResp.annexeQuotationMotor;
-    console.log("newannexeQuotationMotor", newannexeQuotationMotor);
-    console.log("periodicity", periodicity);
 
-    console.log(
-      "this.newAutoQuotationResp?.annexeQuotationMotor",
-      this.newAutoQuotationResp?.annexeQuotationMotor,
-    );
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { newFormules, ...rootOffer } = offer;
 
     const builderData = {
@@ -1012,7 +1010,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     };
   }
 
-  private createUnderwriterMotorObject(offer: any) {
+  private createUnderwriterMotorObject(offer: unknown) {
     return {
       periodicity: this.newAutoQuotationResp?.periodicity ?? 0,
       annexeQuotationMotor:

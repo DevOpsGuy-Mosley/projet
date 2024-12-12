@@ -38,6 +38,8 @@ import { EditLeadToCustomerComponent } from "./edit-lead-to-customer/edit-lead-t
 import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDialogModule } from "@angular/material/dialog";
 import { MatTableModule } from "@angular/material/table";
+import { MatBadgeModule } from "@angular/material/badge";
+import { MatTooltipModule } from "@angular/material/tooltip";
 
 @NgModule({
   declarations: [
@@ -74,6 +76,8 @@ import { MatTableModule } from "@angular/material/table";
     ReactiveFormsModule,
     HttpClientModule,
     CustomMaterialModule,
+    MatBadgeModule,
+    MatTooltipModule,
     TableModule,
     MatTableModule,
     MatDialogModule,

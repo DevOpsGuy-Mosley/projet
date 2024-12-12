@@ -1477,5 +1477,7 @@
   "thank_you": "Merci !",
   "empty_guarantee": "Cette formule d'assistance n'offre aucune garantie.",
   "empty_assistance_formulas": "Il n'y a aucune nouvelle formule d'assistance.",
-  "empty_types_ssistance": "Aucune type assistance"
+  "empty_types_ssistance": "Aucune type assistance",
+  "formula_pack_suprme_info": "L’assureur rembourse intégralement le montant du sinistre.",
+  "formula_pack_suprme2_info": "C’est la part du sinistre qui est à la charge du client; l’assureur rembourse le sinistre après déduction de la franchise."
 }
