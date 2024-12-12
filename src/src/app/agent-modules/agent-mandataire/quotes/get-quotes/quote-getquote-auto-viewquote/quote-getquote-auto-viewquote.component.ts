@@ -540,16 +540,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     public formateNumbeService: FormateNumbeService,
     private _dialogService: DialogService,
     private datepipe: DatePipe,
-  ) {
-    // this.newAssistanceFormulas = this.newAutoQuotationResp.offer.formules;
-    // const firstAssistanceFormula = this.newAssistanceFormulas[0].formula;
-    // this.currentAssistanceFormulas = this.handleCurrenteAssistanceFormulasFound(
-    //   firstAssistanceFormula,
-    // );
-    // this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
-    // this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
-    // this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
-  }
+  ) {}
 
   onView(isAutoCalculate: boolean) {
     this.isAutoCalculate = isAutoCalculate;
@@ -562,6 +553,8 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
       this.currentAssistanceFormulas =
         this.handleCurrenteAssistanceFormulasFound(firstAssistanceFormula);
+
+      this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
 
       this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
       this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
@@ -610,7 +603,9 @@ export class QuoteGetquoteAutoViewquoteComponent {
   }
 
   setAssistanceSelectedTrue(value: NewAssistance, idSelected: number) {
-    return (value.indexAA = value.id === idSelected);
+    value.selectionnable = value.id === idSelected ? 1 : 0;
+    value.indexAA = value.id === idSelected;
+    return value;
   }
 
   subcrptionFormulaChange(event: { value: string }) {
