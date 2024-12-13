@@ -93,11 +93,6 @@ export class CustomDateAdapter extends DateAdapter<Date> {
     console.log(parseFormat);
     throw new Error("Method not implemented.");
   }
-  override format(date: Date, displayFormat: any): string {
-    console.log(date);
-    console.log(displayFormat);
-    throw new Error("Method not implemented.");
-  }
 
   override addCalendarMonths(date: Date, months: number): Date {
     console.log(date);
@@ -138,5 +133,25 @@ export class CustomDateAdapter extends DateAdapter<Date> {
     }
 
     return date.toISOString(); // Converts the date object to ISO 8601 string
+  }
+
+  override format(date: Date, displayFormat: any): string {
+    if (!date) return "";
+
+    const day = this._to2digit(date.getDate());
+    const month = this._to2digit(date.getMonth() + 1); // Month is zero-based
+    const year = date.getFullYear();
+
+    if (displayFormat === "input") {
+      // Customize this format as per your app's needs
+      return `${day}/${month}/${year}`;
+    } else {
+      // Default header display for the calendar
+      return `${month}/${year}`;
+    }
+  }
+
+  private _to2digit(n: number): string {
+    return ("00" + n).slice(-2);
   }
 }

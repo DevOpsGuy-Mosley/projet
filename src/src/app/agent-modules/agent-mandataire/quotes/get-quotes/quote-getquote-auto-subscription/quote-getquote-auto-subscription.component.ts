@@ -636,10 +636,10 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   async onSubmit() {
     this.isSubmitedLoading = true;
     const { autoSubscriptionForms } = this.quoteAutoForms.value;
-
     this.inputsMotor.vtc = autoSubscriptionForms.vtcAuto;
     this.inputsMotor.protectionGPS = autoSubscriptionForms.protectionGPS;
     this.inputsMotor.toitPanoramique = autoSubscriptionForms.toitPanoramique;
+
     this.setProfession(
       autoSubscriptionForms.ownershipFormControl,
       autoSubscriptionForms.employmentFormControl,
@@ -658,26 +658,29 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     });
   }
 
-  private setProfession(ownership: string, employment: string) {
+  setProfession(ownership: string, employment: string) {
     const profession = ownership === "Yes" ? "COMPANY" : employment;
     this.inputsMotor.profession = profession;
   }
 
-  private setClientType(autoSubscriptionForms: {
-    insuredFormControl: string;
+  setClientType(autoSubscriptionForms: {
+    insuredFormControl: "Yes" | "No";
     inssinceFormControl: string;
   }) {
-    if (autoSubscriptionForms.insuredFormControl === "Yes") {
-      this.updateClientDetails(
-        "LAST_CUSTOMER",
-        autoSubscriptionForms.inssinceFormControl,
-      );
-    } else {
-      this.updateClientDetails("NEW_CUSTOMER", "ZERO_YEAR");
-    }
+    const clientType =
+      autoSubscriptionForms.insuredFormControl === "Yes"
+        ? "LAST_CUSTOMER"
+        : "NEW_CUSTOMER";
+
+    const customerSince =
+      autoSubscriptionForms.insuredFormControl === "Yes"
+        ? autoSubscriptionForms.inssinceFormControl
+        : "ZERO_YEAR";
+
+    this.updateClientDetails(clientType, customerSince);
   }
 
-  private updateClientDetails(typeClient: string, seniority: string) {
+  updateClientDetails(typeClient: string, seniority: string) {
     this.inputsMotor.typeClient = typeClient;
     this.inputsMotor.seniority = seniority;
     this.calcInputsMotorcycle.inputsMotorcycle.typeClient = typeClient;
@@ -706,20 +709,20 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     this.inputsMotor.puissance = powerIndex;
   }
 
-  private setLegalQuality(autoSubscriptionForms: {
+  setLegalQuality(autoSubscriptionForms: {
     ownershipFormControl: string;
     insuredFormControl: string;
   }) {
+    if (!autoSubscriptionForms) return; // Guard clause to avoid null/undefined
+
     const { ownershipFormControl, insuredFormControl } = autoSubscriptionForms;
 
-    if (ownershipFormControl === "Yes" && insuredFormControl === "No") {
-      this.inputsMotor.legalQuality = "MORALE";
-    } else if (ownershipFormControl === "No" && insuredFormControl === "Yes") {
-      this.inputsMotor.legalQuality = "PHYSIQUE";
-    } else if (ownershipFormControl === "Yes" && insuredFormControl === "Yes") {
+    // Simplified conditions for readability and reduced redundancy
+    if (ownershipFormControl === "Yes") {
       this.inputsMotor.legalQuality = "MORALE";
     } else {
-      this.inputsMotor.legalQuality = "PHYSIQUE";
+      this.inputsMotor.legalQuality =
+        insuredFormControl === "Yes" ? "PHYSIQUE" : "PHYSIQUE";
     }
   }
 
@@ -731,10 +734,10 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     );
 
     this.inputsMotor.valeurNeuve = this.parseNumber(
-      autoSubscriptionForms.newvalFormControl,
+      autoSubscriptionForms.newvalFormControl ?? "",
     );
     this.inputsMotor.valeurVenale = this.parseNumber(
-      autoSubscriptionForms.marktvalFormControl,
+      autoSubscriptionForms.marktvalFormControl ?? "",
     );
 
     this.inputsMotor.authorClaim =
@@ -755,7 +758,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   }
 
   private parseNumber(value: string): number {
-    return Number(value.replace(/\D+/g, ""));
+    return Number(value?.replace(/\D+/g, ""));
   }
 
   private formatDate(date: Date, format: string): string {
@@ -764,7 +767,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
 
   checkCustomerEmailValidators() {
     this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
       .subscribe({
         next: () => {
           const dialogRef = this._dialogService.showDialog(

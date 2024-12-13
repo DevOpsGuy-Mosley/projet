@@ -1,10 +1,14 @@
 <div style="margin-top: 15px" class="auto-subscription">
   <div class="row m-0 flex-fill">
     <mat-radio-group (change)="onChange($event)" class="mat-radio-group gap-1">
-      <mat-radio-button class="radio-option" value="1" checked="true">
+      <mat-radio-button
+        id="radio-option1"
+        class="radio-option"
+        value="1"
+        checked="true">
         {{ "auto_qtn" | translate }}
       </mat-radio-button>
-      <mat-radio-button class="radio-option" value="2">
+      <mat-radio-button id="radio-option2" class="radio-option" value="2">
         {{ "wheel_qtn" | translate }}
       </mat-radio-button>
     </mat-radio-group>
@@ -19,6 +23,7 @@
 
     <div
       class="row m-0 flex-fill"
+      id="vtc-form-group"
       *ngIf="quotationselection === '1'"
       style="background-color: transparent">
       <mat-form-field
