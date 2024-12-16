@@ -34,7 +34,6 @@ import { By } from "@angular/platform-browser";
 import { ChangeDetectorRef } from "@angular/core";
 import { Subscription } from "rxjs";
 import { autoSubscriptionFormsValue } from "&app/@core/utils/mocks/quote.mock";
-// import { autoSubscriptionFormsValue } from "&app/@core/utils/mocks/quote.mock";
 
 describe("QuoteGetquoteAutoSubscriptionComponent", () => {
   let component: QuoteGetquoteAutoSubscriptionComponent;

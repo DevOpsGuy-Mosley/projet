@@ -239,7 +239,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   isVtcAuto = false;
 
   constructor(
-    private currencypipe: CurrencyPipe,
+    private currencypipes: CurrencyPipe,
     private datepipe: DatePipe,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private dateAdapter: DateAdapter<Date>,
@@ -276,18 +276,20 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   }
 
   subscribeToFormChanges(autoSubscriptionForms: AbstractControl) {
-    autoSubscriptionForms.valueChanges.subscribe((form) => {
-      this.updateCurrencyField(
-        autoSubscriptionForms,
-        "newvalFormControl",
-        form.newvalFormControl,
-      );
-      this.updateCurrencyField(
-        autoSubscriptionForms,
-        "marktvalFormControl",
-        form.marktvalFormControl,
-      );
-    });
+    autoSubscriptionForms.valueChanges.subscribe(
+      (form: { newvalFormControl: string; marktvalFormControl: string }) => {
+        this.updateCurrencyField(
+          autoSubscriptionForms,
+          "newvalFormControl",
+          form.newvalFormControl,
+        );
+        this.updateCurrencyField(
+          autoSubscriptionForms,
+          "marktvalFormControl",
+          form.marktvalFormControl,
+        );
+      },
+    );
   }
 
   private updateCurrencyField(
@@ -296,7 +298,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     value: string,
   ) {
     if (value) {
-      const transformedValue = this.currencypipe.transform(
+      const transformedValue = this.currencypipes.transform(
         value.replace(/\D/g, ""),
         "CAD",
         "",
