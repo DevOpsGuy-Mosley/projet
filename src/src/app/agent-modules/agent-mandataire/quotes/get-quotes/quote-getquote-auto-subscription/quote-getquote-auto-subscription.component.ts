@@ -713,17 +713,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     ownershipFormControl: string;
     insuredFormControl: string;
   }) {
-    if (!autoSubscriptionForms) return; // Guard clause to avoid null/undefined
+    if (!autoSubscriptionForms) return; // Guard clause
 
-    const { ownershipFormControl, insuredFormControl } = autoSubscriptionForms;
+    const { ownershipFormControl } = autoSubscriptionForms;
 
-    // Simplified conditions for readability and reduced redundancy
-    if (ownershipFormControl === "Yes") {
-      this.inputsMotor.legalQuality = "MORALE";
-    } else {
-      this.inputsMotor.legalQuality =
-        insuredFormControl === "Yes" ? "PHYSIQUE" : "PHYSIQUE";
-    }
+    this.inputsMotor.legalQuality =
+      ownershipFormControl === "Yes" ? "MORALE" : "PHYSIQUE";
   }
 
   private setAdditionalDetails(autoSubscriptionForms: AutoSubscriptionForms) {
