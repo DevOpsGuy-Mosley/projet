@@ -1487,5 +1487,6 @@
   "empty_assistance_formulas": "There are no new assistance formulas.",
   "empty_types_ssistance": "No type of assistance",
   "formula_pack_suprme_info": "The insurer reimburses the full amount of the claim.",
-  "formula_pack_suprme2_info": "The insurer reimburses the claim after deducting the deductible."
+  "formula_pack_suprme2_info": "The insurer reimburses the claim after deducting the deductible.",
+  "vanal_value_message_in_popup": "We are unable to process your request. Please contact your Service Center."
 }

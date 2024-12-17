@@ -1,4 +1,10 @@
-import { AbstractControl, FormGroup, ValidatorFn } from "@angular/forms";
+import { MAX_AMOUNT } from "&app/agent-modules/models";
+import {
+  AbstractControl,
+  FormGroup,
+  ValidationErrors,
+  ValidatorFn,
+} from "@angular/forms";
 
 interface StringIndexSignature {
   [key: string]: AbstractControl<unknown, unknown>;
@@ -46,4 +52,16 @@ export function mapControls<T extends string>(
     },
     {} as Record<T, any>,
   );
+}
+
+/** An actor's name can't match the given regular expression */
+export function venalValueValidator(value: number): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const valueTooHigh = isVenalValueTooHigh(value);
+    return valueTooHigh ? { forbiddenName: { value: control.value } } : null;
+  };
+}
+
+export function isVenalValueTooHigh(value: number) {
+  return value > MAX_AMOUNT.VENAL_VALUE;
 }

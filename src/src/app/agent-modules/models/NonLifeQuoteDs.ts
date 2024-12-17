@@ -707,3 +707,7 @@ export interface BuilderData {
   annexeQuotationMotor: NewAnnexeQuotationMotor;
   periodicity: string;
 }
+
+export enum MAX_AMOUNT {
+  VENAL_VALUE = 75000000,
+}

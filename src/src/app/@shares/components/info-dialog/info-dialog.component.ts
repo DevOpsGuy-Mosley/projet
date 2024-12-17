@@ -1,5 +1,5 @@
-import { Component } from "@angular/core";
-import { MatDialogRef } from "@angular/material/dialog";
+import { Component, Inject } from "@angular/core";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
   selector: "app-info-dialog",
@@ -7,7 +7,10 @@ import { MatDialogRef } from "@angular/material/dialog";
   styleUrl: "./info-dialog.component.scss",
 })
 export class InfoDialogComponent {
-  constructor(public dialogRef: MatDialogRef<any>) {}
+  constructor(
+    public dialogRef: MatDialogRef<any>,
+    @Inject(MAT_DIALOG_DATA) public data: { name: string },
+  ) {}
 
   onClose() {
     this.dialogRef.close();

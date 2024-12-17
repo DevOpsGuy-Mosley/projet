@@ -42,6 +42,7 @@ import { CotationMotorcycleDto } from "&app/agent-modules/models/chap-chap.model
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MatDialog } from "@angular/material/dialog";
 import {
+  isVenalValueTooHigh,
   removeFormControlValidators,
   setFormControlValidators,
 } from "&app/@core/utils/forms-validations";
@@ -636,27 +637,42 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   }
 
   async onSubmit() {
-    this.isSubmitedLoading = true;
     const { autoSubscriptionForms } = this.quoteAutoForms.value;
-    this.inputsMotor.vtc = autoSubscriptionForms.vtcAuto;
-    this.inputsMotor.protectionGPS = autoSubscriptionForms.protectionGPS;
-    this.inputsMotor.toitPanoramique = autoSubscriptionForms.toitPanoramique;
+    const marktvalFormControl =
+      autoSubscriptionForms.marktvalFormControl.replace(
+        /[\s\u202F\u00A0]/g,
+        "",
+      );
 
-    this.setProfession(
-      autoSubscriptionForms.ownershipFormControl,
-      autoSubscriptionForms.employmentFormControl,
-    );
-    this.setClientType(autoSubscriptionForms);
-    this.setEnergyDetails(autoSubscriptionForms);
-    this.setLegalQuality(autoSubscriptionForms);
-    this.setAdditionalDetails(autoSubscriptionForms);
-    this.checkCustomerEmailValidators();
+    if (isVenalValueTooHigh(marktvalFormControl)) {
+      this.handleInfoDialog("vanal_value_message_in_popup");
+    } else {
+      this.isSubmitedLoading = true;
+      this.inputsMotor.vtc = autoSubscriptionForms.vtcAuto;
+      this.inputsMotor.protectionGPS = autoSubscriptionForms.protectionGPS;
+      this.inputsMotor.toitPanoramique = autoSubscriptionForms.toitPanoramique;
+
+      this.setProfession(
+        autoSubscriptionForms.ownershipFormControl,
+        autoSubscriptionForms.employmentFormControl,
+      );
+      this.setClientType(autoSubscriptionForms);
+      this.setEnergyDetails(autoSubscriptionForms);
+      this.setLegalQuality(autoSubscriptionForms);
+      this.setAdditionalDetails(autoSubscriptionForms);
+      this.checkCustomerEmailValidators();
+    }
   }
 
   onSubmitVTCForm() {
+    this.handleInfoDialog("request_for_VTC_contract");
+  }
+
+  handleInfoDialog(message: string) {
     this.dialog.open(InfoDialogComponent, {
       width: "35%",
       disableClose: true,
+      data: { name: message },
     });
   }
 
