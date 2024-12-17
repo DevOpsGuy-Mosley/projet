@@ -9,7 +9,7 @@
   <div class="row m-0 flex-fill">
     <mat-radio-group
       *ngIf="this.isAutoCalculate"
-      [value]="slctedSubscrptionRadioBtn"
+      [value]="formulasRadioButtonSelectedValue"
       (change)="onFormularchecked($event)">
       @for (
         formulaValue of newAssistanceFormulas;

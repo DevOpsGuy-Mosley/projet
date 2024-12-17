@@ -515,6 +515,8 @@ export class QuoteGetquoteAutoViewquoteComponent {
     periodicity: 0,
   };
 
+  formulasRadioButtonSelectedValue = "";
+
   bSimpleThirdpartyVisble: boolean;
   bThirdpartyFullVisble: boolean;
   saveMotorcycleQutationReq: SaveMotorcycleQutationReq = {
@@ -587,6 +589,8 @@ export class QuoteGetquoteAutoViewquoteComponent {
   }
 
   handleCurrenteAssistanceFormulasFound(currentFormula: string) {
+    this.formulasRadioButtonSelectedValue = currentFormula;
+
     return this.newAssistanceFormulas.find(
       (value) => value.formula === currentFormula,
     );
