@@ -10,13 +10,12 @@ import { AppComponent } from "./app.component";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { FormsModule } from "@angular/forms";
 
-import { BreadcrumbModule } from "primeng/breadcrumb";
-
 import "@angular/common/locales/global/fr";
 import { AgentModulesModule } from "./agent-modules/agent-modules.module";
 import { AuthModule } from "./@core/auth/auth.module";
 import { ToastrModule } from "ngx-toastr";
 import { SharedModule } from "./@shares/share.module";
+import { BreadcrumbModule } from "primeng/breadcrumb";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
