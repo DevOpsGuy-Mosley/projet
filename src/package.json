@@ -19,7 +19,7 @@
     "commit": "cz",
     "test:all": "npm-run-all  --parallel lint:fix test build:staging",
     "prepare": "cd .. && npx husky install .git/hooks",
-    "test:only-modifed": "ng test --include=**/$(git diff --name-only HEAD | grep '\\.spec.ts$')*.spec.ts"
+    "test:modified": "npx ng test --include=$(git diff --name-only HEAD | grep '\\.spec.ts$' | tr '\\n' ',')"
   },
   "private": true,
   "dependencies": {

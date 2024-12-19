@@ -61,7 +61,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
 
   handleTranslated() {
     this.navService.currentMessage.subscribe(
-      (message) => (this.viewnavBtn = message),
+      (message: string) => (this.viewnavBtn = message),
     );
 
     this.slctdLang = localStorage.getItem("lang") || "fr";
@@ -97,25 +97,29 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
     if (this.items.length > 3 && this.sideBarOpen) {
       const lastItems = this.items.length - 3;
 
-      this.observer.observe(["(max-width:1143px)"]).subscribe((res) => {
-        let itemSlice: MenuItem[] = [];
-        const lastValue = this.items;
-        if (res.matches) {
-          itemSlice = this.items.slice(0, -lastItems);
-        }
+      this.observer
+        .observe(["(max-width:1143px)"])
+        .subscribe((res: { matches: any }) => {
+          let itemSlice: MenuItem[] = [];
+          const lastValue = this.items;
+          if (res.matches) {
+            itemSlice = this.items.slice(0, -lastItems);
+          }
 
-        this.items = itemSlice.length !== 0 ? itemSlice : lastValue;
-      });
+          this.items = itemSlice.length !== 0 ? itemSlice : lastValue;
+        });
     } else if (this.sideBarOpen && this.items.length === 3) {
-      this.observer.observe(["(max-width:930px)"]).subscribe((res) => {
-        let itemSlice: MenuItem[] = [];
-        const lastValue = this.items;
+      this.observer
+        .observe(["(max-width:930px)"])
+        .subscribe((res: { matches: any }) => {
+          let itemSlice: MenuItem[] = [];
+          const lastValue = this.items;
 
-        if (res.matches) {
-          itemSlice = this.items.slice(0, -1);
-        }
-        this.items = itemSlice.length !== 0 ? itemSlice : lastValue;
-      });
+          if (res.matches) {
+            itemSlice = this.items.slice(0, -1);
+          }
+          this.items = itemSlice.length !== 0 ? itemSlice : lastValue;
+        });
     }
   }
 
@@ -189,11 +193,13 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.observer.observe(["(max-width:800px)"]).subscribe((res) => {
-        if (res.matches) {
-          this.navService.changeMessage("visible");
-        }
-      });
+      this.observer
+        .observe(["(max-width:800px)"])
+        .subscribe((res: { matches: any }) => {
+          if (res.matches) {
+            this.navService.changeMessage("visible");
+          }
+        });
     }, 0);
   }
 
