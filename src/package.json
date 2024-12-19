@@ -57,7 +57,6 @@
     "signature_pad": "^5.0.3",
     "snyk": "^1.1226.0",
     "svg-country-flags": "^1.2.10",
-    "tslib": "^2.8.1",
     "zone.js": "^0.14.6"
   },
   "devDependencies": {
@@ -99,6 +98,7 @@
     "prettier": "^3.4.2",
     "prettier-eslint": "^16.1.2",
     "standard-version": "^9.5.0",
+    "tslib": "^2.8.1",
     "typescript": "^5.4.5"
   },
   "config": {
