@@ -24,7 +24,6 @@ import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { MAT_DATE_FORMATS, DateAdapter } from "@angular/material/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
-import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { MatSelectModule } from "@angular/material/select";
 import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
 import { MatRadioModule } from "@angular/material/radio";
@@ -57,7 +56,6 @@ describe("SubscriptionVoyageComponent", () => {
         MatInputModule,
         MatCheckboxModule,
         MatDatepickerModule,
-        AngularSignaturePadModule,
         MatSelectModule,
         MatDialogModule,
         TranslateModule.forRoot({

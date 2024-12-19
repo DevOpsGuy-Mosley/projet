@@ -259,12 +259,12 @@
       <div
         class="col-md-4 signature-content"
         *ngIf="this.signselection === '1'">
-        <signature-pad
+        <app-signature-pad
           #signature
           style="background-color: white"
           [options]="this.signaturePadOptions"
           (drawStart)="signPadDraw()"
-          (drawEnd)="drawComplete()"></signature-pad>
+          (drawEnd)="drawComplete($event)"></app-signature-pad>
       </div>
       <div class="row mt-3 flex-fill button-content">
         <button

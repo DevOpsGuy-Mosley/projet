@@ -24,7 +24,6 @@ import {
   MatExpansionPanel,
 } from "@angular/material/expansion";
 import { MatRadioModule } from "@angular/material/radio";
-import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { MatToolbarModule } from "@angular/material/toolbar";
 
 describe("MrhSubscriptionFormsSummaryComponent", () => {
@@ -49,7 +48,6 @@ describe("MrhSubscriptionFormsSummaryComponent", () => {
         NoopAnimationsModule,
         MatExpansionModule,
         MatDatepickerModule,
-        AngularSignaturePadModule,
         MatToolbarModule,
         MatRadioModule,
         TranslateModule.forRoot(),

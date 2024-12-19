@@ -71,6 +71,7 @@ export class QuoteMngquoteBuyBenfdtlsEditpopupComponent implements OnInit {
     try {
       return JSON.parse(sessionStorage.getItem("arbenificiarylife") || "");
     } catch (error) {
+      console.log(error);
       return undefined;
     }
   }

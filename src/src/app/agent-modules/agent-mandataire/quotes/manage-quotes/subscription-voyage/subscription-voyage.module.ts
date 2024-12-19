@@ -25,10 +25,10 @@ import { ContractInfosComponent } from "./contract-infos/contract-infos.componen
 import { FormsSommaryComponent } from "./forms-sommary/forms-sommary.component";
 import { MatExpansionModule } from "@angular/material/expansion";
 import { MatRadioModule } from "@angular/material/radio";
-import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
+import { SharedModule } from "../../../../../@shares/share.module";
 
 @NgModule({
   declarations: [
@@ -57,7 +57,6 @@ import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
     MatStepperModule,
     MatRadioModule,
     MatToolbarModule,
-    AngularSignaturePadModule,
     MatInputModule,
     TranslateModule.forRoot({
       loader: {
@@ -67,6 +66,7 @@ import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
       },
     }),
     ManageQuotesModule,
+    SharedModule,
   ],
   providers: [
     TranslationService,

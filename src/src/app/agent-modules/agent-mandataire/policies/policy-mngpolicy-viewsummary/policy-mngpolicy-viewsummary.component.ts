@@ -1,8 +1,4 @@
 import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
-import {
   Component,
   EventEmitter,
   Input,
@@ -24,6 +20,7 @@ import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { MatDialog } from "@angular/material/dialog";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 
 @Component({
   selector: "app-policy-mngpolicy-viewsummary",
@@ -35,12 +32,14 @@ export class PolicyMngpolicyViewsummaryComponent implements OnChanges {
   @Input() profilePolicyResp: ProfilePolicyResp;
 
   @Output() EditEvent = new EventEmitter<number>();
+
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   public _signature = "";
@@ -84,6 +83,7 @@ export class PolicyMngpolicyViewsummaryComponent implements OnChanges {
   name = "";
 
   fgSummary: FormGroup;
+  signValue = "";
 
   constructor(
     private dialog: MatDialog,
@@ -158,6 +158,16 @@ export class PolicyMngpolicyViewsummaryComponent implements OnChanges {
 
   public clear() {
     this.signature = "";
+  }
+
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+    } else {
+      this.signValue = "";
+    }
   }
 
   btnClearSign() {

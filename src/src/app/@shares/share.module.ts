@@ -12,7 +12,6 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatSidenavModule } from "@angular/material/sidenav";
 import { MatStepperModule } from "@angular/material/stepper";
 import { MatToolbarModule } from "@angular/material/toolbar";
-import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { ButtonModule } from "primeng/button";
 import { ChartModule } from "primeng/chart";
 import { RippleModule } from "primeng/ripple";
@@ -70,6 +69,9 @@ import { SouscriptionMotorsCorrectInfosComponent } from "./components/souscripti
 import { TablesComponent } from "./components/tables/tables.component";
 import { SubscriptionPaymentFormsComponent } from "./components/subscription-payment-forms/subscription-payment-forms.component";
 import { InfoDialogComponent } from "./components/info-dialog/info-dialog.component";
+import { SignaturePadComponent } from "./components/signature-pad/signature-pad.component";
+import { SignatureFieldComponent } from "./components/signature-pad/signature-field/signature-field.component";
+import { SignatureViewComponent } from "./components/signature-pad/signature-view/signature-view.component";
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
@@ -118,7 +120,6 @@ const AUTHER_MODULES = [
   ButtonModule,
   RippleModule,
   ChartModule,
-  AngularSignaturePadModule,
   CommonModule,
   RouterModule,
   HttpClientModule,
@@ -158,6 +159,9 @@ const COMPONENTS_MODULES = [
   DialogComponent,
   SubscriptionPaymentFormsComponent,
   InfoDialogComponent,
+  SignaturePadComponent,
+  SignatureFieldComponent,
+  SignatureViewComponent,
 ];
 
 @NgModule({

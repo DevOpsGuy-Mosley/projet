@@ -1,9 +1,6 @@
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
-import {
-  SignaturePadComponent,
-  NgSignaturePadOptions,
-} from "@almothafar/angular-signature-pad";
+
 import {
   Component,
   EventEmitter,
@@ -16,6 +13,7 @@ import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyAutoTermsComponent } from "../../quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component";
 import { QuoteMngquoteBuyAutoCorrectinfoComponent } from "../../quote-mngquote-buy-auto-correctinfo/quote-mngquote-buy-auto-correctinfo.component";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 
 @Component({
   selector: "app-forms-sommary",
@@ -28,11 +26,12 @@ export class FormsSommaryComponent implements OnInit {
   @Output() EditEvent = new EventEmitter<number>();
 
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   minDate: Date;
@@ -71,13 +70,19 @@ export class FormsSommaryComponent implements OnInit {
     this.sign = true;
   }
 
-  drawComplete() {
-    this.signValue = this.signaturePad?.toDataURL();
-
-    this.signed = true;
-    this.subscriptionSteperForms.get("formsSummary").patchValue({
-      sign: this.signValue,
-    });
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+      this.isAccepted = false;
+      this.signed = true;
+      this.subscriptionSteperForms.get("formsSummary").patchValue({
+        sign: this.signValue,
+      });
+    } else {
+      this.signValue = "";
+    }
   }
 
   onChange(value: { value: string }) {

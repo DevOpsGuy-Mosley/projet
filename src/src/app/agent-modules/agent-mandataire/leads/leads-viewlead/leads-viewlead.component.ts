@@ -140,13 +140,15 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.productsService
       .getProductsByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe((products) => {
-        const { funeral, saving } = products.directProducts;
-        const productsValues = [...funeral, ...saving];
-        this.productsList = productsValues.filter((data) =>
-          filterProducts(data.productKey),
-        );
-      });
+      .subscribe(
+        (products: { directProducts: { funeral: any; saving: any } }) => {
+          const { funeral, saving } = products.directProducts;
+          const productsValues = [...funeral, ...saving];
+          this.productsList = productsValues.filter((data) =>
+            filterProducts(data.productKey),
+          );
+        },
+      );
   }
 
   productListTrackBy(index: number) {
@@ -154,8 +156,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
-    _,
-    status,
+    _: any,
+    status: { value: any },
   ) => status.value;
 
   handleInitialFormData() {
@@ -289,8 +291,8 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
 
     this.updateleadInfo.firstName = this.leadUpdateForm.value.txtFirstName;
     this.updateleadInfo.lastName = this.leadUpdateForm.value.txtLastName;
-    (this.updateleadInfo.sex = this.leadUpdateForm.value.ddnGender),
-      (this.updateleadInfo.phoneNumber = this.leadUpdateForm.value.txtPhoneNo);
+    this.updateleadInfo.sex = this.leadUpdateForm.value.ddnGender;
+    this.updateleadInfo.phoneNumber = this.leadUpdateForm.value.txtPhoneNo;
     this.updateleadInfo.emailID = this.leadUpdateForm.value.txtmail;
     this.updateleadInfo.profession = this.leadUpdateForm.value.txtProfession;
     this.updateleadInfo.companyName = this.leadUpdateForm.value.txtCompany;
@@ -313,7 +315,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.updateleadInfo.title = "";
 
     this.leadsservice.UpdateLeads(this.updateleadInfo).subscribe({
-      next: (data) => {
+      next: (data: AddleadResp) => {
         this.addleadResp = data;
         this.isSubmitedLoading = false;
         if (this.addleadResp.apistatus) {

@@ -1,8 +1,4 @@
 import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
-import {
   Component,
   EventEmitter,
   forwardRef,
@@ -35,6 +31,7 @@ import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { MatDialog } from "@angular/material/dialog";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 
 @Component({
   selector: "app-quote-mngquote-buy-protecta-summary",
@@ -58,13 +55,14 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
 
   @Output() AcceptEvent = new EventEmitter<boolean>();
   @Output() CancerValueEvent = new EventEmitter<boolean>();
-  @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
 
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  @ViewChild("signature")
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   cancervalue: string;
@@ -191,10 +189,17 @@ export class QuoteMngquoteBuyProtectaSummaryComponent implements OnInit {
     this.sign = true;
   }
 
-  drawComplete() {
-    this.signValue = this.signaturePad?.toDataURL();
-    this.isAccepted = false;
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+      this.isAccepted = false;
+    } else {
+      this.signValue = "";
+    }
   }
+
   btnClearSign() {
     this.sign = false;
     this.signaturePad.clear();

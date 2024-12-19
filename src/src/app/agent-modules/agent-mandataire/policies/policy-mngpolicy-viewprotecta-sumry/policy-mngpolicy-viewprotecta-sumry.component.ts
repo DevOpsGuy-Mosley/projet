@@ -1,7 +1,4 @@
-import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 import { Component, EventEmitter, Output, ViewChild } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 
@@ -12,12 +9,14 @@ import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 })
 export class PolicyMngpolicyViewprotectaSumryComponent {
   @Output() EditEvent = new EventEmitter<number>();
+
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   _signature = "";
@@ -27,7 +26,7 @@ export class PolicyMngpolicyViewprotectaSumryComponent {
   mail = "";
   pdt = "";
   policyno = "";
-
+  signValue = "";
   fgSummary: FormGroup;
   constructor(private formBuilder: FormBuilder) {
     this.handleFromfgSummary();
@@ -74,6 +73,16 @@ export class PolicyMngpolicyViewprotectaSumryComponent {
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
+  }
+
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+    } else {
+      this.signValue = "";
+    }
   }
 
   handleFromfgSummary() {

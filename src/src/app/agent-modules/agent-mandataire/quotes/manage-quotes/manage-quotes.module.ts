@@ -143,7 +143,6 @@ import { DialogService } from "&app/@shares/services/dialog/dialog.service";
     MatTableModule,
     SharedModule,
     MatAutocompleteModule,
-    // SubscriptionVoyageModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

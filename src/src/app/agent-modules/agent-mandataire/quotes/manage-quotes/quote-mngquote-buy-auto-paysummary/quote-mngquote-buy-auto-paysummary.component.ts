@@ -231,8 +231,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   }
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
-    _,
-    payementMethod,
+    _: any,
+    payementMethod: { value: any },
   ) => payementMethod.value;
 
   async handleSaveSubmited() {
@@ -277,7 +277,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
         await this.quoteBuyService.BuyAuto(
           this.getPolicyContractnoautoNonLife(),
         )
-      ).subscribe(async (data) => {
+      ).subscribe(async (data: GetPolicyContractNoResp) => {
         this.getPolicyContractNoResp = data;
         if (this.getPolicyContractNoResp.apiStatus) {
           this._dialogService.showDialog(QuoteMngquoteBuySuccessmsgComponent);
@@ -430,8 +430,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
         this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
           ?.motorcyclequotationObj?.cotationNumber ?? "",
     };
-
-    paymentValue;
 
     delete this.motorQuotationSelected?.accessory;
     this.motorQuotationSelected.periodicity =

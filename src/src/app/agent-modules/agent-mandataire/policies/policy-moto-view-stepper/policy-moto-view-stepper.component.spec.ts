@@ -23,7 +23,6 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatExpansionModule } from "@angular/material/expansion";
 import { DateAdapter, MAT_DATE_FORMATS } from "@angular/material/core";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
-import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 
 describe("PolicyMotoViewStepperComponent", () => {
   let component: PolicyMotoViewStepperComponent;
@@ -49,7 +48,6 @@ describe("PolicyMotoViewStepperComponent", () => {
         MatInputModule,
         MatDatepickerModule,
         MatExpansionModule,
-        AngularSignaturePadModule,
         TranslateModule.forRoot({
           loader: {
             provide: TranslateLoader,

@@ -1,8 +1,4 @@
 import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
-import {
   Component,
   EventEmitter,
   forwardRef,
@@ -23,6 +19,7 @@ import {
   BENEFICIARE_TABLE_SORT_FIELD,
 } from "&app/@shares/constants/beneficiair";
 import { MatDialog } from "@angular/material/dialog";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 
 @Component({
   selector: "app-quote-mngquote-buy-apa-summary",
@@ -43,11 +40,12 @@ export class QuoteMngquoteBuyApaSummaryComponent {
   @Output() EditEvent = new EventEmitter<number>();
 
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   public _signature = "";
@@ -127,10 +125,18 @@ export class QuoteMngquoteBuyApaSummaryComponent {
   signPadDraw() {
     this.sign = true;
   }
-  drawComplete() {
-    this.signValue = this.signaturePad?.toDataURL();
-    this.isAccepted = false;
+
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+      this.isAccepted = false;
+    } else {
+      this.signValue = "";
+    }
   }
+
   linkTerms() {
     this.dialog.open(QuoteMngquoteBuyApaTermsComponent);
   }

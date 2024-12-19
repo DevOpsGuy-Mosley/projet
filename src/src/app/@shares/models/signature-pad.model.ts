@@ -4,4 +4,5 @@ export interface NgSignaturePadOptions extends Options {
   canvasBackground?: string;
   canvasHeight?: number;
   canvasWidth?: number;
+  minWidth?: number;
 }

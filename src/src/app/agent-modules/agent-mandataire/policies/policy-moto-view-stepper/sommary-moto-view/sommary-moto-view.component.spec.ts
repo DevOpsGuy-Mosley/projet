@@ -7,7 +7,6 @@ import {
   TranslateFakeLoader,
 } from "@ngx-translate/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
-import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { MatSelectModule } from "@angular/material/select";
 import { MatInputModule } from "@angular/material/input";
 import { FormBuilder, ReactiveFormsModule } from "@angular/forms";
@@ -26,7 +25,6 @@ describe("SommaryMotoViewComponent", () => {
         MatInputModule,
         ReactiveFormsModule,
         MatExpansionModule,
-        AngularSignaturePadModule,
         NoopAnimationsModule,
         MatSelectModule,
         TranslateModule.forRoot({

@@ -347,10 +347,11 @@
 
   <div class="row m-0 flex-fill">
     <div class="col-md-4">
-      <signature-pad
+      <app-signature-pad
         #signature
         style="background-color: white"
-        [options]="this.signaturePadOptions"></signature-pad>
+        (drawEnd)="drawComplete($event)"
+        [options]="this.signaturePadOptions"></app-signature-pad>
       <button
         mat-flat-button
         class="nextbtn col-md-2"

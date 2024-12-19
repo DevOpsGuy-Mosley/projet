@@ -6,10 +6,7 @@ import {
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import { PunctualpayServiceService } from "&app/agent-modules/services/punctualpay-service.service";
-import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
+
 import { CurrencyPipe } from "@angular/common";
 import {
   Component,
@@ -27,6 +24,7 @@ import {
 } from "@angular/forms";
 import { PunctalpaySummaryValidationComponent } from "../punctalpay-summary-validation/punctalpay-summary-validation.component";
 import { MatDialog } from "@angular/material/dialog";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 
 @Component({
   selector: "app-puntualpay-summary",
@@ -43,12 +41,14 @@ import { MatDialog } from "@angular/material/dialog";
 export class PuntualpaySummaryComponent implements OnInit {
   @Output()
   inputChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
+
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   _signature = "";
@@ -100,6 +100,8 @@ export class PuntualpaySummaryComponent implements OnInit {
     error: "",
     data: this.data,
   };
+
+  signValue = "";
 
   fgSummary: FormGroup;
 
@@ -231,6 +233,17 @@ export class PuntualpaySummaryComponent implements OnInit {
     if (this.sign === true && this.noconbn === false)
       this.inputChanged.emit(true);
   }
+
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+    } else {
+      this.signValue = "";
+    }
+  }
+
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;

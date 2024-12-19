@@ -1,8 +1,12 @@
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -16,12 +20,17 @@ export class SommaryMotoViewComponent implements OnInit {
   public _signature = "";
   public propagateChange: Event;
   sign = false;
-  public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+
+  @ViewChild("signature")
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
+
+  signValue = "";
 
   constructor() {}
 
@@ -59,6 +68,16 @@ export class SommaryMotoViewComponent implements OnInit {
 
   public clear() {
     this.signature = "";
+  }
+
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+    } else {
+      this.signValue = "";
+    }
   }
 
   btnClearSign() {

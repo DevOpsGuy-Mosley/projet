@@ -20,6 +20,7 @@ import { PuntualpayPayinfoComponent } from "./puntualpay-payinfo/puntualpay-payi
 import { PuntualpayPaysummaryComponent } from "./puntualpay-paysummary/puntualpay-paysummary.component";
 import { PuntualpaySummaryComponent } from "./puntualpay-summary/puntualpay-summary.component";
 import { MAT_DATE_LOCALE } from "@angular/material/core";
+import { SharedModule } from "../../../@shares/share.module";
 
 @NgModule({
   declarations: [
@@ -49,6 +50,7 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
         deps: [HttpClient],
       },
     }),
+    SharedModule,
   ],
   providers: [TranslationService, { provide: MAT_DATE_LOCALE, useValue: "fr" }],
 })

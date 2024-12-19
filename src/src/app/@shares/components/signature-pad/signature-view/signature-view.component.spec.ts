@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from "@angular/core/testing";
+
+import { SignatureViewComponent } from "./signature-view.component";
+
+describe("SignatureViewComponent", () => {
+  let component: SignatureViewComponent;
+  let fixture: ComponentFixture<SignatureViewComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [SignatureViewComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(SignatureViewComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it("should create", () => {
+    expect(component).toBeTruthy();
+  });
+});

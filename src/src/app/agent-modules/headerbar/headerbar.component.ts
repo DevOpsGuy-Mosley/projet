@@ -126,7 +126,7 @@ export class HeaderbarComponent implements OnInit, AfterViewInit {
     return this.translate.instant(cleanedUrl);
   }
 
-  itemClick(event: EventItemClick, items: MenuItem[]) {
+  itemClick(event: any, items: MenuItem[]) {
     const itemsLength = this.items.length;
 
     if (Number(this.items[itemsLength - 1].label)) {

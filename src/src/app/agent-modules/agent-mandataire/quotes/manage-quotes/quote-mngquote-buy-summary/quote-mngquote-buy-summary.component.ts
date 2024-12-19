@@ -1,8 +1,4 @@
 import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
-import {
   AfterViewInit,
   Component,
   EventEmitter,
@@ -40,6 +36,7 @@ import { UserModule } from "&app/@shares";
 import { ProductCode } from "&app/agent-modules/models";
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { MatDialog } from "@angular/material/dialog";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 
 @Component({
   selector: "app-quote-mngquote-buy-summary",
@@ -63,12 +60,12 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
   @Output() handleInitialPaySummaryForms = new EventEmitter<boolean>();
 
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
+  signaturePad: SignaturePadComponent;
 
-  signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   valuecancer = false;
@@ -193,8 +190,8 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
         sign: "",
       });
 
-      this.signaturePad.set("minWidth", 5);
-      this.signaturePad?.clear();
+      // this.signaturePad.set("minWidth", 5);
+      // this.signaturePad?.clear();
     }, 1000);
   }
 
@@ -217,9 +214,15 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
     this.isAccepted = checkaccept;
   }
 
-  drawComplete() {
-    this.signValue = this.signaturePad?.toDataURL();
-    this.isAccepted = false;
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+      this.isAccepted = false;
+    } else {
+      this.signValue = "";
+    }
   }
 
   drawStart() {
@@ -463,5 +466,10 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
       summary: summary,
       detail: detail,
     });
+  }
+
+  public updateSigPreview(idx: number, data: string) {
+    console.log("updateSigPreview data", data);
+    console.log("updateSigPreview idx", idx);
   }
 }

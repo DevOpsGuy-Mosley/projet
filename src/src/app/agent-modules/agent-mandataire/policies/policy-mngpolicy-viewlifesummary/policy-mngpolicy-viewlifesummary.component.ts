@@ -1,7 +1,3 @@
-import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
 import { DatePipe } from "@angular/common";
 import {
   Component,
@@ -26,6 +22,7 @@ import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { MatDialog } from "@angular/material/dialog";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 
 @Component({
   selector: "app-policy-mngpolicy-viewlifesummary",
@@ -36,12 +33,14 @@ export class PolicyMngpolicyViewlifesummaryComponent implements OnChanges {
   @Input() policyno: string;
   @Input() profilePolicyResp: ProfilePolicyResp;
   @Output() EditEvent = new EventEmitter<number>();
+
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   beneficaryChangeInfo: BeneficaryChangeInfo = {

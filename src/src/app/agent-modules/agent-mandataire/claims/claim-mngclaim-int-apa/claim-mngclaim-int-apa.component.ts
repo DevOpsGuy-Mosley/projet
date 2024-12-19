@@ -187,37 +187,35 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
 
   async btnSubmit() {
     if (this.myFormAPAClaim.valid) {
-      (this.submitAPAClaimInfo.policyNo =
-        this.myFormAPAClaim.value.policynoFormControl),
-        (this.submitAPAClaimInfo.lastName =
-          this.myFormAPAClaim.value.lastnameFormControl),
-        (this.submitAPAClaimInfo.firstName =
-          this.myFormAPAClaim.value.firstnameFormControl),
-        // this.submitAPAClaimInfo.=this.myFormAPAClaim.value.accdntFormControl,
-        (this.submitAPAClaimInfo.date =
-          this.myFormAPAClaim.value.dateFormControl),
-        (this.submitAPAClaimInfo.time =
-          this.myFormAPAClaim.value.timeFormControl),
-        (this.submitAPAClaimInfo.location =
-          this.myFormAPAClaim.value.locationFormControl),
-        (this.submitAPAClaimInfo.typeofdamage =
-          this.myFormAPAClaim.value.damagesFormControl),
-        (this.submitAPAClaimInfo.circumstances =
-          this.myFormAPAClaim.value.circumstancesFormControl),
-        (this.submitAPAClaimInfo.declarantname =
-          this.myFormAPAClaim.value.declarantFormControl),
-        (this.submitAPAClaimInfo.declarantcontact =
-          this.myFormAPAClaim.value.contFormControl),
-        (this.submitAPAClaimInfo.declarantsemail =
-          this.myFormAPAClaim.value.emailFormControl),
-        (this.submitAPAClaimInfo.relationship =
-          this.myFormAPAClaim.value.relationFormControl),
-        (this.submitAPAClaimInfo.files = []);
+      this.submitAPAClaimInfo.policyNo =
+        this.myFormAPAClaim.value.policynoFormControl;
+      this.submitAPAClaimInfo.lastName =
+        this.myFormAPAClaim.value.lastnameFormControl;
+      this.submitAPAClaimInfo.firstName =
+        this.myFormAPAClaim.value.firstnameFormControl;
+      // this.submitAPAClaimInfo.=this.myFormAPAClaim.value.accdntFormControl,
+      this.submitAPAClaimInfo.date = this.myFormAPAClaim.value.dateFormControl;
+      this.submitAPAClaimInfo.time = this.myFormAPAClaim.value.timeFormControl;
+      this.submitAPAClaimInfo.location =
+        this.myFormAPAClaim.value.locationFormControl;
+      this.submitAPAClaimInfo.typeofdamage =
+        this.myFormAPAClaim.value.damagesFormControl;
+      this.submitAPAClaimInfo.circumstances =
+        this.myFormAPAClaim.value.circumstancesFormControl;
+      this.submitAPAClaimInfo.declarantname =
+        this.myFormAPAClaim.value.declarantFormControl;
+      this.submitAPAClaimInfo.declarantcontact =
+        this.myFormAPAClaim.value.contFormControl;
+      this.submitAPAClaimInfo.declarantsemail =
+        this.myFormAPAClaim.value.emailFormControl;
+      this.submitAPAClaimInfo.relationship =
+        this.myFormAPAClaim.value.relationFormControl;
+      this.submitAPAClaimInfo.files = [];
       this.submitAPAClaimInfo.files.push(this.idinsuredfile);
 
       await this.infoservice
         .ApaClaimSubmit(this.submitAPAClaimInfo)
-        .subscribe(async (data) => {
+        .subscribe(async (data: SubmitClaimInfoResp) => {
           this.submitClaimInfoResp = data;
           if (this.submitClaimInfoResp.apiStatus) {
             this.showTopCenter(

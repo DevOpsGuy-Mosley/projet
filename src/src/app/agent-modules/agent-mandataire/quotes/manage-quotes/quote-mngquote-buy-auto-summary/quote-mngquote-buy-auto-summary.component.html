@@ -418,12 +418,12 @@
     class="column-gap-4 row signature-container m-0 flex-fill"
     *ngIf="this.signselection === '1'">
     <div class="col-sm-2 col-md-3 col-lg-4 signature-content">
-      <signature-pad
+      <app-signature-pad
         (drawStart)="signPadDraw()"
         #signature
         style="background-color: white"
-        (drawEnd)="drawComplete()"
-        [options]="this.signaturePadOptions"></signature-pad>
+        (drawEnd)="drawComplete($event)"
+        [options]="this.signaturePadOptions"></app-signature-pad>
     </div>
 
     <div class="row mt-3 flex-fill button-content">

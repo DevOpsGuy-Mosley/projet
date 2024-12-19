@@ -372,14 +372,16 @@
   </div>
   <div style="margin-top: 15px"></div>
 
-  <div class="clearbtn-container column-gap-4 m-0 flex-fill">
-    <div class="col-md-4" *ngIf="this.signselection === '1'">
-      <signature-pad
+  <div
+    class="clearbtn-container column-gap-4 m-0 flex-fill"
+    *ngIf="this.signselection === '1'">
+    <div class="col-md-4">
+      <app-signature-pad
         #signature
         style="background-color: white"
         [options]="this.signaturePadOptions"
         (drawStart)="drawStart()"
-        (drawEnd)="drawComplete()"></signature-pad>
+        (drawEnd)="drawComplete($event)"></app-signature-pad>
     </div>
     <div class="col-sm-2 col-md-2 col-lg-1">
       <button

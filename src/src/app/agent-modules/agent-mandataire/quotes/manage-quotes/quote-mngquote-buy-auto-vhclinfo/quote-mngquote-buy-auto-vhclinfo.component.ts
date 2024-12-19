@@ -216,7 +216,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   vehicleList() {
     this.infoservice
       .VehicleList(this.getVechDetailsParam)
-      .subscribe(async (data) => {
+      .subscribe(async (data: VechDetails) => {
         this.vechDetails = data;
         if (this.vechDetails.apistatus) {
           this.vehicleDtls = this.vechDetails.vehicleDtls as Vehicle[];
@@ -237,8 +237,8 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   }
 
   vehiculeDetailsTrackBy: TrackByFunction<{ make: string; model: string[] }> = (
-    _,
-    payementMethod,
+    _: any,
+    payementMethod: { make: any },
   ) => payementMethod.make;
 
   inpFileChange(event: Event) {
@@ -263,7 +263,6 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       });
     } else if (value === "Declaration of Honour") {
       this.selectfile = false;
-      this.quoteAutoSteperForms;
 
       const tempfiles2: Files = {
         content: "",

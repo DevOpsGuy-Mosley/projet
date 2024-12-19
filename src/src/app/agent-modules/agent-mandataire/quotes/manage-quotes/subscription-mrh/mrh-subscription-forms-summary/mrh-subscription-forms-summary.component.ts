@@ -1,9 +1,7 @@
 import { uploadFile } from "&app/@core/utils/upload-file";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
-import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
+
 import {
   Component,
   EventEmitter,
@@ -25,11 +23,12 @@ export class MrhSubscriptionFormsSummaryComponent {
   @Output() EditEvent = new EventEmitter<number>();
 
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
-  signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePad: SignaturePadComponent;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
 
   idfile: Files;

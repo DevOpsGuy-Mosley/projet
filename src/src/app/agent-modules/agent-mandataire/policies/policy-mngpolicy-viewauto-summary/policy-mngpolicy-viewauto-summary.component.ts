@@ -1,16 +1,14 @@
 import {
-  NgSignaturePadOptions,
-  SignaturePadComponent,
-} from "@almothafar/angular-signature-pad";
-import {
   Component,
   EventEmitter,
   Input,
   OnChanges,
   OnInit,
   Output,
+  QueryList,
   SimpleChanges,
   ViewChild,
+  ViewChildren,
 } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { PolicyMngpolicyViewSucesspopupComponent } from "../policy-mngpolicy-view-sucesspopup/policy-mngpolicy-view-sucesspopup.component";
@@ -24,6 +22,8 @@ import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { AgentpoliciesServiceService } from "&app/agent-modules/services/agentpolicies-service.service";
 import { PolicyUpdateServiceService } from "&app/agent-modules/services/policy-update-service.service";
 import { MatDialog } from "@angular/material/dialog";
+import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
+import { SignatureFieldComponent } from "&app/@shares/components/signature-pad/signature-field/signature-field.component";
 
 @Component({
   selector: "app-policy-mngpolicy-viewauto-summary",
@@ -37,13 +37,18 @@ export class PolicyMngpolicyViewautoSummaryComponent
   @Input() profilePolicyResp: ProfilePolicyResp;
 
   @Output() EditEvent = new EventEmitter<number>();
+
   @ViewChild("signature")
-  public signaturePad: SignaturePadComponent;
-  public signaturePadOptions: NgSignaturePadOptions = {
-    minWidth: 5,
+  signaturePad: SignaturePadComponent;
+  @ViewChildren(SignatureFieldComponent)
+  sigs: QueryList<SignatureFieldComponent>;
+
+  signaturePadOptions = {
+    canvasBackground: "#fff",
+    canvasHeight: 400,
     canvasWidth: 500,
-    canvasHeight: 300,
   };
+
   _signature = "";
   sign = false;
   public propagateChange: Event;
@@ -80,6 +85,7 @@ export class PolicyMngpolicyViewautoSummaryComponent
   optionsubsribed = "";
   durationofcontract: number;
   guarantee: string;
+  signValue = "";
 
   constructor(
     private dialog: MatDialog,
@@ -138,6 +144,16 @@ export class PolicyMngpolicyViewautoSummaryComponent
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
+  }
+
+  drawComplete(data: MouseEvent | Touch) {
+    const quality = 0.9;
+    const imageType = "image/jpeg";
+    if (data) {
+      this.signValue = this.signaturePad?.toDataURL(imageType, quality);
+    } else {
+      this.signValue = "";
+    }
   }
 
   onsteppernext() {

@@ -136,11 +136,12 @@
 
   <div class="row m-0 flex-fill">
     <div class="col-md-4" style="margin-left: 1em">
-      <signature-pad
+      <app-signature-pad
         (drawStart)="signPadDraw()"
+        (drawEnd)="drawComplete($event)"
         #signature
         style="background-color: white"
-        [options]="this.signaturePadOptions"></signature-pad>
+        [options]="this.signaturePadOptions"></app-signature-pad>
       <button
         mat-flat-button
         class="nextbtn col-md-2"

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { FormsSommaryComponent } from "./forms-sommary.component";
@@ -12,7 +13,6 @@ import {
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { MatExpansionModule } from "@angular/material/expansion";
 import { MatRadioModule } from "@angular/material/radio";
-import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import {
   FormBuilder,
   FormsModule,
@@ -50,7 +50,6 @@ describe("FormsSommaryComponent", () => {
         MatToolbarModule,
         MatDialogModule,
         MatRadioModule,
-        AngularSignaturePadModule,
         MatDatepickerModule,
         MatNativeDateModule,
         TranslateModule.forRoot({
@@ -423,8 +422,16 @@ describe("FormsSommaryComponent", () => {
     it("should set signValue and update form in drawComplete", () => {
       const mockSignature = "data:image/png;base64,somefakeimage";
       component.signaturePad = { toDataURL: () => mockSignature } as any;
-
-      component.drawComplete();
+      const data = {
+        event: {
+          isTrusted: true,
+        },
+        type: "pointerup",
+        x: 665,
+        y: 344,
+        pressure: 0,
+      };
+      component.drawComplete(data as unknown as MouseEvent | Touch);
 
       expect(component.signValue).toBe(mockSignature);
       expect(component.signed).toBeTrue();

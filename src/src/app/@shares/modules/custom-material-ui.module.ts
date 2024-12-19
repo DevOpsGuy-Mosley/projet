@@ -13,7 +13,6 @@ import { RippleModule } from "primeng/ripple";
 import { ToastModule } from "primeng/toast";
 import { DatePipe } from "@angular/common";
 import { ChartModule } from "primeng/chart";
-import { AngularSignaturePadModule } from "@almothafar/angular-signature-pad";
 import { BreadcrumbModule } from "primeng/breadcrumb";
 import { TableModule } from "primeng/table";
 
@@ -65,7 +64,6 @@ import { MatTabsModule } from "@angular/material/tabs";
     RippleModule,
     ToastModule,
     ChartModule,
-    AngularSignaturePadModule,
     BreadcrumbModule,
   ],
   exports: [
@@ -98,7 +96,6 @@ import { MatTabsModule } from "@angular/material/tabs";
     ButtonModule,
     RippleModule,
     ToastModule,
-    AngularSignaturePadModule,
     TableModule,
   ],
 

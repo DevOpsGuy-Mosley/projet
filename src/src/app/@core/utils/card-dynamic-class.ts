@@ -1,7 +1,4 @@
-import { QuoteStatus } from "&app/agent-modules/models";
-
 export function cardDynamicClass(status: string) {
-  QuoteStatus;
   const statusOption: { [key: string]: string } = {
     "CONTRAT ACTIF": "active-card",
     "NEXT RENEWALS": "renew-card",

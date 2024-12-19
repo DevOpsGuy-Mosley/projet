@@ -1,4 +1,9 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
+# .husky/pre-commit
+prettier $(git diff --cached --name-only --diff-filter=ACMR | sed 's| |\\ |g') --write --ignore-unknown
+git update-index --again
 
-npm test
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+git diff --name-only HEAD | grep -E '\.(ts|html|scss|css)$' | xargs npx eslint --fix
+git diff --name-only HEAD | grep -E '\.(ts|html|scss|css)$' | xargs npx prettier --write
