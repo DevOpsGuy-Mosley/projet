@@ -39,7 +39,7 @@
     <div *ngIf="isPaymentFailed; else loading">
       <app-paymentfailed
         (goBackEvent)="goBack()"
-        (reTryEvent)="startMobilePayment()"></app-paymentfailed>
+        (reTryEvent)="onPaymentReload()"></app-paymentfailed>
     </div>
   </div>
 

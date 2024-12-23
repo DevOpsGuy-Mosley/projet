@@ -1219,7 +1219,7 @@
   "paiement_failed_header": "Paiement échoué",
   "moov_paiement_message": "Nous vous invitons à valider votre paiement Moov pour finaliser l'opération",
   "reload_message": "Veuillez réessayer",
-  "paiement_failed_message": "Votre paiement n'a été traité avec succès.",
+  "paiement_failed_message": "Votre paiement n'a été traité.",
   "btn_return": "Retour",
   "paiement_sucess_message": "Paiement réussi",
   "total_amount_payable": "Montant total à paiement",
