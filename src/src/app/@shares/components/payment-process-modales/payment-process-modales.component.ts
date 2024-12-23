@@ -209,6 +209,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     this.isTimeout = false;
     this.handleInitialeTime();
     clearTimeout(this.timeoutId);
+    this.intervalSubscription.unsubscribe();
     this.startMobilePayment();
   }
 

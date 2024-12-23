@@ -2,7 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+<<<<<<< HEAD
 ### [1.25.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.10...v1.25.11) (2024-12-16)
+=======
+### [1.23.6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.23.5...v1.23.6) (2024-12-23)
+
+
+### Bug Fixes
+
+* **payment:** fixing payment failed by sycapay anomalie ([6ea4a95](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6ea4a95b4b27bd9c77704d6508adf3e82d511347))
+
+### [1.23.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.23.4...v1.23.5) (2024-12-23)
+>>>>>>> 8b8601a2 (fix(payment): fixing payment failed by sycapay anomalie)
 
 ### [1.25.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.9...v1.25.10) (2024-12-16)
 
