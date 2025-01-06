@@ -477,60 +477,23 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
     quoteID: string,
     customerID: string,
   ): void {
-    switch (productCode) {
-      case ProductCode.AZ_ASSURE_PROTECT:
-        this.navigateTo(PATH_QUOTES.buyQuoteProtecta(quoteID), {
-          customerID,
-          productCode,
-        });
-        break;
+    const productPathMapping: Record<number, (quoteID: string) => string> = {
+      [ProductCode.AZ_ASSURE_PROTECT]: PATH_QUOTES.buyQuoteProtecta,
+      [ProductCode.AZ_ASSUR_SOLIDAS]: PATH_QUOTES.buyQuotesSolidas,
+      [ProductCode.AZ_ASSUR_ETUDES]: PATH_QUOTES.buyQuotesEtudes,
+      [ProductCode.AZ_ASSUR_APA]: PATH_QUOTES.buyQuoteApa,
+      [ProductCode.AZ_ASSUR_RETRAITE]: PATH_QUOTES.buyQuotesRetraite,
+      [ProductCode.AZ_ASSUR_AUTO]: PATH_QUOTES.buyQuoteAuto,
+      [ProductCode.AZ_ASSUR_MOTOR]: PATH_QUOTES.buyQuoteAuto,
+      [ProductCode.NEW_FORMULARS_AUTO]: PATH_QUOTES.buyQuoteAuto,
+    };
 
-      case ProductCode.AZ_ASSUR_SOLIDAS:
-        this.navigateTo(PATH_QUOTES.buyQuotesSolidas(quoteID), {
-          customerID,
-          productCode,
-        });
-        break;
-
-      case ProductCode.AZ_ASSUR_ETUDES:
-        this.navigateTo(PATH_QUOTES.buyQuotesEtudes(quoteID), {
-          customerID,
-          productCode,
-        });
-        break;
-
-      case ProductCode.AZ_ASSUR_APA:
-        this.navigateTo(PATH_QUOTES.buyQuoteApa(quoteID), {
-          customerID,
-          productCode,
-        });
-        break;
-
-      case ProductCode.AZ_ASSUR_RETRAITE:
-        this.navigateTo(PATH_QUOTES.buyQuotesRetraite(quoteID), {
-          customerID,
-          productCode,
-        });
-        break;
-
-      case ProductCode.AZ_ASSUR_AUTO:
-        this.navigateTo(PATH_QUOTES.buyQuoteAuto(quoteID), {
-          customerID,
-          productCode,
-        });
-        break;
-
-      case ProductCode.AZ_ASSUR_MOTOR:
-        // Handle AZ_ASSUR_MOTOR case if needed
-        this.navigateTo(PATH_QUOTES.buyQuoteAuto(quoteID), {
-          customerID,
-          productCode,
-        });
-        break;
-
-      default:
-        // Handle other product codes or provide a default action.
-        break;
+    const pathFunction = productPathMapping[productCode];
+    if (pathFunction) {
+      this.navigateTo(pathFunction(quoteID), { customerID, productCode });
+    } else {
+      // Handle other product codes or provide a default action
+      console.warn(`Unhandled product code: ${productCode}`);
     }
   }
 

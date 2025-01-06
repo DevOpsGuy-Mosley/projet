@@ -15,6 +15,7 @@ export class SecapayPaymentAutoStrategy implements PaymentStrategy {
     private encryptionService: EncryptionService,
   ) {}
   processPayment(secapayData: GetPolicyContractnoLifeReq): void {
+    console.log("secapayData", secapayData);
     const newData = { data: this.encryptData(secapayData) };
     this.quoteBuyServiceService.BuyNoLife(newData).subscribe((data) => {
       if (data.apiStatus) {
