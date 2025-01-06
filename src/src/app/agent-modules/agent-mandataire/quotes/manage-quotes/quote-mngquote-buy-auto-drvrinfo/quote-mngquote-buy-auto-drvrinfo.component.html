@@ -15,81 +15,77 @@
     </mat-radio-group>
   </div>
 
-  <div *ngIf="usualdriver">
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
-        appearance="fill"
-        formGroupName="driverInfoForms">
-        <mat-label>{{ "ctgry" | translate }}</mat-label>
-        <mat-select
-          class="list_style"
-          matNativeControl
-          formControlName="ddnCategoryyes">
-          <mat-option class="list_style" value="A">A</mat-option>
-          <mat-option class="list_style" value="B">B</mat-option>
-          <mat-option class="list_style" value="ABCD">ABCD</mat-option>
-          <mat-option class="list_style" value="ABCDE">ABCDE</mat-option>
-          <mat-option class="list_style" value="BCD">BCD</mat-option>
-          <mat-option class="list_style" value="BCDE">BCDE</mat-option>
-          <mat-option class="list_style" value="E">E</mat-option>
-        </mat-select>
-      </mat-form-field>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="driverInfoForms">
+      <mat-label>{{ "ctgry" | translate }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="licenseCategory">
+        <mat-option class="list_style" value="A">A</mat-option>
+        <mat-option class="list_style" value="B">B</mat-option>
+        <mat-option class="list_style" value="ABCD">ABCD</mat-option>
+        <mat-option class="list_style" value="ABCDE">ABCDE</mat-option>
+        <mat-option class="list_style" value="BCD">BCD</mat-option>
+        <mat-option class="list_style" value="BCDE">BCDE</mat-option>
+        <mat-option class="list_style" value="E">E</mat-option>
+      </mat-select>
+    </mat-form-field>
 
-      <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
-        appearance="fill"
-        formGroupName="driverInfoForms">
-        <mat-label>{{ "num" | translate }}</mat-label>
-        <input
-          matInput
-          type="text"
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtNumberyes" />
-      </mat-form-field>
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="driverInfoForms">
+      <mat-label>{{ "num" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="licenseNumber" />
+    </mat-form-field>
 
-      <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
-        appearance="fill"
-        formGroupName="driverInfoForms">
-        <mat-label>{{ "dt_obtning" | translate }}</mat-label>
-        <input
-          matInput
-          (click)="pickerdob.open()"
-          (keydown)="(false)"
-          autocomplete="off"
-          [matDatepicker]="pickerdob"
-          [max]="maxDate"
-          formControlName="txtDateofobtainingyes" />
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="driverInfoForms">
+      <mat-label>{{ "dt_obtning" | translate }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        [matDatepicker]="pickerdob"
+        [max]="maxDate"
+        formControlName="dateObtained" />
 
-        <mat-datepicker-toggle matSuffix [for]="pickerdob">
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdob></mat-datepicker>
-      </mat-form-field>
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob></mat-datepicker>
+    </mat-form-field>
 
-      <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
-        appearance="fill"
-        formGroupName="driverInfoForms">
-        <mat-label>{{ "plc_obtning" | translate }}</mat-label>
-        <mat-select
-          class="list_style"
-          matNativeControl
-          formControlName="ddnPlaceofobtainingyes">
-          <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
-          <mat-option class="list_style" value="Bouake">Bouake</mat-option>
-          <mat-option class="list_style" value="Yamoussoukro"
-            >Yamoussoukro</mat-option
-          >
-          <mat-option class="list_style" value="Korhogo">Korhogo</mat-option>
-          <mat-option class="list_style" value="Daloa">Daloa</mat-option>
-          <mat-option class="list_style" value="San Pedro"
-            >San Pedro</mat-option
-          >
-          <mat-option class="list_style" value="Autre">Autre</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="driverInfoForms">
+      <mat-label>{{ "plc_obtning" | translate }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="obtainedPlace">
+        <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
+        <mat-option class="list_style" value="Bouake">Bouake</mat-option>
+        <mat-option class="list_style" value="Yamoussoukro"
+          >Yamoussoukro</mat-option
+        >
+        <mat-option class="list_style" value="Korhogo">Korhogo</mat-option>
+        <mat-option class="list_style" value="Daloa">Daloa</mat-option>
+        <mat-option class="list_style" value="San Pedro">San Pedro</mat-option>
+        <mat-option class="list_style" value="Autre">Autre</mat-option>
+      </mat-select>
+    </mat-form-field>
   </div>
 
   <div *ngIf="!usualdriver">
@@ -155,78 +151,9 @@
       </mat-form-field>
     </div>
 
-    <div class="row m-0 flex-fill" style="background-color: transparent">
-      <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
-        appearance="fill"
-        formGroupName="driverInfoForms">
-        <mat-label>{{ "ctgry" | translate }}</mat-label>
-        <mat-select
-          class="list_style"
-          matNativeControl
-          formControlName="ddnCategoryno">
-          <mat-option class="list_style" value="A">A</mat-option>
-          <mat-option class="list_style" value="B">B</mat-option>
-          <mat-option class="list_style" value="ABCD">ABCD</mat-option>
-          <mat-option class="list_style" value="ABCDE">ABCDE</mat-option>
-          <mat-option class="list_style" value="BCD">BCD</mat-option>
-          <mat-option class="list_style" value="BCDE">BCDE</mat-option>
-          <mat-option class="list_style" value="E">E</mat-option>
-        </mat-select>
-      </mat-form-field>
-      <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
-        appearance="fill"
-        formGroupName="driverInfoForms">
-        <mat-label>{{ "num" | translate }}</mat-label>
-        <input
-          matInput
-          type="text"
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="txtNumberno" />
-      </mat-form-field>
-      <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
-        appearance="fill"
-        formGroupName="driverInfoForms">
-        <mat-label>{{ "dt_obtning" | translate }}</mat-label>
-        <input
-          matInput
-          (click)="pickerdob.open()"
-          (keydown)="(false)"
-          autocomplete="off"
-          [matDatepicker]="pickerdob"
-          formControlName="txtDateofobtainingno" />
-
-        <mat-datepicker-toggle matSuffix [for]="pickerdob">
-        </mat-datepicker-toggle>
-        <mat-datepicker #pickerdob></mat-datepicker>
-      </mat-form-field>
-
-      <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
-        appearance="fill"
-        formGroupName="driverInfoForms">
-        <mat-label>{{ "plc_obtning" | translate }}</mat-label>
-        <mat-select
-          class="list_style"
-          matNativeControl
-          formControlName="ddnPlaceofobtainingno">
-          <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
-          <mat-option class="list_style" value="Bouake">Bouake</mat-option>
-          <mat-option class="list_style" value="Yamoussoukro"
-            >Yamoussoukro</mat-option
-          >
-          <mat-option class="list_style" value="Korhogo">Korhogo</mat-option>
-          <mat-option class="list_style" value="Daloa">Daloa</mat-option>
-          <mat-option class="list_style" value="San Pedro"
-            >San Pedro</mat-option
-          >
-          <mat-option class="list_style" value="Autre">Autre</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
+    <div class="row m-0 flex-fill" style="background-color: transparent"></div>
   </div>
+
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
       <mat-label>{{ "upld_gry_crd" | translate }}</mat-label>

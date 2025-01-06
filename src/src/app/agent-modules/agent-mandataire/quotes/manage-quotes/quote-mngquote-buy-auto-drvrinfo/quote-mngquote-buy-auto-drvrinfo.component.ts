@@ -171,82 +171,42 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
     if (isDrivervalue.value) {
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("ddnCategoryno")
+        ?.get("licenseCategory")
         ?.removeValidators([Validators.required]);
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("ddnCategoryno")
+        ?.get("licenseCategory")
         ?.updateValueAndValidity();
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("txtNumberno")
+        ?.get("licenseNumber")
         ?.removeValidators([Validators.required]);
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("txtNumberno")
+        ?.get("licenseNumber")
         ?.updateValueAndValidity();
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("txtDateofobtainingno")
+        ?.get("dateObtained")
         ?.removeValidators([Validators.required]);
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("txtDateofobtainingno")
+        ?.get("dateObtained")
         ?.updateValueAndValidity();
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("ddnPlaceofobtainingno")
+        ?.get("obtainedPlace")
         ?.removeValidators([Validators.required]);
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("ddnPlaceofobtainingno")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("ddnCategoryyes")
-        ?.setValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("ddnCategoryyes")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("txtNumberyes")
-        ?.setValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("txtNumberyes")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("txtDateofobtainingyes")
-        ?.setValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("txtDateofobtainingyes")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("ddnPlaceofobtainingyes")
-        ?.setValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("ddnPlaceofobtainingyes")
+        ?.get("obtainedPlace")
         ?.updateValueAndValidity();
 
       this.quoteAutoSteperForms
@@ -256,78 +216,38 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
     if (!isDrivervalue.value) {
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("ddnCategoryyes")
-        ?.removeValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("ddnCategoryyes")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("txtNumberyes")
-        ?.removeValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("txtNumberyes")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("txtDateofobtainingyes")
-        ?.removeValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("txtDateofobtainingyes")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("ddnPlaceofobtainingyes")
-        ?.removeValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("ddnPlaceofobtainingyes")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("ddnCategoryno")
+        ?.get("licenseCategory")
         ?.setValidators([Validators.required]);
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("ddnCategoryno")
+        ?.get("licenseCategory")
         ?.updateValueAndValidity();
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("txtNumberno")
+        ?.get("licenseNumber")
         ?.setValidators([Validators.required]);
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("txtNumberno")
+        ?.get("licenseNumber")
         ?.updateValueAndValidity();
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("txtDateofobtainingno")
+        ?.get("dateObtained")
         ?.setValidators([Validators.required]);
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("txtDateofobtainingno")
+        ?.get("dateObtained")
         ?.updateValueAndValidity();
 
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("ddnPlaceofobtainingno")
+        ?.get("obtainedPlace")
         ?.setValidators([Validators.required]);
       this.quoteAutoSteperForms
         ?.get("driverInfoForms")
-        ?.get("ddnPlaceofobtainingno")
+        ?.get("obtainedPlace")
         ?.updateValueAndValidity();
 
       this.quoteAutoSteperForms

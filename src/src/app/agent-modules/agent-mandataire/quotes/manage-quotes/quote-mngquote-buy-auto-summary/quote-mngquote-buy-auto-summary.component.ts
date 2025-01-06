@@ -310,7 +310,14 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     if (this.signselection === "1") {
       const data = this.signaturePad.toDataURL("image/jpeg", 0.5);
 
-      this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign = data;
+      this.getPolicyContractnoautoNonLifeReq =
+        this.getPolicyContractnoautoNonLifeReq ??
+        ({} as GetPolicyContractnoautoNonLifeReq);
+
+      this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments = {
+        sign: data,
+        files: this.files,
+      };
     } else {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.sign =
         this.idfile.content;

@@ -33,6 +33,7 @@
             {{ "agnt_inf" | translate }}
             <button
               mat-flat-button
+              color="primary"
               class="heading2"
               (click)="btnEditAgntInfo()">
               {{ "edt" | translate }}
@@ -78,7 +79,11 @@
             class="question"
             style="justify-content: space-between">
             {{ "ownr_inf" | translate }}
-            <button mat-flat-button class="heading2" (click)="btnEditOwnrIfo()">
+            <button
+              mat-flat-button
+              color="primary"
+              class="heading2"
+              (click)="btnEditOwnrIfo()">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -119,6 +124,7 @@
             {{ "vhcl_inf" | translate }}
             <button
               mat-flat-button
+              color="primary"
               class="heading2"
               (click)="btnEditVhclInfo()">
               {{ "edt" | translate }}
@@ -205,6 +211,7 @@
             {{ "drvr_inf" | translate }}
             <button
               mat-flat-button
+              color="primary"
               class="heading2"
               (click)="btnEditDrvrInfo()">
               {{ "edt" | translate }}
@@ -487,7 +494,7 @@
       formGroupName="autoSummaryForms">
       <mat-checkbox
         class="mat-checkbox col-md-3"
-        [ngModel]="isAccepted"
+        [checked]="isAccepted"
         #checkaccept
         formControlName="accptFormControl"
         (change)="chkaccept(checkaccept.checked)">

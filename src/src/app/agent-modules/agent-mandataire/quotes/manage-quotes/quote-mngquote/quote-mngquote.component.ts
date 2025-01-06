@@ -302,21 +302,19 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
   }
 
   handleCardsData() {
-    this.cardsData.map((value) => {
-      if (value.type === QuoteStatus.ALL) {
-        return (value.value = this.totalcount);
-      } else if (value.type === QuoteStatus.ACTIVE) {
-        return (value.value = this.activecount);
-      } else if (value.type === QuoteStatus.PENDING) {
-        return (value.value = this.pendingCount);
-      } else if (value.type === QuoteStatus.BUY_WITHOUT_CONTRAT) {
-        return (value.value = this.convertedcount);
-      } else if (value.type === QuoteStatus.BUY_WITH_CONTRAT) {
-        return (value.value = this.paidCount);
-      } else if (value.type === QuoteStatus.EXPIRED) {
-        return (value.value = this.expiredcount);
+    const countMapping: Record<string, number> = {
+      [QuoteStatus.ALL]: this.totalcount,
+      [QuoteStatus.ACTIVE]: this.activecount,
+      [QuoteStatus.PENDING]: this.pendingCount,
+      [QuoteStatus.BUY_WITHOUT_CONTRAT]: this.convertedcount,
+      [QuoteStatus.BUY_WITH_CONTRAT]: this.paidCount,
+      [QuoteStatus.EXPIRED]: this.expiredcount,
+    };
+
+    this.cardsData.forEach((card) => {
+      if (card.type in countMapping) {
+        card.value = countMapping[card.type];
       }
-      return value;
     });
   }
 

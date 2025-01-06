@@ -376,16 +376,18 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       "yyyy-MM-dd",
     );
     const receivedDate = this.datePipeTransformService.dateTransfom(
-      driverInfoForms?.txtDateofobtainingno,
+      driverInfoForms?.dateObtained,
       "yyyy-MM-dd",
     );
+
+    console.log("driverInfoForms", driverInfoForms);
     const driving: Driving = {
-      categorieDriving: driverInfoForms?.ddnCategoryno ?? "",
+      categorieDriving: driverInfoForms?.licenseCategory ?? "",
       contact: driverInfoForms?.txtContact ?? "",
       firstNameUserLicence: driverInfoForms?.txtFirstname ?? "",
       lastNameUserLicence: driverInfoForms?.txtLastname ?? "",
-      numberLicence: driverInfoForms?.txtNumberno ?? "",
-      palceReceived: driverInfoForms?.ddnPlaceofobtainingno ?? "",
+      numberLicence: driverInfoForms?.licenseNumber ?? "",
+      palceReceived: driverInfoForms?.obtainedPlace ?? "",
       receivedDate: receivedDate ?? "",
     };
 

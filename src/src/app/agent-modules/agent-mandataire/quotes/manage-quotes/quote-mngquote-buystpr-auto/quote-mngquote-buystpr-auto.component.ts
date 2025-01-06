@@ -107,7 +107,13 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
               customerid: this.customerId,
               quoteid: this.quoteSelectedId,
             };
-            if (this.productCode === ProductCode.AZ_ASSUR_MOTOR.toString()) {
+            console.log("productCode", this.productCode);
+
+            const isAutoProduct =
+              this.productCode === ProductCode.AZ_ASSUR_MOTOR.toString();
+            console.log("isAutoProduct", isAutoProduct);
+
+            if (isAutoProduct) {
               this.motorQuoteView(lifeQuoteReq);
             } else {
               this.autoQuoteView(lifeQuoteReq);
@@ -266,20 +272,16 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       }),
 
       driverInfoForms: this.fb.group({
-        ddnCategoryyes: ["", Validators.required],
-        txtNumberyes: ["", Validators.required],
-        txtDateofobtainingyes: ["", Validators.required],
-        ddnPlaceofobtainingyes: ["", Validators.required],
+        licenseCategory: ["", Validators.required],
+        licenseNumber: ["", Validators.required],
+        dateObtained: ["", Validators.required],
+        obtainedPlace: ["", Validators.required],
 
         ddnTitle: [""],
         txtLastname: [""],
         txtFirstname: [""],
         txtContact: [""],
         fileNameGreyCard: [""],
-        ddnCategoryno: [""],
-        txtNumberno: [""],
-        txtDateofobtainingno: [""],
-        ddnPlaceofobtainingno: [""],
         isUsualdriver: [true],
       }),
 
