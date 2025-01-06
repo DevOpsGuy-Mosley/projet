@@ -1,10 +1,6 @@
 {
   "name": "diapazon-agentportal",
-<<<<<<< HEAD
   "version": "1.25.11",
-=======
-  "version": "1.23.6",
->>>>>>> 8b8601a2 (fix(payment): fixing payment failed by sycapay anomalie)
   "scripts": {
     "ng": "ng",
     "start": "ng serve --proxy-config src/proxy.conf.json",
