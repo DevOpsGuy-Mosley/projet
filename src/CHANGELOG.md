@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.26.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.11...v1.26.0) (2025-01-06)
+
+
+### Features
+
+* **new-subscription:** subscription for new formulas inverstigation ([ab3a31a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ab3a31a0d1f723e43600f218ea2226cb2e14e9ad))
+
+
+### Bug Fixes
+
+* **payment:** fixing payment failed by sycapay anomalie ([cca0974](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cca0974eacba8aa839f0adc9a209d7216ea47724))
+* **payment:** fixing payment failed by sycapay anomalie ([3f13eb5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3f13eb593358f4f4c9a930b1009f363eb0510982))
+* **quote-auto:** fixing quote auto new formulas anomalies ([a98277e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a98277eca6b9daf0e8fda2fa971b7d893e6f1cab))
+* **rebase:** fixing merge conflit ([09fdaea](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/09fdaea47d68448d37bfa205f8536d613dd51fff))
+* **rebase:** fixing merge conflit ([b2caedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b2caedfc5534d545b880677789d47350547b3f0e))
+
 ### [1.25.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.17...v1.25.18) (2024-12-17)
 
 ### [1.25.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.16...v1.25.17) (2024-12-17)
