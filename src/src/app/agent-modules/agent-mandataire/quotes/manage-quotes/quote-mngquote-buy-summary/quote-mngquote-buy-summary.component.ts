@@ -189,9 +189,6 @@ export class QuoteMngquoteBuySummaryComponent implements AfterViewInit {
       this.quoteManagerSteperForms?.get("buySummaryForms")?.patchValue({
         sign: "",
       });
-
-      // this.signaturePad.set("minWidth", 5);
-      // this.signaturePad?.clear();
     }, 1000);
   }
 

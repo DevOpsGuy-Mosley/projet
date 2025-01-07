@@ -38,7 +38,6 @@ export class SignatureFieldComponent implements AfterViewInit {
 
   set signature(value: any) {
     this._signature = value;
-    console.log("Set signature to ", value);
     this.signatureChanged.emit(value);
     this.onChange(this.signature);
   }
@@ -52,11 +51,15 @@ export class SignatureFieldComponent implements AfterViewInit {
   }
 
   public randomBackgroundColor() {
-    const r = Math.round(Math.random() * 255);
-    const g = Math.round(Math.random() * 255);
-    const b = Math.round(Math.random() * 255);
+    const r = this.getRandomNumber(255);
+    const g = this.getRandomNumber(255);
+    const b = this.getRandomNumber(255);
 
     this.signaturePad.changeBackgroundColor(`rgb(${r},${g},${b})`);
+  }
+
+  getRandomNumber(max: number): number {
+    return Math.round(Math.random() * max);
   }
 
   public writeValue(value: string): void {
@@ -77,7 +80,6 @@ export class SignatureFieldComponent implements AfterViewInit {
   }
 
   public drawComplete(data: any): void {
-    console.log("Complete Drawing", data);
     if (data) {
       this.signature = this.signaturePad.toDataURL(
         this.imageType,
