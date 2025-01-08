@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.27.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.26.0...v1.27.0) (2025-01-08)
+
+
+### Features
+
+* **new-auto-formulas:** new auto formulas subscription implementation ([46ee83b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/46ee83b22277acee3ece7a5156f8917aab1ae92e))
+* **subscription-new-formulas:** new formulas subscription ([52234a8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/52234a8b248d5ae94200f4c75e2b4d6f537dc413))
+
+
+### Bug Fixes
+
+* **sonarcube:** fixing sonarcube errors ([24b7fd6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/24b7fd63b5c3b796f7c84e23907a24c523be418d))
+
 ## [1.26.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.11...v1.26.0) (2025-01-06)
 
 
