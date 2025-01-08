@@ -1,13 +1,8 @@
-.Cancel {
-  background-color: #017d8c;
-  color: white;
-  margin-right: 1.5em;
-  font-family: "AllianzNeo-Light";
-  height: 33px !important;
-  font-size: 12px;
-}
-.list_style {
-  font-family: "AllianzNeo-Light";
-  font-weight: 700;
-  font-size: 13px;
+.form-group {
+  .row {
+    .btn-confirm,
+    .btn-cancels {
+      width: 13%;
+    }
+  }
 }

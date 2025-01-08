@@ -9,7 +9,11 @@ import { FormGroup } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 
 import { QuoteMngquoteBuySuccessmsgComponent } from "../quote-mngquote-buy-successmsg/quote-mngquote-buy-successmsg.component";
-import { CustomerReq, CustomerDS } from "&app/agent-modules/models/CustomerDS";
+import {
+  CustomerReq,
+  CustomerDS,
+  CustomerDetailsByIdDiapazonData,
+} from "&app/agent-modules/models/CustomerDS";
 import {
   InfoQuotationMotor,
   OfferMotor,
@@ -35,6 +39,7 @@ import {
   GetSycapaycontentResp,
   GetSycapaycontentAutoNonLifeReq,
   GetSycapaycontentAoutoNonLifReq,
+  // Underwriter,
 } from "&app/agent-modules/models/subscriptionDS";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
@@ -60,6 +65,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   @Input() customerDetails: CustomerDS;
   @Input() productCode: string;
   @Input() viewMotorcycleQuoteResp: ViewMotorcycleQuoteResp;
+  @Input() customerDetailsByIdDiapazon: CustomerDetailsByIdDiapazonData;
   minDate: Date;
   hideRequired = "true";
 
@@ -203,6 +209,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   date: Date;
   quoteSelectedId = "";
   isSubmitedLoading = false;
+
   constructor(
     private quoteBuyService: QuoteBuyServiceService,
     private _dialogService: DialogService,
@@ -342,6 +349,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   }
 
   getPolicyContractnoautoNonLife(): GetPolicyContractnoautoNonLifeReq {
+    // Extract form values
     const {
       autoSummaryForms,
       autopaySummaryForms,
@@ -349,38 +357,34 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       driverInfoForms,
     } = this.quoteAutoSteperForms.value;
 
-    vehicleInfoForms.fileUpload.content =
-      vehicleInfoForms.fileUpload?.content?.split(",")[1];
+    // Extract file content
+    const extractFileContent = (file: any): string | undefined =>
+      file?.content?.split(",")[1];
 
-    driverInfoForms.fileNameGreyCard.content =
-      driverInfoForms.fileNameGreyCard?.content?.split(",")[1];
-
-    const files = [
+    vehicleInfoForms.fileUpload.content = extractFileContent(
       vehicleInfoForms.fileUpload,
-      ...[driverInfoForms.fileNameGreyCard],
-    ];
+    );
+    driverInfoForms.fileNameGreyCard.content = extractFileContent(
+      driverInfoForms.fileNameGreyCard,
+    );
+
+    // Prepare documents
     const buypolicyDocuments: BuypolicyDocuments = {
-      files: files,
+      files: [vehicleInfoForms.fileUpload, driverInfoForms.fileNameGreyCard],
       sign: autoSummaryForms.sign?.split(",")[1],
     };
-    const datepay = this.datePipeTransformService.dateTransfom(
-      autopaySummaryForms.paymntFormControl,
-      "yyyy-MM-dd",
-    );
 
-    const amount = Number(
-      autopaySummaryForms.amtFormControl.replace(/\s/g, ""),
-    );
-    const effdateFormControl = this.datePipeTransformService.dateTransfom(
+    // Transform dates
+    const transformDate = (date: Date): string =>
+      this.datePipeTransformService.dateTransfom(date, "yyyy-MM-dd");
+
+    const datepay = transformDate(autopaySummaryForms.paymntFormControl);
+    const effdateFormControl = transformDate(
       autoSummaryForms.effdateFormControl,
-      "yyyy-MM-dd",
     );
-    const receivedDate = this.datePipeTransformService.dateTransfom(
-      driverInfoForms?.dateObtained,
-      "yyyy-MM-dd",
-    );
+    const receivedDate = transformDate(driverInfoForms?.dateObtained);
 
-    console.log("driverInfoForms", driverInfoForms);
+    // Prepare driving details
     const driving: Driving = {
       categorieDriving: driverInfoForms?.licenseCategory ?? "",
       contact: driverInfoForms?.txtContact ?? "",
@@ -391,54 +395,40 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       receivedDate: receivedDate ?? "",
     };
 
+    // Prepare payment details
     const paymentValue = {
       paymentID: autopaySummaryForms?.reeciptidFormControl ?? "",
-      amount: amount,
+      amount: Number(autopaySummaryForms.amtFormControl.replace(/\s/g, "")),
       date: datepay,
       status: "SUCCESS",
       channelCode: autopaySummaryForms?.paymentmethodFormControl,
     };
 
-    const annexeQuotationMotor = this.viewAutoQuoteResp?.inputsMotor;
-
-    const motorType = annexeQuotationMotor?.legalQuality === "PHYSIQUE" ? 0 : 1;
-
-    const annexeQuotationMotorcycle =
-      this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
-        ?.motorcyclequotationObj?.annexeQuotationMotorcycle;
-
-    const motorcyclequotationObj =
-      this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
-        ?.motorcyclequotationObj;
-    this.motorQuotationSelected.annexeQuotationMotor = {
-      profession:
-        annexeQuotationMotor?.profession ??
-        annexeQuotationMotorcycle?.profession,
-      motorPower: annexeQuotationMotor?.motorPower ?? "",
-      energy: annexeQuotationMotor?.energie ?? "",
-      dmc: annexeQuotationMotor?.dmc ?? "",
-      valeurNeuve: annexeQuotationMotor?.valeurNeuve ?? 0,
-      valeurVenale: annexeQuotationMotor?.valeurVenale ?? 0,
-      numberSeats: annexeQuotationMotor?.numberSeats.toString() ?? "",
-      bonus: annexeQuotationMotorcycle?.bonus ?? "",
-      redComm: annexeQuotationMotorcycle?.redComm ?? "",
-      periodicity:
-        this.viewAutoQuoteResp?.inputsMotor?.periodicity ??
-        motorcyclequotationObj?.periodicity,
-      motorType: motorType,
-      categorie: "",
-      nbrFormule: "",
-      cotationNumber:
-        this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
-          ?.motorcyclequotationObj?.cotationNumber ?? "",
-    };
+    this.motorQuotationSelected.annexeQuotationMotor =
+      this.getAnnexeQuotationMotor();
 
     delete this.motorQuotationSelected?.accessory;
     this.motorQuotationSelected.periodicity =
       this.viewAutoQuoteResp?.inputsMotor?.periodicity;
 
-    this.motorQuotationSelected.annexeQuotationMotor.periodicity =
-      this.viewAutoQuoteResp?.inputsMotor?.periodicity;
+    const underwriter = {
+      address: this.customerDetailsByIdDiapazon?.address ?? "",
+      birthdate: this.customerDetailsByIdDiapazon?.birthdate ?? "",
+      birthplace: this.customerDetailsByIdDiapazon?.birthplace ?? "",
+      email: this.customerDetailsByIdDiapazon?.email ?? "",
+      employer: this.customerDetailsByIdDiapazon?.employer ?? "",
+      firstname: this.customerDetailsByIdDiapazon?.firstname ?? "",
+      gender: this.customerDetailsByIdDiapazon?.gender,
+      idCardType: this.customerDetailsByIdDiapazon?.idCardType ?? "",
+      idNumber: this.customerDetailsByIdDiapazon?.idNumber ?? "",
+      lastname: this.customerDetailsByIdDiapazon?.lastname ?? "",
+      phone: this.customerDetailsByIdDiapazon?.phone ?? "",
+      postalAddress: this.customerDetailsByIdDiapazon?.postalAddress ?? "",
+      profession: this.customerDetailsByIdDiapazon?.profession ?? "",
+      rib: this.customerDetailsByIdDiapazon?.rib ?? "",
+      structure: this.customerDetails?.structure ?? "",
+      title: this.customerDetails?.title ?? "",
+    };
 
     const inputMotorSubscription: InputMotorSubscriptionObj = {
       registration: autoSummaryForms?.txtRegistrationno ?? "",
@@ -451,27 +441,22 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       subscriptionType:
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       driving: driving,
-      sign: autoSummaryForms?.sign?.split(",")[1] ?? "",
+      sign: autoSummaryForms.sign?.split(",")[1] ?? "",
       codeAgent: autoSummaryForms?.agentFormControl ?? "",
     };
 
+    // Prepare inputMotorcycleSubscription
     const inputMotorcycleSubscription = {
-      registration: autoSummaryForms?.txtRegistrationno ?? "",
-      markVehicle: autoSummaryForms?.ddnMake ?? "",
-      modelVehicle: autoSummaryForms?.txtModel ?? "",
-      dateEffective: effdateFormControl ?? "",
-      email: this.customerDetails?.emailId ?? "",
-      payment: paymentValue,
-      motorcycleGuaranteeSelected: this.MotorcycleGuaranteeSelected,
-      subscriptionType:
-        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
-      sign: autoSummaryForms?.sign?.split(",")[1] ?? "",
-      codeAgent: autoSummaryForms?.agentFormControl ?? "",
+      ...inputMotorSubscription,
+      motorcycleGuaranteeSelected:
+        this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
+          ?.motorcyclequotationObj,
     };
 
+    // Construct final request object
     const policyContractnoAutoData: GetPolicyContractnoautoNonLifeReq = {
       customerEmail: this.customerDetails?.emailId ?? "",
-      productCode: this.productcode,
+      productCode: this.productCode,
       LifeSubscriptionRequest: "",
       subscriptionProductType:
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
@@ -479,8 +464,57 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       inputMotorSubscriptionObj: inputMotorSubscription,
       quoteid: this.quoteid,
       inputMotorcycleSubscriptionObj: inputMotorcycleSubscription,
+      assure: underwriter,
     };
 
     return policyContractnoAutoData;
+  }
+
+  getAnnexeQuotationMotor() {
+    const inputsMotor = this.viewAutoQuoteResp?.inputsMotor;
+    const infoQuotationMotor = this.viewAutoQuoteResp?.infoQuotationMotor;
+    const annexeQuotationMotor =
+      inputsMotor?.profession && inputsMotor?.email
+        ? inputsMotor
+        : infoQuotationMotor;
+
+    const annexeQuotationMotorcycle =
+      this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
+        ?.motorcyclequotationObj?.annexeQuotationMotorcycle;
+
+    const motorcyclequotationObj =
+      this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
+        ?.motorcyclequotationObj;
+
+    const motorType = annexeQuotationMotor?.legalQuality === "PHYSIQUE" ? 0 : 1;
+
+    const periodicity = this.viewMotorcycleQuoteResp
+      ? motorcyclequotationObj?.periodicity
+      : annexeQuotationMotor?.periodicity;
+
+    return {
+      profession: this.viewMotorcycleQuoteResp
+        ? annexeQuotationMotorcycle?.profession
+        : annexeQuotationMotor?.profession,
+      motorPower: annexeQuotationMotor?.motorPower ?? "",
+      energy: annexeQuotationMotor?.energie ?? annexeQuotationMotor?.energy,
+      dmc: annexeQuotationMotor?.dmc ?? "",
+      valeurNeuve: annexeQuotationMotor?.valeurNeuve ?? 0,
+      valeurVenale: annexeQuotationMotor?.valeurVenale ?? 0,
+      numberSeats: annexeQuotationMotor?.numberSeats?.toString() ?? "",
+      bonus: this.viewMotorcycleQuoteResp
+        ? annexeQuotationMotorcycle?.bonus
+        : annexeQuotationMotor.bonus,
+      redComm: this.viewMotorcycleQuoteResp
+        ? annexeQuotationMotorcycle?.redComm
+        : annexeQuotationMotor.redComm,
+      periodicity: periodicity,
+      motorType: motorType,
+      categorie: annexeQuotationMotor?.categorie ?? "",
+      nbrFormule: annexeQuotationMotor?.nbrFormule,
+      cotationNumber: this.viewMotorcycleQuoteResp
+        ? motorcyclequotationObj?.cotationNumber
+        : annexeQuotationMotor?.cotationNumber,
+    };
   }
 }

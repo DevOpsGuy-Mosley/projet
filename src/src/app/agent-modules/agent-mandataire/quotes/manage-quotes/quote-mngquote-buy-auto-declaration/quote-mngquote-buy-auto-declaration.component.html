@@ -1,6 +1,6 @@
 <div style="margin-top: 15px"></div>
 
-<form [formGroup]="fgDeclaration" class="p-2">
+<form [formGroup]="fgDeclaration" class="p-2 form-group">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-4"
@@ -19,9 +19,6 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "insurance_company" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         matNativeControl
@@ -66,9 +63,6 @@
       appearance="fill"
       [hideRequiredMarker]="hideRequired">
       <mat-label>{{ "bonus_percentage" | translate }}</mat-label>
-      <mat-datepicker-toggle matSuffix>
-        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
-      </mat-datepicker-toggle>
       <mat-select
         class="list_style"
         #bonuspercentage
@@ -86,23 +80,22 @@
   </div>
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field appearance="fill">
-      <!-- <input matInput #Encode formControlName="Encode">Je, soussigné,{{this.customerName}} atteste avoir bénéficié d'une couverture d'assurance Automobile via la compagine avec un bonus de {{bonuspercentage.value}}.Durant les 12 derniers mis,je déclare sur l'honneur n'avoir enregistré aucun sinstre responsable.A défaut de certificat d'antériorité,la présente attestation est établie pour servir et valoir ce que de driot.  -->
-      <!-- <input matInput #encode formControlName="Encode">Je -->
-
-      <textarea matInput #encode formControlName="Encode"></textarea>
+      <textarea matInput #encode rows="4" formControlName="Encode"></textarea>
     </mat-form-field>
   </div>
 
   <div class="row gap-4 mt-3 m-0 flex-fill justify-content-end">
     <button
-      mat-flat-button
-      class="previousbtnview order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
+      mat-stroked-button
+      color="primary"
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1 btn-cancels"
       (click)="btnCancel()">
       {{ "cancel" | translate }}
     </button>
     <button
       mat-flat-button
-      class="savebtn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      color="primary"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1 btn-confirm"
       (click)="btnConfirm(encode.value)">
       {{ "confirm" | translate }}
     </button>

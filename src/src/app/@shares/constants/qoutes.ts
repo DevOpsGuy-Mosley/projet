@@ -1,4 +1,11 @@
 import { QuoteStatus } from "&app/agent-modules/models";
+import { Vehicle } from "&app/agent-modules/models/InfoServiceDS";
+import {
+  Files,
+  Payment,
+  Driving,
+  Underwriter,
+} from "&app/agent-modules/models/subscriptionDS";
 
 export const QOUTES_HEADING_CARDS_DATA = [
   {
@@ -32,3 +39,51 @@ export const QUOTES_TABLE_FILTER_FIELDS = [
 ];
 export const QUOTES_TABLE_CLICKABLE_FIELDS = ["viewcnslt", "buy"];
 export const QUOTES_TABLE_SORT_FIELD = "quoteID";
+
+export const DEFAULT_FILES: Files = {
+  content: "",
+  doctype: 0,
+  name: "",
+};
+
+export const DEFAULT_PAYMENT: Payment = {
+  paymentID: "",
+  amount: 0,
+  date: "",
+  status: "",
+  channelCode: "",
+};
+
+export const DEFAULT_DRIVING: Driving = {
+  categorieDriving: "",
+  contact: "",
+  firstNameUserLicence: "",
+  lastNameUserLicence: "",
+  numberLicence: "",
+  palceReceived: "",
+  receivedDate: "",
+};
+
+export const DEFAULT_VEHICLE: Vehicle = {
+  make: "",
+  model: [""],
+};
+
+export const UNDERWRITER: Underwriter = {
+  address: "",
+  birthdate: "",
+  birthplace: "",
+  email: "",
+  employer: "",
+  firstname: "",
+  gender: "M",
+  idCardType: "",
+  idNumber: "",
+  lastname: "",
+  phone: "",
+  postalAddress: "",
+  profession: "",
+  rib: "",
+  structure: "",
+  title: "",
+};

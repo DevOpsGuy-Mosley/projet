@@ -15,7 +15,6 @@ import {
 } from "&app/agent-modules/models/InfoServiceDS";
 import {
   InfoQuotationMotor,
-  OfferMotor,
   DevisMotorcycle,
   UnderwriterMotor,
   Motorcyclequotation,
@@ -39,6 +38,12 @@ import { uploadFile } from "&app/@core/utils/upload-file";
 import { Observable } from "rxjs";
 import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
 import { MatDialog } from "@angular/material/dialog";
+import {
+  DEFAULT_DRIVING,
+  DEFAULT_FILES,
+  DEFAULT_PAYMENT,
+  DEFAULT_VEHICLE,
+} from "&app/@shares/constants/qoutes";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-vhclinfo",
@@ -49,112 +54,34 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   @Input() quoteAutoSteperForms: FormGroup;
 
   hideRequired = true;
-
   filename = "Sélectionnez le fichier";
-  file: Files;
+  selectfile = false;
+  productcode: string;
+  encodedText = "";
 
-  annexeQuotationMotor: InfoQuotationMotor = {
-    profession: "",
-    motorPower: "",
-    energy: "",
-    dmc: "",
-    valeurNeuve: 0,
-    valeurVenale: 0,
-    numberSeats: "",
-    bonus: "",
-    redComm: "",
-    periodicity: 0,
-    motorType: 0,
-    categorie: "",
-    nbrFormule: "",
-    cotationNumber: "",
-  };
-  payment: Payment = {
-    paymentID: "",
-    amount: 0,
-    date: "",
-    status: "",
-    channelCode: "",
-  };
-  driving: Driving = {
-    categorieDriving: "",
-    contact: "",
-    firstNameUserLicence: "",
-    lastNameUserLicence: "",
-    numberLicence: "",
-    palceReceived: "",
-    receivedDate: "",
-  };
-  offer: OfferMotor = {
-    formules: [],
-  };
-  annexeQuotationMotorcycle: DevisMotorcycle = {
-    bonus: "",
-    cylinder: "",
-    profession: "",
-    redComm: "",
-  };
-  motorQuotationSelected: UnderwriterMotor = {
-    periodicity: 0,
-    annexeQuotationMotor: this.annexeQuotationMotor,
-    offer: this.offer,
-    accessory: [],
-    garantie2roues: [],
-  };
-  MotorcycleGuaranteeSelected: Motorcyclequotation = {
-    garantie2roues: [],
-    annexeQuotationMotorcycle: this.annexeQuotationMotorcycle,
-    formula: "",
-    typeClient: "",
-    premiumAnnualHT: 0,
-    feesAccessory: 0,
-    contributingAccessory: 0,
-    taxes: 0,
-    totalPremium: 0,
-    amountFGA: 0,
-    premiumTotalPayer: 0,
-    cotationNumber: "",
-    nombreMois: "",
-    primeRC: 0,
-    periodicity: 0,
-  };
-  InputMotorcycleSubscriptionObj: InputMotorcycleSubscriptionObj = {
-    registration: "",
-    markVehicle: "",
-    modelVehicle: "",
-    dateEffective: "",
-    email: "",
-    payment: this.payment,
-    motorcycleGuaranteeSelected: this.MotorcycleGuaranteeSelected,
-    subscriptionType: 0,
-    codeAgent: "",
-    sign: "",
-  };
-  inputMotorSubscriptionObj: InputMotorSubscriptionObj = {
-    registration: "",
-    markVehicle: "",
-    modelVehicle: "",
-    dateEffective: "",
-    email: "",
-    payment: this.payment,
-    motorQuotationSelected: this.motorQuotationSelected,
-    subscriptionType: 0,
-    codeAgent: "",
-    driving: this.driving,
-    sign: "",
-  };
-  files: Files[] = [
-    {
-      content: "",
-      doctype: 0,
-      name: "",
-    },
-  ];
+  // Data Initialization
+  files: Files[] = [DEFAULT_FILES];
+  payment: Payment = { ...DEFAULT_PAYMENT };
+  driving: Driving = { ...DEFAULT_DRIVING };
+  filteredOptions: Observable<Vehicle[]>;
+
+  // Objects
+  annexeQuotationMotor: InfoQuotationMotor = this.initializeQuotationMotor();
+  annexeQuotationMotorcycle: DevisMotorcycle =
+    this.initializeQuotationMotorcycle();
+  motorQuotationSelected: UnderwriterMotor = this.initializeMotorQuotation();
+  MotorcycleGuaranteeSelected: Motorcyclequotation =
+    this.initializeMotorcycleQuotation();
+  inputMotorSubscriptionObj: InputMotorSubscriptionObj =
+    this.initializeMotorSubscription();
+  InputMotorcycleSubscriptionObj: InputMotorcycleSubscriptionObj =
+    this.initializeMotorcycleSubscription();
 
   buypolicyDocuments: BuypolicyDocuments = {
     files: this.files,
     sign: "",
   };
+
   getPolicyContractnoautoNonLifeReq: GetPolicyContractnoautoNonLifeReq = {
     quoteid: "",
     customerEmail: "",
@@ -169,22 +96,101 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     agentID: "",
     type: 0,
   };
-  vechDetails: VechDetails;
-  vehicleDtls: Vehicle[] = [
-    {
-      make: "",
-      model: [""],
-    },
-  ];
 
-  filteredOptions: Observable<Vehicle[]>;
-
+  vehicleDtls: Vehicle[] = [DEFAULT_VEHICLE];
   agentDtls: UserModule;
-
   tempfiles: Files;
-  productcode: string;
-  encodedText = "";
-  selectfile = false;
+  vechDetails: VechDetails;
+
+  // Initialization Methods
+  private initializeQuotationMotor(): InfoQuotationMotor {
+    return {
+      profession: "",
+      motorPower: "",
+      energy: "",
+      dmc: "",
+      valeurNeuve: 0,
+      valeurVenale: 0,
+      numberSeats: "",
+      bonus: "",
+      redComm: "",
+      periodicity: 0,
+      motorType: 0,
+      categorie: "",
+      nbrFormule: "",
+      cotationNumber: "",
+    };
+  }
+
+  private initializeQuotationMotorcycle(): DevisMotorcycle {
+    return {
+      bonus: "",
+      cylinder: "",
+      profession: "",
+      redComm: "",
+    };
+  }
+
+  private initializeMotorQuotation(): UnderwriterMotor {
+    return {
+      periodicity: 0,
+      annexeQuotationMotor: this.annexeQuotationMotor,
+      offer: { formules: [] },
+      accessory: [],
+      garantie2roues: [],
+    };
+  }
+
+  private initializeMotorcycleQuotation(): Motorcyclequotation {
+    return {
+      garantie2roues: [],
+      annexeQuotationMotorcycle: this.annexeQuotationMotorcycle,
+      formula: "",
+      typeClient: "",
+      premiumAnnualHT: 0,
+      feesAccessory: 0,
+      contributingAccessory: 0,
+      taxes: 0,
+      totalPremium: 0,
+      amountFGA: 0,
+      premiumTotalPayer: 0,
+      cotationNumber: "",
+      nombreMois: "",
+      primeRC: 0,
+      periodicity: 0,
+    };
+  }
+
+  private initializeMotorSubscription(): InputMotorSubscriptionObj {
+    return {
+      registration: "",
+      markVehicle: "",
+      modelVehicle: "",
+      dateEffective: "",
+      email: "",
+      payment: this.payment,
+      motorQuotationSelected: this.motorQuotationSelected,
+      subscriptionType: 0,
+      codeAgent: "",
+      driving: this.driving,
+      sign: "",
+    };
+  }
+
+  private initializeMotorcycleSubscription(): InputMotorcycleSubscriptionObj {
+    return {
+      registration: "",
+      markVehicle: "",
+      modelVehicle: "",
+      dateEffective: "",
+      email: "",
+      payment: this.payment,
+      motorcycleGuaranteeSelected: this.MotorcycleGuaranteeSelected,
+      subscriptionType: 0,
+      codeAgent: "",
+      sign: "",
+    };
+  }
 
   constructor(
     private dialog: MatDialog,

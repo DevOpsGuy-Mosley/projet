@@ -126,6 +126,13 @@ export interface InputsMotor {
   periodicity: number;
   effectiveDate: string;
   authorClaim: string;
+  energy?: string;
+  bonus?: string;
+  redComm?: string;
+  motorType?: number;
+  categorie?: string;
+  nbrFormule?: string;
+  cotationNumber?: string;
 }
 
 export enum MotorPower {
@@ -427,12 +434,14 @@ export interface ViewAutoQuoteResp {
   plancode: number;
   totalPayPremium: number;
   inputsMotor: InputsMotor;
+  infoQuotationMotor?: InputsMotor;
   selectedGaranties: GarantiesSelected;
   selectedAsstandEq: AsstandEqSelected;
   apistatus: boolean;
   apiErrorDtls: Errors;
   formulatype: MotorFormulaType;
 }
+
 export interface ViewMotorcycleQuoteResp {
   saveMotorcycleQutationIbj: SaveMotorcycleQutationReq;
   apistatus: boolean;

@@ -18,11 +18,11 @@ import {
 } from "&app/agent-modules/models/subscriptionDS";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
   Inject,
   Input,
-  OnInit,
   Output,
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
@@ -33,10 +33,10 @@ import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
   templateUrl: "./quote-mngquote-buy-auto-drvrinfo.component.html",
   styleUrls: ["./quote-mngquote-buy-auto-drvrinfo.component.scss"],
 })
-export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
+export class QuoteMngquoteBuyAutoDrvrinfoComponent implements AfterViewInit {
   @Input() quoteAutoSteperForms: FormGroup;
   @Output() handleUpdateSummaryForms = new EventEmitter<boolean>();
-  @Input() customerDS: CustomerDS;
+  @Input() customerdetails: CustomerDS;
 
   hideRequired = true;
   usualdriver = true;
@@ -160,100 +160,43 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {}
 
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     this.productCodeToNumber = Number(this.productcode);
+
+    setTimeout(() => {
+      this.updateDriverInfo();
+    }, 5000);
+  }
+
+  updateDriverValidators(isRequired: boolean, fields: string[]) {
+    fields.forEach((field) => {
+      const control = this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get(field);
+      if (control) {
+        isRequired
+          ? control.setValidators([Validators.required])
+          : control.removeValidators([Validators.required]);
+        control.updateValueAndValidity();
+      }
+    });
   }
 
   ddUsualDriver(isDrivervalue: { value: boolean }) {
-    if (isDrivervalue.value) {
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("licenseCategory")
-        ?.removeValidators([Validators.required]);
+    const driverFields = [
+      "licenseCategory",
+      "licenseNumber",
+      "dateObtained",
+      "obtainedPlace",
+    ];
 
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("licenseCategory")
-        ?.updateValueAndValidity();
+    this.updateDriverValidators(!isDrivervalue.value, driverFields);
 
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("licenseNumber")
-        ?.removeValidators([Validators.required]);
+    this.quoteAutoSteperForms?.get("driverInfoForms")?.updateValueAndValidity();
 
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("licenseNumber")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("dateObtained")
-        ?.removeValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("dateObtained")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("obtainedPlace")
-        ?.removeValidators([Validators.required]);
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("obtainedPlace")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.updateValueAndValidity();
-    }
-    if (!isDrivervalue.value) {
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("licenseCategory")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("licenseCategory")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("licenseNumber")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("licenseNumber")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("dateObtained")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("dateObtained")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("obtainedPlace")
-        ?.setValidators([Validators.required]);
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get("obtainedPlace")
-        ?.updateValueAndValidity();
-
-      this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.updateValueAndValidity();
-    }
     this.usualdriver = isDrivervalue.value;
     this.quoteAutoSteperForms?.get("driverInfoForms")?.patchValue({
       isUsualdriver: this.usualdriver,
@@ -261,37 +204,37 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements OnInit {
   }
 
   handleUsualDriverSubmited() {
-    this.quoteAutoSteperForms?.get("driverInfoForms")?.patchValue({
-      txtLastname: this.customerDS.lastName,
-      txtFirstname: this.customerDS.firstName,
-      txtContact: this.customerDS.phoneNumber,
-    });
     this.handleUpdateSummaryForms.emit();
+
     this.getPolicyContractnoautoNonLifeReq =
       this.quoteBuyService.g_GetbuyAutoreq() as GetPolicyContractnoautoNonLifeReq;
-    this.customerDS = this.quoteBuyService.g_GetCustomerRespForbuy();
 
-    if (this.productCodeToNumber === 500) {
-      if (this.usualdriver) {
-        this.usualdrvryes = true;
-        this.quoteBuyService.setusualdrvryes(this.usualdrvryes);
-      } else if (!this.usualdriver) {
-        this.usualdrvryes = false;
-        this.quoteBuyService.setusualdrvryes(this.usualdrvryes);
-      }
-
-      this.quoteBuyService.g_SetbuyAutoreq(
-        this.getPolicyContractnoautoNonLifeReq,
-      );
-
-      this.quoteBuyService.setgreycard(this.filename);
-    } else if (this.productCodeToNumber === 505) {
-      this.quoteBuyService.g_SetbuyAutoreq(
-        this.getPolicyContractnoautoNonLifeReq,
-      );
-
-      this.quoteBuyService.setgreycard(this.filename);
+    if (this.isAutoProduct(this.productCodeToNumber)) {
+      this.updateUsualDriverStatus();
     }
+
+    this.quoteBuyService.g_SetbuyAutoreq(
+      this.getPolicyContractnoautoNonLifeReq,
+    );
+    this.quoteBuyService.setgreycard(this.filename);
+  }
+
+  private updateDriverInfo() {
+    this.quoteAutoSteperForms?.get("driverInfoForms")?.patchValue({
+      txtLastname: this.customerdetails.lastName,
+      txtFirstname: this.customerdetails.firstName,
+      txtContact: this.customerdetails.phoneNumber,
+    });
+  }
+
+  private isAutoProduct(productCode: number): boolean {
+    return productCode === 500 || productCode === 505;
+  }
+
+  private updateUsualDriverStatus() {
+    const usualDriverStatus = !!this.usualdriver;
+    this.usualdrvryes = usualDriverStatus;
+    this.quoteBuyService.setusualdrvryes(this.usualdrvryes);
   }
 
   inpfileGreycard(event: Event) {

@@ -1,4 +1,5 @@
 import { Errors } from "./commonDS";
+import { CustomerDTO } from "./CustomerDS";
 import { Motorcyclequotation, UnderwriterMotor } from "./NonLifeQuoteDs";
 
 export interface SavedSubscriptionResponse {
@@ -434,6 +435,7 @@ export interface GetPolicyContractnoautoNonLifeReq {
   buypolicyDocuments: BuypolicyDocuments;
   inputMotorSubscriptionObj: InputMotorSubscriptionObj;
   inputMotorcycleSubscriptionObj: InputMotorcycleSubscriptionObj;
+  assure?: Underwriter;
 }
 
 export interface GetPolicyContractnoNonLifeReq {
@@ -468,6 +470,15 @@ export interface InputMotorSubscriptionObj {
   codeAgent: string;
   driving: Driving;
   sign: string;
+}
+
+export interface Underwriter
+  extends Omit<
+    CustomerDTO,
+    "matrimonialstatus" | "idDiapazon" | "agentCode" | "accountNumber"
+  > {
+  structure: string;
+  title: string;
 }
 
 export interface Payment {

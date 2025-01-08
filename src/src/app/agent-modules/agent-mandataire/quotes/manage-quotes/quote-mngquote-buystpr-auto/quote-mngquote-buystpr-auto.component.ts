@@ -11,6 +11,8 @@ import { DatePipe } from "@angular/common";
 import { UserModule } from "&app/@shares";
 import { UserService } from "&app/@core/services/user-service";
 import {
+  CustomerDetailsByIdDiapazonData,
+  CustomerDetailsByIdDiapazonResp,
   CustomerDS,
   CustomerReq,
   CustomerResp,
@@ -57,6 +59,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
   quoteSelectedId = "";
   customerId = "";
   customerdetails: CustomerDS;
+  customerDetailsByIdDiapazon: CustomerDetailsByIdDiapazonData;
   customerReq: CustomerReq = { customerId: 0 };
   customerResp: CustomerResp;
   productCode = "";
@@ -102,16 +105,17 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
           if (data.apistatus) {
             this.customerResp = data;
             this.customerdetails = this.customerResp.customerdetails;
+            this.getCustomerDetailsByIdDiapazon(
+              this.customerdetails.diapazonID,
+            );
             const lifeQuoteReq = {
               customerEmail: this.customerdetails.emailId,
               customerid: this.customerId,
               quoteid: this.quoteSelectedId,
             };
-            console.log("productCode", this.productCode);
 
             const isAutoProduct =
               this.productCode === ProductCode.AZ_ASSUR_MOTOR.toString();
-            console.log("isAutoProduct", isAutoProduct);
 
             if (isAutoProduct) {
               this.motorQuoteView(lifeQuoteReq);
@@ -124,6 +128,22 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
           this.router.navigate([PATH_QUOTES.manageQuotes]);
           this.basicLoaderService.handleBundleLoading(false);
         },
+      });
+  }
+
+  getCustomerDetailsByIdDiapazon(diapazonId: string) {
+    this.customerservice
+      .getCustomerDetailsByIdDiapazon({ diapazonId: diapazonId })
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe({
+        next: (customerDetails: CustomerDetailsByIdDiapazonResp) => {
+          this.customerDetailsByIdDiapazon = customerDetails.data;
+          console.log(
+            "customerDetailsByIdDiapazon",
+            this.customerDetailsByIdDiapazon,
+          );
+        },
+        error: () => {},
       });
   }
 

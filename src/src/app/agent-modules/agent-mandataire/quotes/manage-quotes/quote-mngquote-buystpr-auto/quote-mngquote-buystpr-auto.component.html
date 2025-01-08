@@ -40,7 +40,7 @@
         [stepControl]="quoteAutoSteperForms.get('driverInfoForms')!"
         label="{{ 'drvr_inf' | translate }}">
         <app-quote-mngquote-buy-auto-drvrinfo
-          [customerDS]="customerdetails"
+          [customerdetails]="customerdetails"
           [quoteAutoSteperForms]="quoteAutoSteperForms"
           (handleUpdateSummaryForms)="
             handleUpdateSummaryForms()
@@ -67,6 +67,7 @@
           [viewAutoQuoteResp]="viewAutoQuoteResp"
           [viewMotorcycleQuoteResp]="viewMotorcycleQuoteResp"
           [customerDetails]="customerdetails"
+          [customerDetailsByIdDiapazon]="customerDetailsByIdDiapazon"
           [productCode]="productCode"
           [quoteAutoSteperForms]="
             quoteAutoSteperForms

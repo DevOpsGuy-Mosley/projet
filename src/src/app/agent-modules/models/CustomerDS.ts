@@ -1,6 +1,6 @@
 import { Errors } from "./commonDS";
 
-export interface CustomerDS {
+export interface CustomerDS extends Partial<CustomerDTO> {
   customerID: number;
   title: string;
   firstName: string;
@@ -13,6 +13,7 @@ export interface CustomerDS {
   dob: string;
   diapazonID: string;
   oSvrson: string;
+  structure?: string;
 }
 
 export interface CustomerReq {
@@ -30,7 +31,7 @@ export interface CustomerDTO {
   idCardType: string;
   idNumber: string;
   firstname: string;
-  gender: string;
+  gender: "M" | "F";
   lastname: string;
   birthdate: string;
   birthplace: string;
@@ -77,19 +78,8 @@ export interface CustomerDetailsByIdDiapazonResp {
   data: CustomerDetailsByIdDiapazonData;
 }
 
-export interface CustomerDetailsByIdDiapazonData {
-  birthdate: string;
-  email: string;
-  accountNumber: string;
-  firstname: string;
-  gender: string;
-  idDiapazon: string;
-  lastname: string;
-  phone: string;
-  birthplace: string;
-  matrimonialstatus: string;
-  idCardType: string;
-  idNumber: string;
+export interface CustomerDetailsByIdDiapazonData
+  extends Omit<CustomerDTO, "agentCode"> {
   user: CustomerDetailsUser;
 }
 

@@ -83,15 +83,14 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   }
 
   handleInitialeValue() {
+    const statusMapping: Record<string, string> = {
+      Célibataire: "Single",
+      "Marié(e)": "Married",
+      "Divorcé(e)": "Divorced",
+    };
     const matrimonialstatus =
-      this.customerDetailsByIdDiapazonData.matrimonialstatus === "Célibataire"
-        ? "Single"
-        : this.customerDetailsByIdDiapazonData.matrimonialstatus === "Marié(e)"
-          ? "Married"
-          : this.customerDetailsByIdDiapazonData.matrimonialstatus ===
-              "Divorcé(e)"
-            ? "Divorced"
-            : this.customerDetailsByIdDiapazonData.matrimonialstatus;
+      statusMapping[this.customerDetailsByIdDiapazonData.matrimonialstatus] ||
+      this.customerDetailsByIdDiapazonData.matrimonialstatus;
 
     this.viewCustomerForm.patchValue({
       firstname: this.customerDetailsByIdDiapazonData?.firstname ?? "",

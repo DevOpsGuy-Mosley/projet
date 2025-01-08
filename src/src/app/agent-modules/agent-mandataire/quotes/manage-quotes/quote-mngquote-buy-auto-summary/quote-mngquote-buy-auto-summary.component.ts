@@ -303,8 +303,6 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     this.quoteAutoSteperForms?.get("autoSummaryForms")?.patchValue({
       sign: currentSignvalue,
     });
-    this.getPolicyContractnoautoNonLifeReq =
-      this.quoteBuyService.g_GetbuyAutoreq() as GetPolicyContractnoautoNonLifeReq;
 
     this.productcode = sessionStorage.getItem("prodtcode") || "";
     if (this.signselection === "1") {
@@ -326,11 +324,9 @@ export class QuoteMngquoteBuyAutoSummaryComponent implements OnInit {
     if (this.productcodeToNumber === 500) {
       this.getPolicyContractnoautoNonLifeReq.inputMotorSubscriptionObj.sign =
         this.getPolicyContractnoautoNonLifeReq?.buypolicyDocuments.sign;
-      //  console.log(this.tempfile.content);
     } else if (this.productcodeToNumber === 505) {
       this.getPolicyContractnoautoNonLifeReq.inputMotorcycleSubscriptionObj.sign =
         this.getPolicyContractnoautoNonLifeReq?.buypolicyDocuments.sign;
-      //  console.log(this.tempfile.content);
     }
 
     this.quoteBuyService.g_SetbuyAutoreq(
