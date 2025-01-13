@@ -161,6 +161,19 @@ export enum MotorPower {
   PMG10_GASOLINE,
 }
 
+export enum MotorPowerGASOLINE {
+  PMG1_GASOLINE,
+  PMG2_GASOLINE,
+  PMG3_GASOLINE,
+  PMG4_GASOLINE,
+  PMG5_GASOLINE,
+  PMG6_GASOLINE,
+  PMG7_GASOLINE,
+  PMG8_GASOLINE,
+  PMG9_GASOLINE,
+  PMG10_GASOLINE,
+}
+
 export interface UnderwriterMotor {
   periodicity: number;
   annexeQuotationMotor: InfoQuotationMotor;

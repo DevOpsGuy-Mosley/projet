@@ -842,6 +842,13 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
       .subscribe({
         next: () => {
+          if (this.quotationselection === "1") {
+            this.handleAutoQuoteCalc();
+          } else if (this.quotationselection === "2") {
+            this.handleMotorCycleQuoteCalc();
+          }
+        },
+        error: () => {
           const dialogRef = this._dialogService.showDialog(
             EditLeadToCustomerComponent,
             { email: this.customer.emailID },
@@ -859,13 +866,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
               this.isSubmitedLoading = false;
             }
           });
-        },
-        error: () => {
-          if (this.quotationselection === "1") {
-            this.handleAutoQuoteCalc();
-          } else if (this.quotationselection === "2") {
-            this.handleMotorCycleQuoteCalc();
-          }
         },
       });
   }
