@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.28.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.27.3...v1.28.0) (2025-01-13)
+
+
+### Features
+
+* **config:** reports/ng-sbom.cyclonedx.json generated ([01aa5a7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/01aa5a75107ec47966b6cc44c3a8b05bf02fbc26))
+
 ### [1.27.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.27.2...v1.27.3) (2025-01-10)
 
 ### [1.27.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.27.1...v1.27.2) (2025-01-09)
