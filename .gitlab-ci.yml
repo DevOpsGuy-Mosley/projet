@@ -7,9 +7,6 @@ stages:
 
 variables:
     CI_REGISTRY_IMAGE: ${HARBOR_HOST}/azci/web-agent-frontend
-    HARBOR_REGISTRY: ${HARBOR_HOST}
-    HARBOR_USER: ${HARBOR_USERNAME}
-    HARBOR_PASS: ${HARBOR_PASSWORD}
     DEPTRACK_SBOM_SCANNER_IMAGE: registry.gitlab.com/to-be-continuous/tools/dt-sbom-scanner:latest
     DEPTRACK_PROJECT_PATH: sbom/bom.json
 
@@ -17,7 +14,7 @@ build:
   stage: build
   image: docker:26.1.3
   before_script:
-    - docker login -u ${HARBOR_USER} -p ${HARBOR_PASS} ${HARBOR_REGISTRY}
+    - docker login -u ${CI_REGISTRY_USERNAME} -p ${CI_REGISTRY_PASSWORD} ${CI_REGISTRY}
   script:
     - |
       if [[ "${CI_COMMIT_BRANCH}" != "dev" && "${CI_COMMIT_BRANCH}" != "main" && ! "${CI_COMMIT_BRANCH}" =~ ^release ]]; then 
