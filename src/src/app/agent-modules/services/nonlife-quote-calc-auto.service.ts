@@ -281,7 +281,7 @@ export class NonlifeQuoteCalcAutoService {
         InputsMotorcycleDto,
         UnderwriterMotor
       >(`${this.endPointQuote}/CalcQuoteMotorcycles`, value)
-      .pipe(map((responses) => responses));
+      .pipe(map((responses:UnderwriterMotor) => responses));
   }
 
   setMotorCycleQuoteCalc(value: Motorcyclequotation, isAuto: boolean) {
@@ -434,7 +434,7 @@ export class NonlifeQuoteCalcAutoService {
         CalcInputsMotor,
         UnderwriterMotor
       >(`${this.endPointQuote}/CalcQuoteMotors`, value)
-      .pipe(map((responses) => responses));
+      .pipe(map((responses:UnderwriterMotor) => responses));
   }
 
   postNewAutoQuoteCalc(data: NewAutoQuoteCalcMotorDto) {
@@ -444,16 +444,16 @@ export class NonlifeQuoteCalcAutoService {
         NewAutoQuoteCalcMotorDto,
         NewAutoQuotationResp
       >(`${this.endPointQuote}/CalcQuoteMotorsV2`, data)
-      .pipe(map((responses) => responses));
+      .pipe(map((responses:NewAutoQuotationResp) => responses));
   }
 
-  set setAutoQuoteCalc(value: NewAutoQuotationResp) {
-    this.newAutoQuotationResp = value;
-  }
+  // set setAutoQuoteCalc(value: NewAutoQuotationResp) {
+  //   this.newAutoQuotationResp = value;
+  // }
 
-  get getAutoQuoteCalc() {
-    return this.newAutoQuotationResp;
-  }
+  // get getAutoQuoteCalc() {
+  //   return this.newAutoQuotationResp;
+  // }
 
   setAutoQuoteCalcFormulaValues() {
     if (this.underwriterMotor?.offer) {
@@ -473,6 +473,15 @@ export class NonlifeQuoteCalcAutoService {
       }
     }
     this.motorAccessory = this.underwriterMotor?.accessory;
+  }
+
+  setAutoQuoteCalc(value: UnderwriterMotor, isAuto: boolean) {
+    this.underwriterMotor = value;
+    this.autoCalculation = isAuto;
+  }
+
+  getAutoQuoteCalc() {
+    return this.underwriterMotor;
   }
 
   setVechleoptions(formules: FormulesMotor) {
@@ -717,6 +726,6 @@ export class NonlifeQuoteCalcAutoService {
         SaveQoutAuto,
         UnderwriterMotor
       >(`${this.endPointQuote}/SaveCustomerAutoQuotesV2`, value)
-      .pipe(map((responses) => responses));
+      .pipe(map((responses:UnderwriterMotor) => responses));
   }
 }
