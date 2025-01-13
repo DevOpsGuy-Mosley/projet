@@ -10,26 +10,23 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.48.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.47.0...v1.48.0) (2025-05-16)
 
-
 ### Features
 
-* **sgci-damage-claim:** damage claim upload files implementation ([6f1da9f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6f1da9f16f407a36ed223e6189a860222c758fb3))
+- **sgci-damage-claim:** damage claim upload files implementation ([6f1da9f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6f1da9f16f407a36ed223e6189a860222c758fb3))
 
 ## [1.47.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.23...v1.47.0) (2025-05-16)
 
-
 ### Features
 
-* **sgci-damage-claim:** damage claim upload files implementation ([40d2d50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40d2d50567a38432912afc8b36316a6c3974fea8))
+- **sgci-damage-claim:** damage claim upload files implementation ([40d2d50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40d2d50567a38432912afc8b36316a6c3974fea8))
 
 ### [1.46.23](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.22...v1.46.23) (2025-05-15)
 
 ### [1.46.22](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.21...v1.46.22) (2025-05-15)
 
-
 ### Bug Fixes
 
-* **sgci-tester-feedback:** fixing tester feedback ([b39bea4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b39bea476f7339a4baaf62bb9439e2d7cd8145d9))
+- **sgci-tester-feedback:** fixing tester feedback ([b39bea4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b39bea476f7339a4baaf62bb9439e2d7cd8145d9))
 
 ### [1.46.21](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.20...v1.46.21) (2025-05-15)
 
@@ -39,18 +36,16 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.46.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.16...v1.46.18) (2025-05-15)
 
-
 ### Bug Fixes
 
-* **feeldBack:** fixing testing feeld back ([484d898](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/484d898343c6121667930b2d87591805dec98972))
-* **feeldBack:** fixing testing feeld back ([86ac34d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/86ac34dbc3aef950c8b06dcb5cb923f0db7d18a0))
+- **feeldBack:** fixing testing feeld back ([484d898](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/484d898343c6121667930b2d87591805dec98972))
+- **feeldBack:** fixing testing feeld back ([86ac34d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/86ac34dbc3aef950c8b06dcb5cb923f0db7d18a0))
 
 ### [1.46.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.16...v1.46.17) (2025-05-15)
 
-
 ### Bug Fixes
 
-* **feeldBack:** fixing testing feeld back ([86ac34d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/86ac34dbc3aef950c8b06dcb5cb923f0db7d18a0))
+- **feeldBack:** fixing testing feeld back ([86ac34d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/86ac34dbc3aef950c8b06dcb5cb923f0db7d18a0))
 
 ### [1.46.16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.15...v1.46.16) (2025-05-15)
 
@@ -58,19 +53,17 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.46.14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.13...v1.46.14) (2025-05-14)
 
-
 ### Bug Fixes
 
-* **feeldBack:** fixing testing feeld back ([0fe7c34](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0fe7c34039e2c360aa0cdc1fec75188a0c711704))
+- **feeldBack:** fixing testing feeld back ([0fe7c34](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0fe7c34039e2c360aa0cdc1fec75188a0c711704))
 
 ### [1.46.13](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.12...v1.46.13) (2025-05-14)
 
 ### [1.46.12](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.10...v1.46.12) (2025-05-14)
 
-
 ### Bug Fixes
 
-* **feeldBack:** fixing testing feeld back ([8aade3f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8aade3feead86bd16ded8ad9644e5a04b8b60a64))
+- **feeldBack:** fixing testing feeld back ([8aade3f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8aade3feead86bd16ded8ad9644e5a04b8b60a64))
 
 ### [1.46.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.9...v1.46.10) (2025-05-13)
 
@@ -487,6 +480,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 - **payment:** fixing payment failed by sycapay anomalie ([cca0974](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cca0974eacba8aa839f0adc9a209d7216ea47724))
 - **payment:** fixing payment failed by sycapay anomalie ([3f13eb5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3f13eb593358f4f4c9a930b1009f363eb0510982))
+  <<<<<<< HEAD
+  =======
+  <<<<<<< HEAD
+  > > > > > > > fbc95a1b (chore(release): 1.25.12)
 - **quote-auto:** fixing quote auto new formulas anomalies ([a98277e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a98277eca6b9daf0e8fda2fa971b7d893e6f1cab))
 - **rebase:** fixing merge conflit ([09fdaea](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/09fdaea47d68448d37bfa205f8536d613dd51fff))
 - **rebase:** fixing merge conflit ([b2caedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b2caedfc5534d545b880677789d47350547b3f0e))
@@ -508,6 +505,16 @@ All notable changes to this project will be documented in this file. See [standa
 ### Bug Fixes
 
 - **quote-auto:** fixing quote auto new formulas anomalies ([a9ea4d7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a9ea4d7b70783e50073e5b0356ce95ec45ba67e1))
+  <<<<<<< HEAD
+  =======
+
+=======
+
+- **quote-auto:** fixing auto calcule anomalie ([cdfcdaa](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cdfcdaae149e6e5125809ff3a9b605b57116914b))
+- **rebase:** fixing merge conflit ([b2caedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b2caedfc5534d545b880677789d47350547b3f0e))
+
+> > > > > > > dafce334 (chore(release): 1.25.12)
+> > > > > > > fbc95a1b (chore(release): 1.25.12)
 
 ### [1.25.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.10...v1.25.11) (2024-12-16)
 
