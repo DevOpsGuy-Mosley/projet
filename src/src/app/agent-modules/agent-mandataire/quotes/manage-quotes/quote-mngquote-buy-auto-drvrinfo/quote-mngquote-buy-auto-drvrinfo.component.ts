@@ -171,18 +171,27 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements AfterViewInit {
     }, 5000);
   }
 
-  updateDriverValidators(isRequired: boolean, fields: string[]) {
-    fields.forEach((field) => {
-      const control = this.quoteAutoSteperForms
-        ?.get("driverInfoForms")
-        ?.get(field);
-      if (control) {
-        isRequired
-          ? control.setValidators([Validators.required])
-          : control.removeValidators([Validators.required]);
-        control.updateValueAndValidity();
+  updateDriverValidators(isRequired: boolean, fields: string[]): void {
+    // Create a single validator to be applied to each control
+    const validator = isRequired ? Validators.required : null;
+
+    // Iterate over the fields array and update validators for each field
+    fields.forEach((field) => this.updateControlValidator(field, validator));
+  }
+
+  private updateControlValidator(field: string, validator: any): void {
+    const control = this.quoteAutoSteperForms
+      ?.get("driverInfoForms")
+      ?.get(field);
+
+    if (control) {
+      if (validator) {
+        control.setValidators([validator]); // Set the required validator
+      } else {
+        control.clearValidators(); // Remove all validators if not required
       }
-    });
+      control.updateValueAndValidity();
+    }
   }
 
   ddUsualDriver(isDrivervalue: { value: boolean }) {
@@ -221,9 +230,9 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements AfterViewInit {
 
   private updateDriverInfo() {
     this.quoteAutoSteperForms?.get("driverInfoForms")?.patchValue({
-      txtLastname: this.customerdetails.lastName,
-      txtFirstname: this.customerdetails.firstName,
-      txtContact: this.customerdetails.phoneNumber,
+      txtLastname: this.customerdetails?.lastName,
+      txtFirstname: this.customerdetails?.firstName,
+      txtContact: this.customerdetails?.phoneNumber,
     });
   }
 
