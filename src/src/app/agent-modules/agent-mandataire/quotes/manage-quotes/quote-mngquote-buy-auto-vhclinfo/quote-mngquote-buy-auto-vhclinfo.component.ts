@@ -5,7 +5,7 @@ import {
   OnInit,
   TrackByFunction,
 } from "@angular/core";
-import { FormGroup } from "@angular/forms";
+import { FormGroup, Validators } from "@angular/forms";
 import { QuoteMngquoteBuyAutoDeclarationComponent } from "../quote-mngquote-buy-auto-declaration/quote-mngquote-buy-auto-declaration.component";
 import {
   GetVechDetailsParam,
@@ -258,34 +258,36 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
   }
 
   onCertificateSelection(value: string) {
+    const vehicleInfoForms = this.quoteAutoSteperForms?.get("vehicleInfoForms");
+    if (!vehicleInfoForms) return;
+
+    const updateFileUpload = (file: Files | null) => {
+      vehicleInfoForms
+        .get("fileUpload")
+        ?.setValidators(file ? [Validators.required] : null);
+      vehicleInfoForms.get("fileUpload")?.updateValueAndValidity();
+      vehicleInfoForms.patchValue({ fileUpload: file });
+    };
+
     if (value === "File Upload") {
       this.selectfile = true;
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
         this.tempfiles,
       );
-
-      this.quoteAutoSteperForms?.get("vehicleInfoForms")?.patchValue({
-        fileUpload: this.tempfiles,
-      });
+      updateFileUpload(this.tempfiles);
     } else if (value === "Declaration of Honour") {
       this.selectfile = false;
 
       const tempfiles2: Files = {
-        content: "",
-        doctype: 0,
-        name: "",
+        content: this.quoteBuyService.getEncodetext(),
+        doctype: DocType.DOCX,
+        name: "Declaration of Honour",
       };
-
-      tempfiles2.content = this.quoteBuyService.getEncodetext();
-      tempfiles2.doctype = DocType.DOCX;
-      tempfiles2.name = "Declaration of Honour";
 
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
         tempfiles2,
       );
-      this.quoteAutoSteperForms?.get("vehicleInfoForms")?.patchValue({
-        fileUpload: tempfiles2,
-      });
+      updateFileUpload(tempfiles2);
     }
   }
 

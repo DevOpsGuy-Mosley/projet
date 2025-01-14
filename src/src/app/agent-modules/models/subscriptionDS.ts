@@ -435,7 +435,18 @@ export interface GetPolicyContractnoautoNonLifeReq {
   buypolicyDocuments: BuypolicyDocuments;
   inputMotorSubscriptionObj: InputMotorSubscriptionObj;
   inputMotorcycleSubscriptionObj: InputMotorcycleSubscriptionObj;
-  assure?: Underwriter;
+  inputMotorSubscriptionV3?: InputMotorSubscriptionV3;
+}
+
+export interface InputMotorSubscriptionV3
+  extends Omit<
+    InputMotorSubscriptionObj,
+    "motorQuotationSelected" | "subscriptionType"
+  > {
+  subscriptionType: string;
+  refCotation: string;
+  indexFormule: string;
+  indexAssistance: string;
 }
 
 export interface GetPolicyContractnoNonLifeReq {
@@ -470,6 +481,7 @@ export interface InputMotorSubscriptionObj {
   codeAgent: string;
   driving: Driving;
   sign: string;
+  assure?: Underwriter;
 }
 
 export interface Underwriter

@@ -431,6 +431,8 @@ export interface SaveMotorcycleQutationReq {
   motorcyclequotationObj: Motorcyclequotation;
 }
 export interface ViewAutoQuoteResp {
+  formulaCode?: string;
+  formulaAssistance?: string;
   plancode: number;
   totalPayPremium: number;
   inputsMotor: InputsMotor;

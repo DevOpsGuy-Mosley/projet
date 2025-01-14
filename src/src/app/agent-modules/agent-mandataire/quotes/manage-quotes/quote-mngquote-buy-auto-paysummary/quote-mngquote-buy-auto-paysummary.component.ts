@@ -362,7 +362,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       file?.content?.split(",")[1];
 
     vehicleInfoForms.fileUpload.content = extractFileContent(
-      vehicleInfoForms.fileUpload,
+      vehicleInfoForms?.fileUpload,
     );
     driverInfoForms.fileNameGreyCard.content = extractFileContent(
       driverInfoForms.fileNameGreyCard,
@@ -370,7 +370,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
 
     // Prepare documents
     const buypolicyDocuments: BuypolicyDocuments = {
-      files: [vehicleInfoForms.fileUpload, driverInfoForms.fileNameGreyCard],
+      files: [vehicleInfoForms?.fileUpload, driverInfoForms.fileNameGreyCard],
       sign: autoSummaryForms.sign?.split(",")[1],
     };
 
@@ -430,19 +430,23 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       title: this.customerDetails?.title ?? "",
     };
 
-    const inputMotorSubscription: InputMotorSubscriptionObj = {
+    const inputMotorData = {
       registration: autoSummaryForms?.txtRegistrationno ?? "",
       markVehicle: autoSummaryForms?.ddnMake ?? "",
       modelVehicle: autoSummaryForms?.txtModel ?? "",
       dateEffective: effdateFormControl ?? "",
       email: this.customerDetails?.emailId ?? "",
+      sign: autoSummaryForms.sign?.split(",")[1] ?? "",
+      codeAgent: autoSummaryForms?.agentFormControl ?? "",
+    };
+
+    const inputMotorSubscription: InputMotorSubscriptionObj = {
+      ...inputMotorData,
       payment: paymentValue,
       motorQuotationSelected: this.motorQuotationSelected,
       subscriptionType:
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       driving: driving,
-      sign: autoSummaryForms.sign?.split(",")[1] ?? "",
-      codeAgent: autoSummaryForms?.agentFormControl ?? "",
     };
 
     // Prepare inputMotorcycleSubscription
@@ -453,6 +457,20 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
           ?.motorcyclequotationObj,
     };
 
+    const cotationNumber =
+      this.motorQuotationSelected.annexeQuotationMotor.cotationNumber;
+
+    const inputMotorSubscriptionV3 = {
+      ...inputMotorData,
+      refCotation: cotationNumber,
+      indexFormule: this.viewAutoQuoteResp.formulaCode,
+      indexAssistance: this.viewAutoQuoteResp.formulaAssistance,
+      subscriptionType: "AGENT",
+      assure: underwriter,
+      driving: driving,
+      payment: paymentValue,
+    };
+
     // Construct final request object
     const policyContractnoAutoData: GetPolicyContractnoautoNonLifeReq = {
       customerEmail: this.customerDetails?.emailId ?? "",
@@ -461,10 +479,14 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       subscriptionProductType:
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       buypolicyDocuments: buypolicyDocuments,
-      inputMotorSubscriptionObj: inputMotorSubscription,
+      inputMotorSubscriptionObj:
+        Number(this.productCode) === 500 ? inputMotorSubscription : null,
       quoteid: this.quoteid,
       inputMotorcycleSubscriptionObj: inputMotorcycleSubscription,
-      assure: underwriter,
+      inputMotorSubscriptionV3:
+        Number(this.productCode) === 600 || Number(this.productCode) === 0
+          ? inputMotorSubscriptionV3
+          : null,
     };
 
     return policyContractnoAutoData;
