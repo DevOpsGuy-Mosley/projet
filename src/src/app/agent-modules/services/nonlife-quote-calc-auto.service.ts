@@ -281,7 +281,7 @@ export class NonlifeQuoteCalcAutoService {
         InputsMotorcycleDto,
         UnderwriterMotor
       >(`${this.endPointQuote}/CalcQuoteMotorcycles`, value)
-      .pipe(map((responses:UnderwriterMotor) => responses));
+      .pipe(map((responses: UnderwriterMotor) => responses));
   }
 
   setMotorCycleQuoteCalc(value: Motorcyclequotation, isAuto: boolean) {
@@ -434,7 +434,7 @@ export class NonlifeQuoteCalcAutoService {
         CalcInputsMotor,
         UnderwriterMotor
       >(`${this.endPointQuote}/CalcQuoteMotors`, value)
-      .pipe(map((responses:UnderwriterMotor) => responses));
+      .pipe(map((responses: UnderwriterMotor) => responses));
   }
 
   postNewAutoQuoteCalc(data: NewAutoQuoteCalcMotorDto) {
@@ -444,7 +444,7 @@ export class NonlifeQuoteCalcAutoService {
         NewAutoQuoteCalcMotorDto,
         NewAutoQuotationResp
       >(`${this.endPointQuote}/CalcQuoteMotorsV2`, data)
-      .pipe(map((responses:NewAutoQuotationResp) => responses));
+      .pipe(map((responses: NewAutoQuotationResp) => responses));
   }
 
   // set setAutoQuoteCalc(value: NewAutoQuotationResp) {
@@ -459,6 +459,10 @@ export class NonlifeQuoteCalcAutoService {
     if (this.underwriterMotor?.offer) {
       for (const item of this.underwriterMotor.offer.formules) {
         if (item.formula === "PACK MINI") {
+          this.formulesMotorSimpleThirdParty = item;
+          this.bSimpleThirdparty = true;
+        }
+        if (item.formula === "TIERS SIMPLES") {
           this.formulesMotorSimpleThirdParty = item;
           this.bSimpleThirdparty = true;
         }
@@ -726,6 +730,6 @@ export class NonlifeQuoteCalcAutoService {
         SaveQoutAuto,
         UnderwriterMotor
       >(`${this.endPointQuote}/SaveCustomerAutoQuotesV2`, value)
-      .pipe(map((responses:UnderwriterMotor) => responses));
+      .pipe(map((responses: UnderwriterMotor) => responses));
   }
 }
