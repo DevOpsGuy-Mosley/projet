@@ -168,7 +168,7 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements AfterViewInit {
 
     setTimeout(() => {
       this.updateDriverInfo();
-    }, 5000);
+    }, 2000);
   }
 
   updateDriverValidators(isRequired: boolean, fields: string[]): void {
@@ -195,17 +195,172 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements AfterViewInit {
   }
 
   ddUsualDriver(isDrivervalue: { value: boolean }) {
-    const driverFields = [
-      "licenseCategory",
-      "licenseNumber",
-      "dateObtained",
-      "obtainedPlace",
-    ];
+    if (isDrivervalue.value) {
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnCategoryno")
+        ?.removeValidators([Validators.required]);
 
-    this.updateDriverValidators(!isDrivervalue.value, driverFields);
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnCategoryno")
+        ?.updateValueAndValidity();
 
-    this.quoteAutoSteperForms?.get("driverInfoForms")?.updateValueAndValidity();
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtNumberno")
+        ?.removeValidators([Validators.required]);
 
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtNumberno")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtDateofobtainingno")
+        ?.removeValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtDateofobtainingno")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnPlaceofobtainingno")
+        ?.removeValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnPlaceofobtainingno")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnCategoryyes")
+        ?.setValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnCategoryyes")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtNumberyes")
+        ?.setValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtNumberyes")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtDateofobtainingyes")
+        ?.setValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtDateofobtainingyes")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnPlaceofobtainingyes")
+        ?.setValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnPlaceofobtainingyes")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.updateValueAndValidity();
+    }
+    if (!isDrivervalue.value) {
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnCategoryyes")
+        ?.removeValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnCategoryyes")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtNumberyes")
+        ?.removeValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtNumberyes")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtDateofobtainingyes")
+        ?.removeValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtDateofobtainingyes")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnPlaceofobtainingyes")
+        ?.removeValidators([Validators.required]);
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnPlaceofobtainingyes")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnCategoryno")
+        ?.setValidators([Validators.required]);
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnCategoryno")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtNumberno")
+        ?.setValidators([Validators.required]);
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtNumberno")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtDateofobtainingno")
+        ?.setValidators([Validators.required]);
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("txtDateofobtainingno")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnPlaceofobtainingno")
+        ?.setValidators([Validators.required]);
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.get("ddnPlaceofobtainingno")
+        ?.updateValueAndValidity();
+
+      this.quoteAutoSteperForms
+        ?.get("driverInfoForms")
+        ?.updateValueAndValidity();
+    }
     this.usualdriver = isDrivervalue.value;
     this.quoteAutoSteperForms?.get("driverInfoForms")?.patchValue({
       isUsualdriver: this.usualdriver,
@@ -213,6 +368,10 @@ export class QuoteMngquoteBuyAutoDrvrinfoComponent implements AfterViewInit {
   }
 
   handleUsualDriverSubmited() {
+    if (this.usualdriver) {
+      this.updateDriverInfo();
+    }
+
     this.handleUpdateSummaryForms.emit();
 
     this.getPolicyContractnoautoNonLifeReq =

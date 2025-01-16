@@ -484,6 +484,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       [ProductCode.AZ_ASSUR_AUTO]: PATH_QUOTES.buyQuoteAuto,
       [ProductCode.AZ_ASSUR_MOTOR]: PATH_QUOTES.buyQuoteAuto,
       [ProductCode.NEW_FORMULARS_AUTO]: PATH_QUOTES.buyQuoteAuto,
+      [ProductCode.NEW_FORMULARS_AUTOS]: PATH_QUOTES.buyQuoteAuto,
     };
 
     const pathFunction = productPathMapping[productCode];
@@ -521,6 +522,10 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       [ProductCode.AZ_ASSURE_PROTECT]: () => this.viewProtectaQuotes(),
       [ProductCode.AZ_ASSUR_APA]: () => this.aPAQuoteView(),
       [ProductCode.AZ_ASSUR_AUTO]: () =>
+        this.navigateToProductViewByParams(quoteDetailsList),
+      [ProductCode.NEW_FORMULARS_AUTO]: () =>
+        this.navigateToProductViewByParams(quoteDetailsList),
+      [ProductCode.NEW_FORMULARS_AUTOS]: () =>
         this.navigateToProductViewByParams(quoteDetailsList),
       [ProductCode.AZ_ASSUR_MOTOR]: () =>
         this.navigateToProductViewByParams(quoteDetailsList),
@@ -579,6 +584,12 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       [ProductCode.AZ_ASSUR_SOLIDAS]: PATH_QUOTES.manageQuotesViewSolidas,
       [ProductCode.AZ_ASSUR_ETUDES]: PATH_QUOTES.manageQuotesViewEtudes,
       [ProductCode.AZ_ASSUR_AUTO]: PATH_QUOTES.manageQuotesViewAuto(
+        quoteID.toString(),
+      ),
+      [ProductCode.NEW_FORMULARS_AUTO]: PATH_QUOTES.manageQuotesViewAuto(
+        quoteID.toString(),
+      ),
+      [ProductCode.NEW_FORMULARS_AUTOS]: PATH_QUOTES.manageQuotesViewAuto(
         quoteID.toString(),
       ),
       [ProductCode.AZ_ASSUR_MOTOR]: PATH_QUOTES.manageQuotesViewMotor(

@@ -98,6 +98,7 @@ export function changeDateSeparator(
   dateValue: string | Date,
   datepipe: DatePipe,
   dateType: string,
+  lang?: string,
 ) {
   if (!dateValue) {
     return undefined;
@@ -117,6 +118,16 @@ export function changeDateSeparator(
     const [part1, part2, part3] = dataSplit;
 
     const formattedDate = `${part1}-${part2}-${part3}`;
+    return formattedDate;
+  } else if (lang === "FR") {
+    const dataSplit = dateValue.split("-");
+    if (dataSplit.length !== 3) {
+      console.error("Invalid date string format:", dateValue);
+      return undefined;
+    }
+    const [part1, part2, part3] = dataSplit;
+
+    const formattedDate = `${part3}/${part2}/${part1}`;
     return formattedDate;
   } else {
     const dataSplit = dateValue.split("-");

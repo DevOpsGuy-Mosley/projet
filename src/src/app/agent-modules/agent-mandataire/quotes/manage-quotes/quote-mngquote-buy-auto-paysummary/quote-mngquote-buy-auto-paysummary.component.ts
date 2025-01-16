@@ -53,6 +53,8 @@ import { ActivatedRoute } from "@angular/router";
 import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { ProductCode } from "&app/agent-modules/models";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { changeDateSeparator } from "&app/@core/utils/format-date";
+import { DatePipe } from "@angular/common";
 
 @Component({
   selector: "app-quote-mngquote-buy-auto-paysummary",
@@ -214,6 +216,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     private quoteBuyService: QuoteBuyServiceService,
     private _dialogService: DialogService,
     private dateAdapter: DateAdapter<Date>,
+    private datepipe: DatePipe,
     private userService: UserService,
     private route: ActivatedRoute,
     private datePipeTransformService: DatePipeTransformService,
@@ -356,7 +359,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       vehicleInfoForms,
       driverInfoForms,
     } = this.quoteAutoSteperForms.value;
-
     // Extract file content
     const extractFileContent = (file: any): string | undefined =>
       file?.content?.split(",")[1];
@@ -382,7 +384,12 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     const effdateFormControl = transformDate(
       autoSummaryForms.effdateFormControl,
     );
-    const receivedDate = transformDate(driverInfoForms?.dateObtained);
+    const receivedDate = changeDateSeparator(
+      driverInfoForms?.dateObtained ?? "",
+      this.datepipe,
+      "dd/MM/yyyy",
+      "FR",
+    );
 
     // Prepare driving details
     const driving: Driving = {
@@ -427,7 +434,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       profession: this.customerDetailsByIdDiapazon?.profession ?? "",
       rib: this.customerDetailsByIdDiapazon?.rib ?? "",
       structure: this.customerDetails?.structure ?? "",
-      title: this.customerDetails?.title ?? "",
+      title: this.customerDetails?.title ?? "DEFAULT",
     };
 
     const inputMotorData = {
@@ -464,7 +471,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       ...inputMotorData,
       refCotation: cotationNumber,
       indexFormule: this.viewAutoQuoteResp.formulaCode,
-      indexAssistance: this.viewAutoQuoteResp.formulaAssistance,
+      indexAssistance: this.viewAutoQuoteResp.assistanceCode,
       subscriptionType: "AGENT",
       assure: underwriter,
       driving: driving,
