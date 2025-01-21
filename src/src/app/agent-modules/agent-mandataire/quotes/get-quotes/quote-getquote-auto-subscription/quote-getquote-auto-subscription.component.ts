@@ -15,6 +15,7 @@ import {
   DevisMotorcycle,
   Motorcyclequotation,
   MotorPower,
+  MotorPowerGASOLINE,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { PeriodicityNonLife } from "&app/agent-modules/models/subscriptionDS";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
@@ -227,6 +228,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     },
   };
   isSubmitedLoading = false;
+  isGasoline = false;
 
   constructor(
     private currencypipe: CurrencyPipe,
@@ -279,6 +281,8 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
             { emitEvent: false },
           );
         }
+
+        this.isGasoline = form.fuelFormControl === "GASOLINE";
       });
   }
 
@@ -852,7 +856,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       this.iselectedTaxidex = Number(autoSubscriptionForms.taxFormControl);
       const power = MotorPower[this.iselectedTaxidex];
       this.inputsMotor.motorPower = power.toString();
-      if (this.iselectedTaxidex === 11) {
+      if (this.iselectedTaxidex === 12) {
         this.inputsMotor.motorPower = MotorPower.P12_FUEL.toString();
       }
     } else {
@@ -1004,7 +1008,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     this.cotationMotorcycleData.customerEmail = email
       ? email
       : customerEtudesForms.emailID;
-    (this.cotationMotorcycleData.inputsMotorcycle = {
+    this.cotationMotorcycleData.inputsMotorcycle = {
       email: email ? email : customerEtudesForms.emailID,
       profession: autoSubscriptionForms.employmentFormControl,
       cylinder: autoSubscriptionForms.cubcapFormControl,
@@ -1014,24 +1018,24 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       seniority: this.calcInputsMotorcycle.inputsMotorcycle.seniority,
       effectiveDate: this.datepipe.transform(dtEfective, "yyyy-MM-dd") || "",
       authorClaim: "NO",
-    }),
-      this.QuoteCalcAutoService.MotorCycleQuoteCalc(
-        this.cotationMotorcycleData,
-      ).subscribe({
-        next: (resp) => {
-          this.underwriterMotor = resp;
-          this.isSubmitedLoading = false;
-          this.basicLoaderService.handleBundleLoading(false);
-          this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
-            resp as unknown as Motorcyclequotation,
-            false,
-          );
-          this.aftersubmit.emit(true);
-        },
-        error: () => {
-          this.isSubmitedLoading = false;
-          this.basicLoaderService.handleBundleLoading(false);
-        },
-      });
+    };
+    this.QuoteCalcAutoService.MotorCycleQuoteCalc(
+      this.cotationMotorcycleData,
+    ).subscribe({
+      next: (resp) => {
+        this.underwriterMotor = resp;
+        this.isSubmitedLoading = false;
+        this.basicLoaderService.handleBundleLoading(false);
+        this.QuoteCalcAutoService.setMotorCycleQuoteCalc(
+          resp as unknown as Motorcyclequotation,
+          false,
+        );
+        this.aftersubmit.emit(true);
+      },
+      error: () => {
+        this.isSubmitedLoading = false;
+        this.basicLoaderService.handleBundleLoading(false);
+      },
+    });
   }
 }
