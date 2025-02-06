@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.28.12](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.11...v1.28.12) (2025-02-06)
+
+
+### Bug Fixes
+
+* **quote-auto-subscription:** fixing quote auto subscription   forms validator anomalies ([33590bd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/33590bde9e68b34da3d81fe7e8ce13e5aeedfabf))
+* **quote-auto:** fixing label insured message in quote new formulas auto ([abc0e3f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/abc0e3f94073bf67f4ef06bff7f8ceadf5b01947))
+
 ### [1.28.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.10...v1.28.11) (2025-01-22)
 
 ### [1.28.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.9...v1.28.10) (2025-01-22)
