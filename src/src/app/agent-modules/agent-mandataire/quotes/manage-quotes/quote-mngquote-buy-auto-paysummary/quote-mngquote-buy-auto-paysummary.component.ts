@@ -362,7 +362,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     // Extract file content
     const extractFileContent = (file: any): string | undefined =>
       file?.content?.split(",")[1];
-
     vehicleInfoForms.fileUpload.content = extractFileContent(
       vehicleInfoForms?.fileUpload,
     );

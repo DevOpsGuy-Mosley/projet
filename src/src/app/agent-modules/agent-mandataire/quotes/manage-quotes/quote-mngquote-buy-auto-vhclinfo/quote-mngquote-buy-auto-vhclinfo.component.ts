@@ -252,6 +252,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
 
     this.tempfiles = tempfiles;
     this.filename = tempfiles.name;
+
     this.quoteAutoSteperForms?.get("vehicleInfoForms")?.patchValue({
       fileUpload: this.tempfiles,
     });
@@ -261,20 +262,12 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
     const vehicleInfoForms = this.quoteAutoSteperForms?.get("vehicleInfoForms");
     if (!vehicleInfoForms) return;
 
-    const updateFileUpload = (file: Files | null) => {
-      vehicleInfoForms
-        .get("fileUpload")
-        ?.setValidators(file ? [Validators.required] : null);
-      vehicleInfoForms.get("fileUpload")?.updateValueAndValidity();
-      vehicleInfoForms.patchValue({ fileUpload: file });
-    };
-
     if (value === "File Upload") {
       this.selectfile = true;
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
         this.tempfiles,
       );
-      updateFileUpload(this.tempfiles);
+      this.setValidatorscertificateProofUpload(this.tempfiles);
     } else if (value === "Declaration of Honour") {
       this.selectfile = false;
 
@@ -287,9 +280,28 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
       this.getPolicyContractnoautoNonLifeReq.buypolicyDocuments.files.push(
         tempfiles2,
       );
-      updateFileUpload(tempfiles2);
+      this.setValidatorscertificateProofUpload(tempfiles2);
     }
   }
+
+  setValidatorscertificateProofUpload = (file: Files | null) => {
+    const certificateProofUploadControl = this.quoteAutoSteperForms?.get(
+      "vehicleInfoForms.certificateProofUpload",
+    );
+
+    if (!file) {
+      certificateProofUploadControl?.setValidators(Validators.required);
+    } else {
+      certificateProofUploadControl?.removeValidators(Validators.required);
+
+      const fileUploadControl = this.quoteAutoSteperForms?.get(
+        "vehicleInfoForms.fileUpload",
+      );
+      fileUploadControl?.patchValue(file);
+    }
+
+    certificateProofUploadControl?.updateValueAndValidity();
+  };
 
   btnDeclaration() {
     this.dialog.open(QuoteMngquoteBuyAutoDeclarationComponent);

@@ -93,6 +93,7 @@
     <mat-form-field
       class="col-sm-12 col-md-4 col-lg-3"
       appearance="fill"
+      formGroupName="vehicleInfoForms"
       required
       *ngIf="this.selectfile">
       <mat-label>{{ "upld_crfct" | translate }}</mat-label>
@@ -106,6 +107,7 @@
         maxFileSize="1"
         #uploadControl
         id="fileControlInput"
+        formControlName="certificateProofUpload"
         (change)="inpFileChange($event)" />
     </mat-form-field>
   </div>

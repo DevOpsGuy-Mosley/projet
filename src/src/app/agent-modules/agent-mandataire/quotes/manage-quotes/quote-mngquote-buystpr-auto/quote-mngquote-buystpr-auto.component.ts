@@ -138,10 +138,6 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       .subscribe({
         next: (customerDetails: CustomerDetailsByIdDiapazonResp) => {
           this.customerDetailsByIdDiapazon = customerDetails.data;
-          console.log(
-            "customerDetailsByIdDiapazon",
-            this.customerDetailsByIdDiapazon,
-          );
         },
         error: () => {},
       });
@@ -278,17 +274,20 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
       agentInfoForms: this.fb.group({
         txtAgentcode: [""],
       }),
+
+      ownerInfoForms: this.fb.group({
+        txtAddress: ["", Validators.required],
+        txtCity: ["", Validators.required],
+      }),
+
       vehicleInfoForms: this.fb.group({
         ddnMake: [""],
         txtModel: ["", Validators.required],
         txtRegistrationno: ["", Validators.required],
         txtChassisno: ["", [Validators.required]],
         ddnCertificateProof: ["", Validators.required],
+        certificateProofUpload: [""],
         fileUpload: [[]],
-      }),
-      ownerInfoForms: this.fb.group({
-        txtAddress: ["", Validators.required],
-        txtCity: ["", Validators.required],
       }),
 
       driverInfoForms: this.fb.group({
@@ -296,12 +295,11 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
         licenseNumber: ["", Validators.required],
         dateObtained: ["", Validators.required],
         obtainedPlace: ["", Validators.required],
-
+        fileNameGreyCard: [[], [Validators.required]],
         ddnTitle: [""],
         txtLastname: [""],
         txtFirstname: [""],
         txtContact: [""],
-        fileNameGreyCard: [""],
         isUsualdriver: [true],
       }),
 
