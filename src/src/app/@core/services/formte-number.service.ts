@@ -4,12 +4,17 @@ import { Injectable } from "@angular/core";
   providedIn: "root",
 })
 export class FormateNumbeService {
-  handleFormateCurrentNumber(value: number) {
-    const formatNumber = new Intl.NumberFormat("fr-FR", {
+  handleFormateCurrentNumber(value: number | string): string {
+    const numberToFormat = Number(value);
+
+    if (isNaN(numberToFormat)) {
+      return "0"; // Return a default value if the input is not a valid number
+    }
+
+    return new Intl.NumberFormat("fr-FR", {
       style: "currency",
       currency: "XOF",
-    }).format(value);
-    return formatNumber;
+    }).format(numberToFormat);
   }
 
   handleFormateNumber(value: number) {

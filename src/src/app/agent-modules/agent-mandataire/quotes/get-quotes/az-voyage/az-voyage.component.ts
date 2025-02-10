@@ -7,6 +7,7 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
+import { AzVoyageViewsComponent } from "./az-voyage-views/az-voyage-views.component";
 
 @Component({
   selector: "app-az-voyage",
@@ -15,6 +16,10 @@ import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-condit
 })
 export class AzVoyageComponent implements OnInit {
   @ViewChild("stepper") myStepper: MatStepper;
+
+  @ViewChild(AzVoyageViewsComponent)
+  childAzVoyageViewsComponent: AzVoyageViewsComponent;
+
   quoteVoyageForms: FormGroup;
 
   customer: CustomerInfos;
@@ -56,6 +61,15 @@ export class AzVoyageComponent implements OnInit {
     }
   }
 
+  aftersubmit(data: boolean) {
+    if (data) {
+      this.childAzVoyageViewsComponent.onAzVoyageViews();
+      setTimeout(() => {
+        this.myStepper.selectedIndex = 2;
+      }, 1);
+    }
+  }
+
   handleQuoteVoyageForms() {
     this.quoteVoyageForms = this.fb.group({
       customerEtudesForms: this.fb.group({
@@ -66,19 +80,17 @@ export class AzVoyageComponent implements OnInit {
       }),
 
       vayageSubscriptionForms: this.fb.group({
-        eturnDate: ["", Validators.required],
+        dateArrive: ["", Validators.required],
         departureDate: ["", Validators.required],
         dateOfBirth: ["", Validators.required],
         travelDestination: ["", Validators.required],
       }),
       quoteVoyageViewFroms: this.fb.group({
-        productFormControl: [""],
-        premiumFormControl: [""],
-        deathFormControl: [""],
-        disabilityFormControl: [""],
-        medicalFormControl: [""],
-        effdateFormControl: [""],
-        enddateFormControl: [""],
+        dateArrive: [""],
+        dateDepart: [""],
+        dateExpiration: [""],
+        dateNaissance: [""],
+        dateSuppression: [""],
       }),
     });
   }

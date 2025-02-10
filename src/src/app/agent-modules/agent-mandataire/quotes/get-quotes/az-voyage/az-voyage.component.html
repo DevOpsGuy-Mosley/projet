@@ -20,6 +20,8 @@
         label="{{ 'Sub_modl' | translate }}">
         <app-az-voyage-forms
           [countries]="countries"
+          [customer]="customer"
+          (aftersubmit)="aftersubmit($event)"
           [quoteVoyageForms]="quoteVoyageForms"></app-az-voyage-forms>
       </mat-step>
 
@@ -28,6 +30,7 @@
         [stepControl]="quoteVoyageForms.get('quoteVoyageViewFroms')!"
         formGroupName="quoteVoyageViewFroms">
         <app-az-voyage-views
+          [customer]="customer"
           [quoteVoyageForms]="quoteVoyageForms"></app-az-voyage-views>
       </mat-step>
     </mat-horizontal-stepper>

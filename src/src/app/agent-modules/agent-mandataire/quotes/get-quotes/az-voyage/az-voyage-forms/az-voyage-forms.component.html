@@ -31,20 +31,20 @@
       class="col-sm-12 col-md-6 col-lg-4"
       appearance="fill"
       formGroupName="vayageSubscriptionForms">
-      <mat-label for="eturnDate">{{ "eturn_date" | translate }}</mat-label>
+      <mat-label for="dateArrive">{{ "date_arrive" | translate }}</mat-label>
       <input
-        id="eturnDate"
+        id="dateArrive"
         matInput
-        (click)="eturndate.open()"
+        (click)="dateArrive.open()"
         autocomplete="off"
-        [matDatepicker]="eturndate"
+        [matDatepicker]="dateArrive"
         [min]="minDate"
-        formControlName="eturnDate" />
-      <mat-datepicker-toggle matSuffix [for]="eturndate">
+        formControlName="dateArrive" />
+      <mat-datepicker-toggle matSuffix [for]="dateArrive">
       </mat-datepicker-toggle>
-      <mat-datepicker id="eturndate" #eturndate></mat-datepicker>
-      <mat-error *ngIf="eturnDateErrors">
-        {{ eturnDateErrors | translate }}
+      <mat-datepicker id="dateArrive" #dateArrive></mat-datepicker>
+      <mat-error *ngIf="dateArriveErrors">
+        {{ dateArriveErrors | translate }}
       </mat-error>
     </mat-form-field>
 
@@ -103,10 +103,12 @@
     <button
       mat-flat-button
       color="primary"
-      matStepperNext
       id="nextbtn"
+      [disabled]="vayageSubscriptionForms?.invalid || isSubmitedLoading"
+      [class.spinner]="isSubmitedLoading"
+      (click)="onSubmitAzVoyageCalcQuote()"
       class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
-      {{ "next" | translate }}
+      {{ "calculate" | translate }}
     </button>
   </div>
 </div>

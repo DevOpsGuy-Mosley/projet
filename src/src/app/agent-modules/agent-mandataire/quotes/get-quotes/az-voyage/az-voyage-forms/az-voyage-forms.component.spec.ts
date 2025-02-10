@@ -11,11 +11,17 @@ import {
   TranslateFakeLoader,
 } from "@ngx-translate/core";
 import { By } from "@angular/platform-browser";
-import { MatDatepickerModule } from "@angular/material/datepicker";
+import {
+  MatDatepickerInput,
+  MatDatepickerModule,
+} from "@angular/material/datepicker";
 import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { MatButtonModule } from "@angular/material/button";
 import { MatSelectModule } from "@angular/material/select";
 import { CountryModel } from "&app/agent-modules/models";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { DatePipe } from "@angular/common";
+import { mockMatDatepickerInput } from "&app/@shares/mocks";
 
 describe("AzVoyageFormsComponent", () => {
   let component: AzVoyageFormsComponent;
@@ -27,7 +33,7 @@ describe("AzVoyageFormsComponent", () => {
       declarations: [AzVoyageFormsComponent],
       imports: [
         ReactiveFormsModule,
-        // HttpClientTestingModule,
+        HttpClientTestingModule,
         MatDatepickerModule,
         MatNativeDateModule,
         MatFormFieldModule,
@@ -42,7 +48,11 @@ describe("AzVoyageFormsComponent", () => {
           },
         }),
       ],
-      providers: [{ provide: MAT_DATE_LOCALE, useValue: "fr" }],
+      providers: [
+        DatePipe,
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
+        { provide: MatDatepickerInput, useValue: mockMatDatepickerInput },
+      ],
     }).compileComponents();
   });
 
@@ -307,14 +317,14 @@ describe("AzVoyageFormsComponent", () => {
 
       it("should return undefined when eturn date is invalid but not touched or dirty", () => {
         const departureDateControl =
-          component.vayageSubscriptionForms.get("eturnDate");
+          component.vayageSubscriptionForms.get("dateArrive");
 
         // Set the control as invalid but not touched or dirty
         departureDateControl?.setValue("");
         fixture.detectChanges();
 
         // Expect no error message
-        expect(component.eturnDateErrors).toBeUndefined();
+        expect(component.dateArriveErrors).toBeUndefined();
       });
 
       it("should return undefined when  date of birth is valid", () => {
@@ -407,16 +417,16 @@ describe("AzVoyageFormsComponent", () => {
         fixture.detectChanges();
       });
 
-      it("should display the next button", () => {
-        const nextButton = fixture.debugElement.query(
-          By.css("#nextbtn"),
+      it("should display the calculate button", () => {
+        const calculateButton = fixture.debugElement.query(
+          By.css("#calculate"),
         ).nativeElement;
 
         // Check if the button text is translated correctly
-        expect(nextButton.textContent.trim()).toBe("next"); // Assuming translation is done
+        expect(calculateButton.textContent.trim()).toBe("calculate"); // Assuming translation is done
 
         // Simulate a click event
-        nextButton.click();
+        calculateButton.click();
         fixture.detectChanges();
       });
     });

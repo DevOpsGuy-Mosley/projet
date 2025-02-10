@@ -1356,6 +1356,7 @@
   "quote-getquote-voyage": "AZ Assurance Voyage",
   "departure_date": "Departure date",
   "return_date": "Eturn date",
+  "date_arrive": "Arrival date",
   "Select_country": "Select country",
   "travel_destination": "Travel destination",
   "departureDate_warning_message": "Departure date is required",

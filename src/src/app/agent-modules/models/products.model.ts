@@ -60,6 +60,7 @@ export enum ProductCode {
   AZ_ASSUR_APA = 510,
   NEW_FORMULARS_AUTO = 0,
   NEW_FORMULARS_AUTOS = 600,
+  ASSUR_VOYAGE = 1658,
 }
 
 export const PRODUCTS_VALUES = [
