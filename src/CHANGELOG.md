@@ -19,24 +19,22 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.28.16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.15...v1.28.16) (2025-03-04)
 
-
 ### Bug Fixes
 
-* **quote-auto:** fixing suppreme infos message ([fa81446](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fa814463b789bfcda62bc72efc5333e23c0e84b4))
+- **quote-auto:** fixing suppreme infos message ([fa81446](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fa814463b789bfcda62bc72efc5333e23c0e84b4))
 
 ### [1.28.15](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.14...v1.28.15) (2025-02-13)
 
-### [1.28.14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.13...v1.28.14) (2025-02-06)
+## [1.29.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.11...v1.29.0) (2025-02-11)
 
-### [1.28.13](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.12...v1.28.13) (2025-02-06)
+### Features
 
-### [1.28.12](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.11...v1.28.12) (2025-02-06)
-
+- **quote-assur-voyage:** integartion quote assure voyage ([5e7953e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5e7953e09bb4a4dce475d361b3003d038462e7c2))
 
 ### Bug Fixes
 
-* **quote-auto-subscription:** fixing quote auto subscription   forms validator anomalies ([33590bd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/33590bde9e68b34da3d81fe7e8ce13e5aeedfabf))
-* **quote-auto:** fixing label insured message in quote new formulas auto ([abc0e3f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/abc0e3f94073bf67f4ef06bff7f8ceadf5b01947))
+- **quote-auto-subscription:** fixing quote auto subscription forms validator anomalies ([33590bd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/33590bde9e68b34da3d81fe7e8ce13e5aeedfabf))
+- **quote-auto:** fixing label insured message in quote new formulas auto ([abc0e3f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/abc0e3f94073bf67f4ef06bff7f8ceadf5b01947))
 
 ### [1.28.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.10...v1.28.11) (2025-01-22)
 
@@ -62,10 +60,9 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.28.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.27.3...v1.28.0) (2025-01-13)
 
-
 ### Features
 
-* **config:** reports/ng-sbom.cyclonedx.json generated ([01aa5a7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/01aa5a75107ec47966b6cc44c3a8b05bf02fbc26))
+- **config:** reports/ng-sbom.cyclonedx.json generated ([01aa5a7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/01aa5a75107ec47966b6cc44c3a8b05bf02fbc26))
 
 ### [1.27.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.27.2...v1.27.3) (2025-01-10)
 
@@ -75,32 +72,28 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.27.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.26.0...v1.27.0) (2025-01-08)
 
-
 ### Features
 
-* **new-auto-formulas:** new auto formulas subscription implementation ([46ee83b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/46ee83b22277acee3ece7a5156f8917aab1ae92e))
-* **subscription-new-formulas:** new formulas subscription ([52234a8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/52234a8b248d5ae94200f4c75e2b4d6f537dc413))
-
+- **new-auto-formulas:** new auto formulas subscription implementation ([46ee83b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/46ee83b22277acee3ece7a5156f8917aab1ae92e))
+- **subscription-new-formulas:** new formulas subscription ([52234a8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/52234a8b248d5ae94200f4c75e2b4d6f537dc413))
 
 ### Bug Fixes
 
-* **sonarcube:** fixing sonarcube errors ([24b7fd6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/24b7fd63b5c3b796f7c84e23907a24c523be418d))
+- **sonarcube:** fixing sonarcube errors ([24b7fd6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/24b7fd63b5c3b796f7c84e23907a24c523be418d))
 
 ## [1.26.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.11...v1.26.0) (2025-01-06)
 
-
 ### Features
 
-* **new-subscription:** subscription for new formulas inverstigation ([ab3a31a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ab3a31a0d1f723e43600f218ea2226cb2e14e9ad))
-
+- **new-subscription:** subscription for new formulas inverstigation ([ab3a31a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ab3a31a0d1f723e43600f218ea2226cb2e14e9ad))
 
 ### Bug Fixes
 
-* **payment:** fixing payment failed by sycapay anomalie ([cca0974](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cca0974eacba8aa839f0adc9a209d7216ea47724))
-* **payment:** fixing payment failed by sycapay anomalie ([3f13eb5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3f13eb593358f4f4c9a930b1009f363eb0510982))
-* **quote-auto:** fixing quote auto new formulas anomalies ([a98277e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a98277eca6b9daf0e8fda2fa971b7d893e6f1cab))
-* **rebase:** fixing merge conflit ([09fdaea](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/09fdaea47d68448d37bfa205f8536d613dd51fff))
-* **rebase:** fixing merge conflit ([b2caedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b2caedfc5534d545b880677789d47350547b3f0e))
+- **payment:** fixing payment failed by sycapay anomalie ([cca0974](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cca0974eacba8aa839f0adc9a209d7216ea47724))
+- **payment:** fixing payment failed by sycapay anomalie ([3f13eb5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3f13eb593358f4f4c9a930b1009f363eb0510982))
+- **quote-auto:** fixing quote auto new formulas anomalies ([a98277e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a98277eca6b9daf0e8fda2fa971b7d893e6f1cab))
+- **rebase:** fixing merge conflit ([09fdaea](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/09fdaea47d68448d37bfa205f8536d613dd51fff))
+- **rebase:** fixing merge conflit ([b2caedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b2caedfc5534d545b880677789d47350547b3f0e))
 
 ### [1.25.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.17...v1.25.18) (2024-12-17)
 
@@ -116,10 +109,9 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.25.12](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.11...v1.25.12) (2024-12-17)
 
-
 ### Bug Fixes
 
-* **quote-auto:** fixing quote auto new formulas anomalies ([a9ea4d7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a9ea4d7b70783e50073e5b0356ce95ec45ba67e1))
+- **quote-auto:** fixing quote auto new formulas anomalies ([a9ea4d7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a9ea4d7b70783e50073e5b0356ce95ec45ba67e1))
 
 ### [1.25.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.10...v1.25.11) (2024-12-16)
 
