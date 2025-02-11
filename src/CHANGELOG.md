@@ -480,10 +480,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 - **payment:** fixing payment failed by sycapay anomalie ([cca0974](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cca0974eacba8aa839f0adc9a209d7216ea47724))
 - **payment:** fixing payment failed by sycapay anomalie ([3f13eb5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3f13eb593358f4f4c9a930b1009f363eb0510982))
-  <<<<<<< HEAD
-  =======
-  <<<<<<< HEAD
-  > > > > > > > fbc95a1b (chore(release): 1.25.12)
+
 - **quote-auto:** fixing quote auto new formulas anomalies ([a98277e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a98277eca6b9daf0e8fda2fa971b7d893e6f1cab))
 - **rebase:** fixing merge conflit ([09fdaea](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/09fdaea47d68448d37bfa205f8536d613dd51fff))
 - **rebase:** fixing merge conflit ([b2caedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b2caedfc5534d545b880677789d47350547b3f0e))
@@ -508,13 +505,18 @@ All notable changes to this project will be documented in this file. See [standa
   <<<<<<< HEAD
   =======
 
-=======
-
 - **quote-auto:** fixing auto calcule anomalie ([cdfcdaa](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cdfcdaae149e6e5125809ff3a9b605b57116914b))
 - **rebase:** fixing merge conflit ([b2caedf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b2caedfc5534d545b880677789d47350547b3f0e))
 
+<<<<<<< HEAD
+
 > > > > > > > dafce334 (chore(release): 1.25.12)
 > > > > > > > fbc95a1b (chore(release): 1.25.12)
+> > > > > > > =======
+> > > > > > >
+> > > > > > > # dafce334 (chore(release): 1.25.12)
+> > > > > > >
+> > > > > > > c3729564 (chore(release): 1.29.0)
 
 ### [1.25.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.25.10...v1.25.11) (2024-12-16)
 
