@@ -485,6 +485,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       [ProductCode.AZ_ASSUR_MOTOR]: PATH_QUOTES.buyQuoteAuto,
       [ProductCode.NEW_FORMULARS_AUTO]: PATH_QUOTES.buyQuoteAuto,
       [ProductCode.NEW_FORMULARS_AUTOS]: PATH_QUOTES.buyQuoteAuto,
+      [ProductCode.ASSUR_VOYAGE]: PATH_QUOTES.manageQuotesSubscriptionAzvayage,
     };
 
     const pathFunction = productPathMapping[productCode];
