@@ -2,28 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-### [1.28.21](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.20...v1.28.21) (2025-03-20)
+## [1.30.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.29.1...v1.30.0) (2025-02-14)
 
+### Features
 
-### Bug Fixes
-
-* **quote-auto:** implementation of validation only for amounts in new and replacement value figures ([71b978c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/71b978c00dd6c1ebdbc8278be03c4fc955e75cd6))
-
-### [1.28.20](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.19...v1.28.20) (2025-03-12)
-
-### [1.28.19](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.18...v1.28.19) (2025-03-10)
-
-### [1.28.18](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.17...v1.28.18) (2025-03-05)
-
-### [1.28.17](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.16...v1.28.17) (2025-03-04)
-
-### [1.28.16](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.15...v1.28.16) (2025-03-04)
+- **quote-subscription:** integration assur voyage subscrition ([72a2930](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/72a293032d2c456f8ed669daf96282a8fa7e120e))
 
 ### Bug Fixes
 
-- **quote-auto:** fixing suppreme infos message ([fa81446](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fa814463b789bfcda62bc72efc5333e23c0e84b4))
+- **quotatio-assurance-voyage:** fixing assurance vayage anomalie ([c0f46f3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c0f46f3189b436374841a079b67e5a32680b16ae))
 
-### [1.28.15](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.14...v1.28.15) (2025-02-13)
+### [1.29.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.29.0...v1.29.1) (2025-02-11)
 
 ## [1.29.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.11...v1.29.0) (2025-02-11)
 
