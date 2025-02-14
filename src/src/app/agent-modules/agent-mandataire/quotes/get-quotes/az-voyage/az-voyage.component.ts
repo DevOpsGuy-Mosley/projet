@@ -8,6 +8,8 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { AzVoyageViewsComponent } from "./az-voyage-views/az-voyage-views.component";
+import { Observable } from "rxjs";
+import { handleCountriesAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
 
 @Component({
   selector: "app-az-voyage",
@@ -21,6 +23,8 @@ export class AzVoyageComponent implements OnInit {
   childAzVoyageViewsComponent: AzVoyageViewsComponent;
 
   quoteVoyageForms: FormGroup;
+
+  filteredTravelDestinationOptions: Observable<CountryModel[]>;
 
   customer: CustomerInfos;
   countries: CountryModel[] = [];
@@ -45,7 +49,20 @@ export class AzVoyageComponent implements OnInit {
   getCountries() {
     this.countriesService.getCountriesByStore().subscribe((counties) => {
       this.countries = counties;
+      this.handleTravelDestinationAutocompletion(this.countries);
     });
+  }
+
+  handleTravelDestinationAutocompletion(countries: CountryModel[]) {
+    const makeAbstractControl = this.quoteVoyageForms
+      .get("vayageSubscriptionForms")
+      ?.get("travelDestination");
+
+    this.filteredTravelDestinationOptions =
+      handleCountriesAutocompletionFilteredOptions(
+        makeAbstractControl,
+        countries,
+      );
   }
 
   getCustomerSubscript() {
@@ -80,8 +97,8 @@ export class AzVoyageComponent implements OnInit {
       }),
 
       vayageSubscriptionForms: this.fb.group({
-        dateArrive: ["", Validators.required],
         departureDate: ["", Validators.required],
+        returnDate: ["", Validators.required],
         dateOfBirth: ["", Validators.required],
         travelDestination: ["", Validators.required],
       }),

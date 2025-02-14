@@ -1,3 +1,4 @@
+import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { CustomerInfos } from "&app/@shares";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
@@ -14,6 +15,7 @@ import {
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
+import { Observable } from "rxjs";
 
 @Component({
   selector: "app-az-voyage-forms",
@@ -22,10 +24,11 @@ import { FormGroup } from "@angular/forms";
 })
 export class AzVoyageFormsComponent implements OnInit {
   @Input() quoteVoyageForms: FormGroup;
-  @Input() countries: CountryModel[];
   @Input() customer: CustomerInfos;
 
   @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
+
+  @Input() filteredTravelDestinationOptions: Observable<CountryModel[]>;
 
   vayageSubscriptionForms: FormGroup;
   minDate: Date = new Date();
@@ -35,6 +38,7 @@ export class AzVoyageFormsComponent implements OnInit {
     private azVoyageService: AzVoyageService,
     private datepipe: DatePipe,
     private basicLoaderService: BasicLoaderService,
+    public validateDateOfBirthService: ValidateDateOfBirthService,
   ) {}
 
   ngOnInit(): void {
@@ -44,7 +48,7 @@ export class AzVoyageFormsComponent implements OnInit {
 
     this.vayageSubscriptionForms.patchValue({
       departureDate: this.minDate,
-      dateArrive: this.minDate,
+      returnDate: this.minDate,
       dateOfBirth: this.minDate,
     });
   }
@@ -65,16 +69,15 @@ export class AzVoyageFormsComponent implements OnInit {
     return undefined;
   }
 
-  get dateArriveErrors() {
-    const field = this.vayageSubscriptionForms.get("dateArrive");
+  get returnDateErrors() {
+    const field = this.vayageSubscriptionForms.get("returnDate");
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
-        return "departureDate_warning_message";
+        return "return_date_warning_message";
       } else {
         return "minDate_warning_message";
       }
     }
-
     return undefined;
   }
 
@@ -90,15 +93,23 @@ export class AzVoyageFormsComponent implements OnInit {
     return undefined;
   }
 
+  get travelDestinationErrors() {
+    const field = this.vayageSubscriptionForms.get("travelDestination");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "travel_destination_warning_message";
+    }
+    return undefined;
+  }
+
   onSubmitAzVoyageCalcQuote() {
     const dateDepart = changeDateSeparator(
-      this.vayageSubscriptionForms.value.dateArrive,
+      this.vayageSubscriptionForms.value.departureDate,
       this.datepipe,
       "yyyy-MM-dd",
     );
 
     const dateRetour = changeDateSeparator(
-      this.vayageSubscriptionForms.value.departureDate,
+      this.vayageSubscriptionForms.value.returnDate,
       this.datepipe,
       "yyyy-MM-dd",
     );
@@ -118,7 +129,7 @@ export class AzVoyageFormsComponent implements OnInit {
       dateRetour: dateRetour,
       dateNaissance: dateOfBirth,
       email: this.customer?.emailID,
-      paysDestination: paysDestination?.name_fr,
+      paysDestination: paysDestination,
     };
 
     this.isSubmitedLoading = true;

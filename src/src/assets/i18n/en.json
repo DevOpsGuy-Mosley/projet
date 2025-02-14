@@ -1355,12 +1355,14 @@
   "invalid_otp_message": "Your OTP code is incorrect! Please enter the correct OTP",
   "quote-getquote-voyage": "AZ Assurance Voyage",
   "departure_date": "Departure date",
-  "return_date": "Eturn date",
+  "return_date": "Return date",
   "date_arrive": "Arrival date",
   "Select_country": "Select country",
   "travel_destination": "Travel destination",
   "departureDate_warning_message": "Departure date is required",
+  "return_date_warning_message": "Return date is required",
   "minDate_warning_message": "Please enter the date greater than or equal to today's date",
+  "maxDate_warning_message": "Please enter the date less than or equal to today's date",
   "validity_period": "Validity period",
   "guaranteesincluded_maximum": "Guaranteesincluded maximum",
   "subscriptionAzVayage": "Az Assurance Vayage",
@@ -1498,5 +1500,6 @@
   "invalid_amount_value_errors": "The Market Value must be between 1,000,000 FCFA and 75,000,000 FCFA. Please correct your entry.",
   "inValide_number_errors": "Please enter a valid number.",
   "newValue_amount_value_errors": "The Replacement Value must be at least 10,000,000 FCFA. It must also be greater than or equal to the Market Value.",
-  "new_value_compared_to_market_value__alidator_message": "The calculation cannot be made: the Replacement Cost must be greater than or equal to the Market Value."
+  "new_value_compared_to_market_value__alidator_message": "The calculation cannot be made: the Replacement Cost must be greater than or equal to the Market Value.",
+  "travel_destination_warning_message": "Travel destination is required"
 }

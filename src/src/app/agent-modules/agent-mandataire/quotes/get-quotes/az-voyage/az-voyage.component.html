@@ -19,7 +19,7 @@
         [stepControl]="quoteVoyageForms.get('vayageSubscriptionForms')!"
         label="{{ 'Sub_modl' | translate }}">
         <app-az-voyage-forms
-          [countries]="countries"
+          [filteredTravelDestinationOptions]="filteredTravelDestinationOptions"
           [customer]="customer"
           (aftersubmit)="aftersubmit($event)"
           [quoteVoyageForms]="quoteVoyageForms"></app-az-voyage-forms>

@@ -317,14 +317,14 @@ describe("AzVoyageFormsComponent", () => {
 
       it("should return undefined when eturn date is invalid but not touched or dirty", () => {
         const departureDateControl =
-          component.vayageSubscriptionForms.get("dateArrive");
+          component.vayageSubscriptionForms.get("returnDate");
 
         // Set the control as invalid but not touched or dirty
         departureDateControl?.setValue("");
         fixture.detectChanges();
 
         // Expect no error message
-        expect(component.dateArriveErrors).toBeUndefined();
+        expect(component.returnDateErrors).toBeUndefined();
       });
 
       it("should return undefined when  date of birth is valid", () => {

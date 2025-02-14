@@ -21,6 +21,7 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatButtonModule } from "@angular/material/button";
 import { MatSelectModule } from "@angular/material/select";
 import { MatIconModule } from "@angular/material/icon";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
 
 @NgModule({
   declarations: [
@@ -41,6 +42,7 @@ import { MatIconModule } from "@angular/material/icon";
     MatDatepickerModule,
     MatSelectModule,
     MatButtonModule,
+    MatAutocompleteModule,
     MatIconModule,
     GetquoteModule,
     TranslateModule.forRoot({
