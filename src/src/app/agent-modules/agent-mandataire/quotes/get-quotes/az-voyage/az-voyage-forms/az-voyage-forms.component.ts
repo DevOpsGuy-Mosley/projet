@@ -32,6 +32,7 @@ export class AzVoyageFormsComponent implements OnInit {
 
   vayageSubscriptionForms: FormGroup;
   minDate: Date = new Date();
+  currentDepartureDate: Date = new Date();
   isSubmitedLoading = false;
 
   constructor(
@@ -48,7 +49,7 @@ export class AzVoyageFormsComponent implements OnInit {
 
     this.vayageSubscriptionForms.patchValue({
       departureDate: this.minDate,
-      returnDate: this.minDate,
+      returnDate: this.currentDepartureDate,
       dateOfBirth: this.minDate,
     });
   }
@@ -74,8 +75,10 @@ export class AzVoyageFormsComponent implements OnInit {
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "return_date_warning_message";
-      } else {
-        return "minDate_warning_message";
+      } else if (field?.errors?.["dateInvalid"]) {
+        return "returnDate_dateInvalid_warning_message";
+      } else if (field?.errors?.["invalidDate"]) {
+        return "invalidDate_warning_message";
       }
     }
     return undefined;
@@ -83,6 +86,7 @@ export class AzVoyageFormsComponent implements OnInit {
 
   get dateOfBirthErrors() {
     const field = this.vayageSubscriptionForms.get("dateOfBirth");
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "departureDate_warning_message";
@@ -99,6 +103,13 @@ export class AzVoyageFormsComponent implements OnInit {
       return "travel_destination_warning_message";
     }
     return undefined;
+  }
+
+  onDepartureDatechange(selectedDate: Date) {
+    this.currentDepartureDate = selectedDate;
+    this.vayageSubscriptionForms.patchValue({
+      returnDate: this.currentDepartureDate,
+    });
   }
 
   onSubmitAzVoyageCalcQuote() {

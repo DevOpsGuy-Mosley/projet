@@ -10,6 +10,7 @@ import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-condit
 import { AzVoyageViewsComponent } from "./az-voyage-views/az-voyage-views.component";
 import { Observable } from "rxjs";
 import { handleCountriesAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
+import { CompareDateValidator } from "&app/@core/utils/forms-validations/compareDateValidator";
 
 @Component({
   selector: "app-az-voyage",
@@ -98,7 +99,10 @@ export class AzVoyageComponent implements OnInit {
 
       vayageSubscriptionForms: this.fb.group({
         departureDate: ["", Validators.required],
-        returnDate: ["", Validators.required],
+        returnDate: [
+          "",
+          [Validators.required, CompareDateValidator("departureDate")],
+        ],
         dateOfBirth: ["", Validators.required],
         travelDestination: ["", Validators.required],
       }),

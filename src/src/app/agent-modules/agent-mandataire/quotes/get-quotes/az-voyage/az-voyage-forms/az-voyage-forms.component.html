@@ -18,7 +18,8 @@
         autocomplete="off"
         [matDatepicker]="departuredate"
         [min]="minDate"
-        formControlName="departureDate" />
+        formControlName="departureDate"
+        (ngModelChange)="onDepartureDatechange($event)" />
       <mat-datepicker-toggle matSuffix [for]="departuredate">
       </mat-datepicker-toggle>
       <mat-datepicker #departuredate></mat-datepicker>
@@ -38,7 +39,7 @@
         (click)="returnDate.open()"
         autocomplete="off"
         [matDatepicker]="returnDate"
-        [min]="minDate"
+        [min]="currentDepartureDate"
         formControlName="returnDate" />
       <mat-datepicker-toggle matSuffix [for]="returnDate">
       </mat-datepicker-toggle>
