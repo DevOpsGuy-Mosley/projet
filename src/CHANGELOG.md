@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.31.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.15...v1.31.0) (2025-02-19)
+
+
+### Features
+
+* **quote-assur-voyage:** integartion quote assure voyage ([31fab89](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/31fab891bb3a96e47bf8d9bc0ce2d1590af40bf5))
+* **quote-subscription:** integration assur voyage subscrition ([343bd43](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/343bd43d89a0f786ac82bcaa7a48df2d02a28235))
+
+
+### Bug Fixes
+
+* **quotatio-assurance-voyage:** fixing assurance vayage anomalie ([ceb7427](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ceb7427540b978d35cf870536aefdb407ad877d3))
+
 ## [1.30.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.29.1...v1.30.0) (2025-02-14)
 
 ### Features
