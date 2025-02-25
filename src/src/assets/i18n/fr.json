@@ -1347,7 +1347,7 @@
   "invalid_otp_message": "Veuillez saisir le code OTP correct.",
   "quote-getquote-voyage": "AZ Assurance Voyage",
   "departure_date": "Date de depart",
-  "return_date": "Date de retourn",
+  "return_date": "Date de retour",
   "date_arrive": "Date d'arrivée",
   "Select_country": "Sélectionnez le pays",
   "travel_destination": "Destination du voyageur",
