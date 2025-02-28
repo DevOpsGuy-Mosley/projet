@@ -1,3 +1,39 @@
+.view-auto-quote-container {
+  .bodystyle {
+    .row {
+      .header {
+        font-weight: 700 !important;
+        font-size: 1.3em;
+        font-family: "AllianzNeo-Bold";
+        color: #017d8c;
+      }
+      .form-group {
+        .sub-title {
+          margin-top: 1em;
+          margin-bottom: 1em !important;
+          font-weight: 700 !important;
+          font-size: 1.2em;
+          font-family: "AllianzNeo-Light";
+          color: #017d8c;
+        }
+
+        .label-content {
+          margin-top: 1em;
+          font-weight: 600 !important;
+          font-size: 1em;
+          font-family: "AllianzNeo-Light";
+        }
+        .label-amount-content {
+          font-weight: 600 !important;
+          font-size: 24px;
+          font-family: "AllianzNeo-Light";
+          color: #417505;
+        }
+      }
+    }
+  }
+}
+
 .radio-option {
   margin-left: 2em;
   font-family: "AllianzNeo-Light";
@@ -50,14 +86,7 @@
   height: 33px !important;
   font-size: 12px;
 }
-.label {
-  margin-top: 1em;
-  margin-bottom: 1em;
-  font-weight: 700 !important;
-  font-size: 16px;
-  font-family: "AllianzNeo-Bold";
-  color: #000000;
-}
+
 .label1 {
   margin-top: 1em;
   font-weight: 600 !important;
@@ -70,10 +99,6 @@
   font-size: 24px;
   font-family: "AllianzNeo-Light";
   color: #417505;
-}
-.bodystyle {
-  padding-left: 1.5em;
-  padding-right: 1.5em;
 }
 
 ::ng-deep {
@@ -122,12 +147,4 @@
 
   font-family: "AllianzNeo-Bold";
   color: #017d8c;
-}
-
-.label-content {
-  margin-top: 1em;
-  font-weight: 600 !important;
-  font-size: 13px;
-  font-family: "AllianzNeo-Light";
-  color: #000000;
 }

@@ -1480,5 +1480,7 @@
   "empty_types_ssistance": "Aucune type assistance",
   "formula_pack_suprme_info": "L'assureur rembourse intégralement le montant du sinistre.",
   "formula_pack_suprme2_info": "C'est la part du sinistre qui est à la charge du client; l’assureur rembourse le sinistre après déduction de la franchise.",
-  "vanal_value_message_in_popup": "Nous ne pourrions donner suite à votre demande, nous vous invitons à vous rapprocher de votre Espace Service."
+  "vanal_value_message_in_popup": "Nous ne pourrions donner suite à votre demande, nous vous invitons à vous rapprocher de votre Espace Service.",
+  "quotation_customer_details": "Détails du client de la cotation",
+  "cotationNumber": "Numéro de cotation"
 }

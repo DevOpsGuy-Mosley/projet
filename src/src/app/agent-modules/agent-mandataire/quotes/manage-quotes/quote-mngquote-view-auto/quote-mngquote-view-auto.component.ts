@@ -7,6 +7,7 @@ import {
   ViewLifeQuotesReq,
   CustomerResp,
   CustomerReq,
+  CustomerDS,
 } from "&app/agent-modules/models";
 import {
   InputsMotor,
@@ -145,6 +146,8 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
       errorrMessage: "",
     },
   };
+  customerdetails: CustomerDS;
+  autoQuoteDetails: InputsMotor;
 
   constructor(
     private quoteservice: QuoteServiceService,
@@ -183,6 +186,7 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
           if (data.apistatus) {
             const { customerdetails } = data;
             this.customerResp = data;
+            this.customerdetails = this.customerResp.customerdetails;
             this.viewLifeQuotesReq = {
               agentcode: this.agentDetails.codedp ?? "",
               customerEmail: customerdetails.emailId ?? "",
@@ -204,8 +208,13 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
           this.viewAutoQuoteResp = data;
+
           if (this.viewAutoQuoteResp.apistatus) {
             this.inptsMotor = this.viewAutoQuoteResp.inputsMotor;
+            this.autoQuoteDetails = this.viewAutoQuoteResp.infoQuotationMotor
+              .cotationNumber
+              ? this.viewAutoQuoteResp.infoQuotationMotor
+              : this.viewAutoQuoteResp.inputsMotor;
             this.seniority = getSegnority(this.inptsMotor.seniority);
             this.typeClient = getTypeCustomer(this.inptsMotor.typeClient);
             if (this.viewAutoQuoteResp?.formulatype == 0) {
