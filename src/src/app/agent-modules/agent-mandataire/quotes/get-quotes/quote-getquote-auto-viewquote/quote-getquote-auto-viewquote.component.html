@@ -23,7 +23,7 @@
           {{ formulaValue.formula | translate }}
 
           <mat-icon
-            *ngIf="formulaValue.formula === 'PACK SUPREME'"
+            *ngIf="formulaValue.formula.includes('SUPREME SANS')"
             color="primary"
             matTooltip="{{ 'formula_pack_suprme_info' | translate }}"
             aria-label="Button that shows a red tooltip"
@@ -32,7 +32,7 @@
             >info
           </mat-icon>
           <mat-icon
-            *ngIf="formulaValue.formula === 'PACK SUPREME AVEC FRANCHISE'"
+            *ngIf="formulaValue.formula.includes('SUPREME AVEC ')"
             color="primary"
             matTooltip="{{ 'formula_pack_suprme2_info' | translate }}"
             aria-label="Button that shows a red tooltip"
