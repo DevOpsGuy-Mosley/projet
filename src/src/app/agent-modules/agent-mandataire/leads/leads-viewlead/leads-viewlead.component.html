@@ -1,524 +1,535 @@
-<form [formGroup]="leadUpdateForm" class="form-container p-4">
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <h5 class="header-leads">{{ "view_lead" | translate }}</h5>
-  </div>
+<mat-card class="edit-lead-container m-4">
+  <mat-card-content class="edit-lead-content">
+    <form
+      [formGroup]="leadUpdateForm"
+      class="form-container edit-lead-form-container p-4">
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <h5 class="header-leads header-content">
+          {{ "view_lead" | translate }}
+        </h5>
+      </div>
 
-  <!-- <div class="row m-0 flex-fill" style="background-color: transparent">
-    <h6 class="subheader">{{ "lead_dtls_view" | translate }}</h6>
-  </div> -->
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label> {{ "fst_name" | translate }} </mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="txtFirstName"
+            required />
+          <mat-error
+            *ngIf="
+              leadUpdateForm.get('txtFirstName')?.touched &&
+              leadUpdateForm.get('txtFirstName')?.errors
+            ">
+            {{ "form_firstname_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label> {{ "fst_name" | translate }} </mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="txtFirstName"
-        required />
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('txtFirstName')?.touched &&
-          leadUpdateForm.get('txtFirstName')?.errors
-        ">
-        {{ "form_firstname_warning" | translate }}
-      </mat-error>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label> {{ "lst_name" | translate }} </mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="txtLastName"
+            required />
+          <mat-error
+            *ngIf="
+              leadUpdateForm.get('txtLastName')?.touched &&
+              leadUpdateForm.get('txtLastName')?.errors
+            ">
+            {{ "form_lastname_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label> {{ "lst_name" | translate }} </mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="txtLastName"
-        required />
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('txtLastName')?.touched &&
-          leadUpdateForm.get('txtLastName')?.errors
-        ">
-        {{ "form_lastname_warning" | translate }}
-      </mat-error>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label> {{ "gender" | translate }} </mat-label>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="ddnGender"
+            required>
+            <mat-option class="list_style" value="Female">
+              {{ "female" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Male">
+              {{ "male" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="
+              leadUpdateForm.get('ddnGender')?.touched &&
+              leadUpdateForm.get('ddnGender')?.errors
+            ">
+            {{ "form_gender_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label> {{ "gender" | translate }} </mat-label>
-      <mat-select
-        class="list_style"
-        matNativeControl
-        formControlName="ddnGender"
-        required>
-        <mat-option class="list_style" value="Female">
-          {{ "female" | translate }}
-        </mat-option>
-        <mat-option class="list_style" value="Male">
-          {{ "male" | translate }}
-        </mat-option>
-      </mat-select>
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('ddnGender')?.touched &&
-          leadUpdateForm.get('ddnGender')?.errors
-        ">
-        {{ "form_gender_warning" | translate }}
-      </mat-error>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label class="color"> {{ "ph_no" | translate }} </mat-label>
+          <input
+            type="text"
+            class="color"
+            matInput
+            formControlName="txtPhoneNo"
+            maxlength="10"
+            minlength="10"
+            required />
+          <mat-error
+            *ngIf="
+              leadUpdateForm.get('txtPhoneNo')?.touched &&
+              leadUpdateForm.get('txtPhoneNo')?.errors
+            ">
+            {{ "phone_number_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label class="color"> {{ "ph_no" | translate }} </mat-label>
-      <input
-        type="text"
-        class="color"
-        matInput
-        formControlName="txtPhoneNo"
-        maxlength="10"
-        minlength="10"
-        required />
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('txtPhoneNo')?.touched &&
-          leadUpdateForm.get('txtPhoneNo')?.errors
-        ">
-        {{ "phone_number_warning" | translate }}
-      </mat-error>
-    </mat-form-field>
-  </div>
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label> {{ "mail" | translate }} </mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="email"
+            formControlName="txtmail"
+            required />
+          <mat-error *ngIf="emailErrors">
+            {{ emailErrors | translate }}
+          </mat-error>
+        </mat-form-field>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label> {{ "mail" | translate }} </mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="email"
-        formControlName="txtmail"
-        required />
-      <mat-error *ngIf="emailErrors"> {{ emailErrors | translate }} </mat-error>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "dob" | translate }} </mat-label>
+          <input
+            matInput
+            (click)="pickerdob.open()"
+            autocomplete="off"
+            [matDatepicker]="pickerdob"
+            formControlName="datedob"
+            [max]="validateDateOfBirthService.dateOfBirthMax()"
+            (ngModelChange)="
+              validateDateOfBirthService.handleAgeValidations(
+                $event,
+                leadUpdateForm,
+                'datedob'
+              )
+            "
+            required />
+          <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
+          <mat-datepicker-toggle matSuffix [for]="pickerdob">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdob></mat-datepicker>
+          <mat-error
+            *ngIf="
+              leadUpdateForm.get('datedob')?.touched &&
+              leadUpdateForm.get('datedob')?.errors
+            ">
+            {{ "birth_date_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label>{{ "dob" | translate }} </mat-label>
-      <input
-        matInput
-        (click)="pickerdob.open()"
-        autocomplete="off"
-        [matDatepicker]="pickerdob"
-        formControlName="datedob"
-        [max]="validateDateOfBirthService.dateOfBirthMax()"
-        (ngModelChange)="
-          validateDateOfBirthService.handleAgeValidations(
-            $event,
-            leadUpdateForm,
-            'datedob'
-          )
-        "
-        required />
-      <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
-      <mat-datepicker-toggle matSuffix [for]="pickerdob">
-      </mat-datepicker-toggle>
-      <mat-datepicker #pickerdob></mat-datepicker>
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('datedob')?.touched &&
-          leadUpdateForm.get('datedob')?.errors
-        ">
-        {{ "birth_date_warning" | translate }}
-      </mat-error>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "first_date_contact" | translate }} </mat-label>
+          <input
+            matInput
+            (click)="pickerdate2.open()"
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="pickerdate2"
+            formControlName="dateFirstContact"
+            required />
+          <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
+          <mat-datepicker-toggle matSuffix [for]="pickerdate2">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdate2></mat-datepicker>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label>{{ "first_date_contact" | translate }} </mat-label>
-      <input
-        matInput
-        (click)="pickerdate2.open()"
-        (keydown)="(false)"
-        autocomplete="off"
-        [matDatepicker]="pickerdate2"
-        formControlName="dateFirstContact"
-        required />
-      <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
-      <mat-datepicker-toggle matSuffix [for]="pickerdate2">
-      </mat-datepicker-toggle>
-      <mat-datepicker #pickerdate2></mat-datepicker>
+          <mat-error
+            *ngIf="
+              leadUpdateForm.get('dateFirstContact')?.touched &&
+              leadUpdateForm.get('dateFirstContact')?.errors
+            ">
+            {{ "form_date_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
 
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('dateFirstContact')?.touched &&
-          leadUpdateForm.get('dateFirstContact')?.errors
-        ">
-        {{ "form_date_warning" | translate }}
-      </mat-error>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label> {{ "last_date_contact" | translate }} </mat-label>
+          <input
+            matInput
+            (click)="pickerdate3.open()"
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="pickerdate3"
+            formControlName="dateLastRenewal"
+            required />
+          <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
+          <mat-datepicker-toggle matSuffix [for]="pickerdate3">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdate3></mat-datepicker>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label> {{ "last_date_contact" | translate }} </mat-label>
-      <input
-        matInput
-        (click)="pickerdate3.open()"
-        (keydown)="(false)"
-        autocomplete="off"
-        [matDatepicker]="pickerdate3"
-        formControlName="dateLastRenewal"
-        required />
-      <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
-      <mat-datepicker-toggle matSuffix [for]="pickerdate3">
-      </mat-datepicker-toggle>
-      <mat-datepicker #pickerdate3></mat-datepicker>
+          <mat-error
+            *ngIf="
+              leadUpdateForm.get('dateLastRenewal')?.touched &&
+              leadUpdateForm.get('dateLastRenewal')?.errors
+            ">
+            {{ "form_date_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
 
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('dateLastRenewal')?.touched &&
-          leadUpdateForm.get('dateLastRenewal')?.errors
-        ">
-        {{ "form_date_warning" | translate }}
-      </mat-error>
-    </mat-form-field>
-  </div>
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label> {{ "next_date_contact" | translate }} </mat-label>
+          <input
+            matInput
+            (click)="pickerdate4.open()"
+            [matDatepicker]="pickerdate4"
+            formControlName="dateNextContact"
+            required />
+          <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
+          <mat-datepicker-toggle matSuffix [for]="pickerdate4">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdate4></mat-datepicker>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill">
-      <mat-label> {{ "next_date_contact" | translate }} </mat-label>
-      <input
-        matInput
-        (click)="pickerdate4.open()"
-        [matDatepicker]="pickerdate4"
-        formControlName="dateNextContact"
-        required />
-      <mat-hint>{{ getDateFormatString(_locale) }}</mat-hint>
-      <mat-datepicker-toggle matSuffix [for]="pickerdate4">
-      </mat-datepicker-toggle>
-      <mat-datepicker #pickerdate4></mat-datepicker>
+          <mat-error
+            *ngIf="
+              leadUpdateForm.get('dateNextContact')?.touched &&
+              leadUpdateForm.get('dateNextContact')?.errors
+            ">
+            {{ "form_date_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
 
-      <mat-error
-        *ngIf="
-          leadUpdateForm.get('dateNextContact')?.touched &&
-          leadUpdateForm.get('dateNextContact')?.errors
-        ">
-        {{ "form_date_warning" | translate }}
-      </mat-error>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "profesion" | translate }} </mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="txtProfession" />
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "profesion" | translate }} </mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="txtProfession" />
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "company" | translate }} </mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="txtCompany" />
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "company" | translate }} </mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="txtCompany" />
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "maritalstatus" | translate }}</mat-label>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="ddnMaritalStatus">
+            <mat-option class="list_style" value="Single">
+              {{ "single" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Married">
+              {{ "married" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Divorced">
+              {{ "divorced" | translate }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "maritalstatus" | translate }}</mat-label>
-      <mat-select
-        class="list_style"
-        matNativeControl
-        formControlName="ddnMaritalStatus">
-        <mat-option class="list_style" value="Single">
-          {{ "single" | translate }}
-        </mat-option>
-        <mat-option class="list_style" value="Married">
-          {{ "married" | translate }}
-        </mat-option>
-        <mat-option class="list_style" value="Divorced">
-          {{ "divorced" | translate }}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
-  </div>
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "no_children" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="txtNoOfChildren" />
+        </mat-form-field>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "no_children" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="txtNoOfChildren" />
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "estmtd_monthbudgt" | translate }}</mat-label>
+          <input
+            matInput
+            appThousandsSeparator
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="txtMonthBudget" />
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "estmtd_monthbudgt" | translate }}</mat-label>
-      <input
-        matInput
-        appThousandsSeparator
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="txtMonthBudget" />
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "property" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="txtProperty" />
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "property" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="txtProperty" />
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "other_insurer" | translate }}</mat-label>
+          <mat-select
+            class="list_style"
+            #otherinsurer
+            matNativeControl
+            (ngModelChange)="otherInsurerSelection(otherinsurer.value)"
+            formControlName="txtOtherInsurer">
+            <mat-option class="list_style" value="Yes">
+              {{ "yes" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="No">
+              {{ "no" | translate }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "other_insurer" | translate }}</mat-label>
-      <mat-select
-        class="list_style"
-        #otherinsurer
-        matNativeControl
-        (ngModelChange)="otherInsurerSelection(otherinsurer.value)"
-        formControlName="txtOtherInsurer">
-        <mat-option class="list_style" value="Yes">
-          {{ "yes" | translate }}
-        </mat-option>
-        <mat-option class="list_style" value="No">
-          {{ "no" | translate }}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
-  </div>
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "pdt_intrstd" | translate }} 1</mat-label>
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "pdt_intrstd" | translate }} 1</mat-label>
+          <mat-select class="list_style" formControlName="ddnProduct1">
+            <mat-label style="margin-left: 1em; margin-top: 1em">
+              {{ "individual" | translate }}
+            </mat-label>
+            <mat-option *ngIf="productsList.length === 0">
+              {{ "No_products_available" | translate }}
+            </mat-option>
+            <mat-option
+              class="list_style"
+              *ngFor="let product of productsList; trackBy: productListTrackBy"
+              [value]="product.productName"
+              >{{ product.productName }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
 
-      <mat-select class="list_style" formControlName="ddnProduct1">
-        <mat-label style="margin-left: 1em; margin-top: 1em">
-          {{ "individual" | translate }}
-        </mat-label>
-        <mat-option *ngIf="productsList.length === 0">
-          {{ "No_products_available" | translate }}
-        </mat-option>
-        <mat-option
-          class="list_style"
-          *ngFor="let product of productsList; trackBy: productListTrackBy"
-          [value]="product.productName"
-          >{{ product.productName }}</mat-option
-        >
-      </mat-select>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "pdt_intrstd" | translate }} 2</mat-label>
+          <mat-select class="list_style" formControlName="ddnProduct2">
+            <mat-label style="margin-left: 1em; margin-top: 1em">
+              {{ "individual" | translate }}
+            </mat-label>
+            <mat-option *ngIf="productsList.length === 0">
+              {{ "No_products_available" | translate }}
+            </mat-option>
+            <mat-option
+              class="list_style"
+              *ngFor="let product of productsList; trackBy: productListTrackBy"
+              [value]="product.productName"
+              >{{ product.productName }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "pdt_intrstd" | translate }} 2</mat-label>
-      <mat-select class="list_style" formControlName="ddnProduct2">
-        <mat-label style="margin-left: 1em; margin-top: 1em">
-          {{ "individual" | translate }}
-        </mat-label>
-        <mat-option *ngIf="productsList.length === 0">
-          {{ "No_products_available" | translate }}
-        </mat-option>
-        <mat-option
-          class="list_style"
-          *ngFor="let product of productsList; trackBy: productListTrackBy"
-          [value]="product.productName"
-          >{{ product.productName }}</mat-option
-        >
-      </mat-select>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "pdt_intrstd" | translate }} 3</mat-label>
+          <mat-select class="list_style" formControlName="ddnProduct3">
+            <mat-label style="margin-left: 1em; margin-top: 1em">
+              {{ "individual" | translate }}</mat-label
+            >
+            <mat-option *ngIf="productsList.length === 0">
+              {{ "No_products_available" | translate }}
+            </mat-option>
+            <mat-option
+              class="list_style"
+              *ngFor="let product of productsList; trackBy: productListTrackBy"
+              [value]="product.productName"
+              >{{ product.productName }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "pdt_intrstd" | translate }} 3</mat-label>
-      <mat-select class="list_style" formControlName="ddnProduct3">
-        <mat-label style="margin-left: 1em; margin-top: 1em">
-          {{ "individual" | translate }}</mat-label
-        >
-        <mat-option *ngIf="productsList.length === 0">
-          {{ "No_products_available" | translate }}
-        </mat-option>
-        <mat-option
-          class="list_style"
-          *ngFor="let product of productsList; trackBy: productListTrackBy"
-          [value]="product.productName"
-          >{{ product.productName }}</mat-option
-        >
-      </mat-select>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "status" | translate }}</mat-label>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="ddnStatus">
+            <mat-option
+              class="list_style"
+              *ngFor="let status of leadsStatus; trackBy: handleStatusTrackBy"
+              [value]="status.value"
+              >{{ status.label | translate }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "status" | translate }}</mat-label>
-      <mat-select
-        class="list_style"
-        matNativeControl
-        formControlName="ddnStatus">
-        <mat-option
-          class="list_style"
-          *ngFor="let status of leadsStatus; trackBy: handleStatusTrackBy"
-          [value]="status.value"
-          >{{ status.label | translate }}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
-  </div>
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+          *ngIf="this.otherinsurerselection === 'Yes'">
+          <mat-label>{{ "next_renewal" | translate }}</mat-label>
+          <input
+            matInput
+            (click)="pickerdate1.open()"
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="pickerdate1"
+            formControlName="dateNextRenewal" />
 
-  <div class="row m-0 flex-fill" style="background-color: transparent">
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-      *ngIf="this.otherinsurerselection === 'Yes'">
-      <mat-label>{{ "next_renewal" | translate }}</mat-label>
-      <input
-        matInput
-        (click)="pickerdate1.open()"
-        (keydown)="(false)"
-        autocomplete="off"
-        [matDatepicker]="pickerdate1"
-        formControlName="dateNextRenewal" />
+          <mat-datepicker-toggle matSuffix [for]="pickerdate1">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdate1></mat-datepicker>
+        </mat-form-field>
 
-      <mat-datepicker-toggle matSuffix [for]="pickerdate1">
-      </mat-datepicker-toggle>
-      <mat-datepicker #pickerdate1></mat-datepicker>
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "time_contact" | translate }}</mat-label>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "time_contact" | translate }}</mat-label>
+          <input
+            matInput
+            type="time"
+            #time
+            id="session-time"
+            formControlName="timeContact" />
+        </mat-form-field>
 
-      <input
-        matInput
-        type="time"
-        #time
-        id="session-time"
-        formControlName="timeContact" />
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+          *ngIf="this.otherinsurerselection === 'Yes'">
+          <mat-label>{{ "name_other_insr" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="txt"
+            formControlName="txtNameOtherInsurer" />
+        </mat-form-field>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-      *ngIf="this.otherinsurerselection === 'Yes'">
-      <mat-label>{{ "name_other_insr" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="txt"
-        formControlName="txtNameOtherInsurer" />
-    </mat-form-field>
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired"
+          *ngIf="this.otherinsurerselection === 'Yes'">
+          <mat-label>{{ "pdt_other_insr" | translate }}</mat-label>
+          <mat-select
+            class="list_style"
+            formControlName="ddnProductOtherInsurer">
+            <mat-label style="margin-left: 1em; margin-top: 1em">
+              {{ "individual" | translate }}
+            </mat-label>
+            <mat-option
+              class="list_style"
+              *ngFor="
+                let otherProduct of productsList;
+                trackBy: productListTrackBy
+              "
+              [value]="otherProduct.productName"
+              >{{ otherProduct.productName }}</mat-option
+            >
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field
+          class="col-lg-5"
+          appearance="fill"
+          [hideRequiredMarker]="hideRequired">
+          <mat-label>{{ "coments" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="txtComent" />
+        </mat-form-field>
+      </div>
 
-    <mat-form-field
-      class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired"
-      *ngIf="this.otherinsurerselection === 'Yes'">
-      <mat-label>{{ "pdt_other_insr" | translate }}</mat-label>
-      <mat-select class="list_style" formControlName="ddnProductOtherInsurer">
-        <mat-label style="margin-left: 1em; margin-top: 1em">
-          {{ "individual" | translate }}
-        </mat-label>
-        <mat-option
-          class="list_style"
-          *ngFor="let otherProduct of productsList; trackBy: productListTrackBy"
-          [value]="otherProduct.productName"
-          >{{ otherProduct.productName }}</mat-option
-        >
-      </mat-select>
-    </mat-form-field>
-    <mat-form-field
-      class="col-lg-5"
-      appearance="fill"
-      [hideRequiredMarker]="hideRequired">
-      <mat-label>{{ "coments" | translate }}</mat-label>
-      <input
-        matInput
-        placeholder="{{ 'type_here' | translate }}"
-        type="text"
-        formControlName="txtComent" />
-    </mat-form-field>
-  </div>
+      <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
+        <button
+          mat-stroked-button
+          color="primary"
+          class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-2"
+          type="reset"
+          [disabled]="isSubmitedQuoteCreationLoading || isSubmitedLoading"
+          (click)="cancel()">
+          {{ "cancel" | translate }}
+        </button>
+        <button
+          mat-flat-button
+          color="primary"
+          class="col-sm-12 col-md-3 col-lg-2"
+          [class.spinner]="isSubmitedQuoteCreationLoading"
+          (click)="handleCreateQuote()"
+          [disabled]="
+            leadUpdateForm.invalid ||
+            isSubmitedQuoteCreationLoading ||
+            isSubmitedLoading
+          ">
+          {{ "create_quot" | translate }}
+        </button>
 
-  <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
-    <button
-      mat-stroked-button
-      color="primary"
-      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-2"
-      type="reset"
-      [disabled]="isSubmitedQuoteCreationLoading || isSubmitedLoading"
-      (click)="cancel()">
-      {{ "cancel" | translate }}
-    </button>
-    <button
-      mat-flat-button
-      color="primary"
-      class="col-sm-12 col-md-3 col-lg-2"
-      [class.spinner]="isSubmitedQuoteCreationLoading"
-      (click)="handleCreateQuote()"
-      [disabled]="
-        leadUpdateForm.invalid ||
-        isSubmitedQuoteCreationLoading ||
-        isSubmitedLoading
-      ">
-      {{ "create_quot" | translate }}
-    </button>
-
-    <button
-      mat-flat-button
-      color="primary"
-      class="col-sm-12 col-md-3 col-lg-2"
-      [disabled]="
-        leadUpdateForm.invalid ||
-        isSubmitedQuoteCreationLoading ||
-        isSubmitedLoading
-      "
-      (click)="handleUpdateLead()">
-      {{ "update" | translate }}
-    </button>
-  </div>
-</form>
+        <button
+          mat-flat-button
+          color="primary"
+          class="col-sm-12 col-md-3 col-lg-2"
+          [disabled]="
+            leadUpdateForm.invalid ||
+            isSubmitedQuoteCreationLoading ||
+            isSubmitedLoading
+          "
+          (click)="handleUpdateLead()">
+          {{ "update" | translate }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

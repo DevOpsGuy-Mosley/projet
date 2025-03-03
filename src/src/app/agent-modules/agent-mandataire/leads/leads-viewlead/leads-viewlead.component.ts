@@ -20,7 +20,7 @@ import {
 } from "&app/agent-modules/models/LeadsDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
-import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
+import { PATH_LEAD, PATH_QUOTES, TranslationService } from "&app/@core/utils";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { Subject, takeUntil } from "rxjs";
@@ -28,7 +28,7 @@ import { CountryModel } from "&app/agent-modules/models/country.model";
 import { customerStatus } from "&app/@core/utils/status";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CustomerShareService } from "&app/@shares";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { filterProducts } from "&app/@core/utils/filter-products";
 import {
   dateFormatSlashTodash,
@@ -84,7 +84,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   leadsList: LeadsModels[] = [];
   leadsAllnewList: LeadsModels[] = [];
 
-  idlead: string;
+  leadId: string;
   hideRequired = true;
   otherinsurerselection: string;
   isSubmitedLoading = false;
@@ -117,6 +117,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
     private router: Router,
+    private route: ActivatedRoute,
   ) {
     this.handleLeadUpdateForm();
     this.dateAdapter.setLocale("en-GB");
@@ -124,7 +125,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.translationService.handleTranslation();
-    this.idlead = this.leadsservice.getLeadID();
+    this.leadId = this.route?.snapshot?.paramMap?.get("leadId") ?? "";
     this.getAllLeadResp = this.leadsservice.getAllLeadsData();
     this.leadsList = this.getAllLeadResp?.leadDetailslist;
     this.leadsAllnewList = this.leadsList;
@@ -134,6 +135,10 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.getProducts();
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
+
+    if (!this.leadsList) {
+      this.router.navigate([PATH_LEAD.list]);
+    }
   }
 
   getProducts() {
@@ -162,7 +167,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
 
   handleInitialFormData() {
     this.leadsAllnewList?.forEach((element) => {
-      if (element.leadID === this.idlead) {
+      if (element.leadID === this.leadId) {
         const datetime = dateFormatSlashTodash(
           element.dateforContact,
           this.datepipe,
@@ -238,10 +243,10 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
       gender: this.leadUpdateForm.value.ddnGender,
     };
 
-    this.leadsservice.setLeadID(this.idlead);
+    this.leadsservice.setLeadID(this.leadId);
     this.leadsservice.setphoneno(this.leadUpdateForm.value.txtPhoneNo);
     this.leadsservice.setemail(this.leadUpdateForm.value.txtmail);
-    this.leadSendOtpInfoReq.leadID = this.idlead;
+    this.leadSendOtpInfoReq.leadID = this.leadId;
     this.leadSendOtpInfoReq.phoneNumber = this.leadUpdateForm.value.txtPhoneNo;
 
     this.customerShareService.setCustomer(customerData);
@@ -319,7 +324,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
         this.addleadResp = data;
         this.isSubmitedLoading = false;
         if (this.addleadResp.apistatus) {
-          this.dialogRef.close(true);
+          this.cancel();
         }
       },
       error: () => {
@@ -329,7 +334,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
   }
 
   cancel() {
-    this.dialogRef.close(false);
+    this.router.navigate([PATH_LEAD.list]);
   }
 
   get emailErrors() {

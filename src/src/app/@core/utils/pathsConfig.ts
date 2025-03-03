@@ -35,6 +35,10 @@ export const PATH_ANGENT_MODUELES = {
 
 export const PATH_LEAD = {
   root: path(ROOTS_MANDATAIRE, "/Leads"),
+  list: path(ROOTS_MANDATAIRE, "/Leads/List"),
+  addLead: path(ROOTS_MANDATAIRE, "/Leads/AddLead"),
+  editLead: (leadId: string) =>
+    path(ROOTS_MANDATAIRE, `/Leads/EditLead/${leadId}`),
 };
 
 export const PATH_PRODUCT = {

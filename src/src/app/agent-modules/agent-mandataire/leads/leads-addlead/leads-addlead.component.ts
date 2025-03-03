@@ -17,6 +17,8 @@ import { AddleadInfo, AddleadResp } from "&app/agent-modules/models";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.service";
 import { MatDialogRef } from "@angular/material/dialog";
+import { PATH_LEAD } from "&app/@core/utils";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-leads-addlead",
@@ -82,6 +84,7 @@ export class LeadsAddleadComponent implements OnInit {
     private emailValidatorsService: EmailValidatorsService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    private router: Router,
   ) {
     this.handleLeadAddForm();
     this.dateAdapter.setLocale("en-GB");
@@ -112,7 +115,7 @@ export class LeadsAddleadComponent implements OnInit {
   }
 
   onCancel() {
-    this.dialogRef.close(false);
+    this.router.navigate([PATH_LEAD.list]);
   }
 
   trackMaritalStatus(index: number) {
@@ -195,7 +198,7 @@ export class LeadsAddleadComponent implements OnInit {
         this.isSubmitedLoading = false;
         if (this.addleadResp.apistatus) {
           this.leadsservice.setLeadsData(this.addleadResp);
-          this.dialogRef.close(true);
+          this.onCancel();
         }
       },
       error: (error: { errorrMessage: string; status: number }) => {

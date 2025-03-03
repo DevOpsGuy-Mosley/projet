@@ -83,7 +83,6 @@ export class LeadsUploadleadComponent implements OnInit {
     }
   }
   btnUploadLead() {
-    // this.addleadUploadcsvInfo.agentCode = this.agentDtls.codedp;
     this.leadsservice.UploadLeads(this.addleadUploadcsvInfo).subscribe({
       next: (data: AddleadUploadcsvResp) => {
         this.addleadUploadcsvResp = data;
@@ -92,7 +91,6 @@ export class LeadsUploadleadComponent implements OnInit {
         this.dialogRef.close(LeadsUploadleadComponent);
       },
       error: () => {
-        // this.ErrorMessage('error', 'Error', 'Upload Failed');
         this.dialog.open(LeadsUploadleadFailurepopupComponent);
         this.dialogRef.close(LeadsUploadleadComponent);
       },

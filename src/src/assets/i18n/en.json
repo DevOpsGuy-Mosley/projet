@@ -1490,5 +1490,7 @@
   "formula_pack_suprme2_info": "The insurer reimburses the claim after deducting the deductible.",
   "vanal_value_message_in_popup": "We are unable to process your request. Please contact your Service Center.",
   "quotation_customer_details": "Quotation customer details",
-  "cotationNumber": "Quotation number"
+  "cotationNumber": "Quotation number",
+  "List": "List",
+  "AddLead": "Add Lead"
 }

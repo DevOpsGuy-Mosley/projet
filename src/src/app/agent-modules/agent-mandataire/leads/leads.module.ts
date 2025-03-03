@@ -29,9 +29,11 @@ import {
 } from "@angular/material/checkbox";
 import { MatTableModule } from "@angular/material/table";
 import { SharedModule } from "../../../@shares/share.module";
-import { MatDialogModule } from "@angular/material/dialog";
+import { MatDialogModule, MatDialogRef } from "@angular/material/dialog";
 import { MatButtonModule } from "@angular/material/button";
-
+import { LeadsListComponent } from "./leads-list/leads-list.component";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { MatCardModule } from "@angular/material/card";
 @NgModule({
   declarations: [
     LeadsComponent,
@@ -43,6 +45,7 @@ import { MatButtonModule } from "@angular/material/button";
     LeadsOtpPopupComponent,
     LeadsOtpSuccesspopupComponent,
     LeadsOtpFailurepopupComponent,
+    LeadsListComponent,
   ],
 
   imports: [
@@ -59,6 +62,7 @@ import { MatButtonModule } from "@angular/material/button";
     MatTableModule,
     MatDialogModule,
     MatButtonModule,
+    MatCardModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -71,12 +75,17 @@ import { MatButtonModule } from "@angular/material/button";
   providers: [
     TranslationService,
     UserService,
+    DialogService,
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
     {
       provide: MAT_CHECKBOX_DEFAULT_OPTIONS,
       useValue: {
         clickAction: "check",
       } as MatCheckboxDefaultOptions,
+    },
+    {
+      provide: MatDialogRef,
+      useValue: {},
     },
   ],
 })
