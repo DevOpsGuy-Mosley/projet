@@ -1,9 +1,7 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import {
-  dateFormatSlashTodash,
-  getDateFormatString,
-} from "&app/@core/utils/format-date";
+import { PATH_CUSTOMER_ZONE } from "&app/@core/utils";
+import { getDateFormatString } from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
 import { Customer, CustomerDTO } from "&app/agent-modules/models";
 import { CountryModel } from "&app/agent-modules/models/country.model";
@@ -22,16 +20,16 @@ import {
 } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { Router } from "@angular/router";
 
 import { Subject, takeUntil } from "rxjs";
 
 @Component({
-  selector: "app-cstmzone-customerdtls-addcust",
-  templateUrl: "./cstmzone-customerdtls-addcust.component.html",
-  styleUrls: ["./cstmzone-customerdtls-addcust.component.scss"],
+  selector: "app-cstmzone-customerd-add",
+  templateUrl: "./app-cstmzone-customerd-add.component.html",
+  styleUrls: ["./app-cstmzone-customerd-add.component.scss"],
 })
-export class CstmzoneCustomerdtlsAddcustComponent
+export class CustomerZoneCustomerAddComponent
   implements AfterViewInit, OnDestroy
 {
   hideRequired = "true";
@@ -49,20 +47,20 @@ export class CstmzoneCustomerdtlsAddcustComponent
 
   getDateFormatString = getDateFormatString;
 
+  customer: Customer;
+
   constructor(
     private datepipe: DatePipe,
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<unknown>,
     private userService: UserService,
     private productsService: ProductsService,
     private countriesService: CountriesService,
     private customerService: CustomerServiceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    @Inject(MAT_DIALOG_DATA)
-    public customerData: { component: unknown; data: Customer },
     private emailValidatorsService: EmailValidatorsService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    private router: Router,
   ) {
     this.handleForm();
   }
@@ -77,49 +75,8 @@ export class CstmzoneCustomerdtlsAddcustComponent
       agentCode: this.currentUser.codedp,
     });
 
-    if (this.customerData?.data?.idDiapazon) {
-      this.labelButton = "btn_validate";
-      this.handleInitialeValue();
-    }
-
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
-  }
-
-  handleInitialeValue() {
-    const formatToStandartDateValue = dateFormatSlashTodash(
-      this.customerData?.data.birthdate,
-      this.datepipe,
-    );
-
-    const matrimonialstatus =
-      this.customerData.data.matrimonialstatus === "Célibataire"
-        ? "Single"
-        : this.customerData.data.matrimonialstatus === "Marié(e)"
-          ? "Married"
-          : this.customerData.data.matrimonialstatus === "Divorcé(e)"
-            ? "Divorced"
-            : this.customerData.data.matrimonialstatus;
-
-    this.newCustomerForm.patchValue({
-      firstname: this.customerData?.data.firstname ?? "",
-      lastname: this.customerData?.data.lastname ?? "",
-      birthdate: formatToStandartDateValue ?? "",
-      birthplace: this.customerData?.data.birthplace ?? "",
-      phone: this.customerData?.data.phone ?? "",
-      email: this.customerData?.data.email ?? "",
-      matrimonialstatus: matrimonialstatus ?? "",
-      idCardType: this.customerData?.data.idCardType ?? "",
-      idNumber: this.customerData?.data.idNumber ?? "",
-      gender: this.customerData?.data.gender ?? "",
-      agentCode: this.currentUser.codedp,
-      address: this.customerData?.data.address ?? "",
-      postalAddress: this.customerData?.data.postalAddress ?? "",
-      accountNumber: this.customerData?.data.accountNumber ?? "",
-      profession: this.customerData?.data.profession ?? "",
-      employer: this.customerData?.data.employer ?? "",
-      rib: this.customerData?.data.rib ?? "",
-    });
   }
 
   getProducts() {
@@ -156,7 +113,7 @@ export class CstmzoneCustomerdtlsAddcustComponent
   productsTrackBy: TrackByFunction<string> = (_, product) => product;
 
   onCancel() {
-    this.dialogRef.close(false);
+    this.router.navigate([PATH_CUSTOMER_ZONE.list]);
   }
 
   handleSubmitForm() {
@@ -174,7 +131,7 @@ export class CstmzoneCustomerdtlsAddcustComponent
     this.customerService.postCustomer(formValue).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
-        this.dialogRef.close(true);
+        this.onCancel();
       },
       error: () => {
         this.isSubmitedLoading = false;

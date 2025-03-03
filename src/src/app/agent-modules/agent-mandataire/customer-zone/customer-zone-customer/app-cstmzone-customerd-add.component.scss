@@ -1,0 +1,22 @@
+.add-customer-container {
+  border-radius: 10px;
+  .add-customer-content {
+    border-radius: 5px;
+    .add-customer-form-container {
+      .row {
+        .mat-form-field {
+          background-color: transparent;
+          font-family: "AllianzNeo-Light", sans-serif;
+          font-weight: 700;
+          margin-top: 0.5em;
+          font-size: 13px;
+          .list_style {
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,9 +9,9 @@ import { CstmzoneCstmqueriesCrtqueryComponent } from "./cstmzone-cstmqueries-crt
 import { CstmzoneCstmqueriesViewComponent } from "./cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component";
 import { CstmzoneCstmqueriesVieweditComponent } from "./cstmzone-cstmqueries-viewedit/cstmzone-cstmqueries-viewedit.component";
 import { CstmzoneCstmqueriesComponent } from "./cstmzone-cstmqueries/cstmzone-cstmqueries.component";
-import { CstmzoneCustomerdtlsAddcustComponent } from "./cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
-import { CstmzoneCustomerdtlsComponent } from "./cstmzone-customerdtls/cstmzone-customerdtls.component";
-import { CstmzoneCustomerdtlsViewpopupComponent } from "./cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
+import { CustomerZoneCustomerAddComponent } from "./customer-zone-customer/app-cstmzone-customerd-add.component";
+import { CustomerzoneCustomerComponent } from "./cstmzone-customerdtls/customozone-customer.component";
+import { CustomerzoneCustomerEditComponent } from "./customozone-customer-edit/cstmzone-customer-edit.component";
 import { CustomMaterialModule } from "&app/@shares/modules/custom-material-ui.module";
 import { HttpClient, HttpClientModule } from "@angular/common/http";
 import { ReactiveFormsModule } from "@angular/forms";
@@ -26,11 +26,12 @@ import { MAT_DATE_LOCALE } from "@angular/material/core";
 import { SharedModule } from "&app/@shares/share.module";
 import { MatTableModule } from "@angular/material/table";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
-import { MatDialogModule } from "@angular/material/dialog";
+import { MatDialogModule, MatDialogRef } from "@angular/material/dialog";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @NgModule({
   declarations: [
-    CstmzoneCustomerdtlsComponent,
+    CustomerzoneCustomerComponent,
     CstmzoneCstmqueriesComponent,
     CstmzoneCstmchngreqComponent,
     CstmzoneCstmqueriesCrtqueryComponent,
@@ -38,9 +39,9 @@ import { MatDialogModule } from "@angular/material/dialog";
 
     CstmzoneCstmpayatagentOtpComponent,
     CstmzoneCstmpayatagentSuccessmsgComponent,
-    CstmzoneCustomerdtlsAddcustComponent,
+    CustomerZoneCustomerAddComponent,
     CstmzoneCstmqueriesViewComponent,
-    CstmzoneCustomerdtlsViewpopupComponent,
+    CustomerzoneCustomerEditComponent,
     CustomerZoneComponent,
     CustomerTransferComponent,
   ],
@@ -68,7 +69,12 @@ import { MatDialogModule } from "@angular/material/dialog";
   providers: [
     TranslationService,
     ValidateDateOfBirthService,
+    DialogService,
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
+    {
+      provide: MatDialogRef,
+      useValue: {},
+    },
   ],
 })
 export class CustomerZoneModule {}

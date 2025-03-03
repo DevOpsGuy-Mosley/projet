@@ -2,8 +2,10 @@ import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { CstmzoneCstmchngreqComponent } from "./cstmzone-cstmchngreq/cstmzone-cstmchngreq.component";
 import { CstmzoneCstmqueriesComponent } from "./cstmzone-cstmqueries/cstmzone-cstmqueries.component";
-import { CstmzoneCustomerdtlsComponent } from "./cstmzone-customerdtls/cstmzone-customerdtls.component";
+import { CustomerzoneCustomerComponent } from "./cstmzone-customerdtls/customozone-customer.component";
 import { CustomerZoneComponent } from "./customer-zone.component";
+import { CustomerZoneCustomerAddComponent } from "./customer-zone-customer/app-cstmzone-customerd-add.component";
+import { CustomerzoneCustomerEditComponent } from "./customozone-customer-edit/cstmzone-customer-edit.component";
 
 const routes: Routes = [
   {
@@ -17,7 +19,15 @@ const routes: Routes = [
       },
       {
         path: "Customer",
-        component: CstmzoneCustomerdtlsComponent,
+        component: CustomerzoneCustomerComponent,
+      },
+      {
+        path: "EditCustomer",
+        component: CustomerZoneCustomerAddComponent,
+      },
+      {
+        path: "EditCustomer/:idDiapazon",
+        component: CustomerzoneCustomerEditComponent,
       },
       {
         path: "Queries",

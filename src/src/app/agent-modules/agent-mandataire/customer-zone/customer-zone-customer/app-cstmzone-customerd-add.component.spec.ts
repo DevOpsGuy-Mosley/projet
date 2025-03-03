@@ -5,7 +5,7 @@ import {
   tick,
 } from "@angular/core/testing";
 
-import { CstmzoneCustomerdtlsAddcustComponent } from "./cstmzone-customerdtls-addcust.component";
+import { CustomerZoneCustomerAddComponent } from "./app-cstmzone-customerd-add.component";
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { CountriesService } from "&app/agent-modules/services/countries.service";
@@ -43,9 +43,9 @@ export const MY_DATE_FORMATS = {
   },
 };
 
-describe("CstmzoneCustomerdtlsAddcustComponent", () => {
-  let component: CstmzoneCustomerdtlsAddcustComponent;
-  let fixture: ComponentFixture<CstmzoneCustomerdtlsAddcustComponent>;
+describe("CustomerZoneCustomerAddComponent", () => {
+  let component: CustomerZoneCustomerAddComponent;
+  let fixture: ComponentFixture<CustomerZoneCustomerAddComponent>;
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
   let debugFormElement: DebugElement;
   let element: HTMLElement;
@@ -66,7 +66,7 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
     const dialogRefSpy = jasmine.createSpyObj("MatDialogRef", ["close"]);
 
     await TestBed.configureTestingModule({
-      declarations: [CstmzoneCustomerdtlsAddcustComponent],
+      declarations: [CustomerZoneCustomerAddComponent],
       providers: [
         DatePipe,
         UserService,
@@ -101,7 +101,7 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CstmzoneCustomerdtlsAddcustComponent);
+    fixture = TestBed.createComponent(CustomerZoneCustomerAddComponent);
     component = fixture.componentInstance;
     debugFormElement = fixture.debugElement.query(By.css("form"));
     element = debugFormElement.nativeElement;
@@ -110,7 +110,6 @@ describe("CstmzoneCustomerdtlsAddcustComponent", () => {
       CustomerServiceService,
     ) as jasmine.SpyObj<CustomerServiceService>;
     datePipe = TestBed.inject(DatePipe) as jasmine.SpyObj<DatePipe>;
-    // dialogRef = TestBed.inject(MatDialogRef) as jasmine.SpyObj<MatDialogRef>;
     spyOn(component, "handleCreateCustomer");
     fixture.detectChanges();
   });

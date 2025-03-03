@@ -1,6 +1,6 @@
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { TranslationService } from "&app/@core/utils";
+import { PATH_CUSTOMER_ZONE, TranslationService } from "&app/@core/utils";
 import { getDateFormatString } from "&app/@core/utils/format-date";
 import { UserModule } from "&app/@shares";
 import {
@@ -8,25 +8,22 @@ import {
   CustomerDetailsByIdDiapazonResp,
   CustomerUpdateDTO,
 } from "&app/agent-modules/models";
-import {
-  Customer,
-  CustomerDetails,
-} from "&app/agent-modules/models/AgentPoliciesDS";
+import { CustomerDetails } from "&app/agent-modules/models/AgentPoliciesDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
+import { ActivatedRoute, Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 
 @Component({
   selector: "app-cstmzone-customerdtls-viewpopup",
-  templateUrl: "./cstmzone-customerdtls-viewpopup.component.html",
-  styleUrls: ["./cstmzone-customerdtls-viewpopup.component.scss"],
+  templateUrl: "./cstmzone-customer-edit.component.html",
+  styleUrls: ["./cstmzone-customer-edit.component.scss"],
   providers: [MessageService],
 })
-export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
+export class CustomerzoneCustomerEditComponent implements OnInit {
   hideRequired = true;
   customerlist: CustomerDetails[] = [];
   idDiapazon = "";
@@ -44,27 +41,31 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   getDateFormatString = getDateFormatString;
 
   customerDetailsByIdDiapazonData: CustomerDetailsByIdDiapazonData;
+  customerId: string;
+  customerReq = { customerId: 0 };
+  customerDetails: CustomerDetails;
 
   constructor(
     private CustomerService: CustomerServiceService,
     private formBuilder: FormBuilder,
-    public dialogRef: MatDialogRef<unknown>,
     public datepipe: DatePipe,
     private userService: UserService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private messageService: MessageService,
     private translationService: TranslationService,
-    @Inject(MAT_DIALOG_DATA)
-    public customerData: { component: unknown; data: Customer },
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {
     this.handleViewCustomerForm();
   }
 
   ngOnInit() {
+    this.idDiapazon = this.route.snapshot.paramMap.get("idDiapazon");
+    this.customerReq.customerId = Number(this.idDiapazon);
     this.getCustomerDetailsByIdDiapazon();
-    this.idDiapazon = this.CustomerService.getId();
+
     this.customerlist = this.CustomerService.getCustomerList();
     this.currentUser = this.userService.getUserInfos();
 
@@ -73,13 +74,12 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
   }
 
   getCustomerDetailsByIdDiapazon() {
-    const idDiapazon = { diapazonId: this.customerData?.data?.idDiapazon };
-    this.CustomerService.getCustomerDetailsByIdDiapazon(idDiapazon).subscribe(
-      (customerByIdDiapazon: CustomerDetailsByIdDiapazonResp) => {
-        this.customerDetailsByIdDiapazonData = customerByIdDiapazon.data;
-        this.handleInitialeValue();
-      },
-    );
+    this.CustomerService.getCustomerDetailsByIdDiapazon({
+      diapazonId: this.idDiapazon,
+    }).subscribe((customerByIdDiapazon: CustomerDetailsByIdDiapazonResp) => {
+      this.customerDetailsByIdDiapazonData = customerByIdDiapazon.data;
+      this.handleInitialeValue();
+    });
   }
 
   handleInitialeValue() {
@@ -104,19 +104,19 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
       idNumber: this.customerDetailsByIdDiapazonData?.idNumber ?? "",
       gender: this.customerDetailsByIdDiapazonData?.gender ?? "",
       agentCode: this.currentUser?.codedp,
-      address: this.customerData?.data?.address ?? "",
-      postalAddress: this.customerData?.data?.postalAddress ?? "",
+      address: "",
+      postalAddress: "",
       accountNumber: this.customerDetailsByIdDiapazonData?.accountNumber ?? "",
-      profession: this.customerData?.data?.profession ?? "",
-      employer: this.customerData?.data?.employer ?? "",
-      rib: this.customerData?.data?.rib ?? "",
+      profession: "",
+      employer: "",
+      rib: "",
       diapazonId: this.customerDetailsByIdDiapazonData?.idDiapazon,
       idDiapazon: this.customerDetailsByIdDiapazonData?.idDiapazon,
     });
   }
 
   onCancel() {
-    this.dialogRef.close(false);
+    this.router.navigate([PATH_CUSTOMER_ZONE.list]);
   }
 
   handleSubmit() {
@@ -132,14 +132,14 @@ export class CstmzoneCustomerdtlsViewpopupComponent implements OnInit {
         : newCustomerValue.accountNumber;
 
     const newData: CustomerUpdateDTO = {
-      idDiapazon: Number(this.customerData?.data.idDiapazon),
+      idDiapazon: Number(this.idDiapazon),
       customerDetails: newCustomerValue,
     };
 
     this.CustomerService.updateCustomer(newData).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
-        this.dialogRef.close(true);
+        this.onCancel();
       },
       error: () => {
         this.isSubmitedLoading = false;

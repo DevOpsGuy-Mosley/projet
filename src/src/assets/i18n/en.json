@@ -1492,5 +1492,6 @@
   "quotation_customer_details": "Quotation customer details",
   "cotationNumber": "Quotation number",
   "List": "List",
-  "AddLead": "Add Lead"
+  "AddLead": "Add Lead",
+  "EditCustomer": "Edit Customer"
 }

@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { CstmzoneCustomerdtlsAddcustComponent } from "../cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
 
 import { Router } from "@angular/router";
 import { CstmzoneCstmqueriesCrtqueryComponent } from "../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
@@ -19,7 +18,7 @@ import { CountriesService } from "&app/agent-modules/services/countries.service"
 import { CountryModel } from "&app/agent-modules/models/country.model";
 import { CustomerTransferComponent } from "../customer-transfer/customer-transfer.component";
 import { DatePipe } from "@angular/common";
-import { PATH_QUOTES } from "&app/@core/utils";
+import { PATH_CUSTOMER_ZONE, PATH_QUOTES } from "&app/@core/utils";
 import {
   CUSTOMER_COLUNMS,
   CUSTOMER_FILTER_FIELDS,
@@ -28,16 +27,15 @@ import {
 } from "&app/@shares/constants/customer";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
-import { CstmzoneCustomerdtlsViewpopupComponent } from "../cstmzone-customerdtls-viewpopup/cstmzone-customerdtls-viewpopup.component";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-cstmzone-customerdtls",
-  templateUrl: "./cstmzone-customerdtls.component.html",
-  styleUrls: ["./cstmzone-customerdtls.component.scss"],
+  templateUrl: "./customozone-custome.component.html",
+  styleUrls: ["./customozone-custome.component.scss"],
   providers: [MessageService],
 })
-export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
+export class CustomerzoneCustomerComponent implements OnInit, OnDestroy {
   customerdetails: CustomerDetails[] = [];
   customernewdetails: CustomerDetails[] = [];
 
@@ -92,9 +90,8 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
           this.customerdetails = data;
           this.customernewdetails = this.customerdetails;
           this.loading = false;
-          this.customernewdetails.map((customer) => {
+          this.customernewdetails.forEach((customer) => {
             customer.firstname = `${customer.firstname} ${customer.lastname} `;
-            return customer;
           });
         },
         error: () => {
@@ -133,12 +130,13 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     item: CustomerDetails;
     field: string;
   }) {
+    console.log("customerDetailsSelected", customerDetailsSelected);
     if (customerDetailsSelected.field === "get_quot") {
       this.onQuote(customerDetailsSelected.item);
     } else if (customerDetailsSelected.field === "qry") {
       this.onQuery(customerDetailsSelected.item);
     } else if (customerDetailsSelected.field === "cnsltr") {
-      this.onEditeCustomer(customerDetailsSelected.item);
+      this.onEditCustomer(customerDetailsSelected.item.idDiapazon);
     } else if (customerDetailsSelected.field === "transfer") {
       this.handleTransfar(customerDetailsSelected.item);
     }
@@ -182,28 +180,11 @@ export class CstmzoneCustomerdtlsComponent implements OnInit, OnDestroy {
     );
   }
 
-  onEditeCustomer(customerData?: CustomerDetails) {
-    if (customerData) {
-      const dialogRef = this._dialogService.showDialog<
-        unknown,
-        CustomerDetails
-      >(CstmzoneCustomerdtlsViewpopupComponent, customerData);
-
-      dialogRef.afterClosed().subscribe((isUpdateData) => {
-        if (isUpdateData) {
-          this.getCustomer();
-        }
-      });
+  onEditCustomer(idDiapazon?: string) {
+    if (idDiapazon) {
+      this.router.navigate([PATH_CUSTOMER_ZONE.edit(idDiapazon)]);
     } else {
-      const dialogRef = this._dialogService.showDialog(
-        CstmzoneCustomerdtlsAddcustComponent,
-      );
-
-      dialogRef.afterClosed().subscribe((isUpdateData) => {
-        if (isUpdateData) {
-          this.getCustomer();
-        }
-      });
+      this.router.navigate([PATH_CUSTOMER_ZONE.add]);
     }
   }
 

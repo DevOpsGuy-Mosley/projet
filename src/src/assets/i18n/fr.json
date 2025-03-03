@@ -1484,5 +1484,6 @@
   "quotation_customer_details": "Détails du client de la cotation",
   "cotationNumber": "Numéro de cotation",
   "List": "Liste",
-  "AddLead": "Ajouter un prospect"
+  "AddLead": "Ajouter un prospect",
+  "EditCustomer": "Editer un client"
 }

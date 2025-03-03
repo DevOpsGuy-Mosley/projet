@@ -9,7 +9,7 @@ import { EmailValidatorsService } from "&app/agent-modules/services/email-valida
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { CstmzoneCustomerdtlsAddcustComponent } from "&app/agent-modules/agent-mandataire/customer-zone/cstmzone-customerdtls-addcust/cstmzone-customerdtls-addcust.component";
+import { CstmzoneCustomerdtlsAddcustComponent } from "&app/agent-modules/agent-mandataire/customer-zone/customer-zone-customer/app-cstmzone-customerd-add.component";
 
 describe("CstmzoneCustomerdtlsAddcustComponent", () => {
   let component: CstmzoneCustomerdtlsAddcustComponent;

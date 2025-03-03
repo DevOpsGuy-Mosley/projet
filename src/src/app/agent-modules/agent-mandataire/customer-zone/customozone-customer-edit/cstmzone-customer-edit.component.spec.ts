@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { CstmzoneCustomerdtlsViewpopupComponent } from "./cstmzone-customerdtls-viewpopup.component";
+import { CustomerzoneCustomerEditComponent } from "./cstmzone-customer-edit.component";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
@@ -9,13 +9,13 @@ import { DatePipe } from "@angular/common";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 describe("CstmzoneCustomerdtlsViewpopupComponent", () => {
-  let component: CstmzoneCustomerdtlsViewpopupComponent;
-  let fixture: ComponentFixture<CstmzoneCustomerdtlsViewpopupComponent>;
+  let component: CustomerzoneCustomerEditComponent;
+  let fixture: ComponentFixture<CustomerzoneCustomerEditComponent>;
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CstmzoneCustomerdtlsViewpopupComponent],
+      declarations: [CustomerzoneCustomerEditComponent],
       providers: [
         CustomerServiceService,
         DatePipe,
@@ -28,7 +28,7 @@ describe("CstmzoneCustomerdtlsViewpopupComponent", () => {
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CstmzoneCustomerdtlsViewpopupComponent);
+    fixture = TestBed.createComponent(CustomerzoneCustomerEditComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -128,6 +128,9 @@ export const PATH_QUOTES = {
 export const PATH_CUSTOMER_ZONE = {
   root: path(ROOTS_MANDATAIRE, "/CustomerZone"),
   list: path(ROOTS_MANDATAIRE, "/CustomerZone/Customer"),
+  add: path(ROOTS_MANDATAIRE, "/CustomerZone/EditCustomer"),
+  edit: (customerId: string) =>
+    path(ROOTS_MANDATAIRE, `/CustomerZone/EditCustomer/${customerId}`),
   queries: path(ROOTS_MANDATAIRE, "/CustomerZone/Queries"),
   changeRequests: path(ROOTS_MANDATAIRE, "/CustomerZone/ChangeRequests"),
 };

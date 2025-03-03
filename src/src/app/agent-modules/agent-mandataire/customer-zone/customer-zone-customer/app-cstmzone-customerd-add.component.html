@@ -1,0 +1,343 @@
+<mat-card class="add-customer-container m-4">
+  <mat-card-content class="add-customer-content">
+    <form
+      [formGroup]="newCustomerForm"
+      class="form-container add-customer-form-container p-4">
+      <div class="row m-0 flex-fill header-container">
+        <h5 class="header-content">{{ "add_nw_cust" | translate }}</h5>
+      </div>
+
+      <div class="row m-0 flex-fill">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "fst_name" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="firstname"
+            required />
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('firstname')?.touched &&
+              newCustomerForm.get('firstname')?.errors
+            ">
+            {{ "form_firstname_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "lst_name" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="lastname"
+            required />
+
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('lastname')?.touched &&
+              newCustomerForm.get('lastname')?.errors
+            ">
+            {{ "form_lastname_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "dob" | translate }}</mat-label>
+          <input
+            matInput
+            (click)="pickerdob.open()"
+            #dateValue
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="pickerdob"
+            formControlName="birthdate"
+            [max]="validateDateOfBirthService.dateOfBirthMax()"
+            (ngModelChange)="
+              validateDateOfBirthService.handleAgeValidations(
+                $event,
+                newCustomerForm,
+                'birthdate'
+              )
+            "
+            required />
+          <mat-datepicker-toggle matSuffix [for]="pickerdob">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdob></mat-datepicker>
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('birthdate')?.touched &&
+              newCustomerForm.get('birthdate')?.errors
+            ">
+            {{ "birth_date_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "birth_place" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="birthplace"
+            required />
+
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('birthplace')?.touched &&
+              newCustomerForm.get('birthplace')?.errors
+            ">
+            {{ "birth_place_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "ph_no" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            maxlength="10"
+            minlength="10"
+            type="text"
+            formControlName="phone"
+            required />
+
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('phone')?.touched &&
+              newCustomerForm.get('phone')?.errors
+            ">
+            {{ "phone_number_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "mail" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="email"
+            formControlName="email"
+            required />
+          <mat-error *ngIf="emailErrors">
+            {{ emailErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "id_card_type" | translate }}</mat-label>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="idCardType"
+            required>
+            <mat-option class="list_style" value="CNI">
+              {{ "CNI" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="ATTESTATION">
+              {{ "identification_certificate" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="PASSPORT">
+              {{ "passeport" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="NON_DEFINI">
+              {{ "Other" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('idCardType')?.touched &&
+              newCustomerForm.get('idCardType')?.errors
+            ">
+            {{ "id_card_type_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "id_number" | translate }}</mat-label>
+          <input
+            required
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="idNumber" />
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('idNumber')?.touched &&
+              newCustomerForm.get('idNumber')?.errors
+            ">
+            {{ "id_number_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label> {{ "gender" | translate }} </mat-label>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="gender"
+            required>
+            <mat-option class="list_style" value="Female">
+              {{ "female" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Male"
+              >{{ "male" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="phoneNoFormControlErrors">
+            {{ phoneNoFormControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "maritalstatus" | translate }}</mat-label>
+          <mat-select
+            class="list_style"
+            matNativeControl
+            formControlName="matrimonialstatus"
+            required>
+            <mat-option class="list_style" value="Single">
+              {{ "single" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Married">
+              {{ "married" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Divorced">
+              {{ "divorced" | translate }}
+            </mat-option>
+          </mat-select>
+
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('matrimonialstatus')?.touched &&
+              newCustomerForm.get('matrimonialstatus')?.errors
+            ">
+            {{ "maritalstatus_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "address" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="address" />
+          <mat-error
+            *ngIf="
+              newCustomerForm.get('address')?.touched &&
+              newCustomerForm.get('address')?.errors
+            ">
+            {{ "address_warning" | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "postal_address" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="postalAddress" />
+        </mat-form-field>
+      </div>
+
+      <div class="row m-0 flex-fill" style="background-color: transparent">
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "rib" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="rib" />
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "account_number" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            min="0"
+            type="number"
+            formControlName="accountNumber" />
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "profession" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="profession" />
+        </mat-form-field>
+
+        <mat-form-field
+          class="col-sm-12 col-md-6 col-lg-3 mat-form-field"
+          appearance="fill">
+          <mat-label>{{ "employer" | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="type here"
+            type="text"
+            formControlName="employer" />
+        </mat-form-field>
+      </div>
+
+      <div class="row p-3 gap-4 m-0 flex-fill justify-content-end">
+        <button
+          mat-stroked-button
+          color="primary"
+          type="reset"
+          (click)="onCancel()"
+          class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1 p-2">
+          {{ "cancel" | translate }}
+        </button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          (click)="handleSubmitForm()"
+          class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1 p-2"
+          [class.spinner]="isSubmitedLoading"
+          disabled="{{ newCustomerForm.invalid }}">
+          {{ labelButton | translate }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { CstmzoneCustomerdtlsComponent } from "./cstmzone-customerdtls.component";
+import { CustomerzoneCustomerComponent } from "./customozone-customer.component";
 import { UserService } from "&app/@core/services/user-service";
 import { CustomerShareService, SharedTestingModules } from "&app/@shares";
 import { TRANSLATE_MODULES } from "&app/@shares/share.module";
@@ -11,13 +11,13 @@ import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 
 describe("CstmzoneCustomerdtlsComponent", () => {
-  let component: CstmzoneCustomerdtlsComponent;
-  let fixture: ComponentFixture<CstmzoneCustomerdtlsComponent>;
+  let component: CustomerzoneCustomerComponent;
+  let fixture: ComponentFixture<CustomerzoneCustomerComponent>;
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CstmzoneCustomerdtlsComponent],
+      declarations: [CustomerzoneCustomerComponent],
       providers: [
         DatePipe,
         CustomerServiceService,
@@ -33,7 +33,7 @@ describe("CstmzoneCustomerdtlsComponent", () => {
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CstmzoneCustomerdtlsComponent);
+    fixture = TestBed.createComponent(CustomerzoneCustomerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
