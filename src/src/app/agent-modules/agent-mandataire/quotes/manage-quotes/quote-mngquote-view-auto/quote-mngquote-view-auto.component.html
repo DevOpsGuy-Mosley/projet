@@ -171,11 +171,7 @@
             {{ "assist_type" | translate }}
           </h5>
           <div class="label-content m-0 flex-fill">
-            {{
-              viewAutoQuoteResp.assistanceCode
-                ? viewAutoQuoteResp.assistanceCode
-                : "N/A"
-            }}
+            {{ getAssistanceType(viewAutoQuoteResp?.formule?.assistance) }}
           </div>
         </div>
 

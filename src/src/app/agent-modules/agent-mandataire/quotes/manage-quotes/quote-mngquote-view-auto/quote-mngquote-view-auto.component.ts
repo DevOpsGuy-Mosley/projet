@@ -15,6 +15,7 @@ import {
   AsstandEqSelected,
   ViewAutoQuoteResp,
   Garantie,
+  AssistanceMotor,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
@@ -150,6 +151,7 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
   customerdetails: CustomerDS;
   autoQuoteDetails: InputsMotor;
   garantiesAuto: Garantie[];
+  assistanceType: string;
 
   constructor(
     private quoteservice: QuoteServiceService,
@@ -214,6 +216,7 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
           if (this.viewAutoQuoteResp.apistatus) {
             this.inptsMotor = this.viewAutoQuoteResp.inputsMotor;
             this.garantiesAuto = this.viewAutoQuoteResp.formule.garanties;
+
             this.autoQuoteDetails = this.viewAutoQuoteResp.infoQuotationMotor
               .cotationNumber
               ? this.viewAutoQuoteResp.infoQuotationMotor
@@ -290,6 +293,17 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
+  }
+
+  getAssistanceType(assistance: AssistanceMotor[]): string {
+    let assistanceType = "N/A";
+    assistance?.forEach((element) => {
+      if (element.indexAA) {
+        assistanceType = element.assistance;
+      }
+    });
+
+    return assistanceType;
   }
 
   handleFGviewAutoQuote() {
