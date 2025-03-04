@@ -140,6 +140,7 @@
       ) {
         <mat-radio-button
           class="radio-option col-md-2"
+          [checked]="idx === 0"
           [value]="typesAssistance">
           {{ typesAssistance.assistance | translate }}
         </mat-radio-button>
