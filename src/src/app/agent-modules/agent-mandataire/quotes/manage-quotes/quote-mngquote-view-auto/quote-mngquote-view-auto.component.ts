@@ -14,6 +14,7 @@ import {
   GarantiesSelected,
   AsstandEqSelected,
   ViewAutoQuoteResp,
+  Garantie,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
@@ -148,6 +149,7 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
   };
   customerdetails: CustomerDS;
   autoQuoteDetails: InputsMotor;
+  garantiesAuto: Garantie[];
 
   constructor(
     private quoteservice: QuoteServiceService,
@@ -211,6 +213,7 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
 
           if (this.viewAutoQuoteResp.apistatus) {
             this.inptsMotor = this.viewAutoQuoteResp.inputsMotor;
+            this.garantiesAuto = this.viewAutoQuoteResp.formule.garanties;
             this.autoQuoteDetails = this.viewAutoQuoteResp.infoQuotationMotor
               .cotationNumber
               ? this.viewAutoQuoteResp.infoQuotationMotor

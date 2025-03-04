@@ -159,7 +159,7 @@
             {{ "formula" | translate }}
           </h5>
           <div class="label-content m-0 flex-fill">
-            {{ viewAutoQuoteResp?.formulaCode }}
+            {{ viewAutoQuoteResp?.formule?.formula }}
           </div>
         </div>
 
@@ -210,6 +210,28 @@
             }}
           </div>
         </div>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row m-0">
+      <h2 class="header">
+        {{ "gurant_incld" | translate }}
+      </h2>
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <section class="section d-flex flex-row bd-highlight mb-3">
+          @for (garanty of garantiesAuto; track garanty.id; let idx = $index) {
+            <mat-checkbox
+              [checked]="!!garanty?.obligatoire"
+              class="mat-checkbox p-2 flex-fill bd-highlight"
+              [disabled]="!!garanty.obligatoire"
+              >{{ garanty.garantie | translate }}
+            </mat-checkbox>
+          } @empty {
+            <div>{{ "empty_guarantee" | translate }}</div>
+          }
+        </section>
       </div>
     </div>
   </div>

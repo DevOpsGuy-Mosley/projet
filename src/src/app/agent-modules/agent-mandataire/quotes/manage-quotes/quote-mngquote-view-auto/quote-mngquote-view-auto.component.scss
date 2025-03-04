@@ -29,6 +29,14 @@
           font-family: "AllianzNeo-Light", sans-serif;
           color: #417505;
         }
+        .section {
+          .mat-checkbox {
+            font-family: "AllianzNeo-Light";
+            min-height: 80% !important;
+            font-size: 13px;
+            font-weight: 700;
+          }
+        }
       }
     }
   }

@@ -442,6 +442,7 @@ export interface ViewAutoQuoteResp {
   apistatus: boolean;
   apiErrorDtls: Errors;
   formulatype: MotorFormulaType;
+  formule?: FormulesMotor;
 }
 
 export interface ViewMotorcycleQuoteResp {
