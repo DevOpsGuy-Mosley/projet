@@ -410,7 +410,7 @@
   "cust": "Clients",
   "queries": "Suivre les requêtes",
   "change_req": "Demandes de changement",
-
+  "EditQuery": "Edition de requête",
   "solidas_cont_length_error_msg": "La durée minimale du contrat est de 6 ans.",
 
   "apa_death_disability_error_msg": "Entrez le montant entre 1,000,000 et 50,000,000 francs CFA",

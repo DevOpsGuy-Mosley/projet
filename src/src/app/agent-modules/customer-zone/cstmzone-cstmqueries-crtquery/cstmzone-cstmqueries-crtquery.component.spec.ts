@@ -5,7 +5,7 @@ import { TRANSLATE_MODULES } from "&app/@shares/share.module";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { MessageService } from "primeng/api";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
-import { CstmzoneCstmqueriesCrtqueryComponent } from "&app/agent-modules/agent-mandataire/customer-zone/cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
+import { CstmzoneCstmqueriesCrtqueryComponent } from "&app/agent-modules/agent-mandataire/customer-zone/customerzone-edit-queries/customerzone-edit-query.component";
 
 describe("CstmzoneCstmqueriesCrtqueryComponent", () => {
   let component: CstmzoneCstmqueriesCrtqueryComponent;

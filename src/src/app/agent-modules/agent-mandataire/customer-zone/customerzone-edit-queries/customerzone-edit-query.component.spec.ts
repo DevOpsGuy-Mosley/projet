@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { CstmzoneCstmqueriesCrtqueryComponent } from "./cstmzone-cstmqueries-crtquery.component";
+import { CustomerzoneEditQueryComponent } from "./customerzone-edit-query.component";
 import { UserService } from "&app/@core/services/user-service";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
@@ -19,20 +19,19 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { RouterTestingModule } from "@angular/router/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { ToastModule } from "primeng/toast";
 import { MatIconModule } from "@angular/material/icon";
 
-describe("CstmzoneCstmqueriesCrtqueryComponent", () => {
-  let component: CstmzoneCstmqueriesCrtqueryComponent;
-  let fixture: ComponentFixture<CstmzoneCstmqueriesCrtqueryComponent>;
+describe("CustomerzoneEditQueryComponent", () => {
+  let component: CustomerzoneEditQueryComponent;
+  let fixture: ComponentFixture<CustomerzoneEditQueryComponent>;
   const fakeMatDialogRef = jasmine.createSpyObj(["close"]);
   let formBuilder: FormBuilder;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CstmzoneCstmqueriesCrtqueryComponent],
+      declarations: [CustomerzoneEditQueryComponent],
       providers: [
         QueryServiceService,
         MessageService,
@@ -48,7 +47,6 @@ describe("CstmzoneCstmqueriesCrtqueryComponent", () => {
         NoopAnimationsModule,
         ToastModule,
         MatIconModule,
-        RouterTestingModule,
         MatInputModule,
         MatSelectModule,
         TranslateModule.forRoot({
@@ -62,7 +60,7 @@ describe("CstmzoneCstmqueriesCrtqueryComponent", () => {
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(CstmzoneCstmqueriesCrtqueryComponent);
+    fixture = TestBed.createComponent(CustomerzoneEditQueryComponent);
     component = fixture.componentInstance;
     formBuilder = TestBed.inject(FormBuilder);
     component.myFormCreateNewQuery = formBuilder.group({

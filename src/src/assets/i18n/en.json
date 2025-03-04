@@ -414,7 +414,7 @@
   "cust": "Customers",
   "queries": "Queries",
   "change_req": "Change Requests",
-
+  "EditQuery": "Edit Query",
   "solidas_cont_length_error_msg": "Minimum duration for contract is 6 years.",
 
   "apa_death_disability_error_msg": "Enter the amount between 1,000,000 and 50,000,000 CFA francs",

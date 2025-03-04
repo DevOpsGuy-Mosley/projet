@@ -3,6 +3,7 @@ import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { QueriesDetailsRep } from "../models/InfoServiceDS";
 import { SubmitaQueryResp, SubmitQueryReq } from "../models/QueryDS";
+import { QuotecustomerquryData } from "&app/@shares";
 
 @Injectable({
   providedIn: "root",
@@ -10,6 +11,7 @@ import { SubmitaQueryResp, SubmitQueryReq } from "../models/QueryDS";
 export class QueryServiceService {
   queriesDetailsRep: QueriesDetailsRep;
   reqid: string;
+  private _quotecustomerquryData: QuotecustomerquryData;
 
   constructor(private http: HttpClient) {}
 
@@ -31,5 +33,13 @@ export class QueryServiceService {
   }
   getReqId() {
     return this.reqid;
+  }
+
+  get quotecustomerquryData() {
+    return this._quotecustomerquryData;
+  }
+
+  set quotecustomerquryData(value: QuotecustomerquryData) {
+    this._quotecustomerquryData = value;
   }
 }

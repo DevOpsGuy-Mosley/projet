@@ -2,7 +2,6 @@ import { DatePipe } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { MessageService } from "primeng/api";
-import { CstmzoneCstmqueriesCrtqueryComponent } from "../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
 import { CstmzoneCstmqueriesViewComponent } from "../cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component";
 import {
   QueriesDetails,
@@ -21,7 +20,6 @@ import {
   CUSTOMER_QUERY_SORT_FIELD,
 } from "&app/@shares/constants/customer";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
-import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-cstmzone-cstmqueries",
@@ -47,7 +45,6 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
   sortField = CUSTOMER_QUERY_SORT_FIELD;
 
   constructor(
-    private dialog: MatDialog,
     private formBuilder: FormBuilder,
     private datepipe: DatePipe,
     private infoservice: InfoserviceServiceService,
@@ -70,10 +67,6 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     });
 
     this.getQueriesList();
-  }
-
-  onCreateQuery() {
-    this.dialog.open(CstmzoneCstmqueriesCrtqueryComponent);
   }
 
   getQueriesList() {

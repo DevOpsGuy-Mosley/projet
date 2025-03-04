@@ -6,6 +6,7 @@ import { CustomerzoneCustomerComponent } from "./cstmzone-customerdtls/customozo
 import { CustomerZoneComponent } from "./customer-zone.component";
 import { CustomerZoneCustomerAddComponent } from "./customer-zone-customer/app-cstmzone-customerd-add.component";
 import { CustomerzoneCustomerEditComponent } from "./customozone-customer-edit/cstmzone-customer-edit.component";
+import { CustomerzoneEditQueryComponent } from "./customerzone-edit-queries/customerzone-edit-query.component";
 
 const routes: Routes = [
   {
@@ -32,6 +33,10 @@ const routes: Routes = [
       {
         path: "Queries",
         component: CstmzoneCstmqueriesComponent,
+      },
+      {
+        path: "EditQuery",
+        component: CustomerzoneEditQueryComponent,
       },
       {
         path: "ChangeRequests",

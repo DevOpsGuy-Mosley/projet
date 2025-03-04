@@ -133,6 +133,7 @@ export const PATH_CUSTOMER_ZONE = {
     path(ROOTS_MANDATAIRE, `/CustomerZone/EditCustomer/${customerId}`),
   queries: path(ROOTS_MANDATAIRE, "/CustomerZone/Queries"),
   changeRequests: path(ROOTS_MANDATAIRE, "/CustomerZone/ChangeRequests"),
+  editQuery: path(ROOTS_MANDATAIRE, "/CustomerZone/EditQuery"),
 };
 
 export const PATH_PLOLICIES = {

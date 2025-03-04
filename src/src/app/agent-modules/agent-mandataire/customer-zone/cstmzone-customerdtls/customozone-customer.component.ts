@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 
 import { Router } from "@angular/router";
-import { CstmzoneCstmqueriesCrtqueryComponent } from "../cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { MessageService } from "primeng/api";
 
@@ -28,6 +27,7 @@ import {
 import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
 
 @Component({
   selector: "app-cstmzone-customerdtls",
@@ -68,6 +68,7 @@ export class CustomerzoneCustomerComponent implements OnInit, OnDestroy {
     private basicLoaderService: BasicLoaderService,
     private datepipe: DatePipe,
     private _dialogService: DialogService,
+    private queryService: QueryServiceService,
   ) {}
 
   ngOnInit() {
@@ -130,7 +131,6 @@ export class CustomerzoneCustomerComponent implements OnInit, OnDestroy {
     item: CustomerDetails;
     field: string;
   }) {
-    console.log("customerDetailsSelected", customerDetailsSelected);
     if (customerDetailsSelected.field === "get_quot") {
       this.onQuote(customerDetailsSelected.item);
     } else if (customerDetailsSelected.field === "qry") {
@@ -161,7 +161,7 @@ export class CustomerzoneCustomerComponent implements OnInit, OnDestroy {
 
     this.customerShareService.setCustomer(customerData);
     this.CustomerService.setnavigatio("czone");
-    this.CustomerService.setDob(dateofBirth as string);
+    this.CustomerService.setDob(dateofBirth);
     this.router.navigate([PATH_QUOTES.getQuote]);
   }
 
@@ -173,11 +173,8 @@ export class CustomerzoneCustomerComponent implements OnInit, OnDestroy {
       email: quotecustomerquryData?.email ?? "",
       idDiapazon: quotecustomerquryData?.idDiapazon ?? "",
     };
-
-    this._dialogService.showDialog<unknown, any>(
-      CstmzoneCstmqueriesCrtqueryComponent,
-      data,
-    );
+    this.queryService.quotecustomerquryData = data;
+    this.router.navigate([PATH_CUSTOMER_ZONE.editQuery]);
   }
 
   onEditCustomer(idDiapazon?: string) {
@@ -225,7 +222,7 @@ export class CustomerzoneCustomerComponent implements OnInit, OnDestroy {
     this.isChecked = false;
   }
 
-  showTopCenter(severity = "success", summary: string, detail: string) {
+  showTopCenter(summary: string, detail: string, severity = "success") {
     this.messageService.add({
       key: "tc",
       severity: severity,

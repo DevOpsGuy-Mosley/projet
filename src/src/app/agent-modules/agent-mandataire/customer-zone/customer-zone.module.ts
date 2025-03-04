@@ -5,7 +5,7 @@ import { CustomerZoneRoutingModule } from "./customer-zone-routing.module";
 import { CstmzoneCstmchngreqComponent } from "./cstmzone-cstmchngreq/cstmzone-cstmchngreq.component";
 import { CstmzoneCstmpayatagentOtpComponent } from "./cstmzone-cstmpayatagent-otp/cstmzone-cstmpayatagent-otp.component";
 import { CstmzoneCstmpayatagentSuccessmsgComponent } from "./cstmzone-cstmpayatagent-successmsg/cstmzone-cstmpayatagent-successmsg.component";
-import { CstmzoneCstmqueriesCrtqueryComponent } from "./cstmzone-cstmqueries-crtquery/cstmzone-cstmqueries-crtquery.component";
+import { CustomerzoneEditQueryComponent } from "./customerzone-edit-queries/customerzone-edit-query.component";
 import { CstmzoneCstmqueriesViewComponent } from "./cstmzone-cstmqueries-view/cstmzone-cstmqueries-view.component";
 import { CstmzoneCstmqueriesVieweditComponent } from "./cstmzone-cstmqueries-viewedit/cstmzone-cstmqueries-viewedit.component";
 import { CstmzoneCstmqueriesComponent } from "./cstmzone-cstmqueries/cstmzone-cstmqueries.component";
@@ -34,7 +34,7 @@ import { DialogService } from "&app/@shares/services/dialog/dialog.service";
     CustomerzoneCustomerComponent,
     CstmzoneCstmqueriesComponent,
     CstmzoneCstmchngreqComponent,
-    CstmzoneCstmqueriesCrtqueryComponent,
+    CustomerzoneEditQueryComponent,
     CstmzoneCstmqueriesVieweditComponent,
 
     CstmzoneCstmpayatagentOtpComponent,

@@ -7,24 +7,23 @@ import {
   SubmitaQueryResp,
 } from "&app/agent-modules/models/QueryDS";
 import { QueryServiceService } from "&app/agent-modules/services/query-service.service";
-import { Component, Inject, OnInit, TrackByFunction } from "@angular/core";
+import { Component, OnInit, TrackByFunction } from "@angular/core";
 import {
   FormBuilder,
   FormControl,
   FormGroup,
   Validators,
 } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { MessageService } from "primeng/api";
 
 @Component({
-  selector: "app-cstmzone-cstmqueries-crtquery",
-  templateUrl: "./cstmzone-cstmqueries-crtquery.component.html",
-  styleUrls: ["./cstmzone-cstmqueries-crtquery.component.scss"],
+  selector: "app-customerzone-edit-query",
+  templateUrl: "./customerzone-edit-query.component.html",
+  styleUrls: ["./customerzone-edit-query.component.scss"],
   providers: [MessageService],
 })
-export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
+export class CustomerzoneEditQueryComponent implements OnInit {
   submitdisable = false;
 
   searchInput = new FormControl("", [Validators.required]);
@@ -53,6 +52,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   };
   submitaQueryResp: SubmitaQueryResp;
   hideRequired = true;
+  quotecustomerquryData: QuotecustomerquryData;
 
   slaCategories = [
     { label: "ACCIDENT", value: 0 },
@@ -66,25 +66,32 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   ];
 
   constructor(
-    public dialogRef: MatDialogRef<unknown>,
     private formBuilder: FormBuilder,
     private queryService: QueryServiceService,
     private route: Router,
     private messageService: MessageService,
     private userService: UserService,
-    @Inject(MAT_DIALOG_DATA)
-    public data: { component: unknown; data: QuotecustomerquryData },
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
+    this.quotecustomerquryData = this.queryService.quotecustomerquryData;
+    if (!this.quotecustomerquryData) {
+      this.onCancel();
+    }
     this.handleFormCreateNewQuery();
     this.agentDtls = this.userService.getUserInfos();
+
+    this.handleCustomerFormDefaultValue();
+  }
+
+  handleCustomerFormDefaultValue() {
     this.myFormCreateNewQuery.patchValue({
-      firstNameFormControl: this.data?.data?.firstname ?? "",
-      lastNameFormControl: this.data?.data?.lastname ?? "",
-      phNoFormControl: this.data?.data?.phone ?? "",
-      emailFormControl: this.data?.data?.email ?? "",
-      policyNoFormContol: this.data?.data?.idDiapazon ?? "",
+      firstNameFormControl: this.quotecustomerquryData?.firstname ?? "",
+      lastNameFormControl: this.quotecustomerquryData?.lastname ?? "",
+      phNoFormControl: this.quotecustomerquryData?.phone ?? "",
+      emailFormControl: this.quotecustomerquryData?.email ?? "",
+      policyNoFormContol: this.quotecustomerquryData?.idDiapazon ?? "",
     });
   }
 
@@ -94,11 +101,11 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
   ) => status.value;
 
   onCancel() {
-    this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
+    this.router.navigate([PATH_CUSTOMER_ZONE.list]);
   }
 
   onSubmit() {
-    this.submitdisable = true; // this.submitQueryReq.agentId = this.agentDtls.codedp;
+    this.submitdisable = true;
     this.submitQueryReq.customerEmail =
       sessionStorage.getItem("getquotecustomeremail") || "";
     this.submitQueryReq.customerQuery =
@@ -106,7 +113,7 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
 
     const { slaCategory, queryFormContol } = this.myFormCreateNewQuery.value;
     const data = {
-      customerEmail: this?.data?.data?.email,
+      customerEmail: this.quotecustomerquryData?.email,
       customerQuery: queryFormContol,
       queriesType: 1,
       slaCategory: Number(slaCategory),
@@ -116,12 +123,11 @@ export class CstmzoneCstmqueriesCrtqueryComponent implements OnInit {
       this.submitaQueryResp = data;
       if (this.submitaQueryResp.apiStatus) {
         this.route.navigate([PATH_CUSTOMER_ZONE.queries]);
-        this.dialogRef.close(CstmzoneCstmqueriesCrtqueryComponent);
       }
     });
   }
 
-  showTopCenter(severity = "success", summary: string, detail: string) {
+  showTopCenter(summary: string, detail: string, severity = "success") {
     this.messageService.add({
       key: "tc",
       severity: severity,
