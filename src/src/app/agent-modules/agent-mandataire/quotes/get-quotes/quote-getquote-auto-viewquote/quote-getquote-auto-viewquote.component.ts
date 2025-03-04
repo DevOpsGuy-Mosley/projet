@@ -316,9 +316,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     primeRC: 0,
     periodicity: 0,
   };
-
-  formulasRadioButtonSelectedValue = "";
-
+  bAllriskVisble: boolean;
   bSimpleThirdpartyVisble: boolean;
   bThirdpartyFullVisble: boolean;
   saveMotorcycleQutationReq: SaveMotorcycleQutationReq = {
@@ -421,43 +419,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
     this.currentAddedAcessoryAmount = 0;
   }
 
-  onFormularchecked(event: { value: string }) {
-    const formulaChecked = event.value;
-    this.currentAssistanceFormulas =
-      this.handleCurrenteAssistanceFormulasFound(formulaChecked);
-    this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
-    this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
-    this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
-  }
-
-  handleCurrenteAssistanceFormulasFound(currentFormula: string) {
-    this.formulasRadioButtonSelectedValue = currentFormula;
-
-    return this.newAssistanceFormulas.find(
-      (value) => value.formula === currentFormula,
-    );
-  }
-
-  onCheckedTypesAssistance(event: { value: NewAssistance }) {
-    const newAssistance = event.value;
-    this.totalAmount =
-      this.currentAssistanceFormulas.premiumTotalPayer + newAssistance.mttc;
-
-    this.currentAssistanceFormulas?.assistance.map((value) =>
-      this.setAssistanceSelectedTrue(value, newAssistance.id),
-    );
-
-    this.assistanceType = newAssistance.id;
-    this.assistanceSelected = newAssistance;
-  }
-
-  setAssistanceSelectedTrue(value: NewAssistance, idSelected: number) {
-    value.selectionnable = value.id === idSelected ? 1 : 0;
-    value.indexAA = value.id === idSelected;
-    return value;
-  }
-
-  subcrptionFormulaChange(event: { value: string }) {
+  SubcrptionFormulaChange(event: { value: string }) {
     this.TotalValuseSlected.totalAFPobligatoire = false;
     this.TotalValuseSlected.totalAnticipatedAppealobligatoire = false;
     this.TotalValuseSlected.totalBrokenGlassobligatoire = false;

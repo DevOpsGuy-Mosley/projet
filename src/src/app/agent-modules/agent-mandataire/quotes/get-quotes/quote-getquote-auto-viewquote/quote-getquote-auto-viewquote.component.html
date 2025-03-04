@@ -8,48 +8,8 @@
 
   <div class="row m-0 flex-fill" *ngIf="this.autoCalculation">
     <mat-radio-group
-      *ngIf="this.isAutoCalculate"
-      [value]="formulasRadioButtonSelectedValue"
-      (change)="onFormularchecked($event)">
-      @for (
-        formulaValue of newAssistanceFormulas;
-        track formulaValue.formula;
-        let idx = $index
-      ) {
-        <mat-radio-button
-          class="radio-option col-md-2 mb-1"
-          [checked]="idx === 0"
-          [value]="formulaValue.formula">
-          {{ formulaValue.formula | translate }}
-
-          <mat-icon
-            *ngIf="formulaValue.formula === 'PACK SUPREME'"
-            color="primary"
-            matTooltip="{{ 'formula_pack_suprme_info' | translate }}"
-            aria-label="Button that shows a red tooltip"
-            mat-mini-fab
-            aria-label="Example icon button with a menu icon"
-            >info
-          </mat-icon>
-          <mat-icon
-            *ngIf="formulaValue.formula === 'PACK SUPREME AVEC FRANCHISE'"
-            color="primary"
-            matTooltip="{{ 'formula_pack_suprme2_info' | translate }}"
-            aria-label="Button that shows a red tooltip"
-            mat-mini-fab
-            aria-label="Example icon button with a menu icon"
-            >info
-          </mat-icon>
-        </mat-radio-button>
-      } @empty {
-        <div>{{ "empty_assistance_formulas" | translate }}</div>
-      }
-    </mat-radio-group>
-
-    <mat-radio-group
-      *ngIf="!isAutoCalculate"
       [value]="slctedSubscrptionRadioBtn"
-      (change)="onFormularchecked($event)">
+      (change)="SubcrptionFormulaChange($event)">
       <mat-radio-button
         class="radio-option col-md-2"
         value="2"
