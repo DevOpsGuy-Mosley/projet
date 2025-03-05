@@ -723,3 +723,7 @@ export interface BuilderData {
 export enum MAX_AMOUNT {
   VENAL_VALUE = 75000000,
 }
+
+export enum MIN_AMOUNT {
+  MARKET_VALUE = 1000000,
+}

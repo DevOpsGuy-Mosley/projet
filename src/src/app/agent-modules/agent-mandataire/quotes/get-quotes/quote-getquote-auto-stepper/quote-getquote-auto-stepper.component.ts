@@ -18,6 +18,7 @@ import { TranslationService } from "&app/@core/utils";
 import { formatWord } from "&app/@core/utils/format-words";
 import { QuoteCreatingConditionsDialogComponent } from "../quote-creating-conditions-dialog/quote-creating-conditions-dialog.component";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { nonZeroAmountValidator } from "&app/@core/utils/forms-validations";
 
 @Component({
   selector: "app-quote-getquote-auto-stepper",
@@ -134,8 +135,14 @@ export class QuoteGetquoteAutoStepperComponent
         noseatFormControl: [""],
         effdateFormControl: ["", Validators.required],
         contlengthFormControl: ["", Validators.required],
-        newvalFormControl: ["", Validators.required],
-        marktvalFormControl: ["", Validators.required],
+        newvalFormControl: [
+          "",
+          [Validators.required, nonZeroAmountValidator()],
+        ],
+        marktvalFormControl: [
+          "",
+          [Validators.required, nonZeroAmountValidator()],
+        ],
         cubcapFormControl: [""],
 
         inssinceFormControl: [""],

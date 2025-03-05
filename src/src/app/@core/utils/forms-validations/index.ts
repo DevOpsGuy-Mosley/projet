@@ -1,4 +1,4 @@
-import { MAX_AMOUNT } from "&app/agent-modules/models";
+import { MAX_AMOUNT, MIN_AMOUNT } from "&app/agent-modules/models";
 import {
   AbstractControl,
   FormGroup,
@@ -64,4 +64,27 @@ export function venalValueValidator(value: number): ValidatorFn {
 
 export function isVenalValueTooHigh(value: number) {
   return value > MAX_AMOUNT.VENAL_VALUE;
+}
+
+export function isValidMarktValue(value: number) {
+  return value > MIN_AMOUNT.MARKET_VALUE;
+}
+
+export function nonZeroAmountValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (Number(value) <= 0) {
+      return { nonZeroAmount: true };
+    }
+    return null;
+  };
+}
+
+export default function LetterValidator(
+  control: AbstractControl,
+): { [key: string]: any } | null {
+  if (!control.value) return null;
+
+  const reg = /^[a-zA-Z]+$/;
+  return reg.test(control.value) ? null : { invalidSymbols: true };
 }

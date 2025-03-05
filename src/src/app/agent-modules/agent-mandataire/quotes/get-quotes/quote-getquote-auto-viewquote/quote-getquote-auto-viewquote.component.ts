@@ -968,8 +968,6 @@ export class QuoteGetquoteAutoViewquoteComponent {
       }),
     );
 
-    console.log(garanties);
-
     return {
       formules: [
         {
