@@ -42,11 +42,15 @@ import { CotationMotorcycleDto } from "&app/agent-modules/models/chap-chap.model
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MatDialog } from "@angular/material/dialog";
 import {
-  isVenalValueTooHigh,
   removeFormControlValidators,
   setFormControlValidators,
 } from "&app/@core/utils/forms-validations";
 import { InfoDialogComponent } from "&app/@shares/components/info-dialog/info-dialog.component";
+import { venalValueValidator } from "&app/@core/utils/forms-validations/quote-venal-value-validator";
+import {
+  isnNewValueComparedToMarketvalueValidator,
+  newValueValidator,
+} from "&app/@core/utils/forms-validations/quote-new-value";
 
 @Component({
   selector: "app-quote-getquote-auto-subscription",
@@ -277,6 +281,7 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   }
 
   subscribeToFormChanges(autoSubscriptionForms: AbstractControl) {
+    this.handleVenalValueValidator();
     autoSubscriptionForms.valueChanges.subscribe(
       (form: { newvalFormControl: string; marktvalFormControl: string }) => {
         this.updateCurrencyField(
@@ -291,6 +296,32 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
         );
       },
     );
+  }
+
+  handleVenalValueValidator() {
+    this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("marktvalFormControl")
+      ?.setValidators(
+        Validators.compose([Validators.required, venalValueValidator()]),
+      );
+
+    this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("marktvalFormControl")
+      ?.updateValueAndValidity();
+
+    this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("newvalFormControl")
+      ?.setValidators(
+        Validators.compose([Validators.required, newValueValidator()]),
+      );
+
+    this.quoteAutoForms
+      ?.get("autoSubscriptionForms")
+      ?.get("newvalFormControl")
+      ?.updateValueAndValidity();
   }
 
   private updateCurrencyField(
@@ -604,9 +635,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       ?.get("autoSubscriptionForms")
       ?.get("newvalFormControl");
     if (field?.errors && (field.touched || field.dirty)) {
-      return "req_field";
+      if (field?.errors?.["invalidNewValueAmountValue"]) {
+        return "newValue_amount_value_errors";
+      } else {
+        return "req_field";
+      }
     }
-
     return undefined;
   }
 
@@ -614,8 +648,13 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     const field = this.quoteAutoForms
       ?.get("autoSubscriptionForms")
       ?.get("marktvalFormControl");
+
     if (field?.errors && (field.touched || field.dirty)) {
-      return "req_field";
+      if (field?.errors?.["invalidAmountValue"]) {
+        return "invalid_amount_value_errors";
+      } else {
+        return "req_field";
+      }
     }
 
     return undefined;
@@ -632,6 +671,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     return undefined;
   }
 
+  get newValueError() {
+    const errorValue = this.quoteAutoForms?.get("autoSubscriptionForms")
+      .errors?.["invalidNewValueComparedToMarketvalue"];
+    return errorValue;
+  }
+
   onVtcAutoChange(value: string) {
     this.isVtcAuto = value === "OUI";
   }
@@ -644,8 +689,18 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
         "",
       );
 
-    if (isVenalValueTooHigh(marktvalFormControl)) {
-      this.handleInfoDialog("vanal_value_message_in_popup");
+    const newvalFormControlValue =
+      autoSubscriptionForms.newvalFormControl.replace(/[\s\u202F\u00A0]/g, "");
+
+    if (
+      isnNewValueComparedToMarketvalueValidator(
+        newvalFormControlValue,
+        marktvalFormControl,
+      )
+    ) {
+      this.handleInfoDialog(
+        "new_value_compared_to_market_value__alidator_message",
+      );
     } else {
       this.isSubmitedLoading = true;
       this.inputsMotor.vtc = autoSubscriptionForms.vtcAuto;

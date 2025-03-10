@@ -1485,5 +1485,8 @@
   "cotationNumber": "Numéro de cotation",
   "List": "Liste",
   "AddLead": "Ajouter un prospect",
-  "EditCustomer": "Editer un client"
+  "EditCustomer": "Editer un client",
+  "invalid_amount_value_errors": "La Valeur Vénale doit être comprise entre 1 000 000 FCFA et 75 000 000 FCFA. Veuillez corriger votre entrée.",
+  "newValue_amount_value_errors": "La Valeur à Neuf doit être d'au moins 10 000 000 FCFA. Elle doit également être supérieure ou égale à la Valeur Vénale.",
+  "new_value_compared_to_market_value__alidator_message": "Le calcul ne peut être effectué : la Valeur à Neuf doit être supérieure ou égale à la Valeur Vénale."
 }
