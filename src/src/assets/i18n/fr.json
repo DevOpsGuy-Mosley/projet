@@ -1634,7 +1634,6 @@
   "maturities_number": "Nombre d'échéances",
   "gross_capital_guarantee": "Capital garanti au taux brut de",
   "contract_duration_information": "Informations sur la durée du contrat",
-  "subscribe": "Souscrire",
   "step": "Étape",
   "molo_molo_insured_form_title": "Entrez les informations de l'assuré",
   "molo_molo_email_exist_form_title": "Entrez l'email de l'assuré",
@@ -1663,5 +1662,6 @@
   "year": "Année",
   "contribution": "Cotisation cumulées brutes",
   "built_up_savings": "Épargne constituée",
-  "surrender_value": "Valeur de rachat"
+  "surrender_value": "Valeur de rachat",
+  "subscribe": "Souscrire"
 }
