@@ -1,13 +1,16 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from "@angular/forms";
+import { isNumberValue } from ".";
 
 export function venalValueValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
-    const amount: string = control?.value;
-    const amountValue = amount?.replace(/\s/g, "");
+    const amount: string = control?.value?.replace(/\s/g, "");
+    const amountValue = Number(amount);
 
-    const isInValid =
-      Number(amountValue) < 1000000 || Number(amountValue) > 75000000;
+    if (!isNumberValue(amountValue)) {
+      return { inValideNumber: true };
+    }
 
+    const isInValid = amountValue < 1000000 || amountValue > 75000000;
     return isInValid ? { invalidAmountValue: true } : null;
   };
 }

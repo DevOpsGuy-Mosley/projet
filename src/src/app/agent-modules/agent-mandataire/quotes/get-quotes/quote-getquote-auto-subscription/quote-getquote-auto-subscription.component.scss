@@ -84,6 +84,22 @@
         border-top-color: #000000;
         animation: spinner 0.8s linear infinite;
       }
+      @media (max-width: 445px) {
+        .new-venal-form-control {
+          margin-bottom: 10% !important;
+        }
+        .markt-venal-form-control {
+          margin-bottom: 10% !important;
+        }
+      }
+      @media (max-width: 335px) {
+        .new-venal-form-control {
+          margin-bottom: 20% !important;
+        }
+        .markt-venal-form-control {
+          margin-bottom: 20% !important;
+        }
+      }
     }
   }
 

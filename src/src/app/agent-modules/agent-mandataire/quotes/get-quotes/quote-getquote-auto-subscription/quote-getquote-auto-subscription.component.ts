@@ -637,6 +637,8 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["invalidNewValueAmountValue"]) {
         return "newValue_amount_value_errors";
+      } else if (field?.errors?.["inValideNumber"]) {
+        return "inValide_number_errors";
       } else {
         return "req_field";
       }
@@ -652,6 +654,8 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["invalidAmountValue"]) {
         return "invalid_amount_value_errors";
+      } else if (field?.errors?.["inValideNumber"]) {
+        return "inValide_number_errors";
       } else {
         return "req_field";
       }

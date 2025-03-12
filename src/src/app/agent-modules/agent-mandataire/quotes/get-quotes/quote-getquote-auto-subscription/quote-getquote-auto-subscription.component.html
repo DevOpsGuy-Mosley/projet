@@ -381,7 +381,8 @@
       </mat-form-field>
 
       <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3 mb-xs-5"
+        [ngClass]="{ 'new-venal-form-control': newvalFormControlErrors }"
         *ngIf="this.quotationselection === '1'"
         appearance="fill"
         formGroupName="autoSubscriptionForms">
@@ -390,14 +391,15 @@
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="newvalFormControl" />
-        <mat-error *ngIf="newvalFormControlErrors">
+        <mat-error class="mb-sm-4" *ngIf="newvalFormControlErrors">
           {{ newvalFormControlErrors | translate }}
         </mat-error>
       </mat-form-field>
 
       <mat-form-field
-        class="col-sm-12 col-md-4 col-lg-3"
+        class="col-sm-12 col-md-4 col-lg-3 mb-xs-4"
         *ngIf="this.quotationselection === '1'"
+        [ngClass]="{ 'markt-venal-form-control': marktvalFormControlErrors }"
         appearance="fill"
         formGroupName="autoSubscriptionForms">
         <mat-label>{{ "markt_val" | translate }}</mat-label>
@@ -405,7 +407,7 @@
           matInput
           placeholder="{{ 'type_here' | translate }}"
           formControlName="marktvalFormControl" />
-        <mat-error *ngIf="marktvalFormControlErrors">
+        <mat-error class="mb-sm-5" *ngIf="marktvalFormControlErrors">
           {{ marktvalFormControlErrors | translate }}
         </mat-error>
       </mat-form-field>

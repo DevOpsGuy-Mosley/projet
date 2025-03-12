@@ -80,3 +80,6 @@ export default function LetterValidator(
   const reg = /^[a-zA-Z]+$/;
   return reg.test(control.value) ? null : { invalidSymbols: true };
 }
+
+export const isNumberValue = (value: number) =>
+  typeof value === "number" && !isNaN(value);
