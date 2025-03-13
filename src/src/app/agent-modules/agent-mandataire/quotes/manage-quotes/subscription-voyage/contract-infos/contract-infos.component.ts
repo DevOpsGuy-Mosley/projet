@@ -1,4 +1,8 @@
-import { Component, Input, OnInit } from "@angular/core";
+import {
+  VoyageContractInfoForms,
+  VoyageContractInfos,
+} from "&app/agent-modules/models/azVoyage.module";
+import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -6,10 +10,9 @@ import { FormGroup } from "@angular/forms";
   templateUrl: "./contract-infos.component.html",
   styleUrls: ["./contract-infos.component.scss"],
 })
-export class ContractInfosComponent implements OnInit {
+export class ContractInfosComponent {
   @Input() subscriptionSteperForms: FormGroup;
+  contractInfoForms: FormGroup<VoyageContractInfoForms>;
 
-  constructor() {}
-
-  ngOnInit(): void {}
+  @Input() contractInfoFormsDefaultData: VoyageContractInfos;
 }

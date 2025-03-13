@@ -1,7 +1,13 @@
 import { TranslationService } from "&app/@core/utils";
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
-import { AfterViewInit, Component, Input } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
 @Component({
@@ -11,6 +17,7 @@ import { FormGroup } from "@angular/forms";
 })
 export class TravelInfosFormsComponent implements AfterViewInit {
   @Input() subscriptionSteperForms: FormGroup;
+  @Output() handleSummaryForms = new EventEmitter<boolean>();
 
   travelerInformationForms: FormGroup;
 
@@ -35,5 +42,9 @@ export class TravelInfosFormsComponent implements AfterViewInit {
     this.subscriptionSteperForms?.get("travelerInformationForms")?.patchValue({
       iddocumentNameRecto: this.idfile,
     });
+  }
+
+  onGoToNext() {
+    this.handleSummaryForms.emit();
   }
 }

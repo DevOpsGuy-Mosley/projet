@@ -1,3 +1,5 @@
+import { FormControl, FormGroup } from "@angular/forms";
+
 export enum AZ_VOYAGE_TYPE_QUOTE {
   FOR_YOURSELF = "FOR_YOURSELF",
   FOR_A_THIRD_PARTY = "FOR_A_THIRD_PARTY",
@@ -42,4 +44,94 @@ export interface VoyageSaveQuoteDTO {
   planName: string;
   planCode: number;
   quoteData: QuotesAzVoyageCalcQuoteResp;
+}
+
+export interface ViewVoyageQuoteResp {
+  saveQuoteReqObj: QuotesAzVoyageCalcQuoteResp;
+  apistatus: true;
+}
+
+export interface VoyageSubscriptionSteperForms {
+  agentInfoForms: FormGroup<VoyageAgentInfoForms>;
+  travelerInformationForms: FormGroup<VoyageTravelerInformationForms>;
+  contractInfoForms: FormGroup<VoyageContractInfoForms>;
+  formsSummary: FormGroup<VoyageFormsSummary>;
+  paySummaryForms: FormGroup<VoyagePaySummaryForms>;
+}
+
+export interface VoyageAgentInfoForms {
+  agentcode: FormControl<string>;
+}
+
+export interface VoyageTravelerInformationForms {
+  passportNumber: FormControl<string>;
+  contact: FormControl<string>;
+  postalAddress: FormControl<string>;
+  iddocumentNameRecto: FormControl<string>;
+  dob: FormControl<string>;
+  fullname: FormControl<string>;
+}
+
+export interface VoyageContractInfoForms {
+  departureDate: FormControl<string>;
+  arrivalDate: FormControl<string>;
+  expirationDate: FormControl<string>;
+  primeTTC: FormControl<number>;
+  typeDestination: FormControl<string>;
+
+  destination: FormControl<string>;
+  periodValidity: FormControl<string>;
+  commercialDuration: FormControl<string>;
+  ceilingGuaranteesCfa: FormControl<string>;
+  ceilingGarantiesEuro: FormControl<string>;
+}
+
+export interface VoyageContractInfos {
+  departureDate: string;
+  arrivalDate: string;
+  expirationDate: string;
+  primeTTC: number;
+  typeDestination: string;
+  destination: string;
+  periodValidity: string;
+  commercialDuration: string;
+  ceilingGuaranteesCfa: string;
+  ceilingGarantiesEuro: string;
+}
+
+export interface VoyageFormsSummary {
+  effectiveDate: FormControl<Date>;
+  agentcode: FormControl<string>;
+  passportNumber: FormControl<string>;
+  contact: FormControl<string>;
+  postalAddress: FormControl<string>;
+  iddocumentNameRecto: FormControl<string>;
+  departureDate: FormControl<string>;
+  arrivalDate: FormControl<string>;
+  expirationDate: FormControl<string>;
+  primeTTC: FormControl<number>;
+  typeDestination: FormControl<string>;
+  dob: FormControl<string>;
+  destination: FormControl<string>;
+  periodValidity: FormControl<string>;
+  fullname: FormControl<string>;
+  commercialDuration: FormControl<string>;
+  ceilingGuaranteesCfa: FormControl<string>;
+  ceilingGarantiesEuro: FormControl<string>;
+  beneficiaries: FormControl<string>;
+  accptFormControl: FormControl<string>;
+  chkAcceptCorrectInfo: FormControl<string>;
+  sign: FormControl<string>;
+}
+
+export interface VoyagePaySummaryForms {
+  productName: FormControl<string>;
+  amount: FormControl<number>;
+  operatorFee: FormControl<number>;
+  totalAmount: FormControl<number>;
+  agencyCode: FormControl<string>;
+  reciptId: FormControl<string>;
+  datePaymnt: FormControl<Date>;
+  paymentMethod: FormControl<string>;
+  phnPhoneNo: FormControl<string>;
 }

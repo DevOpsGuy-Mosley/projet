@@ -77,6 +77,7 @@
       color="primary"
       id="btn-save"
       matStepperNext
+      (click)="onGoToNext()"
       [disabled]="travelerInformationForms?.invalid"
       class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "next" | translate }}

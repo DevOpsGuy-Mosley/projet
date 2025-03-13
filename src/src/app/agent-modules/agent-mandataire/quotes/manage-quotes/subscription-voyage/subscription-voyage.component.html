@@ -25,8 +25,9 @@
           "
           label="{{ 'traveler_information' | translate }}">
           <app-travel-infos-forms
-            [subscriptionSteperForms]="
-              subscriptionSteperForms
+            [subscriptionSteperForms]="subscriptionSteperForms"
+            (handleSummaryForms)="
+              handleSummaryForms()
             "></app-travel-infos-forms>
         </mat-step>
 
@@ -35,8 +36,9 @@
           [stepControl]="subscriptionSteperForms.get('contractInfoForms')!"
           label="{{ 'contract_information' | translate }}">
           <app-contract-infos
-            [subscriptionSteperForms]="
-              subscriptionSteperForms
+            [subscriptionSteperForms]="subscriptionSteperForms"
+            [contractInfoFormsDefaultData]="
+              contractInfoFormsDefaultData
             "></app-contract-infos>
         </mat-step>
         <mat-step
@@ -44,8 +46,9 @@
           [stepControl]="subscriptionSteperForms.get('formsSummary')!"
           label="{{ 'sumary' | translate }}">
           <app-forms-sommary
-            [subscriptionSteperForms]="
-              subscriptionSteperForms
+            [subscriptionSteperForms]="subscriptionSteperForms"
+            (handlePaySummaryForms)="
+              handlePaySummaryForms()
             "></app-forms-sommary>
         </mat-step>
 
@@ -54,8 +57,9 @@
           [stepControl]="subscriptionSteperForms.get('paySummaryForms')!"
           label="{{ 'payment' | translate }}">
           <app-payment-forms
-            [subscriptionSteperForms]="
-              subscriptionSteperForms
+            [subscriptionSteperForms]="subscriptionSteperForms"
+            [saveQuoteReqObj]="
+              viewVoyageQuoteResp.saveQuoteReqObj
             "></app-payment-forms>
         </mat-step>
       </mat-horizontal-stepper>

@@ -24,6 +24,7 @@ export class FormsSommaryComponent implements OnInit {
   @Input() subscriptionSteperForms: FormGroup;
 
   @Output() EditEvent = new EventEmitter<number>();
+  @Output() handlePaySummaryForms = new EventEmitter<boolean>();
 
   @ViewChild("signature")
   signaturePad: SignaturePadComponent;
@@ -122,5 +123,9 @@ export class FormsSommaryComponent implements OnInit {
 
   linkCorrectInfo() {
     this.dialog.open(QuoteMngquoteBuyAutoCorrectinfoComponent);
+  }
+
+  onToGoNext() {
+    this.handlePaySummaryForms.emit();
   }
 }

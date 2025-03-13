@@ -1,4 +1,9 @@
+import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
+import {
+  QuotesAzVoyageCalcQuoteResp,
+  VoyageSubscriptionSteperForms,
+} from "&app/agent-modules/models/azVoyage.module";
 import { Component, Input, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
@@ -8,7 +13,8 @@ import { FormGroup } from "@angular/forms";
   styleUrls: ["./payment-forms.component.scss"],
 })
 export class PaymentFormsComponent {
-  @Input() subscriptionSteperForms: FormGroup;
+  @Input() subscriptionSteperForms: FormGroup<VoyageSubscriptionSteperForms>;
+  @Input() saveQuoteReqObj: QuotesAzVoyageCalcQuoteResp;
 
   paymentmethods = PAYMENT_METHODS;
 
@@ -16,7 +22,7 @@ export class PaymentFormsComponent {
 
   isSubmitedLoading = false;
 
-  constructor() {}
+  constructor(private datePipeTransformService: DatePipeTransformService) {}
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
     _,
@@ -101,9 +107,50 @@ export class PaymentFormsComponent {
 
   handleSaveSubmited() {
     this.isSubmitedLoading = true;
+
+    const paySummaryForms =
+      this.subscriptionSteperForms?.get("paySummaryForms").value;
+    console.log("paySummaryForms", paySummaryForms);
+    const subscriptionFormsData = this.subscriptionSteperForms.value;
+    console.log("subscriptionFormsData", subscriptionFormsData);
     console.log(
-      "forms values",
-      this.subscriptionSteperForms?.get("paySummaryForms").value,
+      "formateFormsDataToSubscriptionDto()",
+      this.formateFormsDataToSubscriptionDto(),
     );
+  }
+
+  formateFormsDataToSubscriptionDto() {
+    const { travelerInformationForms, formsSummary, paySummaryForms } =
+      this.subscriptionSteperForms.value;
+
+    const payment = {
+      paymentID: paySummaryForms.reciptId,
+      amount: paySummaryForms.amount.toString().replace(/\s/g, ""),
+      date: this.datePipeTransformService.dateTransfom(
+        paySummaryForms.datePaymnt,
+        "DD/MM/YYY",
+      ),
+      status: "SUCCESS",
+      channelCode: paySummaryForms.paymentMethod,
+    };
+
+    const data = {
+      saveQuoteReqObj: this.saveQuoteReqObj,
+      subscriptionData: {
+        buypolicyDocuments: {
+          files: travelerInformationForms.iddocumentNameRecto,
+          sign: formsSummary.sign,
+        },
+        payment: payment,
+        travelerInfos: travelerInformationForms,
+        effectiveDate: this.datePipeTransformService.dateTransfom(
+          formsSummary.effectiveDate,
+          "DD/MM/YYY",
+        ),
+      },
+    };
+
+    console.log("paySummaryForms data", data);
+    return data;
   }
 }

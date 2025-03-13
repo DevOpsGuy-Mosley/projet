@@ -1,8 +1,10 @@
 import { ApiService } from "&app/@core/services/api.service";
 import { DefaultQuotesAzVoyageCalcQuoteResp } from "&app/@shares/constants/defaultQuotesAzVoyageCalcQuoteResp";
+import { ViewLifeQuotesReq } from "&app/agent-modules/models";
 import {
   QuotesAzVoyageCalcQuoteDTO,
   QuotesAzVoyageCalcQuoteResp,
+  ViewVoyageQuoteResp,
   VoyageSaveQuoteDTO,
 } from "&app/agent-modules/models/azVoyage.module";
 import { Injectable } from "@angular/core";
@@ -51,5 +53,19 @@ export class AzVoyageService {
         QuotesAzVoyageCalcQuoteResp
       >(`${this.quoteEndpoint}/VoyageSaveQuote `, values)
       .pipe(map((responses: QuotesAzVoyageCalcQuoteResp) => responses));
+  }
+
+  viewVoyageQuote(values: ViewLifeQuotesReq) {
+    return this.apiService
+      ._post<
+        ViewLifeQuotesReq,
+        ViewVoyageQuoteResp
+      >(`${this.quoteEndpoint}/ViewVoyageQuote`, values)
+      .pipe(
+        map((responses) => ({
+          apistatus: responses.apistatus,
+          saveQuoteReqObj: responses.saveQuoteReqObj,
+        })),
+      );
   }
 }

@@ -7,7 +7,11 @@ import {
   AZ_VOYAGE_TYPE_QUOTE,
   QuotesAzVoyageCalcQuoteDTO,
 } from "&app/agent-modules/models/azVoyage.module";
-import { DefaultQuotesAzVoyageCalcQuoteResp } from "&app/@shares/constants/defaultQuotesAzVoyageCalcQuoteResp";
+import {
+  DefaultQuotesAzVoyageCalcQuoteResp,
+  DefaultViewAzVayageQuoteRespons,
+} from "&app/@shares/constants/defaultQuotesAzVoyageCalcQuoteResp";
+import { ViewLifeQuotesReq } from "&app/agent-modules/models";
 
 describe("AzVoyageService", () => {
   let service: AzVoyageService;
@@ -47,6 +51,25 @@ describe("AzVoyageService", () => {
 
     expect(apiServiceSpy._post).toHaveBeenCalledOnceWith(
       "api/Quote/VoyageCalcQuote",
+      mockValues,
+    );
+  });
+
+  it("should call apiService._post with correct URL and ViewVoyageQuote values", () => {
+    const mockValues: ViewLifeQuotesReq = {
+      customerEmail: "mataza@box.africa",
+      customerid: "25884",
+      quoteid: "6947",
+    };
+
+    apiServiceSpy._post.and.returnValue(of(DefaultViewAzVayageQuoteRespons));
+
+    service.viewVoyageQuote(mockValues).subscribe((response) => {
+      expect(response).toEqual(DefaultViewAzVayageQuoteRespons);
+    });
+
+    expect(apiServiceSpy._post).toHaveBeenCalledOnceWith(
+      "api/Quote/ViewVoyageQuote",
       mockValues,
     );
   });
