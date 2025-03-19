@@ -31,7 +31,7 @@ export class PaymentFormsComponent {
   @Input() customerdetails: CustomerDS;
   paymentmethods = PAYMENT_METHODS;
 
-  minDate: Date;
+  minDate = new Date();
 
   isSubmitedLoading = false;
 

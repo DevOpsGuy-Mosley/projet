@@ -5,7 +5,6 @@ import {
   Component,
   EventEmitter,
   Input,
-  OnInit,
   Output,
   ViewChild,
 } from "@angular/core";
@@ -20,7 +19,7 @@ import { SignaturePadComponent } from "&app/@shares/components/signature-pad/sig
   templateUrl: "./forms-sommary.component.html",
   styleUrls: ["./forms-sommary.component.scss"],
 })
-export class FormsSommaryComponent implements OnInit {
+export class FormsSommaryComponent {
   @Input() subscriptionSteperForms: FormGroup;
 
   @Output() EditEvent = new EventEmitter<number>();
@@ -35,7 +34,7 @@ export class FormsSommaryComponent implements OnInit {
     canvasWidth: 500,
   };
 
-  minDate: Date;
+  minDate = new Date();
   maxDate: Date;
 
   signselection = "1";
@@ -51,17 +50,6 @@ export class FormsSommaryComponent implements OnInit {
   tempfile: Files;
 
   constructor(private dialog: MatDialog) {}
-
-  ngOnInit() {
-    this.handleDateOptimale();
-  }
-
-  handleDateOptimale() {
-    this.minDate = new Date();
-    this.maxDate = new Date();
-    this.minDate.setDate(this.minDate.getDate() + 1);
-    this.maxDate.setDate(this.minDate.getDate() + 90);
-  }
 
   handleEdition(value: number) {
     this.EditEvent.emit(value);
