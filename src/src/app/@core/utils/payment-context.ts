@@ -1,9 +1,9 @@
 import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.interface";
 
 export class PaymentContext {
-  private paymentStrategy: PaymentStrategy;
+  private paymentStrategy: PaymentStrategy<unknown>;
 
-  setPaymentStrategy(paymentStrategy: PaymentStrategy): void {
+  setPaymentStrategy(paymentStrategy: PaymentStrategy<unknown>): void {
     this.paymentStrategy = paymentStrategy;
   }
 

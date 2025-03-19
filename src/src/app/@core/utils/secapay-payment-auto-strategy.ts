@@ -8,7 +8,9 @@ import { KEYENCRYPT } from "&app/@shares/constants";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Injectable()
-export class SecapayPaymentAutoStrategy implements PaymentStrategy {
+export class SecapayPaymentAutoStrategy
+  implements PaymentStrategy<GetPolicyContractnoLifeReq>
+{
   constructor(
     private quoteBuyServiceService: QuoteBuyServiceService,
     private _dialogService: DialogService,

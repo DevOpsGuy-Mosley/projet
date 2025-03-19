@@ -6,7 +6,9 @@ import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-se
 import { Injectable } from "@angular/core";
 
 @Injectable()
-export class BuyPolicyContractAPAStrategy implements PaymentStrategy {
+export class BuyPolicyContractAPAStrategy
+  implements PaymentStrategy<GetPolicyContractnoApaReq>
+{
   constructor(
     private quoteBuyServiceService: QuoteBuyServiceService,
     private _dialogService: DialogService,

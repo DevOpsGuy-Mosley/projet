@@ -1,6 +1,6 @@
 <div
   id="traveler-information-forms"
-  class="quote-agent-info-ormscustomer my-4"
+  class="traveler-information-forms my-4"
   [formGroup]="subscriptionSteperForms">
   <div
     formGroupName="travelerInformationForms"
@@ -16,6 +16,17 @@
         type="text"
         placeholder="{{ 'type_here' | translate }}"
         formControlName="passportNumber"
+        required />
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label for="nationalite">{{ "nationality" | translate }}</mat-label>
+      <input
+        id="nationalite"
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="nationalite"
         required />
     </mat-form-field>
 
@@ -43,13 +54,15 @@
         required />
     </mat-form-field>
 
-    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+    <mat-form-field
+      class="mat-form-field col-sm-12 col-md-4 col-lg-3"
+      appearance="fill">
       <mat-label for="fileControlInput">{{
-        "iddocumentNameRecto" | translate
+        "download_passport" | translate
       }}</mat-label>
       <mat-toolbar>
         <input matInput name="File" [value]="iddocRectofilename" />
-        <img id="upload" src="assets/images/upload.svg" />
+        <img id="upload" src="assets/images/upload.svg" alt="upload" />
       </mat-toolbar>
 
       <input
@@ -78,7 +91,9 @@
       id="btn-save"
       matStepperNext
       (click)="onGoToNext()"
-      [disabled]="travelerInformationForms?.invalid"
+      [disabled]="
+        this.subscriptionSteperForms?.get('travelerInformationForms')?.invalid
+      "
       class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
       {{ "next" | translate }}
     </button>

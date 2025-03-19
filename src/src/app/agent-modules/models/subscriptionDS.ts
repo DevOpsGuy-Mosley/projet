@@ -565,6 +565,7 @@ export enum SubscriptionProductType {
   SaveAPA = 7,
   PunctualPayThirdParty = 8,
   PunctualPayMyContract = 9,
+  voyageSubscriptionType = 11,
 }
 export enum PaymentMethodType {
   MobileSycaPay = 0,

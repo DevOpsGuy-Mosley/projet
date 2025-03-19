@@ -7,7 +7,9 @@ import { Injectable } from "@angular/core";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Injectable()
-export class SecapayPaymentStrategy implements PaymentStrategy {
+export class SecapayPaymentStrategy
+  implements PaymentStrategy<SycapaycontentDTO>
+{
   constructor(
     private quoteBuyServiceService: QuoteBuyServiceService,
     private _dialogService: DialogService,

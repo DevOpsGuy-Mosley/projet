@@ -1495,5 +1495,7 @@
   "new_value_compared_to_market_value__alidator_message": "Le calcul ne peut être effectué : la Valeur à Neuf doit être supérieure ou égale à la Valeur Vénale.",
   "travel_destination_warning_message": "Destination du voyageur est requis",
   "returnDate_dateInvalid_warning_message": "Veuillez saisir une date supérieure ou égale à la date de départ.",
-  "invalidDate_warning_message": "Veuillez saisir une date invalide"
+  "invalidDate_warning_message": "Veuillez saisir une date invalide",
+  "nationality": "Nationalité",
+  "download_passport": "Télécharger le passeport"
 }

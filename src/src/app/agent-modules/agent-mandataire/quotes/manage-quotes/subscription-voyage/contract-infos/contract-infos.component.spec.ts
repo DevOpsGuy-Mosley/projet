@@ -38,7 +38,7 @@ describe("ContractInfosComponent", () => {
     fixture = TestBed.createComponent(ContractInfosComponent);
     component = fixture.componentInstance;
     translateService.setTranslation("en", {
-      start_date: "Start Date",
+      departure_date: "Departure date",
       return_date: "Return Date",
       expiration_date: "Expiration Date",
       cont_length: "Contract Length",
@@ -67,18 +67,18 @@ describe("ContractInfosComponent", () => {
     // Check if the translation is correctly applied
     expect(
       compiled.querySelector("#departure-date-title").textContent.trim(),
-    ).toBe("Start Date:");
+    ).toBe("Departure date:");
     expect(
       compiled.querySelector("#return-date-title").textContent.trim(),
     ).toBe("Return Date:");
 
     // Check static text values
     expect(
-      compiled.querySelector("#departure-date-value").textContent.trim(),
-    ).toBe("09/08/2024");
+      compiled.querySelector("#expiration-date-title").textContent.trim(),
+    ).toBe("Expiration Date:");
     expect(
-      compiled.querySelector("#return-date-value").textContent.trim(),
-    ).toBe("09/08/2024");
+      compiled.querySelector("#cont_length-title").textContent.trim(),
+    ).toBe("Contract Length:");
   });
 
   it("should display translated button text", () => {

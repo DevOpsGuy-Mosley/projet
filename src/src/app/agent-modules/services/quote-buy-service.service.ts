@@ -217,6 +217,7 @@ export class QuoteBuyServiceService {
         shareReplay(),
       );
   }
+
   startMobilePayment(data: any) {
     return this.apiService
       ._post<
@@ -272,6 +273,18 @@ export class QuoteBuyServiceService {
         StartCommitionMobilePaymentResp
       >(`${this.subscriptionEnpoint}/StartCommitionMobilePayment`, data)
       .pipe(map((responses) => responses));
+  }
+
+  saveBeforePaymentVoyage(value: { data: string }) {
+    return this.apiService
+      ._post<
+        { data: string },
+        SaveBeforePaymentResp
+      >(`${this.subscriptionEnpoint}/SaveBeforePaymentNonLifeVoyage`, value)
+      .pipe(
+        map((responses) => responses),
+        shareReplay(),
+      );
   }
 
   setemail(email: string) {

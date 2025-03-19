@@ -1,4 +1,6 @@
 import { FormControl, FormGroup } from "@angular/forms";
+import { Payment } from "./chap-chap.model";
+import { SubscriptionProductType } from "./subscriptionDS";
 
 export enum AZ_VOYAGE_TYPE_QUOTE {
   FOR_YOURSELF = "FOR_YOURSELF",
@@ -69,7 +71,13 @@ export interface VoyageTravelerInformationForms {
   postalAddress: FormControl<string>;
   iddocumentNameRecto: FormControl<string>;
   dob: FormControl<string>;
-  fullname: FormControl<string>;
+  lastname: FormControl<string>;
+  firstname: FormControl<string>;
+  email: FormControl<string>;
+  profession: FormControl<string>;
+  nationalite: FormControl<string>;
+  gender: FormControl<string>;
+  birthplace: FormControl<string>;
 }
 
 export interface VoyageContractInfoForms {
@@ -114,11 +122,17 @@ export interface VoyageFormsSummary {
   dob: FormControl<string>;
   destination: FormControl<string>;
   periodValidity: FormControl<string>;
-  fullname: FormControl<string>;
+  lastname: FormControl<string>;
+  firstname: FormControl<string>;
+  email: FormControl<string>;
+  nationalite: FormControl<string>;
+  profession: FormControl<string>;
   commercialDuration: FormControl<string>;
   ceilingGuaranteesCfa: FormControl<string>;
   ceilingGarantiesEuro: FormControl<string>;
   beneficiaries: FormControl<string>;
+  gender: FormControl<string>;
+  birthplace: FormControl<string>;
   accptFormControl: FormControl<string>;
   chkAcceptCorrectInfo: FormControl<string>;
   sign: FormControl<string>;
@@ -134,4 +148,32 @@ export interface VoyagePaySummaryForms {
   datePaymnt: FormControl<Date>;
   paymentMethod: FormControl<string>;
   phnPhoneNo: FormControl<string>;
+}
+
+export interface VoyageSaveBeforePaymentDto {
+  saveQuoteReqObj: QuotesAzVoyageCalcQuoteResp;
+  subscriptionData: {
+    buypolicyDocuments: BuypolicyDocuments;
+    payment: Payment;
+    assure: {
+      address: string;
+      birthdate: string;
+      firstname: string;
+      lastname: string;
+      nationalite: string;
+      numPassport: string;
+      phone: string;
+    };
+    effectiveDate: string;
+    subscriptionProductTy: SubscriptionProductType.voyageSubscriptionType;
+  };
+}
+
+export interface BuypolicyDocuments {
+  files: {
+    content: string;
+    doctype: number;
+    name: string;
+  };
+  sign: string;
 }

@@ -46,11 +46,18 @@ describe("TravelInfosFormsComponent", () => {
 
     component.subscriptionSteperForms = formBuilder.group({
       travelerInformationForms: formBuilder.group({
-        passportNumber: [""],
-        contact: [""],
-        postalAddress: [""],
-        // iddocumentNameVerso: ["", Validators.required],
-        iddocumentNameRecto: [""],
+        passportNumber: ["valid-passport-number"], // Provide valid default values
+        contact: ["valid-contact"],
+        postalAddress: ["valid-address"],
+        iddocumentNameRecto: ["valid-document"],
+        nationalite: ["valid-nationality"],
+        email: ["valid-email@example.com"],
+        lastname: ["valid-lastname"],
+        firstname: ["valid-firstname"],
+        profession: ["valid-profession"],
+        gender: ["valid-gender"],
+        dob: ["2000-01-01"],
+        birthplace: ["valid-birthplace"],
       }),
     });
     fixture.detectChanges();
@@ -111,7 +118,7 @@ describe("TravelInfosFormsComponent", () => {
       );
       expect(label).toBeTruthy();
       expect(input).toBeTruthy();
-      expect(label?.textContent).toContain("iddocumentNameRecto");
+      expect(label?.textContent).toContain("download_passport");
     });
 
     describe("buttons test", () => {
@@ -128,17 +135,53 @@ describe("TravelInfosFormsComponent", () => {
         fixture.detectChanges();
       });
 
-      it("should display the next button", () => {
-        const nextButton = fixture.debugElement.query(
+      it('should disable the "Next" button when the form is invalid', () => {
+        const button = fixture.debugElement.query(
           By.css("#btn-save"),
         ).nativeElement;
 
-        // Check if the button text is translated correctly
-        expect(nextButton.textContent.trim()).toBe("next"); // Assuming translation is done
-
-        // Simulate a click event
-        nextButton.click();
+        // Ensure the form is invalid
+        const travelerForm = component.subscriptionSteperForms.get(
+          "travelerInformationForms",
+        );
+        travelerForm?.setErrors({ invalid: true });
         fixture.detectChanges();
+
+        expect(button.disabled).toBeTrue();
+      });
+
+      it('should enable the "Next" button when the form is valid', () => {
+        const button = fixture.debugElement.query(
+          By.css("#btn-save"),
+        ).nativeElement;
+
+        // Ensure the form is valid
+        const travelerForm = component.subscriptionSteperForms.get(
+          "travelerInformationForms",
+        );
+        travelerForm?.setErrors(null); // Clear errors
+        travelerForm?.markAsTouched(); // Mark the form as touched
+        travelerForm?.updateValueAndValidity(); // Update the validity state
+        fixture.detectChanges();
+
+        expect(button.disabled).toBeFalse();
+      });
+
+      it('should call onGoToNext() when the "Next" button is clicked', () => {
+        spyOn(component, "onGoToNext");
+
+        // Ensure the form is valid
+        component.subscriptionSteperForms
+          .get("travelerInformationForms")
+          ?.setErrors(null);
+        fixture.detectChanges();
+
+        const button = fixture.debugElement.query(
+          By.css("#btn-save"),
+        ).nativeElement;
+        button.click();
+
+        expect(component.onGoToNext).toHaveBeenCalled();
       });
     });
   });

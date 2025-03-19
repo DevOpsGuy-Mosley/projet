@@ -5,6 +5,7 @@ import {
   CustomerDS,
   CustomerReq,
   CustomerResp,
+  ProductName,
   ViewLifeQuotesReq,
 } from "&app/agent-modules/models";
 import {
@@ -63,7 +64,7 @@ export class SubscriptionVoyageComponent implements OnInit {
   }
 
   getQueryParams() {
-    this.quoteSelectedId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+    this.quoteSelectedId = this.route.snapshot?.paramMap.get("quoteId") ?? "";
 
     this.route.queryParams.subscribe((params) => {
       this.customerId = params.customerId;
@@ -106,7 +107,6 @@ export class SubscriptionVoyageComponent implements OnInit {
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
           this.viewVoyageQuoteResp = data;
-          console.log("viewVoyageQuoteResp", this.viewVoyageQuoteResp);
           this.formInitialization();
         },
         error: () => {
@@ -132,12 +132,18 @@ export class SubscriptionVoyageComponent implements OnInit {
     });
 
     this.subscriptionSteperForms?.get("travelerInformationForms")?.patchValue({
-      fullname: `${this.customerdetails?.lastName ?? this.customerdetails?.lastname} ${this.customerdetails?.lastName ?? this.customerdetails?.lastname}`,
-      dob: this.customerdetails?.dob,
+      firstname: ` ${this.customerdetails?.firstName ?? this.customerdetails?.firstname}`,
+      lastname: `${this.customerdetails?.lastName ?? this.customerdetails?.lastname}`,
+      dob: this.customerdetails?.dob ?? "",
       passportNumber: "",
-      contact: this.customerdetails?.phoneNumber,
+      contact: this.customerdetails?.phoneNumber ?? "",
       postalAddress: this.customerdetails?.postalAddress ?? "",
       iddocumentNameRecto: "",
+      email: this.customerdetails?.emailId ?? "",
+      profession: this.customerdetails?.profession ?? "",
+      nationalite: "",
+      gender: this.customerdetails?.gender ?? "",
+      birthplace: this.customerdetails?.birthplace ?? "",
     });
 
     this.contractInfoFormsDefaultData =
@@ -158,23 +164,31 @@ export class SubscriptionVoyageComponent implements OnInit {
   }
 
   handlePaySummaryForms() {
+    if (!this.viewVoyageQuoteResp?.saveQuoteReqObj) {
+      console.error("saveQuoteReqObj is undefined");
+      return;
+    }
+
     const saveQuoteReqObj = this.viewVoyageQuoteResp.saveQuoteReqObj;
-    this.subscriptionSteperForms?.get("paySummaryForms")?.patchValue({
-      productName: "Assurance-Voyage",
+    const agentCode =
+      this.subscriptionSteperForms?.get("agentInfoForms")?.value?.agentcode ||
+      "";
+
+    const paySummaryData = {
+      productName: ProductName.AZ_ASSUR_VOYAGE,
       amount: saveQuoteReqObj.primeTTC,
       operatorFee: 0,
       totalAmount: saveQuoteReqObj.primeTTC,
-      agencyCode:
-        this.subscriptionSteperForms?.get("agentInfoForms").value.agentcode,
+      agencyCode: agentCode,
       reciptId: "",
       datePaymnt: new Date(),
-      paymentMethod: PAYMENT_METHODS[0].value,
+      paymentMethod: PAYMENT_METHODS[0]?.value || "",
       phnPhoneNo: "",
-    });
-    console.log(
-      " this.subscriptionSteperForms?.get(paySummaryForms)",
-      this.subscriptionSteperForms?.get("paySummaryForms").value,
-    );
+    };
+
+    this.subscriptionSteperForms
+      ?.get("paySummaryForms")
+      ?.patchValue(paySummaryData);
   }
 
   handlesubscriptionSteperFormsForms() {
@@ -188,8 +202,14 @@ export class SubscriptionVoyageComponent implements OnInit {
         contact: ["", Validators.required],
         postalAddress: ["", Validators.required],
         iddocumentNameRecto: ["", Validators.required],
-        fullname: [""],
+        nationalite: ["", Validators.required],
+        email: [""],
+        lastname: [""],
+        firstname: [""],
+        profession: [""],
+        gender: [""],
         dob: [""],
+        birthplace: [""],
       }),
 
       contractInfoForms: this.fb.group({
@@ -219,13 +239,19 @@ export class SubscriptionVoyageComponent implements OnInit {
         expirationDate: [""],
         primeTTC: [0],
         typeDestination: [""],
-        dob: [],
+        dob: [""],
         destination: [],
         periodValidity: [],
         commercialDuration: [""],
         ceilingGuaranteesCfa: [""],
         ceilingGarantiesEuro: [""],
-        fullname: [""],
+        nationalite: ["", Validators.required],
+        lastname: [""],
+        firstname: [""],
+        profession: [""],
+        email: [""],
+        gender: [""],
+        birthplace: [""],
         beneficiaries: [""],
         accptFormControl: ["", Validators.required],
         chkAcceptCorrectInfo: ["", Validators.required],

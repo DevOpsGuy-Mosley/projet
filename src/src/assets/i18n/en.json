@@ -1503,5 +1503,7 @@
   "new_value_compared_to_market_value__alidator_message": "The calculation cannot be made: the Replacement Cost must be greater than or equal to the Market Value.",
   "travel_destination_warning_message": "Travel destination is required",
   "returnDate_dateInvalid_warning_message": "Please enter a date greater than or equal to the departure date.",
-  "invalidDate_warning_message": "Please enter a invalid date."
+  "invalidDate_warning_message": "Please enter a invalid date.",
+  "nationality": "Nationality",
+  "download_passport": "Download passport"
 }

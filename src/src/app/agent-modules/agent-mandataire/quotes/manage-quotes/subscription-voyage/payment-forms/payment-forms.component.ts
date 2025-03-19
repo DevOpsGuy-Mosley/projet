@@ -1,9 +1,22 @@
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
+import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
+import { getPaymentMethodeType } from "&app/@core/utils/getPaymentMethodeType";
+import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
+import { PaymentContext } from "&app/@core/utils/payment-context";
+import { VoyagePaymentStrategy } from "&app/@core/utils/voyagePaymentStrategy/VoyagePaymentStrategy";
 import { PAYMENT_METHODS } from "&app/@shares/constants";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import {
+  CustomerDS,
+  ProductCode,
+  SubscriptionProductType,
+} from "&app/agent-modules/models";
 import {
   QuotesAzVoyageCalcQuoteResp,
   VoyageSubscriptionSteperForms,
 } from "&app/agent-modules/models/azVoyage.module";
+import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, Input, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 
@@ -15,14 +28,21 @@ import { FormGroup } from "@angular/forms";
 export class PaymentFormsComponent {
   @Input() subscriptionSteperForms: FormGroup<VoyageSubscriptionSteperForms>;
   @Input() saveQuoteReqObj: QuotesAzVoyageCalcQuoteResp;
-
+  @Input() customerdetails: CustomerDS;
   paymentmethods = PAYMENT_METHODS;
 
   minDate: Date;
 
   isSubmitedLoading = false;
 
-  constructor(private datePipeTransformService: DatePipeTransformService) {}
+  constructor(
+    private datePipeTransformService: DatePipeTransformService,
+    private quoteBuyService: QuoteBuyServiceService,
+    private paymentContext: PaymentContext,
+    private encryptionService: EncryptionService,
+    private _dialogService: DialogService,
+    private basicLoaderService: BasicLoaderService,
+  ) {}
 
   paymentMethodeTrackBy: TrackByFunction<{ value: string; label: string }> = (
     _,
@@ -110,13 +130,28 @@ export class PaymentFormsComponent {
 
     const paySummaryForms =
       this.subscriptionSteperForms?.get("paySummaryForms").value;
-    console.log("paySummaryForms", paySummaryForms);
-    const subscriptionFormsData = this.subscriptionSteperForms.value;
-    console.log("subscriptionFormsData", subscriptionFormsData);
-    console.log(
-      "formateFormsDataToSubscriptionDto()",
-      this.formateFormsDataToSubscriptionDto(),
-    );
+
+    this.quoteBuyService.sycapayPaymentValueFrmForms =
+      this.formatToPaymentData();
+
+    if (isOnLinePayment(paySummaryForms.paymentMethod)) {
+      this.paymentContext.setPaymentStrategy(
+        new VoyagePaymentStrategy(
+          this.quoteBuyService,
+          this._dialogService,
+          this.encryptionService,
+          this.basicLoaderService,
+        ),
+      );
+
+      this.paymentContext.processPayment(
+        this.formateFormsDataToSubscriptionDto(),
+      );
+
+      setTimeout(() => {
+        this.isSubmitedLoading = false;
+      }, 4000);
+    }
   }
 
   formateFormsDataToSubscriptionDto() {
@@ -128,29 +163,69 @@ export class PaymentFormsComponent {
       amount: paySummaryForms.amount.toString().replace(/\s/g, ""),
       date: this.datePipeTransformService.dateTransfom(
         paySummaryForms.datePaymnt,
-        "DD/MM/YYY",
+        "dd/MM/YYY",
       ),
       status: "SUCCESS",
       channelCode: paySummaryForms.paymentMethod,
     };
 
-    const data = {
-      saveQuoteReqObj: this.saveQuoteReqObj,
-      subscriptionData: {
-        buypolicyDocuments: {
-          files: travelerInformationForms.iddocumentNameRecto,
-          sign: formsSummary.sign,
-        },
-        payment: payment,
-        travelerInfos: travelerInformationForms,
-        effectiveDate: this.datePipeTransformService.dateTransfom(
-          formsSummary.effectiveDate,
-          "DD/MM/YYY",
-        ),
-      },
+    const assure = {
+      address: travelerInformationForms.postalAddress ?? "",
+      birthdate: travelerInformationForms.dob ?? "",
+      birthplace: travelerInformationForms.birthplace ?? "",
+      email: travelerInformationForms.email ?? "",
+      firstname: travelerInformationForms.firstname ?? "",
+      gender: travelerInformationForms.gender ?? "",
+      lastname: travelerInformationForms.lastname ?? "",
+      nationalite: travelerInformationForms.nationalite ?? "",
+      numPassport: travelerInformationForms.passportNumber ?? "",
+      phone: travelerInformationForms.contact ?? "",
+      profession: travelerInformationForms.profession ?? "",
     };
 
-    console.log("paySummaryForms data", data);
+    const data = {
+      ProductCode: ProductCode.ASSUR_VOYAGE,
+      saveQuoteReqObj: this.saveQuoteReqObj,
+      buypolicyDocuments: {
+        files: [travelerInformationForms.iddocumentNameRecto],
+        sign: formsSummary.sign,
+      },
+
+      inputVoyageSubscription: {
+        email: travelerInformationForms.email ?? "",
+        numDevis: this.saveQuoteReqObj.numDevis ?? "",
+        codeAgent: paySummaryForms.agencyCode ?? "",
+        payment: payment,
+        assure,
+        effectiveDate: this.datePipeTransformService.dateTransfom(
+          formsSummary.effectiveDate,
+          "dd/MM/YYY",
+        ),
+        sign: formsSummary.sign,
+        subscriptionProductType: SubscriptionProductType.voyageSubscriptionType,
+      },
+    };
     return data;
+  }
+
+  formatToPaymentData() {
+    const { travelerInformationForms, paySummaryForms } =
+      this.subscriptionSteperForms.value;
+    return {
+      totamt: paySummaryForms.totalAmount.toString().replace(/\s/g, ""),
+      montant: Number(paySummaryForms.amount.toString().replace(/\s/g, "")),
+      customerID: this.customerdetails.customerID,
+      telephone: paySummaryForms.phnPhoneNo,
+      quoteId: this.saveQuoteReqObj.numDevis,
+      emailpayeur: this.customerdetails.emailId,
+      firstname: travelerInformationForms.firstname,
+      lastname: travelerInformationForms.lastname,
+      productname: paySummaryForms.productName,
+      paymentMethodType: getPaymentMethodeType(paySummaryForms.paymentMethod)
+        .paymentMethodType,
+      operatorfee: paySummaryForms.operatorFee,
+      membershipFee: 0,
+      productType: SubscriptionProductType.voyageSubscriptionType,
+    };
   }
 }

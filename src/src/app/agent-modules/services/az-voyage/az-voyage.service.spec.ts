@@ -64,8 +64,19 @@ describe("AzVoyageService", () => {
 
     apiServiceSpy._post.and.returnValue(of(DefaultViewAzVayageQuoteRespons));
 
-    service.viewVoyageQuote(mockValues).subscribe((response) => {
-      expect(response).toEqual(DefaultViewAzVayageQuoteRespons);
+    service.viewVoyageQuote(mockValues).subscribe({
+      next: (result) => {
+        // Assert: Check that the API response is mapped correctly
+        expect(result.apistatus).toBe(true);
+        expect(result.saveQuoteReqObj.destination).toBe("Bulgarie");
+        expect(result.saveQuoteReqObj.dureeExpirationCommerciale).toBe(
+          "2025-02-12",
+        );
+      },
+      error: () => {
+        // In case of error, we don't expect to reach here in this test case
+        fail("Expected observable to succeed, but it failed.");
+      },
     });
 
     expect(apiServiceSpy._post).toHaveBeenCalledOnceWith(

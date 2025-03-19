@@ -9,7 +9,9 @@ import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Injectable()
-export class SecapayApaPaymentStrategy implements PaymentStrategy {
+export class SecapayApaPaymentStrategy
+  implements PaymentStrategy<SycapaycontentDTO>
+{
   constructor(
     private quoteBuyServiceService: QuoteBuyServiceService,
     private _dialogService: DialogService,
