@@ -352,14 +352,82 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
   }
 
   getPolicyContractnoautoNonLife(): GetPolicyContractnoautoNonLifeReq {
-    // Extract form values
     const {
       autoSummaryForms,
       autopaySummaryForms,
       vehicleInfoForms,
       driverInfoForms,
     } = this.quoteAutoSteperForms.value;
-    // Extract file content
+
+    // Extract and process file content
+    this.processFileContent(vehicleInfoForms, driverInfoForms);
+
+    // Prepare documents
+    const buypolicyDocuments = this.preparePolicyDocuments(
+      autoSummaryForms,
+      vehicleInfoForms,
+      driverInfoForms,
+    );
+
+    // Transform dates
+    const datepay = this.transformDate(autopaySummaryForms.paymntFormControl);
+    const effdateFormControl = this.transformDate(
+      autoSummaryForms.effdateFormControl,
+    );
+    const receivedDate = this.transformReceivedDate(
+      driverInfoForms?.dateObtained,
+    );
+
+    // Prepare driving details
+    const driving = this.prepareDrivingDetails(driverInfoForms, receivedDate);
+
+    // Prepare payment details
+    const paymentValue = this.preparePaymentDetails(
+      autopaySummaryForms,
+      datepay,
+    );
+
+    // Update motor quotation
+    this.updateMotorQuotation();
+
+    // Prepare underwriter details
+    const underwriter = this.prepareUnderwriterDetails();
+
+    // Prepare input data for motor subscription
+    const inputMotorData = this.prepareInputMotorData(
+      autoSummaryForms,
+      effdateFormControl,
+    );
+
+    // Prepare motor subscription objects
+    const inputMotorSubscription = this.prepareInputMotorSubscription(
+      inputMotorData,
+      paymentValue,
+      driving,
+    );
+    const inputMotorcycleSubscription = this.prepareInputMotorcycleSubscription(
+      inputMotorSubscription,
+    );
+    const inputMotorSubscriptionV3 = this.prepareInputMotorSubscriptionV3(
+      inputMotorData,
+      paymentValue,
+      driving,
+      underwriter,
+    );
+
+    // Construct final request object
+    return this.constructPolicyContractRequest(
+      buypolicyDocuments,
+      inputMotorSubscription,
+      inputMotorcycleSubscription,
+      inputMotorSubscriptionV3,
+    );
+  }
+
+  private processFileContent(
+    vehicleInfoForms: any,
+    driverInfoForms: any,
+  ): void {
     const extractFileContent = (file: any): string | undefined =>
       file?.content?.split(",")[1];
     vehicleInfoForms.fileUpload.content = extractFileContent(
@@ -368,30 +436,37 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     driverInfoForms.fileNameGreyCard.content = extractFileContent(
       driverInfoForms.fileNameGreyCard,
     );
+  }
 
-    // Prepare documents
-    const buypolicyDocuments: BuypolicyDocuments = {
+  private preparePolicyDocuments(
+    autoSummaryForms: any,
+    vehicleInfoForms: any,
+    driverInfoForms: any,
+  ): BuypolicyDocuments {
+    return {
       files: [vehicleInfoForms?.fileUpload, driverInfoForms.fileNameGreyCard],
       sign: autoSummaryForms.sign?.split(",")[1],
     };
+  }
 
-    // Transform dates
-    const transformDate = (date: Date): string =>
-      this.datePipeTransformService.dateTransfom(date, "yyyy-MM-dd");
+  private transformDate(date: Date): string {
+    return this.datePipeTransformService.dateTransfom(date, "yyyy-MM-dd");
+  }
 
-    const datepay = transformDate(autopaySummaryForms.paymntFormControl);
-    const effdateFormControl = transformDate(
-      autoSummaryForms.effdateFormControl,
-    );
-    const receivedDate = changeDateSeparator(
-      driverInfoForms?.dateObtained ?? "",
+  private transformReceivedDate(dateObtained: string): string {
+    return changeDateSeparator(
+      dateObtained ?? "",
       this.datepipe,
       "dd/MM/yyyy",
       "FR",
     );
+  }
 
-    // Prepare driving details
-    const driving: Driving = {
+  private prepareDrivingDetails(
+    driverInfoForms: any,
+    receivedDate: string,
+  ): Driving {
+    return {
       categorieDriving: driverInfoForms?.licenseCategory ?? "",
       contact: driverInfoForms?.txtContact ?? "",
       firstNameUserLicence: driverInfoForms?.txtFirstname ?? "",
@@ -400,24 +475,31 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       palceReceived: driverInfoForms?.obtainedPlace ?? "",
       receivedDate: receivedDate ?? "",
     };
+  }
 
-    // Prepare payment details
-    const paymentValue = {
+  private preparePaymentDetails(
+    autopaySummaryForms: any,
+    datepay: string,
+  ): Payment {
+    return {
       paymentID: autopaySummaryForms?.reeciptidFormControl ?? "",
       amount: Number(autopaySummaryForms.amtFormControl.replace(/\s/g, "")),
       date: datepay,
       status: "SUCCESS",
       channelCode: autopaySummaryForms?.paymentmethodFormControl,
     };
+  }
 
+  private updateMotorQuotation(): void {
     this.motorQuotationSelected.annexeQuotationMotor =
       this.getAnnexeQuotationMotor();
-
     delete this.motorQuotationSelected?.accessory;
     this.motorQuotationSelected.periodicity =
       this.viewAutoQuoteResp?.inputsMotor?.periodicity;
+  }
 
-    const underwriter = {
+  private prepareUnderwriterDetails(): any {
+    return {
       address: this.customerDetailsByIdDiapazon?.address ?? "",
       birthdate: this.customerDetailsByIdDiapazon?.birthdate ?? "",
       birthplace: this.customerDetailsByIdDiapazon?.birthplace ?? "",
@@ -435,8 +517,13 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       structure: this.customerDetails?.structure ?? "",
       title: this.customerDetails?.title ?? "DEFAULT",
     };
+  }
 
-    const inputMotorData = {
+  private prepareInputMotorData(
+    autoSummaryForms: any,
+    effdateFormControl: string,
+  ): any {
+    return {
       registration: autoSummaryForms?.txtRegistrationno ?? "",
       markVehicle: autoSummaryForms?.ddnMake ?? "",
       modelVehicle: autoSummaryForms?.txtModel ?? "",
@@ -445,8 +532,14 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       sign: autoSummaryForms.sign?.split(",")[1] ?? "",
       codeAgent: autoSummaryForms?.agentFormControl ?? "",
     };
+  }
 
-    const inputMotorSubscription: InputMotorSubscriptionObj = {
+  private prepareInputMotorSubscription(
+    inputMotorData: any,
+    paymentValue: Payment,
+    driving: Driving,
+  ): InputMotorSubscriptionObj {
+    return {
       ...inputMotorData,
       payment: paymentValue,
       motorQuotationSelected: this.motorQuotationSelected,
@@ -454,31 +547,46 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
         Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
       driving: driving,
     };
+  }
 
-    // Prepare inputMotorcycleSubscription
-    const inputMotorcycleSubscription = {
+  private prepareInputMotorcycleSubscription(
+    inputMotorSubscription: InputMotorSubscriptionObj,
+  ): any {
+    return {
       ...inputMotorSubscription,
       motorcycleGuaranteeSelected:
         this.viewMotorcycleQuoteResp?.saveMotorcycleQutationIbj
           ?.motorcyclequotationObj,
     };
+  }
 
+  private prepareInputMotorSubscriptionV3(
+    inputMotorData: any,
+    paymentValue: Payment,
+    driving: Driving,
+    underwriter: any,
+  ): any {
     const cotationNumber =
       this.motorQuotationSelected.annexeQuotationMotor.cotationNumber;
-
-    const inputMotorSubscriptionV3 = {
+    return {
       ...inputMotorData,
       refCotation: cotationNumber,
-      indexFormule: this.viewAutoQuoteResp.formulaCode,
-      indexAssistance: this.viewAutoQuoteResp.assistanceCode,
+      indexFormule: this.viewAutoQuoteResp?.formulaCode,
+      indexAssistance: this.viewAutoQuoteResp?.assistanceCode,
       subscriptionType: "AGENT",
       assure: underwriter,
       driving: driving,
       payment: paymentValue,
     };
+  }
 
-    // Construct final request object
-    const policyContractnoAutoData: GetPolicyContractnoautoNonLifeReq = {
+  private constructPolicyContractRequest(
+    buypolicyDocuments: BuypolicyDocuments,
+    inputMotorSubscription: InputMotorSubscriptionObj,
+    inputMotorcycleSubscription: any,
+    inputMotorSubscriptionV3: any,
+  ): GetPolicyContractnoautoNonLifeReq {
+    return {
       customerEmail: this.customerDetails?.emailId ?? "",
       productCode: this.productCode,
       LifeSubscriptionRequest: "",
@@ -494,8 +602,6 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
           ? inputMotorSubscriptionV3
           : null,
     };
-
-    return policyContractnoAutoData;
   }
 
   getAnnexeQuotationMotor() {
