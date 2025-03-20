@@ -4,10 +4,9 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.37.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.36.7...v1.37.0) (2025-04-07)
 
-
 ### Features
 
-* **quote-voyage:** validator of invalid destination implementation ([1d2a679](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1d2a679983ce732f59bb5d02c3f857e067b20826))
+- **quote-voyage:** validator of invalid destination implementation ([1d2a679](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1d2a679983ce732f59bb5d02c3f857e067b20826))
 
 ### [1.36.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.36.6...v1.36.7) (2025-04-02)
 
@@ -21,33 +20,29 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.36.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.36.0...v1.36.2) (2025-03-26)
 
-
 ### Bug Fixes
 
-* **quote-voyage-view:** quote voyage view implemention ([622ee04](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/622ee045091127f4d3c7b9a17f0410584c83cc4e))
-* **quote-voyage-view:** quote voyage view implemention ([9ebf343](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ebf343ec4c662165da6689b9f153460b1f29b8c))
+- **quote-voyage-view:** quote voyage view implemention ([622ee04](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/622ee045091127f4d3c7b9a17f0410584c83cc4e))
+- **quote-voyage-view:** quote voyage view implemention ([9ebf343](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ebf343ec4c662165da6689b9f153460b1f29b8c))
 
 ### [1.36.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.36.0...v1.36.1) (2025-03-26)
 
-
 ### Bug Fixes
 
-* **quote-voyage-view:** quote voyage view implemention ([9ebf343](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ebf343ec4c662165da6689b9f153460b1f29b8c))
+- **quote-voyage-view:** quote voyage view implemention ([9ebf343](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9ebf343ec4c662165da6689b9f153460b1f29b8c))
 
 ## [1.36.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.34.1...v1.36.0) (2025-03-26)
 
-
 ### Features
 
-* **quote-voyage-view:** quote voyage view implemention ([c61f48b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c61f48b3df0e08a3065ac261aecfeeab70da66fe))
-* **quote-voyage-view:** quote voyage view implemention ([4cfc398](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4cfc398020009cdd9f12965371d88ee74d9bf6cb))
+- **quote-voyage-view:** quote voyage view implemention ([c61f48b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c61f48b3df0e08a3065ac261aecfeeab70da66fe))
+- **quote-voyage-view:** quote voyage view implemention ([4cfc398](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4cfc398020009cdd9f12965371d88ee74d9bf6cb))
 
 ## [1.35.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.34.1...v1.35.0) (2025-03-26)
 
-
 ### Features
 
-* **quote-voyage-view:** quote voyage view implemention ([4cfc398](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4cfc398020009cdd9f12965371d88ee74d9bf6cb))
+- **quote-voyage-view:** quote voyage view implemention ([4cfc398](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4cfc398020009cdd9f12965371d88ee74d9bf6cb))
 
 ### [1.34.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.34.1...v1.34.2) (2025-03-26)
 
@@ -55,59 +50,51 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.34.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.32.1...v1.34.0) (2025-03-26)
 
-
 ### Features
 
-* **quote-voyage-view:** quote voyage view implemention ([c601dec](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c601dec6f4b8dc13c9c1f380ef0cbd77df140c02))
-* **quote-voyage-view:** quote voyage view implemention ([bb3fbcf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bb3fbcf63f6c548a2ac746880a94da98fb7bd1b9))
-
+- **quote-voyage-view:** quote voyage view implemention ([c601dec](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c601dec6f4b8dc13c9c1f380ef0cbd77df140c02))
+- **quote-voyage-view:** quote voyage view implemention ([bb3fbcf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bb3fbcf63f6c548a2ac746880a94da98fb7bd1b9))
 
 ### Bug Fixes
 
-* **subscription:** subscription voyage fixing anomalie ([d923728](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d923728eb7622e11b39316fffb98771d2c598632))
+- **subscription:** subscription voyage fixing anomalie ([d923728](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d923728eb7622e11b39316fffb98771d2c598632))
 
 ## [1.33.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.32.1...v1.33.0) (2025-03-25)
 
-
 ### Features
 
-* **quote-voyage-view:** quote voyage view implemention ([bb3fbcf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bb3fbcf63f6c548a2ac746880a94da98fb7bd1b9))
-
+- **quote-voyage-view:** quote voyage view implemention ([bb3fbcf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bb3fbcf63f6c548a2ac746880a94da98fb7bd1b9))
 
 ### Bug Fixes
 
-* **subscription:** subscription voyage fixing anomalie ([d923728](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d923728eb7622e11b39316fffb98771d2c598632))
+- **subscription:** subscription voyage fixing anomalie ([d923728](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d923728eb7622e11b39316fffb98771d2c598632))
 
 ### [1.32.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.32.0...v1.32.1) (2025-03-21)
 
 ## [1.32.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.21...v1.32.0) (2025-03-21)
 
-
 ### Features
 
-* **quote-assur-voyage:** integartion quote assure voyage ([80e6da7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/80e6da703608382fdcb47d27af1c48714a0ce93e))
-* **quote-subscription:** integration assur voyage subscrition ([a789c5e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a789c5e8f224b925aee46042037d30efc4d16f72))
-* **subscription-voyage:** az voyage subscription integration ([8739929](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/87399294b5cc1a64fe0eb1e0a7fbb4ac8f8b4e27))
-
+- **quote-assur-voyage:** integartion quote assure voyage ([80e6da7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/80e6da703608382fdcb47d27af1c48714a0ce93e))
+- **quote-subscription:** integration assur voyage subscrition ([a789c5e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a789c5e8f224b925aee46042037d30efc4d16f72))
+- **subscription-voyage:** az voyage subscription integration ([8739929](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/87399294b5cc1a64fe0eb1e0a7fbb4ac8f8b4e27))
 
 ### Bug Fixes
 
-* **quotatio-assurance-voyage:** fixing assurance vayage anomalie ([1161c74](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1161c74bb8d0541834fbec4f0459e7767b27b1e3))
+- **quotatio-assurance-voyage:** fixing assurance vayage anomalie ([1161c74](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1161c74bb8d0541834fbec4f0459e7767b27b1e3))
 
 ### [1.31.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.31.0...v1.31.1) (2025-02-20)
 
 ## [1.31.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.15...v1.31.0) (2025-02-19)
 
-
 ### Features
 
-* **quote-assur-voyage:** integartion quote assure voyage ([31fab89](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/31fab891bb3a96e47bf8d9bc0ce2d1590af40bf5))
-* **quote-subscription:** integration assur voyage subscrition ([343bd43](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/343bd43d89a0f786ac82bcaa7a48df2d02a28235))
-
+- **quote-assur-voyage:** integartion quote assure voyage ([31fab89](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/31fab891bb3a96e47bf8d9bc0ce2d1590af40bf5))
+- **quote-subscription:** integration assur voyage subscrition ([343bd43](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/343bd43d89a0f786ac82bcaa7a48df2d02a28235))
 
 ### Bug Fixes
 
-* **quotatio-assurance-voyage:** fixing assurance vayage anomalie ([ceb7427](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ceb7427540b978d35cf870536aefdb407ad877d3))
+- **quotatio-assurance-voyage:** fixing assurance vayage anomalie ([ceb7427](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ceb7427540b978d35cf870536aefdb407ad877d3))
 
 ## [1.30.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.29.1...v1.30.0) (2025-02-14)
 
