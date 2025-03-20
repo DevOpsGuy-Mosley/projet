@@ -24,6 +24,7 @@ import { DatePipe } from "@angular/common";
 import { HttpClientModule } from "@angular/common/http";
 import { PaymentContext } from "&app/@core/utils/payment-context";
 import { MatDialogModule } from "@angular/material/dialog";
+import { FILES } from "&app/@shares/constants";
 
 describe("PaymentFormsComponent", () => {
   let component: PaymentFormsComponent;
@@ -74,7 +75,7 @@ describe("PaymentFormsComponent", () => {
         passportNumber: ["", Validators.required],
         contact: ["", Validators.required],
         postalAddress: ["", Validators.required],
-        iddocumentNameRecto: ["", Validators.required],
+        iddocumentNameRecto: [FILES, Validators.required],
         nationalite: ["", Validators.required],
         email: [""],
         lastname: [""],
@@ -105,7 +106,7 @@ describe("PaymentFormsComponent", () => {
         passportNumber: [""],
         contact: [""],
         postalAddress: [""],
-        iddocumentNameRecto: [""],
+        iddocumentNameRecto: [FILES],
 
         departureDate: [""],
         arrivalDate: [""],
@@ -310,74 +311,6 @@ describe("PaymentFormsComponent", () => {
   });
 
   describe("Validation", () => {
-    // const testCase = [
-    //   {
-    //     field: "productName",
-    //     value: "Assurance voyage",
-    //     error: "productFieldRequired",
-    //   },
-    //   {
-    //     field: "amount",
-    //     value: "9000",
-    //     error: "amountFieldRequired",
-    //   },
-    //   {
-    //     field: "totalAmount",
-    //     value: "10000",
-    //     error: "totalAmountFieldRequired",
-    //   },
-    //   {
-    //     field: "agencyCode",
-    //     value: "DP-4578",
-    //     error: "agentCodeFieldRequired",
-    //   },
-    //   {
-    //     field: "paymentMethod",
-    //     value: "MP001",
-    //     error: "paymentMethodFieldRequired",
-    //   },
-    // ];
-    // testCase.forEach(({ field, value, error }) => {
-    //   it(`should return "${error}" when ${field} is invalid and touched`, () => {
-    //     const productNameControl = component.subscriptionSteperForms
-    //       ?.get("paySummaryForms")
-    //       ?.get(field);
-
-    //     // Set the control to be invalid and touched
-    //     productNameControl?.setValue("");
-    //     productNameControl?.markAsTouched();
-    //     productNameControl?.markAsDirty();
-
-    //     fixture.detectChanges(); // trigger change detection
-    //     const formField = fixture.nativeElement as HTMLElement;
-    //     const validationElement = formField.querySelector(
-    //       `mat-error[data-testId="${field}-validation"]`,
-    //     );
-    //     console.log("error", error);
-    //     console.log("field", field);
-    //     console.log("evalidationElementrror", validationElement);
-
-    //     expect(validationElement?.textContent.trim()).toBe(error);
-    //   });
-
-    //   it(`should return undefined when ${field} is valid`, () => {
-    //     const input = component.subscriptionSteperForms
-    //       ?.get("paySummaryForms")
-    //       ?.get(`${field}`);
-
-    //     // Set the control to be valid
-    //     input?.setValue(value);
-    //     input?.markAsTouched();
-    //     input?.markAsDirty();
-
-    //     fixture.detectChanges(); // trigger change detection
-    //     const formField = fixture.nativeElement as HTMLElement;
-    //     const validationElement = formField.querySelector(
-    //       `mat-error[data-testId="${field}-validation"]`,
-    //     );
-    //     expect(validationElement?.textContent).toBeUndefined();
-    //   });
-    // });
     it('should return "req_field" when phnPhoneNo has a required error', () => {
       const phnPhoneNoControl = component.subscriptionSteperForms.get(
         "paySummaryForms.phnPhoneNo",

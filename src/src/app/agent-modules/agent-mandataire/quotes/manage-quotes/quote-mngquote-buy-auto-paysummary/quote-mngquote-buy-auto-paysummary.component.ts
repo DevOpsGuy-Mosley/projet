@@ -220,7 +220,7 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
     private userService: UserService,
     private route: ActivatedRoute,
     private datePipeTransformService: DatePipeTransformService,
-    private paymentContext: PaymentContext,
+    private paymentContext: PaymentContext<unknown>,
     private encryptionService: EncryptionService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,

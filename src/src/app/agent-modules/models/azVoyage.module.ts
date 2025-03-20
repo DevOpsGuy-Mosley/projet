@@ -1,6 +1,6 @@
 import { FormControl, FormGroup } from "@angular/forms";
 import { Payment } from "./chap-chap.model";
-import { SubscriptionProductType } from "./subscriptionDS";
+import { Files, SubscriptionProductType } from "./subscriptionDS";
 
 export enum AZ_VOYAGE_TYPE_QUOTE {
   FOR_YOURSELF = "FOR_YOURSELF",
@@ -69,7 +69,7 @@ export interface VoyageTravelerInformationForms {
   passportNumber: FormControl<string>;
   contact: FormControl<string>;
   postalAddress: FormControl<string>;
-  iddocumentNameRecto: FormControl<string>;
+  iddocumentNameRecto: FormControl<Files>;
   dob: FormControl<string>;
   lastname: FormControl<string>;
   firstname: FormControl<string>;
@@ -113,7 +113,7 @@ export interface VoyageFormsSummary {
   passportNumber: FormControl<string>;
   contact: FormControl<string>;
   postalAddress: FormControl<string>;
-  iddocumentNameRecto: FormControl<string>;
+  iddocumentNameRecto: FormControl<Files>;
   departureDate: FormControl<string>;
   arrivalDate: FormControl<string>;
   expirationDate: FormControl<string>;
@@ -150,30 +150,66 @@ export interface VoyagePaySummaryForms {
   phnPhoneNo: FormControl<string>;
 }
 
+export interface VoyagePaySummary {
+  productName: string;
+  amount: number;
+  operatorFee: number;
+  totalAmount: number;
+  agencyCode: string;
+  reciptId: string;
+  datePaymnt: Date;
+  paymentMethod: string;
+  phnPhoneNo: string;
+}
+
 export interface VoyageSaveBeforePaymentDto {
+  ProductCode: number;
+  buypolicyDocuments: BuypolicyDocuments;
   saveQuoteReqObj: QuotesAzVoyageCalcQuoteResp;
-  subscriptionData: {
-    buypolicyDocuments: BuypolicyDocuments;
-    payment: Payment;
-    assure: {
-      address: string;
-      birthdate: string;
-      firstname: string;
-      lastname: string;
-      nationalite: string;
-      numPassport: string;
-      phone: string;
-    };
-    effectiveDate: string;
-    subscriptionProductTy: SubscriptionProductType.voyageSubscriptionType;
-  };
+  inputVoyageSubscription: InputVoyageSubscription;
 }
 
 export interface BuypolicyDocuments {
-  files: {
-    content: string;
-    doctype: number;
-    name: string;
-  };
+  files: Files[];
   sign: string;
+}
+
+export interface InputVoyageSubscription {
+  email: string;
+  numDevis: string;
+  codeAgent: string;
+  payment: Payment;
+  assure: VoyageAssure;
+  effectiveDate: string;
+  sign: string;
+  subscriptionProductType: SubscriptionProductType;
+}
+
+export interface VoyageAssure {
+  address: string;
+  birthdate: string;
+  birthplace: string;
+  email: string;
+  firstname: string;
+  gender: string;
+  lastname: string;
+  nationalite: string;
+  numPassport: string;
+  phone: string;
+  profession: string;
+}
+
+export interface TravelerInformation {
+  passportNumber: string;
+  contact: string;
+  postalAddress: string;
+  iddocumentNameRecto: Files;
+  dob: string;
+  lastname: string;
+  firstname: string;
+  email: string;
+  profession: string;
+  nationalite: string;
+  gender: string;
+  birthplace: string;
 }

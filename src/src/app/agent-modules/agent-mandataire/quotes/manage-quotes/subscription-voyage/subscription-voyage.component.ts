@@ -1,5 +1,5 @@
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
-import { PAYMENT_METHODS } from "&app/@shares/constants";
+import { FILES, PAYMENT_METHODS } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import {
   CustomerDS,
@@ -138,7 +138,7 @@ export class SubscriptionVoyageComponent implements OnInit {
       passportNumber: "",
       contact: this.customerdetails?.phoneNumber ?? "",
       postalAddress: this.customerdetails?.postalAddress ?? "",
-      iddocumentNameRecto: "",
+      iddocumentNameRecto: FILES,
       email: this.customerdetails?.emailId ?? "",
       profession: this.customerdetails?.profession ?? "",
       nationalite: "",
@@ -201,7 +201,7 @@ export class SubscriptionVoyageComponent implements OnInit {
         passportNumber: ["", Validators.required],
         contact: ["", Validators.required],
         postalAddress: ["", Validators.required],
-        iddocumentNameRecto: ["", Validators.required],
+        iddocumentNameRecto: [FILES, Validators.required],
         nationalite: ["", Validators.required],
         email: [""],
         lastname: [""],
@@ -232,7 +232,7 @@ export class SubscriptionVoyageComponent implements OnInit {
         passportNumber: [""],
         contact: [""],
         postalAddress: [""],
-        iddocumentNameRecto: [""],
+        iddocumentNameRecto: [null],
 
         departureDate: [""],
         arrivalDate: [""],

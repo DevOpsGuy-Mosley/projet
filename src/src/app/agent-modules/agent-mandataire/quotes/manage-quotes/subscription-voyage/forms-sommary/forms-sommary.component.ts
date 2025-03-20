@@ -13,6 +13,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { QuoteMngquoteBuyAutoTermsComponent } from "../../quote-mngquote-buy-auto-terms/quote-mngquote-buy-auto-terms.component";
 import { QuoteMngquoteBuyAutoCorrectinfoComponent } from "../../quote-mngquote-buy-auto-correctinfo/quote-mngquote-buy-auto-correctinfo.component";
 import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
+import { MatCheckbox } from "@angular/material/checkbox";
 
 @Component({
   selector: "app-forms-sommary",
@@ -97,12 +98,12 @@ export class FormsSommaryComponent {
     this.upload = true;
   }
 
-  chkaccept(checkaccept: any) {
-    this.isAccepted = checkaccept;
+  chkaccept(checkaccept: MatCheckbox) {
+    this.isAccepted = checkaccept.checked;
   }
 
-  chkAcceptCorrectInfo(checkaccept: any) {
-    this.isCorrectInfoAccepted = checkaccept;
+  chkAcceptCorrectInfo(checkaccept: MatCheckbox) {
+    this.isCorrectInfoAccepted = checkaccept.checked;
   }
 
   linkTerms() {

@@ -1,10 +1,11 @@
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
+import { formatAmount } from "&app/@core/utils/formatAmount";
 import { getPaymentMethodeType } from "&app/@core/utils/getPaymentMethodeType";
 import { isOnLinePayment } from "&app/@core/utils/onLinePayment";
 import { PaymentContext } from "&app/@core/utils/payment-context";
 import { VoyagePaymentStrategy } from "&app/@core/utils/voyagePaymentStrategy/VoyagePaymentStrategy";
-import { PAYMENT_METHODS } from "&app/@shares/constants";
+import { PAYMENT_METHODS, PaymentMethodeType } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import {
@@ -14,8 +15,13 @@ import {
 } from "&app/agent-modules/models";
 import {
   QuotesAzVoyageCalcQuoteResp,
+  TravelerInformation,
+  VoyageAssure,
+  VoyagePaySummary,
+  VoyageSaveBeforePaymentDto,
   VoyageSubscriptionSteperForms,
 } from "&app/agent-modules/models/azVoyage.module";
+import { Payment } from "&app/agent-modules/models/chap-chap.model";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, Input, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -38,7 +44,7 @@ export class PaymentFormsComponent {
   constructor(
     private datePipeTransformService: DatePipeTransformService,
     private quoteBuyService: QuoteBuyServiceService,
-    private paymentContext: PaymentContext,
+    private paymentContext: PaymentContext<VoyageSaveBeforePaymentDto>,
     private encryptionService: EncryptionService,
     private _dialogService: DialogService,
     private basicLoaderService: BasicLoaderService,
@@ -154,22 +160,62 @@ export class PaymentFormsComponent {
     }
   }
 
-  formateFormsDataToSubscriptionDto() {
+  formateFormsDataToSubscriptionDto(): VoyageSaveBeforePaymentDto {
     const { travelerInformationForms, formsSummary, paySummaryForms } =
       this.subscriptionSteperForms.value;
+    const amount = formatAmount(paySummaryForms.amount);
+    const paymentDate = this.formatDate(paySummaryForms.datePaymnt);
 
-    const payment = {
-      paymentID: paySummaryForms.reciptId,
-      amount: paySummaryForms.amount.toString().replace(/\s/g, ""),
-      date: this.datePipeTransformService.dateTransfom(
-        paySummaryForms.datePaymnt,
-        "dd/MM/YYY",
-      ),
-      status: "SUCCESS",
-      channelCode: paySummaryForms.paymentMethod,
+    const payment = this.createPaymentObject(
+      paySummaryForms,
+      amount,
+      paymentDate,
+    );
+
+    const assure = this.createAssureObject(travelerInformationForms);
+
+    return {
+      ProductCode: ProductCode.ASSUR_VOYAGE,
+      saveQuoteReqObj: this.saveQuoteReqObj,
+      buypolicyDocuments: {
+        files: [travelerInformationForms.iddocumentNameRecto],
+        sign: formsSummary.sign,
+      },
+      inputVoyageSubscription: {
+        email: travelerInformationForms.email ?? "",
+        numDevis: this.saveQuoteReqObj.numDevis ?? "",
+        codeAgent: paySummaryForms.agencyCode ?? "",
+        payment,
+        assure,
+        effectiveDate: this.formatDate(formsSummary.effectiveDate),
+        sign: formsSummary.sign,
+        subscriptionProductType: SubscriptionProductType.voyageSubscriptionType,
+      },
     };
+  }
 
-    const assure = {
+  private formatDate(date: Date): string {
+    return this.datePipeTransformService.dateTransfom(date, "dd/MM/YYY");
+  }
+
+  private createPaymentObject(
+    paySummaryForms: Partial<VoyagePaySummary>,
+    amount: number,
+    paymentDate: string,
+  ): Payment {
+    return {
+      paymentID: paySummaryForms.reciptId,
+      amount,
+      date: paymentDate,
+      status: "SUCCESS",
+      channelCode: paySummaryForms.paymentMethod as PaymentMethodeType,
+    };
+  }
+
+  private createAssureObject(
+    travelerInformationForms: Partial<TravelerInformation>,
+  ): VoyageAssure {
+    return {
       address: travelerInformationForms.postalAddress ?? "",
       birthdate: travelerInformationForms.dob ?? "",
       birthplace: travelerInformationForms.birthplace ?? "",
@@ -182,30 +228,6 @@ export class PaymentFormsComponent {
       phone: travelerInformationForms.contact ?? "",
       profession: travelerInformationForms.profession ?? "",
     };
-
-    const data = {
-      ProductCode: ProductCode.ASSUR_VOYAGE,
-      saveQuoteReqObj: this.saveQuoteReqObj,
-      buypolicyDocuments: {
-        files: [travelerInformationForms.iddocumentNameRecto],
-        sign: formsSummary.sign,
-      },
-
-      inputVoyageSubscription: {
-        email: travelerInformationForms.email ?? "",
-        numDevis: this.saveQuoteReqObj.numDevis ?? "",
-        codeAgent: paySummaryForms.agencyCode ?? "",
-        payment: payment,
-        assure,
-        effectiveDate: this.datePipeTransformService.dateTransfom(
-          formsSummary.effectiveDate,
-          "dd/MM/YYY",
-        ),
-        sign: formsSummary.sign,
-        subscriptionProductType: SubscriptionProductType.voyageSubscriptionType,
-      },
-    };
-    return data;
   }
 
   formatToPaymentData() {

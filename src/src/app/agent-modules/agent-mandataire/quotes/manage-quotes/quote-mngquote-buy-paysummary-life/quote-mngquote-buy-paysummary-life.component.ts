@@ -45,7 +45,7 @@ export class QuoteMngquoteBuyPaysummaryLifeComponent implements AfterViewInit {
     private _dialogService: DialogService,
     private quoteBuyServiceService: QuoteBuyServiceService,
     private dateAdapter: DateAdapter<Date>,
-    private paymentContext: PaymentContext,
+    private paymentContext: PaymentContext<unknown>,
     private route: ActivatedRoute,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,

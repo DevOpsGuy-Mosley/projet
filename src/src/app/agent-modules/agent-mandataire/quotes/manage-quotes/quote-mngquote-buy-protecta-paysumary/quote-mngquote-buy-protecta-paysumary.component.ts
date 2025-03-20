@@ -164,7 +164,7 @@ export class QuoteMngquoteBuyProtectaPaysumaryComponent implements OnInit {
     private quoteBuyService: QuoteBuyServiceService,
     private datepipe: DatePipe,
     private dateAdapter: DateAdapter<Date>,
-    private paymentContext: PaymentContext,
+    private paymentContext: PaymentContext<unknown>,
     private userService: UserService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,

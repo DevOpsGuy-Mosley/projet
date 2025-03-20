@@ -1,13 +1,13 @@
 import { PaymentStrategy } from "&app/agent-modules/models/payment-strategy.interface";
 
-export class PaymentContext {
-  private paymentStrategy: PaymentStrategy<unknown>;
+export class PaymentContext<T> {
+  private paymentStrategy: PaymentStrategy<T>;
 
-  setPaymentStrategy(paymentStrategy: PaymentStrategy<unknown>): void {
+  setPaymentStrategy(paymentStrategy: PaymentStrategy<T>): void {
     this.paymentStrategy = paymentStrategy;
   }
 
-  processPayment<T>(paymentData: T) {
+  processPayment(paymentData: T) {
     this.paymentStrategy.processPayment(paymentData);
   }
 }

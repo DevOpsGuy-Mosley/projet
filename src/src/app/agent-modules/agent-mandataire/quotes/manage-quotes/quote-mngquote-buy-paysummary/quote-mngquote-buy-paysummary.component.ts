@@ -75,7 +75,7 @@ export class QuoteMngquoteBuyPaysummaryComponent implements AfterViewInit {
     private datePipeTransformService: DatePipeTransformService,
     private dateAdapter: DateAdapter<Date>,
     private userService: UserService,
-    private paymentContext: PaymentContext,
+    private paymentContext: PaymentContext<unknown>,
     private encryptionService: EncryptionService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
