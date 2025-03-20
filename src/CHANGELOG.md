@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.28.21](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.20...v1.28.21) (2025-03-20)
+
+
+### Bug Fixes
+
+* **quote-auto:** implementation of validation only for amounts in new and replacement value figures ([71b978c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/71b978c00dd6c1ebdbc8278be03c4fc955e75cd6))
+
 ### [1.28.20](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.19...v1.28.20) (2025-03-12)
 
 ### [1.28.19](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.18...v1.28.19) (2025-03-10)
