@@ -59,7 +59,8 @@
           <app-payment-forms
             [subscriptionSteperForms]="subscriptionSteperForms"
             [saveQuoteReqObj]="viewVoyageQuoteResp?.saveQuoteReqObj"
-            [customerdetails]="customerdetails"></app-payment-forms>
+            [customerdetails]="customerdetails"
+            [quoteID]="quoteSelectedId"></app-payment-forms>
         </mat-step>
       </mat-horizontal-stepper>
     </div>
@@ -122,9 +123,8 @@
           label="{{ 'payment' | translate }}">
           <app-payment-forms
             [subscriptionSteperForms]="subscriptionSteperForms"
-            [saveQuoteReqObj]="
-              viewVoyageQuoteResp?.saveQuoteReqObj
-            "></app-payment-forms>
+            [saveQuoteReqObj]="viewVoyageQuoteResp?.saveQuoteReqObj"
+            [quoteID]="quoteSelectedId"></app-payment-forms>
         </mat-step>
       </mat-horizontal-stepper>
     </div>

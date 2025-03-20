@@ -65,7 +65,6 @@ export class SubscriptionVoyageComponent implements OnInit {
 
   getQueryParams() {
     this.quoteSelectedId = this.route.snapshot?.paramMap.get("quoteId") ?? "";
-
     this.route.queryParams.subscribe((params) => {
       this.customerId = params.customerId;
       this.productCode = params.productCode;

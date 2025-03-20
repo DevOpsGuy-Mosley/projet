@@ -164,6 +164,7 @@ export interface VoyagePaySummary {
 
 export interface VoyageSaveBeforePaymentDto {
   ProductCode: number;
+  quoteID: string;
   buypolicyDocuments: BuypolicyDocuments;
   saveQuoteReqObj: QuotesAzVoyageCalcQuoteResp;
   inputVoyageSubscription: InputVoyageSubscription;

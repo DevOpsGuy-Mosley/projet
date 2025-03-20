@@ -19,11 +19,9 @@ export class VoyagePaymentStrategy
     private basicLoaderService: BasicLoaderService,
   ) {}
   processPayment(saveBeforePaymentData: VoyageSaveBeforePaymentDto): void {
-    console.log("saveBeforePaymentData", saveBeforePaymentData);
     const newData = {
       data: encryptData(saveBeforePaymentData, this.encryptionService),
     };
-    console.log("encryptData", newData);
     this.basicLoaderService.handleBundleLoading(true);
     this.quoteBuyServiceService.saveBeforePaymentVoyage(newData).subscribe({
       next: (data) => {

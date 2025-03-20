@@ -35,6 +35,7 @@ export class PaymentFormsComponent {
   @Input() subscriptionSteperForms: FormGroup<VoyageSubscriptionSteperForms>;
   @Input() saveQuoteReqObj: QuotesAzVoyageCalcQuoteResp;
   @Input() customerdetails: CustomerDS;
+  @Input() quoteID: string;
   paymentmethods = PAYMENT_METHODS;
 
   minDate = new Date();
@@ -176,6 +177,7 @@ export class PaymentFormsComponent {
 
     return {
       ProductCode: ProductCode.ASSUR_VOYAGE,
+      quoteID: this.quoteID,
       saveQuoteReqObj: this.saveQuoteReqObj,
       buypolicyDocuments: {
         files: [travelerInformationForms.iddocumentNameRecto],
@@ -238,7 +240,6 @@ export class PaymentFormsComponent {
       montant: Number(paySummaryForms.amount.toString().replace(/\s/g, "")),
       customerID: this.customerdetails.customerID,
       telephone: paySummaryForms.phnPhoneNo,
-      quoteId: this.saveQuoteReqObj.numDevis,
       emailpayeur: this.customerdetails.emailId,
       firstname: travelerInformationForms.firstname,
       lastname: travelerInformationForms.lastname,
@@ -247,6 +248,7 @@ export class PaymentFormsComponent {
         .paymentMethodType,
       operatorfee: paySummaryForms.operatorFee,
       membershipFee: 0,
+      quoteId: this.quoteID,
       productType: SubscriptionProductType.voyageSubscriptionType,
     };
   }
