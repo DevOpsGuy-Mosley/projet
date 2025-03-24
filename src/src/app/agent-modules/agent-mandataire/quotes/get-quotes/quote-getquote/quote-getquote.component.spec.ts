@@ -48,6 +48,8 @@ describe("QuoteGetquoteComponent", () => {
       protecta_subtitle: "Anticiper et vivre en paix",
       voyage_subtitle: "Voyagez , rassuré SanlamAllianz s'occupe de tout",
       assurance_mrh_subtitle: "Sécurisez votre maison et vos biens",
+      assurance_molo_molo_subtitle:
+        "Parce que tout le monde mérite une protection, sans exception",
     });
 
     // Use the default language
@@ -559,6 +561,73 @@ describe("QuoteGetquoteComponent", () => {
 
         const expectedUrlTree: UrlTree = router.createUrlTree([
           component.pathQuotes.quoteGetQuoteMrh,
+        ]);
+
+        // Use jasmine.objectContaining to match the options object
+        expect(router.navigateByUrl).toHaveBeenCalledWith(
+          expectedUrlTree,
+          jasmine.objectContaining({
+            skipLocationChange: false,
+            replaceUrl: false,
+            state: undefined,
+          }),
+        );
+      });
+    });
+
+    describe("Molo Molo insurance card view testing ", () => {
+      it("should have Molo Molo insurance the correct image source", () => {
+        // Find the image element by its id
+        const imgElement = fixture.debugElement.query(
+          By.css("#assurance-molo-molo-img"),
+        ).nativeElement;
+
+        // Check the src attribute of the image element
+        expect(imgElement.src).toBe(
+          "http://localhost:9877/assets/images/molo-molo/img-molo-molo@3x.png",
+        );
+
+        expect(imgElement.getAttribute("width")).toBe("100%");
+        expect(imgElement.getAttribute("height")).toBe("145");
+        expect(imgElement.style.padding).toBe("1px");
+      });
+
+      it("should have Molo Molo insurance correct text title", () => {
+        // Find the image element by its id
+        const titleElement = fixture.debugElement.query(
+          By.css("#assurance-molo-molo-title"),
+        ).nativeElement;
+
+        // Check the src attribute of the image element
+        expect(titleElement.textContent.trim()).toBe("Molo Molo");
+      });
+
+      it("should display Molo Molo insurance subtitle  text in French", () => {
+        const subtitleElement = fixture.debugElement.query(
+          By.css("#assurance-molo-molo-subtitle"),
+        ).nativeElement;
+        expect(subtitleElement.textContent.trim()).toBe(
+          "Parce que tout le monde mérite une protection, sans exception",
+        );
+      });
+
+      it("should display Molo Molo insurance button text in French", () => {
+        const subtitleElement = fixture.debugElement.query(
+          By.css("#assurance-molo-molo-button"),
+        ).nativeElement;
+        expect(subtitleElement.textContent.trim()).toBe("CRÉER UN DEVIS");
+      });
+
+      it("should navigate to create qoute Molo Molo insurance on button click", () => {
+        spyOn(router, "navigateByUrl");
+
+        const button = fixture.debugElement.nativeElement.querySelector(
+          "#assurance-molo-molo-button",
+        );
+        button.click();
+
+        const expectedUrlTree: UrlTree = router.createUrlTree([
+          component.pathQuotes.quoteGetQuoteMoloMolo,
         ]);
 
         // Use jasmine.objectContaining to match the options object

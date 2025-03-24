@@ -225,4 +225,32 @@
       </mat-card-actions>
     </mat-card>
   </div>
+
+  <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="assurance-molo-molo-img"
+        mat-card-image
+        src="assets\images\molo-molo\img-molo-molo@3x.png"
+        alt="assurance-molo-molo"
+        width="100%"
+        height="145"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="assurance-molo-molo-title"
+        >Molo Molo</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="assurance-molo-molo-subtitle">{{
+        "assurance_molo_molo_subtitle" | translate
+      }}</mat-card-subtitle>
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="assurance-molo-molo-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetQuoteMoloMolo]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
 </div>

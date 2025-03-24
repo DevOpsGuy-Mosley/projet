@@ -53,6 +53,11 @@ const routes: Routes = [
         path: "quote-getquote-mrh",
         loadChildren: () => import("./mrh/mrh.module").then((m) => m.MrhModule),
       },
+      {
+        path: "quote-getquote-molo-molo",
+        loadChildren: () =>
+          import("./molo-molo/molo-molo.module").then((m) => m.MoloMoloModule),
+      },
     ],
   },
 ];
