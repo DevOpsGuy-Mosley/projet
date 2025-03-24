@@ -24,6 +24,7 @@ import { ProductBrochureViewVoyageComponent } from "./product-brochure-view-voya
 import { MatTableModule } from "@angular/material/table";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh/product-brochure-view-mrh.component";
+import { ProductBrochureViewMoloMoloComponent } from "./product-brochure-view-molo-molo/product-brochure-view-molo-molo.component";
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh/pro
     ProductBrochureViewAzsolidasPopuponeComponent,
     ProductBrochureViewVoyageComponent,
     ProductBrochureViewMrhComponent,
+    ProductBrochureViewMoloMoloComponent,
   ],
 
   imports: [
