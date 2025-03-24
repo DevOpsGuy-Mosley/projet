@@ -5,7 +5,7 @@ export function CompareDate(referenceDate: Date, dateToCompare: Date): boolean {
   return false;
 }
 
-export function CompareDateStric(
+export function compareDateStric(
   referenceDate: Date,
   dateToCompare: Date,
 ): boolean {

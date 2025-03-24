@@ -10,6 +10,7 @@ import { ProductBrochureViewAzretraiteComponent } from "./product-brochure-view-
 import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-azsolidas/product-brochure-view-azsolidas.component";
 import { ProductBrochureViewVoyageComponent } from "./product-brochure-view-voyage/product-brochure-view-voyage.component";
 import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh/product-brochure-view-mrh.component";
+import { ProductBrochureViewMoloMoloComponent } from "./product-brochure-view-molo-molo/product-brochure-view-molo-molo.component";
 
 export const routes: Routes = [
   {
@@ -48,6 +49,10 @@ export const routes: Routes = [
       {
         path: "product-brochure-view-mrh",
         component: ProductBrochureViewMrhComponent,
+      },
+      {
+        path: "product-brochure-view-molo-molo",
+        component: ProductBrochureViewMoloMoloComponent,
       },
     ],
   },

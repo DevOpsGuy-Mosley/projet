@@ -1,6 +1,6 @@
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
-import { CompareDateStric } from "&app/@core/utils/compareDates";
+import { compareDateStric } from "&app/@core/utils/compareDates";
 import { fileValidator } from "&app/@core/utils/forms-validations/fileValidator";
 import { FILES, PAYMENT_METHODS } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
@@ -102,47 +102,54 @@ export class SubscriptionVoyageComponent implements OnInit {
       });
   }
 
-  viewVoyageQuote(viewVoyageQuoteReq: ViewLifeQuotesReq) {
+  public viewVoyageQuote(viewVoyageQuoteReq: ViewLifeQuotesReq): void {
+    this.basicLoaderService.handleBundleLoading(true);
+
     this.azVoyageService
       .viewVoyageQuote(viewVoyageQuoteReq)
-      .pipe(take(1), takeUntil(this.unsubscribe))
+      .pipe(takeUntil(this.unsubscribe), take(1))
       .subscribe({
-        next: (data) => {
-          this.basicLoaderService.handleBundleLoading(false);
-          this.viewVoyageQuoteResp = data;
-
-          const isInValidDepart = this.validateDepartureDate(
-            data?.saveQuoteReqObj?.dateDepart,
-          );
-          if (isInValidDepart) {
-            this.handleInvalidDepartureDate();
-            return;
-          }
-
-          this.formInitialization();
-        },
-        error: () => {
-          this.router.navigate([PATH_QUOTES.manageQuotes]);
-          this.basicLoaderService.handleBundleLoading(false);
-        },
+        next: (data: ViewVoyageQuoteResp) => this.handleSuccess(data),
+        error: () => this.handleError(),
       });
   }
 
-  private validateDepartureDate(dateDepart: string | undefined): boolean {
-    let departureDate: Date;
+  private handleSuccess(data: ViewVoyageQuoteResp): void {
+    this.basicLoaderService.handleBundleLoading(false);
+    this.viewVoyageQuoteResp = data;
 
-    if (dateDepart) {
-      const [day, month, year] = dateDepart.split("/").map(Number); // Split and convert to numbers
-      departureDate = new Date(year, month - 1, day); // Create a Date object (month is 0-based)
-    } else {
-      departureDate = new Date(); // Default to the current date
+    const isInvalidDepart = this.validateDepartureDate(
+      data?.saveQuoteReqObj?.dateDepart ?? "",
+    );
+    if (isInvalidDepart) {
+      this.handleInvalidDepartureDate();
+      return;
     }
 
+    this.formInitialization();
+  }
+
+  private handleError(): void {
+    this.basicLoaderService.handleBundleLoading(false);
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
+  }
+
+  private validateDepartureDate(dateDepart: string | undefined): boolean {
+    const departureDate = this.parseDate(dateDepart);
     return this.isValidToSubscription(departureDate);
   }
 
+  private parseDate(dateDepart: string | undefined): Date {
+    if (!dateDepart) {
+      return new Date(); // Default to the current date if no date is provided
+    }
+
+    const [day, month, year] = dateDepart.split("/").map(Number);
+    return new Date(year, month - 1, day); // Month is 0-based
+  }
+
   isValidToSubscription(departuDate: Date): boolean {
-    const isValide = CompareDateStric(new Date(), new Date(departuDate));
+    const isValide = compareDateStric(new Date(), new Date(departuDate));
 
     return isValide;
   }

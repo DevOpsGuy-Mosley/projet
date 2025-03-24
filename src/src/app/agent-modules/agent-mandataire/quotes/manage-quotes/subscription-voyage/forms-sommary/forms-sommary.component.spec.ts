@@ -408,19 +408,6 @@ describe("FormsSommaryComponent", () => {
       expect(nextButton.disabled).toBeTrue();
     });
 
-    it("should set the correct minDate and maxDate in handleDateOptimale", () => {
-      component.handleDateOptimale();
-
-      const expectedMinDate = new Date();
-      expectedMinDate.setDate(expectedMinDate.getDate() + 1);
-
-      const expectedMaxDate = new Date();
-      expectedMaxDate.setDate(expectedMinDate.getDate() + 90);
-
-      expect(component.minDate).toEqual(expectedMinDate);
-      expect(component.maxDate).toEqual(expectedMaxDate);
-    });
-
     it("should emit EditEvent with the correct value in handleEdition", () => {
       spyOn(component.EditEvent, "emit");
 

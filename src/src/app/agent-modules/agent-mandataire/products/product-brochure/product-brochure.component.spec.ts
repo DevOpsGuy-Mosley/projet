@@ -12,10 +12,11 @@ import {
 import { MatCardModule } from "@angular/material/card";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
-import { RouterTestingModule } from "@angular/router/testing";
 import { ToastModule } from "primeng/toast";
 import { By } from "@angular/platform-browser";
 import { TranslateService } from "@ngx-translate/core";
+import { provideRouter } from "@angular/router";
+import { NO_ERRORS_SCHEMA } from "@angular/core";
 
 describe("ProductBrochureComponent", () => {
   let component: ProductBrochureComponent;
@@ -29,17 +30,18 @@ describe("ProductBrochureComponent", () => {
       providers: [
         BrochureShareServiceService,
         DialogService,
+        provideRouter([]),
         { provide: MatDialogRef, useValue: fakeMatDialogRef },
         { provide: MAT_DIALOG_DATA, useValue: {} },
       ],
       imports: [
         MatCardModule,
         MatDialogModule,
-        RouterTestingModule,
         HttpClientTestingModule,
         ToastModule,
         ...TRANSLATE_MODULES,
       ],
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 
@@ -59,6 +61,8 @@ describe("ProductBrochureComponent", () => {
       protecta_subtitle: "Anticiper et vivre en paix",
       voyage_subtitle: "Voyagez , rassuré SanlamAllianz s'occupe de tout",
       assurance_mrh_subtitle: "Sécurisez votre maison et vos biens",
+      assurance_molo_molo_subtitle:
+        "Parce que tout le monde mérite une protection, sans exception",
     });
 
     translateService.use("fr");
@@ -437,6 +441,52 @@ describe("ProductBrochureComponent", () => {
     it("should display travel insurance button text in French", () => {
       const subtitleElement = fixture.debugElement.query(
         By.css("#assurance-voyage-share-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
+    });
+  });
+
+  describe("Assurance Molo Molo card view testing ", () => {
+    it("should have Molo Molo  insurance the correct image source", () => {
+      // Find the image element by its id
+      const imgElement = fixture.debugElement.query(
+        By.css("#assurance-molo-molo-img"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(imgElement.src).toBe(
+        "http://localhost:9877/assets/images/molo-molo/img-molo-molo@3x.png",
+      );
+    });
+
+    it("should have Molo Molo  insurance the correct text title", () => {
+      // Find the image element by its id
+      const titleElement = fixture.debugElement.query(
+        By.css("#assurance-molo-molo-title"),
+      ).nativeElement;
+
+      // Check the src attribute of the image element
+      expect(titleElement.textContent.trim()).toBe("Molo Molo");
+    });
+
+    it("should display Molo Molo  insurance subtitle  text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-molo-molo-subtitle"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe(
+        "Parce que tout le monde mérite une protection, sans exception",
+      );
+    });
+
+    it("should display Molo Molo  insurance  view button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-molo-molo-view-button"),
+      ).nativeElement;
+      expect(subtitleElement.textContent.trim()).toBe("CONSULTER");
+    });
+    it("should display Molo Molo  insurance button text in French", () => {
+      const subtitleElement = fixture.debugElement.query(
+        By.css("#assurance-molo-molo-share-button"),
       ).nativeElement;
       expect(subtitleElement.textContent.trim()).toBe("PARTAGER");
     });
