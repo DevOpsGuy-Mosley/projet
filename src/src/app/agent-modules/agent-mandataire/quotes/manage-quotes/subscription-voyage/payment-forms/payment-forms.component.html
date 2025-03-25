@@ -24,8 +24,8 @@
       <mat-label for="amount">{{ "amt" | translate }}</mat-label>
       <input
         class="color"
-        ThousandsSeparatorModule
         readonly
+        appThousandsSeparator
         matInput
         formControlName="amount" />
       <mat-error data-testId="amount-validation" *ngIf="amountErrors">

@@ -1,3 +1,4 @@
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import {
   VoyageContractInfoForms,
   VoyageContractInfos,
@@ -15,4 +16,5 @@ export class ContractInfosComponent {
   contractInfoForms: FormGroup<VoyageContractInfoForms>;
 
   @Input() contractInfoFormsDefaultData: VoyageContractInfos;
+  constructor(public formateNumbeService: FormateNumbeService) {}
 }

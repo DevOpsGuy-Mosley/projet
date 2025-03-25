@@ -41,7 +41,11 @@
       <div class="col-sm-12 col-md-4 col-lg-3">
         <span>{{ "premium_payable" | translate }}:</span>
         <span class="ms-1 item-value">
-          {{ contractInfoFormsDefaultData?.ceilingGuaranteesCfa }}</span
+          {{
+            formateNumbeService.handleFormateCurrentNumber(
+              contractInfoFormsDefaultData?.primeTTC
+            )
+          }}</span
         >
       </div>
     </div>
