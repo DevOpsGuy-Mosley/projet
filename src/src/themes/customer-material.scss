@@ -112,6 +112,13 @@ input::-webkit-inner-spin-button {
   font-size: 13px;
 }
 
+.mat-expansion-panel-header-items {
+  .mat-expansion-panel-header-description,
+  .mat-expansion-indicator::after {
+    color: #5c5858 !important;
+  }
+}
+
 .mat-mdc-form-field-focus-overlay {
   background-color: transparent !important;
 }

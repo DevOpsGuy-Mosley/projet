@@ -1523,5 +1523,19 @@
   "age_voyage_validator_warning_message": "Please enter a valid age between 0 and 80.",
   "expired_warning_message": "Sorry, a quotation cannot be made for an expired departure date.",
   "InvalidDestination_warning_message": "Invalid destination. Please check your entry and try again.",
-  "assurance_molo_molo_subtitle": "Because everyone deserves protection, without exception"
+  "assurance_molo_molo_subtitle": "Because everyone deserves protection, without exception",
+  "what_are_guarantees": "What are the guarantees ?",
+  "molo_molo_guarantees_provided": "This contract combines two main guarantees",
+  "first_molo_molo_guarantees": "A Savings",
+  "second_molo_molo_guarantees": "Death insurance",
+  "first_molo_molo_guarantees_description": "This guarantee enables the insured to build up long-term capital. It offers an investment solution that helps prepare for future projects or any other financial goal.",
+  "who_can_subscribe_to_molo_molo": "Who can subscribe ?",
+  "second_molo_molo_guarantees_description": "This benefit protects the policyholder's loved ones in the event of death. It provides for the payment of a lump sum of 150,000 F CFA to the designated beneficiaries, offering financial security in the event of an unforeseen event.",
+  "molo_molo_subscription_conditions": "Any individual between the ages of 18 and 65.",
+  "how_do_subscribe_molo_molo": "How do I subscribe ?",
+  "how_do_subscribe_molo_molo_response": "Use the “Get a quote now” button to make a simulation and subscribe to diapazon with ease.",
+  "molo_molo__contract_enrolment_fee_question": "How much does the contract cost ?",
+  "molo_molo_contract_enrolment_fee_description": "The subscription fee for the Molo Molo contract is 3,000 CFA francs, payable once on subscription.",
+  "molo_molo_membership_fee": "Membership fee: 3,000 F CFA",
+  "get_quote_now": "Get a quote now"
 }

@@ -25,6 +25,7 @@ import { MatTableModule } from "@angular/material/table";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh/product-brochure-view-mrh.component";
 import { ProductBrochureViewMoloMoloComponent } from "./product-brochure-view-molo-molo/product-brochure-view-molo-molo.component";
+import { MatTooltipModule } from "@angular/material/tooltip";
 
 @NgModule({
   declarations: [
@@ -50,7 +51,7 @@ import { ProductBrochureViewMoloMoloComponent } from "./product-brochure-view-mo
     TableModule,
     MatTableModule,
     FormsModule,
-    // MatChipsModule,
+    MatTooltipModule,
     ReactiveFormsModule,
     HttpClientModule,
     ChartModule,

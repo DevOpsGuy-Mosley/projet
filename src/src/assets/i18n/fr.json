@@ -1515,5 +1515,19 @@
   "age_voyage_validator_warning_message": "Veuillez entrer un âge valide compris entre 0 et 80 ans.",
   "expired_warning_message": "Désolé, une cotation ne peut pas être effectuée pour une date de départ expirée",
   "InvalidDestination_warning_message": "Destination invalide. Veuillez vérifier votre saisie et réessayer.",
-  "assurance_molo_molo_subtitle": "Parce que tout le monde mérite une protection, sans exception"
+  "assurance_molo_molo_subtitle": "Parce que tout le monde mérite une protection, sans exception",
+  "what_are_guarantees": "Quelles sont les garanties ?",
+  "molo_molo_guarantees_provided": "Ce contrat combine deux garanties principales",
+  "first_molo_molo_guarantees": "Une Épargne",
+  "second_molo_molo_guarantees": "Une prévoyance décès",
+  "first_molo_molo_guarantees_description": "Cette garantie permet à l'assuré de constituer un capital à long terme. Elle offre une solution de placement qui aide à préparer des projets futurs ou tout autre objectif financier.",
+  "who_can_subscribe_to_molo_molo": "Qui peut souscrire ?",
+  "second_molo_molo_guarantees_description": "Cette garantie protège les proches de l'assuré en cas de décès. Elle prévoit le versement d'un capital de 150 000 F CFA aux bénéficiaires désignés, offrant ainsi une sécurité financière en cas d'événement imprévu.",
+  "molo_molo_subscription_conditions": "Toute personne physique dont l’âge est compris entre 18 et 65 ans.",
+  "how_do_subscribe_molo_molo": "Comment souscrire ?",
+  "how_do_subscribe_molo_molo_response": "Faites une simulation via le bouton «Obtenez un devis dès maintenant» et souscrivez via Espace Intermédiaire en toute simplicité.",
+  "molo_molo__contract_enrolment_fee_question": "Quels sont les frais d'adhésion du contrat ?",
+  "molo_molo_contract_enrolment_fee_description": "Les frais d'adhésion du contrat Molo Molo sont de 3 000 F CFA, payable une fois à la souscription",
+  "molo_molo_membership_fee": "Frais d'adhésion: 3 000 F CFA",
+  "get_quote_now": "Obtenez un devis dès maintenant"
 }
