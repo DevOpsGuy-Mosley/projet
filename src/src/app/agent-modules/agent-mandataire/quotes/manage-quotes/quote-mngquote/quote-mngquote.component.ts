@@ -530,6 +530,8 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         this.navigateToProductViewByParams(quoteDetailsList),
       [ProductCode.AZ_ASSUR_MOTOR]: () =>
         this.navigateToProductViewByParams(quoteDetailsList),
+      [ProductCode.ASSUR_VOYAGE]: () =>
+        this.navigateToProductViewByParams(quoteDetailsList),
     };
 
     const productFunction = productCodeToFunction[productCode];
@@ -594,6 +596,9 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
         quoteID.toString(),
       ),
       [ProductCode.AZ_ASSUR_MOTOR]: PATH_QUOTES.manageQuotesViewMotor(
+        quoteID.toString(),
+      ),
+      [ProductCode.ASSUR_VOYAGE]: PATH_QUOTES.manageQuotesViewVoyage(
         quoteID.toString(),
       ),
     };

@@ -1,0 +1,192 @@
+<form [formGroup]="VoyageQuoteViewForms" class="view-voyage-quote-container">
+  <div class="bodystyle p-4">
+    <div class="row m-0 flex-fill mb-4">
+      <h2 class="header">{{ "quotation_customer_details" | translate }}</h2>
+    </div>
+
+    <div class="row m-0 flex-fill">
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">{{ "name" | translate }}</h5>
+
+        <div class="label-content m-0 flex-fill">
+          <span>{{ customerdetails?.firstName }} </span>
+          <span>{{ customerdetails?.lastName }}</span>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">
+          {{ "email" | translate }}
+        </h5>
+
+        <div class="label-content m-0 flex-fill">
+          {{ customerdetails?.emailId }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">{{ "pho_no" | translate }}</h5>
+
+        <div class="label-content m-0 flex-fill">
+          {{ customerdetails?.phoneNumber }}
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row m-0 flex-fill mb-5">
+      <h2 class="header">{{ "Simulation_details" | translate }}</h2>
+    </div>
+
+    <div class="row m-0 flex-fill">
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5
+          class="sub-title m-0 flex-fill"
+          style="background-color: transparent">
+          {{ "cotationNumber" | translate }}
+        </h5>
+
+        <div
+          class="label-content m-0 flex-fill"
+          style="background-color: transparent">
+          {{ voyageQuoteDetails?.numDevis }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">{{ "prem_amt" | translate }}</h5>
+
+        <div class="label-amount-content m-0 flex-fill">
+          {{
+            formateNumbeService.handleFormateCurrentNumber(
+              voyageQuoteDetails?.primeTTC
+            )
+          }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">
+          {{ "departure_date" | translate }}:
+        </h5>
+
+        <div class="label-content m-0 flex-fill">
+          {{ voyageQuoteDetails?.dateDepart }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">
+          {{ "return_date" | translate }}:
+        </h5>
+
+        <div class="label-content m-0 flex-fill">
+          {{ voyageQuoteDetails?.dateArrive }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5
+          class="sub-title m-0 flex-fill"
+          style="background-color: transparent">
+          {{ "expiration_date" | translate }}
+        </h5>
+        <div
+          class="label-content m-0 flex-fill"
+          style="background-color: transparent">
+          {{ voyageQuoteDetails?.dateExpiration }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5
+          class="sub-title m-0 flex-fill"
+          style="background-color: transparent">
+          {{ "validity_period" | translate }}
+        </h5>
+        <div
+          class="label-content m-0 flex-fill"
+          style="background-color: transparent">
+          {{ voyageQuoteDetails?.periodeValidite | translate }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5
+          class="sub-title m-0 flex-fill"
+          style="background-color: transparent">
+          {{ "destination" | translate }}
+        </h5>
+        <div
+          class="label-content m-0 flex-fill"
+          style="background-color: transparent">
+          {{ voyageQuoteDetails?.typeDestination }}
+        </div>
+      </div>
+
+      <div class="row m-0 flex-fill mt-3">
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "country" | translate }}
+          </h5>
+          <div
+            class="label-content m-0 flex-fill"
+            style="background-color: transparent">
+            {{ voyageQuoteDetails?.pays }}
+          </div>
+        </div>
+
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "plafondGarantiesCfa" | translate }}
+          </h5>
+          <div class="row m-0 flex-fill" style="background-color: transparent">
+            <label class="label-content">
+              {{ voyageQuoteDetails?.plafondGarantiesCfa }}
+            </label>
+          </div>
+        </div>
+
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 mt-3 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "plafondGarantiesEuro" | translate }}
+          </h5>
+          <div class="row m-0 flex-fill" style="background-color: transparent">
+            <label class="label-content">
+              {{ voyageQuoteDetails?.plafondGarantiesEuro }}
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row m-0">
+      <h2 class="header">
+        {{ "gurant_incld" | translate }}
+      </h2>
+      <div class="mb-4 garantie-incluses">
+        <ul
+          *ngFor="
+            let garantiesIncluse of voyageQuoteDetails?.garantiesIncluses;
+            trackBy: trackByGarantie
+          ">
+          <li>
+            {{ garantiesIncluse.garantie }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</form>

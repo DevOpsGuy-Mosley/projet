@@ -1,0 +1,54 @@
+.view-voyage-quote-container {
+  .bodystyle {
+    .row {
+      .header {
+        font-weight: 700 !important;
+        font-size: 1.3em;
+        font-family: "AllianzNeo-Bold", sans-serif;
+        color: #017d8c;
+      }
+      .form-group {
+        .sub-title {
+          margin-top: 1em;
+          margin-bottom: 1em !important;
+          font-weight: 700 !important;
+          font-size: 1em;
+          font-family: "AllianzNeo-Light", sans-serif;
+          color: #017d8c;
+        }
+
+        .label-content {
+          margin-top: 1em;
+          font-weight: 600 !important;
+          font-size: 1em;
+          font-family: "AllianzNeo-Light", sans-serif;
+        }
+        .label-amount-content {
+          font-weight: 600 !important;
+          font-size: 24px;
+          font-family: "AllianzNeo-Light", sans-serif;
+          color: #417505;
+        }
+        .section {
+          .mat-checkbox {
+            font-family: "AllianzNeo-Light", sans-serif;
+            min-height: 80% !important;
+            font-size: 13px;
+            font-weight: 700;
+          }
+        }
+      }
+
+      .garantie-incluses {
+        ul {
+          list-style-type: none;
+          color: #017d8c;
+        }
+        ul li::before {
+          content: "– ";
+          margin-right: 10px;
+        }
+      }
+    }
+  }
+}

@@ -16,6 +16,7 @@ import { QuoteMngquoteViewRetraiteComponent } from "./quote-mngquote-view-retrai
 import { QuoteMngquoteViewSolidasComponent } from "./quote-mngquote-view-solidas/quote-mngquote-view-solidas.component";
 import { ManageQuotesComponent } from "./manage-quotes.component";
 import { QuoteMngquoteComponent } from "./quote-mngquote/quote-mngquote.component";
+import { QuoteVoyageViewsComponent } from "./subscription-voyage/quote-voyage-views/quote-voyage-views.component";
 
 const routes: Routes = [
   {
@@ -54,6 +55,10 @@ const routes: Routes = [
       {
         path: "ViewMotor/:quoteId",
         component: QuoteMngquoteViewMotorComponent,
+      },
+      {
+        path: "ViewQuoteVoyage/:quoteId",
+        component: QuoteVoyageViewsComponent,
       },
       {
         path: "BuyQuotesSolidas/:quoteId",

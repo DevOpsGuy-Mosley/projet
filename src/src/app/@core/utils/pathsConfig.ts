@@ -121,6 +121,8 @@ export const PATH_QUOTES = {
     path(ROOTS_QUOTES, `/ManageQuotes/ViewAuto/${quoteId}`),
   manageQuotesViewMotor: (quoteId: string) =>
     path(ROOTS_QUOTES, `/ManageQuotes/ViewMotor/${quoteId}`),
+  manageQuotesViewVoyage: (quoteId: string) =>
+    path(ROOTS_QUOTES, `/ManageQuotes/ViewQuoteVoyage/${quoteId}`),
   manageQuotesSubscriptionAzvayage: (quoteId: string) =>
     path(ROOTS_QUOTES, `/ManageQuotes/subscriptionAzVayage/${quoteId}`),
 };

@@ -72,6 +72,7 @@ import { MAT_SELECT_CONFIG } from "@angular/material/select";
 import { MatChipsModule } from "@angular/material/chips";
 import { MatTableModule } from "@angular/material/table";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+import { QuoteVoyageViewsComponent } from "./subscription-voyage/quote-voyage-views/quote-voyage-views.component";
 
 @NgModule({
   declarations: [
@@ -128,6 +129,7 @@ import { DialogService } from "&app/@shares/services/dialog/dialog.service";
     QuoteMngquoteBuyProtectaTermsComponent,
     QuoteMngquoteBuystprEtudesComponent,
     QuoteMngquoteLifeconcludepopupComponent,
+    QuoteVoyageViewsComponent,
   ],
   imports: [
     CommonModule,

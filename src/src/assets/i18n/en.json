@@ -1505,5 +1505,8 @@
   "returnDate_dateInvalid_warning_message": "Please enter a date greater than or equal to the departure date.",
   "invalidDate_warning_message": "Please enter a invalid date.",
   "nationality": "Nationality",
-  "download_passport": "Download passport"
+  "download_passport": "Download passport",
+  "ViewQuoteVoyage": "Travel quotation details",
+  "plafondGarantiesCfa": "Maximum warranty amount (CFA)",
+  "plafondGarantiesEuro": "Maximum warranty amount (Euro)"
 }
