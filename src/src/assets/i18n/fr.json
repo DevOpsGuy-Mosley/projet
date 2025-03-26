@@ -1529,5 +1529,7 @@
   "molo_molo__contract_enrolment_fee_question": "Quels sont les frais d'adhésion du contrat ?",
   "molo_molo_contract_enrolment_fee_description": "Les frais d'adhésion du contrat Molo Molo sont de 3 000 F CFA, payable une fois à la souscription",
   "molo_molo_membership_fee": "Frais d'adhésion: 3 000 F CFA",
-  "get_quote_now": "Obtenez un devis dès maintenant"
+  "get_quote_now": "Obtenez un devis dès maintenant",
+  "molo_molo_header_image_text": "Parce que tout le monde mérite une protection, sans exception.",
+  "assurance_molo_molo_subtile": "Molo Molo est un produit inclusif qui rend l'assurance accessible à tous, notamment les personnes à faibles revenus ou exclus dans le secteur informel. Elle propose une couverture contre les risques de décès ou d'invalidité et garantit une épargne au souscripteur. Grâce à sa gestion simple via digazoon, ce produit permet aux personnes de pouvoir bénéficier d'une sécurité financière, contribuant ainsi à une meilleure inclusion sociale."
 }

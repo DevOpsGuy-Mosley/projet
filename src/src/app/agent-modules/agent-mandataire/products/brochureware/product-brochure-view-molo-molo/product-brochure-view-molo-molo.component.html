@@ -10,16 +10,10 @@
           width="100%"
           style="padding: 1px" />
         <h2 class="title pt-4 p-3" id="assurance-molo-molo-title">
-          Parce que tout le monde mérite une protection, sans exception.
+          {{ "molo_molo_header_image_text" | translate }}
         </h2>
-        <p class="subtitle p-3" id="assurance-molo-molo-subtile-title">
-          Molo Molo est un produit inclusif qui rend l'assurance accessible à
-          tous, notamment les personnes à faibles revenus ou exclus dans le
-          secteur informel. Elle propose une couverture contre les risques de
-          décès ou d'invalidité et garantit une épargne au souscripteur. Grâce à
-          sa gestion simple via digazoon, ce produit permet aux personnes de
-          pouvoir bénéficier d'une sécurité financière, contribuant ainsi à une
-          meilleure inclusion sociale.
+        <p class="subtitle p-3" id="assurance-molo-molo-subtile">
+          {{ "assurance_molo_molo_subtile" | translate }}
         </p>
       </div>
     </div>
@@ -30,25 +24,37 @@
           <mat-expansion-panel class="color mat-expansion-panel">
             <mat-expansion-panel-header
               class="mat-expansion-panel-header mat-expansion-panel-header-items">
-              <mat-panel-title class="question mat-panel-title">
+              <mat-panel-title
+                id="what-are-guarantees"
+                class="question mat-panel-title">
                 {{ "what_are_guarantees" | translate }}
               </mat-panel-title>
             </mat-expansion-panel-header>
             <mat-label class="label">
               <h6 class="mt-4 subtitle">
-                <b>{{ "molo_molo_guarantees_provided" | translate }}</b>
+                <b id="molo-molo-guarantees-provided">{{
+                  "molo_molo_guarantees_provided" | translate
+                }}</b>
               </h6>
               <br />
               <p>
-                <b>{{ "first_molo_molo_guarantees" | translate }}</b>
+                <b id="first-molo-molo-guarantees">{{
+                  "first_molo_molo_guarantees" | translate
+                }}</b>
               </p>
-              <p>{{ "first_molo_molo_guarantees_description" | translate }}</p>
+              <p id="first-molo-molo-guarantees-description">
+                {{ "first_molo_molo_guarantees_description" | translate }}
+              </p>
 
               <br />
               <p>
-                <b>{{ "second_molo_molo_guarantees" | translate }}</b>
+                <b id="second-molo-molo-guarantees">{{
+                  "second_molo_molo_guarantees" | translate
+                }}</b>
               </p>
-              <p>{{ "second_molo_molo_guarantees_description" | translate }}</p>
+              <p id="second-molo-molo-guarantees-description">
+                {{ "second_molo_molo_guarantees_description" | translate }}
+              </p>
             </mat-label>
           </mat-expansion-panel>
         </mat-accordion>
@@ -59,13 +65,17 @@
           <mat-expansion-panel class="color mat-expansion-panel">
             <mat-expansion-panel-header
               class="mat-expansion-panel-header mat-expansion-panel-header-items">
-              <mat-panel-title class="question mat-panel-title">
+              <mat-panel-title
+                id="who-can-subscribe-to-molo-molo"
+                class="question mat-panel-title">
                 {{ "who_can_subscribe_to_molo_molo" | translate }}
               </mat-panel-title>
             </mat-expansion-panel-header>
             <mat-label class="label">
               <br />
-              <p>{{ "molo_molo_subscription_conditions" | translate }}</p>
+              <p id="molo-molo-subscription-conditions">
+                {{ "molo_molo_subscription_conditions" | translate }}
+              </p>
             </mat-label>
           </mat-expansion-panel>
         </mat-accordion>
@@ -76,13 +86,17 @@
           <mat-expansion-panel class="color mat-expansion-panel">
             <mat-expansion-panel-header
               class="mat-expansion-panel-header mat-expansion-panel-header-items">
-              <mat-panel-title class="question mat-panel-title">
+              <mat-panel-title
+                id="how-do-subscribe-molo-molo"
+                class="question mat-panel-title">
                 {{ "how_do_subscribe_molo_molo" | translate }}
               </mat-panel-title>
             </mat-expansion-panel-header>
             <mat-label class="label">
               <br />
-              <p>{{ "how_do_subscribe_molo_molo_response" | translate }}</p>
+              <p id="how-do-subscribe-molo-molo-response">
+                {{ "how_do_subscribe_molo_molo_response" | translate }}
+              </p>
             </mat-label>
           </mat-expansion-panel>
         </mat-accordion>
@@ -93,13 +107,15 @@
           <mat-expansion-panel class="color mat-expansion-panel">
             <mat-expansion-panel-header
               class="mat-expansion-panel-header mat-expansion-panel-header-items">
-              <mat-panel-title class="question mat-panel-title">
+              <mat-panel-title
+                id="molo-molo-contract-enrolment-fee-question"
+                class="question mat-panel-title">
                 {{ "molo_molo__contract_enrolment_fee_question" | translate }}
               </mat-panel-title>
             </mat-expansion-panel-header>
             <mat-label class="label">
               <br />
-              <p>
+              <p id="molo-molo-contract-enrolment-fee-description">
                 {{ "molo_molo_contract_enrolment_fee_description" | translate }}
               </p>
             </mat-label>
@@ -113,7 +129,7 @@
         style="margin-top: 1em"
         class="col-lg-12 product-brochure-molo-molo-view-action card-container">
         <mat-card class="mat-card p-4">
-          <mat-card-subtitle class="subtitle" id="assurance-molo-molo-subtitle">
+          <mat-card-subtitle class="subtitle">
             <mat-icon
               color="primary"
               matTooltip="{{ '' | translate }}"
@@ -122,14 +138,17 @@
               aria-label="Example icon button with a menu icon"
               >info
             </mat-icon>
-            {{ "molo_molo_membership_fee" | translate }}</mat-card-subtitle
-          >
+            <span id="molo-molo-membership-fee">
+              {{ "molo_molo_membership_fee" | translate }}
+            </span>
+          </mat-card-subtitle>
           <mat-card-actions class="mat-card-actions col-lg-12">
             <button
-              id="assurance-molo-molo-share-button col-lg-12 p-5"
+              id="get-quote-now"
               class="btn-save get-quote-now"
               color="primary"
-              mat-button>
+              mat-button
+              (click)="onGetQuoteNow()">
               {{ "get_quote_now" | translate }}
             </button>
           </mat-card-actions>
