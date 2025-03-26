@@ -87,14 +87,16 @@ export class AzVoyageViewsComponent {
       QuoteGetquoteSuccesspopupComponent,
     );
 
-    dialogRef.afterClosed().subscribe(() => {
-      this.customerShareService.setCustomer({
-        emailID: "",
-        firstName: "",
-        lastName: "",
-        phoneNumber: "",
-        dateofBirth: "",
-      });
+    dialogRef.afterClosed().subscribe((isClosed) => {
+      if (isClosed) {
+        this.customerShareService.setCustomer({
+          emailID: "",
+          firstName: "",
+          lastName: "",
+          phoneNumber: "",
+          dateofBirth: "",
+        });
+      }
     });
   }
 }

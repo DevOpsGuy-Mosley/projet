@@ -16,6 +16,6 @@ export class QuoteGetquoteSuccesspopupComponent {
 
   onDone() {
     this.router.navigate([PATH_QUOTES.manageQuotes]);
-    this.dialogRef.close(QuoteGetquoteSuccesspopupComponent);
+    this.dialogRef.close(true);
   }
 }

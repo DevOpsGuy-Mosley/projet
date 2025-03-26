@@ -69,8 +69,8 @@ export class AzVoyageComponent implements OnInit {
   getCustomerSubscript() {
     this.customerShareService.getCustomer().subscribe((currentCustomer) => {
       this.customer = currentCustomer;
-      this.onQuoteCreating();
     });
+    this.onQuoteCreating();
   }
 
   onQuoteCreating() {
