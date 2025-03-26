@@ -1,5 +1,5 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
-import { CustomerInfos } from "&app/@shares";
+import { CustomerInfos, CustomerShareService } from "&app/@shares";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { ProductCode } from "&app/agent-modules/models";
@@ -29,6 +29,7 @@ export class AzVoyageViewsComponent {
     public formateNumbeService: FormateNumbeService,
     private basicLoaderService: BasicLoaderService,
     private _dialogService: DialogService,
+    private customerShareService: CustomerShareService,
   ) {}
 
   onAzVoyageViews() {
@@ -72,12 +73,28 @@ export class AzVoyageViewsComponent {
       next: () => {
         this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
-        this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
+        this.onQuotationSuccess();
       },
       error: () => {
         this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
       },
+    });
+  }
+
+  onQuotationSuccess() {
+    const dialogRef = this._dialogService.showDialog(
+      QuoteGetquoteSuccesspopupComponent,
+    );
+
+    dialogRef.afterClosed().subscribe(() => {
+      this.customerShareService.setCustomer({
+        emailID: "",
+        firstName: "",
+        lastName: "",
+        phoneNumber: "",
+        dateofBirth: "",
+      });
     });
   }
 }
