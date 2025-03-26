@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.36.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.34.1...v1.36.0) (2025-03-26)
+
+
+### Features
+
+* **quote-voyage-view:** quote voyage view implemention ([c61f48b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c61f48b3df0e08a3065ac261aecfeeab70da66fe))
+* **quote-voyage-view:** quote voyage view implemention ([4cfc398](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4cfc398020009cdd9f12965371d88ee74d9bf6cb))
+
 ## [1.35.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.34.1...v1.35.0) (2025-03-26)
 
 
