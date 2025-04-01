@@ -113,7 +113,7 @@ export interface VoyageFormsSummary {
   passportNumber: FormControl<string>;
   contact: FormControl<string>;
   postalAddress: FormControl<string>;
-  iddocumentNameRecto: FormControl<Files>;
+  iddocumentNameRecto: FormControl<string>;
   departureDate: FormControl<string>;
   arrivalDate: FormControl<string>;
   expirationDate: FormControl<string>;

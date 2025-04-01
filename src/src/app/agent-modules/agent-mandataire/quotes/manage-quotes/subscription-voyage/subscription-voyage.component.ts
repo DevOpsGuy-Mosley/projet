@@ -160,6 +160,9 @@ export class SubscriptionVoyageComponent implements OnInit {
       chkAcceptCorrectInfo: "",
       sign: "",
       beneficiaries: "",
+      iddocumentNameRecto: this.subscriptionSteperForms
+        ?.get("travelerInformationForms")
+        ?.get("iddocumentNameRecto")?.value.name,
     });
   }
 
