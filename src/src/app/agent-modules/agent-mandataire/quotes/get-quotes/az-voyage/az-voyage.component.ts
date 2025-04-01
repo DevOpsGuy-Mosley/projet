@@ -49,7 +49,7 @@ export class AzVoyageComponent implements OnInit {
 
   getCountries() {
     this.countriesService.getCountriesByStore().subscribe((counties) => {
-      this.countries = counties;
+      this.countries = counties.filter((country) => country.iso3 !== "CIV");
       this.handleTravelDestinationAutocompletion(this.countries);
     });
   }
