@@ -44,6 +44,18 @@ export class TravelInfosFormsComponent implements AfterViewInit {
     });
   }
 
+  get iddocumentNameRectoErrors() {
+    const field = this.subscriptionSteperForms
+      ?.get("travelerInformationForms")
+      ?.get("iddocumentNameRecto");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+
+    return undefined;
+  }
+
   onGoToNext() {
     this.handleSummaryForms.emit();
   }

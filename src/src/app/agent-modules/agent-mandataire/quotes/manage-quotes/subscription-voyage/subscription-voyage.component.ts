@@ -1,4 +1,5 @@
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
+import { fileValidator } from "&app/@core/utils/forms-validations/fileValidator";
 import { FILES, PAYMENT_METHODS } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import {
@@ -200,7 +201,7 @@ export class SubscriptionVoyageComponent implements OnInit {
         passportNumber: ["", Validators.required],
         contact: ["", Validators.required],
         postalAddress: ["", Validators.required],
-        iddocumentNameRecto: [FILES, Validators.required],
+        iddocumentNameRecto: [FILES, [Validators.required, fileValidator]],
         nationalite: [""],
         email: [""],
         lastname: [""],

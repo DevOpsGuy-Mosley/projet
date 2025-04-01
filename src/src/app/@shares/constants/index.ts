@@ -170,4 +170,4 @@ export function handleIdentitiesDocuments(value: string) {
   return option[value];
 }
 
-export const FILES = { content: "", doctype: 0, name: "string;" };
+export const FILES = { content: "", doctype: 0, name: "" };

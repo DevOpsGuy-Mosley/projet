@@ -50,7 +50,7 @@
         "download_passport" | translate
       }}</mat-label>
       <mat-toolbar>
-        <input matInput name="File" [value]="iddocRectofilename" />
+        <input matInput name="File" [value]="iddocRectofilename" required />
         <img id="upload" src="assets/images/upload.svg" alt="upload" />
       </mat-toolbar>
 
@@ -60,7 +60,12 @@
         accept=".jng, .jpeg, .jpg, .pdf"
         #uploadRectoControl
         id="fileControlInput"
-        (change)="onChange($event)" />
+        required
+        (change)="onChange($event)"
+        formControlName="iddocumentNameRecto" />
+      <mat-error *ngIf="iddocumentNameRectoErrors">
+        {{ iddocumentNameRectoErrors | translate }}
+      </mat-error>
     </mat-form-field>
   </div>
 
