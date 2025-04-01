@@ -1,5 +1,5 @@
 .brochure-view-voyage {
-  font-family: "AllianzNeo-Light";
+  font-family: "AllianzNeo-Light", sans-serif;
   .heading {
     padding-left: 2.5em;
     .title {
@@ -7,6 +7,25 @@
     }
     .subtitle {
       font-weight: 600;
+    }
+  }
+  .row {
+    .button-group {
+      .sharebtn {
+        margin-left: 16em;
+        background-color: transparent;
+        font-family: "AllianzNeo-SemiBold", sans-serif !important;
+        color: #017d8c;
+      }
+      .getquotebtn {
+        margin-left: 0.5em;
+        font-size: 14px;
+        position: relative;
+        bottom: 3px;
+        background-color: transparent;
+        font-family: " AllianzNeo-SemiBold", sans-serif !important;
+        color: #017d8c;
+      }
     }
   }
   .accordion-container {

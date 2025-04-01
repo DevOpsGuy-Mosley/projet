@@ -1,10 +1,10 @@
 <div class="brochure-view-voyage mt-3">
   <div class="row m-0 flex-fill heading">
     <h3 class="title" id="title">Assurance Voyage</h3>
-    <div class="d-flex justify-content-end gap-4">
+    <div class="d-flex justify-content-end button-group gap-4">
       <button
         data-testId="share"
-        class="btn-save"
+        class="sharebtn"
         mat-flat-button
         (click)="onShare('Assurance Voyage', '500')">
         {{ "share" | translate }}
@@ -12,9 +12,9 @@
 
       <button
         data-testId="getQuote"
-        class="btn-save"
+        class="getquotebtn"
         mat-flat-button
-        [routerLink]="[pathQuotes.quoteGetquoteSolidas]">
+        [routerLink]="[pathQuotes.quoteGetQuoteVoyage]">
         {{ "get_quote" | translate }}
       </button>
     </div>
