@@ -1500,5 +1500,14 @@
   "download_passport": "Télécharger le passeport",
   "ViewQuoteVoyage": "Details de  cotation voyage",
   "plafondGarantiesCfa": "Plafond de garanties (en F CFA)",
-  "plafondGarantiesEuro": "Plafond de garanties (en Euro)"
+  "plafondGarantiesEuro": "Plafond de garanties (en Euro)",
+  "travel_insurance_cover5": "Accompagnement de la dépouille mortelle",
+  "travel_insurance_cover6": "Retour prématuré au domicile suite au décès d'un proche",
+  "travel_insurance_cover7": "Assistance juridique",
+  "travel_insurance_cover8": "Indemnités pour retard de bagages",
+  "travel_insurance_cover9": "Indemnités pour retard de vol",
+  "travel_insurance_cover10": "Présence auprès de l'assuré hospitalisé",
+  "travel_insurance_cover11": "Frais de prolongation de séjour à l'étranger après hospitalisation",
+  "travel_insurance_cover12": "Rapatriement d'un assuré mineur isolé à l'étrangé",
+  "travel_insurance_cover13": "Transport ou rapatriment en cas de maladie ou d'accident"
 }

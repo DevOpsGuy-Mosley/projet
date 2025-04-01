@@ -1508,5 +1508,14 @@
   "download_passport": "Download passport",
   "ViewQuoteVoyage": "Travel quotation details",
   "plafondGarantiesCfa": "Maximum warranty amount (CFA)",
-  "plafondGarantiesEuro": "Maximum warranty amount (Euro)"
+  "plafondGarantiesEuro": "Maximum warranty amount (Euro)",
+  "travel_insurance_cover5": "Accompanying the mortal remains",
+  "travel_insurance_cover6": "Early return home following the death of a loved one",
+  "travel_insurance_cover7": "Compensation for lost luggage",
+  "travel_insurance_cover8": "Baggage delay compensation",
+  "travel_insurance_cover9": "Flight delay compensation",
+  "travel_insurance_cover10": "Presence with hospitalized insured",
+  "travel_insurance_cover11": "Extended stay abroad after hospitalization",
+  "travel_insurance_cover12": "Repatriation of a lone minor abroad",
+  "travel_insurance_cover13": "Transport or repatriation in the event of illness or accident"
 }
