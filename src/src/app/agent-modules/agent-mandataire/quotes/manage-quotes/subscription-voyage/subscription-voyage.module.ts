@@ -29,6 +29,7 @@ import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
 import { SharedModule } from "../../../../../@shares/share.module";
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 
 @NgModule({
   declarations: [
@@ -70,6 +71,7 @@ import { SharedModule } from "../../../../../@shares/share.module";
   ],
   providers: [
     TranslationService,
+    CommonToasterService,
     DialogService,
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
   ],

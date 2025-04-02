@@ -1518,5 +1518,6 @@
   "travel_insurance_cover11": "Extended stay abroad after hospitalization",
   "travel_insurance_cover12": "Repatriation of a lone minor abroad",
   "travel_insurance_cover13": "Transport or repatriation in the event of illness or accident",
-  "age_voyage_validator_warning_message": "Please enter a valid age between 0 and 80."
+  "age_voyage_validator_warning_message": "Please enter a valid age between 0 and 80.",
+  "expired_warning_message": "Sorry, a quotation cannot be made for an expired departure date."
 }

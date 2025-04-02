@@ -19,14 +19,27 @@
       </div>
 
       <div class="col-md-3">
-        <span id="eturn-date-title">{{ "destination" | translate }}:</span>
+        <span>{{ "expiration_date" | translate }}:</span>
+        <span class="ms-1">
+          {{ quotesVoyageCalcQuoteRes?.dateExpiration }}</span
+        >
+      </div>
+
+      <div class="col-md-3">
+        <span id="eturn-date-title">{{ "dob" | translate }}:</span>
         <span id="eturn-date-value" class="ms-1">
-          {{ quotesVoyageCalcQuoteRes?.destination }}</span
+          {{ quotesVoyageCalcQuoteRes?.dateNaissance }}</span
         >
       </div>
     </div>
 
     <div class="row mb-4">
+      <div class="col-md-3">
+        <span id="eturn-date-title">{{ "destination" | translate }}:</span>
+        <span id="eturn-date-value" class="ms-1">
+          {{ quotesVoyageCalcQuoteRes?.destination }}</span
+        >
+      </div>
       <div class="col-md-3">
         <span>{{ "totl_premium_pay" | translate }}:</span>
         <span class="totl-premium-pay-count ms-1">
@@ -41,12 +54,6 @@
         <span>{{ "validity_period" | translate }}:</span>
         <span class="ms-1">
           {{ quotesVoyageCalcQuoteRes?.periodeValidite }}</span
-        >
-      </div>
-      <div class="col-md-3">
-        <span>{{ "expiration_date" | translate }}:</span>
-        <span class="ms-1">
-          {{ quotesVoyageCalcQuoteRes?.dateExpiration }}</span
         >
       </div>
     </div>

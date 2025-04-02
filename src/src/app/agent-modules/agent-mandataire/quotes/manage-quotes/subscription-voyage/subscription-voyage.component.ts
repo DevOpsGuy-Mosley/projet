@@ -1,4 +1,6 @@
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
+import { CompareDateStric } from "&app/@core/utils/compareDates";
 import { fileValidator } from "&app/@core/utils/forms-validations/fileValidator";
 import { FILES, PAYMENT_METHODS } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
@@ -53,6 +55,7 @@ export class SubscriptionVoyageComponent implements OnInit {
     private azVoyageService: AzVoyageService,
     private router: Router,
     private route: ActivatedRoute,
+    private commonToasterService: CommonToasterService,
   ) {
     this.handlesubscriptionSteperFormsForms();
   }
@@ -107,6 +110,15 @@ export class SubscriptionVoyageComponent implements OnInit {
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
           this.viewVoyageQuoteResp = data;
+
+          const isInValidDepart = this.validateDepartureDate(
+            data?.saveQuoteReqObj?.dateDepart,
+          );
+          if (isInValidDepart) {
+            this.handleInvalidDepartureDate();
+            return;
+          }
+
           this.formInitialization();
         },
         error: () => {
@@ -114,6 +126,34 @@ export class SubscriptionVoyageComponent implements OnInit {
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
+  }
+
+  private validateDepartureDate(dateDepart: string | undefined): boolean {
+    let departureDate: Date;
+
+    if (dateDepart) {
+      const [day, month, year] = dateDepart.split("/").map(Number); // Split and convert to numbers
+      departureDate = new Date(year, month - 1, day); // Create a Date object (month is 0-based)
+    } else {
+      departureDate = new Date(); // Default to the current date
+    }
+
+    return this.isValidToSubscription(departureDate);
+  }
+
+  isValidToSubscription(departuDate: Date): boolean {
+    const isValide = CompareDateStric(new Date(), new Date(departuDate));
+
+    return isValide;
+  }
+
+  private handleInvalidDepartureDate(): void {
+    this.commonToasterService.showToast({
+      messageKey: "expired_warning_message",
+      title: `Erreur`,
+      type: "warning",
+    });
+    this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 
   formInitialization() {
@@ -151,11 +191,12 @@ export class SubscriptionVoyageComponent implements OnInit {
   }
 
   handleSummaryForms() {
+    const saveQuoteReqObj = this.viewVoyageQuoteResp?.saveQuoteReqObj;
     this.subscriptionSteperForms?.get("formsSummary")?.patchValue({
       ...this.subscriptionSteperForms?.get("contractInfoForms").value,
       ...this.subscriptionSteperForms?.get("agentInfoForms").value,
       ...this.subscriptionSteperForms?.get("travelerInformationForms").value,
-      effectiveDate: new Date(),
+      effectiveDate: new Date(saveQuoteReqObj?.dateDepart),
       accptFormControl: "",
       chkAcceptCorrectInfo: "",
       sign: "",
