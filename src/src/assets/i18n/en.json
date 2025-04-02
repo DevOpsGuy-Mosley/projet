@@ -1517,5 +1517,6 @@
   "travel_insurance_cover10": "Presence with hospitalized insured",
   "travel_insurance_cover11": "Extended stay abroad after hospitalization",
   "travel_insurance_cover12": "Repatriation of a lone minor abroad",
-  "travel_insurance_cover13": "Transport or repatriation in the event of illness or accident"
+  "travel_insurance_cover13": "Transport or repatriation in the event of illness or accident",
+  "age_voyage_validator_warning_message": "Please enter a valid age between 0 and 80."
 }

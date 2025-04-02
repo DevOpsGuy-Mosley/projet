@@ -1509,5 +1509,6 @@
   "travel_insurance_cover10": "Présence auprès de l'assuré hospitalisé",
   "travel_insurance_cover11": "Frais de prolongation de séjour à l'étranger après hospitalisation",
   "travel_insurance_cover12": "Rapatriement d'un assuré mineur isolé à l'étrangé",
-  "travel_insurance_cover13": "Transport ou rapatriment en cas de maladie ou d'accident"
+  "travel_insurance_cover13": "Transport ou rapatriment en cas de maladie ou d'accident",
+  "age_voyage_validator_warning_message": "Veuillez entrer un âge valide compris entre 0 et 80 ans."
 }

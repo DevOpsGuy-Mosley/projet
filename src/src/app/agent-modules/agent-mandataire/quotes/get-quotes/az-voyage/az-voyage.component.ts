@@ -11,6 +11,7 @@ import { AzVoyageViewsComponent } from "./az-voyage-views/az-voyage-views.compon
 import { Observable } from "rxjs";
 import { handleCountriesAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
 import { CompareDateValidator } from "&app/@core/utils/forms-validations/compareDateValidator";
+import { voyageInsuranceAgeValidator } from "&app/@core/utils/forms-validations/voyage-insurance-age-validator";
 
 @Component({
   selector: "app-az-voyage",
@@ -103,7 +104,7 @@ export class AzVoyageComponent implements OnInit {
           "",
           [Validators.required, CompareDateValidator("departureDate")],
         ],
-        dateOfBirth: ["", Validators.required],
+        dateOfBirth: ["", [Validators.required, voyageInsuranceAgeValidator()]],
         travelDestination: ["", Validators.required],
       }),
       quoteVoyageViewFroms: this.fb.group({

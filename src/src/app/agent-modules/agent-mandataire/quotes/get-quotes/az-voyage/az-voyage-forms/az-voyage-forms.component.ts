@@ -86,10 +86,11 @@ export class AzVoyageFormsComponent implements OnInit {
 
   get dateOfBirthErrors() {
     const field = this.vayageSubscriptionForms.get("dateOfBirth");
-
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "departureDate_warning_message";
+      } else if (field?.errors?.["invalidAge"]) {
+        return "age_voyage_validator_warning_message";
       } else {
         return "minDate_warning_message";
       }
