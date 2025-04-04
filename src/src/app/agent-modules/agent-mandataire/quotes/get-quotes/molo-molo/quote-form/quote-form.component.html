@@ -1,0 +1,179 @@
+<div
+  id="molo-molo-quote-form"
+  style="background-color: transparent"
+  class="molo-molo-quote-form"
+  [formGroup]="quoteMoloMoloForms">
+  <div class="card">
+    <div class="row m-0 flex-fill">
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-6"
+        appearance="fill"
+        required
+        formGroupName="moloMoloQuoteCalculeForms">
+        <mat-label class="text-wrap mb-4" for="periodicity">{{
+          "payment_frequency" | translate
+        }}</mat-label>
+        <mat-select
+          class="list_style"
+          matNativeControl
+          placeholder="{{ 'payment_frequency_placeholder' | translate }}"
+          formControlName="periodicity">
+          <mat-option
+            id="periodicity-option"
+            class="list_style"
+            *ngFor="
+              let paymentFrequency of paymentFrequencies;
+              trackBy: paymentFrequenciesTrackBy
+            "
+            [value]="paymentFrequency.value">
+            {{ paymentFrequency.label | translate }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-6"
+        appearance="fill"
+        formGroupName="moloMoloQuoteCalculeForms"
+        required>
+        <mat-label class="text-wrap mb-4" for="amount">{{
+          "quotation_amount" | translate
+        }}</mat-label>
+        <mat-select
+          class="list_style"
+          matNativeControl
+          placeholder="{{ 'quotation_amount_placeholder' | translate }}"
+          formControlName="amount">
+          <mat-option
+            id="amount-option"
+            class="list_style"
+            *ngFor="
+              let quotationAmount of quotationAmounts;
+              trackBy: quotationAmountTrackBy
+            "
+            [value]="quotationAmount.value">
+            {{ quotationAmount.label | translate }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row m-0 flex-fill mb-4">
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-6"
+        appearance="fill"
+        required
+        formGroupName="moloMoloQuoteCalculeForms">
+        <mat-label class="text-wrap mb-4" for="insuredType">{{
+          "insured_type" | translate
+        }}</mat-label>
+        <mat-select
+          class="list_style"
+          matNativeControl
+          formControlName="insuredType">
+          <mat-option
+            id="insuredType-option"
+            class="list_style"
+            *ngFor="
+              let insuredType of insuredsType;
+              trackBy: paymentFrequenciesTrackBy
+            "
+            [value]="insuredType.value">
+            {{ insuredType.label | translate }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field
+        data-testId="floor-no-control"
+        class="col-sm-12 col-md-6 col-lg-6"
+        formGroupName="moloMoloQuoteCalculeForms"
+        appearance="fill">
+        <mat-label
+          class="text-wrap mb-4"
+          for="floor-no"
+          style="text-align: justify">
+          {{ "insured_fullname" | translate }}
+        </mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          placeholder="{{ 'insured_fullname_placeholder' | translate }}"
+          formControlName="insuredFullname" />
+      </mat-form-field>
+    </div>
+    <div class="row m-0 flex-fill">
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-4"
+        appearance="fill"
+        formGroupName="moloMoloQuoteCalculeForms">
+        <mat-label for="insuredDateOfBirth">{{ "dob" | translate }}</mat-label>
+        <input
+          id="insuredDateOfBirth"
+          matInput
+          (click)="insuredDateOfBirth.open()"
+          autocomplete="off"
+          [matDatepicker]="insuredDateOfBirth"
+          formControlName="insuredDateOfBirth" />
+        <mat-datepicker-toggle matSuffix [for]="insuredDateOfBirth">
+        </mat-datepicker-toggle>
+        <mat-datepicker #insuredDateOfBirth></mat-datepicker>
+        <!-- <mat-error *ngIf="departureDateErrors">
+          {{ departureDateErrors | translate }}
+        </mat-error> -->
+      </mat-form-field>
+      <mat-form-field
+        data-testId="floor-no-control"
+        class="col-sm-12 col-md-6 col-lg-4"
+        formGroupName="moloMoloQuoteCalculeForms"
+        appearance="fill">
+        <mat-label
+          class="text-wrap mb-4"
+          for="floor-no"
+          style="text-align: justify">
+          {{ "cont_length" | translate }}
+        </mat-label>
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          placeholder="{{ 'insured_fullname_placeholder' | translate }}"
+          formControlName="contractDuration" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-6 col-lg-4"
+        appearance="fill"
+        formGroupName="moloMoloQuoteCalculeForms">
+        <mat-label for="dateEffect">{{ "start_date" | translate }}</mat-label>
+        <input
+          id="dateEffect"
+          matInput
+          (click)="dateEffect.open()"
+          autocomplete="off"
+          [matDatepicker]="dateEffect"
+          formControlName="dateEffect" />
+        <mat-datepicker-toggle matSuffix [for]="dateEffect">
+        </mat-datepicker-toggle>
+        <mat-datepicker #dateEffect></mat-datepicker>
+        <!-- <mat-error *ngIf="departureDateErrors">
+          {{ departureDateErrors | translate }}
+        </mat-error> -->
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row d-flex justify-content-end button-group">
+    <button
+      mat-flat-button
+      color="primary"
+      id="nextbtn"
+      [class.spinner]="isSubmitedLoading"
+      class="btn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-12 col-lg-2 p-4">
+      {{ "calculate" | translate }}
+    </button>
+  </div>
+</div>

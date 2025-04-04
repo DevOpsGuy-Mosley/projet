@@ -10,6 +10,8 @@ export class ProductBrochureViewMoloMoloComponent {
   constructor(private router: Router) {}
 
   onGetQuoteNow() {
-    this.router.navigate(["/Mandataire/Quotes/GetQuote/quote-getquote-auto"]);
+    this.router.navigate([
+      "/Mandataire/Quotes/GetQuote/quote-getquote-molo-molo",
+    ]);
   }
 }

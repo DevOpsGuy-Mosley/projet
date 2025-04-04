@@ -1,0 +1,30 @@
+.quote-molo-molo {
+  .mat-horizontal-stepper {
+    background-color: transparent;
+    .first-content {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 35px;
+      .btn-more-info-container {
+        .first-content-left {
+          font-family: "AllianzNeo-Light", sans-serif;
+          .header-title {
+            line-height: 18px;
+            font-weight: 500;
+            font-size: 18px;
+          }
+        }
+        .btn-more-info {
+          border: none;
+          color: #017d8c;
+          background-color: #ffffff;
+          font-family: "AllianzNeo-Light", sans-serif;
+          height: 33px;
+          font-weight: 400;
+          font-size: 20px;
+        }
+      }
+    }
+  }
+}

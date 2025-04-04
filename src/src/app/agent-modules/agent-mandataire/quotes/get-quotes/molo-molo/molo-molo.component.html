@@ -1,1 +1,42 @@
-<p>molo-molo works!</p>
+<div class="quote-molo-molo pt-5">
+  <mat-horizontal-stepper class="mat-horizontal-stepper" linear #stepper>
+    <form
+      class="form-group-container card-body"
+      id="regForm"
+      [formGroup]="quoteMoloMoloForms">
+      <mat-step
+        class="stepper"
+        id="form-stepper"
+        formGroupName="moloMoloQuoteCalculeForms"
+        [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!"
+        label="{{ 'quote_form' | translate }}">
+        <div class="d-flex first-content">
+          <div class="p-2 flex-grow-1 first-content-left">
+            <h5 class="header-title">Molo Molo</h5>
+          </div>
+
+          <div class="p-2 btn-more-info-container">
+            <button color="primary" class="btn-more-info">
+              En savoir plus
+            </button>
+          </div>
+        </div>
+        <app-quote-form
+          [quoteMoloMoloForms]="quoteMoloMoloForms"
+          [customer]="customer"></app-quote-form>
+      </mat-step>
+      <mat-step
+        id="quote-save-stepper"
+        formGroupName="customerEtudesForms"
+        label="{{ 'Sub_modl' | translate }}">
+        <p>molo-molo works!</p>
+        <p>molo-molo works!</p>
+        <p>molo-molo works!</p>
+        <p>molo-molo works!</p>
+        <p>molo-molo works!</p>
+        <p>molo-molo works!</p>
+        <p>molo-molo works!</p>
+      </mat-step>
+    </form>
+  </mat-horizontal-stepper>
+</div>

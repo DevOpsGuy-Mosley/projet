@@ -3,9 +3,40 @@ import { CommonModule } from "@angular/common";
 
 import { MoloMoloRoutingModule } from "./molo-molo-routing.module";
 import { MoloMoloComponent } from "./molo-molo.component";
+import { MatStepperModule } from "@angular/material/stepper";
+import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
+import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
+import { HttpClient } from "@angular/common/http";
+import { ReactiveFormsModule } from "@angular/forms";
+import { QuoteFormComponent } from "./quote-form/quote-form.component";
+import { MatInputModule } from "@angular/material/input";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatOptionModule } from "@angular/material/core";
+import { MatSelectModule } from "@angular/material/select";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatButtonModule } from "@angular/material/button";
 
 @NgModule({
-  declarations: [MoloMoloComponent],
-  imports: [CommonModule, MoloMoloRoutingModule],
+  declarations: [MoloMoloComponent, QuoteFormComponent],
+  imports: [
+    CommonModule,
+    MoloMoloRoutingModule,
+    MatStepperModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatOptionModule,
+    MatDatepickerModule,
+    MatButtonModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient],
+      },
+    }),
+  ],
+  providers: [TranslationService],
 })
 export class MoloMoloModule {}
