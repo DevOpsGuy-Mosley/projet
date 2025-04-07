@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.37.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.36.7...v1.37.0) (2025-04-07)
+
+
+### Features
+
+* **quote-voyage:** validator of invalid destination implementation ([1d2a679](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1d2a679983ce732f59bb5d02c3f857e067b20826))
+
 ### [1.36.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.36.6...v1.36.7) (2025-04-02)
 
 ### [1.36.6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.36.5...v1.36.6) (2025-04-01)
