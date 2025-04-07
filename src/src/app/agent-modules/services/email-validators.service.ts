@@ -23,7 +23,7 @@ export class EmailValidatorsService implements AsyncValidator {
     return this.emailValidatorsService
       .uniqueEmailValidators(control.value)
       .pipe(
-        map(() => null),
+        map((): ValidationErrors | null => null),
         catchError(() => {
           return of({ uniqueEmail: true });
         }),
@@ -36,7 +36,7 @@ export class EmailValidatorsService implements AsyncValidator {
     return this.customerServiceService
       .uniqueCustomerEmailValidators(control.value)
       .pipe(
-        map(() => null),
+        map((): ValidationErrors | null => null),
         catchError(() => {
           return of({ uniqueEmail: true });
         }),
