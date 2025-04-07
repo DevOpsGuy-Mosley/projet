@@ -39,6 +39,7 @@ import { DatePipe } from "@angular/common";
 import { ActivatedRoute } from "@angular/router";
 import { of } from "rxjs";
 import { PaymentContext } from "&app/@core/utils/payment-context";
+import { FILES } from "&app/@shares/constants";
 
 describe("SubscriptionVoyageComponent", () => {
   let component: SubscriptionVoyageComponent;
@@ -126,8 +127,8 @@ describe("SubscriptionVoyageComponent", () => {
         passportNumber: ["", Validators.required],
         contact: ["", Validators.required],
         postalAddress: ["", Validators.required],
-        iddocumentNameRecto: ["", Validators.required],
-        nationalite: ["", Validators.required],
+        iddocumentNameRecto: [FILES],
+        nationalite: [""],
         email: [""],
         lastname: [""],
         firstname: [""],

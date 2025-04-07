@@ -8,7 +8,7 @@ import {
   VoyageSaveQuoteDTO,
 } from "&app/agent-modules/models/azVoyage.module";
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, map, Observable, tap } from "rxjs";
+import { BehaviorSubject, catchError, map, Observable, tap } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -37,6 +37,7 @@ export class AzVoyageService {
         tap((CalcQuoteRes) =>
           this.quotesVoyageCalcQuoteResSuject.next(CalcQuoteRes),
         ),
+        catchError((error) => error),
       );
   }
 

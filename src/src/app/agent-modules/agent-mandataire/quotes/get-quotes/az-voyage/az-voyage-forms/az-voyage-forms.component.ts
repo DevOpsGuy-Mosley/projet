@@ -1,3 +1,4 @@
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { CustomerInfos } from "&app/@shares";
@@ -29,7 +30,7 @@ export class AzVoyageFormsComponent implements OnInit {
   @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   @Input() filteredTravelDestinationOptions: Observable<CountryModel[]>;
-
+  @Input() countries: CountryModel[] = [];
   vayageSubscriptionForms: FormGroup;
   minDate: Date = new Date();
   currentDepartureDate: Date = new Date();
@@ -40,6 +41,7 @@ export class AzVoyageFormsComponent implements OnInit {
     private datepipe: DatePipe,
     private basicLoaderService: BasicLoaderService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
+    private commonToasterService: CommonToasterService,
   ) {}
 
   ngOnInit(): void {
@@ -100,6 +102,7 @@ export class AzVoyageFormsComponent implements OnInit {
 
   get travelDestinationErrors() {
     const field = this.vayageSubscriptionForms.get("travelDestination");
+
     if (field?.errors && (field.touched || field.dirty)) {
       return "travel_destination_warning_message";
     }
@@ -113,37 +116,50 @@ export class AzVoyageFormsComponent implements OnInit {
     });
   }
 
-  onSubmitAzVoyageCalcQuote() {
-    const dateDepart = changeDateSeparator(
-      this.vayageSubscriptionForms.value.departureDate,
-      this.datepipe,
-      "yyyy-MM-dd",
+  handleIstravelDestinationValidation(): boolean {
+    const countryName = this.vayageSubscriptionForms
+      .get("travelDestination")
+      ?.value?.trim();
+
+    const isCountryValid = this.countries.some(
+      (country) => country.name_fr.toLowerCase() === countryName.toLowerCase(),
     );
 
-    const dateRetour = changeDateSeparator(
-      this.vayageSubscriptionForms.value.returnDate,
-      this.datepipe,
-      "yyyy-MM-dd",
-    );
+    return isCountryValid;
+  }
 
-    const dateOfBirth = changeDateSeparator(
-      this.vayageSubscriptionForms.value.dateOfBirth,
-      this.datepipe,
-      "yyyy-MM-dd",
-    );
+  private handleInvalidDestination() {
+    this.commonToasterService.showToast({
+      messageKey: "InvalidDestination_warning_message",
+      title: "Erreur",
+      type: "warning",
+    });
+  }
 
-    const paysDestination =
-      this.vayageSubscriptionForms.value.travelDestination;
+  private formatDateForSubmission(date: Date | string): string {
+    return changeDateSeparator(date, this.datepipe, "yyyy-MM-dd");
+  }
 
-    const newQuoteVayage = {
+  private buildQuotePayload() {
+    const formValues = this.vayageSubscriptionForms.value;
+
+    return {
       typeQuote: AZ_VOYAGE_TYPE_QUOTE.FOR_A_THIRD_PARTY,
-      dateDepart: dateDepart,
-      dateRetour: dateRetour,
-      dateNaissance: dateOfBirth,
+      dateDepart: this.formatDateForSubmission(formValues.departureDate),
+      dateRetour: this.formatDateForSubmission(formValues.returnDate),
+      dateNaissance: this.formatDateForSubmission(formValues.dateOfBirth),
       email: this.customer?.emailID,
-      paysDestination: paysDestination,
+      paysDestination: formValues.travelDestination,
     };
+  }
 
+  onSubmitAzVoyageCalcQuote(): void {
+    if (!this.handleIstravelDestinationValidation()) {
+      this.handleInvalidDestination();
+      return;
+    }
+
+    const newQuoteVayage = this.buildQuotePayload();
     this.isSubmitedLoading = true;
 
     this.azVoyageService.postQuotesVoyageCalcQuote(newQuoteVayage).subscribe({

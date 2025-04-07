@@ -31,4 +31,16 @@ export class CountriesService {
   getCountriesByStore(): Observable<CountryModel[]> {
     return this.countries$.pipe(map((countries) => countries));
   }
+
+  isCountries(countryValue: string) {
+    return this.countries$.pipe(
+      map((countries) => {
+        const country = countries.find(
+          (country) => country.name_fr === countryValue,
+        );
+
+        return !!country;
+      }),
+    );
+  }
 }
