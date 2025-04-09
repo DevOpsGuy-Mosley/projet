@@ -26,6 +26,13 @@ const routes: Routes = [
             (m) => m.ChapChapPaymentModule,
           ),
       },
+      {
+        path: "Payment",
+        loadChildren: () =>
+          import("./chap-chap-payment/chap-chap-payment.module").then(
+            (m) => m.ChapChapPaymentModule,
+          ),
+      },
 
       {
         path: "Error500Pages",

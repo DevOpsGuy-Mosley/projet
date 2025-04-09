@@ -20,6 +20,11 @@ const routes: Routes = [
           import("./@core/auth/auth.module").then((m) => m.AuthModule),
       },
       {
+        path: "Partners",
+        loadChildren: () =>
+          import("./partners/partners.module").then((m) => m.PartnersModule),
+      },
+      {
         path: "Error400Pages",
         component: Error400PagesComponent,
       },
