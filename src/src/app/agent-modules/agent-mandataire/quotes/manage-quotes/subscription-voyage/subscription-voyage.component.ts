@@ -1,6 +1,6 @@
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { PATH_QUOTES, TranslationService } from "&app/@core/utils";
-import { compareDateStric } from "&app/@core/utils/compareDates";
+import { dateComparisonWithoutTime } from "&app/@core/utils/dateComparisonWithoutTime";
 import { fileValidator } from "&app/@core/utils/forms-validations/fileValidator";
 import { FILES, PAYMENT_METHODS } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
@@ -149,7 +149,10 @@ export class SubscriptionVoyageComponent implements OnInit {
   }
 
   isValidToSubscription(departuDate: Date): boolean {
-    const isValide = compareDateStric(new Date(), new Date(departuDate));
+    const isValide = dateComparisonWithoutTime(
+      new Date(),
+      new Date(departuDate),
+    );
 
     return isValide;
   }
