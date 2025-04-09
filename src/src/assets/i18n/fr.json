@@ -1552,5 +1552,17 @@
   "Husband": "Mari",
   "insured_fullname": "Nom de l'assuré",
   "insured_fullname_placeholder": "Nom et prénom de l'assuré",
-  "quote_form": "Formulaire de cotation"
+  "quote_form": "Formulaire de cotation",
+  "sgci_guarantee_auto_subtitle": "Selon la formule  que vous aurez choisie (Mini, Medium+, Supreme), vous pouvez bénéficier des garanties suivantes :",
+  "sgci_guarantee_auto_03": "Individuel conducteur",
+  "sgci_guarantee_auto_04": "Recours des tiers incendie",
+  "sgci_guarantee_auto_05": "Avance sur recours",
+  "sgci_guarantee_auto_06": "Vol + Vol à mains armées",
+  "sgci_guarantee_auto_07": "Vol des accessoires",
+  "sgci_guarantee_auto_08": "Incendie",
+  "sgci_guarantee_auto_09": "Tierce complète",
+  "sgci_assistance_auto_titile": "Nos options « Assistance » pour être au diapason de vos attentes ?",
+  "sgci_assistance_auto_01": "Avantages",
+  "sgci_assistance_auto_04": "Freedom",
+  "Get_quote": "Obtenir un devis"
 }

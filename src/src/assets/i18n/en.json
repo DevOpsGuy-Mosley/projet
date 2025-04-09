@@ -1560,5 +1560,17 @@
   "Husband": "Husband",
   "insured_fullname": "Insured name",
   "insured_fullname_placeholder": "Enter the insured name",
-  "quote_form": "Quote form"
+  "quote_form": "Quote form",
+  "sgci_guarantee_auto_subtitle": "Depending on the package you choose (Mini, Medium+, Supreme), you can benefit from the following guarantees:",
+  "sgci_guarantee_auto_03": "Individual driver",
+  "sgci_guarantee_auto_04": "Third-party fire claims",
+  "sgci_guarantee_auto_05": "Advance on recourse",
+  "sgci_guarantee_auto_06": "Theft + Armed robbery",
+  "sgci_guarantee_auto_07": "Accessory theft",
+  "sgci_guarantee_auto_08": "Fire",
+  "sgci_guarantee_auto_09": "Full third party",
+  "sgci_assistance_auto_titile": "Our “Assistance” options to meet your expectations?",
+  "sgci_assistance_auto_01": "Benefits",
+  "sgci_assistance_auto_03": "Freedom",
+  "Get_quote": "Get a quote"
 }

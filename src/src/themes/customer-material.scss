@@ -132,6 +132,13 @@ input::-webkit-inner-spin-button {
   color: white !important;
 }
 
+.mat-expansion-panel-header-items {
+  .mat-expansion-panel-header-description,
+  .mat-expansion-indicator::after {
+    color: #5c5858 !important;
+  }
+}
+
 .list-item-active[_ngcontent-ng-c3409531276] {
   background: #05e2ff50 !important;
   font-size: 15px;
