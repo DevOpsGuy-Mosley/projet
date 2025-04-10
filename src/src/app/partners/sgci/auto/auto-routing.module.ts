@@ -2,6 +2,7 @@ import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { AutoComponent } from "./auto.component";
 import { OfferComponent } from "./offer/offer.component";
+import { QuoteComponent } from "./quote/quote.component";
 
 const routes: Routes = [
   {
@@ -12,6 +13,10 @@ const routes: Routes = [
   {
     path: "Offer",
     component: OfferComponent,
+  },
+  {
+    path: "Quote",
+    component: QuoteComponent,
   },
 ];
 
