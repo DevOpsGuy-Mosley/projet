@@ -49,16 +49,16 @@ export class QuoteComponent {
   aftersubmit(hasSucceFullData: HasSucceFullData) {
     console.log("hasSucceFullData", hasSucceFullData);
 
-    // if (hasSucceFullData.isSaved) {
-    //   this.saveQuoteViewsComponent.onView(hasSucceFullData.isAutoCalculate);
-    setTimeout(() => {
-      this.myStepper.selectedIndex = 1;
-      console.log(
-        " this.myStepper.selectedIndex",
-        this.myStepper.selectedIndex,
-      );
-    }, 1);
-    // }
+    if (hasSucceFullData.isSaved) {
+      this.saveQuoteViewsComponent.onView(hasSucceFullData.isAutoCalculate);
+      setTimeout(() => {
+        this.myStepper.selectedIndex = 1;
+        console.log(
+          " this.myStepper.selectedIndex",
+          this.myStepper.selectedIndex,
+        );
+      }, 1);
+    }
   }
 
   handleQuoteAutoForms() {

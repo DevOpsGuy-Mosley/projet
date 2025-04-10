@@ -45,7 +45,8 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       "SaveBeforePaymentNonLifeMotors",
     );
     const isSaveBeforePaymentLife = req.url.includes("SaveBeforePaymentLife");
-
+    const isIncludespartner_sgci = req.url.includes("partner-sgci");
+    console.log("isIncludespartner_sgci", isIncludespartner_sgci);
     if (
       this.isAuthenticated &&
       (isSaveBeforePaymentNonLifeApa ||
@@ -62,6 +63,18 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       });
 
       return next.handle(req).pipe((s) => this.handleErrors(s));
+    } else if (isIncludespartner_sgci) {
+      req = req.clone({
+        setHeaders: {
+          "Content-Type": "application/json",
+          Accept: "application/json,image/jpeg, image/png,*/*",
+
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+      return next
+        .handle(req)
+        .pipe((s) => this.handleErrors(s, isIncludespartner_sgci));
     } else if (this.isAuthenticated) {
       req = req.clone({
         setHeaders: {
@@ -83,9 +96,10 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
 
   handleErrors(
     source: Observable<HttpEvent<unknown>>,
+    isIncludespartner_sgci?: boolean,
   ): Observable<HttpEvent<unknown>> {
     const statusHandlers: Record<number, (error: HttpErrorResponse) => void> = {
-      401: (error) => this.handle401(error),
+      401: (error) => this.handle401(error, isIncludespartner_sgci),
       // 403: (error) => this.handle403(error),
       // 500: (error) => this.handle500(error),
       // 504: (error) => this.handle504(error),
@@ -114,13 +128,18 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     );
   }
 
-  private handle401(error: HttpErrorResponse): void {
+  private handle401(
+    error: HttpErrorResponse,
+    isIncludespartner_sgci?: boolean,
+  ): void {
     this.commonToasterService.showToast({
       messageKey: "401_error_message",
       title: `Erreur: ${error.status}`,
       type: "warning",
     });
-    this.authService.logout();
+    if (!isIncludespartner_sgci) {
+      this.authService.logout();
+    }
   }
 
   private handle500(error: HttpErrorResponse): void {

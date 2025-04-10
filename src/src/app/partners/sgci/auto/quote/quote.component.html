@@ -1,77 +1,38 @@
 <div class="auto-simulation mt-5 container-lg container-fluid">
   <form class="form-container" id="regForm" [formGroup]="quoteAutoForms">
-    <div class="d-none d-md-block d-lg-block responsible-block">
-      <mat-horizontal-stepper
-        linear
-        #stepper
-        class="form-stepper-container"
-        orientation="horizontal">
-        <mat-step
-          formGroupName="autoSubscriptionForms"
-          [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
-          label="{{ 'Sub_modl' | translate }}">
-          <div class="d-flex first-content">
-            <div class="p-2 flex-grow-1 first-content-left">
-              <h5 class="header-title">Molo Molo</h5>
-            </div>
-
-            <div class="p-2 btn-more-info-container">
-              <button color="primary" class="btn-more-info">
-                En savoir plus
-              </button>
-            </div>
+    <mat-horizontal-stepper
+      linear
+      #stepper
+      class="form-stepper-container"
+      orientation="horizontal">
+      <mat-step
+        formGroupName="autoSubscriptionForms"
+        [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
+        label="{{ 'Sub_modl' | translate }}">
+        <div class="d-flex first-content">
+          <div class="p-2 flex-grow-1 first-content-left">
+            <h5 class="header-title">Molo Molo</h5>
           </div>
 
-          <app-calculation-form
-            [quoteAutoForms]="quoteAutoForms"
-            (aftersubmit)="aftersubmit($event)">
-          </app-calculation-form>
-        </mat-step>
-
-        <mat-step
-          formGroupName="autoViewquoteForms"
-          [stepControl]="quoteAutoForms.get('autoViewquoteForms')!"
-          label="{{ 'view_quot' | translate }}">
-          <app-save-quote-views> </app-save-quote-views>
-        </mat-step>
-      </mat-horizontal-stepper>
-    </div>
-    <div
-      class="d-block d-sm-block d-sm-block d-md-none d-lg-none d-xl-none mt-3 responsible-block">
-      <mat-horizontal-stepper
-        linear
-        #stepper
-        class="form-stepper-container"
-        orientation="vertical">
-        <mat-step
-          formGroupName="autoSubscriptionForms"
-          [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
-          label="{{ 'Sub_modl' | translate }}">
-          <div class="d-flex first-content">
-            <div class="p-2 flex-grow-1 first-content-left">
-              <h5 class="header-title">Molo Molo</h5>
-            </div>
-
-            <div class="p-2 btn-more-info-container">
-              <button color="primary" class="btn-more-info">
-                En savoir plus
-              </button>
-            </div>
+          <div class="p-2 btn-more-info-container">
+            <button color="primary" class="btn-more-info">
+              En savoir plus
+            </button>
           </div>
+        </div>
 
-          <app-calculation-form
-            [quoteAutoForms]="quoteAutoForms"
-            (aftersubmit)="aftersubmit($event)">
-          </app-calculation-form>
-        </mat-step>
+        <app-calculation-form
+          [quoteAutoForms]="quoteAutoForms"
+          (aftersubmit)="aftersubmit($event)">
+        </app-calculation-form>
+      </mat-step>
 
-        <mat-step
-          formGroupName="autoViewquoteForms"
-          [stepControl]="quoteAutoForms.get('autoViewquoteForms')!"
-          label="{{ 'view_quot' | translate }}">
-          <app-save-quote-views> </app-save-quote-views>
-        </mat-step>
-      </mat-horizontal-stepper>
-    </div>
+      <mat-step
+        formGroupName="autoViewquoteForms"
+        [stepControl]="quoteAutoForms.get('autoViewquoteForms')!"
+        label="{{ 'view_quot' | translate }}">
+        <app-save-quote-views> </app-save-quote-views>
+      </mat-step>
+    </mat-horizontal-stepper>
   </form>
 </div>

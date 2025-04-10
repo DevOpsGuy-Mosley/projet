@@ -44,6 +44,7 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatExpansionModule } from "@angular/material/expansion";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
@@ -59,7 +60,6 @@ import { Observable } from "rxjs";
   imports: [
     CommonModule,
     TranslateModule,
-
     MatRadioModule,
     ReactiveFormsModule,
     MatInputModule,
@@ -69,6 +69,7 @@ import { Observable } from "rxjs";
     MatCheckboxModule,
     MatButtonModule,
     MatStepperModule,
+    MatExpansionModule,
   ],
   templateUrl: "./save-quote-views.component.html",
   styleUrl: "./save-quote-views.component.scss",

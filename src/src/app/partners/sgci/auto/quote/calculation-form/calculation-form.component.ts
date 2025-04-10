@@ -6,8 +6,16 @@ import { newValueValidator } from "&app/@core/utils/forms-validations/quote-new-
 import { venalValueValidator } from "&app/@core/utils/forms-validations/quote-venal-value-validator";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { InfoDialogComponent } from "&app/@shares/components/info-dialog/info-dialog.component";
-import { HasSucceFullData } from "&app/agent-modules/models";
-import { CommonModule, CurrencyPipe } from "@angular/common";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import {
+  HasSucceFullData,
+  MotorPower,
+  NewAutoQuotationResp,
+} from "&app/agent-modules/models";
+import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
+import { SGCIAutoCalculateQuote } from "&app/partners/sgci/modules/auto.modules";
+import { AutoService } from "&app/partners/sgci/services/auto/auto.service";
+import { CommonModule, CurrencyPipe, DatePipe } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectorRef,
@@ -66,11 +74,17 @@ export class CalculationFormComponent implements AfterViewInit {
 
   minDate = new Date();
 
+  newAutoQuotationResp: NewAutoQuotationResp;
+
   constructor(
     private currencypipes: CurrencyPipe,
     private translationService: TranslationService,
     public dialog: MatDialog,
     private cdr: ChangeDetectorRef,
+    private basicLoaderService: BasicLoaderService,
+    private datepipe: DatePipe,
+    private autoService: AutoService,
+    private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
   ) {
     this.translationService.handleTranslation();
   }
@@ -493,8 +507,120 @@ export class CalculationFormComponent implements AfterViewInit {
   }
 
   onSubmit() {
+    if (this.quotationselection === "1") {
+      this.handleAutoQuoteCalc();
+    }
     const hasSucceFullData = { isSaved: true, isAutoCalculate: true };
 
     this.aftersubmit.emit(hasSucceFullData);
+  }
+
+  private formatDate(date: Date, format: string): string {
+    return this.datepipe.transform(date, format) || "";
+  }
+  private setEnergy(formData: {
+    fuelFormControl: string;
+    taxFormControl: string;
+  }): number {
+    const { fuelFormControl: energyType, taxFormControl } = formData;
+    const selectedTaxIndex = Number(taxFormControl);
+
+    if (!energyType || isNaN(selectedTaxIndex)) {
+      console.warn("Invalid fuel or tax input:", formData);
+      return 0;
+    }
+
+    if (energyType === "FUEL" && selectedTaxIndex === 11) {
+      return MotorPower.P12_FUEL;
+    }
+
+    if (energyType !== "FUEL" && selectedTaxIndex > 8) {
+      return MotorPower.PMG10_GASOLINE;
+    }
+
+    return selectedTaxIndex;
+  }
+
+  handleAutoQuoteCalc() {
+    const formData = this.quoteAutoForms?.get("autoSubscriptionForms").value;
+
+    const autoCalculateQuoteData: SGCIAutoCalculateQuote = {
+      partnerClient: this.getPartnerClientInfo(),
+      inputsMotor: this.buildInputsMotor(formData),
+    };
+
+    this.basicLoaderService.handleBundleLoading(true);
+    this.autoService.postSGCIAutoQuoteCalc(autoCalculateQuoteData).subscribe({
+      next: (data) => this.handleQuoteSuccess(data),
+      error: () => this.handleQuoteError(),
+    });
+  }
+
+  private getPartnerClientInfo() {
+    return {
+      email: "Pkouadio@box.africa",
+      firstname: "Yao",
+      lastname: "Eric",
+      phone: "0556890013",
+      address: "BP_1234 Abidjan",
+      birthdate: "1988-01-01",
+    };
+  }
+
+  getLegalQuality(autoSubscriptionForms: {
+    ownershipFormControl: string;
+    insuredFormControl: string;
+  }) {
+    const { ownershipFormControl } = autoSubscriptionForms;
+
+    return ownershipFormControl === "yes" ? "MORALE" : "PHYSIQUE";
+  }
+
+  private buildInputsMotor(
+    formData: any,
+  ): SGCIAutoCalculateQuote["inputsMotor"] {
+    const insured = formData.insuredFormControl === "Yes";
+    const contractYes = this.contractselection === "Yes";
+
+    return {
+      profession: formData?.employmentFormControl,
+      energie: formData?.fuelFormControl,
+      puissance: this.setEnergy(formData),
+      legalQuality: this.getLegalQuality(formData),
+      dmc: this.formatDate(formData?.firstuseFormControl, "dd/MM/yyyy"),
+      valeurNeuve: formData?.newvalFormControl.replace(/\D+/g, ""),
+      valeurVenale: formData?.marktvalFormControl.replace(/\D+/g, ""),
+      nbrePlace: formData?.noseatFormControl,
+      typeClient: insured ? "LAST_CUSTOMER" : "NEW_CUSTOMER",
+      seniority: insured ? formData.inssinceFormControl : "ZERO_YEAR",
+      periodicity: formData?.contlengthFormControl,
+      effectiveDate: this.formatDate(
+        formData?.effdateFormControl,
+        "yyyy-MM-dd",
+      ),
+      authorClaim: contractYes ? "YES" : "NO",
+      email: "Pkouadio@box.africa",
+      protectionGPS: formData?.protectionGPS,
+      toitPanoramique: formData?.toitPanoramique,
+      ipt: "",
+      vtc: formData?.vtcAuto,
+    };
+  }
+
+  private handleQuoteSuccess(data: NewAutoQuotationResp) {
+    this.isSubmitedLoading = false;
+    this.basicLoaderService.handleBundleLoading(false);
+    this.newAutoQuotationResp = data;
+    this.QuoteCalcAutoService.setAutoQuoteCalc = data;
+
+    this.aftersubmit.emit({
+      isSaved: true,
+      isAutoCalculate: true,
+    });
+  }
+
+  private handleQuoteError() {
+    this.isSubmitedLoading = false;
+    this.basicLoaderService.handleBundleLoading(false);
   }
 }

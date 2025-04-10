@@ -9,4 +9,67 @@
     margin-bottom: 35px;
     font-family: "AllianzNeo-Light", sans-serif;
   }
+
+  .row {
+    .mat-radio-group {
+      .radio-option {
+        margin-left: 2em;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-weight: 700 !important;
+        font-size: 13px;
+      }
+    }
+
+    .header {
+      margin-top: 1em;
+      margin-bottom: 1em;
+      font-weight: 700;
+      font-size: 20px;
+      font-family: "AllianzNeo-Bold", sans-serif;
+      color: #000000;
+    }
+
+    .section {
+      .mat-checkbox {
+        margin-left: 2em;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+      }
+    }
+
+    .label {
+      margin-top: 1em;
+      margin-bottom: 1em;
+      font-weight: 700 !important;
+      font-size: 16px;
+      font-family: "AllianzNeo-Bold", sans-serif;
+      color: #000000;
+    }
+    .label2 {
+      font-weight: 700;
+      font-size: 24px;
+      font-family: "AllianzNeo-Bold", sans-serif;
+      color: #417505;
+    }
+  }
+
+  .garanties-container {
+    .mat-accordion {
+      .mat-expansion-panel {
+        background-color: transparent;
+        border: none;
+      }
+    }
+  }
+
+  .assitance-container {
+    .mat-radio-group {
+      @media (max-width: 576px) {
+        .radio-option {
+          display: block;
+        }
+      }
+    }
+  }
 }
