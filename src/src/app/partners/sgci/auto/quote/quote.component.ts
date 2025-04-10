@@ -1,6 +1,6 @@
 import { nonZeroAmountValidator } from "&app/@core/utils/forms-validations";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
-import { Component } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -8,10 +8,11 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { MatStepperModule } from "@angular/material/stepper";
+import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 import { CalculationFormComponent } from "./calculation-form/calculation-form.component";
 import { SaveQuoteViewsComponent } from "./save-quote-views/save-quote-views.component";
+import { HasSucceFullData } from "&app/agent-modules/models";
 
 @Component({
   selector: "app-quote",
@@ -32,12 +33,32 @@ import { SaveQuoteViewsComponent } from "./save-quote-views/save-quote-views.com
 export class QuoteComponent {
   quoteAutoForms: FormGroup;
 
+  @ViewChild("stepper") myStepper: MatStepper;
+
+  @ViewChild(SaveQuoteViewsComponent)
+  saveQuoteViewsComponent: SaveQuoteViewsComponent;
+
   constructor(
     private fb: FormBuilder,
     private translationService: TranslationService,
   ) {
     this.translationService.handleTranslation();
     this.handleQuoteAutoForms();
+  }
+
+  aftersubmit(hasSucceFullData: HasSucceFullData) {
+    console.log("hasSucceFullData", hasSucceFullData);
+
+    // if (hasSucceFullData.isSaved) {
+    //   this.saveQuoteViewsComponent.onView(hasSucceFullData.isAutoCalculate);
+    setTimeout(() => {
+      this.myStepper.selectedIndex = 1;
+      console.log(
+        " this.myStepper.selectedIndex",
+        this.myStepper.selectedIndex,
+      );
+    }, 1);
+    // }
   }
 
   handleQuoteAutoForms() {

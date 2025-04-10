@@ -1,7 +1,11 @@
 <div class="auto-simulation mt-5 container-lg container-fluid">
   <form class="form-container" id="regForm" [formGroup]="quoteAutoForms">
     <div class="d-none d-md-block d-lg-block responsible-block">
-      <mat-horizontal-stepper linear #stepper class="form-stepper-container">
+      <mat-horizontal-stepper
+        linear
+        #stepper
+        class="form-stepper-container"
+        orientation="horizontal">
         <mat-step
           formGroupName="autoSubscriptionForms"
           [stepControl]="quoteAutoForms.get('autoSubscriptionForms')!"
@@ -18,12 +22,14 @@
             </div>
           </div>
 
-          <app-calculation-form [quoteAutoForms]="quoteAutoForms">
+          <app-calculation-form
+            [quoteAutoForms]="quoteAutoForms"
+            (aftersubmit)="aftersubmit($event)">
           </app-calculation-form>
         </mat-step>
 
         <mat-step
-          formGroupName="autoSubscriptionForms"
+          formGroupName="autoViewquoteForms"
           [stepControl]="quoteAutoForms.get('autoViewquoteForms')!"
           label="{{ 'view_quot' | translate }}">
           <app-save-quote-views> </app-save-quote-views>
@@ -52,12 +58,15 @@
               </button>
             </div>
           </div>
-          <app-calculation-form [quoteAutoForms]="quoteAutoForms">
+
+          <app-calculation-form
+            [quoteAutoForms]="quoteAutoForms"
+            (aftersubmit)="aftersubmit($event)">
           </app-calculation-form>
         </mat-step>
 
         <mat-step
-          formGroupName="autoSubscriptionForms"
+          formGroupName="autoViewquoteForms"
           [stepControl]="quoteAutoForms.get('autoViewquoteForms')!"
           label="{{ 'view_quot' | translate }}">
           <app-save-quote-views> </app-save-quote-views>

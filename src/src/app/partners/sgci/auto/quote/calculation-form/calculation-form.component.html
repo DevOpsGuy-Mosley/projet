@@ -493,13 +493,6 @@
     @if (isVtcAuto) {
       <div class="row m-0 flex-fill justify-content-end gap-4">
         <button
-          mat-stroked-button
-          color="primary"
-          matStepperPrevious
-          class="btn-cancel order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4">
-          {{ "previs" | translate }}
-        </button>
-        <button
           mat-flat-button
           color="primary"
           [class.spinner]="isSubmitedLoading"
@@ -510,13 +503,6 @@
       </div>
     } @else {
       <div class="row m-0 flex-fill justify-content-end mt-5 gap-4">
-        <button
-          mat-stroked-button
-          color="primary"
-          matStepperPrevious
-          class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4">
-          {{ "previs" | translate }}
-        </button>
         <button
           [disabled]="
             quoteAutoForms?.get('autoSubscriptionForms')?.invalid ||

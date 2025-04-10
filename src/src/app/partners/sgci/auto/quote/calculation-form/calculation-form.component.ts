@@ -6,12 +6,15 @@ import { newValueValidator } from "&app/@core/utils/forms-validations/quote-new-
 import { venalValueValidator } from "&app/@core/utils/forms-validations/quote-venal-value-validator";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { InfoDialogComponent } from "&app/@shares/components/info-dialog/info-dialog.component";
+import { HasSucceFullData } from "&app/agent-modules/models";
 import { CommonModule, CurrencyPipe } from "@angular/common";
 import {
   AfterViewInit,
   ChangeDetectorRef,
   Component,
+  EventEmitter,
   Input,
+  Output,
 } from "@angular/core";
 import {
   AbstractControl,
@@ -27,6 +30,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatSelectModule } from "@angular/material/select";
+import { MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
@@ -43,12 +47,16 @@ import { TranslateModule } from "@ngx-translate/core";
     MatSelectModule,
     MatDatepickerModule,
     MatButtonModule,
+    MatStepperModule,
   ],
   templateUrl: "./calculation-form.component.html",
   styleUrl: "./calculation-form.component.scss",
 })
 export class CalculationFormComponent implements AfterViewInit {
   @Input() quoteAutoForms: FormGroup;
+
+  @Output() aftersubmit: EventEmitter<HasSucceFullData> =
+    new EventEmitter<HasSucceFullData>();
 
   contractselection: string;
 
@@ -484,5 +492,9 @@ export class CalculationFormComponent implements AfterViewInit {
     this.isVtcAuto = value === "OUI";
   }
 
-  onSubmit() {}
+  onSubmit() {
+    const hasSucceFullData = { isSaved: true, isAutoCalculate: true };
+
+    this.aftersubmit.emit(hasSucceFullData);
+  }
 }
