@@ -1568,5 +1568,6 @@
   "label_intermediate_code": "Code intermédiaire",
   "partner_information": "Information sur le partenaire",
   "vehicle_information": "Information sur le véhicule",
-  "registrationno_label": "N° d'immatriculation​"
+  "registrationno_label": "N° d'immatriculation",
+  "driver_information": "Information sur le conducteur"
 }

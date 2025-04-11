@@ -10,6 +10,7 @@ import { TranslateModule } from "@ngx-translate/core";
 import { PartnerInfosComponent } from "./partner-infos/partner-infos.component";
 import { VehiculeInformationComponent } from "./vehicule-information/vehicule-information.component";
 import { AutoSubscriptionFormsSteperForms } from "../../modules/auto.modules";
+import { DriverInformationComponent } from "./driver-information/driver-information.component";
 
 @Component({
   selector: "app-subscription",
@@ -18,8 +19,10 @@ import { AutoSubscriptionFormsSteperForms } from "../../modules/auto.modules";
     MatStepperModule,
     TranslateModule,
     ReactiveFormsModule,
+
     PartnerInfosComponent,
     VehiculeInformationComponent,
+    DriverInformationComponent,
   ],
   templateUrl: "./subscription.component.html",
   styleUrl: "./subscription.component.scss",
@@ -41,8 +44,18 @@ export class SubscriptionComponent {
       vehicleInfoForms: this.fb.group({
         make: ["", Validators.required],
         model: [""],
-        registrationno: ["", Validators.required],
-        chassisno: ["", Validators.required],
+        registrationNo: ["", Validators.required],
+        chassisNo: ["", Validators.required],
+      }),
+      driverInfoForms: this.fb.group({
+        uploadDrivingLicence: ["", Validators.required],
+        drivingLicenceNo: ["", Validators.required],
+        drivingLicenceCategory: ["", Validators.required],
+        isUsualdriver: [true, Validators.required],
+        address: ["", Validators.required],
+        dateObtained: ["", Validators.required],
+        obtainedPlace: ["", Validators.required],
+        uploadIdentityCard: ["", Validators.required],
       }),
     });
   }

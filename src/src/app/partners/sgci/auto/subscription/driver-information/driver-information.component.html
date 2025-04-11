@@ -1,0 +1,70 @@
+<p>driver-information works!</p>
+<form
+  id="driver-information-forms"
+  [formGroup]="autoSubscriptionForms"
+  class="driver-information-forms container mt-5">
+  <div
+    class="row m-0 flex-fill gap-2 d-flex justify-content-center"
+    style="background-color: transparent">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "mdl" | translate }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-12 col-lg-12"
+        appearance="outline"
+        formGroupName="driverInfoForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="uploadDrivingLicence" />
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{
+        "registrationno_label" | translate
+      }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-12 col-lg-12"
+        appearance="outline"
+        formGroupName="driverInfoForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="drivingLicenceCategory" />
+      </mat-form-field>
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "chsis_no" | translate }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-12 col-lg-12"
+        appearance="outline"
+        formGroupName="driverInfoForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="drivingLicenceCategory" />
+      </mat-form-field>
+    </div>
+    <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+      <button
+        mat-stroked-button
+        color="primary"
+        matStepperPrevious
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4">
+        {{ "previs" | translate }}
+      </button>
+
+      <button
+        mat-flat-button
+        color="primary"
+        [disabled]="autoSubscriptionForms?.get('driverInfoForms')?.invalid"
+        matStepperNext
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4">
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </div>
+</form>

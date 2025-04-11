@@ -8,7 +8,7 @@
       <mat-step
         formGroupName="partnerInfoForms"
         [stepControl]="autoSubscriptionForms.get('partnerInfoForms')!"
-        label="{{ 'partner_information' | translate }}">
+        label="{{ 'Etape 1/6' | translate }}">
         <div class="step-children mt-2">
           <h5 class="header-title">
             {{ "partner_information" | translate }}
@@ -21,7 +21,7 @@
       <mat-step
         formGroupName="vehicleInfoForms"
         [stepControl]="autoSubscriptionForms.get('vehicleInfoForms')!"
-        label="{{ 'vehicle_information' | translate }}">
+        label="{{ 'Etape 2/6' | translate }}">
         <div class="step-children mt-2">
           <div class="p-2 flex-grow-1 mb-4 header">
             <h5 class="header-title">
@@ -31,6 +31,22 @@
           <app-vehicule-information
             [autoSubscriptionForms]="autoSubscriptionForms">
           </app-vehicule-information>
+        </div>
+      </mat-step>
+
+      <mat-step
+        formGroupName="vehicleInfoForms"
+        [stepControl]="autoSubscriptionForms.get('vehicleInfoForms')!"
+        label="{{ 'Etape 3/6' | translate }}">
+        <div class="step-children mt-2">
+          <div class="p-2 flex-grow-1 mb-4 header">
+            <h5 class="header-title">
+              {{ "driver_information" | translate }}
+            </h5>
+          </div>
+          <app-driver-information
+            [autoSubscriptionForms]="autoSubscriptionForms">
+          </app-driver-information>
         </div>
       </mat-step>
     </mat-horizontal-stepper>

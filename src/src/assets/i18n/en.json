@@ -1576,5 +1576,6 @@
   "label_intermediate_code": "Code intermédiaire",
   "partner_information": "Partner information",
   "vehicle_information": "Vehicle information",
-  "registrationno_label": "registration no"
+  "registrationno_label": "registration no",
+  "driver_information": "Driver information"
 }

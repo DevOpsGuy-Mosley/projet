@@ -30,6 +30,7 @@ export interface SGCIinputsMotor {
 export interface AutoSubscriptionFormsSteperForms {
   partnerInfoForms: FormGroup<PartnerInfoForms>;
   vehicleInfoForms: FormGroup<VehicleInfoForms>;
+  driverInfoForms: FormGroup<DriverInfoForms>;
 }
 
 export interface PartnerInfoForms {
@@ -40,6 +41,88 @@ export interface PartnerInfoForms {
 export interface VehicleInfoForms {
   make: FormControl<string>;
   model: FormControl<string>;
-  registrationno: FormControl<string>;
-  chassisno: FormControl<string>;
+  registrationNo: FormControl<string>;
+  chassisNo: FormControl<string>;
+}
+
+export interface DriverInfoForms {
+  uploadDrivingLicence: FormControl<string>;
+  drivingLicenceNo: FormControl<string>;
+  drivingLicenceCategory: FormControl<string>;
+  isUsualdriver: FormControl<boolean>;
+  address: FormControl<string>;
+  dateObtained: FormControl<string>;
+  obtainedPlace: FormControl<string>;
+  uploadIdentityCard: FormControl<string>;
+}
+
+export interface SaveQuoteDTO {
+  periodicity: string;
+  effectiveDate: string;
+  annexeQuotationMotor: SGCIAutoAnnexeQuotationMotor;
+  underwriterMotorObj: UnderwriterMotorObj;
+  partnerClient: PartnerClient;
+}
+
+export interface UnderwriterMotorObj {
+  offer: SGCIQuoteOffer;
+}
+
+export interface SGCIQuoteOffer {
+  newFormules: SGCIQuoteFormules[];
+}
+
+export interface SGCIQuoteFormules {
+  positionId: number;
+  formula: string;
+  premiumAnnualHT: number;
+  feesAccessory: number;
+  taxes: number;
+  totalPremium: number;
+  amountFGA: number;
+  amountCEDEAO: number;
+  premiumTotalPayer: number;
+
+  garanties: SGCIAutoGaranty[];
+
+  assistance: SGCIAutoAssistance[];
+  soucrivableId: number;
+  soucrivable: string;
+  primeRC: number;
+  contributingAccessory: number;
+  codeFormule: string;
+}
+
+export interface SGCIAutoGaranty {
+  id: number;
+  garantie: string;
+  montant: number;
+  obligatoire: boolean;
+}
+
+export interface SGCIAutoAssistance {
+  id: number;
+  indexAA: boolean;
+  assistance: string;
+  montant: number;
+  selectionnable: number;
+  refs: string;
+  mttc: number;
+}
+
+export interface SGCIAutoAnnexeQuotationMotor {
+  profession: string;
+  motorPower: string;
+  energy: string;
+  dmc: string;
+  valeurNeuve: string;
+  valeurVenale: string;
+  numberSeats: string;
+  bonusCible?: string;
+  bonus: string;
+  redComm: string;
+  motorType: string;
+  categorie: string;
+  nbrFormule: string;
+  cotationNumber: string;
 }
