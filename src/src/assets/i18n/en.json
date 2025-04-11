@@ -1573,5 +1573,8 @@
   "sgci_assistance_auto_01": "Benefits",
   "sgci_assistance_auto_03": "Freedom",
   "Get_quote": "Get a quote",
-  "label_intermediate_code": "Code intermédiaire"
+  "label_intermediate_code": "Code intermédiaire",
+  "partner_information": "Partner information",
+  "vehicle_information": "Vehicle information",
+  "registrationno_label": "registration no"
 }

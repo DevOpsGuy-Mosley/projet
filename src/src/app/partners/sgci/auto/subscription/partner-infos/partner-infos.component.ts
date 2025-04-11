@@ -4,6 +4,7 @@ import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
+import { MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
@@ -15,6 +16,7 @@ import { TranslateModule } from "@ngx-translate/core";
     MatFormFieldModule,
     TranslateModule,
     MatButtonModule,
+    MatStepperModule,
   ],
   templateUrl: "./partner-infos.component.html",
   styleUrl: "./partner-infos.component.scss",

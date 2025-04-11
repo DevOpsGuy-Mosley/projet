@@ -1,0 +1,95 @@
+<form
+  id="vehicle-info-forms"
+  [formGroup]="autoSubscriptionForms"
+  class="vehicle-info-forms container mt-5">
+  <div
+    class="row m-0 flex-fill gap-2 d-flex justify-content-center"
+    style="background-color: transparent">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "mke" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="vehicleInfoForms">
+        <input
+          type="text"
+          placeholder="marque du véhicule"
+          aria-label="make"
+          matInput
+          required
+          formControlName="make"
+          [matAutocomplete]="auto" />
+        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+          <mat-option
+            *ngFor="
+              let option of filteredOptions | async;
+              trackBy: vehiculeDetailsTrackBy
+            "
+            value="{{ option?.make }} ">
+            {{ option?.make }}
+          </mat-option>
+        </mat-autocomplete>
+        <mat-error *ngIf="makeMotorErrors">
+          {{ makeMotorErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "mdl" | translate }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-12 col-lg-12"
+        appearance="outline"
+        formGroupName="vehicleInfoForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="model" />
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{
+        "registrationno_label" | translate
+      }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-12 col-lg-12"
+        appearance="outline"
+        formGroupName="vehicleInfoForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="registrationno" />
+      </mat-form-field>
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "chsis_no" | translate }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-12 col-lg-12"
+        appearance="outline"
+        formGroupName="vehicleInfoForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="chassisno" />
+      </mat-form-field>
+    </div>
+    <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+      <button
+        mat-stroked-button
+        color="primary"
+        matStepperPrevious
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4">
+        {{ "previs" | translate }}
+      </button>
+
+      <button
+        mat-flat-button
+        color="primary"
+        [disabled]="autoSubscriptionForms?.get('vehicleInfoForms')?.invalid"
+        matStepperNext
+        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4">
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </div>
+</form>

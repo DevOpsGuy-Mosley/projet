@@ -1565,5 +1565,8 @@
   "sgci_assistance_auto_01": "Avantages",
   "sgci_assistance_auto_04": "Freedom",
   "Get_quote": "Obtenir un devis",
-  "label_intermediate_code": "Code intermédiaire"
+  "label_intermediate_code": "Code intermédiaire",
+  "partner_information": "Information sur le partenaire",
+  "vehicle_information": "Information sur le véhicule",
+  "registrationno_label": "N° d'immatriculation​"
 }

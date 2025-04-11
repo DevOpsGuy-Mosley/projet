@@ -1,3 +1,4 @@
+import { FormControl, FormGroup } from "@angular/forms";
 import { PartnerClient } from "./partner-client.module";
 
 export interface SGCIAutoCalculateQuote {
@@ -24,4 +25,21 @@ export interface SGCIinputsMotor {
   toitPanoramique: string;
   ipt: string;
   vtc: string;
+}
+
+export interface AutoSubscriptionFormsSteperForms {
+  partnerInfoForms: FormGroup<PartnerInfoForms>;
+  vehicleInfoForms: FormGroup<VehicleInfoForms>;
+}
+
+export interface PartnerInfoForms {
+  codePartner: FormControl<string>;
+  namePartner: FormControl<string>;
+}
+
+export interface VehicleInfoForms {
+  make: FormControl<string>;
+  model: FormControl<string>;
+  registrationno: FormControl<string>;
+  chassisno: FormControl<string>;
 }
