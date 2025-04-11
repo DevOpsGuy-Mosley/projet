@@ -13,6 +13,7 @@ import { TranslateModule } from "@ngx-translate/core";
 import { CalculationFormComponent } from "./calculation-form/calculation-form.component";
 import { SaveQuoteViewsComponent } from "./save-quote-views/save-quote-views.component";
 import { HasSucceFullData } from "&app/agent-modules/models";
+import { MatButtonModule } from "@angular/material/button";
 
 @Component({
   selector: "app-quote",
@@ -26,6 +27,7 @@ import { HasSucceFullData } from "&app/agent-modules/models";
     FormsModule,
     ReactiveFormsModule,
     TranslateModule,
+    MatButtonModule,
   ],
   templateUrl: "./quote.component.html",
   styleUrl: "./quote.component.scss",

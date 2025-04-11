@@ -6,7 +6,6 @@ import { QuoteGetquoteSuccesspopupComponent } from "&app/agent-modules/agent-man
 import {
   AssistanceMotor,
   AsstandEqSelected,
-  BuilderData,
   DevisMotorcycle,
   EquivalentMotor,
   FormulesMotor,
@@ -35,10 +34,9 @@ import {
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import {
-  builderSaveQuoteData,
-  SaveQoutAuto,
-} from "&app/agent-modules/services/save-quote-builder.service";
+import { SaveQoutAuto } from "&app/agent-modules/services/save-quote-builder.service";
+import { SaveQuoteDTO } from "&app/partners/sgci/modules/auto.modules";
+import { AutoService } from "&app/partners/sgci/services/auto/auto.service";
 import { CommonModule, DatePipe } from "@angular/common";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -564,6 +562,7 @@ export class SaveQuoteViewsComponent {
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private customerShareService: CustomerShareService,
     private quoteServiceService: QuoteServiceService,
+    private autoService: AutoService,
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
     private _dialogService: DialogService,
@@ -659,7 +658,7 @@ export class SaveQuoteViewsComponent {
       );
       this.totalValuseVechleoptions =
         this.QuoteCalcAutoService.setVechleoptions(
-          this.QuoteCalcAutoService.formulesMotorAllRisk as FormulesMotor,
+          this.QuoteCalcAutoService.formulesMotorAllRisk,
         );
       this.totalAmount =
         this.QuoteCalcAutoService.formulesMotorAllRisk.premiumTotalPayer;
@@ -676,8 +675,7 @@ export class SaveQuoteViewsComponent {
       );
       this.totalValuseVechleoptions =
         this.QuoteCalcAutoService.setVechleoptions(
-          this.QuoteCalcAutoService
-            .formulesMotorThirdPartyFull as FormulesMotor,
+          this.QuoteCalcAutoService.formulesMotorThirdPartyFull,
         );
       this.totalAmount =
         this.QuoteCalcAutoService.formulesMotorThirdPartyFull.premiumTotalPayer;
@@ -694,8 +692,7 @@ export class SaveQuoteViewsComponent {
       );
       this.totalValuseVechleoptions =
         this.QuoteCalcAutoService.setVechleoptions(
-          this.QuoteCalcAutoService
-            .formulesMotorSimpleThirdParty as FormulesMotor,
+          this.QuoteCalcAutoService.formulesMotorSimpleThirdParty,
         );
 
       this.totalAmount =
@@ -851,7 +848,6 @@ export class SaveQuoteViewsComponent {
       },
     ];
 
-    // Loop through the totalValuesToCheck array to calculate total amount
     totalValuesToCheck.forEach((value) => {
       if (value.checked && !value.obligatoire) {
         totalAmount += value.total;
@@ -883,15 +879,16 @@ export class SaveQuoteViewsComponent {
 
   saveQuote() {
     this.isSubmitedLoading = true;
-    const customerEmail = this.getCustomerEmail();
 
     if (this.isAutoCalculate) {
-      this.saveQuoteAutoData = this.prepareAutoQuotationRequest();
+      this.prepareAutoQuotationRequest();
       this.handleQuotationSave(() =>
-        this.QuoteCalcAutoService.postNewAutoQuoteSave(this.saveQuoteAutoData),
+        this.autoService.postSGCIAutoQuoteSave(
+          this.prepareAutoQuotationRequest() as unknown as SaveQuoteDTO,
+        ),
       );
     } else {
-      this.prepareMotorcycleQuotationRequest(customerEmail);
+      this.prepareMotorcycleQuotationRequest("customerEmail");
       this.handleQuotationSave(() =>
         this.QuoteCalcAutoService.MotorcycleQuoteSave(
           this.saveMotorcycleQutationReq,
@@ -900,91 +897,41 @@ export class SaveQuoteViewsComponent {
     }
   }
 
-  private getCustomerEmail(): string {
-    return this.quoteServiceService.newSimulationEmail ?? this.customer.emailID;
+  private getPartnerClientInfo() {
+    return {
+      email: "Pkouadio@box.africa",
+      firstname: "Yao",
+      lastname: "Eric",
+      phone: "0556890013",
+      address: "BP_1234 Abidjan",
+      birthdate: "1988-01-01",
+    };
   }
 
   private prepareAutoQuotationRequest() {
     const autoSubscriptionForms = this.getAutoSubscriptionForms();
-    const selectedAsstandEq = this.createSelectedAssistanceEquipment();
     const offer = this.createOffer();
-    const underwriterMotorObj = this.createUnderwriterMotorObject(offer);
+    const underwriterMotorObj = { offer };
     const effectiveDate = this.formatEffectiveDate(
       autoSubscriptionForms.effdateFormControl,
     );
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { periodicity, ...newannexeQuotationMotor } =
-      this.newAutoQuotationResp.annexeQuotationMotor;
-
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { newFormules, ...rootOffer } = offer;
-
-    const builderData = {
+    const saveQuoteData = {
       effectiveDate,
-      selectedAsstandEq,
-      underwriterMotorObj,
-      offer: rootOffer,
-      email: this.getCustomerEmail(),
-      positionId: this.currentAssistanceFormulas?.positionId ?? 0,
-      annexeQuotationMotor: newannexeQuotationMotor,
       periodicity: this.newAutoQuotationResp?.periodicity ?? "",
+      annexeQuotationMotor: this.newAutoQuotationResp.annexeQuotationMotor,
+      underwriterMotorObj,
+      partnerClient: this.getPartnerClientInfo(),
     };
 
-    const quoteData = builderSaveQuoteData(
-      builderData as unknown as BuilderData,
-    );
-
-    return quoteData;
+    return saveQuoteData;
   }
 
   private getAutoSubscriptionForms() {
-    return this.quoteAutoForms.value.autoSubscriptionForms;
-  }
-
-  private createSelectedAssistanceEquipment() {
-    return {
-      vehiclEquilant: true,
-      replacemnetVehicle: true,
-      conventionalValue: true,
-      asstnceSelectedType: this.assistanceType ?? 0,
-    };
+    return this.quoteAutoForms.value?.autoSubscriptionForms;
   }
 
   private createOffer() {
-    const defaultGarantie = {
-      id: 0,
-      garantie: "",
-      montant: 0,
-      obligatoire: 0,
-      indexGarOP: true,
-      refs: "",
-      mttc: 0,
-      mtax: 0,
-    };
-
-    const defaultAssistance = {
-      id: 0,
-      indexAA: true,
-      assistance: "",
-      montant: 0,
-      selectionnable: 0,
-      refs: "",
-      mttc: 0,
-      mtax: 0,
-    };
-
-    const defaultVehiculeOption = {
-      id: 0,
-      indexVE: true,
-      libelle: "",
-      amount: 0,
-      selectable: 0,
-      refs: "",
-      mttc: 0,
-      mtax: 0,
-    };
-
     const garanties = this.currentAssistanceFormulas?.garanties.map(
       (garantie: { obligatoire: number }) => ({
         ...garantie,
@@ -993,26 +940,6 @@ export class SaveQuoteViewsComponent {
     );
 
     return {
-      formules: [
-        {
-          garanties: [defaultGarantie],
-          assistance: [defaultAssistance],
-          vehiculeOption: [defaultVehiculeOption],
-          soucrivable: "",
-          soucrivableId: 0,
-          primeRC: 0,
-          premiumTotalPayer: 0,
-          amountCEDEAO: 0,
-          amountFGA: 0,
-          taxes: 0,
-          contributingAccessory: 0,
-          feesAccessory: 0,
-          premiumAnnualHT: 0,
-          formula: "",
-          positionId: 0,
-          totalPremium: 0,
-        },
-      ],
       newFormules: [
         {
           positionId: this.currentAssistanceFormulas?.positionId ?? 0,
@@ -1033,15 +960,6 @@ export class SaveQuoteViewsComponent {
           codeFormule: this.currentAssistanceFormulas?.codeFormule ?? "",
         },
       ],
-    };
-  }
-
-  private createUnderwriterMotorObject(offer: unknown) {
-    return {
-      periodicity: this.newAutoQuotationResp?.periodicity ?? 0,
-      annexeQuotationMotor:
-        this.newAutoQuotationResp?.annexeQuotationMotor ?? "",
-      offer,
     };
   }
 
