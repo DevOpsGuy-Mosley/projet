@@ -31,7 +31,8 @@
         formGroupName="autoViewquoteForms"
         [stepControl]="quoteAutoForms.get('autoViewquoteForms')!"
         label="{{ 'view_quot' | translate }}">
-        <app-save-quote-views> </app-save-quote-views>
+        <app-save-quote-views [quoteAutoForms]="quoteAutoForms">
+        </app-save-quote-views>
       </mat-step>
     </mat-horizontal-stepper>
   </form>
