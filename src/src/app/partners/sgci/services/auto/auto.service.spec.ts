@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { AutoService } from './auto.service';
+import { AutoService } from "./auto.service";
 
-describe('AutoService', () => {
+describe("AutoService", () => {
   let service: AutoService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('AutoService', () => {
     service = TestBed.inject(AutoService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

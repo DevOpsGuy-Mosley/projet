@@ -1,0 +1,24 @@
+<div class="auto-simulation mt-5 container-lg container-fluid">
+  <form class="form-container" id="regForm" [formGroup]="autoSubscriptionForms">
+    <mat-horizontal-stepper
+      linear
+      #stepper
+      class="form-stepper-container"
+      orientation="horizontal">
+      <mat-step
+        formGroupName="partnerInfoForms"
+        [stepControl]="autoSubscriptionForms.get('partnerInfoForms')!"
+        label="{{ 'Sub_modl' | translate }}">
+        <app-partner-infos [autoSubscriptionForms]="autoSubscriptionForms">
+        </app-partner-infos>
+      </mat-step>
+
+      <mat-step
+        formGroupName="autoViewquoteForms"
+        [stepControl]="autoSubscriptionForms.get('autoViewquoteForms')!"
+        label="{{ 'view_quot' | translate }}">
+        page page page page
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
+</div>

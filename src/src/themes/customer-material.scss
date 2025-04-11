@@ -270,6 +270,14 @@ input::-webkit-inner-spin-button {
   font-size: 14px !important;
 }
 
+.read-only-form-field {
+  .mdc-text-field--filled {
+    --mdc-filled-text-field-active-indicator-height: 0px !important;
+    --mdc-filled-text-field-focus-active-indicator-height: 2px;
+    --mdc-filled-text-field-container-shape: 4px;
+  }
+}
+
 @media (max-width: 576px) {
   .mat-vertical-content {
     padding: 0 !important;
