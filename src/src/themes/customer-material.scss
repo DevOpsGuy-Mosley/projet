@@ -305,3 +305,43 @@ input::-webkit-inner-spin-button {
   --mdc-outlined-text-field-container-shape: 10px !important;
   height: 47px !important;
 }
+
+.mat-chip-set-cart-container {
+  box-sizing: content-box !important;
+  .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) {
+    background-color: #ffffff !important;
+    border-radius: 10px !important;
+    padding-right: 15%;
+    padding-top: 15%;
+    padding-bottom: 15%;
+    border: solid 2px #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-icon {
+    -webkit-user-select: none;
+    user-select: none;
+    background-repeat: no-repeat;
+    display: inline-block;
+    fill: currentColor;
+    height: 24px;
+    width: 24px;
+    overflow: hidden;
+    color: #0075c9;
+  }
+}

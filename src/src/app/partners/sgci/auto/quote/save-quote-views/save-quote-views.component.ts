@@ -881,7 +881,6 @@ export class SaveQuoteViewsComponent {
     this.isSubmitedLoading = true;
 
     if (this.isAutoCalculate) {
-      this.prepareAutoQuotationRequest();
       this.handleQuotationSave(() =>
         this.autoService.postSGCIAutoQuoteSave(
           this.prepareAutoQuotationRequest() as unknown as SaveQuoteDTO,

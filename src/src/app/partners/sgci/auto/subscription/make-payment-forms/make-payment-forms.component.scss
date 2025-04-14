@@ -1,0 +1,30 @@
+.make-payment-forms {
+  .row {
+    .mat-chip-set-cart-container {
+      .mat-chip-set-content {
+        .mat-chip {
+          .mat-radio-group {
+            box-sizing: content-box !important;
+            .mat-radio-button {
+              .cart-text {
+                box-sizing: content-box !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .safe-infos {
+    .safe-infos-content {
+      font-family: "AllianzNeo-Light", sans-serif;
+      font-size: 16px;
+      .title-safe {
+        color: #059669;
+        font-size: 16px !important;
+        font-weight: 700;
+        font-family: "AllianzNeo-Light", sans-serif;
+      }
+    }
+  }
+}

@@ -49,9 +49,10 @@
           </app-driver-information>
         </div>
       </mat-step>
+
       <mat-step
-        formGroupName="vehicleInfoForms"
-        [stepControl]="autoSubscriptionForms.get('vehicleInfoForms')!"
+        formGroupName="formsSummary"
+        [stepControl]="autoSubscriptionForms.get('formsSummary')!"
         label="{{ 'Etape 4/6' | translate }}">
         <h5 class="header-title text-center my-3">
           {{ "SGCI Auto via SG Connect" | translate }}
@@ -62,6 +63,20 @@
             (EditEvent)="stepperIndexChange($event)"
             [autoSubscriptionForms]="autoSubscriptionForms">
           </app-forms-summary>
+        </div>
+      </mat-step>
+
+      <mat-step
+        formGroupName="makePaymentForms"
+        [stepControl]="autoSubscriptionForms.get('makePaymentForms')!"
+        label="{{ 'Etape 5/6' | translate }}">
+        <h5 class="header-title text-center my-3">
+          {{ "SGCI Auto via SG Connect" | translate }}
+        </h5>
+        <div class="step-children mt-2">
+          <app-make-payment-forms
+            [autoSubscriptionForms]="autoSubscriptionForms">
+          </app-make-payment-forms>
         </div>
       </mat-step>
     </mat-horizontal-stepper>

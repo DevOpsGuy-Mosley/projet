@@ -1573,5 +1573,6 @@
   "select_title": "Sélectionnez votre titre",
   "Select_license_category": "Sélectionnez votre catégorie du permis",
   "select_place_obtning": "Sélectionnez votre lieu d'obtention",
-  "Intermediate_code": "Code intermédiaire"
+  "Intermediate_code": "Code intermédiaire",
+  "amount_payable": "Montant à régler"
 }

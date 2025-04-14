@@ -1,0 +1,79 @@
+<form
+  id="partner-info-forms "
+  [formGroup]="autoSubscriptionForms"
+  class="make-payment-forms mt-5">
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-4 read-only-form-field"
+      appearance="fill"
+      formGroupName="makePaymentForms">
+      <mat-label>{{ "Produit" | translate }}</mat-label>
+      <input
+        matInput
+        readonly
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="productName" />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-lg-4 read-only-form-field"
+      appearance="fill"
+      formGroupName="makePaymentForms">
+      <mat-label>{{ "amount_payable" | translate }}</mat-label>
+      <input
+        matInput
+        readonly
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="codePartner" />
+    </mat-form-field>
+
+    <div class="d-flex justify-content-center mat-chip-set-cart-container">
+      <mat-chip-set aria-label="Fish selection" class="mat-chip-set-content">
+        <mat-chip value="paymetMethod" class="mat-chip">
+          <mat-radio-group
+            aria-label="Select an option"
+            class="mat-radio-group">
+            <mat-radio-button value="1" class="mat-radio-button">
+              <mat-icon>credit_card</mat-icon>
+              <span class="cart-text">
+                {{ "Carte SGCI - Société Générale" | translate }}
+              </span>
+            </mat-radio-button>
+          </mat-radio-group>
+        </mat-chip>
+      </mat-chip-set>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-center my-5 safe-infos">
+    <div class="safe-infos-content">
+      <h5 class="title-safe title mb-3">
+        Paiement sécurisé - cryptage SSL 256 bits
+      </h5>
+      <p>
+        Vos données bancaires sont protégées. Aucune information n'est stockée.
+      </p>
+    </div>
+  </div>
+
+  <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+    <button
+      mat-stroked-button
+      color="primary"
+      matStepperPrevious
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "previs" | translate }}
+    </button>
+
+    <button
+      mat-flat-button
+      color="primary"
+      [disabled]="autoSubscriptionForms?.get('driverInfoForms')?.invalid"
+      matStepperNext
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "Procéder au paiement" | translate }}
+    </button>
+  </div>
+</form>

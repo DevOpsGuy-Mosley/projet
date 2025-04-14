@@ -32,6 +32,7 @@ export interface AutoSubscriptionFormsSteperForms {
   vehicleInfoForms: FormGroup<VehicleInfoForms>;
   driverInfoForms: FormGroup<DriverInfoForms>;
   formsSummary: FormGroup<SGCISubscriptionFormsSummary>;
+  makePaymentForms: FormGroup<MakePaymentForms>;
 }
 
 export interface PartnerInfoForms {
@@ -85,6 +86,11 @@ export interface SGCISubscriptionFormsSummary {
   acceptGeneralInfo: FormControl<boolean>;
 }
 
+export interface MakePaymentForms {
+  productName: FormControl<string>;
+  amountPayable: FormControl<string>;
+  paymentMethod: FormControl<string>;
+}
 export interface SaveQuoteDTO {
   periodicity: string;
   effectiveDate: string;

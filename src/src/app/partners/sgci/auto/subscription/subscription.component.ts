@@ -13,6 +13,7 @@ import { AutoSubscriptionFormsSteperForms } from "../../modules/auto.modules";
 import { DriverInformationComponent } from "./driver-information/driver-information.component";
 import { FormsSummaryComponent } from "./forms-summary/forms-summary.component";
 import { DatePipe } from "@angular/common";
+import { MakePaymentFormsComponent } from "./make-payment-forms/make-payment-forms.component";
 
 @Component({
   selector: "app-subscription",
@@ -26,6 +27,7 @@ import { DatePipe } from "@angular/common";
     VehiculeInformationComponent,
     DriverInformationComponent,
     FormsSummaryComponent,
+    MakePaymentFormsComponent,
   ],
   templateUrl: "./subscription.component.html",
   styleUrl: "./subscription.component.scss",
@@ -128,6 +130,11 @@ export class SubscriptionComponent {
         sign: [""],
         acceptExactInfos: [false, Validators.required],
         acceptGeneralInfo: [false, Validators.required],
+      }),
+      makePaymentForms: this.fb.group({
+        productName: ["", Validators.required],
+        amountPayable: ["", Validators.required],
+        paymentMethod: ["", Validators.required],
       }),
     });
   }
