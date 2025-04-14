@@ -54,6 +54,10 @@ export interface DriverInfoForms {
   dateObtained: FormControl<string>;
   obtainedPlace: FormControl<string>;
   uploadIdentityCard: FormControl<string>;
+  drivingTitle: FormControl<string>;
+  firstname: FormControl<string>;
+  lastname: FormControl<string>;
+  contact: FormControl<string>;
 }
 
 export interface SaveQuoteDTO {

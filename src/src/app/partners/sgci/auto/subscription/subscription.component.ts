@@ -48,14 +48,18 @@ export class SubscriptionComponent {
         chassisNo: ["", Validators.required],
       }),
       driverInfoForms: this.fb.group({
-        uploadDrivingLicence: ["", Validators.required],
+        uploadDrivingLicence: [""],
         drivingLicenceNo: ["", Validators.required],
         drivingLicenceCategory: ["", Validators.required],
         isUsualdriver: [true, Validators.required],
-        address: ["", Validators.required],
+        address: [""],
         dateObtained: ["", Validators.required],
         obtainedPlace: ["", Validators.required],
-        uploadIdentityCard: ["", Validators.required],
+        uploadIdentityCard: [""],
+        drivingTitle: [""],
+        firstname: [""],
+        lastname: [""],
+        contact: [""],
       }),
     });
   }

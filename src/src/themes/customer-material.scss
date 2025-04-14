@@ -287,3 +287,21 @@ input::-webkit-inner-spin-button {
     max-width: 100% !important;
   }
 }
+
+.question {
+  .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) {
+    background-color: #ffffff !important;
+
+    min-width: 30% !important;
+    padding: 15px !important;
+    text-align: center;
+    height: 45px;
+    border-radius: 10px;
+    border: solid 1px;
+  }
+}
+
+.mdc-text-field--outlined {
+  --mdc-outlined-text-field-container-shape: 10px !important;
+  height: 47px !important;
+}

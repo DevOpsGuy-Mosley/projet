@@ -1,0 +1,15 @@
+.driver-information-forms {
+  .row {
+    .question {
+      .mat-chip-set-container {
+        .mat-chip-set-content {
+          .isUsualDriver,
+          .isNoUsualDriver {
+            background-color: #0075c9 !important;
+            color: #ffffff !important;
+          }
+        }
+      }
+    }
+  }
+}
