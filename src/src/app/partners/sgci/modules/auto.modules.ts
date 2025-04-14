@@ -31,6 +31,7 @@ export interface AutoSubscriptionFormsSteperForms {
   partnerInfoForms: FormGroup<PartnerInfoForms>;
   vehicleInfoForms: FormGroup<VehicleInfoForms>;
   driverInfoForms: FormGroup<DriverInfoForms>;
+  formsSummary: FormGroup<SGCISubscriptionFormsSummary>;
 }
 
 export interface PartnerInfoForms {
@@ -58,6 +59,30 @@ export interface DriverInfoForms {
   firstname: FormControl<string>;
   lastname: FormControl<string>;
   contact: FormControl<string>;
+}
+
+export interface SGCISubscriptionFormsSummary {
+  codePartner: FormControl<string>;
+  namePartner: FormControl<string>;
+  make: FormControl<string>;
+  model: FormControl<string>;
+  registrationNo: FormControl<string>;
+  chassisNo: FormControl<string>;
+  uploadDrivingLicence: FormControl<string>;
+  drivingLicenceNo: FormControl<string>;
+  drivingLicenceCategory: FormControl<string>;
+  isUsualdriver: FormControl<boolean>;
+  address: FormControl<string>;
+  dateObtained: FormControl<string>;
+  obtainedPlace: FormControl<string>;
+  uploadIdentityCard: FormControl<string>;
+  drivingTitle: FormControl<string>;
+  firstname: FormControl<string>;
+  lastname: FormControl<string>;
+  contact: FormControl<string>;
+  sign: FormControl<string>;
+  acceptExactInfos: FormControl<boolean>;
+  acceptGeneralInfo: FormControl<boolean>;
 }
 
 export interface SaveQuoteDTO {

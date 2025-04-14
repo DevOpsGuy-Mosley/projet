@@ -9,7 +9,7 @@
         [stepControl]="autoSubscriptionForms.get('partnerInfoForms')!"
         label="{{ 'Etape 1/6' | translate }}">
         <div class="step-children mt-2">
-          <h5 class="header-title">
+          <h5 class="header-title text-center">
             {{ "partner_information" | translate }}
           </h5>
           <app-partner-infos [autoSubscriptionForms]="autoSubscriptionForms">
@@ -23,7 +23,7 @@
         label="{{ 'Etape 2/6' | translate }}">
         <div class="step-children mt-2">
           <div class="p-2 flex-grow-1 mb-4 header">
-            <h5 class="header-title">
+            <h5 class="header-title text-center">
               {{ "vehicle_information" | translate }}
             </h5>
           </div>
@@ -39,13 +39,29 @@
         label="{{ 'Etape 3/6' | translate }}">
         <div class="step-children mt-2">
           <div class="p-2 flex-grow-1 mb-4 header">
-            <h5 class="header-title">
+            <h5 class="header-title text-center">
               {{ "driver_information" | translate }}
             </h5>
           </div>
           <app-driver-information
+            (handleUpdateSummaryForms)="handleUpdateSummaryForms()"
             [autoSubscriptionForms]="autoSubscriptionForms">
           </app-driver-information>
+        </div>
+      </mat-step>
+      <mat-step
+        formGroupName="vehicleInfoForms"
+        [stepControl]="autoSubscriptionForms.get('vehicleInfoForms')!"
+        label="{{ 'Etape 4/6' | translate }}">
+        <h5 class="header-title text-center my-3">
+          {{ "SGCI Auto via SG Connect" | translate }}
+        </h5>
+        <div class="step-children mt-2">
+          <div class="p-2 flex-grow-1 mb-4 header"></div>
+          <app-forms-summary
+            (EditEvent)="stepperIndexChange($event)"
+            [autoSubscriptionForms]="autoSubscriptionForms">
+          </app-forms-summary>
         </div>
       </mat-step>
     </mat-horizontal-stepper>

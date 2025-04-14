@@ -2,7 +2,7 @@ import { TranslationService } from "&app/@core/utils/translation/translation.ser
 import { uploadFile } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CommonModule } from "@angular/common";
-import { Component, Input } from "@angular/core";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatChipsModule } from "@angular/material/chips";
@@ -39,6 +39,7 @@ import { TranslateModule } from "@ngx-translate/core";
 })
 export class DriverInformationComponent {
   @Input() autoSubscriptionForms: FormGroup;
+  @Output() handleUpdateSummaryForms = new EventEmitter<boolean>();
 
   usualdriver = true;
   maxDate = new Date();
@@ -156,5 +157,9 @@ export class DriverInformationComponent {
     this.autoSubscriptionForms?.get("driverInfoForms")?.patchValue({
       isUsualdriver: this.usualdriver,
     });
+  }
+
+  handleUsualDriverSubmited() {
+    this.handleUpdateSummaryForms.emit();
   }
 }

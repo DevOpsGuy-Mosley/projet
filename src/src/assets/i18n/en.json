@@ -1580,5 +1580,6 @@
   "driver_information": "Driver information",
   "select_title": "Select your title",
   "Select_license_category": "Select your license category",
-  "select_place_obtning": "Select your place of delivery"
+  "select_place_obtning": "Select your place of delivery",
+  "Intermediate_code": "Intermediate code"
 }

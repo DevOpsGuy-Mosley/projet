@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from "@angular/core/testing";
+
+import { FormsSummaryComponent } from "./forms-summary.component";
+
+describe("FormsSummaryComponent", () => {
+  let component: FormsSummaryComponent;
+  let fixture: ComponentFixture<FormsSummaryComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [FormsSummaryComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(FormsSummaryComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it("should create", () => {
+    expect(component).toBeTruthy();
+  });
+});

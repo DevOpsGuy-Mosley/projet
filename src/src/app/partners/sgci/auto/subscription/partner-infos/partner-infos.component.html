@@ -7,7 +7,7 @@
       class="col-lg-4 read-only-form-field"
       appearance="fill"
       formGroupName="partnerInfoForms">
-      <mat-label>Code intermédiaire</mat-label>
+      <mat-label>{{ "Intermediate_code" | translate }}</mat-label>
       <input
         matInput
         readonly
@@ -20,7 +20,7 @@
       class="col-lg-4 read-only-form-field"
       appearance="fill"
       formGroupName="partnerInfoForms">
-      <mat-label>Nom</mat-label>
+      <mat-label>{{ "FirstName" | translate }}</mat-label>
       <input
         matInput
         readonly
@@ -35,7 +35,7 @@
       mat-flat-button
       color="primary"
       matStepperNext
-      class="col-sm-12 col-md-6 col-lg-4"
+      class="col-sm-12 col-md-6 col-lg-4 p-4"
       [disabled]="autoSubscriptionForms?.get('partnerInfoForms')?.invalid">
       {{ "next" | translate }}
     </button>
