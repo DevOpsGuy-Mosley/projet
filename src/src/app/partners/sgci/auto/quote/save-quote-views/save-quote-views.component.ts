@@ -574,7 +574,7 @@ export class SaveQuoteViewsComponent {
     if (isAutoCalculate) {
       this.newAutoQuotationResp = this.QuoteCalcAutoService.getAutoQuoteCalc;
 
-      this.newAssistanceFormulas = this.newAutoQuotationResp.offer.formules;
+      this.newAssistanceFormulas = this.newAutoQuotationResp?.offer?.formules;
 
       const firstAssistanceFormula = this.newAssistanceFormulas[0].formula;
 
@@ -918,7 +918,10 @@ export class SaveQuoteViewsComponent {
     const saveQuoteData = {
       effectiveDate,
       periodicity: this.newAutoQuotationResp?.periodicity ?? "",
-      annexeQuotationMotor: this.newAutoQuotationResp.annexeQuotationMotor,
+      annexeQuotationMotor: {
+        ...this.newAutoQuotationResp.annexeQuotationMotor,
+        nbrePlace: this.newAutoQuotationResp.annexeQuotationMotor.numberSeats,
+      },
       underwriterMotorObj,
       partnerClient: this.getPartnerClientInfo(),
     };
