@@ -34,6 +34,7 @@ export interface AutoSubscriptionFormsSteperForms {
   formsSummary: FormGroup<SGCISubscriptionFormsSummary>;
   makePaymentForms: FormGroup<MakePaymentForms>;
   paymentForms: FormGroup<PaymentForms>;
+  paymentBySycapayForms: FormGroup<PaymentBySycapayForms>;
 }
 
 export interface PartnerInfoForms {
@@ -101,6 +102,18 @@ export interface PaymentForms {
   expirationMonth: FormControl<string>;
   expirationYear: FormControl<string>;
   securityCode: FormControl<string>;
+}
+
+export interface PaymentBySycapayForms {
+  offername: FormControl<string>;
+  amt: FormControl<string>;
+  memfee: FormControl<string>;
+  totamt: FormControl<string>;
+  agencycode: FormControl<string>;
+  reeciptid: FormControl<string>;
+  paymentDate: FormControl<string>;
+  paymentmethod: FormControl<string>;
+  phoneNo: FormControl<string>;
 }
 export interface SaveQuoteDTO {
   periodicity: string;

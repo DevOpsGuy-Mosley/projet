@@ -15,6 +15,7 @@ import { FormsSummaryComponent } from "./forms-summary/forms-summary.component";
 import { DatePipe } from "@angular/common";
 import { MakePaymentFormsComponent } from "./make-payment-forms/make-payment-forms.component";
 import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
+import { PaymentSycapayFormsComponent } from "./payment-sycapay-forms/payment-sycapay-forms.component";
 
 @Component({
   selector: "app-subscription",
@@ -30,6 +31,7 @@ import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
     FormsSummaryComponent,
     MakePaymentFormsComponent,
     PaymentFormsComponent,
+    PaymentSycapayFormsComponent,
   ],
   templateUrl: "./subscription.component.html",
   styleUrl: "./subscription.component.scss",
@@ -147,6 +149,25 @@ export class SubscriptionComponent {
         expirationMonth: ["", Validators.required],
         expirationYear: ["", Validators.required],
         securityCode: ["", Validators.required],
+      }),
+      paymentBySycapayForms: this.fb.group({
+        offername: ["", Validators.required],
+        amt: [""],
+        memfee: [""],
+        totamt: ["", Validators.required],
+        agencycode: [""],
+        reeciptid: [""],
+        paymentDate: ["", Validators.required],
+        paymentmethod: ["MP001", Validators.required],
+        phoneNo: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
       }),
     });
   }

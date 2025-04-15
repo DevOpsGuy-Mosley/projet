@@ -66,7 +66,7 @@
         </div>
       </mat-step>
 
-      <mat-step
+      <!-- <mat-step
         formGroupName="makePaymentForms"
         [stepControl]="autoSubscriptionForms.get('makePaymentForms')!"
         label="{{ 'Etape 5/6' | translate }}">
@@ -78,9 +78,9 @@
             [autoSubscriptionForms]="autoSubscriptionForms">
           </app-make-payment-forms>
         </div>
-      </mat-step>
+      </mat-step> -->
 
-      <mat-step
+      <!-- <mat-step
         formGroupName="paymentForms"
         [stepControl]="autoSubscriptionForms.get('paymentForms')!"
         label="{{ 'Etape 6/6' | translate }}">
@@ -90,6 +90,16 @@
         <div class="step-children-payment mt-2">
           <app-payment-forms [autoSubscriptionForms]="autoSubscriptionForms">
           </app-payment-forms>
+        </div>
+      </mat-step> -->
+      <mat-step
+        formGroupName="paymentBySycapayForms"
+        [stepControl]="autoSubscriptionForms.get('paymentBySycapayForms')!"
+        label="{{ 'Etape 6/6' | translate }}">
+        <div class="step-children-payment mt-2">
+          <app-payment-sycapay-forms
+            [autoSubscriptionForms]="autoSubscriptionForms">
+          </app-payment-sycapay-forms>
         </div>
       </mat-step>
     </mat-horizontal-stepper>
