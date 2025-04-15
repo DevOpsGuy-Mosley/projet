@@ -79,6 +79,19 @@
           </app-make-payment-forms>
         </div>
       </mat-step>
+
+      <mat-step
+        formGroupName="paymentForms"
+        [stepControl]="autoSubscriptionForms.get('paymentForms')!"
+        label="{{ 'Etape 6/6' | translate }}">
+        <h5 class="header-title text-center my-3">
+          {{ "card_details" | translate }}
+        </h5>
+        <div class="step-children-payment mt-2">
+          <app-payment-forms [autoSubscriptionForms]="autoSubscriptionForms">
+          </app-payment-forms>
+        </div>
+      </mat-step>
     </mat-horizontal-stepper>
   </form>
 </div>

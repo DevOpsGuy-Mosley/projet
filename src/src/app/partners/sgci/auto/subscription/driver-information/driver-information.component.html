@@ -1,7 +1,7 @@
 <form
   id="driver-information-forms"
   [formGroup]="autoSubscriptionForms"
-  class="driver-information-forms container mt-5">
+  class="driver-information-forms container">
   <div
     class="row m-0 flex-fill gap-2 d-flex justify-content-center"
     style="background-color: transparent">
@@ -32,13 +32,24 @@
     </div>
 
     <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-      <mat-label class="label">{{ "plc_obtning" | translate }}</mat-label>
+      <mat-label class="label">{{ "gogrphc_addrs" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="driverInfoForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="address" />
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "cty" | translate }}</mat-label>
       <mat-form-field appearance="outline" formGroupName="driverInfoForms">
         <mat-select
           class="list_style"
           matNativeControl
-          placeholder="{{ 'select_place_obtning' | translate }}"
-          formControlName="obtainedPlace">
+          placeholder="{{ 'select_field_placeholder' | translate }}"
+          formControlName="city">
           <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
           <mat-option class="list_style" value="Bouake">Bouake</mat-option>
           <mat-option class="list_style" value="Yamoussoukro"
@@ -100,6 +111,28 @@
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
         </mat-datepicker-toggle>
         <mat-datepicker #pickerdob></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "plc_obtning" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="driverInfoForms">
+        <mat-select
+          class="list_style"
+          matNativeControl
+          placeholder="{{ 'select_place_obtning' | translate }}"
+          formControlName="obtainedPlace">
+          <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
+          <mat-option class="list_style" value="Bouake">Bouake</mat-option>
+          <mat-option class="list_style" value="Yamoussoukro"
+            >Yamoussoukro</mat-option
+          >
+          <mat-option class="list_style" value="Korhogo">Korhogo</mat-option>
+          <mat-option class="list_style" value="Daloa">Daloa</mat-option>
+          <mat-option class="list_style" value="San Pedro"
+            >San Pedro</mat-option
+          >
+          <mat-option class="list_style" value="Autre">Autre</mat-option>
+        </mat-select>
       </mat-form-field>
     </div>
 

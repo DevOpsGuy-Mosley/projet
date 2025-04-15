@@ -1,7 +1,7 @@
 <form
   id="partner-info-forms "
   [formGroup]="autoSubscriptionForms"
-  class="make-payment-forms mt-5">
+  class="make-payment-forms">
   <div class="row m-0 flex-fill" style="background-color: transparent">
     <mat-form-field
       class="col-lg-4 read-only-form-field"
@@ -49,8 +49,9 @@
 
   <div class="d-flex justify-content-center my-5 safe-infos">
     <div class="safe-infos-content">
-      <h5 class="title-safe title mb-3">
-        Paiement sécurisé - cryptage SSL 256 bits
+      <h5 class="title-safe title mb-3 d-flex gap-2">
+        <mat-icon>verified_user</mat-icon>
+        <span> Paiement sécurisé - cryptage SSL 256 bits </span>
       </h5>
       <p>
         Vos données bancaires sont protégées. Aucune information n'est stockée.
@@ -73,6 +74,7 @@
       [disabled]="autoSubscriptionForms?.get('driverInfoForms')?.invalid"
       matStepperNext
       class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      <mat-icon>lock</mat-icon>
       {{ "Procéder au paiement" | translate }}
     </button>
   </div>

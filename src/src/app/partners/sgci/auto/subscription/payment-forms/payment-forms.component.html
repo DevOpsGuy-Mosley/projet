@@ -1,0 +1,103 @@
+<form
+  id="vehicle-info-forms"
+  [formGroup]="autoSubscriptionForms"
+  class="vehicle-info-forms container mt-5">
+  <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "holder_s_name" | translate }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-12 col-lg-12"
+        appearance="outline"
+        formGroupName="paymentForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="holdersName" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div
+    class="row m-0 flex-fill justify-content-center"
+    style="background-color: transparent">
+    <div class="col-sm-4 col-md-4 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "card_no" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
+        <input
+          matInput
+          type="text"
+          placeholder="MM/AA"
+          formControlName="cardNumber" />
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-2 col-md-4 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "CVV" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
+        <input
+          matInput
+          type="text"
+          placeholder="XXXX"
+          formControlName="securityCode" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div
+    class="row m-0 flex-fill justify-content-center"
+    style="background-color: transparent">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "expiry_month" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
+        <mat-select
+          class="list_style"
+          matNativeControl
+          placeholder="{{ 'select_title' | translate }}"
+          formControlName="expirationMonth">
+          @for (month of months; track month; let idx = $index) {
+            <mat-option class="list_style" value="MISTER">{{
+              month
+            }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "expiry_year" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
+        <mat-select
+          class="list_style"
+          matNativeControl
+          placeholder="{{ 'select_title' | translate }}"
+          formControlName="expirationYear">
+          @for (year of lastNYears; track year; let idx = $index) {
+            <mat-option class="list_style" value="MISTER">{{
+              year
+            }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+    <button
+      mat-stroked-button
+      color="primary"
+      matStepperPrevious
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "previs" | translate }}
+    </button>
+
+    <button
+      mat-flat-button
+      color="primary"
+      [disabled]="autoSubscriptionForms?.get('vehicleInfoForms')?.invalid"
+      matStepperNext
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "next" | translate }}
+    </button>
+  </div>
+</form>

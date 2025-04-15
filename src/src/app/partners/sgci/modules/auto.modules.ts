@@ -33,6 +33,7 @@ export interface AutoSubscriptionFormsSteperForms {
   driverInfoForms: FormGroup<DriverInfoForms>;
   formsSummary: FormGroup<SGCISubscriptionFormsSummary>;
   makePaymentForms: FormGroup<MakePaymentForms>;
+  paymentForms: FormGroup<PaymentForms>;
 }
 
 export interface PartnerInfoForms {
@@ -60,6 +61,7 @@ export interface DriverInfoForms {
   firstname: FormControl<string>;
   lastname: FormControl<string>;
   contact: FormControl<string>;
+  city: FormControl<string>;
 }
 
 export interface SGCISubscriptionFormsSummary {
@@ -84,12 +86,21 @@ export interface SGCISubscriptionFormsSummary {
   sign: FormControl<string>;
   acceptExactInfos: FormControl<boolean>;
   acceptGeneralInfo: FormControl<boolean>;
+  effectiveDate: FormControl<Date>;
 }
 
 export interface MakePaymentForms {
   productName: FormControl<string>;
   amountPayable: FormControl<string>;
   paymentMethod: FormControl<string>;
+}
+
+export interface PaymentForms {
+  holdersName: FormControl<string>;
+  cardNumber: FormControl<string>;
+  expirationMonth: FormControl<string>;
+  expirationYear: FormControl<string>;
+  securityCode: FormControl<string>;
 }
 export interface SaveQuoteDTO {
   periodicity: string;

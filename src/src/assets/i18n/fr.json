@@ -1574,5 +1574,11 @@
   "Select_license_category": "Sélectionnez votre catégorie du permis",
   "select_place_obtning": "Sélectionnez votre lieu d'obtention",
   "Intermediate_code": "Code intermédiaire",
-  "amount_payable": "Montant à régler"
+  "amount_payable": "Montant à régler",
+  "card_details": "Détails de la carte",
+  "card_no": "Numéro de la carte",
+  "holder_s_name": "Nom du titulaire",
+  "expiry_month": "Mois d'expiration",
+  "expiry_year": "Année d'expiration",
+  "select_field_placeholder": "Sélectionnez ici ..."
 }

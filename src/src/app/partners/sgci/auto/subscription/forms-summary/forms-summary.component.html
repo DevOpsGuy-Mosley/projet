@@ -6,6 +6,24 @@
     class="row m-0 flex-fill gap-4"
     style="background-color: transparent"
     formGroupName="formsSummary">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field class="col-lg-3" appearance="outline">
+        <mat-label>{{ "efft_date" | translate }}</mat-label>
+        <input
+          matInput
+          (click)="pickerdob.open()"
+          (keydown)="(false)"
+          autocomplete="off"
+          [matDatepicker]="pickerdob"
+          formControlName="effectiveDate"
+          [min]="minDate" />
+
+        <mat-datepicker-toggle matSuffix [for]="pickerdob">
+        </mat-datepicker-toggle>
+        <mat-datepicker #pickerdob></mat-datepicker>
+      </mat-form-field>
+    </div>
+
     <mat-accordion multi class="mat-accordion">
       <mat-expansion-panel class="color mat-expansion-panel">
         <mat-expansion-panel-header
@@ -221,6 +239,45 @@
 
     <hr class="accordion" />
 
+    <div class="row m-0 flex-fill">
+      <mat-radio-group (change)="onChange($event)" class="row gap-2">
+        <mat-radio-button
+          class="radio-option col-sm-12 col-md-4 col-lg-2"
+          value="1"
+          [checked]="true">
+          {{ "sign_here" | translate }}
+        </mat-radio-button>
+        <mat-radio-button
+          class="radio-option col-sm-12 col-md-6 col-lg-2"
+          value="2">
+          {{ "upload_sign" | translate }}
+        </mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    @if (signselection === "1") {
+      <div class="column-gap-4 row signature-container m-0 flex-fill">
+        <div class="col-sm-2 col-md-3 col-lg-4 signature-content">
+          <app-signature-pad-standalone
+            (drawStart)="signPadDraw()"
+            #signature
+            style="background-color: white"
+            (drawEnd)="drawComplete($event)"
+            [options]="this.signaturePadOptions"></app-signature-pad-standalone>
+        </div>
+
+        <div class="row ps-5 mt-3 flex-fill button-content">
+          <button
+            mat-flat-button
+            color="primary"
+            class="clearbtn col-sm-2 col-md-2 col-lg-1"
+            (click)="btnClearSign()">
+            {{ "clear" | translate }}
+          </button>
+        </div>
+      </div>
+    }
+
     <div class="checkbox row m-0 flex-fill gap-2 d-flex justify-content-center">
       <section
         class="col-sm-12 col-md-12 col-lg-6 m-0 flex-fill"
@@ -232,9 +289,9 @@
           formControlName="acceptExactInfos"
           (change)="chkAcceptCorrectInfo(checkacceptInfo.checked)">
           {{ "hv_prvd" | translate
-          }}<a (click)="linkCorrectInfo()"
-            ><u class="terms"> {{ "correct_info" | translate }}</u></a
-          >
+          }}<a (click)="linkCorrectInfo()">
+            <u class="terms"> {{ "correct_info" | translate }} </u>
+          </a>
         </mat-checkbox>
       </section>
 
@@ -247,10 +304,10 @@
           #checkaccept
           formControlName="acceptGeneralInfo"
           (change)="chkaccept(checkaccept.checked)">
-          {{ "acpt_trms" | translate
-          }}<a (click)="linkTerms()"
-            ><u class="terms"> {{ "terms" | translate }}</u></a
-          >
+          {{ "acpt_trms" | translate }}
+          <a (click)="linkTerms()">
+            <u class="terms"> {{ "terms" | translate }}</u>
+          </a>
         </mat-checkbox>
       </section>
     </div>

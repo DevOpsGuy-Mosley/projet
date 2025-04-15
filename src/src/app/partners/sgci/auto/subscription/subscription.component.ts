@@ -14,6 +14,7 @@ import { DriverInformationComponent } from "./driver-information/driver-informat
 import { FormsSummaryComponent } from "./forms-summary/forms-summary.component";
 import { DatePipe } from "@angular/common";
 import { MakePaymentFormsComponent } from "./make-payment-forms/make-payment-forms.component";
+import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
 
 @Component({
   selector: "app-subscription",
@@ -28,6 +29,7 @@ import { MakePaymentFormsComponent } from "./make-payment-forms/make-payment-for
     DriverInformationComponent,
     FormsSummaryComponent,
     MakePaymentFormsComponent,
+    PaymentFormsComponent,
   ],
   templateUrl: "./subscription.component.html",
   styleUrl: "./subscription.component.scss",
@@ -78,6 +80,7 @@ export class SubscriptionComponent {
       sign: "",
       acceptExactInfos: false,
       acceptGeneralInfo: false,
+      effectiveDate: new Date(),
     });
   }
 
@@ -100,6 +103,7 @@ export class SubscriptionComponent {
         drivingLicenceCategory: ["", Validators.required],
         isUsualdriver: [true, Validators.required],
         address: [""],
+        city: [""],
         dateObtained: ["", Validators.required],
         obtainedPlace: ["", Validators.required],
         uploadIdentityCard: [""],
@@ -130,11 +134,19 @@ export class SubscriptionComponent {
         sign: [""],
         acceptExactInfos: [false, Validators.required],
         acceptGeneralInfo: [false, Validators.required],
+        effectiveDate: [new Date(), Validators.required],
       }),
       makePaymentForms: this.fb.group({
         productName: ["", Validators.required],
         amountPayable: ["", Validators.required],
         paymentMethod: ["", Validators.required],
+      }),
+      paymentForms: this.fb.group({
+        holdersName: ["", Validators.required],
+        cardNumber: ["", Validators.required],
+        expirationMonth: ["", Validators.required],
+        expirationYear: ["", Validators.required],
+        securityCode: ["", Validators.required],
       }),
     });
   }

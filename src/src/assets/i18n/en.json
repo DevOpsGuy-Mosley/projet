@@ -1582,5 +1582,11 @@
   "Select_license_category": "Select your license category",
   "select_place_obtning": "Select your place of delivery",
   "Intermediate_code": "Intermediate code",
-  "amount_payable": "Amount due"
+  "amount_payable": "Amount due",
+  "card_details": "Card details",
+  "card_no": "Card number",
+  "holder_s_name": "Nom du titulaire",
+  "expiry_month": "Expiry month",
+  "expiry_year": "Expiry year",
+  "select_field_placeholder": "Select here ..."
 }
