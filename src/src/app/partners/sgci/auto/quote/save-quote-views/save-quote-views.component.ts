@@ -1,8 +1,7 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
-import { CustomerInfos, CustomerShareService } from "&app/@shares";
+import { CustomerInfos } from "&app/@shares";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
-import { QuoteGetquoteSuccesspopupComponent } from "&app/agent-modules/agent-mandataire/quotes/get-quotes/quote-getquote-successpopup/quote-getquote-successpopup.component";
+// import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import {
   AssistanceMotor,
   AsstandEqSelected,
@@ -33,7 +32,7 @@ import {
   WarrantyMotor,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
+// import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { SaveQoutAuto } from "&app/agent-modules/services/save-quote-builder.service";
 import { SaveQuoteDTO } from "&app/partners/sgci/modules/auto.modules";
 import { AutoService } from "&app/partners/sgci/services/auto/auto.service";
@@ -49,6 +48,7 @@ import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatStepperModule } from "@angular/material/stepper";
 import { MatTooltipModule } from "@angular/material/tooltip";
+import { Router } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
 import { Observable } from "rxjs";
 
@@ -560,13 +560,14 @@ export class SaveQuoteViewsComponent {
 
   constructor(
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
-    private customerShareService: CustomerShareService,
-    private quoteServiceService: QuoteServiceService,
+    // private customerShareService: CustomerShareService,
+    // private quoteServiceService: QuoteServiceService,
     private autoService: AutoService,
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
-    private _dialogService: DialogService,
+    // private _dialogService: DialogService,
     private datepipe: DatePipe,
+    private router: Router,
   ) {}
 
   onView(isAutoCalculate: boolean) {
@@ -988,7 +989,8 @@ export class SaveQuoteViewsComponent {
         this.basicLoaderService.handleBundleLoading(false);
 
         if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
-          this.onQuotationSuccess();
+          // this.onQuotationSuccess();
+          this.router.navigate(["/Partners/SGCI/Auto/Subscription"]);
         }
       },
       error: () => {
@@ -997,18 +999,18 @@ export class SaveQuoteViewsComponent {
     });
   }
 
-  private onQuotationSuccess() {
-    this.isSubmitedLoading = false;
-    this.customerShareService.setCustomer({
-      emailID: "",
-      firstName: "",
-      lastName: "",
-      phoneNumber: "",
-      dateofBirth: "",
-    });
-    this.quoteServiceService.newSimulationEmail = undefined;
-    this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
-  }
+  // private onQuotationSuccess() {
+  //   this.isSubmitedLoading = false;
+  //   this.customerShareService.setCustomer({
+  //     emailID: "",
+  //     firstName: "",
+  //     lastName: "",
+  //     phoneNumber: "",
+  //     dateofBirth: "",
+  //   });
+  //   this.quoteServiceService.newSimulationEmail = undefined;
+  //   this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
+  // }
 
   private onQuotationError() {
     this.isSubmitedLoading = false;
