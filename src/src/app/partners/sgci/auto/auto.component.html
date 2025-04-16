@@ -1,32 +1,60 @@
-<div
-  class="auto-page d-flex justify-content-center align-items-center flex-column">
-  <p>auto works!</p>
-  <div
-    style="margin-top: 0.5em"
-    class="col-sm-6 col-md-4 col-lg-3 card-content">
-    <mat-card class="mat-card">
-      <img
-        id="az-etude-image"
-        mat-card-image
-        src="assets\images\sgci-auto\insurance-sgci-auto-image.jpg"
-        alt="product edutes"
-        style="padding: 1px" />
-      <mat-card-title class="title" id="az-etude-title"
-        >Assurance Automobile</mat-card-title
-      >
-      <mat-card-subtitle class="subtitle" id="az-etude-subtile-title">
-        {{ "etudes_subtitle" | translate }}</mat-card-subtitle
-      >
+<div class="auto-landing-page mt-5 container">
+  <div class="row m-0 flex-fill">
+    <div class="col-12 col-md-6 card-container">
+      <div class="card-content pb-4">
+        <img
+          id="az-etude-image"
+          mat-card-image
+          src="assets\images\sgci-auto\insurance-sgci-auto-image.jpg"
+          alt="product edutes"
+          width="100%"
+          style="padding: 1px" />
+      </div>
+    </div>
+    <div class="col-12 col-md-6 card-container">
+      <div class="card-content pb-4">
+        <h2 class="title pt-4 p-3" id="insurance-sgci-auto-title">
+          Assurance Automobile
+        </h2>
 
-      <mat-card-actions class="mat-card-actions">
-        <button
-          id="az-etude-button"
-          class="btn-creat"
-          mat-button
-          [routerLink]="['/Partners/SGCI/Auto/Offer']">
-          {{ "create_quote" | translate }}
-        </button>
-      </mat-card-actions>
-    </mat-card>
+        <h6 class="subtitle">Mes demandes</h6>
+        <div
+          class="row mt-5 gap-4 m-0 flex-fill justify-content-center btn-group">
+          <button
+            mat-flat-button
+            color="primary"
+            matStepperNext
+            [routerLink]="['/Partners/SGCI/Auto/Offer']"
+            class="col-sm-12 col-md-12 col-lg-12 p-4">
+            {{ "get_quote" | translate }}
+          </button>
+          <button
+            mat-stroked-button
+            color="primary"
+            matStepperPrevious
+            class="col-sm-12 col-md-12 col-lg-12 p-4">
+            {{ "incident_reporting" | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="card-content pb-4">
+        <h6 class="subtitle">Mon contrat</h6>
+        <div
+          class="row mt-5 gap-4 m-0 flex-fill justify-content-center btn-group">
+          <p>{{ "Consulter mes contrats" | translate }}</p>
+          <p>{{ "Modifier mon contrat" | translate }}</p>
+        </div>
+      </div>
+
+      <div class="card-content pb-4">
+        <h6 class="subtitle">Assistance</h6>
+        <div
+          class="row mt-5 gap-4 m-0 flex-fill justify-content-center btn-group">
+          <p>{{ "Consulter mes contrats" | translate }}</p>
+          <p>{{ "Modifier mon contrat" | translate }}</p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
