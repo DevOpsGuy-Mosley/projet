@@ -1588,5 +1588,7 @@
   "holder_s_name": "Nom du titulaire",
   "expiry_month": "Expiry month",
   "expiry_year": "Expiry year",
-  "select_field_placeholder": "Select here ..."
+  "select_field_placeholder": "Select here ...",
+  "incident_reporting": "Reporting an incident",
+  "simulate_my_rate": "Simulate my rate"
 }

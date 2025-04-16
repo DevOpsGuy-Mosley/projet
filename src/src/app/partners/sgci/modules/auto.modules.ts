@@ -1,5 +1,9 @@
 import { FormControl, FormGroup } from "@angular/forms";
 import { PartnerClient } from "./partner-client.module";
+import {
+  BuypolicyDocuments,
+  InputMotorSubscriptionV3,
+} from "&app/agent-modules/models/subscriptionDS";
 
 export interface SGCIAutoCalculateQuote {
   partnerClient: PartnerClient;
@@ -90,6 +94,31 @@ export interface SGCISubscriptionFormsSummary {
   effectiveDate: FormControl<Date>;
 }
 
+export interface SGCISubscriptionFormsSummaryFormData {
+  codePartner: string;
+  namePartner: string;
+  make: string;
+  model: string;
+  registrationNo: string;
+  chassisNo: string;
+  uploadDrivingLicence: string;
+  drivingLicenceNo: string;
+  drivingLicenceCategory: string;
+  isUsualdriver: boolean;
+  address: string;
+  dateObtained: string;
+  obtainedPlace: string;
+  uploadIdentityCard: string;
+  drivingTitle: string;
+  firstname: string;
+  lastname: string;
+  contact: string;
+  sign: string;
+  acceptExactInfos: boolean;
+  acceptGeneralInfo: boolean;
+  effectiveDate: Date;
+}
+
 export interface MakePaymentForms {
   productName: FormControl<string>;
   amountPayable: FormControl<string>;
@@ -106,12 +135,12 @@ export interface PaymentForms {
 
 export interface PaymentBySycapayForms {
   offername: FormControl<string>;
-  amt: FormControl<string>;
-  memfee: FormControl<string>;
-  totamt: FormControl<string>;
-  agencycode: FormControl<string>;
+  amt: FormControl<number>;
+  memfee: FormControl<number>;
+  totamt: FormControl<number>;
+
   reeciptid: FormControl<string>;
-  paymentDate: FormControl<string>;
+  paymentDate: FormControl<Date>;
   paymentmethod: FormControl<string>;
   phoneNo: FormControl<string>;
 }
@@ -176,7 +205,8 @@ export interface SGCIAutoAnnexeQuotationMotor {
   dmc: string;
   valeurNeuve: string;
   valeurVenale: string;
-  numberSeats: string;
+  numberSeats?: string;
+  nbrePlace?: string;
   bonusCible?: string;
   bonus: string;
   redComm: string;
@@ -184,4 +214,36 @@ export interface SGCIAutoAnnexeQuotationMotor {
   categorie: string;
   nbrFormule: string;
   cotationNumber: string;
+}
+
+export interface SGCIViewAutoQuoteRep {
+  quoteid: string;
+  customerid: string;
+}
+
+export interface SGCIAutoQuote extends SaveQuoteDTO {
+  partnerName: string;
+  partnerCode: string;
+}
+
+export interface SgciPartnerGenerateTokenDto {
+  partnerApiKey: string;
+  userFullName: string;
+  userEmail: string;
+  userPhone: string;
+}
+
+export interface SgciPartnerGenerateToken {
+  token: string;
+  url: string;
+}
+
+export interface SaveBeforePaymentSGCIAuto {
+  CutomerId: number;
+  ProductCode: number;
+  PhoneNumberForPayment: string;
+  TotalpaymentAmount: number;
+  QuoteID: number;
+  DocandSign: BuypolicyDocuments;
+  InputMotorSubscriptionV3Obj: InputMotorSubscriptionV3;
 }

@@ -1,0 +1,12 @@
+<div class="payment-sycapay container mt-5">
+  <div class="wave-cur-code-page">
+    <iframe
+      *ngIf="iframeUrl"
+      [src]="iframeUrl"
+      width="100%"
+      height="600"
+      style="border: none"
+      title="Secure Payment Form">
+    </iframe>
+  </div>
+</div>

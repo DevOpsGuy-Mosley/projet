@@ -1580,5 +1580,7 @@
   "holder_s_name": "Nom du titulaire",
   "expiry_month": "Mois d'expiration",
   "expiry_year": "Année d'expiration",
-  "select_field_placeholder": "Sélectionnez ici ..."
+  "select_field_placeholder": "Sélectionnez ici ...",
+  "incident_reporting": "Signaler un incident",
+  "simulate_my_rate": "Simuler mon tarif"
 }

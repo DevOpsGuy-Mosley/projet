@@ -1,4 +1,4 @@
-import { Component, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -9,13 +9,20 @@ import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 import { PartnerInfosComponent } from "./partner-infos/partner-infos.component";
 import { VehiculeInformationComponent } from "./vehicule-information/vehicule-information.component";
-import { AutoSubscriptionFormsSteperForms } from "../../modules/auto.modules";
+import {
+  AutoSubscriptionFormsSteperForms,
+  SGCIAutoQuote,
+  SGCIViewAutoQuoteRep,
+} from "../../modules/auto.modules";
 import { DriverInformationComponent } from "./driver-information/driver-information.component";
 import { FormsSummaryComponent } from "./forms-summary/forms-summary.component";
 import { DatePipe } from "@angular/common";
 import { MakePaymentFormsComponent } from "./make-payment-forms/make-payment-forms.component";
 import { PaymentFormsComponent } from "./payment-forms/payment-forms.component";
 import { PaymentSycapayFormsComponent } from "./payment-sycapay-forms/payment-sycapay-forms.component";
+import { AutoService } from "../../services/auto/auto.service";
+import { Subject, take, takeUntil } from "rxjs";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-subscription",
@@ -36,21 +43,73 @@ import { PaymentSycapayFormsComponent } from "./payment-sycapay-forms/payment-sy
   templateUrl: "./subscription.component.html",
   styleUrl: "./subscription.component.scss",
 })
-export class SubscriptionComponent {
+export class SubscriptionComponent implements OnInit {
   autoSubscriptionForms: FormGroup<AutoSubscriptionFormsSteperForms>;
   @ViewChild("stepper") myStepper: MatStepper;
 
+  private unsubscribe: Subject<unknown> = new Subject<unknown>();
+
+  viewAutoQuoteResp: SGCIAutoQuote;
+  viewAutoQuoteRep: SGCIViewAutoQuoteRep = {
+    quoteid: "7363",
+    customerid: "111",
+  };
   constructor(
     private fb: FormBuilder,
     private datepipe: DatePipe,
+    private autoService: AutoService,
+    private basicLoaderService: BasicLoaderService,
   ) {
     this.handleQuoteAutoForms();
+  }
+
+  ngOnInit(): void {
+    this.viewAutoQuote();
   }
 
   stepperIndexChange(event: number) {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
+  }
+
+  viewAutoQuote() {
+    this.basicLoaderService.handleBundleLoading(true);
+    this.autoService
+      .postSGCIViewAutoQuote(this.viewAutoQuoteRep)
+      .pipe(take(1), takeUntil(this.unsubscribe))
+      .subscribe({
+        next: (data) => {
+          this.basicLoaderService.handleBundleLoading(false);
+          this.viewAutoQuoteResp = data;
+          this.handleInitialeFormsData();
+        },
+        error: () => {
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+      });
+  }
+
+  handleInitialeFormsData() {
+    const underwriterMotorObjOffer =
+      this.viewAutoQuoteResp.underwriterMotorObj.offer;
+    const partnerClient = this.viewAutoQuoteResp.partnerClient;
+
+    this.autoSubscriptionForms.get("partnerInfoForms")?.patchValue({
+      codePartner: this.viewAutoQuoteResp?.partnerCode ?? "",
+      namePartner: this.viewAutoQuoteResp?.partnerName ?? "",
+    });
+
+    this.autoSubscriptionForms.get("paymentBySycapayForms")?.patchValue({
+      offername: "Assurance Automobile",
+      amt: underwriterMotorObjOffer.newFormules[0].premiumTotalPayer,
+      memfee: 0,
+      totamt: underwriterMotorObjOffer.newFormules[0].premiumTotalPayer,
+      reeciptid: "",
+      paymentDate: new Date(),
+      paymentmethod: "MP001",
+      phoneNo: partnerClient?.phone ?? "",
+    });
   }
 
   handleUpdateSummaryForms() {
@@ -152,12 +211,12 @@ export class SubscriptionComponent {
       }),
       paymentBySycapayForms: this.fb.group({
         offername: ["", Validators.required],
-        amt: [""],
-        memfee: [""],
-        totamt: ["", Validators.required],
-        agencycode: [""],
+        amt: [0],
+        memfee: [0],
+        totamt: [0, Validators.required],
+
         reeciptid: [""],
-        paymentDate: ["", Validators.required],
+        paymentDate: [new Date(), Validators.required],
         paymentmethod: ["MP001", Validators.required],
         phoneNo: [
           "",
