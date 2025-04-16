@@ -12,18 +12,20 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { AuthService } from "&app/@core/auth/Service/auth.service";
 import { Router } from "@angular/router";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
+import { LocalStorageService } from "&app/@core/services/localStorageService/local-storage.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class UniversalApiInterceptorService implements HttpInterceptor {
   isAuthenticated = false;
-
+  partnerAccessToken: string;
   constructor(
     public loaderSrvice: BasicLoaderService,
     private authService: AuthService,
     private router: Router,
     private commonToasterService: CommonToasterService,
+    private localStorageService: LocalStorageService,
   ) {}
 
   intercept(
@@ -31,6 +33,8 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     const token = localStorage.getItem("TOKEN");
+    this.partnerAccessToken =
+      this.localStorageService.getLocalStorage("partnerAccessToken");
     this.loaderSrvice.handleRequestLoading(true);
 
     this.authService.isLoggedIn$.subscribe((isLogin: boolean) => {
@@ -45,8 +49,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       "SaveBeforePaymentNonLifeMotors",
     );
     const isSaveBeforePaymentLife = req.url.includes("SaveBeforePaymentLife");
-    const isIncludespartner_sgci = req.url.includes("partner-sgci");
-    console.log("isIncludespartner_sgci", isIncludespartner_sgci);
+    const isIncludespartner_sgci = req.url.includes("partner");
     if (
       this.isAuthenticated &&
       (isSaveBeforePaymentNonLifeApa ||
@@ -64,14 +67,25 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
 
       return next.handle(req).pipe((s) => this.handleErrors(s));
     } else if (isIncludespartner_sgci) {
-      req = req.clone({
-        setHeaders: {
-          "Content-Type": "application/json",
-          Accept: "application/json,image/jpeg, image/png,*/*",
+      if (this.partnerAccessToken) {
+        req = req.clone({
+          setHeaders: {
+            "Content-Type": "application/json",
+            Accept: "application/json,image/jpeg, image/png,*/*",
+            Authorization: `Bearer ${this.partnerAccessToken}`,
+            "Access-Control-Allow-Origin": "*",
+          },
+        });
+      } else {
+        req = req.clone({
+          setHeaders: {
+            "Content-Type": "application/json",
+            Accept: "application/json,image/jpeg, image/png,*/*",
 
-          "Access-Control-Allow-Origin": "*",
-        },
-      });
+            "Access-Control-Allow-Origin": "*",
+          },
+        });
+      }
       return next
         .handle(req)
         .pipe((s) => this.handleErrors(s, isIncludespartner_sgci));
