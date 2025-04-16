@@ -98,6 +98,7 @@
         label="{{ 'Etape 5/6' | translate }}">
         <div class="step-children-payment mt-2">
           <app-payment-sycapay-forms
+            [viewAutoQuoteResp]="viewAutoQuoteResp"
             [autoSubscriptionForms]="autoSubscriptionForms">
           </app-payment-sycapay-forms>
         </div>

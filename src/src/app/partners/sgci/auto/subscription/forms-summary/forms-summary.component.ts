@@ -99,7 +99,7 @@ export class FormsSummaryComponent {
     } else {
       this.signValue = "";
     }
-    this.autoSubscriptionForms.patchValue({
+    this.autoSubscriptionForms.get("formsSummary").patchValue({
       sign: this.signValue,
     });
   }

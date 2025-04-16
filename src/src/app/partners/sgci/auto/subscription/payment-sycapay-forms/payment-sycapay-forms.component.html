@@ -24,7 +24,7 @@
         appearance="fill"
         formGroupName="paymentBySycapayForms">
         <input
-          class="color"
+          class="amount-input"
           matInput
           appThousandsSeparator
           readonly
@@ -40,7 +40,7 @@
         appearance="fill"
         formGroupName="paymentBySycapayForms">
         <input
-          class="color"
+          class="amount-input"
           appThousandsSeparator
           readonly
           matInput
@@ -55,7 +55,7 @@
         appearance="fill"
         formGroupName="paymentBySycapayForms">
         <input
-          class="color"
+          class="amount-input"
           matInput
           readonly
           appThousandsSeparator
@@ -63,7 +63,7 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+    <!-- <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
       <mat-label class="label">{{ "agncy_cde" | translate }}</mat-label>
 
       <mat-form-field
@@ -78,7 +78,7 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="agencycode" />
       </mat-form-field>
-    </div>
+    </div> -->
   </div>
 
   <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -88,7 +88,6 @@
   <div class="row m-0 flex-fill my-5" style="background-color: transparent">
     <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
       <mat-label class="label">{{ "dt_o_pymnt" | translate }}</mat-label>
-
       <mat-form-field
         appearance="outline"
         style="margin-top: 1em"
@@ -103,7 +102,6 @@
           [min]="minDate" />
 
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
-          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
         </mat-datepicker-toggle>
         <mat-datepicker #pickerdob></mat-datepicker>
       </mat-form-field>

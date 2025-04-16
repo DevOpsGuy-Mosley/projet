@@ -14,6 +14,8 @@ import { CalculationFormComponent } from "./calculation-form/calculation-form.co
 import { SaveQuoteViewsComponent } from "./save-quote-views/save-quote-views.component";
 import { HasSucceFullData } from "&app/agent-modules/models";
 import { MatButtonModule } from "@angular/material/button";
+import { AutoService } from "../../services/auto/auto.service";
+import { LocalStorageService } from "&app/@core/services";
 
 @Component({
   selector: "app-quote",
@@ -43,6 +45,8 @@ export class QuoteComponent {
   constructor(
     private fb: FormBuilder,
     private translationService: TranslationService,
+    private autoService: AutoService,
+    private localStorageService: LocalStorageService,
   ) {
     this.translationService.handleTranslation();
     this.handleQuoteAutoForms();
@@ -61,6 +65,15 @@ export class QuoteComponent {
         );
       }, 1);
     }
+  }
+
+  generateToken() {
+    this.autoService.sgciPartnerGenerateToken().subscribe((dataToken) => {
+      this.localStorageService.setLocalStorage(
+        "partnerAccessToken",
+        dataToken.token,
+      );
+    });
   }
 
   handleQuoteAutoForms() {

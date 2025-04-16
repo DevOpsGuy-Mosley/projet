@@ -1,12 +1,9 @@
+import { AutoMakeService } from "&app/@core/services/auto/auto-make.service";
 import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { DEFAULT_VEHICLE } from "&app/@shares/constants/qoutes";
-import {
-  GetVechDetailsParam,
-  VechDetails,
-  Vehicle,
-} from "&app/agent-modules/models/InfoServiceDS";
-import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
+import { AutoMakeDto } from "&app/@shares/models/auto";
+import { VechDetails, Vehicle } from "&app/agent-modules/models/InfoServiceDS";
 import { CommonModule } from "@angular/common";
 import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -42,8 +39,8 @@ import { Observable } from "rxjs";
 export class VehiculeInformationComponent implements OnInit {
   @Input() autoSubscriptionForms: FormGroup;
 
-  getVechDetailsParam: GetVechDetailsParam = {
-    agentID: "DP_4517",
+  getVechDetailsParam: AutoMakeDto = {
+    custemerID: 0,
     type: 0,
   };
 
@@ -53,7 +50,7 @@ export class VehiculeInformationComponent implements OnInit {
 
   constructor(
     private translationService: TranslationService,
-    private infoservice: InfoserviceServiceService,
+    private autoMakeService: AutoMakeService,
   ) {
     this.translationService.handleTranslation();
   }
@@ -63,8 +60,8 @@ export class VehiculeInformationComponent implements OnInit {
   }
 
   vehicleList() {
-    this.infoservice
-      .VehicleList(this.getVechDetailsParam)
+    this.autoMakeService
+      .autoMakeList(this.getVechDetailsParam)
       .subscribe(async (data: VechDetails) => {
         this.vechDetails = data;
         if (this.vechDetails.apistatus) {

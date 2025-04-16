@@ -56,7 +56,7 @@ export class DriverInformationComponent {
     this.tempfiles = tempfiles;
     this.filename = tempfiles.name;
     this.autoSubscriptionForms?.get("driverInfoForms")?.patchValue({
-      fileNameGreyCard: tempfiles,
+      uploadIdentityCard: tempfiles,
     });
   }
 
