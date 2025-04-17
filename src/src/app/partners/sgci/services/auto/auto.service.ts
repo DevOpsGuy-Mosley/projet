@@ -14,7 +14,6 @@ import {
 import { environment } from "&env/environment";
 import { KEYENCRYPT } from "&app/@shares/constants";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
-import { LocalStorageService } from "&app/@core/services/localStorageService/local-storage.service";
 
 @Injectable({
   providedIn: "root",
@@ -27,7 +26,6 @@ export class AutoService {
   constructor(
     private apiService: ApiService,
     private encryptionService: EncryptionService,
-    private localStorageService: LocalStorageService,
   ) {}
 
   postSGCIAutoQuoteCalc(data: SGCIAutoCalculateQuote) {
@@ -50,12 +48,6 @@ export class AutoService {
   }
 
   postSGCIViewAutoQuote(data: SGCIViewAutoQuoteRep) {
-    this.sgciPartnerGenerateToken().subscribe((dataToken) => {
-      this.localStorageService.setLocalStorage(
-        "partnerAccessToken",
-        dataToken.token,
-      );
-    });
     return this.apiService
       ._post<
         SGCIViewAutoQuoteRep,
