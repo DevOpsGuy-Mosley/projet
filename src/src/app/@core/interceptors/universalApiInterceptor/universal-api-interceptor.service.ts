@@ -50,6 +50,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     );
     const isSaveBeforePaymentLife = req.url.includes("SaveBeforePaymentLife");
     const isIncludespartner_sgci = req.url.includes("partner");
+    const isIncludesOcrData = req.url.includes("OcrData");
     if (
       this.isAuthenticated &&
       (isSaveBeforePaymentNonLifeApa ||
@@ -66,12 +67,12 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       });
 
       return next.handle(req).pipe((s) => this.handleErrors(s));
-    } else if (isIncludespartner_sgci) {
+    } else if (isIncludespartner_sgci || isIncludesOcrData) {
       if (this.partnerAccessToken) {
         req = req.clone({
           setHeaders: {
             "Content-Type": "application/json",
-            Accept: "application/json,image/jpeg, image/png,*/*",
+            Accept: "application/json,image/jpeg, image/png, image/pdf,*/*",
             Authorization: `Bearer ${this.partnerAccessToken}`,
             "Access-Control-Allow-Origin": "*",
           },
@@ -81,14 +82,15 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
           setHeaders: {
             "Content-Type": "application/json",
             Accept: "application/json,image/jpeg, image/png,*/*",
-
             "Access-Control-Allow-Origin": "*",
           },
         });
       }
       return next
         .handle(req)
-        .pipe((s) => this.handleErrors(s, isIncludespartner_sgci));
+        .pipe((s) =>
+          this.handleErrors(s, isIncludespartner_sgci || isIncludesOcrData),
+        );
     } else if (this.isAuthenticated) {
       req = req.clone({
         setHeaders: {
@@ -151,7 +153,9 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       title: `Erreur: ${error.status}`,
       type: "warning",
     });
-    if (!isIncludespartner_sgci) {
+    if (isIncludespartner_sgci) {
+      this.router.navigate(["/Partners/SGCI/Auto"]);
+    } else {
       this.authService.logout();
     }
   }
