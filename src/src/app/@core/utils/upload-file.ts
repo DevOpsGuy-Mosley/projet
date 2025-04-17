@@ -37,6 +37,31 @@ export function uploadFile(event: Event, maxSize?: number) {
   return tempfile;
 }
 
+export function uploadFileByAsync(event: Event): Promise<Files> {
+  return new Promise((resolve, reject) => {
+    const target = event.target as HTMLInputElement;
+    const file = target?.files?.[0];
+
+    if (!file) {
+      return reject("No file selected");
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const content = reader.result as string;
+
+      resolve({
+        content,
+        doctype: 4,
+        name: file.name,
+      });
+    };
+
+    reader.onerror = (err) => reject(err);
+    reader.readAsDataURL(file);
+  });
+}
+
 export function getFileType(type: string): DocType {
   const fileTypeMap: { [key: string]: DocType } = {
     CSV: DocType.XLS,
