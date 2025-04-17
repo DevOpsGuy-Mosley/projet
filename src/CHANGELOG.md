@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.41.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.40.0...v1.41.0) (2025-04-17)
+
+
+### Features
+
+* **env:** added backend mobile diapazon server url ([c324450](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c32445035e5856dfdec49d135db61d6702fc017c))
+* **scgi-auto-routing:** added params to */Auto/subscription  implementation ([dc6a1f5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dc6a1f505a4c02252fe4e6d8a6bc41b4fd6dbb28))
+* **scgi-auto:** access token management implementation ([9b0923c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9b0923cec02181a97b338ecc3d800ea689c6e566))
+* **scgi-auto:** hiddend  contract infos and edit  views ([15b47e1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/15b47e1f0ab1f1a6bd4ba91bd6fd8b266d9bacf6))
+* **scgi-routing:** added params to /Partners/SGCI/Auto  implementation ([2f4dc25](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2f4dc25926eded46a8710ba1a2a878c5d4628bc7))
+* **sgci-auto:** auto ocr service implementation ([6f05719](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6f057192e01f4975df262a5981352606728c9d82))
+
 ## [1.40.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.39.0...v1.40.0) (2025-04-17)
 
 
