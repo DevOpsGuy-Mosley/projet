@@ -1582,5 +1582,8 @@
   "expiry_year": "Année d'expiration",
   "select_field_placeholder": "Sélectionnez ici ...",
   "incident_reporting": "Signaler un incident",
-  "simulate_my_rate": "Simuler mon tarif"
+  "simulate_my_rate": "Simuler mon tarif",
+  "upload_your_part": "Télécharger de votre pièce",
+  "Scan_your_driving_license": "Scanner votre permis de conduire",
+  "scan_permit_field_label": "Cliquez ici pour scanner le permis."
 }
