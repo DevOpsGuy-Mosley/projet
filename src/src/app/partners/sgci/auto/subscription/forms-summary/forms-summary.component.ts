@@ -70,10 +70,12 @@ export class FormsSummaryComponent {
   }
 
   chkAcceptCorrectInfo(checkaccept: boolean) {
+    this.isCorrectInfoAccepted = checkaccept;
     console.log("checkaccept", checkaccept);
   }
   chkaccept(checkaccept: boolean) {
     console.log("checkaccept", checkaccept);
+    this.isAccepted = checkaccept;
   }
   linkCorrectInfo() {}
 
@@ -109,5 +111,9 @@ export class FormsSummaryComponent {
     this.sign = false;
     this.isAccepted = !this.isAccepted;
     this.isCorrectInfoAccepted = !this.isCorrectInfoAccepted;
+  }
+
+  isApproved() {
+    return this.isAccepted && this.isCorrectInfoAccepted;
   }
 }

@@ -312,7 +312,7 @@
       </section>
     </div>
 
-    <div class="d-flex justify-content-center signature-container">
+    <!-- <div class="d-flex justify-content-center signature-container">
       <div class="signature">
         <p>Appuyez ici pour signer</p>
       </div>
@@ -347,8 +347,8 @@
             {{ "Email" | translate }}<a (click)="linkTerms()"></a>
           </mat-checkbox>
         </section>
-      </div>
-    </div>
+      </div> -->
+    <!-- </div> -->
 
     <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
       <button
@@ -362,7 +362,10 @@
       <button
         mat-flat-button
         color="primary"
-        [disabled]="autoSubscriptionForms?.get('driverInfoForms')?.invalid"
+        [disabled]="
+          autoSubscriptionForms?.get('driverInfoForms')?.invalid ||
+          !isApproved()
+        "
         matStepperNext
         class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
         {{ "next" | translate }}
