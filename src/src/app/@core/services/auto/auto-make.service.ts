@@ -9,7 +9,7 @@ import { environment } from "&env/environment";
   providedIn: "root",
 })
 export class AutoMakeService {
-  infoServiceEndpoint = "/api/IS";
+  infoServiceEndpoint = "api/IS";
   url: string = environment.serverDiapazonUrl;
   constructor(private apiService: ApiService) {}
 
