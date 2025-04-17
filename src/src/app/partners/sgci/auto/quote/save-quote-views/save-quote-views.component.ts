@@ -988,10 +988,10 @@ export class SaveQuoteViewsComponent {
         this.saveAutoQuoteCalcValuesResp = data;
         this.basicLoaderService.handleBundleLoading(false);
 
-        if (this.saveAutoQuoteCalcValuesResp.apiStatus) {
-          // this.onQuotationSuccess();
-          this.router.navigate(["/Partners/SGCI/Auto/Subscription"]);
-        }
+        this.router.navigate([
+          `/Partners/SGCI/Auto/Subscription/${data.quoteAutoKey}`,
+        ]);
+        // }
       },
       error: () => {
         this.onQuotationError();

@@ -10,9 +10,9 @@
         checked="true">
         {{ "auto_qtn" | translate }}
       </mat-radio-button>
-      <mat-radio-button id="radio-option2" class="radio-option" value="2">
+      <!-- <mat-radio-button id="radio-option2" class="radio-option" value="2">
         {{ "wheel_qtn" | translate }}
-      </mat-radio-button>
+      </mat-radio-button> -->
     </mat-radio-group>
   </div>
   <form
@@ -20,34 +20,32 @@
     [formGroup]="quoteAutoForms"
     class="auto-calculation-form-group-container g-4">
     <div class="row m-0 flex-fill vehicul-form-field g-4" *ngIf="!isVtcAuto">
-      @if (quotationselection === "1") {
-        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label">{{ "vtc_auto" | translate }}</mat-label>
-          <mat-form-field
-            appearance="outline"
-            id="vtc-auto"
-            formGroupName="autoSubscriptionForms">
-            <mat-select
-              class="list_style"
-              matNativeControl
-              id="vtcAuto"
-              #vtcAuto
-              placeholder="{{ 'select_field_placeholder' | translate }}"
-              (ngModelChange)="onVtcAutoChange(vtcAuto.value)"
-              formControlName="vtcAuto">
-              <mat-option class="list_style" value="OUI">{{
-                "yes" | translate
-              }}</mat-option>
-              <mat-option class="list_style" value="NON">{{
-                "no" | translate
-              }}</mat-option>
-            </mat-select>
-            <mat-error *ngIf="vtcAutoErrors">
-              {{ vtcAutoErrors | translate }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-      }
+      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+        <mat-label class="label">{{ "vtc_auto" | translate }}</mat-label>
+        <mat-form-field
+          appearance="outline"
+          id="vtc-auto"
+          formGroupName="autoSubscriptionForms">
+          <mat-select
+            class="list_style"
+            matNativeControl
+            id="vtcAuto"
+            #vtcAuto
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            (ngModelChange)="onVtcAutoChange(vtcAuto.value)"
+            formControlName="vtcAuto">
+            <mat-option class="list_style" value="OUI">{{
+              "yes" | translate
+            }}</mat-option>
+            <mat-option class="list_style" value="NON">{{
+              "no" | translate
+            }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="vtcAutoErrors">
+            {{ vtcAutoErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
 
       <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
         <mat-label class="label">{{ "ownership" | translate }}</mat-label>
