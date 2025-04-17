@@ -21,7 +21,7 @@ const routes: Routes = [
     component: QuoteComponent,
   },
   {
-    path: "Subscription",
+    path: "Subscription/:quoteId",
     component: SubscriptionComponent,
   },
   {
