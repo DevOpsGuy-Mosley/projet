@@ -278,6 +278,23 @@ input::-webkit-inner-spin-button {
   }
 }
 
+.uploadfile-container {
+  .mdc-text-field--outlined {
+    --mdc-outlined-text-field-outline-width: 1px;
+    --mdc-outlined-text-field-focus-outline-width: 2px;
+    --mdc-outlined-text-field-container-shape: 4px;
+    border: dotted 1px #0075c9;
+    border-radius: 20px;
+    border-width: 2px;
+    height: 100% !important;
+  }
+
+  .mat-toolbar-row,
+  .mat-toolbar-single-row {
+    margin-top: 0.6em !important;
+  }
+}
+
 @media (max-width: 576px) {
   .mat-vertical-content {
     padding: 0 !important;
