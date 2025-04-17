@@ -13,6 +13,11 @@ const routes: Routes = [
         loadChildren: () =>
           import("./auto/auto.module").then((m) => m.AutoModule),
       },
+      {
+        path: "Auto/:token",
+        loadChildren: () =>
+          import("./auto/auto.module").then((m) => m.AutoModule),
+      },
     ],
   },
 ];

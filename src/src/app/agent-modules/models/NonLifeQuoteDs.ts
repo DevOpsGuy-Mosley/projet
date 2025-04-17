@@ -313,6 +313,7 @@ export interface SaveAutoQuoteCalcValuesResp {
   quoteID: number;
   apiStatus: boolean;
   apiErrorDtls: Errors;
+  quoteAutoKey?: number;
 }
 
 export interface SaveMotorQutationReq {
