@@ -1,7 +1,6 @@
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator/thousands-separator.module";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
-import { PAYMENT_METHODS } from "&app/@shares/constants";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { Payment } from "&app/agent-modules/models/chap-chap.model";
 import {
@@ -54,7 +53,7 @@ export class PaymentSycapayFormsComponent {
 
   minDate = new Date();
 
-  paymentmethods = PAYMENT_METHODS;
+  paymentmethods = [{ value: "MP002", label: "VISA", type: 2 }];
 
   constructor(
     private datePipeTransformService: DatePipeTransformService,

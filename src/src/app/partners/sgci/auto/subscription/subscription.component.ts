@@ -23,6 +23,7 @@ import { PaymentSycapayFormsComponent } from "./payment-sycapay-forms/payment-sy
 import { AutoService } from "../../services/auto/auto.service";
 import { Subject, take, takeUntil } from "rxjs";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-subscription",
@@ -48,7 +49,7 @@ export class SubscriptionComponent implements OnInit {
   @ViewChild("stepper") myStepper: MatStepper;
 
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
-
+  quoteId: string;
   viewAutoQuoteResp: SGCIAutoQuote;
   viewAutoQuoteRep: SGCIViewAutoQuoteRep = {
     quoteid: "7363",
@@ -59,11 +60,14 @@ export class SubscriptionComponent implements OnInit {
     private datepipe: DatePipe,
     private autoService: AutoService,
     private basicLoaderService: BasicLoaderService,
+    private route: ActivatedRoute,
   ) {
     this.handleQuoteAutoForms();
   }
 
   ngOnInit(): void {
+    this.quoteId = this.route.snapshot.paramMap.get("quoteId") ?? "7363";
+    console.log("quoteId", this.quoteId);
     this.viewAutoQuote();
   }
 
@@ -107,7 +111,7 @@ export class SubscriptionComponent implements OnInit {
       totamt: underwriterMotorObjOffer.newFormules[0].premiumTotalPayer,
       reeciptid: "",
       paymentDate: new Date(),
-      paymentmethod: "MP001",
+      paymentmethod: "MP002",
       phoneNo: partnerClient?.phone ?? "",
     });
   }
@@ -159,7 +163,7 @@ export class SubscriptionComponent implements OnInit {
         chassisNo: ["", Validators.required],
       }),
       driverInfoForms: this.fb.group({
-        uploadDrivingLicence: [""],
+        uploadDrivingLicence: ["", Validators.required],
         drivingLicenceNo: ["", Validators.required],
         drivingLicenceCategory: ["", Validators.required],
         isUsualdriver: [true, Validators.required],
@@ -217,7 +221,7 @@ export class SubscriptionComponent implements OnInit {
 
         reeciptid: [""],
         paymentDate: [new Date(), Validators.required],
-        paymentmethod: ["MP001", Validators.required],
+        paymentmethod: ["MP002", Validators.required],
         phoneNo: [
           "",
           [
