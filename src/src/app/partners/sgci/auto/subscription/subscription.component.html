@@ -1,6 +1,7 @@
 <div class="auto-subscription mt-5 container-lg container-fluid">
   <form class="form-container" id="regForm" [formGroup]="autoSubscriptionForms">
     <mat-horizontal-stepper
+      linear
       #stepper
       class="form-stepper-container"
       orientation="horizontal">
@@ -34,8 +35,8 @@
       </mat-step>
 
       <mat-step
-        formGroupName="vehicleInfoForms"
-        [stepControl]="autoSubscriptionForms.get('vehicleInfoForms')!"
+        formGroupName="driverInfoForms"
+        [stepControl]="autoSubscriptionForms.get('driverInfoForms')!"
         label="{{ 'Etape 3/6' | translate }}">
         <div class="step-children-driver mt-2">
           <app-driver-information
