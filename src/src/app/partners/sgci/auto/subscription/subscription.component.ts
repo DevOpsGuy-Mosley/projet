@@ -66,9 +66,11 @@ export class SubscriptionComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.quoteId = this.route.snapshot.paramMap.get("quoteId") ?? "7363";
-    console.log("quoteId", this.quoteId);
-    this.viewAutoQuote();
+    this.quoteId = this.route.snapshot.paramMap.get("quoteId");
+    if (this.quoteId) {
+      this.viewAutoQuoteRep.quoteid = this.quoteId;
+      this.viewAutoQuote();
+    }
   }
 
   stepperIndexChange(event: number) {
@@ -163,7 +165,7 @@ export class SubscriptionComponent implements OnInit {
         chassisNo: ["", Validators.required],
       }),
       driverInfoForms: this.fb.group({
-        uploadDrivingLicence: ["", Validators.required],
+        uploadDrivingLicence: [""],
         drivingLicenceNo: ["", Validators.required],
         drivingLicenceCategory: ["", Validators.required],
         isUsualdriver: [true, Validators.required],
@@ -171,7 +173,7 @@ export class SubscriptionComponent implements OnInit {
         city: [""],
         dateObtained: ["", Validators.required],
         obtainedPlace: ["", Validators.required],
-        uploadIdentityCard: [""],
+        uploadIdentityCard: ["", Validators.required],
         drivingTitle: [""],
         firstname: [""],
         lastname: [""],

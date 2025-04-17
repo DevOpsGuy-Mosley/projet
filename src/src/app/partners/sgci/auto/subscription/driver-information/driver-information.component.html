@@ -234,7 +234,7 @@
 
       <div
         class="col-sm-12 col-md-6 col-lg-4 d-flex mt-5 uploadfile-container flex-column form-group">
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" formGroupName="driverInfoForms">
           <mat-label></mat-label>
           <mat-toolbar>
             <input
@@ -249,6 +249,7 @@
             type="file"
             accept=".jng, .jpeg, .jpg, .pdf"
             #uploadControl
+            formControlName="uploadIdentityCard"
             class="fileControlInput"
             (change)="inpfileGreycard($event)" />
         </mat-form-field>

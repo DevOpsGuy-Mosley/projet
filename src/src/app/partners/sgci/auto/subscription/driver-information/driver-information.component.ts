@@ -50,8 +50,8 @@ export class DriverInformationComponent {
 
   usualdriver = true;
   maxDate = new Date();
-  drivingLicenceName = "scan_permit_field_label";
-  filename = "upld_gry_crd";
+  drivingLicenceName = "Cliquez ici";
+  filename = "Cliquez ici";
   tempfiles: Files;
 
   constructor(
