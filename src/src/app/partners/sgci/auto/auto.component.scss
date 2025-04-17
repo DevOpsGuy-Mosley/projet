@@ -5,6 +5,26 @@
       .card-content {
         .title {
           font-family: "AllianzNeo-SemiBold", sans-serif;
+          font-size: 24px;
+          letter-spacing: 0;
+          font-weight: 700;
+          width: 100%;
+        }
+        .subtitle {
+          width: 356;
+          height: 48;
+          padding-top: 12px;
+          padding-right: 16px;
+          padding-bottom: 12px;
+          padding-left: 16px;
+          gap: 8px;
+
+          font-size: 16px;
+          line-height: 130%;
+          letter-spacing: -1%;
+          font-weight: 400;
+          color: #545558;
+          font-family: "AllianzNeo-Light", sans-serif;
         }
         .btn-group {
           button {
