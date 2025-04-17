@@ -1,4 +1,17 @@
 .driver-information-forms {
+  .driver-information-forms-group {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    .uploadfile-container {
+      .uploadfile-content {
+        .mat-toolbar {
+          font-family: "AllianzNeo-Light", sans-serif !important;
+          font-weight: 700;
+        }
+      }
+    }
+  }
   .row {
     .question {
       .mat-chip-set-container {
