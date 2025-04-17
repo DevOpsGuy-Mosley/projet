@@ -37,12 +37,7 @@
         formGroupName="vehicleInfoForms"
         [stepControl]="autoSubscriptionForms.get('vehicleInfoForms')!"
         label="{{ 'Etape 3/6' | translate }}">
-        <div class="step-children mt-2">
-          <div class="p-2 flex-grow-1 mb-4 header">
-            <h5 class="header-title text-center">
-              {{ "driver_information" | translate }}
-            </h5>
-          </div>
+        <div class="step-children-driver mt-2">
           <app-driver-information
             (handleUpdateSummaryForms)="handleUpdateSummaryForms()"
             [autoSubscriptionForms]="autoSubscriptionForms">
