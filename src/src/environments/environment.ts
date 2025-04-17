@@ -9,8 +9,8 @@ export const environment = {
   serverUrl: "https://dev-agportal-cqb2hebpfydsdcdf.z01.azurefd.net/",
   // serverDiapazonUrl:
   //   "https://dev-backendmobile-hteqbxdxe7bybvd7.z01.azurefd.net/",
-  // serverDiapazonUrl: "http://localhost:8055/",//image backend Melesse
-  serverDiapazonUrl: "http://localhost:8085/", //image backend romaric
+  serverDiapazonUrl: "http://localhost:8055/", //image backend Melesse
+  // serverDiapazonUrl: "http://localhost:8085/", //image backend romaric
   // serverUrl: "http://localhost:8080/",
   sycapayUrl: "https://dev.sycapay.net/api/",
   devChapChapPaymentAmount: env.DEV_CHAP_CHAP_PAYMENT_AMOUNT,
