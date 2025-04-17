@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.40.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.39.0...v1.40.0) (2025-04-17)
+
+
+### Features
+
+* **sgci-auto:** auto make service implementation ([485d2f5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/485d2f57f2fd7f725ef667d0a0cd8d4b02cf53e0))
+
 ## [1.39.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.37.0...v1.39.0) (2025-04-17)
 
 
