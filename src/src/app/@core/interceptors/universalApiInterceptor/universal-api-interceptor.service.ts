@@ -13,6 +13,7 @@ import { AuthService } from "&app/@core/auth/Service/auth.service";
 import { Router } from "@angular/router";
 import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { LocalStorageService } from "&app/@core/services/localStorageService/local-storage.service";
+import { SgciAuthService } from "&app/partners/sgci/services/sgci-auth/sgci-auth.service";
 
 @Injectable({
   providedIn: "root",
@@ -20,12 +21,14 @@ import { LocalStorageService } from "&app/@core/services/localStorageService/loc
 export class UniversalApiInterceptorService implements HttpInterceptor {
   isAuthenticated = false;
   partnerAccessToken: string;
+  isIncludePartnerApi = false;
   constructor(
     public loaderSrvice: BasicLoaderService,
     private authService: AuthService,
     private router: Router,
     private commonToasterService: CommonToasterService,
     private localStorageService: LocalStorageService,
+    private sgciAuthService: SgciAuthService,
   ) {}
 
   intercept(
@@ -51,6 +54,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     const isSaveBeforePaymentLife = req.url.includes("SaveBeforePaymentLife");
     const isIncludespartner_sgci = req.url.includes("partner");
     const isIncludesOcrData = req.url.includes("OcrData");
+    this.isIncludePartnerApi = isIncludespartner_sgci || isIncludesOcrData;
     if (
       this.isAuthenticated &&
       (isSaveBeforePaymentNonLifeApa ||
@@ -154,7 +158,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       type: "warning",
     });
     if (isIncludespartner_sgci) {
-      this.router.navigate(["/Partners/SGCI/Auto"]);
+      this.sgciAuthService.logout();
     } else {
       this.authService.logout();
     }
@@ -173,7 +177,11 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     if (error.status === 401) {
       this.handle401(error);
     } else if (error.status === 500) {
-      this.handle500(error);
+      if (this.isIncludePartnerApi) {
+        this.sgciAuthService.logout();
+      } else {
+        this.handle500(error);
+      }
     }
   }
 }
