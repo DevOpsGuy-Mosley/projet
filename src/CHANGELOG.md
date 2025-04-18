@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.42.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.41.5...v1.42.0) (2025-04-18)
+
+
+### Features
+
+* **sgci-auth:** sgci auth implementation ([b9bf611](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b9bf6115dab625e70612b5e82ac5c6652f066aff))
+
 ### [1.41.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.41.4...v1.41.5) (2025-04-18)
 
 ### [1.41.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.41.3...v1.41.4) (2025-04-17)
