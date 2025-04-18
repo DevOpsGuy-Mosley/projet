@@ -32,8 +32,11 @@ export class AutoComponent implements OnInit {
   }
 
   getQueryParams() {
-    this.token = this.route.snapshot?.paramMap.get("token");
-    if (this.token === null) {
+    this.route.queryParams.subscribe((params) => {
+      this.token = params["token"];
+    });
+
+    if (!this.token) {
       this.generateToken();
     } else {
       this.localStorageService.setLocalStorage(
