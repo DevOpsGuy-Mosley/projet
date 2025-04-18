@@ -346,6 +346,8 @@ export interface GetVechDetailsParam {
 
 export interface VechDetails {
   vehicleDtls: Vehicle[];
+  autoMotor?: Vehicle[];
+  autoMotorCycle?: Vehicle[];
   apistatus: boolean;
   apiErrorDtls: Errors;
 }

@@ -314,6 +314,7 @@ export interface SaveAutoQuoteCalcValuesResp {
   apiStatus: boolean;
   apiErrorDtls: Errors;
   quoteAutoKey?: number;
+  custumerID?: number;
 }
 
 export interface SaveMotorQutationReq {
