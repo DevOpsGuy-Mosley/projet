@@ -1,7 +1,6 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { CustomerInfos } from "&app/@shares";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-// import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import {
   AssistanceMotor,
   AsstandEqSelected,
@@ -32,10 +31,10 @@ import {
   WarrantyMotor,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { NonlifeQuoteCalcAutoService } from "&app/agent-modules/services/nonlife-quote-calc-auto.service";
-// import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { SaveQoutAuto } from "&app/agent-modules/services/save-quote-builder.service";
 import { SaveQuoteDTO } from "&app/partners/sgci/modules/auto.modules";
 import { AutoService } from "&app/partners/sgci/services/auto/auto.service";
+import { SgciAuthService } from "&app/partners/sgci/services/sgci-auth/sgci-auth.service";
 import { CommonModule, DatePipe } from "@angular/common";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -560,62 +559,69 @@ export class SaveQuoteViewsComponent {
 
   constructor(
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
-    // private customerShareService: CustomerShareService,
-    // private quoteServiceService: QuoteServiceService,
     private autoService: AutoService,
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
-    // private _dialogService: DialogService,
     private datepipe: DatePipe,
     private router: Router,
+    private sgciAuthService: SgciAuthService,
   ) {}
 
-  onView(isAutoCalculate: boolean) {
+  onView(isAutoCalculate: boolean): void {
     this.isAutoCalculate = isAutoCalculate;
-    if (isAutoCalculate) {
-      this.newAutoQuotationResp = this.QuoteCalcAutoService.getAutoQuoteCalc;
-
-      this.newAssistanceFormulas = this.newAutoQuotationResp?.offer?.formules;
-
-      const firstAssistanceFormula = this.newAssistanceFormulas[0].formula;
-
-      this.currentAssistanceFormulas =
-        this.handleCurrenteAssistanceFormulasFound(firstAssistanceFormula);
-
-      this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
-
-      this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
-      this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
-    } else {
-      this.motorcyclequotation =
-        this.QuoteCalcAutoService.getMotorCycleQuoteCalc();
-      this.TotalValuseSlected = this.QuoteCalcAutoService.setmotorcycleGranties(
-        this.motorcyclequotation,
-      );
-      this.totalAmount =
-        this.QuoteCalcAutoService?.motorcyclequotation?.premiumTotalPayer;
-      this.currentPremiumTotalPayer =
-        this.QuoteCalcAutoService?.motorcyclequotation?.premiumTotalPayer;
-
-      this.garantie2roues = this.motorcyclequotation.garantie2roues;
-    }
     this.currentAddedAcessoryAmount = 0;
+
+    if (isAutoCalculate) {
+      this.handleAutoQuotation();
+    } else {
+      this.handleMotorcycleQuotation();
+    }
+  }
+
+  private handleAutoQuotation(): void {
+    this.newAutoQuotationResp = this.QuoteCalcAutoService?.getAutoQuoteCalc;
+    this.newAssistanceFormulas = this.newAutoQuotationResp?.offer?.formules;
+
+    const firstFormula = this.newAssistanceFormulas?.[0]?.formula;
+    this.currentAssistanceFormulas =
+      this.handleCurrenteAssistanceFormulasFound(firstFormula);
+
+    const currentFormulas = this.currentAssistanceFormulas;
+
+    this.newGarantiesAuto = currentFormulas?.garanties;
+    this.totalAmount = currentFormulas?.premiumTotalPayer;
+    this.newTypesAssistance = currentFormulas?.assistance;
+  }
+
+  private handleMotorcycleQuotation(): void {
+    this.motorcyclequotation =
+      this.QuoteCalcAutoService.getMotorCycleQuoteCalc();
+
+    this.TotalValuseSlected = this.QuoteCalcAutoService.setmotorcycleGranties(
+      this.motorcyclequotation,
+    );
+
+    const motoQuote = this.QuoteCalcAutoService?.motorcyclequotation;
+
+    this.totalAmount = motoQuote?.premiumTotalPayer;
+    this.currentPremiumTotalPayer = motoQuote?.premiumTotalPayer;
+    this.garantie2roues = this.motorcyclequotation?.garantie2roues;
   }
 
   onFormularchecked(event: { value: string }) {
     const formulaChecked = event.value;
     this.currentAssistanceFormulas =
       this.handleCurrenteAssistanceFormulasFound(formulaChecked);
-    this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
-    this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
-    this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
+    this.totalAmount = this.currentAssistanceFormulas?.premiumTotalPayer;
+    this.newGarantiesAuto = this.currentAssistanceFormulas?.garanties;
+    this.newTypesAssistance = this.currentAssistanceFormulas?.assistance;
   }
 
   handleCurrenteAssistanceFormulasFound(currentFormula: string) {
     this.formulasRadioButtonSelectedValue = currentFormula;
 
-    return this.newAssistanceFormulas.find(
-      (value) => value.formula === currentFormula,
+    return this.newAssistanceFormulas?.find(
+      (value) => value?.formula === currentFormula,
     );
   }
 
@@ -898,13 +904,15 @@ export class SaveQuoteViewsComponent {
   }
 
   private getPartnerClientInfo() {
+    const partnerCustomerProfile =
+      this.sgciAuthService.getPartnerCustomerProfile();
     return {
-      email: "Pkouadio@box.africa",
-      firstname: "Yao",
-      lastname: "Eric",
-      phone: "0556890013",
-      address: "BP_1234 Abidjan",
-      birthdate: "1988-01-01",
+      email: partnerCustomerProfile.emailclient,
+      firstname: partnerCustomerProfile.nameclient,
+      lastname: partnerCustomerProfile.nameclient,
+      phone: partnerCustomerProfile.phoneclient,
+      address: "",
+      birthdate: "",
     };
   }
 
@@ -987,30 +995,18 @@ export class SaveQuoteViewsComponent {
       next: (data: SaveAutoQuoteCalcValuesResp) => {
         this.saveAutoQuoteCalcValuesResp = data;
         this.basicLoaderService.handleBundleLoading(false);
-
-        this.router.navigate([
-          `/Partners/SGCI/Auto/Subscription/${data.quoteAutoKey}`,
-        ]);
-        // }
+        this.router.navigate(
+          [`/Partners/SGCI/Auto/Subscription/${data.quoteAutoKey}`],
+          {
+            state: { customerId: data.custumerID },
+          },
+        );
       },
       error: () => {
         this.onQuotationError();
       },
     });
   }
-
-  // private onQuotationSuccess() {
-  //   this.isSubmitedLoading = false;
-  //   this.customerShareService.setCustomer({
-  //     emailID: "",
-  //     firstName: "",
-  //     lastName: "",
-  //     phoneNumber: "",
-  //     dateofBirth: "",
-  //   });
-  //   this.quoteServiceService.newSimulationEmail = undefined;
-  //   this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
-  // }
 
   private onQuotationError() {
     this.isSubmitedLoading = false;
