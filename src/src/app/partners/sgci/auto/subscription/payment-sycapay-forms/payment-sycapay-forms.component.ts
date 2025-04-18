@@ -23,7 +23,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
@@ -52,6 +52,8 @@ export class PaymentSycapayFormsComponent {
   isSubmitedLoading = false;
 
   minDate = new Date();
+  customerId: number;
+  quoteId: string;
 
   paymentmethods = [{ value: "MP002", label: "VISA", type: 2 }];
 
@@ -60,9 +62,14 @@ export class PaymentSycapayFormsComponent {
     private datepipe: DatePipe,
     private autoService: AutoService,
     private basicLoaderService: BasicLoaderService,
+    private route: ActivatedRoute,
 
     private router: Router,
-  ) {}
+  ) {
+    const navigation = this.router.getCurrentNavigation();
+    this.customerId = navigation?.extras?.state?.["customerId"];
+    this.quoteId = this.route.snapshot.paramMap.get("quoteId");
+  }
 
   get phoneNoFormControlErrors() {
     const field = this.autoSubscriptionForms
@@ -139,11 +146,11 @@ export class PaymentSycapayFormsComponent {
     );
 
     return {
-      CutomerId: 24293,
+      CutomerId: this.customerId,
       ProductCode: 0,
       PhoneNumberForPayment: paymentBySycapayForms.phoneNo,
       TotalpaymentAmount: paymentBySycapayForms.totamt,
-      QuoteID: 7363,
+      QuoteID: Number(this.quoteId),
       DocandSign: buypolicyDocuments,
       InputMotorSubscriptionV3Obj: inputMotorSubscriptionV3,
     };

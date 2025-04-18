@@ -7,7 +7,14 @@ import {
 } from "&app/@shares/models/ocr.model";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CommonModule } from "@angular/common";
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from "@angular/core";
 import { FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatChipsModule } from "@angular/material/chips";
@@ -47,6 +54,11 @@ import { TranslateModule } from "@ngx-translate/core";
 export class DriverInformationComponent {
   @Input() autoSubscriptionForms: FormGroup;
   @Output() handleUpdateSummaryForms = new EventEmitter<boolean>();
+
+  showCameraPreview = false;
+  @ViewChild("videoEl") videoEl!: ElementRef<HTMLVideoElement>;
+
+  showQrScanner = false;
 
   usualdriver = true;
   maxDate = new Date();
@@ -168,6 +180,20 @@ export class DriverInformationComponent {
     this.autoSubscriptionForms?.get("driverInfoForms")?.patchValue({
       isUsualdriver: this.usualdriver,
     });
+  }
+
+  startQrScanner() {
+    this.showQrScanner = true;
+  }
+
+  handleQrResult(result: string) {
+    this.showQrScanner = false;
+
+    // Example format: "Name: John Doe;ID:123456;DOB:1990-01-01"
+    const data = Object.fromEntries(
+      result.split(";").map((part) => part.split(":").map((v) => v.trim())),
+    );
+    console.log(data);
   }
 
   async handleDownloadIDCard(event: Event) {

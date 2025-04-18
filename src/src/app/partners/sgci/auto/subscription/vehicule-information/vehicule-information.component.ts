@@ -64,17 +64,15 @@ export class VehiculeInformationComponent implements OnInit {
       .autoMakeList(this.getVechDetailsParam)
       .subscribe(async (data: VechDetails) => {
         this.vechDetails = data;
-        if (this.vechDetails.apistatus) {
-          this.vehicleDtls = this.vechDetails.vehicleDtls;
-          this.handleAutocompletion(this.vehicleDtls);
-        }
+        this.vehicleDtls = this.vechDetails.autoMotor;
+        this.handleAutocompletion(this.vehicleDtls);
       });
   }
 
   handleAutocompletion(vehiculeDetails: Vehicle[]) {
     const makeAbstractControl = this.autoSubscriptionForms
       ?.get("vehicleInfoForms")
-      ?.get("ddnMake");
+      ?.get("make");
 
     this.filteredOptions = handleAutocompletionFilteredOptions(
       makeAbstractControl,

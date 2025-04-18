@@ -23,7 +23,7 @@ import { PaymentSycapayFormsComponent } from "./payment-sycapay-forms/payment-sy
 import { AutoService } from "../../services/auto/auto.service";
 import { Subject, take, takeUntil } from "rxjs";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 
 @Component({
   selector: "app-subscription",
@@ -50,10 +50,11 @@ export class SubscriptionComponent implements OnInit {
 
   private unsubscribe: Subject<unknown> = new Subject<unknown>();
   quoteId: string;
+  customerId: string;
   viewAutoQuoteResp: SGCIAutoQuote;
   viewAutoQuoteRep: SGCIViewAutoQuoteRep = {
-    quoteid: "7363",
-    customerid: "111",
+    quoteid: "",
+    customerid: "",
   };
   constructor(
     private fb: FormBuilder,
@@ -61,14 +62,24 @@ export class SubscriptionComponent implements OnInit {
     private autoService: AutoService,
     private basicLoaderService: BasicLoaderService,
     private route: ActivatedRoute,
+    private router: Router,
   ) {
     this.handleQuoteAutoForms();
+    const navigation = this.router.getCurrentNavigation();
+    this.customerId = navigation?.extras?.state?.["customerId"];
   }
 
   ngOnInit(): void {
+    this.getQueryParams();
+  }
+
+  getQueryParams() {
     this.quoteId = this.route.snapshot.paramMap.get("quoteId");
+
     if (this.quoteId) {
       this.viewAutoQuoteRep.quoteid = this.quoteId;
+
+      this.viewAutoQuoteRep.customerid = this.customerId;
       this.viewAutoQuote();
     }
   }

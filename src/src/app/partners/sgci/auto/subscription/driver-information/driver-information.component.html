@@ -19,17 +19,22 @@
             value="{{ drivingLicenceName | translate }}"
             readonly
             name="File"
+            accept=".jng, .jpeg, .jpg, .pdf"
+            capture="environment"
             multiple />
         </mat-toolbar>
         <input
           type="file"
           accept=".jng, .jpeg, .jpg, .pdf"
+          capture="environment"
           #uploadControl
           class="fileControlInput"
           formControlName="uploadDrivingLicence"
           (change)="handleDownloadIDCard($event)" />
       </mat-form-field>
     </div>
+
+    <video #videoEl *ngIf="showCameraPreview" autoplay></video>
   </div>
 
   <div class="driver-information-forms-group">
@@ -234,7 +239,7 @@
 
       <div
         class="col-sm-12 col-md-6 col-lg-4 d-flex mt-5 uploadfile-container flex-column form-group">
-        <mat-form-field appearance="outline" formGroupName="driverInfoForms">
+        <mat-form-field appearance="outline">
           <mat-label></mat-label>
           <mat-toolbar>
             <input
@@ -249,7 +254,6 @@
             type="file"
             accept=".jng, .jpeg, .jpg, .pdf"
             #uploadControl
-            formControlName="uploadIdentityCard"
             class="fileControlInput"
             (change)="inpfileGreycard($event)" />
         </mat-form-field>
