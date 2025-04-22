@@ -36,7 +36,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     next: HttpHandler,
   ): Observable<HttpEvent<unknown>> {
     const token = localStorage.getItem("TOKEN");
-    this.partnerAccessToken =
+    const partnerToken =
       this.localStorageService.getLocalStorage("partnerAccessToken");
     this.loaderSrvice.handleRequestLoading(true);
 
@@ -44,74 +44,60 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
       this.isAuthenticated = isLogin;
     });
 
-    const isSaveBeforePaymentNonLifeApa = req.url.includes(
+    const { url } = req;
+
+    const isSaveBeforePayment = [
       "SaveBeforePaymentNonLifeApa",
-    );
-
-    const isSaveBeforePaymentNonLifeMotors = req.url.includes(
       "SaveBeforePaymentNonLifeMotors",
-    );
-    const isSaveBeforePaymentLife = req.url.includes("SaveBeforePaymentLife");
-    const isIncludespartner_sgci = req.url.includes("partner");
-    const isIncludesOcrData = req.url.includes("OcrData");
-    this.isIncludePartnerApi = isIncludespartner_sgci || isIncludesOcrData;
-    if (
-      this.isAuthenticated &&
-      (isSaveBeforePaymentNonLifeApa ||
-        isSaveBeforePaymentNonLifeMotors ||
-        isSaveBeforePaymentLife)
-    ) {
-      req = req.clone({
-        setHeaders: {
-          "Content-Type": "application/json",
-          Accept: "application/json,image/jpeg, image/png,*/*",
-          Authorization: `Bearer ${token}`,
-          "Access-Control-Allow-Origin": "*",
-        },
-      });
+      "SaveBeforePaymentLife",
+    ].some((keyword) => url.includes(keyword));
 
-      return next.handle(req).pipe((s) => this.handleErrors(s));
-    } else if (isIncludespartner_sgci || isIncludesOcrData) {
-      if (this.partnerAccessToken) {
-        req = req.clone({
-          setHeaders: {
-            "Content-Type": "application/json",
-            Accept: "application/json,image/jpeg, image/png, image/pdf,*/*",
-            Authorization: `Bearer ${this.partnerAccessToken}`,
-            "Access-Control-Allow-Origin": "*",
-          },
-        });
-      } else {
-        req = req.clone({
-          setHeaders: {
-            "Content-Type": "application/json",
-            Accept: "application/json,image/jpeg, image/png,*/*",
-            "Access-Control-Allow-Origin": "*",
-          },
-        });
-      }
-      return next
-        .handle(req)
-        .pipe((s) =>
-          this.handleErrors(s, isIncludespartner_sgci || isIncludesOcrData),
-        );
-    } else if (this.isAuthenticated) {
-      req = req.clone({
-        setHeaders: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-          "Access-Control-Allow-Origin": "*",
-        },
-      });
+    const isPartnerSGCI = url.includes("partner-sgci");
+    const isOcrData = url.includes("OcrData");
+    const isPartner = url.includes("partner");
+    const isUrlIncludeIs = url.includes("IS");
+    this.isIncludePartnerApi =
+      isPartnerSGCI || isOcrData || isPartner || isUrlIncludeIs;
 
+    // Helper to build headers
+    const buildHeaders = (
+      authToken?: string,
+      accept = "application/json,image/jpeg,image/png,*/*",
+    ) => ({
+      "Content-Type": "application/json",
+      Accept: accept,
+      ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+      "Access-Control-Allow-Origin": "*",
+    });
+
+    // Case 1: Authenticated SaveBeforePayment
+    if (this.isAuthenticated && isSaveBeforePayment) {
+      req = req.clone({ setHeaders: buildHeaders(token) });
       return next.handle(req).pipe((s) => this.handleErrors(s));
-    } else {
-      return next.handle(req).pipe(
-        finalize(() => {
-          this.loaderSrvice.handleRequestLoading(false);
-        }),
-      );
     }
+
+    // Case 2: Partner endpoints (SGCI/OCR)
+    if (isPartnerSGCI || isOcrData) {
+      const headers = buildHeaders(
+        partnerToken,
+        "application/json,image/jpeg,image/png,image/pdf,*/*",
+      );
+      req = req.clone({ setHeaders: headers });
+      return next.handle(req).pipe((s) => this.handleErrors(s, true));
+    }
+
+    // Case 3: Generic authenticated request
+    if (this.isAuthenticated) {
+      req = req.clone({ setHeaders: buildHeaders(token) });
+      return next.handle(req).pipe((s) => this.handleErrors(s));
+    }
+
+    // Case 4: All other requests
+    return next.handle(req).pipe(
+      finalize(() => {
+        this.loaderSrvice.handleRequestLoading(false);
+      }),
+    );
   }
 
   handleErrors(
