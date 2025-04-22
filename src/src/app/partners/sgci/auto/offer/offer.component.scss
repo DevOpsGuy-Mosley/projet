@@ -68,7 +68,14 @@
                 font-family: "AllianzNeo-Light", sans-serif;
               }
             }
+
+            @media (max-width: 400px) {
+              width: 20em !important;
+            }
           }
+        }
+        .accordion {
+          width: 22.25em;
         }
       }
       .insurance-sgci-auto-action {
@@ -88,6 +95,9 @@
               letter-spacing: 0%;
               text-align: center;
             }
+          }
+          @media (max-width: 400px) {
+            width: 20em !important;
           }
         }
       }

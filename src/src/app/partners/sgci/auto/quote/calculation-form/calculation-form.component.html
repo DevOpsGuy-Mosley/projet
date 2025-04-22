@@ -1,4 +1,4 @@
-<div style="margin-top: 15px" class="auto-calculation-form-container">
+<div style="margin-top: 15px" class="auto-calculation-form-container mb-5">
   <div class="row m-0 flex-fill my-5 mat-radio-group-container">
     <mat-radio-group
       (change)="onChange($event)"
@@ -15,34 +15,44 @@
   <form
     id="quote-auto-forms"
     [formGroup]="quoteAutoForms"
-    class="auto-calculation-form-group-container g-4">
-    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-      <mat-label class="label">{{ "vtc_auto" | translate }}</mat-label>
-      <mat-form-field
-        appearance="outline"
-        id="vtc-auto"
-        formGroupName="autoSubscriptionForms">
-        <mat-select
-          class="list_style"
-          matNativeControl
-          id="vtcAuto"
-          #vtcAuto
-          placeholder="{{ 'select_field_placeholder' | translate }}"
-          (ngModelChange)="onVtcAutoChange(vtcAuto.value)"
-          formControlName="vtcAuto">
-          <mat-option class="list_style" value="OUI">{{
-            "yes" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="NON">{{
-            "no" | translate
-          }}</mat-option>
-        </mat-select>
-        <mat-error *ngIf="vtcAutoErrors">
-          {{ vtcAutoErrors | translate }}
-        </mat-error>
-      </mat-form-field>
+    class="row auto-calculation-form-group-container form-group-container g-4">
+    <div class="d-flex justify-content-center vehicul-form-field">
+      <div class="vtc-block form-group">
+        <div class="row">
+          <mat-label class="label col-sm-12 col-md-12 col-lg-12">{{
+            "vtc_auto" | translate
+          }}</mat-label>
+          <mat-form-field
+            class="col-sm-12 col-md-12 col-lg-12"
+            appearance="outline"
+            id="vtc-auto"
+            formGroupName="autoSubscriptionForms">
+            <mat-select
+              class="list_style"
+              matNativeControl
+              id="vtcAuto"
+              #vtcAuto
+              placeholder="{{ 'select_field_placeholder' | translate }}"
+              (ngModelChange)="onVtcAutoChange(vtcAuto.value)"
+              formControlName="vtcAuto">
+              <mat-option class="list_style" value="OUI">{{
+                "yes" | translate
+              }}</mat-option>
+              <mat-option class="list_style" value="NON">{{
+                "no" | translate
+              }}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="vtcAutoErrors">
+              {{ vtcAutoErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
     </div>
-    <div class="row m-0 flex-fill vehicul-form-field g-4" *ngIf="!isVtcAuto">
+
+    <div
+      class="row m-0 flex-fill vehicul-form-field form-group g-4"
+      *ngIf="!isVtcAuto">
       <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
         <mat-label class="label">{{ "ownership" | translate }}</mat-label>
         <mat-form-field
@@ -271,7 +281,7 @@
       }
     </div>
     @if (!isVtcAuto) {
-      <div class="row m-0 flex-fill personal-form-field my-5 g-4">
+      <div class="row m-0 flex-fill personal-form-field form-group my-5 g-4">
         @if (quotationselection === "1") {
           <div
             class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
@@ -436,7 +446,9 @@
       </div>
     }
 
-    <div class="row m-0 flex-fill date-form-field g-4" *ngIf="!isVtcAuto">
+    <div
+      class="row m-0 flex-fill date-form-field form-group g-4"
+      *ngIf="!isVtcAuto">
       @if (quotationselection === "1") {
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
           <mat-label class="label">{{ "first_use" | translate }}</mat-label>
@@ -517,7 +529,8 @@
     </div>
 
     @if (isVtcAuto) {
-      <div class="row m-0 flex-fill justify-content-end gap-4">
+      <div
+        class="row m-0 flex-fill justify-content-end button-group gap-4 mb-5">
         <button
           mat-flat-button
           color="primary"
@@ -527,7 +540,7 @@
         </button>
       </div>
     } @else {
-      <div class="row m-0 flex-fill justify-content-end mt-5 gap-4">
+      <div class="row m-0 flex-fill justify-content-end my-5 gap-4">
         <button
           mat-flat-button
           [disabled]="

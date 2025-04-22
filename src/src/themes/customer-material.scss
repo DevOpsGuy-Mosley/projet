@@ -362,3 +362,18 @@ input::-webkit-inner-spin-button {
     color: #0075c9;
   }
 }
+
+.form-group-container {
+  .mat-horizontal-content-container {
+    @media (max-width: 600px) {
+      padding: 0 !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .form-group,
+    .button-group {
+      padding: 5px !important;
+    }
+  }
+}

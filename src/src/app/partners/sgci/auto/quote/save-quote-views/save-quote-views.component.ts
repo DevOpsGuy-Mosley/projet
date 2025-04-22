@@ -998,7 +998,7 @@ export class SaveQuoteViewsComponent {
         this.router.navigate(
           [`/Partners/SGCI/Auto/Subscription/${data.quoteAutoKey}`],
           {
-            state: { customerId: data.custumerID },
+            queryParams: { customerId: data.custumerID },
           },
         );
       },
