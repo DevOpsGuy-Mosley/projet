@@ -1,36 +1,136 @@
 .auto-calculation-form-container {
   .mat-radio-group-container {
-    background-color: #ffffff;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 35px;
+    display: flex;
+    width: 358px;
+    padding: 16px 16px 23px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
     font-family: "AllianzNeo-Light", sans-serif;
   }
 
-  .auto-calculation-form-group-container {
+  .form-group-container {
     .personal-form-field,
     .date-form-field,
     .vehicul-form-field {
-      background-color: #ffffff;
       border-radius: 8px;
       padding: 5px;
       padding-left: 20px;
       padding-right: 20px;
-      margin-bottom: 35px;
       font-family: "AllianzNeo-Light", sans-serif;
       .vtc-block {
         padding: 5px;
         padding-left: 20px;
         padding-right: 20px;
       }
-      @media (max-width: 600px) {
-        padding: 20px !important;
+
+      .uploadfile-container {
+        min-width: 27em;
+
+        @media (max-width: 390px) {
+          min-width: 24em !important;
+        }
+      }
+    }
+    .vehicul-infos-form-group,
+    .client-infos-form-group,
+    .specifications-form-group {
+      background-color: #ffffff;
+      .row {
+        .question {
+          .mat-chip-set-container {
+            .mat-chip-set-content {
+              .isCompanyOwned,
+              .isNocompanyOwned,
+              .isFuelEnergie,
+              .isNohasGPSProtection,
+              .hasGPSProtection,
+              .isPolicy,
+              .isNoPolicy,
+              .isGenderMale,
+              .isGenderFemale,
+              .isNoFuelEnergie,
+              .hasNoAccdnt,
+              .hasAccdnt {
+                border: solid 1px #0075c9;
+              }
+
+              display: flex;
+              width: 27.125em;
+              height: 50px;
+              justify-content: center;
+              align-items: center;
+              gap: 12px;
+              flex-shrink: 0;
+
+              @media (max-width: 767px) {
+                width: 40.125em;
+              }
+
+              @media (max-width: 385px) {
+                width: 27.125em !important;
+              }
+            }
+          }
+        }
+        .form-group {
+          .label {
+            color: #333;
+            font-family: "Roboto", sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+          }
+          .mat-form-field {
+            .mat-error {
+              @media (max-width: 992px) {
+                font-size: 0.8em !important;
+                line-height: normal !important;
+              }
+            }
+          }
+          .section {
+            .mat-slide-toggle {
+              color: #333;
+              font-family: "Roboto", sans-serif;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+            }
+          }
+        }
+      }
+
+      .header-title {
+        font-family: "Roboto", sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
       }
     }
   }
-  .row {
+  .button-group {
+    width: 100%;
     button {
-      border-radius: 10px;
+      border-radius: 8px;
+      border: 0px solid #e5e7eb;
+      color: #ffffff;
+      background: var(--Primary-Sanlam-Blue, #0075c9);
+    }
+    .btndisabled {
+      background: var(--Primary-Sanlam-Blue, #c1d0db);
+    }
+
+    @media (max-width: 600px) {
+      display: flex;
+      justify-content: center !important;
+
+      button {
+        width: 80%;
+      }
     }
   }
 }

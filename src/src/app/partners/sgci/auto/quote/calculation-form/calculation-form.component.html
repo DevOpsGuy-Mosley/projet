@@ -1,111 +1,174 @@
 <div style="margin-top: 15px" class="auto-calculation-form-container mb-5">
-  <div class="row m-0 flex-fill my-5 mat-radio-group-container">
-    <mat-radio-group
-      (change)="onChange($event)"
-      class="mat-radio-group gap-1 d-flex justify-content-center align-items-center">
-      <mat-radio-button
-        id="radio-option1"
-        class="radio-option"
-        value="1"
-        checked="true">
-        {{ "auto_qtn" | translate }}
-      </mat-radio-button>
-    </mat-radio-group>
-  </div>
   <form
     id="quote-auto-forms"
     [formGroup]="quoteAutoForms"
-    class="row auto-calculation-form-group-container form-group-container g-4">
+    class="row form-group-container g-4">
     <div class="d-flex justify-content-center vehicul-form-field">
       <div class="vtc-block form-group">
-        <div class="row">
-          <mat-label class="label col-sm-12 col-md-12 col-lg-12">{{
-            "vtc_auto" | translate
-          }}</mat-label>
-          <mat-form-field
-            class="col-sm-12 col-md-12 col-lg-12"
-            appearance="outline"
-            id="vtc-auto"
-            formGroupName="autoSubscriptionForms">
-            <mat-select
-              class="list_style"
-              matNativeControl
-              id="vtcAuto"
-              #vtcAuto
-              placeholder="{{ 'select_field_placeholder' | translate }}"
-              (ngModelChange)="onVtcAutoChange(vtcAuto.value)"
-              formControlName="vtcAuto">
-              <mat-option class="list_style" value="OUI">{{
-                "yes" | translate
-              }}</mat-option>
-              <mat-option class="list_style" value="NON">{{
-                "no" | translate
-              }}</mat-option>
-            </mat-select>
-            <mat-error *ngIf="vtcAutoErrors">
-              {{ vtcAutoErrors | translate }}
-            </mat-error>
-          </mat-form-field>
+        <div class="row m-0 flex-fill vehicul-form-field form-group g-4">
+          <div
+            class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column uploadfile-container form-group">
+            <mat-form-field
+              appearance="outline"
+              formGroupName="autoSubscriptionForms"
+              class="uploadfile-content">
+              <mat-toolbar class="mat-toolbar gap-3">
+                <mat-icon>camera_enhance</mat-icon>
+                <input
+                  matInput
+                  value="{{ scanVehicleRegistrationDoc | translate }}"
+                  readonly
+                  name="File"
+                  accept=".jng, .jpeg, .jpg, .pdf"
+                  capture="environment"
+                  multiple />
+              </mat-toolbar>
+              <input
+                type="file"
+                accept=".jng, .jpeg, .jpg, .pdf"
+                capture="environment"
+                #uploadControl
+                class="fileControlInput"
+                formControlName="vehicleRegistrationDoc"
+                (change)="handleDownloadVehicleRegistrationDoc($event)" />
+            </mat-form-field>
+          </div>
         </div>
       </div>
     </div>
 
-    <div
-      class="row m-0 flex-fill vehicul-form-field form-group g-4"
-      *ngIf="!isVtcAuto">
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-        <mat-label class="label">{{ "ownership" | translate }}</mat-label>
-        <mat-form-field
-          appearance="outline"
-          formGroupName="autoSubscriptionForms">
-          <mat-select
-            class="list_style"
-            placeholder="{{ 'select_field_placeholder' | translate }}"
-            matNativeControl
-            #ownership
-            formControlName="ownershipFormControl">
-            <mat-option class="list_style" value="Yes">{{
-              "yes" | translate
-            }}</mat-option>
-            <mat-option class="list_style" value="No">{{
-              "no" | translate
-            }}</mat-option>
-          </mat-select>
+    <div class="vehicul-infos-form-group">
+      <h5 class="header-title text-center pt-4">
+        {{ "vehicle_identity" | translate }}
+      </h5>
 
-          <mat-error *ngIf="ownershipFormControlErrors">
-            {{ ownershipFormControlErrors | translate }}
-          </mat-error>
-        </mat-form-field>
-      </div>
-      @if (quotationselection === "1") {
-        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label">{{ "fuel_energie" | translate }}</mat-label>
-          <mat-form-field
-            appearance="outline"
-            formGroupName="autoSubscriptionForms">
-            <mat-select
-              class="list_style"
-              matNativeControl
-              placeholder="{{ 'select_field_placeholder' | translate }}"
-              formControlName="fuelFormControl">
-              <mat-option class="list_style" value="FUEL">{{
-                "fuel_essence" | translate
-              }}</mat-option>
-              <mat-option class="list_style" value="GASOLINE">{{
-                "gas" | translate
-              }}</mat-option>
-            </mat-select>
+      <div class="row m-0 flex-fill vehicul-form-field form-group gap-3">
+        <div
+          class="col-sm-12 col-md-4 col-lg-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+          <mat-label class="label d-flex justify-content-sm-start">{{
+            "ownership" | translate
+          }}</mat-label>
 
-            <mat-error *ngIf="fuelFormControlErrors">
-              {{ fuelFormControlErrors | translate }}
-            </mat-error>
-          </mat-form-field>
+          <div class="d-flex justify-content-sm-center mat-chip-set-container">
+            <mat-chip-set
+              aria-label="Fish selection"
+              class="mat-chip-set-content">
+              <mat-chip
+                value="Yes"
+                style="width: 80px"
+                (click)="handleDriverType('Yes')"
+                class="mat-chip text-center p-5"
+                [ngClass]="{ isCompanyOwned: isCompanyOwned }"
+                >{{ "yes" | translate }}</mat-chip
+              >
+              <mat-chip
+                value="No"
+                style="width: 80px"
+                (click)="handleDriverType('No')"
+                class="mat-chip text-center p-5"
+                [ngClass]="{ isNocompanyOwned: !isCompanyOwned }">
+                {{ "no" | translate }}</mat-chip
+              >
+            </mat-chip-set>
+          </div>
         </div>
 
+        <div
+          class="col-sm-12 col-md-4 col-lg-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+          <mat-label class="label d-flex justify-content-sm-start">{{
+            "Avez-vous déjà été assuré ?" | translate
+          }}</mat-label>
+
+          <div class="d-flex justify-content-sm-center mat-chip-set-container">
+            <mat-chip-set
+              aria-label="Fish selection"
+              class="mat-chip-set-content">
+              <mat-chip
+                value="Yes"
+                (click)="onPolicyChange('Yes')"
+                class="mat-chip"
+                [ngClass]="{ isPolicy: isPolicy }"
+                >{{ "yes" | translate }}</mat-chip
+              >
+              <mat-chip
+                value="No"
+                (click)="onPolicyChange('No')"
+                class="mat-chip"
+                [ngClass]="{ isNoPolicy: !isPolicy }">
+                {{ "no" | translate }}</mat-chip
+              >
+            </mat-chip-set>
+          </div>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-4 col-lg-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+          <mat-label class="label d-flex justify-content-sm-start">{{
+            "fuel_energie" | translate
+          }}</mat-label>
+
+          <div class="d-flex justify-content-sm-center mat-chip-set-container">
+            <mat-chip-set
+              aria-label="Fish selection"
+              class="mat-chip-set-content">
+              <mat-chip
+                value="FUEL"
+                (click)="handleEnergie('FUEL')"
+                class="mat-chip"
+                [ngClass]="{ isFuelEnergie: isFuelEnergie }"
+                >{{ "fuel_essence" | translate }}</mat-chip
+              >
+              <mat-chip
+                value="GASOLINE"
+                (click)="handleEnergie('GASOLINE')"
+                class="mat-chip"
+                [ngClass]="{ isNoFuelEnergie: !isFuelEnergie }">
+                {{ "gas" | translate }}</mat-chip
+              >
+            </mat-chip-set>
+          </div>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-sm-start flex-column">
+          <mat-label class="label d-flex justify-content-sm-start">{{
+            "accdnt" | translate
+          }}</mat-label>
+
+          <div class="d-flex justify-content-sm-start mat-chip-set-container">
+            <mat-chip-set
+              aria-label="Fish selection"
+              class="mat-chip-set-content">
+              <mat-chip
+                value="YES"
+                (click)="onHasAccdntChange('YES')"
+                class="mat-chip"
+                [ngClass]="{ hasAccdnt: hasAccdnt }"
+                >{{ "yes" | translate }}</mat-chip
+              >
+              <mat-chip
+                value="NO"
+                (click)="onHasAccdntChange('NO')"
+                class="mat-chip"
+                [ngClass]="{ hasNoAccdnt: !hasAccdnt }">
+                {{ "no" | translate }}</mat-chip
+              >
+            </mat-chip-set>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="specifications-form-group form-group">
+      <h5 class="header-title text-center pt-4">
+        {{ "Caractéristiques techniques" | translate }}
+      </h5>
+      <div class="row m-0 flex-fill personal-form-field form-group">
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
           <mat-label class="label">{{ "tax" | translate }}</mat-label>
           <mat-form-field
             appearance="outline"
+            class="mat-form-field"
             formGroupName="autoSubscriptionForms">
             <mat-select
               class="list_style"
@@ -127,7 +190,7 @@
                 "12more" | translate
               }}</mat-option>
 
-              <mat-error *ngIf="taxFormControlErrors">
+              <mat-error class="mat-error" *ngIf="taxFormControlErrors">
                 {{ taxFormControlErrors | translate }}
               </mat-error>
             </mat-select>
@@ -138,6 +201,7 @@
           <mat-label class="label">{{ "no_seat" | translate }}</mat-label>
           <mat-form-field
             appearance="outline"
+            class="mat-form-field"
             formGroupName="autoSubscriptionForms">
             <mat-select
               class="list_style"
@@ -153,10 +217,73 @@
               <mat-option class="list_style" value="9">9</mat-option>
             </mat-select>
 
-            <mat-error *ngIf="noseatFormControlErrors">
+            <mat-error class="mat-error" *ngIf="noseatFormControlErrors">
               {{ noseatFormControlErrors | translate }}
             </mat-error>
           </mat-form-field>
+        </div>
+
+        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+          <mat-label class="label">{{ "first_use" | translate }}</mat-label>
+          <mat-form-field
+            appearance="outline"
+            class="mat-form-field"
+            formGroupName="autoSubscriptionForms">
+            <input
+              matInput
+              (click)="pickerdob2.open()"
+              (keydown)="(false)"
+              autocomplete="off"
+              [matDatepicker]="pickerdob2"
+              placeholder="YYYY-MM-DD"
+              formControlName="firstuseFormControl" />
+            <mat-datepicker-toggle matSuffix [for]="pickerdob2">
+            </mat-datepicker-toggle>
+            <mat-datepicker #pickerdob2></mat-datepicker>
+
+            <mat-error class="mat-error" *ngIf="firstuseFormControlErrors">
+              {{ firstuseFormControlErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-4 col-lg-3 mb-3 d-flex justify-content-sm-start mat-slide-toggle-container form-group">
+          <section class="section">
+            <mat-slide-toggle
+              labelPosition="before"
+              class="mat-slide-toggle"
+              (change)="onChangeToitPanoramique($event)"
+              [checked]="hasToitPanoramique">
+              {{ "has_toit_panoramique" | translate }}
+            </mat-slide-toggle>
+          </section>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-4 col-lg-3 mb-3 d-flex justify-content-sm-start mat-slide-toggle-container">
+          <section class="section">
+            <mat-slide-toggle
+              labelPosition="before"
+              class="mat-slide-toggle"
+              (change)="onChangeHasGPSProtection($event)"
+              [checked]="hasGPSProtection">
+              {{ "has_GPS_protection" | translate }}
+            </mat-slide-toggle>
+          </section>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-4 col-lg-3 mb-3 d-flex justify-content-sm-start mat-slide-toggle-container gap-4">
+          <section class="section">
+            <mat-slide-toggle
+              labelPosition="before"
+              class="mat-slide-toggle"
+              (change)="onChangeVtcAuto($event)"
+              [checked]="isVtcAuto">
+              {{ "vtc_auto" | translate }}
+            </mat-slide-toggle>
+          </section>
         </div>
 
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
@@ -164,12 +291,15 @@
           <mat-form-field
             [ngClass]="{ 'new-venal-form-control': newvalFormControlErrors }"
             appearance="outline"
+            class="mat-form-field"
             formGroupName="autoSubscriptionForms">
             <input
               matInput
               placeholder="{{ 'type_here' | translate }}"
               formControlName="newvalFormControl" />
-            <mat-error class="mb-sm-4" *ngIf="newvalFormControlErrors">
+            <mat-error
+              class="mb-sm-4 mat-error"
+              *ngIf="newvalFormControlErrors">
               {{ newvalFormControlErrors | translate }}
             </mat-error>
           </mat-form-field>
@@ -177,6 +307,7 @@
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
           <mat-label class="label">{{ "markt_val" | translate }}</mat-label>
           <mat-form-field
+            class="mat-form-field"
             [ngClass]="{
               'markt-venal-form-control': marktvalFormControlErrors,
             }"
@@ -186,223 +317,110 @@
               matInput
               placeholder="{{ 'type_here' | translate }}"
               formControlName="marktvalFormControl" />
-            <mat-error class="mb-sm-5" *ngIf="marktvalFormControlErrors">
+            <mat-error
+              class="mb-sm-5 mat-error"
+              *ngIf="marktvalFormControlErrors">
               {{ marktvalFormControlErrors | translate }}
             </mat-error>
           </mat-form-field>
         </div>
-      }
 
-      @if (quotationselection === "2") {
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label">{{ "cub_cap" | translate }}</mat-label>
+          <mat-label class="label">{{ "efft_date" | translate }}</mat-label>
           <mat-form-field
+            class="mat-form-field"
             appearance="outline"
             formGroupName="autoSubscriptionForms">
-            <mat-select
-              class="list_style"
-              matNativeControl
-              placeholder="{{ 'select_field_placeholder' | translate }}"
-              formControlName="cubcapFormControl">
-              <mat-option class="list_style" value="C50">50</mat-option>
-              <mat-option class="list_style" value="C51_99"
-                >51 {{ "to" | translate }} 99</mat-option
-              >
-              <mat-option class="list_style" value="C100_175"
-                >100 {{ "to" | translate }} 175</mat-option
-              >
-              <mat-option class="list_style" value="C176_350"
-                >176 {{ "to" | translate }} 350</mat-option
-              >
-              <mat-option class="list_style" value="CPLUS350"
-                >{{ "over" | translate }} 350</mat-option
-              >
-            </mat-select>
+            <input
+              matInput
+              (click)="pickerdob3.open()"
+              autocomplete="off"
+              [min]="minDate"
+              [matDatepicker]="pickerdob3"
+              placeholder="YYYY-MM-DD"
+              formControlName="effdateFormControl" />
+            <mat-datepicker-toggle matSuffix [for]="pickerdob3">
+            </mat-datepicker-toggle>
+            <mat-datepicker #pickerdob3></mat-datepicker>
 
-            <mat-error *ngIf="cubcapFormControlErrors">
-              {{ cubcapFormControlErrors | translate }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-      }
-
-      @if (quotationselection === "1") {
-        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label">{{
-            "has_toit_panoramique" | translate
-          }}</mat-label>
-          <mat-form-field
-            appearance="outline"
-            formGroupName="autoSubscriptionForms">
-            <mat-select
-              class="list_style"
-              matNativeControl
-              placeholder="{{ 'select_field_placeholder' | translate }}"
-              formControlName="toitPanoramique">
-              <mat-option class="list_style" value="OUI">{{
-                "yes" | translate
-              }}</mat-option>
-              <mat-option class="list_style" value="NON">{{
-                "no" | translate
-              }}</mat-option>
-            </mat-select>
-
-            <mat-error *ngIf="accdntFormControlErrors">
-              {{ accdntFormControlErrors | translate }}
+            <mat-error class="mat-error" *ngIf="effdateFormControlErrors">
+              {{ effdateFormControlErrors | translate }}
             </mat-error>
           </mat-form-field>
         </div>
 
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label">{{
-            "has_GPS_protection" | translate
-          }}</mat-label>
+          <mat-label class="label">{{ "cont_length" | translate }}</mat-label>
           <mat-form-field
+            class="mat-form-field"
             appearance="outline"
             formGroupName="autoSubscriptionForms">
+            <mat-label>{{ "cont_length" | translate }}</mat-label>
             <mat-select
               class="list_style"
               matNativeControl
-              placeholder="{{ 'select_field_placeholder' | translate }}"
-              formControlName="protectionGPS">
-              <mat-option class="list_style" value="OUI">{{
-                "yes" | translate
-              }}</mat-option>
-              <mat-option class="list_style" value="NON">{{
-                "no" | translate
-              }}</mat-option>
+              formControlName="contlengthFormControl">
+              <mat-option class="list_style" value="MONTHLY"
+                >1 {{ "mnth" | translate }}</mat-option
+              >
+              <mat-option class="list_style" value="QUARTERLY"
+                >3 {{ "mnths" | translate }}</mat-option
+              >
+              <mat-option class="list_style" value="SEMESTERLY"
+                >6 {{ "mnths" | translate }}</mat-option
+              >
+              <mat-option class="list_style" value="YEARLY"
+                >12 {{ "mnths" | translate }}</mat-option
+              >
             </mat-select>
 
-            <mat-error *ngIf="accdntFormControlErrors">
-              {{ accdntFormControlErrors | translate }}
+            <mat-error class="mat-error" *ngIf="contlengthFormControlErrors">
+              {{ contlengthFormControlErrors | translate }}
             </mat-error>
           </mat-form-field>
         </div>
-      }
+      </div>
     </div>
-    @if (!isVtcAuto) {
-      <div class="row m-0 flex-fill personal-form-field form-group my-5 g-4">
-        @if (quotationselection === "1") {
-          <div
-            class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-            <mat-label class="label">{{ "insured" | translate }}</mat-label>
-            <mat-form-field
-              appearance="outline"
-              formGroupName="autoSubscriptionForms">
-              <mat-select
-                class="list_style"
-                matNativeControl
-                placeholder="{{ 'select_field_placeholder' | translate }}"
-                #insured
-                (ngModelChange)="onPolicyChange(insured.value)"
-                formControlName="insuredFormControl">
-                <mat-option class="list_style" value="Yes">{{
-                  "yes" | translate
-                }}</mat-option>
-                <mat-option class="list_style" value="No">{{
-                  "no" | translate
-                }}</mat-option>
-              </mat-select>
 
-              <mat-error *ngIf="insuredFormControlErrors">
-                {{ insuredFormControlErrors | translate }}
-              </mat-error>
-            </mat-form-field>
+    <div class="client-infos-form-group form-group gap-3">
+      <h5 class="header-title text-center pt-4">
+        {{ "Information du client" | translate }}
+      </h5>
+
+      <div class="row m-0 flex-fill personal-form-field form-group g-4">
+        <div
+          class="col-sm-12 col-md-4 col-lg-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+          <mat-label class="label d-flex justify-content-sm-start">{{
+            "gender" | translate
+          }}</mat-label>
+
+          <div class="d-flex justify-content-sm-start mat-chip-set-container">
+            <mat-chip-set
+              aria-label="Fish selection"
+              class="mat-chip-set-content">
+              <mat-chip
+                value="Female"
+                (click)="onGenderChange('Female')"
+                class="mat-chip"
+                [ngClass]="{ isGenderFemale: !isGenderMale }"
+                >{{ "female" | translate }}</mat-chip
+              >
+              <mat-chip
+                value="Male"
+                (click)="onGenderChange('Male')"
+                class="mat-chip"
+                [ngClass]="{ isGenderMale: isGenderMale }">
+                {{ "male" | translate }}</mat-chip
+              >
+            </mat-chip-set>
           </div>
-        }
-
-        @if (quotationselection === "1" && contractselection === "Yes") {
-          <div
-            class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-            <mat-label class="label">{{ "ins_since" | translate }}</mat-label>
-            <mat-form-field
-              appearance="outline"
-              formGroupName="autoSubscriptionForms">
-              <mat-select
-                class="list_style"
-                matNativeControl
-                placeholder="{{ 'select_field_placeholder' | translate }}"
-                formControlName="inssinceFormControl">
-                <mat-option class="list_style" value="ZERO_YEAR">{{
-                  "for_1year" | translate
-                }}</mat-option>
-                <mat-option class="list_style" value="ONE_YEAR">{{
-                  "sinc_1year" | translate
-                }}</mat-option>
-                <mat-option class="list_style" value="TWO_YEARS">{{
-                  "2year" | translate
-                }}</mat-option>
-                <mat-option class="list_style" value="THREE_YEARS">{{
-                  "3year" | translate
-                }}</mat-option>
-                <mat-option class="list_style" value="FOUR_YEARS">{{
-                  "4year" | translate
-                }}</mat-option>
-                <mat-option class="list_style" value="FIVE_YEARS">{{
-                  "5year" | translate
-                }}</mat-option>
-                <mat-option class="list_style" value="MORE_THAN_FIVE_YEARS">{{
-                  "more_5yr" | translate
-                }}</mat-option>
-              </mat-select>
-              <mat-error *ngIf="inssinceFormControlErrors">
-                {{ inssinceFormControlErrors | translate }}
-              </mat-error>
-            </mat-form-field>
-          </div>
-        }
-
-        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label">{{ "gender" | translate }}</mat-label>
-          <mat-form-field
-            appearance="outline"
-            formGroupName="autoSubscriptionForms">
-            <mat-select
-              class="list_style"
-              matNativeControl
-              placeholder="{{ 'select_field_placeholder' | translate }}"
-              formControlName="genderFormControl">
-              <mat-option class="list_style" value="Female">{{
-                "female" | translate
-              }}</mat-option>
-              <mat-option class="list_style" value="Male">{{
-                "male" | translate
-              }}</mat-option>
-            </mat-select>
-
-            <mat-error *ngIf="genderFormControlErrors">
-              {{ genderFormControlErrors | translate }}
-            </mat-error>
-          </mat-form-field>
         </div>
 
-        <div class="col-sm-12 col-md-6 col-lg-6 d-flex flex-column form-group">
-          <mat-label class="label">{{ "accdnt" | translate }}</mat-label>
-          <mat-form-field
-            appearance="outline"
-            formGroupName="autoSubscriptionForms">
-            <mat-select
-              class="list_style"
-              matNativeControl
-              placeholder="{{ 'select_field_placeholder' | translate }}"
-              formControlName="accdntFormControl">
-              <mat-option class="list_style" value="YES">{{
-                "yes" | translate
-              }}</mat-option>
-              <mat-option class="list_style" value="NO">{{
-                "no" | translate
-              }}</mat-option>
-            </mat-select>
-
-            <mat-error *ngIf="accdntFormControlErrors">
-              {{ accdntFormControlErrors | translate }}
-            </mat-error>
-          </mat-form-field>
-        </div>
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
           <mat-label class="label">{{ "employment" | translate }}</mat-label>
           <mat-form-field
             appearance="outline"
+            class="mat-form-field"
             formGroupName="autoSubscriptionForms">
             <mat-select
               placeholder="{{ 'select_field_placeholder' | translate }}"
@@ -438,93 +456,53 @@
               </mat-option>
             </mat-select>
 
-            <mat-error *ngIf="employmentFormControlErrors">
+            <mat-error class="mat-error" *ngIf="employmentFormControlErrors">
               {{ employmentFormControlErrors | translate }}
             </mat-error>
           </mat-form-field>
         </div>
-      </div>
-    }
 
-    <div
-      class="row m-0 flex-fill date-form-field form-group g-4"
-      *ngIf="!isVtcAuto">
-      @if (quotationselection === "1") {
-        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label">{{ "first_use" | translate }}</mat-label>
-          <mat-form-field
-            appearance="outline"
-            formGroupName="autoSubscriptionForms">
-            <input
-              matInput
-              (click)="pickerdob2.open()"
-              (keydown)="(false)"
-              autocomplete="off"
-              [matDatepicker]="pickerdob2"
-              placeholder="YYYY-MM-DD"
-              formControlName="firstuseFormControl" />
-            <mat-datepicker-toggle matSuffix [for]="pickerdob2">
-            </mat-datepicker-toggle>
-            <mat-datepicker #pickerdob2></mat-datepicker>
-
-            <mat-error *ngIf="firstuseFormControlErrors">
-              {{ firstuseFormControlErrors | translate }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-      }
-
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-        <mat-label class="label">{{ "efft_date" | translate }}</mat-label>
-        <mat-form-field
-          appearance="outline"
-          formGroupName="autoSubscriptionForms">
-          <input
-            matInput
-            (click)="pickerdob3.open()"
-            autocomplete="off"
-            [min]="minDate"
-            [matDatepicker]="pickerdob3"
-            placeholder="YYYY-MM-DD"
-            formControlName="effdateFormControl" />
-          <mat-datepicker-toggle matSuffix [for]="pickerdob3">
-          </mat-datepicker-toggle>
-          <mat-datepicker #pickerdob3></mat-datepicker>
-
-          <mat-error *ngIf="effdateFormControlErrors">
-            {{ effdateFormControlErrors | translate }}
-          </mat-error>
-        </mat-form-field>
-      </div>
-
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-        <mat-label class="label">{{ "cont_length" | translate }}</mat-label>
-        <mat-form-field
-          appearance="outline"
-          formGroupName="autoSubscriptionForms">
-          <mat-label>{{ "cont_length" | translate }}</mat-label>
-          <mat-select
-            class="list_style"
-            matNativeControl
-            formControlName="contlengthFormControl">
-            <mat-option class="list_style" value="MONTHLY"
-              >1 {{ "mnth" | translate }}</mat-option
-            >
-            <mat-option class="list_style" value="QUARTERLY"
-              >3 {{ "mnths" | translate }}</mat-option
-            >
-            <mat-option class="list_style" value="SEMESTERLY"
-              >6 {{ "mnths" | translate }}</mat-option
-            >
-            <mat-option class="list_style" value="YEARLY"
-              >12 {{ "mnths" | translate }}</mat-option
-            >
-          </mat-select>
-
-          <mat-error *ngIf="contlengthFormControlErrors">
-            {{ contlengthFormControlErrors | translate }}
-          </mat-error>
-        </mat-form-field>
+        @if (contractselection === "Yes") {
+          <div
+            class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+            <mat-label class="label">{{ "ins_since" | translate }}</mat-label>
+            <mat-form-field
+              appearance="outline"
+              class="mat-form-field"
+              formGroupName="autoSubscriptionForms">
+              <mat-select
+                class="list_style"
+                matNativeControl
+                placeholder="{{ 'select_field_placeholder' | translate }}"
+                formControlName="inssinceFormControl">
+                <mat-option class="list_style" value="ZERO_YEAR">{{
+                  "for_1year" | translate
+                }}</mat-option>
+                <mat-option class="list_style" value="ONE_YEAR">{{
+                  "sinc_1year" | translate
+                }}</mat-option>
+                <mat-option class="list_style" value="TWO_YEARS">{{
+                  "2year" | translate
+                }}</mat-option>
+                <mat-option class="list_style" value="THREE_YEARS">{{
+                  "3year" | translate
+                }}</mat-option>
+                <mat-option class="list_style" value="FOUR_YEARS">{{
+                  "4year" | translate
+                }}</mat-option>
+                <mat-option class="list_style" value="FIVE_YEARS">{{
+                  "5year" | translate
+                }}</mat-option>
+                <mat-option class="list_style" value="MORE_THAN_FIVE_YEARS">{{
+                  "more_5yr" | translate
+                }}</mat-option>
+              </mat-select>
+              <mat-error class="mat-error" *ngIf="inssinceFormControlErrors">
+                {{ inssinceFormControlErrors | translate }}
+              </mat-error>
+            </mat-form-field>
+          </div>
+        }
       </div>
     </div>
 
@@ -540,13 +518,19 @@
         </button>
       </div>
     } @else {
-      <div class="row m-0 flex-fill justify-content-end my-5 gap-4">
+      <div
+        class="row m-0 flex-fill justify-content-end button-group my-5 gap-4">
         <button
           mat-flat-button
           [disabled]="
             quoteAutoForms?.get('autoSubscriptionForms')?.invalid ||
             isSubmitedLoading
           "
+          [ngClass]="{
+            btndisabled:
+              quoteAutoForms?.get('autoSubscriptionForms')?.invalid ||
+              isSubmitedLoading,
+          }"
           color="primary"
           class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4"
           (click)="onSubmit()">

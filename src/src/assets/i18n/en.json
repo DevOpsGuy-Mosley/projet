@@ -1593,5 +1593,7 @@
   "simulate_my_rate": "Simulate my rate",
   "upload_your_part": "Download your identity card",
   "Scan_your_driving_license": "Scan your driving license",
-  "scan_permit_field_label": "Click here to scan the permit."
+  "scan_permit_field_label": "Click here to scan the permit.",
+  "vehicle_identity":"Vehicle identity"
+
 }

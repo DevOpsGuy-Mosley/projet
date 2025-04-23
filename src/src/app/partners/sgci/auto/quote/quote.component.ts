@@ -73,14 +73,14 @@ export class QuoteComponent {
   handleQuoteAutoForms() {
     this.quoteAutoForms = this.fb.group({
       autoSubscriptionForms: this.fb.group({
-        ownershipFormControl: ["", Validators.required],
+        ownershipFormControl: ["No"],
         insuredFormControl: [""],
-        genderFormControl: ["", Validators.required],
+        genderFormControl: ["Male"],
         employmentFormControl: ["", Validators.required],
-        fuelFormControl: [""],
-        taxFormControl: [""],
-        firstuseFormControl: [""],
-        noseatFormControl: [""],
+        fuelFormControl: ["GASOLINE"],
+        taxFormControl: ["", Validators.required],
+        firstuseFormControl: ["", Validators.required],
+        noseatFormControl: ["", Validators.required],
         effdateFormControl: ["", Validators.required],
         contlengthFormControl: ["", Validators.required],
         newvalFormControl: [
@@ -94,10 +94,11 @@ export class QuoteComponent {
         cubcapFormControl: [""],
 
         inssinceFormControl: [""],
-        accdntFormControl: [""],
-        vtcAuto: [""],
-        toitPanoramique: [""],
-        protectionGPS: [""],
+        accdntFormControl: ["NO"],
+        vtcAuto: ["NON"],
+        toitPanoramique: ["NON"],
+        protectionGPS: ["NON"],
+        vehicleRegistrationDoc: [""],
       }),
 
       autoViewquoteForms: this.fb.group({

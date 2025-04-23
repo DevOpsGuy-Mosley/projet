@@ -31,16 +31,32 @@ import {
   Validators,
 } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
+import { MatChipsModule } from "@angular/material/chips";
 
 import { MatOptionModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatDialog } from "@angular/material/dialog";
 import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatSelectModule } from "@angular/material/select";
 import { MatStepperModule } from "@angular/material/stepper";
+import { MatToolbarModule } from "@angular/material/toolbar";
 import { TranslateModule } from "@ngx-translate/core";
+import {
+  MatSlideToggleChange,
+  MatSlideToggleModule,
+} from "@angular/material/slide-toggle";
+import { SgciAuthService } from "&app/partners/sgci/services/sgci-auth/sgci-auth.service";
+import { PartnerCustomerProfile } from "&app/partners/sgci/modules/auth.module";
+import { Files } from "&app/agent-modules/models/subscriptionDS";
+import { uploadFileByAsync } from "&app/@core/utils/upload-file";
+import {
+  OcrDataType,
+  OcrDataVehicleRegistrationDoc,
+} from "&app/@shares/models/ocr.model";
+import { OcrService } from "&app/@core/services/ocr/ocr.service";
 
 @Component({
   selector: "app-calculation-form",
@@ -57,6 +73,10 @@ import { TranslateModule } from "@ngx-translate/core";
     MatDatepickerModule,
     MatButtonModule,
     MatStepperModule,
+    MatToolbarModule,
+    MatIconModule,
+    MatChipsModule,
+    MatSlideToggleModule,
   ],
   templateUrl: "./calculation-form.component.html",
   styleUrl: "./calculation-form.component.scss",
@@ -68,14 +88,22 @@ export class CalculationFormComponent implements AfterViewInit {
     new EventEmitter<HasSucceFullData>();
 
   contractselection: string;
-
+  checked = true;
   isSubmitedLoading = false;
+  isCompanyOwned = false;
+  isFuelEnergie = false;
   isVtcAuto = false;
+  hasToitPanoramique = false;
+  hasGPSProtection = false;
+  isPolicy = false;
+  isGenderMale = false;
+  hasAccdnt = false;
   quotationselection = "1";
-
+  scanVehicleRegistrationDoc = "Scanner la carte grise";
   minDate = new Date();
 
   newAutoQuotationResp: NewAutoQuotationResp;
+  partnerCustomerProfile: PartnerCustomerProfile;
 
   constructor(
     private currencypipes: CurrencyPipe,
@@ -85,12 +113,17 @@ export class CalculationFormComponent implements AfterViewInit {
     private basicLoaderService: BasicLoaderService,
     private datepipe: DatePipe,
     private autoService: AutoService,
+    private sgciAuthService: SgciAuthService,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
+    private ocrService: OcrService,
   ) {
     this.translationService.handleTranslation();
   }
 
   ngAfterViewInit() {
+    this.partnerCustomerProfile =
+      this.sgciAuthService.getPartnerCustomerProfile();
+
     const autoSubscriptionForms = this.quoteAutoForms?.get(
       "autoSubscriptionForms",
     );
@@ -103,9 +136,6 @@ export class CalculationFormComponent implements AfterViewInit {
 
   initializeAutoSubscriptionForms(autoSubscriptionForms: AbstractControl) {
     autoSubscriptionForms.patchValue({ vtcAuto: "NON" });
-
-    const controls = this.getFormControls(autoSubscriptionForms);
-    this.handleAutoFormValidation(controls);
   }
 
   subscribeToFormChanges(autoSubscriptionForms: AbstractControl) {
@@ -177,6 +207,10 @@ export class CalculationFormComponent implements AfterViewInit {
 
   onPolicyChange(value: string) {
     this.contractselection = value;
+    this.isPolicy = value === "Yes";
+    this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
+      insuredFormControl: value,
+    });
     const autoSubscriptionForms = this.quoteAutoForms?.get(
       "autoSubscriptionForms",
     );
@@ -213,6 +247,103 @@ export class CalculationFormComponent implements AfterViewInit {
     };
   }
 
+  async handleDownloadVehicleRegistrationDoc(event: Event) {
+    try {
+      const tempfiles: Files = await uploadFileByAsync(event);
+      this.scanVehicleRegistrationDoc = tempfiles.name;
+      tempfiles.content = tempfiles.content.split(",")[1];
+      const ocrData = {
+        customerID: 25408,
+        emailID: this.partnerCustomerProfile.emailclient,
+        filesUpload: tempfiles,
+        ocrDataType: OcrDataType.CARTE_GRISE_AUTO,
+      };
+
+      this.ocrService
+        .postOcrData<OcrDataVehicleRegistrationDoc>(ocrData)
+        .subscribe({
+          next: (response) => {
+            this.updateFormsData(response);
+          },
+          error: (err) => {
+            console.log("ocrData err", err);
+          },
+        });
+    } catch (err) {
+      console.error("File upload failed:", err);
+    }
+  }
+
+  updateFormsData(
+    ocrDataVehicleRegistrationDoc: OcrDataVehicleRegistrationDoc,
+  ) {
+    const ocrDatas = ocrDataVehicleRegistrationDoc.ocrDatas;
+    this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue({
+      fuelFormControl: ocrDatas.fuelType ?? "GASOLINE",
+      taxFormControl: ocrDatas.enginePower ?? "",
+      firstuseFormControl: ocrDatas.firstIssueDate ?? "",
+      noseatFormControl: ocrDatas?.numberOfSeats ?? "",
+    });
+  }
+
+  handleDriverType(value: string) {
+    this.isCompanyOwned = value === "Yes";
+
+    this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
+      ownershipFormControl: value,
+    });
+  }
+
+  onGenderChange(value: string) {
+    this.isGenderMale = value === "Male";
+
+    this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
+      genderFormControl: value,
+    });
+  }
+
+  handleEnergie(value: string) {
+    this.isFuelEnergie = value === "FUEL";
+
+    this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
+      fuelFormControl: value,
+    });
+  }
+
+  onChangeHasGPSProtection(event: MatSlideToggleChange) {
+    this.hasGPSProtection = event.checked;
+    const value = this.hasGPSProtection ? "OUI" : "NON";
+
+    this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
+      protectionGPS: value,
+    });
+  }
+
+  onChangeToitPanoramique(event: MatSlideToggleChange) {
+    this.hasToitPanoramique = event.checked;
+    const value = this.hasToitPanoramique ? "OUI" : "NON";
+
+    this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
+      toitPanoramique: value,
+    });
+  }
+
+  onChangeVtcAuto(event: MatSlideToggleChange) {
+    this.isVtcAuto = event.checked;
+
+    const value = this.isVtcAuto ? "OUI" : "NON";
+    this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
+      vtcAuto: value,
+    });
+  }
+
+  onHasAccdntChange(value: string) {
+    this.hasAccdnt = value === "YES";
+    this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
+      accdntFormControl: value,
+    });
+  }
+
   private toggleValidators(
     controls: Record<string, AbstractControl | null>,
     controlNames: string[],
@@ -238,67 +369,7 @@ export class CalculationFormComponent implements AfterViewInit {
 
     if (!autoSubscriptionForms) return;
 
-    const controls = this.getFormControls(autoSubscriptionForms);
-
-    if (this.quotationselection === "1") {
-      this.handleAutoFormValidation(controls);
-    } else if (this.quotationselection === "2") {
-      this.handleMotoCycleFormValidation(controls);
-    }
-
     autoSubscriptionForms.updateValueAndValidity();
-  }
-
-  private updateValidators(
-    controls: Record<string, AbstractControl | null>,
-    addValidators: string[],
-    removeValidators: string[],
-  ) {
-    setFormControlValidators(addValidators, [Validators.required], controls);
-    removeFormControlValidators(removeValidators, controls);
-  }
-
-  handleAutoFormValidation(
-    controls: Record<string, AbstractControl<any, any>>,
-  ) {
-    this.updateValidators(
-      controls,
-      [
-        "fuelFormControl",
-        "taxFormControl",
-        "firstuseFormControl",
-        "noseatFormControl",
-        "newvalFormControl",
-        "marktvalFormControl",
-        "vtcAuto",
-        "toitPanoramique",
-        "protectionGPS",
-      ],
-      ["cubcapFormControl"],
-    );
-  }
-
-  handleMotoCycleFormValidation(
-    controls: Record<string, AbstractControl<any, any>>,
-  ) {
-    this.updateValidators(
-      controls,
-      ["cubcapFormControl"],
-      [
-        "insuredFormControl",
-        "fuelFormControl",
-        "taxFormControl",
-        "firstuseFormControl",
-        "noseatFormControl",
-        "newvalFormControl",
-        "marktvalFormControl",
-        "inssinceFormControl",
-        "accdntFormControl",
-        "vtcAuto",
-        "toitPanoramique",
-        "protectionGPS",
-      ],
-    );
   }
 
   handleInfoDialog(message: string) {
@@ -559,12 +630,12 @@ export class CalculationFormComponent implements AfterViewInit {
 
   private getPartnerClientInfo() {
     return {
-      email: "Pkouadio@box.africa",
-      firstname: "Yao",
-      lastname: "Eric",
-      phone: "0556890013",
-      address: "BP_1234 Abidjan",
-      birthdate: "1988-01-01",
+      email: this.partnerCustomerProfile.emailclient,
+      firstname: this.partnerCustomerProfile.nameclient,
+      lastname: this.partnerCustomerProfile.nameclient,
+      phone: this.partnerCustomerProfile.phoneclient,
+      address: "",
+      birthdate: "",
     };
   }
 

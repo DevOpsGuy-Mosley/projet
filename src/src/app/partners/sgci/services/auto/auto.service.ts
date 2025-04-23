@@ -60,7 +60,7 @@ export class AutoService {
     const data = {
       partnerApiKey: "BFI8IB21rtKKbYd@SUpGn#Fq!7X",
       userFullName: "test name",
-      userEmail: "test@mail.com",
+      userEmail: "pkouadio@box.africa",
       userPhone: "0001020304",
     };
     return this.apiService
