@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.43.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.42.0...v1.43.0) (2025-04-24)
+
+
+### Features
+
+* **insurance-claim:** contract info form implementation ([c170d1d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c170d1de197b6b761910073c8eb40285ef474c52))
+* **insurance-claim:** damage form implementation ([9957555](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9957555412e2f4173fc0d05d52ddaf0cf5aeb374))
+* **insurance-claim:** insured info form implementation ([6504259](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6504259a14644631328356fa2f14e19a666ec5e7))
+
 ## [1.42.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.41.5...v1.42.0) (2025-04-18)
 
 
