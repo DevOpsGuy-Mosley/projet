@@ -34,8 +34,7 @@
     </div>
   </div>
 
-  <div
-    class="row m-0 flex-fill vehicul-form-field form-group justify-content-center">
+  <div class="row m-0 flex-fill vehicul-form-field justify-content-center">
     <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
       <mat-label class="label">{{ "claim_type" | translate }}</mat-label>
       <mat-form-field
@@ -142,7 +141,8 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column textarea-form-group form-group">
       <mat-label class="label">{{
         "Circonstances du sinistre" | translate
       }}</mat-label>
@@ -166,7 +166,8 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column textarea-form-group form-group">
       <mat-label class="label">{{ "visible_damage" | translate }}</mat-label>
       <mat-form-field
         appearance="outline"
@@ -213,14 +214,9 @@
     <button
       mat-flat-button
       matStepperNext
-      [disabled]="
-        insuranceClaimForms?.get('contractInfoForm')?.invalid ||
-        isSubmitedLoading
-      "
+      [disabled]="insuranceClaimForms?.get('contractInfoForm')?.invalid"
       [ngClass]="{
-        btndisabled:
-          insuranceClaimForms?.get('contractInfoForm')?.invalid ||
-          isSubmitedLoading,
+        btndisabled: insuranceClaimForms?.get('contractInfoForm')?.invalid,
       }"
       color="primary"
       class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">

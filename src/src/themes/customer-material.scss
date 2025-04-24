@@ -371,7 +371,6 @@ input::-webkit-inner-spin-button {
   }
 
   @media (max-width: 600px) {
-    .form-group,
     .button-group {
       padding: 5px !important;
     }
@@ -406,5 +405,63 @@ input::-webkit-inner-spin-button {
   @media (max-width: 992px) {
     font-size: 0.8em !important;
     line-height: normal !important;
+  }
+}
+
+.sgci-section {
+  .mdc-checkbox
+    .mdc-checkbox__native-control:enabled:checked
+    ~ .mdc-checkbox__background,
+  .mdc-checkbox
+    .mdc-checkbox__native-control:enabled:indeterminate
+    ~ .mdc-checkbox__background,
+  .mdc-checkbox
+    .mdc-checkbox__native-control[data-indeterminate="true"]:enabled
+    ~ .mdc-checkbox__background {
+    border-color: #0075c9 !important;
+    background-color: #0075c9 !important;
+    color: #ffffff;
+  }
+
+  .mat-mdc-checkbox label {
+    font-family: "AllianzNeo-Light", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 14px;
+    letter-spacing: 0%;
+  }
+}
+
+.textarea-form-group {
+  .mdc-text-field--outlined {
+    height: 100% !important;
+  }
+}
+
+.sgci-stepper-container {
+  .mat-step-header .mat-step-icon-selected,
+  .mat-step-header .mat-step-icon-state-done,
+  .mat-step-header .mat-step-icon-state-edit {
+    background-color: #0075c9;
+    color: #0075c9;
+  }
+
+  .mat-step-icon {
+    border-radius: 50%;
+    height: 10px;
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    color: rgb(114 114 114 / 54%);
+    background-color: var(--mat-stepper-header-icon-background-color);
+  }
+
+  .state-label {
+    font-family: "AllianzNeo-Light", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 14px;
+    letter-spacing: 0%;
+    padding-left: 1.78em;
   }
 }

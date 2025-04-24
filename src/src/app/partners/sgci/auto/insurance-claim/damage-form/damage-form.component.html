@@ -4,7 +4,7 @@
   class="row damage-form g-4 p-2 pt-5">
   <div class="row m-0 flex-fill form-group justify-content-center">
     <div
-      class="col-sm-12 col-md-4 col-lg-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+      class="col-sm-12 col-md-4 col-lg-3 mb-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
       <mat-label class="label d-flex justify-content-sm-start">{{
         "Est ce qu'il y a des blessé suite au sunistre" | translate
       }}</mat-label>
@@ -63,7 +63,8 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column textarea-form-group form-group">
       <mat-label class="label">{{
         "Avez vous des informations sur la partie adverse" | translate
       }}</mat-label>
@@ -127,8 +128,9 @@
         </mat-error>
       </mat-form-field>
     </div>
-    <div class="download-ID-card pt-4 driver-information-forms-group">
-      <h5 class="header-title text-center">
+    <div
+      class="download-driving-license pt-4 driver-information-forms-group form-group">
+      <h5 class="header-title label text-center">
         {{ "Scan_your_driving_license" | translate }}
       </h5>
       <div
@@ -166,7 +168,7 @@
       mat-stroked-button
       color="primary"
       matStepperPrevious
-      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+      class="previs-button order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
       {{ "previs" | translate }}
     </button>
     <button
@@ -177,8 +179,8 @@
         btndisabled: insuranceClaimForms?.get('damageForm')?.invalid,
       }"
       color="primary"
-      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
-      {{ "calculate" | translate }}
+      class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "next" | translate }}
     </button>
   </div>
 </form>

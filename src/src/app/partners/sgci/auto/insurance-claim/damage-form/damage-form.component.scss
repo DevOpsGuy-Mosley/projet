@@ -26,15 +26,31 @@
         }
       }
     }
+
+    .form-group {
+      .label {
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 14px;
+        letter-spacing: 0%;
+      }
+    }
   }
 
   .button-group {
     width: 100%;
-    button {
+    .next-button {
       border-radius: 8px;
       border: 0px solid #e5e7eb;
       color: #ffffff;
       background: var(--Primary-Sanlam-Blue, #0075c9);
+    }
+
+    .previs-button {
+      border-radius: 8px;
+      border: 1px solid #0075c9;
+      color: #0075c9;
     }
     .btndisabled {
       background: var(--Primary-Sanlam-Blue, #c1d0db);

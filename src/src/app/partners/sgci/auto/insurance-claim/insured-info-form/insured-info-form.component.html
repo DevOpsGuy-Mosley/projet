@@ -1,0 +1,112 @@
+<form
+  id="insured-info-form"
+  [formGroup]="insuranceClaimForms"
+  class="row insured-info-form g-4 p-2 pt-5">
+  <div class="row m-0 gap-1 flex-fill form-group justify-content-center">
+    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+      <mat-label class="label">{{
+        "Nom et prénom de l'assuré" | translate
+      }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="insuredInfoForm">
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="insuredFullname" />
+        <mat-error class="mb-sm-2 mat-error" *ngIf="insuredFullnameErrors">
+          {{ insuredFullnameErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+      <mat-label class="label">{{ "Numéro Whatsapp" | translate }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="insuredInfoForm">
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="whatsappPhoneNo" />
+        <mat-error class="mb-sm-2 mat-error" *ngIf="whatsappPhoneNoErrors">
+          {{ whatsappPhoneNoErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+      <mat-label class="label">{{ "Email" | translate }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="insuredInfoForm">
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="email" />
+
+        <mat-error class="mb-sm-2 mat-error" *ngIf="emailErrors">
+          {{ emailErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div
+      class="row m-0 flex-fill gap-1 d-flex justify-content-center form-group">
+      <mat-label class="label"
+        >Choisissez comment vous souhaitez recevoir les mises à jour :
+      </mat-label>
+      <section class="section sgci-section">
+        <mat-checkbox class="mat-checkbox">Whatsapp</mat-checkbox>
+        <mat-checkbox class="mat-checkbox">Email</mat-checkbox>
+      </section>
+    </div>
+
+    <div class="column-gap-4 row signature-container m-0 flex-fill form-group">
+      <mat-label class="label">Signez ici avec votre doigt ou stylet</mat-label>
+      <div class="col-sm-12 col-md-6 col-lg-4 mt-3 signature-content">
+        <app-signature-pad-standalone
+          (drawStart)="signPadDraw()"
+          #signature
+          style="background-color: white"
+          (drawEnd)="drawComplete($event)"
+          [options]="this.signaturePadOptions"></app-signature-pad-standalone>
+      </div>
+
+      <div class="row ps-5 mt-3 flex-fill button-content">
+        <button
+          mat-flat-button
+          color="primary"
+          class="clearbtn col-sm-2 col-md-2 col-lg-1"
+          (click)="btnClearSign()">
+          {{ "clear" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="row m-0 flex-fill mt-3 justify-content-end button-group mb-3 gap-4">
+    <button
+      mat-stroked-button
+      color="primary"
+      matStepperPrevious
+      class="previs-button order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      matStepperNext
+      [disabled]="insuranceClaimForms?.get('insuredInfoForm')?.invalid"
+      [ngClass]="{
+        btndisabled: insuranceClaimForms?.get('insuredInfoForm')?.invalid,
+      }"
+      color="primary"
+      class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "Envoyer ma déclaration" | translate }}
+    </button>
+  </div>
+</form>

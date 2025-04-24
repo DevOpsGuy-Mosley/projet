@@ -56,6 +56,21 @@ export class InsuranceClaimComponent {
         repairGarage: ["", Validators.required],
         hasAnyoneHurt: ["NON"],
       }),
+
+      insuredInfoForm: this.fb.group({
+        insuredFullname: ["", Validators.required],
+        email: ["", [Validators.required, Validators.email]],
+        sign: ["", Validators.required],
+        whatsappPhoneNo: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+      }),
     });
   }
 }

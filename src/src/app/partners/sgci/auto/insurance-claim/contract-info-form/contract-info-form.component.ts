@@ -145,7 +145,7 @@ export class ContractInfoFormComponent implements OnInit {
   ) {
     const ocrDatas = ocrDataVehicleRegistrationDoc.ocrDatas;
     this.insuranceClaimForms?.get("contractInfoForm")?.patchValue({
-      claimType: { value: "AUTO", label: "Automobile" },
+      claimType: "AUTO",
       make: ocrDatas.regCertCarMark,
       vehicleRegistrationNumber: ocrDatas.documentNumber ?? "",
     });
