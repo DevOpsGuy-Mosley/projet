@@ -1586,5 +1586,7 @@
   "upload_your_part": "Télécharger de votre pièce",
   "Scan_your_driving_license": "Scanner votre permis de conduire",
   "scan_permit_field_label": "Cliquez ici pour scanner le permis.",
-  "vehicle_identity":"Identité du véhicule"
+  "vehicle_identity": "Identité du véhicule",
+  "claim_type": "Type de sinistre",
+  "visible_damage": "Dégâts apparents"
 }

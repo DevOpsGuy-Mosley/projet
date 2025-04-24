@@ -87,3 +87,5 @@ export const UNDERWRITER: Underwriter = {
   structure: "",
   title: "",
 };
+
+export const CLAIMS_TYPE = [{ value: "AUTO", label: "Automobile" }];

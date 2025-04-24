@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { SgciAuthService } from './sgci-auth.service';
+import { SgciAuthService } from "./sgci-auth.service";
 
-describe('SgciAuthService', () => {
+describe("SgciAuthService", () => {
   let service: SgciAuthService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('SgciAuthService', () => {
     service = TestBed.inject(SgciAuthService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

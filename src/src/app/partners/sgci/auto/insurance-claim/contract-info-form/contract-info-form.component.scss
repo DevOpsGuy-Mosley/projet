@@ -1,0 +1,40 @@
+.contract-info-form {
+  .download-form-control {
+    padding: 5px;
+    padding-left: 20px;
+    padding-right: 20px;
+    .form-group {
+      .row {
+        .uploadfile-container {
+          min-width: 27em;
+
+          @media (max-width: 390px) {
+            min-width: 24em !important;
+          }
+        }
+      }
+    }
+  }
+
+  .button-group {
+    width: 100%;
+    button {
+      border-radius: 8px;
+      border: 0px solid #e5e7eb;
+      color: #ffffff;
+      background: var(--Primary-Sanlam-Blue, #0075c9);
+    }
+    .btndisabled {
+      background: var(--Primary-Sanlam-Blue, #c1d0db);
+    }
+
+    @media (max-width: 600px) {
+      display: flex;
+      justify-content: center !important;
+
+      button {
+        width: 80%;
+      }
+    }
+  }
+}

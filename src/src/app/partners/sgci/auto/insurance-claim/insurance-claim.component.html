@@ -1,0 +1,28 @@
+<div class="insurance-claim mt-5 container-fluid-sm container-lg">
+  <form
+    class="form-group-container mb-5"
+    id="regForm"
+    [formGroup]="insuranceClaimForms">
+    <mat-horizontal-stepper
+      linear
+      #stepper
+      class="form-stepper-container"
+      orientation="horizontal">
+      <mat-step
+        formGroupName="contractInfoForm"
+        label="Étape 1/3"
+        [stepControl]="insuranceClaimForms.get('contractInfoForm')!">
+        <app-contract-info-form [insuranceClaimForms]="insuranceClaimForms">
+        </app-contract-info-form>
+      </mat-step>
+
+      <mat-step
+        formGroupName="damageForm"
+        [stepControl]="insuranceClaimForms.get('damageForm')!"
+        state="chat"
+        label="Étape 2/3">
+        <app-damage-form></app-damage-form>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
+</div>

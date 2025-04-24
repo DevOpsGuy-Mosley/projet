@@ -1594,6 +1594,7 @@
   "upload_your_part": "Download your identity card",
   "Scan_your_driving_license": "Scan your driving license",
   "scan_permit_field_label": "Click here to scan the permit.",
-  "vehicle_identity":"Vehicle identity"
-
+  "vehicle_identity": "Vehicle identity",
+  "claim_type": "Type of claim",
+  "visible_damage": "Visible damage"
 }
