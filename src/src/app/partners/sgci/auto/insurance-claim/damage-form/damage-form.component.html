@@ -1,1 +1,184 @@
-<p>damage-form works!</p>
+<form
+  id="damage-form"
+  [formGroup]="insuranceClaimForms"
+  class="row damage-form g-4 p-2 pt-5">
+  <div class="row m-0 flex-fill form-group justify-content-center">
+    <div
+      class="col-sm-12 col-md-4 col-lg-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+      <mat-label class="label d-flex justify-content-sm-start">{{
+        "Est ce qu'il y a des blessé suite au sunistre" | translate
+      }}</mat-label>
+
+      <div class="d-flex justify-content-sm-start mat-chip-set-container">
+        <mat-chip-set aria-label="Fish selection" class="mat-chip-set-content">
+          <mat-chip
+            value="OUI"
+            (click)="onAnyoneHurtChange('OUI')"
+            class="mat-chip"
+            [ngClass]="{ isAnyoneHurt: isAnyoneHurt }"
+            >{{ "OUI" | translate }}</mat-chip
+          >
+          <mat-chip
+            value="NON"
+            (click)="onAnyoneHurtChange('NON')"
+            class="mat-chip"
+            [ngClass]="{ isNoAnyoneHurt: !isAnyoneHurt }">
+            {{ "NON" | translate }}</mat-chip
+          >
+        </mat-chip-set>
+      </div>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+      <mat-label class="label">{{
+        "Nom du commissariat" | translate
+      }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="damageForm">
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="policeStationName" />
+        <mat-error class="mb-sm-4 mat-error" *ngIf="policeStationNameErrors">
+          {{ policeStationNameErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+      <mat-label class="label">{{ "Reference du PV" | translate }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="damageForm">
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="pvReference" />
+        <mat-error class="mb-sm-4 mat-error" *ngIf="pvReferenceErrors">
+          {{ pvReferenceErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+      <mat-label class="label">{{
+        "Avez vous des informations sur la partie adverse" | translate
+      }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="damageForm">
+        <textarea
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="adverseInformation">
+        </textarea>
+        <mat-error class="mb-sm-4 mat-error" *ngIf="adverseInformationErrors">
+          {{ adverseInformationErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "employment" | translate }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="damageForm">
+        <mat-select
+          placeholder="{{ 'select_field_placeholder' | translate }}"
+          class="list_style"
+          matNativeControl
+          formControlName="repairGarage">
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "oficl" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "emply" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "famr" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OFFICIAL">{{
+            "crtsmn" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "relgs" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "retd" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="RELIGIOUS">{{
+            "no_ocpn" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OTHERS">{{
+            "com_agnt" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="OTHERS"
+            >{{ "other" | translate }}
+          </mat-option>
+        </mat-select>
+
+        <mat-error class="mat-error" *ngIf="repairGarageErrors">
+          {{ repairGarageErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="download-ID-card pt-4 driver-information-forms-group">
+      <h5 class="header-title text-center">
+        {{ "Scan_your_driving_license" | translate }}
+      </h5>
+      <div
+        class="d-flex justify-content-center uploadfile-container form-group">
+        <mat-form-field
+          appearance="outline"
+          formGroupName="driverInfoForms"
+          class="col-sm-12 col-md-6 col-lg-4 uploadfile-content">
+          <mat-toolbar class="mat-toolbar gap-3">
+            <mat-icon>camera_enhance</mat-icon>
+            <input
+              matInput
+              value="{{ drivingLicenceName | translate }}"
+              readonly
+              name="File"
+              accept=".jng, .jpeg, .jpg, .pdf"
+              capture="environment"
+              multiple />
+          </mat-toolbar>
+          <input
+            type="file"
+            accept=".jng, .jpeg, .jpg, .pdf"
+            capture="environment"
+            #uploadControl
+            class="fileControlInput"
+            formControlName="uploadDrivingLicence"
+            (change)="handleDownloadIDCard($event)" />
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <div class="row m-0 flex-fill justify-content-end button-group mb-3 gap-4">
+    <button
+      mat-stroked-button
+      color="primary"
+      matStepperPrevious
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      matStepperNext
+      [disabled]="insuranceClaimForms?.get('damageForm')?.invalid"
+      [ngClass]="{
+        btndisabled: insuranceClaimForms?.get('damageForm')?.invalid,
+      }"
+      color="primary"
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "calculate" | translate }}
+    </button>
+  </div>
+</form>

@@ -4,7 +4,6 @@
     id="regForm"
     [formGroup]="insuranceClaimForms">
     <mat-horizontal-stepper
-      linear
       #stepper
       class="form-stepper-container"
       orientation="horizontal">
@@ -21,7 +20,17 @@
         [stepControl]="insuranceClaimForms.get('damageForm')!"
         state="chat"
         label="Étape 2/3">
-        <app-damage-form></app-damage-form>
+        <app-damage-form
+          [insuranceClaimForms]="insuranceClaimForms"></app-damage-form>
+      </mat-step>
+
+      <mat-step
+        formGroupName="damageForm"
+        [stepControl]="insuranceClaimForms.get('damageForm')!"
+        state="chat"
+        label="Étape 3/3">
+        <app-insured-info-form
+          [insuranceClaimForms]="insuranceClaimForms"></app-insured-info-form>
       </mat-step>
     </mat-horizontal-stepper>
   </form>
