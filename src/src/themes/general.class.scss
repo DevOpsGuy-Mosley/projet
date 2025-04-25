@@ -136,3 +136,45 @@
   min-width: 20% !important;
   border-radius: 10px;
 }
+
+.sgci-button-group {
+  width: 100% !important;
+  .next-button {
+    border: 0px solid #e5e7eb !important;
+    background-color: #0075c9 !important;
+    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05) !important;
+    color: #fff !important;
+  }
+
+  button {
+    border-radius: 8px !important;
+    text-align: center !important;
+    font-family: "AllianzNeo-SemiBold", sans-serif !important;
+    font-size: 16px !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    line-height: normal !important;
+  }
+
+  .previs-button {
+    border: 1px solid #0075c9 !important;
+    color: #0075c9 !important;
+  }
+  .btndisabled {
+    background: var(--Primary-Sanlam-Blue, #c1d0db) !important;
+  }
+
+  @media (max-width: 600px) {
+    display: flex !important;
+    justify-content: center !important;
+    padding: 25px !important;
+    padding-right: 39px !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    z-index: 1 !important;
+    background-color: #ffffff !important;
+    button {
+      width: 100% !important;
+    }
+  }
+}

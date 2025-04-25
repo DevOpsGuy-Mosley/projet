@@ -1,7 +1,7 @@
 <form
   id="contract-info-form"
   [formGroup]="insuranceClaimForms"
-  class="row contract-info-form g-4 p-2">
+  class="row contract-info-form g-4 p-2 mb-5">
   <div class="download-form-control">
     <div class="row form-group m-0 flex-fill g-4 justify-content-center">
       <div
@@ -30,7 +30,7 @@
     </div>
   </div>
 
-  <div class="row m-0 flex-fill vehicul-form-field justify-content-center">
+  <div class="row m-0 flex-fill mb-5 vehicul-form-field justify-content-center">
     <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
       <mat-label class="label">{{ "claim_type" | translate }}</mat-label>
       <mat-form-field
@@ -206,7 +206,8 @@
     </div>
   </div>
 
-  <div class="row m-0 flex-fill justify-content-end button-group my-5 gap-4">
+  <div
+    class="row m-0 flex-fill justify-content-end sgci-button-group button-group mt-5 gap-4">
     <button
       mat-flat-button
       matStepperNext
@@ -215,8 +216,8 @@
         btndisabled: insuranceClaimForms?.get('contractInfoForm')?.invalid,
       }"
       color="primary"
-      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
-      {{ "calculate" | translate }}
+      class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "next" | translate }}
     </button>
   </div>
 </form>

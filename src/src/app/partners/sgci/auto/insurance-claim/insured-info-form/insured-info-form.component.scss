@@ -20,45 +20,30 @@
       }
       .button-content {
         .clearbtn {
-          font-family: "AllianzNeo-Light", sans-serif;
-          font-weight: 400;
-          font-size: 14px;
-          line-height: 14px;
-          letter-spacing: 0%;
-          border-radius: 8px;
           border: 0px solid #e5e7eb;
           color: #ffffff;
           background: var(--Primary-Sanlam-Blue, #0075c9);
+          border-radius: 8px !important;
+          text-align: center !important;
+          font-family: "AllianzNeo-SemiBold", sans-serif !important;
+          font-size: 16px !important;
+          font-style: normal !important;
+          font-weight: 600 !important;
+          line-height: normal !important;
         }
+      }
+    }
+    @media (max-width: 600px) {
+      .signature-container {
+        margin-bottom: 15em !important;
       }
     }
   }
 
   .button-group {
-    width: 100%;
-    .next-button {
-      border-radius: 8px;
-      border: 0px solid #e5e7eb;
-      color: #ffffff;
-      background: var(--Primary-Sanlam-Blue, #0075c9);
-    }
-
-    .previs-button {
-      border-radius: 8px;
-      border: 1px solid #0075c9;
-      color: #0075c9;
-    }
-    .btndisabled {
-      background: var(--Primary-Sanlam-Blue, #c1d0db);
-    }
-
     @media (max-width: 600px) {
-      display: flex;
-      justify-content: center !important;
-
-      button {
-        width: 100% !important;
-      }
+      padding: 25px !important;
+      padding-right: 39px !important;
     }
   }
 }

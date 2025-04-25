@@ -27,26 +27,10 @@
       }
     }
   }
-
   .button-group {
-    width: 100%;
-    button {
-      border-radius: 8px;
-      border: 0px solid #e5e7eb;
-      color: #ffffff;
-      background: var(--Primary-Sanlam-Blue, #0075c9);
-    }
-    .btndisabled {
-      background: var(--Primary-Sanlam-Blue, #c1d0db);
-    }
-
     @media (max-width: 600px) {
-      display: flex;
-      justify-content: center !important;
-
-      button {
-        width: 80%;
-      }
+      padding: 25px !important;
+      padding-right: 39px !important;
     }
   }
 }
