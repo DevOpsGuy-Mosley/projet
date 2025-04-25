@@ -1596,5 +1596,6 @@
   "scan_permit_field_label": "Click here to scan the permit.",
   "vehicle_identity": "Vehicle identity",
   "claim_type": "Type of claim",
-  "visible_damage": "Visible damage"
+  "visible_damage": "Visible damage",
+  "message_claim_request_success": "Your information has been successfully transmitted. A confirmation email has been sent to your inbox, and our customer service team will contact you shortly. Thank you for your confidence."
 }

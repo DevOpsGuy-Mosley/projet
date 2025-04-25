@@ -11,6 +11,7 @@ import { TranslateModule } from "@ngx-translate/core";
 import { ContractInfoFormComponent } from "./contract-info-form/contract-info-form.component";
 import { DamageFormComponent } from "./damage-form/damage-form.component";
 import { InsuredInfoFormComponent } from "./insured-info-form/insured-info-form.component";
+import { OcrDataVehicle } from "&app/@shares/models/ocr.model";
 
 @Component({
   selector: "app-insurance-claim",
@@ -30,9 +31,15 @@ import { InsuredInfoFormComponent } from "./insured-info-form/insured-info-form.
 })
 export class InsuranceClaimComponent {
   insuranceClaimForms: FormGroup<any>;
+  ocrDataVehicleRegistrationDoc: OcrDataVehicle;
 
   constructor(private fb: FormBuilder) {
     this.handleinsuranceClaimForms();
+  }
+
+  getVehicleRegistrationDoc(ocrDataVehicleRegistrationDoc: OcrDataVehicle) {
+    console.log("ocrDataVehicleRegistrationDoc", ocrDataVehicleRegistrationDoc);
+    this.ocrDataVehicleRegistrationDoc = ocrDataVehicleRegistrationDoc;
   }
 
   handleinsuranceClaimForms() {
@@ -55,6 +62,7 @@ export class InsuranceClaimComponent {
         adverseInformation: ["", Validators.required],
         repairGarage: ["", Validators.required],
         hasAnyoneHurt: ["NON"],
+        uploadDrivingLicence: [""],
       }),
 
       insuredInfoForm: this.fb.group({

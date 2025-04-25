@@ -137,7 +137,6 @@
         class="d-flex justify-content-center uploadfile-container form-group">
         <mat-form-field
           appearance="outline"
-          formGroupName="driverInfoForms"
           class="col-sm-12 col-md-6 col-lg-4 uploadfile-content">
           <mat-toolbar class="mat-toolbar gap-3">
             <mat-icon>camera_enhance</mat-icon>
@@ -156,7 +155,6 @@
             capture="environment"
             #uploadControl
             class="fileControlInput"
-            formControlName="uploadDrivingLicence"
             (change)="handleDownloadIDCard($event)" />
         </mat-form-field>
       </div>

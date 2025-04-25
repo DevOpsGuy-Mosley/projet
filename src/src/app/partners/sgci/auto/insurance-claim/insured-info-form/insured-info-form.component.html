@@ -89,7 +89,7 @@
   </div>
 
   <div
-    class="row m-0 flex-fill mt-3 justify-content-end button-group mb-3 gap-4">
+    class="row m-0 flex-fill mt-5 justify-content-end button-group mb-3 gap-4">
     <button
       mat-stroked-button
       color="primary"
@@ -104,6 +104,7 @@
       [ngClass]="{
         btndisabled: insuranceClaimForms?.get('insuredInfoForm')?.invalid,
       }"
+      (click)="onSubmit()"
       color="primary"
       class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
       {{ "Envoyer ma déclaration" | translate }}

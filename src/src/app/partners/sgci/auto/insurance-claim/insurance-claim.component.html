@@ -12,7 +12,9 @@
         label=""
         [stepControl]="insuranceClaimForms.get('contractInfoForm')!">
         <h6 class="state-label">Étape 1/3</h6>
-        <app-contract-info-form [insuranceClaimForms]="insuranceClaimForms">
+        <app-contract-info-form
+          [insuranceClaimForms]="insuranceClaimForms"
+          (getVehicleRegistrationDoc)="getVehicleRegistrationDoc($event)">
         </app-contract-info-form>
       </mat-step>
 
@@ -33,7 +35,10 @@
         label="">
         <h6 class="state-label">Étape 3/3</h6>
         <app-insured-info-form
-          [insuranceClaimForms]="insuranceClaimForms"></app-insured-info-form>
+          [insuranceClaimForms]="insuranceClaimForms"
+          [ocrDataVehicleRegistrationDoc]="
+            ocrDataVehicleRegistrationDoc
+          "></app-insured-info-form>
       </mat-step>
     </mat-horizontal-stepper>
   </form>

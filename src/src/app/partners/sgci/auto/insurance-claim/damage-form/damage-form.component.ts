@@ -17,6 +17,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
+import { MatStepperModule } from "@angular/material/stepper";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { TranslateModule } from "@ngx-translate/core";
 
@@ -28,6 +29,7 @@ import { TranslateModule } from "@ngx-translate/core";
     ReactiveFormsModule,
     TranslateModule,
     CommonModule,
+    MatStepperModule,
 
     MatFormFieldModule,
     MatInputModule,
@@ -88,7 +90,7 @@ export class DamageFormComponent {
   get adverseInformationErrors() {
     const field = this.insuranceClaimForms
       ?.get("damageForm")
-      ?.get("maadverseInformationke");
+      ?.get("adverseInformation");
     if (field?.errors && (field.touched || field.dirty)) {
       return "req_field";
     }
@@ -116,6 +118,10 @@ export class DamageFormComponent {
         filesUpload: tempfiles,
         ocrDataType: OcrDataType.DRIVING_LICENSE,
       };
+
+      this.insuranceClaimForms?.get("damageForm").patchValue({
+        uploadDrivingLicence: tempfiles,
+      });
 
       this.ocrService
         .postOcrData<OcrDataDrivingLicenseInfo>(ocrData)

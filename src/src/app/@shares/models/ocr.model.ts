@@ -55,22 +55,24 @@ export interface OcrDataDrivingLicenseInfo {
 }
 
 export interface OcrDataVehicleRegistrationDoc {
-  ocrDatas: {
-    ocrDataType: number;
-    regCertCarModel: string;
-    numberOfSeats: string;
-    issuingStateName: string;
-    documentNumber: string;
-    personalNumber: string;
-    regCertCarType: string;
-    regCertRegNumber: string;
-    dateOfIssue: string;
-    regCertCarColor: string;
-    regCertCarMark: string;
-    fuelType: string;
-    firstIssueDate: string;
-    regCertBodyType: string;
-    engineVolume: string;
-    enginePower: string;
-  };
+  ocrDatas: OcrDataVehicle;
+}
+
+export interface OcrDataVehicle {
+  ocrDataType: number;
+  regCertCarModel: string;
+  numberOfSeats: string;
+  issuingStateName: string;
+  documentNumber: string;
+  personalNumber: string;
+  regCertCarType: string;
+  regCertRegNumber: string;
+  dateOfIssue: string;
+  regCertCarColor: string;
+  regCertCarMark: string;
+  fuelType: string;
+  firstIssueDate: string;
+  regCertBodyType: string;
+  engineVolume: string;
+  enginePower: string;
 }

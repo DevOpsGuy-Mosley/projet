@@ -1588,5 +1588,6 @@
   "scan_permit_field_label": "Cliquez ici pour scanner le permis.",
   "vehicle_identity": "Identité du véhicule",
   "claim_type": "Type de sinistre",
-  "visible_damage": "Dégâts apparents"
+  "visible_damage": "Dégâts apparents",
+  "message_claim_request_success": "Vos informations ont été transmises avec succès. Un email de confirmation a été envoyé à votre boîte de réception, et notre service client vous contactera sous peu. Merci pour votre confiance."
 }

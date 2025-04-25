@@ -7,6 +7,7 @@ import { CLAIMS_TYPE, DEFAULT_VEHICLE } from "&app/@shares/constants/qoutes";
 import { AutoMakeDto } from "&app/@shares/models/auto";
 import {
   OcrDataType,
+  OcrDataVehicle,
   OcrDataVehicleRegistrationDoc,
 } from "&app/@shares/models/ocr.model";
 import {
@@ -17,7 +18,14 @@ import {
 import { PartnerCustomerProfile } from "&app/partners/sgci/modules/auth.module";
 import { SgciAuthService } from "&app/partners/sgci/services/sgci-auth/sgci-auth.service";
 import { CommonModule } from "@angular/common";
-import { Component, Input, OnInit, TrackByFunction } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  TrackByFunction,
+} from "@angular/core";
 import { FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MatButtonModule } from "@angular/material/button";
@@ -61,6 +69,10 @@ import { Observable } from "rxjs";
 })
 export class ContractInfoFormComponent implements OnInit {
   @Input() insuranceClaimForms: FormGroup;
+  @Output()
+  getVehicleRegistrationDoc: EventEmitter<OcrDataVehicle> =
+    new EventEmitter<OcrDataVehicle>();
+
   claimsType = CLAIMS_TYPE;
 
   scanVehicleRegistrationDoc = "Scanner la carte grise";
@@ -125,6 +137,11 @@ export class ContractInfoFormComponent implements OnInit {
         ocrDataType: OcrDataType.CARTE_GRISE_AUTO,
       };
 
+      console.log("tempfiles", tempfiles);
+      this.insuranceClaimForms?.get("contractInfoForm").patchValue({
+        vehicleRegistrationDoc: tempfiles,
+      });
+
       this.ocrService
         .postOcrData<OcrDataVehicleRegistrationDoc>(ocrData)
         .subscribe({
@@ -144,6 +161,7 @@ export class ContractInfoFormComponent implements OnInit {
     ocrDataVehicleRegistrationDoc: OcrDataVehicleRegistrationDoc,
   ) {
     const ocrDatas = ocrDataVehicleRegistrationDoc.ocrDatas;
+    this.getVehicleRegistrationDoc.emit(ocrDatas);
     this.insuranceClaimForms?.get("contractInfoForm")?.patchValue({
       claimType: "AUTO",
       make: ocrDatas.regCertCarMark,
