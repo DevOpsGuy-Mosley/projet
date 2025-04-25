@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.44.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.43.1...v1.44.0) (2025-04-25)
+
+
+### Features
+
+* **insurance-claim:** sgci insurance claim integration ([37df16d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/37df16d5216b2c89edb73c411a484f4b83a04caa))
+
 ### [1.43.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.43.0...v1.43.1) (2025-04-24)
 
 ## [1.43.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.42.0...v1.43.0) (2025-04-24)
