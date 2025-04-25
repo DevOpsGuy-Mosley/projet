@@ -18,14 +18,17 @@
         </h2>
 
         <h6 class="subtitle">Mes demandes</h6>
-        <div
-          class="row mt-5 gap-4 m-0 flex-fill justify-content-center btn-group">
+        <div class="row gap-4 m-0 flex-fill justify-content-center btn-group">
           <button
             mat-flat-button
             color="primary"
             matStepperNext
             [routerLink]="['/Partners/SGCI/Auto/Offer']"
-            class="col-sm-12 col-md-12 col-lg-12 p-4">
+            class="btn-simulate-rate col-sm-12 col-md-12 col-lg-12 p-4 justify-content-start">
+            <img
+              src="assets/images/sgci-auto/simulate-rate-img.svg"
+              alt="simulate-rate-img"
+              style="width: 1.5rem" />
             {{ "get_quote" | translate }}
           </button>
           <button
@@ -33,29 +36,19 @@
             color="primary"
             matStepperPrevious
             [routerLink]="['/Partners/SGCI/Auto/InsuranceClaim']"
-            class="col-sm-12 col-md-12 col-lg-12 p-4">
+            class="btn-incident-reporting col-sm-12 col-md-12 col-lg-12 p-4 justify-content-start">
             {{ "incident_reporting" | translate }}
           </button>
         </div>
       </div>
 
-      <!-- <div class="card-content pb-4">
+      <div class="card-content pb-4">
         <h6 class="subtitle">Mon contrat</h6>
-        <div
-          class="row mt-5 gap-4 m-0 flex-fill justify-content-center btn-group">
+        <div class="row gap-4 m-0 flex-fill justify-content-center btn-group">
           <p>{{ "Consulter mes contrats" | translate }}</p>
           <p>{{ "Modifier mon contrat" | translate }}</p>
         </div>
       </div>
-
-      <div class="card-content pb-4">
-        <h6 class="subtitle">Assistance</h6>
-        <div
-          class="row mt-5 gap-4 m-0 flex-fill justify-content-center btn-group">
-          <p>{{ "Consulter mes contrats" | translate }}</p>
-          <p>{{ "Modifier mon contrat" | translate }}</p>
-        </div>
-      </div> -->
     </div>
   </div>
 </div>

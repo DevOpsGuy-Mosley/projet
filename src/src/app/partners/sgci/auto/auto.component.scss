@@ -4,11 +4,13 @@
     .card-container {
       .card-content {
         .title {
+          color: #333e48;
+          text-align: center;
           font-family: "AllianzNeo-SemiBold", sans-serif;
           font-size: 24px;
-          letter-spacing: 0;
-          font-weight: 700;
-          width: 100%;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 24px; /* 100% */
         }
         .subtitle {
           width: 356;
@@ -19,17 +21,32 @@
           padding-left: 16px;
           gap: 8px;
 
-          font-size: 16px;
-          line-height: 130%;
-          letter-spacing: -1%;
-          font-weight: 400;
-          color: #545558;
+          color: rgba(51, 62, 72, 0.7);
           font-family: "AllianzNeo-Light", sans-serif;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 14px; /* 100% */
         }
         .btn-group {
           button {
             font-family: "AllianzNeo-Light", sans-serif;
-            font-weight: 500;
+            border-radius: 8px;
+
+            text-align: center;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+          }
+          .btn-simulate-rate {
+            border: 0px solid #e5e7eb;
+            color: #fff;
+            background: var(--Primary-Sanlam-Blue, #0075c9);
+          }
+          .btn-incident-reporting {
+            color: var(--Primary-Grey, #333e48);
+            border: 1px solid #0075c9;
           }
         }
       }
