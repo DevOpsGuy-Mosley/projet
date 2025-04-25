@@ -4,7 +4,7 @@
   class="row damage-form g-4 p-2 pt-5 mb-5">
   <div class="row m-0 flex-fill form-group justify-content-center">
     <div
-      class="col-sm-12 col-md-4 col-lg-3 mb-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+      class="col-sm-12 col-md-4 col-lg-3 mb-3 gap-2 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
       <mat-label class="label d-flex justify-content-sm-start">{{
         "Est ce qu'il y a des blessé suite au sunistre" | translate
       }}</mat-label>
@@ -29,16 +29,19 @@
       </div>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{
-        "Nom du commissariat" | translate
-      }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Nom du commissariat" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="damageForm">
         <input
           matInput
+          required
           placeholder="{{ 'type_here' | translate }}"
           formControlName="policeStationName" />
         <mat-error class="mb-sm-4 mat-error" *ngIf="policeStationNameErrors">
@@ -47,14 +50,19 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{ "Reference du PV" | translate }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Reference du PV" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="damageForm">
         <input
           matInput
+          required
           placeholder="{{ 'type_here' | translate }}"
           formControlName="pvReference" />
         <mat-error class="mb-sm-4 mat-error" *ngIf="pvReferenceErrors">
@@ -64,16 +72,18 @@
     </div>
 
     <div
-      class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column textarea-form-group form-group">
-      <mat-label class="label">{{
-        "Avez vous des informations sur la partie adverse" | translate
-      }}</mat-label>
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column textarea-form-group form-group">
+      <mat-label class="label"
+        >{{ "Avez vous des informations sur la partie adverse" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="damageForm">
         <textarea
           matInput
+          required
           placeholder="{{ 'type_here' | translate }}"
           formControlName="adverseInformation">
         </textarea>
@@ -83,53 +93,28 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-      <mat-label class="label">{{ "employment" | translate }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Ajouter un garage pour vos réparations" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="damageForm">
-        <mat-select
-          placeholder="{{ 'select_field_placeholder' | translate }}"
-          class="list_style"
-          matNativeControl
-          formControlName="repairGarage">
-          <mat-option class="list_style" value="OFFICIAL">{{
-            "oficl" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="OFFICIAL">{{
-            "emply" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="OFFICIAL">{{
-            "famr" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="OFFICIAL">{{
-            "crtsmn" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="RELIGIOUS">{{
-            "relgs" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="RELIGIOUS">{{
-            "retd" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="RELIGIOUS">{{
-            "no_ocpn" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="OTHERS">{{
-            "com_agnt" | translate
-          }}</mat-option>
-          <mat-option class="list_style" value="OTHERS"
-            >{{ "other" | translate }}
-          </mat-option>
-        </mat-select>
-
+        <input
+          matInput
+          required
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="repairGarage" />
         <mat-error class="mat-error" *ngIf="repairGarageErrors">
           {{ repairGarageErrors | translate }}
         </mat-error>
       </mat-form-field>
     </div>
     <div
-      class="download-driving-license pt-4 driver-information-forms-group form-group">
+      class="download-driving-license pt-4 gap-2 driver-information-forms-group form-group">
       <h5 class="header-title label text-center">
         {{ "Scan_your_driving_license" | translate }}
       </h5>

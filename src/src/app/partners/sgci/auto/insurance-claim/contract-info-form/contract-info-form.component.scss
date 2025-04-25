@@ -4,13 +4,14 @@
     padding-left: 20px;
     padding-right: 20px;
     .form-group {
-      .row {
-        .uploadfile-container {
-          min-width: 27em;
+      .uploadfile-container {
+        min-width: 27em;
 
-          @media (max-width: 390px) {
-            min-width: 24em !important;
-          }
+        @media (max-width: 600px) {
+          min-width: 100% !important;
+          width: 100% !important;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
         }
       }
     }

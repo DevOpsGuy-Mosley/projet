@@ -3,16 +3,19 @@
   [formGroup]="insuranceClaimForms"
   class="row insured-info-form g-4 p-2 pt-5">
   <div class="row m-0 gap-1 flex-fill form-group justify-content-center">
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{
-        "Nom et prénom de l'assuré" | translate
-      }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Nom et prénom de l'assuré" | translate }}
+        <span class="no-star">*</span>
+      </mat-label>
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="insuredInfoForm">
         <input
           matInput
+          required
           placeholder="{{ 'type_here' | translate }}"
           formControlName="insuredFullname" />
         <mat-error class="mb-sm-2 mat-error" *ngIf="insuredFullnameErrors">
@@ -21,7 +24,8 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
       <mat-label class="label">{{ "Numéro Whatsapp" | translate }}</mat-label>
       <mat-form-field
         appearance="outline"
@@ -29,6 +33,7 @@
         formGroupName="insuredInfoForm">
         <input
           matInput
+          required
           placeholder="{{ 'type_here' | translate }}"
           formControlName="whatsappPhoneNo" />
         <mat-error class="mb-sm-2 mat-error" *ngIf="whatsappPhoneNoErrors">
@@ -37,14 +42,19 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{ "Email" | translate }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Email" | translate }} <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="insuredInfoForm">
         <input
           matInput
+          required
+          type="email"
           placeholder="{{ 'type_here' | translate }}"
           formControlName="email" />
 
@@ -54,11 +64,11 @@
       </mat-form-field>
     </div>
 
-    <div
-      class="row m-0 flex-fill gap-1 d-flex justify-content-center form-group">
+    <div class="row m-0 flex-fill d-flex justify-content-center form-group">
       <mat-label class="label"
         >Choisissez comment vous souhaitez recevoir les mises à jour :
-      </mat-label>
+        <span class="no-star">*</span></mat-label
+      >
       <section class="section sgci-section">
         <mat-checkbox class="mat-checkbox">Whatsapp</mat-checkbox>
         <mat-checkbox class="mat-checkbox">Email</mat-checkbox>
@@ -67,7 +77,10 @@
 
     <div
       class="column-gap-4 mb-5 row signature-container m-0 flex-fill form-group">
-      <mat-label class="label">Signez ici avec votre doigt ou stylet</mat-label>
+      <mat-label class="label"
+        >Signez ici avec votre doigt ou stylet
+        <span class="no-star">*</span></mat-label
+      >
       <div class="col-sm-12 col-md-6 col-lg-4 mt-3 signature-content">
         <app-signature-pad-standalone
           (drawStart)="signPadDraw()"

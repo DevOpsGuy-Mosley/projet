@@ -5,7 +5,7 @@
   <div class="download-form-control">
     <div class="row form-group m-0 flex-fill g-4 justify-content-center">
       <div
-        class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column uploadfile-container">
+        class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column uploadfile-container">
         <mat-form-field appearance="outline" class="uploadfile-content">
           <mat-toolbar class="mat-toolbar gap-3">
             <mat-icon>camera_enhance</mat-icon>
@@ -31,8 +31,12 @@
   </div>
 
   <div class="row m-0 flex-fill mb-5 vehicul-form-field justify-content-center">
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{ "claim_type" | translate }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "claim_type" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
@@ -40,6 +44,7 @@
         <mat-select
           class="list_style"
           matNativeControl
+          required
           placeholder="{{ 'select_field_placeholder' | translate }}"
           formControlName="claimType">
           @for (
@@ -58,8 +63,11 @@
         </mat-select>
       </mat-form-field>
     </div>
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{ "pol_no" | translate }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "pol_no" | translate }} <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
@@ -67,7 +75,8 @@
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="contractNo" />
+          formControlName="contractNo"
+          required />
         <mat-error
           class="mb-sm-4 mat-error"
           *ngIf="contractNoFormControlErrors">
@@ -76,14 +85,18 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{ "Formule" | translate }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Formule" | translate }} <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="contractInfoForm">
         <input
           matInput
+          required
           placeholder="{{ 'type_here' | translate }}"
           formControlName="formulas" />
         <mat-error class="mb-sm-4 mat-error" *ngIf="formulasFormControlErrors">
@@ -92,8 +105,11 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{ "rgstrn_no" | translate }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "rgstrn_no" | translate }} <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
@@ -101,7 +117,8 @@
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="vehicleRegistrationNumber" />
+          formControlName="vehicleRegistrationNumber"
+          required />
         <mat-error
           class="mb-sm-4 mat-error"
           *ngIf="vehicleRegistrationNumberFormControlErrors">
@@ -110,10 +127,12 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{
-        "Marque du véhicule" | translate
-      }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Marque du véhicule" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
       <mat-form-field appearance="outline" formGroupName="contractInfoForm">
         <input
           matInput
@@ -138,16 +157,18 @@
     </div>
 
     <div
-      class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column textarea-form-group form-group">
-      <mat-label class="label">{{
-        "Circonstances du sinistre" | translate
-      }}</mat-label>
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column textarea-form-group form-group">
+      <mat-label class="label">
+        {{ "Circonstances du sinistre" | translate }}
+        <span class="no-star">*</span>
+      </mat-label>
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="contractInfoForm">
         <textarea
           matInput
+          required
           placeholder="{{
             'Ex:Collision à un carrefour , le véhicule A ne respecte pas le feu rouge'
               | translate
@@ -163,14 +184,18 @@
     </div>
 
     <div
-      class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column textarea-form-group form-group">
-      <mat-label class="label">{{ "visible_damage" | translate }}</mat-label>
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column textarea-form-group form-group">
+      <mat-label class="label"
+        >{{ "visible_damage" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
       <mat-form-field
         appearance="outline"
         class="mat-form-field"
         formGroupName="contractInfoForm">
         <textarea
           matInput
+          required
           placeholder="{{
             'Ex:Phare-choc arrière endommagé , phare cassé' | translate
           }}"
@@ -184,10 +209,12 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-3 d-flex flex-column form-group">
-      <mat-label class="label">{{
-        "Date et heure du sinistre" | translate
-      }}</mat-label>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Date et heure du sinistre" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
       <mat-form-field appearance="outline" formGroupName="contractInfoForm">
         <input
           matInput
@@ -196,6 +223,7 @@
           autocomplete="off"
           [matDatepicker]="pickerdob"
           [max]="maxDate"
+          required
           placeholder="mm/dd/yyyy"
           formControlName="claimDateTime" />
 

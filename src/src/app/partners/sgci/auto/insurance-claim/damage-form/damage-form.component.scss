@@ -36,6 +36,19 @@
         letter-spacing: 0%;
       }
     }
+    .download-driving-license {
+      @media (max-width: 600px) {
+        margin-bottom: 10em !important;
+        .uploadfile-container {
+          .uploadfile-content {
+            min-width: 100% !important;
+            width: 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+          }
+        }
+      }
+    }
   }
   .button-group {
     @media (max-width: 600px) {

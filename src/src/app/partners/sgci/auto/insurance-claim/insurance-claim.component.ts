@@ -38,7 +38,6 @@ export class InsuranceClaimComponent {
   }
 
   getVehicleRegistrationDoc(ocrDataVehicleRegistrationDoc: OcrDataVehicle) {
-    console.log("ocrDataVehicleRegistrationDoc", ocrDataVehicleRegistrationDoc);
     this.ocrDataVehicleRegistrationDoc = ocrDataVehicleRegistrationDoc;
   }
 

@@ -137,7 +137,6 @@ export class ContractInfoFormComponent implements OnInit {
         ocrDataType: OcrDataType.CARTE_GRISE_AUTO,
       };
 
-      console.log("tempfiles", tempfiles);
       this.insuranceClaimForms?.get("contractInfoForm").patchValue({
         vehicleRegistrationDoc: tempfiles,
       });
