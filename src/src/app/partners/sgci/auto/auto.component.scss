@@ -25,28 +25,71 @@
           font-family: "AllianzNeo-Light", sans-serif;
           font-size: 14px;
           font-style: normal;
-          font-weight: 400;
+          font-weight: 600;
           line-height: 14px; /* 100% */
         }
         .btn-group {
           button {
             font-family: "AllianzNeo-Light", sans-serif;
             border-radius: 8px;
-
+            border: 0px solid #e5e7eb;
             text-align: center;
             font-size: 16px;
             font-style: normal;
-            font-weight: 400;
+            font-weight: 600;
             line-height: normal;
+            letter-spacing: normal;
           }
           .btn-simulate-rate {
-            border: 0px solid #e5e7eb;
             color: #fff;
             background: var(--Primary-Sanlam-Blue, #0075c9);
           }
           .btn-incident-reporting {
-            color: var(--Primary-Grey, #333e48);
             border: 1px solid #0075c9;
+            color: var(--Primary-Grey, #333e48);
+
+            font-weight: 600;
+            line-height: 16px; /* 100% */
+            letter-spacing: normal;
+          }
+          .btn-View-contracts {
+            border-radius: 8px;
+
+            background-color: #e5e7eb40;
+            color: var(--Primary-Grey, #333e48);
+            text-align: center;
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+            letter-spacing: normal;
+          }
+          .button-content {
+            img,
+            svg {
+              vertical-align: middle;
+              margin-right: 17px;
+            }
+          }
+
+          .btn-Assistance {
+            width: 100%;
+            color: var(--Primary-Grey, #333e48);
+            text-align: center;
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+          }
+        }
+        .btn-group-Assistance {
+          background-color: #5fcd8a1a;
+          width: 100%;
+          border-radius: 8px;
+          @media (min-width: 1200px) {
+            width: 93% !important;
           }
         }
       }

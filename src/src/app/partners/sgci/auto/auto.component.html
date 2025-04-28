@@ -24,19 +24,23 @@
             color="primary"
             matStepperNext
             [routerLink]="['/Partners/SGCI/Auto/Offer']"
-            class="btn-simulate-rate col-sm-12 col-md-12 col-lg-12 p-4 justify-content-start">
+            class="btn-simulate-rate button-content col-sm-12 col-md-12 col-lg-12 p-4 justify-content-start">
             <img
               src="assets/images/sgci-auto/simulate-rate-img.svg"
               alt="simulate-rate-img"
               style="width: 1.5rem" />
-            {{ "get_quote" | translate }}
+            {{ "run_simulation" | translate }}
           </button>
           <button
             mat-stroked-button
             color="primary"
             matStepperPrevious
             [routerLink]="['/Partners/SGCI/Auto/InsuranceClaim']"
-            class="btn-incident-reporting col-sm-12 col-md-12 col-lg-12 p-4 justify-content-start">
+            class="btn-incident-reporting button-content col-sm-12 col-md-12 col-lg-12 p-4 justify-content-start">
+            <img
+              src="assets/images/sgci-auto/report-incudent-icon.svg"
+              alt="simulate-rate-img"
+              style="width: 1.5rem" />
             {{ "incident_reporting" | translate }}
           </button>
         </div>
@@ -45,8 +49,47 @@
       <div class="card-content pb-4">
         <h6 class="subtitle">Mon contrat</h6>
         <div class="row gap-4 m-0 flex-fill justify-content-center btn-group">
-          <p>{{ "Consulter mes contrats" | translate }}</p>
-          <p>{{ "Modifier mon contrat" | translate }}</p>
+          <button
+            mat-stroked-button
+            color="primary"
+            matStepperPrevious
+            class="btn-View-contracts button-content col-sm-12 col-md-12 col-lg-12 p-4 gap-3 justify-content-start">
+            <img
+              src="assets/images/sgci-auto/description-icon.svg"
+              alt="simulate-rate-img"
+              style="width: 1.2rem" />
+            {{ "Consulter mes contrats" | translate }}
+          </button>
+
+          <button
+            mat-stroked-button
+            color="primary"
+            matStepperPrevious
+            class="btn-View-contracts button-content col-sm-12 col-md-12 col-lg-12 p-4 gap-5 justify-content-start">
+            <img
+              src="assets/images/sgci-auto/edit-icon.svg"
+              alt="simulate-rate-img"
+              style="width: 1.2rem" />
+            {{ "Modifier mon contrat" | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="card-content pb-4">
+        <h6 class="subtitle">Assistance</h6>
+        <div
+          class="row m-0 justify-content-center btn-group btn-group-Assistance">
+          <button
+            mat-stroked-button
+            color="primary"
+            matStepperPrevious
+            class="btn-Assistance button-content col-sm-12 col-md-12 col-lg-12 p-4 justify-content-start">
+            <img
+              src="assets/images/sgci-auto/need-help-icon.svg"
+              alt="simulate-rate-img"
+              style="width: 1.2rem" />
+            {{ "Besoin d'aide ?" | translate }}
+          </button>
         </div>
       </div>
     </div>
