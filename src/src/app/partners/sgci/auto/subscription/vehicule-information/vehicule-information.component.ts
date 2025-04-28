@@ -11,6 +11,7 @@ import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MatButtonModule } from "@angular/material/button";
 import { MatOptionModule } from "@angular/material/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatStepperModule } from "@angular/material/stepper";
 import { MatToolbarModule } from "@angular/material/toolbar";
@@ -32,6 +33,7 @@ import { Observable } from "rxjs";
     TranslateModule,
     MatButtonModule,
     MatStepperModule,
+    MatIconModule,
   ],
   templateUrl: "./vehicule-information.component.html",
   styleUrl: "./vehicule-information.component.scss",

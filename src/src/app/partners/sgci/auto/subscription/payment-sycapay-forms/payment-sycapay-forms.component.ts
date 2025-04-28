@@ -23,6 +23,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
+import { MatStepperModule } from "@angular/material/stepper";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
 
@@ -41,6 +42,7 @@ import { TranslateModule } from "@ngx-translate/core";
     MatButtonModule,
     MatIconModule,
     ThousandsSeparatorModule,
+    MatStepperModule,
   ],
   templateUrl: "./payment-sycapay-forms.component.html",
   styleUrl: "./payment-sycapay-forms.component.scss",
