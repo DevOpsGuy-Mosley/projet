@@ -67,7 +67,7 @@
                 width: 40.125em;
               }
 
-              @media (max-width: 385px) {
+              @media (max-width: 400px) {
                 width: 27.125em !important;
               }
             }
@@ -111,6 +111,11 @@
         line-height: normal;
       }
     }
+    .client-infos-form-group {
+      @media (max-width: 600px) {
+        margin-bottom: 5em !important;
+      }
+    }
   }
   .button-group {
     width: 100%;
@@ -127,7 +132,8 @@
     @media (max-width: 600px) {
       display: flex;
       justify-content: center !important;
-
+      padding-left: 20px !important;
+      padding-right: 20px !important;
       button {
         width: 80%;
       }

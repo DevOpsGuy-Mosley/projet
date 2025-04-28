@@ -1,4 +1,5 @@
 .auto-offer-container {
+  overflow-x: hidden;
   .row {
     .card-container {
       .card-content {
@@ -77,6 +78,10 @@
         .accordion {
           width: 22.25em;
         }
+
+        @media (max-width: 600px) {
+          margin-bottom: 8em !important;
+        }
       }
       .insurance-sgci-auto-action {
         .mat-card {
@@ -98,6 +103,20 @@
           }
           @media (max-width: 400px) {
             width: 20em !important;
+          }
+        }
+
+        .button-group-container {
+          .mat-card-actions {
+            .get-quote-now {
+              color: #fff;
+              background: var(--Primary-Sanlam-Blue, #0075c9) !important;
+            }
+          }
+          @media (max-width: 460px) {
+            width: 100% !important;
+            margin-left: -16px;
+            margin-right: 15px;
           }
         }
       }

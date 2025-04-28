@@ -634,8 +634,8 @@ export class CalculationFormComponent implements AfterViewInit {
       firstname: this.partnerCustomerProfile.nameclient,
       lastname: this.partnerCustomerProfile.nameclient,
       phone: this.partnerCustomerProfile.phoneclient,
-      address: "",
-      birthdate: "",
+      address: "BP_1234 Abidjan",
+      birthdate: "1988-01-01",
     };
   }
 
