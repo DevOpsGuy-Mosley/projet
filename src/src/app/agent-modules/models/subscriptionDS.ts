@@ -692,6 +692,7 @@ export interface PaymentValueFrmForms {
   membershipFee: number;
   operatorfee: number;
   productType: number;
+  numeroCotation?: string;
 }
 
 export interface SaveBeforePaymentResp {

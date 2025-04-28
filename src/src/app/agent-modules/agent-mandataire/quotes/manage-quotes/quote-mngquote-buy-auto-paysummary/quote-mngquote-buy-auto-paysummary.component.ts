@@ -266,6 +266,8 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       operatorfee: autopaySummaryForms.memfeeFormControl,
       membershipFee: autopaySummaryForms.memfeeFormControl,
       productType: Number(this.productCode) === 500 ? 1 : 2,
+      numeroCotation:
+        this.viewAutoQuoteResp?.infoQuotationMotor?.cotationNumber ?? "",
     };
 
     if (isOnLinePayment(autopaySummaryForms.paymentmethodFormControl)) {

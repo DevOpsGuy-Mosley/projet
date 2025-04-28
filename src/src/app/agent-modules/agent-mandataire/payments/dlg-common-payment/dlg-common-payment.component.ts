@@ -91,6 +91,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     quoteId: 0,
     paymentRef: "",
     subscriptionProductType: 0,
+    numeroCotation: "",
+    paymentID: "",
+    orderID: "",
   };
   newData: StartMobilePaymentDto;
   paymentmethodeData: PaymentMethodeResponse;
@@ -124,13 +127,13 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.sycapayPaymentValueFrmForms = data?.sycapayPaymentValueFrmForms;
 
     if (this.sycapayPaymentValueFrmForms) {
-      const { totamt, membershipFee, montant } =
+      const { totamt, membershipFee, montant, numeroCotation } =
         this.sycapayPaymentValueFrmForms;
-
       this.handleInitialeForm();
       this.totalMont = Number(totamt);
       this.membershipFeeMont = Number(membershipFee);
       this.montant = montant;
+      this.contratNumberLife.numeroCotation = numeroCotation;
     }
   }
 
@@ -213,6 +216,8 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
         const referenceData = { paymentRef: data.transactionID };
         this.contratNumberLife.paymentRef = data.transactionID;
+        this.contratNumberLife.paymentID = data.paiementID;
+        this.contratNumberLife.orderID = data.orderId;
 
         this.basicLoaderService.handleBundleLoading(false);
 
@@ -423,10 +428,10 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     this.sycapaymentForms = this.fb.group({
       telephone: ["", [Validators.required, Validators.pattern("[0-9]\\d{9}")]],
       typepaie: [""],
-      amount: ["20000"],
+      amount: [""],
       productname: [""],
-      montant: ["5600000"],
-      membershipfee: [2563330],
+      montant: [""],
+      membershipfee: [],
       otp: [""],
     });
   }
