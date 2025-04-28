@@ -115,7 +115,10 @@ export interface CheckPaymentStatusRes {
 export interface ContratNumberLifeDto {
   customerID: number;
   quoteId: number;
+  orderID: string;
+  paymentID: string;
   paymentRef: string;
+  numeroCotation: string;
   subscriptionProductType: number;
 }
 
@@ -162,6 +165,9 @@ export interface StartCommitionMobilePaymentDto {
   orderID: string;
   paymentRef: string;
   subscriptionProductType: number;
+  isChapChapCommission: boolean;
+  taux: string;
+  comPayer: number;
 }
 
 export interface StartCommitionMobilePaymentResp {

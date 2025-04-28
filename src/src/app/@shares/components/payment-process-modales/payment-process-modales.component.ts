@@ -350,6 +350,9 @@ export class PaymentProcessModalesComponent implements OnInit {
         paymentID: paymentData.paymentID,
         orderID: paymentData.orderID,
         paymentRef: paymentData.paymentRef,
+        isChapChapCommission: true,
+        taux: "",
+        comPayer: 0,
         subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
       };
 
