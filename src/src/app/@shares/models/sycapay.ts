@@ -110,6 +110,8 @@ export interface CheckPaymentStatusRes {
   mobile: string;
   date: string;
   operator: string;
+  transactionid?: string;
+  referenceid?: string;
 }
 
 export interface ContratNumberLifeDto {

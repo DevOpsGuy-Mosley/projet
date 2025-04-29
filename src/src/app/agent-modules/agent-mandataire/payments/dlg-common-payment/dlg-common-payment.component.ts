@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Subject, Subscription, interval } from "rxjs";
 
 import {
+  CheckPaymentStatusRes,
   StartMobilePaymentDto,
   StartPaymentResp,
 } from "&app/@shares/models/sycapay";
@@ -214,10 +215,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         this.paymentInProgress = true;
         this.isOrangePaymentformSubmited = false;
 
-        const referenceData = { paymentRef: data.referenceid };
-        this.contratNumberLife.paymentRef = data.referenceid;
-        this.contratNumberLife.paymentID = data.transactionid;
-        this.contratNumberLife.orderID = data.orderId;
+        const referenceData = {
+          paymentRef: data.referenceid ?? data.transactionID,
+        };
 
         this.basicLoaderService.handleBundleLoading(false);
 
@@ -299,13 +299,18 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       this.quoteBuyService
         .getCheckPaymentStatus(checkPaymentStatusData)
         .subscribe({
-          next: (response: { code: number }) => {
+          next: (response: CheckPaymentStatusRes) => {
             this.isOrangeStartPayment = false;
             if (response.code === 0) {
               this.ispaymentSucessfull = true;
               clearTimeout(this.timeoutIdPaymentDeadlines);
               this.intervalSubscription.unsubscribe();
               this.isPaymentFailed = false;
+              this.contratNumberLife.paymentRef =
+                response.referenceid ?? response.transactionID;
+              this.contratNumberLife.paymentID =
+                response.transactionid ?? response.paiementID;
+              this.contratNumberLife.orderID = response.orderId;
               this.getContratNumberLife();
               return null;
             }
