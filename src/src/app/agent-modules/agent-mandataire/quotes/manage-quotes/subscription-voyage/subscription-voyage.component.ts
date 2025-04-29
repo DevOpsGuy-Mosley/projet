@@ -202,11 +202,17 @@ export class SubscriptionVoyageComponent implements OnInit {
 
   handleSummaryForms() {
     const saveQuoteReqObj = this.viewVoyageQuoteResp?.saveQuoteReqObj;
+    const dateString = saveQuoteReqObj?.dateDepart;
+
+    // eslint-disable-next-line no-unsafe-optional-chaining
+    const [day, month, year] = dateString?.split("/")?.map(Number);
+    const effectiveDate = new Date(year, month - 1, day); // JS months are 0-based
+
     this.subscriptionSteperForms?.get("formsSummary")?.patchValue({
       ...this.subscriptionSteperForms?.get("contractInfoForms").value,
       ...this.subscriptionSteperForms?.get("agentInfoForms").value,
       ...this.subscriptionSteperForms?.get("travelerInformationForms").value,
-      effectiveDate: new Date(saveQuoteReqObj?.dateDepart),
+      effectiveDate: effectiveDate,
       accptFormControl: "",
       chkAcceptCorrectInfo: "",
       sign: "",

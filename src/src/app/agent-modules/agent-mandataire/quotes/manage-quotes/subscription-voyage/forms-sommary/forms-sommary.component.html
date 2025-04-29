@@ -9,19 +9,24 @@
     <mat-form-field class="col-lg-3" appearance="fill">
       <mat-label for="effectiveDate">{{ "efft_date" | translate }}</mat-label>
       <input
-        matInput
         id="effectiveDate"
-        (click)="pickerdob.open()"
-        readonly="true"
+        (click)="pickerEffectiveDate.open()"
         (keydown)="(false)"
         autocomplete="off"
-        [matDatepicker]="pickerdob"
+        matInput
+        [matDatepicker]="pickerEffectiveDate"
         formControlName="effectiveDate"
         [min]="minDate" />
 
-      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      <mat-datepicker-toggle matSuffix [for]="pickerEffectiveDate">
       </mat-datepicker-toggle>
-      <mat-datepicker #pickerdob></mat-datepicker>
+      <mat-datepicker #pickerEffectiveDate></mat-datepicker>
+
+      <mat-error
+        data-testId="effectiveDate-validation"
+        *ngIf="effectiveDateErrors">
+        {{ effectiveDateErrors | translate }}
+      </mat-error>
     </mat-form-field>
 
     <mat-accordion multi class="mat-accordion">

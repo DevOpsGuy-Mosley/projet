@@ -151,6 +151,8 @@ export interface StartPaymentResp {
   token: string;
   reference: string;
   operator: string;
+  transactionid?: string;
+  referenceid?: string;
 }
 
 export interface ChapChapContratNumberDto {

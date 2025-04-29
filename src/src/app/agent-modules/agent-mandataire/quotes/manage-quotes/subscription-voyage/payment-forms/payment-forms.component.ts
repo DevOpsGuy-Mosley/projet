@@ -189,7 +189,7 @@ export class PaymentFormsComponent {
         codeAgent: paySummaryForms.agencyCode ?? "",
         payment,
         assure,
-        effectiveDate: this.formatDate(formsSummary.effectiveDate),
+        effectiveDate: this.formatDate(new Date(formsSummary.effectiveDate)),
         sign: formsSummary.sign,
         subscriptionProductType: SubscriptionProductType.voyageSubscriptionType,
       },
@@ -235,6 +235,8 @@ export class PaymentFormsComponent {
   formatToPaymentData() {
     const { travelerInformationForms, paySummaryForms } =
       this.subscriptionSteperForms.value;
+
+    console.log("saveQuoteReqObj ===>", this.saveQuoteReqObj);
     return {
       totamt: paySummaryForms.totalAmount.toString().replace(/\s/g, ""),
       montant: Number(paySummaryForms.amount.toString().replace(/\s/g, "")),
@@ -250,6 +252,7 @@ export class PaymentFormsComponent {
       membershipFee: 0,
       quoteId: this.quoteID,
       productType: SubscriptionProductType.voyageSubscriptionType,
+      numeroCotation: this.saveQuoteReqObj?.numDevis ?? "",
     };
   }
 }

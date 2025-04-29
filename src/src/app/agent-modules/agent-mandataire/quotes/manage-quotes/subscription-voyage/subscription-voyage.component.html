@@ -4,10 +4,7 @@
     id="quote-manager-steper-forms"
     [formGroup]="subscriptionSteperForms">
     <div class="d-none d-md-block d-lg-block">
-      <mat-horizontal-stepper
-        [selectedIndex]="this.selectedIndex"
-        linear
-        #stepper>
+      <mat-horizontal-stepper [selectedIndex]="this.selectedIndex" #stepper>
         <mat-step
           formGroupName="agentInfoForms"
           [stepControl]="subscriptionSteperForms.get('agentInfoForms')!"

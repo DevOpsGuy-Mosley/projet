@@ -108,7 +108,7 @@ export interface VoyageContractInfos {
 }
 
 export interface VoyageFormsSummary {
-  effectiveDate: FormControl<Date>;
+  effectiveDate: FormControl<Date | null>;
   agentcode: FormControl<string>;
   passportNumber: FormControl<string>;
   contact: FormControl<string>;

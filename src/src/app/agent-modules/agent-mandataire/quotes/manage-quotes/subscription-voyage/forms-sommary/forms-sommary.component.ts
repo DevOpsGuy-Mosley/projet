@@ -89,6 +89,21 @@ export class FormsSommaryComponent {
     this.isCorrectInfoAccepted = false;
   }
 
+  get effectiveDateErrors() {
+    const field = this.subscriptionSteperForms
+      ?.get("formsSummary")
+      ?.get("effectiveDate");
+    console.log("field?.errors", field?.errors);
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field.errors?.["matDatepickerMax"]) {
+        return "matDatepickerMax";
+      }
+    }
+    return undefined;
+  }
+
   signuploadChange(event: Event) {
     const tempfile: Files = uploadFile(event);
 
