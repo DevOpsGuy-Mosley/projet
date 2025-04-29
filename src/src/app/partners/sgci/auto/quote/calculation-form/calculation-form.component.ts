@@ -582,9 +582,6 @@ export class CalculationFormComponent implements AfterViewInit {
     if (this.quotationselection === "1") {
       this.handleAutoQuoteCalc();
     }
-    const hasSucceFullData = { isSaved: true, isAutoCalculate: true };
-
-    this.aftersubmit.emit(hasSucceFullData);
   }
 
   private formatDate(date: Date, format: string): string {
