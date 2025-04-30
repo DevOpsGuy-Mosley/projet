@@ -12,7 +12,7 @@ import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 import { CalculationFormComponent } from "./calculation-form/calculation-form.component";
 import { SaveQuoteViewsComponent } from "./save-quote-views/save-quote-views.component";
-import { HasSucceFullData } from "&app/agent-modules/models";
+import { HasSucceFullData, NewAssistance } from "&app/agent-modules/models";
 import { MatButtonModule } from "@angular/material/button";
 import { AutoService } from "../../services/auto/auto.service";
 import { LocalStorageService } from "&app/@core/services";
@@ -36,6 +36,15 @@ import { LocalStorageService } from "&app/@core/services";
 })
 export class QuoteComponent {
   quoteAutoForms: FormGroup;
+  selectedTypesAssistance: NewAssistance = {
+    id: 0,
+    indexAA: true,
+    assistance: "AVANTAGE",
+    montant: 0,
+    selectionnable: 1,
+    refs: "ASSIST-001",
+    mttc: 0,
+  };
 
   @ViewChild("stepper") myStepper: MatStepper;
 
@@ -103,6 +112,7 @@ export class QuoteComponent {
 
       autoViewquoteForms: this.fb.group({
         garantiesIncluses: [""],
+        typesAssistance: [this.selectedTypesAssistance],
       }),
     });
   }

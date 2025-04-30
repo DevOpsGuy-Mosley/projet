@@ -677,6 +677,7 @@ export class CalculationFormComponent implements AfterViewInit {
   }
 
   private handleQuoteSuccess(data: NewAutoQuotationResp) {
+    console.log("Quote data:", data);
     this.isSubmitedLoading = false;
     this.basicLoaderService.handleBundleLoading(false);
     this.newAutoQuotationResp = data;

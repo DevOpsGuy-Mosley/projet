@@ -36,15 +36,19 @@ import { SaveQuoteDTO } from "&app/partners/sgci/modules/auto.modules";
 import { AutoService } from "&app/partners/sgci/services/auto/auto.service";
 import { SgciAuthService } from "&app/partners/sgci/services/sgci-auth/sgci-auth.service";
 import { CommonModule, DatePipe } from "@angular/common";
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { Component, EventEmitter, Input, Output, signal } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
+import { MatCardModule } from "@angular/material/card";
 import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatOptionModule } from "@angular/material/core";
+import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatExpansionModule } from "@angular/material/expansion";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
+import { MatSelectModule } from "@angular/material/select";
 import { MatStepperModule } from "@angular/material/stepper";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { Router } from "@angular/router";
@@ -67,6 +71,10 @@ import { Observable } from "rxjs";
     MatButtonModule,
     MatStepperModule,
     MatExpansionModule,
+    MatOptionModule,
+    MatSelectModule,
+    MatCardModule,
+    MatDatepickerModule,
   ],
   templateUrl: "./save-quote-views.component.html",
   styleUrl: "./save-quote-views.component.scss",
@@ -554,8 +562,21 @@ export class SaveQuoteViewsComponent {
 
   assistanceType: number;
   assistanceSelected: NewAssistance;
+  selectedFormula: string;
+  selectedTypesAssistance: NewAssistance = {
+    id: 0,
+    indexAA: true,
+    assistance: "AVANTAGE",
+    montant: 0,
+    selectionnable: 1,
+    refs: "ASSIST-001",
+    mttc: 0,
+  };
 
   paskSupremInfo = "L'assureur rembourse intégralement le montant du sinistre.";
+  readonly panelOpenState = signal(false);
+
+  isSelectedFormulasArrowDown = false;
 
   constructor(
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
@@ -588,6 +609,10 @@ export class SaveQuoteViewsComponent {
 
     const currentFormulas = this.currentAssistanceFormulas;
 
+    this.quoteAutoForms
+      .get("autoViewquoteForms.typesAssistance")
+      ?.setValue(currentFormulas?.assistance[0]);
+
     this.newGarantiesAuto = currentFormulas?.garanties;
     this.totalAmount = currentFormulas?.premiumTotalPayer;
     this.newTypesAssistance = currentFormulas?.assistance;
@@ -608,13 +633,18 @@ export class SaveQuoteViewsComponent {
     this.garantie2roues = this.motorcyclequotation?.garantie2roues;
   }
 
-  onFormularchecked(event: { value: string }) {
-    const formulaChecked = event.value;
-    this.currentAssistanceFormulas =
-      this.handleCurrenteAssistanceFormulasFound(formulaChecked);
+  onFormularchecked(value: string) {
+    this.selectedFormula = value;
+    this.currentAssistanceFormulas = this.handleCurrenteAssistanceFormulasFound(
+      this.selectedFormula,
+    );
     this.totalAmount = this.currentAssistanceFormulas?.premiumTotalPayer;
     this.newGarantiesAuto = this.currentAssistanceFormulas?.garanties;
     this.newTypesAssistance = this.currentAssistanceFormulas?.assistance;
+  }
+
+  openFormular(isSelected: boolean) {
+    this.isSelectedFormulasArrowDown = !isSelected;
   }
 
   handleCurrenteAssistanceFormulasFound(currentFormula: string) {
@@ -626,16 +656,17 @@ export class SaveQuoteViewsComponent {
   }
 
   onCheckedTypesAssistance(event: { value: NewAssistance }) {
-    const newAssistance = event.value;
+    this.selectedTypesAssistance = event.value;
     this.totalAmount =
-      this.currentAssistanceFormulas.premiumTotalPayer + newAssistance.mttc;
+      this.currentAssistanceFormulas.premiumTotalPayer +
+      this.selectedTypesAssistance.mttc;
 
     this.currentAssistanceFormulas?.assistance.map((value: NewAssistance) =>
-      this.setAssistanceSelectedTrue(value, newAssistance.id),
+      this.setAssistanceSelectedTrue(value, this.selectedTypesAssistance.id),
     );
 
-    this.assistanceType = newAssistance.id;
-    this.assistanceSelected = newAssistance;
+    this.assistanceType = this.selectedTypesAssistance.id;
+    this.assistanceSelected = this.selectedTypesAssistance;
   }
 
   setAssistanceSelectedTrue(value: NewAssistance, idSelected: number) {
@@ -868,6 +899,17 @@ export class SaveQuoteViewsComponent {
     }
 
     return totalAmount;
+  }
+
+  isSelectedFormula(formula: string): boolean {
+    if (
+      !this.isSelectedFormulasArrowDown &&
+      !this.selectedFormula &&
+      formula.includes("MEDIUM+")
+    ) {
+      return true;
+    }
+    return this.selectedFormula === formula;
   }
 
   getAcessorys(total: number) {
