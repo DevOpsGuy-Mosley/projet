@@ -9,6 +9,8 @@ All notable changes to this project will be documented in this file. See [standa
 - **chap-chap-payment-process:** chap-chap commission payment payload updating ([17a883c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/17a883c9eae92ded11eb8e7efff57ee850c77283))
 - **common-payment:** updating get contract payload to common commission payment integration ([540b9d2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/540b9d2ef42e73b02328578ae9424249ce14e1fe))
 
+### [1.44.6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.44.4...v1.44.6) (2025-04-30)
+
 ### [1.44.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.44.4...v1.44.5) (2025-04-30)
 
 ### [1.44.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.44.3...v1.44.4) (2025-04-28)
