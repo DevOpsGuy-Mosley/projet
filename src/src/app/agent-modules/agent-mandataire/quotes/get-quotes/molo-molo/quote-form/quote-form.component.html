@@ -222,6 +222,11 @@
       color="primary"
       id="nextbtn"
       [class.spinner]="isSubmitedLoading"
+      [disabled]="
+        quoteMoloMoloForms?.get('moloMoloQuoteCalculeForms').invalid ||
+        isSubmitedLoading
+      "
+      (click)="onSubmitQuoteMoloMolo()"
       class="btn order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-12 col-lg-2 p-4">
       {{ "calculate" | translate }}
     </button>

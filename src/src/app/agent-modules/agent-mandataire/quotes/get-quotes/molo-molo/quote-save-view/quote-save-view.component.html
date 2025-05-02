@@ -1,0 +1,182 @@
+<div class="quote-save-view">
+  <div class="row justify-content-md-center">
+    <div class="col-sm-12 col-md-6 col-lg-6 quote-save-view-container">
+      <h5 class="card-title mb-2">{{ "gurant_incld" | translate }}</h5>
+      <div class="card mb-3">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label-title label">{{ "savings" | translate }}</h6>
+          </div>
+
+          <div class="amount-value">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(000) }}
+          </div>
+        </div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "death_benefits" | translate }}</h6>
+            <p class="sub-label">{{ "guaranteed_death_event" | translate }}</p>
+          </div>
+
+          <div class="amount-value d-flex align-items-center">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+          </div>
+        </div>
+      </div>
+
+      <h5 class="my-4 card-title">
+        {{ "Details_Death_çbenefit" | translate }}
+      </h5>
+
+      <div class="card mb-3">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "insured_type" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ moloMoloQuoteCalculeForms?.insuredType | translate }}
+          </div>
+        </div>
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "Insureds_age" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ insuranceAgent }} {{ "years" | translate }}
+          </div>
+        </div>
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "solidas_ans5.1" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+          </div>
+        </div>
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "annual_death_premium" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-6 quote-save-view-container">
+      <h5 class="card-title mb-2">
+        {{ "epargne_guarantee_details" | translate }}
+      </h5>
+      <div class="card mb-3">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "contribution_amount" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ moloMoloQuoteCalculeForms?.insuredType | translate }}
+          </div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "periodcty" | translate }}</h6>
+          </div>
+
+          <div class="label-value">{{ insuranceAgent }}</div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "accumln_contbn" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+          </div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "ldg_rate" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+          </div>
+        </div>
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "revln_rate" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+          </div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "defnd_bnft" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="card-body d-flex">
+            <div class="flex-grow-1 first-content-left">
+              <h6 class="label">{{ "du_dte" | translate }}</h6>
+            </div>
+
+            <div class="label-value">
+              {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+            </div>
+          </div>
+          <div class="card-body d-flex">
+            <div class="flex-grow-1 first-content-left">
+              <h6 class="label">{{ "membership_fees" | translate }}</h6>
+            </div>
+
+            <div class="label-value">
+              {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="row button-group mt-5 gap-5 m-0 flex-fill justify-content-end">
+        <button
+          mat-stroked-button
+          color="primary"
+          id="previousbtnview"
+          matStepperPrevious
+          class="p-4 order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-5 col-lg-5">
+          {{ "previs" | translate }}
+        </button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          id="savebtn"
+          [disabled]="quoteMoloMoloForms?.invalid || isSubmitedLoading"
+          [class.spinner]="isSubmitedLoading"
+          (click)="onSubmitSaveQuote()"
+          class="p-4 order-sm-first order-md-last order-lg-last col-sm-12 col-md-5 col-lg-5">
+          {{ "save" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

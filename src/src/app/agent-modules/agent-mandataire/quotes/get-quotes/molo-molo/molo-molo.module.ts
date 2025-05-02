@@ -15,9 +15,10 @@ import { MatOptionModule } from "@angular/material/core";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatButtonModule } from "@angular/material/button";
+import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.component";
 
 @NgModule({
-  declarations: [MoloMoloComponent, QuoteFormComponent],
+  declarations: [MoloMoloComponent, QuoteFormComponent, QuoteSaveViewComponent],
   imports: [
     CommonModule,
     MoloMoloRoutingModule,

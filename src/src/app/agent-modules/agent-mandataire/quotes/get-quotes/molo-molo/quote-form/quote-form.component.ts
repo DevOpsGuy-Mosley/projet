@@ -1,5 +1,6 @@
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { birthOfDateValidator } from "&app/@core/utils/age-calculation";
+import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { moloMoloContractDurationValidator } from "&app/@core/utils/forms-validations/quote-molo-molo-forms-validators";
 import { CustomerInfos } from "&app/@shares";
 import {
@@ -7,10 +8,20 @@ import {
   PAYMENT_FREQUENCY,
   QUOTATION_AMOUNTS,
 } from "&app/@shares/constants";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import {
+  QuoteMoloMoloFormsSteperForms,
+  QuotesMoloMoloCalcQuoteDTO,
+} from "&app/agent-modules/models/molo-molo.module";
+import { DatePipe } from "@angular/common";
+// import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
+  EventEmitter,
   Input,
+  Output,
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
@@ -21,8 +32,10 @@ import { FormGroup, Validators } from "@angular/forms";
   styleUrl: "./quote-form.component.scss",
 })
 export class QuoteFormComponent implements AfterViewInit {
-  @Input() quoteMoloMoloForms: FormGroup<any>;
+  @Input() quoteMoloMoloForms: FormGroup<QuoteMoloMoloFormsSteperForms>;
   @Input() customer: CustomerInfos;
+
+  @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   paymentFrequencies = PAYMENT_FREQUENCY;
   quotationAmounts = QUOTATION_AMOUNTS;
@@ -33,10 +46,17 @@ export class QuoteFormComponent implements AfterViewInit {
 
   minDate: Date = new Date();
 
-  constructor(public validateDateOfBirthService: ValidateDateOfBirthService) {}
+  constructor(
+    public validateDateOfBirthService: ValidateDateOfBirthService,
+    // private moloMoloService: MoloMoloService,
+    private basicLoaderService: BasicLoaderService,
+    private cdr: ChangeDetectorRef,
+    private datepipe: DatePipe,
+  ) {}
 
   ngAfterViewInit(): void {
     this.handleAutoFormValidation();
+    this.cdr.detectChanges();
   }
 
   paymentFrequenciesTrackBy: TrackByFunction<{
@@ -73,7 +93,7 @@ export class QuoteFormComponent implements AfterViewInit {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
       ?.get("insuredDateOfBirth");
-    console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "birth_date_warning";
@@ -88,7 +108,7 @@ export class QuoteFormComponent implements AfterViewInit {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
       ?.get("periodicity");
-    console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "periodicity_controlfield_warning_message";
@@ -101,7 +121,7 @@ export class QuoteFormComponent implements AfterViewInit {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
       ?.get("amount");
-    console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "quotation_amount_warning_message";
@@ -114,7 +134,7 @@ export class QuoteFormComponent implements AfterViewInit {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
       ?.get("insuredType");
-    console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "insuredType_warning_message";
@@ -127,7 +147,7 @@ export class QuoteFormComponent implements AfterViewInit {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
       ?.get("insuredFullname");
-    console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "insuredFullname_warning_message";
@@ -140,7 +160,7 @@ export class QuoteFormComponent implements AfterViewInit {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
       ?.get("dateEffect");
-    console.log("field", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "form_date_warning";
@@ -161,5 +181,51 @@ export class QuoteFormComponent implements AfterViewInit {
       }
     }
     return undefined;
+  }
+
+  onSubmitQuoteMoloMolo() {
+    const formData = this.quoteMoloMoloForms?.get(
+      "moloMoloQuoteCalculeForms",
+    ).value;
+    console.log("formData", formData);
+    this.basicLoaderService.handleBundleLoading(true);
+
+    const newQuoteCalculateData = this.buildCalcQuotePayload();
+    this.isSubmitedLoading = true;
+    console.log("newQuoteCalculateData", newQuoteCalculateData);
+    // this.moloMoloService.postQuotesCalcQuote(newQuoteCalculateData).subscribe({
+    //   next: () => {
+    //     this.isSubmitedLoading = false;
+    this.aftersubmit.emit(true);
+    //     this.basicLoaderService.handleBundleLoading(false);
+    //   },
+    //   error: () => {
+    //     this.isSubmitedLoading = false;
+    //     this.basicLoaderService.handleBundleLoading(false);
+    //   },
+    // });
+  }
+  private formatDateForSubmission(date: Date | string): string {
+    return changeDateSeparator(date, this.datepipe, "yyyy-MM-dd");
+  }
+
+  private buildCalcQuotePayload(): QuotesMoloMoloCalcQuoteDTO {
+    const formData = this.quoteMoloMoloForms?.get(
+      "moloMoloQuoteCalculeForms",
+    ).value;
+    console.log("formData", formData);
+
+    const quoteAmountToNumber = Number(formData.amount);
+    const insuredDOB = formData.insuredDateOfBirth;
+    const effectiveDate = formData.dateEffect;
+    return {
+      periodicity: formData.periodicity,
+      quoteAmount: quoteAmountToNumber,
+      insuredType: formData.insuredType,
+      insuredName: formData.insuredFullname,
+      insuredDOB: this.formatDateForSubmission(insuredDOB),
+      contractTime: Number(formData.contractDuration),
+      effectiveDate: this.formatDateForSubmission(effectiveDate),
+    };
   }
 }

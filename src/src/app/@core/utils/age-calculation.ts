@@ -37,7 +37,7 @@ export function contractDurationCalculation(
 export function birthOfDateValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const age = actualAgeCalculation(control?.value);
-    console.log("age ===>>", age);
+
     const formateAgeToNumber = Number(age);
 
     if (!isNumberValue(formateAgeToNumber)) {

@@ -1621,5 +1621,14 @@
   "quotation_amount_warning_message": "Please select the quotation amount",
   "insuredType_warning_message": "Please select the insured type",
   "insuredFullname_warning_message": "Please enter the insured name",
-  "molo_contract_duration": "Contract duration(in years)"
+  "molo_contract_duration": "Contract duration(in years)",
+  "epargne_guarantee_details": "Epargne guarantee details",
+  "savings": "Savings",
+  "death_benefits": "Death benefits",
+  "guaranteed_death_event": "Capital guaranteed in the event of death",
+  "Details_Death_çbenefit": "Details of the Death benefit",
+  "Insureds_age": "Insured's age",
+  "annual_death_premium": "Annual death premium",
+  "contribution_amount": "Contribution amount",
+  "membership_fees": "Membership fees"
 }

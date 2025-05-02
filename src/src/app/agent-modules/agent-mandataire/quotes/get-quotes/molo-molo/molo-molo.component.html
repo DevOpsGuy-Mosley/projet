@@ -23,19 +23,16 @@
         </div>
         <app-quote-form
           [quoteMoloMoloForms]="quoteMoloMoloForms"
+          (aftersubmit)="aftersubmit($event)"
           [customer]="customer"></app-quote-form>
       </mat-step>
       <mat-step
         id="quote-save-stepper"
-        formGroupName="customerEtudesForms"
+        formGroupName="moloMoloQuoteCalculeForms"
+        [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!"
         label="{{ 'Sub_modl' | translate }}">
-        <p>molo-molo works!</p>
-        <p>molo-molo works!</p>
-        <p>molo-molo works!</p>
-        <p>molo-molo works!</p>
-        <p>molo-molo works!</p>
-        <p>molo-molo works!</p>
-        <p>molo-molo works!</p>
+        <app-quote-save-view
+          [quoteMoloMoloForms]="quoteMoloMoloForms"></app-quote-save-view>
       </mat-step>
     </form>
   </mat-horizontal-stepper>

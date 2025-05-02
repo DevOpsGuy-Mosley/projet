@@ -1,0 +1,63 @@
+.quote-save-view {
+  .row {
+    .quote-save-view-container {
+      .card {
+        border-radius: 10px;
+        .card-body {
+          .flex-grow-1 {
+            .label {
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-weight: 400;
+              font-size: 16px;
+              line-height: 16px;
+              letter-spacing: 0%;
+            }
+            .label-value {
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-weight: 500;
+              font-size: 16px;
+              line-height: 100%;
+              letter-spacing: 0%;
+              text-align: right;
+            }
+            .sub-label {
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-weight: 400;
+              font-size: 14px;
+              line-height: 100%;
+              letter-spacing: 0%;
+            }
+          }
+          .amount-value {
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 16px;
+            letter-spacing: 0%;
+            text-align: right;
+            color: #008080;
+          }
+        }
+      }
+
+      .card-title {
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 20px;
+        letter-spacing: 0%;
+      }
+      .button-group {
+        button {
+          border-radius: 8px;
+          font-family: "AllianzNeo-Light", sans-serif;
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 100%;
+          letter-spacing: 0%;
+          text-align: center;
+        }
+      }
+    }
+  }
+}

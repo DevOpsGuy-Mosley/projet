@@ -1613,5 +1613,14 @@
   "quotation_amount_warning_message": "Veuillez sélectionner le montant de la cotation",
   "insuredType_warning_message": "Veuillez sélectionner le type d'assuré",
   "insuredFullname_warning_message": "Veuillez saisir le nom de l'assuré",
-  "molo_contract_duration": "Durée du contrat(en années)"
+  "molo_contract_duration": "Durée du contrat(en années)",
+  "epargne_guarantee_details": "Détail de la garantie Epargne",
+  "savings": "Épargne",
+  "death_benefits": "Prévoyance Décès",
+  "guaranteed_death_event": "Capital garanti en cas de décès",
+  "Details_Death_çbenefit": "Details of Prévoyance Décès coverage",
+  "Insureds_age": "Age de l'assuré",
+  "annual_death_premium": "Prime décès annuelle",
+  "contribution_amount": "Montant de la cotisation",
+  "membership_fees": "Frais d'adhésion"
 }
