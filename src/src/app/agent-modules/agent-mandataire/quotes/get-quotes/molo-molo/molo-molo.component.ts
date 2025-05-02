@@ -34,9 +34,9 @@ export class MoloMoloComponent implements OnInit {
         periodicity: ["", Validators.required],
         amount: ["", Validators.required],
         insuredType: ["", Validators.required],
-        insuredFullname: [""],
+        insuredFullname: ["", Validators.required],
         insuredDateOfBirth: [""],
-        contractDuration: ["", Validators.required],
+        contractDuration: ["5", Validators.required],
         dateEffect: ["", Validators.required],
       }),
       moloMoloQuoteViewFroms: this.fb.group({

@@ -1607,5 +1607,11 @@
   "vehicle_inspection": "Visite technique du véhicule",
   "insurance_certificate": "Attestation d'assurance du véhicule",
   "damage_photo": "Photo du sinistre",
-  "message_claim_request_errors": "Désolé ! Votre demande n'a pu être traitée. Veuillez réessayer."
+  "message_claim_request_errors": "Désolé ! Votre demande n'a pu être traitée. Veuillez réessayer.",
+  "message_molomolo_birthdate_fieldValidator": "Désolé, votre âge n'est pas valide pour cette assurance. L'âge requis doit être compris entre 18 et 65 ans révolus inclus.",
+  "periodicity_controlfield_warning_message": "Veuillez sélectionner la périodicité de paiement",
+  "quotation_amount_warning_message": "Veuillez sélectionner le montant de la cotation",
+  "insuredType_warning_message": "Veuillez sélectionner le type d'assuré",
+  "insuredFullname_warning_message": "Veuillez saisir le nom de l'assuré",
+  "molo_contract_duration": "Durée du contrat(en années)"
 }

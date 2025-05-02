@@ -32,6 +32,9 @@
               {{ paymentFrequency.label | translate }}
             </mat-option>
           </mat-select>
+          <mat-error *ngIf="periodicityErrors">
+            {{ periodicityErrors | translate }}
+          </mat-error>
         </mat-form-field>
       </div>
       <div class="col-sm-12 col-md-6 col-lg-6 d-flex flex-column form-group">
@@ -48,6 +51,7 @@
           <mat-select
             class="list_style"
             matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
             placeholder="{{ 'quotation_amount_placeholder' | translate }}"
             formControlName="amount">
             <mat-option
@@ -61,6 +65,9 @@
               {{ quotationAmount.label | translate }}
             </mat-option>
           </mat-select>
+          <mat-error *ngIf="amountErrors">
+            {{ amountErrors | translate }}
+          </mat-error>
         </mat-form-field>
       </div>
     </div>
@@ -82,6 +89,7 @@
           <mat-select
             class="list_style"
             matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
             formControlName="insuredType">
             <mat-option
               id="insuredType-option"
@@ -94,6 +102,9 @@
               {{ insuredType.label | translate }}
             </mat-option>
           </mat-select>
+          <mat-error *ngIf="insuredTypeErrors">
+            {{ insuredTypeErrors | translate }}
+          </mat-error>
         </mat-form-field>
       </div>
       <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
@@ -114,6 +125,9 @@
             type="text"
             placeholder="{{ 'insured_fullname_placeholder' | translate }}"
             formControlName="insuredFullname" />
+          <mat-error *ngIf="insuredFullnameErrors">
+            {{ insuredFullnameErrors | translate }}
+          </mat-error>
         </mat-form-field>
       </div>
     </div>
@@ -130,14 +144,21 @@
           formGroupName="moloMoloQuoteCalculeForms">
           <input
             id="insuredDateOfBirth"
+            placeholder="{{ 'mm/dd/yyyy' | translate }}"
             matInput
             (click)="insuredDateOfBirth.open()"
             autocomplete="off"
+            readonly
+            (keydown)="(false)"
             [matDatepicker]="insuredDateOfBirth"
+            [max]="validateDateOfBirthService.dateOfBirthMax()"
             formControlName="insuredDateOfBirth" />
           <mat-datepicker-toggle matSuffix [for]="insuredDateOfBirth">
           </mat-datepicker-toggle>
           <mat-datepicker #insuredDateOfBirth></mat-datepicker>
+          <mat-error *ngIf="insuredDateOfBirthErrors">
+            {{ insuredDateOfBirthErrors | translate }}
+          </mat-error>
         </mat-form-field>
       </div>
       <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
@@ -145,7 +166,7 @@
           class="text-wrap mb-4 label d-flex justify-content-sm-start"
           for="floor-no"
           style="text-align: justify">
-          {{ "cont_length" | translate }}
+          {{ "molo_contract_duration" | translate }}
         </mat-label>
         <mat-form-field
           data-testId="floor-no-control"
@@ -156,8 +177,11 @@
             matInput
             placeholder="{{ 'type_here' | translate }}"
             type="text"
-            placeholder="{{ 'insured_fullname_placeholder' | translate }}"
+            placeholder="{{ '5 ans' | translate }}"
             formControlName="contractDuration" />
+          <mat-error *ngIf="contractDurationErrors">
+            {{ contractDurationErrors | translate }} 5 ans
+          </mat-error>
         </mat-form-field>
       </div>
       <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
@@ -176,13 +200,17 @@
             (click)="dateEffect.open()"
             autocomplete="off"
             [matDatepicker]="dateEffect"
+            [min]="minDate"
+            (keydown)="(false)"
+            readonly
+            placeholder="{{ 'mm/dd/yyyy' | translate }}"
             formControlName="dateEffect" />
           <mat-datepicker-toggle matSuffix [for]="dateEffect">
           </mat-datepicker-toggle>
           <mat-datepicker #dateEffect></mat-datepicker>
-          <!-- <mat-error *ngIf="departureDateErrors">
-          {{ departureDateErrors | translate }}
-        </mat-error> -->
+          <mat-error *ngIf="dateEffectErrors">
+            {{ dateEffectErrors | translate }}
+          </mat-error>
         </mat-form-field>
       </div>
     </div>

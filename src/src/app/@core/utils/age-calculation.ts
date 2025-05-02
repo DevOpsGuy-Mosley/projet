@@ -1,3 +1,6 @@
+import { AbstractControl, ValidationErrors, ValidatorFn } from "@angular/forms";
+import { isNumberValue } from "./forms-validations";
+
 export function calculateMinAge(dateSelected: Date) {
   const dob: Date = dateSelected || new Date();
   const yearofBirth: number = dob?.getFullYear();
@@ -29,4 +32,20 @@ export function contractDurationCalculation(
   }
 
   return undefined;
+}
+
+export function birthOfDateValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const age = actualAgeCalculation(control?.value);
+    console.log("age ===>>", age);
+    const formateAgeToNumber = Number(age);
+
+    if (!isNumberValue(formateAgeToNumber)) {
+      return { inValideAge: true };
+    }
+
+    const isInValid = age < 18 || age > 65;
+    console.log("isInValid ===>>", isInValid);
+    return isInValid ? { inValideAge: true } : null;
+  };
 }

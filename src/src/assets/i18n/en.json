@@ -1615,5 +1615,11 @@
   "vehicle_inspection": "Technical inspection of the vehicle",
   "insurance_certificate": "Certificate of insurance",
   "damage_photo": "Photo of damage",
-  "message_claim_request_errors": "Sorry for the inconvenience! Your request could not be processed. Please try again."
+  "message_claim_request_errors": "Sorry for the inconvenience! Your request could not be processed. Please try again.",
+  "message_molomolo_birthdate_fieldValidator": "Sorry, your age is not valid for this insurance. The required age is between 18 and 65 inclusive.",
+  "periodicity_controlfield_warning_message": "Please select a periodicity",
+  "quotation_amount_warning_message": "Please select the quotation amount",
+  "insuredType_warning_message": "Please select the insured type",
+  "insuredFullname_warning_message": "Please enter the insured name",
+  "molo_contract_duration": "Contract duration(in years)"
 }
