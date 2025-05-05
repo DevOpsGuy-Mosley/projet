@@ -83,6 +83,11 @@
   height: 3px;
 }
 
+.sgci-diviser-accordion {
+  color: #666666;
+  height: 2px;
+}
+
 .label2 {
   font-size: 14px;
   font-family: "AllianzNeo-Light";
@@ -177,4 +182,12 @@
       width: 100% !important;
     }
   }
+}
+
+.label {
+  font-family: "AllianzNeo-Light", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
 }

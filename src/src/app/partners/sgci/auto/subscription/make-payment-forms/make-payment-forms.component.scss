@@ -26,5 +26,8 @@
         font-family: "AllianzNeo-Light", sans-serif;
       }
     }
+    @media (max-width: 600px) {
+      margin-bottom: 15em !important;
+    }
   }
 }

@@ -85,7 +85,9 @@
     <h5 class="header2">{{ "pymnt_dtls" | translate }}</h5>
   </div>
 
-  <div class="row m-0 flex-fill my-5" style="background-color: transparent">
+  <div
+    class="row form-group-container m-0 flex-fill my-5"
+    style="background-color: transparent">
     <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
       <mat-label class="label">{{ "dt_o_pymnt" | translate }}</mat-label>
       <mat-form-field
@@ -153,12 +155,13 @@
     </div>
   </div>
 
-  <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+  <div
+    class="row gap-4 m-0 flex-fill justify-content-center button-group sgci-button-group">
     <button
       mat-stroked-button
       color="primary"
       matStepperPrevious
-      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+      class="previs-button order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
       {{ "previs" | translate }}
     </button>
 
@@ -168,7 +171,7 @@
       [disabled]="autoSubscriptionForms?.get('vehicleInfoForms')?.invalid"
       matStepperNext
       (click)="onSaveSubmited()"
-      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      class="next-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
       {{ "next" | translate }}
     </button>
   </div>

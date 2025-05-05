@@ -1,7 +1,7 @@
 <form
-  id="vehicle-info-forms"
+  id="payment-forms"
   [formGroup]="autoSubscriptionForms"
-  class="vehicle-info-forms mt-5">
+  class="payment-forms mt-5">
   <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
     <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
       <mat-label class="label">{{ "holder_s_name" | translate }}</mat-label>
@@ -45,7 +45,7 @@
   </div>
 
   <div
-    class="row m-0 flex-fill justify-content-center"
+    class="row m-0 flex-fill justify-content-center last-block"
     style="background-color: transparent">
     <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
       <mat-label class="label">{{ "expiry_month" | translate }}</mat-label>
@@ -82,12 +82,13 @@
     </div>
   </div>
 
-  <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+  <div
+    class="row mt-5 gap-4 m-0 flex-fill justify-content-center sgci-button-group">
     <button
       mat-stroked-button
       color="primary"
       matStepperPrevious
-      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+      class="previs-button order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
       {{ "previs" | translate }}
     </button>
 
@@ -96,8 +97,8 @@
       color="primary"
       [disabled]="autoSubscriptionForms?.get('vehicleInfoForms')?.invalid"
       matStepperNext
-      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
-      {{ "next" | translate }}
+      class="next-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "Payer" | translate }}
     </button>
   </div>
 </form>

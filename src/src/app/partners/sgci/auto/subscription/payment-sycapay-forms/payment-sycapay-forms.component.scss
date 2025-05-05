@@ -14,4 +14,19 @@
       }
     }
   }
+  .button-group {
+    @media (max-width: 600px) {
+      padding: 25px !important;
+      padding-right: 39px !important;
+    }
+
+    button {
+      border-radius: 10px;
+    }
+  }
+  .form-group-container {
+    @media (max-width: 600px) {
+      margin-bottom: 15em !important;
+    }
+  }
 }

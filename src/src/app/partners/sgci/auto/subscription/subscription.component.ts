@@ -24,6 +24,7 @@ import { AutoService } from "../../services/auto/auto.service";
 import { Subject, take, takeUntil } from "rxjs";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { ActivatedRoute } from "@angular/router";
+import { FILES } from "&app/@shares/constants";
 
 @Component({
   selector: "app-subscription",
@@ -172,6 +173,7 @@ export class SubscriptionComponent implements OnInit {
         model: [""],
         registrationNo: ["", Validators.required],
         chassisNo: ["", Validators.required],
+        vehicleRegistrationDoc: [FILES],
       }),
       driverInfoForms: this.fb.group({
         uploadDrivingLicence: [""],

@@ -62,8 +62,8 @@ export class DriverInformationComponent {
 
   usualdriver = true;
   maxDate = new Date();
-  drivingLicenceName = "Cliquez ici";
-  filename = "Cliquez ici";
+  drivingLicenceName = "Scan_your_driving_license";
+  filename = "upload_ID_photos";
   tempfiles: Files;
 
   constructor(

@@ -2,6 +2,7 @@ import { FormControl, FormGroup } from "@angular/forms";
 import { PartnerClient } from "./partner-client.module";
 import {
   BuypolicyDocuments,
+  Files,
   InputMotorSubscriptionV3,
 } from "&app/agent-modules/models/subscriptionDS";
 
@@ -51,6 +52,7 @@ export interface VehicleInfoForms {
   model: FormControl<string>;
   registrationNo: FormControl<string>;
   chassisNo: FormControl<string>;
+  vehicleRegistrationDoc: FormControl<Files>;
 }
 
 export interface DriverInfoForms {

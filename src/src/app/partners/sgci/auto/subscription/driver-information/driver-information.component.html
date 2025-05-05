@@ -2,16 +2,52 @@
   id="driver-information-forms"
   [formGroup]="autoSubscriptionForms"
   class="driver-information-forms g-5">
-  <div class="download-ID-card mt-5 pt-4 mb-5 driver-information-forms-group">
+  <div
+    class="row download-form-control mb-5 pb-4 form-group m-0 flex-fill g-4 justify-content-center p-0">
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 ps-4 pe-4 form-group gap-2 d-flex flex-column uploadfile-container">
+      <mat-label class="label">{{
+        "Scan_your_driving_license" | translate
+      }}</mat-label>
+      <mat-form-field appearance="outline" class="uploadfile-content">
+        <mat-toolbar class="mat-toolbar gap-3">
+          <mat-icon style="color: #0075c9">camera_enhance</mat-icon>
+          <input
+            matInput
+            value="{{ drivingLicenceName | translate }}"
+            readonly
+            name="File"
+            accept=".jng, .jpeg, .jpg, .pdf"
+            capture="environment"
+            multiple />
+        </mat-toolbar>
+        <input
+          type="file"
+          accept=".jng, .jpeg, .jpg, .pdf"
+          capture="environment"
+          #uploadControl
+          class="fileControlInput"
+          (change)="handleDownloadIDCard($event)" />
+      </mat-form-field>
+
+      <mat-label class="label text-center">{{ "or" | translate }}</mat-label>
+      <mat-label class="label text-center">{{
+        "or_Enter_information" | translate
+      }}</mat-label>
+    </div>
+  </div>
+
+  <!-- <div
+    class="row m-0 flex-fill download-ID-card mt-5 mb-5 driver-information-forms-group">
     <h5 class="header-title text-center">
       {{ "Scan_your_driving_license" | translate }}
     </h5>
     <div
-      class="d-flex justify-content-center mt-5 uploadfile-container form-group">
+      class="col-sm-12 col-md-6 col-lg-4 d-flex justify-content-center uploadfile-container form-group">
       <mat-form-field
         appearance="outline"
         formGroupName="driverInfoForms"
-        class="col-sm-12 col-md-6 col-lg-4 uploadfile-content">
+        class="uploadfile-content">
         <mat-toolbar class="mat-toolbar gap-3">
           <mat-icon>camera_enhance</mat-icon>
           <input
@@ -33,9 +69,7 @@
           (change)="handleDownloadIDCard($event)" />
       </mat-form-field>
     </div>
-
-    <video #videoEl *ngIf="showCameraPreview" autoplay></video>
-  </div>
+  </div> -->
 
   <div class="driver-information-forms-group">
     <div class="p-2 flex-grow-1 header">
@@ -44,15 +78,15 @@
       </h5>
     </div>
     <div
-      class="row m-0 flex-fill gap-2 d-flex justify-content-center"
+      class="row m-0 flex-fill gap-2 d-flex"
       style="background-color: transparent">
       <div
-        class="col-sm-12 col-md-12 col-lg-12 m-0 flex-fill d-flex question justify-content-center flex-column my-5 gap-4">
-        <mat-label class="label d-flex justify-content-center">{{
+        class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start">{{
           "r_u_usl_drvr" | translate
         }}</mat-label>
 
-        <div class="d-flex justify-content-center mat-chip-set-container">
+        <div class="d-flex justify-content-sm-start mat-chip-set-container">
           <mat-chip-set
             aria-label="Fish selection"
             class="mat-chip-set-content">
@@ -239,16 +273,18 @@
 
       <div
         class="col-sm-12 col-md-6 col-lg-4 d-flex mt-5 uploadfile-container flex-column form-group">
+        <mat-label class="label"
+          >{{ "upload_ID_photos" | translate }}​</mat-label
+        >
         <mat-form-field appearance="outline">
-          <mat-label></mat-label>
           <mat-toolbar>
+            <mat-icon style="color: #0075c9">camera_enhance</mat-icon>
             <input
               matInput
               value="{{ filename | translate }}"
               readonly
               name="File"
               multiple />
-            <img src="assets/images/upload.svg" alt="upload" />
           </mat-toolbar>
           <input
             type="file"
@@ -259,12 +295,13 @@
         </mat-form-field>
       </div>
 
-      <div class="row my-5 gap-4 m-0 flex-fill justify-content-center">
+      <div
+        class="row gap-4 m-0 flex-fill justify-content-center button-group sgci-button-group">
         <button
           mat-stroked-button
           color="primary"
           matStepperPrevious
-          class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+          class="previs-button order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
           {{ "previs" | translate }}
         </button>
 
@@ -274,7 +311,7 @@
           [disabled]="autoSubscriptionForms?.get('driverInfoForms')?.invalid"
           matStepperNext
           (click)="handleUsualDriverSubmited()"
-          class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+          class="next-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
           {{ "next" | translate }}
         </button>
       </div>

@@ -3,7 +3,7 @@
   [formGroup]="autoSubscriptionForms"
   class="summary-forms">
   <div
-    class="row m-0 flex-fill gap-4"
+    class="row m-0 flex-fill gap-2"
     style="background-color: transparent"
     formGroupName="formsSummary">
     <div class="row m-0 flex-fill" style="background-color: transparent">
@@ -24,7 +24,7 @@
       </mat-form-field>
     </div>
 
-    <mat-accordion multi class="mat-accordion">
+    <mat-accordion multi class="mat-accordion sgci-mat-accordion">
       <mat-expansion-panel class="color mat-expansion-panel">
         <mat-expansion-panel-header
           class="mat-expansion-panel-header mat-expansion-panel-header-items">
@@ -32,7 +32,7 @@
             class="question mat-panel-title"
             style="justify-content: space-between">
             {{ "partner_information" | translate }}
-            <button mat-flat-button class="heading2" (click)="handleEdition(0)">
+            <button mat-flat-button class="btn-edt" (click)="handleEdition(0)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -65,9 +65,9 @@
       </mat-expansion-panel>
     </mat-accordion>
 
-    <hr class="accordion" />
+    <hr class="sgci-diviser-accordion" />
 
-    <mat-accordion multi class="mat-accordion">
+    <mat-accordion multi class="mat-accordion sgci-mat-accordion">
       <mat-expansion-panel class="color mat-expansion-panel">
         <mat-expansion-panel-header
           class="mat-expansion-panel-header mat-expansion-panel-header-items">
@@ -75,7 +75,7 @@
             class="question mat-panel-title"
             style="justify-content: space-between">
             {{ "vehicle_information" | translate }}
-            <button mat-flat-button class="heading2" (click)="handleEdition(1)">
+            <button mat-flat-button class="btn-edt" (click)="handleEdition(1)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -132,9 +132,9 @@
       </mat-expansion-panel>
     </mat-accordion>
 
-    <hr class="accordion" />
+    <hr class="sgci-diviser-accordion" />
 
-    <mat-accordion multi class="mat-accordion">
+    <mat-accordion multi class="mat-accordion sgci-mat-accordion">
       <mat-expansion-panel class="color mat-expansion-panel">
         <mat-expansion-panel-header
           class="mat-expansion-panel-header mat-expansion-panel-header-items">
@@ -142,7 +142,7 @@
             class="question mat-panel-title"
             style="justify-content: space-between">
             {{ "driver_information" | translate }}
-            <button mat-flat-button class="heading2" (click)="handleEdition(2)">
+            <button mat-flat-button class="btn-edt" (click)="handleEdition(2)">
               {{ "edt" | translate }}
             </button>
           </mat-panel-title>
@@ -237,10 +237,12 @@
       </mat-expansion-panel>
     </mat-accordion>
 
-    <hr class="accordion" />
+    <hr class="sgci-diviser-accordion" />
 
     <div class="row m-0 flex-fill">
-      <mat-radio-group (change)="onChange($event)" class="row gap-2">
+      <mat-radio-group
+        (change)="onChange($event)"
+        class="row gap-2 sgci-radio-group">
         <mat-radio-button
           class="radio-option col-sm-12 col-md-4 col-lg-2"
           value="1"
@@ -280,7 +282,7 @@
 
     <div class="checkbox row m-0 flex-fill gap-2 d-flex justify-content-center">
       <section
-        class="col-sm-12 col-md-12 col-lg-6 m-0 flex-fill"
+        class="sgci-section col-sm-12 col-md-12 col-lg-6 m-0 flex-fill"
         style="background-color: transparent">
         <mat-checkbox
           class="mat-checkbox col-md-3"
@@ -296,7 +298,7 @@
       </section>
 
       <section
-        class="col-sm-12 col-md-12 col-lg-6 m-0 flex-fill"
+        class="sgci-section col-sm-12 col-md-12 col-lg-6 m-0 flex-fill"
         style="background-color: transparent">
         <mat-checkbox
           class="mat-checkbox col-md-3"
@@ -316,9 +318,9 @@
       <div class="signature">
         <p>Appuyez ici pour signer</p>
       </div>
-    </div>
+    </div> -->
 
-    <div class="checkbox row m-0 flex-fill gap-2 d-flex justify-content-center">
+    <!-- <div class="checkbox row m-0 flex-fill gap-2 d-flex justify-content-center">
       <h5 class="header-title text-center my-3">
         {{ "J'aimerais recevoir mes documents par :" | translate }}
       </h5>
@@ -347,15 +349,16 @@
             {{ "Email" | translate }}<a (click)="linkTerms()"></a>
           </mat-checkbox>
         </section>
-      </div> -->
-    <!-- </div> -->
+      </div>
+    </div> -->
 
-    <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+    <div
+      class="row gap-4 m-0 flex-fill justify-content-center button-group sgci-button-group">
       <button
         mat-stroked-button
         color="primary"
         matStepperPrevious
-        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+        class="previs-button order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
         {{ "previs" | translate }}
       </button>
 
@@ -367,7 +370,7 @@
           !isApproved()
         "
         matStepperNext
-        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+        class="next-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
         {{ "next" | translate }}
       </button>
     </div>

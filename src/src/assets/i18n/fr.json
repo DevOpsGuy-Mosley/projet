@@ -1585,10 +1585,14 @@
   "incident_reporting": "Signaler un incident",
   "simulate_my_rate": "Simuler mon tarif",
   "upload_your_part": "Télécharger de votre pièce",
-  "Scan_your_driving_license": "Scanner votre permis de conduire",
+  "Scan_your_driving_license": "Scanner le permis de conduire",
   "scan_permit_field_label": "Cliquez ici pour scanner le permis.",
   "vehicle_identity": "Identité du véhicule",
   "claim_type": "Type de sinistre",
   "visible_damage": "Dégâts apparents",
-  "message_claim_request_success": "Vos informations ont été transmises avec succès. Un email de confirmation a été envoyé à votre boîte de réception, et notre service client vous contactera sous peu. Merci pour votre confiance."
+  "message_claim_request_success": "Vos informations ont été transmises avec succès. Un email de confirmation a été envoyé à votre boîte de réception, et notre service client vous contactera sous peu. Merci pour votre confiance.",
+  "scan_vehicle_registration_document": "Scannez la carte grise",
+  "or_Enter_information": "Saisissez les informations",
+  "or": "Ou",
+  "upload_ID_photos": "Télécharger les photos d'identité"
 }
