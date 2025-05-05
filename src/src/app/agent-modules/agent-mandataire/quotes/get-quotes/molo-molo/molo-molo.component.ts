@@ -51,6 +51,9 @@ export class MoloMoloComponent implements OnInit {
         insuredDateOfBirth: [""],
         contractDuration: ["5", Validators.required],
         dateEffect: ["", Validators.required],
+        option: ["", Validators.required],
+        periodicPremium: ["", Validators.required],
+        deathBenefit: ["", Validators.required],
       }),
     });
   }

@@ -1622,5 +1622,8 @@
   "Insureds_age": "Age de l'assuré",
   "annual_death_premium": "Prime décès annuelle",
   "contribution_amount": "Montant de la cotisation",
-  "membership_fees": "Frais d'adhésion"
+  "membership_fees": "Frais d'adhésion",
+  "quotation_options": "Options de cotation",
+  "Periodic_premium": "Prime périodique",
+  "death_benefit": "Capital Décès"
 }

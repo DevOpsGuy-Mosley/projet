@@ -179,21 +179,3 @@ export const PAYMENT_FREQUENCY = [
   { label: "SEMI_ANNUAL", value: "SEMESTERLY", type: 6 },
   { label: "ANNUAL", value: "YEAANNUALRLY", type: 12 },
 ];
-
-export const QUOTATION_AMOUNTS = [
-  { label: "500 F CFA", value: 500 },
-  { label: "2 000 F CFA", value: 2000 },
-  { label: "5 000 F CFA", value: 5000 },
-  { label: "10 00 F CFA", value: 10000 },
-  { label: "20 000 F CFA", value: 20000 },
-];
-
-export const INSUREDS_TYPE = [
-  { label: "YOURSELF", value: "YOURSELF" },
-  { label: "MOTHER", value: "MOTHER" },
-  { label: "FATHER", value: "FATHER" },
-  { label: "Mother_in_law", value: "MOTHER_IN_LAW" },
-  { label: "Father_in_law", value: "FATHER_IN_LAW" },
-  { label: "Wife", value: "Wife" },
-  { label: "Husband", value: "Husband" },
-];

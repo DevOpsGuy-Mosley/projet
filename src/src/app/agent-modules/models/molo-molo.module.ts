@@ -32,6 +32,9 @@ export interface MoloMoloQuoteCalculeForms {
   insuredDateOfBirth: FormControl<string>;
   contractDuration: FormControl<string>;
   dateEffect: FormControl<string>;
+  option: FormControl<string>;
+  periodicPremium: FormControl<string>;
+  deathBenefit: FormControl<string>;
 }
 
 export interface MoloMoloQuoteCalculeFormsData {

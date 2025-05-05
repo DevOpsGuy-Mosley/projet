@@ -1630,5 +1630,8 @@
   "Insureds_age": "Insured's age",
   "annual_death_premium": "Annual death premium",
   "contribution_amount": "Contribution amount",
-  "membership_fees": "Membership fees"
+  "membership_fees": "Membership fees",
+  "quotation_options": "Quotation options",
+  "Periodic_premium": "Periodic premium",
+  "death_benefit": "Death benefit"
 }

@@ -3,18 +3,14 @@ import { birthOfDateValidator } from "&app/@core/utils/age-calculation";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { moloMoloContractDurationValidator } from "&app/@core/utils/forms-validations/quote-molo-molo-forms-validators";
 import { CustomerInfos } from "&app/@shares";
-import {
-  INSUREDS_TYPE,
-  PAYMENT_FREQUENCY,
-  QUOTATION_AMOUNTS,
-} from "&app/@shares/constants";
+
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import {
   QuoteMoloMoloFormsSteperForms,
   QuotesMoloMoloCalcQuoteDTO,
 } from "&app/agent-modules/models/molo-molo.module";
 import { DatePipe } from "@angular/common";
-// import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
+import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
 import {
   AfterViewInit,
   ChangeDetectorRef,
@@ -25,6 +21,12 @@ import {
   TrackByFunction,
 } from "@angular/core";
 import { FormGroup, Validators } from "@angular/forms";
+import { PAYMENT_FREQUENCY } from "&app/@shares/constants";
+import {
+  QUOTATION_AMOUNTS,
+  INSUREDS_TYPE,
+  MOLO_MOLO_QUOTE_OPTIONS,
+} from "&app/@shares/constants/molo-molo";
 
 @Component({
   selector: "app-quote-form",
@@ -40,6 +42,7 @@ export class QuoteFormComponent implements AfterViewInit {
   paymentFrequencies = PAYMENT_FREQUENCY;
   quotationAmounts = QUOTATION_AMOUNTS;
   insuredsType = INSUREDS_TYPE;
+  quoteOptions = MOLO_MOLO_QUOTE_OPTIONS;
 
   isSubmitedLoading = false;
   minactage: number;
@@ -48,7 +51,7 @@ export class QuoteFormComponent implements AfterViewInit {
 
   constructor(
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    // private moloMoloService: MoloMoloService,
+    private moloMoloService: MoloMoloService,
     private basicLoaderService: BasicLoaderService,
     private cdr: ChangeDetectorRef,
     private datepipe: DatePipe,
@@ -193,17 +196,17 @@ export class QuoteFormComponent implements AfterViewInit {
     const newQuoteCalculateData = this.buildCalcQuotePayload();
     this.isSubmitedLoading = true;
     console.log("newQuoteCalculateData", newQuoteCalculateData);
-    // this.moloMoloService.postQuotesCalcQuote(newQuoteCalculateData).subscribe({
-    //   next: () => {
-    //     this.isSubmitedLoading = false;
-    this.aftersubmit.emit(true);
-    //     this.basicLoaderService.handleBundleLoading(false);
-    //   },
-    //   error: () => {
-    //     this.isSubmitedLoading = false;
-    //     this.basicLoaderService.handleBundleLoading(false);
-    //   },
-    // });
+    this.moloMoloService.postQuotesCalcQuote(newQuoteCalculateData).subscribe({
+      next: () => {
+        this.isSubmitedLoading = false;
+        this.aftersubmit.emit(true);
+        this.basicLoaderService.handleBundleLoading(false);
+      },
+      error: () => {
+        this.isSubmitedLoading = false;
+        this.basicLoaderService.handleBundleLoading(false);
+      },
+    });
   }
   private formatDateForSubmission(date: Date | string): string {
     return changeDateSeparator(date, this.datepipe, "yyyy-MM-dd");
