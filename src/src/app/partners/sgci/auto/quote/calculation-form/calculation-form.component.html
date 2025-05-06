@@ -4,16 +4,19 @@
     [formGroup]="quoteAutoForms"
     class="row form-group-container g-4">
     <div class="d-flex justify-content-center vehicul-form-field">
-      <div class="vtc-block form-group">
-        <div class="row m-0 flex-fill vehicul-form-field form-group g-4">
+      <div class="download-form-control">
+        <div class="row m-0 flex-fill form-group">
           <div
             class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column uploadfile-container form-group">
+            <mat-label class="label mb-3">{{
+              "scan_vehicle_registration_document" | translate
+            }}</mat-label>
             <mat-form-field
               appearance="outline"
               formGroupName="autoSubscriptionForms"
               class="uploadfile-content">
               <mat-toolbar class="mat-toolbar gap-3">
-                <mat-icon>camera_enhance</mat-icon>
+                <mat-icon style="color: #0075c9">camera_enhance</mat-icon>
                 <input
                   matInput
                   value="{{ scanVehicleRegistrationDoc | translate }}"
@@ -32,6 +35,12 @@
                 formControlName="vehicleRegistrationDoc"
                 (change)="handleDownloadVehicleRegistrationDoc($event)" />
             </mat-form-field>
+            <mat-label class="label text-center mb-3">{{
+              "or" | translate
+            }}</mat-label>
+            <mat-label class="label text-center">{{
+              "or_Enter_information" | translate
+            }}</mat-label>
           </div>
         </div>
       </div>
