@@ -2,6 +2,9 @@
   font-family: "AllianzNeo-Light", sans-serif;
   .row {
     .card-container {
+      .image-card-content {
+        padding-bottom: 20px;
+      }
       .card-content {
         .title {
           color: #333e48;
@@ -11,34 +14,39 @@
           font-style: normal;
           font-weight: 600;
           line-height: 24px; /* 100% */
+          padding-bottom: 12px;
         }
         .subtitle {
           width: 356;
           height: 48;
-          padding-top: 12px;
+          padding-top: 0 !important;
           padding-right: 16px;
           padding-bottom: 12px;
           padding-left: 16px;
           gap: 8px;
-
           color: rgba(51, 62, 72, 0.7);
+          font-weight: 400;
           font-family: "AllianzNeo-Light", sans-serif;
-          font-size: 14px;
+          font-size: 16px;
           font-style: normal;
-          font-weight: 600;
           line-height: 14px; /* 100% */
         }
         .btn-group {
+          padding-left: 16px;
+          padding-right: 16px;
           button {
+            color: var(--Primary-Grey, #333e48);
+            padding-left: 16px !important;
+            padding-right: 16px !important;
             font-family: "AllianzNeo-Light", sans-serif;
             border-radius: 8px;
             border: 0px solid #e5e7eb;
             text-align: center;
             font-size: 16px;
             font-style: normal;
-            font-weight: 600;
-            line-height: normal;
             letter-spacing: normal;
+            font-weight: 400;
+            line-height: 16px;
           }
           .btn-simulate-rate {
             color: #fff;
@@ -46,7 +54,6 @@
           }
           .btn-incident-reporting {
             border: 1px solid #0075c9;
-            color: var(--Primary-Grey, #333e48);
 
             font-weight: 600;
             line-height: 16px; /* 100% */
@@ -54,9 +61,8 @@
           }
           .btn-View-contracts {
             border-radius: 8px;
+            background-color: rgb(229, 231, 235, 0.3);
 
-            background-color: #e5e7eb40;
-            color: var(--Primary-Grey, #333e48);
             text-align: center;
             font-family: "AllianzNeo-Light", sans-serif;
             font-size: 16px;
@@ -74,8 +80,7 @@
           }
 
           .btn-Assistance {
-            width: 100%;
-            color: var(--Primary-Grey, #333e48);
+            background-color: #5fcd8a1a;
             text-align: center;
             font-family: "AllianzNeo-Light", sans-serif;
             font-size: 16px;
@@ -85,7 +90,8 @@
           }
         }
         .btn-group-Assistance {
-          background-color: #5fcd8a1a;
+          padding-left: 16px;
+          padding-right: 16px;
           width: 100%;
           border-radius: 8px;
           @media (min-width: 1200px) {

@@ -1,9 +1,9 @@
-<div class="auto-landing-page mt-5 container">
-  <div class="row m-0 flex-fill">
+<div class="auto-landing-page mt-4 container container-fluid-sm">
+  <div class="row m-0 flex-fill row-container-fluid-sm">
     <div class="col-12 col-md-6 card-container">
-      <div class="card-content pb-4">
+      <div class="card-content image-card-content">
         <img
-          id="az-etude-image"
+          id="insurance-sgci-auto-image"
           mat-card-image
           src="assets\images\sgci-auto\insurance-sgci-auto-image.jpg"
           alt="product edutes"
@@ -12,12 +12,12 @@
       </div>
 
       <div class="card-content pb-4">
-        <h2 class="title pt-4 p-3" id="insurance-sgci-auto-title">
+        <h2 class="title" id="insurance-sgci-auto-title">
           Assurance Automobile
         </h2>
 
         <h6 class="subtitle">Mes demandes</h6>
-        <div class="row gap-4 m-0 flex-fill justify-content-center btn-group">
+        <div class="row gap-3 m-0 flex-fill justify-content-center btn-group">
           <button
             mat-flat-button
             color="primary"
@@ -25,7 +25,7 @@
             [routerLink]="['/Partners/SGCI/Auto/Offer']"
             class="btn-simulate-rate button-content col-sm-12 col-md-12 col-lg-12 p-4 justify-content-start">
             <img
-              src="assets/images/sgci-auto/simulate-rate-img.svg"
+              src="assets/images/sgci-auto/simulate-rate-img.png"
               alt="simulate-rate-img"
               style="width: 1.5rem" />
             {{ "run_simulation" | translate }}
@@ -48,7 +48,7 @@
     <div class="col-12 col-md-6 card-container">
       <div class="card-content pb-4">
         <h6 class="subtitle">Mon contrat</h6>
-        <div class="row gap-4 m-0 flex-fill justify-content-center btn-group">
+        <div class="row gap-3 m-0 flex-fill justify-content-center btn-group">
           <button
             mat-stroked-button
             color="primary"
