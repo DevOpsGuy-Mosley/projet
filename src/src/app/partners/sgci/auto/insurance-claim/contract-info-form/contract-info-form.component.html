@@ -3,12 +3,15 @@
   [formGroup]="insuranceClaimForms"
   class="row contract-info-form g-4 p-2 mb-5">
   <div class="download-form-control">
-    <div class="row form-group m-0 flex-fill g-4 justify-content-center">
+    <div class="row form-group m-0 flex-fill justify-content-center">
       <div
-        class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column uploadfile-container">
+        class="col-sm-12 col-md-6 col-lg-3 gap-0 d-flex flex-column uploadfile-container">
+        <mat-label class="label mb-3">{{
+          "scan_vehicle_registration_document" | translate
+        }}</mat-label>
         <mat-form-field appearance="outline" class="uploadfile-content">
           <mat-toolbar class="mat-toolbar gap-3">
-            <mat-icon>camera_enhance</mat-icon>
+            <mat-icon style="color: #0075c9">camera_enhance</mat-icon>
             <input
               matInput
               value="{{ scanVehicleRegistrationDoc | translate }}"
@@ -26,11 +29,18 @@
             class="fileControlInput"
             (change)="handleDownloadVehicleRegistrationDoc($event)" />
         </mat-form-field>
+        <mat-label class="label text-center mb-3">{{
+          "or" | translate
+        }}</mat-label>
+        <mat-label class="label text-center">{{
+          "or_Enter_information" | translate
+        }}</mat-label>
       </div>
     </div>
   </div>
 
-  <div class="row m-0 flex-fill mb-5 vehicul-form-field justify-content-center">
+  <div
+    class="row m-0 flex-fill mb-5 vehicul-form-field form-group-container justify-content-center">
     <div
       class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
       <mat-label class="label"

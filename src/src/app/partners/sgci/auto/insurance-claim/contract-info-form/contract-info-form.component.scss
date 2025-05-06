@@ -1,8 +1,11 @@
 .contract-info-form {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
   .download-form-control {
-    padding: 5px;
-    padding-left: 20px;
-    padding-right: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 16px !important;
+
     .form-group {
       .uploadfile-container {
         min-width: 27em;
@@ -26,6 +29,16 @@
         line-height: 14px;
         letter-spacing: 0%;
       }
+    }
+  }
+
+  .form-group-container {
+    margin-top: 16px !important;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 16px !important;
+    @media (max-width: 600px) {
+      margin-bottom: 5em !important;
     }
   }
   .button-group {

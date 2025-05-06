@@ -1,4 +1,6 @@
 .damage-form {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
   .row {
     .question {
       .mat-chip-set-container {
@@ -49,6 +51,12 @@
         }
       }
     }
+  }
+
+  .form-group-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 16px !important;
   }
   .button-group {
     @media (max-width: 600px) {

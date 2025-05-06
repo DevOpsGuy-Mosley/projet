@@ -75,7 +75,7 @@ export class ContractInfoFormComponent implements OnInit {
 
   claimsType = CLAIMS_TYPE;
 
-  scanVehicleRegistrationDoc = "Scanner la carte grise";
+  scanVehicleRegistrationDoc = "scan_vehicle_registration_document";
   vechDetails: VechDetails;
   vehicleDtls: Vehicle[] = [DEFAULT_VEHICLE];
   filteredOptions: Observable<Vehicle[]>;
