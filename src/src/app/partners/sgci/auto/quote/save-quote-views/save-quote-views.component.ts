@@ -577,6 +577,7 @@ export class SaveQuoteViewsComponent {
   readonly panelOpenState = signal(false);
 
   isSelectedFormulasArrowDown = false;
+  mediumTotalAmount: number = 0;
 
   constructor(
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
@@ -602,7 +603,7 @@ export class SaveQuoteViewsComponent {
   private handleAutoQuotation(): void {
     this.newAutoQuotationResp = this.QuoteCalcAutoService?.getAutoQuoteCalc;
     this.newAssistanceFormulas = this.newAutoQuotationResp?.offer?.formules;
-
+    console.log("newAssistanceFormulas", this.newAssistanceFormulas);
     const firstFormula = this.newAssistanceFormulas?.[0]?.formula;
     this.currentAssistanceFormulas =
       this.handleCurrenteAssistanceFormulasFound(firstFormula);
@@ -657,9 +658,19 @@ export class SaveQuoteViewsComponent {
 
   onCheckedTypesAssistance(event: { value: NewAssistance }) {
     this.selectedTypesAssistance = event.value;
+    console.log("selectedTypesAssistance ", this.selectedTypesAssistance);
+    this.mediumTotalAmount = this.getSelectedFormulaAmount(
+      this.selectedTypesAssistance.assistance,
+    );
     this.totalAmount =
       this.currentAssistanceFormulas.premiumTotalPayer +
       this.selectedTypesAssistance.mttc;
+
+    if (this.selectedTypesAssistance.assistance === "MEDIUM+") {
+      this.mediumTotalAmount =
+        this.currentAssistanceFormulas.premiumTotalPayer +
+        this.selectedTypesAssistance.mttc;
+    }
 
     this.currentAssistanceFormulas?.assistance.map((value: NewAssistance) =>
       this.setAssistanceSelectedTrue(value, this.selectedTypesAssistance.id),
@@ -673,6 +684,18 @@ export class SaveQuoteViewsComponent {
     value.selectionnable = value.id === idSelected ? 1 : 0;
     value.indexAA = value.id === idSelected;
     return value;
+  }
+
+  getSelectedFormulaAmount(selectedAssistance?: string) {
+    if (this.selectedTypesAssistance.assistance === selectedAssistance) {
+      this.mediumTotalAmount =
+        this.currentAssistanceFormulas.premiumTotalPayer +
+        this.selectedTypesAssistance.mttc;
+      return this.mediumTotalAmount;
+    } else if (!selectedAssistance) {
+      return this.currentAssistanceFormulas.premiumTotalPayer;
+    }
+    return this.mediumTotalAmount;
   }
 
   subcrptionFormulaChange(event: { value: string }) {

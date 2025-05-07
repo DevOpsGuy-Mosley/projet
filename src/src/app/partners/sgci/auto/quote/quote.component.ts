@@ -16,6 +16,7 @@ import { HasSucceFullData, NewAssistance } from "&app/agent-modules/models";
 import { MatButtonModule } from "@angular/material/button";
 import { AutoService } from "../../services/auto/auto.service";
 import { LocalStorageService } from "&app/@core/services";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-quote",
@@ -56,6 +57,7 @@ export class QuoteComponent {
     private translationService: TranslationService,
     private autoService: AutoService,
     private localStorageService: LocalStorageService,
+    private router: Router,
   ) {
     this.translationService.handleTranslation();
     this.handleQuoteAutoForms();
@@ -115,5 +117,9 @@ export class QuoteComponent {
         typesAssistance: [this.selectedTypesAssistance],
       }),
     });
+  }
+
+  onBackToLandingPage() {
+    this.router.navigate(["/Partners/SGCI/Auto/Offer"]);
   }
 }

@@ -91,13 +91,18 @@ export class CalculationFormComponent implements AfterViewInit {
   checked = true;
   isSubmitedLoading = false;
   isCompanyOwned = false;
+  isNocompanyOwned = false;
   isFuelEnergie = false;
+  isNoFuelEnergie = false;
   isVtcAuto = false;
   hasToitPanoramique = false;
   hasGPSProtection = false;
   isPolicy = false;
+  isNoPolicy = false;
   isGenderMale = false;
   hasAccdnt = false;
+  hasNoAccdnt = false;
+  isGenderFemale = false;
   quotationselection = "1";
   scanVehicleRegistrationDoc = "Scanner la carte grise";
   minDate = new Date();
@@ -208,6 +213,7 @@ export class CalculationFormComponent implements AfterViewInit {
   onPolicyChange(value: string) {
     this.contractselection = value;
     this.isPolicy = value === "Yes";
+    this.isNoPolicy = value === "No";
     this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
       insuredFormControl: value,
     });
@@ -288,7 +294,7 @@ export class CalculationFormComponent implements AfterViewInit {
 
   handleDriverType(value: string) {
     this.isCompanyOwned = value === "Yes";
-
+    this.isNocompanyOwned = value === "No";
     this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
       ownershipFormControl: value,
     });
@@ -296,6 +302,7 @@ export class CalculationFormComponent implements AfterViewInit {
 
   onGenderChange(value: string) {
     this.isGenderMale = value === "Male";
+    this.isGenderFemale = value === "Female";
 
     this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
       genderFormControl: value,
@@ -304,6 +311,7 @@ export class CalculationFormComponent implements AfterViewInit {
 
   handleEnergie(value: string) {
     this.isFuelEnergie = value === "FUEL";
+    this.isNoFuelEnergie = value === "GASOLINE";
 
     this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
       fuelFormControl: value,
@@ -339,6 +347,7 @@ export class CalculationFormComponent implements AfterViewInit {
 
   onHasAccdntChange(value: string) {
     this.hasAccdnt = value === "YES";
+    this.hasNoAccdnt = value === "NO";
     this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
       accdntFormControl: value,
     });

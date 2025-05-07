@@ -1,9 +1,22 @@
-<div class="sgci-auto-simulation mt-5 mb-5 container-lg container-fluid">
+<div
+  class="sgci-auto-simulation mt-5 mb-5 container-fluid-sm container-lg container-fluid">
   <form
     class="form-group-container mb-5"
     id="regForm"
     [formGroup]="quoteAutoForms">
+    <div class="d-flex justify-content-start mb-4 card-container header-card">
+      <img
+        src="assets/images/sgci-auto/icon-back.svg"
+        alt="simulate-rate-img"
+        style="width: 1.2rem"
+        (click)="onBackToLandingPage()" />
+
+      <h2 class="title text-center pt-4 p-3" id="insurance-sgci-auto-title">
+        {{ "quote" | translate }}
+      </h2>
+    </div>
     <mat-horizontal-stepper
+      linear
       #stepper
       class="form-stepper-container sgci-stepper-container"
       orientation="horizontal">

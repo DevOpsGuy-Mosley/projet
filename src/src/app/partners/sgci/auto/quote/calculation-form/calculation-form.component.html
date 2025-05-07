@@ -14,7 +14,7 @@
             <mat-form-field
               appearance="outline"
               formGroupName="autoSubscriptionForms"
-              class="uploadfile-content">
+              class="uploadfile-content justify-content-center">
               <mat-toolbar class="mat-toolbar gap-3">
                 <mat-icon style="color: #0075c9">camera_enhance</mat-icon>
                 <input
@@ -58,27 +58,32 @@
             "ownership" | translate
           }}</mat-label>
 
-          <div class="d-flex justify-content-sm-center mat-chip-set-container">
-            <mat-chip-set
-              aria-label="Fish selection"
-              class="mat-chip-set-content">
-              <mat-chip
-                value="Yes"
-                style="width: 80px"
-                (click)="handleDriverType('Yes')"
-                class="mat-chip text-center p-5"
-                [ngClass]="{ isCompanyOwned: isCompanyOwned }"
-                >{{ "yes" | translate }}</mat-chip
-              >
-              <mat-chip
-                value="No"
-                style="width: 80px"
-                (click)="handleDriverType('No')"
-                class="mat-chip text-center p-5"
-                [ngClass]="{ isNocompanyOwned: !isCompanyOwned }">
-                {{ "no" | translate }}</mat-chip
-              >
-            </mat-chip-set>
+          <div
+            class="d-flex justify-content-sm-center mat-chip-set-container sgci-mat-chip-set-button-container">
+            <mat-radio-group aria-label="Select an option">
+              <mat-chip-set
+                aria-label="Fish selection"
+                class="mat-chip-set-content">
+                <mat-chip
+                  value="Yes"
+                  (click)="handleDriverType('Yes')"
+                  class="mat-chip text-center p-5"
+                  [ngClass]="{ isCompanyOwned: isCompanyOwned }">
+                  <mat-radio-button value="1">
+                    {{ "yes" | translate }}
+                  </mat-radio-button>
+                </mat-chip>
+                <mat-chip
+                  value="No"
+                  (click)="handleDriverType('No')"
+                  class="mat-chip text-center p-5"
+                  [ngClass]="{ isNocompanyOwned: isNocompanyOwned }">
+                  <mat-radio-button value="2">
+                    {{ "no" | translate }}
+                  </mat-radio-button>
+                </mat-chip>
+              </mat-chip-set>
+            </mat-radio-group>
           </div>
         </div>
 
@@ -88,25 +93,32 @@
             "Avez-vous déjà été assuré ?" | translate
           }}</mat-label>
 
-          <div class="d-flex justify-content-sm-center mat-chip-set-container">
-            <mat-chip-set
-              aria-label="Fish selection"
-              class="mat-chip-set-content">
-              <mat-chip
-                value="Yes"
-                (click)="onPolicyChange('Yes')"
-                class="mat-chip"
-                [ngClass]="{ isPolicy: isPolicy }"
-                >{{ "yes" | translate }}</mat-chip
-              >
-              <mat-chip
-                value="No"
-                (click)="onPolicyChange('No')"
-                class="mat-chip"
-                [ngClass]="{ isNoPolicy: !isPolicy }">
-                {{ "no" | translate }}</mat-chip
-              >
-            </mat-chip-set>
+          <div
+            class="d-flex justify-content-sm-center mat-chip-set-container sgci-mat-chip-set-button-container">
+            <mat-radio-group aria-label="Select an option">
+              <mat-chip-set
+                aria-label="Fish selection"
+                class="mat-chip-set-content">
+                <mat-chip
+                  value="Yes"
+                  (click)="onPolicyChange('Yes')"
+                  class="mat-chip text-center p-5"
+                  [ngClass]="{ isPolicy: isPolicy }">
+                  <mat-radio-button value="1">
+                    {{ "yes" | translate }}
+                  </mat-radio-button>
+                </mat-chip>
+                <mat-chip
+                  value="No"
+                  (click)="onPolicyChange('No')"
+                  class="mat-chip text-center p-5"
+                  [ngClass]="{ isNoPolicy: isNoPolicy }">
+                  <mat-radio-button value="2">
+                    {{ "no" | translate }}
+                  </mat-radio-button>
+                </mat-chip>
+              </mat-chip-set>
+            </mat-radio-group>
           </div>
         </div>
 
@@ -116,25 +128,32 @@
             "fuel_energie" | translate
           }}</mat-label>
 
-          <div class="d-flex justify-content-sm-center mat-chip-set-container">
-            <mat-chip-set
-              aria-label="Fish selection"
-              class="mat-chip-set-content">
-              <mat-chip
-                value="FUEL"
-                (click)="handleEnergie('FUEL')"
-                class="mat-chip"
-                [ngClass]="{ isFuelEnergie: isFuelEnergie }"
-                >{{ "fuel_essence" | translate }}</mat-chip
-              >
-              <mat-chip
-                value="GASOLINE"
-                (click)="handleEnergie('GASOLINE')"
-                class="mat-chip"
-                [ngClass]="{ isNoFuelEnergie: !isFuelEnergie }">
-                {{ "gas" | translate }}</mat-chip
-              >
-            </mat-chip-set>
+          <div
+            class="d-flex justify-content-sm-center mat-chip-set-container sgci-mat-chip-set-button-container">
+            <mat-radio-group aria-label="Select an option">
+              <mat-chip-set
+                aria-label="Fish selection"
+                class="mat-chip-set-content">
+                <mat-chip
+                  value="FUEL"
+                  (click)="handleEnergie('FUEL')"
+                  class="mat-chip text-center"
+                  [ngClass]="{ isFuelEnergie: isFuelEnergie }">
+                  <mat-radio-button value="1">
+                    {{ "fuel_essence" | translate }}
+                  </mat-radio-button>
+                </mat-chip>
+                <mat-chip
+                  value="GASOLINE"
+                  (click)="handleEnergie('GASOLINE')"
+                  class="mat-chip text-center"
+                  [ngClass]="{ isNoFuelEnergie: isNoFuelEnergie }">
+                  <mat-radio-button value="2">
+                    {{ "gas" | translate }}</mat-radio-button
+                  >
+                </mat-chip>
+              </mat-chip-set>
+            </mat-radio-group>
           </div>
         </div>
 
@@ -144,25 +163,32 @@
             "accdnt" | translate
           }}</mat-label>
 
-          <div class="d-flex justify-content-sm-start mat-chip-set-container">
-            <mat-chip-set
-              aria-label="Fish selection"
-              class="mat-chip-set-content">
-              <mat-chip
-                value="YES"
-                (click)="onHasAccdntChange('YES')"
-                class="mat-chip"
-                [ngClass]="{ hasAccdnt: hasAccdnt }"
-                >{{ "yes" | translate }}</mat-chip
-              >
-              <mat-chip
-                value="NO"
-                (click)="onHasAccdntChange('NO')"
-                class="mat-chip"
-                [ngClass]="{ hasNoAccdnt: !hasAccdnt }">
-                {{ "no" | translate }}</mat-chip
-              >
-            </mat-chip-set>
+          <div
+            class="d-flex justify-content-sm-center mat-chip-set-container sgci-mat-chip-set-button-container">
+            <mat-radio-group aria-label="Select an option">
+              <mat-chip-set
+                aria-label="Fish selection"
+                class="mat-chip-set-content">
+                <mat-chip
+                  value="YES"
+                  (click)="onHasAccdntChange('YES')"
+                  class="mat-chip text-center p-5"
+                  [ngClass]="{ hasAccdnt: hasAccdnt }"
+                  ><mat-radio-button value="1">{{
+                    "yes" | translate
+                  }}</mat-radio-button>
+                </mat-chip>
+                <mat-chip
+                  value="NO"
+                  (click)="onHasAccdntChange('NO')"
+                  class="mat-chip text-center p-5"
+                  [ngClass]="{ hasNoAccdnt: hasNoAccdnt }">
+                  <mat-radio-button value="2">
+                    {{ "no" | translate }}
+                  </mat-radio-button>
+                </mat-chip>
+              </mat-chip-set>
+            </mat-radio-group>
           </div>
         </div>
       </div>
@@ -258,39 +284,41 @@
 
         <div
           class="col-sm-12 col-md-4 col-lg-3 mb-3 d-flex justify-content-sm-start mat-slide-toggle-container form-group">
-          <section class="section">
+          <section class="section sgci-section">
             <mat-slide-toggle
               labelPosition="before"
-              class="mat-slide-toggle"
+              class="mat-slide-toggle label"
               (change)="onChangeToitPanoramique($event)"
               [checked]="hasToitPanoramique">
-              {{ "has_toit_panoramique" | translate }}
+              {{
+                "Le véhicule est-il équipé d'un toit panoramique" | translate
+              }}
             </mat-slide-toggle>
           </section>
         </div>
 
         <div
           class="col-sm-12 col-md-4 col-lg-3 mb-3 d-flex justify-content-sm-start mat-slide-toggle-container">
-          <section class="section">
+          <section class="section sgci-section">
             <mat-slide-toggle
               labelPosition="before"
-              class="mat-slide-toggle"
+              class="mat-slide-toggle label"
               (change)="onChangeHasGPSProtection($event)"
               [checked]="hasGPSProtection">
-              {{ "has_GPS_protection" | translate }}
+              {{ "Le véhicule est-il équipé d'une protection GPS" | translate }}
             </mat-slide-toggle>
           </section>
         </div>
 
         <div
           class="col-sm-12 col-md-4 col-lg-3 mb-3 d-flex justify-content-sm-start mat-slide-toggle-container gap-4">
-          <section class="section">
+          <section class="section sgci-section col-sm-12">
             <mat-slide-toggle
               labelPosition="before"
-              class="mat-slide-toggle"
+              class="mat-slide-toggle vtc-auto-mat-slide-toggle"
               (change)="onChangeVtcAuto($event)"
               [checked]="isVtcAuto">
-              {{ "vtc_auto" | translate }}
+              {{ "Le véhicule est-il un VTC" | translate }}
             </mat-slide-toggle>
           </section>
         </div>
@@ -403,25 +431,32 @@
             "gender" | translate
           }}</mat-label>
 
-          <div class="d-flex justify-content-sm-start mat-chip-set-container">
-            <mat-chip-set
-              aria-label="Fish selection"
-              class="mat-chip-set-content">
-              <mat-chip
-                value="Female"
-                (click)="onGenderChange('Female')"
-                class="mat-chip"
-                [ngClass]="{ isGenderFemale: !isGenderMale }"
-                >{{ "female" | translate }}</mat-chip
-              >
-              <mat-chip
-                value="Male"
-                (click)="onGenderChange('Male')"
-                class="mat-chip"
-                [ngClass]="{ isGenderMale: isGenderMale }">
-                {{ "male" | translate }}</mat-chip
-              >
-            </mat-chip-set>
+          <div
+            class="d-flex justify-content-sm-center mat-chip-set-container sgci-mat-chip-set-button-container">
+            <mat-radio-group aria-label="Select an option">
+              <mat-chip-set
+                aria-label="Fish selection"
+                class="mat-chip-set-content">
+                <mat-chip
+                  value="Female"
+                  (click)="onGenderChange('Female')"
+                  class="mat-chip"
+                  [ngClass]="{ isGenderFemale: isGenderFemale }">
+                  <mat-radio-button value="1">{{
+                    "female" | translate
+                  }}</mat-radio-button></mat-chip
+                >
+                <mat-chip
+                  value="Male"
+                  (click)="onGenderChange('Male')"
+                  class="mat-chip"
+                  [ngClass]="{ isGenderMale: isGenderMale }">
+                  <mat-radio-button value="1">
+                    {{ "male" | translate }}
+                  </mat-radio-button>
+                </mat-chip>
+              </mat-chip-set>
+            </mat-radio-group>
           </div>
         </div>
 

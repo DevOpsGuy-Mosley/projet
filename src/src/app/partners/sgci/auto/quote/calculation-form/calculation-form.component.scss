@@ -16,7 +16,7 @@
       border-radius: 8px;
       padding: 5px;
       padding-left: 20px;
-      padding-right: 20px;
+      padding-right: 24px !important;
       font-family: "AllianzNeo-Light", sans-serif;
       .vtc-block {
         padding: 5px;
@@ -28,6 +28,7 @@
         min-width: 27em;
 
         @media (max-width: 390px) {
+          padding-left: 20px !important;
           min-width: 24em !important;
         }
       }
@@ -37,11 +38,17 @@
       background-color: #ffffff;
       border-radius: 8px;
       padding: 16px !important;
+      margin-right: 24px;
+      margin-left: 24px;
+      width: 100%;
     }
     .vehicul-infos-form-group,
     .client-infos-form-group,
     .specifications-form-group {
       background-color: #ffffff;
+      margin-left: 24px !important;
+      margin-right: 24px;
+      padding-right: 24px !important;
       .row {
         .question {
           .mat-chip-set-container {
@@ -59,6 +66,7 @@
               .hasNoAccdnt,
               .hasAccdnt {
                 border: solid 1px #0075c9;
+                border-radius: 8px;
               }
 
               display: flex;
@@ -80,14 +88,6 @@
           }
         }
         .form-group {
-          .label {
-            color: #333;
-            font-family: "Roboto", sans-serif;
-            font-size: 14px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: normal;
-          }
           .mat-form-field {
             .mat-error {
               @media (max-width: 992px) {
@@ -105,12 +105,18 @@
               font-weight: 400;
               line-height: normal;
             }
+            .vtc-auto-mat-slide-toggle {
+              background-color: aquamarine;
+              width: 450px;
+            }
           }
         }
       }
 
       .header-title {
-        font-family: "Roboto", sans-serif;
+        color: #333;
+        text-align: center;
+        font-family: "AllianzNeo-Light", sans-serif;
         font-size: 18px;
         font-style: normal;
         font-weight: 500;
@@ -133,9 +139,13 @@
       font-family: "AllianzNeo-Light", sans-serif;
       font-weight: 400;
       font-size: 16px;
-      line-height: 100%;
       letter-spacing: 0%;
       text-align: center;
+      font-style: normal;
+      line-height: normal;
+      @media (max-width: 600px) {
+        margin-left: 24px;
+      }
     }
     .btndisabled {
       background: var(--Primary-Sanlam-Blue, #c1d0db);
@@ -146,6 +156,8 @@
       justify-content: center !important;
       padding-left: 20px !important;
       padding-right: 20px !important;
+      margin-left: 24px;
+      margin-right: 24px;
       button {
         width: 80%;
       }
