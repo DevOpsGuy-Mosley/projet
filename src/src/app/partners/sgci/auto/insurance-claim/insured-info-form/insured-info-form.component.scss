@@ -21,8 +21,10 @@
         }
       }
       .button-content {
-        padding-left: 24px !important;
-        padding-right: 24px !important;
+        padding-left: 16px !important;
+
+        display: flex;
+        justify-content: center;
         .clearbtn {
           border: 0px solid #e5e7eb;
           color: #ffffff;
@@ -34,6 +36,7 @@
           font-style: normal !important;
           font-weight: 600 !important;
           line-height: normal !important;
+          width: 50% !important;
         }
       }
     }

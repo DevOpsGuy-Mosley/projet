@@ -12,6 +12,7 @@ import { ContractInfoFormComponent } from "./contract-info-form/contract-info-fo
 import { DamageFormComponent } from "./damage-form/damage-form.component";
 import { InsuredInfoFormComponent } from "./insured-info-form/insured-info-form.component";
 import { OcrDataVehicle } from "&app/@shares/models/ocr.model";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-insurance-claim",
@@ -33,12 +34,19 @@ export class InsuranceClaimComponent {
   insuranceClaimForms: FormGroup<any>;
   ocrDataVehicleRegistrationDoc: OcrDataVehicle;
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+  ) {
     this.handleinsuranceClaimForms();
   }
 
   getVehicleRegistrationDoc(ocrDataVehicleRegistrationDoc: OcrDataVehicle) {
     this.ocrDataVehicleRegistrationDoc = ocrDataVehicleRegistrationDoc;
+  }
+
+  onBackToLandingPage() {
+    this.router.navigate(["/Partners/SGCI/Auto"]);
   }
 
   handleinsuranceClaimForms() {
