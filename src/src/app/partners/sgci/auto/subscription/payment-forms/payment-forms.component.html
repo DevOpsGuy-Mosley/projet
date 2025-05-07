@@ -45,7 +45,7 @@
   </div>
 
   <div
-    class="row m-0 flex-fill justify-content-center last-block"
+    class="row m-0 flex-fill justify-content-center"
     style="background-color: transparent">
     <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
       <mat-label class="label">{{ "expiry_month" | translate }}</mat-label>
@@ -64,7 +64,7 @@
       </mat-form-field>
     </div>
 
-    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column">
       <mat-label class="label">{{ "expiry_year" | translate }}</mat-label>
       <mat-form-field appearance="outline" formGroupName="paymentForms">
         <mat-select
@@ -78,6 +78,23 @@
             }}</mat-option>
           }
         </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row m-0 flex-fill form-group-amount last-block mb-3">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "Montant total" | translate }}</mat-label>
+      <mat-form-field
+        class="col-lg-4 read-only-form-field"
+        appearance="fill"
+        formGroupName="paymentForms">
+        <input
+          matInput
+          readonly
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="totalAmount" />
       </mat-form-field>
     </div>
   </div>

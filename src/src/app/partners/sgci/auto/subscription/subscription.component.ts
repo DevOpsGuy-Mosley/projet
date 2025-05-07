@@ -23,7 +23,7 @@ import { PaymentSycapayFormsComponent } from "./payment-sycapay-forms/payment-sy
 import { AutoService } from "../../services/auto/auto.service";
 import { Subject, take, takeUntil } from "rxjs";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { FILES } from "&app/@shares/constants";
 
 @Component({
@@ -63,6 +63,7 @@ export class SubscriptionComponent implements OnInit {
     private autoService: AutoService,
     private basicLoaderService: BasicLoaderService,
     private route: ActivatedRoute,
+    private router: Router,
   ) {
     this.handleQuoteAutoForms();
   }
@@ -161,6 +162,10 @@ export class SubscriptionComponent implements OnInit {
     });
   }
 
+  onBackToLandingPage() {
+    this.router.navigate(["/Partners/SGCI/Auto/Quote"]);
+  }
+
   handleQuoteAutoForms() {
     this.autoSubscriptionForms = this.fb.group({
       partnerInfoForms: this.fb.group({
@@ -215,8 +220,8 @@ export class SubscriptionComponent implements OnInit {
         effectiveDate: [new Date(), Validators.required],
       }),
       makePaymentForms: this.fb.group({
-        productName: ["", Validators.required],
-        amountPayable: ["", Validators.required],
+        productName: ["Yao Erick", Validators.required],
+        amountPayable: ["160000", Validators.required],
         paymentMethod: ["", Validators.required],
       }),
       paymentForms: this.fb.group({
@@ -225,6 +230,7 @@ export class SubscriptionComponent implements OnInit {
         expirationMonth: ["", Validators.required],
         expirationYear: ["", Validators.required],
         securityCode: ["", Validators.required],
+        totalAmount: [28000, Validators.required],
       }),
       paymentBySycapayForms: this.fb.group({
         offername: ["", Validators.required],

@@ -133,6 +133,7 @@ export interface PaymentForms {
   expirationMonth: FormControl<string>;
   expirationYear: FormControl<string>;
   securityCode: FormControl<string>;
+  totalAmount: FormControl<number>;
 }
 
 export interface PaymentBySycapayForms {

@@ -1,4 +1,19 @@
 .payment-forms {
+  padding-left: 16px;
+  padding-right: 16px;
+  .form-group-amount {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 16px !important;
+    .read-only-form-field {
+      font-family: "AllianzNeo-Light", sans-serif;
+      color: var(--Primary-Sanlam-Blue, #0075c9);
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 18px; /* 100% */
+    }
+  }
   .last-block {
     @media (max-width: 600px) {
       margin-bottom: 15em !important;

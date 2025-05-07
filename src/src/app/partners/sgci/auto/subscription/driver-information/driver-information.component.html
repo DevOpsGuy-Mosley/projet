@@ -1,7 +1,7 @@
 <form
   id="driver-information-forms"
   [formGroup]="autoSubscriptionForms"
-  class="driver-information-forms g-5">
+  class="driver-information-forms mt-4 g-5">
   <div
     class="row download-form-control mb-5 pb-4 form-group m-0 flex-fill g-4 justify-content-center p-0">
     <div
@@ -81,30 +81,37 @@
       class="row m-0 flex-fill gap-2 d-flex"
       style="background-color: transparent">
       <div
-        class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        class="col-sm-12 col-md-6 col-lg-4 mb-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
         <mat-label class="label d-flex justify-content-sm-start">{{
           "r_u_usl_drvr" | translate
         }}</mat-label>
 
-        <div class="d-flex justify-content-sm-start mat-chip-set-container">
-          <mat-chip-set
-            aria-label="Fish selection"
-            class="mat-chip-set-content">
-            <mat-chip
-              value="Yes"
-              (click)="handleDriverType('Yes')"
-              class="mat-chip"
-              [ngClass]="{ isUsualDriver: usualdriver }"
-              >{{ "yes" | translate }}</mat-chip
-            >
-            <mat-chip
-              value="No"
-              (click)="handleDriverType('No')"
-              class="mat-chip"
-              [ngClass]="{ isNoUsualDriver: !usualdriver }">
-              {{ "no" | translate }}</mat-chip
-            >
-          </mat-chip-set>
+        <div
+          class="d-flex justify-content-sm-start mat-chip-set-container sgci-mat-chip-set-button-container">
+          <mat-radio-group aria-label="Select an option">
+            <mat-chip-set
+              aria-label="Fish selection"
+              class="mat-chip-set-content">
+              <mat-chip
+                value="Yes"
+                (click)="handleDriverType('Yes')"
+                class="mat-chip"
+                [ngClass]="{ isUsualDriver: usualdriver }">
+                <mat-radio-button value="1">
+                  {{ "yes" | translate }}
+                </mat-radio-button>
+              </mat-chip>
+              <mat-chip
+                value="No"
+                (click)="handleDriverType('No')"
+                class="mat-chip"
+                [ngClass]="{ isNoUsualDriver: !usualdriver }">
+                <mat-radio-button value="1">
+                  {{ "no" | translate }}
+                </mat-radio-button></mat-chip
+              >
+            </mat-chip-set>
+          </mat-radio-group>
         </div>
       </div>
 

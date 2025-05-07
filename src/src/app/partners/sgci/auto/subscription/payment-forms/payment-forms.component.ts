@@ -10,6 +10,7 @@ import { MatOptionModule } from "@angular/material/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
+import { MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
@@ -23,6 +24,7 @@ import { TranslateModule } from "@ngx-translate/core";
     MatSelectModule,
     MatOptionModule,
     MatButtonModule,
+    MatStepperModule,
   ],
   templateUrl: "./payment-forms.component.html",
   styleUrl: "./payment-forms.component.scss",

@@ -213,3 +213,37 @@
     }
   }
 }
+
+.sgci-question {
+  .mat-chip-set-container {
+    .mat-chip-set-content {
+      color: var(--Primary-Grey, #333e48);
+      text-align: center;
+      font-family: "AllianzNeo-Light", sans-serif;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      .isAskedYes,
+      .isAskedNo {
+        border: solid 1px #0075c9;
+      }
+
+      display: flex;
+      width: 27.125em;
+      height: 50px;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+
+      @media (max-width: 767px) {
+        width: 40.125em;
+      }
+
+      @media (max-width: 400px) {
+        width: 30.125em !important;
+      }
+    }
+  }
+}

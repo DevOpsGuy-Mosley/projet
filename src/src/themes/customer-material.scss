@@ -294,6 +294,13 @@ input::-webkit-inner-spin-button {
     font-style: normal;
     font-weight: 400;
     line-height: 14px; /* 100% */
+    padding-left: 15% !important;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    @media (max-width: 354px) {
+      width: 90% !important;
+    }
   }
 
   .mat-toolbar-row,
@@ -310,7 +317,8 @@ input::-webkit-inner-spin-button {
     font-size: 14px;
     line-height: 14px;
     letter-spacing: 0%;
-    text-align: center;
+    justify-content: center !important;
+    align-items: center !important;
     color: #0075c9;
   }
 }
@@ -335,6 +343,17 @@ input::-webkit-inner-spin-button {
     height: 45px;
     border-radius: 10px;
     border: solid 1px;
+    @media (max-width: 365px) {
+      width: 35% !important;
+    }
+
+    @media (max-width: 338px) {
+      width: 32% !important;
+    }
+
+    @media (max-width: 311px) {
+      width: 25% !important;
+    }
   }
 }
 
@@ -382,6 +401,50 @@ input::-webkit-inner-spin-button {
     color: #0075c9;
   }
 }
+.sgci-radio-group {
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #0075c9 !important;
+  }
+}
+
+.sgci-mat-chip-set-button-container {
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mdc-radio__background {
+    display: inline-block;
+    position: relative;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    left: -2em;
+  }
+}
 
 .form-group-container {
   .mat-horizontal-content-container {
@@ -413,6 +476,14 @@ input::-webkit-inner-spin-button {
     --mdc-switch-selected-hover-track-color: #0592f7 !important;
     --mdc-switch-selected-pressed-track-color: #0592f7 !important;
     --mdc-switch-selected-track-color: #0592f7 !important;
+  }
+
+  .mdc-switch.mdc-switch--selected:enabled .mdc-switch__icon {
+    fill: #0592f752 !important;
+  }
+
+  .mdc-switch.mdc-switch--unselected:enabled .mdc-switch__icon {
+    fill: #645c5c96;
   }
 }
 
@@ -448,6 +519,14 @@ input::-webkit-inner-spin-button {
     font-weight: 400;
     font-size: 14px;
     line-height: 14px;
+    letter-spacing: 0%;
+  }
+
+  .mdc-form-field--align-end > label {
+    font-family: "AllianzNeo-Light", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
     letter-spacing: 0%;
   }
 }
@@ -536,20 +615,58 @@ input::-webkit-inner-spin-button {
   }
 }
 
-.sgci-radio-group {
-  .mat-mdc-radio-button
-    .mdc-radio
-    .mdc-radio__native-control:enabled:checked
-    + .mdc-radio__background
-    .mdc-radio__outer-circle {
-    border-color: #0075c9;
-  }
+.vtc-auto-mat-slide-toggle {
+  .mdc-form-field--align-end > label {
+    font-family: "AllianzNeo-Light", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    @media (max-width: 390px) {
+      width: 19em;
+    }
 
-  .mat-mdc-radio-button
-    .mdc-radio
-    .mdc-radio__native-control:enabled
-    + .mdc-radio__background
-    .mdc-radio__inner-circle {
-    border-color: #0075c9;
+    @media (max-width: 360px) {
+      width: 17em;
+    }
+
+    @media (max-width: 442px) {
+      width: 20.6em !important;
+    }
+    @media (max-width: 600px) {
+      width: 21.6em !important;
+    }
+    @media (max-width: 345px) {
+      width: 15.6em !important;
+    }
+
+    @media (max-width: 440px) {
+      width: 20em !important;
+    }
+    @media (max-width: 355px) {
+      width: 16em !important;
+    }
+
+    @media (max-width: 385px) {
+      width: 19em !important;
+    }
+
+    @media (max-width: 357px) {
+      width: 17em !important;
+    }
+
+    @media (max-width: 335px) {
+      width: 15em !important;
+    }
+
+    @media (max-width: 302px) {
+      width: 14em !important;
+    }
+    @media (max-width: 285px) {
+      width: 11em !important;
+    }
+    @media (max-width: 365px) {
+      width: 18em !important;
+    }
   }
 }

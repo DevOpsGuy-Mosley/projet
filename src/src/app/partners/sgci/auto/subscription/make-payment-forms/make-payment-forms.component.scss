@@ -1,4 +1,12 @@
 .make-payment-forms {
+  padding-left: 16px;
+  padding-right: 16px;
+  .form-group-container,
+  .safe-infos {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 16px !important;
+  }
   .row {
     .mat-chip-set-cart-container {
       .mat-chip-set-content {

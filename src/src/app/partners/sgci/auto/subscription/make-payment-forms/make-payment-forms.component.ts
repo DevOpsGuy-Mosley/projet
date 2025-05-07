@@ -6,6 +6,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
+import { MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
@@ -17,7 +18,7 @@ import { TranslateModule } from "@ngx-translate/core";
     MatFormFieldModule,
     MatButtonModule,
     TranslateModule,
-
+    MatStepperModule,
     MatChipsModule,
     MatIconModule,
     MatRadioModule,
