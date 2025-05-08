@@ -444,6 +444,19 @@ input::-webkit-inner-spin-button {
     height: 20px;
     left: -2em;
   }
+  .mat-mdc-radio-button .mdc-radio .mdc-radio__native-control {
+    top: calc(
+      (var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) /
+        2
+    );
+    right: calc(
+      (var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) /
+        2
+    );
+    left: -51px;
+    width: 12em;
+    height: var(--mdc-radio-state-layer-size);
+  }
 }
 
 .form-group-container {

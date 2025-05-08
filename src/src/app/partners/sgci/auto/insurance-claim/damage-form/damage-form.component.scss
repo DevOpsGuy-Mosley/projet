@@ -6,7 +6,9 @@
       .mat-chip-set-container {
         .mat-chip-set-content {
           .isAnyoneHurt,
-          .isNoAnyoneHurt {
+          .isNoAnyoneHurt,
+          .isNoMadeObservation,
+          .isMadeObservation {
             border: solid 1px #0075c9;
           }
 

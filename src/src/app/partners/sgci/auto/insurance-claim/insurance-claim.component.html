@@ -21,7 +21,6 @@
       orientation="horizontal">
       <mat-step
         formGroupName="contractInfoForm"
-        label=""
         [stepControl]="insuranceClaimForms.get('contractInfoForm')!">
         <h6 class="state-label">Étape 1/3</h6>
         <app-contract-info-form
@@ -33,8 +32,7 @@
       <mat-step
         formGroupName="damageForm"
         [stepControl]="insuranceClaimForms.get('damageForm')!"
-        state="chat"
-        label="">
+        state="chat">
         <h6 class="state-label">Étape 2/3</h6>
         <app-damage-form
           [insuranceClaimForms]="insuranceClaimForms"></app-damage-form>
@@ -43,8 +41,7 @@
       <mat-step
         formGroupName="insuredInfoForm"
         [stepControl]="insuranceClaimForms.get('insuredInfoForm')!"
-        state="chat"
-        label="">
+        state="chat">
         <h6 class="state-label">Étape 3/3</h6>
         <app-insured-info-form
           [insuranceClaimForms]="insuranceClaimForms"

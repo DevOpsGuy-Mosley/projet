@@ -64,10 +64,11 @@ export class InsuranceClaimComponent {
       }),
 
       damageForm: this.fb.group({
-        policeStationName: ["", Validators.required],
-        pvReference: ["", Validators.required],
-        adverseInformation: ["", Validators.required],
+        policeStationName: [""],
+        pvReference: [""],
+        adverseInformation: [""],
         repairGarage: ["", Validators.required],
+        hasMadeObservation: ["", Validators.required],
         hasAnyoneHurt: ["NON"],
         uploadDrivingLicence: [""],
       }),

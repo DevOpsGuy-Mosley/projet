@@ -5,94 +5,143 @@
   <div
     class="row m-0 flex-fill form-group form-group-container justify-content-center">
     <div
-      class="col-sm-12 col-md-4 col-lg-3 mb-3 gap-2 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
-      <mat-label class="label d-flex justify-content-sm-start">{{
-        "Est ce qu'il y a des blessé suite au sunistre" | translate
-      }}</mat-label>
+      class="col-sm-12 col-md-4 col-lg-3 d-flex mb-3 flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+      <mat-label class="label d-flex justify-content-sm-start"
+        >{{ "are_there_any_injuries" | translate }}
 
-      <div class="d-flex justify-content-sm-start mat-chip-set-container">
-        <mat-chip-set aria-label="Fish selection" class="mat-chip-set-content">
-          <mat-chip
-            value="OUI"
-            (click)="onAnyoneHurtChange('OUI')"
-            class="mat-chip"
-            [ngClass]="{ isAnyoneHurt: isAnyoneHurt }"
-            >{{ "OUI" | translate }}</mat-chip
-          >
-          <mat-chip
-            value="NON"
-            (click)="onAnyoneHurtChange('NON')"
-            class="mat-chip"
-            [ngClass]="{ isNoAnyoneHurt: !isAnyoneHurt }">
-            {{ "NON" | translate }}</mat-chip
-          >
-        </mat-chip-set>
+        <span class="no-star">*</span>
+      </mat-label>
+
+      <div
+        class="d-flex justify-content-sm-center mat-chip-set-container sgci-mat-chip-set-button-container">
+        <mat-radio-group aria-label="Select an option">
+          <mat-chip-set
+            aria-label="Fish selection"
+            class="mat-chip-set-content">
+            <mat-chip
+              value="OUI"
+              (click)="onAnyoneHurtChange('OUI')"
+              class="mat-chip text-center p-5"
+              [ngClass]="{ isAnyoneHurt: isAnyoneHurt }">
+              <mat-radio-button value="1">
+                {{ "yes" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+            <mat-chip
+              value="NON"
+              (click)="onAnyoneHurtChange('NON')"
+              class="mat-chip text-center p-5"
+              [ngClass]="{ isNoAnyoneHurt: isNoAnyoneHurt }">
+              <mat-radio-button value="2">
+                {{ "no" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+          </mat-chip-set>
+        </mat-radio-group>
       </div>
     </div>
 
     <div
-      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
-      <mat-label class="label"
-        >{{ "Nom du commissariat" | translate }}
-        <span class="no-star">*</span></mat-label
-      >
-      <mat-form-field
-        appearance="outline"
-        class="mat-form-field"
-        formGroupName="damageForm">
-        <input
-          matInput
-          required
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="policeStationName" />
-        <mat-error class="mb-sm-4 mat-error" *ngIf="policeStationNameErrors">
-          {{ policeStationNameErrors | translate }}
-        </mat-error>
-      </mat-form-field>
-    </div>
+      class="col-sm-12 col-md-4 col-lg-3 d-flex mb-3 flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column">
+      <mat-label class="label d-flex justify-content-sm-start"
+        >{{ "have_made_observation" | translate }}<span class="no-star">*</span>
+      </mat-label>
 
-    <div
-      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
-      <mat-label class="label"
-        >{{ "Reference du PV" | translate }}
-        <span class="no-star">*</span></mat-label
-      >
-      <mat-form-field
-        appearance="outline"
-        class="mat-form-field"
-        formGroupName="damageForm">
-        <input
-          matInput
-          required
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="pvReference" />
-        <mat-error class="mb-sm-4 mat-error" *ngIf="pvReferenceErrors">
-          {{ pvReferenceErrors | translate }}
-        </mat-error>
-      </mat-form-field>
+      <div
+        class="d-flex justify-content-sm-center mat-chip-set-container sgci-mat-chip-set-button-container">
+        <mat-radio-group aria-label="Select an option">
+          <mat-chip-set
+            aria-label="Fish selection"
+            class="mat-chip-set-content">
+            <mat-chip
+              value="Yes"
+              (click)="handleHasMadeObservation('Yes')"
+              class="mat-chip text-center p-5"
+              [ngClass]="{ isMadeObservation: isMadeObservation }">
+              <mat-radio-button value="1">
+                {{ "yes" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+            <mat-chip
+              value="No"
+              (click)="handleHasMadeObservation('No')"
+              class="mat-chip text-center p-5"
+              [ngClass]="{ isNoMadeObservation: isNoMadeObservation }">
+              <mat-radio-button value="2">
+                {{ "no" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+          </mat-chip-set>
+        </mat-radio-group>
+      </div>
     </div>
+    @if (isMadeObservation) {
+      <div
+        class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "Nom du commissariat" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="damageForm">
+          <input
+            matInput
+            required
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="policeStationName" />
+          <mat-error class="mb-sm-4 mat-error" *ngIf="policeStationNameErrors">
+            {{ policeStationNameErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
 
-    <div
-      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column textarea-form-group form-group">
-      <mat-label class="label"
-        >{{ "Avez vous des informations sur la partie adverse" | translate }}
-        <span class="no-star">*</span></mat-label
-      >
-      <mat-form-field
-        appearance="outline"
-        class="mat-form-field"
-        formGroupName="damageForm">
-        <textarea
-          matInput
-          required
-          placeholder="{{ 'type_here' | translate }}"
-          formControlName="adverseInformation">
-        </textarea>
-        <mat-error class="mb-sm-4 mat-error" *ngIf="adverseInformationErrors">
-          {{ adverseInformationErrors | translate }}
-        </mat-error>
-      </mat-form-field>
-    </div>
+      <div
+        class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "Reference du PV" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="damageForm">
+          <input
+            matInput
+            required
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="pvReference" />
+          <mat-error class="mb-sm-4 mat-error" *ngIf="pvReferenceErrors">
+            {{ pvReferenceErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column textarea-form-group form-group">
+        <mat-label class="label"
+          >{{
+            "Avez vous des informations sur la partie adverse?" | translate
+          }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="damageForm">
+          <textarea
+            matInput
+            required
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="adverseInformation">
+          </textarea>
+          <mat-error class="mb-sm-4 mat-error" *ngIf="adverseInformationErrors">
+            {{ adverseInformationErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    }
 
     <div
       class="col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">

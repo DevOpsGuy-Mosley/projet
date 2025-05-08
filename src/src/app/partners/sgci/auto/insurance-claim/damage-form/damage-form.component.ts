@@ -8,13 +8,19 @@ import {
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CommonModule } from "@angular/common";
 import { Component, Input } from "@angular/core";
-import { FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import {
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatChipsModule } from "@angular/material/chips";
 import { MatOptionModule } from "@angular/material/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
+import { MatRadioModule } from "@angular/material/radio";
 import { MatSelectModule } from "@angular/material/select";
 import { MatSlideToggleModule } from "@angular/material/slide-toggle";
 import { MatStepperModule } from "@angular/material/stepper";
@@ -40,6 +46,7 @@ import { TranslateModule } from "@ngx-translate/core";
     MatIconModule,
     MatToolbarModule,
     MatButtonModule,
+    MatRadioModule,
   ],
   templateUrl: "./damage-form.component.html",
   styleUrl: "./damage-form.component.scss",
@@ -50,6 +57,9 @@ export class DamageFormComponent {
   drivingLicenceName = "Cliquez ici";
 
   isAnyoneHurt = false;
+  isMadeObservation = false;
+  isNoMadeObservation = false;
+  isNoAnyoneHurt = false;
 
   constructor(
     private translationService: TranslationService,
@@ -61,9 +71,78 @@ export class DamageFormComponent {
   onAnyoneHurtChange(value: string) {
     console.log("value", value);
     this.isAnyoneHurt = value === "OUI";
+    this.isNoAnyoneHurt = value === "NON";
 
     this.insuranceClaimForms?.get("damageForm").patchValue({
       hasAnyoneHurt: value,
+    });
+  }
+
+  handleHasMadeObservation(value: string) {
+    this.isMadeObservation = value === "Yes";
+    this.isNoMadeObservation = value === "No";
+    if (this.isMadeObservation) {
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("policeStationName")
+        ?.setValidators([Validators.required]);
+
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("policeStationName")
+        ?.updateValueAndValidity();
+
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("pvReference")
+        ?.setValidators([Validators.required]);
+
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("pvReference")
+        ?.updateValueAndValidity();
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("adverseInformation")
+        ?.setValidators([Validators.required]);
+
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("adverseInformation")
+        ?.updateValueAndValidity();
+    } else {
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("policeStationName")
+        ?.removeValidators([Validators.required]);
+
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("policeStationName")
+        ?.updateValueAndValidity();
+
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("pvReference")
+        ?.removeValidators([Validators.required]);
+
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("pvReference")
+        ?.updateValueAndValidity();
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("adverseInformation")
+        ?.removeValidators([Validators.required]);
+
+      this.insuranceClaimForms
+        ?.get("damageForm")
+        ?.get("adverseInformation")
+        ?.updateValueAndValidity();
+    }
+
+    this.insuranceClaimForms?.get("damageForm").patchValue({
+      hasMadeObservation: value,
     });
   }
 
