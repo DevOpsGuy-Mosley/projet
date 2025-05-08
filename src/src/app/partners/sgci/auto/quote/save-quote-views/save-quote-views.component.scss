@@ -140,8 +140,10 @@
 
   .button-group {
     @media (max-width: 600px) {
-      padding: 25px !important;
-      padding-right: 39px !important;
+      padding-top: 25px !important;
+      padding-left: 16px !important;
+      padding-right: 45px !important;
+      max-width: 100% !important;
     }
   }
 }

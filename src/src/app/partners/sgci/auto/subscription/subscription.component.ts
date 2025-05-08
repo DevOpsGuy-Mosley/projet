@@ -189,7 +189,7 @@ export class SubscriptionComponent implements OnInit {
         city: [""],
         dateObtained: ["", Validators.required],
         obtainedPlace: ["", Validators.required],
-        uploadIdentityCard: ["", Validators.required],
+        uploadIdentityCard: [""],
         drivingTitle: [""],
         firstname: [""],
         lastname: [""],
@@ -220,7 +220,7 @@ export class SubscriptionComponent implements OnInit {
         effectiveDate: [new Date(), Validators.required],
       }),
       makePaymentForms: this.fb.group({
-        productName: ["Yao Erick", Validators.required],
+        productName: ["Auto mobile", Validators.required],
         amountPayable: ["160000", Validators.required],
         paymentMethod: ["", Validators.required],
       }),

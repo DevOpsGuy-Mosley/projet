@@ -107,8 +107,8 @@ export class FormsSummaryComponent {
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
-    this.isAccepted = !this.isAccepted;
-    this.isCorrectInfoAccepted = !this.isCorrectInfoAccepted;
+    this.isAccepted = false;
+    this.isCorrectInfoAccepted = false;
   }
 
   isApproved() {

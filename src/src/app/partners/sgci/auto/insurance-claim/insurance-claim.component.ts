@@ -61,6 +61,7 @@ export class InsuranceClaimComponent {
         lossCircumstances: ["", Validators.required],
         visibleDamage: ["", Validators.required],
         claimDateTime: ["", Validators.required],
+        dateTime: ["", Validators.required],
       }),
 
       damageForm: this.fb.group({

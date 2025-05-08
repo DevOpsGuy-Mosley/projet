@@ -225,7 +225,7 @@
     <div
       class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
       <mat-label class="label"
-        >{{ "Date et heure du sinistre" | translate }}
+        >{{ "Date  du sinistre" | translate }}
         <span class="no-star">*</span></mat-label
       >
       <mat-form-field appearance="outline" formGroupName="contractInfoForm">
@@ -243,6 +243,25 @@
         <mat-datepicker-toggle matSuffix [for]="pickerdob">
         </mat-datepicker-toggle>
         <mat-datepicker #pickerdob></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <div
+      class="col-sm-12 col-md-6 col-lg-3 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "Heure du sinistre" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
+
+      <mat-form-field
+        class="mat-form-field"
+        appearance="outline"
+        formGroupName="contractInfoForm">
+        <input
+          matInput
+          #timeInput
+          type="time"
+          placeholder="HH:mm"
+          formControlName="dateTime" />
       </mat-form-field>
     </div>
   </div>

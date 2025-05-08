@@ -78,70 +78,27 @@ export class DamageFormComponent {
     });
   }
 
-  handleHasMadeObservation(value: string) {
-    this.isMadeObservation = value === "Yes";
-    this.isNoMadeObservation = value === "No";
-    if (this.isMadeObservation) {
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("policeStationName")
-        ?.setValidators([Validators.required]);
+  handleHasMadeObservation(value: string): void {
+    const isYes = value === "Yes";
 
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("policeStationName")
-        ?.updateValueAndValidity();
+    this.isMadeObservation = isYes;
+    this.isNoMadeObservation = !isYes;
 
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("pvReference")
-        ?.setValidators([Validators.required]);
+    const fields = ["policeStationName", "pvReference", "adverseInformation"];
+    const damageForm = this.insuranceClaimForms?.get("damageForm") as FormGroup;
 
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("pvReference")
-        ?.updateValueAndValidity();
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("adverseInformation")
-        ?.setValidators([Validators.required]);
+    fields.forEach((field) => {
+      const control = damageForm.get(field);
+      if (control) {
+        control.clearValidators();
+        if (isYes) {
+          control.setValidators([Validators.required]);
+        }
+        control.updateValueAndValidity({ emitEvent: false }); // reduce cycles
+      }
+    });
 
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("adverseInformation")
-        ?.updateValueAndValidity();
-    } else {
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("policeStationName")
-        ?.removeValidators([Validators.required]);
-
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("policeStationName")
-        ?.updateValueAndValidity();
-
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("pvReference")
-        ?.removeValidators([Validators.required]);
-
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("pvReference")
-        ?.updateValueAndValidity();
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("adverseInformation")
-        ?.removeValidators([Validators.required]);
-
-      this.insuranceClaimForms
-        ?.get("damageForm")
-        ?.get("adverseInformation")
-        ?.updateValueAndValidity();
-    }
-
-    this.insuranceClaimForms?.get("damageForm").patchValue({
+    damageForm.patchValue({
       hasMadeObservation: value,
     });
   }

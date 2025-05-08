@@ -208,6 +208,11 @@ export class DriverInformationComponent {
         ocrDataType: OcrDataType.DRIVING_LICENSE,
       };
 
+      const control = this.autoSubscriptionForms
+        ?.get("driverInfoForms")
+        .get("uploadIdentityCard");
+      control.clearValidators();
+
       this.ocrService
         .postOcrData<OcrDataDrivingLicenseInfo>(ocrData)
         .subscribe({

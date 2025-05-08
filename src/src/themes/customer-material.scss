@@ -594,6 +594,7 @@ input::-webkit-inner-spin-button {
     box-sizing: content-box;
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     background-color: #ffff;
+    width: 100%;
     margin-bottom: 24px;
   }
 }
@@ -653,7 +654,7 @@ input::-webkit-inner-spin-button {
       width: 15.6em !important;
     }
 
-    @media (max-width: 440px) {
+    @media (max-width: 445px) {
       width: 20em !important;
     }
     @media (max-width: 355px) {
