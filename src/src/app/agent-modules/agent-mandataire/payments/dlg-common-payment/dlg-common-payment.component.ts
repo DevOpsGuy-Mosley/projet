@@ -352,12 +352,13 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
       this.quoteBuyService
         .getContratNumberLife(this.contratNumberLife)
         .subscribe({
-          next: (resp: { apiStatus: boolean; contractNumber: number }) => {
-            if (resp.apiStatus) {
+          next: (resp) => {
+            const data = resp.apiResponse.data;
+            if (resp.apiResponse.status === "Success") {
               this.paymentInProgress = false;
               this.isFileGenerationSuccesfull = true;
               this.isFileGenerationInProgress = false;
-              this.contractNumber = resp.contractNumber;
+              this.contractNumber = Number(data.contractNumber);
             } else {
               this.isFileGenerationInProgress = false;
               this.isFileGenerationSuccesfull = false;

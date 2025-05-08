@@ -124,6 +124,42 @@ export interface ContratNumberLifeDto {
   subscriptionProductType: number;
 }
 
+export interface GetContratAndCommissionResponse {
+  resultCommissionPayment: ResultCommissionPayment;
+  apiResponse: GetContratResponse;
+}
+export interface GetContratResponse {
+  status: string;
+  data: GetContratResponseData;
+  message: string;
+}
+
+export interface GetContratResponseData {
+  apiStatus: boolean;
+  contractNumber: string;
+  contractInformation: null;
+  isPayable: boolean;
+  productCode: null;
+  moCommission: CommissionInfos;
+}
+
+export interface CommissionInfos {
+  canal: string;
+  numeroPayment: string;
+  codeAgent: string;
+  nomAgent: string;
+  taux: string;
+  comPayer: number;
+}
+
+export interface ResultCommissionPayment {
+  value: string;
+  formatters: [];
+  contentTypes: [];
+  declaredType: null;
+  statusCode: number;
+}
+
 export interface ContratNumberLifeResp {
   apiStatus: boolean;
   contractNumber: string;

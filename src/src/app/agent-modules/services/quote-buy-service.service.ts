@@ -27,6 +27,7 @@ import {
   CheckChapChapPaymentResp,
   CheckPaymentStatusRes,
   ContratNumberLifeDto,
+  GetContratAndCommissionResponse,
   StartCommitionMobilePaymentDto,
   StartCommitionMobilePaymentResp,
   StartMobilePaymentDto,
@@ -252,7 +253,7 @@ export class QuoteBuyServiceService {
     return this.apiService
       ._post<
         ContratNumberLifeDto,
-        any
+        GetContratAndCommissionResponse
       >(`${this.subscriptionEnpoint}/GetContratNumber`, data)
       .pipe(map((responses) => responses));
   }
