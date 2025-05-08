@@ -60,8 +60,11 @@
               <div class="p-2 flex-shrink-1 amount-container">
                 <label class="amount-content">
                   {{
-                    this.formateNumbeService.handleFormateCurrentNumber(
-                      formulaValue.premiumTotalPayer
+                    formateNumbeService.handleFormateCurrentNumber(
+                      getFormulaAmount(
+                        formulaValue.formula,
+                        formulaValue.premiumTotalPayer
+                      )
                     )
                   }}
                 </label>
@@ -82,7 +85,9 @@
                 class="list_style"
                 matNativeControl
                 formControlName="typesAssistance"
-                (selectionChange)="onCheckedTypesAssistance($event)"
+                (selectionChange)="
+                  onCheckedTypesAssistance($event, formulaValue.formula)
+                "
                 placeholder="{{ 'select_field_placeholder' | translate }}">
                 @for (
                   typesAssistance of newTypesAssistance;

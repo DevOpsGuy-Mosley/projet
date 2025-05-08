@@ -52,6 +52,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatStepperModule } from "@angular/material/stepper";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { Router } from "@angular/router";
+
 import { TranslateModule } from "@ngx-translate/core";
 import { Observable } from "rxjs";
 
@@ -578,6 +579,10 @@ export class SaveQuoteViewsComponent {
 
   isSelectedFormulasArrowDown = false;
   mediumTotalAmount: number = 0;
+  basiTotalAmount: number = 0;
+  supprem1nTotalAmount: number = 0;
+  supprem2nTotalAmount: number = 0;
+  private formulaAmounts: Record<string, number> = {};
 
   constructor(
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
@@ -602,21 +607,40 @@ export class SaveQuoteViewsComponent {
 
   private handleAutoQuotation(): void {
     this.newAutoQuotationResp = this.QuoteCalcAutoService?.getAutoQuoteCalc;
-    this.newAssistanceFormulas = this.newAutoQuotationResp?.offer?.formules;
-    console.log("newAssistanceFormulas", this.newAssistanceFormulas);
+    const formules = this.newAutoQuotationResp?.offer?.formules;
+    this.newAssistanceFormulas =
+      this.handleToPasseMediumFormulaToFirstPosition(formules);
     const firstFormula = this.newAssistanceFormulas?.[0]?.formula;
+
     this.currentAssistanceFormulas =
       this.handleCurrenteAssistanceFormulasFound(firstFormula);
+
+    this.mapPremiumsAmountsByFormula();
 
     const currentFormulas = this.currentAssistanceFormulas;
 
     this.quoteAutoForms
       .get("autoViewquoteForms.typesAssistance")
-      ?.setValue(currentFormulas?.assistance[0]);
+      ?.setValue(currentFormulas?.assistance?.[0]);
 
     this.newGarantiesAuto = currentFormulas?.garanties;
     this.totalAmount = currentFormulas?.premiumTotalPayer;
     this.newTypesAssistance = currentFormulas?.assistance;
+  }
+
+  handleToPasseMediumFormulaToFirstPosition(formules: NewFormules[]) {
+    return [
+      ...formules.filter((item) => item.formula === "MEDIUM+"),
+      ...formules.filter((item) => item.formula !== "MEDIUM+"),
+    ];
+  }
+
+  mapPremiumsAmountsByFormula() {
+    this.newAssistanceFormulas?.forEach((value) => {
+      if (value?.formula) {
+        this.formulaAmounts[value.formula] = value.premiumTotalPayer;
+      }
+    });
   }
 
   private handleMotorcycleQuotation(): void {
@@ -656,21 +680,13 @@ export class SaveQuoteViewsComponent {
     );
   }
 
-  onCheckedTypesAssistance(event: { value: NewAssistance }) {
+  onCheckedTypesAssistance(event: { value: NewAssistance }, formulas: string) {
     this.selectedTypesAssistance = event.value;
-    console.log("selectedTypesAssistance ", this.selectedTypesAssistance);
-    this.mediumTotalAmount = this.getSelectedFormulaAmount(
-      this.selectedTypesAssistance.assistance,
-    );
+
+    this.getSelectedFormulaAmount(formulas);
     this.totalAmount =
       this.currentAssistanceFormulas.premiumTotalPayer +
       this.selectedTypesAssistance.mttc;
-
-    if (this.selectedTypesAssistance.assistance === "MEDIUM+") {
-      this.mediumTotalAmount =
-        this.currentAssistanceFormulas.premiumTotalPayer +
-        this.selectedTypesAssistance.mttc;
-    }
 
     this.currentAssistanceFormulas?.assistance.map((value: NewAssistance) =>
       this.setAssistanceSelectedTrue(value, this.selectedTypesAssistance.id),
@@ -686,16 +702,18 @@ export class SaveQuoteViewsComponent {
     return value;
   }
 
-  getSelectedFormulaAmount(selectedAssistance?: string) {
-    if (this.selectedTypesAssistance.assistance === selectedAssistance) {
-      this.mediumTotalAmount =
-        this.currentAssistanceFormulas.premiumTotalPayer +
-        this.selectedTypesAssistance.mttc;
-      return this.mediumTotalAmount;
-    } else if (!selectedAssistance) {
-      return this.currentAssistanceFormulas.premiumTotalPayer;
-    }
-    return this.mediumTotalAmount;
+  getSelectedFormulaAmount(formula: string): void {
+    if (!this.currentAssistanceFormulas || !this.selectedTypesAssistance)
+      return;
+
+    const total =
+      this.currentAssistanceFormulas.premiumTotalPayer +
+      this.selectedTypesAssistance.mttc;
+    this.formulaAmounts[formula] = total;
+  }
+
+  getFormulaAmount(formula: string, defaultAmount: number): number {
+    return this.formulaAmounts?.[formula] ?? defaultAmount;
   }
 
   subcrptionFormulaChange(event: { value: string }) {
