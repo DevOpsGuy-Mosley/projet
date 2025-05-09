@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.46.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.11...v1.46.0) (2025-05-09)
+
+
+### Features
+
+* **retrocommission:** display payment data ([f0766a0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f0766a01ed75cf59c1985317bbeb044b55672ab7))
+
 ### [1.45.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.10...v1.45.11) (2025-05-09)
 
 
