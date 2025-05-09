@@ -29,6 +29,10 @@
         padding-left: 1.7em;
       }
 
+      img {
+        object-fit: cover;
+      }
+
       @media (max-width: 1800px) {
         .mat-card-image {
           width: calc(100% + 32px);
