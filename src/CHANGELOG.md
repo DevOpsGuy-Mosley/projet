@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.45.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.10...v1.45.11) (2025-05-09)
+
+
+### Bug Fixes
+
+* **sgci:** fixing tester feeld back ([624bbbf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/624bbbfd40b364a41e696b7b8be0c1623e9a7fe4))
+* **sgci:** fixing tester feeld back ([85f9514](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/85f95144f488b2fe4e67ee1829356b6bf8b00ab7))
+
 ### [1.45.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.9...v1.45.10) (2025-05-09)
 
 
