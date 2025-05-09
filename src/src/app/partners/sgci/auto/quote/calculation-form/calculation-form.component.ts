@@ -284,8 +284,10 @@ export class CalculationFormComponent implements AfterViewInit {
     ocrDataVehicleRegistrationDoc: OcrDataVehicleRegistrationDoc,
   ) {
     const ocrDatas = ocrDataVehicleRegistrationDoc.ocrDatas;
+    this.isFuelEnergie = ocrDatas.fuelType.includes("ESSENCE");
+    this.isNoFuelEnergie = ocrDatas.fuelType.includes("GASOLINE");
     this.quoteAutoForms?.get("autoSubscriptionForms")?.patchValue({
-      fuelFormControl: ocrDatas.fuelType ?? "GASOLINE",
+      fuelFormControl: ocrDatas.fuelType ?? "",
       taxFormControl: ocrDatas.enginePower ?? "",
       firstuseFormControl: ocrDatas.firstIssueDate ?? "",
       noseatFormControl: ocrDatas?.numberOfSeats ?? "",
