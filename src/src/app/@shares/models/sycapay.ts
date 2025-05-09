@@ -153,11 +153,24 @@ export interface CommissionInfos {
 }
 
 export interface ResultCommissionPayment {
-  value: string;
+  value: ResultCommissionPaymentValue;
   formatters: [];
   contentTypes: [];
-  declaredType: null;
+  declaredType: string;
   statusCode: number;
+}
+
+export interface ResultCommissionPaymentValue {
+  code: number;
+  status: string;
+  datetransfer: string;
+  service: string;
+  montant: string;
+  referenceid: string;
+  transactionid: string;
+  contact: string;
+  orderid: string;
+  description: string;
 }
 
 export interface ContratNumberLifeResp {

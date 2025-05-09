@@ -5,6 +5,9 @@ import { Subject, Subscription, interval } from "rxjs";
 
 import {
   CheckPaymentStatusRes,
+  CommissionInfos,
+  GetContratResponseData,
+  ResultCommissionPaymentValue,
   StartMobilePaymentDto,
   StartPaymentResp,
 } from "&app/@shares/models/sycapay";
@@ -107,6 +110,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   minutesRemaining: number;
   secondsRemaining: number;
   timeoutIdPaymentDeadlines: NodeJS.Timeout;
+  resultCommissionPaymentValue: ResultCommissionPaymentValue;
+  apiResponseData: GetContratResponseData;
+  commissionInfos: CommissionInfos;
 
   constructor(
     private readonly quoteBuyService: QuoteBuyServiceService,
@@ -353,12 +359,15 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         .getContratNumberLife(this.contratNumberLife)
         .subscribe({
           next: (resp) => {
-            const data = resp.apiResponse.data;
+            const { apiResponse, resultCommissionPayment } = resp;
+            this.apiResponseData = apiResponse.data;
+            this.resultCommissionPaymentValue = resultCommissionPayment.value;
+            this.commissionInfos = this.apiResponseData.moCommission;
             if (resp.apiResponse.status === "Success") {
               this.paymentInProgress = false;
               this.isFileGenerationSuccesfull = true;
               this.isFileGenerationInProgress = false;
-              this.contractNumber = Number(data.contractNumber);
+              this.contractNumber = Number(this.apiResponseData.contractNumber);
             } else {
               this.isFileGenerationInProgress = false;
               this.isFileGenerationSuccesfull = false;

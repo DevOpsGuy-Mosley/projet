@@ -306,10 +306,41 @@
           {{ "success_file_generation" | translate }}
         </h4>
       </div>
-      <div class="content-generation-sucess d-flex justify-content-center">
-        <p class="d-flex align-items-center">
-          {{ "contract_number" | translate }} : {{ contractNumber }}
-        </p>
+
+      <div
+        class="row m-0 flex-fill gap-3 content-generation-sucess d-flex justify-content-center">
+        <div
+          class="col-sm-12 col-md-6 col-lg-6 content gap-2 d-flex align-items-center">
+          <span class="label">{{ "contract_number" | translate }} :</span>
+          <span class="label-value">{{ contractNumber }}</span>
+        </div>
+        <div
+          class="col-sm-12 col-md-6 col-lg-6 content d-flex align-items-center"
+          *ngIf="commissionInfos?.nomAgent">
+          <span class="label">{{ "name_agent" | translate }} :</span>
+          <span class="label-value">{{ commissionInfos?.nomAgent }}</span>
+        </div>
+
+        <div
+          *ngIf="commissionInfos?.canal"
+          class="col-sm-12 col-md-6 col-lg-6 content d-flex align-items-center">
+          <span class="label">{{ "commission_channel" | translate }} :</span>
+          <span class="label-value">{{ commissionInfos?.canal }}</span>
+        </div>
+        <div
+          *ngIf="commissionInfos?.numeroPayment"
+          class="col-sm-12 col-md-6 col-lg-6 content d-flex align-items-center">
+          <span class="label"
+            >{{ "commission_numero_payment" | translate }} :</span
+          >
+          <span class="label-value">{{ commissionInfos?.numeroPayment }}</span>
+        </div>
+        <div
+          *ngIf="commissionInfos?.comPayer"
+          class="col-sm-12 col-md-6 col-lg-6 content d-flex align-items-center">
+          <span class="label">{{ "commission_amount" | translate }} :</span>
+          <span class="label-value">{{ commissionInfos?.comPayer }}</span>
+        </div>
       </div>
       <div
         class="row button-content mt-3 m-0 gap-5 justify-content-end orange-page-button-container">

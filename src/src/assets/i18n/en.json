@@ -1605,5 +1605,9 @@
   "upload_ID_photos": "Download ID photos",
   "quote": "Quote",
   "have_made_observation": "Have you made an observation?",
-  "are_there_any_injuries": "Are there any injuries as a result of the sinistre?"
+  "are_there_any_injuries": "Are there any injuries as a result of the sinistre?",
+  "commission_channel": "Commission channel",
+  "commission_numero_payment": "Commission payment number",
+  "commission_amount": "Commission amount",
+  "name_agent": "Name agent"
 }
