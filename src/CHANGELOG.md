@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.46.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.4...v1.46.5) (2025-05-12)
+
+
+### Bug Fixes
+
+* **commission-paiement:** fixing auto and voyage commission paiement anomalies ([f79e0f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f79e0f837247def1fd1f6d836cdc500b37a1d8a6))
+
 ### [1.46.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.3...v1.46.4) (2025-05-12)
 
 ### [1.46.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.2...v1.46.3) (2025-05-12)
