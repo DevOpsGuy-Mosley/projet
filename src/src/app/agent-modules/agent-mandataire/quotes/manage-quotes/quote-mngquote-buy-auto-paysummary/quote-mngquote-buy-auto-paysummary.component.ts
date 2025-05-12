@@ -347,7 +347,10 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       amount: amount ?? 0,
       mobileNo: autopaySummaryForms.phoneNoFormControl ?? "",
       subscriptionProductType:
-        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
+        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ||
+        ProductCode.NEW_FORMULARS_AUTOS
+          ? 1
+          : 2,
       paymentMethodType: this.handlePaymentData().paymentMethodType,
     };
     return sycapaycontentData;
@@ -546,7 +549,10 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       payment: paymentValue,
       motorQuotationSelected: this.motorQuotationSelected,
       subscriptionType:
-        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
+        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ||
+        ProductCode.NEW_FORMULARS_AUTOS
+          ? 1
+          : 2,
       driving: driving,
     };
   }
@@ -593,7 +599,10 @@ export class QuoteMngquoteBuyAutoPaysummaryComponent implements AfterViewInit {
       productCode: this.productCode,
       LifeSubscriptionRequest: "",
       subscriptionProductType:
-        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ? 1 : 2,
+        Number(this.productCode) === ProductCode.AZ_ASSUR_AUTO ||
+        ProductCode.NEW_FORMULARS_AUTOS
+          ? 1
+          : 2,
       buypolicyDocuments: buypolicyDocuments,
       inputMotorSubscriptionObj:
         Number(this.productCode) === 500 ? inputMotorSubscription : null,
