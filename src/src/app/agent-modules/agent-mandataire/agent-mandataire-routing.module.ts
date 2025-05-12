@@ -75,6 +75,13 @@ const routes: Routes = [
         path: "FAQDetails",
         component: FaqComponent,
       },
+      {
+        path: "CommissionBashbordViews",
+        loadChildren: () =>
+          import(
+            "./commission-dashbord-views/commission-dashbord-views.module"
+          ).then((m) => m.CommissionDashbordViewsModule),
+      },
     ],
   },
 ];
