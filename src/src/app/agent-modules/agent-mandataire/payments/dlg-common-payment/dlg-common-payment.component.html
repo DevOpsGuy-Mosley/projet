@@ -297,7 +297,7 @@
         !isFileGenerationInProgress &&
         !isFileGenerationFailed
       "
-      class="file-generation-succesfull">
+      class="file-generation-succesfull container">
       <div class="d-flex justify-content-center">
         <img src="assets\images\tick.svg" class="img-fluid" />
       </div>
@@ -307,39 +307,43 @@
         </h4>
       </div>
 
-      <div
-        class="row m-0 flex-fill gap-3 content-generation-sucess d-flex justify-content-center">
-        <div
-          class="col-sm-12 col-md-6 col-lg-6 content gap-2 d-flex align-items-center">
+      <div class="content-generation-sucess row">
+        <div class="content text-start col-6">
           <span class="label">{{ "contract_number" | translate }} :</span>
-          <span class="label-value">{{ contractNumber }}</span>
+          <span class="label-value">{{ apiResponseData?.contractNumber }}</span>
         </div>
-        <div
-          class="col-sm-12 col-md-6 col-lg-6 content d-flex align-items-center"
-          *ngIf="commissionInfos?.nomAgent">
+        <div class="text-start content col-6">
           <span class="label">{{ "name_agent" | translate }} :</span>
           <span class="label-value">{{ commissionInfos?.nomAgent }}</span>
         </div>
+      </div>
 
-        <div
-          *ngIf="commissionInfos?.canal"
-          class="col-sm-12 col-md-6 col-lg-6 content d-flex align-items-center">
+      <div class="content-generation-sucess row">
+        <div class="text-start content col-6">
           <span class="label">{{ "commission_channel" | translate }} :</span>
           <span class="label-value">{{ commissionInfos?.canal }}</span>
         </div>
-        <div
-          *ngIf="commissionInfos?.numeroPayment"
-          class="col-sm-12 col-md-6 col-lg-6 content d-flex align-items-center">
+
+        <div class="content text-start col-6">
           <span class="label"
             >{{ "commission_numero_payment" | translate }} :</span
           >
-          <span class="label-value">{{ commissionInfos?.numeroPayment }}</span>
+          <span class="label-value">{{ commissionInfos?.numeroPayment }} </span>
         </div>
-        <div
-          *ngIf="commissionInfos?.comPayer"
-          class="col-sm-12 col-md-6 col-lg-6 content d-flex align-items-center">
+      </div>
+      <div class="content-generation-sucess row">
+        <div class="content text-start col-6">
           <span class="label">{{ "commission_amount" | translate }} :</span>
           <span class="label-value">{{ commissionInfos?.comPayer }}</span>
+        </div>
+
+        <div class="content text-start col-6">
+          <span class="label"
+            >{{ "commission_description" | translate }} :</span
+          >
+          <span class="label-value"
+            >{{ resultCommissionPaymentValue?.description }}
+          </span>
         </div>
       </div>
       <div

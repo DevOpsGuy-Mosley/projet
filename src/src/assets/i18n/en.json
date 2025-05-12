@@ -1609,5 +1609,6 @@
   "commission_channel": "Commission channel",
   "commission_numero_payment": "Commission payment number",
   "commission_amount": "Commission amount",
-  "name_agent": "Name agent"
+  "name_agent": "Name agent",
+  "commission_description": "Commission description"
 }

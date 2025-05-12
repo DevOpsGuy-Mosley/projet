@@ -1240,7 +1240,7 @@
   "success_file_generation": "Génération du contrat succès",
   "retrocommissionSeccessFull": "Paiement de la rétrocommission succès",
   "retrocommissionSeccess_failed": "Paiement de la Rétrocommission en attente.",
-  "contract_number": "Votre Numéro du contrat est",
+  "contract_number": "Le Numéro du contrat est",
   "expiration_date": "Date d'expiration",
   "benefit_az_etude_message1": "Cotisez sans perdre vos fonds",
   "benefit_az_etude_message2": "Bénéficiez d'une rente certaine pour vos enfants assurés",
@@ -1601,5 +1601,6 @@
   "commission_channel": "Canal de la Commission",
   "commission_numero_payment": "Numéro de commission",
   "commission_amount": "Montant de la commission",
-  "name_agent": "Nom Agent"
+  "name_agent": "Nom Agent",
+  "commission_description": "Description de la commission"
 }
