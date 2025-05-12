@@ -138,8 +138,8 @@
                   value="FUEL"
                   (click)="handleEnergie('FUEL')"
                   class="mat-chip text-center"
-                  [ngClass]="{ isFuelEnergie: isFuelEnergie }">
-                  <mat-radio-button [checked]="isFuelEnergie" value="1">
+                  [ngClass]="{ isFuelEnergie: isEssence }">
+                  <mat-radio-button [checked]="isEssence" value="1">
                     {{ "fuel_essence" | translate }}
                   </mat-radio-button>
                 </mat-chip>
@@ -147,8 +147,8 @@
                   value="GASOLINE"
                   (click)="handleEnergie('GASOLINE')"
                   class="mat-chip text-center"
-                  [ngClass]="{ isNoFuelEnergie: isNoFuelEnergie }">
-                  <mat-radio-button [checked]="isNoFuelEnergie" value="2">
+                  [ngClass]="{ isNoFuelEnergie: isGasoline }">
+                  <mat-radio-button [checked]="isGasoline" value="2">
                     {{ "gas" | translate }}</mat-radio-button
                   >
                 </mat-chip>

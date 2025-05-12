@@ -92,8 +92,8 @@ export class CalculationFormComponent implements AfterViewInit {
   isSubmitedLoading = false;
   isCompanyOwned = false;
   isNocompanyOwned = false;
-  isFuelEnergie = false;
-  isNoFuelEnergie = false;
+  isEssence = false;
+  isGasoline = false;
   isVtcAuto = false;
   hasToitPanoramique = false;
   hasGPSProtection = false;
@@ -285,13 +285,13 @@ export class CalculationFormComponent implements AfterViewInit {
   ): void {
     const ocr = ocrDataVehicleRegistrationDoc.ocrDatas;
 
-    const isEssence = ocr.fuelType.includes("ESSENCE");
-    const isGasoline = ocr.fuelType.includes("GASOLINE");
+    this.isEssence = ocr.fuelType.includes("ESSENCE");
+    this.isGasoline = ocr.fuelType.includes("GASOLINE");
 
     let fuelType = "";
-    if (isEssence) {
+    if (this.isEssence) {
       fuelType = "FUEL";
-    } else if (isGasoline) {
+    } else if (this.isGasoline) {
       fuelType = "GASOLINE";
     }
 
@@ -321,8 +321,8 @@ export class CalculationFormComponent implements AfterViewInit {
   }
 
   handleEnergie(value: string) {
-    this.isFuelEnergie = value === "FUEL";
-    this.isNoFuelEnergie = value === "GASOLINE";
+    this.isEssence = value === "FUEL";
+    this.isGasoline = value === "GASOLINE";
 
     this.quoteAutoForms?.get("autoSubscriptionForms").patchValue({
       fuelFormControl: value,
