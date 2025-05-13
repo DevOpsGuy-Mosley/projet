@@ -1602,5 +1602,6 @@
   "commission_numero_payment": "Numéro de commission",
   "commission_amount": "Montant de la commission",
   "name_agent": "Nom Agent",
-  "commission_description": "Description de la commission"
+  "commission_description": "Description de la commission",
+  "generation_contract": "Le contrat est en cours de génération..."
 }

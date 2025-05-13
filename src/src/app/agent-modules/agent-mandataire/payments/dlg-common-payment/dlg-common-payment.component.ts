@@ -360,16 +360,20 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
         .subscribe({
           next: (resp) => {
             const { apiResponse, resultCommissionPayment } = resp;
-            this.apiResponseData = apiResponse.data;
-            this.resultCommissionPaymentValue = resultCommissionPayment.value;
-            this.commissionInfos = this.apiResponseData.moCommission;
+            this.apiResponseData = apiResponse?.data;
+            this.resultCommissionPaymentValue = resultCommissionPayment?.value;
+            this.commissionInfos = this.apiResponseData?.moCommission;
+
             if (resp.apiResponse.status === "Success") {
               this.paymentInProgress = false;
               this.isFileGenerationSuccesfull = true;
               this.isFileGenerationInProgress = false;
-              this.contractNumber = Number(this.apiResponseData.contractNumber);
-            } else {
+              this.contractNumber = Number(
+                this.apiResponseData?.contractNumber,
+              );
+            } else if (resp.apiResponse.status === "Error") {
               this.isFileGenerationInProgress = false;
+              this.ispaymentSucessfull = true;
               this.isFileGenerationSuccesfull = false;
               this.isFileGenerationFailed = true;
               this.paymentInProgress = false;
@@ -431,6 +435,9 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
 
   onClose() {
     this.dialogRef.close();
+    this.ispaymentSucessfull = false;
+    this.isFileGenerationInProgress = false;
+    this.paymentInProgress = false;
     this.router.navigate([PATH_QUOTES.manageQuotes]);
   }
 

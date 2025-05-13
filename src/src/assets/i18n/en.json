@@ -1610,5 +1610,6 @@
   "commission_numero_payment": "Commission payment number",
   "commission_amount": "Commission amount",
   "name_agent": "Name agent",
-  "commission_description": "Commission description"
+  "commission_description": "Commission description",
+  "generation_contract": "Contracts is currently being generated..."
 }
