@@ -1,4 +1,5 @@
-import { Component, Input } from "@angular/core";
+import { SGCIAutoQuote } from "&app/partners/sgci/modules/auto.modules";
+import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatChipsModule } from "@angular/material/chips";
@@ -26,6 +27,23 @@ import { TranslateModule } from "@ngx-translate/core";
   templateUrl: "./make-payment-forms.component.html",
   styleUrl: "./make-payment-forms.component.scss",
 })
-export class MakePaymentFormsComponent {
+export class MakePaymentFormsComponent implements AfterViewInit {
   @Input() autoSubscriptionForms: FormGroup;
+  @Input() viewAutoQuoteResp: SGCIAutoQuote;
+
+  premiumTotalPayer: number;
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      const underwriterMotorObjOffer =
+        this.viewAutoQuoteResp?.underwriterMotorObj?.offer;
+      this.premiumTotalPayer =
+        underwriterMotorObjOffer?.newFormules?.[0]?.premiumTotalPayer;
+
+      this.autoSubscriptionForms.get("makePaymentForms")?.patchValue({
+        productName: "Assurance Automobile",
+        amountPayable: this.premiumTotalPayer,
+      });
+    }, 2000);
+  }
 }

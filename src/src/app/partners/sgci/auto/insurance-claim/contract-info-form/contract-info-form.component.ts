@@ -21,6 +21,7 @@ import { CommonModule } from "@angular/common";
 import {
   Component,
   EventEmitter,
+  Inject,
   Input,
   OnInit,
   Output,
@@ -30,7 +31,11 @@ import { FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MatButtonModule } from "@angular/material/button";
 import { MatChipsModule } from "@angular/material/chips";
-import { MatOptionModule } from "@angular/material/core";
+import {
+  DateAdapter,
+  MAT_DATE_LOCALE,
+  MatOptionModule,
+} from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
@@ -64,6 +69,7 @@ import { Observable } from "rxjs";
     MatDatepickerModule,
     MatButtonModule,
   ],
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: "fr" }],
   templateUrl: "./contract-info-form.component.html",
   styleUrl: "./contract-info-form.component.scss",
 })
@@ -94,8 +100,13 @@ export class ContractInfoFormComponent implements OnInit {
     private autoMakeService: AutoMakeService,
     private sgciAuthService: SgciAuthService,
     private ocrService: OcrService,
+
+    private dateAdapter: DateAdapter<Date>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.translationService.handleTranslation();
+    this._locale = "fr";
+    this.dateAdapter.setLocale(this._locale);
   }
 
   ngOnInit() {

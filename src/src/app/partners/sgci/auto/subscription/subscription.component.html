@@ -21,19 +21,6 @@
       #stepper
       class="form-stepper-container sgci-stepper-container"
       orientation="horizontal">
-      <!-- <mat-step
-        formGroupName="partnerInfoForms"
-        [stepControl]="autoSubscriptionForms.get('partnerInfoForms')!"
-        label="{{ 'Etape 1/6' | translate }}">
-        <div class="step-children mt-2">
-          <h5 class="header-title text-center">
-            {{ "partner_information" | translate }}
-          </h5>
-          <app-partner-infos [autoSubscriptionForms]="autoSubscriptionForms">
-          </app-partner-infos>
-        </div>
-      </mat-step> -->
-
       <mat-step
         formGroupName="vehicleInfoForms"
         [stepControl]="autoSubscriptionForms.get('vehicleInfoForms')!">
@@ -80,7 +67,8 @@
         </h5>
         <div class="step-children-ake-payment mt-2">
           <app-make-payment-forms
-            [autoSubscriptionForms]="autoSubscriptionForms">
+            [autoSubscriptionForms]="autoSubscriptionForms"
+            [viewAutoQuoteResp]="viewAutoQuoteResp">
           </app-make-payment-forms>
         </div>
       </mat-step>

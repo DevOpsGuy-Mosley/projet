@@ -25,7 +25,7 @@
     </div>
 
     <div class="mat-accordion-container mb-3">
-      <mat-accordion multi class="mat-accordion sgci-mat-accordion">
+      <!-- <mat-accordion multi class="mat-accordion sgci-mat-accordion">
         <mat-expansion-panel class="color mat-expansion-panel">
           <mat-expansion-panel-header
             class="mat-expansion-panel-header mat-expansion-panel-header-items">
@@ -67,9 +67,9 @@
             </mat-form-field>
           </div>
         </mat-expansion-panel>
-      </mat-accordion>
+      </mat-accordion> -->
 
-      <hr class="sgci-diviser-accordion" />
+      <!-- <hr class="sgci-diviser-accordion" /> -->
 
       <mat-accordion multi class="mat-accordion sgci-mat-accordion">
         <mat-expansion-panel class="color mat-expansion-panel">
@@ -251,48 +251,29 @@
     </div>
 
     <div class="signature-block">
-      <div class="row m-0 radio-group-container flex-fill">
-        <mat-radio-group
-          (change)="onChange($event)"
-          class="row gap-2 sgci-radio-group">
-          <mat-radio-button
-            class="radio-option col-sm-12 col-md-4 col-lg-2"
-            value="1"
-            [checked]="true">
-            {{ "sign_here" | translate }}
-          </mat-radio-button>
-          <mat-radio-button
-            class="radio-option col-sm-12 col-md-6 col-lg-2"
-            value="2">
-            {{ "upload_sign" | translate }}
-          </mat-radio-button>
-        </mat-radio-group>
-      </div>
-
-      @if (signselection === "1") {
-        <div class="column-gap-4 mb-3 row signature-container m-0 flex-fill">
-          <div class="col-sm-2 col-md-3 mb-3 col-lg-4 signature-content">
-            <app-signature-pad-standalone
-              (drawStart)="signPadDraw()"
-              #signature
-              style="background-color: white"
-              (drawEnd)="drawComplete($event)"
-              [options]="
-                this.signaturePadOptions
-              "></app-signature-pad-standalone>
-          </div>
-
-          <div class="row ps-5 mt-3 flex-fill button-content">
-            <button
-              mat-flat-button
-              color="primary"
-              class="clearbtn col-sm-2 col-md-2 col-lg-1"
-              (click)="btnClearSign()">
-              {{ "clear" | translate }}
-            </button>
-          </div>
+      <h5 class="header-title text-center pt-4">
+        {{ "sign_here" | translate }}
+      </h5>
+      <div class="column-gap-4 mb-3 row signature-container m-0 flex-fill">
+        <div class="col-sm-2 col-md-3 mb-3 col-lg-4 signature-content">
+          <app-signature-pad-standalone
+            (drawStart)="signPadDraw()"
+            #signature
+            style="background-color: white"
+            (drawEnd)="drawComplete($event)"
+            [options]="this.signaturePadOptions"></app-signature-pad-standalone>
         </div>
-      }
+
+        <div class="row ps-5 mt-3 flex-fill button-content">
+          <button
+            mat-flat-button
+            color="primary"
+            class="clearbtn col-sm-2 col-md-2 col-lg-1"
+            (click)="btnClearSign()">
+            {{ "clear" | translate }}
+          </button>
+        </div>
+      </div>
 
       <div
         class="checkbox row m-0 flex-fill gap-2 d-flex justify-content-center">
@@ -329,44 +310,6 @@
         </section>
       </div>
     </div>
-
-    <!-- <div class="d-flex justify-content-center signature-container">
-      <div class="signature">
-        <p>Appuyez ici pour signer</p>
-      </div>
-    </div> -->
-
-    <!-- <div class="checkbox row m-0 flex-fill gap-2 d-flex justify-content-center">
-      <h5 class="header-title text-center my-3">
-        {{ "J'aimerais recevoir mes documents par :" | translate }}
-      </h5>
-
-      <div
-        class="checkbox row m-0 flex-fill gap-2 d-flex justify-content-center">
-        <section
-          class="col-sm-12 col-md-12 col-lg-6 m-0 flex-fill section"
-          style="background-color: transparent">
-          <mat-checkbox
-            class="mat-checkbox col-md-3"
-            #checkacceptInfo
-            (change)="messageReceptionChoice('WhatsApp')">
-            {{ "WhatsApp" | translate }}<a (click)="linkCorrectInfo()"></a>
-          </mat-checkbox>
-        </section>
-
-        <section
-          class="col-sm-12 col-md-12 col-lg-6 m-0 flex-fill section"
-          style="background-color: transparent">
-          <mat-checkbox
-            class="mat-checkbox col-md-3"
-            [checked]="isAccepted"
-            #checkaccept
-            (change)="messageReceptionChoice('WhatsApp')">
-            {{ "Email" | translate }}<a (click)="linkTerms()"></a>
-          </mat-checkbox>
-        </section>
-      </div>
-    </div> -->
 
     <div
       class="row gap-4 m-0 flex-fill justify-content-center button-group sgci-button-group">

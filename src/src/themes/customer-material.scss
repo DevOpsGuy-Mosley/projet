@@ -673,6 +673,22 @@ input::-webkit-inner-spin-button {
     font-size: 16px;
     line-height: 100%;
     letter-spacing: 0%;
+
+    @media (max-width: 600px) {
+      width: 21.6em !important;
+    }
+    @media (max-width: 495px) {
+      width: 20em !important;
+    }
+
+    @media (max-width: 445px) {
+      width: 20em !important;
+    }
+
+    @media (max-width: 442px) {
+      width: 20.6em !important;
+    }
+
     @media (max-width: 390px) {
       width: 19em;
     }
@@ -681,19 +697,10 @@ input::-webkit-inner-spin-button {
       width: 17em;
     }
 
-    @media (max-width: 442px) {
-      width: 20.6em !important;
-    }
-    @media (max-width: 600px) {
-      width: 21.6em !important;
-    }
     @media (max-width: 345px) {
       width: 15.6em !important;
     }
 
-    @media (max-width: 445px) {
-      width: 20em !important;
-    }
     @media (max-width: 355px) {
       width: 16em !important;
     }
@@ -716,8 +723,26 @@ input::-webkit-inner-spin-button {
     @media (max-width: 285px) {
       width: 11em !important;
     }
-    @media (max-width: 365px) {
+    @media (max-width: 380px) {
       width: 18em !important;
+    }
+    @media (max-width: 365px) {
+      width: 17em !important;
+    }
+
+    @media (max-width: 360px) {
+      width: 17em !important;
+    }
+
+    @media (max-width: 345px) {
+      width: 16em !important;
+    }
+    @media (max-width: 330px) {
+      width: 15em !important;
+    }
+
+    @media (max-width: 300px) {
+      width: 14em !important;
     }
 
     @media (max-width: 250px) {
@@ -731,9 +756,7 @@ input::-webkit-inner-spin-button {
     @media (max-width: 280px) {
       width: 13em !important;
     }
-    @media (max-width: 300px) {
-      width: 14em !important;
-    }
+
     @media (max-width: 210px) {
       width: 8em !important;
     }

@@ -3,6 +3,7 @@ import { SignaturePadStandAloneComponent } from "&app/@shares/components/signatu
 import {
   Component,
   EventEmitter,
+  Inject,
   Input,
   Output,
   ViewChild,
@@ -10,6 +11,7 @@ import {
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCheckboxModule } from "@angular/material/checkbox";
+import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatExpansionModule } from "@angular/material/expansion";
 import { MatFormFieldModule } from "@angular/material/form-field";
@@ -35,7 +37,7 @@ import { TranslateModule } from "@ngx-translate/core";
     MatRadioModule,
     SignaturePadStandAloneComponent,
   ],
-
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: "fr" }],
   templateUrl: "./forms-summary.component.html",
   styleUrl: "./forms-summary.component.scss",
 })
@@ -61,8 +63,14 @@ export class FormsSummaryComponent {
   sign = false;
   signValue = "";
 
-  constructor(private translationService: TranslationService) {
+  constructor(
+    private translationService: TranslationService,
+    private dateAdapter: DateAdapter<Date>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+  ) {
     this.translationService.handleTranslation();
+    this._locale = "fr";
+    this.dateAdapter.setLocale(this._locale);
   }
 
   handleEdition(value: number) {

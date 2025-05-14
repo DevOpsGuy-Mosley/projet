@@ -1,9 +1,9 @@
 import {
   getLastNYears,
   getMonthNames,
-  yearsList,
+  getNextYears,
 } from "&app/@core/utils/year-list";
-import { AfterViewInit, Component, Input } from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatOptionModule } from "@angular/material/core";
@@ -29,17 +29,10 @@ import { TranslateModule } from "@ngx-translate/core";
   templateUrl: "./payment-forms.component.html",
   styleUrl: "./payment-forms.component.scss",
 })
-export class PaymentFormsComponent implements AfterViewInit {
+export class PaymentFormsComponent {
   @Input() autoSubscriptionForms: FormGroup;
   lastNYears = getLastNYears(20);
-  months = getMonthNames("fr-FR");
+  nextYears = getNextYears(20);
 
-  ngAfterViewInit(): void {
-    const years = yearsList();
-    const lastNYears = getLastNYears(20);
-    const months = getMonthNames("fr-FR");
-    console.log("years", years);
-    console.log("lastNYears", lastNYears);
-    console.log("month", months);
-  }
+  months = getMonthNames("fr-FR");
 }

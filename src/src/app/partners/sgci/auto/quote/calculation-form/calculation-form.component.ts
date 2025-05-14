@@ -21,6 +21,7 @@ import {
   ChangeDetectorRef,
   Component,
   EventEmitter,
+  Inject,
   Input,
   Output,
 } from "@angular/core";
@@ -33,7 +34,11 @@ import {
 import { MatButtonModule } from "@angular/material/button";
 import { MatChipsModule } from "@angular/material/chips";
 
-import { MatOptionModule } from "@angular/material/core";
+import {
+  DateAdapter,
+  MAT_DATE_LOCALE,
+  MatOptionModule,
+} from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatDialog } from "@angular/material/dialog";
 import { MatFormFieldModule } from "@angular/material/form-field";
@@ -78,6 +83,7 @@ import { OcrService } from "&app/@core/services/ocr/ocr.service";
     MatChipsModule,
     MatSlideToggleModule,
   ],
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: "fr" }],
   templateUrl: "./calculation-form.component.html",
   styleUrl: "./calculation-form.component.scss",
 })
@@ -117,12 +123,16 @@ export class CalculationFormComponent implements AfterViewInit {
     private cdr: ChangeDetectorRef,
     private basicLoaderService: BasicLoaderService,
     private datepipe: DatePipe,
+    private dateAdapter: DateAdapter<Date>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
     private autoService: AutoService,
     private sgciAuthService: SgciAuthService,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private ocrService: OcrService,
   ) {
     this.translationService.handleTranslation();
+    this._locale = "fr";
+    this.dateAdapter.setLocale(this._locale);
   }
 
   ngAfterViewInit() {
