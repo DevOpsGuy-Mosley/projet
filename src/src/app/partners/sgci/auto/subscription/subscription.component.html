@@ -17,7 +17,6 @@
     </div>
 
     <mat-horizontal-stepper
-      linear
       #stepper
       class="form-stepper-container sgci-stepper-container"
       orientation="horizontal">
@@ -81,7 +80,9 @@
           {{ "card_details" | translate }}
         </h5>
         <div class="step-children-payment mt-2">
-          <app-payment-forms [autoSubscriptionForms]="autoSubscriptionForms">
+          <app-payment-forms
+            [autoSubscriptionForms]="autoSubscriptionForms"
+            [viewAutoQuoteResp]="viewAutoQuoteResp">
           </app-payment-forms>
         </div>
       </mat-step>

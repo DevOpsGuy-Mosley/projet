@@ -1,0 +1,71 @@
+.payment-sycapay {
+  font-family: "AllianzNeo-Light", sans-serif !important;
+  .content-generation-sucess {
+    padding-top: 30px;
+    h4 {
+      color: #417505;
+      font-family: "AllianzNeo-Light", sans-serif;
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 24px;
+      letter-spacing: 0%;
+    }
+
+    .row {
+      .button {
+        border-radius: 8px;
+        border: 0px solid #e5e7eb;
+        color: #ffffff;
+        background: var(--Primary-Sanlam-Blue, #0075c9);
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+        letter-spacing: 0%;
+        text-align: center;
+        font-style: normal;
+        line-height: normal;
+        @media (max-width: 600px) {
+          margin-left: 24px;
+        }
+      }
+    }
+  }
+
+  .generation-failed-content {
+    .header-content {
+      h4 {
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 24px;
+        letter-spacing: 0%;
+      }
+      p {
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 16px;
+        letter-spacing: 0%;
+        color: #000;
+      }
+    }
+    .row {
+      .button {
+        border-radius: 8px;
+        border: 0px solid #e5e7eb;
+        color: #ffffff;
+        background: var(--Primary-Sanlam-Blue, #0075c9);
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+        letter-spacing: 0%;
+        text-align: center;
+        font-style: normal;
+        line-height: normal;
+        @media (max-width: 600px) {
+          margin-left: 24px;
+        }
+      }
+    }
+  }
+}

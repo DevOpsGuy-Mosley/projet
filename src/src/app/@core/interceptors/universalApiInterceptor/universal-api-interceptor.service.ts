@@ -77,7 +77,7 @@ export class UniversalApiInterceptorService implements HttpInterceptor {
     }
 
     // Case 2: Partner endpoints (SGCI/OCR)
-    if (isPartnerSGCI || isOcrData) {
+    if (isPartnerSGCI || isOcrData || isPartner) {
       const headers = buildHeaders(
         partnerToken,
         "application/json,image/jpeg,image/png,image/pdf,*/*",

@@ -114,6 +114,7 @@
       color="primary"
       [disabled]="autoSubscriptionForms?.get('vehicleInfoForms')?.invalid"
       matStepperNext
+      (click)="onBuySubmited()"
       class="next-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
       {{ "Payer" | translate }}
     </button>

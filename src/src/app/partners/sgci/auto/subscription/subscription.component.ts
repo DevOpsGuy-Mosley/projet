@@ -134,7 +134,7 @@ export class SubscriptionComponent implements OnInit {
       this.autoSubscriptionForms.value;
 
     const dateno: string = driverInfoForms?.dateObtained;
-    const dateObtained = this.datepipe.transform(dateno, "yyyy-MM-dd") || "";
+    const dateObtained = this.datepipe.transform(dateno, "dd/MM/yyyy") || "";
 
     this.autoSubscriptionForms.get("formsSummary")?.patchValue({
       codePartner: partnerInfoForms?.codePartner ?? "",

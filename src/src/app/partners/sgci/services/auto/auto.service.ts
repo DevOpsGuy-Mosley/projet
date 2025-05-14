@@ -3,6 +3,7 @@ import { NewAutoQuotationResp } from "&app/agent-modules/models";
 import { Injectable } from "@angular/core";
 import { map } from "rxjs";
 import {
+  GetContractDTO,
   SaveBeforePaymentSGCIAuto,
   SaveQuoteDTO,
   SGCIAutoCalculateQuote,
@@ -23,6 +24,9 @@ export class AutoService {
   endPointPartenair = "api/partner";
 
   url: string = environment.serverDiapazonUrl;
+
+  contractDTO: GetContractDTO;
+
   constructor(
     private apiService: ApiService,
     private encryptionService: EncryptionService,
@@ -88,5 +92,22 @@ export class AutoService {
         any
       >(`${this.endPointPartenair}-Subscription/save-before-pay`, paymentDAta, this.url)
       .pipe(map((responses) => responses));
+  }
+
+  getContract(getContractData: GetContractDTO) {
+    return this.apiService
+      ._post<
+        GetContractDTO,
+        any
+      >(`${this.endPointPartenair}-Subscription/get-contract`, getContractData, this.url)
+      .pipe(map((responses) => responses));
+  }
+
+  get contractData() {
+    return this.contractDTO;
+  }
+
+  set contractData(values: GetContractDTO) {
+    this.contractDTO = values;
   }
 }

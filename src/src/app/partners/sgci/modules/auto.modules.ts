@@ -250,3 +250,10 @@ export interface SaveBeforePaymentSGCIAuto {
   DocandSign: BuypolicyDocuments;
   InputMotorSubscriptionV3Obj: InputMotorSubscriptionV3;
 }
+
+export interface GetContractDTO {
+  refences: string;
+  customerID: number;
+  orderID: string;
+  subscriptionProductType: number;
+}

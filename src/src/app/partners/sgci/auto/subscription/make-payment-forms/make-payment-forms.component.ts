@@ -1,3 +1,4 @@
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { SGCIAutoQuote } from "&app/partners/sgci/modules/auto.modules";
 import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -33,6 +34,8 @@ export class MakePaymentFormsComponent implements AfterViewInit {
 
   premiumTotalPayer: number;
 
+  constructor(public formateNumbeService: FormateNumbeService) {}
+
   ngAfterViewInit(): void {
     setTimeout(() => {
       const underwriterMotorObjOffer =
@@ -42,7 +45,9 @@ export class MakePaymentFormsComponent implements AfterViewInit {
 
       this.autoSubscriptionForms.get("makePaymentForms")?.patchValue({
         productName: "Assurance Automobile",
-        amountPayable: this.premiumTotalPayer,
+        amountPayable: this.formateNumbeService.handleFormateCurrentNumber(
+          this.premiumTotalPayer,
+        ),
       });
     }, 2000);
   }

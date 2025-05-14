@@ -69,6 +69,7 @@ export class PaymentSycapayFormsComponent {
     private router: Router,
   ) {
     const navigation = this.router.getCurrentNavigation();
+    console.log("navigation", navigation);
     this.customerId = navigation?.extras?.state?.["customerId"];
     this.quoteId = this.route.snapshot.paramMap.get("quoteId");
   }

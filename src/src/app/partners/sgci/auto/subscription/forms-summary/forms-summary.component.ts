@@ -83,9 +83,13 @@ export class FormsSummaryComponent {
   chkaccept(checkaccept: boolean) {
     this.isAccepted = checkaccept;
   }
-  linkCorrectInfo() {}
+  linkCorrectInfo() {
+    // this.dialog.open(QuoteMngquoteBuyAutoCorrectinfoComponent);
+  }
 
-  linkTerms() {}
+  linkTerms() {
+    // this.dialog.open(QuoteMngquoteBuyAutoTermsComponent);
+  }
   messageReceptionChoice(value: string) {
     console.log("value", value);
   }
