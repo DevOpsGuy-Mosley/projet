@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.46.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.9...v1.46.10) (2025-05-13)
 
+### [1.46.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.6...v1.46.10) (2025-05-14)
+
+### Bug Fixes
+
+- **feeldBack:** fixing testing feeld back ([7d5da81](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7d5da816052c1d492daa80b9519af6093b5b8ff4))
+
+### [1.46.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.6...v1.46.9) (2025-05-14)
+
+### Bug Fixes
+
+- **feeldBack:** fixing testing feeld back ([7d5da81](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7d5da816052c1d492daa80b9519af6093b5b8ff4))
+
 ### [1.46.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.6...v1.46.8) (2025-05-14)
 
 ### Bug Fixes
