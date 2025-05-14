@@ -6,23 +6,23 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [1.46.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.8...v1.46.9) (2025-05-13)
 
+### [1.46.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.6...v1.46.7) (2025-05-14)
 
 ### Bug Fixes
 
-* **payment-process:** fixing payment process anomalies ([3e3b5e6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e3b5e6c6ae191447b79fcd76a604d6ed4de6b45))
-
-### [1.46.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.7...v1.46.8) (2025-05-12)
+- **payment-process:** fixing payment process anomalies ([3e3b5e6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e3b5e6c6ae191447b79fcd76a604d6ed4de6b45))
 
 ### [1.46.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.5...v1.46.7) (2025-05-12)
+
+- **feeldBack:** fixing testing feeld back ([7d5da81](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7d5da816052c1d492daa80b9519af6093b5b8ff4))
 
 ### [1.46.6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.5...v1.46.6) (2025-05-12)
 
 ### [1.46.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.4...v1.46.5) (2025-05-12)
 
-
 ### Bug Fixes
 
-* **commission-paiement:** fixing auto and voyage commission paiement anomalies ([f79e0f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f79e0f837247def1fd1f6d836cdc500b37a1d8a6))
+- **commission-paiement:** fixing auto and voyage commission paiement anomalies ([f79e0f8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f79e0f837247def1fd1f6d836cdc500b37a1d8a6))
 
 ### [1.46.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.3...v1.46.4) (2025-05-12)
 
@@ -34,34 +34,30 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.46.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.11...v1.46.0) (2025-05-09)
 
-
 ### Features
 
-* **retrocommission:** display payment data ([f0766a0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f0766a01ed75cf59c1985317bbeb044b55672ab7))
+- **retrocommission:** display payment data ([f0766a0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f0766a01ed75cf59c1985317bbeb044b55672ab7))
 
 ### [1.45.11](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.10...v1.45.11) (2025-05-09)
 
-
 ### Bug Fixes
 
-* **sgci:** fixing tester feeld back ([624bbbf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/624bbbfd40b364a41e696b7b8be0c1623e9a7fe4))
-* **sgci:** fixing tester feeld back ([85f9514](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/85f95144f488b2fe4e67ee1829356b6bf8b00ab7))
+- **sgci:** fixing tester feeld back ([624bbbf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/624bbbfd40b364a41e696b7b8be0c1623e9a7fe4))
+- **sgci:** fixing tester feeld back ([85f9514](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/85f95144f488b2fe4e67ee1829356b6bf8b00ab7))
 
 ### [1.45.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.9...v1.45.10) (2025-05-09)
 
-
 ### Bug Fixes
 
-* **sgci:** fixing tester feeld back ([053cc20](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/053cc205a4a85c6e14f253d0fbbfd0b66720f2a8))
+- **sgci:** fixing tester feeld back ([053cc20](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/053cc205a4a85c6e14f253d0fbbfd0b66720f2a8))
 
 ### [1.45.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.8...v1.45.9) (2025-05-08)
 
 ### [1.45.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.7...v1.45.8) (2025-05-08)
 
-
 ### Bug Fixes
 
-* **sgci-quote:** fixing quote auto anomalie ([1e99b3c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1e99b3c95a825f565cac6514de19a5d6fac6748c))
+- **sgci-quote:** fixing quote auto anomalie ([1e99b3c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1e99b3c95a825f565cac6514de19a5d6fac6748c))
 
 ### [1.45.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.45.6...v1.45.7) (2025-05-08)
 
