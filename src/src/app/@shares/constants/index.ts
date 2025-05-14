@@ -171,11 +171,3 @@ export function handleIdentitiesDocuments(value: string) {
 }
 
 export const FILES = { content: "", doctype: 0, name: "" };
-
-export const PAYMENT_FREQUENCY = [
-  { label: "WEEKLY", value: "WEEKLY", type: 0 },
-  { label: "MONTHLY", value: "MONTHLY", type: 1 },
-  { label: "QUARTERLYs", value: "QUARTERLY", type: 3 },
-  { label: "SEMI_ANNUAL", value: "SEMESTERLY", type: 6 },
-  { label: "ANNUAL", value: "YEAANNUALRLY", type: 12 },
-];

@@ -26,23 +26,23 @@ export interface QuoteMoloMoloFormsSteperForms {
 
 export interface MoloMoloQuoteCalculeForms {
   periodicity: FormControl<string>;
-  amount: FormControl<string>;
-  insuredType: FormControl<MoloMoloInsuredType>;
-  insuredFullname: FormControl<string>;
-  insuredDateOfBirth: FormControl<string>;
   contractDuration: FormControl<string>;
   dateEffect: FormControl<string>;
   option: FormControl<string>;
   periodicPremium: FormControl<string>;
-  deathBenefit: FormControl<string>;
 }
 
 export interface MoloMoloQuoteCalculeFormsData {
   periodicity: string;
-  amount: string;
-  insuredType: string;
-  insuredFullname: string;
-  insuredDateOfBirth: string;
   contractDuration: string;
   dateEffect: string;
+}
+
+export interface MoloMoloQuoteCalculePlan {
+  formule: string;
+  hebdomadaire: string;
+  mensuelle: string;
+  trimestrielle: string;
+  semestrielle: string;
+  annuelle: string;
 }

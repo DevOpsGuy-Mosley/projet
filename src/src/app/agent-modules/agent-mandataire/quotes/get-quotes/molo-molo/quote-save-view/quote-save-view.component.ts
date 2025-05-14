@@ -1,5 +1,4 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
-import { actualAgeCalculation } from "&app/@core/utils/age-calculation";
 import {
   MoloMoloQuoteCalculeFormsData,
   QuoteMoloMoloFormsSteperForms,
@@ -27,14 +26,7 @@ export class QuoteSaveViewComponent {
       "moloMoloQuoteCalculeForms",
     )?.value;
 
-    const insuredDateOfBirth = new Date(
-      this.moloMoloQuoteCalculeForms?.insuredDateOfBirth,
-    );
-
-    this.insuranceAgent = actualAgeCalculation(
-      insuredDateOfBirth ?? new Date(),
-    );
-    console.log("insuranceAgent", this.insuranceAgent);
+    console.log("moloMoloQuoteCalculeForms", this.moloMoloQuoteCalculeForms);
   }
 
   onSubmitSaveQuote() {

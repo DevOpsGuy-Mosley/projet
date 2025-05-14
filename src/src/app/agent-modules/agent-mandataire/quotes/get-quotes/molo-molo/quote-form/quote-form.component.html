@@ -5,7 +5,7 @@
   [formGroup]="quoteMoloMoloForms">
   <div class="card">
     <div class="row m-0 flex-fill">
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <div class="col-sm-12 col-md-6 col-lg-6 d-flex flex-column form-group">
         <mat-label
           class="text-wrap mb-2 label d-flex justify-content-sm-start"
           for="periodicity"
@@ -19,6 +19,7 @@
           <mat-select
             class="list_style"
             matNativeControl
+            (valueChange)="onSelectedFrequency($event)"
             placeholder="{{ 'payment_frequency_placeholder' | translate }}"
             formControlName="periodicity">
             <mat-option
@@ -37,7 +38,7 @@
           </mat-error>
         </mat-form-field>
       </div>
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <div class="col-sm-12 col-md-6 col-lg-6 d-flex flex-column form-group">
         <mat-label
           class="text-wrap mb-2 label d-flex justify-content-sm-start"
           for="option">
@@ -51,6 +52,7 @@
           <mat-select
             class="list_style"
             matNativeControl
+            (valueChange)="onSelectedFormulas($event)"
             placeholder="{{ 'select_field_placeholder' | translate }}"
             placeholder="{{ 'quotation_amount_placeholder' | translate }}"
             formControlName="option">
@@ -69,13 +71,10 @@
               <div>{{ "empty_guarantee" | translate }}</div>
             }
           </mat-select>
-          <mat-error *ngIf="amountErrors">
-            {{ amountErrors | translate }}
-          </mat-error>
         </mat-form-field>
       </div>
 
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <div class="col-sm-12 col-md-6 col-lg-6 d-flex flex-column form-group">
         <mat-label
           class="text-wrap mb-2 label d-flex justify-content-sm-start"
           for="floor-no"
@@ -92,125 +91,13 @@
             placeholder="{{ 'type_here' | translate }}"
             type="text"
             formControlName="periodicPremium" />
-          <mat-error *ngIf="insuredFullnameErrors">
-            {{ insuredFullnameErrors | translate }}
+          <mat-error *ngIf="periodicPremiumErrors">
+            {{ periodicPremiumErrors | translate }} {{ minperiodicPremium }}
           </mat-error>
         </mat-form-field>
       </div>
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-        <mat-label
-          class="text-wrap mb-2 label d-flex justify-content-sm-start"
-          for="floor-no"
-          style="text-align: justify">
-          {{ "death_benefit" | translate }}
-        </mat-label>
-        <mat-form-field
-          data-testId="floor-no-control"
-          class="mat-form-field"
-          formGroupName="moloMoloQuoteCalculeForms"
-          appearance="outline">
-          <input
-            matInput
-            placeholder="{{ 'type_here' | translate }}"
-            type="text"
-            formControlName="deathBenefit" />
-          <mat-error *ngIf="insuredFullnameErrors">
-            {{ insuredFullnameErrors | translate }}
-          </mat-error>
-        </mat-form-field>
-      </div>
-    </div>
-  </div>
 
-  <div class="card">
-    <div class="row m-0 flex-fill mb-4">
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-        <mat-label
-          class="text-wrap mb-2 label d-flex justify-content-sm-start"
-          for="insuredType"
-          >{{ "insured_type" | translate }}</mat-label
-        >
-        <mat-form-field
-          class="mat-form-field"
-          appearance="outline"
-          required
-          formGroupName="moloMoloQuoteCalculeForms">
-          <mat-select
-            class="list_style"
-            matNativeControl
-            placeholder="{{ 'select_field_placeholder' | translate }}"
-            formControlName="insuredType">
-            <mat-option
-              id="insuredType-option"
-              class="list_style"
-              *ngFor="
-                let insuredType of insuredsType;
-                trackBy: paymentFrequenciesTrackBy
-              "
-              [value]="insuredType.value">
-              {{ insuredType.label | translate }}
-            </mat-option>
-          </mat-select>
-          <mat-error *ngIf="insuredTypeErrors">
-            {{ insuredTypeErrors | translate }}
-          </mat-error>
-        </mat-form-field>
-      </div>
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-        <mat-label
-          class="text-wrap mb-2 label d-flex justify-content-sm-start"
-          for="floor-no"
-          style="text-align: justify">
-          {{ "insured_fullname" | translate }}
-        </mat-label>
-        <mat-form-field
-          data-testId="floor-no-control"
-          class="mat-form-field"
-          formGroupName="moloMoloQuoteCalculeForms"
-          appearance="outline">
-          <input
-            matInput
-            placeholder="{{ 'type_here' | translate }}"
-            type="text"
-            placeholder="{{ 'insured_fullname_placeholder' | translate }}"
-            formControlName="insuredFullname" />
-          <mat-error *ngIf="insuredFullnameErrors">
-            {{ insuredFullnameErrors | translate }}
-          </mat-error>
-        </mat-form-field>
-      </div>
-    </div>
-    <div class="row m-0 flex-fill">
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-        <mat-label
-          class="text-wrap mb-2 label d-flex justify-content-sm-start"
-          for="insuredDateOfBirth"
-          >{{ "dob" | translate }}</mat-label
-        >
-        <mat-form-field
-          class="mat-form-field"
-          appearance="outline"
-          formGroupName="moloMoloQuoteCalculeForms">
-          <input
-            id="insuredDateOfBirth"
-            placeholder="{{ 'mm/dd/yyyy' | translate }}"
-            matInput
-            (click)="insuredDateOfBirth.open()"
-            autocomplete="off"
-            readonly
-            (keydown)="(false)"
-            [matDatepicker]="insuredDateOfBirth"
-            [max]="validateDateOfBirthService.dateOfBirthMax()"
-            formControlName="insuredDateOfBirth" />
-          <mat-datepicker-toggle matSuffix [for]="insuredDateOfBirth">
-          </mat-datepicker-toggle>
-          <mat-datepicker #insuredDateOfBirth></mat-datepicker>
-          <mat-error *ngIf="insuredDateOfBirthErrors">
-            {{ insuredDateOfBirthErrors | translate }}
-          </mat-error>
-        </mat-form-field>
-      </div>
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <div class="col-sm-12 col-md-6 col-lg-6 d-flex flex-column form-group">
         <mat-label
           class="text-wrap mb-2 label d-flex justify-content-sm-start"
           for="floor-no"
@@ -233,7 +120,7 @@
           </mat-error>
         </mat-form-field>
       </div>
-      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <div class="col-sm-12 col-md-6 col-lg-6 d-flex flex-column form-group">
         <mat-label
           class="text-wrap mb-2 label d-flex justify-content-sm-start"
           for="dateEffect"

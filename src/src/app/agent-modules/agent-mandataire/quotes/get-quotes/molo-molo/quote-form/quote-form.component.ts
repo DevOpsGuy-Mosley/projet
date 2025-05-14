@@ -6,7 +6,7 @@ import { CustomerInfos } from "&app/@shares";
 
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import {
-  QuoteMoloMoloFormsSteperForms,
+  MoloMoloQuoteCalculePlan,
   QuotesMoloMoloCalcQuoteDTO,
 } from "&app/agent-modules/models/molo-molo.module";
 import { DatePipe } from "@angular/common";
@@ -20,13 +20,21 @@ import {
   Output,
   TrackByFunction,
 } from "@angular/core";
-import { FormGroup, Validators } from "@angular/forms";
-import { PAYMENT_FREQUENCY } from "&app/@shares/constants";
+import {
+  AbstractControl,
+  FormGroup,
+  ValidationErrors,
+  ValidatorFn,
+  Validators,
+} from "@angular/forms";
 import {
   QUOTATION_AMOUNTS,
   INSUREDS_TYPE,
   MOLO_MOLO_QUOTE_OPTIONS,
+  PAYMENT_FREQUENCY,
+  MOLOMOLO_QUOTE_CALCULE_PLAN,
 } from "&app/@shares/constants/molo-molo";
+import { isNumberValue } from "&app/@core/utils/forms-validations";
 
 @Component({
   selector: "app-quote-form",
@@ -34,7 +42,7 @@ import {
   styleUrl: "./quote-form.component.scss",
 })
 export class QuoteFormComponent implements AfterViewInit {
-  @Input() quoteMoloMoloForms: FormGroup<QuoteMoloMoloFormsSteperForms>;
+  @Input() quoteMoloMoloForms: FormGroup<any>;
   @Input() customer: CustomerInfos;
 
   @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
@@ -44,10 +52,17 @@ export class QuoteFormComponent implements AfterViewInit {
   insuredsType = INSUREDS_TYPE;
   quoteOptions = MOLO_MOLO_QUOTE_OPTIONS;
 
+  moloMoloQuoteCalculePlan: MoloMoloQuoteCalculePlan[] =
+    MOLOMOLO_QUOTE_CALCULE_PLAN;
+
   isSubmitedLoading = false;
   minactage: number;
 
   minDate: Date = new Date();
+
+  selectedFormulas: string;
+  selectedFrequency: string;
+  minperiodicPremium: string;
 
   constructor(
     public validateDateOfBirthService: ValidateDateOfBirthService,
@@ -120,14 +135,19 @@ export class QuoteFormComponent implements AfterViewInit {
     return undefined;
   }
 
-  get amountErrors() {
+  get periodicPremiumErrors() {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
-      ?.get("amount");
+      ?.get("periodicPremium");
+
+    console.log("periodicPremiumErrors", field);
+    console.log("periodicPremium value", field.value);
 
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
-        return "quotation_amount_warning_message";
+        return "req_field";
+      } else if (field?.errors?.["inValideAmount"]) {
+        return "molo_molo_premium_amount";
       }
     }
     return undefined;
@@ -186,11 +206,77 @@ export class QuoteFormComponent implements AfterViewInit {
     return undefined;
   }
 
+  readonly frequencyKeyMap: Record<string, keyof MoloMoloQuoteCalculePlan> = {
+    WEEKLY: "hebdomadaire",
+    MONTHLY: "mensuelle",
+    QUARTERLY: "trimestrielle",
+    SEMESTERLY: "semestrielle",
+    YEAANNUALRLY: "annuelle",
+  };
+
+  onSelectedFormulas(event: string): void {
+    this.selectedFormulas = event;
+    this.updatePeriodicPremium();
+  }
+
+  onSelectedFrequency(event: string): void {
+    this.selectedFrequency = event;
+    this.updatePeriodicPremium();
+  }
+
+  private updatePeriodicPremium(): void {
+    if (!this.selectedFormulas || !this.selectedFrequency) return;
+
+    const plan = this.moloMoloQuoteCalculePlan.find(
+      (value) => value.formule === this.selectedFormulas,
+    );
+
+    const fieldKey = this.frequencyKeyMap[this.selectedFrequency];
+
+    if (plan && fieldKey) {
+      const premium = plan[fieldKey];
+      this.quoteMoloMoloForms?.get("moloMoloQuoteCalculeForms")?.patchValue({
+        periodicPremium: premium,
+      });
+      this.minperiodicPremium = premium;
+      this.quoteMoloMoloForms
+        ?.get("moloMoloQuoteCalculeForms")
+        ?.get("periodicPremium")
+        ?.setValidators(
+          Validators.compose([
+            Validators.required,
+            this.periodicPremiumValidator(Number(premium)),
+          ]),
+        );
+
+      this.quoteMoloMoloForms
+        ?.get("moloMoloQuoteCalculeForms")
+        ?.get("periodicPremium")
+        ?.updateValueAndValidity();
+    }
+  }
+
+  periodicPremiumValidator(currentAmount: number): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const amount: string = control?.value?.replace(/\s/g, "");
+      const amountValue = Number(amount);
+
+      if (!isNumberValue(amountValue)) {
+        return { inValideAmount: true };
+      }
+
+      const isInValid = amountValue < currentAmount;
+      return isInValid ? { inValideAmount: true } : null;
+    };
+  }
+
   onSubmitQuoteMoloMolo() {
     const formData = this.quoteMoloMoloForms?.get(
       "moloMoloQuoteCalculeForms",
     ).value;
+
     console.log("formData", formData);
+
     this.basicLoaderService.handleBundleLoading(true);
 
     const newQuoteCalculateData = this.buildCalcQuotePayload();

@@ -1633,5 +1633,7 @@
   "membership_fees": "Membership fees",
   "quotation_options": "Quotation options",
   "Periodic_premium": "Periodic premium",
-  "death_benefit": "Death benefit"
+  "death_benefit": "Death benefit",
+  "insured_infos": "Insured information",
+  "molo_molo_premium_amount": "Please enter a minimum amount of"
 }

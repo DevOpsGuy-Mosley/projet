@@ -1,3 +1,5 @@
+import { MoloMoloQuoteCalculePlan } from "&app/agent-modules/models/molo-molo.module";
+
 export const QUOTATION_AMOUNTS = [
   { label: "750 F CFA", value: 750 },
   { label: "1 500 F CFA", value: 1500 },
@@ -15,15 +17,53 @@ export const INSUREDS_TYPE = [
   { label: "Wife", value: "Wife" },
   { label: "Husband", value: "Husband" },
 ];
-export const PAYMENT_FREQUENCY = [
-  { label: "MONTHLY", value: "MONTHLY", type: 1 },
-  { label: "QUARTERLY", value: "QUARTERLY", type: 3 },
-  { label: "SEMESTERLY", value: "SEMESTERLY", type: 6 },
-  { label: "YEARLY", value: "YEARLY", type: 12 },
-];
+
 export const MOLO_MOLO_QUOTE_OPTIONS = [
   { label: "Standard", value: "Standard" },
   { label: "Medium", value: "Medium" },
   { label: "VIP", value: "VIP" },
   { label: "VVIP", value: "VVIP" },
+];
+
+export const PAYMENT_FREQUENCY = [
+  { label: "WEEKLY", value: "WEEKLY", type: 0 },
+  { label: "MONTHLY", value: "MONTHLY", type: 1 },
+  { label: "QUARTERLYs", value: "QUARTERLY", type: 3 },
+  { label: "SEMI_ANNUAL", value: "SEMESTERLY", type: 6 },
+  { label: "ANNUAL", value: "YEAANNUALRLY", type: 12 },
+];
+
+export const MOLOMOLO_QUOTE_CALCULE_PLAN: MoloMoloQuoteCalculePlan[] = [
+  {
+    formule: "Standard",
+    hebdomadaire: "750",
+    mensuelle: "3000",
+    trimestrielle: "9000",
+    semestrielle: "18000",
+    annuelle: "36000",
+  },
+  {
+    formule: "Medium",
+    hebdomadaire: "1500",
+    mensuelle: "6000",
+    trimestrielle: "18000",
+    semestrielle: "36000",
+    annuelle: "72000",
+  },
+  {
+    formule: "VIP",
+    hebdomadaire: "2500",
+    mensuelle: "10000",
+    trimestrielle: "30000",
+    semestrielle: "60000",
+    annuelle: "120000",
+  },
+  {
+    formule: "VVIP",
+    hebdomadaire: "5000",
+    mensuelle: "20000",
+    trimestrielle: "60000",
+    semestrielle: "120000",
+    annuelle: "240000",
+  },
 ];
