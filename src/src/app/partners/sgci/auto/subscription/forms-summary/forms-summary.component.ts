@@ -19,6 +19,9 @@ import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
+import { PreciseInformationComponent } from "../precise-information/precise-information.component";
+import { MatDialog } from "@angular/material/dialog";
+import { GeneralSubscriptionTermsComponent } from "../general-subscription-terms/general-subscription-terms.component";
 
 @Component({
   selector: "app-forms-summary",
@@ -36,6 +39,8 @@ import { TranslateModule } from "@ngx-translate/core";
     MatDatepickerModule,
     MatRadioModule,
     SignaturePadStandAloneComponent,
+    PreciseInformationComponent,
+    GeneralSubscriptionTermsComponent,
   ],
   providers: [{ provide: MAT_DATE_LOCALE, useValue: "fr" }],
   templateUrl: "./forms-summary.component.html",
@@ -66,6 +71,7 @@ export class FormsSummaryComponent {
   constructor(
     private translationService: TranslationService,
     private dateAdapter: DateAdapter<Date>,
+    private dialog: MatDialog,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
     this.translationService.handleTranslation();
@@ -84,11 +90,11 @@ export class FormsSummaryComponent {
     this.isAccepted = checkaccept;
   }
   linkCorrectInfo() {
-    // this.dialog.open(QuoteMngquoteBuyAutoCorrectinfoComponent);
+    this.dialog.open(PreciseInformationComponent);
   }
 
   linkTerms() {
-    // this.dialog.open(QuoteMngquoteBuyAutoTermsComponent);
+    this.dialog.open(GeneralSubscriptionTermsComponent);
   }
   messageReceptionChoice(value: string) {
     console.log("value", value);

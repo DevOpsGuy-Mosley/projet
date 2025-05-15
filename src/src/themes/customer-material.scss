@@ -686,7 +686,10 @@ input::-webkit-inner-spin-button {
     }
 
     @media (max-width: 442px) {
-      width: 20.6em !important;
+      width: 20em !important;
+    }
+    @media (max-width: 400px) {
+      width: 19em !important;
     }
 
     @media (max-width: 390px) {
