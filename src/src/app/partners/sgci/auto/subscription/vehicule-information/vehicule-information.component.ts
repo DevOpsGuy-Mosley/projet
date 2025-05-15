@@ -7,6 +7,7 @@ import { DEFAULT_VEHICLE } from "&app/@shares/constants/qoutes";
 import { AutoMakeDto } from "&app/@shares/models/auto";
 import {
   OcrDataType,
+  OcrDataVehicle,
   OcrDataVehicleRegistrationDoc,
 } from "&app/@shares/models/ocr.model";
 import {
@@ -28,7 +29,8 @@ import { MatInputModule } from "@angular/material/input";
 import { MatStepperModule } from "@angular/material/stepper";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { TranslateModule } from "@ngx-translate/core";
-import { Observable } from "rxjs";
+import { Observable, Subject } from "rxjs";
+import { takeUntil } from "rxjs/operators";
 
 @Component({
   selector: "app-vehicule-information",
@@ -65,6 +67,10 @@ export class VehiculeInformationComponent implements OnInit {
   filteredOptions: Observable<Vehicle[]>;
   partnerCustomerProfile: PartnerCustomerProfile;
 
+  hasVehiculeOcrData = false;
+
+  private destroy$ = new Subject<void>();
+
   constructor(
     private translationService: TranslationService,
     private autoMakeService: AutoMakeService,
@@ -78,6 +84,25 @@ export class VehiculeInformationComponent implements OnInit {
     this.vehicleList();
     this.partnerCustomerProfile =
       this.sgciAuthService.getPartnerCustomerProfile();
+    this.handleRegistrationDocument();
+  }
+
+  handleRegistrationDocument(): void {
+    this.ocrService.registrationDocument$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((vehiculeOcrData) => {
+        const hasData =
+          !!vehiculeOcrData.regCertCarMark && !!vehiculeOcrData.regCertCarModel;
+
+        this.hasVehiculeOcrData = hasData;
+
+        if (hasData) {
+          this.updateFormsData(vehiculeOcrData);
+          this.autoSubscriptionForms?.get("vehicleInfoForms").patchValue({
+            vehicleRegistrationDoc: vehiculeOcrData.filesUpload,
+          });
+        }
+      });
   }
 
   vehicleList() {
@@ -137,7 +162,7 @@ export class VehiculeInformationComponent implements OnInit {
         .postOcrData<OcrDataVehicleRegistrationDoc>(ocrData)
         .subscribe({
           next: (response) => {
-            this.updateFormsData(response);
+            this.updateFormsData(response.ocrDatas);
           },
           error: (err) => {
             console.log("ocrData err", err);
@@ -148,10 +173,7 @@ export class VehiculeInformationComponent implements OnInit {
     }
   }
 
-  updateFormsData(
-    ocrDataVehicleRegistrationDoc: OcrDataVehicleRegistrationDoc,
-  ) {
-    const ocrDatas = ocrDataVehicleRegistrationDoc.ocrDatas;
+  updateFormsData(ocrDatas: OcrDataVehicle) {
     console.log("OcrDataVehicleRegistrationDoc", ocrDatas);
     this.autoSubscriptionForms?.get("vehicleInfoForms").patchValue({
       vehicleRegistrationDoc: ocrDatas,

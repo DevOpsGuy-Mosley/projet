@@ -323,10 +323,11 @@
           </section>
         </div>
 
-        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+        <div
+          [ngClass]="{ 'has-newval-control-errors': newvalFormControlErrors }"
+          class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
           <mat-label class="label">{{ "new_val" | translate }}</mat-label>
           <mat-form-field
-            [ngClass]="{ 'new-venal-form-control': newvalFormControlErrors }"
             appearance="outline"
             class="mat-form-field"
             formGroupName="autoSubscriptionForms">
@@ -341,13 +342,14 @@
             </mat-error>
           </mat-form-field>
         </div>
-        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+        <div
+          [ngClass]="{
+            'has-markt-venal-control-errors': newvalFormControlErrors,
+          }"
+          class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
           <mat-label class="label">{{ "markt_val" | translate }}</mat-label>
           <mat-form-field
             class="mat-form-field"
-            [ngClass]="{
-              'markt-venal-form-control': marktvalFormControlErrors,
-            }"
             appearance="outline"
             formGroupName="autoSubscriptionForms">
             <input

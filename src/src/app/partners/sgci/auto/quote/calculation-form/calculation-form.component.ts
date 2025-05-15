@@ -115,6 +115,7 @@ export class CalculationFormComponent implements AfterViewInit {
 
   newAutoQuotationResp: NewAutoQuotationResp;
   partnerCustomerProfile: PartnerCustomerProfile;
+  filesUpload: Files;
 
   constructor(
     private currencypipes: CurrencyPipe,
@@ -275,6 +276,7 @@ export class CalculationFormComponent implements AfterViewInit {
         ocrDataType: OcrDataType.CARTE_GRISE_AUTO,
       };
 
+      this.filesUpload = tempfiles;
       this.ocrService
         .postOcrData<OcrDataVehicleRegistrationDoc>(ocrData)
         .subscribe({
@@ -294,7 +296,12 @@ export class CalculationFormComponent implements AfterViewInit {
     ocrDataVehicleRegistrationDoc: OcrDataVehicleRegistrationDoc,
   ): void {
     const ocr = ocrDataVehicleRegistrationDoc.ocrDatas;
+    const vehiculeOcrData = {
+      ...ocr,
+      filesUpload: this.filesUpload,
+    };
 
+    this.ocrService.registrationDocumentSuject.next(vehiculeOcrData);
     this.isEssence = ocr.fuelType.includes("ESSENCE");
     this.isGasoline = ocr.fuelType.includes("GASOLINE");
 

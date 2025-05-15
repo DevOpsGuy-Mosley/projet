@@ -97,7 +97,7 @@
                 font-size: 0.8em !important;
                 line-height: normal !important;
                 position: relative;
-                bottom: 0.8em !important;
+                bottom: 0.6em !important;
               }
             }
           }
@@ -114,6 +114,12 @@
               background-color: aquamarine;
               width: 450px;
             }
+          }
+        }
+        .has-newval-control-errors,
+        .has-markt-venal-control-errors {
+          @media (max-width: 400px) {
+            margin-bottom: 1em;
           }
         }
       }

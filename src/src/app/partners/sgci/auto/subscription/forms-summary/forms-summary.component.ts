@@ -22,6 +22,10 @@ import { TranslateModule } from "@ngx-translate/core";
 import { PreciseInformationComponent } from "../precise-information/precise-information.component";
 import { MatDialog } from "@angular/material/dialog";
 import { GeneralSubscriptionTermsComponent } from "../general-subscription-terms/general-subscription-terms.component";
+import { MatToolbarModule } from "@angular/material/toolbar";
+import { uploadFile } from "&app/@core/utils/upload-file";
+import { Files } from "&app/agent-modules/models/subscriptionDS";
+import { MatIconModule } from "@angular/material/icon";
 
 @Component({
   selector: "app-forms-summary",
@@ -41,6 +45,8 @@ import { GeneralSubscriptionTermsComponent } from "../general-subscription-terms
     SignaturePadStandAloneComponent,
     PreciseInformationComponent,
     GeneralSubscriptionTermsComponent,
+    MatToolbarModule,
+    MatIconModule,
   ],
   providers: [{ provide: MAT_DATE_LOCALE, useValue: "fr" }],
   templateUrl: "./forms-summary.component.html",
@@ -52,6 +58,8 @@ export class FormsSummaryComponent {
 
   @ViewChild("signature")
   signaturePad: SignaturePadStandAloneComponent;
+
+  correctInfo = "correct_info";
 
   signaturePadOptions = {
     canvasBackground: "#fff",
@@ -67,6 +75,11 @@ export class FormsSummaryComponent {
   signselection = "1";
   sign = false;
   signValue = "";
+  signfilename = "Téléchargez la signature.";
+  idfile: Files;
+
+  upload = false;
+  tempfile: Files;
 
   constructor(
     private translationService: TranslationService,
@@ -101,6 +114,7 @@ export class FormsSummaryComponent {
   }
 
   onChange(value: { value: string }) {
+    console.log("value", value);
     this.signselection = value.value;
   }
 
@@ -131,5 +145,18 @@ export class FormsSummaryComponent {
 
   isApproved() {
     return this.isAccepted && this.isCorrectInfoAccepted;
+  }
+
+  signuploadChange(event: Event) {
+    const tempfile: Files = uploadFile(event);
+
+    this.idfile = tempfile;
+    this.tempfile = tempfile;
+    this.signfilename = this.tempfile.name;
+    this.upload = true;
+
+    this.autoSubscriptionForms.get("formsSummary").patchValue({
+      sign: this.tempfile.content,
+    });
   }
 }
