@@ -793,3 +793,10 @@ input::-webkit-inner-spin-button {
     }
   }
 }
+
+.mat-horizontal-content-container {
+  @media (max-width: 600px) {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+}

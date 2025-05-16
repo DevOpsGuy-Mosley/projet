@@ -4,6 +4,9 @@
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 35px;
+    @media (max-width: 600px) {
+      padding: 0px !important;
+    }
 
     .row {
       .form-group {
@@ -19,6 +22,10 @@
   }
 
   .button-group {
+    @media (max-width: 600px) {
+      padding-left: 22px !important;
+      padding-right: 26px !important;
+    }
     .btn {
       font-family: "AllianzNeo-Light", sans-serif;
       font-weight: 500;

@@ -1,6 +1,10 @@
 .quote-save-view {
   .row {
     .quote-save-view-container {
+      @media (max-width: 600px) {
+        padding-left: 20px !important;
+        padding-right: 19px !important;
+      }
       .card {
         border-radius: 10px;
         .card-body {
@@ -56,6 +60,12 @@
           line-height: 100%;
           letter-spacing: 0%;
           text-align: center;
+        }
+      }
+
+      .epargne-guarantee-details {
+        @media (max-width: 600px) {
+          margin-top: 1em;
         }
       }
     }

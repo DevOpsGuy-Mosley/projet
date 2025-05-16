@@ -31,6 +31,14 @@ export enum MoloMoloOption {
   VVIP,
 }
 
+export enum PeriodicityLife {
+  WEEKLY = 0,
+  MONTHLY = 1,
+  QUARTERLY = 2,
+  BIANNUAL = 3,
+  YEARLY = 4,
+}
+
 export enum MoloMoloInsuredType {
   YOURSELF = "YOURSELF",
   MOTHER = "MOTHER",

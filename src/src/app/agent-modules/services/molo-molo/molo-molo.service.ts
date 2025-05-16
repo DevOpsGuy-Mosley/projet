@@ -35,4 +35,16 @@ export class MoloMoloService {
         catchError((error) => error),
       );
   }
+
+  postQuotesSaveQuote(values: QuotesMoloMoloCalcQuoteDTO) {
+    return this.apiService
+      ._post<
+        QuotesMoloMoloCalcQuoteDTO,
+        QuotesMoloMoloCalculateQuote
+      >(`${this.quoteEndpoint}/molo-molo/save-quote`, values)
+      .pipe(
+        map((responses: QuotesMoloMoloCalculateQuote) => responses),
+        catchError((error) => error),
+      );
+  }
 }

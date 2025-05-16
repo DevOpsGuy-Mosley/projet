@@ -5,14 +5,19 @@
       <div class="card mb-3">
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
-            <h6 class="label-title label">{{ "savings" | translate }}</h6>
+            <h6 class="label-title label">{{ "death_benefit" | translate }}</h6>
           </div>
 
           <div class="amount-value">
-            {{ this.formateNumbeService.handleFormateCurrentNumber(000) }}
+            {{
+              this.formateNumbeService.handleFormateCurrentNumber(
+                quotesMoloMoloCalculateQuote?.deathBenefit
+              )
+            }}
           </div>
         </div>
       </div>
+
       <div class="card mb-3">
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
@@ -30,30 +35,13 @@
         </div>
       </div>
 
-      <h5 class="my-4 card-title">
-        {{ "Details_Death_çbenefit" | translate }}
-      </h5>
-
       <div class="card mb-3">
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "solidas_ans5.1" | translate }}</h6>
+            <h6 class="label">{{ "Periodic_premium" | translate }}</h6>
           </div>
 
-          <div class="label-value">
-            {{
-              this.formateNumbeService.handleFormateCurrentNumber(
-                quotesMoloMoloCalculateQuote?.deathBenefit
-              )
-            }}
-          </div>
-        </div>
-        <div class="card-body d-flex">
-          <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "annual_death_premium" | translate }}</h6>
-          </div>
-
-          <div class="label-value">
+          <div class="amount-value d-flex align-items-center">
             {{
               this.formateNumbeService.handleFormateCurrentNumber(
                 quotesMoloMoloCalculateQuote?.deathPremium
@@ -62,9 +50,47 @@
           </div>
         </div>
       </div>
+
+      <h5 class="card-title mt-3 mb-2">
+        {{ "contract_duration_information" | translate }}
+      </h5>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-body d-flex">
+            <div class="flex-grow-1 first-content-left">
+              <h6 class="label">{{ "molo_contract_duration" | translate }}</h6>
+            </div>
+
+            <div class="label-value">
+              {{ quotesMoloMoloCalculateQuote?.contractTime
+              }}{{ "years" | translate }}
+            </div>
+          </div>
+
+          <div class="card-body d-flex">
+            <div class="flex-grow-1 first-content-left">
+              <h6 class="label">{{ "start_date" | translate }}</h6>
+            </div>
+
+            <div class="label-value">
+              {{ quotesMoloMoloCalculateQuote?.effectiveDate }}
+            </div>
+          </div>
+
+          <div class="card-body d-flex">
+            <div class="flex-grow-1 first-content-left">
+              <h6 class="label">{{ "du_dte" | translate }}</h6>
+            </div>
+
+            <div class="label-value">
+              {{ quotesMoloMoloCalculateQuote?.endContractTime }}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="col-sm-12 col-md-6 col-lg-6 quote-save-view-container">
-      <h5 class="card-title mb-2">
+      <h5 class="card-title mb-2 epargne-guarantee-details">
         {{ "epargne_guarantee_details" | translate }}
       </h5>
       <div class="card mb-3">
@@ -73,8 +99,12 @@
             <h6 class="label">{{ "contribution_amount" | translate }}</h6>
           </div>
 
-          <div class="label-value">
-            {{ "Sois même" | translate }}
+          <div class="amount-value d-flex align-items-center">
+            {{
+              this.formateNumbeService.handleFormateCurrentNumber(
+                quotesMoloMoloCalculateQuote?.totalamount
+              )
+            }}
           </div>
         </div>
 
@@ -83,68 +113,56 @@
             <h6 class="label">{{ "periodcty" | translate }}</h6>
           </div>
 
-          <div class="label-value">{{ insuranceAgent }}</div>
-        </div>
-
-        <div class="card-body d-flex">
-          <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "accumln_contbn" | translate }}</h6>
-          </div>
-
           <div class="label-value">
-            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+            {{
+              formatPeriodicity(quotesMoloMoloCalculateQuote?.paymentFrequecy)
+                | translate
+            }}
           </div>
         </div>
 
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "ldg_rate" | translate }}</h6>
+            <h6 class="label">{{ "quotation_options" | translate }}</h6>
           </div>
 
           <div class="label-value">
-            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
-          </div>
-        </div>
-        <div class="card-body d-flex">
-          <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "revln_rate" | translate }}</h6>
-          </div>
-
-          <div class="label-value">
-            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+            {{
+              quotationOptions(quotesMoloMoloCalculateQuote?.option) | translate
+            }}
           </div>
         </div>
 
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "defnd_bnft" | translate }}</h6>
+            <h6 class="label">{{ "amount_per_instalment" | translate }}</h6>
+          </div>
+
+          <div class="amount-value d-flex align-items-center">
+            {{
+              this.formateNumbeService.handleFormateCurrentNumber(
+                quotesMoloMoloCalculateQuote?.montantParEcheance
+              )
+            }}
+          </div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "maturities_number" | translate }}</h6>
           </div>
 
           <div class="label-value">
-            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+            {{ quotesMoloMoloCalculateQuote?.nombreEcheances }}
           </div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="card-body d-flex">
-            <div class="flex-grow-1 first-content-left">
-              <h6 class="label">{{ "du_dte" | translate }}</h6>
-            </div>
-
-            <div class="label-value">
-              {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
-            </div>
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "gross_capital_guarantee" | translate }}</h6>
           </div>
-          <div class="card-body d-flex">
-            <div class="flex-grow-1 first-content-left">
-              <h6 class="label">{{ "membership_fees" | translate }}</h6>
-            </div>
 
-            <div class="label-value">
-              {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
-            </div>
+          <div class="label-value">
+            {{ quotesMoloMoloCalculateQuote?.rate }}
           </div>
         </div>
       </div>

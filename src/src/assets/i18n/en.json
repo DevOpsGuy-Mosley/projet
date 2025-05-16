@@ -1635,5 +1635,9 @@
   "Periodic_premium": "Periodic premium",
   "death_benefit": "Death benefit",
   "insured_infos": "Insured information",
-  "molo_molo_premium_amount": "Please enter a minimum amount of"
+  "molo_molo_premium_amount": "Please enter a minimum amount of",
+  "amount_per_instalment": "Amount per instalment",
+  "maturities_number": "Number of maturities",
+  "gross_capital_guarantee": "Capital guaranteed at a gross rate of",
+  "contract_duration_information": "Information on contract duration"
 }

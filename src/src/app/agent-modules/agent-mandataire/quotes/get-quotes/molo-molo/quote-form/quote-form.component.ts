@@ -259,7 +259,7 @@ export class QuoteFormComponent implements AfterViewInit {
 
     if (plan && fieldKey) {
       const premium = plan[fieldKey];
-      this.quoteMoloMoloForms?.get("moloMoloQuoteCalculeForms")?.patchValue({
+      this.quoteMoloMoloForms?.get(" ")?.patchValue({
         periodicPremium: premium,
       });
       this.minperiodicPremium = premium;
@@ -295,17 +295,11 @@ export class QuoteFormComponent implements AfterViewInit {
   }
 
   onSubmitQuoteMoloMolo() {
-    const formData = this.quoteMoloMoloForms?.get(
-      "moloMoloQuoteCalculeForms",
-    ).value;
-
-    console.log("formData", formData);
-
     this.basicLoaderService.handleBundleLoading(true);
 
     const newQuoteCalculateData = this.buildCalcQuotePayload();
     this.isSubmitedLoading = true;
-    console.log("newQuoteCalculateData", newQuoteCalculateData);
+
     this.moloMoloService.postQuotesCalcQuote(newQuoteCalculateData).subscribe({
       next: (calculateData) => {
         this.isSubmitedLoading = false;
@@ -326,7 +320,6 @@ export class QuoteFormComponent implements AfterViewInit {
     const formData = this.quoteMoloMoloForms?.get(
       "moloMoloQuoteCalculeForms",
     ).value;
-    console.log("formData", formData);
 
     const effectiveDate = formData.dateEffect;
     return {
