@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.47.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.23...v1.47.0) (2025-05-16)
+
+
+### Features
+
+* **sgci-damage-claim:** damage claim upload files implementation ([40d2d50](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/40d2d50567a38432912afc8b36316a6c3974fea8))
+
 ### [1.46.23](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.22...v1.46.23) (2025-05-15)
 
 ### [1.46.22](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.46.21...v1.46.22) (2025-05-15)
