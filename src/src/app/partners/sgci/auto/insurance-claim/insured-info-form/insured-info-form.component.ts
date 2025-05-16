@@ -149,8 +149,7 @@ export class InsuredInfoFormComponent implements AfterViewInit {
       },
       error: (err) => {
         console.log("err", err);
-        this.handleclaimRequestSuccess();
-        this.router.navigate(["/Partners/SGCI/Auto"]);
+        this.handleclaimRequestErrors();
       },
     });
   }
@@ -162,6 +161,13 @@ export class InsuredInfoFormComponent implements AfterViewInit {
       type: "success",
     });
   }
+  handleclaimRequestErrors() {
+    this.commonToasterService.showToast({
+      messageKey: "message_claim_request_errors",
+      title: "Erreur ! ",
+      type: "warning",
+    });
+  }
 
   formatToClaimRequestData(): SubmitAutoClaimInfo {
     const { insuredInfoForm, contractInfoForm, damageForm } =
@@ -171,6 +177,9 @@ export class InsuredInfoFormComponent implements AfterViewInit {
     const filesData = [
       contractInfoForm.vehicleRegistrationDoc,
       damageForm.uploadDrivingLicence,
+      damageForm.uploadDamagePhoto,
+      damageForm.uploadVehicleInspection,
+      damageForm.uploadInsuranceCertificate,
     ];
 
     const basicAutoClaimInfo = {

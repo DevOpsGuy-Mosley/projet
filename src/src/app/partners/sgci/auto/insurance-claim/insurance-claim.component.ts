@@ -72,6 +72,9 @@ export class InsuranceClaimComponent {
         hasMadeObservation: ["", Validators.required],
         hasAnyoneHurt: ["NON"],
         uploadDrivingLicence: [""],
+        uploadDamagePhoto: [""],
+        uploadVehicleInspection: [""],
+        uploadInsuranceCertificate: [""],
       }),
 
       insuredInfoForm: this.fb.group({

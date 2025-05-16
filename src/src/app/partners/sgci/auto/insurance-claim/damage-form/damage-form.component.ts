@@ -54,7 +54,10 @@ import { TranslateModule } from "@ngx-translate/core";
 export class DamageFormComponent {
   @Input() insuranceClaimForms: FormGroup;
 
-  drivingLicenceName = "Cliquez ici";
+  drivingLicenceName = "Télécharger le permis de conduire";
+  vehicleInspectionLabel = "Télécharger la visite technique";
+  insuranceCertificateLabel = "Télécharger l'assurance";
+  damagePhotoLabel = "Télécharger les photos du sinistre";
 
   isAnyoneHurt = false;
   isMadeObservation = false;
@@ -169,6 +172,48 @@ export class DamageFormComponent {
             console.log("ocrData err", err);
           },
         });
+    } catch (err) {
+      console.error("File upload failed:", err);
+    }
+  }
+
+  async handleDownloadVehicleInspection(event: Event) {
+    try {
+      const tempfiles: Files = await uploadFileByAsync(event);
+      this.vehicleInspectionLabel = tempfiles.name;
+      tempfiles.content = tempfiles.content.split(",")[1];
+
+      this.insuranceClaimForms?.get("damageForm").patchValue({
+        uploadVehicleInspection: tempfiles,
+      });
+    } catch (err) {
+      console.error("File upload failed:", err);
+    }
+  }
+
+  async handleDownloadInsuranceCertificate(event: Event) {
+    try {
+      const tempfiles: Files = await uploadFileByAsync(event);
+      this.insuranceCertificateLabel = tempfiles.name;
+      tempfiles.content = tempfiles.content.split(",")[1];
+
+      this.insuranceClaimForms?.get("damageForm").patchValue({
+        uploadInsuranceCertificate: tempfiles,
+      });
+    } catch (err) {
+      console.error("File upload failed:", err);
+    }
+  }
+
+  async handleDownloadDamagePhoto(event: Event) {
+    try {
+      const tempfiles: Files = await uploadFileByAsync(event);
+      this.damagePhotoLabel = tempfiles.name;
+      tempfiles.content = tempfiles.content.split(",")[1];
+
+      this.insuranceClaimForms?.get("damageForm").patchValue({
+        uploadDamagePhoto: tempfiles,
+      });
     } catch (err) {
       console.error("File upload failed:", err);
     }

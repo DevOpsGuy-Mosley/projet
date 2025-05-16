@@ -40,9 +40,12 @@
         letter-spacing: 0%;
       }
     }
-    .download-driving-license {
+    .download-damage-photo,
+    .download-driving-license,
+    .download-vehicle-inspection,
+    .download-insurance-certificate {
       @media (max-width: 600px) {
-        margin-bottom: 10em !important;
+        padding-top: 0px !important;
         .uploadfile-container {
           .uploadfile-content {
             min-width: 100% !important;
@@ -51,6 +54,12 @@
             padding-right: 0 !important;
           }
         }
+      }
+    }
+
+    .download-damage-photo {
+      @media (max-width: 600px) {
+        margin-bottom: 10em !important;
       }
     }
   }

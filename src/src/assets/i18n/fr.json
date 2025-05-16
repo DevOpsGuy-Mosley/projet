@@ -1603,5 +1603,9 @@
   "commission_amount": "Montant de la commission",
   "name_agent": "Nom Agent",
   "commission_description": "Description de la commission",
-  "generation_contract": "Le contrat est en cours de génération..."
+  "generation_contract": "Le contrat est en cours de génération...",
+  "vehicle_inspection": "Visite technique du véhicule",
+  "insurance_certificate": "Attestation d'assurance du véhicule",
+  "damage_photo": "Photo du sinistre",
+  "message_claim_request_errors": "Désolé ! Votre demande n'a pu être traitée. Veuillez réessayer."
 }

@@ -1611,5 +1611,9 @@
   "commission_amount": "Commission amount",
   "name_agent": "Name agent",
   "commission_description": "Commission description",
-  "generation_contract": "Contracts is currently being generated..."
+  "generation_contract": "Contracts is currently being generated...",
+  "vehicle_inspection": "Technical inspection of the vehicle",
+  "insurance_certificate": "Certificate of insurance",
+  "damage_photo": "Photo of damage",
+  "message_claim_request_errors": "Sorry for the inconvenience! Your request could not be processed. Please try again."
 }
