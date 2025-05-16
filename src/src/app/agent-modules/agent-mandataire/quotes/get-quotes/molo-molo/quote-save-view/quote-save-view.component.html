@@ -21,7 +21,11 @@
           </div>
 
           <div class="amount-value d-flex align-items-center">
-            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+            {{
+              this.formateNumbeService.handleFormateCurrentNumber(
+                quotesMoloMoloCalculateQuote?.capitalGuaranteedWithRate
+              )
+            }}
           </div>
         </div>
       </div>
@@ -33,29 +37,15 @@
       <div class="card mb-3">
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "insured_type" | translate }}</h6>
-          </div>
-
-          <div class="label-value">
-            {{ "Sois même" | translate }}
-          </div>
-        </div>
-        <div class="card-body d-flex">
-          <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "Insureds_age" | translate }}</h6>
-          </div>
-
-          <div class="label-value">
-            {{ insuranceAgent }} {{ "years" | translate }}
-          </div>
-        </div>
-        <div class="card-body d-flex">
-          <div class="flex-grow-1 first-content-left">
             <h6 class="label">{{ "solidas_ans5.1" | translate }}</h6>
           </div>
 
           <div class="label-value">
-            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+            {{
+              this.formateNumbeService.handleFormateCurrentNumber(
+                quotesMoloMoloCalculateQuote?.deathBenefit
+              )
+            }}
           </div>
         </div>
         <div class="card-body d-flex">
@@ -64,7 +54,11 @@
           </div>
 
           <div class="label-value">
-            {{ this.formateNumbeService.handleFormateCurrentNumber(150000) }}
+            {{
+              this.formateNumbeService.handleFormateCurrentNumber(
+                quotesMoloMoloCalculateQuote?.deathPremium
+              )
+            }}
           </div>
         </div>
       </div>

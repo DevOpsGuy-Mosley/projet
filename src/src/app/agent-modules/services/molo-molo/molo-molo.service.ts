@@ -1,9 +1,12 @@
 import { ApiService } from "&app/@core/services/api.service";
 import { DefaultQuotesAzVoyageCalcQuoteResp } from "&app/@shares/constants/defaultQuotesAzVoyageCalcQuoteResp";
 import { QuotesAzVoyageCalcQuoteResp } from "&app/agent-modules/models/azVoyage.module";
-import { QuotesMoloMoloCalcQuoteDTO } from "&app/agent-modules/models/molo-molo.module";
+import {
+  QuotesMoloMoloCalcQuoteDTO,
+  QuotesMoloMoloCalculateQuote,
+} from "&app/agent-modules/models/molo-molo.module";
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, catchError, map, Observable, tap } from "rxjs";
+import { BehaviorSubject, catchError, map, Observable } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -25,11 +28,10 @@ export class MoloMoloService {
     return this.apiService
       ._post<
         QuotesMoloMoloCalcQuoteDTO,
-        QuotesAzVoyageCalcQuoteResp
-      >(`${this.quoteEndpoint}/molo-molo-calc-quote`, values)
+        QuotesMoloMoloCalculateQuote
+      >(`${this.quoteEndpoint}/molo-molo/cal-quote`, values)
       .pipe(
-        map((responses: QuotesAzVoyageCalcQuoteResp) => responses),
-        tap((CalcQuoteRes) => this.quotesCalcQuoteResSuject.next(CalcQuoteRes)),
+        map((responses: QuotesMoloMoloCalculateQuote) => responses),
         catchError((error) => error),
       );
   }

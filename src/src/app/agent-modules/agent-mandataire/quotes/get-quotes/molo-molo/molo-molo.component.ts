@@ -4,7 +4,10 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
 import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.component";
-import { QuoteMoloMoloFormsSteperForms } from "&app/agent-modules/models/molo-molo.module";
+import {
+  QuoteMoloMoloFormsSteperForms,
+  QuotesMoloMoloCalculateQuote,
+} from "&app/agent-modules/models/molo-molo.module";
 
 @Component({
   selector: "app-molo-molo",
@@ -29,9 +32,9 @@ export class MoloMoloComponent implements OnInit {
     this.handleQuoteMoloMoloForms();
   }
 
-  aftersubmit(data: boolean) {
-    if (data) {
-      this.viewChildQuoteSaveViewComponent.getQuotesCalcQuoteRes();
+  aftersubmit(calculateData: QuotesMoloMoloCalculateQuote) {
+    if (calculateData) {
+      this.viewChildQuoteSaveViewComponent.getQuotesCalcQuoteRes(calculateData);
       setTimeout(() => {
         this.myStepper.selectedIndex = 1;
       }, 1);
@@ -45,6 +48,7 @@ export class MoloMoloComponent implements OnInit {
         contractDuration: ["5", Validators.required],
         dateEffect: ["", Validators.required],
         option: ["", Validators.required],
+        deathBenefit: ["", Validators.required],
         periodicPremium: ["", Validators.required],
       }),
     });

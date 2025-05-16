@@ -1,13 +1,34 @@
 import { FormControl, FormGroup } from "@angular/forms";
 
 export interface QuotesMoloMoloCalcQuoteDTO {
-  periodicity: string;
-  quoteAmount: number;
-  insuredType: MoloMoloInsuredType;
-  insuredName: string;
-  insuredDOB: string;
+  deathBenefit: string;
+  paymentFrequecy: string;
   contractTime: number;
   effectiveDate: string;
+  deathPremium: number;
+  option: string;
+}
+
+export interface QuotesMoloMoloCalculateQuote {
+  deathBenefit: number;
+  deathPremium: number;
+  capitalGuaranteedWithRate: number;
+  rate: string;
+  totalamount: number;
+  montantParEcheance: number;
+  nombreEcheances: number;
+  endContractTime: string;
+  option: MoloMoloOption;
+  paymentFrequecy: number;
+  effectiveDate: string;
+  contractTime: number;
+}
+
+export enum MoloMoloOption {
+  Standard,
+  Medium,
+  VIP,
+  VVIP,
 }
 
 export enum MoloMoloInsuredType {
@@ -30,6 +51,7 @@ export interface MoloMoloQuoteCalculeForms {
   dateEffect: FormControl<string>;
   option: FormControl<string>;
   periodicPremium: FormControl<string>;
+  deathBenefit: FormControl<string>;
 }
 
 export interface MoloMoloQuoteCalculeFormsData {

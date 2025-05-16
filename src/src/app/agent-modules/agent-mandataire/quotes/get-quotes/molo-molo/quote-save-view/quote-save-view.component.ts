@@ -2,6 +2,7 @@ import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import {
   MoloMoloQuoteCalculeFormsData,
   QuoteMoloMoloFormsSteperForms,
+  QuotesMoloMoloCalculateQuote,
 } from "&app/agent-modules/models/molo-molo.module";
 import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
@@ -18,15 +19,18 @@ export class QuoteSaveViewComponent {
   insuranceAgent: number;
 
   isSubmitedLoading = false;
+  quotesMoloMoloCalculateQuote: QuotesMoloMoloCalculateQuote;
 
   constructor(public formateNumbeService: FormateNumbeService) {}
 
-  getQuotesCalcQuoteRes() {
+  getQuotesCalcQuoteRes(calculateData: QuotesMoloMoloCalculateQuote) {
     this.moloMoloQuoteCalculeForms = this.quoteMoloMoloForms?.get(
       "moloMoloQuoteCalculeForms",
     )?.value;
 
     console.log("moloMoloQuoteCalculeForms", this.moloMoloQuoteCalculeForms);
+    console.log("calculateData", calculateData);
+    this.quotesMoloMoloCalculateQuote = calculateData;
   }
 
   onSubmitSaveQuote() {

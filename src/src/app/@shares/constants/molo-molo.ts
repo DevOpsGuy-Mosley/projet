@@ -67,3 +67,26 @@ export const MOLOMOLO_QUOTE_CALCULE_PLAN: MoloMoloQuoteCalculePlan[] = [
     annuelle: "240000",
   },
 ];
+
+export const DEATH_BENEFIT_PLAN = [
+  {
+    formule: "Standard",
+    capitalDeces: 150000,
+    primeDecesAnnuelle: 1200,
+  },
+  {
+    formule: "Medium",
+    capitalDeces: 300000,
+    primeDecesAnnuelle: 2400,
+  },
+  {
+    formule: "VIP",
+    capitalDeces: 500000,
+    primeDecesAnnuelle: 4000,
+  },
+  {
+    formule: "VVIP",
+    capitalDeces: 1000000,
+    primeDecesAnnuelle: 8000,
+  },
+];

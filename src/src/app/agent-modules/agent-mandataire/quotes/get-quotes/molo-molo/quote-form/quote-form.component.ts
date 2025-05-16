@@ -8,6 +8,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import {
   MoloMoloQuoteCalculePlan,
   QuotesMoloMoloCalcQuoteDTO,
+  QuotesMoloMoloCalculateQuote,
 } from "&app/agent-modules/models/molo-molo.module";
 import { DatePipe } from "@angular/common";
 import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
@@ -33,6 +34,7 @@ import {
   MOLO_MOLO_QUOTE_OPTIONS,
   PAYMENT_FREQUENCY,
   MOLOMOLO_QUOTE_CALCULE_PLAN,
+  DEATH_BENEFIT_PLAN,
 } from "&app/@shares/constants/molo-molo";
 import { isNumberValue } from "&app/@core/utils/forms-validations";
 
@@ -45,7 +47,8 @@ export class QuoteFormComponent implements AfterViewInit {
   @Input() quoteMoloMoloForms: FormGroup<any>;
   @Input() customer: CustomerInfos;
 
-  @Output() aftersubmit: EventEmitter<boolean> = new EventEmitter<boolean>();
+  @Output() aftersubmit: EventEmitter<QuotesMoloMoloCalculateQuote> =
+    new EventEmitter<QuotesMoloMoloCalculateQuote>();
 
   paymentFrequencies = PAYMENT_FREQUENCY;
   quotationAmounts = QUOTATION_AMOUNTS;
@@ -135,13 +138,23 @@ export class QuoteFormComponent implements AfterViewInit {
     return undefined;
   }
 
+  get deathBenefitErrors() {
+    const field = this.quoteMoloMoloForms
+      ?.get("moloMoloQuoteCalculeForms")
+      ?.get("deathBenefit");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      }
+    }
+    return undefined;
+  }
+
   get periodicPremiumErrors() {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
       ?.get("periodicPremium");
-
-    console.log("periodicPremiumErrors", field);
-    console.log("periodicPremium value", field.value);
 
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
@@ -217,11 +230,22 @@ export class QuoteFormComponent implements AfterViewInit {
   onSelectedFormulas(event: string): void {
     this.selectedFormulas = event;
     this.updatePeriodicPremium();
+
+    this.handleDeathBenefit();
   }
 
   onSelectedFrequency(event: string): void {
     this.selectedFrequency = event;
     this.updatePeriodicPremium();
+  }
+
+  handleDeathBenefit() {
+    const deathBenefitPlan = DEATH_BENEFIT_PLAN.find(
+      (value) => value.formule === this.selectedFormulas,
+    );
+    this.quoteMoloMoloForms?.get("moloMoloQuoteCalculeForms")?.patchValue({
+      deathBenefit: deathBenefitPlan.capitalDeces,
+    });
   }
 
   private updatePeriodicPremium(): void {
@@ -283,9 +307,9 @@ export class QuoteFormComponent implements AfterViewInit {
     this.isSubmitedLoading = true;
     console.log("newQuoteCalculateData", newQuoteCalculateData);
     this.moloMoloService.postQuotesCalcQuote(newQuoteCalculateData).subscribe({
-      next: () => {
+      next: (calculateData) => {
         this.isSubmitedLoading = false;
-        this.aftersubmit.emit(true);
+        this.aftersubmit.emit(calculateData as QuotesMoloMoloCalculateQuote);
         this.basicLoaderService.handleBundleLoading(false);
       },
       error: () => {
@@ -295,7 +319,7 @@ export class QuoteFormComponent implements AfterViewInit {
     });
   }
   private formatDateForSubmission(date: Date | string): string {
-    return changeDateSeparator(date, this.datepipe, "yyyy-MM-dd");
+    return changeDateSeparator(date, this.datepipe, "dd/MM/YYYY");
   }
 
   private buildCalcQuotePayload(): QuotesMoloMoloCalcQuoteDTO {
@@ -304,17 +328,14 @@ export class QuoteFormComponent implements AfterViewInit {
     ).value;
     console.log("formData", formData);
 
-    const quoteAmountToNumber = Number(formData.amount);
-    const insuredDOB = formData.insuredDateOfBirth;
     const effectiveDate = formData.dateEffect;
     return {
-      periodicity: formData.periodicity,
-      quoteAmount: quoteAmountToNumber,
-      insuredType: formData.insuredType,
-      insuredName: formData.insuredFullname,
-      insuredDOB: this.formatDateForSubmission(insuredDOB),
+      deathBenefit: formData.deathBenefit,
+      paymentFrequecy: formData.periodicity,
       contractTime: Number(formData.contractDuration),
       effectiveDate: this.formatDateForSubmission(effectiveDate),
+      deathPremium: Number(formData.periodicPremium),
+      option: formData.option,
     };
   }
 }
