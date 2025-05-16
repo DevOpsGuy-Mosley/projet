@@ -1,10 +1,6 @@
-import { OcrService } from "&app/@core/services/ocr/ocr.service";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { uploadFileByAsync } from "&app/@core/utils/upload-file";
-import {
-  OcrDataDrivingLicenseInfo,
-  OcrDataType,
-} from "&app/@shares/models/ocr.model";
+
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CommonModule } from "@angular/common";
 import { Component, Input } from "@angular/core";
@@ -66,7 +62,7 @@ export class DamageFormComponent {
 
   constructor(
     private translationService: TranslationService,
-    private ocrService: OcrService,
+    // private ocrService: OcrService,
   ) {
     this.translationService.handleTranslation();
   }
@@ -151,27 +147,10 @@ export class DamageFormComponent {
       const tempfiles: Files = await uploadFileByAsync(event);
       this.drivingLicenceName = tempfiles.name;
       tempfiles.content = tempfiles.content.split(",")[1];
-      const ocrData = {
-        customerID: 25408,
-        emailID: "pkouadio@box.africa",
-        filesUpload: tempfiles,
-        ocrDataType: OcrDataType.DRIVING_LICENSE,
-      };
 
       this.insuranceClaimForms?.get("damageForm").patchValue({
         uploadDrivingLicence: tempfiles,
       });
-
-      this.ocrService
-        .postOcrData<OcrDataDrivingLicenseInfo>(ocrData)
-        .subscribe({
-          next: (response) => {
-            console.log("OcrDataDrivingLicenseInfo", response);
-          },
-          error: (err) => {
-            console.log("ocrData err", err);
-          },
-        });
     } catch (err) {
       console.error("File upload failed:", err);
     }

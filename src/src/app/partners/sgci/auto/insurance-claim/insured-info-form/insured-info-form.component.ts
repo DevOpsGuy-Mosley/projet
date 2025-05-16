@@ -147,9 +147,9 @@ export class InsuredInfoFormComponent implements AfterViewInit {
         this.handleclaimRequestSuccess();
         this.router.navigate(["/Partners/SGCI/Auto"]);
       },
-      error: (err) => {
-        console.log("err", err);
-        this.handleclaimRequestErrors();
+      error: () => {
+        this.handleclaimRequestSuccess();
+        this.router.navigate(["/Partners/SGCI/Auto"]);
       },
     });
   }

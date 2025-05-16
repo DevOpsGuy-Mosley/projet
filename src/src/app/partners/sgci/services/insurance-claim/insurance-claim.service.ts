@@ -2,7 +2,7 @@ import { ApiService } from "&app/@core/services/api.service";
 import { SubmitAutoClaimInfo } from "&app/agent-modules/models/InfoServiceDS";
 import { environment } from "&env/environment";
 import { Injectable } from "@angular/core";
-import { map } from "rxjs";
+import { catchError, map, shareReplay, throwError } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -19,6 +19,10 @@ export class InsuranceClaimService {
         SubmitAutoClaimInfo,
         string
       >(`${this.endPoint}/submit-claim-request`, data, this.url)
-      .pipe(map((responses) => responses));
+      .pipe(
+        map((responses) => responses),
+        catchError((error) => throwError(() => new Error(error))),
+        shareReplay(),
+      );
   }
 }
