@@ -3,11 +3,12 @@
     class="row header-container m-0 flex-fill"
     style="background-color: transparent"
     *ngIf="this.isAutoCalculate">
-    <h6 class="header">{{ "Choisissez votre pack" | translate }}</h6>
-
-    <p class="subtile-text">
-      Sélectionnez le pack qui correspond le mieux à vos besoins
-    </p>
+    <h6 class="header my-4">
+      {{
+        " Sélectionnez le pack qui correspond le mieux à vos besoins"
+          | translate
+      }}
+    </h6>
   </div>
 
   <div class="row card-container m-0 flex-fill garanties-container my-4 mt-3">
