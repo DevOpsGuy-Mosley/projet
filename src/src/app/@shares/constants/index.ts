@@ -109,7 +109,7 @@ export const CONTRACT_DURATIONS = [
   { label: "YEARLY", value: "YEARLY", type: 12 },
 ];
 
-export const CONTACT_ALLIANZ = ["+225 27 20 23 50 50", "+225 27 20 30 40 00"];
+export const CONTACT_ALLIANZ = ["+225 27 20 27 77 77", "+225 27 20 27 77 77"];
 
 export const EMAIL_ALLIANZ = "saci-relationclient@sanlamallianz.com";
 

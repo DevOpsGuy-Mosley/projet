@@ -28,6 +28,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { env } from "&env/.env";
 import { environment } from "&env/environment";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { CONTACT_ALLIANZ } from "&app/@shares/constants";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -37,6 +38,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
   private readonly unsubscribe: Subject<unknown> = new Subject<unknown>();
   emailAllianz = "saci-relationclient@sanlamallianz.com";
+  contactAllianz = CONTACT_ALLIANZ;
 
   defaultAmount = env.othersProductsAmountDev ?? "";
   errors: Errors = {
