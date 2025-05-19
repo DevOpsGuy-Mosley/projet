@@ -6,6 +6,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { CountryModel } from "&app/agent-modules/models";
 import { AZ_VOYAGE_TYPE_QUOTE } from "&app/agent-modules/models/azVoyage.module";
 import { AzVoyageService } from "&app/agent-modules/services/az-voyage/az-voyage.service";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { DatePipe } from "@angular/common";
 import {
   Component,
@@ -17,6 +18,8 @@ import {
 } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { Observable } from "rxjs";
+import { EditLeadToCustomerComponent } from "../../edit-lead-to-customer/edit-lead-to-customer.component";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 
 @Component({
   selector: "app-az-voyage-forms",
@@ -42,6 +45,8 @@ export class AzVoyageFormsComponent implements OnInit {
     private basicLoaderService: BasicLoaderService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private commonToasterService: CommonToasterService,
+    private customerServiceService: CustomerServiceService,
+    private _dialogService: DialogService,
   ) {}
 
   ngOnInit(): void {
@@ -140,32 +145,62 @@ export class AzVoyageFormsComponent implements OnInit {
     return changeDateSeparator(date, this.datepipe, "yyyy-MM-dd");
   }
 
-  private buildQuotePayload() {
-    const formValues = this.vayageSubscriptionForms.value;
+  private buildQuotePayload(email?: string) {
+    const { departureDate, returnDate, dateOfBirth, travelDestination } =
+      this.vayageSubscriptionForms.value;
+
+    const customerEmail = email ?? this.customer?.emailID;
 
     return {
       typeQuote: AZ_VOYAGE_TYPE_QUOTE.FOR_A_THIRD_PARTY,
-      dateDepart: this.formatDateForSubmission(formValues.departureDate),
-      dateRetour: this.formatDateForSubmission(formValues.returnDate),
-      dateNaissance: this.formatDateForSubmission(formValues.dateOfBirth),
-      email: this.customer?.emailID,
-      paysDestination: formValues.travelDestination,
+      dateDepart: this.formatDateForSubmission(departureDate),
+      dateRetour: this.formatDateForSubmission(returnDate),
+      dateNaissance: this.formatDateForSubmission(dateOfBirth),
+      email: customerEmail,
+      paysDestination: travelDestination,
     };
   }
 
-  onSubmitAzVoyageCalcQuote(): void {
+  onSubmit() {
+    this.checkCustomerEmailValidators();
+  }
+
+  checkCustomerEmailValidators() {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer.emailID)
+      .subscribe({
+        next: () => {
+          const dialogRef = this._dialogService.showDialog(
+            EditLeadToCustomerComponent,
+            { email: this.customer.emailID },
+          );
+
+          dialogRef.afterClosed().subscribe((value) => {
+            if (value.isUpdateData) {
+              this.handleAzVoyageCalcQuote(value?.email);
+            }
+          });
+        },
+        error: () => {
+          this.handleAzVoyageCalcQuote();
+        },
+      });
+  }
+
+  handleAzVoyageCalcQuote(email?: string): void {
     if (!this.handleIstravelDestinationValidation()) {
       this.handleInvalidDestination();
       return;
     }
-
-    const newQuoteVayage = this.buildQuotePayload();
+    this.basicLoaderService.handleBundleLoading(true);
+    const newQuoteVayage = this.buildQuotePayload(email);
     this.isSubmitedLoading = true;
 
     this.azVoyageService.postQuotesVoyageCalcQuote(newQuoteVayage).subscribe({
       next: () => {
         this.isSubmitedLoading = false;
         this.aftersubmit.emit(true);
+        this.basicLoaderService.handleBundleLoading(false);
       },
       error: () => {
         this.isSubmitedLoading = false;
