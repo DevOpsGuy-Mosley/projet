@@ -1631,5 +1631,6 @@
   "amount_per_instalment": "Montant Par Echeance",
   "maturities_number": "Nombre d'échéances",
   "gross_capital_guarantee": "Capital garanti au taux brut de",
-  "contract_duration_information": "Informations sur la durée du contrat"
+  "contract_duration_information": "Informations sur la durée du contrat",
+  "subscribe": "Souscrire"
 }

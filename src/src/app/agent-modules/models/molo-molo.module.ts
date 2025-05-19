@@ -9,7 +9,16 @@ export interface QuotesMoloMoloCalcQuoteDTO {
   option: string;
 }
 
-export interface QuotesMoloMoloCalculateQuote {
+export interface QuotesSaveQuoteDTO {
+  productCode: number;
+  email: string;
+  productName: string;
+  planName: string;
+  planCode: number;
+  quoteData: MoloMoloQuoteDate;
+}
+
+export interface MoloMoloQuoteDate {
   deathBenefit: number;
   deathPremium: number;
   capitalGuaranteedWithRate: number;
@@ -18,7 +27,7 @@ export interface QuotesMoloMoloCalculateQuote {
   montantParEcheance: number;
   nombreEcheances: number;
   endContractTime: string;
-  option: MoloMoloOption;
+  option: number;
   paymentFrequecy: number;
   effectiveDate: string;
   contractTime: number;

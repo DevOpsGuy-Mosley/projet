@@ -1639,5 +1639,6 @@
   "amount_per_instalment": "Amount per instalment",
   "maturities_number": "Number of maturities",
   "gross_capital_guarantee": "Capital guaranteed at a gross rate of",
-  "contract_duration_information": "Information on contract duration"
+  "contract_duration_information": "Information on contract duration",
+  "subscribe": "Subscribe"
 }

@@ -8,7 +8,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import {
   MoloMoloQuoteCalculePlan,
   QuotesMoloMoloCalcQuoteDTO,
-  QuotesMoloMoloCalculateQuote,
+  MoloMoloQuoteDate,
 } from "&app/agent-modules/models/molo-molo.module";
 import { DatePipe } from "@angular/common";
 import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
@@ -47,8 +47,8 @@ export class QuoteFormComponent implements AfterViewInit {
   @Input() quoteMoloMoloForms: FormGroup<any>;
   @Input() customer: CustomerInfos;
 
-  @Output() aftersubmit: EventEmitter<QuotesMoloMoloCalculateQuote> =
-    new EventEmitter<QuotesMoloMoloCalculateQuote>();
+  @Output() aftersubmit: EventEmitter<MoloMoloQuoteDate> =
+    new EventEmitter<MoloMoloQuoteDate>();
 
   paymentFrequencies = PAYMENT_FREQUENCY;
   quotationAmounts = QUOTATION_AMOUNTS;
@@ -223,7 +223,7 @@ export class QuoteFormComponent implements AfterViewInit {
     WEEKLY: "hebdomadaire",
     MONTHLY: "mensuelle",
     QUARTERLY: "trimestrielle",
-    SEMESTERLY: "semestrielle",
+    BIANNUAL: "semestrielle",
     YEAANNUALRLY: "annuelle",
   };
 
@@ -259,7 +259,8 @@ export class QuoteFormComponent implements AfterViewInit {
 
     if (plan && fieldKey) {
       const premium = plan[fieldKey];
-      this.quoteMoloMoloForms?.get(" ")?.patchValue({
+      console.log("premium", premium);
+      this.quoteMoloMoloForms?.get("moloMoloQuoteCalculeForms")?.patchValue({
         periodicPremium: premium,
       });
       this.minperiodicPremium = premium;
@@ -303,7 +304,7 @@ export class QuoteFormComponent implements AfterViewInit {
     this.moloMoloService.postQuotesCalcQuote(newQuoteCalculateData).subscribe({
       next: (calculateData) => {
         this.isSubmitedLoading = false;
-        this.aftersubmit.emit(calculateData as QuotesMoloMoloCalculateQuote);
+        this.aftersubmit.emit(calculateData as MoloMoloQuoteDate);
         this.basicLoaderService.handleBundleLoading(false);
       },
       error: () => {

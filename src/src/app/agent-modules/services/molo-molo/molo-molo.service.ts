@@ -3,7 +3,8 @@ import { DefaultQuotesAzVoyageCalcQuoteResp } from "&app/@shares/constants/defau
 import { QuotesAzVoyageCalcQuoteResp } from "&app/agent-modules/models/azVoyage.module";
 import {
   QuotesMoloMoloCalcQuoteDTO,
-  QuotesMoloMoloCalculateQuote,
+  MoloMoloQuoteDate,
+  QuotesSaveQuoteDTO,
 } from "&app/agent-modules/models/molo-molo.module";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, catchError, map, Observable } from "rxjs";
@@ -28,22 +29,22 @@ export class MoloMoloService {
     return this.apiService
       ._post<
         QuotesMoloMoloCalcQuoteDTO,
-        QuotesMoloMoloCalculateQuote
+        MoloMoloQuoteDate
       >(`${this.quoteEndpoint}/molo-molo/cal-quote`, values)
       .pipe(
-        map((responses: QuotesMoloMoloCalculateQuote) => responses),
+        map((responses: MoloMoloQuoteDate) => responses),
         catchError((error) => error),
       );
   }
 
-  postQuotesSaveQuote(values: QuotesMoloMoloCalcQuoteDTO) {
+  postQuotesSaveQuote(values: QuotesSaveQuoteDTO) {
     return this.apiService
       ._post<
-        QuotesMoloMoloCalcQuoteDTO,
-        QuotesMoloMoloCalculateQuote
+        QuotesSaveQuoteDTO,
+        MoloMoloQuoteDate
       >(`${this.quoteEndpoint}/molo-molo/save-quote`, values)
       .pipe(
-        map((responses: QuotesMoloMoloCalculateQuote) => responses),
+        map((responses: MoloMoloQuoteDate) => responses),
         catchError((error) => error),
       );
   }

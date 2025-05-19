@@ -1,13 +1,22 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import {
   MoloMoloOption,
   MoloMoloQuoteCalculeFormsData,
   PeriodicityLife,
   QuoteMoloMoloFormsSteperForms,
-  QuotesMoloMoloCalculateQuote,
+  MoloMoloQuoteDate,
 } from "&app/agent-modules/models/molo-molo.module";
+import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
 import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
+import { QuoteGetquoteSuccesspopupComponent } from "../../quote-getquote-successpopup/quote-getquote-successpopup.component";
+import {
+  ProductCode,
+  ProductName,
+} from "&app/agent-modules/models/products.model";
+import { UserService } from "&app/@core/services/user-service";
 
 @Component({
   selector: "app-quote-save-view",
@@ -21,11 +30,17 @@ export class QuoteSaveViewComponent {
   insuranceAgent: number;
 
   isSubmitedLoading = false;
-  quotesMoloMoloCalculateQuote: QuotesMoloMoloCalculateQuote;
+  quotesMoloMoloCalculateQuote: MoloMoloQuoteDate;
 
-  constructor(public formateNumbeService: FormateNumbeService) {}
+  constructor(
+    public formateNumbeService: FormateNumbeService,
+    private moloMoloService: MoloMoloService,
+    private basicLoaderService: BasicLoaderService,
+    private _dialogService: DialogService,
+    private userService: UserService,
+  ) {}
 
-  getQuotesCalcQuoteRes(calculateData: QuotesMoloMoloCalculateQuote) {
+  getQuotesCalcQuoteRes(calculateData: MoloMoloQuoteDate) {
     this.moloMoloQuoteCalculeForms = this.quoteMoloMoloForms?.get(
       "moloMoloQuoteCalculeForms",
     )?.value;
@@ -58,8 +73,39 @@ export class QuoteSaveViewComponent {
     return periodicityMap[value] || "";
   }
 
+  getAgentMail() {
+    const currentUser = this.userService.getUserInfos();
+    console.log("currentUser", currentUser);
+    return currentUser.nameid ?? "";
+  }
+
   onSubmitSaveQuote() {
     this.isSubmitedLoading = true;
     console.log("quoteMoloMoloForms", this.quoteMoloMoloForms.value);
+    const formulas = this.quotationOptions(
+      this.quotesMoloMoloCalculateQuote.option,
+    );
+    console.log("formulas", formulas);
+    const data = {
+      productCode: ProductCode.MOLO_MOLO,
+      email: this.getAgentMail(),
+      productName: ProductName.MOLO_MOLO,
+      planName: `${ProductName.MOLO_MOLO} ${formulas}`,
+      planCode: ProductCode.MOLO_MOLO,
+      quoteData: this.quotesMoloMoloCalculateQuote,
+    };
+    this.basicLoaderService.handleBundleLoading(true);
+    this.moloMoloService.postQuotesSaveQuote(data).subscribe({
+      next: (res) => {
+        console.log("res", res);
+        this.isSubmitedLoading = false;
+        this.basicLoaderService.handleBundleLoading(false);
+        this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
+      },
+      error: () => {
+        this.isSubmitedLoading = false;
+        this.basicLoaderService.handleBundleLoading(false);
+      },
+    });
   }
 }

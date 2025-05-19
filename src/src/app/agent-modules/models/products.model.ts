@@ -31,6 +31,7 @@ export enum ProductName {
   AZ_ASSUR_MOTOR = "AZ ASSUR MOTOR",
   AZ_ASSUR_APA = "AZ ASSUR APA",
   AZ_ASSUR_VOYAGE = "Assurance-Voyage",
+  MOLO_MOLO = "MOLO-MOLO",
 }
 
 export enum ProductKey {
@@ -61,6 +62,7 @@ export enum ProductCode {
   NEW_FORMULARS_AUTO = 0,
   NEW_FORMULARS_AUTOS = 600,
   ASSUR_VOYAGE = 1658,
+  MOLO_MOLO = 95,
 }
 
 export const PRODUCTS_VALUES = [
