@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.50.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.48.3...v1.50.0) (2025-05-19)
+
+
+### Features
+
+* **molo-molo:** quote save view implementation ([bacb486](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bacb4861b2c23befb8e9f2daf6a002ea43d187e2))
+* **subscription-molo-molo:** subscription page implementation ([7f6dac2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7f6dac2bac7fb4a65bcd38e22568091d5f1fda65))
+
 ## [1.49.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.48.3...v1.49.0) (2025-05-19)
 
 
