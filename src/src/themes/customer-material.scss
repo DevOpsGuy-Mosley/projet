@@ -665,7 +665,6 @@ input::-webkit-inner-spin-button {
       0px 0px 0px 0px rgba(0, 0, 0, 0.12) !important;
   }
   .btn-edt {
-    color: #0075c9 !important;
     border-radius: 10px !important;
     background-color: #ffffff !important;
   }
@@ -798,5 +797,58 @@ input::-webkit-inner-spin-button {
   @media (max-width: 600px) {
     padding-left: 0px !important;
     padding-right: 0px !important;
+  }
+}
+
+.agent-mandataire-accordion {
+  margin-top: -16px !important;
+  .mat-expansion-panel:not([class*="mat-elevation-z"]) {
+    box-shadow:
+      0px 0px 0px 0px rgba(0, 0, 0, 0.2),
+      0px 0px 0px 0px rgba(0, 0, 0, 0.14),
+      0px 0px 0px 0px rgba(0, 0, 0, 0.12) !important;
+  }
+  .btn-edt {
+    color: #0075c9 !important;
+    border-radius: 10px !important;
+    background-color: #ffffff !important;
+  }
+  .mat-expanded {
+    background-color: #ffffff !important;
+  }
+
+  .mat-expansion-panel {
+    margin-bottom: 17px !important;
+    background-color: #ffffff;
+    border-radius: 8px;
+    .mat-expansion-panel-header {
+      .mat-panel-title {
+        color: #333;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 130%; /* 20.8px */
+        letter-spacing: -0.16px;
+        font-family: "AllianzNeo-SemiBold", sans-serif;
+      }
+    }
+    .label {
+      .subtitle {
+        color: #4b5563;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 130%; /* 20.8px */
+        font-family: "AllianzNeo-Light", sans-serif;
+      }
+      p {
+        color: #4b5563;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 130%; /* 18.2px */
+      }
+    }
   }
 }
