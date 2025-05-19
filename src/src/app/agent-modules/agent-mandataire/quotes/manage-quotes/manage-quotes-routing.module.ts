@@ -172,6 +172,13 @@ const routes: Routes = [
             (m) => m.SubscriptionMrhModule,
           ),
       },
+      {
+        path: "SubscriptionMoloMolo/:quoteId",
+        loadChildren: () =>
+          import("./subscription-molo-molo/subscription-molo-molo.module").then(
+            (m) => m.SubscriptionMoloMoloModule,
+          ),
+      },
     ],
   },
 ];

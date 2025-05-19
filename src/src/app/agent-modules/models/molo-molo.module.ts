@@ -18,6 +18,11 @@ export interface QuotesSaveQuoteDTO {
   quoteData: MoloMoloQuoteDate;
 }
 
+export interface QuotesSaveQuoteResponse {
+  quoteID: number;
+  apiStatus: boolean;
+}
+
 export interface MoloMoloQuoteDate {
   deathBenefit: number;
   deathPremium: number;

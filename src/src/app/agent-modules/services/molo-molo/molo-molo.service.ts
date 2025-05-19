@@ -5,6 +5,7 @@ import {
   QuotesMoloMoloCalcQuoteDTO,
   MoloMoloQuoteDate,
   QuotesSaveQuoteDTO,
+  QuotesSaveQuoteResponse,
 } from "&app/agent-modules/models/molo-molo.module";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, catchError, map, Observable } from "rxjs";
@@ -41,10 +42,10 @@ export class MoloMoloService {
     return this.apiService
       ._post<
         QuotesSaveQuoteDTO,
-        MoloMoloQuoteDate
+        QuotesSaveQuoteResponse
       >(`${this.quoteEndpoint}/molo-molo/save-quote`, values)
       .pipe(
-        map((responses: MoloMoloQuoteDate) => responses),
+        map((responses: QuotesSaveQuoteResponse) => responses),
         catchError((error) => error),
       );
   }

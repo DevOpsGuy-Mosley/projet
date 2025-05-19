@@ -1,6 +1,6 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
+
 import {
   MoloMoloOption,
   MoloMoloQuoteCalculeFormsData,
@@ -11,12 +11,12 @@ import {
 import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
 import { Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
-import { QuoteGetquoteSuccesspopupComponent } from "../../quote-getquote-successpopup/quote-getquote-successpopup.component";
 import {
   ProductCode,
   ProductName,
 } from "&app/agent-modules/models/products.model";
 import { UserService } from "&app/@core/services/user-service";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-quote-save-view",
@@ -36,8 +36,8 @@ export class QuoteSaveViewComponent {
     public formateNumbeService: FormateNumbeService,
     private moloMoloService: MoloMoloService,
     private basicLoaderService: BasicLoaderService,
-    private _dialogService: DialogService,
     private userService: UserService,
+    private router: Router,
   ) {}
 
   getQuotesCalcQuoteRes(calculateData: MoloMoloQuoteDate) {
@@ -96,11 +96,13 @@ export class QuoteSaveViewComponent {
     };
     this.basicLoaderService.handleBundleLoading(true);
     this.moloMoloService.postQuotesSaveQuote(data).subscribe({
-      next: (res) => {
+      next: (res: any) => {
         console.log("res", res);
         this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
-        this._dialogService.showDialog(QuoteGetquoteSuccesspopupComponent);
+        this.router.navigate([
+          `/Mandataire/Quotes/ManageQuotes/SubscriptionMoloMolo/${res.quoteID}`,
+        ]);
       },
       error: () => {
         this.isSubmitedLoading = false;
