@@ -462,10 +462,6 @@ export class NonlifeQuoteCalcAutoService {
           this.formulesMotorSimpleThirdParty = item;
           this.bSimpleThirdparty = true;
         }
-        if (item.formula === "TIERS SIMPLES") {
-          this.formulesMotorSimpleThirdParty = item;
-          this.bSimpleThirdparty = true;
-        }
         if (item.formula === "TIERS COMPLET") {
           this.formulesMotorThirdPartyFull = item;
           this.bThirdpartyFull = true;
