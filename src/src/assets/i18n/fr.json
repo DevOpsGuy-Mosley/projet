@@ -1142,7 +1142,7 @@
   "employer": "Entreprise",
   "profession": "Profession",
   "id_card_type": "Type de carte d'identité",
-  "id_card_type_warning": "Veuillez saisir le type de la cart d'identité",
+  "id_card_type_warning": "Veuillez selectionner le type de la cart d'identité",
   "id_number": "Numéro d'identification",
   "id_number_warning": "Veuillez saisir le numméro d'identité",
   "rib": "Relevé d'identité bancaire (RIB)",
@@ -1634,5 +1634,8 @@
   "maturities_number": "Nombre d'échéances",
   "gross_capital_guarantee": "Capital garanti au taux brut de",
   "contract_duration_information": "Informations sur la durée du contrat",
-  "subscribe": "Souscrire"
+  "subscribe": "Souscrire",
+  "step": "Étape",
+  "molo_molo_insured_form_title": "Entrez les informations de l'assuré",
+  "molo_molo_email_exist_form_title": "Entrez l'email de l'assuré"
 }

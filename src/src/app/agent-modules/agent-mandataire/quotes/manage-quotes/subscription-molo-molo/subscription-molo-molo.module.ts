@@ -3,9 +3,35 @@ import { CommonModule } from "@angular/common";
 
 import { SubscriptionMoloMoloRoutingModule } from "./subscription-molo-molo-routing.module";
 import { SubscriptionMoloMoloComponent } from "./subscription-molo-molo.component";
+import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator/thousands-separator.module";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
+
+import { MatStepperModule } from "@angular/material/stepper";
+import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
+import { HttpClient } from "@angular/common/http";
+import { MoloMoloInsuredFormsComponent } from "./molo-molo-insured-forms/molo-molo-insured-forms.component";
+import { EmailExistFormComponent } from "./email-exist-form/email-exist-form.component";
 
 @NgModule({
   declarations: [SubscriptionMoloMoloComponent],
-  imports: [CommonModule, SubscriptionMoloMoloRoutingModule],
+  imports: [
+    CommonModule,
+    SubscriptionMoloMoloRoutingModule,
+    ThousandsSeparatorModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatStepperModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient],
+      },
+    }),
+    MoloMoloInsuredFormsComponent,
+    EmailExistFormComponent,
+  ],
+  providers: [TranslationService],
 })
 export class SubscriptionMoloMoloModule {}
