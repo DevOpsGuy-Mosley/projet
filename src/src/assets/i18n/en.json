@@ -1642,5 +1642,8 @@
   "maturities_number": "Number of maturities",
   "gross_capital_guarantee": "Capital guaranteed at a gross rate of",
   "contract_duration_information": "Information on contract duration",
-  "subscribe": "Subscribe"
+  "subscribe": "Subscribe",
+  "step": "Step",
+  "molo_molo_insured_form_title": "Add the insured's identity details",
+  "molo_molo_email_exist_form_title": "Enter the policyholder's email"
 }

@@ -30,7 +30,7 @@ export const PAYMENT_FREQUENCY = [
   { label: "MONTHLY", value: "MONTHLY", type: 1 },
   { label: "QUARTERLYs", value: "QUARTERLY", type: 3 },
   { label: "SEMI_ANNUAL", value: "BIANNUAL", type: 6 },
-  { label: "ANNUAL", value: "YEAANNUALRLY", type: 12 },
+  { label: "ANNUAL", value: "YEARLY", type: 12 },
 ];
 
 export const MOLOMOLO_QUOTE_CALCULE_PLAN: MoloMoloQuoteCalculePlan[] = [

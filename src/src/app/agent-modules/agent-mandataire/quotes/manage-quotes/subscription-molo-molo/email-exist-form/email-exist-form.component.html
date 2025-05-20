@@ -1,0 +1,42 @@
+<form
+  id="email-exist-form"
+  [formGroup]="subscriptionMoloMoloForms"
+  class="row email-exist-form g-4 p-2 mb-5">
+  <div
+    class="row m-0 flex-fill mt-5 mb-2 form-group-container justify-content-start"
+    formGroupName="emailExistForm">
+    <h5 class="title text-start mb-4">
+      {{ "molo_molo_email_exist_form_title" | translate }}
+    </h5>
+    <div
+      class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "mail" | translate }} <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field appearance="outline" class="mat-form-field">
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="email"
+          required />
+        <mat-error *ngIf="emailErrors">
+          {{ emailErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row m-0 flex-fill justify-content-center btn-group gap-4">
+    <button
+      mat-flat-button
+      matStepperNext
+      [disabled]="subscriptionMoloMoloForms?.get('emailExistForm')?.invalid"
+      [ngClass]="{
+        btndisabled: subscriptionMoloMoloForms?.get('emailExistForm')?.invalid,
+      }"
+      color="primary"
+      (click)="onGoToNext()"
+      class="new-btn-next order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-12 col-lg-6">
+      {{ "next" | translate }}
+    </button>
+  </div>
+</form>

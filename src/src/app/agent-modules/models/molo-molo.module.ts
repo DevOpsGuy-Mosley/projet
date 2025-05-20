@@ -90,3 +90,34 @@ export interface MoloMoloQuoteCalculePlan {
   semestrielle: string;
   annuelle: string;
 }
+
+export interface SubscriptionMoloMoloForms {
+  emailExistForm: FormGroup<EmailExistForm>;
+  moloMoloInsuredForms: FormGroup<MoloMoloInsuredForms>;
+}
+
+export interface EmailExistForm {
+  email: FormControl<string>;
+}
+export interface EmailExistFormData {
+  email: string;
+}
+
+export interface MoloMoloInsuredForms {
+  firstname: FormControl<string>;
+  lastname: FormControl<string>;
+  birthdate: FormControl<string>;
+  birthplace: FormControl<string>;
+  phone: FormControl<string>;
+  matrimonialstatus: FormControl<string>;
+  idCardType: FormControl<string>;
+  idNumber: FormControl<string>;
+  gender: FormControl<string>;
+  address: FormControl<string>;
+  postalAddress: FormControl<string>;
+  accountNumber: FormControl<number>;
+  agentCode: FormControl<string>;
+  profession: FormControl<string>;
+  employer: FormControl<string>;
+  rib: FormControl<string>;
+}
