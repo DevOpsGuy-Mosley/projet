@@ -1643,5 +1643,7 @@
   "molo_molo_beneficiary_Born_and_unborn": "Enfants nés et à naître",
   "other_to_specify": "Autre à préciser",
   "relationship": "Lien de filiation",
-  "uploadIdDocument": "Téléchargez la ou les pièces d'identité"
+  "uploadIdDocument": "Téléchargez la ou les pièces d'identité",
+  "molo_molo_email_exist_form_details": "Information sur l'e-mail de l'assuré",
+  "molo_molo_insured_form_details": "Information sur l'assuré"
 }

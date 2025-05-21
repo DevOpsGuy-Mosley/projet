@@ -13,6 +13,7 @@ import { HttpClient } from "@angular/common/http";
 import { MoloMoloInsuredFormsComponent } from "./molo-molo-insured-forms/molo-molo-insured-forms.component";
 import { EmailExistFormComponent } from "./email-exist-form/email-exist-form.component";
 import { MoloMoloBeneficiaryFormsComponent } from "./molo-molo-beneficiary-forms/molo-molo-beneficiary-forms.component";
+import { MoloMoloSommaryFormsComponent } from "./molo-molo-sommary-forms/molo-molo-sommary-forms.component";
 
 @NgModule({
   declarations: [SubscriptionMoloMoloComponent],
@@ -33,6 +34,7 @@ import { MoloMoloBeneficiaryFormsComponent } from "./molo-molo-beneficiary-forms
     MoloMoloInsuredFormsComponent,
     EmailExistFormComponent,
     MoloMoloBeneficiaryFormsComponent,
+    MoloMoloSommaryFormsComponent,
   ],
   providers: [TranslationService],
 })
