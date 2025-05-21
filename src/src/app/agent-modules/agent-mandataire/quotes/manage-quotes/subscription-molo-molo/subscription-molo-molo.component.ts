@@ -1,4 +1,5 @@
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
+import { FILES } from "&app/@shares/constants";
 import { SubscriptionMoloMoloForms } from "&app/agent-modules/models/molo-molo.module";
 import { Component, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
@@ -55,6 +56,7 @@ export class SubscriptionMoloMoloComponent {
         idCardType: ["", Validators.required],
         idNumber: ["", Validators.required],
         gender: ["", Validators.required],
+        uploadIdDocument: [FILES, Validators.required],
         address: [""],
         postalAddress: [""],
         accountNumber: [0],
@@ -62,6 +64,16 @@ export class SubscriptionMoloMoloComponent {
         profession: [""],
         employer: [""],
         rib: [""],
+      }),
+      beneficiaryForms: this.fb.group({
+        firstnameBeneficiary: [""],
+        lastnameBeneficiary: [""],
+        birthdateBeneficiary: [""],
+        idCardTypeBeneficiary: [""],
+        idNumberBeneficiary: [""],
+        phoneBeneficiary: [""],
+        relationship: [""],
+        uploadIdDocumentBeneficiary: [FILES],
       }),
     });
   }

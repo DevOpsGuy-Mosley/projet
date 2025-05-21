@@ -1,0 +1,19 @@
+.beneficiary-forms {
+  .form-group-container {
+    .choose-beneficiary-form-group,
+    .beneficiary-info-form-group {
+      border-radius: 8px;
+      border: 0px solid #e5e7eb;
+      background: #ffffff;
+      padding: 24px 24px;
+    }
+    .button-group {
+      padding: 24px;
+      padding-left: 40px;
+      padding-right: 40px;
+      button {
+        border-radius: 8px;
+      }
+    }
+  }
+}

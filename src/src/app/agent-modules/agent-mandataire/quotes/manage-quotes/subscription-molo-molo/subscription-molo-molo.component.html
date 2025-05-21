@@ -29,6 +29,15 @@
               subscriptionMoloMoloForms
             "></app-molo-molo-insured-forms>
         </mat-step>
+        <mat-step
+          formGroupName="beneficiaryForms"
+          [stepControl]="subscriptionMoloMoloForms.get('beneficiaryForms')!">
+          <h6 class="state-label">{{ "step" | translate }} 3/5</h6>
+          <app-molo-molo-beneficiary-forms
+            [subscriptionMoloMoloForms]="
+              subscriptionMoloMoloForms
+            "></app-molo-molo-beneficiary-forms>
+        </mat-step>
       </mat-horizontal-stepper>
     </div>
   </form>

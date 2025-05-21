@@ -1,8 +1,10 @@
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { uploadFileByAsync } from "&app/@core/utils/upload-file";
 import {
   MoloMoloInsuredForms,
   SubscriptionMoloMoloForms,
 } from "&app/agent-modules/models/molo-molo.module";
+import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CommonModule } from "@angular/common";
 import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
@@ -42,6 +44,7 @@ export class MoloMoloInsuredFormsComponent implements AfterViewInit {
   @Input() subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
 
   moloMoloInsuredForms: FormGroup<MoloMoloInsuredForms>;
+  uploadIdDocumentName = "uploadIdDocument";
 
   constructor(public validateDateOfBirthService: ValidateDateOfBirthService) {}
 
@@ -81,8 +84,6 @@ export class MoloMoloInsuredFormsComponent implements AfterViewInit {
     const field = this.subscriptionMoloMoloForms
       ?.get("moloMoloInsuredForms")
       ?.get("birthdate");
-
-    console.log("birthdate field", field);
 
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
@@ -184,5 +185,20 @@ export class MoloMoloInsuredFormsComponent implements AfterViewInit {
       }
     }
     return undefined;
+  }
+
+  async handleUploadIdDocument(event: Event) {
+    try {
+      const tempfiles: Files = await uploadFileByAsync(event);
+      this.uploadIdDocumentName = tempfiles.name;
+      tempfiles.content = tempfiles.content.split(",")[1];
+
+      this.subscriptionMoloMoloForms?.get("moloMoloInsuredForms").setValue({
+        ...this.subscriptionMoloMoloForms?.get("moloMoloInsuredForms").value,
+        uploadIdDocument: tempfiles,
+      });
+    } catch (err) {
+      console.error("File upload failed:", err);
+    }
   }
 }

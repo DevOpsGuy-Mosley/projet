@@ -1637,5 +1637,11 @@
   "subscribe": "Souscrire",
   "step": "Étape",
   "molo_molo_insured_form_title": "Entrez les informations de l'assuré",
-  "molo_molo_email_exist_form_title": "Entrez l'email de l'assuré"
+  "molo_molo_email_exist_form_title": "Entrez l'email de l'assuré",
+  "molo_molo_beneficiary_form_title": "Information sur les bénéficiaire",
+  "molo_molo_beneficiary_type01": "Conjoint(e) et enfants nés et à naître",
+  "molo_molo_beneficiary_Born_and_unborn": "Enfants nés et à naître",
+  "other_to_specify": "Autre à préciser",
+  "relationship": "Lien de filiation",
+  "uploadIdDocument": "Téléchargez la ou les pièces d'identité"
 }
