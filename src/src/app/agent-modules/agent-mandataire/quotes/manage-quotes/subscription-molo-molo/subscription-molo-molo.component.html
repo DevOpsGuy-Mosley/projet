@@ -38,6 +38,16 @@
               subscriptionMoloMoloForms
             "></app-molo-molo-beneficiary-forms>
         </mat-step>
+        <mat-step
+          formGroupName="sommaryForms"
+          [stepControl]="subscriptionMoloMoloForms.get('sommaryForms')!">
+          <h6 class="state-label">{{ "step" | translate }} 4/5</h6>
+          <app-molo-molo-sommary-forms
+            (EditEvent)="stepperIndexChange($event)"
+            [subscriptionMoloMoloForms]="
+              subscriptionMoloMoloForms
+            "></app-molo-molo-sommary-forms>
+        </mat-step>
       </mat-horizontal-stepper>
     </div>
   </form>

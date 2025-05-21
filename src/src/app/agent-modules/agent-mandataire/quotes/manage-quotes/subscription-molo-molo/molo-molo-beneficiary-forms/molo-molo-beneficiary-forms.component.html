@@ -81,7 +81,7 @@
               <input
                 matInput
                 placeholder="{{ 'type_here' | translate }}"
-                formControlName="firstname"
+                formControlName="firstnameBeneficiary"
                 required />
               <mat-error
                 class="mb-sm-4 mat-error"
@@ -102,7 +102,7 @@
                 matInput
                 required
                 placeholder="{{ 'type_here' | translate }}"
-                formControlName="lastname" />
+                formControlName="lastnameBeneficiary" />
               <mat-error
                 class="mb-sm-4 mat-error"
                 *ngIf="lastnameControlErrors">
@@ -123,7 +123,7 @@
                 (keydown)="(false)"
                 autocomplete="off"
                 [matDatepicker]="pickerdob"
-                formControlName="birthdate"
+                formControlName="birthdateBeneficiary"
                 required />
               <mat-datepicker-toggle matSuffix [for]="pickerdob">
               </mat-datepicker-toggle>

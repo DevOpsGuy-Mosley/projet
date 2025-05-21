@@ -96,6 +96,9 @@ export interface SubscriptionMoloMoloForms {
   emailExistForm: FormGroup<EmailExistForm>;
   moloMoloInsuredForms: FormGroup<MoloMoloInsuredForms>;
   beneficiaryForms: FormGroup<BeneficiaryForms>;
+  sommaryForms: FormGroup<
+    EmailExistForm & MoloMoloInsuredForms & BeneficiaryForms
+  >;
 }
 
 export interface EmailExistForm {
@@ -135,3 +138,8 @@ export interface BeneficiaryForms {
   relationship: FormControl<string>;
   uploadIdDocumentBeneficiary: FormControl<Files>;
 }
+
+export interface SommaryForms
+  extends EmailExistFormData,
+    MoloMoloInsuredForms,
+    BeneficiaryForms {}

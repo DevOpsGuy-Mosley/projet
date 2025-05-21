@@ -32,6 +32,12 @@ export class SubscriptionMoloMoloComponent {
     }
   }
 
+  stepperIndexChange(event: number) {
+    setTimeout(() => {
+      this.myStepper.selectedIndex = event;
+    }, 1);
+  }
+
   handlesubscriptionSteperFormsForms() {
     this.subscriptionMoloMoloForms = this.fb.group({
       emailExistForm: this.fb.group({
@@ -66,6 +72,36 @@ export class SubscriptionMoloMoloComponent {
         rib: [""],
       }),
       beneficiaryForms: this.fb.group({
+        firstnameBeneficiary: [""],
+        lastnameBeneficiary: [""],
+        birthdateBeneficiary: [""],
+        idCardTypeBeneficiary: [""],
+        idNumberBeneficiary: [""],
+        phoneBeneficiary: [""],
+        relationship: [""],
+        uploadIdDocumentBeneficiary: [FILES],
+      }),
+      sommaryForms: this.fb.group({
+        email: [""],
+        firstname: [""],
+        lastname: [""],
+        birthdate: [""],
+        birthplace: [""],
+        phone: [""],
+
+        matrimonialstatus: [""],
+        idCardType: [""],
+        idNumber: [""],
+        gender: [""],
+        uploadIdDocument: [FILES],
+        address: [""],
+        postalAddress: [""],
+        accountNumber: [0],
+        agentCode: [""],
+        profession: [""],
+        employer: [""],
+        rib: [""],
+
         firstnameBeneficiary: [""],
         lastnameBeneficiary: [""],
         birthdateBeneficiary: [""],
