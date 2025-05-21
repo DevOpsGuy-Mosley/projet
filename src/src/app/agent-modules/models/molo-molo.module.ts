@@ -1,4 +1,5 @@
 import { FormControl, FormGroup } from "@angular/forms";
+import { Files } from "./subscriptionDS";
 
 export interface QuotesMoloMoloCalcQuoteDTO {
   deathBenefit: string;
@@ -94,6 +95,7 @@ export interface MoloMoloQuoteCalculePlan {
 export interface SubscriptionMoloMoloForms {
   emailExistForm: FormGroup<EmailExistForm>;
   moloMoloInsuredForms: FormGroup<MoloMoloInsuredForms>;
+  beneficiaryForms: FormGroup<BeneficiaryForms>;
 }
 
 export interface EmailExistForm {
@@ -120,4 +122,16 @@ export interface MoloMoloInsuredForms {
   profession: FormControl<string>;
   employer: FormControl<string>;
   rib: FormControl<string>;
+  uploadIdDocument: FormControl<Files>;
+}
+
+export interface BeneficiaryForms {
+  firstnameBeneficiary: FormControl<string>;
+  lastnameBeneficiary: FormControl<string>;
+  birthdateBeneficiary: FormControl<string>;
+  idCardTypeBeneficiary: FormControl<string>;
+  idNumberBeneficiary: FormControl<string>;
+  phoneBeneficiary: FormControl<string>;
+  relationship: FormControl<string>;
+  uploadIdDocumentBeneficiary: FormControl<Files>;
 }

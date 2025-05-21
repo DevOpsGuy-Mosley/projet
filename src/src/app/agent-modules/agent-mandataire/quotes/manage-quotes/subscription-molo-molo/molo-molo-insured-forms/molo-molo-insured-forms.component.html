@@ -6,6 +6,38 @@
     <h5 class="title text-start mb-4">
       {{ "molo_molo_insured_form_title" | translate }}
     </h5>
+    <div class="upload-id-document pt-4 gap-2 form-group">
+      <div
+        class="d-flex justify-content-center agent-uploadfile-container form-group">
+        <mat-form-field
+          appearance="outline"
+          class="col-sm-12 col-md-12 col-lg-6 uploadfile-content">
+          <mat-toolbar class="mat-toolbar gap-3 d-flex justify-content-center">
+            <img
+              id="product-voyage-image"
+              mat-card-image
+              src="assets\images\upload.svg"
+              alt="upload"
+              width="30" />
+            <input
+              matInput
+              value="{{ uploadIdDocumentName | translate }}"
+              readonly
+              name="File"
+              accept=".jng, .jpeg, .jpg, .pdf"
+              capture="environment"
+              multiple />
+          </mat-toolbar>
+          <input
+            type="file"
+            accept=".jng, .jpeg, .jpg, .pdf"
+            capture="environment"
+            #uploadDamagePhotoControl
+            class="fileControlInput"
+            (change)="handleUploadIdDocument($event)" />
+        </mat-form-field>
+      </div>
+    </div>
     <div
       class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-center">
       <div
@@ -48,7 +80,7 @@
     <div
       class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-center">
       <div
-        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
         <mat-label class="label"
           >{{ "dob" | translate }} <span class="no-star">*</span></mat-label
         >
@@ -80,7 +112,7 @@
       </div>
 
       <div
-        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
         <mat-label class="label"
           >{{ "birth_place" | translate }}
           <span class="no-star">*</span></mat-label
@@ -103,7 +135,7 @@
     <div
       class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-center">
       <div
-        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
         <mat-label class="label"
           >{{ "id_card_type" | translate }}
           <span class="no-star">*</span></mat-label
@@ -133,7 +165,7 @@
         </mat-form-field>
       </div>
       <div
-        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
         <mat-label class="label"
           >{{ "id_number" | translate }}
           <span class="no-star">*</span></mat-label
@@ -155,7 +187,7 @@
     <div
       class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-center">
       <div
-        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
         <mat-label class="label"
           >{{ "gender" | translate }} <span class="no-star">*</span></mat-label
         >
@@ -178,7 +210,7 @@
         </mat-form-field>
       </div>
       <div
-        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
         <mat-label class="label"
           >{{ "maritalstatus" | translate }}
           <span class="no-star">*</span></mat-label
@@ -209,7 +241,7 @@
     <div
       class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-start">
       <div
-        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
         <mat-label class="label"
           >{{ "ph_no" | translate }} <span class="no-star">*</span></mat-label
         >
@@ -229,7 +261,7 @@
         </mat-form-field>
       </div>
       <div
-        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
         <mat-label class="label"
           >{{ "address" | translate }} <span class="no-star">*</span></mat-label
         >
@@ -246,25 +278,34 @@
       </div>
     </div>
   </div>
-  <div class="row m-0 flex-fill justify-content-start button-group p-3">
-    <button
-      mat-stroked-button
-      color="primary"
-      id="previousbtnview"
-      matStepperPrevious
-      class="p-4 order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2">
-      {{ "previs" | translate }}
-    </button>
-    <button
-      mat-flat-button
-      matStepperNext
-      [disabled]="subscriptionMoloMoloForms?.get('emailExistForm')?.invalid"
-      [ngClass]="{
-        btndisabled: subscriptionMoloMoloForms?.get('emailExistForm')?.invalid,
-      }"
-      color="primary"
-      class="new-btn-next order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 p-4">
-      {{ "next" | translate }}
-    </button>
+  <div class="row m-0 flex-fill justify-content-start mt-4 button-group">
+    <div
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+      <button
+        mat-stroked-button
+        color="primary"
+        id="previousbtnview"
+        matStepperPrevious
+        class="p-4 order-last order-sm-last order-md-first order-lg-first">
+        {{ "previs" | translate }}
+      </button>
+    </div>
+    <div
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+      <button
+        mat-flat-button
+        matStepperNext
+        [disabled]="
+          subscriptionMoloMoloForms?.get('moloMoloInsuredForms')?.invalid
+        "
+        [ngClass]="{
+          btndisabled: subscriptionMoloMoloForms?.get('moloMoloInsuredForms')
+            ?.invalid,
+        }"
+        color="primary"
+        class="new-btn-next p-4">
+        {{ "next" | translate }}
+      </button>
+    </div>
   </div>
 </form>

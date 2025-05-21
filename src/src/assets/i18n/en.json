@@ -1645,5 +1645,11 @@
   "subscribe": "Subscribe",
   "step": "Step",
   "molo_molo_insured_form_title": "Add the insured's identity details",
-  "molo_molo_email_exist_form_title": "Enter the policyholder's email"
+  "molo_molo_email_exist_form_title": "Enter the policyholder's email",
+  "molo_molo_beneficiary_form_title": "Beneficiary information",
+  "molo_molo_beneficiary_type01": "Spouse and children born and unborn",
+  "molo_molo_beneficiary_Born_and_unborn": "Born and unborn children",
+  "other_to_specify": "Other to be specified",
+  "relationship": "Relationship to parent",
+  "uploadIdDocument": "Upload ID document(s)"
 }
