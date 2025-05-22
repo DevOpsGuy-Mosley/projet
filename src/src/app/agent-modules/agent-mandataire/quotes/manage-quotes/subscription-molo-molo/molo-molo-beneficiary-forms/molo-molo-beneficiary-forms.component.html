@@ -195,7 +195,7 @@
                 maxlength="10"
                 minlength="10"
                 type="text"
-                formControlName="phone"
+                formControlName="phoneBeneficiary"
                 required />
 
               <mat-error *ngIf="phoneNoFormControlErrors">
@@ -252,7 +252,8 @@
               subscriptionMoloMoloForms?.get('beneficiaryForms')?.invalid,
           }"
           color="primary"
-          class="new-btn-next p-4">
+          class="new-btn-next p-4"
+          (click)="onGoToNext()">
           {{ "next" | translate }}
         </button>
       </div>

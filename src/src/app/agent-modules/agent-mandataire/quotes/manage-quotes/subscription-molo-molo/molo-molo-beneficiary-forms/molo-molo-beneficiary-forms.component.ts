@@ -2,7 +2,7 @@ import { uploadFileByAsync } from "&app/@core/utils/upload-file";
 import { SubscriptionMoloMoloForms } from "&app/agent-modules/models/molo-molo.module";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CommonModule } from "@angular/common";
-import { Component, Input } from "@angular/core";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
 import {
   FormGroup,
   FormsModule,
@@ -47,6 +47,7 @@ import { TranslateModule } from "@ngx-translate/core";
 })
 export class MoloMoloBeneficiaryFormsComponent {
   @Input() subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
+  @Output() handleSetSommaryFormsValues = new EventEmitter<boolean>();
 
   isOtherToSpecify = false;
   uploadIdDocumentName = "uploadIdDocument";
@@ -62,6 +63,17 @@ export class MoloMoloBeneficiaryFormsComponent {
   onSelectedBeneficiaryType(value: string) {
     console.log("OtherToSpecify", value);
     this.isOtherToSpecify = value === "OtherToSpecify";
+    this.subscriptionMoloMoloForms?.get("beneficiaryForms").patchValue({
+      beneficiaryType: value,
+      firstnameBeneficiary: "",
+      lastnameBeneficiary: "",
+      birthdateBeneficiary: "",
+      idCardTypeBeneficiary: "",
+      idNumberBeneficiary: "",
+      phoneBeneficiary: "",
+      relationship: "",
+      uploadIdDocumentBeneficiary: undefined,
+    });
 
     const fields = [
       "firstnameBeneficiary",
@@ -197,5 +209,9 @@ export class MoloMoloBeneficiaryFormsComponent {
     } catch (err) {
       console.error("File upload failed:", err);
     }
+  }
+  onGoToNext() {
+    console.log("onGoToNext===>>");
+    this.handleSetSommaryFormsValues.emit(true);
   }
 }
