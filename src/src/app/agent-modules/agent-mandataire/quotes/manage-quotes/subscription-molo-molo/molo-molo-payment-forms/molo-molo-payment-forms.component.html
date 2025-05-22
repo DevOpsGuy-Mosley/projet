@@ -1,0 +1,178 @@
+<div class="molo-molo-payment-forms mt-5">
+  <form
+    id="quote-auto-forms"
+    [formGroup]="subscriptionMoloMoloForms"
+    class="row form-group-container g-4">
+    <div class="card mb-3">
+      <div class="card-body d-flex">
+        <div class="flex-grow-1 first-content-left">
+          <h6 class="label">{{ "contribution_amount" | translate }}</h6>
+        </div>
+
+        <div class="label-value d-flex align-items-center">
+          {{ this.formateNumbeService.handleFormateCurrentNumber(25000) }}
+        </div>
+      </div>
+
+      <div class="card-body d-flex">
+        <div class="flex-grow-1 first-content-left">
+          <h6 class="label">{{ "Frais d'adhésion" | translate }}</h6>
+        </div>
+
+        <div class="label-value">
+          {{ this.formateNumbeService.handleFormateCurrentNumber(2500) }}
+        </div>
+      </div>
+
+      <div class="card-body d-flex">
+        <div class="flex-grow-1 first-content-left">
+          <h6 class="label">{{ "Frais opérateur" | translate }}</h6>
+        </div>
+
+        <div class="label-value">
+          {{ this.formateNumbeService.handleFormateCurrentNumber(500) }}
+        </div>
+      </div>
+      <hr />
+      <div class="card-body d-flex">
+        <div class="flex-grow-1 first-content-left">
+          <h2 class="label total-pay-label">
+            {{ "Total à payer" | translate }}
+          </h2>
+        </div>
+
+        <div class="amount-value">
+          {{ this.formateNumbeService.handleFormateCurrentNumber(2800) }}
+        </div>
+      </div>
+
+      <div class="paiement-container">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h2 class="label total-pay-label">
+              {{ "Paiement mobile" | translate }}
+            </h2>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-12 mat-chip-set-container">
+          <mat-chip-set
+            aria-label="Fish selection"
+            class="mat-chip-set-content mat-chip-inline-table row m-0 flex-fill">
+            <div class="mat-chip-container col-sm-12 col-md-4 col-lg-3">
+              <mat-chip
+                (click)="onSelectedMobilePaiementMethod('ORANGE')"
+                value="ORANGE"
+                [ngClass]="{ selected: isOrangeSelected }"
+                class="mat-chip p-5">
+                <div class="d-flex flex-column">
+                  <img
+                    id="product-voyage-image"
+                    mat-card-image
+                    src="assets\images\OM-ICON.svg"
+                    alt="upload"
+                    width="130" />
+
+                  <span class="text-center">
+                    {{ "Orange Money" | translate }}
+                  </span>
+                </div>
+              </mat-chip>
+            </div>
+            <div class="mat-chip-container col-sm-12 col-md-4 col-lg-3">
+              <mat-chip
+                (click)="onSelectedMobilePaiementMethod('MTN')"
+                [ngClass]="{ selected: isMtnSelected }"
+                value="MTN"
+                class="mat-chip mat-chip-mtn pe-5 ps-5">
+                <div class="d-flex flex-column">
+                  <img
+                    id="product-voyage-image"
+                    mat-card-image
+                    src="assets\images\MTN-Moby-icon.svg"
+                    alt="upload"
+                    width="130" />
+
+                  <span class="text-center">
+                    {{ "MTN Money" | translate }}
+                  </span>
+                </div>
+              </mat-chip>
+            </div>
+            <div class="mat-chip-container col-sm-12 col-md-4 col-lg-3">
+              <mat-chip
+                (click)="onSelectedMobilePaiementMethod('WAVE')"
+                value="WAVE"
+                [ngClass]="{ selected: isWaveSelected }"
+                class="mat-chip py-3 pe-5 ps-5">
+                <div class="d-flex flex-column">
+                  <img
+                    id="product-voyage-image"
+                    mat-card-image
+                    src="assets\images\wave-icon.svg"
+                    alt="upload"
+                    width="130"
+                    height="80px" />
+
+                  <span class="text-center">
+                    {{ "Wave" | translate }}
+                  </span>
+                </div>
+              </mat-chip>
+            </div>
+            <div class="mat-chip-container col-sm-12 col-md-4 col-lg-3">
+              <mat-chip
+                (click)="onSelectedMobilePaiementMethod('MOOV')"
+                value="MOOV"
+                [ngClass]="{ selected: isMoovSelected }"
+                class="mat-chip py-3 pe-5 ps-5">
+                <div class="d-flex flex-column">
+                  <img
+                    id="product-voyage-image"
+                    mat-card-image
+                    src="assets\images\Moov-money-icon.svg"
+                    alt="upload"
+                    width="130"
+                    height="80px" />
+
+                  <span class="text-center">
+                    {{ "Orange Money" | translate }}
+                  </span>
+                </div>
+              </mat-chip>
+            </div>
+          </mat-chip-set>
+        </div>
+      </div>
+    </div>
+    <div class="row m-0 flex-fill justify-content-start mt-5 button-group">
+      <div
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        <button
+          mat-stroked-button
+          color="primary"
+          id="previousbtnview"
+          matStepperPrevious
+          class="p-4 order-last order-sm-last order-md-first order-lg-first">
+          {{ "previs" | translate }}
+        </button>
+      </div>
+      <div
+        class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        <button
+          mat-flat-button
+          matStepperNext
+          [disabled]="
+            subscriptionMoloMoloForms?.get('beneficiaryForms')?.invalid
+          "
+          [ngClass]="{
+            btndisabled:
+              subscriptionMoloMoloForms?.get('beneficiaryForms')?.invalid,
+          }"
+          color="primary"
+          class="new-btn-next p-4">
+          {{ "btn_pay" | translate }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
