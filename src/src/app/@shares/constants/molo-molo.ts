@@ -90,3 +90,26 @@ export const DEATH_BENEFIT_PLAN = [
     primeDecesAnnuelle: 8000,
   },
 ];
+
+export const BENEFICIARY_TYPE_LABELS: Record<string, string> = {
+  SpouseChildrenBornUnborn: "molo_molo_beneficiary_type01",
+  ChildrenBornUnborn: "molo_molo_beneficiary_Born_and_unborn",
+  OtherToSpecify: "other_to_specify",
+};
+
+export const GENDER_LABELS: Record<string, string> = {
+  Female: "female",
+  Male: "male",
+};
+
+export const MATRIMONIAL_STATUS_LABELS: Record<string, string> = {
+  Single: "single",
+  Married: "married",
+  Divorced: "divorced",
+};
+export const ID_CARD_TYPE_LABELS: Record<string, string> = {
+  CNI: "CNI",
+  ATTESTATION: "identification_certificate",
+  PASSPORT: "passeport",
+  NON_DEFINI: "Other",
+};
