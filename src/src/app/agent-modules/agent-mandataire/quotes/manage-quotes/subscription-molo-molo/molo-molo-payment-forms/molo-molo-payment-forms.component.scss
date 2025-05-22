@@ -1,0 +1,52 @@
+.molo-molo-payment-forms {
+  .form-group-container {
+    .card {
+      border: none;
+      border-radius: 8px;
+      .card-body {
+        .first-content-left {
+          .total-pay-label {
+            color: #000;
+            font-family: "AllianzNeo-SemiBold", sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 16px; /* 100% */
+          }
+        }
+        .amount-value {
+          font-family: "AllianzNeo-Light", sans-serif;
+          font-weight: 600;
+          font-size: 16px;
+          line-height: 16px;
+          letter-spacing: 0%;
+          text-align: right;
+          color: #008080;
+        }
+      }
+      .paiement-container {
+        .mat-chip-set-container {
+          .mat-chip-set-content {
+            .mat-chip-container {
+              .mat-chip-mtn {
+                padding-top: 30px;
+                padding-bottom: 30px;
+              }
+              .selected {
+                background: #cbd9db;
+                border: 2px solid #008080;
+              }
+            }
+          }
+        }
+      }
+    }
+    .button-group {
+      .form-group {
+        button {
+          border-radius: 8px;
+        }
+      }
+    }
+  }
+}
