@@ -1,23 +1,22 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { MoloMoloSommaryFormsComponent } from './molo-molo-sommary-forms.component';
+import { MoloMoloSommaryFormsComponent } from "./molo-molo-sommary-forms.component";
 
-describe('MoloMoloSommaryFormsComponent', () => {
+describe("MoloMoloSommaryFormsComponent", () => {
   let component: MoloMoloSommaryFormsComponent;
   let fixture: ComponentFixture<MoloMoloSommaryFormsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MoloMoloSommaryFormsComponent]
-    })
-    .compileComponents();
-    
+      imports: [MoloMoloSommaryFormsComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(MoloMoloSommaryFormsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });
