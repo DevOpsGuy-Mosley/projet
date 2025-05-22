@@ -96,16 +96,11 @@ export interface SubscriptionMoloMoloForms {
   emailExistForm: FormGroup<EmailExistForm>;
   moloMoloInsuredForms: FormGroup<MoloMoloInsuredForms>;
   beneficiaryForms: FormGroup<BeneficiaryForms>;
-  sommaryForms: FormGroup<
-    EmailExistForm & MoloMoloInsuredForms & BeneficiaryForms
-  >;
+  sommaryForms: FormGroup<SommaryForms>;
 }
 
 export interface EmailExistForm {
   email: FormControl<string>;
-}
-export interface EmailExistFormData {
-  email: string;
 }
 
 export interface MoloMoloInsuredForms {
@@ -129,6 +124,7 @@ export interface MoloMoloInsuredForms {
 }
 
 export interface BeneficiaryForms {
+  beneficiaryType: FormControl<string>;
   firstnameBeneficiary: FormControl<string>;
   lastnameBeneficiary: FormControl<string>;
   birthdateBeneficiary: FormControl<string>;
@@ -140,6 +136,50 @@ export interface BeneficiaryForms {
 }
 
 export interface SommaryForms
-  extends EmailExistFormData,
+  extends EmailExistForm,
     MoloMoloInsuredForms,
-    BeneficiaryForms {}
+    BeneficiaryForms {
+  sign: FormControl<string>;
+}
+
+export interface EmailExistFormData {
+  email: string;
+}
+export interface MoloMoloInsuredFormsData {
+  firstname: string;
+  lastname: string;
+  birthdate: string;
+  birthplace: string;
+  phone: string;
+  matrimonialstatus: string;
+  idCardType: string;
+  idNumber: string;
+  gender: string;
+  address: string;
+  postalAddress: string;
+  accountNumber: number;
+  agentCode: string;
+  profession: string;
+  employer: string;
+  rib: string;
+  uploadIdDocument: Files;
+}
+
+export interface BeneficiaryFormsData {
+  beneficiaryType: string;
+  firstnameBeneficiary: string;
+  lastnameBeneficiary: string;
+  birthdateBeneficiary: string;
+  idCardTypeBeneficiary: string;
+  idNumberBeneficiary: string;
+  phoneBeneficiary: string;
+  relationship: string;
+  uploadIdDocumentBeneficiary: Files;
+}
+
+export interface SommaryFormsData
+  extends EmailExistFormData,
+    MoloMoloInsuredFormsData,
+    BeneficiaryFormsData {
+  sign: string;
+}
