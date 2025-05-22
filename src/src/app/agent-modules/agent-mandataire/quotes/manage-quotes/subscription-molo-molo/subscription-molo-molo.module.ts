@@ -14,6 +14,7 @@ import { MoloMoloInsuredFormsComponent } from "./molo-molo-insured-forms/molo-mo
 import { EmailExistFormComponent } from "./email-exist-form/email-exist-form.component";
 import { MoloMoloBeneficiaryFormsComponent } from "./molo-molo-beneficiary-forms/molo-molo-beneficiary-forms.component";
 import { MoloMoloSommaryFormsComponent } from "./molo-molo-sommary-forms/molo-molo-sommary-forms.component";
+import { MoloMoloPaymentFormsComponent } from "./molo-molo-payment-forms/molo-molo-payment-forms.component";
 
 @NgModule({
   declarations: [SubscriptionMoloMoloComponent],
@@ -35,6 +36,7 @@ import { MoloMoloSommaryFormsComponent } from "./molo-molo-sommary-forms/molo-mo
     EmailExistFormComponent,
     MoloMoloBeneficiaryFormsComponent,
     MoloMoloSommaryFormsComponent,
+    MoloMoloPaymentFormsComponent,
   ],
   providers: [TranslationService],
 })

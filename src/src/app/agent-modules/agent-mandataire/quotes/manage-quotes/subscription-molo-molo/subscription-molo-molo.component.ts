@@ -1,6 +1,17 @@
+import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
+import { formatDate } from "&app/@core/utils/format-date";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { FILES } from "&app/@shares/constants";
-import { SubscriptionMoloMoloForms } from "&app/agent-modules/models/molo-molo.module";
+import {
+  BENEFICIARY_TYPE_LABELS,
+  GENDER_LABELS,
+  ID_CARD_TYPE_LABELS,
+  MATRIMONIAL_STATUS_LABELS,
+} from "&app/@shares/constants/molo-molo";
+import {
+  SommaryFormsData,
+  SubscriptionMoloMoloForms,
+} from "&app/agent-modules/models/molo-molo.module";
 import { Component, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
@@ -15,10 +26,11 @@ export class SubscriptionMoloMoloComponent {
   selectedIndex = 0;
 
   subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
-
+  isOtherToSpecify = false;
   constructor(
     private fb: FormBuilder,
     private translationService: TranslationService,
+    private datePipeTransformService: DatePipeTransformService,
   ) {
     this.handlesubscriptionSteperFormsForms();
     this.translationService.handleTranslation();
@@ -36,6 +48,94 @@ export class SubscriptionMoloMoloComponent {
     setTimeout(() => {
       this.myStepper.selectedIndex = event;
     }, 1);
+  }
+
+  gethandleTranslateMessage(value: string) {
+    let tiletTranslate = "";
+    this.translationService
+      .handleTranslateMessage(value)
+      .subscribe((message) => {
+        tiletTranslate = message;
+      });
+    return tiletTranslate;
+  }
+
+  handleBeneficiaryTypeMap(beneficiaryType: string): string {
+    return BENEFICIARY_TYPE_LABELS[beneficiaryType] ?? "";
+  }
+
+  handleMatrimonialstatusMap(matrimonialstatus: string): string {
+    return MATRIMONIAL_STATUS_LABELS[matrimonialstatus] ?? "";
+  }
+
+  handleGenderMap(gender: string): string {
+    return GENDER_LABELS[gender] ?? "";
+  }
+
+  handleIdCardTypeMap(gender: string): string {
+    return ID_CARD_TYPE_LABELS[gender] ?? "";
+  }
+
+  handleSetSommaryFormsValues(event: boolean) {
+    if (event) {
+      const { emailExistForm, moloMoloInsuredForms, beneficiaryForms } =
+        this.subscriptionMoloMoloForms.value;
+
+      this.isOtherToSpecify =
+        beneficiaryForms.beneficiaryType === "OtherToSpecify";
+
+      const beneficiaryTypeLabel = this.handleBeneficiaryTypeMap(
+        beneficiaryForms.beneficiaryType,
+      );
+
+      const matrimonialstatusLabel = this.handleMatrimonialstatusMap(
+        moloMoloInsuredForms.matrimonialstatus,
+      );
+      const genderLabel = this.handleGenderMap(moloMoloInsuredForms.gender);
+      const idCardTypeLabel = this.handleIdCardTypeMap(
+        moloMoloInsuredForms.idCardType,
+      );
+
+      const birthdate = formatDate(
+        this.datePipeTransformService,
+        moloMoloInsuredForms.birthdate as unknown as Date,
+      );
+
+      const birthdateBeneficiary = formatDate(
+        this.datePipeTransformService,
+        beneficiaryForms.birthdateBeneficiary as unknown as Date,
+      );
+
+      const beneficiaryType =
+        this.gethandleTranslateMessage(beneficiaryTypeLabel);
+
+      const matrimonialstatus = this.gethandleTranslateMessage(
+        matrimonialstatusLabel,
+      );
+      const gender = this.gethandleTranslateMessage(genderLabel);
+      const idCardType = this.gethandleTranslateMessage(idCardTypeLabel);
+
+      const patchValues = {
+        // Email
+        email: emailExistForm?.email ?? "",
+
+        // Insured person
+        ...moloMoloInsuredForms,
+        birthdate,
+        matrimonialstatus,
+        gender,
+        idCardType,
+
+        // Beneficiary
+        ...beneficiaryForms,
+        beneficiaryType,
+        birthdateBeneficiary,
+      };
+
+      this.subscriptionMoloMoloForms
+        .get("sommaryForms")
+        ?.patchValue(patchValues as SommaryFormsData);
+    }
   }
 
   handlesubscriptionSteperFormsForms() {
@@ -72,6 +172,7 @@ export class SubscriptionMoloMoloComponent {
         rib: [""],
       }),
       beneficiaryForms: this.fb.group({
+        beneficiaryType: ["", Validators.required],
         firstnameBeneficiary: [""],
         lastnameBeneficiary: [""],
         birthdateBeneficiary: [""],
@@ -101,7 +202,7 @@ export class SubscriptionMoloMoloComponent {
         profession: [""],
         employer: [""],
         rib: [""],
-
+        beneficiaryType: [""],
         firstnameBeneficiary: [""],
         lastnameBeneficiary: [""],
         birthdateBeneficiary: [""],
@@ -110,6 +211,7 @@ export class SubscriptionMoloMoloComponent {
         phoneBeneficiary: [""],
         relationship: [""],
         uploadIdDocumentBeneficiary: [FILES],
+        sign: ["", Validators.required],
       }),
     });
   }
