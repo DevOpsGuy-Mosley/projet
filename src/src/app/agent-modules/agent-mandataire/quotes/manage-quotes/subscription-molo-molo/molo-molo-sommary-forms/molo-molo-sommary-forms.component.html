@@ -1,5 +1,8 @@
-<div class="molo-molo-sommary-forms">
-  <div class="accordion-container">
+<div
+  class="molo-molo-sommary-forms"
+  id="quote-auto-forms"
+  [formGroup]="subscriptionMoloMoloForms">
+  <div class="accordion-container" formGroupName="sommaryForms">
     <mat-accordion multi class="mat-accordion agent-mandataire-accordion">
       <mat-expansion-panel class="color mat-expansion-panel">
         <mat-expansion-panel-header
@@ -142,65 +145,210 @@
           <mat-form-field
             class="col-lg-12 read-only-form-field"
             appearance="fill">
-            <mat-label class="label">{{ "fst_name" | translate }}</mat-label>
-            <input
-              class="color"
-              readonly
-              matInput
-              formControlName="firstnameBeneficiary" />
-          </mat-form-field>
-          <mat-form-field
-            class="col-lg-12 read-only-form-field"
-            appearance="fill">
-            <mat-label class="label">{{ "lst_name" | translate }}</mat-label>
-            <input
-              class="color"
-              readonly
-              matInput
-              formControlName="lastnameBeneficiary" />
-          </mat-form-field>
-          <mat-form-field
-            class="col-lg-12 read-only-form-field"
-            appearance="fill">
             <mat-label class="label">{{
-              "id_card_type" | translate
+              "beneficiary_type" | translate
             }}</mat-label>
             <input
               class="color"
               readonly
               matInput
-              formControlName="idCardTypeBeneficiary" />
+              formControlName="beneficiaryType" />
           </mat-form-field>
-          <mat-form-field
-            class="col-lg-12 read-only-form-field"
-            appearance="fill">
-            <mat-label class="label">{{ "id_number" | translate }}</mat-label>
-            <input
-              class="color"
-              readonly
-              matInput
-              formControlName="idNumberBeneficiary" />
-          </mat-form-field>
-          <mat-form-field
-            class="col-lg-12 read-only-form-field"
-            appearance="fill">
-            <mat-label class="label">{{ "ph_no" | translate }}</mat-label>
-            <input class="color" readonly matInput formControlName="phone" />
-          </mat-form-field>
-          <mat-form-field
-            class="col-lg-12 read-only-form-field"
-            appearance="fill">
-            <mat-label class="label">{{
-              "relationship" | translate
-            }}</mat-label>
-            <input
-              class="color"
-              readonly
-              matInput
-              formControlName="relationship" />
-          </mat-form-field>
+          @if (isOtherToSpecify) {
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label class="label">{{ "fst_name" | translate }}</mat-label>
+              <input
+                class="color"
+                readonly
+                matInput
+                formControlName="firstnameBeneficiary" />
+            </mat-form-field>
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label class="label">{{ "lst_name" | translate }}</mat-label>
+              <input
+                class="color"
+                readonly
+                matInput
+                formControlName="lastnameBeneficiary" />
+            </mat-form-field>
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label class="label">{{
+                "id_card_type" | translate
+              }}</mat-label>
+              <input
+                class="color"
+                readonly
+                matInput
+                formControlName="idCardTypeBeneficiary" />
+            </mat-form-field>
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label class="label">{{ "id_number" | translate }}</mat-label>
+              <input
+                class="color"
+                readonly
+                matInput
+                formControlName="idNumberBeneficiary" />
+            </mat-form-field>
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label class="label">{{ "ph_no" | translate }}</mat-label>
+              <input
+                class="color"
+                readonly
+                matInput
+                formControlName="phoneBeneficiary" />
+            </mat-form-field>
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label class="label">{{
+                "relationship" | translate
+              }}</mat-label>
+              <input
+                class="color"
+                readonly
+                matInput
+                formControlName="relationship" />
+            </mat-form-field>
+          }
         </div>
       </mat-expansion-panel>
     </mat-accordion>
+
+    <div class="sign-container">
+      <div class="row mt-5 m-0 flex-fill labelone">
+        <label>{{ "ur_sign" | translate }}</label>
+      </div>
+
+      <div class="row m-0 flex-fill">
+        <mat-radio-group (change)="onChange($event)" class="row gap-2">
+          <mat-radio-button
+            class="radio-option col-sm-12 col-md-4 col-lg-2"
+            value="1"
+            [checked]="true">
+            {{ "sign_here" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            class="radio-option col-sm-12 col-md-6 col-lg-2"
+            value="2">
+            {{ "upload_sign" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div
+        class="column-gap-4 row signature-container m-0 flex-fill"
+        *ngIf="this.signselection === '1'">
+        <div class="col-sm-2 col-md-6 col-lg-4 signature-content">
+          <app-signature-pad
+            (drawStart)="signPadDraw()"
+            #signature
+            style="background-color: white"
+            (drawEnd)="drawComplete($event)"
+            [options]="signaturePadOptions"></app-signature-pad>
+        </div>
+        <div class="row mt-3 flex-fill button-content">
+          <button
+            id="btn-clear"
+            mat-flat-button
+            color="primary"
+            class="ms-1 col-sm-12 col-md-6 col-lg-4 btn-clear"
+            (click)="btnClearSign()">
+            {{ "clear" | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div
+        style="margin-left: 1em; margin-top: 2em"
+        *ngIf="this.signselection === '2'">
+        <div
+          class="row m-0 flex-fill agent-uploadfile-container"
+          style="background-color: transparent">
+          <mat-form-field
+            class="col-sm-12 col-md-12 col-lg-6 uploadfile-content"
+            appearance="outline">
+            <mat-toolbar
+              class="mat-toolbar gap-3 d-flex justify-content-center">
+              <img
+                id="product-voyage-image"
+                mat-card-image
+                src="assets\images\upload.svg"
+                alt="upload"
+                width="30" />
+              <input
+                matInput
+                [value]="this.signfilename"
+                readonly
+                name="File"
+                accept=".jng, .jpeg, .jpg, .pdf"
+                capture="environment" />
+            </mat-toolbar>
+            <input
+              type="file"
+              accept=".jng, .jpeg, .jpg, .pdf"
+              capture="environment"
+              #uploadDamagePhotoControl
+              class="fileControlInput"
+              (change)="signuploadChange($event)" />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="checkbox">
+        <div style="margin-top: 15px"></div>
+        <section
+          class="row m-0 flex-fill"
+          style="background-color: transparent">
+          <mat-checkbox
+            class="mat-checkbox col-md-3"
+            #checkaccept
+            [checked]="isAccepted"
+            formControlName="accptFormControl"
+            (change)="chkaccept(checkaccept)">
+            {{ "acpt_trms" | translate
+            }}<a (click)="linkTerms()"
+              ><u class="terms"> {{ "terms" | translate }}</u></a
+            >
+          </mat-checkbox>
+        </section>
+      </div>
+    </div>
+
+    <div class="row m-0 flex-fill justify-content-start mt-5 button-group">
+      <div
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        <button
+          mat-stroked-button
+          color="primary"
+          id="previousbtnview"
+          matStepperPrevious
+          class="p-4 order-last order-sm-last order-md-first order-lg-first">
+          {{ "previs" | translate }}
+        </button>
+      </div>
+      <div
+        class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        <button
+          mat-flat-button
+          matStepperNext
+          [disabled]="
+            subscriptionMoloMoloForms?.get('sommaryForms')?.invalid ||
+            !isAccepted
+          "
+          color="primary"
+          class="new-btn-next p-4">
+          {{ "next" | translate }}
+        </button>
+      </div>
+    </div>
   </div>
 </div>

@@ -11,5 +11,36 @@
         }
       }
     }
+    .sign-container {
+      border-radius: 8px;
+      border: 0px solid #e5e7eb;
+      background: #ffffff;
+      padding: 16px 16px;
+      .row {
+        .button-content {
+          .btn-clear {
+            margin-left: 12px !important;
+            margin-right: 15px !important;
+            width: 32%;
+          }
+        }
+      }
+
+      .checkbox {
+        .row {
+          .mat-checkbox {
+            padding: 0px !important;
+          }
+        }
+      }
+    }
+
+    .button-group {
+      .form-group {
+        button {
+          border-radius: 8px;
+        }
+      }
+    }
   }
 }
