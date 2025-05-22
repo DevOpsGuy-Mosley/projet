@@ -1,5 +1,6 @@
 import { DateTypeFormat } from "&app/@shares";
 import { DatePipe } from "@angular/common";
+import { DatePipeTransformService } from "../services/datePipe-transform-service";
 
 export function getDateFormatString(_locale: string): string {
   if (_locale === "en-GB") {
@@ -140,4 +141,11 @@ export function changeDateSeparator(
     const formattedDate = `${part1}/${part2}/${part3}`;
     return formattedDate;
   }
+}
+
+export function formatDate(
+  datePipeTransformService: DatePipeTransformService,
+  date: Date,
+): string {
+  return datePipeTransformService.dateTransfom(date, "dd/MM/YYY");
 }
