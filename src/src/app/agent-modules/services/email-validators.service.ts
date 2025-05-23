@@ -39,7 +39,7 @@ export class EmailValidatorsService implements AsyncValidator {
         map(() => {
           return { uniqueEmail: true };
         }),
-        catchError(() => null),
+        catchError(() => null as any),
       );
   }
 }

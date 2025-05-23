@@ -40,7 +40,6 @@ export class MoloMoloPaymentFormsComponent {
   constructor(public formateNumbeService: FormateNumbeService) {}
 
   onSelectedMobilePaiementMethod(value: string) {
-    console.log("value", value);
     this.isOrangeSelected = value === "ORANGE";
     this.isMtnSelected = value === "MTN";
     this.isWaveSelected = value === "WAVE";

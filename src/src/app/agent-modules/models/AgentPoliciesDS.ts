@@ -437,3 +437,12 @@ export interface PolicyDetailsToTableData {
   phone: string;
   email: string;
 }
+
+export interface UniqueEmailRes {
+  status: boolean;
+  message: string | null;
+  error: string | null;
+  data: Customer;
+  idNumber: string;
+  idCardType: string;
+}

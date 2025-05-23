@@ -1,3 +1,4 @@
+import { UniqueEmailRes } from "&app/agent-modules/models";
 import { SubscriptionMoloMoloForms } from "&app/agent-modules/models/molo-molo.module";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { CommonModule } from "@angular/common";
@@ -26,7 +27,7 @@ export class EmailExistFormComponent {
 
   @Output() handleEmailExitFormGoToNext: EventEmitter<boolean> =
     new EventEmitter<boolean>();
-
+  uniqueEmailRes: UniqueEmailRes;
   constructor(private customerServiceService: CustomerServiceService) {}
 
   get emailErrors() {
@@ -54,9 +55,30 @@ export class EmailExistFormComponent {
 
   checkCustomerEmailValidators(email: string) {
     this.customerServiceService.uniqueCustomerEmailValidators(email).subscribe({
-      next: () => {
-        console.log("res==>>>");
+      next: (res) => {
+        console.log("res==>>>", res);
+        this.uniqueEmailRes = res;
         this.handleEmailExitFormGoToNext.emit(true);
+
+        this.subscriptionMoloMoloForms.get("moloMoloInsuredForms")?.patchValue({
+          firstname: res.data?.firstname,
+          lastname: res.data?.lastname ?? "",
+          birthdate: res.data?.birthdate ?? "",
+          birthplace: res.data?.birthplace ?? "",
+          phone: res.data?.phone ?? "",
+          matrimonialstatus: res.data?.matrimonialstatus ?? "",
+          idCardType: res.data?.idCardType ?? "",
+          idNumber: res.data?.idNumber ?? "",
+          gender: res.data?.gender ?? "",
+          address: res.data?.address ?? "",
+          postalAddress: res.data?.postalAddress ?? "",
+          accountNumber: res.data?.accountNumber ?? 0,
+          agentCode: "",
+          profession: res.data?.profession ?? "",
+          employer: res.data?.employer ?? "",
+          rib: res.data?.rib ?? "",
+          uploadIdDocument: undefined,
+        });
       },
       error: () => {
         this.handleEmailExitFormGoToNext.emit(true);
