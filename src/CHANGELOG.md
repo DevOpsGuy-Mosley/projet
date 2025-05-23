@@ -2,30 +2,7 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-<<<<<<< HEAD
 ### [1.53.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.53.0...v1.53.2) (2025-05-30)
-=======
-## [1.51.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.49.0...v1.51.0) (2025-05-23)
-
-
-### Features
-
-* **molo-molo-subscription:** beneficiary forms implementation ([d5877ac](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d5877ac2ac2b02dd198155ef2bdfec45a1e1530f))
-* **molo-molo-subscription:** sommary forms implementation ([835d90f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/835d90f1d96adff967b95ad32b12e8fde336de59))
-* **molo-molo:** subscription molo-molo forms implementation ([5fde518](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5fde518ff009b03a4a802a5d0d8364189e505502))
-* **subscription-molo-molo:** molo molo beneficiary  implemnetation ([a1647fe](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a1647fef9afcf2d0a87dc053863c34a8e1e0e8d6))
-* **subscription-molo-molo:** molo molo constants  implemnetation ([4f81f83](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4f81f838eb6bd078f33219d43d80f0b63aee7ede))
-* **subscription-molo-molo:** molo molo date formate   implemnetation ([5521471](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/552147181c5ab470e98e77349bb95b27eba325ab))
-* **subscription-molo-molo:** molo molo forms sommary  implemnetation ([35c5b3c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/35c5b3cf51baa5136f0b9644a5e8ca53d6dd213d))
-* **subscription-molo-molo:** molo molo modules implemnetation ([954e650](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/954e650a24fbfaf0c2e91ab453785d597524ab41))
-* **subscription-molo-molo:** molo molo paiement  implemnetation ([05466d6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/05466d6d0317dbe458dbb0cafdccadfaa9ab8256))
-* **subscription-molo-molo:** molo molo paiment metod image    implemnetation ([c54a5a2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c54a5a2bbbf0f295aa815420580d0b2b1d9ac874))
-* **subscription-molo-molo:** molo molo subscription implemnetation ([53f9b9f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/53f9b9fd7b663ab1a03478fe5d5710f5fd44a946))
-* **subscription-molo-molo:** text  implemnetation ([bb5672e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bb5672e83776db2690c71d804b385dc77d9ff497))
-* **subscription-molo-molo:** text  implemnetation ([7cd42bf](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7cd42bf386e4c22a293f73ccb3d44b16c7a766a2))
-
-## [1.50.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.49.0...v1.50.0) (2025-05-23)
->>>>>>> d6cf7338 (chore(release): 1.51.0)
 
 ### [1.53.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.53.0...v1.53.1) (2025-05-30)
 
