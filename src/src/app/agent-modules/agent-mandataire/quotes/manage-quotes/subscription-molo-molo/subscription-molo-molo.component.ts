@@ -25,6 +25,7 @@ import { MatStepper } from "@angular/material/stepper";
 export class SubscriptionMoloMoloComponent {
   @ViewChild("stepper") myStepper: MatStepper;
   selectedIndex = 0;
+  isEmailExit = false;
 
   subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
   isOtherToSpecify = false;
@@ -38,6 +39,7 @@ export class SubscriptionMoloMoloComponent {
   }
 
   handleEmailExitFormGoToNext(value: boolean) {
+    this.isEmailExit = value;
     if (value) {
       setTimeout(() => {
         this.myStepper.selectedIndex = 1;
@@ -171,6 +173,7 @@ export class SubscriptionMoloMoloComponent {
         profession: [""],
         employer: [""],
         rib: [""],
+        idDiapazon: [""],
       }),
       beneficiaryForms: this.fb.group({
         beneficiaryType: ["", Validators.required],
@@ -211,6 +214,7 @@ export class SubscriptionMoloMoloComponent {
         idNumberBeneficiary: [""],
         phoneBeneficiary: [""],
         relationship: [""],
+        idDiapazon: [""],
         uploadIdDocumentBeneficiary: [FILES],
         sign: ["", Validators.required],
       }),

@@ -1647,5 +1647,6 @@
   "molo_molo_email_exist_form_details": "Information sur l'e-mail de l'assuré",
   "molo_molo_insured_form_details": "Information sur l'assuré",
   "beneficiary_type": "Type de bénéficiaire",
-  "cumulative_contributions": "Cumul Cotisations"
+  "cumulative_contributions": "Cumul Cotisations",
+  "legal_owners": "Ayant droit légaux"
 }

@@ -70,18 +70,19 @@ export class EmailExistFormComponent {
           idCardType: res.data?.idCardType ?? "",
           idNumber: res.data?.idNumber ?? "",
           gender: res.data?.gender ?? "",
-          address: res.data?.address ?? "",
+          address: res.data?.address !== "" ? res.data?.address : "N/A",
           postalAddress: res.data?.postalAddress ?? "",
           accountNumber: res.data?.accountNumber ?? 0,
           agentCode: "",
           profession: res.data?.profession ?? "",
           employer: res.data?.employer ?? "",
           rib: res.data?.rib ?? "",
+          idDiapazon: res.data?.idDiapazon,
           uploadIdDocument: undefined,
         });
       },
       error: () => {
-        this.handleEmailExitFormGoToNext.emit(true);
+        this.handleEmailExitFormGoToNext.emit(false);
       },
     });
   }

@@ -1655,5 +1655,6 @@
   "molo_molo_email_exist_form_details": "Insured's e-mail information",
   "molo_molo_insured_form_details": "Insured's information",
   "beneficiary_type": "Type of beneficiary",
-  "cumulative_contributions": "Cumulative contributions"
+  "cumulative_contributions": "Cumulative contributions",
+  "legal_owners": "Legal owners"
 }

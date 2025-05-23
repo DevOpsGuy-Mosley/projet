@@ -1,0 +1,38 @@
+.paiement-container {
+  .card-body {
+    .first-content-left {
+      .total-pay-label {
+        color: #000;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 16px; /* 100% */
+      }
+    }
+  }
+  .mat-chip-set-container {
+    .mat-chip-set-content {
+      .mat-chip-container {
+        .mat-chip {
+          .mat-chip-content {
+            @media (max-width: 1414px) {
+              img {
+                background-color: #008080;
+                width: 90% !important;
+              }
+            }
+          }
+        }
+        .mat-chip-mtn {
+          padding-top: 30px;
+          padding-bottom: 30px;
+        }
+        .selected {
+          background: #cbd9db;
+          border: 2px solid #008080;
+        }
+      }
+    }
+  }
+}

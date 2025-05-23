@@ -61,8 +61,8 @@ export class MoloMoloBeneficiaryFormsComponent {
   }
 
   onSelectedBeneficiaryType(value: string) {
-    console.log("OtherToSpecify", value);
-    this.isOtherToSpecify = value === "OtherToSpecify";
+    console.log("OTHER", value);
+    this.isOtherToSpecify = value === "OTHER";
     this.subscriptionMoloMoloForms?.get("beneficiaryForms").patchValue({
       beneficiaryType: value,
       firstnameBeneficiary: "",
