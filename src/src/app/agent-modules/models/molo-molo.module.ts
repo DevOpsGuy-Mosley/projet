@@ -97,6 +97,7 @@ export interface SubscriptionMoloMoloForms {
   moloMoloInsuredForms: FormGroup<MoloMoloInsuredForms>;
   beneficiaryForms: FormGroup<BeneficiaryForms>;
   sommaryForms: FormGroup<SommaryForms>;
+  moloPaymentForms: FormGroup<MoloPaymentForms>;
 }
 
 export interface EmailExistForm {
@@ -133,6 +134,13 @@ export interface BeneficiaryForms {
   phoneBeneficiary: FormControl<string>;
   relationship: FormControl<string>;
   uploadIdDocumentBeneficiary: FormControl<Files>;
+}
+
+export interface MoloPaymentForms {
+  cumulativeContributionsAmount: FormControl<number>;
+  totalAmountPayable: FormControl<number>;
+  paymentPhoneNumber: FormControl<string>;
+  paymentMethod: FormControl<PaymentMethod>;
 }
 
 export interface SommaryForms
@@ -182,4 +190,13 @@ export interface SommaryFormsData
     MoloMoloInsuredFormsData,
     BeneficiaryFormsData {
   sign: string;
+}
+
+export enum PaymentMethod {
+  ORANGE = "ORANGE",
+  MTN = "MTN",
+  WAVE = "WAVE",
+  MOOV = "MOOV",
+  BANCK = "BANCK",
+  UNKNOWN = "",
 }

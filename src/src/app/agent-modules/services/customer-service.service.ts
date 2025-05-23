@@ -5,6 +5,7 @@ import {
   CustomerDocumentsReqDto,
   CustomerDocumentsResp,
   TransfertCustomerDTO,
+  UniqueEmailRes,
 } from "../models/AgentPoliciesDS";
 import {
   CustomerDTO,
@@ -162,7 +163,7 @@ export class CustomerServiceService {
   uniqueCustomerEmailValidators(email: string) {
     const option = new HttpParams().set("email", email);
     return this.apiService
-      ._get<string>(`${this.customerEndpoint}/IsCustomerExist`, option)
+      ._get<UniqueEmailRes>(`${this.customerEndpoint}/IsCustomerExist`, option)
       .pipe(map((response) => response));
   }
 

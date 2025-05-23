@@ -9,6 +9,7 @@ import {
   MATRIMONIAL_STATUS_LABELS,
 } from "&app/@shares/constants/molo-molo";
 import {
+  PaymentMethod,
   SommaryFormsData,
   SubscriptionMoloMoloForms,
 } from "&app/agent-modules/models/molo-molo.module";
@@ -212,6 +213,20 @@ export class SubscriptionMoloMoloComponent {
         relationship: [""],
         uploadIdDocumentBeneficiary: [FILES],
         sign: ["", Validators.required],
+      }),
+      moloPaymentForms: this.fb.group({
+        cumulativeContributionsAmount: [0, Validators.required],
+        totalAmountPayable: [0, Validators.required],
+        paymentPhoneNumber: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        paymentMethod: [PaymentMethod.UNKNOWN, Validators.required],
       }),
     });
   }
