@@ -504,6 +504,9 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
+          this.lifeQuoteCalcSave();
+        },
+        error: () => {
           const dialogRef = this._dialogService.showDialog(
             EditLeadToCustomerComponent,
             { email: this.customer.emailID },
@@ -516,9 +519,6 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
               this.isSubmitedLoading = false;
             }
           });
-        },
-        error: () => {
-          this.lifeQuoteCalcSave();
         },
       });
   }

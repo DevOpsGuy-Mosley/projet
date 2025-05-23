@@ -141,6 +141,7 @@ export class CustomerZoneCustomerAddComponent
 
   get emailErrors() {
     const field = this.newCustomerForm.get("email");
+    console.log("field email", field);
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "email_required";

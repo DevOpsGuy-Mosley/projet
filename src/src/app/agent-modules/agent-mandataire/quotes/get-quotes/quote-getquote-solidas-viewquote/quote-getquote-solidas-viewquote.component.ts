@@ -174,6 +174,9 @@ export class QuoteGetquoteSolidasViewquoteComponent {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
+          this.lifeQuoteCalcSave();
+        },
+        error: () => {
           const dialogRef = this._dialogService.showDialog(
             EditLeadToCustomerComponent,
             { email: this.customer.emailID },
@@ -184,9 +187,6 @@ export class QuoteGetquoteSolidasViewquoteComponent {
               this.lifeQuoteCalcSave(value?.email);
             }
           });
-        },
-        error: () => {
-          this.lifeQuoteCalcSave();
         },
       });
   }

@@ -1,3 +1,4 @@
+import { PATH_QUOTES } from "&app/@core/utils";
 import { Component } from "@angular/core";
 import { Router } from "@angular/router";
 
@@ -10,8 +11,6 @@ export class ProductBrochureViewMoloMoloComponent {
   constructor(private router: Router) {}
 
   onGetQuoteNow() {
-    this.router.navigate([
-      "/Mandataire/Quotes/GetQuote/quote-getquote-molo-molo",
-    ]);
+    this.router.navigate([PATH_QUOTES.quoteGetQuoteMoloMolo]);
   }
 }
