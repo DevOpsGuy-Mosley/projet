@@ -868,6 +868,9 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
+          this.subscribeQuoteCalcApa();
+        },
+        error: () => {
           const dialogRef = this._dialogService.showDialog(
             EditLeadToCustomerComponent,
             { email: this.customer.emailID },
@@ -879,9 +882,6 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
               this.subscribeQuoteCalcApa(value?.email);
             }
           });
-        },
-        error: () => {
-          this.subscribeQuoteCalcApa();
         },
       });
   }

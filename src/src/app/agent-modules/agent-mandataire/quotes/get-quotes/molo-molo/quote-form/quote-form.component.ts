@@ -224,7 +224,7 @@ export class QuoteFormComponent implements AfterViewInit {
     MONTHLY: "mensuelle",
     QUARTERLY: "trimestrielle",
     BIANNUAL: "semestrielle",
-    YEAANNUALRLY: "annuelle",
+    YEARLY: "annuelle",
   };
 
   onSelectedFormulas(event: string): void {

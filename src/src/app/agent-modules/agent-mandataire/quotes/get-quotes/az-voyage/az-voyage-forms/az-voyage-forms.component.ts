@@ -170,6 +170,9 @@ export class AzVoyageFormsComponent implements OnInit {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
+          this.handleAzVoyageCalcQuote();
+        },
+        error: () => {
           const dialogRef = this._dialogService.showDialog(
             EditLeadToCustomerComponent,
             { email: this.customer.emailID },
@@ -180,9 +183,6 @@ export class AzVoyageFormsComponent implements OnInit {
               this.handleAzVoyageCalcQuote(value?.email);
             }
           });
-        },
-        error: () => {
-          this.handleAzVoyageCalcQuote();
         },
       });
   }

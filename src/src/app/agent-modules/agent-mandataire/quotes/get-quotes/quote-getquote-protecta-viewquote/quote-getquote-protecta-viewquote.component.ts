@@ -202,6 +202,9 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       .uniqueCustomerEmailValidators(this.customer.emailID)
       .subscribe({
         next: () => {
+          this.lifeQuoteCalcProtSave();
+        },
+        error: () => {
           const dialogRef = this._dialogService.showDialog(
             EditLeadToCustomerComponent,
             { email: this.customer.emailID },
@@ -213,9 +216,6 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
               this.isSubmitedLoading = false;
             }
           });
-        },
-        error: () => {
-          this.lifeQuoteCalcProtSave();
         },
       });
   }
