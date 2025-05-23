@@ -3,62 +3,59 @@
     class="form-group-container container justify-content-start"
     id="quote-manager-steper-forms"
     [formGroup]="subscriptionMoloMoloForms">
-    <div class="d-none d-md-block d-lg-block">
-      <mat-horizontal-stepper
-        class="form-stepper-container"
-        [selectedIndex]="this.selectedIndex"
-        #stepper>
-        <mat-step
-          formGroupName="emailExistForm"
-          [stepControl]="subscriptionMoloMoloForms.get('emailExistForm')!">
-          <h6 class="state-label">{{ "step" | translate }} 1/5</h6>
-          <app-email-exist-form
-            [subscriptionMoloMoloForms]="subscriptionMoloMoloForms"
-            (handleEmailExitFormGoToNext)="
-              handleEmailExitFormGoToNext($event)
-            "></app-email-exist-form>
-        </mat-step>
-        <mat-step
-          formGroupName="moloMoloInsuredForms"
-          [stepControl]="
-            subscriptionMoloMoloForms.get('moloMoloInsuredForms')!
-          ">
-          <h6 class="state-label">{{ "step" | translate }} 2/5</h6>
-          <app-molo-molo-insured-forms
-            [subscriptionMoloMoloForms]="
-              subscriptionMoloMoloForms
-            "></app-molo-molo-insured-forms>
-        </mat-step>
-        <mat-step
-          formGroupName="beneficiaryForms"
-          [stepControl]="subscriptionMoloMoloForms.get('beneficiaryForms')!">
-          <h6 class="state-label">{{ "step" | translate }} 3/5</h6>
-          <app-molo-molo-beneficiary-forms
-            [subscriptionMoloMoloForms]="subscriptionMoloMoloForms"
-            (handleSetSommaryFormsValues)="
-              handleSetSommaryFormsValues($event)
-            "></app-molo-molo-beneficiary-forms>
-        </mat-step>
+    <mat-horizontal-stepper
+      class="form-stepper-container"
+      [selectedIndex]="this.selectedIndex"
+      #stepper>
+      <mat-step
+        formGroupName="emailExistForm"
+        [stepControl]="subscriptionMoloMoloForms.get('emailExistForm')!">
+        <h6 class="state-label">{{ "step" | translate }} 1/5</h6>
+        <app-email-exist-form
+          [subscriptionMoloMoloForms]="subscriptionMoloMoloForms"
+          (handleEmailExitFormGoToNext)="
+            handleEmailExitFormGoToNext($event)
+          "></app-email-exist-form>
+      </mat-step>
+      <mat-step
+        formGroupName="moloMoloInsuredForms"
+        [stepControl]="subscriptionMoloMoloForms.get('moloMoloInsuredForms')!">
+        <h6 class="state-label">{{ "step" | translate }} 2/5</h6>
+        <app-molo-molo-insured-forms
+          [isEmailExit]="isEmailExit"
+          [subscriptionMoloMoloForms]="
+            subscriptionMoloMoloForms
+          "></app-molo-molo-insured-forms>
+      </mat-step>
+      <mat-step
+        formGroupName="beneficiaryForms"
+        [stepControl]="subscriptionMoloMoloForms.get('beneficiaryForms')!">
+        <h6 class="state-label">{{ "step" | translate }} 3/5</h6>
+        <app-molo-molo-beneficiary-forms
+          [subscriptionMoloMoloForms]="subscriptionMoloMoloForms"
+          (handleSetSommaryFormsValues)="
+            handleSetSommaryFormsValues($event)
+          "></app-molo-molo-beneficiary-forms>
+      </mat-step>
 
-        <mat-step
-          formGroupName="sommaryForms"
-          [stepControl]="subscriptionMoloMoloForms.get('sommaryForms')!">
-          <h6 class="state-label">{{ "step" | translate }} 4/5</h6>
-          <app-molo-molo-sommary-forms
-            (EditEvent)="stepperIndexChange($event)"
-            [subscriptionMoloMoloForms]="subscriptionMoloMoloForms"
-            [isOtherToSpecify]="isOtherToSpecify"></app-molo-molo-sommary-forms>
-        </mat-step>
-        <mat-step
-          formGroupName="moloPaymentForms"
-          [stepControl]="subscriptionMoloMoloForms.get('moloPaymentForms')!">
-          <h6 class="state-label">{{ "step" | translate }} 5/5</h6>
-          <app-molo-molo-payment-forms
-            [subscriptionMoloMoloForms]="
-              subscriptionMoloMoloForms
-            "></app-molo-molo-payment-forms>
-        </mat-step>
-      </mat-horizontal-stepper>
-    </div>
+      <mat-step
+        formGroupName="sommaryForms"
+        [stepControl]="subscriptionMoloMoloForms.get('sommaryForms')!">
+        <h6 class="state-label">{{ "step" | translate }} 4/5</h6>
+        <app-molo-molo-sommary-forms
+          (EditEvent)="stepperIndexChange($event)"
+          [subscriptionMoloMoloForms]="subscriptionMoloMoloForms"
+          [isOtherToSpecify]="isOtherToSpecify"></app-molo-molo-sommary-forms>
+      </mat-step>
+      <mat-step
+        formGroupName="moloPaymentForms"
+        [stepControl]="subscriptionMoloMoloForms.get('moloPaymentForms')!">
+        <h6 class="state-label">{{ "step" | translate }} 5/5</h6>
+        <app-molo-molo-payment-forms
+          [subscriptionMoloMoloForms]="
+            subscriptionMoloMoloForms
+          "></app-molo-molo-payment-forms>
+      </mat-step>
+    </mat-horizontal-stepper>
   </form>
 </div>

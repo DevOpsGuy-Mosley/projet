@@ -121,6 +121,7 @@ export interface MoloMoloInsuredForms {
   profession: FormControl<string>;
   employer: FormControl<string>;
   rib: FormControl<string>;
+  idDiapazon: FormControl<string>;
   uploadIdDocument: FormControl<Files>;
 }
 
@@ -170,6 +171,7 @@ export interface MoloMoloInsuredFormsData {
   profession: string;
   employer: string;
   rib: string;
+  idDiapazon: string;
   uploadIdDocument: Files;
 }
 

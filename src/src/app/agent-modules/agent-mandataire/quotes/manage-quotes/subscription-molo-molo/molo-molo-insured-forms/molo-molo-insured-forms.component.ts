@@ -1,12 +1,21 @@
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { uploadFileByAsync } from "&app/@core/utils/upload-file";
+import { CustomerDetail, CustomerUpdateDTO } from "&app/agent-modules/models";
 import {
   MoloMoloInsuredForms,
   SubscriptionMoloMoloForms,
 } from "&app/agent-modules/models/molo-molo.module";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
-import { CommonModule } from "@angular/common";
-import { AfterViewInit, Component, Input } from "@angular/core";
+import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
+import { CommonModule, DatePipe } from "@angular/common";
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnChanges,
+  SimpleChanges,
+} from "@angular/core";
 import { FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatOptionModule } from "@angular/material/core";
@@ -18,6 +27,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatStepperModule } from "@angular/material/stepper";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { TranslateModule } from "@ngx-translate/core";
+import { MessageService } from "primeng/api";
 
 @Component({
   selector: "app-molo-molo-insured-forms",
@@ -37,16 +47,30 @@ import { TranslateModule } from "@ngx-translate/core";
     MatButtonModule,
     MatStepperModule,
   ],
+  providers: [MessageService, TranslationService],
   templateUrl: "./molo-molo-insured-forms.component.html",
   styleUrl: "./molo-molo-insured-forms.component.scss",
 })
-export class MoloMoloInsuredFormsComponent implements AfterViewInit {
+export class MoloMoloInsuredFormsComponent implements AfterViewInit, OnChanges {
   @Input() subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
+  @Input() isEmailExit: boolean;
 
   moloMoloInsuredForms: FormGroup<MoloMoloInsuredForms>;
   uploadIdDocumentName = "uploadIdDocument";
+  isEditable = false;
 
-  constructor(public validateDateOfBirthService: ValidateDateOfBirthService) {}
+  constructor(
+    public validateDateOfBirthService: ValidateDateOfBirthService,
+    private customerService: CustomerServiceService,
+    public datepipe: DatePipe,
+    private translationService: TranslationService,
+    private messageService: MessageService,
+  ) {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const isEmailExitCurrentValue = changes.isEmailExit.currentValue;
+    this.isEditable = !isEmailExitCurrentValue;
+  }
 
   ngAfterViewInit(): void {
     this.moloMoloInsuredForms = this.subscriptionMoloMoloForms?.get(
@@ -200,5 +224,69 @@ export class MoloMoloInsuredFormsComponent implements AfterViewInit {
     } catch (err) {
       console.error("File upload failed:", err);
     }
+  }
+
+  onsetEdit() {
+    this.isEditable = true;
+  }
+  onEdit() {
+    const moloMoloInsuredFormsData = this.subscriptionMoloMoloForms?.get(
+      "moloMoloInsuredForms",
+    ).value;
+    const emailExistFormData =
+      this.subscriptionMoloMoloForms?.get("emailExistForm").value;
+    moloMoloInsuredFormsData.birthdate =
+      this.datepipe.transform(
+        moloMoloInsuredFormsData.birthdate,
+        "yyyy-MM-dd",
+      ) || "";
+
+    moloMoloInsuredFormsData.accountNumber =
+      moloMoloInsuredFormsData.accountNumber === 0 ||
+      moloMoloInsuredFormsData.accountNumber === null
+        ? 0
+        : moloMoloInsuredFormsData.accountNumber;
+
+    const customerDetails = {
+      ...moloMoloInsuredFormsData,
+      email: emailExistFormData.email,
+    };
+
+    const newData: CustomerUpdateDTO = {
+      idDiapazon: Number(moloMoloInsuredFormsData.idDiapazon),
+
+      customerDetails: customerDetails as unknown as CustomerDetail,
+    };
+
+    this.customerService.updateCustomer(newData).subscribe({
+      next: () => {
+        this.isEditable = false;
+      },
+      error: () => {
+        this.translateErrorsMessage(
+          "warn",
+          "Avertissement",
+          "update_Customer_warning",
+        );
+      },
+    });
+  }
+
+  translateErrorsMessage(severity: string, summary: string, value: string) {
+    this.translationService
+      .handleTranslateMessage(value)
+      .subscribe((detail) => {
+        this.showTopCenter(severity, summary, detail);
+      });
+  }
+
+  showTopCenter(severity: string, summary: string, detail: string) {
+    this.messageService.add({
+      key: "tc",
+      severity: severity,
+      summary: summary,
+      detail: detail,
+      life: 3800,
+    });
   }
 }

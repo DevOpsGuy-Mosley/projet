@@ -14,23 +14,16 @@
             class="mat-chip-set-content mat-chip-inline-table row m-0 flex-fill">
             <mat-chip
               value="Yes"
-              (click)="onSelectedBeneficiaryType('SpouseChildrenBornUnborn')"
+              (click)="onSelectedBeneficiaryType('LEGALOWNERS')"
               class="mat-chip p-2 col-sm-12 col-md-12 col-lg-12">
               <mat-radio-button value="1">
-                {{ "molo_molo_beneficiary_type01" | translate }}
+                {{ "legal_owners" | translate }}
               </mat-radio-button>
             </mat-chip>
+
             <mat-chip
               value="No"
-              (click)="onSelectedBeneficiaryType('ChildrenBornUnborn')"
-              class="mat-chip p-2 col-sm-12 col-md-12 col-lg-12">
-              <mat-radio-button value="2">
-                {{ "molo_molo_beneficiary_Born_and_unborn" | translate }}
-              </mat-radio-button>
-            </mat-chip>
-            <mat-chip
-              value="No"
-              (click)="onSelectedBeneficiaryType('OtherToSpecify')"
+              (click)="onSelectedBeneficiaryType('OTHER')"
               class="mat-chip p-2 col-sm-12 col-md-12 col-lg-12">
               <mat-radio-button value="2">
                 {{ "other_to_specify" | translate }}

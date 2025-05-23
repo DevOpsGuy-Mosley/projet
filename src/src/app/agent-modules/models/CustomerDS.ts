@@ -49,26 +49,28 @@ export interface CustomerDTO {
 
 export interface CustomerUpdateDTO {
   idDiapazon: number;
-  customerDetails: {
-    idDiapazon: string;
-    idCardType: string;
-    idNumber: string;
-    firstname: string;
-    gender: string;
-    lastname: string;
-    birthdate: string;
-    birthplace: string;
-    phone: string;
-    email: string;
-    accountNumber: number;
-    agentCode: string;
-    address: string;
-    profession: string;
-    employer: string;
-    matrimonialstatus: "Single" | "Married" | "Divorced";
-    postalAddress: string;
-    rib: string;
-  };
+  customerDetails: CustomerDetail;
+}
+
+export interface CustomerDetail {
+  idDiapazon: string;
+  idCardType: string;
+  idNumber: string;
+  firstname: string;
+  gender: string;
+  lastname: string;
+  birthdate: string;
+  birthplace: string;
+  phone: string;
+  email: string;
+  accountNumber: number;
+  agentCode: string;
+  address: string;
+  profession: string;
+  employer: string;
+  matrimonialstatus: "Single" | "Married" | "Divorced";
+  postalAddress: string;
+  rib: string;
 }
 
 export interface CustomerDetailsByIdDiapazonResp {
