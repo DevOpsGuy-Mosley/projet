@@ -113,3 +113,29 @@ export const ID_CARD_TYPE_LABELS: Record<string, string> = {
   PASSPORT: "passeport",
   NON_DEFINI: "Other",
 };
+
+export const QUOTES_TABLE_COLUNMS = [
+  { field: "firstnameBeneficiary", header: "fst_name", columnFilter: false },
+  { field: "lastnameBeneficiary", header: "lst_name", columnFilter: false },
+  { field: "birthdateBeneficiary", header: "dob", columnFilter: false },
+  {
+    field: "idCardTypeBeneficiary",
+    header: "id_card_type",
+    columnFilter: false,
+  },
+  { field: "idNumberBeneficiary", header: "id_number", columnFilter: false },
+  { field: "phoneBeneficiary", header: "ph_no", columnFilter: false },
+  { field: "relationship", header: "relationship", columnFilter: false },
+  {
+    field: "percentage",
+    header: "beneficiary_percentage",
+    columnFilter: false,
+  },
+  {
+    field: "actions",
+    header: "Ations",
+    columnFilter: false,
+  },
+];
+
+export const QUOTES_TABLE_CLICKABLE_FIELDS = ["edit", "remove"];

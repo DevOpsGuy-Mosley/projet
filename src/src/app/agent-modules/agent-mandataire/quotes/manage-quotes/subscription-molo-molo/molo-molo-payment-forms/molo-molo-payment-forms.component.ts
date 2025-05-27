@@ -57,7 +57,6 @@ export class MoloMoloPaymentFormsComponent {
     const field = this.subscriptionMoloMoloForms
       ?.get("moloPaymentForms")
       ?.get("paymentPhoneNumber");
-    console.log("paymentPhoneNumber field", field);
 
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {

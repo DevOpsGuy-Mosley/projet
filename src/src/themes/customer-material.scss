@@ -369,6 +369,17 @@ input::-webkit-inner-spin-button {
     align-items: center !important;
     color: #00908d;
   }
+
+  .mdc-text-field__input {
+    height: 28px;
+    width: 50% !important;
+    min-width: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    appearance: none;
+    padding: 0;
+  }
 }
 
 @media (max-width: 576px) {
@@ -909,5 +920,9 @@ input::-webkit-inner-spin-button {
     border-radius: 12px;
     border: 1px solid #ccc;
     background: #fff;
+  }
+
+  .mat-mdc-form-field-text-suffix {
+    background-color: #df4343 !important;
   }
 }

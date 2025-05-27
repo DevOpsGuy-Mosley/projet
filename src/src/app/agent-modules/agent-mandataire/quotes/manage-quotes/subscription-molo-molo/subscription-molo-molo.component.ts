@@ -9,6 +9,7 @@ import {
   MATRIMONIAL_STATUS_LABELS,
 } from "&app/@shares/constants/molo-molo";
 import {
+  BeneficiaryFormGroup,
   PaymentMethod,
   SommaryFormsData,
   SubscriptionMoloMoloForms,
@@ -104,10 +105,10 @@ export class SubscriptionMoloMoloComponent {
         moloMoloInsuredForms.birthdate as unknown as Date,
       );
 
-      const birthdateBeneficiary = formatDate(
-        this.datePipeTransformService,
-        beneficiaryForms.birthdateBeneficiary as unknown as Date,
-      );
+      // const birthdateBeneficiary = formatDate(
+      //   this.datePipeTransformService,
+      //   beneficiaryForms.birthdateBeneficiary as unknown as Date,
+      // );
 
       const beneficiaryType =
         this.gethandleTranslateMessage(beneficiaryTypeLabel);
@@ -132,13 +133,27 @@ export class SubscriptionMoloMoloComponent {
         // Beneficiary
         ...beneficiaryForms,
         beneficiaryType,
-        birthdateBeneficiary,
+        // birthdateBeneficiary,
       };
 
       this.subscriptionMoloMoloForms
         .get("sommaryForms")
         ?.patchValue(patchValues as SommaryFormsData);
     }
+  }
+
+  createOneBeneficiaryGroup(): BeneficiaryFormGroup {
+    return this.fb.group({
+      firstnameBeneficiary: [""],
+      lastnameBeneficiary: [""],
+      birthdateBeneficiary: [""],
+      idCardTypeBeneficiary: [""],
+      idNumberBeneficiary: [""],
+      phoneBeneficiary: [""],
+      relationship: [""],
+      percentage: [0],
+      uploadIdDocumentBeneficiary: [FILES],
+    });
   }
 
   handlesubscriptionSteperFormsForms() {
@@ -177,14 +192,9 @@ export class SubscriptionMoloMoloComponent {
       }),
       beneficiaryForms: this.fb.group({
         beneficiaryType: ["", Validators.required],
-        firstnameBeneficiary: [""],
-        lastnameBeneficiary: [""],
-        birthdateBeneficiary: [""],
-        idCardTypeBeneficiary: [""],
-        idNumberBeneficiary: [""],
-        phoneBeneficiary: [""],
-        relationship: [""],
-        uploadIdDocumentBeneficiary: [FILES],
+        beneficiaries: this.fb.array<BeneficiaryFormGroup>([
+          this.createOneBeneficiaryGroup(),
+        ]),
       }),
       sommaryForms: this.fb.group({
         email: [""],
@@ -206,16 +216,12 @@ export class SubscriptionMoloMoloComponent {
         profession: [""],
         employer: [""],
         rib: [""],
+
         beneficiaryType: [""],
-        firstnameBeneficiary: [""],
-        lastnameBeneficiary: [""],
-        birthdateBeneficiary: [""],
-        idCardTypeBeneficiary: [""],
-        idNumberBeneficiary: [""],
-        phoneBeneficiary: [""],
-        relationship: [""],
+        beneficiaries: this.fb.array<BeneficiaryFormGroup>([
+          this.createOneBeneficiaryGroup(),
+        ]),
         idDiapazon: [""],
-        uploadIdDocumentBeneficiary: [FILES],
         sign: ["", Validators.required],
       }),
       moloPaymentForms: this.fb.group({
