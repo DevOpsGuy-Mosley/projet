@@ -1648,5 +1648,15 @@
   "molo_molo_insured_form_details": "Information sur l'assuré",
   "beneficiary_type": "Type de bénéficiaire",
   "cumulative_contributions": "Cumul Cotisations",
-  "legal_owners": "Ayant droit légaux"
+  "legal_owners": "Ayant droit légaux",
+  "add_beneficiary": "Ajouter un bénéficiaire",
+  "edit_beneficiary_btn_label": "Modifier le bénéficiaire",
+  "confirm_beneficiary": "Valider le bénéficiaire",
+  "select_id_card_type": "Sélectionner le type de pièce d'identité",
+  "beneficiary_percentage": "Pourcentage du capital à lui verser",
+  "beneficiary_percentage_warning_message": "Veuillez saisir un pourcentage inférieur ou égal à 100 % pour le bénéficiaire",
+  "beneficiary_percentage_required": "Vous ne devez pas dépasser le pourcentage total de 100 %.",
+  "beneficiary_deletion_title": "Confirmer la suppression du bénéficiaire",
+  "beneficiary_deletion_subtitle": "Êtes-vous sûr de vouloir supprimer ce bénéficiaire ?",
+  "beneficiary_deletion_message": "La suppression de ce bénéficiaire entraînera la perte définitive de toutes les données associées."
 }

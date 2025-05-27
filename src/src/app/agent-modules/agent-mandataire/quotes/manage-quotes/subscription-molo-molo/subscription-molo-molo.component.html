@@ -33,6 +33,7 @@
         <h6 class="state-label">{{ "step" | translate }} 3/5</h6>
         <app-molo-molo-beneficiary-forms
           [subscriptionMoloMoloForms]="subscriptionMoloMoloForms"
+          (createOneBeneficiaryGroup)="createOneBeneficiaryGroup()"
           (handleSetSommaryFormsValues)="
             handleSetSommaryFormsValues($event)
           "></app-molo-molo-beneficiary-forms>

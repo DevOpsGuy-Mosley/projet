@@ -1,17 +1,29 @@
-import { uploadFileByAsync } from "&app/@core/utils/upload-file";
-import { SubscriptionMoloMoloForms } from "&app/agent-modules/models/molo-molo.module";
-import { Files } from "&app/agent-modules/models/subscriptionDS";
-import { CommonModule } from "@angular/common";
-import { Component, EventEmitter, Input, Output } from "@angular/core";
 import {
+  QUOTES_TABLE_CLICKABLE_FIELDS,
+  QUOTES_TABLE_COLUNMS,
+} from "&app/@shares/constants/molo-molo";
+import {
+  BeneficiaryFormGroup,
+  BeneficiaryFormsContentData,
+  SubscriptionMoloMoloForms,
+} from "&app/agent-modules/models/molo-molo.module";
+
+import { CommonModule } from "@angular/common";
+import { Component, EventEmitter, Inject, Input, Output } from "@angular/core";
+import {
+  FormArray,
+  FormBuilder,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
-  Validators,
 } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatChipsModule } from "@angular/material/chips";
-import { MatOptionModule } from "@angular/material/core";
+import {
+  DateAdapter,
+  MAT_DATE_LOCALE,
+  MatOptionModule,
+} from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
@@ -21,6 +33,12 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatStepperModule } from "@angular/material/stepper";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { TranslateModule } from "@ngx-translate/core";
+import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
+import { formatDate } from "&app/@core/utils/format-date";
+import { TableModule } from "primeng/table";
+import { BeneficiaryFormsContentComponent } from "../beneficiary-forms-content/beneficiary-forms-content.component";
+import { MatDialog } from "@angular/material/dialog";
+import { DialogDeleteComponent } from "&app/@shares/components/dialog-delete/dialog-delete.component";
 
 @Component({
   selector: "app-molo-molo-beneficiary-forms",
@@ -41,177 +59,205 @@ import { TranslateModule } from "@ngx-translate/core";
     MatOptionModule,
     MatToolbarModule,
     MatIconModule,
+    TableModule,
+    BeneficiaryFormsContentComponent,
   ],
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: "fr" }],
   templateUrl: "./molo-molo-beneficiary-forms.component.html",
   styleUrl: "./molo-molo-beneficiary-forms.component.scss",
 })
 export class MoloMoloBeneficiaryFormsComponent {
   @Input() subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
   @Output() handleSetSommaryFormsValues = new EventEmitter<boolean>();
-
+  @Output() createOneBeneficiaryGroup =
+    new EventEmitter<BeneficiaryFormGroup>();
   isOtherToSpecify = false;
   uploadIdDocumentName = "uploadIdDocument";
+  beneficiaryEditData: BeneficiaryFormsContentData;
+  beneficiaries: BeneficiaryFormsContentData[];
+  isEnabledToAddBeneficiary = false;
+  isEditBeneficiary = false;
+  beneficiaryEditDataIndex: number;
+  totalPercentage = 0;
 
-  onSpouseChildrenBornUnborn(value: string) {
-    console.log("SpouseChildrenBornUnborn", value);
-  }
+  colunms = QUOTES_TABLE_COLUNMS;
+  clickableFields = QUOTES_TABLE_CLICKABLE_FIELDS;
 
-  onChildrenBornUnborn(value: string) {
-    console.log("ChildrenBornUnborn", value);
+  constructor(
+    private datePipeTransformService: DatePipeTransformService,
+    private fb: FormBuilder,
+    private dateAdapter: DateAdapter<Date>,
+    @Inject(MAT_DATE_LOCALE) public _locale: string,
+    public dialog: MatDialog,
+  ) {
+    this._locale = "fr";
+    this.dateAdapter.setLocale(this._locale);
   }
 
   onSelectedBeneficiaryType(value: string) {
-    console.log("OTHER", value);
     this.isOtherToSpecify = value === "OTHER";
-    this.subscriptionMoloMoloForms?.get("beneficiaryForms").patchValue({
-      beneficiaryType: value,
-      firstnameBeneficiary: "",
-      lastnameBeneficiary: "",
-      birthdateBeneficiary: "",
-      idCardTypeBeneficiary: "",
-      idNumberBeneficiary: "",
-      phoneBeneficiary: "",
-      relationship: "",
-      uploadIdDocumentBeneficiary: undefined,
+    this.subscriptionMoloMoloForms
+      .get("beneficiaryForms")
+      ?.get("beneficiaryType")
+      ?.setValue(value);
+  }
+
+  onSubmitbeneficiaryForms(beneficiaryFormsData: BeneficiaryFormsContentData) {
+    this.handleBeneficiariesArrayData(beneficiaryFormsData);
+    this.isEnabledToAddBeneficiary = true;
+  }
+
+  handleBeneficiariesArrayData(beneficiary: BeneficiaryFormsContentData): void {
+    if (!beneficiary) return;
+
+    const formattedBeneficiary: BeneficiaryFormsContentData = {
+      ...beneficiary,
+      birthdateBeneficiary: formatDate(
+        this.datePipeTransformService,
+        beneficiary.birthdateBeneficiary as unknown as Date,
+      ),
+    };
+
+    this.beneficiaries = [...(this.beneficiaries || []), formattedBeneficiary];
+
+    this.editBeneficiaryFormData();
+  }
+
+  editBeneficiaryFormData(): void {
+    const beneficiariesControl = this.subscriptionMoloMoloForms.get(
+      "beneficiaryForms.beneficiaries",
+    ) as FormArray;
+
+    beneficiariesControl.clear(); // clear existing controls
+
+    this.beneficiaries.forEach((beneficiary) => {
+      beneficiariesControl.push(
+        this.fb.group({
+          firstnameBeneficiary: [beneficiary?.firstnameBeneficiary],
+          lastnameBeneficiary: [beneficiary?.lastnameBeneficiary],
+          birthdateBeneficiary: [beneficiary?.birthdateBeneficiary],
+          idCardTypeBeneficiary: [beneficiary?.idCardTypeBeneficiary],
+          idNumberBeneficiary: [beneficiary?.idNumberBeneficiary],
+          phoneBeneficiary: [beneficiary?.phoneBeneficiary],
+          relationship: [beneficiary?.relationship],
+          percentage: [beneficiary?.percentage],
+          uploadIdDocumentBeneficiary: this.fb.group({
+            content: [beneficiary?.uploadIdDocumentBeneficiary.content],
+            doctype: [beneficiary?.uploadIdDocumentBeneficiary.doctype],
+            name: [beneficiary?.uploadIdDocumentBeneficiary.name],
+          }),
+        }),
+      );
     });
 
-    const fields = [
-      "firstnameBeneficiary",
-      "lastnameBeneficiary",
-      "birthdateBeneficiary",
-      "idCardTypeBeneficiary",
-      "idNumberBeneficiary",
-      "phoneBeneficiary",
-      "relationship",
-      "uploadIdDocumentBeneficiary",
-    ];
+    this.totalPercentage = this.calculatePercentage();
+  }
 
-    const damageForm = this.subscriptionMoloMoloForms?.get(
-      "beneficiaryForms",
-    ) as FormGroup;
+  onAddBeneficiary() {
+    this.isEnabledToAddBeneficiary = false;
+    this.isEditBeneficiary = false;
+  }
 
-    fields.forEach((field) => {
-      const control = damageForm.get(field);
-      if (control) {
-        control.clearValidators();
-        if (this.isOtherToSpecify) {
-          control.setValidators([Validators.required]);
-        }
-        control.updateValueAndValidity({ emitEvent: false }); // reduce cycles
+  get beneficiariesArray(): FormArray {
+    return this.subscriptionMoloMoloForms.get(
+      "beneficiaryForms.beneficiaries",
+    ) as FormArray;
+  }
+
+  editBeneficiary(beneficiary: BeneficiaryFormsContentData, index: number) {
+    this.beneficiaryEditDataIndex = index;
+    this.beneficiaryEditData = beneficiary;
+    this.isEnabledToAddBeneficiary = false;
+    this.isEditBeneficiary = true;
+  }
+
+  onsubmitEditBeneficiary(beneficiary: BeneficiaryFormsContentData) {
+    this.isEditBeneficiary = false;
+    this.beneficiaryEditData = null;
+    this.updateFirstBeneficiaryName(beneficiary);
+    this.isEnabledToAddBeneficiary = true;
+  }
+
+  updateFirstBeneficiaryName(beneficiary: BeneficiaryFormsContentData): void {
+    const control = this.beneficiariesArray.at(this.beneficiaryEditDataIndex);
+    if (control) {
+      control.patchValue(beneficiary);
+    }
+
+    this.beneficiaries[this.beneficiaryEditDataIndex] = {
+      ...this.beneficiaries[this.beneficiaryEditDataIndex],
+      ...beneficiary,
+    };
+
+    this.editBeneficiaryFormData();
+  }
+
+  deleteBeneficiary(beneficiary: BeneficiaryFormsContentData, index: number) {
+    const dialogRef = this.dialog.open(DialogDeleteComponent, {
+      width: "250px",
+      data: {
+        beneficiary: beneficiary,
+        title: "beneficiary_deletion_title",
+        message: "beneficiary_deletion_message",
+      },
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.removeBeneficiary(index);
       }
     });
   }
 
-  get firstnameControlErrors() {
-    const field = this.subscriptionMoloMoloForms
-      ?.get("beneficiaryForms")
-      ?.get("firstnameBeneficiary");
+  removeBeneficiary(index: number): void {
+    const beneficiariesControl = this.subscriptionMoloMoloForms.get(
+      "beneficiaryForms.beneficiaries",
+    ) as FormArray;
 
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "form_firstname_warning";
-      }
-    }
-    return undefined;
-  }
-
-  get lastnameControlErrors() {
-    const field = this.subscriptionMoloMoloForms
-      ?.get("beneficiaryForms")
-      ?.get("lastnameBeneficiary");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "form_lastname_warning";
-      }
-    }
-    return undefined;
-  }
-
-  get birthdateControlErrors() {
-    const field = this.subscriptionMoloMoloForms
-      ?.get("beneficiaryForms")
-      ?.get("birthdateBeneficiary");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "birth_date_warning";
-      }
-    }
-    return undefined;
-  }
-
-  get idCardTypeControlErrors() {
-    const field = this.subscriptionMoloMoloForms
-      ?.get("beneficiaryForms")
-      ?.get("idCardTypeBeneficiary");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "id_card_type_warning";
-      }
-    }
-    return undefined;
-  }
-
-  get idNumberControlErrors() {
-    const field = this.subscriptionMoloMoloForms
-      ?.get("beneficiaryForms")
-      ?.get("idNumberBeneficiary");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "id_number_warning";
-      }
-    }
-    return undefined;
-  }
-
-  get phoneNoFormControlErrors() {
-    const field = this.subscriptionMoloMoloForms
-      ?.get("moloMoloInsuredForms")
-      ?.get("phoneBeneficiary");
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "req_field";
-      } else if (field.errors?.["pattern"]) {
-        return "allow_only_number_warning";
-      } else if (field.errors?.["minlength"]) {
-        return "phone_number_warning";
-      }
-    }
-    return undefined;
-  }
-
-  get relationshipControlErrors() {
-    const field = this.subscriptionMoloMoloForms
-      ?.get("beneficiaryForms")
-      ?.get("relationship");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "id_card_type_warning";
-      }
-    }
-    return undefined;
-  }
-
-  async handleUploadIdDocument(event: Event) {
-    try {
-      const tempfiles: Files = await uploadFileByAsync(event);
-      this.uploadIdDocumentName = tempfiles.name;
-      tempfiles.content = tempfiles.content.split(",")[1];
-
-      this.subscriptionMoloMoloForms?.get("beneficiaryForms").setValue({
-        ...this.subscriptionMoloMoloForms?.get("beneficiaryForms").value,
-        uploadIdDocumentBeneficiary: tempfiles,
-      });
-    } catch (err) {
-      console.error("File upload failed:", err);
+    if (index >= 0 && index < this.beneficiaries.length) {
+      beneficiariesControl.removeAt(index);
+      this.beneficiaries.splice(index, 1);
+      this.totalPercentage = this.calculatePercentage();
+      this.editBeneficiaryFormData();
     }
   }
+
+  calculatePercentage() {
+    const beneficiaries = this.beneficiariesArray.value;
+    const totalPercentage = beneficiaries.reduce(
+      (sum: number, beneficiary: { percentage: number }) =>
+        sum + (Number(beneficiary.percentage) || 0),
+      0,
+    );
+    if (totalPercentage > 100) {
+      this.subscriptionMoloMoloForms
+        .get("beneficiaryForms")
+        ?.get("percentage")
+        ?.setErrors({ max: true });
+    } else {
+      this.subscriptionMoloMoloForms
+        .get("beneficiaryForms")
+        ?.get("percentage")
+        ?.setErrors(null);
+    }
+    return totalPercentage;
+  }
+
+  isTotalPercentageValid(): boolean {
+    const total = Number(this.totalPercentage ?? 0);
+    const isFormInvalid =
+      this.subscriptionMoloMoloForms.get("beneficiaryForms")?.invalid ?? false;
+
+    if (this.isOtherToSpecify) {
+      const exceedsLimitWithOther = total === 100 && this.isOtherToSpecify;
+
+      return !exceedsLimitWithOther || isFormInvalid;
+    }
+    return isFormInvalid;
+  }
+
   onGoToNext() {
-    console.log("onGoToNext===>>");
+    const subscriptionMoloMoloFormsData = this.subscriptionMoloMoloForms?.value;
+    console.log("subscriptionMoloMoloFormsData", subscriptionMoloMoloFormsData);
     this.handleSetSommaryFormsValues.emit(true);
   }
 }

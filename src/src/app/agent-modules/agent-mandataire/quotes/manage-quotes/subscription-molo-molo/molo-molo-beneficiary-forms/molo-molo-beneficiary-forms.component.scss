@@ -5,8 +5,77 @@
       border-radius: 8px;
       border: 0px solid #e5e7eb;
       background: #ffffff;
-      padding: 24px 24px;
+
+      .upload-id-document {
+        .form-group {
+          padding: 14px 14px;
+        }
+      }
     }
+    .enabled-to-add-beneficiary {
+      border-radius: 8px;
+      border: 0px solid #e5e7eb;
+      background: #ffffff;
+      padding: 24px;
+      .form-group {
+        .btn-valid,
+        .add_beneficiary {
+          padding: 14px 24px;
+          border-radius: 8px;
+          font-family: "AllianzNeo-Light", sans-serif;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 24px; /* 150% */
+        }
+        .add_beneficiary {
+          border: 0px solid #e5e7eb;
+          background: #ffffff;
+          color: var(--Secondary-Dark-green, #00908d);
+        }
+        .mat-form-field {
+          .percentage-span {
+            background: var(--color-grey-95, #e3e3e3);
+            height: 10vh;
+            padding: 17px 43px 9px 43px;
+            position: relative;
+            border-radius: 8px;
+            left: 15%;
+          }
+        }
+      }
+
+      .table-container {
+        .table {
+          tr {
+            th {
+              color: var(--Primary-Grey, #333e48);
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-size: 16px;
+              font-style: normal;
+              font-weight: 600;
+              line-height: normal;
+            }
+            td {
+              color: #333;
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+              .buttons-group {
+                .btn-edit,
+                .btn-delete {
+                  border-radius: 4px;
+                  background: var(--color-grey-95, #f0f0f4);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
     .button-group {
       padding: 24px;
       padding-left: 40px;

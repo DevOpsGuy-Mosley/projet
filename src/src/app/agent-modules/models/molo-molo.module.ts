@@ -1,4 +1,4 @@
-import { FormControl, FormGroup } from "@angular/forms";
+import { FormArray, FormControl, FormGroup } from "@angular/forms";
 import { Files } from "./subscriptionDS";
 
 export interface QuotesMoloMoloCalcQuoteDTO {
@@ -127,6 +127,13 @@ export interface MoloMoloInsuredForms {
 
 export interface BeneficiaryForms {
   beneficiaryType: FormControl<string>;
+  beneficiaries: FormArray<BeneficiaryFormGroup>;
+}
+
+export type BeneficiaryFormGroup = FormGroup<BeneficiaryFormsContent>;
+
+export interface BeneficiaryFormsContent {
+  percentage: FormControl<number>;
   firstnameBeneficiary: FormControl<string>;
   lastnameBeneficiary: FormControl<string>;
   birthdateBeneficiary: FormControl<string>;
@@ -177,12 +184,16 @@ export interface MoloMoloInsuredFormsData {
 
 export interface BeneficiaryFormsData {
   beneficiaryType: string;
+  beneficiaries: BeneficiaryFormsContentData[];
+}
+export interface BeneficiaryFormsContentData {
   firstnameBeneficiary: string;
   lastnameBeneficiary: string;
   birthdateBeneficiary: string;
   idCardTypeBeneficiary: string;
   idNumberBeneficiary: string;
   phoneBeneficiary: string;
+  percentage: number;
   relationship: string;
   uploadIdDocumentBeneficiary: Files;
 }

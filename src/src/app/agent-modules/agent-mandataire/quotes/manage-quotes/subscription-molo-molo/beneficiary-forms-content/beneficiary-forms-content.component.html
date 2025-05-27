@@ -1,0 +1,233 @@
+<div
+  class="beneficiary-forms-content"
+  id="quote-auto-forms"
+  [formGroup]="beneficiaryForms">
+  <div class="upload-id-document pt-4 gap-2 form-group">
+    <div
+      class="d-flex justify-content-center agent-uploadfile-container form-group">
+      <mat-form-field
+        appearance="outline"
+        class="col-sm-12 col-md-6 col-lg-6 uploadfile-content">
+        <mat-toolbar class="mat-toolbar gap-3">
+          <mat-icon style="color: #00908d">camera_enhance</mat-icon>
+          <input
+            matInput
+            value="{{ uploadIdDocumentName | translate }}"
+            readonly
+            name="File"
+            accept=".jng, .jpeg, .jpg, .pdf"
+            capture="environment"
+            multiple />
+        </mat-toolbar>
+        <input
+          type="file"
+          accept=".jng, .jpeg, .jpg, .pdf"
+          capture="environment"
+          #uploadDamagePhotoControl
+          class="fileControlInput"
+          (change)="handleUploadIdDocument($event)" />
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row m-0 flex-fill form-group-container justify-content-center">
+    <div
+      class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "fst_name" | translate }} <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field appearance="outline" class="mat-form-field">
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="firstnameBeneficiary"
+          required />
+        <mat-error class="mb-sm-4 mat-error" *ngIf="firstnameControlErrors">
+          {{ firstnameControlErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div
+      class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "lst_name" | translate }} <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field appearance="outline" class="mat-form-field">
+        <input
+          matInput
+          required
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="lastnameBeneficiary" />
+        <mat-error class="mb-sm-4 mat-error" *ngIf="lastnameControlErrors">
+          {{ lastnameControlErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div
+      class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "dob" | translate }} <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <input
+          matInput
+          (click)="pickerdob.open()"
+          #dateValue
+          (keydown)="(false)"
+          placeholder="dd/mm/yyyy"
+          autocomplete="off"
+          [matDatepicker]="pickerdob"
+          formControlName="birthdateBeneficiary"
+          required />
+        <mat-datepicker-toggle matSuffix [for]="pickerdob">
+        </mat-datepicker-toggle>
+        <mat-datepicker #pickerdob></mat-datepicker>
+        <mat-error *ngIf="birthdateControlErrors">
+          {{ birthdateControlErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div
+      class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "id_card_type" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <mat-select
+          class="list_style"
+          matNativeControl
+          formControlName="idCardTypeBeneficiary"
+          placeholder="{{ 'select_id_card_type' | translate }}"
+          required>
+          <mat-option class="list_style" value="CNI">
+            {{ "CNI" | translate }}
+          </mat-option>
+          <mat-option class="list_style" value="ATTESTATION">
+            {{ "identification_certificate" | translate }}
+          </mat-option>
+          <mat-option class="list_style" value="PASSPORT">
+            {{ "passeport" | translate }}
+          </mat-option>
+          <mat-option class="list_style" value="NON_DEFINI">
+            {{ "Other" | translate }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="idCardTypeControlErrors">
+          {{ idCardTypeControlErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div
+      class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "id_number" | translate }} <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <input
+          required
+          matInput
+          placeholder="type here"
+          type="text"
+          formControlName="idNumberBeneficiary" />
+        <mat-error *ngIf="idNumberControlErrors">
+          {{ idNumberControlErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div
+      class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "ph_no" | translate }} <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <input
+          matInput
+          placeholder="type here"
+          maxlength="10"
+          minlength="10"
+          type="text"
+          formControlName="phoneBeneficiary"
+          required />
+
+        <mat-error *ngIf="phoneNoFormControlErrors">
+          {{ phoneNoFormControlErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div
+      class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "relationship" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <input
+          matInput
+          placeholder="type here"
+          type="text"
+          formControlName="relationship"
+          required />
+
+        <mat-error *ngIf="relationshipControlErrors">
+          {{ relationshipControlErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div
+      class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "beneficiary_percentage" | translate }}
+        <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field class="mat-form-field full-width" appearance="outline">
+        <input
+          matInput
+          placeholder="type here"
+          type="text"
+          formControlName="percentage"
+          required />
+        <span class="percentage-span" matTextSuffix>%</span>
+        @if (percentageControlErrors) {
+          <mat-error>
+            {{ percentageControlErrors | translate }}
+          </mat-error>
+        } @else if (isTotalPercentageValid) {
+          <mat-error>
+            {{ "beneficiary_percentage_required" | translate }}
+          </mat-error>
+        }
+      </mat-form-field>
+    </div>
+    <div
+      class="col-sm-12 col-md-12 col-lg-12 gap-2 p-3 mt-3 d-flex flex-column form-group">
+      @if (isEditBeneficiary) {
+        <button
+          mat-flat-button
+          [disabled]="beneficiaryForms?.invalid"
+          [ngClass]="{
+            btndisabled: beneficiaryForms?.invalid,
+          }"
+          color="primary"
+          class="btn-valid p-4"
+          (click)="onSubmitEditBeneficiary()">
+          {{ "edit_beneficiary_btn_label" | translate }}
+        </button>
+      } @else {
+        <button
+          mat-flat-button
+          [disabled]="beneficiaryForms?.invalid"
+          [ngClass]="{
+            btndisabled: beneficiaryForms?.invalid,
+          }"
+          color="primary"
+          class="btn-valid p-4"
+          (click)="onSubmited()">
+          {{ "confirm_beneficiary" | translate }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
