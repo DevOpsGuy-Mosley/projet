@@ -4,8 +4,9 @@
     id="quote-manager-steper-forms"
     [formGroup]="subscriptionMoloMoloForms">
     <mat-horizontal-stepper
-      class="form-stepper-container"
+      class="form-stepper-container agent-stepper-container mt-4"
       [selectedIndex]="this.selectedIndex"
+      linear
       #stepper>
       <mat-step
         formGroupName="emailExistForm"

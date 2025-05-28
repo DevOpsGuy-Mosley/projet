@@ -1,5 +1,8 @@
 <div class="quote-molo-molo pt-5">
-  <mat-horizontal-stepper class="mat-horizontal-stepper" linear #stepper>
+  <mat-horizontal-stepper
+    class="mat-horizontal-stepper agent-stepper-container mt-4"
+    linear
+    #stepper>
     <form
       class="form-group-container card-body"
       id="regForm"
@@ -8,8 +11,8 @@
         class="stepper"
         id="form-stepper"
         formGroupName="moloMoloQuoteCalculeForms"
-        [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!"
-        label="{{ 'quote_form' | translate }}">
+        [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!">
+        <h6 class="state-label">{{ "step" | translate }} 1/2</h6>
         <div class="d-flex first-content">
           <div class="p-2 flex-grow-1 first-content-left">
             <h5 class="header-title">Molo Molo</h5>
@@ -29,8 +32,8 @@
       <mat-step
         id="quote-save-stepper"
         formGroupName="moloMoloQuoteCalculeForms"
-        [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!"
-        label="{{ 'Sub_modl' | translate }}">
+        [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!">
+        <h6 class="state-label">{{ "step" | translate }} 2/2</h6>
         <app-quote-save-view
           [quoteMoloMoloForms]="quoteMoloMoloForms"></app-quote-save-view>
       </mat-step>

@@ -712,6 +712,57 @@ input::-webkit-inner-spin-button {
   }
 }
 
+.agent-stepper-container {
+  .mat-step-header .mat-step-icon-selected,
+  .mat-step-header .mat-step-icon-state-done,
+  .mat-step-header .mat-step-icon-state-edit {
+    background-color: #00908d;
+    color: #00908d;
+    border-radius: 8px !important;
+  }
+
+  .mat-horizontal-stepper-header-container {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    height: 1px !important;
+  }
+
+  .mat-step-icon {
+    // border-radius: 50% !;
+    height: 10px;
+    width: 100%;
+    flex-shrink: 0;
+    position: relative;
+    color: rgb(114 114 114 / 54%);
+    background-color: var(--mat-stepper-header-icon-background-color);
+    border-radius: 8px !important;
+  }
+
+  .state-label {
+    font-family: "AllianzNeo-Light", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 14px;
+    letter-spacing: 0%;
+    padding-left: 1.78em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mat-step-header {
+    overflow: hidden;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    box-sizing: content-box;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    background-color: #ffff;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+}
+
 .sgci-mat-accordion {
   margin-top: -16px !important;
   .mat-expansion-panel:not([class*="mat-elevation-z"]) {
