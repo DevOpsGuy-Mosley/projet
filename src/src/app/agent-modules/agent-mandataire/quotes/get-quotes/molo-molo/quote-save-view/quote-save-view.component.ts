@@ -17,6 +17,10 @@ import {
 } from "&app/agent-modules/models/products.model";
 import { UserService } from "&app/@core/services/user-service";
 import { Router } from "@angular/router";
+import {
+  CONTRAT_EVOLUTION_TABLE_COLUNMS,
+  CONTRAT_EVOLUTION_TABLE_DATA,
+} from "&app/@shares/constants/molo-molo";
 
 @Component({
   selector: "app-quote-save-view",
@@ -31,6 +35,8 @@ export class QuoteSaveViewComponent {
 
   isSubmitedLoading = false;
   quotesMoloMoloCalculateQuote: MoloMoloQuoteDate;
+  colunms = CONTRAT_EVOLUTION_TABLE_COLUNMS;
+  tableData = CONTRAT_EVOLUTION_TABLE_DATA;
 
   constructor(
     public formateNumbeService: FormateNumbeService,
@@ -77,6 +83,10 @@ export class QuoteSaveViewComponent {
     const currentUser = this.userService.getUserInfos();
     console.log("currentUser", currentUser);
     return currentUser.nameid ?? "";
+  }
+
+  handlerowStyle(product: any): any {
+    return product.year % 2 === 0 ? { background: " #F6F6F6" } : {};
   }
 
   onSubmitSaveQuote() {

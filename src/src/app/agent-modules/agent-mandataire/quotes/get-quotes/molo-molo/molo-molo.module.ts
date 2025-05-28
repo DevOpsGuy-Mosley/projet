@@ -16,6 +16,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatButtonModule } from "@angular/material/button";
 import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.component";
+import { TableModule } from "primeng/table";
 
 @NgModule({
   declarations: [MoloMoloComponent, QuoteFormComponent, QuoteSaveViewComponent],
@@ -30,6 +31,7 @@ import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.compon
     MatOptionModule,
     MatDatepickerModule,
     MatButtonModule,
+    TableModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,

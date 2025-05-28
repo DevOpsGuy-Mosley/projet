@@ -1666,5 +1666,10 @@
   "beneficiary_percentage_required": "You must not exceed the total percentage of 100%.",
   "beneficiary_deletion_title": "Confirm beneficiary deletion",
   "beneficiary_deletion_subtitle": "Are you sure you want to delete this beneficiary?",
-  "beneficiary_deletion_message": "Deletion of this beneficiary will result in the permanent loss of all associated data."
+  "beneficiary_deletion_message": "Deletion of this beneficiary will result in the permanent loss of all associated data.",
+  "molo_molo_contract_evolution_title": "your contract over 5 years",
+  "year": "Year",
+  "contribution": "Cumulative gross contributions",
+  "built_up_savings": "Accumulated saving",
+  "surrender_value": "Surrender value"
 }

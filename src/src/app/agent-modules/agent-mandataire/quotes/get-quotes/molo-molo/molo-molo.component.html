@@ -12,7 +12,7 @@
         id="form-stepper"
         formGroupName="moloMoloQuoteCalculeForms"
         [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!">
-        <h6 class="state-label">{{ "step" | translate }} 1/2</h6>
+        <h6 class="state-label mb-5">{{ "step" | translate }} 1/2</h6>
         <div class="d-flex first-content">
           <div class="p-2 flex-grow-1 first-content-left">
             <h5 class="header-title">Molo Molo</h5>
@@ -33,7 +33,7 @@
         id="quote-save-stepper"
         formGroupName="moloMoloQuoteCalculeForms"
         [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!">
-        <h6 class="state-label">{{ "step" | translate }} 2/2</h6>
+        <h6 class="state-label mb-5">{{ "step" | translate }} 2/2</h6>
         <app-quote-save-view
           [quoteMoloMoloForms]="quoteMoloMoloForms"></app-quote-save-view>
       </mat-step>

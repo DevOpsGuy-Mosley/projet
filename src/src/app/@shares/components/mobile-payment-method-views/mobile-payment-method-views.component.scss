@@ -14,23 +14,82 @@
   .mat-chip-set-container {
     .mat-chip-set-content {
       .mat-chip-container {
-        .mat-chip {
-          .mat-chip-content {
-            @media (max-width: 1414px) {
-              img {
-                background-color: #008080;
-                width: 90% !important;
-              }
-            }
+        .mat-chip-mtn,
+        .mat-chip-wave,
+        .mat-chip-moov {
+          padding-right: 3rem;
+          padding-left: 3rem;
+          @media (max-width: 1250px) {
+            padding-right: 2rem !important;
+            padding-left: 2rem !important;
+          }
+          @media (max-width: 1150px) {
+            padding-right: 0rem !important;
+            padding-left: 0rem !important;
+          }
+          @media (max-width: 800px) {
+            padding-right: 2rem !important;
+            padding-left: 2rem !important;
+          }
+          @media (max-width: 400px) {
+            padding-right: 4rem !important;
+            padding-left: 5rem !important;
           }
         }
+
+        .mat-chip-wave,
+        .mat-chip-moov {
+          padding-top: 1rem !important;
+          padding-bottom: 1rem !important;
+          @media (max-width: 1250px) {
+            padding-top: 0px !important;
+            padding-bottom: 0px !important;
+          }
+        }
+
+        .mat-chip-om {
+          padding: 3rem !important;
+          @media (max-width: 1250px) {
+            padding: 2rem !important;
+          }
+          @media (max-width: 1150px) {
+            padding-right: 0rem !important;
+            padding-left: 0rem !important;
+          }
+
+          @media (max-width: 400px) {
+            padding-right: 4rem !important;
+            padding-left: 5rem !important;
+          }
+          @media (max-width: 800px) {
+            padding-right: 2rem !important;
+            padding-left: 2rem !important;
+          }
+        }
+
         .mat-chip-mtn {
           padding-top: 30px;
           padding-bottom: 30px;
+          @media (max-width: 1250px) {
+            padding-top: 16px;
+            padding-bottom: 16px;
+          }
         }
         .selected {
           background: #cbd9db;
           border: 2px solid #008080;
+        }
+
+        @media (max-width: 1430px) {
+          margin: 5px 10px;
+        }
+
+        @media (max-width: 1350px) {
+          margin: 5px 20px;
+        }
+
+        @media (max-width: 1260px) {
+          margin: 5px 20px !important;
         }
       }
     }
