@@ -36,5 +36,11 @@
         }
       }
     }
+    .form-group-container {
+      .state-label {
+        position: relative;
+        z-index: 1;
+      }
+    }
   }
 }
