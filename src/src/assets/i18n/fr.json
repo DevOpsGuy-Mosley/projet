@@ -1658,5 +1658,10 @@
   "beneficiary_percentage_required": "Vous ne devez pas dépasser le pourcentage total de 100 %.",
   "beneficiary_deletion_title": "Confirmer la suppression du bénéficiaire",
   "beneficiary_deletion_subtitle": "Êtes-vous sûr de vouloir supprimer ce bénéficiaire ?",
-  "beneficiary_deletion_message": "La suppression de ce bénéficiaire entraînera la perte définitive de toutes les données associées."
+  "beneficiary_deletion_message": "La suppression de ce bénéficiaire entraînera la perte définitive de toutes les données associées.",
+  "molo_molo_contract_evolution_title": "Évolution  de votre contrat sur",
+  "year": "Année",
+  "contribution": "Cotisation cumulées brutes",
+  "built_up_savings": "Épargne constituée",
+  "surrender_value": "Valeur de rachat"
 }

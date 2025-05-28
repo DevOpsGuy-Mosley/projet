@@ -7,7 +7,10 @@
       }
       .card {
         border-radius: 10px;
+
         .card-body {
+          padding-left: 24px !important;
+          padding-right: 24px !important;
           .flex-grow-1 {
             .label {
               font-family: "AllianzNeo-Light", sans-serif;
@@ -16,6 +19,7 @@
               line-height: 16px;
               letter-spacing: 0%;
             }
+
             .label-value {
               font-family: "AllianzNeo-Light", sans-serif;
               font-weight: 500;
@@ -31,6 +35,22 @@
               line-height: 100%;
               letter-spacing: 0%;
             }
+
+            .subtitle {
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-size: 16px;
+              font-style: normal;
+              font-weight: 600;
+              line-height: 16px; /* 114.286% */
+            }
+            .super-subtitle {
+              color: #6b7280;
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-size: 12px;
+              font-style: normal;
+              font-weight: 500;
+              line-height: 16px; /* 133.333% */
+            }
           }
           .amount-value {
             font-family: "AllianzNeo-Light", sans-serif;
@@ -41,6 +61,21 @@
             text-align: right;
             color: #008080;
           }
+
+          .table-container {
+            .table {
+              tr {
+                th {
+                  background-color: #cfeae7 !important;
+                  font-family: "AllianzNeo-Light", sans-serif;
+                  font-size: 16px;
+                  font-style: normal;
+                  font-weight: 400;
+                  line-height: 130%; /* 15.6px */
+                }
+              }
+            }
+          }
         }
       }
 
@@ -50,23 +85,26 @@
         font-size: 20px;
         line-height: 20px;
         letter-spacing: 0%;
-      }
-      .button-group {
-        button {
-          border-radius: 8px;
-          font-family: "AllianzNeo-Light", sans-serif;
-          font-weight: 400;
-          font-size: 16px;
-          line-height: 100%;
-          letter-spacing: 0%;
-          text-align: center;
-        }
+        padding-left: 24px !important;
+        padding-right: 24px !important;
       }
 
       .epargne-guarantee-details {
         @media (max-width: 600px) {
           margin-top: 1em;
         }
+      }
+    }
+
+    .btn-content {
+      button {
+        border-radius: 8px;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 100%;
+        letter-spacing: 0%;
+        text-align: center;
       }
     }
   }

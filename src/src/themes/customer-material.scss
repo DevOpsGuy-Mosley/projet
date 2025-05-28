@@ -713,6 +713,7 @@ input::-webkit-inner-spin-button {
 }
 
 .agent-stepper-container {
+  margin-top: 5em !important;
   .mat-step-header .mat-step-icon-selected,
   .mat-step-header .mat-step-icon-state-done,
   .mat-step-header .mat-step-icon-state-edit {
@@ -729,7 +730,6 @@ input::-webkit-inner-spin-button {
   }
 
   .mat-step-icon {
-    // border-radius: 50% !;
     height: 10px;
     width: 100%;
     flex-shrink: 0;

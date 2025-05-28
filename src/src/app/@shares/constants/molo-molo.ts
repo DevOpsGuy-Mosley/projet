@@ -138,4 +138,48 @@ export const QUOTES_TABLE_COLUNMS = [
   },
 ];
 
+export const CONTRAT_EVOLUTION_TABLE_COLUNMS = [
+  { field: "year", header: "year", columnFilter: false },
+  { field: "contributions", header: "contribution", columnFilter: false },
+  { field: "builtUpSaving", header: "built_up_savings", columnFilter: false },
+  {
+    field: "surrenderValue",
+    header: "surrender_value",
+    columnFilter: false,
+  },
+];
+
 export const QUOTES_TABLE_CLICKABLE_FIELDS = ["edit", "remove"];
+
+export const CONTRAT_EVOLUTION_TABLE_DATA = [
+  {
+    year: 1,
+    contributions: 1200,
+    builtUpSaving: 1000,
+    surrenderValue: 800,
+  },
+  {
+    year: 2,
+    contributions: 2400,
+    builtUpSaving: 2000,
+    surrenderValue: 1600,
+  },
+  {
+    year: 3,
+    contributions: 3600,
+    builtUpSaving: 3000,
+    surrenderValue: 2400,
+  },
+  {
+    year: 4,
+    contributions: 4800,
+    builtUpSaving: 4000,
+    surrenderValue: 3200,
+  },
+  {
+    year: 5,
+    contributions: 6000,
+    builtUpSaving: 5000,
+    surrenderValue: 4000,
+  },
+];
