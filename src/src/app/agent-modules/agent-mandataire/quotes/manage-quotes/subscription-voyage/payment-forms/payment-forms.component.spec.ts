@@ -29,7 +29,6 @@ import { FILES } from "&app/@shares/constants";
 describe("PaymentFormsComponent", () => {
   let component: PaymentFormsComponent;
   let fixture: ComponentFixture<PaymentFormsComponent>;
-  let formBuilder: FormBuilder;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -64,19 +63,18 @@ describe("PaymentFormsComponent", () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(PaymentFormsComponent);
     component = fixture.componentInstance;
-    formBuilder = TestBed.inject(FormBuilder);
 
-    component.subscriptionSteperForms = formBuilder.group({
-      agentInfoForms: formBuilder.group({
-        agentcode: ["", Validators.required],
+    component.subscriptionSteperForms = new FormBuilder().group({
+      agentInfoForms: new FormBuilder().group({
+        agentcode: ["AGENT123"],
       }),
 
-      travelerInformationForms: formBuilder.group({
+      travelerInformationForms: new FormBuilder().group({
         passportNumber: ["", Validators.required],
         contact: ["", Validators.required],
         postalAddress: ["", Validators.required],
-        iddocumentNameRecto: [FILES, Validators.required],
-        nationalite: ["", Validators.required],
+        iddocumentNameRecto: [FILES],
+        nationalite: [""],
         email: [""],
         lastname: [""],
         firstname: [""],
@@ -86,7 +84,7 @@ describe("PaymentFormsComponent", () => {
         birthplace: [""],
       }),
 
-      contractInfoForms: formBuilder.group({
+      contractInfoForms: new FormBuilder().group({
         departureDate: [""],
         arrivalDate: [""],
         expirationDate: [""],
@@ -100,20 +98,20 @@ describe("PaymentFormsComponent", () => {
         ceilingGarantiesEuro: [""],
       }),
 
-      formsSummary: formBuilder.group({
+      formsSummary: new FormBuilder().group({
         effectiveDate: [new Date(), Validators.required],
         agentcode: [""],
         passportNumber: [""],
         contact: [""],
         postalAddress: [""],
-        iddocumentNameRecto: [FILES],
+        iddocumentNameRecto: [null],
 
         departureDate: [""],
         arrivalDate: [""],
         expirationDate: [""],
         primeTTC: [0],
         typeDestination: [""],
-        dob: [],
+        dob: [""],
         destination: [],
         periodValidity: [],
         commercialDuration: [""],
@@ -132,16 +130,24 @@ describe("PaymentFormsComponent", () => {
         sign: ["", Validators.required],
       }),
 
-      paySummaryForms: formBuilder.group({
-        productName: [""],
-        amount: [10000],
+      paySummaryForms: new FormBuilder().group({
+        productName: ["", Validators.required],
+        amount: [0, [Validators.required]],
         operatorFee: [0],
-        totalAmount: [10000],
-        agencyCode: [""],
+        totalAmount: [0, [Validators.required]],
+        agencyCode: ["", Validators.required],
         reciptId: [""],
-        datePaymnt: [new Date()],
-        paymentMethod: [""],
-        phnPhoneNo: ["0556890013"],
+        datePaymnt: [new Date(), Validators.required],
+        paymentMethod: ["", Validators.required],
+        phnPhoneNo: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
       }),
     });
 

@@ -4,7 +4,7 @@ import { MoloMoloComponent } from "./molo-molo.component";
 
 const routes: Routes = [
   {
-    path: "",
+    path: "ssss",
     component: MoloMoloComponent,
   },
 ];

@@ -3,9 +3,9 @@ import { DefaultQuotesAzVoyageCalcQuoteResp } from "&app/@shares/constants/defau
 import { QuotesAzVoyageCalcQuoteResp } from "&app/agent-modules/models/azVoyage.module";
 import {
   QuotesMoloMoloCalcQuoteDTO,
-  MoloMoloQuoteDate,
   QuotesSaveQuoteDTO,
   QuotesSaveQuoteResponse,
+  MoloMoloQuoteData,
 } from "&app/agent-modules/models/molo-molo.module";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, catchError, map, Observable } from "rxjs";
@@ -30,10 +30,10 @@ export class MoloMoloService {
     return this.apiService
       ._post<
         QuotesMoloMoloCalcQuoteDTO,
-        MoloMoloQuoteDate
+        MoloMoloQuoteData
       >(`${this.quoteEndpoint}/molo-molo/cal-quote`, values)
       .pipe(
-        map((responses: MoloMoloQuoteDate) => responses),
+        map((responses: MoloMoloQuoteData) => responses),
         catchError((error) => error),
       );
   }
