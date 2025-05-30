@@ -16,7 +16,7 @@ export interface QuotesSaveQuoteDTO {
   productName: string;
   planName: string;
   planCode: number;
-  quoteData: MoloMoloQuoteDate;
+  quoteData: MoloMoloQuoteData;
 }
 
 export interface QuotesSaveQuoteResponse {
@@ -24,7 +24,7 @@ export interface QuotesSaveQuoteResponse {
   apiStatus: boolean;
 }
 
-export interface MoloMoloQuoteDate {
+export interface MoloMoloQuoteData {
   deathBenefit: number;
   deathPremium: number;
   capitalGuaranteedWithRate: number;

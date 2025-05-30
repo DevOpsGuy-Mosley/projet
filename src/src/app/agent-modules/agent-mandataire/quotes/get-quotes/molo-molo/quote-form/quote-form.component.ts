@@ -8,7 +8,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import {
   MoloMoloQuoteCalculePlan,
   QuotesMoloMoloCalcQuoteDTO,
-  MoloMoloQuoteDate,
+  MoloMoloQuoteData,
 } from "&app/agent-modules/models/molo-molo.module";
 import { DatePipe } from "@angular/common";
 import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
@@ -47,8 +47,8 @@ export class QuoteFormComponent implements AfterViewInit {
   @Input() quoteMoloMoloForms: FormGroup<any>;
   @Input() customer: CustomerInfos;
 
-  @Output() aftersubmit: EventEmitter<MoloMoloQuoteDate> =
-    new EventEmitter<MoloMoloQuoteDate>();
+  @Output() aftersubmit: EventEmitter<MoloMoloQuoteData> =
+    new EventEmitter<MoloMoloQuoteData>();
 
   paymentFrequencies = PAYMENT_FREQUENCY;
   quotationAmounts = QUOTATION_AMOUNTS;
@@ -304,7 +304,7 @@ export class QuoteFormComponent implements AfterViewInit {
     this.moloMoloService.postQuotesCalcQuote(newQuoteCalculateData).subscribe({
       next: (calculateData) => {
         this.isSubmitedLoading = false;
-        this.aftersubmit.emit(calculateData as MoloMoloQuoteDate);
+        this.aftersubmit.emit(calculateData as MoloMoloQuoteData);
         this.basicLoaderService.handleBundleLoading(false);
       },
       error: () => {
@@ -317,7 +317,7 @@ export class QuoteFormComponent implements AfterViewInit {
     return changeDateSeparator(date, this.datepipe, "dd/MM/YYYY");
   }
 
-  private buildCalcQuotePayload(): QuotesMoloMoloCalcQuoteDTO {
+  buildCalcQuotePayload(): QuotesMoloMoloCalcQuoteDTO {
     const formData = this.quoteMoloMoloForms?.get(
       "moloMoloQuoteCalculeForms",
     ).value;

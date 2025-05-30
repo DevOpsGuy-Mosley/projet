@@ -6,7 +6,7 @@ import {
   MoloMoloQuoteCalculeFormsData,
   PeriodicityLife,
   QuoteMoloMoloFormsSteperForms,
-  MoloMoloQuoteDate,
+  MoloMoloQuoteData,
 } from "&app/agent-modules/models/molo-molo.module";
 import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
 import { Component, Input } from "@angular/core";
@@ -34,7 +34,7 @@ export class QuoteSaveViewComponent {
   insuranceAgent: number;
 
   isSubmitedLoading = false;
-  quotesMoloMoloCalculateQuote: MoloMoloQuoteDate;
+  quotesMoloMoloCalculateQuote: MoloMoloQuoteData;
   colunms = CONTRAT_EVOLUTION_TABLE_COLUNMS;
   tableData = CONTRAT_EVOLUTION_TABLE_DATA;
 
@@ -46,7 +46,7 @@ export class QuoteSaveViewComponent {
     private router: Router,
   ) {}
 
-  getQuotesCalcQuoteRes(calculateData: MoloMoloQuoteDate) {
+  getQuotesCalcQuoteRes(calculateData: MoloMoloQuoteData) {
     this.moloMoloQuoteCalculeForms = this.quoteMoloMoloForms?.get(
       "moloMoloQuoteCalculeForms",
     )?.value;

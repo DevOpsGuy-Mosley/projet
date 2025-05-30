@@ -5,7 +5,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
 import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.component";
 import {
-  MoloMoloQuoteDate,
+  MoloMoloQuoteData,
   QuoteMoloMoloFormsSteperForms,
 } from "&app/agent-modules/models/molo-molo.module";
 
@@ -32,7 +32,7 @@ export class MoloMoloComponent implements OnInit {
     this.handleQuoteMoloMoloForms();
   }
 
-  aftersubmit(calculateData: MoloMoloQuoteDate) {
+  aftersubmit(calculateData: MoloMoloQuoteData) {
     if (calculateData) {
       this.viewChildQuoteSaveViewComponent.getQuotesCalcQuoteRes(calculateData);
       setTimeout(() => {
