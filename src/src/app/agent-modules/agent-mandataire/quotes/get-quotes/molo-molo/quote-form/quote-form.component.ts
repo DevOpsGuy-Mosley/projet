@@ -1,5 +1,4 @@
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { birthOfDateValidator } from "&app/@core/utils/age-calculation";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { moloMoloContractDurationValidator } from "&app/@core/utils/forms-validations/quote-molo-molo-forms-validators";
 import { CustomerInfos } from "&app/@shares";
@@ -92,37 +91,18 @@ export class QuoteFormComponent implements AfterViewInit {
   }> = (_, data) => data?.value;
 
   handleAutoFormValidation() {
-    this.quoteMoloMoloForms
+    const contractControl = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
-      ?.get("insuredDateOfBirth")
-      ?.setValidators(
-        Validators.compose([Validators.required, birthOfDateValidator()]),
-      );
+      ?.get("contractDuration");
 
-    this.quoteMoloMoloForms
-      ?.get("moloMoloQuoteCalculeForms")
-      ?.get("contractDuration")
-      ?.setValidators(
-        Validators.compose([
-          Validators.required,
-          moloMoloContractDurationValidator(),
-        ]),
-      );
-  }
+    contractControl?.setValidators(
+      Validators.compose([
+        Validators.required,
+        moloMoloContractDurationValidator(),
+      ]),
+    );
 
-  get insuredDateOfBirthErrors() {
-    const field = this.quoteMoloMoloForms
-      ?.get("moloMoloQuoteCalculeForms")
-      ?.get("insuredDateOfBirth");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "birth_date_warning";
-      } else if (field?.errors?.["inValideAge"]) {
-        return "message_molomolo_birthdate_fieldValidator";
-      }
-    }
-    return undefined;
+    contractControl?.updateValueAndValidity();
   }
 
   get periodicityErrors() {
@@ -166,32 +146,6 @@ export class QuoteFormComponent implements AfterViewInit {
     return undefined;
   }
 
-  get insuredTypeErrors() {
-    const field = this.quoteMoloMoloForms
-      ?.get("moloMoloQuoteCalculeForms")
-      ?.get("insuredType");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "insuredType_warning_message";
-      }
-    }
-    return undefined;
-  }
-
-  get insuredFullnameErrors() {
-    const field = this.quoteMoloMoloForms
-      ?.get("moloMoloQuoteCalculeForms")
-      ?.get("insuredFullname");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "insuredFullname_warning_message";
-      }
-    }
-    return undefined;
-  }
-
   get dateEffectErrors() {
     const field = this.quoteMoloMoloForms
       ?.get("moloMoloQuoteCalculeForms")
@@ -219,7 +173,7 @@ export class QuoteFormComponent implements AfterViewInit {
     return undefined;
   }
 
-  readonly frequencyKeyMap: Record<string, keyof MoloMoloQuoteCalculePlan> = {
+  frequencyKeyMap: Record<string, keyof MoloMoloQuoteCalculePlan> = {
     WEEKLY: "hebdomadaire",
     MONTHLY: "mensuelle",
     QUARTERLY: "trimestrielle",
@@ -259,7 +213,7 @@ export class QuoteFormComponent implements AfterViewInit {
 
     if (plan && fieldKey) {
       const premium = plan[fieldKey];
-      console.log("premium", premium);
+
       this.quoteMoloMoloForms?.get("moloMoloQuoteCalculeForms")?.patchValue({
         periodicPremium: premium,
       });
@@ -283,16 +237,23 @@ export class QuoteFormComponent implements AfterViewInit {
 
   periodicPremiumValidator(currentAmount: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
-      const amount: string = control?.value?.replace(/\s/g, "");
-      const amountValue = Number(amount);
+      const rawValue = control?.value;
+      const amountStr =
+        rawValue != null ? String(rawValue).replace(/\s/g, "") : "";
+      const amountValue = Number(amountStr);
 
       if (!isNumberValue(amountValue)) {
-        return { inValideAmount: true };
+        return { inValidPremium: true };
       }
 
       const isInValid = amountValue < currentAmount;
-      return isInValid ? { inValideAmount: true } : null;
+      return isInValid ? { inValidPremium: true } : null;
     };
+  }
+
+  // Expose the private method for testing via a public wrapper
+  public __test_updatePeriodicPremium() {
+    this.updatePeriodicPremium();
   }
 
   onSubmitQuoteMoloMolo() {
@@ -313,6 +274,7 @@ export class QuoteFormComponent implements AfterViewInit {
       },
     });
   }
+
   private formatDateForSubmission(date: Date | string): string {
     return changeDateSeparator(date, this.datepipe, "dd/MM/YYYY");
   }
@@ -324,7 +286,7 @@ export class QuoteFormComponent implements AfterViewInit {
 
     const effectiveDate = formData.dateEffect;
     return {
-      deathBenefit: formData.deathBenefit,
+      deathBenefit: String(formData.deathBenefit),
       paymentFrequecy: formData.periodicity,
       contractTime: Number(formData.contractDuration),
       effectiveDate: this.formatDateForSubmission(effectiveDate),
