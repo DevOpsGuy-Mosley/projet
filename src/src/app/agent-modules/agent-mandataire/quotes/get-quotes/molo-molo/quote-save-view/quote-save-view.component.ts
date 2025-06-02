@@ -51,8 +51,6 @@ export class QuoteSaveViewComponent {
       "moloMoloQuoteCalculeForms",
     )?.value;
 
-    console.log("moloMoloQuoteCalculeForms", this.moloMoloQuoteCalculeForms);
-    console.log("calculateData", calculateData);
     this.quotesMoloMoloCalculateQuote = calculateData;
   }
 
@@ -81,7 +79,7 @@ export class QuoteSaveViewComponent {
 
   getAgentMail() {
     const currentUser = this.userService.getUserInfos();
-    console.log("currentUser", currentUser);
+
     return currentUser.nameid ?? "";
   }
 
@@ -91,11 +89,11 @@ export class QuoteSaveViewComponent {
 
   onSubmitSaveQuote() {
     this.isSubmitedLoading = true;
-    console.log("quoteMoloMoloForms", this.quoteMoloMoloForms.value);
+
     const formulas = this.quotationOptions(
       this.quotesMoloMoloCalculateQuote.option,
     );
-    console.log("formulas", formulas);
+
     const data = {
       productCode: ProductCode.MOLO_MOLO,
       email: this.getAgentMail(),
@@ -107,7 +105,6 @@ export class QuoteSaveViewComponent {
     this.basicLoaderService.handleBundleLoading(true);
     this.moloMoloService.postQuotesSaveQuote(data).subscribe({
       next: (res: any) => {
-        console.log("res", res);
         this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
         this.router.navigate([

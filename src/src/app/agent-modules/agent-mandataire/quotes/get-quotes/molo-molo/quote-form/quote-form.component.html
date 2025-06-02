@@ -18,6 +18,7 @@
           required
           formGroupName="moloMoloQuoteCalculeForms">
           <mat-select
+            id="periodicity"
             class="list_style"
             matNativeControl
             required
@@ -35,7 +36,7 @@
               {{ paymentFrequency.label | translate }}
             </mat-option>
           </mat-select>
-          <mat-error *ngIf="periodicityErrors">
+          <mat-error id="periodicity-rrors" *ngIf="periodicityErrors">
             {{ periodicityErrors | translate }}
           </mat-error>
         </mat-form-field>
@@ -54,6 +55,7 @@
           required>
           <mat-select
             class="list_style"
+            id="option"
             matNativeControl
             required
             (valueChange)="onSelectedFormulas($event)"
@@ -97,7 +99,7 @@
             type="text"
             required
             formControlName="periodicPremium" />
-          <mat-error *ngIf="periodicPremiumErrors">
+          <mat-error id="periodicPremiumErrors" *ngIf="periodicPremiumErrors">
             {{ periodicPremiumErrors | translate }} {{ minperiodicPremium }}
           </mat-error>
         </mat-form-field>
@@ -122,7 +124,7 @@
             placeholder="{{ 'type_here' | translate }}"
             type="text"
             formControlName="deathBenefit" />
-          <mat-error *ngIf="deathBenefitErrors">
+          <mat-error id="deathBenefitErrors" *ngIf="deathBenefitErrors">
             {{ deathBenefitErrors | translate }}
           </mat-error>
         </mat-form-field>
@@ -147,7 +149,7 @@
             type="text"
             placeholder="{{ '5 ans' | translate }}"
             formControlName="contractDuration" />
-          <mat-error *ngIf="contractDurationErrors">
+          <mat-error id="contractdurationerrors" *ngIf="contractDurationErrors">
             {{ contractDurationErrors | translate }} 5 ans
           </mat-error>
         </mat-form-field>
@@ -177,7 +179,7 @@
           <mat-datepicker-toggle matSuffix [for]="dateEffect">
           </mat-datepicker-toggle>
           <mat-datepicker #dateEffect></mat-datepicker>
-          <mat-error *ngIf="dateEffectErrors">
+          <mat-error id="dateEffectErrors" *ngIf="dateEffectErrors">
             {{ dateEffectErrors | translate }}
           </mat-error>
         </mat-form-field>

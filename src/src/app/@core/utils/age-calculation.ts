@@ -12,7 +12,7 @@ export function calculateMinAge(dateSelected: Date) {
 }
 
 export function actualAgeCalculation(dateSelected: Date) {
-  const dob: Date = dateSelected || new Date();
+  const dob: Date = new Date(dateSelected) || new Date();
   const yearofBirth: number = dob?.getFullYear();
   const today: number = new Date()?.getFullYear();
   const actualAge: number = today - yearofBirth;
@@ -45,7 +45,7 @@ export function birthOfDateValidator(): ValidatorFn {
     }
 
     const isInValid = age < 18 || age > 65;
-    console.log("isInValid ===>>", isInValid);
+
     return isInValid ? { inValideAge: true } : null;
   };
 }
