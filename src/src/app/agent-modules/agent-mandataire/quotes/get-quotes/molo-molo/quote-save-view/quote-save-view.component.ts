@@ -91,7 +91,7 @@ export class QuoteSaveViewComponent {
     this.isSubmitedLoading = true;
 
     const formulas = this.quotationOptions(
-      this.quotesMoloMoloCalculateQuote.option,
+      this.quotesMoloMoloCalculateQuote?.option,
     );
 
     const data = {
