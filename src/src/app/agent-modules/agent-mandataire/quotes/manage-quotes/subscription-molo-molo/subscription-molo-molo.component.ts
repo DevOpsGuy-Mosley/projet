@@ -54,7 +54,7 @@ export class SubscriptionMoloMoloComponent {
     }, 1);
   }
 
-  gethandleTranslateMessage(value: string) {
+  gethandleTranslateMessage(value: string): string {
     let tiletTranslate = "";
     this.translationService
       .handleTranslateMessage(value)
