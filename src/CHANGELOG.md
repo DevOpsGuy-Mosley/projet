@@ -2,11 +2,51 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+<<<<<<< HEAD
 ### [1.53.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.53.0...v1.53.2) (2025-05-30)
 
 ### [1.53.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.53.0...v1.53.1) (2025-05-30)
 
 ## [1.53.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.28.15...v1.53.0) (2025-05-30)
+=======
+## [1.55.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.48.3...v1.55.0) (2025-06-03)
+
+### Features
+
+- **molo-molo-stepper:** stylesheet implementation ([7a65eab](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7a65eab2da2b6528f05d615b3ee7eff277eb5803))
+- **molo-molo-subscription:** beneficiary forms implementation ([fb9420e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/fb9420ebc824bd328c4b6ce6de08e48d67f13a81))
+- **molo-molo-subscription:** get customer inf and update insured form data ([9d49181](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9d491819e32d3afda8e58930d88d71b0c9ed6294))
+- **molo-molo-subscription:** sommary forms implementation ([4b0b685](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4b0b68565ca7a5750fef53d045d480f048e9854f))
+- **molo-molo:** quote save view implementation ([bacb486](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bacb4861b2c23befb8e9f2daf6a002ea43d187e2))
+- **molo-molo:** subscription molo-molo forms implementation ([f41f43f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f41f43f93cf8ef6f861183db5ef2f65bb6f07edd))
+- **subscription-molo-molo:** beneficiary dynamique forms implemntation ([9e5223a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9e5223afca84d7bb158f9d7f82e77aeb7e1bc5a2))
+- **subscription-molo-molo:** molo molo beneficiary implemnetation ([210af6e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/210af6e897e9d7c25bd0e1e90600f772c56d464e))
+- **subscription-molo-molo:** molo molo constants implemnetation ([d2612a7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d2612a7f3f20bbbf2b812d7304aac77ee054a81d))
+- **subscription-molo-molo:** molo molo date formate implemnetation ([74f47f2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/74f47f21d1d9c740b129b293d2a2e7a2f97672d2))
+- **subscription-molo-molo:** molo molo forms sommary implemnetation ([a2c0550](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a2c0550ef4da4964591f330c710c0ddeeddefe75))
+- **subscription-molo-molo:** molo molo modules implemnetation ([106e0e6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/106e0e6afaf01953c4048f34dbf1706464732fa7))
+- **subscription-molo-molo:** molo molo paiement implemnetation ([c86d228](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c86d2282d3b45b79c4e46f241290e35be179c21b))
+- **subscription-molo-molo:** molo molo paiment metod image implemnetation ([00d397a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/00d397adb56ff8a04bf0f9c0ecb4f64386b6d154))
+- **subscription-molo-molo:** molo molo subscription implemnetation ([893d1cb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/893d1cb22fdad6c10b8ecf650af18aef116f7c97))
+- **subscription-molo-molo:** payment method views implemntation ([faddce2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/faddce20ad75455fa502451c845884f275c62c39))
+- **subscription-molo-molo:** payment method views implemntation ([cdd072a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/cdd072a78ea6fec37abb804b9ecec3bee3265050))
+- **subscription-molo-molo:** subscription page implementation ([7f6dac2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7f6dac2bac7fb4a65bcd38e22568091d5f1fda65))
+- **subscription-molo-molo:** text implemnetation ([285a09e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/285a09e73a1df88ab0b20b0a4d765d6e1d549ca2))
+- **subscription-molo-molo:** text implemnetation ([56e92ae](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/56e92aebb4b9415c307d9a42dd8f65682809c33b))
+- **testing:** molo-molo quote testing ([f6939b6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f6939b66eb41915fe2e39ff82ce2c7edadb4ef70))
+- **testing:** molo-molo quote testing ([a0282f2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a0282f24f1232e6eea9e40bf3aa0d8c668bdca62))
+
+### Bug Fixes
+
+- **quotatio:** fixing formular display anomalies ([f13f585](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f13f585486c5fa4f363c85afbc6904556db6468d))
+- **quote-auto:** fixing auto calcule anomalie ([5b70ddc](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5b70ddc0716cd01faa5cebc612583c840e639d98))
+- **quote-auto:** implementation of validation only for amounts in new and replacement value figures ([773c597](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/773c597a728654c6b944d0ab968a1bee6b51ca0a))
+- **rebase-conflit:** fixing rebase conflit ([e265b54](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e265b54f92e2f7e3030283c0ef7aa895b1329d3c))
+- **release:** fixing release anomalies ([c38d48f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c38d48f85b09db54c9f83aa0b11bb4d1e2227338))
+- **sgci:** fixing quote calcule anomalie ([dc60135](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dc601356d8482977701fb309a7d44a905b3e58a8))
+
+## [1.54.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.52.2...v1.54.0) (2025-06-03)
+>>>>>>> acf78d7b (chore(release): 1.55.0)
 
 ### Features
 
