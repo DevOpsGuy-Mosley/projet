@@ -271,7 +271,7 @@ export class CalculationFormComponent implements AfterViewInit {
       tempfiles.content = tempfiles.content.split(",")[1];
       const ocrData = {
         customerID: 25408,
-        emailID: this.partnerCustomerProfile.emailclient,
+        emailID: this.partnerCustomerProfile?.emailclient,
         filesUpload: tempfiles,
         ocrDataType: OcrDataType.CARTE_GRISE_AUTO,
       };
@@ -664,10 +664,10 @@ export class CalculationFormComponent implements AfterViewInit {
 
   private getPartnerClientInfo() {
     return {
-      email: this.partnerCustomerProfile.emailclient,
-      firstname: this.partnerCustomerProfile.nameclient,
-      lastname: this.partnerCustomerProfile.nameclient,
-      phone: this.partnerCustomerProfile.phoneclient,
+      email: this.partnerCustomerProfile?.emailclient,
+      firstname: this.partnerCustomerProfile?.nameclient,
+      lastname: this.partnerCustomerProfile?.nameclient,
+      phone: this.partnerCustomerProfile?.phoneclient,
       address: "BP_1234 Abidjan",
       birthdate: "1988-01-01",
     };
