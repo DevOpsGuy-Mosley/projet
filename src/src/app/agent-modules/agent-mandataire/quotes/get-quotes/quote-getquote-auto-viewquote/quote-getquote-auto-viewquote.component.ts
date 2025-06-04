@@ -915,7 +915,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
   }
 
   private getAutoSubscriptionForms() {
-    return this.quoteAutoForms.value.autoSubscriptionForms;
+    return this.quoteAutoForms?.value.autoSubscriptionForms;
   }
 
   private createSelectedAssistanceEquipment() {
