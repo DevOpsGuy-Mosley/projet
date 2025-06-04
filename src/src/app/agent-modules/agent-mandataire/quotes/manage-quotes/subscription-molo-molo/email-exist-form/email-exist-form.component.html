@@ -19,7 +19,7 @@
           placeholder="{{ 'type_here' | translate }}"
           formControlName="email"
           required />
-        <mat-error *ngIf="emailErrors">
+        <mat-error id="email-errors" *ngIf="emailErrors">
           {{ emailErrors | translate }}
         </mat-error>
       </mat-form-field>

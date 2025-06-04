@@ -72,8 +72,8 @@ export interface Customer {
   profession: string;
   profileType: string;
   rib: string;
-  user: { id: number; username: string; active: true; roles: string };
-  active: true;
+  user: { id: number; username: string; active: boolean; roles: string };
+  active: boolean;
   id: number;
   roles: string;
   username: string;

@@ -1,9 +1,10 @@
-import { UniqueEmailRes } from "&app/agent-modules/models";
+import { Customer, UniqueEmailRes } from "&app/agent-modules/models";
 import { SubscriptionMoloMoloForms } from "&app/agent-modules/models/molo-molo.module";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { CommonModule } from "@angular/common";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 import { FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { TranslateModule } from "@ngx-translate/core";
@@ -17,6 +18,7 @@ import { TranslateModule } from "@ngx-translate/core";
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
+    MatButtonModule,
     TranslateModule,
   ],
   templateUrl: "./email-exist-form.component.html",
@@ -48,42 +50,43 @@ export class EmailExistFormComponent {
   onGoToNext() {
     const emailExistFormData =
       this.subscriptionMoloMoloForms?.get("emailExistForm").value;
-    console.log("emailExistFormData", emailExistFormData);
 
     this.checkCustomerEmailValidators(emailExistFormData.email);
   }
 
-  checkCustomerEmailValidators(email: string) {
+  checkCustomerEmailValidators(email: string): void {
     this.customerServiceService.uniqueCustomerEmailValidators(email).subscribe({
       next: (res) => {
-        console.log("res==>>>", res);
         this.uniqueEmailRes = res;
         this.handleEmailExitFormGoToNext.emit(true);
-
-        this.subscriptionMoloMoloForms.get("moloMoloInsuredForms")?.patchValue({
-          firstname: res.data?.firstname,
-          lastname: res.data?.lastname ?? "",
-          birthdate: res.data?.birthdate ?? "",
-          birthplace: res.data?.birthplace ?? "",
-          phone: res.data?.phone ?? "",
-          matrimonialstatus: res.data?.matrimonialstatus ?? "",
-          idCardType: res.data?.idCardType ?? "",
-          idNumber: res.data?.idNumber ?? "",
-          gender: res.data?.gender ?? "",
-          address: res.data?.address !== "" ? res.data?.address : "N/A",
-          postalAddress: res.data?.postalAddress ?? "",
-          accountNumber: res.data?.accountNumber ?? 0,
-          agentCode: "",
-          profession: res.data?.profession ?? "",
-          employer: res.data?.employer ?? "",
-          rib: res.data?.rib ?? "",
-          idDiapazon: res.data?.idDiapazon,
-          uploadIdDocument: undefined,
-        });
+        this.patchInsuredForm(res.data);
       },
       error: () => {
         this.handleEmailExitFormGoToNext.emit(false);
       },
+    });
+  }
+
+  private patchInsuredForm(data: Customer): void {
+    this.subscriptionMoloMoloForms.get("moloMoloInsuredForms")?.patchValue({
+      firstname: data?.firstname,
+      lastname: data?.lastname ?? "",
+      birthdate: data?.birthdate ?? "",
+      birthplace: data?.birthplace ?? "",
+      phone: data?.phone ?? "",
+      matrimonialstatus: data?.matrimonialstatus ?? "",
+      idCardType: data?.idCardType ?? "",
+      idNumber: data?.idNumber ?? "",
+      gender: data?.gender ?? "",
+      address: data?.address !== "" ? data?.address : "N/A",
+      postalAddress: data?.postalAddress ?? "",
+      accountNumber: data?.accountNumber ?? 0,
+      agentCode: "",
+      profession: data?.profession ?? "",
+      employer: data?.employer ?? "",
+      rib: data?.rib ?? "",
+      idDiapazon: data?.idDiapazon,
+      uploadIdDocument: undefined,
     });
   }
 }
