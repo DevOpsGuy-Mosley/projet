@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.57.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.56.0...v1.57.0) (2025-06-04)
+
+
+### Features
+
+* **save-quote:** testing save quotes ([1d3813f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1d3813f9de918c141e36e8336ed03065d7f9b3d2))
+* **save-quote:** testing save quotes ([0590996](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0590996c5eab2e24eff9c2ac7ae03450eb9e495e))
+
+
+### Bug Fixes
+
+* **general-style:** fixing general btn stylesheet ([0449a1a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0449a1aee0b19c954a58c2545125e57bae8ecc08))
+
 ## [1.56.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.48.3...v1.56.0) (2025-06-03)
 
 
