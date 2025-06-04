@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.58.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.57.1...v1.58.0) (2025-06-04)
+
+
+### Features
+
+* **molo-molo:** subscription molo-mol exixt form  testing ([15c77a0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/15c77a0cf083a87de0f461981dcc9604200be9c8))
+* **molo-molo:** subscription molo-mol testing ([3f1b090](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3f1b0901185fc68981af7128d47ed0448c8314c7))
+
+
+### Bug Fixes
+
+* **auto-quote:** fixing anomaile auto quote ([c309d47](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c309d472e1958b040524dc631e1703cb3c9fdf3d))
+
 ### [1.57.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.57.0...v1.57.1) (2025-06-04)
 
 ## [1.57.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.56.0...v1.57.0) (2025-06-04)
