@@ -11,23 +11,80 @@ import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { HttpLoaderFactory, TranslationService } from "&app/@core/utils";
 import { HttpClient } from "@angular/common/http";
-import { FormBuilder, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { FILES } from "&app/@shares/constants";
 import { CdkStepper } from "@angular/cdk/stepper";
 import { By } from "@angular/platform-browser";
+import { DatePipe } from "@angular/common";
+import {
+  BeneficiaryFormGroup,
+  PaymentMethod,
+} from "&app/agent-modules/models/molo-molo.module";
 
 const mockTranslationService = {
   handleTranslation: jasmine.createSpy("handleTranslation"),
 };
 
+const mockBeneficiaryFormsDAta = {
+  beneficiaryType: "OTHER",
+  beneficiaries: [
+    {
+      firstnameBeneficiary: "test beneficiaire",
+      lastnameBeneficiary: "test beneficiaire",
+      birthdateBeneficiary: "04/06/1987",
+      idCardTypeBeneficiary: "CNI",
+      idNumberBeneficiary: "LC0125487",
+      phoneBeneficiary: "0550290013",
+      percentage: 30,
+      relationship: "Parent",
+      uploadIdDocumentBeneficiary: FILES,
+    },
+  ],
+};
+
+const mocksommaryFormsData = {
+  email: "agent@example.com",
+  firstname: "test",
+  lastname: "test",
+  birthdate: "04/06/1987",
+  birthplace: "Abidjan",
+  phone: "0756890013",
+
+  matrimonialstatus: "MARED",
+  idCardType: "CNI",
+  idNumber: "Q0154786",
+  gender: "MALE",
+  uploadIdDocument: FILES,
+  address: "Cocody",
+  postalAddress: "BP_45",
+  accountNumber: 0,
+  agentCode: "DP_5847",
+  profession: "dev",
+  employer: "Box",
+  rib: "00125487999",
+  beneficiaryType: mockBeneficiaryFormsDAta.beneficiaryType,
+  beneficiaries: mockBeneficiaryFormsDAta.beneficiaries,
+  idDiapazon: "DP_1747",
+  sign: "xxxwsshwxvfdnbn",
+};
+
 describe("SubscriptionMoloMoloComponent", () => {
   let component: SubscriptionMoloMoloComponent;
   let fixture: ComponentFixture<SubscriptionMoloMoloComponent>;
+  let datePipeSpy: jasmine.SpyObj<DatePipe>;
 
   beforeEach(async () => {
+    const spy = jasmine.createSpyObj("DatePipe", ["transform"]);
+
     await TestBed.configureTestingModule({
       imports: [
         HttpClientTestingModule,
@@ -35,7 +92,6 @@ describe("SubscriptionMoloMoloComponent", () => {
         ReactiveFormsModule,
         MatStepperModule,
         BrowserAnimationsModule,
-
         TranslateModule.forRoot({
           loader: {
             provide: TranslateLoader,
@@ -47,6 +103,7 @@ describe("SubscriptionMoloMoloComponent", () => {
       declarations: [SubscriptionMoloMoloComponent],
       providers: [
         FormBuilder,
+        { provide: DatePipe, useValue: spy },
         { provide: TranslationService, useValue: mockTranslationService },
         { provide: DatePipeTransformService, useValue: {} },
         { provide: CdkStepper, useValue: {} },
@@ -56,6 +113,91 @@ describe("SubscriptionMoloMoloComponent", () => {
 
     fixture = TestBed.createComponent(SubscriptionMoloMoloComponent);
     component = fixture.componentInstance;
+    datePipeSpy = TestBed.inject(DatePipe) as jasmine.SpyObj<DatePipe>;
+
+    // Stub the form structure
+    component.subscriptionMoloMoloForms = new FormGroup({
+      emailExistForm: new FormBuilder().group({
+        email: ["", [Validators.required, Validators.email]],
+      }),
+      moloMoloInsuredForms: new FormBuilder().group({
+        firstname: ["", Validators.required],
+        lastname: ["", Validators.required],
+        birthdate: ["", Validators.required],
+        birthplace: ["", Validators.required],
+        phone: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+
+        matrimonialstatus: ["", Validators.required],
+        idCardType: ["", Validators.required],
+        idNumber: ["", Validators.required],
+        gender: ["", Validators.required],
+        uploadIdDocument: [FILES, Validators.required],
+        address: [""],
+        postalAddress: [""],
+        accountNumber: [0],
+        agentCode: [""],
+        profession: [""],
+        employer: [""],
+        rib: [""],
+        idDiapazon: [""],
+      }),
+      beneficiaryForms: new FormBuilder().group({
+        beneficiaryType: ["", Validators.required],
+        beneficiaries: new FormBuilder().array<BeneficiaryFormGroup>([
+          component.createOneBeneficiaryGroup(),
+        ]),
+      }),
+      sommaryForms: new FormBuilder().group({
+        email: [""],
+        firstname: [""],
+        lastname: [""],
+        birthdate: [""],
+        birthplace: [""],
+        phone: [""],
+
+        matrimonialstatus: [""],
+        idCardType: [""],
+        idNumber: [""],
+        gender: [""],
+        uploadIdDocument: [FILES],
+        address: [""],
+        postalAddress: [""],
+        accountNumber: [0],
+        agentCode: [""],
+        profession: [""],
+        employer: [""],
+        rib: [""],
+
+        beneficiaryType: [""],
+        beneficiaries: new FormBuilder().array<BeneficiaryFormGroup>([
+          component.createOneBeneficiaryGroup(),
+        ]),
+        idDiapazon: [""],
+        sign: ["", Validators.required],
+      }),
+      moloPaymentForms: new FormBuilder().group({
+        cumulativeContributionsAmount: [0, Validators.required],
+        totalAmountPayable: [0, Validators.required],
+        paymentPhoneNumber: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        paymentMethod: [PaymentMethod.UNKNOWN, Validators.required],
+      }),
+    });
 
     fixture.detectChanges();
   });
@@ -163,5 +305,137 @@ describe("SubscriptionMoloMoloComponent", () => {
       "SpouseChildrenBornUnborn",
     );
     expect(result).toBe("molo_molo_beneficiary_type01");
+  });
+
+  it("should format date using dateTransform", () => {
+    const inputDate = new Date("2023-01-01");
+    datePipeSpy.transform.and.returnValue("01/01/2023");
+
+    const result = component.dateTransform(inputDate);
+    expect(datePipeSpy.transform).toHaveBeenCalledWith(inputDate, "dd/MM/yyyy");
+    expect(result).toBe("01/01/2023");
+  });
+
+  it("should fallback to empty string if datepipe returns null", () => {
+    const inputDate = new Date("invalid-date");
+    datePipeSpy.transform.and.returnValue(null);
+
+    const result = component.dateTransform(inputDate);
+    expect(result).toBe("");
+  });
+
+  it("formatDate should delegate to dateTransform", () => {
+    datePipeSpy.transform.and.returnValue("05/06/2025");
+
+    const result = component.formatDate("2025-06-05");
+    expect(result).toBe("05/06/2025");
+    expect(datePipeSpy.transform).toHaveBeenCalled();
+  });
+
+  it("should correctly transform insured data", () => {
+    const mockData = {
+      birthdate: "2000-01-01",
+      matrimonialstatus: "SINGLE",
+      gender: "MALE",
+      idCardType: "ID",
+      firstName: "John",
+    };
+
+    spyOn(component as any, "formatDate").and.returnValue("01/01/2000");
+    spyOn(component as any, "handleMatrimonialstatusMap").and.returnValue(
+      "Single",
+    );
+    spyOn(component as any, "handleGenderMap").and.returnValue("Male");
+    spyOn(component as any, "handleIdCardTypeMap").and.returnValue(
+      "National ID",
+    );
+    spyOn(component as any, "getTranslatedLabel").and.callFake(
+      (val: string) => `translated-${val}`,
+    );
+
+    const result = (component as any).getInsuredData(mockData);
+
+    expect(result).toEqual({
+      ...mockData,
+      birthdate: "01/01/2000",
+      matrimonialstatus: "translated-Single",
+      gender: "translated-Male",
+      idCardType: "translated-National ID",
+    });
+
+    expect((component as any).formatDate).toHaveBeenCalledWith(
+      new Date("2000-01-01"),
+    );
+    expect((component as any).handleMatrimonialstatusMap).toHaveBeenCalledWith(
+      "SINGLE",
+    );
+    expect((component as any).handleGenderMap).toHaveBeenCalledWith("MALE");
+    expect((component as any).handleIdCardTypeMap).toHaveBeenCalledWith("ID");
+    expect((component as any).getTranslatedLabel).toHaveBeenCalledTimes(3);
+  });
+
+  it("should correctly transform beneficiary data", () => {
+    const mockData = {
+      beneficiaryType: "PRIMARY",
+      name: "Alice",
+    };
+
+    // Spying on private methods
+    spyOn(component as any, "handleBeneficiaryTypeMap").and.returnValue(
+      "Primary Beneficiary",
+    );
+    spyOn(component as any, "gethandleTranslateMessage").and.returnValue(
+      "translated-Primary Beneficiary",
+    );
+
+    const result = (component as any).getBeneficiaryData(mockData);
+
+    expect(result).toEqual({
+      name: "Alice",
+      beneficiaryType: "translated-Primary Beneficiary",
+    });
+
+    expect((component as any).handleBeneficiaryTypeMap).toHaveBeenCalledWith(
+      "PRIMARY",
+    );
+    expect((component as any).gethandleTranslateMessage).toHaveBeenCalledWith(
+      "Primary Beneficiary",
+    );
+  });
+
+  it("should patch summary form values correctly when event is true", () => {
+    // Spy on internal transformation methods
+    spyOn(component as any, "getInsuredData").and.returnValue(
+      mocksommaryFormsData,
+    );
+    spyOn(component as any, "getBeneficiaryData").and.returnValue(
+      mockBeneficiaryFormsDAta,
+    );
+
+    const patchSpy = spyOn(
+      component.subscriptionMoloMoloForms.get("sommaryForms"),
+      "patchValue",
+    );
+
+    component.subscriptionMoloMoloForms
+      .get("beneficiaryForms")
+      ?.patchValue(mockBeneficiaryFormsDAta);
+
+    component.handleSetSommaryFormsValues(true);
+
+    expect(component.isOtherToSpecify).toBeTrue();
+
+    expect(patchSpy).toHaveBeenCalledWith(mocksommaryFormsData);
+  });
+
+  it("should not patch anything if event is false", () => {
+    const patchSpy = spyOn(
+      component.subscriptionMoloMoloForms.get("sommaryForms"),
+      "patchValue",
+    );
+
+    component.handleSetSommaryFormsValues(false);
+
+    expect(patchSpy).not.toHaveBeenCalled();
   });
 });

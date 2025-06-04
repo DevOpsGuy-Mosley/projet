@@ -1,19 +1,20 @@
-import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
-import { formatDate } from "&app/@core/utils/format-date";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { FILES } from "&app/@shares/constants";
 import {
   BENEFICIARY_TYPE_LABELS,
+  DEFAULT_DATE_FORMAT,
   GENDER_LABELS,
   ID_CARD_TYPE_LABELS,
   MATRIMONIAL_STATUS_LABELS,
 } from "&app/@shares/constants/molo-molo";
 import {
   BeneficiaryFormGroup,
+  MoloMoloInsuredFormsData,
   PaymentMethod,
   SommaryFormsData,
   SubscriptionMoloMoloForms,
 } from "&app/agent-modules/models/molo-molo.module";
+import { DatePipe } from "@angular/common";
 import { Component, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
@@ -33,7 +34,8 @@ export class SubscriptionMoloMoloComponent {
   constructor(
     private fb: FormBuilder,
     private translationService: TranslationService,
-    private datePipeTransformService: DatePipeTransformService,
+    private datepipe: DatePipe,
+    // private datePipeTransformService: DatePipeTransformService,
   ) {
     this.handlesubscriptionSteperFormsForms();
     this.translationService.handleTranslation();
@@ -80,66 +82,63 @@ export class SubscriptionMoloMoloComponent {
     return ID_CARD_TYPE_LABELS[gender] ?? "";
   }
 
-  handleSetSommaryFormsValues(event: boolean) {
-    if (event) {
-      const { emailExistForm, moloMoloInsuredForms, beneficiaryForms } =
-        this.subscriptionMoloMoloForms.value;
+  dateTransform(
+    date: Date | string | number,
+    format: string = DEFAULT_DATE_FORMAT,
+  ): string {
+    return this.datepipe.transform(date, format) ?? "";
+  }
 
-      this.isOtherToSpecify =
-        beneficiaryForms.beneficiaryType === "OtherToSpecify";
+  formatDate(date: Date | string | number): string {
+    return this.dateTransform(date);
+  }
 
-      const beneficiaryTypeLabel = this.handleBeneficiaryTypeMap(
-        beneficiaryForms.beneficiaryType,
-      );
+  handleSetSommaryFormsValues(event: boolean): void {
+    if (!event) return;
 
-      const matrimonialstatusLabel = this.handleMatrimonialstatusMap(
-        moloMoloInsuredForms.matrimonialstatus,
-      );
-      const genderLabel = this.handleGenderMap(moloMoloInsuredForms.gender);
-      const idCardTypeLabel = this.handleIdCardTypeMap(
-        moloMoloInsuredForms.idCardType,
-      );
+    const { emailExistForm, moloMoloInsuredForms, beneficiaryForms } =
+      this.subscriptionMoloMoloForms.value;
 
-      const birthdate = formatDate(
-        this.datePipeTransformService,
-        moloMoloInsuredForms.birthdate as unknown as Date,
-      );
+    this.isOtherToSpecify = beneficiaryForms.beneficiaryType === "OTHER";
 
-      // const birthdateBeneficiary = formatDate(
-      //   this.datePipeTransformService,
-      //   beneficiaryForms.birthdateBeneficiary as unknown as Date,
-      // );
+    const patchValues = {
+      email: emailExistForm?.email ?? "",
+      ...this.getInsuredData(moloMoloInsuredForms),
+      ...this.getBeneficiaryData(beneficiaryForms),
+    };
 
-      const beneficiaryType =
-        this.gethandleTranslateMessage(beneficiaryTypeLabel);
+    this.subscriptionMoloMoloForms
+      .get("sommaryForms")
+      ?.patchValue(patchValues as SommaryFormsData);
+  }
 
-      const matrimonialstatus = this.gethandleTranslateMessage(
-        matrimonialstatusLabel,
-      );
-      const gender = this.gethandleTranslateMessage(genderLabel);
-      const idCardType = this.gethandleTranslateMessage(idCardTypeLabel);
+  private getInsuredData(
+    data: Partial<MoloMoloInsuredFormsData>,
+  ): Partial<SommaryFormsData> {
+    return {
+      ...data,
+      birthdate: this.formatDate(new Date(data.birthdate)),
+      matrimonialstatus: this.getTranslatedLabel(
+        this.handleMatrimonialstatusMap(data.matrimonialstatus),
+      ),
+      gender: this.getTranslatedLabel(this.handleGenderMap(data.gender)),
+      idCardType: this.getTranslatedLabel(
+        this.handleIdCardTypeMap(data.idCardType),
+      ),
+    };
+  }
 
-      const patchValues = {
-        // Email
-        email: emailExistForm?.email ?? "",
+  private getBeneficiaryData(data: any): Partial<SommaryFormsData> {
+    return {
+      ...data,
+      beneficiaryType: this.getTranslatedLabel(
+        this.handleBeneficiaryTypeMap(data.beneficiaryType),
+      ),
+    };
+  }
 
-        // Insured person
-        ...moloMoloInsuredForms,
-        birthdate,
-        matrimonialstatus,
-        gender,
-        idCardType,
-
-        // Beneficiary
-        ...beneficiaryForms,
-        beneficiaryType,
-        // birthdateBeneficiary,
-      };
-
-      this.subscriptionMoloMoloForms
-        .get("sommaryForms")
-        ?.patchValue(patchValues as SommaryFormsData);
-    }
+  private getTranslatedLabel(label: string): string {
+    return this.gethandleTranslateMessage(label);
   }
 
   createOneBeneficiaryGroup(): BeneficiaryFormGroup {

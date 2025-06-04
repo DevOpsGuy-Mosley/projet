@@ -95,6 +95,8 @@ export const BENEFICIARY_TYPE_LABELS: Record<string, string> = {
   SpouseChildrenBornUnborn: "molo_molo_beneficiary_type01",
   ChildrenBornUnborn: "molo_molo_beneficiary_Born_and_unborn",
   OtherToSpecify: "other_to_specify",
+  LEGALOWNERS: "legal_owners",
+  OTHER: "other_to_specify",
 };
 
 export const GENDER_LABELS: Record<string, string> = {
@@ -183,3 +185,5 @@ export const CONTRAT_EVOLUTION_TABLE_DATA = [
     surrenderValue: 4000,
   },
 ];
+
+export const DEFAULT_DATE_FORMAT = "dd/MM/yyyy";
