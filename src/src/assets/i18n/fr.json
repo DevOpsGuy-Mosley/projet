@@ -1620,6 +1620,7 @@
   "savings": "Épargne",
   "death_benefits": "Prévoyance Décès",
   "guaranteed_death_event": "Capital garanti en cas de décès",
+
   "Details_Death_çbenefit": "Details of Prévoyance Décès coverage",
   "Insureds_age": "Age de l'assuré",
   "annual_death_premium": "Prime décès annuelle",
@@ -1663,5 +1664,6 @@
   "contribution": "Cotisation cumulées brutes",
   "built_up_savings": "Épargne constituée",
   "surrender_value": "Valeur de rachat",
-  "subscribe": "Souscrire"
+  "subscribe": "Souscrire",
+  "projecting_contributions_values": "Projection de vos cotisations, épargne constituée et valeurs d'achats"
 }

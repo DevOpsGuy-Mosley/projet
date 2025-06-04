@@ -7,6 +7,7 @@ import {
   PeriodicityLife,
   QuoteMoloMoloFormsSteperForms,
   MoloMoloQuoteData,
+  EvolutionContrat,
 } from "&app/agent-modules/models/molo-molo.module";
 import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
 import { Component, Input } from "@angular/core";
@@ -17,10 +18,9 @@ import {
 } from "&app/agent-modules/models/products.model";
 import { UserService } from "&app/@core/services/user-service";
 import { Router } from "@angular/router";
-import {
-  CONTRAT_EVOLUTION_TABLE_COLUNMS,
-  CONTRAT_EVOLUTION_TABLE_DATA,
-} from "&app/@shares/constants/molo-molo";
+import { CONTRAT_EVOLUTION_TABLE_COLUNMS } from "&app/@shares/constants/molo-molo";
+import { changeDateSeparator } from "&app/@core/utils/format-date";
+import { DatePipe } from "@angular/common";
 
 @Component({
   selector: "app-quote-save-view",
@@ -36,7 +36,7 @@ export class QuoteSaveViewComponent {
   isSubmitedLoading = false;
   quotesMoloMoloCalculateQuote: MoloMoloQuoteData;
   colunms = CONTRAT_EVOLUTION_TABLE_COLUNMS;
-  tableData = CONTRAT_EVOLUTION_TABLE_DATA;
+  tableData: EvolutionContrat[];
 
   constructor(
     public formateNumbeService: FormateNumbeService,
@@ -44,6 +44,7 @@ export class QuoteSaveViewComponent {
     private basicLoaderService: BasicLoaderService,
     private userService: UserService,
     private router: Router,
+    private datepipe: DatePipe,
   ) {}
 
   getQuotesCalcQuoteRes(calculateData: MoloMoloQuoteData) {
@@ -52,6 +53,16 @@ export class QuoteSaveViewComponent {
     )?.value;
 
     this.quotesMoloMoloCalculateQuote = calculateData;
+    this.tableData = this.quotesMoloMoloCalculateQuote.evolutionContrat;
+
+    const endContractTime = this.formatDateForSubmission(
+      new Date(this.quotesMoloMoloCalculateQuote.finCarence),
+    );
+    this.quotesMoloMoloCalculateQuote.finCarence = endContractTime;
+  }
+
+  private formatDateForSubmission(date: Date | string): string {
+    return changeDateSeparator(date, this.datepipe, "dd/MM/YYYY");
   }
 
   formatPeriodicity(value: number): string {

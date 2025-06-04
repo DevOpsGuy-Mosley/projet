@@ -3,11 +3,11 @@ import { Files } from "./subscriptionDS";
 
 export interface QuotesMoloMoloCalcQuoteDTO {
   deathBenefit: string;
-  paymentFrequecy: string;
+  paymentFrequecy: PeriodicityLifeKey;
   contractTime: number;
   effectiveDate: string;
   deathPremium: number;
-  option: string;
+  option: MoloMoloOptionKey;
 }
 
 export interface QuotesSaveQuoteDTO {
@@ -25,18 +25,27 @@ export interface QuotesSaveQuoteResponse {
 }
 
 export interface MoloMoloQuoteData {
-  deathBenefit: number;
-  deathPremium: number;
-  capitalGuaranteedWithRate: number;
-  rate: string;
-  totalamount: number;
-  montantParEcheance: number;
-  nombreEcheances: number;
-  endContractTime: string;
-  option: number;
-  paymentFrequecy: number;
+  cumulCotisationsBrutes: number;
+  cumulEpargneGarantie: number;
   effectiveDate: string;
+  capitalDeces: number;
+  primeDeces: number;
+  periodicPremium: number;
+  age: number;
+  rate: string;
+  option: MoloMoloOption;
+  periodicity: PeriodicityLife;
   contractTime: number;
+  garanties: null;
+  finCarence: string;
+  evolutionContrat: EvolutionContrat[];
+}
+
+export interface EvolutionContrat {
+  annee: number;
+  cumulCotisationsBrutes: number;
+  epargneConstituee: number;
+  valeurRachat: number;
 }
 
 export enum MoloMoloOption {
@@ -53,6 +62,11 @@ export enum PeriodicityLife {
   BIANNUAL = 3,
   YEARLY = 4,
 }
+
+export type MoloMoloOptionKey = keyof typeof MoloMoloOption;
+
+// This type will be: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "BIANNUAL" | "YEARLY"
+export type PeriodicityLifeKey = keyof typeof PeriodicityLife;
 
 export enum MoloMoloInsuredType {
   YOURSELF = "YOURSELF",

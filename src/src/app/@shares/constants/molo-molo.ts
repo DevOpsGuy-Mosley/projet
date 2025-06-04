@@ -141,11 +141,19 @@ export const QUOTES_TABLE_COLUNMS = [
 ];
 
 export const CONTRAT_EVOLUTION_TABLE_COLUNMS = [
-  { field: "year", header: "year", columnFilter: false },
-  { field: "contributions", header: "contribution", columnFilter: false },
-  { field: "builtUpSaving", header: "built_up_savings", columnFilter: false },
+  { field: "annee", header: "year", columnFilter: false },
   {
-    field: "surrenderValue",
+    field: "cumulCotisationsBrutes",
+    header: "contribution",
+    columnFilter: false,
+  },
+  {
+    field: "epargneConstituee",
+    header: "built_up_savings",
+    columnFilter: false,
+  },
+  {
+    field: "valeurRachat",
     header: "surrender_value",
     columnFilter: false,
   },
