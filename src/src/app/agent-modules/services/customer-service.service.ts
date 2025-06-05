@@ -14,7 +14,7 @@ import {
   CustomerResp,
   CustomerDetailsByIdDiapazonResp,
 } from "../models/CustomerDS";
-import { BehaviorSubject, Observable, map, tap } from "rxjs";
+import { BehaviorSubject, Observable, catchError, map, of, tap } from "rxjs";
 import { ApiService } from "&app/@core/services/api.service";
 import { HttpParams } from "@angular/common/http";
 import { formatToStandartDate } from "&app/@core/utils/format-date";
@@ -94,7 +94,13 @@ export class CustomerServiceService {
   updateCustomer(newCustomer: CustomerUpdateDTO) {
     return this.apiService
       ._put(`${this.customerEndpoint}/UpdateCustomer`, newCustomer)
-      .pipe(map((responses) => responses));
+      .pipe(
+        map((responses) => responses || {}), // fallback to empty object
+        catchError((err) => {
+          console.error("Update failed", err);
+          return of(null); // or throwError(() => err) depending on your use case
+        }),
+      );
   }
 
   transfertCustomer(newCustomer: TransfertCustomerDTO) {

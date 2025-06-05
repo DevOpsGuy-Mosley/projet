@@ -68,9 +68,15 @@ export interface CustomerDetail {
   address: string;
   profession: string;
   employer: string;
-  matrimonialstatus: "Single" | "Married" | "Divorced";
+  matrimonialstatus: Matrimonialstatus;
   postalAddress: string;
   rib: string;
+}
+
+export enum Matrimonialstatus {
+  single = "Single",
+  married = "Married",
+  divorced = "Divorced",
 }
 
 export interface CustomerDetailsByIdDiapazonResp {

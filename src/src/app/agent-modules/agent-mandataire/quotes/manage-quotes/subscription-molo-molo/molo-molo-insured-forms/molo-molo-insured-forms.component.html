@@ -3,7 +3,7 @@
   [formGroup]="subscriptionMoloMoloForms"
   class="row molo-molo-insured-forms g-4 p-2 mb-5">
   <div formGroupName="moloMoloInsuredForms" class="from-group-container">
-    <h5 class="title text-start mb-4">
+    <h5 id="insure-form-title" class="title text-start mb-4">
       {{ "molo_molo_insured_form_title" | translate }}
     </h5>
     <div class="upload-id-document pt-4 gap-2 form-group">
@@ -21,6 +21,7 @@
               width="30" />
             <input
               matInput
+              id="uploadIdDocumentName"
               value="{{ uploadIdDocumentName | translate }}"
               readonly
               name="File"
@@ -39,11 +40,19 @@
         @if (isEmailExit) {
           <div class="p-2 justify-content-end">
             @if (isEditable) {
-              <button color="primary" (click)="onEdit()" mat-flat-button>
+              <button
+                id="btn-edit"
+                color="primary"
+                (click)="onEdit()"
+                mat-flat-button>
                 Modifier
               </button>
             } @else {
-              <button color="primary" (click)="onsetEdit()" mat-flat-button>
+              <button
+                id="btn-set-edit"
+                color="primary"
+                (click)="onsetEdit()"
+                mat-flat-button>
                 Editer
               </button>
             }

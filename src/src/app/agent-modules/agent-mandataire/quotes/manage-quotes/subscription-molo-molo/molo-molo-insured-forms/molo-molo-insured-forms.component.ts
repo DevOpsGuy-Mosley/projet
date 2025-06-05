@@ -16,7 +16,7 @@ import {
   OnChanges,
   SimpleChanges,
 } from "@angular/core";
-import { FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatOptionModule } from "@angular/material/core";
 import { MatDatepickerModule } from "@angular/material/datepicker";
@@ -34,7 +34,6 @@ import { MessageService } from "primeng/api";
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
@@ -51,7 +50,7 @@ import { MessageService } from "primeng/api";
   templateUrl: "./molo-molo-insured-forms.component.html",
   styleUrl: "./molo-molo-insured-forms.component.scss",
 })
-export class MoloMoloInsuredFormsComponent implements AfterViewInit, OnChanges {
+export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
   @Input() subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
   @Input() isEmailExit: boolean;
 
@@ -60,11 +59,11 @@ export class MoloMoloInsuredFormsComponent implements AfterViewInit, OnChanges {
   isEditable = false;
 
   constructor(
-    public validateDateOfBirthService: ValidateDateOfBirthService,
-    private customerService: CustomerServiceService,
     public datepipe: DatePipe,
-    private translationService: TranslationService,
+    private customerService: CustomerServiceService,
     private messageService: MessageService,
+    private translationService: TranslationService,
+    public validateDateOfBirthService: ValidateDateOfBirthService,
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -229,36 +228,29 @@ export class MoloMoloInsuredFormsComponent implements AfterViewInit, OnChanges {
   onsetEdit() {
     this.isEditable = true;
   }
-  onEdit() {
-    const moloMoloInsuredFormsData = this.subscriptionMoloMoloForms?.get(
-      "moloMoloInsuredForms",
-    ).value;
-    const emailExistFormData =
-      this.subscriptionMoloMoloForms?.get("emailExistForm").value;
-    moloMoloInsuredFormsData.birthdate =
-      this.datepipe.transform(
-        moloMoloInsuredFormsData.birthdate,
-        "yyyy-MM-dd",
-      ) || "";
 
-    moloMoloInsuredFormsData.accountNumber =
-      moloMoloInsuredFormsData.accountNumber === 0 ||
-      moloMoloInsuredFormsData.accountNumber === null
-        ? 0
-        : moloMoloInsuredFormsData.accountNumber;
+  onEdit(): void {
+    const moloMoloInsuredFormsData = this.getMoloMoloInsuredFormsData();
+    const email = this.getEmailFromForm();
 
-    const customerDetails = {
+    moloMoloInsuredFormsData.birthdate = this.formatBirthdate(
+      moloMoloInsuredFormsData.birthdate,
+    );
+    moloMoloInsuredFormsData.accountNumber = this.normalizeAccountNumber(
+      moloMoloInsuredFormsData.accountNumber,
+    );
+
+    const customerDetails: CustomerDetail = {
       ...moloMoloInsuredFormsData,
-      email: emailExistFormData.email,
+      email,
     };
 
     const newData: CustomerUpdateDTO = {
       idDiapazon: Number(moloMoloInsuredFormsData.idDiapazon),
-
-      customerDetails: customerDetails as unknown as CustomerDetail,
+      customerDetails,
     };
 
-    this.customerService.updateCustomer(newData).subscribe({
+    this.customerService.updateCustomer(newData)?.subscribe({
       next: () => {
         this.isEditable = false;
       },
@@ -270,6 +262,26 @@ export class MoloMoloInsuredFormsComponent implements AfterViewInit, OnChanges {
         );
       },
     });
+  }
+
+  private getMoloMoloInsuredFormsData(): any {
+    return {
+      ...this.subscriptionMoloMoloForms?.get("moloMoloInsuredForms")?.value,
+    };
+  }
+
+  private getEmailFromForm(): string {
+    return (
+      this.subscriptionMoloMoloForms?.get("emailExistForm")?.value?.email || ""
+    );
+  }
+
+  private formatBirthdate(date: string): string {
+    return this.datepipe.transform(date, "yyyy-MM-dd") || "";
+  }
+
+  private normalizeAccountNumber(accountNumber: number): number {
+    return accountNumber === 0 || accountNumber === null ? 0 : accountNumber;
   }
 
   translateErrorsMessage(severity: string, summary: string, value: string) {
