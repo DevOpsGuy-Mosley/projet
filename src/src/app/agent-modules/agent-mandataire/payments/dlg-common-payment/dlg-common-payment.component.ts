@@ -319,7 +319,7 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
               this.contratNumberLife.paymentID =
                 response.transactionid ?? response.paiementID;
               this.contratNumberLife.orderID = response.orderId;
-              // this.getContratNumberLife();
+              this.getContratNumberLife();
               return null;
             }
           },
