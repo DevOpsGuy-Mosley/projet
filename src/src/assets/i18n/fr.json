@@ -1633,7 +1633,7 @@
   "molo_molo_premium_amount": "Veuillez saisir un montant minimum de",
   "amount_per_instalment": "Montant Par Echeance",
   "maturities_number": "Nombre d'échéances",
-  "gross_capital_guarantee": "Capital garanti au taux brut de",
+  "gross_capital_guarantee": "Capital garanti au taux brut",
   "contract_duration_information": "Informations sur la durée du contrat",
   "step": "Étape",
   "molo_molo_insured_form_title": "Entrez les informations de l'assuré",
@@ -1665,5 +1665,7 @@
   "built_up_savings": "Épargne constituée",
   "surrender_value": "Valeur de rachat",
   "subscribe": "Souscrire",
-  "projecting_contributions_values": "Projection de vos cotisations, épargne constituée et valeurs d'achats"
+  "projecting_contributions_values": "Projection de vos cotisations, épargne constituée et valeurs d'achats",
+  "gross_rate": "Taux brut",
+  "death_premium": "Prime de décès."
 }

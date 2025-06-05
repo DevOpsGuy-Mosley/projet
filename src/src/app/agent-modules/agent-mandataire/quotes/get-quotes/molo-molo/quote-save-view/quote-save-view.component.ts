@@ -38,6 +38,8 @@ export class QuoteSaveViewComponent {
   colunms = CONTRAT_EVOLUTION_TABLE_COLUNMS;
   tableData: EvolutionContrat[];
 
+  finCarence: string;
+
   constructor(
     public formateNumbeService: FormateNumbeService,
     private moloMoloService: MoloMoloService,
@@ -58,7 +60,7 @@ export class QuoteSaveViewComponent {
     const endContractTime = this.formatDateForSubmission(
       new Date(this.quotesMoloMoloCalculateQuote.finCarence),
     );
-    this.quotesMoloMoloCalculateQuote.finCarence = endContractTime;
+    this.finCarence = endContractTime;
   }
 
   private formatDateForSubmission(date: Date | string): string {
@@ -95,7 +97,7 @@ export class QuoteSaveViewComponent {
   }
 
   handlerowStyle(product: any): any {
-    return product.year % 2 === 0 ? { background: " #F6F6F6" } : {};
+    return product.annee % 2 === 0 ? { background: " #F6F6F6" } : {};
   }
 
   onSubmitSaveQuote() {

@@ -195,3 +195,39 @@ export const CONTRAT_EVOLUTION_TABLE_DATA = [
 ];
 
 export const DEFAULT_DATE_FORMAT = "dd/MM/yyyy";
+
+export const QUOTES_MOLO_MOLO_CALCULATE = {
+  cumulCotisationsBrutes: 500000,
+  cumulEpargneGarantie: 500000,
+  capitalDeces: 150000,
+  primeDeces: 3600,
+  effectiveDate: "2025-06-14",
+  deathPremium: 50000,
+  age: 35,
+  rate: "3.5%",
+  option: 0,
+  periodicity: 0,
+  contractTime: 3,
+  garanties: "",
+  finCarence: "2026-01-31T00:00:00",
+  evolutionContrat: [
+    {
+      annee: 1,
+      cumulCotisationsBrutes: 39000,
+      epargneConstituee: 36597,
+      valeurRachat: 34767,
+    },
+    {
+      annee: 2,
+      cumulCotisationsBrutes: 78000,
+      epargneConstituee: 74417,
+      valeurRachat: 70696,
+    },
+    {
+      annee: 3,
+      cumulCotisationsBrutes: 117000,
+      epargneConstituee: 113503,
+      valeurRachat: 107828,
+    },
+  ],
+};

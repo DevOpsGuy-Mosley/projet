@@ -21,17 +21,13 @@
       <div class="card mb-3">
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "death_benefits" | translate }}</h6>
-            <p class="sub-label">
-              {{ "gross_capital_guarantee" | translate }}
-              {{ quotesMoloMoloCalculateQuote?.rate }}
-            </p>
+            <h6 class="label">{{ "death_premium" | translate }}</h6>
           </div>
 
           <div class="amount-value d-flex align-items-center">
             {{
               this.formateNumbeService.handleFormateCurrentNumber(
-                quotesMoloMoloCalculateQuote?.cumulEpargneGarantie
+                quotesMoloMoloCalculateQuote?.primeDeces
               )
             }}
           </div>
@@ -47,7 +43,7 @@
           <div class="amount-value d-flex align-items-center">
             {{
               this.formateNumbeService.handleFormateCurrentNumber(
-                quotesMoloMoloCalculateQuote?.primeDeces
+                quotesMoloMoloCalculateQuote?.deathPremium
               )
             }}
           </div>
@@ -141,6 +137,20 @@
 
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "gross_capital_guarantee" | translate }}</h6>
+          </div>
+
+          <div class="amount-value d-flex align-items-center">
+            {{
+              formateNumbeService.handleFormateCurrentNumber(
+                quotesMoloMoloCalculateQuote?.cumulEpargneGarantie
+              )
+            }}
+          </div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
             <h6 class="label">{{ "quotation_options" | translate }}</h6>
           </div>
 
@@ -153,7 +163,7 @@
 
         <div class="card-body d-flex">
           <div class="flex-grow-1 first-content-left">
-            <h6 class="label">{{ "gross_capital_guarantee" | translate }}</h6>
+            <h6 class="label">{{ "gross_rate" | translate }}</h6>
           </div>
 
           <div class="label-value">
@@ -193,7 +203,7 @@
             </div>
 
             <div class="label-value">
-              {{ quotesMoloMoloCalculateQuote?.finCarence }}
+              {{ finCarence }}
             </div>
           </div>
         </div>

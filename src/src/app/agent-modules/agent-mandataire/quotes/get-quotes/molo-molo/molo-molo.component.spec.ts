@@ -7,7 +7,6 @@ import {
 
 import { MoloMoloComponent } from "./molo-molo.component";
 
-// import { TranslationService } from "&app/@core/utils";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatOptionModule } from "@angular/material/core";
@@ -26,7 +25,6 @@ import {
 
 import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.component";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
-import { MoloMoloQuoteData } from "&app/agent-modules/models/molo-molo.module";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { CdkStepper } from "@angular/cdk/stepper";
 import { MoloMoloRoutingModule } from "./molo-molo-routing.module";
@@ -37,6 +35,7 @@ import {
 } from "@angular/common/http/testing";
 import { Router } from "@angular/router";
 import { Location } from "@angular/common";
+import { QUOTES_MOLO_MOLO_CALCULATE } from "&app/@shares/constants/molo-molo";
 
 describe("MoloMoloComponent", () => {
   let component: MoloMoloComponent;
@@ -138,22 +137,7 @@ describe("MoloMoloComponent", () => {
   });
 
   it("should call getQuotesCalcQuoteRes and set stepper index", fakeAsync(() => {
-    const mockData = {
-      deathBenefit: 0,
-      deathPremium: 0,
-      capitalGuaranteedWithRate: 0,
-      rate: "",
-      totalamount: 0,
-      montantParEcheance: 0,
-      nombreEcheances: 0,
-      endContractTime: "",
-      option: 0,
-      paymentFrequecy: 0,
-      effectiveDate: "",
-      contractTime: 0,
-    } as MoloMoloQuoteData;
-
-    component.aftersubmit(mockData);
+    component.aftersubmit(QUOTES_MOLO_MOLO_CALCULATE);
 
     // Spy on the method
     const getQuotesSpy = spyOn(
@@ -161,10 +145,10 @@ describe("MoloMoloComponent", () => {
       "getQuotesCalcQuoteRes",
     );
 
-    component.aftersubmit(mockData);
+    component.aftersubmit(QUOTES_MOLO_MOLO_CALCULATE);
     tick(1);
 
-    expect(getQuotesSpy).toHaveBeenCalledWith(mockData);
+    expect(getQuotesSpy).toHaveBeenCalledWith(QUOTES_MOLO_MOLO_CALCULATE);
 
     tick(1); // Simulate setTimeout
     expect(component.myStepper.selectedIndex).toBe(1);
@@ -193,56 +177,28 @@ describe("MoloMoloComponent", () => {
   it("should call getQuotesCalcQuoteRes and set stepper index to 1", fakeAsync(() => {
     component.myStepper = { selectedIndex: 0 } as any;
 
-    const mockData = {
-      deathBenefit: 0,
-      deathPremium: 0,
-      capitalGuaranteedWithRate: 0,
-      rate: "",
-      totalamount: 0,
-      montantParEcheance: 0,
-      nombreEcheances: 0,
-      endContractTime: "",
-      option: 0,
-      paymentFrequecy: 0,
-      effectiveDate: "",
-      contractTime: 0,
-    } as MoloMoloQuoteData;
     component.viewChildQuoteSaveViewComponent = {
       getQuotesCalcQuoteRes: jasmine.createSpy("getQuotesCalcQuoteRes"),
     } as any;
 
-    component.aftersubmit(mockData);
+    component.aftersubmit(QUOTES_MOLO_MOLO_CALCULATE);
     tick(1); // simulate the setTimeout delay
     expect(
       component.viewChildQuoteSaveViewComponent.getQuotesCalcQuoteRes,
-    ).toHaveBeenCalledWith(mockData);
+    ).toHaveBeenCalledWith(QUOTES_MOLO_MOLO_CALCULATE);
     expect(component.myStepper.selectedIndex).toBe(1);
   }));
 
   it("should handle form submission and set stepper index", () => {
     component.myStepper = { selectedIndex: 1 } as any;
-    const mockData = {
-      deathBenefit: 100000,
-      deathPremium: 5000,
-      capitalGuaranteedWithRate: 120000,
-      rate: "5%",
-      totalamount: 60000,
-      montantParEcheance: 1000,
-      nombreEcheances: 60,
-      endContractTime: "2025-12-31",
-      option: 1,
-      paymentFrequecy: 1,
-      effectiveDate: "2023-01-01",
-      contractTime: 5,
-    } as MoloMoloQuoteData;
 
     spyOn(component.viewChildQuoteSaveViewComponent, "getQuotesCalcQuoteRes");
 
-    component.aftersubmit(mockData);
+    component.aftersubmit(QUOTES_MOLO_MOLO_CALCULATE);
 
     expect(
       component.viewChildQuoteSaveViewComponent.getQuotesCalcQuoteRes,
-    ).toHaveBeenCalledWith(mockData);
+    ).toHaveBeenCalledWith(QUOTES_MOLO_MOLO_CALCULATE);
     expect(component.myStepper.selectedIndex).toBe(1);
   });
 });

@@ -30,13 +30,13 @@ export interface MoloMoloQuoteData {
   effectiveDate: string;
   capitalDeces: number;
   primeDeces: number;
-  periodicPremium: number;
+  deathPremium: number;
   age: number;
   rate: string;
   option: MoloMoloOption;
   periodicity: PeriodicityLife;
   contractTime: number;
-  garanties: null;
+  garanties: string;
   finCarence: string;
   evolutionContrat: EvolutionContrat[];
 }
@@ -67,6 +67,21 @@ export type MoloMoloOptionKey = keyof typeof MoloMoloOption;
 
 // This type will be: "WEEKLY" | "MONTHLY" | "QUARTERLY" | "BIANNUAL" | "YEARLY"
 export type PeriodicityLifeKey = keyof typeof PeriodicityLife;
+
+export enum PERIODICITY_MOLO_MOLO {
+  WEEKLY = "WEEKLY",
+  MONTHLY = "MONTHLY",
+  QUARTERLY = "QUARTERLY",
+  BIANNUAL = "BIANNUAL",
+  YEARLY = "YEARLY",
+}
+
+export enum OPTION_MOLO_MOLO {
+  Standard = "Standard",
+  Medium = "Medium",
+  VIP = "VIP",
+  VVIP = "VVIP",
+}
 
 export enum MoloMoloInsuredType {
   YOURSELF = "YOURSELF",

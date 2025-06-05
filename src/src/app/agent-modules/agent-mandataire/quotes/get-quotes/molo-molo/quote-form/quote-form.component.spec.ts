@@ -46,8 +46,21 @@ import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo
 import { of, throwError } from "rxjs";
 import { MOLOMOLO_QUOTE_CALCULE_PLAN } from "&app/@shares/constants/molo-molo";
 import { DebugElement, EventEmitter } from "@angular/core";
-import { MoloMoloQuoteData } from "&app/agent-modules/models/molo-molo.module";
+import {
+  MoloMoloQuoteData,
+  OPTION_MOLO_MOLO,
+  PERIODICITY_MOLO_MOLO,
+} from "&app/agent-modules/models/molo-molo.module";
 import { By } from "@angular/platform-browser";
+
+const mockPayload = {
+  deathBenefit: "500000",
+  paymentFrequecy: PERIODICITY_MOLO_MOLO.MONTHLY,
+  contractTime: 15,
+  effectiveDate: "2025-06-01",
+  deathPremium: 100,
+  option: OPTION_MOLO_MOLO.Standard,
+};
 
 describe("QuoteFormComponent", () => {
   let component: QuoteFormComponent;
@@ -134,19 +147,10 @@ describe("QuoteFormComponent", () => {
   });
 
   it("should call services and emit on success", () => {
-    const mockResponse = {
-      deathBenefit: "lifeCover",
-      paymentFrequecy: "monthly",
-      contractTime: 12,
-      effectiveDate: "2025-01-01",
-      deathPremium: 15000,
-      option: "basic",
-    };
-
-    spyOn(component, "buildCalcQuotePayload").and.returnValue(mockResponse); // ✅ Make it a spy
+    spyOn(component, "buildCalcQuotePayload").and.returnValue(mockPayload); // ✅ Make it a spy
     spyOn(component.aftersubmit, "emit"); // ✅ Spying on EventEmitter
 
-    mockMoloMoloService.postQuotesCalcQuote.and.returnValue(of(mockResponse));
+    mockMoloMoloService.postQuotesCalcQuote.and.returnValue(of(mockPayload));
 
     component.onSubmitQuoteMoloMolo();
 
@@ -155,7 +159,7 @@ describe("QuoteFormComponent", () => {
       true,
     );
     expect(mockMoloMoloService.postQuotesCalcQuote).toHaveBeenCalledWith(
-      mockResponse,
+      mockPayload,
     );
 
     expect(component.isSubmitedLoading).toBeFalse();
@@ -205,7 +209,7 @@ describe("QuoteFormComponent", () => {
   it("should format date using dd/MM/yyyy format", () => {
     const date = new Date("2024-01-15");
     const formatted = (component as any).formatDateForSubmission(date);
-    expect(formatted).toBe("15/01/2024"); // correct expectation
+    expect(formatted).toBe("2024-01-15"); // correct expectation
   });
 
   it("should invalidate contractDuration if duration is less than 5", () => {
@@ -323,7 +327,7 @@ describe("QuoteFormComponent", () => {
     );
 
     // Assert: we expect "15/01/2025"
-    expect(formatted).toBe("15/01/2025");
+    expect(formatted).toBe("2025-01-15");
   });
 
   it("should format a date‐string as 'dd/MM/YYYY'", () => {
@@ -336,7 +340,7 @@ describe("QuoteFormComponent", () => {
     );
 
     // Assert: December 7, 2025 → "07/12/2025"
-    expect(formatted).toBe("07/12/2025");
+    expect(formatted).toBe("2025-12-07");
   });
 
   it("should build the correct quote calculation payload", () => {
@@ -348,7 +352,7 @@ describe("QuoteFormComponent", () => {
         contractDuration: new FormControl("15"),
         dateEffect: new FormControl(new Date("2025-06-01")),
         periodicPremium: new FormControl("100"),
-        option: new FormControl("STANDARD"),
+        option: new FormControl("Standard"),
       }),
     });
 
@@ -360,28 +364,11 @@ describe("QuoteFormComponent", () => {
     // Act
     const payload = component.buildCalcQuotePayload();
 
-    const data = {
-      deathBenefit: "500000",
-      paymentFrequecy: "MONTHLY",
-      contractTime: 15,
-      effectiveDate: "2025-06-01",
-      deathPremium: 100,
-      option: "STANDARD",
-    };
-
     // Assert
-    expect(payload).toEqual(data);
+    expect(payload).toEqual(mockPayload);
   });
 
   it("should handle successful quote submission", () => {
-    const mockPayload = {
-      deathBenefit: "500000",
-      paymentFrequecy: "MONTHLY",
-      contractTime: 15,
-      effectiveDate: "2025-06-01",
-      deathPremium: 100,
-      option: "STANDARD",
-    };
     const mockResponse = {
       deathBenefit: 500000,
       deathPremium: 500000,
@@ -410,15 +397,6 @@ describe("QuoteFormComponent", () => {
   });
 
   it("should handle error in quote submission", fakeAsync(() => {
-    const mockPayload = {
-      deathBenefit: "500000",
-      paymentFrequecy: "MONTHLY",
-      contractTime: 15,
-      effectiveDate: "2025-06-01",
-      deathPremium: 100,
-      option: "STANDARD",
-    };
-
     spyOn(component, "buildCalcQuotePayload").and.returnValue(mockPayload);
     spyOn(component.aftersubmit, "emit");
 

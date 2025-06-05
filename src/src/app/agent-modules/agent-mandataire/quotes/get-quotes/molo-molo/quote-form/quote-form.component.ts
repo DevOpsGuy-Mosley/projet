@@ -276,7 +276,7 @@ export class QuoteFormComponent implements AfterViewInit {
   }
 
   private formatDateForSubmission(date: Date | string): string {
-    return changeDateSeparator(date, this.datepipe, "dd/MM/YYYY");
+    return changeDateSeparator(date, this.datepipe, "YYYY-MM-dd");
   }
 
   buildCalcQuotePayload(): QuotesMoloMoloCalcQuoteDTO {

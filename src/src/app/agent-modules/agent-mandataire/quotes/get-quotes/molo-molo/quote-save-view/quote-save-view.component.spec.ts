@@ -30,6 +30,7 @@ import { By } from "@angular/platform-browser";
 import { CdkStepper } from "@angular/cdk/stepper";
 import { UserService } from "&app/@core/services/user-service";
 import { of, throwError } from "rxjs";
+import { QUOTES_MOLO_MOLO_CALCULATE } from "&app/@shares/constants/molo-molo";
 
 const mockUserService = {
   getUserInfos: jasmine
@@ -251,20 +252,7 @@ describe("QuoteSaveViewComponent", () => {
   });
 
   it("should call services and navigate on successful quote save", () => {
-    component.quotesMoloMoloCalculateQuote = {
-      deathBenefit: 500000,
-      deathPremium: 500000,
-      capitalGuaranteedWithRate: 10000,
-      rate: "3.5",
-      totalamount: 200000,
-      montantParEcheance: 4000,
-      nombreEcheances: 5,
-      endContractTime: "5",
-      option: 1,
-      paymentFrequecy: 2,
-      effectiveDate: " 14/06/2025",
-      contractTime: 1,
-    }; // mock quote
+    component.quotesMoloMoloCalculateQuote = QUOTES_MOLO_MOLO_CALCULATE; // mock quote
 
     component.onSubmitSaveQuote();
 
