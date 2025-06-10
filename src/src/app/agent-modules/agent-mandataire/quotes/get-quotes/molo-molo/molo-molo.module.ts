@@ -17,11 +17,19 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatButtonModule } from "@angular/material/button";
 import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.component";
 import { TableModule } from "primeng/table";
+import { MoloMoloQuoteComponent } from "./molo-molo-quote/molo-molo-quote.component";
+import { RouterModule } from "@angular/router";
 
 @NgModule({
-  declarations: [MoloMoloComponent, QuoteFormComponent, QuoteSaveViewComponent],
+  declarations: [
+    MoloMoloComponent,
+    MoloMoloQuoteComponent,
+    QuoteFormComponent,
+    QuoteSaveViewComponent,
+  ],
   imports: [
     CommonModule,
+    RouterModule,
     MoloMoloRoutingModule,
     MatStepperModule,
     ReactiveFormsModule,

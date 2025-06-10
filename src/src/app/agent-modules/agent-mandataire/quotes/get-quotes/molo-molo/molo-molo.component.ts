@@ -1,56 +1,8 @@
-import { TranslationService } from "&app/@core/utils/translation/translation.service";
-import { CustomerInfos } from "&app/@shares";
-import { Component, OnInit, ViewChild } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { MatStepper } from "@angular/material/stepper";
-import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.component";
-import {
-  MoloMoloQuoteData,
-  QuoteMoloMoloFormsSteperForms,
-} from "&app/agent-modules/models/molo-molo.module";
+import { Component } from "@angular/core";
 
 @Component({
   selector: "app-molo-molo",
-  templateUrl: "./molo-molo.component.html",
+  template: `<router-outlet></router-outlet>`,
   styleUrl: "./molo-molo.component.scss",
 })
-export class MoloMoloComponent implements OnInit {
-  quoteMoloMoloForms: FormGroup<QuoteMoloMoloFormsSteperForms>;
-  @ViewChild("stepper") myStepper: MatStepper;
-
-  @ViewChild(QuoteSaveViewComponent)
-  viewChildQuoteSaveViewComponent: QuoteSaveViewComponent;
-
-  customer: CustomerInfos;
-  constructor(
-    private fb: FormBuilder,
-    private translationService: TranslationService,
-  ) {}
-
-  ngOnInit() {
-    this.translationService.handleTranslation();
-    this.handleQuoteMoloMoloForms();
-  }
-
-  aftersubmit(calculateData: MoloMoloQuoteData) {
-    if (calculateData) {
-      this.viewChildQuoteSaveViewComponent.getQuotesCalcQuoteRes(calculateData);
-      setTimeout(() => {
-        this.myStepper.selectedIndex = 1;
-      }, 1);
-    }
-  }
-
-  handleQuoteMoloMoloForms() {
-    this.quoteMoloMoloForms = this.fb.group({
-      moloMoloQuoteCalculeForms: this.fb.group({
-        periodicity: ["", Validators.required],
-        contractDuration: ["5", Validators.required],
-        dateEffect: ["", Validators.required],
-        option: ["", Validators.required],
-        deathBenefit: ["", Validators.required],
-        periodicPremium: ["", Validators.required],
-      }),
-    });
-  }
-}
+export class MoloMoloComponent {}

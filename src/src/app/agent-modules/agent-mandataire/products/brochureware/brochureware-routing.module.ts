@@ -54,6 +54,13 @@ export const routes: Routes = [
         path: "product-brochure-view-molo-molo",
         component: ProductBrochureViewMoloMoloComponent,
       },
+      {
+        path: "quote-getquote-molo-molo",
+        loadChildren: () =>
+          import("../../quotes/get-quotes/molo-molo/molo-molo.module").then(
+            (m) => m.MoloMoloModule,
+          ),
+      },
     ],
   },
 ];
