@@ -32,4 +32,17 @@
       }
     }
   }
+  @media (max-width: 600px) {
+    padding: 0px !important;
+
+    .upload-id-document {
+      .form-group {
+        .uploadfile-content {
+          padding-left: 10px !important;
+          padding-right: 10px !important;
+          width: 100% !important;
+        }
+      }
+    }
+  }
 }

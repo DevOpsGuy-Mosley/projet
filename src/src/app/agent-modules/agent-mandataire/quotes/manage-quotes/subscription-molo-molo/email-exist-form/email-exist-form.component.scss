@@ -19,5 +19,17 @@
       font-weight: 600;
       line-height: normal;
     }
+    @media (max-width: 600px) {
+      padding: 0px !important;
+    }
+  }
+  .btn-group {
+    @media (max-width: 600px) {
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+      button {
+        border-radius: 10px;
+      }
+    }
   }
 }

@@ -97,6 +97,9 @@
     }
 
     .btn-content {
+      @media (max-width: 600px) {
+        margin-bottom: 2em;
+      }
       button {
         border-radius: 8px;
         font-family: "AllianzNeo-Light", sans-serif;

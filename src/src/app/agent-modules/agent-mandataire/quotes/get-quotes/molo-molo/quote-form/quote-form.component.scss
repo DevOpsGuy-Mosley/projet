@@ -10,6 +10,9 @@
 
     .row {
       .form-group {
+        @media (max-width: 600px) {
+          margin-bottom: 0 !important;
+        }
         .label {
           font-family: "AllianzNeo-Light", sans-serif;
           font-weight: 600;

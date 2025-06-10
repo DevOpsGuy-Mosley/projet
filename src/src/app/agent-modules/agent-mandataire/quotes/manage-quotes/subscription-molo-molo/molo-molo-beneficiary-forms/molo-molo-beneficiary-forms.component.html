@@ -8,7 +8,7 @@
         {{ "molo_molo_beneficiary_form_title" | translate }}
       </h5>
       <div class="col-sm-12 col-md-12 col-lg-12 mat-chip-set-container">
-        <mat-radio-group aria-label="Select an option">
+        <mat-radio-group class="mat-radio-group" aria-label="Select an option">
           <mat-chip-set
             aria-label="Fish selection"
             class="mat-chip-set-content mat-chip-inline-table row m-0 flex-fill">
@@ -128,7 +128,7 @@
     @if (isEnabledToAddBeneficiary || !isOtherToSpecify) {
       <div class="row m-0 flex-fill justify-content-start mt-4 button-group">
         <div
-          class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+          class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group button-content">
           <button
             mat-stroked-button
             color="primary"
@@ -139,7 +139,7 @@
           </button>
         </div>
         <div
-          class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+          class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group button-content">
           <button
             mat-flat-button
             matStepperNext

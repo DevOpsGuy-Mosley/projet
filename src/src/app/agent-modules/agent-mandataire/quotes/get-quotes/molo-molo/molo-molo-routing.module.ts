@@ -2,7 +2,6 @@ import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { MoloMoloComponent } from "./molo-molo.component";
 import { MoloMoloQuoteComponent } from "./molo-molo-quote/molo-molo-quote.component";
-// import { PATH_QUOTES } from "&app/@core/utils";
 
 const routes: Routes = [
   {

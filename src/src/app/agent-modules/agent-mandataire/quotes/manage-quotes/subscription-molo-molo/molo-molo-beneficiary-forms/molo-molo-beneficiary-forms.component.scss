@@ -11,6 +11,19 @@
           padding: 14px 14px;
         }
       }
+
+      .mat-chip-set-container {
+        .mat-radio-group {
+          .mat-chip-set-content {
+            @media (max-width: 600px) {
+              .mat-chip {
+                width: 100% !important;
+                margin-bottom: 2em;
+              }
+            }
+          }
+        }
+      }
     }
     .enabled-to-add-beneficiary {
       border-radius: 8px;
@@ -80,8 +93,17 @@
       padding: 24px;
       padding-left: 40px;
       padding-right: 40px;
-      button {
-        border-radius: 8px;
+      @media (max-width: 600px) {
+        padding-left: 26px !important;
+        padding-right: 26px !important;
+      }
+      .button-content {
+        @media (max-width: 600px) {
+          margin-top: 2em !important;
+          button {
+            border-radius: 8px !important;
+          }
+        }
       }
     }
   }

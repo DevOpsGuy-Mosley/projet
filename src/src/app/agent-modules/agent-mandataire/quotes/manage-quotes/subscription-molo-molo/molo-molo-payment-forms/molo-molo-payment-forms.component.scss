@@ -43,6 +43,9 @@
     }
     .button-group {
       .form-group {
+        @media (max-width: 600px) {
+          margin-bottom: 2em !important;
+        }
         button {
           border-radius: 8px;
         }
