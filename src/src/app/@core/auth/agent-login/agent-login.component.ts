@@ -193,7 +193,7 @@ export class AgentLoginComponent implements OnInit {
       if (errors["required"]) {
         return "req_field";
       } else if (errors["pattern"]) {
-        return "entr_otp_mail";
+        return "entr_otp_phn";
       }
     } else if (field?.errors && (!field.touched || !field.dirty)) {
       return "req_field";
