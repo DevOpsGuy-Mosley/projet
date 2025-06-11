@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.59.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.59.4...v1.59.5) (2025-06-11)
+
+
+### Bug Fixes
+
+* **auth:** fixing message of otp errors ([076cd27](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/076cd273943c675725883f859f48b7aae96d78ad))
+
 ### [1.59.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.59.3...v1.59.4) (2025-06-11)
 
 ### [1.59.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.59.2...v1.59.3) (2025-06-11)
