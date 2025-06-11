@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { CommonModule, CurrencyPipe, DecimalPipe } from "@angular/common";
 
 import { SubscriptionVoyageRoutingModule } from "./subscription-voyage-routing.module";
 import { SubscriptionVoyageComponent } from "./subscription-voyage.component";
@@ -73,6 +73,8 @@ import { CommonToasterService } from "&app/@core/services/toaster/common-toaster
     TranslationService,
     CommonToasterService,
     DialogService,
+    CurrencyPipe,
+    DecimalPipe,
     { provide: MAT_DATE_LOCALE, useValue: "fr" },
   ],
 })
