@@ -131,7 +131,7 @@
     <h5 class="header">{{ "assist_type" | translate }}</h5>
     <mat-radio-group
       class="mat-radio-group"
-      [value]="slctedAssitanceRadioBtn"
+      [value]="selectedAssitanceRadioButton"
       (change)="onCheckedTypesAssistance($event)">
       @for (
         typesAssistance of newTypesAssistance;
@@ -140,7 +140,7 @@
       ) {
         <mat-radio-button
           class="radio-option col-md-2"
-          [checked]="idx === 0"
+          [checked]="idx === typesAssistanceIndex"
           [value]="typesAssistance">
           {{ typesAssistance.assistance | translate }}
         </mat-radio-button>

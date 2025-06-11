@@ -489,6 +489,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
   slctedSubscrptionRadioBtn = "2";
   slctedAssitanceRadioBtn: string;
+  selectedAssitanceRadioButton: NewAssistance;
   isAutoCalculate = true;
   devisMotorcycle: DevisMotorcycle = {
     bonus: "",
@@ -534,6 +535,7 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
   assistanceType: number;
   assistanceSelected: NewAssistance;
+  typesAssistanceIndex = 0;
 
   paskSupremInfo = "L’assureur rembourse intégralement le montant du sinistre.";
 
@@ -586,6 +588,9 @@ export class QuoteGetquoteAutoViewquoteComponent {
     this.totalAmount = this.currentAssistanceFormulas.premiumTotalPayer;
     this.newGarantiesAuto = this.currentAssistanceFormulas.garanties;
     this.newTypesAssistance = this.currentAssistanceFormulas.assistance;
+    this.typesAssistanceIndex = 0;
+
+    this.selectedAssitanceRadioButton = this.newTypesAssistance?.[0] ?? null;
   }
 
   handleCurrenteAssistanceFormulasFound(currentFormula: string) {
