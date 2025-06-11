@@ -31,6 +31,7 @@ import { CdkStepper } from "@angular/cdk/stepper";
 import { UserService } from "&app/@core/services/user-service";
 import { of, throwError } from "rxjs";
 import { QUOTES_MOLO_MOLO_CALCULATE } from "&app/@shares/constants/molo-molo";
+import { DatePipe } from "@angular/common";
 
 const mockUserService = {
   getUserInfos: jasmine
@@ -84,6 +85,7 @@ describe("QuoteSaveViewComponent", () => {
         }),
       ],
       providers: [
+        DatePipe,
         { provide: TranslationService, useValue: spy },
         { provide: MoloMoloService, useValue: moloSpy },
         { provide: BasicLoaderService, useValue: loaderSpy },

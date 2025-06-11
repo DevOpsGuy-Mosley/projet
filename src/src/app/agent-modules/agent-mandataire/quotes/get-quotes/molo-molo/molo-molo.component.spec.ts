@@ -7,32 +7,12 @@ import {
 
 import { MoloMoloComponent } from "./molo-molo.component";
 
-import { ReactiveFormsModule } from "@angular/forms";
-import { MatButtonModule } from "@angular/material/button";
-import { MatOptionModule } from "@angular/material/core";
-import { MatDatepickerModule } from "@angular/material/datepicker";
-import { MatFormFieldModule } from "@angular/material/form-field";
-import { MatInputModule } from "@angular/material/input";
-import { MatSelectModule } from "@angular/material/select";
-import { MatStepperModule } from "@angular/material/stepper";
-import { TableModule } from "primeng/table";
-import {
-  TranslateModule,
-  TranslateLoader,
-  TranslateFakeLoader,
-  // TranslateService,
-} from "@ngx-translate/core";
-
 import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.component";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
-import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { CdkStepper } from "@angular/cdk/stepper";
 import { MoloMoloRoutingModule } from "./molo-molo-routing.module";
 import { TranslationService } from "&app/@core/utils";
-import {
-  provideHttpClientTesting,
-  HttpClientTestingModule,
-} from "@angular/common/http/testing";
+import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { Router } from "@angular/router";
 import { Location } from "@angular/common";
 
@@ -49,26 +29,7 @@ describe("MoloMoloComponent", () => {
     ]);
 
     await TestBed.configureTestingModule({
-      imports: [
-        MoloMoloRoutingModule,
-        MatStepperModule,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatSelectModule,
-        MatOptionModule,
-        MatDatepickerModule,
-        NoopAnimationsModule,
-        MatButtonModule,
-        TableModule,
-        HttpClientTestingModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader, // avoids real HTTP requests
-          },
-        }),
-      ],
+      imports: [MoloMoloRoutingModule],
       declarations: [
         MoloMoloComponent,
         // QuoteFormComponent,

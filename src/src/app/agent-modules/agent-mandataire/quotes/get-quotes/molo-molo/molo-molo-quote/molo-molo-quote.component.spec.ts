@@ -13,11 +13,6 @@ import {
   provideHttpClientTesting,
 } from "@angular/common/http/testing";
 import { MatButtonModule } from "@angular/material/button";
-import { MatOptionModule } from "@angular/material/core";
-import { MatDatepickerModule } from "@angular/material/datepicker";
-import { MatFormFieldModule } from "@angular/material/form-field";
-import { MatInputModule } from "@angular/material/input";
-import { MatSelectModule } from "@angular/material/select";
 import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import {
@@ -25,11 +20,12 @@ import {
   TranslateLoader,
   TranslateFakeLoader,
 } from "@ngx-translate/core";
-import { TableModule } from "primeng/table";
+
 import { QuoteSaveViewComponent } from "../quote-save-view/quote-save-view.component";
 import { CdkStepper } from "@angular/cdk/stepper";
 import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { QUOTES_MOLO_MOLO_CALCULATE } from "&app/@shares/constants/molo-molo";
+import { DatePipe } from "@angular/common";
 
 describe("MoloMoloQuoteComponent", () => {
   let component: MoloMoloQuoteComponent;
@@ -45,14 +41,8 @@ describe("MoloMoloQuoteComponent", () => {
       imports: [
         MatStepperModule,
         ReactiveFormsModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatSelectModule,
-        MatOptionModule,
-        MatDatepickerModule,
         NoopAnimationsModule,
         MatButtonModule,
-        TableModule,
         HttpClientTestingModule,
         TranslateModule.forRoot({
           loader: {
@@ -61,12 +51,10 @@ describe("MoloMoloQuoteComponent", () => {
           },
         }),
       ],
-      declarations: [
-        MoloMoloQuoteComponent,
-        // QuoteFormComponent,
-        QuoteSaveViewComponent,
-      ],
+      declarations: [MoloMoloQuoteComponent, QuoteSaveViewComponent],
       providers: [
+        Location,
+        DatePipe,
         { provide: TranslationService, useValue: spy },
         { provide: CdkStepper, useValue: {} },
         provideHttpClientTesting(),
@@ -88,11 +76,6 @@ describe("MoloMoloQuoteComponent", () => {
 
     // Mock stepper
     component.myStepper = { selectedIndex: 0 } as MatStepper;
-
-    // router = TestBed.inject(Router);
-    location = TestBed.inject(Location);
-
-    // router.initialNavigation();
 
     component.quoteMoloMoloForms = formBuilder.group({
       moloMoloQuoteCalculeForms: formBuilder.group({
@@ -152,12 +135,6 @@ describe("MoloMoloQuoteComponent", () => {
     expect(translationServiceSpy.handleTranslation).toHaveBeenCalled();
     expect(component.handleQuoteMoloMoloForms).toHaveBeenCalled();
   });
-
-  // it('should navigate to "" and render MoloMoloComponent', fakeAsync(() => {
-  //   router.navigate([""]);
-  //   tick();
-  //   expect(location.path()).toBe("");
-  // }));
 
   it("should create", () => {
     expect(component).toBeTruthy();
