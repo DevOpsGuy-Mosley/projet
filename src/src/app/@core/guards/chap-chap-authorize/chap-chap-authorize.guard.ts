@@ -36,7 +36,9 @@ export class ChapChapAuthorizeGuard implements CanActivate {
     const currentRole = this.permissionManagerService.getRole();
 
     const isValidRole =
-      currentRole === Role.CHAP_CHAP || currentRole === Role.MANDATAIRE;
+      currentRole === Role.CHAP_CHAP ||
+      currentRole === Role.MANDATAIRE ||
+      currentRole === Role.REPRESENTATIVE_AGENT;
 
     if (isValidRole) {
       return true;

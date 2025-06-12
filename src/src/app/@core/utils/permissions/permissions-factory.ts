@@ -22,6 +22,9 @@ export class PermissionsFactory {
       case Role.MANDATAIRE:
         this.instance = new AdminPermission();
         break;
+      case Role.REPRESENTATIVE_AGENT:
+        this.instance = new AdminPermission();
+        break;
       case Role.USER:
         this.instance = new UserPermission();
         break;

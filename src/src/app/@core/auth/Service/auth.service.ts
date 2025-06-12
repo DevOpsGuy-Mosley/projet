@@ -118,6 +118,7 @@ export class AuthService {
           if (apiStatus && otpStatus && !!token) {
             this.userService.decodeToken(token);
             const user = this.userService.getUserInfos();
+
             this.sujectUser.next(user);
             this.permissionManagerService.authAs(user.typeAgent as Role);
           }
