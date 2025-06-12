@@ -52,6 +52,7 @@ describe("MoloMoloBeneficiaryFormsComponent", () => {
     );
     const mockDateAdapterSpy = jasmine.createSpy("setLocale");
     const mockMatDialog = jasmine.createSpyObj("MatDialog", ["open"]);
+
     await TestBed.configureTestingModule({
       imports: [
         MoloMoloBeneficiaryFormsComponent,
