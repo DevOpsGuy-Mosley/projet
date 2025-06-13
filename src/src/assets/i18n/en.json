@@ -1688,5 +1688,16 @@
   "ChapChapAuto": "Chap-Chap Auto",
   "chap_chap_assurance_moto": "2/3 Wheel Insurance",
   "chap_chap_assurance_auto": "Auto Insurance",
-  "chap_chap_contracts": "My Contracts"
+  "chap_chap_contracts": "My Contracts",
+  "chap_chap_moto_guaranty_01": "Armed robbery",
+  "chap_chap_moto_guaranty_02": "Theft",
+  "chap_chap_moto_guaranty_03": "Fire",
+  "other_guarantees": "+2 other guarantees",
+  "chap_chap_auto_guaranty_02": "Glass breakage",
+  "chap_chap_auto_guaranty_01": "Fire",
+  "chap_chap_auto_guaranty_03": "Accessory theft (lip-glass)",
+  "chap_chap_moto_content_subtext": "Comprehensive protection for your motorcycle with rapid underwriting",
+  "chap_chap_auto_content_subtext": "Couverture maximale pour les véhicules haut de gamme",
+  "covers_included": "Covers included",
+  "monthly_bonus": "Prime mensuelle"
 }
