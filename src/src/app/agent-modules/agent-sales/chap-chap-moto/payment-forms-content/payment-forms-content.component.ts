@@ -20,7 +20,7 @@ import { DatePipe } from "@angular/common";
 import { AfterViewInit, Component, Input } from "@angular/core";
 import { FormGroup } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
-import { CheckedValableAcountModaleComponent } from "../checked-valable-acount-modale/checked-valable-acount-modale.component";
+import { CheckedValableAcountModaleComponent } from "../../checked-valable-acount-modale/checked-valable-acount-modale.component";
 
 @Component({
   selector: "app-payment-forms-content",

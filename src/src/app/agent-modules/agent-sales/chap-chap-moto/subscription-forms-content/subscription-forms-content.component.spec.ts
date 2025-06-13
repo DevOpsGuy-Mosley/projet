@@ -7,7 +7,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { UserService } from "&app/@core/services/user-service";
 import { of } from "rxjs";
-import { userInfosMock, vehicleDetailsMock } from "../../../@shares/mocks";
+import { userInfosMock, vehicleDetailsMock } from "../../../../@shares/mocks";
 import {
   TranslateFakeLoader,
   TranslateLoader,

@@ -79,9 +79,7 @@ export class ChapChapContractsComponent implements OnInit {
       .getAgentPolicy(this.getagentPolicyReq)
       .subscribe((data) => {
         if (data) {
-          if (data) {
-            this.handlerPolicyDetailsFormats(data);
-          }
+          this.handlerPolicyDetailsFormats(data);
         }
       });
   }
@@ -94,26 +92,19 @@ export class ChapChapContractsComponent implements OnInit {
     });
   }
 
-  handlerPolicyDetailsFormats(data: string) {
+  handlerPolicyDetailsFormats(data: string): void {
     const { PoliciesToTableData, policyDetailsList } =
       handlerPolicyDetailsFormat(data, this.datepipe);
-    this.policyDetailsToTable = PoliciesToTableData;
 
-    this.policyDetailsList = policyDetailsList;
+    this.setPolicyDetailsTable(PoliciesToTableData);
+    this.setPolicyDetailsList(policyDetailsList);
 
-    this.activecount = this.policyDetailsList.length;
-    this.policyDetailsList = this.policyDetailsList.sort(
-      (a, b) => Number(b.id) - Number(a.id),
-    );
-    this.policyDetailsNewList = this.policyDetailsList;
-
-    this.policyDetailsList.forEach((value) => {
-      this.handlePoliciesToTableData(value);
-    });
+    this.processPolicyDetailsList();
 
     this.filterPoliciesDetails();
   }
 
+<<<<<<< HEAD:src/src/app/agent-modules/chap-chap-payment/chap-chap-contracts/chap-chap-contracts.component.ts
   handlePoliciesToTableData(policyDetails: PolicyDetails) {
     const status =
       policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
@@ -140,9 +131,71 @@ export class ChapChapContractsComponent implements OnInit {
       birthdate: (policyDetails.customer.birthdate as string) ?? "",
       phone: policyDetails.customer.phone ?? "",
       email: policyDetails.customer.email ?? "",
+=======
+  private setPolicyDetailsTable(tableData: any): void {
+    this.policyDetailsToTable = tableData;
+  }
+
+  private setPolicyDetailsList(list: any[]): void {
+    this.policyDetailsList = list;
+    this.activecount = list.length;
+    this.policyDetailsList = this.sortByDescendingId(list);
+    this.policyDetailsNewList = this.policyDetailsList;
+  }
+
+  private sortByDescendingId(list: any[]): any[] {
+    return list.sort((a, b) => Number(b.id) - Number(a.id));
+  }
+
+  private processPolicyDetailsList(): void {
+    this.policyDetailsList.forEach((value) => {
+      this.handlePoliciesToTableData(value);
+    });
+  }
+
+  handlePoliciesToTableData(policyDetails: PolicyDetails): void {
+    const {
+      policyStatus,
+      id,
+      contractNumber,
+      dateEndEffect,
+      dateOfEffect,
+      customer,
+      nonLifeProduct,
+      productModel,
+      expiration,
+    } = policyDetails;
+
+    const statusMap: Record<PolicyStatusEnum, string> = {
+      [PolicyStatusEnum.ACTIF]: "act",
+      [PolicyStatusEnum.UNDERWRITTEN]: "mature",
+      [PolicyStatusEnum.RENEWALS]: "renew",
+>>>>>>> bf4e2400 (feat(config): restructuring chap-chap architecture):src/src/app/agent-modules/agent-sales/chap-chap-contracts/chap-chap-contracts.component.ts
     };
 
-    this.policyDetailsToTable = [...this.policyDetailsToTable, ...[newData]];
+    const status = statusMap[policyStatus.label as PolicyStatusEnum] ?? "";
+
+    const newData: PolicyDetailsToTableData = {
+      id: id ?? 0,
+      contractNumber: contractNumber ?? "",
+      dateOfEffect: (dateEndEffect as string) ?? "",
+      dateEndEffect: (dateOfEffect as string) ?? "",
+      idDiapazon: customer?.idDiapazon ?? "",
+      nonLifeProduct: nonLifeProduct ?? false,
+      productModelCode: productModel?.code ?? 0,
+      status,
+      expiration: (expiration as string) ?? "",
+      productModel: productModel?.label ?? "",
+      fullname:
+        `${customer?.firstname ?? ""} ${customer?.lastname ?? ""}`.trim(),
+      firstname: customer?.firstname ?? "",
+      lastname: customer?.lastname ?? "",
+      birthdate: (customer?.birthdate as string) ?? "",
+      phone: customer?.phone ?? "",
+      email: customer?.email ?? "",
+    };
+
+    this.policyDetailsToTable = [...this.policyDetailsToTable, newData];
   }
 
   filterPoliciesDetails() {
@@ -165,6 +218,7 @@ export class ChapChapContractsComponent implements OnInit {
     this.handleCardsData();
   }
 
+<<<<<<< HEAD:src/src/app/agent-modules/chap-chap-payment/chap-chap-contracts/chap-chap-contracts.component.ts
   handleCardsData() {
     this.cardsData.forEach((value) => {
       if (value.type === PolicyStatusEnum.ACTIF) {
@@ -173,6 +227,20 @@ export class ChapChapContractsComponent implements OnInit {
         value.value = this.renewalcount;
       } else if (value.type === PolicyStatusEnum.UNDERWRITTEN) {
         value.value = this.maturecount;
+=======
+  handleCardsData(): void {
+    this.cardsData.forEach((card) => {
+      switch (card.type) {
+        case PolicyStatusEnum.ACTIF:
+          card.value = this.activecount;
+          break;
+        case PolicyStatusEnum.RENEWALS:
+          card.value = this.renewalcount;
+          break;
+        case PolicyStatusEnum.UNDERWRITTEN:
+          card.value = this.maturecount;
+          break;
+>>>>>>> bf4e2400 (feat(config): restructuring chap-chap architecture):src/src/app/agent-modules/agent-sales/chap-chap-contracts/chap-chap-contracts.component.ts
       }
     });
   }

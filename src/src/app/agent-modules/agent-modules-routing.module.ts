@@ -22,15 +22,15 @@ const routes: Routes = [
       {
         path: "Payment",
         loadChildren: () =>
-          import("./chap-chap-payment/chap-chap-payment.module").then(
+          import("./agent-sales/chap-chap-moto/chap-chap-payment.module").then(
             (m) => m.ChapChapPaymentModule,
           ),
       },
       {
-        path: "Payment",
+        path: "AgentSales",
         loadChildren: () =>
-          import("./chap-chap-payment/chap-chap-payment.module").then(
-            (m) => m.ChapChapPaymentModule,
+          import("./agent-sales/agent-sales.module").then(
+            (m) => m.AgentSalesModule,
           ),
       },
 
