@@ -1679,5 +1679,16 @@
   "ChapChapAuto": "Chap-Chap Auto",
   "chap_chap_assurance_moto": "Assurance 2/3 Roues",
   "chap_chap_assurance_auto": "Assurance Auto",
-  "chap_chap_contracts": "Mes Contrats"
+  "chap_chap_contracts": "Mes Contrats",
+  "chap_chap_moto_guaranty_01": "Vol à mains armées",
+  "chap_chap_moto_guaranty_02": "Vol",
+  "chap_chap_moto_guaranty_03": "Incendie",
+  "chap_chap_auto_guaranty_02": "Bris de glace",
+  "chap_chap_auto_guaranty_01": "Incendie",
+  "chap_chap_auto_guaranty_03": "Vol accessoires (lèvres-vitres)",
+  "other_guarantees": "+2 other guarantees",
+  "chap_chap_moto_content_subtext": "Protection complète pour votre moto avec souscription rapide",
+  "covers_included": "Couvertures incluses",
+  "monthly_bonus": "Prime mensuelle",
+  "chap_chap_auto_content_subtext": "Maximum coverage for top-of-the-range vehicles"
 }
