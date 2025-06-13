@@ -1675,5 +1675,11 @@
   "operator_fees": "Frais d'opérateur",
   "total_payable": "Montant total à payer",
   "marital_status": "Situation matrimoniale",
-  "geographical_location": "Situation géographique"
+  "geographical_location": "Situation géographique",
+  "AgentSales": "Agent commercial",
+  "ChapChapMoto": "Chap-Chap Moto",
+  "ChapChapAuto": "Chap-Chap Auto",
+  "chap_chap_assurance_moto": "Assurance 2/3 Roues",
+  "chap_chap_assurance_auto": "Assurance Auto",
+  "chap_chap_contracts": "Mes Contrats"
 }

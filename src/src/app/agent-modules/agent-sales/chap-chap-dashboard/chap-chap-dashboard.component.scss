@@ -1,0 +1,35 @@
+.chap-chap-dashboard {
+  .row {
+    .mat-card-container {
+      .mat-card {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #0075c9;
+
+        .mat-card-header {
+          .flex-shrink-1 {
+            span {
+              background-color: aqua;
+              padding: 2px;
+              padding-left: 4px;
+              padding-right: 4px;
+              border-radius: 5px;
+            }
+          }
+
+          .w-100 {
+            .content {
+              .header-infos {
+                .subtitle {
+                  background-color: antiquewhite;
+                  border-radius: 2px;
+                  width: 10%;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

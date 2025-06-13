@@ -22,7 +22,6 @@ import { MatPaginatorModule } from "@angular/material/paginator";
 import { TableModule } from "primeng/table";
 import { MatSelectModule } from "@angular/material/select";
 import { MatCheckboxModule } from "@angular/material/checkbox";
-import { RouterTestingModule } from "@angular/router/testing";
 
 describe("ChapChapContractsComponent", () => {
   let component: ChapChapContractsComponent;
@@ -44,7 +43,7 @@ describe("ChapChapContractsComponent", () => {
         ReactiveFormsModule,
         HttpClientTestingModule,
         MatDialogModule,
-        RouterTestingModule,
+
         TranslateModule.forRoot({
           loader: {
             provide: TranslateLoader,

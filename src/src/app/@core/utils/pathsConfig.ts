@@ -5,7 +5,7 @@ const ROOTS_AGENT = "/Agent";
 const ROOTS_DASHBOARD = `${ROOTS_AGENT}/Dashboard`;
 // const ROOTS_ADMIN = `/Admin`;
 const ROOTS_MANDATAIRE = `/Mandataire`;
-const ROOTS_PAYMENT = "/Payment";
+const ROOTS_AGENT_SALES = "/AgentSales";
 const ROOTS_AGENT_CORNER = "AgentCorner";
 const ROOTS_CLAIMS = "Claims";
 // const ROOTS_CUSTOMER = "CustomerZone";
@@ -188,7 +188,8 @@ export const PATH_CLAIMS = {
 };
 
 export const PATH_CHAP_CHAP = {
-  root: ROOTS_PAYMENT,
-  realise: path(ROOTS_PAYMENT, "/ChapChap"),
-  contracts: path(ROOTS_PAYMENT, "/ChapChapContracts"),
+  root: ROOTS_AGENT_SALES,
+  motorcycle: path(ROOTS_AGENT_SALES, "/ChapChapMoto"),
+  auto: path(ROOTS_AGENT_SALES, "/ChapChapAuto"),
+  contracts: path(ROOTS_AGENT_SALES, "/ChapChapContracts"),
 };
