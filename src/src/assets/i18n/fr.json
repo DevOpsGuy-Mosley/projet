@@ -1726,6 +1726,5 @@
   "annual_premium_from": "Prime annuelle à partir de",
   "firstname_lastname__email_placeholder": "Récherchez par: Nom/Prénom/Email",
   "EditLead": "Modification du prospect",
-  "lead_create_phone_no_exist": "Ce numéro de téléphone est déjà lié à un autre prospect. Merci de saisir une adresse e-mail ou de changer le numéro.",
-  "errors_lead_create_phone_no_exist_title": "Erreur : numéro déjà utilisé."
+  "lead_create_phone_no_exist": "Ce numéro de téléphone est déjà lié à un autre prospect. Merci de saisir une adresse e-mail ou de changer le numéro."
 }
