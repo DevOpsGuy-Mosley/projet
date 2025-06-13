@@ -1680,5 +1680,11 @@
   "operator_fees": "Operator fees",
   "total_payable": "Total amount payable",
   "marital_status": "Marital status",
-  "geographical_location": "Geographical location"
+  "geographical_location": "Geographical location",
+  "AgentSales": "Sales agent",
+  "ChapChapMoto": "Chap-Chap Motorcycle",
+  "ChapChapAuto": "Chap-Chap Auto",
+  "chap_chap_assurance_moto": "2/3 Wheel Insurance",
+  "chap_chap_assurance_auto": "Auto Insurance",
+  "chap_chap_contracts": "My Contracts"
 }
