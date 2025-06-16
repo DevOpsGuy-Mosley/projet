@@ -21,7 +21,7 @@ import {
   VoyageSaveBeforePaymentDto,
   VoyageSubscriptionSteperForms,
 } from "&app/agent-modules/models/azVoyage.module";
-import { Payment } from "&app/agent-modules/models/chap-chap.model";
+import { Payment } from "&app/agent-modules/agent-sales/models/chap-chap.model";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
 import { Component, Input, TrackByFunction } from "@angular/core";
 import { FormGroup } from "@angular/forms";

@@ -14,7 +14,7 @@ import {
 import {
   CotationMotorcycleResp,
   SaveBeforePaymentChapChapMotorDto,
-} from "&app/agent-modules/models/chap-chap.model";
+} from "&app/agent-modules/agent-sales/models/chap-chap.model";
 import { SubscriptionService } from "&app/agent-modules/services/chap-chap/subscription/subscription.service";
 import { DatePipe } from "@angular/common";
 import { AfterViewInit, Component, Input } from "@angular/core";
