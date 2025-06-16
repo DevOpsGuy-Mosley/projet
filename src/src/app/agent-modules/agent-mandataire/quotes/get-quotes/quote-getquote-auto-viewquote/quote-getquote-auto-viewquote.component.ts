@@ -39,7 +39,7 @@ import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { Observable } from "rxjs";
-import { Garantie2roues } from "&app/agent-modules/models/chap-chap.model";
+import { Garantie2roues } from "&app/agent-modules/agent-sales/models/chap-chap.model";
 import {
   builderSaveQuoteData,
   SaveQoutAuto,

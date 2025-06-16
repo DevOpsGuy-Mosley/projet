@@ -53,3 +53,9 @@ export interface ProductShare {
   productName: string;
   ProductCode: string;
 }
+
+export enum Energy {
+  DIESEL = "DIESEL",
+  FULL = "FULL",
+  DEFAULT = "",
+}

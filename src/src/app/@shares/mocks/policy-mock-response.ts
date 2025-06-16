@@ -1,4 +1,4 @@
-import { CotationMotorcycleResp } from "&app/agent-modules/models/chap-chap.model";
+import { CotationMotorcycleResp } from "&app/agent-modules/agent-sales/models/chap-chap.model";
 
 export const beneficiaryMock = [
   {

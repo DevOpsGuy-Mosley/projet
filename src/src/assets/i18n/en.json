@@ -1697,5 +1697,8 @@
   "chap_chap_moto_content_subtext": "Comprehensive protection for your motorcycle with rapid underwriting",
   "chap_chap_auto_content_subtext": "Couverture maximale pour les véhicules haut de gamme",
   "covers_included": "Covers included",
-  "monthly_bonus": "Prime mensuelle"
+  "monthly_bonus": "Prime mensuelle",
+  "auto_chap_chap_401_label": "Private car",
+  "auto_chap_chap_402_label": "Van for private use",
+  "auto_chap_chap_403_label": "Pickup truck for public use"
 }

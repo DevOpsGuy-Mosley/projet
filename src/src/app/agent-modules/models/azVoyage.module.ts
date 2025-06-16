@@ -1,5 +1,5 @@
 import { FormControl, FormGroup } from "@angular/forms";
-import { Payment } from "./chap-chap.model";
+import { Payment } from "../agent-sales/models/chap-chap.model";
 import { Files, SubscriptionProductType } from "./subscriptionDS";
 
 export enum AZ_VOYAGE_TYPE_QUOTE {
