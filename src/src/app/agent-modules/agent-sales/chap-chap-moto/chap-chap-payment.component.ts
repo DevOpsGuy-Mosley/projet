@@ -3,7 +3,7 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
 import { PaymentFormsContentComponent } from "./payment-forms-content/payment-forms-content.component";
-import { CotationMotorcycleResp } from "../../models/chap-chap.model";
+import { CotationMotorcycleResp } from "../models/chap-chap.model";
 
 @Component({
   selector: "app-chap-chap-payment",
