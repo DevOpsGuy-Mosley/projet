@@ -4,7 +4,11 @@
     id="horizontal-stepper"
     #stepper>
     <form class="form" id="regForm" [formGroup]="subscriptionChapChapForms">
-      <mat-step class="stepper" id="form-stepper">
+      <mat-step
+        formGroupName="subscriptionForms"
+        class="stepper"
+        id="form-stepper"
+        [stepControl]="subscriptionChapChapForms.get('subscriptionForms')!">
         <h6 class="state-label mb-5">{{ "step" | translate }} 1/2</h6>
         <div class="d-flex justify-content-start auto-type-selected">
           <mat-radio-group
@@ -21,10 +25,10 @@
             }}</mat-radio-button>
           </mat-radio-group>
         </div>
-        <!--   <app-quote-form
-          [quoteMoloMoloForms]="quoteMoloMoloForms"
-          (aftersubmit)="aftersubmit($event)"
-          [customer]="customer"></app-quote-form>   -->
+        <app-subscription-forms
+          [subscriptionChapChapForms]="
+            subscriptionChapChapForms
+          "></app-subscription-forms>
       </mat-step>
       <!--  <mat-step
         id="quote-save-stepper"
