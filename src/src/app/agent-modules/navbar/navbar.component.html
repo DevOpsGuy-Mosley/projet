@@ -193,46 +193,66 @@
     </div>
     <div class="chatchap-container" *ngIf="isChapChapCustomer">
       <mat-accordion displayMode="flat" multi="true" class="mat-accordion">
-        <mat-expansion-panel class="mat-elevation-z0">
-          <mat-expansion-panel-header class="mat-expansion-panel-header">
-            <mat-panel-title class="mat-panel-title">
-              <a
-                [routerLink]="pathChapChap.root"
-                routerLinkActive="list-item-active"
-                class="title-item">
-                <img
-                  src="assets\images\menu_payment.svg"
-                  alt="payment"
-                  style="margin-right: 15px" />
-                {{ "Chap Chap" | translate }}
-              </a>
-            </mat-panel-title>
-          </mat-expansion-panel-header>
+        <mat-panel-title class="only-mat-panel-title">
+          <a
+            (click)="onMenuClecked()"
+            mat-list-item
+            [routerLink]="pathChapChap.root"
+            routerLinkActive="list-item-active"
+            hideToggle
+            class="title-item">
+            <img
+              src="assets\images\menu_payment.svg"
+              alt="payment"
+              style="margin-right: 15px; margin-left: 0.5em" />
+            {{ "Chap Chap" | translate }}
+          </a>
+        </mat-panel-title>
+        <mat-panel-title class="only-mat-panel-title">
           <a
             (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathChapChap.motorcycle"
             routerLinkActive="list-item-active"
-            class="list-item-child">
+            hideToggle
+            class="list-item-title">
+            <img
+              src="assets\images\icons\white-moto-cycle-icon.svg"
+              alt="menu faq"
+              style="margin-right: 10px; margin-left: 1.5em" />
             {{ "chap_chap_assurance_moto" | translate }}
           </a>
+        </mat-panel-title>
+        <mat-panel-title class="only-mat-panel-title">
           <a
             (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathChapChap.auto"
             routerLinkActive="list-item-active"
-            class="list-item-child">
+            hideToggle
+            class="list-item-title">
+            <img
+              src="assets\images\icons\white-auto-icon.svg"
+              alt="menu faq"
+              style="margin-right: 10px; margin-left: 1.5em" />
             {{ "chap_chap_assurance_auto" | translate }}
           </a>
+        </mat-panel-title>
+        <mat-panel-title class="only-mat-panel-title">
           <a
             (click)="onMenuClecked()"
             mat-list-item
             [routerLink]="pathChapChap.contracts"
             routerLinkActive="list-item-active"
-            class="list-item-child">
+            hideToggle
+            class="list-item-title">
+            <img
+              src="assets/images/menu_policies.svg"
+              alt="menu faq"
+              style="margin-right: 10px; margin-left: 1.5em" />
             {{ "chap_chap_contracts" | translate }}
           </a>
-        </mat-expansion-panel>
+        </mat-panel-title>
       </mat-accordion>
     </div>
   </mat-nav-list>
