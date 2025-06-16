@@ -14,7 +14,7 @@ import {
 import {
   CotationMotorcycleDto,
   CotationMotorcycleResp,
-} from "&app/agent-modules/models/chap-chap.model";
+} from "&app/agent-modules/agent-sales/models/chap-chap.model";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CotationService } from "&app/agent-modules/services/chap-chap/cotation/cotation.service";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";

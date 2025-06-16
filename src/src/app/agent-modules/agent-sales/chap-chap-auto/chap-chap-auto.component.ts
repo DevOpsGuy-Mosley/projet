@@ -1,10 +1,63 @@
 import { Component } from "@angular/core";
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
+import { MatStepperModule } from "@angular/material/stepper";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import {
+  AutoChapChapFormulas,
+  AutoSubscriptionSteperForms,
+  ChapChapAutoType,
+} from "../models/chap-chap-auto.modules";
+import { Energy } from "&app/agent-modules/models/commonDS";
+import { MatRadioChange, MatRadioModule } from "@angular/material/radio";
+import { CommonModule } from "@angular/common";
 
 @Component({
   selector: "app-chap-chap-auto",
   standalone: true,
-  imports: [],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatStepperModule,
+    TranslateModule,
+    MatRadioModule,
+  ],
+  providers: [TranslateService],
   templateUrl: "./chap-chap-auto.component.html",
   styleUrl: "./chap-chap-auto.component.scss",
 })
-export class ChapChapAutoComponent {}
+export class ChapChapAutoComponent {
+  subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
+  chapChapAutoType = ChapChapAutoType;
+  selectedType: string;
+
+  constructor(private fb: FormBuilder) {
+    this.handlerSubscriptionChapChapForm();
+  }
+
+  handlerAutoTypeSelected(event: MatRadioChange) {
+    console.log("event.value ===>>", event.value);
+    this.selectedType = event.value;
+  }
+
+  handlerSubscriptionChapChapForm() {
+    this.subscriptionChapChapForms = this.fb.group({
+      subscriptionForms: this.fb.group({
+        energy: [Energy.DEFAULT, Validators.required],
+        fiscalPower: ["", Validators.required],
+        numberSeats: [0, Validators.required],
+        DateFirstCirculation: [new Date(), Validators.required],
+        formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
+        contractDuration: ["", Validators.required],
+        newValue: ["", Validators.required],
+        marketValue: ["", Validators.required],
+      }),
+    });
+  }
+}
