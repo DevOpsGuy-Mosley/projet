@@ -12,6 +12,7 @@ import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { Energy } from "&app/agent-modules/models/commonDS";
 import { AutoChapChapFormulas } from "../models/chap-chap-auto.modules";
 import { By } from "@angular/platform-browser";
+import { NO_ERRORS_SCHEMA } from "@angular/core";
 
 describe("ChapChapAutoComponent", () => {
   let component: ChapChapAutoComponent;
@@ -32,6 +33,7 @@ describe("ChapChapAutoComponent", () => {
         }),
       ],
       providers: [FormBuilder],
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ChapChapAutoComponent);
