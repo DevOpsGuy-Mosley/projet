@@ -1696,5 +1696,10 @@
   "auto_chap_chap_401_label": "Voiture particulière",
   "auto_chap_chap_402_label": "Camionnette à usage privé",
   "auto_chap_chap_403_label": "Camionnette à usage public",
-  "scan_your_vehicle_registration_document": "Scannez votre carte grise"
+  "scan_your_vehicle_registration_document": "Scannez votre carte grise",
+  "first_circulation_date": "Date de 1ère mise en circulation",
+  "first_circulation_date_errors_messge": "Date de 1ère mise en circulation est obligatoire !",
+  "min_formulas": "Mini",
+  "basic_formulas": "Basic",
+  "medium_plus_formulas": "Medium plus"
 }

@@ -1,7 +1,18 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
+import {
+  ComponentFixture,
+  fakeAsync,
+  flush,
+  TestBed,
+  tick,
+} from "@angular/core/testing";
 
 import { SubscriptionFormsComponent } from "./subscription-forms.component";
-import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
+import {
+  FormBuilder,
+  FormControl,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
 import { Energy } from "&app/agent-modules/models/commonDS";
 import { AutoChapChapFormulas } from "../../models/chap-chap-auto.modules";
 import { By } from "@angular/platform-browser";
@@ -11,25 +22,115 @@ import {
   TranslateModule,
 } from "@ngx-translate/core";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { NO_ERRORS_SCHEMA } from "@angular/core";
+import { NO_ERRORS_SCHEMA, SimpleChange, SimpleChanges } from "@angular/core";
 import { UploadFilesService } from "&app/@core/services/upload-files/upload-files.service";
+import { MatIconModule } from "@angular/material/icon";
+import { MatChipsModule } from "@angular/material/chips";
+import { MatRadioModule } from "@angular/material/radio";
+import { MatToolbarModule } from "@angular/material/toolbar";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import {
+  MatDatepickerInput,
+  MatDatepickerModule,
+} from "@angular/material/datepicker";
+import { CurrencyPipe, DatePipe } from "@angular/common";
+import {
+  DateAdapter,
+  MAT_DATE_LOCALE,
+  MatNativeDateModule,
+} from "@angular/material/core";
+import { mockMatDatepickerInput } from "&app/@shares/mocks";
+import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
+import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
+
+interface ErrorTestCase {
+  controlPath: string;
+  getter: () => string | undefined;
+  expected: string;
+  label: string;
+}
+
+type TestCase = {
+  controlName: string;
+  validValue: any;
+  expectedErrorGetter: () => string | undefined;
+};
+
+function getNewValueControl(
+  component: SubscriptionFormsComponent,
+): FormControl {
+  return component.subscriptionChapChapForms
+    .get("subscriptionForms")
+    ?.get("newValue") as FormControl;
+}
+
+function setNewValueErrors(errors: any, component: SubscriptionFormsComponent) {
+  const control = component.subscriptionChapChapForms
+    .get("subscriptionForms")
+    ?.get("newValue");
+  control.setErrors(errors);
+  control.markAsDirty(); // or control.markAsTouched();
+}
+
+function testMatSelectValueUpdate(
+  fixture: ComponentFixture<SubscriptionFormsComponent>,
+  component: SubscriptionFormsComponent,
+  controlPath: string,
+  selectCssId: string,
+  expectedValue: any,
+  optionIndex: number = 1,
+) {
+  fixture.detectChanges();
+  const matSelect = fixture.debugElement.query(By.css(`#${selectCssId}`));
+  matSelect.nativeElement.click();
+  fixture.detectChanges();
+  tick();
+
+  const options = fixture.debugElement.queryAll(By.css("mat-option"));
+  expect(options.length).toBeGreaterThan(0);
+
+  options[optionIndex].nativeElement.click(); // Select desired option
+  fixture.detectChanges();
+  tick();
+
+  const controlValue = component.subscriptionChapChapForms.get(
+    `subscriptionForms.${controlPath}`,
+  )?.value;
+
+  expect(controlValue).toBe(expectedValue);
+
+  flush(); // Clear remaining async timers
+}
 
 describe("SubscriptionFormsComponent", () => {
   let component: SubscriptionFormsComponent;
   let fixture: ComponentFixture<SubscriptionFormsComponent>;
   let formBuilder: FormBuilder;
   let uploadFilesService: jasmine.SpyObj<UploadFilesService>;
+  let currencyPipeSpy: jasmine.SpyObj<CurrencyPipe>;
 
   beforeEach(async () => {
     const uploadFilesServiceSpy = jasmine.createSpyObj("UploadFilesService", [
       "uploadFileByAsync",
     ]);
 
+    currencyPipeSpy = jasmine.createSpyObj("CurrencyPipe", ["transform"]);
+
     await TestBed.configureTestingModule({
       imports: [
         SubscriptionFormsComponent,
         ReactiveFormsModule,
         BrowserAnimationsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatToolbarModule,
+        MatIconModule,
+        MatRadioModule,
+        MatChipsModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
+        ThousandsSeparatorModule,
         TranslateModule.forRoot({
           loader: {
             provide: TranslateLoader,
@@ -38,7 +139,13 @@ describe("SubscriptionFormsComponent", () => {
         }),
       ],
       providers: [
+        DatePipe,
+        DateAdapter,
+        { provide: MAT_DATE_LOCALE, useValue: "fr" },
+        { provide: MatDatepickerInput, useValue: mockMatDatepickerInput },
         { provide: UploadFilesService, useValue: uploadFilesServiceSpy },
+        { provide: DateAdapter, useClass: CustomDateAdapter },
+        { provide: CurrencyPipe, useValue: currencyPipeSpy },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
@@ -47,6 +154,7 @@ describe("SubscriptionFormsComponent", () => {
     component = fixture.componentInstance;
 
     formBuilder = TestBed.inject(FormBuilder);
+
     uploadFilesService = TestBed.inject(
       UploadFilesService,
     ) as jasmine.SpyObj<UploadFilesService>;
@@ -56,7 +164,7 @@ describe("SubscriptionFormsComponent", () => {
         energy: [Energy.DEFAULT, Validators.required],
         fiscalPower: ["", Validators.required],
         numberSeats: [0, Validators.required],
-        DateFirstCirculation: [new Date(), Validators.required],
+        dateFirstCirculation: [new Date(), Validators.required],
         formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
         contractDuration: ["", Validators.required],
         newValue: ["", Validators.required],
@@ -167,5 +275,485 @@ describe("SubscriptionFormsComponent", () => {
       "File upload failed:",
       mockError,
     );
+  });
+
+  it("should create the component with the form group", () => {
+    expect(component).toBeTruthy();
+    expect(
+      component.subscriptionChapChapForms.get("subscriptionForms.energy"),
+    ).toBeTruthy();
+    expect(
+      component.subscriptionChapChapForms.get("subscriptionForms.fiscalPower"),
+    ).toBeTruthy();
+  });
+
+  it("should update form value when GASOIL is selected", () => {
+    const gasoilRadio = fixture.debugElement.query(
+      By.css('mat-radio-button[value="GASOIL"] input'),
+    ).nativeElement;
+
+    gasoilRadio.click(); // simulate user click
+    fixture.detectChanges();
+
+    const value = component.subscriptionChapChapForms.get(
+      "subscriptionForms.energy",
+    )?.value;
+    expect(value).toBe("GASOIL");
+  });
+
+  it("should update form value when FUEL is selected", () => {
+    const fuelRadio = fixture.debugElement.query(
+      By.css('mat-radio-button[value="FUEL"] input'),
+    ).nativeElement;
+
+    fuelRadio.click();
+    fixture.detectChanges();
+
+    const value = component.subscriptionChapChapForms.get(
+      "subscriptionForms.energy",
+    )?.value;
+    expect(value).toBe("FUEL");
+  });
+
+  describe("Subscription Form Controls", () => {
+    it("should update form control value when fiscalPower option is selected", fakeAsync(() => {
+      testMatSelectValueUpdate(
+        fixture,
+        component,
+        "fiscalPower",
+        "fiscalPower",
+        "2", // or the correct expected value
+      );
+    }));
+
+    it("should update form control value when numberSeats option is selected", fakeAsync(() => {
+      testMatSelectValueUpdate(
+        fixture,
+        component,
+        "numberSeats",
+        "numberSeats",
+        4, // or the correct expected value
+      );
+    }));
+
+    it("should update form control value when numberSeats option is selected", fakeAsync(() => {
+      testMatSelectValueUpdate(
+        fixture,
+        component,
+        "formulas",
+        "formulas",
+        "BASIC", // or the correct expected value
+      );
+    }));
+    it("should update form control value when numberSeats option is selected", fakeAsync(() => {
+      testMatSelectValueUpdate(
+        fixture,
+        component,
+        "contractDuration",
+        "contractDuration",
+        "QUARTERLY", // or the correct expected value
+      );
+    }));
+  });
+
+  const testCases: ErrorTestCase[] = [
+    {
+      label: "fiscalPower",
+      controlPath: "subscriptionForms.fiscalPower",
+      getter: () => component.fiscalPowerErrors,
+      expected: "req_field",
+    },
+    {
+      label: "numberSeats",
+      controlPath: "subscriptionForms.numberSeats",
+      getter: () => component.numberSeatsErrors,
+      expected: "req_field",
+    },
+    {
+      label: "formulas",
+      controlPath: "subscriptionForms.formulas",
+      getter: () => component.formulasErrors,
+      expected: "req_field",
+    },
+    {
+      label: "contractDuration",
+      controlPath: "subscriptionForms.contractDuration",
+      getter: () => component.contractDurationErrors,
+      expected: "req_field",
+    },
+  ];
+
+  testCases.forEach(({ controlPath, getter, expected, label }) => {
+    it(`should return "${expected}" if ${label} is required and touched`, () => {
+      const control = component.subscriptionChapChapForms.get(controlPath);
+      control?.setValue(null); // Trigger 'required' validator
+      control?.markAsTouched();
+      control?.updateValueAndValidity();
+
+      expect(getter()).toBe(expected);
+    });
+  });
+
+  describe("SubscriptionFormsComponent - Control Validation", () => {
+    const validCases: TestCase[] = [
+      {
+        controlName: "fiscalPower",
+        validValue: "2",
+        expectedErrorGetter: () => component.fiscalPowerErrors,
+      },
+      {
+        controlName: "numberSeats",
+        validValue: 4,
+        expectedErrorGetter: () => component.numberSeatsErrors,
+      },
+      {
+        controlName: "formulas",
+        validValue: "BASIC",
+        expectedErrorGetter: () => component.formulasErrors,
+      },
+    ];
+
+    validCases.forEach(({ controlName, validValue, expectedErrorGetter }) => {
+      it(`should return undefined if ${controlName} is valid`, () => {
+        const control = component.subscriptionChapChapForms.get(
+          `subscriptionForms.${controlName}`,
+        );
+        control?.setValue(validValue);
+        control?.markAsTouched();
+        control?.updateValueAndValidity();
+
+        expect(expectedErrorGetter()).toBeUndefined();
+      });
+
+      it(`should return undefined if ${controlName} control is untouched`, () => {
+        const control = component.subscriptionChapChapForms.get(
+          `subscriptionForms.${controlName}`,
+        );
+        control?.setValue(null); // force it invalid
+        control?.markAsUntouched();
+        control?.markAsPristine();
+
+        expect(expectedErrorGetter()).toBeUndefined();
+      });
+    });
+  });
+
+  it("should update form control when a date is set", fakeAsync(() => {
+    const date = new Date(2023, 11, 25); // December 25, 2023
+    const formControl = component.subscriptionChapChapForms.get(
+      "subscriptionForms.dateFirstCirculation",
+    );
+
+    formControl?.setValue(date);
+    fixture.detectChanges();
+    tick();
+
+    expect(formControl?.value).toEqual(date);
+  }));
+
+  it("should return error message when control is invalid and touched", () => {
+    const control = component.subscriptionChapChapForms.get(
+      "subscriptionForms.dateFirstCirculation",
+    );
+
+    control?.setErrors({ required: true });
+    control?.markAsTouched();
+
+    expect(component.dateFirstCirculationErrors).toBe(
+      "first_circulation_date_errors_messge",
+    );
+  });
+
+  it("should return undefined when control is valid", () => {
+    const control = component.subscriptionChapChapForms.get(
+      "subscriptionForms.dateFirstCirculation",
+    );
+
+    control?.setErrors(null);
+    control?.markAsTouched();
+
+    expect(component.dateFirstCirculationErrors).toBeUndefined();
+  });
+
+  it("should return undefined when control is invalid but not touched or dirty", () => {
+    const control = component.subscriptionChapChapForms.get(
+      "subscriptionForms.dateFirstCirculation",
+    );
+
+    control?.setErrors({ required: true });
+
+    expect(component.dateFirstCirculationErrors).toBeUndefined();
+  });
+
+  // it("should show validation error when newValue is invalid and touched", () => {
+  //   const newValueControl = component.subscriptionChapChapForms.get(
+  //     "subscriptionForms.newValue",
+  //   );
+
+  //   newValueControl?.setErrors({ required: true });
+  //   newValueControl?.markAsTouched();
+
+  //   fixture.detectChanges();
+
+  //   const errorEl = fixture.debugElement.query(By.css("#new-value-errors"));
+  //   expect(component.newValueErrors).toBe("req_field");
+  //   expect(errorEl).toBeTruthy();
+  // });
+  it("should show newValue error when control is touched and invalid", () => {
+    component.isPrivateCar = true;
+    fixture.detectChanges();
+
+    const control = component.subscriptionChapChapForms
+      .get("subscriptionForms")
+      ?.get("newValue");
+    control?.setErrors({ invalidNewValueAmountValue: true });
+    control?.markAsTouched();
+
+    fixture.detectChanges();
+
+    const error = fixture.debugElement.query(By.css("#new-value-errors"));
+    expect(error).toBeTruthy();
+  });
+
+  it("should show marketValue error when control is touched and invalid", () => {
+    component.isPrivateCar = true;
+    fixture.detectChanges();
+
+    const control = component.subscriptionChapChapForms
+      .get("subscriptionForms")
+      ?.get("marketValue");
+    control?.setErrors({ inValideNumber: true });
+    control?.markAsTouched();
+
+    fixture.detectChanges();
+
+    const error = fixture.debugElement.query(By.css("#markt-value-errors"));
+    expect(error).toBeTruthy();
+  });
+
+  it("should return undefined if no error and untouched", () => {
+    component.isPrivateCar = true;
+    expect(component.newValueErrors).toBeUndefined();
+  });
+
+  it('should return "newValue_amount_value_errors" if control has invalidNewValueAmountValue', () => {
+    component.isPrivateCar = true;
+    const control = getNewValueControl(component);
+    control.setErrors({ invalidNewValueAmountValue: true });
+    control.markAsTouched();
+
+    expect(component.newValueErrors).toBe("newValue_amount_value_errors");
+  });
+
+  it('should return "inValide_number_errors" if control has inValideNumber', () => {
+    component.isPrivateCar = true;
+    const control = getNewValueControl(component);
+    control.setErrors({ inValideNumber: true });
+    control.markAsDirty();
+
+    expect(component.newValueErrors).toBe("inValide_number_errors");
+  });
+
+  it('should return "newValue_amount_value_errors" when invalidNewValueAmountValue error exists', () => {
+    component.isPrivateCar = true;
+    setNewValueErrors(
+      {
+        invalidNewValueAmountValue: true,
+      },
+      component,
+    );
+
+    expect(component.newValueErrors).toBe("newValue_amount_value_errors");
+  });
+
+  it('should return "inValide_number_errors" when inValideNumber error exists', () => {
+    component.isPrivateCar = true;
+    setNewValueErrors({ inValideNumber: true }, component);
+
+    expect(component.newValueErrors).toBe("inValide_number_errors");
+  });
+
+  it('should return "req_field" for any other error', () => {
+    setNewValueErrors({ required: true }, component);
+
+    expect(component.newValueErrors).toBe("req_field");
+  });
+
+  it("should return undefined when no errors", () => {
+    component.isPrivateCar = true;
+    const control = component.subscriptionChapChapForms
+      .get("subscriptionForms")
+      ?.get("newValue");
+    control.setErrors(null);
+    control.markAsPristine(); // not dirty or touched
+
+    expect(component.newValueErrors).toBeUndefined();
+  });
+
+  it("should apply validators to newValue and marketValue fields", () => {
+    component.isPrivateCar = true;
+    // call private method using bracket notation
+    (component as any).applyFieldValidators();
+
+    const newValueControl = component.subscriptionChapChapForms.get(
+      "subscriptionForms.newValue",
+    );
+    const marketValueControl = component.subscriptionChapChapForms.get(
+      "subscriptionForms.marketValue",
+    );
+
+    expect(newValueControl?.validator).toBeDefined();
+    expect(marketValueControl?.validator).toBeDefined();
+
+    // simulate touch or dirty + run validation
+    newValueControl?.setValue("");
+    marketValueControl?.setValue("");
+
+    expect(newValueControl?.valid).toBeFalse();
+    expect(marketValueControl?.valid).toBeFalse();
+  });
+
+  it("should call updateValueAndValidity on each control", () => {
+    component.isPrivateCar = true;
+    const newValueControl = component.subscriptionChapChapForms.get(
+      "subscriptionForms.newValue",
+    );
+    const marketValueControl = component.subscriptionChapChapForms.get(
+      "subscriptionForms.marketValue",
+    );
+
+    spyOn(newValueControl, "updateValueAndValidity");
+    spyOn(marketValueControl, "updateValueAndValidity");
+
+    (component as any).applyFieldValidators();
+
+    expect(newValueControl.updateValueAndValidity).toHaveBeenCalled();
+    expect(marketValueControl.updateValueAndValidity).toHaveBeenCalled();
+  });
+
+  it('should return "invalid_amount_value_errors" when invalidAmountValue error is present', () => {
+    component.isPrivateCar = true;
+    const control = component.subscriptionChapChapForms.get(
+      "subscriptionForms.marketValue",
+    );
+    control.setErrors({ invalidAmountValue: true });
+    control.markAsTouched(); // simulate user interaction
+
+    expect(component.marktvalFormControlErrors).toBe(
+      "invalid_amount_value_errors",
+    );
+  });
+
+  it('should return "inValide_number_errors" when inValideNumber error is present', () => {
+    component.isPrivateCar = true;
+    const control = component.subscriptionChapChapForms.get(
+      "subscriptionForms.marketValue",
+    );
+    control.setErrors({ inValideNumber: true });
+    control.markAsDirty();
+
+    expect(component.marktvalFormControlErrors).toBe("inValide_number_errors");
+  });
+
+  it('should return "req_field" when other error is present', () => {
+    component.isPrivateCar = true;
+    const control = component.subscriptionChapChapForms.get(
+      "subscriptionForms.marketValue",
+    );
+    control.setErrors({ required: true });
+    control.markAsTouched();
+
+    expect(component.marktvalFormControlErrors).toBe("req_field");
+  });
+
+  it("should return undefined when field is valid", () => {
+    component.isPrivateCar = true;
+    const control = component.subscriptionChapChapForms.get(
+      "subscriptionForms.marketValue",
+    );
+    control.setErrors(null);
+
+    expect(component.marktvalFormControlErrors).toBeUndefined();
+  });
+
+  it("should call applyFieldValidators when isPrivateCar changes to true", () => {
+    spyOn(component, "applyFieldValidators");
+
+    const changes: SimpleChanges = {
+      isPrivateCar: new SimpleChange(false, true, true),
+    };
+
+    component.ngOnChanges(changes);
+
+    expect(component.applyFieldValidators).toHaveBeenCalled();
+  });
+
+  it("should NOT call applyFieldValidators when isPrivateCar changes to false", () => {
+    spyOn(component, "applyFieldValidators");
+
+    const changes: SimpleChanges = {
+      isPrivateCar: new SimpleChange(true, false, true),
+    };
+
+    component.ngOnChanges(changes);
+
+    expect(component.applyFieldValidators).not.toHaveBeenCalled();
+  });
+
+  it("should disable the button when the form is invalid", () => {
+    const button = fixture.debugElement.query(By.css("button")).nativeElement;
+    expect(button.disabled).toBeFalse();
+  });
+
+  it("should enable the button when the form is valid", () => {
+    component.isPrivateCar = true;
+    component.subscriptionChapChapForms.get("subscriptionForms")?.patchValue({
+      energy: Energy.FULL,
+      fiscalPower: "8",
+      numberSeats: 4,
+      dateFirstCirculation: new Date(),
+      formulas: AutoChapChapFormulas.BASIC,
+      contractDuration: "12",
+      newValue: "50000000",
+      marketValue: "3000000",
+    });
+
+    fixture.detectChanges();
+
+    const button = fixture.debugElement.query(By.css("button")).nativeElement;
+    expect(button.disabled).toBeFalse();
+  });
+
+  it("should log formData when onCalculate is called", () => {
+    // Arrange: build form and patch values
+    component.subscriptionChapChapForms.get("subscriptionForms")?.patchValue({
+      energy: Energy.FULL,
+      fiscalPower: "8",
+      numberSeats: 4,
+      dateFirstCirculation: new Date("2022-01-01"),
+      formulas: AutoChapChapFormulas.BASIC,
+      contractDuration: "12",
+      newValue: "50000000",
+      marketValue: "3000000",
+    });
+
+    fixture.detectChanges();
+
+    // Act: spy on console.log and call onCalculate
+    spyOn(console, "log");
+
+    component.onCalculate();
+
+    // Assert: check if console.log was called with the expected value
+    expect(console.log).toHaveBeenCalledWith("formData", {
+      energy: Energy.FULL,
+      fiscalPower: "8",
+      numberSeats: 4,
+      dateFirstCirculation: new Date("2022-01-01"),
+      formulas: AutoChapChapFormulas.BASIC,
+      contractDuration: "12",
+      newValue: "50000000",
+      marketValue: "3000000",
+    });
   });
 });

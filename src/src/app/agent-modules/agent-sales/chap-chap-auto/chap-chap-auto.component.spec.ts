@@ -57,7 +57,7 @@ describe("ChapChapAutoComponent", () => {
     expect(subForm?.get("fiscalPower")?.value).toBe("");
     expect(subForm?.get("numberSeats")?.value).toBe(0);
     expect(
-      subForm?.get("DateFirstCirculation")?.value instanceof Date,
+      subForm?.get("dateFirstCirculation")?.value instanceof Date,
     ).toBeTrue();
     expect(subForm?.get("formulas")?.value).toBe(AutoChapChapFormulas.DEFAULT);
     expect(subForm?.get("contractDuration")?.value).toBe("");

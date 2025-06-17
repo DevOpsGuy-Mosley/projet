@@ -1703,5 +1703,10 @@
   "auto_chap_chap_401_label": "Private car",
   "auto_chap_chap_402_label": "Van for private use",
   "auto_chap_chap_403_label": "Pickup truck for public use",
-  "scan_your_vehicle_registration_document": "Scan your vehicle registration document"
+  "scan_your_vehicle_registration_document": "Scan your vehicle registration document",
+  "first_circulation_date": "Date of 1st circulation",
+  "first_circulation_date_errors_messge": "Date of 1st registration is required !",
+  "min_formulas": "Mini",
+  "basic_formulas": "Basic",
+  "medium_plus_formulas": "Medium plus"
 }
