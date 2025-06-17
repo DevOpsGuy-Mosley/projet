@@ -1022,6 +1022,57 @@ input::-webkit-inner-spin-button {
   .mdc-text-field--outlined:not(.mdc-text-field--disabled)
     .mdc-notched-outline__trailing {
     border-color: rgb(223 210 210 / 38%) !important;
+    }}
+    
+.mat-chip-set-refronte {
+  .mdc-evolution-chip-set__chips {
+    display: flex;
+    flex-flow: row !important;
+  }
+
+  .mat-mdc-standard-chip .mdc-evolution-chip__cell--primary {
+    flex-basis: 100%;
+    justify-content: start !important;
+  }
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button .mdc-radio .mdc-radio__native-control {
+    top: calc(
+      (var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) /
+        2
+    );
+    right: calc(
+      (var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) /
+        2
+    );
+    left: calc(
+      (var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) /
+        2
+    );
+    width: 23em !important;
+    height: var(--mdc-radio-state-layer-size);
+  }
+
+  .mdc-evolution-chip-set {
+    @media (max-width: 400px) {
+      display: flex;
+      width: 31em !important;
+    }
   }
 }
 

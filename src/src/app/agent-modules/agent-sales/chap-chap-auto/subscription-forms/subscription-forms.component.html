@@ -1,6 +1,6 @@
 <div
   id="subscription-forms"
-  class="subscription-forms mt-5"
+  class="subscription-forms mt-5 mb-5"
   [formGroup]="subscriptionChapChapForms">
   <div
     class="row download-form-group form-group m-0 flex-fill justify-content-center">
@@ -38,6 +38,238 @@
           (change)="handleDownloadVehicleRegistrationDoc($event)"
           class="fileControlInput" />
       </mat-form-field>
+    </div>
+  </div>
+  <div class="row form-group-container m-0 flex-fill mt-4">
+    <div
+      class="col-sm-12 col-md-12 col-lg-6 mb-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column"
+      formGroupName="subscriptionForms">
+      <mat-label class="label d-flex justify-content-sm-start mb-2">{{
+        "fuel_energie" | translate
+      }}</mat-label>
+
+      <mat-radio-group aria-label="Select an option" formControlName="energy">
+        <mat-chip-set
+          aria-label="Fish selection"
+          class="mat-chip-set-refronte row">
+          <mat-chip
+            value="Yes"
+            class="mat-chip text-center col-sm-12 col-md-6 col-lg-6 p-4">
+            <mat-radio-button value="FUEL">
+              {{ "fuel_essence" | translate }}
+            </mat-radio-button>
+          </mat-chip>
+          <mat-chip
+            value="No"
+            class="mat-chip text-center col-sm-12 col-md-6 col-lg-6 p-4">
+            <mat-radio-button value="GASOIL">
+              {{ "gas" | translate }}
+            </mat-radio-button>
+          </mat-chip>
+        </mat-chip-set>
+      </mat-radio-group>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+      <mat-label class="label mb-2">{{ "tax" | translate }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="subscriptionForms">
+        <mat-select
+          class="list_style"
+          id="fiscalPower"
+          matNativeControl
+          placeholder="{{ 'select_field_placeholder' | translate }}"
+          formControlName="fiscalPower">
+          <mat-option class="list_style" value="1">1</mat-option>
+          <mat-option class="list_style" value="2">2</mat-option>
+          <mat-option class="list_style" value="3">3</mat-option>
+          <mat-option class="list_style" value="4">4</mat-option>
+          <mat-option class="list_style" value="5">5</mat-option>
+          <mat-option class="list_style" value="6">6</mat-option>
+          <mat-option class="list_style" value="7">7</mat-option>
+          <mat-option class="list_style" value="8">8</mat-option>
+          <mat-option class="list_style" value="9">9</mat-option>
+          <mat-option class="list_style" value="10">10</mat-option>
+          <mat-option class="list_style" value="11">11</mat-option>
+          <mat-option class="list_style" value="12">{{
+            "12more" | translate
+          }}</mat-option>
+
+          <mat-error class="mat-error" *ngIf="fiscalPowerErrors">
+            {{ fiscalPowerErrors | translate }}
+          </mat-error>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+      <mat-label class="label mb-2">{{ "no_seat" | translate }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="subscriptionForms">
+        <mat-select
+          class="list_style"
+          id="numberSeats"
+          matNativeControl
+          placeholder="{{ 'select_field_placeholder' | translate }}"
+          formControlName="numberSeats">
+          <mat-option class="list_style" [value]="3">3</mat-option>
+          <mat-option class="list_style" [value]="4">4</mat-option>
+          <mat-option class="list_style" [value]="5">5</mat-option>
+          <mat-option class="list_style" [value]="6">6</mat-option>
+          <mat-option class="list_style" [value]="7">7</mat-option>
+          <mat-option class="list_style" [value]="8">8</mat-option>
+          <mat-option class="list_style" [value]="9">9</mat-option>
+        </mat-select>
+
+        <mat-error class="mat-error" *ngIf="numberSeatsErrors">
+          {{ numberSeatsErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+      <mat-label class="label mb-2">{{
+        "first_circulation_date" | translate
+      }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="subscriptionForms">
+        <input
+          matInput
+          (click)="pickerdob2.open()"
+          (keydown)="(false)"
+          autocomplete="off"
+          [matDatepicker]="pickerdob2"
+          placeholder="dd/mm/YYYY"
+          [max]="maxiDate"
+          formControlName="dateFirstCirculation" />
+        <mat-datepicker-toggle matSuffix [for]="pickerdob2">
+        </mat-datepicker-toggle>
+        <mat-datepicker #pickerdob2></mat-datepicker>
+
+        <mat-error class="mat-error" *ngIf="dateFirstCirculationErrors">
+          {{ dateFirstCirculationErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+      <mat-label class="label mb-2">{{ "formula" | translate }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="subscriptionForms">
+        <mat-select
+          class="list_style"
+          id="formulas"
+          matNativeControl
+          placeholder="{{ 'select_field_placeholder' | translate }}"
+          formControlName="formulas">
+          <mat-option class="list_style" value="MINI">{{
+            "min_formulas" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="BASIC">{{
+            "basic_formulas" | translate
+          }}</mat-option>
+          <mat-option class="list_style" value="MEDIUM +"
+            >{{ "medium_plus_formulas" | translate }}
+          </mat-option>
+        </mat-select>
+
+        <mat-error class="mat-error" *ngIf="formulasErrors">
+          {{ formulasErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+      <mat-label class="label mb-2">{{ "cont_length" | translate }}</mat-label>
+      <mat-form-field
+        appearance="outline"
+        class="mat-form-field"
+        formGroupName="subscriptionForms">
+        <mat-select
+          class="list_style"
+          id="contractDuration"
+          placeholder="{{ 'select_field_placeholder' | translate }}"
+          matNativeControl
+          formControlName="contractDuration">
+          <mat-option class="list_style" value="MONTHLY"
+            >1 {{ "mnth" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="QUARTERLY"
+            >3 {{ "mnths" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="SEMESTERLY"
+            >6 {{ "mnths" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="YEARLY"
+            >12 {{ "mnths" | translate }}</mat-option
+          >
+        </mat-select>
+
+        <mat-error class="mat-error" *ngIf="contractDurationErrors">
+          {{ contractDurationErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    @if (isPrivateCar) {
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2">{{ "new_val" | translate }}</mat-label>
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="subscriptionForms">
+          <input
+            appThousandsSeparator
+            matInput
+            placeholder="Ex:10 000 000"
+            formControlName="newValue" />
+          <mat-error
+            id="new-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="newValueErrors">
+            {{ newValueErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2">{{ "markt_val" | translate }}</mat-label>
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="subscriptionForms">
+          <input
+            matInput
+            appThousandsSeparator
+            placeholder="Ex:1 000 000"
+            formControlName="marketValue" />
+          <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="marktvalFormControlErrors">
+            {{ marktvalFormControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    }
+    <div
+      class="row m-0 flex-fill justify-content-end button-group sgci-button-group gap-4 mt-4">
+      <button
+        mat-flat-button
+        [disabled]="
+          subscriptionChapChapForms?.get('subscriptionForms')?.invalid
+        "
+        color="primary"
+        class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-3"
+        (click)="onCalculate()">
+        {{ "calculate" | translate }}
+      </button>
     </div>
   </div>
 </div>
