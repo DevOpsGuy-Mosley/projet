@@ -11,7 +11,7 @@ export interface AutoChapChapSubscriptionForms {
   energy: FormControl<Energy>;
   fiscalPower: FormControl<string>;
   numberSeats: FormControl<number>;
-  DateFirstCirculation: FormControl<Date>;
+  dateFirstCirculation: FormControl<Date>;
   formulas: FormControl<AutoChapChapFormulas>;
   contractDuration: FormControl<string>;
   newValue: FormControl<string>;

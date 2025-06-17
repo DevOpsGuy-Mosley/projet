@@ -39,6 +39,8 @@ export class ChapChapAutoComponent {
   chapChapAutoType = ChapChapAutoType;
   selectedType: string;
 
+  isPrivateCar = false;
+
   constructor(private fb: FormBuilder) {
     this.handlerSubscriptionChapChapForm();
   }
@@ -46,6 +48,7 @@ export class ChapChapAutoComponent {
   handlerAutoTypeSelected(event: MatRadioChange) {
     console.log("event.value ===>>", event.value);
     this.selectedType = event.value;
+    this.isPrivateCar = event.value === this.chapChapAutoType.CAT401;
   }
 
   handlerSubscriptionChapChapForm() {
@@ -54,11 +57,11 @@ export class ChapChapAutoComponent {
         energy: [Energy.DEFAULT, Validators.required],
         fiscalPower: ["", Validators.required],
         numberSeats: [0, Validators.required],
-        DateFirstCirculation: [new Date(), Validators.required],
+        dateFirstCirculation: [new Date(), Validators.required],
         formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
         contractDuration: ["", Validators.required],
-        newValue: ["", Validators.required],
-        marketValue: ["", Validators.required],
+        newValue: [""],
+        marketValue: [""],
       }),
     });
   }
