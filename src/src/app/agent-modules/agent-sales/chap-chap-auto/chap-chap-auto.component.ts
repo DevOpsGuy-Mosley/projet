@@ -11,6 +11,7 @@ import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import {
   AutoChapChapAssistance,
   AutoChapChapCotationResp,
+  AutoChapChapFormulas,
   AutoSubscriptionSteperForms,
   ChapChapAutoType,
 } from "../models/chap-chap-auto.modules";
@@ -149,6 +150,13 @@ export class ChapChapAutoComponent {
         paymentMethod: ["", Validators.required],
         conditionsTermsAccepted: [false, Validators.required],
         exactInformationAccepted: [false, Validators.required],
+        numberSeats: [0, Validators.required],
+        dateFirstCirculation: [new Date(), Validators.required],
+        formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
+        contractDuration: ["", Validators.required],
+        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
+        newValue: [""],
+        marketValue: [""],
       }),
     });
   }

@@ -22,6 +22,8 @@ export interface AutoChapChapvehicleSpecificationsForm {
   dateFirstCirculation: FormControl<Date | null>;
   toitPanoramique: FormControl<boolean>;
   protectionGPS: FormControl<boolean>;
+  formulas: FormControl<AutoChapChapFormulas>;
+  contractDuration: FormControl<string>;
   autoChapChapType: FormControl<ChapChapAutoType>;
   newValue: FormControl<string>;
   marketValue: FormControl<string>;
