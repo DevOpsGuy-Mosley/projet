@@ -1701,5 +1701,7 @@
   "first_circulation_date_errors_messge": "Date de 1ère mise en circulation est obligatoire !",
   "min_formulas": "Mini",
   "basic_formulas": "Basic",
-  "medium_plus_formulas": "Medium plus"
+  "medium_plus_formulas": "Medium plus",
+  "premiums_and_warranties":"Prime et garanties",
+  "information_be_provided":"Informations à renseigner"
 }

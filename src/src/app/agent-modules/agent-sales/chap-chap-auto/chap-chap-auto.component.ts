@@ -17,6 +17,7 @@ import { Energy } from "&app/agent-modules/models/commonDS";
 import { MatRadioChange, MatRadioModule } from "@angular/material/radio";
 import { CommonModule } from "@angular/common";
 import { SubscriptionFormsComponent } from "./subscription-forms/subscription-forms.component";
+import { AutoChapChapPaymentFormsComponent } from "./auto-chap-chap-payment-forms/auto-chap-chap-payment-forms.component";
 
 @Component({
   selector: "app-chap-chap-auto",
@@ -29,6 +30,7 @@ import { SubscriptionFormsComponent } from "./subscription-forms/subscription-fo
     TranslateModule,
     MatRadioModule,
     SubscriptionFormsComponent,
+    AutoChapChapPaymentFormsComponent,
   ],
   providers: [TranslateService],
   templateUrl: "./chap-chap-auto.component.html",

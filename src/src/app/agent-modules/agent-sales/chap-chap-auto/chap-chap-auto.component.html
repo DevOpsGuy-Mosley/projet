@@ -33,15 +33,16 @@
             subscriptionChapChapForms
           "></app-subscription-forms>
       </mat-step>
-      <!--  <mat-step
+      <mat-step
         id="quote-save-stepper"
         formGroupName="moloMoloQuoteCalculeForms"
-        [stepControl]="quoteMoloMoloForms.get('moloMoloQuoteCalculeForms')!">
+        [stepControl]="subscriptionChapChapForms.get('subscriptionForms')!">
         <h6 class="state-label mb-5">{{ "step" | translate }} 2/2</h6>
-        <app-quote-save-view
-          [quoteMoloMoloForms]="quoteMoloMoloForms"></app-quote-save-view>
+        <app-auto-chap-chap-payment-forms
+          [subscriptionChapChapForms]="
+            subscriptionChapChapForms
+          "></app-auto-chap-chap-payment-forms>
       </mat-step>
-      -->
     </form>
   </mat-horizontal-stepper>
 </div>
