@@ -39,7 +39,7 @@ export class ChapChapAutoComponent {
   chapChapAutoType = ChapChapAutoType;
   selectedType: string;
 
-  isPrivateCar = false;
+  isPrivateCar = true;
 
   constructor(private fb: FormBuilder) {
     this.handlerSubscriptionChapChapForm();
@@ -60,6 +60,7 @@ export class ChapChapAutoComponent {
         dateFirstCirculation: [new Date(), Validators.required],
         formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
         contractDuration: ["", Validators.required],
+        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
         newValue: [""],
         marketValue: [""],
       }),

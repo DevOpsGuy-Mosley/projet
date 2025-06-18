@@ -14,6 +14,7 @@ export interface AutoChapChapSubscriptionForms {
   dateFirstCirculation: FormControl<Date>;
   formulas: FormControl<AutoChapChapFormulas>;
   contractDuration: FormControl<string>;
+  autoChapChapType: FormControl<ChapChapAutoType>;
   newValue: FormControl<string>;
   marketValue: FormControl<string>;
 }

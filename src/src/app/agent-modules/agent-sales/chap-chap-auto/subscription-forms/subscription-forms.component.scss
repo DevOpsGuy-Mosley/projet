@@ -1,12 +1,58 @@
 .subscription-forms {
-  .download-form-group {
-    background-color: #ffffff;
-    padding: 24px;
-    border-radius: 24px;
-  }
-  .form-group-container {
-    background-color: #ffffff;
-    padding: 24px;
-    border-radius: 24px;
+  .subscription-forms-container {
+    .form-group-container {
+      .download-form-group,
+      .form-group-container {
+        background-color: #ffffff;
+        padding: 24px;
+        border-radius: 24px;
+      }
+    }
+    .calculate-result {
+      background-color: #ffffff;
+      padding: 24px;
+      padding-left: 30px;
+      border-radius: 24px;
+      .title {
+        color: #333e48;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+      .amount {
+        color: #003781;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+      .guarantees-included-details {
+        font-family: "AllianzNeo-Light", sans-serif;
+        .liste-container {
+          list-style-type: none;
+          padding-left: 0;
+          .list-content {
+            .mat-icon {
+              color: #00a63e;
+              font-size: 1.5em;
+              position: relative;
+              top: 0.4em;
+              fill: #ffffff !important;
+            }
+            span {
+              color: #000;
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-size: 16px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: 24px; /* 150% */
+            }
+          }
+        }
+      }
+    }
   }
 }

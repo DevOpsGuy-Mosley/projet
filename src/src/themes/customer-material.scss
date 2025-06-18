@@ -1075,3 +1075,32 @@ input::-webkit-inner-spin-button {
     }
   }
 }
+
+.radio-group-container {
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #0075c9 !important;
+  }
+}
+
+.stepper-refronte,
+.redesign {
+  .agent-stepper-container .mat-step-header .mat-step-icon-selected,
+  .agent-stepper-container .mat-step-header .mat-step-icon-state-done,
+  .agent-stepper-container .mat-step-header .mat-step-icon-state-edit {
+    background-color: #0075c9 !important;
+    color: #0075c9 !important;
+    border-radius: 8px !important;
+  }
+}
