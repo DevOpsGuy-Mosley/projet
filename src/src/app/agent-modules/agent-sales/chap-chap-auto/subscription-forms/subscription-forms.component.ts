@@ -52,6 +52,8 @@ export class SubscriptionFormsComponent implements OnChanges {
   scanVehicleRegistrationDoc = "scan_vehicle_registration_document";
   maxiDate = new Date();
 
+  isSubmited = true;
+
   constructor(private uploadFilesService: UploadFilesService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -195,6 +197,12 @@ export class SubscriptionFormsComponent implements OnChanges {
     }
 
     return undefined;
+  }
+
+  getformContainerColClass() {
+    if (!this.isSubmited) {
+      return "col-md-12";
+    } else return "col-md-8";
   }
 
   onCalculate() {

@@ -14,7 +14,10 @@ import {
   Validators,
 } from "@angular/forms";
 import { Energy } from "&app/agent-modules/models/commonDS";
-import { AutoChapChapFormulas } from "../../models/chap-chap-auto.modules";
+import {
+  AutoChapChapFormulas,
+  ChapChapAutoType,
+} from "../../models/chap-chap-auto.modules";
 import { By } from "@angular/platform-browser";
 import {
   TranslateFakeLoader,
@@ -167,6 +170,7 @@ describe("SubscriptionFormsComponent", () => {
         dateFirstCirculation: [new Date(), Validators.required],
         formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
         contractDuration: ["", Validators.required],
+        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
         newValue: ["", Validators.required],
         marketValue: ["", Validators.required],
       }),
@@ -714,6 +718,7 @@ describe("SubscriptionFormsComponent", () => {
       dateFirstCirculation: new Date(),
       formulas: AutoChapChapFormulas.BASIC,
       contractDuration: "12",
+      autoChapChapType: ChapChapAutoType.CAT401,
       newValue: "50000000",
       marketValue: "3000000",
     });
@@ -733,6 +738,7 @@ describe("SubscriptionFormsComponent", () => {
       dateFirstCirculation: new Date("2022-01-01"),
       formulas: AutoChapChapFormulas.BASIC,
       contractDuration: "12",
+      autoChapChapType: ChapChapAutoType.CAT401,
       newValue: "50000000",
       marketValue: "3000000",
     });
@@ -753,7 +759,52 @@ describe("SubscriptionFormsComponent", () => {
       formulas: AutoChapChapFormulas.BASIC,
       contractDuration: "12",
       newValue: "50000000",
+      autoChapChapType: ChapChapAutoType.CAT401,
       marketValue: "3000000",
     });
+  });
+
+  it('should return "col-md-12" when isSubmited is false', () => {
+    component.isSubmited = false;
+    const result = component.getformContainerColClass();
+    expect(result).toBe("col-md-12");
+  });
+
+  it('should return "col-md-8" when isSubmited is true', () => {
+    component.isSubmited = true;
+    const result = component.getformContainerColClass();
+    expect(result).toBe("col-md-8");
+  });
+
+  it("should NOT render the result block when isSubmited is false", () => {
+    component.isSubmited = false;
+    fixture.detectChanges();
+
+    const resultBlock =
+      fixture.nativeElement.querySelector(".calculate-result");
+    expect(resultBlock).toBeNull();
+  });
+
+  it("should render the result block when isSubmited is true", () => {
+    component.isSubmited = true;
+    fixture.detectChanges();
+
+    const resultBlock =
+      fixture.nativeElement.querySelector(".calculate-result");
+    expect(resultBlock).toBeTruthy();
+
+    const title = fixture.nativeElement.querySelector(
+      ".calculate-result .title",
+    );
+    expect(title?.textContent).toContain("Prime et garanties");
+  });
+
+  it("should contain 3 guarantee list items", () => {
+    component.isSubmited = true;
+    fixture.detectChanges();
+
+    const listItems =
+      fixture.nativeElement.querySelectorAll("#auto-list-conten");
+    expect(listItems.length).toBe(3);
   });
 });
