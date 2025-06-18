@@ -807,4 +807,32 @@ describe("SubscriptionFormsComponent", () => {
       fixture.nativeElement.querySelectorAll("#auto-list-conten");
     expect(listItems.length).toBe(3);
   });
+
+  it("should render two buttons", () => {
+    const buttons = fixture.nativeElement.querySelectorAll(".button");
+    expect(buttons.length).toBe(2);
+  });
+  it("should have the correct labels", () => {
+    const buttons = fixture.nativeElement.querySelectorAll(".button");
+    expect(buttons[0].textContent).toContain("Souscrire");
+    expect(buttons[1].textContent).toContain("Modifier");
+  });
+  it("should have matStepperNext and matStepperPrevious directives", () => {
+    const nextButton = fixture.nativeElement.querySelector(
+      "button[matStepperNext]",
+    );
+    const prevButton = fixture.nativeElement.querySelector(
+      "button[matStepperPrevious]",
+    );
+    expect(nextButton).toBeTruthy();
+    expect(prevButton).toBeTruthy();
+  });
+
+  it("should have correct classes and color attributes", () => {
+    const buttons = fixture.nativeElement.querySelectorAll(".button");
+    expect(buttons[0].classList).toContain("next-button");
+    expect(buttons[1].classList).toContain("previs-button");
+    expect(buttons[0].getAttribute("color")).toBe("primary");
+    expect(buttons[1].getAttribute("color")).toBe("primary");
+  });
 });
