@@ -287,7 +287,7 @@
     </div>
     @if (isSubmited) {
       <div id="calculate-result" class="col-md-4 calculate-result">
-        <h5 class="title">Prime et garanties</h5>
+        <h5 class="title">{{ "premiums_and_warranties" | translate }}</h5>
         <p class="amount">10 172 F CFA</p>
 
         <div class="guarantees-included-details">
@@ -315,15 +315,15 @@
             matStepperNext
             id=""
             color="primary"
-            class="next-button col-sm-12 col-md-12 col-lg-12 p-2 button">
-            {{ "Souscrire" | translate }}
+            class="next-button col-sm-12 col-md-12 col-lg-12 p-3 button">
+            {{ "subscribe" | translate }}
           </button>
           <button
             mat-stroked-button
             color="primary"
             matStepperPrevious
-            class="previs-button button col-sm-12 col-md-12 col-lg-12 p-2">
-            {{ "Modifier" | translate }}
+            class="previs-button button col-sm-12 col-md-12 col-lg-12 p-3">
+            {{ "modify" | translate }}
           </button>
         </div>
       </div>

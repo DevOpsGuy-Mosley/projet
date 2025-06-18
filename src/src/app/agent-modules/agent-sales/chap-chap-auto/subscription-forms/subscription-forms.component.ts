@@ -23,6 +23,7 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { newValueValidator } from "&app/@core/utils/forms-validations/quote-new-value";
 import { venalValueValidator } from "&app/@core/utils/forms-validations/quote-venal-value-validator";
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
+import { MatStepperModule } from "@angular/material/stepper";
 
 @Component({
   selector: "app-subscription-forms",
@@ -39,6 +40,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separa
     MatChipsModule,
     MatOptionModule,
     MatSelectModule,
+    MatStepperModule,
     MatDatepickerModule,
     ThousandsSeparatorModule,
   ],
@@ -52,7 +54,7 @@ export class SubscriptionFormsComponent implements OnChanges {
   scanVehicleRegistrationDoc = "scan_vehicle_registration_document";
   maxiDate = new Date();
 
-  isSubmited = true;
+  isSubmited = false;
 
   constructor(private uploadFilesService: UploadFilesService) {}
 

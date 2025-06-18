@@ -46,6 +46,8 @@ import {
 import { mockMatDatepickerInput } from "&app/@shares/mocks";
 import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
+import { MatStepperModule } from "@angular/material/stepper";
+import { CdkStepper } from "@angular/cdk/stepper";
 
 interface ErrorTestCase {
   controlPath: string;
@@ -131,6 +133,7 @@ describe("SubscriptionFormsComponent", () => {
         MatIconModule,
         MatRadioModule,
         MatChipsModule,
+        MatStepperModule,
         MatDatepickerModule,
         MatNativeDateModule,
         ThousandsSeparatorModule,
@@ -148,6 +151,7 @@ describe("SubscriptionFormsComponent", () => {
         { provide: MatDatepickerInput, useValue: mockMatDatepickerInput },
         { provide: UploadFilesService, useValue: uploadFilesServiceSpy },
         { provide: DateAdapter, useClass: CustomDateAdapter },
+        { provide: CdkStepper, useValue: {} },
         { provide: CurrencyPipe, useValue: currencyPipeSpy },
       ],
       schemas: [NO_ERRORS_SCHEMA],

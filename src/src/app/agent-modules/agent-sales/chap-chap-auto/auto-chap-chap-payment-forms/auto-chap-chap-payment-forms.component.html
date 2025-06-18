@@ -1,0 +1,45 @@
+<div class="auto-chap-chap-payment-forms">
+  <h5 id="title" class="title">{{ "information_be_provided" | translate }}</h5>
+  <form class="form-group-container" [formGroup]="subscriptionChapChapForms">
+    <div class="row m-0 flex-fill mt-4">
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2">{{
+          "N° d'immatriculation" | translate
+        }}</mat-label>
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="subscriptionForms">
+          <input
+            matInput
+            placeholder="Ex:1 000 000"
+            formControlName="marketValue" />
+          <!-- <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="marktvalFormControlErrors">
+            {{ marktvalFormControlErrors | translate }}
+          </mat-error> -->
+        </mat-form-field>
+      </div>
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2">{{ "Marque" | translate }}</mat-label>
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="subscriptionForms">
+          <input
+            matInput
+            placeholder="Ex:1 000 000"
+            formControlName="marketValue" />
+          <!-- <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="marktvalFormControlErrors">
+            {{ marktvalFormControlErrors | translate }}
+          </mat-error> -->
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</div>
