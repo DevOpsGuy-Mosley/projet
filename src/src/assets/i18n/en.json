@@ -1706,5 +1706,7 @@
   "first_circulation_date_errors_messge": "Date of 1st registration is required !",
   "min_formulas": "Mini",
   "basic_formulas": "Basic",
-  "medium_plus_formulas": "Medium plus"
+  "medium_plus_formulas": "Medium plus",
+  "premiums_and_warranties":"Premiums and warranties",
+  "information_be_provided":"Information to be provided"
 }
