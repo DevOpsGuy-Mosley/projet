@@ -1,6 +1,6 @@
-<div class="chap-chap-auto mt-4">
+<div class="chap-chap-auto mt-4 redesign">
   <mat-horizontal-stepper
-    class="mat-horizontal-stepper agent-stepper-container"
+    class="mat-horizontal-stepper stepper-refronte agent-stepper-container"
     id="horizontal-stepper"
     #stepper>
     <form class="form" id="regForm" [formGroup]="subscriptionChapChapForms">
@@ -10,9 +10,11 @@
         id="form-stepper"
         [stepControl]="subscriptionChapChapForms.get('subscriptionForms')!">
         <h6 class="state-label mb-5">{{ "step" | translate }} 1/2</h6>
-        <div class="d-flex justify-content-start auto-type-selected">
+        <div
+          class="d-flex justify-content-start auto-type-selected radio-group-container">
           <mat-radio-group
             aria-label="Select an option"
+            formControlName="autoChapChapType"
             (change)="handlerAutoTypeSelected($event)">
             <mat-radio-button [value]="chapChapAutoType.CAT401">{{
               "auto_chap_chap_401_label" | translate
