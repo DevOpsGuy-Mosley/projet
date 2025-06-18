@@ -36,9 +36,21 @@ export interface MoloMoloQuoteData {
   option: MoloMoloOption;
   periodicity: PeriodicityLife;
   contractTime: number;
+  moCommission: MoCommission;
   garanties: string;
   finCarence: string;
   evolutionContrat: EvolutionContrat[];
+}
+
+export interface MoCommission {
+  canal: string;
+  numeroPayment: string;
+  codeAgent: string;
+  isChapChapPayment: true;
+  isPayable: true;
+  nomAgent: string;
+  taux: string;
+  comPayer: number;
 }
 
 export interface EvolutionContrat {
