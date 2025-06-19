@@ -9,38 +9,61 @@ import {
 } from "&app/@shares/constants/molo-molo";
 import {
   BeneficiaryFormGroup,
+  Gender,
   MoloMoloInsuredFormsData,
+  MoloMoloQuoteData,
   PaymentMethod,
+  RelationshipCode,
   SommaryFormsData,
   SubscriptionMoloMoloForms,
 } from "&app/agent-modules/models/molo-molo.module";
+import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
 import { DatePipe } from "@angular/common";
-import { Component, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
+import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: "app-subscription-molo-molo",
   templateUrl: "./subscription-molo-molo.component.html",
   styleUrl: "./subscription-molo-molo.component.scss",
 })
-export class SubscriptionMoloMoloComponent {
+export class SubscriptionMoloMoloComponent implements OnInit {
   @ViewChild("stepper") myStepper: MatStepper;
   selectedIndex = 0;
   isEmailExit = false;
 
   subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
   isOtherToSpecify = false;
+  quoteId: string;
+
+  viewQuotesQuoteData: MoloMoloQuoteData;
+
   constructor(
     private fb: FormBuilder,
     private translationService: TranslationService,
     private datepipe: DatePipe,
-    // private datePipeTransformService: DatePipeTransformService,
+    private moloMoloService: MoloMoloService,
+    private route: ActivatedRoute,
   ) {
     this.handlesubscriptionSteperFormsForms();
     this.translationService.handleTranslation();
   }
 
+  ngOnInit(): void {
+    this.quoteId = this.route.snapshot.paramMap.get("quoteId") ?? "";
+    this.getViewQuote();
+  }
+
+  getViewQuote() {
+    const data = {
+      quoteid: this.quoteId,
+    };
+    this.moloMoloService.postViewQuotesQuote(data).subscribe((response) => {
+      this.viewQuotesQuoteData = response as MoloMoloQuoteData;
+    });
+  }
   handleEmailExitFormGoToNext(value: boolean) {
     this.isEmailExit = value;
     if (value) {
@@ -149,7 +172,9 @@ export class SubscriptionMoloMoloComponent {
       idCardTypeBeneficiary: [""],
       idNumberBeneficiary: [""],
       phoneBeneficiary: [""],
-      relationship: [""],
+      email: [""],
+      gender: [Gender.DEFAULT],
+      relationship: [RelationshipCode.Default],
       percentage: [0],
       uploadIdDocumentBeneficiary: [FILES],
     });
@@ -235,7 +260,7 @@ export class SubscriptionMoloMoloComponent {
             Validators.maxLength(10),
           ],
         ],
-        paymentMethod: [PaymentMethod.UNKNOWN, Validators.required],
+        paymentMethod: [PaymentMethod.UNKNOWN],
       }),
     });
   }

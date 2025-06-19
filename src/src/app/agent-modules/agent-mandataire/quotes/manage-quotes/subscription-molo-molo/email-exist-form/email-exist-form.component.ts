@@ -56,13 +56,15 @@ export class EmailExistFormComponent {
 
   checkCustomerEmailValidators(email: string): void {
     this.customerServiceService.uniqueCustomerEmailValidators(email).subscribe({
-      next: (res) => {
-        this.uniqueEmailRes = res;
-        this.handleEmailExitFormGoToNext.emit(true);
-        this.patchInsuredForm(res.data);
-      },
-      error: () => {
-        this.handleEmailExitFormGoToNext.emit(false);
+      next: (res: any) => {
+        console.log("res ==>>", res);
+        if (res.status) {
+          this.uniqueEmailRes = res.data;
+          this.patchInsuredForm(res.data);
+          this.handleEmailExitFormGoToNext.emit(true);
+        } else {
+          this.handleEmailExitFormGoToNext.emit(true);
+        }
       },
     });
   }

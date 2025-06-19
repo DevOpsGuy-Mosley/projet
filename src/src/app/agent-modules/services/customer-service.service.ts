@@ -166,11 +166,26 @@ export class CustomerServiceService {
     return this.leaddob;
   }
 
+  // uniqueCustomerEmailValidators(email: string) {
+  //   const option = new HttpParams().set("email", email);
+  //   return this.apiService
+  //     ._get<UniqueEmailRes>(`${this.customerEndpoint}/IsCustomerExist`, option)
+  //     .pipe(map((response) => response));
+  // }
+
   uniqueCustomerEmailValidators(email: string) {
     const option = new HttpParams().set("email", email);
     return this.apiService
       ._get<UniqueEmailRes>(`${this.customerEndpoint}/IsCustomerExist`, option)
-      .pipe(map((response) => response));
+      .pipe(
+        map((response) => response),
+        catchError((error) => {
+          // Handle the error (log, transform, or return a default value)
+          console.error("Email validation error:", error);
+          // You can return a default response or a specific error object
+          return of({ exists: false, error: true });
+        }),
+      );
   }
 
   get isLeadSelected() {

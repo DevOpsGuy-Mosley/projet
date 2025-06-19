@@ -1,5 +1,5 @@
 import { FormArray, FormControl, FormGroup } from "@angular/forms";
-import { Files } from "./subscriptionDS";
+import { BuypolicyDocuments, Files } from "./subscriptionDS";
 
 export interface QuotesMoloMoloCalcQuoteDTO {
   deathBenefit: string;
@@ -18,6 +18,9 @@ export interface QuotesSaveQuoteDTO {
   planCode: number;
   quoteData: MoloMoloQuoteData;
 }
+export interface ViewsQuotesDTO {
+  quoteid: string;
+}
 
 export interface QuotesSaveQuoteResponse {
   quoteID: number;
@@ -25,6 +28,7 @@ export interface QuotesSaveQuoteResponse {
 }
 
 export interface MoloMoloQuoteData {
+  quoteID: number;
   cumulCotisationsBrutes: number;
   cumulEpargneGarantie: number;
   effectiveDate: string;
@@ -40,6 +44,10 @@ export interface MoloMoloQuoteData {
   garanties: string;
   finCarence: string;
   evolutionContrat: EvolutionContrat[];
+}
+
+export interface QuotesQuoteData {
+  saveQuoteReqObj: MoloMoloQuoteData;
 }
 
 export interface MoCommission {
@@ -86,6 +94,7 @@ export enum PERIODICITY_MOLO_MOLO {
   QUARTERLY = "QUARTERLY",
   BIANNUAL = "BIANNUAL",
   YEARLY = "YEARLY",
+  DEFAULT = "",
 }
 
 export enum OPTION_MOLO_MOLO {
@@ -93,6 +102,11 @@ export enum OPTION_MOLO_MOLO {
   Medium = "Medium",
   VIP = "VIP",
   VVIP = "VVIP",
+  DEFAULT = "",
+}
+export enum BeneficiaireType {
+  LEGAL = "LEGAL",
+  AUTRES = "AUTRES",
 }
 
 export enum MoloMoloInsuredType {
@@ -181,7 +195,9 @@ export interface BeneficiaryFormsContent {
   idCardTypeBeneficiary: FormControl<string>;
   idNumberBeneficiary: FormControl<string>;
   phoneBeneficiary: FormControl<string>;
-  relationship: FormControl<string>;
+  email: FormControl<string>;
+  gender: FormControl<Gender>;
+  relationship: FormControl<RelationshipCode>;
   uploadIdDocumentBeneficiary: FormControl<Files>;
 }
 
@@ -190,6 +206,12 @@ export interface MoloPaymentForms {
   totalAmountPayable: FormControl<number>;
   paymentPhoneNumber: FormControl<string>;
   paymentMethod: FormControl<PaymentMethod>;
+}
+export interface MoloPaymentFormsData {
+  cumulativeContributionsAmount: number;
+  totalAmountPayable: number;
+  paymentPhoneNumber: string;
+  paymentMethod: PaymentMethod;
 }
 
 export interface SommaryForms
@@ -235,7 +257,9 @@ export interface BeneficiaryFormsContentData {
   idNumberBeneficiary: string;
   phoneBeneficiary: string;
   percentage: number;
-  relationship: string;
+  email: string;
+  gender: Gender;
+  relationship: RelationshipCode;
   uploadIdDocumentBeneficiary: Files;
 }
 
@@ -246,6 +270,52 @@ export interface SommaryFormsData
   sign: string;
 }
 
+export interface SubscriptionPaymentData {
+  paymentID: string;
+  amount: number;
+  date: string;
+  channelCode: string;
+  status: string;
+}
+
+export interface SubscriptionBeneficiaryData {
+  gender: Gender;
+  firstname: string;
+  lastname: string;
+  birthdate: string;
+  relationshipCode: RelationshipCode;
+  percentageOfDistribution: number;
+  phone: string;
+  email: string;
+  lienFiliation: string;
+  tauxCapital: string;
+}
+
+export interface SubscriptionData {
+  subscriptionType: string;
+  representativeAgentCode: string;
+  option: MoloMoloOptionKey;
+  periodicite: PeriodicityLifeKey;
+  dateEffet: string;
+  contributionAmount: number;
+  insuredFirstName: string;
+  insuredLastName: string;
+  insuredPhone: string;
+  typeBeneficiaire: BeneficiaireType;
+  sign: string;
+  beneficiaries: SubscriptionBeneficiaryData[];
+  payment: SubscriptionPaymentData;
+  insured: MoloMoloInsuredFormsData;
+}
+
+export interface MoloMoloSaveBeforePaymentDto {
+  ProductCode: number;
+  quoteID: string;
+  buypolicyDocuments: BuypolicyDocuments;
+  saveQuoteReqObj: MoloMoloQuoteData;
+  inputMoloMoloSubscription: SubscriptionData;
+}
+
 export enum PaymentMethod {
   ORANGE = "ORANGE",
   MTN = "MTN",
@@ -253,4 +323,32 @@ export enum PaymentMethod {
   MOOV = "MOOV",
   BANCK = "BANCK",
   UNKNOWN = "",
+}
+export enum RelationshipCode {
+  Mother = "R001",
+  Father = "R002",
+  Sister = "R003",
+  Brother = "R004",
+  Aunt = "R005",
+  Uncle = "R006",
+  FemaleCousin = "R007",
+  Cousin = "R008",
+  Grandmother = "R009",
+  Grandfather = "R010",
+  Wife = "R011",
+  Husband = "R012",
+  Daughter = "R013",
+  Son = "R014",
+  Niece = "R015",
+  Nephew = "R016",
+  Granddaughter = "R017",
+  Grandson = "R018",
+  Other = "R019",
+  Default = "",
+}
+
+export enum Gender {
+  MALE = "MALE",
+  FEMALE = "FEMALE",
+  DEFAULT = "",
 }

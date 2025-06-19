@@ -1,8 +1,11 @@
 import { uploadFileByAsync } from "&app/@core/utils/upload-file";
 import { FILES } from "&app/@shares/constants";
+import { RELATIONS_SHIP_CODE } from "&app/@shares/constants/molo-molo";
 import {
   BeneficiaryFormsContent,
   BeneficiaryFormsContentData,
+  Gender,
+  RelationshipCode,
 } from "&app/agent-modules/models/molo-molo.module";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { CommonModule, DatePipe } from "@angular/common";
@@ -72,6 +75,7 @@ export class BeneficiaryFormsContentComponent implements OnChanges {
 
   beneficiaryForms: FormGroup<BeneficiaryFormsContent>;
   uploadIdDocumentName = "uploadIdDocument";
+  relationsShipCode = RELATIONS_SHIP_CODE;
 
   constructor(
     private fb: FormBuilder,
@@ -200,6 +204,26 @@ export class BeneficiaryFormsContentComponent implements OnChanges {
     return undefined;
   }
 
+  get emailErrors() {
+    const field = this.beneficiaryForms?.get("email");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "email_required";
+      }
+    }
+    return undefined;
+  }
+  get genderControlErrors() {
+    const field = this.beneficiaryForms?.get("gender");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      }
+    }
+    return undefined;
+  }
   async handleUploadIdDocument(event: Event) {
     try {
       const tempfiles: Files = await uploadFileByAsync(event);
@@ -223,7 +247,8 @@ export class BeneficiaryFormsContentComponent implements OnChanges {
       idCardTypeBeneficiary: beneficiaryFormsData?.idCardTypeBeneficiary ?? "",
       idNumberBeneficiary: beneficiaryFormsData?.idNumberBeneficiary ?? "",
       phoneBeneficiary: beneficiaryFormsData?.phoneBeneficiary ?? "",
-      relationship: beneficiaryFormsData?.relationship ?? "",
+      relationship:
+        beneficiaryFormsData?.relationship ?? RelationshipCode.Default,
       percentage: beneficiaryFormsData?.percentage ?? 0,
       uploadIdDocumentBeneficiary:
         beneficiaryFormsData?.uploadIdDocumentBeneficiary ?? FILES,
@@ -273,7 +298,7 @@ export class BeneficiaryFormsContentComponent implements OnChanges {
       idCardTypeBeneficiary: "",
       idNumberBeneficiary: "",
       phoneBeneficiary: "",
-      relationship: "",
+      relationship: RelationshipCode.Default,
       uploadIdDocumentBeneficiary: undefined,
       percentage: 0,
     });
@@ -287,7 +312,9 @@ export class BeneficiaryFormsContentComponent implements OnChanges {
       idCardTypeBeneficiary: ["", Validators.required],
       idNumberBeneficiary: ["", Validators.required],
       phoneBeneficiary: ["", Validators.required],
-      relationship: ["", Validators.required],
+      email: ["", Validators.required],
+      gender: [Gender.DEFAULT, Validators.required],
+      relationship: [RelationshipCode.Default, Validators.required],
       percentage: [
         0,
         [Validators.required, Validators.min(0), Validators.max(100)],

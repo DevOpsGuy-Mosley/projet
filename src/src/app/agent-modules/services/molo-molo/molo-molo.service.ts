@@ -6,7 +6,10 @@ import {
   QuotesSaveQuoteDTO,
   QuotesSaveQuoteResponse,
   MoloMoloQuoteData,
+  ViewsQuotesDTO,
+  QuotesQuoteData,
 } from "&app/agent-modules/models/molo-molo.module";
+import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, catchError, map, Observable } from "rxjs";
 
@@ -46,6 +49,31 @@ export class MoloMoloService {
       >(`${this.quoteEndpoint}/molo-molo/save-quote`, values)
       .pipe(
         map((responses: QuotesSaveQuoteResponse) => responses),
+        catchError((error) => error),
+      );
+  }
+
+  postMoloMoloSaveBeforePayment(values: { data: string }) {
+    return this.apiService
+      ._post<
+        { data: string },
+        unknown
+      >(`${this.subscriptionEndpoint}/SaveBeforePaymentLifeMoloMolo`, values)
+      .pipe(
+        map((responses) => responses),
+        catchError((error) => error),
+      );
+  }
+
+  postViewQuotesQuote(values: ViewsQuotesDTO) {
+    const option = new HttpParams().set("quoteid", values.quoteid);
+    return this.apiService
+      ._get<QuotesQuoteData>(
+        `${this.quoteEndpoint}/molo-molo/view-quote`,
+        option,
+      )
+      .pipe(
+        map((responses) => responses.saveQuoteReqObj),
         catchError((error) => error),
       );
   }

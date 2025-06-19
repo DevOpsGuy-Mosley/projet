@@ -10,27 +10,52 @@
         </div>
 
         <div class="label-value d-flex align-items-center">
-          {{ this.formateNumbeService.handleFormateCurrentNumber(25000) }}
+          {{
+            this.formateNumbeService.handleFormateCurrentNumber(
+              quotesQuoteData?.cumulCotisationsBrutes
+            )
+          }}
         </div>
       </div>
 
       <div class="card-body d-flex">
         <div class="flex-grow-1 first-content-left">
-          <h6 class="label">{{ "Frais d'adhésion" | translate }}</h6>
+          <h6 class="label">{{ "gross_capital_guarantee" | translate }}</h6>
         </div>
 
         <div class="label-value">
-          {{ this.formateNumbeService.handleFormateCurrentNumber(2500) }}
+          {{
+            this.formateNumbeService.handleFormateCurrentNumber(
+              quotesQuoteData?.cumulEpargneGarantie
+            )
+          }}
         </div>
       </div>
 
       <div class="card-body d-flex">
         <div class="flex-grow-1 first-content-left">
-          <h6 class="label">{{ "Frais opérateur" | translate }}</h6>
+          <h6 class="label">{{ "Periodic_premium" | translate }}</h6>
         </div>
 
         <div class="label-value">
-          {{ this.formateNumbeService.handleFormateCurrentNumber(500) }}
+          {{
+            this.formateNumbeService.handleFormateCurrentNumber(
+              quotesQuoteData?.deathPremium
+            )
+          }}
+        </div>
+      </div>
+      <div class="card-body d-flex">
+        <div class="flex-grow-1 first-content-left">
+          <h6 class="label">{{ "death_premium" | translate }}</h6>
+        </div>
+
+        <div class="label-value">
+          {{
+            this.formateNumbeService.handleFormateCurrentNumber(
+              quotesQuoteData?.primeDeces
+            )
+          }}
         </div>
       </div>
       <hr />
@@ -42,7 +67,11 @@
         </div>
 
         <div class="amount-value">
-          {{ this.formateNumbeService.handleFormateCurrentNumber(2800) }}
+          {{
+            this.formateNumbeService.handleFormateCurrentNumber(
+              quotesQuoteData?.deathPremium
+            )
+          }}
         </div>
       </div>
       <div

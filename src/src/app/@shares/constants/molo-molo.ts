@@ -1,4 +1,7 @@
-import { MoloMoloQuoteCalculePlan } from "&app/agent-modules/models/molo-molo.module";
+import {
+  MoloMoloQuoteCalculePlan,
+  RelationshipCode,
+} from "&app/agent-modules/models/molo-molo.module";
 
 export const QUOTATION_AMOUNTS = [
   { label: "750 F CFA", value: 750 },
@@ -231,3 +234,25 @@ export const QUOTES_MOLO_MOLO_CALCULATE = {
     },
   ],
 };
+
+export const RELATIONS_SHIP_CODE = [
+  { value: RelationshipCode.Mother, label: "Mother" },
+  { value: RelationshipCode.Father, label: "Father" },
+  { value: RelationshipCode.Sister, label: "Sister" },
+  { value: RelationshipCode.Brother, label: "Brother" },
+  { value: RelationshipCode.Aunt, label: "Aunt" },
+  { value: RelationshipCode.Uncle, label: "Uncle" },
+  { value: RelationshipCode.FemaleCousin, label: "Female Cousin" },
+  { value: RelationshipCode.Cousin, label: "Cousin" },
+  { value: RelationshipCode.Grandmother, label: "Grandmother" },
+  { value: RelationshipCode.Grandfather, label: "Grandfather" },
+  { value: RelationshipCode.Wife, label: "Wife" },
+  { value: RelationshipCode.Husband, label: "Husband" },
+  { value: RelationshipCode.Daughter, label: "Daughter" },
+  { value: RelationshipCode.Son, label: "Son" },
+  { value: RelationshipCode.Niece, label: "Niece" },
+  { value: RelationshipCode.Nephew, label: "Nephew" },
+  { value: RelationshipCode.Granddaughter, label: "Granddaughter" },
+  { value: RelationshipCode.Grandson, label: "Grandson" },
+  { value: RelationshipCode.Other, label: "Other" },
+];

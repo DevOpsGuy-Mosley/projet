@@ -63,6 +63,47 @@
         </mat-error>
       </mat-form-field>
     </div>
+
+    <div
+      class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "gender" | translate }} <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field class="mat-form-field" appearance="outline">
+        <mat-select
+          class="list_style"
+          matNativeControl
+          formControlName="gender"
+          required>
+          <mat-option class="list_style" value="FEMALE">
+            {{ "female" | translate }}
+          </mat-option>
+          <mat-option class="list_style" value="MALE"
+            >{{ "male" | translate }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="genderControlErrors">
+          {{ genderControlErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div
+      class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+      <mat-label class="label"
+        >{{ "mail" | translate }} <span class="no-star">*</span></mat-label
+      >
+      <mat-form-field appearance="outline" class="mat-form-field">
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="email"
+          required />
+        <mat-error id="email-errors" *ngIf="emailErrors">
+          {{ emailErrors | translate }}
+        </mat-error>
+      </mat-form-field>
+    </div>
     <div
       class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
       <mat-label class="label"
@@ -164,6 +205,18 @@
         <span class="no-star">*</span></mat-label
       >
       <mat-form-field class="mat-form-field" appearance="outline">
+        <mat-select
+          class="list_style"
+          matNativeControl
+          formControlName="relationship"
+          placeholder="{{ 'select_id_card_type' | translate }}"
+          required>
+          @for (relation of relationsShipCode; track $index) {
+            <mat-option class="list_style" value="{{ relation.value }}">
+              {{ relation.label | translate }}
+            </mat-option>
+          }
+        </mat-select>
         <input
           matInput
           placeholder="type here"
