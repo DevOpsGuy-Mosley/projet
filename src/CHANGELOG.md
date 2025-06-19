@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.60.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.59.10...v1.60.0) (2025-06-19)
+
+
+### Features
+
+* **molo-molo-quote:** added projecting contribution values table scrollable ([bc5694d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/bc5694d6dddd60cb9c660f1c3b9a6c2a2e210ed0))
+* **molo-molo:** calcule quote response updated ([d65b6fb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d65b6fb66840bf4e6419fa91183dc5c06621e8cd))
+* **testing:** molo-molo subscription beneficary form testing ([7154a78](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7154a78cc37e4249acb2adae377adc52dbd92140))
+* **testing:** molo-molo subscription beneficary form testing ([a840c58](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/a840c58493c1ff951dc980bb625d34518935ecb3))
+* **testing:** molo-molo subscription beneficary form testing ([b5b0f28](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b5b0f285107cf3615d06f28e45fae872a75b81b1))
+* **test:** molo-molo quote testing ([e1b786b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/e1b786bb65c368ba1498a72b51225f6ecd7fbb47))
+
 ### [1.59.10](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.59.9...v1.59.10) (2025-06-12)
 
 ### [1.59.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.59.8...v1.59.9) (2025-06-11)
