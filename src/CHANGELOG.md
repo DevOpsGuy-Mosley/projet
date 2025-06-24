@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.61.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.60.1...v1.61.0) (2025-06-24)
+
+
+### Features
+
+* **molo_molo:** subscription molo molo payment ([c5a844c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c5a844c91572d5168f8804451508cc9f489e8cc6))
+* **molo-molo:** integration api subscription ([4e60614](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4e60614376dcbcd948f14cdb831e3e8eedc4fffa))
+
 ### [1.60.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.60.0...v1.60.1) (2025-06-19)
 
 ## [1.60.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.59.10...v1.60.0) (2025-06-19)
