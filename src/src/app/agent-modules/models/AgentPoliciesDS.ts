@@ -51,6 +51,7 @@ export interface CustomerDetails {
 }
 
 export interface Customer {
+  customerID?: string;
   accountNumber: number;
   address: string;
   birthdate: string;

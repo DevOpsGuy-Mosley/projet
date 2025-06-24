@@ -1,8 +1,11 @@
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import {
   BeneficiaireType,
+  BeneficiaryFormsContentData,
+  BeneficiaryFormsData,
+  MoloMoloOption,
   MoloMoloQuoteData,
-  PaymentMethod,
+  MoloPaymentFormsData,
   SubscriptionBeneficiaryData,
   SubscriptionData,
   SubscriptionMoloMoloForms,
@@ -35,9 +38,13 @@ import { PaymentContext } from "&app/@core/utils/payment-context";
 import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
 import { EncryptionService } from "&app/@core/services/encryption/encryption.service";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MoloMoloPaymentStrategyService } from "&app/agent-modules/services/molo-molo-payment-strategy/molo-molo-payment-strategy.service";
 import { QuoteBuyServiceService } from "&app/agent-modules/services/quote-buy-service.service";
+import {
+  ProductName,
+  SUBSCRIPTION_PRODUCT_TYPE,
+} from "&app/agent-modules/models";
+import { MatDialog } from "@angular/material/dialog";
 
 @Component({
   selector: "app-molo-molo-payment-forms",
@@ -62,29 +69,31 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
   @Input() viewQuotesQuoteData: MoloMoloQuoteData;
   quotesQuoteData: MoloMoloQuoteData;
   subscriptionBeneficiaryDataDocument: Files[] = [];
-  isValideNumber: any;
-  phoneNumber: any;
+  isValideNumber: boolean;
+  isMethodeSelected: boolean;
   isRetrocommissionNumberValid: any;
   agentProfile: UserModule;
   isOrangeSelected = false;
   isMtnSelected = false;
   isWaveSelected = false;
   isMoovSelected = false;
+  isValidPhoneNumber = false;
 
   buypolicyDocuments: BuypolicyDocuments;
+  paymentData: PaymentMethodeResponse;
 
   constructor(
     public formateNumbeService: FormateNumbeService,
     private userService: UserService,
     private paymentContext: PaymentContext<any>,
     private moloMoloService: MoloMoloService,
-    private _dialogService: DialogService,
+    private dialog: MatDialog,
     private encryptionService: EncryptionService,
     private basicLoaderService: BasicLoaderService,
     private quoteBuyServiceService: QuoteBuyServiceService,
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getAgentProfile();
   }
 
@@ -94,11 +103,15 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     this.quotesQuoteData = viewQuotesQuoteDataCurrentValue;
   }
 
-  onSelectedMobilePaiementMethod(value: string) {
-    this.isOrangeSelected = value === PaymentMethod.ORANGE;
-    this.isMtnSelected = value === PaymentMethod.MTN;
-    this.isWaveSelected = value === PaymentMethod.WAVE;
-    this.isMoovSelected = value === PaymentMethod.MOOV;
+  paymentmethodeSelected(methodSelected: PaymentMethodeResponse) {
+    this.paymentData = methodSelected;
+    this.isValideNumber = methodSelected.isValidPhoneNumber;
+    const { isOrange, isWave, isMoov, isMtn } = methodSelected;
+    this.isOrangeSelected = isOrange;
+    this.isMtnSelected = isMtn;
+    this.isWaveSelected = isWave;
+    this.isMoovSelected = isMoov;
+    this.isMethodeSelected = true;
   }
 
   getAgentProfile() {
@@ -122,18 +135,46 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     return undefined;
   }
 
-  paymentmethodeSelected(methodSelected: PaymentMethodeResponse) {
-    console.log("methodSelected", methodSelected);
+  quotationOptions(value: string) {
+    const periodicityMap: Record<string, string> = {
+      ["0"]: "Standard",
+      ["1"]: "Medium",
+      ["2"]: "VIP",
+      ["3"]: "VVIP",
+    };
+
+    return periodicityMap[value] || "";
   }
 
-  onSubmit() {
+  formatPeriodicity(value: string): string {
+    const periodicityMap: Record<string, string> = {
+      ["0"]: "WEEKLY",
+      ["1"]: "MONTHLY",
+      ["2"]: "QUARTERLY",
+      ["3"]: "SEMI_ANNUAL",
+      ["4"]: "ANNUAL",
+    };
+
+    return periodicityMap[value] || "";
+  }
+
+  async onSubmit() {
     const formData = this.subscriptionMoloMoloForms.value;
-    const paymentData = this.buildPaymentData(formData.moloPaymentForms);
-    const beneficiaryData = this.mapBeneficiaries(formData.beneficiaryForms);
+    const paymentForms: MoloPaymentFormsData = {
+      cumulativeContributionsAmount:
+        formData.moloPaymentForms.cumulativeContributionsAmount,
+      totalAmountPayable: formData.moloPaymentForms.totalAmountPayable,
+      paymentPhoneNumber: formData.moloPaymentForms.paymentPhoneNumber,
+      paymentMethod: formData.moloPaymentForms.paymentMethod,
+    };
+    const paymentData = this.buildPaymentData(paymentForms);
+    const beneficiaryData = this.mapBeneficiaries(
+      formData.beneficiaryForms as BeneficiaryFormsData,
+    );
 
     this.buypolicyDocuments = this.buildPolicyDocuments(
       formData.moloMoloInsuredForms.uploadIdDocument,
-      formData.beneficiaryForms,
+      formData.beneficiaryForms as BeneficiaryFormsData,
       formData.sommaryForms.sign,
     );
 
@@ -142,6 +183,14 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
       beneficiaryData,
       paymentData,
     );
+
+    this.viewQuotesQuoteData.option = this.quotationOptions(
+      this.viewQuotesQuoteData?.option as unknown as string,
+    ) as unknown as MoloMoloOption;
+
+    this.viewQuotesQuoteData.periodicity = this.formatPeriodicity(
+      String(this.viewQuotesQuoteData.periodicity),
+    ) as any;
 
     const subscriptionData =
       MoloMoloPaymentDataFormBuilderService.Builder.setProductCode(12)
@@ -153,33 +202,59 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
         )
         .build();
 
-    console.log("subscriptionData==>>", subscriptionData);
+    this.quoteBuyServiceService.sycapayPaymentValueFrmForms =
+      this.formatToPaymentData();
 
     this.paymentContext.setPaymentStrategy(
       new MoloMoloPaymentStrategyService(
         this.quoteBuyServiceService,
         this.moloMoloService,
-        this._dialogService,
+        this.dialog,
         this.encryptionService,
         this.basicLoaderService,
       ),
     );
-
     this.paymentContext.processPayment(subscriptionData);
   }
 
-  private buildPaymentData(paymentFormData: any) {
+  formatToPaymentData() {
+    const { moloPaymentForms, moloMoloInsuredForms, emailExistForm } =
+      this.subscriptionMoloMoloForms.value;
+
+    return {
+      totamt: moloPaymentForms.totalAmountPayable.toString().replace(/\s/g, ""),
+      montant: Number(
+        moloPaymentForms.totalAmountPayable.toString().replace(/\s/g, ""),
+      ),
+      telephone: moloPaymentForms.paymentPhoneNumber,
+      productname: ProductName.MOLO_MOLO,
+      customerID: Number(moloMoloInsuredForms.customerID),
+      emailpayeur: emailExistForm.email,
+      firstname: moloMoloInsuredForms.firstname,
+      lastname: moloMoloInsuredForms.lastname,
+      paymentMethodType: 0,
+      operatorfee: 0,
+      membershipFee: Number(this.viewQuotesQuoteData.fraisDadhesion),
+      quoteId: this.viewQuotesQuoteData.quoteID.toString(),
+      productType: SUBSCRIPTION_PRODUCT_TYPE.MOLO_MOLO,
+      comPayer: this.viewQuotesQuoteData.moCommission.comPayer,
+      numeroCotation: this.viewQuotesQuoteData.cotationNo ?? "",
+      paymentData: this.paymentData,
+    };
+  }
+
+  private buildPaymentData(paymentFormData: MoloPaymentFormsData) {
     return {
       paymentID: "",
       amount: paymentFormData.totalAmountPayable,
-      date: "2025-05-31",
+      date: this.getCurrentDate(),
       channelCode: "MP001",
       status: "SUCCESS",
     };
   }
 
   private mapBeneficiaries(
-    beneficiaryForms: any,
+    beneficiaryForms: BeneficiaryFormsData,
   ): SubscriptionBeneficiaryData[] {
     return beneficiaryForms.beneficiaries.map((data: any) => ({
       gender: data.gender,
@@ -195,15 +270,24 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     }));
   }
 
-  private extractBeneficiaryDocuments(beneficiaryForms: any): any[] {
+  getCurrentDate() {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, "0"); // Pads day to 2 digits
+    const month = String(now.getMonth() + 1).padStart(2, "0"); // Pads month to 2 digits
+    const year = now.getFullYear();
+    const currenDate = `${year}-${month}-${day}`;
+    return currenDate;
+  }
+
+  private extractBeneficiaryDocuments(beneficiaryForms: BeneficiaryFormsData) {
     return beneficiaryForms.beneficiaries.map(
-      (data: any) => data.uploadIdDocumentBeneficiary,
+      (data: BeneficiaryFormsContentData) => data.uploadIdDocumentBeneficiary,
     );
   }
 
   private buildPolicyDocuments(
-    insuredDoc: any,
-    beneficiaryForms: any,
+    insuredDoc: Files,
+    beneficiaryForms: BeneficiaryFormsData,
     sign: string,
   ) {
     const files =
@@ -218,11 +302,26 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     beneficiaries: SubscriptionBeneficiaryData[],
     payment: any,
   ) {
+    // Filter out beneficiaries with any empty string value
+    const validBeneficiaries = beneficiaries.every(
+      (obj) => !Object.values(obj).some((value) => value === ""),
+    )
+      ? beneficiaries
+      : [];
+
+    const option = this.quotationOptions(
+      String(this.viewQuotesQuoteData?.option),
+    ) as unknown as MoloMoloOption;
+
+    const periodicity = this.formatPeriodicity(
+      String(this.viewQuotesQuoteData?.periodicity),
+    );
+
     return {
       subscriptionType: "AGENT",
       representativeAgentCode: this.agentProfile.codedp,
-      option: this.viewQuotesQuoteData?.option,
-      periodicite: this.viewQuotesQuoteData?.periodicity,
+      option,
+      periodicite: periodicity,
       dateEffet: this.viewQuotesQuoteData?.effectiveDate,
       contributionAmount: this.viewQuotesQuoteData?.deathPremium,
       insuredFirstName: formData.moloMoloInsuredForms.firstname,
@@ -230,7 +329,7 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
       insuredPhone: formData.moloMoloInsuredForms.phone,
       typeBeneficiaire: formData.beneficiaryForms.beneficiaryType,
       sign: formData.sommaryForms.sign,
-      beneficiaries,
+      beneficiaries: validBeneficiaries,
       payment,
     };
   }

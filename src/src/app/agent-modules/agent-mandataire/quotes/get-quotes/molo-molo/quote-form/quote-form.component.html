@@ -94,10 +94,11 @@
           formGroupName="moloMoloQuoteCalculeForms"
           appearance="outline">
           <input
-            matInput
             placeholder="{{ 'type_here' | translate }}"
             type="text"
             required
+            appThousandsSeparator
+            matInput
             formControlName="periodicPremium" />
           <mat-error id="periodicPremiumErrors" *ngIf="periodicPremiumErrors">
             {{ periodicPremiumErrors | translate }} {{ minperiodicPremium }}
@@ -119,6 +120,7 @@
           formGroupName="moloMoloQuoteCalculeForms"
           appearance="outline">
           <input
+            appThousandsSeparator
             matInput
             readonly
             placeholder="{{ 'type_here' | translate }}"

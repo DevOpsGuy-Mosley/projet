@@ -1,3 +1,4 @@
+import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { Errors } from "./commonDS";
 import { CustomerDTO } from "./CustomerDS";
 import { Motorcyclequotation, UnderwriterMotor } from "./NonLifeQuoteDs";
@@ -692,7 +693,9 @@ export interface PaymentValueFrmForms {
   membershipFee: number;
   operatorfee: number;
   productType: number;
+  comPayer?: number;
   numeroCotation?: string;
+  paymentData?: PaymentMethodeResponse;
 }
 
 export interface SaveBeforePaymentResp {
@@ -703,4 +706,9 @@ export interface SaveBeforePaymentResp {
   };
   apiStatus: boolean;
   apiErrorDtls: Errors;
+}
+
+export enum PaymentMethodCode {
+  MOBILE = "MP001",
+  VISA = "MP002",
 }

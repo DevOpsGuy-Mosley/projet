@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { CommonModule, CurrencyPipe, DecimalPipe } from "@angular/common";
 
 import { MoloMoloRoutingModule } from "./molo-molo-routing.module";
 import { MoloMoloComponent } from "./molo-molo.component";
@@ -19,6 +19,7 @@ import { QuoteSaveViewComponent } from "./quote-save-view/quote-save-view.compon
 import { TableModule } from "primeng/table";
 import { MoloMoloQuoteComponent } from "./molo-molo-quote/molo-molo-quote.component";
 import { RouterModule } from "@angular/router";
+import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
 
 @NgModule({
   declarations: [
@@ -40,6 +41,7 @@ import { RouterModule } from "@angular/router";
     MatDatepickerModule,
     MatButtonModule,
     TableModule,
+    ThousandsSeparatorModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -48,6 +50,6 @@ import { RouterModule } from "@angular/router";
       },
     }),
   ],
-  providers: [TranslationService],
+  providers: [TranslationService, CurrencyPipe, DecimalPipe],
 })
 export class MoloMoloModule {}

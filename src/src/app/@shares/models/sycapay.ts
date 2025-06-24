@@ -89,8 +89,12 @@ export interface PaymentProcessData {
     paymentForms: { paymentNumber: string };
     subscriptionForms: { fullName: string };
   };
+  comPayer: number;
   numeroCotation: string;
   premiumTotalPayer: number;
+  productType: number;
+  customerID?: number;
+  quoteId?: number;
   response: {
     orderID: string;
     ussdOrange: string;
@@ -228,9 +232,14 @@ export interface StartCommitionMobilePaymentResp {
   status: string;
   description: string;
   amount: number;
+  transactionid?: string;
   currency: string;
+  contact?: string;
   referencetransfer: string;
+  data: string;
   orderID: string;
+  montant?: string;
+  datetransfer?: string;
 }
 
 export interface CheckChapChapPaymentResp {

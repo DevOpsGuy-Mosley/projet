@@ -27,7 +27,9 @@ import { By } from "@angular/platform-browser";
 import { DatePipe } from "@angular/common";
 import {
   BeneficiaryFormGroup,
+  Gender,
   PaymentMethod,
+  RelationshipCode,
 } from "&app/agent-modules/models/molo-molo.module";
 
 const mockTranslationService = {
@@ -45,14 +47,17 @@ const mockBeneficiaryFormsDAta = {
       idNumberBeneficiary: "LC0125487",
       phoneBeneficiary: "0550290013",
       percentage: 30,
-      relationship: "Parent",
+      relationship: RelationshipCode.Father,
       uploadIdDocumentBeneficiary: FILES,
+      email: "beneficiary@example.com",
+      gender: Gender.MALE, // or use a valid Gender enum value if required
     },
   ],
 };
 
 const mocksommaryFormsData = {
   email: "agent@example.com",
+  customerID: "",
   firstname: "test",
   lastname: "test",
   birthdate: "04/06/1987",
@@ -121,6 +126,7 @@ describe("SubscriptionMoloMoloComponent", () => {
         email: ["", [Validators.required, Validators.email]],
       }),
       moloMoloInsuredForms: new FormBuilder().group({
+        customerID: [""],
         firstname: ["", Validators.required],
         lastname: ["", Validators.required],
         birthdate: ["", Validators.required],
@@ -156,6 +162,7 @@ describe("SubscriptionMoloMoloComponent", () => {
         ]),
       }),
       sommaryForms: new FormBuilder().group({
+        customerID: [""],
         email: [""],
         firstname: [""],
         lastname: [""],

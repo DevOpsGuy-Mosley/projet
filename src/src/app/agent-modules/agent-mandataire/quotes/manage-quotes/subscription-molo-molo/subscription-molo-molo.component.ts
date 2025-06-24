@@ -62,8 +62,18 @@ export class SubscriptionMoloMoloComponent implements OnInit {
     };
     this.moloMoloService.postViewQuotesQuote(data).subscribe((response) => {
       this.viewQuotesQuoteData = response as MoloMoloQuoteData;
+      this.handleInitialePaymentForms(response as MoloMoloQuoteData);
     });
   }
+  handleInitialePaymentForms(quoteData: MoloMoloQuoteData) {
+    this.subscriptionMoloMoloForms.get("moloPaymentForms")?.patchValue({
+      cumulativeContributionsAmount: quoteData.cumulCotisationsBrutes,
+      totalAmountPayable: quoteData.deathPremium,
+      paymentPhoneNumber: "",
+      paymentMethod: PaymentMethod.ORANGE,
+    });
+  }
+
   handleEmailExitFormGoToNext(value: boolean) {
     this.isEmailExit = value;
     if (value) {
@@ -186,6 +196,7 @@ export class SubscriptionMoloMoloComponent implements OnInit {
         email: ["", [Validators.required, Validators.email]],
       }),
       moloMoloInsuredForms: this.fb.group({
+        customerID: [""],
         firstname: ["", Validators.required],
         lastname: ["", Validators.required],
         birthdate: ["", Validators.required],
@@ -222,6 +233,7 @@ export class SubscriptionMoloMoloComponent implements OnInit {
       }),
       sommaryForms: this.fb.group({
         email: [""],
+        customerID: [""],
         firstname: [""],
         lastname: [""],
         birthdate: [""],

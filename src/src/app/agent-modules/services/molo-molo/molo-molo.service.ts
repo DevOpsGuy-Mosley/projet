@@ -8,6 +8,7 @@ import {
   MoloMoloQuoteData,
   ViewsQuotesDTO,
   QuotesQuoteData,
+  SaveBeforePaymentResponse,
 } from "&app/agent-modules/models/molo-molo.module";
 import { HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
@@ -57,7 +58,7 @@ export class MoloMoloService {
     return this.apiService
       ._post<
         { data: string },
-        unknown
+        SaveBeforePaymentResponse
       >(`${this.subscriptionEndpoint}/SaveBeforePaymentLifeMoloMolo`, values)
       .pipe(
         map((responses) => responses),

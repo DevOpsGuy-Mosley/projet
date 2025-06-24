@@ -31,6 +31,19 @@
           letter-spacing: 0%;
         }
       }
+      .phonenumber-control-container {
+        .form-group {
+          .unvalible-phoneNumber {
+            position: relative;
+            bottom: 1.5em;
+            font-family: "AllianzNeo-Light", sans-serif;
+            background-color: #ffff;
+            font-size: 14px;
+            border: none;
+            color: #cf7831;
+          }
+        }
+      }
       .paiement-container {
         .mat-chip-set-container {
           .mat-chip-set-content {

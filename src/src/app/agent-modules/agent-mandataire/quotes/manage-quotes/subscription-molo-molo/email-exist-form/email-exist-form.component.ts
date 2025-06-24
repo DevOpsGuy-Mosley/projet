@@ -71,6 +71,7 @@ export class EmailExistFormComponent {
 
   private patchInsuredForm(data: Customer): void {
     this.subscriptionMoloMoloForms.get("moloMoloInsuredForms")?.patchValue({
+      customerID: data?.customerID,
       firstname: data?.firstname,
       lastname: data?.lastname ?? "",
       birthdate: data?.birthdate ?? "",

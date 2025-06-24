@@ -1,4 +1,4 @@
-<div class="body-retrocommission-view">
+<div class="body-retrocommission-view mt-4">
   <div
     *ngIf="isCheckChapChapPaymentStatusSucces"
     class="retrocommussion-succesfull">
@@ -12,7 +12,7 @@
       class="content-retrocommussion-sucess row d-flex justify-content-center">
       <div class="row">
         <div
-          class="col-12 col-sm-12 col-md-12"
+          class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.montant">
           <p class="d-flex align-items-center">
             <span class="title">
@@ -22,7 +22,7 @@
           </p>
         </div>
         <div
-          class="col-12 col-sm-12 col-md-12"
+          class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.datetransfer">
           <p class="d-flex align-items-center">
             <span class="title"> {{ "date_transfer" | translate }} </span
@@ -36,7 +36,7 @@
 
       <div class="row">
         <div
-          class="col-12 col-sm-12 col-md-12"
+          class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.referenceid">
           <p class="d-flex align-items-center">
             <span class="title"> {{ "referenceid" | translate }} </span
@@ -47,7 +47,7 @@
           </p>
         </div>
         <div
-          class="col-12 col-sm-12 col-md-12"
+          class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.orderid">
           <p class="d-flex align-items-center">
             <span class="title"> {{ "order_id" | translate }} </span
@@ -61,13 +61,24 @@
 
       <div class="row">
         <div
-          class="col-12 col-sm-12 col-md-12"
+          class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.transactionid">
           <p class="d-flex align-items-center">
             <span class="title"> {{ "transaction_id" | translate }} </span>
             <span class="title">:</span>
             <span>
               {{ startCommitionMobilePaymentResp?.transactionid }}
+            </span>
+          </p>
+        </div>
+        <div
+          class="col-12 col-sm-12 col-md-6"
+          *ngIf="!!startCommitionMobilePaymentResp?.contact">
+          <p class="d-flex align-items-center">
+            <span class="title"> {{ "Contact" | translate }} </span>
+            <span class="title">:</span>
+            <span>
+              {{ startCommitionMobilePaymentResp?.contact }}
             </span>
           </p>
         </div>

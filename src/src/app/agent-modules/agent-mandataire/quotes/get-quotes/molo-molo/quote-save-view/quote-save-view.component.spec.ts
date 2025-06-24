@@ -12,6 +12,7 @@ import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { TranslationService } from "&app/@core/utils";
 import {
   MoloMoloOption,
+  MoloMoloQuoteData,
   PeriodicityLife,
 } from "&app/agent-modules/models/molo-molo.module";
 import { MoloMoloService } from "&app/agent-modules/services/molo-molo/molo-molo.service";
@@ -254,7 +255,8 @@ describe("QuoteSaveViewComponent", () => {
   });
 
   it("should call services and navigate on successful quote save", () => {
-    component.quotesMoloMoloCalculateQuote = QUOTES_MOLO_MOLO_CALCULATE; // mock quote
+    component.quotesMoloMoloCalculateQuote =
+      QUOTES_MOLO_MOLO_CALCULATE as MoloMoloQuoteData; // mock quote
 
     component.onSubmitSaveQuote();
 

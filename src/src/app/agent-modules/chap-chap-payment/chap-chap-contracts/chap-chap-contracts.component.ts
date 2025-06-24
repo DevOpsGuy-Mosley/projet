@@ -134,9 +134,7 @@ export class ChapChapContractsComponent implements OnInit {
       status: status,
       expiration: (policyDetails.expiration as string) ?? "",
       productModel: policyDetails.productModel.label ?? "",
-      fullname:
-        `${policyDetails.customer.firstname}  ${policyDetails.customer.lastname}` ??
-        "",
+      fullname: `${policyDetails.customer.firstname}  ${policyDetails.customer.lastname}`,
       firstname: policyDetails.customer.firstname ?? "",
       lastname: policyDetails.customer.lastname ?? "",
       birthdate: (policyDetails.customer.birthdate as string) ?? "",
@@ -168,15 +166,14 @@ export class ChapChapContractsComponent implements OnInit {
   }
 
   handleCardsData() {
-    this.cardsData.map((value) => {
+    this.cardsData.forEach((value) => {
       if (value.type === PolicyStatusEnum.ACTIF) {
-        return (value.value = this.activecount);
+        value.value = this.activecount;
       } else if (value.type === PolicyStatusEnum.RENEWALS) {
-        return (value.value = this.renewalcount);
+        value.value = this.renewalcount;
       } else if (value.type === PolicyStatusEnum.UNDERWRITTEN) {
-        return (value.value = this.maturecount);
+        value.value = this.maturecount;
       }
-      return value;
     });
   }
 
@@ -240,19 +237,7 @@ export class ChapChapContractsComponent implements OnInit {
     this.datavisibilty = isChecked;
   }
 
-  // fnCheckShowall(isChecked: boolean) {
-  //   this.isChecked = isChecked;
-  //   console.log("is isChecked", this.isChecked);
-  //   this.getChapChapPolicy();
-  // }
-
-  // fnInputSerach(event: boolean) {
-  //   console.log("fnInputSerach event", event);
-  //   this.getChapChapPolicy();
-  // }
-
   onFieldClick(event: any): void {
     console.log("Field clicked:", event);
-    // Add your custom logic here
   }
 }

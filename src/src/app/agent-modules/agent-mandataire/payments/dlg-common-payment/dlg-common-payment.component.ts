@@ -29,6 +29,7 @@ import { env } from "&env/.env";
 import { environment } from "&env/environment";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { CONTACT_ALLIANZ } from "&app/@shares/constants";
+import { ProductName } from "&app/agent-modules/models";
 
 @Component({
   selector: "app-dlg-common-payment",
@@ -138,11 +139,19 @@ export class DlgCommonPaymentComponent implements OnInit, OnDestroy {
     if (this.sycapayPaymentValueFrmForms) {
       const { totamt, membershipFee, montant, numeroCotation } =
         this.sycapayPaymentValueFrmForms;
-      this.handleInitialeForm();
+
       this.totalMont = Number(totamt);
       this.membershipFeeMont = Number(membershipFee);
       this.montant = montant;
       this.contratNumberLife.numeroCotation = numeroCotation;
+      const productName = this.sycapayPaymentValueFrmForms.productname;
+      this.handleInitialeForm();
+      if (productName === ProductName.MOLO_MOLO) {
+        const paymentData = this.sycapayPaymentValueFrmForms.paymentData;
+
+        this.getpaymentmethodeData(paymentData);
+        this.onSubmited();
+      }
     }
   }
 

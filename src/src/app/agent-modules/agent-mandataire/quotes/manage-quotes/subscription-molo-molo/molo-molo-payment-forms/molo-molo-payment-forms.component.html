@@ -75,7 +75,7 @@
         </div>
       </div>
       <div
-        class="row form-group-container my-3 g-4"
+        class="row phonenumber-control-container my-3 g-4"
         formGroupName="moloPaymentForms">
         <div
           class="col-sm-12 col-md-12 col-lg-12 ps-4 pe-4 gap-2 d-flex flex-column form-group">
@@ -96,6 +96,12 @@
               {{ phoneNoFormControlErrors | translate }}
             </mat-error>
           </mat-form-field>
+          <div
+            *ngIf="isMethodeSelected && !isValideNumber && !isWaveSelected"
+            class="p-1 alert alert-danger unvalible-phoneNumber col-sm-12 col-md-6 col-lg-8"
+            role="alert">
+            {{ "incorrect_payment_errorMessage" | translate }}
+          </div>
         </div>
       </div>
 

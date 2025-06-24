@@ -200,6 +200,8 @@ export const CONTRAT_EVOLUTION_TABLE_DATA = [
 export const DEFAULT_DATE_FORMAT = "dd/MM/yyyy";
 
 export const QUOTES_MOLO_MOLO_CALCULATE = {
+  quoteID: 120,
+  cotationNo: "DP279437QMM",
   cumulCotisationsBrutes: 500000,
   cumulEpargneGarantie: 500000,
   capitalDeces: 150000,
@@ -213,6 +215,16 @@ export const QUOTES_MOLO_MOLO_CALCULATE = {
   contractTime: 3,
   garanties: "",
   finCarence: "2026-01-31T00:00:00",
+  moCommission: {
+    canal: "",
+    numeroPayment: "",
+    codeAgent: "",
+    isChapChapPayment: true,
+    isPayable: true,
+    nomAgent: "",
+    taux: "",
+    comPayer: 0,
+  },
   evolutionContrat: [
     {
       annee: 1,

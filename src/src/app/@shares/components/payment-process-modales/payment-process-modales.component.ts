@@ -84,6 +84,8 @@ export class PaymentProcessModalesComponent implements OnInit {
     paymentRef: "",
     subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
   };
+  paymentID: string;
+  isChapChapCommission: boolean;
 
   startCommitionMobilePaymentResp: CheckChapChapPaymentResp;
 
@@ -107,7 +109,6 @@ export class PaymentProcessModalesComponent implements OnInit {
   ngOnInit() {
     const date = new Date();
     this.dateToday = this.datepipe.transform(date, "dd MMM yyyy HH:mm:ss");
-
     this.agentDetails = this.userService?.getUserInfos();
     const { formValues, numeroCotation, premiumTotalPayer } = this.data;
     this.premiumTotalPayer = premiumTotalPayer?.toString();
@@ -115,7 +116,6 @@ export class PaymentProcessModalesComponent implements OnInit {
     this.getChapChapContratNumber.numeroCotation = numeroCotation;
 
     this.paymentNumber = formValues?.paymentForms?.paymentNumber;
-
     if (this.data.paymentmethodeData) {
       const { isOrange, isWave, isMoov, isMtn } = this.data.paymentmethodeData;
       this.isOrange = isOrange;
@@ -171,7 +171,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   }
 
   handleStartPaymentData() {
-    const { formValues, response } = this.data;
+    const { formValues, response, productType } = this.data;
     const fullName: string = formValues?.subscriptionForms?.fullName;
     this.paymentNumber = formValues?.paymentForms?.paymentNumber;
     this.startPaymentData = {
@@ -181,7 +181,7 @@ export class PaymentProcessModalesComponent implements OnInit {
       montant: this.getCurrentPaymentAmount(),
       currency: "XOF",
       numcommande: response?.orderID ?? "",
-      productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
+      productType: productType,
       paymentMethodType: 0,
     };
 
@@ -260,13 +260,23 @@ export class PaymentProcessModalesComponent implements OnInit {
 
               this.isValeblePaymentStatus = true;
               this.isStartOrangePayment = false;
+              this.paymentID = response.paiementID;
               const paymentData = {
                 paymentID: response.paiementID,
                 orderID: response.orderId,
                 paymentRef: response.transactionID,
               };
               this.getChapChapContratNumber.paymentRef = response.transactionID;
-              this.getContratNumberLife();
+              const { productType } = this.data;
+              if (
+                productType === SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE
+              ) {
+                this.getContratNumberLife();
+                this.isChapChapCommission = true;
+              } else {
+                this.isChapChapCommission = false;
+                this.getContratNumber();
+              }
               this.postStartCommitionMobilePayment(paymentData);
               return null;
             }
@@ -338,6 +348,43 @@ export class PaymentProcessModalesComponent implements OnInit {
     }, 1000);
   }
 
+  getContratNumber() {
+    const { numeroCotation, quoteId, response, productType, customerID } =
+      this.data;
+    const contratNumberLife = {
+      customerID: customerID,
+      quoteId: quoteId,
+      paymentRef: this.getChapChapContratNumber.paymentRef,
+      subscriptionProductType: productType,
+      numeroCotation: numeroCotation,
+      paymentID: this.paymentID,
+      orderID: response.orderID,
+    };
+
+    setTimeout(() => {
+      this.quoteBuyService.getContratNumberLife(contratNumberLife).subscribe({
+        next: (resp) => {
+          const { apiResponse } = resp;
+          this.contractNumber = Number(apiResponse?.data?.contractNumber);
+
+          this.basicLoaderService.handleBundleLoading(false);
+
+          if (resp.apiResponse.status === "Success") {
+            this.isContractGenerated = true;
+          } else if (resp.apiResponse.status === "Error") {
+            this.isFileGenerationFailed = true;
+            this.basicLoaderService.handleBundleLoading(false);
+          }
+        },
+        error: () => {
+          this.isFileGenerationFailed = true;
+
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+      });
+    }, 2000);
+  }
+
   postStartCommitionMobilePayment(paymentData: {
     paymentID: string;
     orderID: string;
@@ -345,34 +392,37 @@ export class PaymentProcessModalesComponent implements OnInit {
   }) {
     setTimeout(() => {
       this.basicLoaderService.handleBundleLoading(true);
+      const { productType, comPayer } = this.data;
+
       const startCommitiondata = {
         cotationNumber: this.numeroCotation,
         paymentID: paymentData.paymentID,
         orderID: paymentData.orderID,
         paymentRef: paymentData.paymentRef,
-        isChapChapCommission: true,
+        isChapChapCommission: this.isChapChapCommission,
         taux: "",
-        comPayer: 0,
-        subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
+        comPayer: comPayer ?? 0,
+        subscriptionProductType: productType,
       };
 
       this.quoteBuyService
         .postStartCommitionMobilePayment(startCommitiondata)
         .subscribe({
           next: (data: StartCommitionMobilePaymentResp) => {
+            const amount = data?.amount ?? data?.montant;
             this.isRetrocommussionSeccess = true;
             if (data.code === 0) {
               const result: CheckChapChapPaymentResp = {
-                code: 0,
-                status: data.status,
-                datetransfer: this.dateToday,
+                code: data?.code,
+                status: data?.status,
+                datetransfer: data?.datetransfer,
                 service: "",
-                montant: data.amount.toString(),
-                referenceid: data.referencetransfer,
-                transactionid: "",
-                contact: "",
-                orderid: data.orderID,
-                details: data.description,
+                montant: amount.toString(),
+                referenceid: data?.referencetransfer,
+                transactionid: data?.transactionid,
+                contact: data?.contact,
+                orderid: data?.orderID,
+                details: data?.description,
               };
 
               this.startCommitionMobilePaymentResp = result;

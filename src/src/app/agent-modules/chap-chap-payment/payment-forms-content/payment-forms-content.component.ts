@@ -7,7 +7,10 @@ import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-
 import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
-import { MotorTotalValuse } from "&app/agent-modules/models";
+import {
+  MotorTotalValuse,
+  SUBSCRIPTION_PRODUCT_TYPE,
+} from "&app/agent-modules/models";
 import {
   CotationMotorcycleResp,
   SaveBeforePaymentChapChapMotorDto,
@@ -121,8 +124,10 @@ export class PaymentFormsContentComponent implements AfterViewInit {
             premiumTotalPayer: this.cotationMotorcyclesResp.premiumTotalPayer,
             numeroCotation: this.cotationMotorcyclesResp.cotationNumber,
             response: response.details,
+            productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
             paymentmethodeData: this.paymentmethodeData,
           };
+
           this.dialog.open(PaymentProcessModalesComponent, {
             data: paymentProcessData,
             width: "35%",

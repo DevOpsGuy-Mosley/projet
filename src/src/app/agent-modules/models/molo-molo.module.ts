@@ -27,8 +27,17 @@ export interface QuotesSaveQuoteResponse {
   apiStatus: boolean;
 }
 
+export interface SaveBeforePaymentResponse {
+  details: {
+    orderID: string;
+    ussdMtn: string;
+    ussdOrange: string;
+  };
+}
+
 export interface MoloMoloQuoteData {
   quoteID: number;
+  cotationNo: string;
   cumulCotisationsBrutes: number;
   cumulEpargneGarantie: number;
   effectiveDate: string;
@@ -37,12 +46,14 @@ export interface MoloMoloQuoteData {
   deathPremium: number;
   age: number;
   rate: string;
+  comPayer: number;
   option: MoloMoloOption;
   periodicity: PeriodicityLife;
   contractTime: number;
   moCommission: MoCommission;
   garanties: string;
   finCarence: string;
+  fraisDadhesion: string;
   evolutionContrat: EvolutionContrat[];
 }
 
@@ -54,8 +65,8 @@ export interface MoCommission {
   canal: string;
   numeroPayment: string;
   codeAgent: string;
-  isChapChapPayment: true;
-  isPayable: true;
+  isChapChapPayment: boolean;
+  isPayable: boolean;
   nomAgent: string;
   taux: string;
   comPayer: number;
@@ -160,6 +171,7 @@ export interface EmailExistForm {
 }
 
 export interface MoloMoloInsuredForms {
+  customerID: FormControl<string>;
   firstname: FormControl<string>;
   lastname: FormControl<string>;
   birthdate: FormControl<string>;
@@ -225,6 +237,7 @@ export interface EmailExistFormData {
   email: string;
 }
 export interface MoloMoloInsuredFormsData {
+  customerID: string;
   firstname: string;
   lastname: string;
   birthdate: string;

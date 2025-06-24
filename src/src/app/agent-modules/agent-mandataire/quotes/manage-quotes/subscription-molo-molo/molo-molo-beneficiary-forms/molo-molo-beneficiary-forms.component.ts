@@ -95,7 +95,7 @@ export class MoloMoloBeneficiaryFormsComponent {
   }
 
   onSelectedBeneficiaryType(value: string) {
-    this.isOtherToSpecify = value === "OTHER";
+    this.isOtherToSpecify = value === "AUTRES";
     this.subscriptionMoloMoloForms
       .get("beneficiaryForms")
       ?.get("beneficiaryType")
@@ -256,8 +256,6 @@ export class MoloMoloBeneficiaryFormsComponent {
   }
 
   onGoToNext() {
-    const subscriptionMoloMoloFormsData = this.subscriptionMoloMoloForms?.value;
-    console.log("subscriptionMoloMoloFormsData", subscriptionMoloMoloFormsData);
     this.handleSetSommaryFormsValues.emit(true);
   }
 }

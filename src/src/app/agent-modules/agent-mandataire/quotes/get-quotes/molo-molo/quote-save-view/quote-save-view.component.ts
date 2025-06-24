@@ -39,7 +39,7 @@ export class QuoteSaveViewComponent {
   tableData: EvolutionContrat[];
 
   finCarence: string;
-
+  effectiveDate: string;
   constructor(
     public formateNumbeService: FormateNumbeService,
     private moloMoloService: MoloMoloService,
@@ -59,6 +59,9 @@ export class QuoteSaveViewComponent {
 
     const endContractTime = this.formatDateForSubmission(
       new Date(this.quotesMoloMoloCalculateQuote.finCarence),
+    );
+    this.effectiveDate = this.formatDateForSubmission(
+      new Date(this.quotesMoloMoloCalculateQuote.effectiveDate),
     );
     this.finCarence = endContractTime;
   }

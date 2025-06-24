@@ -18,7 +18,9 @@ import {
 import { FILES } from "&app/@shares/constants";
 import {
   BeneficiaryFormGroup,
+  Gender,
   PaymentMethod,
+  RelationshipCode,
 } from "&app/agent-modules/models/molo-molo.module";
 import { CdkStepper } from "@angular/cdk/stepper";
 import { MatStepperModule } from "@angular/material/stepper";
@@ -34,7 +36,9 @@ const createOneBeneficiaryGroup = (): BeneficiaryFormGroup => {
     idCardTypeBeneficiary: [""],
     idNumberBeneficiary: [""],
     phoneBeneficiary: [""],
-    relationship: [""],
+    email: [""],
+    gender: [Gender.DEFAULT],
+    relationship: [RelationshipCode.Default],
     percentage: [0],
     uploadIdDocumentBeneficiary: [FILES],
   });
@@ -99,6 +103,7 @@ describe("MoloMoloBeneficiaryFormsComponent", () => {
         email: ["", [Validators.required, Validators.email]],
       }),
       moloMoloInsuredForms: new FormBuilder().group({
+        customerID: [""],
         firstname: ["", Validators.required],
         lastname: ["", Validators.required],
         birthdate: ["", Validators.required],
@@ -134,6 +139,7 @@ describe("MoloMoloBeneficiaryFormsComponent", () => {
         ]),
       }),
       sommaryForms: new FormBuilder().group({
+        customerID: [""],
         email: [""],
         firstname: [""],
         lastname: [""],

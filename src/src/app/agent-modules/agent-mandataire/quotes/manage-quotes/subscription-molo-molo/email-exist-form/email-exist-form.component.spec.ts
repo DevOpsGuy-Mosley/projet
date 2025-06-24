@@ -17,7 +17,9 @@ import {
 import { FILES } from "&app/@shares/constants";
 import {
   BeneficiaryFormGroup,
+  Gender,
   PaymentMethod,
+  RelationshipCode,
 } from "&app/agent-modules/models/molo-molo.module";
 import { DebugElement, EventEmitter } from "@angular/core";
 import { By } from "@angular/platform-browser";
@@ -35,7 +37,9 @@ const createOneBeneficiaryGroup = (): BeneficiaryFormGroup => {
     idCardTypeBeneficiary: [""],
     idNumberBeneficiary: [""],
     phoneBeneficiary: [""],
-    relationship: [""],
+    email: [""],
+    gender: [Gender.DEFAULT],
+    relationship: [RelationshipCode.Default],
     percentage: [0],
     uploadIdDocumentBeneficiary: [FILES],
   });
@@ -132,6 +136,7 @@ describe("EmailExistFormComponent", () => {
         email: ["", [Validators.required, Validators.email]],
       }),
       moloMoloInsuredForms: new FormBuilder().group({
+        customerID: [""],
         firstname: ["", Validators.required],
         lastname: ["", Validators.required],
         birthdate: ["", Validators.required],
@@ -167,6 +172,7 @@ describe("EmailExistFormComponent", () => {
         ]),
       }),
       sommaryForms: new FormBuilder().group({
+        customerID: [""],
         email: [""],
         firstname: [""],
         lastname: [""],

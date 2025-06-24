@@ -20,7 +20,9 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import {
   BeneficiaryFormGroup,
+  Gender,
   PaymentMethod,
+  RelationshipCode,
 } from "&app/agent-modules/models/molo-molo.module";
 import { FILES } from "&app/@shares/constants";
 import { By } from "@angular/platform-browser";
@@ -43,6 +45,7 @@ import {
 import { MatStepperModule } from "@angular/material/stepper";
 
 const mockFormData = {
+  customerID: "",
   firstname: "John",
   lastname: "Doe",
   birthdate: "1990-01-01",
@@ -76,7 +79,9 @@ const createOneBeneficiaryGroup = (): BeneficiaryFormGroup => {
     idCardTypeBeneficiary: [""],
     idNumberBeneficiary: [""],
     phoneBeneficiary: [""],
-    relationship: [""],
+    email: [""],
+    gender: [Gender.DEFAULT],
+    relationship: [RelationshipCode.Default],
     percentage: [0],
     uploadIdDocumentBeneficiary: [FILES],
   });
@@ -148,6 +153,7 @@ describe("MoloMoloInsuredFormsComponent", () => {
         email: ["", [Validators.required, Validators.email]],
       }),
       moloMoloInsuredForms: new FormBuilder().group({
+        customerID: [""],
         firstname: ["", Validators.required],
         lastname: ["", Validators.required],
         birthdate: ["", Validators.required],
@@ -183,6 +189,7 @@ describe("MoloMoloInsuredFormsComponent", () => {
         ]),
       }),
       sommaryForms: new FormBuilder().group({
+        customerID: [""],
         email: [""],
         firstname: [""],
         lastname: [""],

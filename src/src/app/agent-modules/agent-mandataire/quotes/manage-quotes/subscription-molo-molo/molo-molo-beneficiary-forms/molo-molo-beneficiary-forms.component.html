@@ -14,7 +14,7 @@
             class="mat-chip-set-content mat-chip-inline-table row m-0 flex-fill">
             <mat-chip
               value="Yes"
-              (click)="onSelectedBeneficiaryType('LEGALOWNERS')"
+              (click)="onSelectedBeneficiaryType('LEGAL')"
               class="mat-chip p-2 col-sm-12 col-md-12 col-lg-12">
               <mat-radio-button value="1">
                 {{ "legal_owners" | translate }}
@@ -23,7 +23,7 @@
 
             <mat-chip
               value="No"
-              (click)="onSelectedBeneficiaryType('OTHER')"
+              (click)="onSelectedBeneficiaryType('AUTRES')"
               class="mat-chip p-2 col-sm-12 col-md-12 col-lg-12">
               <mat-radio-button value="2">
                 {{ "other_to_specify" | translate }}

@@ -47,19 +47,19 @@ import { of, throwError } from "rxjs";
 import { MOLOMOLO_QUOTE_CALCULE_PLAN } from "&app/@shares/constants/molo-molo";
 import { DebugElement, EventEmitter } from "@angular/core";
 import {
+  MoloMoloOptionKey,
   MoloMoloQuoteData,
-  OPTION_MOLO_MOLO,
-  PERIODICITY_MOLO_MOLO,
+  PeriodicityLifeKey,
 } from "&app/agent-modules/models/molo-molo.module";
 import { By } from "@angular/platform-browser";
 
 const mockPayload = {
   deathBenefit: "500000",
-  paymentFrequecy: PERIODICITY_MOLO_MOLO.MONTHLY,
+  paymentFrequecy: "WEEKLY" as PeriodicityLifeKey,
   contractTime: 15,
   effectiveDate: "2025-06-01",
   deathPremium: 100,
-  option: OPTION_MOLO_MOLO.Standard,
+  option: "Standard" as MoloMoloOptionKey,
 };
 
 describe("QuoteFormComponent", () => {
