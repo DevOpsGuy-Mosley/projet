@@ -6,6 +6,7 @@
     <mat-horizontal-stepper
       class="form-stepper-container agent-stepper-container mt-4"
       [selectedIndex]="this.selectedIndex"
+      linear
       #stepper>
       <mat-step
         formGroupName="emailExistForm"
@@ -22,6 +23,7 @@
         [stepControl]="subscriptionMoloMoloForms.get('moloMoloInsuredForms')!">
         <h6 class="state-label">{{ "step" | translate }} 2/5</h6>
         <app-molo-molo-insured-forms
+          (handleGoToNextInsuredForm)="handleGoToNextInsuredForm($event)"
           [isEmailExit]="isEmailExit"
           [subscriptionMoloMoloForms]="
             subscriptionMoloMoloForms

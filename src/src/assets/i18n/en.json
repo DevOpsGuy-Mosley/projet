@@ -1674,5 +1674,6 @@
   "new_value_compared_to_market_value__alidator_message": "The calculation cannot be made: the Replacement Cost must be greater than or equal to the Market Value.",
   "projecting_contributions_values": "Projecting your contributions, accumulated savings and purchase values",
   "gross_rate": "Gross rate",
-  "death_premium": "Death premium"
+  "death_premium": "Death premium",
+  "unexiste_client_message": "No customers are associated with this e-mail address. Please register it."
 }

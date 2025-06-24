@@ -1667,5 +1667,6 @@
   "subscribe": "Souscrire",
   "projecting_contributions_values": "Projection de vos cotisations, épargne constituée et valeurs d'achats",
   "gross_rate": "Taux brut",
-  "death_premium": "Prime de décès."
+  "death_premium": "Prime de décès.",
+  "unexiste_client_message": "Aucun client n'est associé à cette adresse e-mail. Veuillez procéder à son enregistrement."
 }

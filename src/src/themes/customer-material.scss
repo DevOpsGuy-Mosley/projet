@@ -980,3 +980,36 @@ input::-webkit-inner-spin-button {
     background-color: #df4343 !important;
   }
 }
+
+.molo-molo-mat-chip-set-container {
+  @media (min-width: 900px) {
+    .mat-mdc-radio-button .mdc-radio .mdc-radio__native-control {
+      top: calc(
+        (
+            var(--mdc-radio-state-layer-size) - var(
+                --mdc-radio-state-layer-size
+              )
+          ) /
+          2
+      );
+      right: calc(
+        (
+            var(--mdc-radio-state-layer-size) - var(
+                --mdc-radio-state-layer-size
+              )
+          ) /
+          2
+      );
+      left: calc(
+        (
+            var(--mdc-radio-state-layer-size) - var(
+                --mdc-radio-state-layer-size
+              )
+          ) /
+          2
+      );
+      width: 83em !important;
+      height: var(--mdc-radio-state-layer-size);
+    }
+  }
+}

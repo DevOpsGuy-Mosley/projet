@@ -137,10 +137,10 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
 
   quotationOptions(value: string) {
     const periodicityMap: Record<string, string> = {
-      ["0"]: "Standard",
-      ["1"]: "Medium",
-      ["2"]: "VIP",
-      ["3"]: "VVIP",
+      [0]: "Standard",
+      [1]: "Medium",
+      [2]: "VIP",
+      [3]: "VVIP",
     };
 
     return periodicityMap[value] || "";
@@ -148,11 +148,11 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
 
   formatPeriodicity(value: string): string {
     const periodicityMap: Record<string, string> = {
-      ["0"]: "WEEKLY",
-      ["1"]: "MONTHLY",
-      ["2"]: "QUARTERLY",
-      ["3"]: "SEMI_ANNUAL",
-      ["4"]: "ANNUAL",
+      [0]: "WEEKLY",
+      [1]: "MONTHLY",
+      [2]: "QUARTERLY",
+      [3]: "BIANNUAL",
+      [4]: "YEARLY",
     };
 
     return periodicityMap[value] || "";

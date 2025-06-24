@@ -1,7 +1,14 @@
+import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { TranslationService } from "&app/@core/utils/translation/translation.service";
 import { uploadFileByAsync } from "&app/@core/utils/upload-file";
-import { CustomerDetail, CustomerUpdateDTO } from "&app/agent-modules/models";
+import { UserModule } from "&app/@shares";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import {
+  Customer,
+  CustomerDetail,
+  CustomerUpdateDTO,
+} from "&app/agent-modules/models";
 import {
   MoloMoloInsuredForms,
   SubscriptionMoloMoloForms,
@@ -12,8 +19,10 @@ import { CommonModule, DatePipe } from "@angular/common";
 import {
   AfterViewInit,
   Component,
+  EventEmitter,
   Input,
   OnChanges,
+  Output,
   SimpleChanges,
 } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -54,9 +63,13 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
   @Input() subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
   @Input() isEmailExit: boolean;
 
+  @Output() handleGoToNextInsuredForm: EventEmitter<boolean> =
+    new EventEmitter<boolean>();
+
   moloMoloInsuredForms: FormGroup<MoloMoloInsuredForms>;
   uploadIdDocumentName = "uploadIdDocument";
   isEditable = false;
+  agentProfile: UserModule;
 
   constructor(
     public datepipe: DatePipe,
@@ -64,6 +77,8 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
     private messageService: MessageService,
     private translationService: TranslationService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
+    private basicLoaderService: BasicLoaderService,
+    private userService: UserService,
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -75,6 +90,8 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
     this.moloMoloInsuredForms = this.subscriptionMoloMoloForms?.get(
       "moloMoloInsuredForms",
     ) as FormGroup<MoloMoloInsuredForms>;
+
+    this.agentProfile = this.userService.getUserInfos();
   }
 
   get firstnameControlErrors() {
@@ -299,6 +316,80 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
       summary: summary,
       detail: detail,
       life: 3800,
+    });
+  }
+
+  handleAddCustomer() {
+    const moloMoloInsuredData = this.subscriptionMoloMoloForms?.get(
+      "moloMoloInsuredForms",
+    ).value;
+
+    const emailExistFormData =
+      this.subscriptionMoloMoloForms?.get("emailExistForm").value;
+
+    moloMoloInsuredData.birthdate =
+      this.datepipe.transform(moloMoloInsuredData.birthdate, "yyyy-MM-dd") ??
+      "";
+
+    const customerData = {
+      idDiapazon: moloMoloInsuredData?.idDiapazon ?? "",
+      idCardType: moloMoloInsuredData?.idCardType ?? "",
+      idNumber: moloMoloInsuredData?.idNumber ?? "",
+      firstname: moloMoloInsuredData?.firstname ?? "",
+      lastname: moloMoloInsuredData?.lastname ?? "",
+      birthdate: moloMoloInsuredData?.birthdate ?? "",
+      birthplace: moloMoloInsuredData?.birthplace ?? "",
+      phone: moloMoloInsuredData?.phone ?? "",
+      accountNumber: moloMoloInsuredData?.accountNumber ?? 0,
+      agentCode: this.agentProfile.codedp ?? "",
+      address: moloMoloInsuredData?.address ?? "",
+      profession: moloMoloInsuredData?.profession ?? "",
+      employer: moloMoloInsuredData?.employer ?? "",
+      postalAddress: moloMoloInsuredData?.postalAddress ?? "",
+      rib: moloMoloInsuredData?.rib ?? "",
+      email: emailExistFormData.email ?? "",
+      matrimonialstatus: moloMoloInsuredData.matrimonialstatus as
+        | "Single"
+        | "Married"
+        | "Divorced",
+      gender: moloMoloInsuredData.gender as "M" | "F",
+    };
+
+    this.basicLoaderService.handleBundleLoading(true);
+    this.customerService.postCustomer(customerData).subscribe({
+      next: (res) => {
+        this.basicLoaderService.handleBundleLoading(false);
+        this.handleGoToNextInsuredForm.emit(true);
+        this.patchInsuredForm(res as any);
+      },
+      error: () => {
+        this.basicLoaderService.handleBundleLoading(false);
+        this.handleGoToNextInsuredForm.emit(false);
+      },
+    });
+  }
+
+  private patchInsuredForm(data: Customer): void {
+    this.subscriptionMoloMoloForms.get("moloMoloInsuredForms")?.patchValue({
+      customerID: data?.customerID,
+      firstname: data?.firstname,
+      lastname: data?.lastname ?? "",
+      birthdate: data?.birthdate ?? "",
+      birthplace: data?.birthplace ?? "",
+      phone: data?.phone ?? "",
+      matrimonialstatus: data?.matrimonialstatus ?? "",
+      idCardType: data?.idCardType ?? "",
+      idNumber: data?.idNumber ?? "",
+      gender: data?.gender ?? "",
+      address: data?.address !== "" ? data?.address : "N/A",
+      postalAddress: data?.postalAddress ?? "",
+      accountNumber: data?.accountNumber ?? 0,
+      agentCode: "",
+      profession: data?.profession ?? "",
+      employer: data?.employer ?? "",
+      rib: data?.rib ?? "",
+      idDiapazon: data?.idDiapazon,
+      uploadIdDocument: undefined,
     });
   }
 }

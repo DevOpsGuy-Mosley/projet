@@ -1,3 +1,4 @@
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { Customer, UniqueEmailRes } from "&app/agent-modules/models";
 import { SubscriptionMoloMoloForms } from "&app/agent-modules/models/molo-molo.module";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
@@ -30,7 +31,10 @@ export class EmailExistFormComponent {
   @Output() handleEmailExitFormGoToNext: EventEmitter<boolean> =
     new EventEmitter<boolean>();
   uniqueEmailRes: UniqueEmailRes;
-  constructor(private customerServiceService: CustomerServiceService) {}
+  constructor(
+    private customerServiceService: CustomerServiceService,
+    private commonToasterService: CommonToasterService,
+  ) {}
 
   get emailErrors() {
     const field = this.subscriptionMoloMoloForms
@@ -57,15 +61,32 @@ export class EmailExistFormComponent {
   checkCustomerEmailValidators(email: string): void {
     this.customerServiceService.uniqueCustomerEmailValidators(email).subscribe({
       next: (res: any) => {
-        console.log("res ==>>", res);
         if (res.status) {
-          this.uniqueEmailRes = res.data;
-          this.patchInsuredForm(res.data);
-          this.handleEmailExitFormGoToNext.emit(true);
+          this.handleExistingCustomer(res.data);
         } else {
-          this.handleEmailExitFormGoToNext.emit(true);
+          this.handleNonExistingCustomer();
         }
       },
+    });
+  }
+
+  private handleExistingCustomer(data: UniqueEmailRes | Customer): void {
+    this.uniqueEmailRes = data as UniqueEmailRes;
+    this.patchInsuredForm(data as Customer);
+    this.handleEmailExitFormGoToNext.emit(true);
+  }
+
+  private handleNonExistingCustomer(): void {
+    this.handleEmailExitFormGoToNext.emit(false);
+    this.handleclaimRequestErrors();
+    this.resetInsuredForm();
+  }
+
+  handleclaimRequestErrors() {
+    this.commonToasterService.showToast({
+      messageKey: "unexiste_client_message",
+      title: "Erreur ! ",
+      type: "warning",
     });
   }
 
@@ -89,6 +110,30 @@ export class EmailExistFormComponent {
       employer: data?.employer ?? "",
       rib: data?.rib ?? "",
       idDiapazon: data?.idDiapazon,
+      uploadIdDocument: undefined,
+    });
+  }
+
+  private resetInsuredForm(): void {
+    this.subscriptionMoloMoloForms.get("moloMoloInsuredForms")?.patchValue({
+      customerID: "",
+      firstname: "",
+      lastname: "",
+      birthdate: "",
+      birthplace: "",
+      phone: "",
+      matrimonialstatus: "",
+      idCardType: "",
+      idNumber: "",
+      gender: "",
+      address: "",
+      postalAddress: "",
+      accountNumber: 0,
+      agentCode: "",
+      profession: "",
+      employer: "",
+      rib: "",
+      idDiapazon: "",
       uploadIdDocument: undefined,
     });
   }

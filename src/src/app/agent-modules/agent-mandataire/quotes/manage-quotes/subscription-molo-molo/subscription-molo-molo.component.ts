@@ -76,9 +76,16 @@ export class SubscriptionMoloMoloComponent implements OnInit {
 
   handleEmailExitFormGoToNext(value: boolean) {
     this.isEmailExit = value;
+
+    setTimeout(() => {
+      this.myStepper.selectedIndex = 1;
+    }, 1);
+  }
+
+  handleGoToNextInsuredForm(value: boolean) {
     if (value) {
       setTimeout(() => {
-        this.myStepper.selectedIndex = 1;
+        this.myStepper.selectedIndex = 2;
       }, 1);
     }
   }
@@ -90,12 +97,15 @@ export class SubscriptionMoloMoloComponent implements OnInit {
   }
 
   gethandleTranslateMessage(value: string): string {
+    console.log("value", value);
     let tiletTranslate = "";
-    this.translationService
-      .handleTranslateMessage(value)
-      .subscribe((message) => {
-        tiletTranslate = message;
-      });
+    if (value) {
+      this.translationService
+        .handleTranslateMessage(value)
+        .subscribe((message) => {
+          tiletTranslate = message;
+        });
+    }
     return tiletTranslate;
   }
 
@@ -148,6 +158,7 @@ export class SubscriptionMoloMoloComponent implements OnInit {
   private getInsuredData(
     data: Partial<MoloMoloInsuredFormsData>,
   ): Partial<SommaryFormsData> {
+    console.log("data==>>", data);
     return {
       ...data,
       birthdate: this.formatDate(new Date(data.birthdate)),

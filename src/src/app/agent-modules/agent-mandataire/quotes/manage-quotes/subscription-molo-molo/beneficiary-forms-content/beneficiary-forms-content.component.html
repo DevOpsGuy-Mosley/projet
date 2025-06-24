@@ -217,12 +217,6 @@
             </mat-option>
           }
         </mat-select>
-        <input
-          matInput
-          placeholder="type here"
-          type="text"
-          formControlName="relationship"
-          required />
 
         <mat-error *ngIf="relationshipControlErrors">
           {{ relationshipControlErrors | translate }}

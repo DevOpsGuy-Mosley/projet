@@ -364,20 +364,37 @@
     </div>
     <div
       class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
-      <button
-        mat-flat-button
-        matStepperNext
-        [disabled]="
-          subscriptionMoloMoloForms?.get('moloMoloInsuredForms')?.invalid
-        "
-        [ngClass]="{
-          btndisabled: subscriptionMoloMoloForms?.get('moloMoloInsuredForms')
-            ?.invalid,
-        }"
-        color="primary"
-        class="new-btn-next p-4">
-        {{ "next" | translate }}
-      </button>
+      @if (isEmailExit) {
+        <button
+          mat-flat-button
+          matStepperNext
+          [disabled]="
+            subscriptionMoloMoloForms?.get('moloMoloInsuredForms')?.invalid
+          "
+          [ngClass]="{
+            btndisabled: subscriptionMoloMoloForms?.get('moloMoloInsuredForms')
+              ?.invalid,
+          }"
+          color="primary"
+          class="new-btn-next p-4">
+          {{ "next" | translate }}
+        </button>
+      } @else {
+        <button
+          mat-flat-button
+          [disabled]="
+            subscriptionMoloMoloForms?.get('moloMoloInsuredForms')?.invalid
+          "
+          [ngClass]="{
+            btndisabled: subscriptionMoloMoloForms?.get('moloMoloInsuredForms')
+              ?.invalid,
+          }"
+          color="primary"
+          (click)="handleAddCustomer()"
+          class="new-btn-next p-4">
+          {{ "add_nw_cust" | translate }}
+        </button>
+      }
     </div>
   </div>
 </form>
