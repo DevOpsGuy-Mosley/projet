@@ -31,7 +31,8 @@ export class AdminAuthorizeGuard implements CanActivate {
     | UrlTree {
     if (
       this.permissionManagerService.getRole() === Role.MANDATAIRE ||
-      this.permissionManagerService.getRole() === Role.REPRESENTATIVE_AGENT
+      this.permissionManagerService.getRole() === Role.REPRESENTATIVE_AGENT ||
+      this.permissionManagerService.getRole() === Role.AZ_AGENT
     ) {
       return true;
     }
