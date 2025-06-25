@@ -15,7 +15,10 @@ import {
   PERIODICITY,
   Profession,
 } from "&app/agent-modules/models/commonDS";
-import { ChapChapAutoType } from "../../models/chap-chap-auto.modules";
+import {
+  AutoChapChapAssistance,
+  ChapChapAutoType,
+} from "../../models/chap-chap-auto.modules";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 
@@ -30,6 +33,16 @@ import { MatStepperModule } from "@angular/material/stepper";
 import { MatDialog } from "@angular/material/dialog";
 import { CdkStepper } from "@angular/cdk/stepper";
 import { nonZeroAmountValidator } from "&app/@core/utils/forms-validations";
+
+const autoChapChapAssistance: AutoChapChapAssistance = {
+  id: 0,
+  indexAA: true,
+  assistance: "AVANTAGE",
+  montant: 0,
+  selectionnable: 0,
+  refs: "",
+  mttc: 0,
+};
 
 describe("AutoChapChapPaymentFormsComponent", () => {
   let component: AutoChapChapPaymentFormsComponent;
@@ -89,6 +102,10 @@ describe("AutoChapChapPaymentFormsComponent", () => {
     component = fixture.componentInstance;
     formBuilder = TestBed.inject(FormBuilder);
 
+    // infoserviceServiceService = TestBed.inject(
+    //   InfoserviceServiceService,
+    // ) as jasmine.SpyObj<InfoserviceServiceService>;
+
     component.subscriptionChapChapForms = formBuilder.group({
       vehicleSpecificationsForm: formBuilder.group({
         energy: [NewEnergy.DEFAULT, Validators.required],
@@ -133,7 +150,7 @@ describe("AutoChapChapPaymentFormsComponent", () => {
         effectiveDate: [new Date(), Validators.required],
       }),
       paymentForms: formBuilder.group({
-        autoChapChapAssistance: [null],
+        autoChapChapAssistance: [autoChapChapAssistance],
         paymentTelephoneNumber: [
           "",
           [
@@ -151,6 +168,12 @@ describe("AutoChapChapPaymentFormsComponent", () => {
 
     fixture.detectChanges();
   });
+
+  // function setControlState(controlPath: string, value: any, touched = false) {
+  //   const control = component.subscriptionChapChapForms.get(controlPath);
+  //   control.setValue(value);
+  //   if (touched) control.markAsTouched();
+  // }
 
   it("should create", () => {
     expect(component).toBeTruthy();
