@@ -158,6 +158,22 @@ export class ChapChapAutoComponent {
         newValue: [""],
         marketValue: [""],
       }),
+      paymentForms: this.fb.group({
+        registrationNo: ["", Validators.required],
+        marke: ["", Validators.required],
+        model: ["", Validators.required],
+        fullname: ["", Validators.required],
+        ownerContact: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        effectiveDate: [new Date(), Validators.required],
+      }),
     });
   }
 }

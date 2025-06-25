@@ -10,9 +10,14 @@ import {
 import { FormControl, FormGroup } from "@angular/forms";
 
 export interface AutoSubscriptionSteperForms {
+<<<<<<< HEAD
   vehicleSpecificationsForm: FormGroup<AutoChapChapvehicleSpecificationsForm>;
   paymentForms: FormGroup<PaymentForm>;
   ownerInformationForm: FormGroup<OwnerInformationForm>;
+=======
+  subscriptionForms: FormGroup<AutoChapChapSubscriptionForms>;
+  paymentForms: FormGroup<PaymentForm>;
+>>>>>>> 5290cc84 (feat(chap-chap-auto): payment forms implemetation)
 }
 
 export interface AutoChapChapvehicleSpecificationsForm {
@@ -58,6 +63,7 @@ export enum ChapChapAutoType {
   CAT403 = "403",
 }
 export interface PaymentForm {
+<<<<<<< HEAD
   autoChapChapAssistance: FormControl<AutoChapChapAssistance>;
   paymentTelephoneNumber: FormControl<string>;
   paymentMethod: FormControl<string>;
@@ -179,4 +185,12 @@ export interface AutoChapChapCotationResp {
 export interface SaveBeforPaymentData {
   annexeQuotationMotor: AutoChapChapAnnexeQuotationMotor;
   formula: AutoChapChapFormulesMotor;
+=======
+  registrationNo: FormControl<string>;
+  marke: FormControl<string>;
+  model: FormControl<string>;
+  fullname: FormControl<string>;
+  ownerContact: FormControl<string>;
+  effectiveDate: FormControl<Date>;
+>>>>>>> 5290cc84 (feat(chap-chap-auto): payment forms implemetation)
 }

@@ -1714,6 +1714,7 @@
   "medium_plus_formulas": "Medium plus",
   "premiums_and_warranties": "Premiums and warranties",
   "information_be_provided": "Information to be provided",
+<<<<<<< HEAD
   "Vehicle_registration_number": "Registration no",
   "mobile_payment": "Mobile payment",
   "payment_failure": "Payment failure",
@@ -1736,4 +1737,7 @@
   "EditLead": "Edit Lead",
   "lead_create_phone_no_exist": "This phone number is already linked to another prospect. Please enter an email address or change the number.",
   "errors_lead_create_phone_no_exist_title": "Error: number already in use."
+=======
+  "Vehicle_registration_number": "Registration no"
+>>>>>>> 5290cc84 (feat(chap-chap-auto): payment forms implemetation)
 }
