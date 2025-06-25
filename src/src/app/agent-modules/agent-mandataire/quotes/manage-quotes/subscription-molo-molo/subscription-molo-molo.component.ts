@@ -100,7 +100,6 @@ export class SubscriptionMoloMoloComponent implements OnInit {
   }
 
   gethandleTranslateMessage(value: string): string {
-    console.log("value", value);
     let tiletTranslate = "";
     if (value) {
       this.translationService
@@ -161,7 +160,6 @@ export class SubscriptionMoloMoloComponent implements OnInit {
   private getInsuredData(
     data: Partial<MoloMoloInsuredFormsData>,
   ): Partial<SommaryFormsData> {
-    console.log("data==>>", data);
     return {
       ...data,
       birthdate: this.formatDate(new Date(data.birthdate)),

@@ -98,6 +98,7 @@ export class MoloMoloSommaryFormsComponent {
       this.signValue = "";
     }
   }
+
   btnClearSign() {
     this.signaturePad.clear();
     this.sign = false;
@@ -119,18 +120,15 @@ export class MoloMoloSommaryFormsComponent {
     } catch (err) {
       console.error("File upload failed:", err);
     }
-
-    console.log(
-      "signuploadChange",
-      this.subscriptionMoloMoloForms.get("sommaryForms").value,
-    );
   }
 
   chkaccept(checkaccept: MatCheckbox) {
     this.isAccepted = checkaccept.checked;
   }
 
-  linkTerms() {}
+  linkTerms() {
+    console.log("Link to terms and conditions clicked");
+  }
 
   isEnabled() {
     return (
