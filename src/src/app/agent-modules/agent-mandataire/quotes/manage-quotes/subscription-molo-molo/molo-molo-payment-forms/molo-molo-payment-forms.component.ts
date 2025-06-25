@@ -81,6 +81,8 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
 
   buypolicyDocuments: BuypolicyDocuments;
   paymentData: PaymentMethodeResponse;
+  fraisDadhesion: number;
+  totalPayable: number;
 
   constructor(
     public formateNumbeService: FormateNumbeService,
@@ -101,6 +103,9 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     const viewQuotesQuoteDataCurrentValue =
       changes.viewQuotesQuoteData.currentValue;
     this.quotesQuoteData = viewQuotesQuoteDataCurrentValue;
+    this.fraisDadhesion = Number(this.quotesQuoteData?.fraisDadhesion) || 0;
+    this.totalPayable =
+      this.fraisDadhesion + (this.quotesQuoteData?.deathPremium || 0);
   }
 
   paymentmethodeSelected(methodSelected: PaymentMethodeResponse) {
@@ -222,7 +227,7 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
       this.subscriptionMoloMoloForms.value;
 
     return {
-      totamt: moloPaymentForms.totalAmountPayable.toString().replace(/\s/g, ""),
+      totamt: this.totalPayable.toString().replace(/\s/g, ""),
       montant: Number(
         moloPaymentForms.totalAmountPayable.toString().replace(/\s/g, ""),
       ),

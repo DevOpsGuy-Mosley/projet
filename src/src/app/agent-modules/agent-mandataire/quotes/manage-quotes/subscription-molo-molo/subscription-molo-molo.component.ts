@@ -66,9 +66,11 @@ export class SubscriptionMoloMoloComponent implements OnInit {
     });
   }
   handleInitialePaymentForms(quoteData: MoloMoloQuoteData) {
+    const fraisDadhesion = Number(quoteData?.fraisDadhesion) || 0;
+    const totalPayable = fraisDadhesion + (quoteData?.deathPremium || 0);
     this.subscriptionMoloMoloForms.get("moloPaymentForms")?.patchValue({
       cumulativeContributionsAmount: quoteData.cumulCotisationsBrutes,
-      totalAmountPayable: quoteData.deathPremium,
+      totalAmountPayable: totalPayable,
       paymentPhoneNumber: "",
       paymentMethod: PaymentMethod.ORANGE,
     });
@@ -83,6 +85,7 @@ export class SubscriptionMoloMoloComponent implements OnInit {
   }
 
   handleGoToNextInsuredForm(value: boolean) {
+    console.log("value", value);
     if (value) {
       setTimeout(() => {
         this.myStepper.selectedIndex = 2;

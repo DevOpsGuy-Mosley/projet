@@ -9,6 +9,11 @@
             }
           }
         }
+        .row {
+          .read-only-form-field {
+            height: 4.4em !important;
+          }
+        }
       }
     }
     .sign-container {
@@ -16,11 +21,7 @@
       border: 0px solid #e5e7eb;
       background: #ffffff;
       padding: 16px 16px;
-      .signature-container {
-        .signature-content {
-          // height: 300px;
-        }
-      }
+
       .row {
         .button-content {
           .btn-clear {

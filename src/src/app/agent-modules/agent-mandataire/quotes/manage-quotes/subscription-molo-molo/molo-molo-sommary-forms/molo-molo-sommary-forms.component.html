@@ -339,10 +339,7 @@
         <button
           mat-flat-button
           matStepperNext
-          [disabled]="
-            subscriptionMoloMoloForms?.get('sommaryForms')?.invalid ||
-            !isAccepted
-          "
+          [disabled]="!isEnabled()"
           color="primary"
           class="new-btn-next p-4">
           {{ "next" | translate }}

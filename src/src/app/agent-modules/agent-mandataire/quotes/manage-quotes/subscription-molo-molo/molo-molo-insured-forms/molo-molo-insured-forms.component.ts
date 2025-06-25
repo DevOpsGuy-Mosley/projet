@@ -70,6 +70,7 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
   uploadIdDocumentName = "uploadIdDocument";
   isEditable = false;
   agentProfile: UserModule;
+  uploadIdDocument: Files;
 
   constructor(
     public datepipe: DatePipe,
@@ -232,7 +233,7 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
       const tempfiles: Files = await uploadFileByAsync(event);
       this.uploadIdDocumentName = tempfiles.name;
       tempfiles.content = tempfiles.content.split(",")[1];
-
+      this.uploadIdDocument = tempfiles;
       this.subscriptionMoloMoloForms?.get("moloMoloInsuredForms").setValue({
         ...this.subscriptionMoloMoloForms?.get("moloMoloInsuredForms").value,
         uploadIdDocument: tempfiles,
@@ -359,12 +360,18 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
     this.customerService.postCustomer(customerData).subscribe({
       next: (res) => {
         this.basicLoaderService.handleBundleLoading(false);
-        this.handleGoToNextInsuredForm.emit(true);
         this.patchInsuredForm(res as any);
+        this.isEmailExit = true;
+        this.handleGoToNextInsuredForm.emit(true);
       },
       error: () => {
         this.basicLoaderService.handleBundleLoading(false);
         this.handleGoToNextInsuredForm.emit(false);
+        this.translateErrorsMessage(
+          "warn",
+          "Avertissement",
+          "update_Customer_warning",
+        );
       },
     });
   }
@@ -389,7 +396,7 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
       employer: data?.employer ?? "",
       rib: data?.rib ?? "",
       idDiapazon: data?.idDiapazon,
-      uploadIdDocument: undefined,
+      uploadIdDocument: this.uploadIdDocument,
     });
   }
 }

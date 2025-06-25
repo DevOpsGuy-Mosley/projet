@@ -88,7 +88,13 @@ export class CustomerServiceService {
   postCustomer(newCustomer: CustomerDTO) {
     return this.apiService
       ._post(`${this.customerEndpoint}/AddCustomer`, newCustomer)
-      .pipe(map((responses) => responses));
+      .pipe(
+        map((responses) => responses),
+        catchError((err) => {
+          console.error("Update failed", err);
+          return of(null); // or throwError(() => err) depending on your use case
+        }),
+      );
   }
 
   updateCustomer(newCustomer: CustomerUpdateDTO) {

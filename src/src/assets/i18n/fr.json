@@ -1668,5 +1668,8 @@
   "projecting_contributions_values": "Projection de vos cotisations, épargne constituée et valeurs d'achats",
   "gross_rate": "Taux brut",
   "death_premium": "Prime de décès.",
-  "unexiste_client_message": "Aucun client n'est associé à cette adresse e-mail. Veuillez procéder à son enregistrement."
+  "unexiste_client_message": "Aucun client n'est associé à cette adresse e-mail. Veuillez procéder à son enregistrement.",
+  "membershipMolo_molo_fees": "Frais d'adhésion",
+  "operator_fees": "Frais d'opérateur",
+  "total_payable": "Montant total à payer"
 }

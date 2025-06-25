@@ -1675,5 +1675,8 @@
   "projecting_contributions_values": "Projecting your contributions, accumulated savings and purchase values",
   "gross_rate": "Gross rate",
   "death_premium": "Death premium",
-  "unexiste_client_message": "No customers are associated with this e-mail address. Please register it."
+  "unexiste_client_message": "No customers are associated with this e-mail address. Please register it.",
+  "membershipMolo_molo_fees": "Membership fees",
+  "operator_fees": "Operator fees",
+  "total_payable": "Total amount payable"
 }

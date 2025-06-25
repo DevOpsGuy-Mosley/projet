@@ -17,7 +17,7 @@ import { MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 import { SharedModule } from "../../../../../../@shares/share.module";
 import { SignaturePadComponent } from "&app/@shares/components/signature-pad/signature-pad.component";
-import { uploadFile } from "&app/@core/utils/upload-file";
+import { uploadFileByAsync } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { MatCheckbox, MatCheckboxModule } from "@angular/material/checkbox";
@@ -105,17 +105,25 @@ export class MoloMoloSommaryFormsComponent {
     this.isAccepted = false;
   }
 
-  signuploadChange(event: Event) {
-    const tempfile: Files = uploadFile(event);
+  async signuploadChange(event: Event) {
+    try {
+      const tempfiles: Files = await uploadFileByAsync(event);
+      this.signfilename = tempfiles.name;
+      tempfiles.content = tempfiles.content.split(",")[1];
+      this.tempfile = tempfiles;
+      this.upload = true;
+      this.subscriptionMoloMoloForms.get("sommaryForms").patchValue({
+        ...this.subscriptionMoloMoloForms.get("sommaryForms")?.value,
+        sign: this.tempfile.content,
+      });
+    } catch (err) {
+      console.error("File upload failed:", err);
+    }
 
-    this.idfile = tempfile;
-    this.tempfile = tempfile;
-    this.signfilename = this.tempfile.name;
-    this.upload = true;
-    this.subscriptionMoloMoloForms.get("sommaryForms").patchValue({
-      ...this.subscriptionMoloMoloForms.get("sommaryForms")?.value,
-      sign: this.tempfile.content,
-    });
+    console.log(
+      "signuploadChange",
+      this.subscriptionMoloMoloForms.get("sommaryForms").value,
+    );
   }
 
   chkaccept(checkaccept: MatCheckbox) {
@@ -125,6 +133,10 @@ export class MoloMoloSommaryFormsComponent {
   linkTerms() {}
 
   isEnabled() {
-    return this.isAccepted && this.signed;
+    return (
+      this.isAccepted &&
+      (this.signed || this.upload) &&
+      this.subscriptionMoloMoloForms.get("sommaryForms").valid
+    );
   }
 }
