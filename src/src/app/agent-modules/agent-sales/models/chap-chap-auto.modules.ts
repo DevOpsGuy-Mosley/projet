@@ -3,8 +3,7 @@ import { FormControl, FormGroup } from "@angular/forms";
 
 export interface AutoSubscriptionSteperForms {
   subscriptionForms: FormGroup<AutoChapChapSubscriptionForms>;
-
-  //   paySummaryForms: FormGroup<VoyagePaySummaryForms>;
+  paymentForms: FormGroup<PaymentForm>;
 }
 
 export interface AutoChapChapSubscriptionForms {
@@ -31,4 +30,12 @@ export enum ChapChapAutoType {
   CAT401 = "401",
   CAT402 = "402",
   CAT403 = "403",
+}
+export interface PaymentForm {
+  registrationNo: FormControl<string>;
+  marke: FormControl<string>;
+  model: FormControl<string>;
+  fullname: FormControl<string>;
+  ownerContact: FormControl<string>;
+  effectiveDate: FormControl<Date>;
 }
