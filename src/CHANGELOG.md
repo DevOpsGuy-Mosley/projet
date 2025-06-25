@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.62.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.0...v1.62.1) (2025-06-25)
+
+
+### Bug Fixes
+
+* **auth:** added az agent permission ([700db55](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/700db555a8605ccda7d7f7fbc11bfbe9a7c067ff))
+
 ## [1.62.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.61.2...v1.62.0) (2025-06-25)
 
 
