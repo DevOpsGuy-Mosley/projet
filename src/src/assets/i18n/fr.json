@@ -1700,6 +1700,7 @@
   "min_formulas": "Mini",
   "basic_formulas": "Basic",
   "medium_plus_formulas": "Medium plus",
-  "premiums_and_warranties":"Prime et garanties",
-  "information_be_provided":"Informations à renseigner"
+  "premiums_and_warranties": "Prime et garanties",
+  "information_be_provided": "Informations à renseigner",
+  "Vehicle_registration_number": "N° d'immatriculation"
 }
