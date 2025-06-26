@@ -123,11 +123,8 @@ export class PaymentProcessModalesComponent implements OnInit {
     this.getChapChapContratNumber.subscriptionProductType = Number(productType);
 
     this.checkChapChapPaymentData.subscriptionProductType = Number(productType);
-
     this.paymentNumber = paymentNumber;
     if (this.data.paymentmethodeData) {
-      const { isOrange, isWave, isMoov, isMtn } = this.data.paymentmethodeData;
-      this.isOrange = isOrange;
       this.isWave = isWave;
       this.isMoov = isMoov;
       this.isMtn = isMtn;

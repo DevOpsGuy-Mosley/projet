@@ -18,7 +18,6 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { CommonModule } from "@angular/common";
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
-<<<<<<< HEAD
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MobilePaymentMethodViewsComponent } from "../../../../@shares/components/mobile-payment-method-views/mobile-payment-method-views.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
@@ -40,19 +39,6 @@ import { PaymentProcessData } from "&app/@shares/models/sycapay";
 import { ChapChapSaveBeforPaymentResp } from "../../models/chap-chap.model";
 import { UserService } from "&app/@core/services/user-service";
 import { CommunCheckedValableAcountModaleComponent } from "&app/@shares/components/commun-checked-valable-acount-modale/commun-checked-valable-acount-modale.component";
-=======
-import { Observable } from "rxjs";
-import {
-  GetVechDetailsParam,
-  VechDetails,
-  Vehicle,
-} from "&app/agent-modules/models/InfoServiceDS";
-import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
-import { UserService } from "&app/@core/services/user-service";
-import { UserModule } from "&app/@shares";
-import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
-import { MatDatepickerModule } from "@angular/material/datepicker";
->>>>>>> 5290cc84 (feat(chap-chap-auto): payment forms implemetation)
 
 @Component({
   selector: "app-auto-chap-chap-payment-forms",
@@ -63,7 +49,6 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
-<<<<<<< HEAD
     MatSelectModule,
     MatOptionModule,
     MatAutocompleteModule,
@@ -76,17 +61,12 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
     MatDialogModule,
     MobilePaymentMethodViewsComponent,
     CommunCheckedValableAcountModaleComponent,
-=======
-    MatAutocompleteModule,
-    MatDatepickerModule,
->>>>>>> 5290cc84 (feat(chap-chap-auto): payment forms implemetation)
   ],
   templateUrl: "./auto-chap-chap-payment-forms.component.html",
   styleUrl: "./auto-chap-chap-payment-forms.component.scss",
 })
 export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
-<<<<<<< HEAD
 
   paymentData: PaymentMethodeResponse;
   isValideNumber = false;
@@ -322,74 +302,6 @@ export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
     const field = this.subscriptionChapChapForms
       ?.get("paymentForms")
       ?.get("paymentTelephoneNumber");
-=======
-  filteredOptions: Observable<Vehicle[]>;
-
-  minDate: Date = new Date();
-
-  getVehicleDetailsParam: GetVechDetailsParam = {
-    agentID: "",
-    type: 0,
-  };
-  vehicleDetails: Vehicle[] = [];
-  agentDtls: UserModule;
-
-  constructor(
-    private infoservice: InfoserviceServiceService,
-    private userService: UserService,
-  ) {}
-
-  ngAfterViewInit(): void {
-    this.agentDtls = this.userService.getUserInfos();
-    this.getVehicleDetailsParam.agentID = this.agentDtls.codedp;
-    this.vehicleMakeList();
-  }
-
-  get registrationNoErrors() {
-    const field = this.subscriptionChapChapForms
-      ?.get("paymentForms")
-      ?.get("registrationNo");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      return "req_field";
-    }
-    return null;
-  }
-
-  get makeErrors() {
-    const field = this.subscriptionChapChapForms
-      ?.get("paymentForms")
-      ?.get("marke");
-    if (field?.errors && (field.touched || field.dirty)) {
-      return "req_field";
-    }
-    return undefined;
-  }
-
-  get modelErrors() {
-    const field = this.subscriptionChapChapForms
-      ?.get("paymentForms")
-      ?.get("model");
-    if (field?.errors && (field.touched || field.dirty)) {
-      return "req_field";
-    }
-    return undefined;
-  }
-  get fullNameErrors() {
-    const field = this.subscriptionChapChapForms
-      ?.get("paymentForms")
-      ?.get("fullname");
-    if (field?.errors && (field.touched || field.dirty)) {
-      return "req_field";
-    }
-    return undefined;
-  }
-
-  get phoneErrors() {
-    const field = this.subscriptionChapChapForms
-      ?.get("paymentForms")
-      ?.get("ownerContact");
->>>>>>> 5290cc84 (feat(chap-chap-auto): payment forms implemetation)
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "req_field";
@@ -402,7 +314,6 @@ export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
     return undefined;
   }
 
-<<<<<<< HEAD
   paymentmethodeSelected(methodSelected: PaymentMethodeResponse) {
     this.paymentData = methodSelected;
     this.isValideNumber = methodSelected.isValidPhoneNumber;
@@ -492,33 +403,4 @@ export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
       disableClose: true,
     });
   }
-=======
-  vehicleMakeList() {
-    this.getVehicleDetailsParam.type = 0; // 1 for vehicle make
-    this.infoservice
-      .VehicleList(this.getVehicleDetailsParam)
-      ?.subscribe(async (data: VechDetails) => {
-        if (data.apistatus) {
-          this.vehicleDetails = data.vehicleDtls;
-          this.handleAutocompletion(this.vehicleDetails);
-        }
-      });
-  }
-
-  handleAutocompletion(vehiculeDetails: Vehicle[]) {
-    const makeAbstractControl = this.subscriptionChapChapForms
-      ?.get("paymentForms")
-      ?.get("marke");
-
-    this.filteredOptions = handleAutocompletionFilteredOptions(
-      makeAbstractControl,
-      vehiculeDetails,
-    );
-  }
-
-  vehiculeDetailsTrackBy: TrackByFunction<{ make: string; model: string[] }> = (
-    _: number,
-    payementMethod: { make: string; model: string[] },
-  ) => payementMethod.make;
->>>>>>> 5290cc84 (feat(chap-chap-auto): payment forms implemetation)
 }
