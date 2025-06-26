@@ -345,4 +345,95 @@ describe("AutoChapChapPaymentFormsComponent", () => {
       expect(payBtn.disabled).toBeTrue();
     });
   });
+
+  describe("payment method", () => {
+    it("should set payment method to ORANGE", () => {
+      const response = {
+        isOrange: true,
+        isMtn: false,
+        isWave: false,
+        isMoov: false,
+        isValidPhoneNumber: true,
+      };
+      component.paymentmethodeSelected(response);
+      const paymentMethod = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentMethod",
+      ).value;
+      expect(paymentMethod).toBe("ORANGE");
+      expect(component.isOrangeSelected).toBeTrue();
+      expect(component.isMtnSelected).toBeFalse();
+      expect(component.isWaveSelected).toBeFalse();
+      expect(component.isMoovSelected).toBeFalse();
+      expect(component.isValideNumber).toBeTrue();
+    });
+
+    it("should set payment method to MTN", () => {
+      const response = {
+        isOrange: false,
+        isMtn: true,
+        isWave: false,
+        isMoov: false,
+        isValidPhoneNumber: false,
+      };
+      component.paymentmethodeSelected(response);
+      const paymentMethod = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentMethod",
+      ).value;
+      expect(paymentMethod).toBe("MTN");
+      expect(component.isMtnSelected).toBeTrue();
+      expect(component.isOrangeSelected).toBeFalse();
+      expect(component.isWaveSelected).toBeFalse();
+      expect(component.isMoovSelected).toBeFalse();
+      expect(component.isValideNumber).toBeFalse();
+    });
+
+    it("should set payment method to WAVE", () => {
+      const response = {
+        isOrange: false,
+        isMtn: false,
+        isWave: true,
+        isMoov: false,
+        isValidPhoneNumber: false,
+      };
+      component.paymentmethodeSelected(response);
+      const paymentMethod = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentMethod",
+      ).value;
+      expect(paymentMethod).toBe("WAVE");
+      expect(component.isMtnSelected).toBeFalse();
+      expect(component.isOrangeSelected).toBeFalse();
+      expect(component.isWaveSelected).toBeTrue();
+      expect(component.isMoovSelected).toBeFalse();
+      expect(component.isValideNumber).toBeFalse();
+    });
+    it("should set payment method to MOOV", () => {
+      const response = {
+        isOrange: false,
+        isMtn: false,
+        isWave: false,
+        isMoov: true,
+        isValidPhoneNumber: false,
+      };
+      component.paymentmethodeSelected(response);
+      const paymentMethod = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentMethod",
+      ).value;
+      expect(paymentMethod).toBe("MOOV");
+      expect(component.isMtnSelected).toBeFalse();
+      expect(component.isOrangeSelected).toBeFalse();
+      expect(component.isWaveSelected).toBeFalse();
+      expect(component.isMoovSelected).toBeTrue();
+      expect(component.isValideNumber).toBeFalse();
+    });
+  });
+  it("should disable the Pay button if paymentForms is invalid", () => {
+    component.subscriptionChapChapForms
+      .get("paymentForms")
+      .setErrors({ invalid: true });
+    fixture.detectChanges();
+    const payBtn = fixture.debugElement.query(
+      By.css(".new-btn-pay"),
+    ).nativeElement;
+    expect(payBtn.disabled).toBeTrue();
+  });
 });

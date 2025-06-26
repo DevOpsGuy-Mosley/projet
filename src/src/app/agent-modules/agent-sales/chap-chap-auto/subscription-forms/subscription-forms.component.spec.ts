@@ -192,6 +192,16 @@ describe("SubscriptionFormsComponent", () => {
             Validators.maxLength(10),
           ],
         ],
+        paymentTelephoneNumber: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        paymentMethod: ["", Validators.required],
         effectiveDate: [new Date(), Validators.required],
       }),
     });
