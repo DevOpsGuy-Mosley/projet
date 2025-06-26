@@ -38,4 +38,6 @@ export interface PaymentForm {
   fullname: FormControl<string>;
   ownerContact: FormControl<string>;
   effectiveDate: FormControl<Date>;
+  paymentTelephoneNumber: FormControl<string>;
+  paymentMethod: FormControl<string>;
 }

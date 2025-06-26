@@ -114,12 +114,12 @@ export class PaymentProcessModalesComponent implements OnInit {
     const date = new Date();
     this.dateToday = this.datepipe.transform(date, "dd MMM yyyy HH:mm:ss");
     this.agentDetails = this.userService?.getUserInfos();
-    const { formValues, numeroCotation, premiumTotalPayer } = this.data;
+    const { paymentNumber, numeroCotation, premiumTotalPayer } = this.data;
     this.premiumTotalPayer = premiumTotalPayer?.toString();
     this.numeroCotation = numeroCotation;
     this.getChapChapContratNumber.numeroCotation = numeroCotation;
 
-    this.paymentNumber = formValues?.paymentForms?.paymentNumber;
+    this.paymentNumber = paymentNumber;
     if (this.data.paymentmethodeData) {
       const { isOrange, isWave, isMoov, isMtn } = this.data.paymentmethodeData;
       this.isOrange = isOrange;
@@ -176,9 +176,9 @@ export class PaymentProcessModalesComponent implements OnInit {
   }
 
   handleStartPaymentData() {
-    const { formValues, response, productType } = this.data;
-    const fullName: string = formValues?.subscriptionForms?.fullName;
-    this.paymentNumber = formValues?.paymentForms?.paymentNumber;
+    const { fullName, paymentNumber, response, productType } = this.data;
+
+    this.paymentNumber = paymentNumber;
     this.startPaymentData = {
       telephone: this.paymentNumber,
       name: fullName,

@@ -1,4 +1,11 @@
-import { Component, Input, OnChanges, SimpleChanges } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+} from "@angular/core";
 import { AutoSubscriptionSteperForms } from "../../models/chap-chap-auto.modules";
 import {
   AbstractControl,
@@ -51,6 +58,9 @@ import { MatStepperModule } from "@angular/material/stepper";
 export class SubscriptionFormsComponent implements OnChanges {
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
   @Input() isPrivateCar: boolean;
+
+  @Output() handleAfterCalculate: EventEmitter<any> = new EventEmitter<any>();
+
   scanVehicleRegistrationDoc = "scan_vehicle_registration_document";
   maxiDate = new Date();
 
@@ -100,6 +110,7 @@ export class SubscriptionFormsComponent implements OnChanges {
       const tempfiles: Files =
         await this.uploadFilesService.uploadFileByAsync(event);
       tempfiles.content = tempfiles.content.split(",")[1];
+      this.scanVehicleRegistrationDoc = tempfiles.name;
     } catch (err) {
       console.error("File upload failed:", err);
     }
@@ -207,10 +218,17 @@ export class SubscriptionFormsComponent implements OnChanges {
     } else return "col-md-8";
   }
 
+  onSubscribe() {
+    const formData =
+      this.subscriptionChapChapForms?.get("subscriptionForms").value;
+    this.handleAfterCalculate.emit(formData);
+  }
+
   onCalculate() {
     const formData =
       this.subscriptionChapChapForms?.get("subscriptionForms").value;
 
     console.log("formData", formData);
+    this.isSubmited = true;
   }
 }
