@@ -1705,5 +1705,6 @@
   "premiums_and_warranties": "Prime et garanties",
   "information_be_provided": "Informations à renseigner",
   "Vehicle_registration_number": "N° d'immatriculation",
-  "mobile_payment": "Paiement Mobile"
+  "mobile_payment": "Paiement Mobile",
+  "payment_failure": "Échec du paiement"
 }
