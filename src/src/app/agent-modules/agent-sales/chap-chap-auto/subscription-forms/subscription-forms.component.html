@@ -277,7 +277,12 @@
             [disabled]="
               subscriptionChapChapForms?.get('subscriptionForms')?.invalid
             "
+            [ngClass]="{
+              btndisabled:
+                subscriptionChapChapForms?.get('subscriptionForms')?.invalid,
+            }"
             color="primary"
+            type="button"
             class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-3"
             (click)="onCalculate()">
             {{ "calculate" | translate }}
@@ -315,6 +320,8 @@
             matStepperNext
             id=""
             color="primary"
+            type="button"
+            (click)="onSubscribe()"
             class="next-button col-sm-12 col-md-12 col-lg-12 p-3 button">
             {{ "subscribe" | translate }}
           </button>

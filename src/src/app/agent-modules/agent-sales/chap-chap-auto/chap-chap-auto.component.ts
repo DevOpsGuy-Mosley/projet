@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -6,7 +6,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { MatStepperModule } from "@angular/material/stepper";
+import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import {
   AutoChapChapFormulas,
@@ -37,6 +37,8 @@ import { AutoChapChapPaymentFormsComponent } from "./auto-chap-chap-payment-form
   styleUrl: "./chap-chap-auto.component.scss",
 })
 export class ChapChapAutoComponent {
+  @ViewChild("stepper") myStepper: MatStepper;
+
   subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
   chapChapAutoType = ChapChapAutoType;
   selectedType: string;
@@ -51,6 +53,14 @@ export class ChapChapAutoComponent {
     console.log("event.value ===>>", event.value);
     this.selectedType = event.value;
     this.isPrivateCar = event.value === this.chapChapAutoType.CAT401;
+  }
+
+  handleAfterCalculate(calculateData: any) {
+    console.log("calculateData ===>>", calculateData);
+
+    setTimeout(() => {
+      this.myStepper.selectedIndex = 1;
+    }, 1);
   }
 
   handlerSubscriptionChapChapForm() {
@@ -81,6 +91,16 @@ export class ChapChapAutoComponent {
           ],
         ],
         effectiveDate: [new Date(), Validators.required],
+        paymentTelephoneNumber: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        paymentMethod: ["", Validators.required],
       }),
     });
   }

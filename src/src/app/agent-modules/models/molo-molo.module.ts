@@ -46,7 +46,6 @@ export interface MoloMoloQuoteData {
   deathPremium: number;
   age: number;
   rate: string;
-  comPayer: number;
   option: MoloMoloOption;
   periodicity: PeriodicityLife;
   contractTime: number;

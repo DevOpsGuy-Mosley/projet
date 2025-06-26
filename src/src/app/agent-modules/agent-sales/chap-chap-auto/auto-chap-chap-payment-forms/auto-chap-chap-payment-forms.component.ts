@@ -22,6 +22,13 @@ import { UserService } from "&app/@core/services/user-service";
 import { UserModule } from "&app/@shares";
 import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
 import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MobilePaymentMethodViewsComponent } from "../../../../@shares/components/mobile-payment-method-views/mobile-payment-method-views.component";
+import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
+import { MatButtonModule } from "@angular/material/button";
+import { MatDialog } from "@angular/material/dialog";
+import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-process-modales/payment-process-modales.component";
+import { SUBSCRIPTION_PRODUCT_TYPE } from "&app/agent-modules/models";
+import { MatStepperModule } from "@angular/material/stepper";
 
 @Component({
   selector: "app-auto-chap-chap-payment-forms",
@@ -34,6 +41,9 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
     MatInputModule,
     MatAutocompleteModule,
     MatDatepickerModule,
+    MatButtonModule,
+    MatStepperModule,
+    MobilePaymentMethodViewsComponent,
   ],
   templateUrl: "./auto-chap-chap-payment-forms.component.html",
   styleUrl: "./auto-chap-chap-payment-forms.component.scss",
@@ -51,9 +61,18 @@ export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
   vehicleDetails: Vehicle[] = [];
   agentDtls: UserModule;
 
+  paymentData: PaymentMethodeResponse;
+  isValideNumber = false;
+  isMethodeSelected = false;
+  isOrangeSelected = false;
+  isMtnSelected = false;
+  isWaveSelected = false;
+  isMoovSelected = false;
+
   constructor(
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
+    private readonly dialog: MatDialog,
   ) {}
 
   ngAfterViewInit(): void {
@@ -118,6 +137,35 @@ export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
     return undefined;
   }
 
+  get paymentTelephoneNumberErrors() {
+    const field = this.subscriptionChapChapForms
+      ?.get("paymentForms")
+      ?.get("paymentTelephoneNumber");
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "req_field";
+      } else if (field.errors?.["pattern"]) {
+        return "allow_only_number_warning";
+      } else if (field.errors?.["minlength"]) {
+        return "phone_number_warning";
+      }
+    }
+    return undefined;
+  }
+
+  get dateEffectErrors() {
+    const field = this.subscriptionChapChapForms
+      ?.get("paymentForms")
+      ?.get("effectiveDate");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["required"]) {
+        return "form_date_warning";
+      }
+    }
+    return undefined;
+  }
+
   vehicleMakeList() {
     this.getVehicleDetailsParam.type = 0; // 1 for vehicle make
     this.infoservice
@@ -145,4 +193,63 @@ export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
     _: number,
     payementMethod: { make: string; model: string[] },
   ) => payementMethod.make;
+
+  paymentmethodeSelected(methodSelected: PaymentMethodeResponse) {
+    this.paymentData = methodSelected;
+    this.isValideNumber = methodSelected.isValidPhoneNumber;
+
+    this.isOrangeSelected = methodSelected.isOrange;
+    this.isMtnSelected = methodSelected.isMtn;
+    this.isWaveSelected = methodSelected.isWave;
+    this.isMoovSelected = methodSelected.isMoov;
+    this.isMethodeSelected = true;
+
+    let selectedMethod: string | undefined;
+    if (methodSelected.isOrange) {
+      selectedMethod = "ORANGE";
+    } else if (methodSelected.isMtn) {
+      selectedMethod = "MTN";
+    } else if (methodSelected.isWave) {
+      selectedMethod = "WAVE";
+    } else if (methodSelected.isMoov) {
+      selectedMethod = "MOOV";
+    }
+
+    if (selectedMethod) {
+      this.subscriptionChapChapForms
+        .get("paymentForms")
+        ?.get("paymentMethod")
+        ?.setValue(selectedMethod);
+    }
+  }
+
+  onSubmitToBuy() {
+    const formData = this.subscriptionChapChapForms.value;
+    console.log("formData ===>>", formData);
+    this.handleDialogOpened();
+  }
+
+  handleDialogOpened() {
+    const formValues = this.subscriptionChapChapForms.value;
+
+    const paymentProcessData = {
+      paymentNumber: formValues.paymentForms.paymentTelephoneNumber,
+      fullName: formValues.paymentForms.fullname,
+      premiumTotalPayer: 8000,
+      numeroCotation: "DNSC0012458",
+      response: {
+        orderID: "250.638863744822254721",
+        ussdOrange: "*144*1*1*250.638863744822254721#",
+        ussdMtn: "*165*1*1*250.638863744822254721#",
+      },
+      productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
+      paymentmethodeData: this.paymentData,
+    };
+
+    this.dialog.open(PaymentProcessModalesComponent, {
+      data: paymentProcessData,
+      width: "35%",
+      disableClose: true,
+    });
+  }
 }
