@@ -1,5 +1,7 @@
 import {
+  MoloMoloOption,
   MoloMoloQuoteCalculePlan,
+  PeriodicityLife,
   RelationshipCode,
 } from "&app/agent-modules/models/molo-molo.module";
 
@@ -210,11 +212,12 @@ export const QUOTES_MOLO_MOLO_CALCULATE = {
   deathPremium: 50000,
   age: 35,
   rate: "3.5%",
-  option: 0,
-  periodicity: 0,
+  option: MoloMoloOption.Standard,
+  periodicity: PeriodicityLife.MONTHLY,
   contractTime: 3,
   garanties: "",
   finCarence: "2026-01-31T00:00:00",
+  fraisDadhesion: "3000",
   moCommission: {
     canal: "",
     numeroPayment: "",
@@ -223,7 +226,7 @@ export const QUOTES_MOLO_MOLO_CALCULATE = {
     isPayable: true,
     nomAgent: "",
     taux: "",
-    comPayer: 0,
+    comPayer: 1000,
   },
   evolutionContrat: [
     {

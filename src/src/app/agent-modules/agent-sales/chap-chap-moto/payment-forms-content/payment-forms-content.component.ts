@@ -6,7 +6,10 @@ import { MotorsOverallConditionComponent } from "&app/@shares/components/motors-
 import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-process-modales/payment-process-modales.component";
 import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
-import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
+import {
+  PaymentProcessData,
+  StartMobilePaymentDto,
+} from "&app/@shares/models/sycapay";
 import {
   MotorTotalValuse,
   SUBSCRIPTION_PRODUCT_TYPE,
@@ -119,13 +122,15 @@ export class PaymentFormsContentComponent implements AfterViewInit {
       .postSaveBeforePaymentChapChapMotor(this.startSaveBeforPaymentData)
       .subscribe({
         next: (response) => {
-          const paymentProcessData = {
-            formValues,
+          const paymentProcessData: PaymentProcessData = {
+            paymentNumber: formValues.paymentForms.paymentTelephoneNumber,
+            fullName: formValues.paymentForms.fullname,
             premiumTotalPayer: this.cotationMotorcyclesResp.premiumTotalPayer,
             numeroCotation: this.cotationMotorcyclesResp.cotationNumber,
             response: response.details,
             productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
             paymentmethodeData: this.paymentmethodeData,
+            comPayer: 0,
           };
 
           this.dialog.open(PaymentProcessModalesComponent, {

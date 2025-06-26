@@ -9,6 +9,7 @@ import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-
 import { SaveBeforePaymentResponse } from "&app/agent-modules/models/molo-molo.module";
 import { MatDialog } from "@angular/material/dialog";
 import { SUBSCRIPTION_PRODUCT_TYPE } from "&app/agent-modules/models";
+import { PaymentProcessData } from "&app/@shares/models/sycapay";
 
 @Injectable()
 export class MoloMoloPaymentStrategyService {
@@ -35,20 +36,15 @@ export class MoloMoloPaymentStrategyService {
 
         const { details } = data as SaveBeforePaymentResponse;
 
-        const formValues = {
-          paymentForms: {
-            paymentNumber: sycapayPaymentValue.telephone,
-            subscriptionForms: `${sycapayPaymentValue.firstname} ${sycapayPaymentValue.lastname}`,
-          },
-        };
-        const paymentProcessData = {
-          formValues,
+        const paymentProcessData: PaymentProcessData = {
+          paymentNumber: sycapayPaymentValue.telephone,
+          fullName: `${sycapayPaymentValue.firstname} ${sycapayPaymentValue.lastname}`,
           premiumTotalPayer: Number(sycapayPaymentValue.totamt),
           numeroCotation: sycapayPaymentValue.numeroCotation,
           productType: SUBSCRIPTION_PRODUCT_TYPE.MOLO_MOLO,
           response: details,
           comPayer: sycapayPaymentValue.comPayer,
-          quoteId: sycapayPaymentValue.quoteId,
+          quoteId: Number(sycapayPaymentValue.quoteId),
           customerID: sycapayPaymentValue.customerID,
           paymentmethodeData: sycapayPaymentValue.paymentData,
         };

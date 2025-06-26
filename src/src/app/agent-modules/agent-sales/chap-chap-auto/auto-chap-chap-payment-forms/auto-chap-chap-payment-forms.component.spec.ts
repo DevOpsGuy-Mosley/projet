@@ -23,6 +23,12 @@ import {
 } from "&app/agent-modules/models/InfoServiceDS";
 import { of } from "rxjs";
 import { HttpClientModule } from "@angular/common/http";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { NO_ERRORS_SCHEMA } from "@angular/core";
+import { MatNativeDateModule } from "@angular/material/core";
+import { MatButtonModule } from "@angular/material/button";
+import { MatStepperModule } from "@angular/material/stepper";
 
 describe("AutoChapChapPaymentFormsComponent", () => {
   let component: AutoChapChapPaymentFormsComponent;
@@ -40,9 +46,14 @@ describe("AutoChapChapPaymentFormsComponent", () => {
         AutoChapChapPaymentFormsComponent,
         ReactiveFormsModule,
         MatFormFieldModule,
-        BrowserAnimationsModule,
-        HttpClientModule,
         MatInputModule,
+        HttpClientModule,
+        MatAutocompleteModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
+        BrowserAnimationsModule,
+        MatStepperModule,
+        MatButtonModule,
         TranslateModule.forRoot({
           loader: {
             provide: TranslateLoader,
@@ -56,7 +67,10 @@ describe("AutoChapChapPaymentFormsComponent", () => {
           provide: InfoserviceServiceService,
           useValue: infoserviceServiceServiceSpy,
         },
+        // { provide: DateAdapter, useClass: CustomDateAdapter },
+        // { provide: MAT_DATE_FORMATS, useValue: {} },
       ],
+      schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AutoChapChapPaymentFormsComponent);
@@ -85,6 +99,16 @@ describe("AutoChapChapPaymentFormsComponent", () => {
         model: ["", Validators.required],
         fullname: ["", Validators.required],
         ownerContact: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        paymentMethod: ["", Validators.required],
+        paymentTelephoneNumber: [
           "",
           [
             Validators.required,
@@ -153,38 +177,73 @@ describe("AutoChapChapPaymentFormsComponent", () => {
     });
   });
 
-  // describe("fullname errors", () => {
-  //   it('should return "req_field" if fullname is invalid and touched', () => {
-  //     setControlState("paymentForms.fullname", "", true);
-  //     expect(component.modelErrors).toBe("req_field");
-  //   });
+  describe("fullNameErrors", () => {
+    it('should return "req_field" if fullname is invalid and touched', () => {
+      setControlState("paymentForms.fullname", "", true);
+      expect(component.fullNameErrors).toBe("req_field");
+    });
 
-  //   it("should return undefined if fullname is valid", () => {
-  //     setControlState("paymentForms.fullname", "Yao Jean", true);
-  //     expect(component.modelErrors).toBeUndefined();
-  //   });
+    it("should return undefined if fullname is valid", () => {
+      setControlState("paymentForms.fullname", "John Doe", true);
+      expect(component.fullNameErrors).toBeUndefined();
+    });
 
-  //   it("should return undefined if fullname is invalid but not touched or dirty", () => {
-  //     setControlState("paymentForms.fullname", "");
-  //     expect(component.modelErrors).toBeUndefined();
-  //   });
-  // });
-  // describe("fullname errors", () => {
-  //   it('should return "req_field" if fullname is invalid and touched', () => {
-  //     setControlState("paymentForms.fullname", "", true);
-  //     expect(component.modelErrors).toBe("req_field");
-  //   });
+    it("should return undefined if fullname is invalid but not touched or dirty", () => {
+      setControlState("paymentForms.fullname", "");
+      expect(component.fullNameErrors).toBeUndefined();
+    });
+  });
+  describe("effective date control", () => {
+    it("should render the datepicker input and update form control on value change", () => {
+      const input = fixture.debugElement.query(
+        By.css('input[formControlName="effectiveDate"]'),
+      ).nativeElement;
+      input.value = new Date("2023-12-31");
+      input.dispatchEvent(new Event("input"));
+      fixture.detectChanges();
+      const control = component.subscriptionChapChapForms?.get("paymentForms");
 
-  //   it("should return undefined if fullname is valid", () => {
-  //     setControlState("paymentForms.fullname", "Yao Jean", true);
-  //     expect(component.modelErrors).toBeUndefined();
-  //   });
+      expect(control.get("effectiveDate").value).toEqual(
+        new Date("2023-12-31"),
+      );
+    });
 
-  //   it("should return undefined if fullname is invalid but not touched or dirty", () => {
-  //     setControlState("paymentForms.fullname", "");
-  //     expect(component.modelErrors).toBeUndefined();
-  //   });
-  // });
+    it("should have minDate attribute set if provided", () => {
+      component.minDate = new Date(2023, 0, 1);
+      fixture.detectChanges();
+      const input = fixture.debugElement.query(
+        By.css('input[formControlName="effectiveDate"]'),
+      ).nativeElement;
+      expect(input.getAttribute("min")).toBeTruthy();
+    });
+
+    it('should return "form_date_warning" if effectiveDate is required and touched', () => {
+      const dateControl = component.subscriptionChapChapForms.get(
+        "paymentForms.effectiveDate",
+      );
+      dateControl.markAsTouched();
+      dateControl.setValue(null);
+      expect(component.dateEffectErrors).toBe("form_date_warning");
+    });
+
+    it("should return undefined if effectiveDate is valid", () => {
+      const dateControl = component.subscriptionChapChapForms.get(
+        "paymentForms.effectiveDate",
+      );
+      dateControl.setValue(new Date("2023-12-31"));
+      dateControl.markAsTouched();
+      expect(component.dateEffectErrors).toBeUndefined();
+    });
+
+    it("should return undefined if effectiveDate is invalid but not touched or dirty", () => {
+      const dateControl = component.subscriptionChapChapForms.get(
+        "paymentForms.effectiveDate",
+      );
+      dateControl.setValue(null);
+      expect(component.dateEffectErrors).toBeUndefined();
+    });
+  });
+
   describe("ownerContact errors", () => {
     it('should return "req_field" if ownerContact is required and touched', () => {
       const phoneControl = component.subscriptionChapChapForms.get(
@@ -228,6 +287,57 @@ describe("AutoChapChapPaymentFormsComponent", () => {
       );
       phoneControl.setValue("");
       expect(component.phoneErrors).toBeUndefined();
+    });
+  });
+
+  describe("payment telephone number errors", () => {
+    it('should return "req_field" if paymentTelephoneNumber is required and touched', () => {
+      const phoneControl = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentTelephoneNumber",
+      );
+      phoneControl.markAsTouched();
+      phoneControl.setValue("");
+      expect(component.paymentTelephoneNumberErrors).toBe("req_field");
+    });
+
+    it('should return "allow_only_number_warning" if paymentTelephoneNumber has pattern error', () => {
+      const phoneControl = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentTelephoneNumber",
+      );
+      phoneControl.markAsTouched();
+      phoneControl.setValue("abc123");
+      expect(component.paymentTelephoneNumberErrors).toBe(
+        "allow_only_number_warning",
+      );
+    });
+
+    it('should return "phone_number_warning" if paymentTelephoneNumber is too short', () => {
+      const phoneControl = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentTelephoneNumber",
+      );
+      phoneControl.setValue("123");
+      phoneControl.markAsTouched();
+      phoneControl.updateValueAndValidity(); // less than minlength
+      expect(component.paymentTelephoneNumberErrors).toBe(
+        "phone_number_warning",
+      );
+    });
+
+    it("should return undefined if paymentTelephoneNumber is valid", () => {
+      const phoneControl = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentTelephoneNumber",
+      );
+      phoneControl.markAsTouched();
+      phoneControl.setValue("0587451205"); // Make sure this meets all validators
+      expect(component.paymentTelephoneNumberErrors).toBeUndefined();
+    });
+
+    it("should return undefined if paymentTelephoneNumber is invalid but not touched or dirty", () => {
+      const phoneControl = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentTelephoneNumber",
+      );
+      phoneControl.setValue("");
+      expect(component.paymentTelephoneNumberErrors).toBeUndefined();
     });
   });
 
@@ -328,5 +438,135 @@ describe("AutoChapChapPaymentFormsComponent", () => {
     component.ngAfterViewInit();
 
     expect(component.vehicleMakeList).toHaveBeenCalled();
+  });
+
+  describe("payment method", () => {
+    it("should set payment method to ORANGE", () => {
+      const response = {
+        isOrange: true,
+        isMtn: false,
+        isWave: false,
+        isMoov: false,
+        isValidPhoneNumber: true,
+      };
+      component.paymentmethodeSelected(response);
+      const paymentMethod = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentMethod",
+      ).value;
+      expect(paymentMethod).toBe("ORANGE");
+      expect(component.isOrangeSelected).toBeTrue();
+      expect(component.isMtnSelected).toBeFalse();
+      expect(component.isWaveSelected).toBeFalse();
+      expect(component.isMoovSelected).toBeFalse();
+      expect(component.isValideNumber).toBeTrue();
+    });
+
+    it("should set payment method to MTN", () => {
+      const response = {
+        isOrange: false,
+        isMtn: true,
+        isWave: false,
+        isMoov: false,
+        isValidPhoneNumber: false,
+      };
+      component.paymentmethodeSelected(response);
+      const paymentMethod = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentMethod",
+      ).value;
+      expect(paymentMethod).toBe("MTN");
+      expect(component.isMtnSelected).toBeTrue();
+      expect(component.isOrangeSelected).toBeFalse();
+      expect(component.isWaveSelected).toBeFalse();
+      expect(component.isMoovSelected).toBeFalse();
+      expect(component.isValideNumber).toBeFalse();
+    });
+
+    it("should set payment method to WAVE", () => {
+      const response = {
+        isOrange: false,
+        isMtn: false,
+        isWave: true,
+        isMoov: false,
+        isValidPhoneNumber: false,
+      };
+      component.paymentmethodeSelected(response);
+      const paymentMethod = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentMethod",
+      ).value;
+      expect(paymentMethod).toBe("WAVE");
+      expect(component.isMtnSelected).toBeFalse();
+      expect(component.isOrangeSelected).toBeFalse();
+      expect(component.isWaveSelected).toBeTrue();
+      expect(component.isMoovSelected).toBeFalse();
+      expect(component.isValideNumber).toBeFalse();
+    });
+    it("should set payment method to MOOV", () => {
+      const response = {
+        isOrange: false,
+        isMtn: false,
+        isWave: false,
+        isMoov: true,
+        isValidPhoneNumber: false,
+      };
+      component.paymentmethodeSelected(response);
+      const paymentMethod = component.subscriptionChapChapForms.get(
+        "paymentForms.paymentMethod",
+      ).value;
+      expect(paymentMethod).toBe("MOOV");
+      expect(component.isMtnSelected).toBeFalse();
+      expect(component.isOrangeSelected).toBeFalse();
+      expect(component.isWaveSelected).toBeFalse();
+      expect(component.isMoovSelected).toBeTrue();
+      expect(component.isValideNumber).toBeFalse();
+    });
+  });
+  it("should disable the Pay button if paymentForms is invalid", () => {
+    component.subscriptionChapChapForms
+      .get("paymentForms")
+      .setErrors({ invalid: true });
+    fixture.detectChanges();
+    const payBtn = fixture.debugElement.query(
+      By.css(".new-btn-pay"),
+    ).nativeElement;
+    expect(payBtn.disabled).toBeTrue();
+  });
+
+  it("should enable the Pay button if paymentForms is valid", () => {
+    component.subscriptionChapChapForms.get("paymentForms").patchValue({
+      registrationNo: "ABC123",
+      marke: "Toyota",
+      model: "Corolla",
+      fullname: "John Doe",
+      ownerContact: "0587451205",
+      paymentMethod: "ORANGE",
+      paymentTelephoneNumber: "0587451205",
+      effectiveDate: new Date(),
+    });
+
+    fixture.detectChanges();
+    const payBtn = fixture.debugElement.query(
+      By.css(".new-btn-pay"),
+    ).nativeElement;
+    expect(payBtn.disabled).toBeFalse();
+  });
+
+  it("should call onSubmitToBuy when Pay button is clicked", () => {
+    spyOn(component, "onSubmitToBuy");
+    component.subscriptionChapChapForms.get("paymentForms").patchValue({
+      registrationNo: "ABC123",
+      marke: "Toyota",
+      model: "Corolla",
+      fullname: "John Doe",
+      ownerContact: "0587451205",
+      paymentMethod: "ORANGE",
+      paymentTelephoneNumber: "0587451205",
+      effectiveDate: new Date(),
+    });
+    fixture.detectChanges();
+    const payBtn = fixture.debugElement.query(
+      By.css(".new-btn-pay"),
+    ).nativeElement;
+    payBtn.click();
+    expect(component.onSubmitToBuy).toHaveBeenCalled();
   });
 });

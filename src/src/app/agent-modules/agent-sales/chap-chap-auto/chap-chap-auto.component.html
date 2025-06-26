@@ -29,14 +29,15 @@
         </div>
         <app-subscription-forms
           [isPrivateCar]="isPrivateCar"
+          (handleAfterCalculate)="handleAfterCalculate($event)"
           [subscriptionChapChapForms]="
             subscriptionChapChapForms
           "></app-subscription-forms>
       </mat-step>
       <mat-step
         id="quote-save-stepper"
-        formGroupName="moloMoloQuoteCalculeForms"
-        [stepControl]="subscriptionChapChapForms.get('subscriptionForms')!">
+        formGroupName="paymentForms"
+        [stepControl]="subscriptionChapChapForms.get('paymentForms')!">
         <h6 class="state-label mb-5">{{ "step" | translate }} 2/2</h6>
         <app-auto-chap-chap-payment-forms
           [subscriptionChapChapForms]="
