@@ -1710,5 +1710,6 @@
   "premiums_and_warranties": "Premiums and warranties",
   "information_be_provided": "Information to be provided",
   "Vehicle_registration_number": "Registration no",
-  "mobile_payment": "Mobile payment"
+  "mobile_payment": "Mobile payment",
+  "payment_failure": "Payment failure"
 }
