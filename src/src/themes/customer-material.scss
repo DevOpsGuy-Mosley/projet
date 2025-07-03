@@ -1075,6 +1075,23 @@ input::-webkit-inner-spin-button {
       width: 31em !important;
     }
   }
+
+  .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) {
+    @media (min-width: 400px) {
+      display: flex;
+      width: 25em !important;
+    }
+    @media (max-width: 375px) {
+      width: 50% !important;
+    }
+
+    @media (max-width: 390px) {
+      width: 51% !important;
+    }
+    @media (max-width: 300px) {
+      width: 51% !important;
+    }
+  }
 }
 
 .mat-chip-set-refronte {
