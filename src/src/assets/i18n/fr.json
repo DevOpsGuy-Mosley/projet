@@ -1534,7 +1534,7 @@
   "molo_molo_membership_fee": "Frais d'adhésion: 3 000 F CFA",
   "get_quote_now": "Obtenez un devis dès maintenant",
   "molo_molo_header_image_text": "Parce que tout le monde mérite une protection, sans exception.",
-  "assurance_molo_molo_subtile": "Molo Molo est un produit inclusif qui rend l'assurance accessible à tous, notamment les personnes à faibles revenus ou exclus dans le secteur informel. Elle propose une couverture contre les risques de décès ou d'invalidité et garantit une épargne au souscripteur. Grâce à sa gestion simple via digazoon, ce produit permet aux personnes de pouvoir bénéficier d'une sécurité financière, contribuant ainsi à une meilleure inclusion sociale.",
+  "assurance_molo_molo_subtile": "Molo Molo est un produit inclusif qui rend l'assurance accessible à tous, notamment les personnes à faibles revenus ou exclus dans le secteur informel. Elle propose une couverture contre les risques de décès ou d'invalidité et garantit une épargne au souscripteur. Grâce à sa gestion simple via diapazon , ce produit permet aux personnes de pouvoir bénéficier d'une sécurité financière, contribuant ainsi à une meilleure inclusion sociale.",
   "WEEKLY": "Hebdomadaire",
   "MONTHLY": "Mensuel",
   "QUARTERLYs": "Trimestriel",
@@ -1638,7 +1638,7 @@
   "step": "Étape",
   "molo_molo_insured_form_title": "Entrez les informations de l'assuré",
   "molo_molo_email_exist_form_title": "Entrez l'email de l'assuré",
-  "molo_molo_beneficiary_form_title": "Information sur les bénéficiaire",
+  "molo_molo_beneficiary_form_title": "Information sur les bénéficiaires",
   "molo_molo_beneficiary_type01": "Conjoint(e) et enfants nés et à naître",
   "molo_molo_beneficiary_Born_and_unborn": "Enfants nés et à naître",
   "other_to_specify": "Autre à préciser",
@@ -1671,5 +1671,6 @@
   "unexiste_client_message": "Aucun client n'est associé à cette adresse e-mail. Veuillez procéder à son enregistrement.",
   "membershipMolo_molo_fees": "Frais d'adhésion",
   "operator_fees": "Frais d'opérateur",
-  "total_payable": "Montant total à payer"
+  "total_payable": "Montant total à payer",
+  "marital_status": "Situation matrimoniale"
 }

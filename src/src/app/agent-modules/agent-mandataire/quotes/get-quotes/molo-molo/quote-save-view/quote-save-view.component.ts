@@ -124,7 +124,7 @@ export class QuoteSaveViewComponent {
         this.isSubmitedLoading = false;
         this.basicLoaderService.handleBundleLoading(false);
         this.router.navigate([
-          `/Mandataire/Quotes/ManageQuotes/SubscriptionMoloMolo/${res.quoteID}`,
+          `/Mandataire/Quotes/GetQuote/quote-getquote-molo-molo/SubscriptionMoloMolo/${res.quoteID}`,
         ]);
       },
       error: () => {

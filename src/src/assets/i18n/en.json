@@ -1678,5 +1678,6 @@
   "unexiste_client_message": "No customers are associated with this e-mail address. Please register it.",
   "membershipMolo_molo_fees": "Membership fees",
   "operator_fees": "Operator fees",
-  "total_payable": "Total amount payable"
+  "total_payable": "Total amount payable",
+  "marital_status": "Marital status"
 }
