@@ -1,6 +1,8 @@
 .payment-process-container {
-  padding: 24px;
-  font-family: "AllianzNeo-Light";
+  padding-top: 24px;
+  padding-bottom: 24px;
+  padding: 0px;
+  font-family: "AllianzNeo-Light", sans-serif;
   @media (max-width: 560px) {
     max-width: 95vw !important;
     width: 95% !important;
@@ -13,15 +15,44 @@
       .contrat-generation {
         height: 80%;
         padding: 10px;
-        font-family: "AllianzNeo-Light";
+        font-family: "AllianzNeo-Light", sans-serif;
+
+        .success-processing-messages-container {
+          .success-processing-messages {
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+            color: #4b5563;
+            text-align: center;
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 30px; /* 166.667% */
+          }
+        }
+
+        .contact-infos {
+          .contact-infos-content {
+            padding-left: 24px !important;
+            padding-right: 24px !important;
+            color: #4b5563;
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 28px; /* 155.556% */
+            margin-bottom: 24px;
+          }
+        }
 
         .button-content {
-          .button-close {
-            font-family: "AllianzNeo-Light";
-            height: 33px !important;
-            font-size: 12px;
-            background-color: #017d8c;
-            color: #fff;
+          .btn {
+            border-radius: 12px;
+            border: 0px solid #e5e7eb;
+            background: var(--Primary-Sanlam-Blue, #0075c9);
+            box-shadow:
+              0px 4px 6px 0px rgba(0, 0, 0, 0.1),
+              0px 10px 15px 0px rgba(0, 0, 0, 0.1);
             @media (max-width: 768px) {
               width: 25%;
             }

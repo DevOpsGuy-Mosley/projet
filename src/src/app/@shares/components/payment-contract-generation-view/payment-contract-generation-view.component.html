@@ -1,7 +1,7 @@
 <div class="body-contrat-generatiooon-view">
   <div *ngIf="isContractGenerated" class="file-generation-succesfull">
     <div class="d-flex justify-content-center">
-      <img src="assets\images\tick.svg" class="img-fluid" />
+      <img src="assets\images\tick.svg" alt="tick" class="img-fluid" />
     </div>
 
     <div class="content-generation-sucess d-flex justify-content-center">
@@ -10,9 +10,12 @@
       </h4>
     </div>
 
-    <div class="content-generation-sucess d-flex justify-content-center">
+    <div
+      *ngIf="contractNumber"
+      class="content-generation-sucess d-flex justify-content-center">
       <p class="d-flex align-items-center">
-        {{ "contract_number" | translate }} : {{ contractNumber }}
+        {{ "contract_number" | translate }} :
+        {{ contractNumber }}
       </p>
     </div>
   </div>
@@ -28,7 +31,7 @@
 
       <div
         class="d-flex justify-content-center generation-failed-image-content my-3">
-        <img src="assets\images\tick.svg" class="img-fluid" />
+        <img src="assets\images\tick.svg" alt="tick" class="img-fluid" />
       </div>
 
       <div class="generation-faill-first-infos mt-2">
