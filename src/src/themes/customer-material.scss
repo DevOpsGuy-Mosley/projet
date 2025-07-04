@@ -1078,7 +1078,7 @@ input::-webkit-inner-spin-button {
   .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) {
     @media (min-width: 400px) {
       display: flex;
-      width: 25em !important;
+      width: 50% !important;
     }
     @media (max-width: 375px) {
       width: 50% !important;
