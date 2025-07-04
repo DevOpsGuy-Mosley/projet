@@ -8,28 +8,24 @@
       </h4>
     </div>
 
-    <div
-      class="content-retrocommussion-sucess row d-flex justify-content-center">
+    <div class="content-retrocommussion-sucess d-flex justify-content-center">
       <div class="row">
         <div
           class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.montant">
-          <p class="d-flex align-items-center">
-            <span class="title">
-              {{ "retrocommission_amount" | translate }} </span
-            ><span class="title">:</span>
-            <span> {{ startCommitionMobilePaymentResp?.montant }}</span>
+          <p class="d-flex align-items-center gap-2">
+            {{ "retrocommission_amount" | translate }}:
+
+            {{ startCommitionMobilePaymentResp?.montant }}
           </p>
         </div>
         <div
-          class="col-12 col-sm-12 col-md-6"
-          *ngIf="!!startCommitionMobilePaymentResp?.datetransfer">
-          <p class="d-flex align-items-center">
-            <span class="title"> {{ "date_transfer" | translate }} </span
-            ><span class="title">:</span>
-            <span>
-              {{ startCommitionMobilePaymentResp?.datetransfer }}
-            </span>
+          *ngIf="!!startCommitionMobilePaymentResp?.datetransfer"
+          class="col-12 col-sm-12 col-md-6">
+          <p class="d-flex align-items-center gap-2">
+            {{ "date_transfer" | translate }} :
+
+            {{ startCommitionMobilePaymentResp?.datetransfer }}
           </p>
         </div>
       </div>
@@ -38,23 +34,17 @@
         <div
           class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.referenceid">
-          <p class="d-flex align-items-center">
-            <span class="title"> {{ "referenceid" | translate }} </span
-            ><span class="title">:</span>
-            <span>
-              {{ startCommitionMobilePaymentResp?.referenceid }}
-            </span>
+          <p class="d-flex align-items-center gap-2">
+            {{ "referenceid" | translate }} :
+            {{ startCommitionMobilePaymentResp?.referenceid }}
           </p>
         </div>
         <div
           class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.orderid">
           <p class="d-flex align-items-center">
-            <span class="title"> {{ "order_id" | translate }} </span
-            ><span class="title">:</span>
-            <span>
-              {{ startCommitionMobilePaymentResp?.orderid }}
-            </span>
+            {{ "order_id" | translate }} :
+            {{ startCommitionMobilePaymentResp?.orderid }}
           </p>
         </div>
       </div>
@@ -64,22 +54,17 @@
           class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.transactionid">
           <p class="d-flex align-items-center">
-            <span class="title"> {{ "transaction_id" | translate }} </span>
-            <span class="title">:</span>
-            <span>
-              {{ startCommitionMobilePaymentResp?.transactionid }}
-            </span>
+            {{ "transaction_id" | translate }}:
+
+            {{ startCommitionMobilePaymentResp?.transactionid }}
           </p>
         </div>
         <div
           class="col-12 col-sm-12 col-md-6"
           *ngIf="!!startCommitionMobilePaymentResp?.contact">
           <p class="d-flex align-items-center">
-            <span class="title"> {{ "Contact" | translate }} </span>
-            <span class="title">:</span>
-            <span>
-              {{ startCommitionMobilePaymentResp?.contact }}
-            </span>
+            {{ "Contact" | translate }} :
+            {{ startCommitionMobilePaymentResp?.contact }}
           </p>
         </div>
       </div>

@@ -5,10 +5,34 @@
     .content-generation-sucess,
     .generation-failed-content {
       padding-top: 30px;
+      .header-content {
+        h4 {
+          color: #417505;
+          text-align: center;
+          font-family: "AllianzNeo-Light", sans-serif;
+          font-size: 36px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 40px; /* 111.111% */
+        }
+      }
       h4 {
-        font-family: "AllianzNeo-Light";
         color: #417505;
-        font-size: 2em;
+        text-align: center;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 36px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 40px; /* 111.111% */
+      }
+      p {
+        color: #374151;
+        text-align: center;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 28px;
       }
     }
   }

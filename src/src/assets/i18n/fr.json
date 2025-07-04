@@ -1706,5 +1706,7 @@
   "information_be_provided": "Informations à renseigner",
   "Vehicle_registration_number": "N° d'immatriculation",
   "mobile_payment": "Paiement Mobile",
-  "payment_failure": "Échec du paiement"
+  "payment_failure": "Échec du paiement",
+  "success_processing_messages": "Merci d'avoir choisi SanalmAllianz. Vous pouvez accéder aux détails de la police dans la section Mes Polices . En cas de questions ou d'assistance, veuillez nous contacter en utilisant les coordonnées ci-dessous.",
+  "failed_paiment_messages": "Le paiement n'a pas pu être traité. Veuillez vérifier vos informations de paiement et réessayer. Pour toute assistance, contactez- nous avec les détails ci-dessous."
 }

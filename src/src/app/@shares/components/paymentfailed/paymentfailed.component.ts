@@ -1,3 +1,4 @@
+import { EMAIL_ALLIANZ, CONTACT_ALLIANZ } from "&app/@shares/constants";
 import { Component, EventEmitter, Output } from "@angular/core";
 
 @Component({
@@ -8,6 +9,9 @@ import { Component, EventEmitter, Output } from "@angular/core";
 export class PaymentfailedComponent {
   @Output() goBackEvent = new EventEmitter<boolean>();
   @Output() reTryEvent = new EventEmitter<boolean>();
+
+  emailAllianz = EMAIL_ALLIANZ;
+  contactAllianz = CONTACT_ALLIANZ;
 
   goBack() {
     this.goBackEvent.emit(true);
