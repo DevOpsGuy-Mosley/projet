@@ -21,6 +21,8 @@ All notable changes to this project will be documented in this file. See [standa
 ### [1.62.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.8...v1.62.9) (2025-07-09)
 
 ### [1.62.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.7...v1.62.8) (2025-07-09)
+### [1.63.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.1...v1.63.2) (2025-07-04)
+
 ### [1.63.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.0...v1.63.1) (2025-07-04)
 
 ## [1.63.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.2...v1.63.0) (2025-07-04)
