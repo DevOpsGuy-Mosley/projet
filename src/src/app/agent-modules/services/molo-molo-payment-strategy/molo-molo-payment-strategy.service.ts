@@ -49,6 +49,8 @@ export class MoloMoloPaymentStrategyService {
           paymentmethodeData: sycapayPaymentValue.paymentData,
         };
 
+        console.log("paymentProcessData ===>>", paymentProcessData);
+
         const dialogRef = this.dialog.open(PaymentProcessModalesComponent, {
           data: paymentProcessData,
           width: "35%",

@@ -27,7 +27,9 @@
       }
 
       .row {
-        .col-12 {
+        padding-left: 30px !important;
+        padding-right: 24px !important;
+        .content-details {
           p {
             color: #374151;
             text-align: center;
