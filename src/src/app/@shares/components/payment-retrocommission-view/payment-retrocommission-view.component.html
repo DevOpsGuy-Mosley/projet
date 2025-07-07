@@ -8,11 +8,12 @@
       </h4>
     </div>
 
-    <div class="content-retrocommussion-sucess d-flex justify-content-center">
+    <div
+      class="content-retrocommussion-sucess container-details d-flex flex-column justify-content-center">
       <div class="row">
         <div
-          class="col-12 col-sm-12 col-md-6"
-          *ngIf="!!startCommitionMobilePaymentResp?.montant">
+          *ngIf="!!startCommitionMobilePaymentResp?.montant"
+          class="col-12 col-sm-12 col-md-6 content-details">
           <p class="d-flex align-items-center gap-2">
             {{ "retrocommission_amount" | translate }}:
 
@@ -21,7 +22,7 @@
         </div>
         <div
           *ngIf="!!startCommitionMobilePaymentResp?.datetransfer"
-          class="col-12 col-sm-12 col-md-6">
+          class="col-12 col-sm-12 col-md-6 content-details">
           <p class="d-flex align-items-center gap-2">
             {{ "date_transfer" | translate }} :
 
@@ -32,8 +33,8 @@
 
       <div class="row">
         <div
-          class="col-12 col-sm-12 col-md-6"
-          *ngIf="!!startCommitionMobilePaymentResp?.referenceid">
+          *ngIf="!!startCommitionMobilePaymentResp?.referenceid"
+          class="col-12 col-sm-12 col-md-6">
           <p class="d-flex align-items-center gap-2">
             {{ "referenceid" | translate }} :
             {{ startCommitionMobilePaymentResp?.referenceid }}

@@ -54,6 +54,7 @@
             aria-label="Select an option"
             formControlName="energy">
             <mat-chip-set
+              [disabled]="isCalculateSubmitted"
               aria-label="Fish selection"
               class="mat-chip-set-refronte row">
               <mat-chip
@@ -82,6 +83,7 @@
             <mat-select
               class="list_style"
               id="fiscalPower"
+              [disabled]="isCalculateSubmitted"
               matNativeControl
               placeholder="{{ 'select_field_placeholder' | translate }}"
               formControlName="fiscalPower">
@@ -115,6 +117,7 @@
             formGroupName="subscriptionForms">
             <mat-select
               class="list_style"
+              [disabled]="isCalculateSubmitted"
               id="numberSeats"
               matNativeControl
               placeholder="{{ 'select_field_placeholder' | translate }}"
@@ -143,6 +146,8 @@
             class="mat-form-field"
             formGroupName="subscriptionForms">
             <input
+              [readonly]="isCalculateSubmitted"
+              [disabled]="isCalculateSubmitted"
               matInput
               (click)="pickerdob2.open()"
               (keydown)="(false)"
@@ -170,7 +175,9 @@
             <mat-select
               class="list_style"
               id="formulas"
+              [disabled]="isCalculateSubmitted"
               matNativeControl
+              (valueChange)="onFormulaValueChange($event)"
               placeholder="{{ 'select_field_placeholder' | translate }}"
               formControlName="formulas">
               <mat-option class="list_style" value="MINI">{{
@@ -200,6 +207,7 @@
             <mat-select
               class="list_style"
               id="contractDuration"
+              [disabled]="isCalculateSubmitted"
               placeholder="{{ 'select_field_placeholder' | translate }}"
               matNativeControl
               formControlName="contractDuration">
@@ -223,7 +231,7 @@
           </mat-form-field>
         </div>
 
-        @if (isPrivateCar) {
+        @if (isEnabledAutoValue) {
           <div
             class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
             <mat-label class="label mb-2">{{
@@ -236,6 +244,7 @@
               <input
                 appThousandsSeparator
                 matInput
+                [readonly]="isCalculateSubmitted"
                 placeholder="Ex:10 000 000"
                 formControlName="newValue" />
               <mat-error
@@ -257,6 +266,7 @@
               class="mat-form-field"
               formGroupName="subscriptionForms">
               <input
+                [readonly]="isCalculateSubmitted"
                 matInput
                 appThousandsSeparator
                 placeholder="Ex:1 000 000"
@@ -270,24 +280,26 @@
             </mat-form-field>
           </div>
         }
-        <div
-          class="row m-0 flex-fill justify-content-end button-group sgci-button-group gap-4 mt-4">
-          <button
-            mat-flat-button
-            [disabled]="
-              subscriptionChapChapForms?.get('subscriptionForms')?.invalid
-            "
-            [ngClass]="{
-              btndisabled:
-                subscriptionChapChapForms?.get('subscriptionForms')?.invalid,
-            }"
-            color="primary"
-            type="button"
-            class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-3"
-            (click)="onCalculate()">
-            {{ "calculate" | translate }}
-          </button>
-        </div>
+        @if (!isCalculateSubmitted) {
+          <div
+            class="row m-0 flex-fill justify-content-end button-group sgci-button-group gap-4 mt-4">
+            <button
+              mat-flat-button
+              [disabled]="
+                subscriptionChapChapForms?.get('subscriptionForms')?.invalid
+              "
+              [ngClass]="{
+                btndisabled:
+                  subscriptionChapChapForms?.get('subscriptionForms')?.invalid,
+              }"
+              color="primary"
+              type="button"
+              class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-3"
+              (click)="onCalculate()">
+              {{ "calculate" | translate }}
+            </button>
+          </div>
+        }
       </div>
     </div>
     @if (isSubmited) {
@@ -329,6 +341,8 @@
             mat-stroked-button
             color="primary"
             matStepperPrevious
+            [disabled]="!isCalculateSubmitted"
+            (click)="onModify()"
             class="previs-button button col-sm-12 col-md-12 col-lg-12 p-3">
             {{ "modify" | translate }}
           </button>

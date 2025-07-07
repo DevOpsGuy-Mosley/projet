@@ -242,7 +242,7 @@ export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
         ussdOrange: "*144*1*1*250.638863744822254721#",
         ussdMtn: "*165*1*1*250.638863744822254721#",
       },
-      productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
+      productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_AUTO,
       paymentmethodeData: this.paymentData,
     };
 
