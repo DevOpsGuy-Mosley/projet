@@ -98,6 +98,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   agentDetails: UserModule;
   dateToday: string;
   isChapChapMotocycleproductType: boolean;
+
   constructor(
     private readonly quoteBuyService: QuoteBuyServiceService,
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
