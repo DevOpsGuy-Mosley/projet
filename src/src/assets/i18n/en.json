@@ -1716,7 +1716,6 @@
   "payment_failure": "Payment failure",
   "success_processing_messages": "Thank you for choosing SanalmAllianz. You can access policy details in the My Policies section. If you have any questions or require assistance, please contact us using the details below.",
   "failed_paiment_messages": "Payment could not be processed. Please check your payment details and try again. For assistance, please contact us using the details below.",
-<<<<<<< HEAD
   "marital_status": "Marital status",
   "referenceid": "Reference",
   "Select_brand": "Select brand",
@@ -1734,8 +1733,4 @@
   "EditLead": "Edit Lead",
   "lead_create_phone_no_exist": "This phone number is already linked to another prospect. Please enter an email address or change the number.",
   "errors_lead_create_phone_no_exist_title": "Error: number already in use."
-=======
-  "marital_status": "Marital status"
- 
->>>>>>> 944d7f66 (fix(release): fiixing qa testing feedback)
 }
