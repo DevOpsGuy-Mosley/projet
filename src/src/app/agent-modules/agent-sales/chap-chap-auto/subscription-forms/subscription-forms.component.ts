@@ -66,12 +66,25 @@ export class SubscriptionFormsComponent implements OnChanges {
 
   isSubmited = false;
 
+  isEnabledAutoValue = false;
+  isCalculateSubmitted = false;
+
   constructor(private uploadFilesService: UploadFilesService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     const isPrivateCarCurrenteValue = changes.isPrivateCar.currentValue;
     if (isPrivateCarCurrenteValue) {
+      // this.applyFieldValidators();
+    }
+  }
+
+  onFormulaValueChange(event: string) {
+    this.isEnabledAutoValue = event === "MINI" || event === "BASIC";
+    console.log("formular changing value", event);
+    if (this.isEnabledAutoValue) {
       this.applyFieldValidators();
+    } else {
+      this.removeFieldValidators();
     }
   }
 
@@ -93,6 +106,19 @@ export class SubscriptionFormsComponent implements OnChanges {
     const control = this.getFormControl(controlName);
     if (control) {
       control.setValidators(validators);
+      control.updateValueAndValidity();
+    }
+  }
+
+  removeFieldValidators(): void {
+    this.clearFieldValidator("newValue");
+    this.clearFieldValidator("marketValue");
+  }
+
+  private clearFieldValidator(controlName: string): void {
+    const control = this.getFormControl(controlName);
+    if (control) {
+      control.setValidators([]); // Remove all validators
       control.updateValueAndValidity();
     }
   }
@@ -224,11 +250,17 @@ export class SubscriptionFormsComponent implements OnChanges {
     this.handleAfterCalculate.emit(formData);
   }
 
+  onModify() {
+    this.isCalculateSubmitted = false;
+    this.isSubmited = false;
+  }
+
   onCalculate() {
     const formData =
       this.subscriptionChapChapForms?.get("subscriptionForms").value;
 
     console.log("formData", formData);
     this.isSubmited = true;
+    this.isCalculateSubmitted = true;
   }
 }
