@@ -24,16 +24,12 @@ export class MoloMoloPaymentStrategyService {
     const newData = {
       data: encryptData(saveBeforePaymentData, this.encryptionService),
     };
-    console.log("newData ===>>", newData);
+
     this.basicLoaderService.handleBundleLoading(true);
     this.moloMoloService.postMoloMoloSaveBeforePayment(newData).subscribe({
       next: (data) => {
         this.quoteBuyServiceService.isStartPaymentSubmited = false;
         this.basicLoaderService.handleBundleLoading(false);
-        console.log(
-          "sycapayPaymentValueFrmForms ==>>",
-          this.quoteBuyServiceService.sycapayPaymentValueFrmForms,
-        );
 
         const sycapayPaymentValue =
           this.quoteBuyServiceService.sycapayPaymentValueFrmForms;
@@ -57,8 +53,6 @@ export class MoloMoloPaymentStrategyService {
           customerID: sycapayPaymentValue.customerID,
           paymentmethodeData: sycapayPaymentValue.paymentData,
         };
-
-        console.log("molo-molo paymentProcessData", paymentProcessData);
 
         const dialogRef = this.dialog.open(PaymentProcessModalesComponent, {
           data: paymentProcessData,
