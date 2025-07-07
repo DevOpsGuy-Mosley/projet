@@ -1672,5 +1672,6 @@
   "membershipMolo_molo_fees": "Frais d'adhésion",
   "operator_fees": "Frais d'opérateur",
   "total_payable": "Montant total à payer",
-  "marital_status": "Situation matrimoniale"
+  "marital_status": "Situation matrimoniale",
+  "geographical_location": "Situation géographique"
 }

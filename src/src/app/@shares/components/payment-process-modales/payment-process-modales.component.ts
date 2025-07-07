@@ -1,7 +1,9 @@
+import { PermissionManagerService } from "&app/@core/services/permission-manager/permission-manager.service";
 import { UserService } from "&app/@core/services/user-service";
-import { PATH_CHAP_CHAP } from "&app/@core/utils/pathsConfig";
+import { PATH_CHAP_CHAP, PATH_PLOLICIES } from "&app/@core/utils/pathsConfig";
 import { UserModule } from "&app/@shares";
 import { CONTACT_ALLIANZ, EMAIL_ALLIANZ } from "&app/@shares/constants";
+import { Role } from "&app/@shares/models/role";
 import {
   CheckChapChapPaymentResp,
   PaymentProcessData,
@@ -95,6 +97,7 @@ export class PaymentProcessModalesComponent implements OnInit {
   oneMinutsThirtythree = 80000;
   agentDetails: UserModule;
   dateToday: string;
+  isChapChapMotocycleproductType: boolean;
   constructor(
     private readonly quoteBuyService: QuoteBuyServiceService,
     public dialogRef: MatDialogRef<PaymentProcessModalesComponent>,
@@ -104,6 +107,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     private readonly userService: UserService,
     private readonly router: Router,
     private readonly datepipe: DatePipe,
+    private permissionManagerService: PermissionManagerService,
   ) {}
 
   ngOnInit() {
@@ -268,9 +272,9 @@ export class PaymentProcessModalesComponent implements OnInit {
               };
               this.getChapChapContratNumber.paymentRef = response.transactionID;
               const { productType } = this.data;
-              if (
-                productType === SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE
-              ) {
+              this.isChapChapMotocycleproductType =
+                productType === SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE;
+              if (this.isChapChapMotocycleproductType) {
                 this.getContratNumberLife();
                 this.isChapChapCommission = true;
               } else {
@@ -434,8 +438,7 @@ export class PaymentProcessModalesComponent implements OnInit {
             } else if (data.code === 200) {
               const checkChapChapPaymentData = {
                 paymentRef: data.orderID,
-                subscriptionProductType:
-                  SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
+                subscriptionProductType: productType,
               };
               this.getCheckChapChapPaymentStatus(checkChapChapPaymentData);
             } else {
@@ -496,7 +499,11 @@ export class PaymentProcessModalesComponent implements OnInit {
   }
 
   onGenerationSuccess() {
-    this.router.navigate([PATH_CHAP_CHAP.contracts]);
+    if (this.permissionManagerService.getRole() === Role.CHAP_CHAP) {
+      this.router.navigate([PATH_CHAP_CHAP.contracts]);
+    } else {
+      this.router.navigate([PATH_PLOLICIES.managePolicies]);
+    }
     this.goBack();
   }
 }

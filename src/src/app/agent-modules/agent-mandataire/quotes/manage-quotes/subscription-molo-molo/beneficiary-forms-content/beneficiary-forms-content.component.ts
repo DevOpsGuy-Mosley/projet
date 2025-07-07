@@ -73,6 +73,8 @@ export class BeneficiaryFormsContentComponent implements OnChanges {
   @Output() submitEditBeneficiary =
     new EventEmitter<BeneficiaryFormsContentData>();
 
+  maxDate = new Date();
+
   beneficiaryForms: FormGroup<BeneficiaryFormsContent>;
   uploadIdDocumentName = "uploadIdDocument";
   relationsShipCode = RELATIONS_SHIP_CODE;
@@ -243,7 +245,10 @@ export class BeneficiaryFormsContentComponent implements OnChanges {
     this.beneficiaryForms.patchValue({
       firstnameBeneficiary: beneficiaryFormsData?.firstnameBeneficiary ?? "",
       lastnameBeneficiary: beneficiaryFormsData?.lastnameBeneficiary ?? "",
-      birthdateBeneficiary: beneficiaryFormsData?.birthdateBeneficiary ?? "",
+      gender: beneficiaryFormsData?.gender,
+      birthdateBeneficiary: new Date(
+        beneficiaryFormsData?.birthdateBeneficiary,
+      ) as unknown as string,
       idCardTypeBeneficiary: beneficiaryFormsData?.idCardTypeBeneficiary ?? "",
       idNumberBeneficiary: beneficiaryFormsData?.idNumberBeneficiary ?? "",
       phoneBeneficiary: beneficiaryFormsData?.phoneBeneficiary ?? "",
@@ -309,12 +314,12 @@ export class BeneficiaryFormsContentComponent implements OnChanges {
       firstnameBeneficiary: ["", Validators.required],
       lastnameBeneficiary: ["", Validators.required],
       birthdateBeneficiary: ["", Validators.required],
-      idCardTypeBeneficiary: ["", Validators.required],
-      idNumberBeneficiary: ["", Validators.required],
+      idCardTypeBeneficiary: [""],
+      idNumberBeneficiary: [""],
       phoneBeneficiary: ["", Validators.required],
-      email: ["", Validators.required],
+      email: [""],
       gender: [Gender.DEFAULT, Validators.required],
-      relationship: [RelationshipCode.Default, Validators.required],
+      relationship: [RelationshipCode.Default],
       percentage: [
         0,
         [Validators.required, Validators.min(0), Validators.max(100)],

@@ -85,7 +85,7 @@ export class EmailExistFormComponent {
   handleclaimRequestErrors() {
     this.commonToasterService.showToast({
       messageKey: "unexiste_client_message",
-      title: "Erreur ! ",
+      title: "Information ! ",
       type: "warning",
     });
   }
