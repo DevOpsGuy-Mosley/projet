@@ -1711,7 +1711,8 @@
   "Vehicle_registration_number": "Registration no",
   "mobile_payment": "Mobile payment",
   "payment_failure": "Payment failure",
-  "marital_status": "Marital status",
   "success_processing_messages": "Thank you for choosing SanalmAllianz. You can access policy details in the My Policies section. If you have any questions or require assistance, please contact us using the details below.",
-  "failed_paiment_messages": "Payment could not be processed. Please check your payment details and try again. For assistance, please contact us using the details below."
+  "failed_paiment_messages": "Payment could not be processed. Please check your payment details and try again. For assistance, please contact us using the details below.",
+  "marital_status": "Marital status"
+ 
 }
