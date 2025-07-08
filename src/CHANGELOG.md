@@ -21,6 +21,13 @@ All notable changes to this project will be documented in this file. See [standa
 ### [1.62.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.8...v1.62.9) (2025-07-09)
 
 ### [1.62.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.7...v1.62.8) (2025-07-09)
+### [1.63.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.3...v1.63.4) (2025-07-08)
+
+
+### Bug Fixes
+
+* **auto-chap-chap:** fixing qa testing feedback ([dc8314a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dc8314a38315f03c3dd753d74da05ae232481fb0))
+
 ### [1.63.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.2...v1.63.3) (2025-07-07)
 
 
