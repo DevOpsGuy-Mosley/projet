@@ -44,7 +44,7 @@ export class ChapChapAutoComponent {
   selectedType: string;
 
   isPrivateCar = true;
-
+  isReadOnly = false;
   constructor(private fb: FormBuilder) {
     this.handlerSubscriptionChapChapForm();
   }
@@ -61,6 +61,10 @@ export class ChapChapAutoComponent {
     setTimeout(() => {
       this.myStepper.selectedIndex = 1;
     }, 1);
+  }
+
+  handledEdit(value: any) {
+    this.isReadOnly = value;
   }
 
   handlerSubscriptionChapChapForm() {

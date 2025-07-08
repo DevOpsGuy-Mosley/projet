@@ -60,6 +60,7 @@ export class SubscriptionFormsComponent implements OnChanges {
   @Input() isPrivateCar: boolean;
 
   @Output() handleAfterCalculate: EventEmitter<any> = new EventEmitter<any>();
+  @Output() handledEdit: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   scanVehicleRegistrationDoc = "scan_vehicle_registration_document";
   maxiDate = new Date();
@@ -79,7 +80,7 @@ export class SubscriptionFormsComponent implements OnChanges {
   }
 
   onFormulaValueChange(event: string) {
-    this.isEnabledAutoValue = event === "MINI" || event === "BASIC";
+    this.isEnabledAutoValue = event === "MEDIUM +";
     console.log("formular changing value", event);
     if (this.isEnabledAutoValue) {
       this.applyFieldValidators();
@@ -253,6 +254,7 @@ export class SubscriptionFormsComponent implements OnChanges {
   onModify() {
     this.isCalculateSubmitted = false;
     this.isSubmited = false;
+    this.handledEdit.emit(false);
   }
 
   onCalculate() {
@@ -262,5 +264,6 @@ export class SubscriptionFormsComponent implements OnChanges {
     console.log("formData", formData);
     this.isSubmited = true;
     this.isCalculateSubmitted = true;
+    this.handledEdit.emit(true);
   }
 }
