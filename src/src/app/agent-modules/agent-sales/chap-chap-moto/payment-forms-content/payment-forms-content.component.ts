@@ -116,24 +116,23 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   }
 
   onSubmitPayment() {
-    const formValues = this.chapChapForms.value;
-
+    const { paymentForms, subscriptionForms } = this.chapChapForms.value;
     this.subscriptionService
       .postSaveBeforePaymentChapChapMotor(this.startSaveBeforPaymentData)
       .subscribe({
         next: (response) => {
           const paymentProcessData: PaymentProcessData = {
-            paymentNumber: formValues.paymentForms.paymentTelephoneNumber,
-            fullName: formValues.paymentForms.fullname,
+            paymentNumber: paymentForms.paymentNumber,
+            fullName: subscriptionForms.fullname,
             premiumTotalPayer: this.cotationMotorcyclesResp.premiumTotalPayer,
             numeroCotation: this.cotationMotorcyclesResp.cotationNumber,
             response: response.details,
             productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
             paymentmethodeData: this.paymentmethodeData,
             comPayer: 0,
+            customerID: 0,
+            quoteId: 0,
           };
-
-          console.log("paymentProcessData ===>>", paymentProcessData);
 
           this.dialog.open(PaymentProcessModalesComponent, {
             data: paymentProcessData,

@@ -15,6 +15,7 @@
           <mat-radio-group
             aria-label="Select an option"
             formControlName="autoChapChapType"
+            [disabled]="isReadOnly"
             (change)="handlerAutoTypeSelected($event)">
             <mat-radio-button [value]="chapChapAutoType.CAT401">{{
               "auto_chap_chap_401_label" | translate
@@ -29,6 +30,7 @@
         </div>
         <app-subscription-forms
           [isPrivateCar]="isPrivateCar"
+          (handledEdit)="handledEdit($event)"
           (handleAfterCalculate)="handleAfterCalculate($event)"
           [subscriptionChapChapForms]="
             subscriptionChapChapForms

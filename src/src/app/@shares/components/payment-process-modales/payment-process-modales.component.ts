@@ -177,10 +177,9 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   handleStartPaymentData() {
     const { fullName, paymentNumber, response, productType } = this.data;
-
     this.paymentNumber = paymentNumber;
     this.startPaymentData = {
-      telephone: this.paymentNumber,
+      telephone: paymentNumber,
       name: fullName,
       pname: fullName,
       montant: this.getCurrentPaymentAmount(),
