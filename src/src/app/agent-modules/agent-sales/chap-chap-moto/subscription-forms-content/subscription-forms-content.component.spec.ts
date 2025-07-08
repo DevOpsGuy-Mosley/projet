@@ -175,13 +175,13 @@ describe("SubscriptionFormsContentComponent", () => {
   it("should fetch user details and vehicle list on init", () => {
     mockUserService.getUserInfos.and.returnValue(userInfosMock);
 
-    spyOn(infoservice, "VehicleList").and.returnValue(of(vehicleDetailsMock));
+    spyOn(infoservice, "vehicleList").and.returnValue(of(vehicleDetailsMock));
 
     component.ngOnInit();
 
     expect(component.agentDtls).toEqual(userInfosMock);
     expect(component.getVechDetailsParam.agentID).toBe("12345");
-    expect(infoservice.VehicleList).toHaveBeenCalledWith({
+    expect(infoservice.vehicleList).toHaveBeenCalledWith({
       agentID: "12345",
       type: 1,
     });
@@ -192,13 +192,13 @@ describe("SubscriptionFormsContentComponent", () => {
     mockUserService.getUserInfos.and.returnValue(userInfosMock);
     vehicleDetailsMock.apistatus = false;
     vehicleDetailsMock.vehicleDtls = [{ make: "", model: [""] }];
-    spyOn(infoservice, "VehicleList").and.returnValue(of(vehicleDetailsMock));
+    spyOn(infoservice, "vehicleList").and.returnValue(of(vehicleDetailsMock));
 
     component.ngOnInit();
 
     expect(component.agentDtls).toEqual(userInfosMock);
     expect(component.getVechDetailsParam.agentID).toBe("12345");
-    expect(infoservice.VehicleList).toHaveBeenCalledWith({
+    expect(infoservice.vehicleList).toHaveBeenCalledWith({
       agentID: "12345",
       type: 1,
     });

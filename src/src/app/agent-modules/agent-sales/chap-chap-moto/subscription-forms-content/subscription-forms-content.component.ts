@@ -108,7 +108,7 @@ export class SubscriptionFormsContentComponent implements OnInit {
 
   vehicleList() {
     this.getVechDetailsParam.type = 1;
-    this.infoservice.VehicleList(this.getVechDetailsParam).subscribe((data) => {
+    this.infoservice.vehicleList(this.getVechDetailsParam).subscribe((data) => {
       this.vechDetails = data;
       if (this.vechDetails.apistatus) {
         this.vehicleDtls = this.vechDetails.vehicleDtls as Vehicle[];

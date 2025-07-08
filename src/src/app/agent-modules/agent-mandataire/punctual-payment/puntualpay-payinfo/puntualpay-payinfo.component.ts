@@ -116,7 +116,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
       }
 
       if (form.numConfirmAmount) {
-        this.service.fn_gSetConfirmAmount(form.numConfirmAmount);
+        this.service.setConfirmAmount(form.numConfirmAmount);
 
         this.fgPayInfo.patchValue(
           {
@@ -182,9 +182,9 @@ export class PuntualpayPayinfoComponent implements OnInit {
 
       if (this.fgPayInfo.valid) {
         this.inputChanged.emit(true);
-        this.service.fn_gSetContribution(this.contributionselection);
+        this.service.setContribution(this.contributionselection);
         this.nocontribution = this.fgPayInfo.value.numNoOfContribution;
-        this.service.fn_gSetNoContribution(this.nocontribution);
+        this.service.setNoContribution(this.nocontribution);
         this.aftersubmit.emit(true);
       } else {
         this.inputChanged.emit(false);
@@ -193,9 +193,9 @@ export class PuntualpayPayinfoComponent implements OnInit {
       this.fgPayInfo.valueChanges.subscribe(() => {
         if (this.fgPayInfo.valid) {
           this.inputChanged.emit(true);
-          this.service.fn_gSetContribution(this.contributionselection);
+          this.service.setContribution(this.contributionselection);
           this.nocontribution = this.fgPayInfo.value.numNoOfContribution;
-          this.service.fn_gSetNoContribution(this.nocontribution);
+          this.service.setNoContribution(this.nocontribution);
           this.aftersubmit.emit(true);
         } else {
           this.inputChanged.emit(false);
@@ -247,7 +247,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
 
       if (this.fgPayInfo.valid && this.confmamt === true) {
         this.inputChanged.emit(true);
-        this.service.fn_gSetContribution(this.contributionselection);
+        this.service.setContribution(this.contributionselection);
         this.aftersubmit.emit(true);
       } else {
         this.inputChanged.emit(false);
@@ -256,7 +256,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
       this.fgPayInfo.valueChanges.subscribe(() => {
         if (this.fgPayInfo.valid && this.confmamt === true) {
           this.inputChanged.emit(true);
-          this.service.fn_gSetContribution(this.contributionselection);
+          this.service.setContribution(this.contributionselection);
           this.aftersubmit.emit(true);
         } else {
           this.inputChanged.emit(false);
@@ -271,7 +271,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
     if (this.fgPayInfo.value.numAmountPay2 === this.amt) {
       this.confmamt = true;
       this.inputChanged.emit(true);
-      this.service.fn_gSetContribution(this.contributionselection);
+      this.service.setContribution(this.contributionselection);
       this.aftersubmit.emit(true);
     } else {
       this.confmamt = false;
@@ -281,7 +281,7 @@ export class PuntualpayPayinfoComponent implements OnInit {
   amountPaid(conbnno: string) {
     const numcontbn = Number(conbnno);
 
-    this.service.fn_gSetNoContribution(numcontbn);
+    this.service.setNoContribution(numcontbn);
 
     this.amount = this.fgPayInfo.value.numMonthContribution * numcontbn;
 
