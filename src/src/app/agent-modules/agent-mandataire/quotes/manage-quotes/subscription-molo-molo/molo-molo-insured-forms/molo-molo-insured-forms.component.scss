@@ -20,6 +20,17 @@
         }
       }
     }
+    .row {
+      .form-group {
+        .mat-form-field {
+          .readonly-input {
+            background: transparent;
+            border-color: #aaacb1 !important ;
+            color: #727478;
+          }
+        }
+      }
+    }
   }
   .button-group {
     padding: 24px;

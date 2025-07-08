@@ -71,6 +71,10 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
   isEditable = false;
   agentProfile: UserModule;
   uploadIdDocument: Files;
+  genderOptions: { label: string; value: "Male" | "Female" }[] = [
+    { label: "female", value: "Female" },
+    { label: "male", value: "Male" },
+  ];
 
   constructor(
     public datepipe: DatePipe,
@@ -377,25 +381,48 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
   }
 
   private patchInsuredForm(data: Customer): void {
+    const {
+      customerID,
+      firstname,
+      lastname,
+      birthdate,
+      birthplace,
+      phone,
+      matrimonialstatus,
+      idCardType,
+      idNumber,
+      gender,
+      address,
+      postalAddress,
+      accountNumber,
+      profession,
+      employer,
+      rib,
+      idDiapazon,
+    } = data || {};
+
+    const safe = <T>(value: T | undefined | null, fallback: T) =>
+      value ?? fallback;
+
     this.subscriptionMoloMoloForms.get("moloMoloInsuredForms")?.patchValue({
-      customerID: data?.customerID,
-      firstname: data?.firstname,
-      lastname: data?.lastname ?? "",
-      birthdate: data?.birthdate ?? "",
-      birthplace: data?.birthplace ?? "",
-      phone: data?.phone ?? "",
-      matrimonialstatus: data?.matrimonialstatus ?? "",
-      idCardType: data?.idCardType ?? "",
-      idNumber: data?.idNumber ?? "",
-      gender: data?.gender ?? "",
-      address: data?.address !== "" ? data?.address : "N/A",
-      postalAddress: data?.postalAddress ?? "",
-      accountNumber: data?.accountNumber ?? 0,
+      customerID,
+      firstname,
+      lastname: safe(lastname, ""),
+      birthdate: safe(birthdate, ""),
+      birthplace: safe(birthplace, ""),
+      phone: safe(phone, ""),
+      matrimonialstatus: safe(matrimonialstatus, ""),
+      idCardType: safe(idCardType, ""),
+      idNumber: safe(idNumber, ""),
+      gender: safe(gender, ""),
+      address: address && address !== "" ? address : "N/A",
+      postalAddress: safe(postalAddress, ""),
+      accountNumber: safe(accountNumber, 0),
       agentCode: "",
-      profession: data?.profession ?? "",
-      employer: data?.employer ?? "",
-      rib: data?.rib ?? "",
-      idDiapazon: data?.idDiapazon,
+      profession: safe(profession, ""),
+      employer: safe(employer, ""),
+      rib: safe(rib, ""),
+      idDiapazon,
       uploadIdDocument: this.uploadIdDocument,
     });
   }
