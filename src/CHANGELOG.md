@@ -288,6 +288,13 @@ All notable changes to this project will be documented in this file. See [standa
 ### [1.62.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.8...v1.62.9) (2025-07-09)
 
 ### [1.62.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.7...v1.62.8) (2025-07-09)
+### [1.63.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.4...v1.63.5) (2025-07-08)
+
+
+### Bug Fixes
+
+* **chap-chap:** chap-chap payment anomaile fixing ([d088f08](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d088f087710e0c67d813092b25c5ff9fa47d5076))
+
 ### [1.63.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.3...v1.63.4) (2025-07-08)
 
 
