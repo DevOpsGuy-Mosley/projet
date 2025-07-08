@@ -92,7 +92,7 @@ export class ChapChapAutoComponent {
     this.isReadOnly = value;
   }
 
-  handledEdit(value: any) {
+  handledEdit(value: boolean) {
     this.isReadOnly = value;
   }
 
