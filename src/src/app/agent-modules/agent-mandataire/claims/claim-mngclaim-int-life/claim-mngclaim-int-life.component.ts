@@ -768,7 +768,7 @@ export class ClaimMngclaimIntLifeComponent implements OnInit {
     console.log(JSON.stringify(this.submitClaimInfo));
     if (this.myFormManageClaimInit.valid) {
       await this.infoservice
-        .LifeClaimSubmit(this.submitClaimInfo)
+        .lifeClaimSubmit(this.submitClaimInfo)
         .subscribe(async (data) => {
           this.submitClaimInfoResp = data;
           if (this.submitClaimInfoResp.apiStatus) {

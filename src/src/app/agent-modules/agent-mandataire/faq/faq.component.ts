@@ -15,9 +15,9 @@ export class FaqComponent implements OnInit {
   constructor(private infoservice: InfoserviceServiceService) {}
 
   async ngOnInit(): Promise<void> {
-    const selectedFaqItem = this.infoservice.fn_gGetFaqName();
-    if (this.infoservice.fn_gGetFaqItems()) {
-      this.faqTypeInfoList = JSON.parse(this.infoservice.fn_gGetFaqItems());
+    const selectedFaqItem = this.infoservice.getFaqName();
+    if (this.infoservice.getFaqItems()) {
+      this.faqTypeInfoList = JSON.parse(this.infoservice.getFaqItems());
 
       this.faqTypeInfoList.forEach((x) => {
         if (x.name == selectedFaqItem) {

@@ -49,14 +49,14 @@ export class PunctualpayStepperComponent implements OnInit {
 
   aftersubmit(data: boolean) {
     if (data) {
-      this.contributionvalue = this.service.fn_gGetContribution();
-      this.service.fn_gSetContribution(this.contributionvalue);
+      this.contributionvalue = this.service.getContribution();
+      this.service.setContribution(this.contributionvalue);
 
-      this.nocontribution = this.service.fn_gGetNoContribution();
-      this.service.fn_gSetNoContribution(this.nocontribution);
+      this.nocontribution = this.service.getNoContribution();
+      this.service.setNoContribution(this.nocontribution);
 
-      this.amt = this.service.fn_gGetConfirmAmount();
-      this.service.fn_gSetConfirmAmount(this.amt);
+      this.amt = this.service.getConfirmAmount();
+      this.service.setConfirmAmount(this.amt);
 
       this.childPuntualpaySummary.onView();
       setTimeout(() => {

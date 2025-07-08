@@ -63,7 +63,7 @@ export class ChapChapAutoComponent {
     }, 1);
   }
 
-  handledEdit(value: any) {
+  handledEdit(value: boolean) {
     this.isReadOnly = value;
   }
 

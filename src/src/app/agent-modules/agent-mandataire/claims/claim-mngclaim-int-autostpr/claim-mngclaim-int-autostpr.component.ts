@@ -164,7 +164,7 @@ export class ClaimMngclaimIntAutostprComponent implements OnDestroy {
     this.submitAutoClaimInfo.files = tempClaimInfo.files;
 
     this.infoservice
-      .AutoClaimSubmit(this.submitAutoClaimInfo)
+      .autoClaimSubmit(this.submitAutoClaimInfo)
       .subscribe(async (data) => {
         this.submitClaimInfoResp = data;
         if (this.submitClaimInfoResp.apiStatus) {
