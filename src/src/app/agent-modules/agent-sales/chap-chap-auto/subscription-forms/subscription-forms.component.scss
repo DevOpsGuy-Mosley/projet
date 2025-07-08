@@ -13,6 +13,28 @@
             border: 1px solid #94b9d3 !important;
           }
         }
+        .uploadfile-container {
+          .readonly-form-field {
+            background: transparent;
+            border-color: #aaacb1 !important ;
+            .readonly-input {
+              background: transparent;
+              border-color: #aaacb1 !important ;
+              color: #727478;
+            }
+          }
+        }
+      }
+      .form-group {
+        .readonly-form-field {
+          background: transparent;
+          border-color: #aaacb1 !important ;
+          .readonly-input {
+            background: transparent;
+            border-color: #aaacb1 !important ;
+            color: #727478;
+          }
+        }
       }
     }
     .calculate-result {
