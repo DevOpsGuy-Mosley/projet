@@ -29,6 +29,8 @@ import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { MatNativeDateModule } from "@angular/material/core";
 import { MatButtonModule } from "@angular/material/button";
 import { MatStepperModule } from "@angular/material/stepper";
+import { MatDialog } from "@angular/material/dialog";
+import { CdkStepper } from "@angular/cdk/stepper";
 
 describe("AutoChapChapPaymentFormsComponent", () => {
   let component: AutoChapChapPaymentFormsComponent;
@@ -39,7 +41,7 @@ describe("AutoChapChapPaymentFormsComponent", () => {
   beforeEach(async () => {
     const infoserviceServiceServiceSpy = jasmine.createSpyObj(
       "InfoserviceServiceService",
-      ["VehicleList"],
+      ["vehicleList"],
     );
     await TestBed.configureTestingModule({
       imports: [
@@ -67,8 +69,20 @@ describe("AutoChapChapPaymentFormsComponent", () => {
           provide: InfoserviceServiceService,
           useValue: infoserviceServiceServiceSpy,
         },
-        // { provide: DateAdapter, useClass: CustomDateAdapter },
-        // { provide: MAT_DATE_FORMATS, useValue: {} },
+        {
+          provide: MatDialog,
+          useValue: {
+            open: () => ({ afterClosed: () => of(true) }),
+            closeAll: () => {},
+          },
+        },
+        {
+          provide: CdkStepper,
+          useValue: {
+            next: () => {},
+            previous: () => {},
+          },
+        },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
