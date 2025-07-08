@@ -134,8 +134,6 @@ export class PaymentFormsContentComponent implements AfterViewInit {
             quoteId: 0,
           };
 
-          console.log("paymentProcessData ===>>", paymentProcessData);
-
           this.dialog.open(PaymentProcessModalesComponent, {
             data: paymentProcessData,
             width: "35%",

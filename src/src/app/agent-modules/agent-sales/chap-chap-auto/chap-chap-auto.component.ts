@@ -92,6 +92,10 @@ export class ChapChapAutoComponent {
     this.isReadOnly = value;
   }
 
+  handledEdit(value: any) {
+    this.isReadOnly = value;
+  }
+
   handlerSubscriptionChapChapForm() {
     this.subscriptionChapChapForms = this.fb.group({
       vehicleSpecificationsForm: this.fb.group({
