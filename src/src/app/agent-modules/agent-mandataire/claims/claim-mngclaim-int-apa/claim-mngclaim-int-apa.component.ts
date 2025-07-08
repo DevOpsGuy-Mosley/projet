@@ -214,7 +214,7 @@ export class ClaimMngclaimIntApaComponent implements OnInit {
       this.submitAPAClaimInfo.files.push(this.idinsuredfile);
 
       await this.infoservice
-        .ApaClaimSubmit(this.submitAPAClaimInfo)
+        .apaClaimSubmit(this.submitAPAClaimInfo)
         .subscribe(async (data: SubmitClaimInfoResp) => {
           this.submitClaimInfoResp = data;
           if (this.submitClaimInfoResp.apiStatus) {

@@ -169,7 +169,7 @@ export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
   vehicleMakeList() {
     this.getVehicleDetailsParam.type = 0; // 1 for vehicle make
     this.infoservice
-      .VehicleList(this.getVehicleDetailsParam)
+      .vehicleList(this.getVehicleDetailsParam)
       ?.subscribe(async (data: VechDetails) => {
         if (data.apistatus) {
           this.vehicleDetails = data.vehicleDtls;

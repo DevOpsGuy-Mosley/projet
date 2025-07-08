@@ -122,9 +122,9 @@ export class PuntualpaySummaryComponent implements OnInit {
 
   async onView() {
     setTimeout(async () => {
-      this.contributionvalue = this.service.fn_gGetContribution();
+      this.contributionvalue = this.service.getContribution();
 
-      const nocontbn = this.service.fn_gGetNoContribution();
+      const nocontbn = this.service.getNoContribution();
 
       this.fgSummary.patchValue({
         numNoContribution: nocontbn,
@@ -162,7 +162,7 @@ export class PuntualpaySummaryComponent implements OnInit {
           "fr",
         ) as string;
 
-        const amount = this.service.fn_gGetConfirmAmount();
+        const amount = this.service.getConfirmAmount();
 
         this.regularamount = this.commonService.currencyToNumber(amount);
         if (this.regularamount >= this.missingcontbn) {

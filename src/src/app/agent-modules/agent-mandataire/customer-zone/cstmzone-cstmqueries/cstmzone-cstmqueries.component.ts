@@ -75,7 +75,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
       this.datepipe.transform(date, "yyyy-MM-dd") || "";
 
     this.infoservice
-      .QueriesList(this.queriesListParam)
+      .queriesList(this.queriesListParam)
       .subscribe(async (data: QueriesDetailsRep) => {
         this.queriesDetailsRep = data;
         this.queriesDetails = this.queriesDetailsRep.queriesDetailsList;
@@ -93,7 +93,7 @@ export class CstmzoneCstmqueriesComponent implements OnInit {
     if (chkshowall === true) {
       this.queriesListParam.date = "";
       this.infoservice
-        .QueriesList(this.queriesListParam)
+        .queriesList(this.queriesListParam)
         .subscribe(async (data: QueriesDetailsRep) => {
           this.queriesDetailsRep = data;
 

@@ -420,11 +420,11 @@ describe("AutoChapChapPaymentFormsComponent", () => {
       type: 0,
     };
 
-    infoserviceServiceService.VehicleList.and.returnValue(of(mockMake));
+    infoserviceServiceService.vehicleList.and.returnValue(of(mockMake));
 
     component.vehicleMakeList();
 
-    expect(infoserviceServiceService.VehicleList).toHaveBeenCalledWith(
+    expect(infoserviceServiceService.vehicleList).toHaveBeenCalledWith(
       getVehicleDetailsParam,
     );
     expect(component.handleAutocompletion).toHaveBeenCalledWith(
