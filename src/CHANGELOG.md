@@ -288,6 +288,56 @@ All notable changes to this project will be documented in this file. See [standa
 ### [1.62.9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.8...v1.62.9) (2025-07-09)
 
 ### [1.62.8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.7...v1.62.8) (2025-07-09)
+## [1.64.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.6...v1.64.0) (2025-07-09)
+
+### [1.63.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.4...v1.63.5) (2025-07-08)
+
+
+### Bug Fixes
+
+* **chap-chap:** chap-chap payment anomaile fixing ([d088f08](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d088f087710e0c67d813092b25c5ff9fa47d5076))
+
+### [1.63.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.3...v1.63.4) (2025-07-08)
+
+
+### Bug Fixes
+
+* **auto-chap-chap:** fixing qa testing feedback ([dc8314a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dc8314a38315f03c3dd753d74da05ae232481fb0))
+
+### [1.63.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.2...v1.63.3) (2025-07-07)
+
+
+### Bug Fixes
+
+* **release:** fiixing qa testing feedback ([187a365](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/187a36512d0b4c1a4c2f567e8d224cc2df408561))
+* **release:** fiixing qa testing feedback ([1da8d4d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1da8d4d1d389ced2aff169efc57615ce10ceb0b3))
+
+### [1.63.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.1...v1.63.2) (2025-07-04)
+
+### [1.63.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.0...v1.63.1) (2025-07-04)
+
+## [1.63.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.2...v1.63.0) (2025-07-04)
+
+
+### Features
+
+* **chap-chap-auto:** chap chap auto stepper implementation ([04c28fe](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/04c28fe4eebff00bfa5ac83554374e4c330e4415))
+* **chap-chap-auto:** download vehicle registration doc subscription forms ([33d059c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/33d059cb55467f2230d1d00b6644dd8a4f706bbb))
+* **chap-chap-auto:** payment forms implementation ([7285efd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7285efd22490ff9b245d30b62015aa4fbd4d3f94))
+* **chap-chap-auto:** payment forms implementation ([de56a3e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/de56a3e0d7c54714b416a18266b62c904112e6a5))
+* **chap-chap-auto:** payment forms implemetation ([c138281](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c138281fcb015c22e264b9cc634a54f77b457463))
+* **chap-chap-auto:** subscription auto calculate form implementation ([79465ee](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/79465ee59fbf244664218c6a7b7db47ad49a8d4c))
+* **chap-chap-auto:** subscription calculate result block implementation ([1a34a3d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1a34a3dce4d9958cda5ef61e657a0d0942be3d77))
+* **chap-chap-auto:** subscription calculate result block implementation ([c1d19af](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c1d19af8d8efc1a77e70125823d158a31f6547f5))
+* **chap-chap-dashboard:** dashboard page implementation ([03d63f5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/03d63f56a6cd2f3edc23effb56219cdb774a5798))
+* **config:** restructuring chap-chap architecture ([8e4a4f4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8e4a4f419a796893592fa053d9e397efcde83dfc))
+* **dashboard-chap-chap:** test implementation ([9c43349](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9c43349b853fd585bee5a8f78f060f17bcd20c3d))
+
+
+### Bug Fixes
+
+* **local-merge:** fixing local merge conflict ([6951649](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/695164905657bfcef83c59cea9c052273081917b))
+
 ### [1.63.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.63.4...v1.63.5) (2025-07-08)
 
 
