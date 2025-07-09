@@ -63,7 +63,6 @@
             aria-label="Select an option"
             formControlName="energy">
             <mat-chip-set
-              [disabled]="isCalculateSubmitted"
               aria-label="Fish selection"
               class="mat-chip-set-refronte row">
               <mat-chip
@@ -88,11 +87,11 @@
           <mat-form-field
             appearance="outline"
             class="mat-form-field"
+            [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
             formGroupName="subscriptionForms">
             <mat-select
               class="list_style"
               id="fiscalPower"
-              [disabled]="isCalculateSubmitted"
               matNativeControl
               placeholder="{{ 'select_field_placeholder' | translate }}"
               formControlName="fiscalPower">
@@ -123,10 +122,10 @@
           <mat-form-field
             appearance="outline"
             class="mat-form-field"
+            [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
             formGroupName="subscriptionForms">
             <mat-select
               class="list_style"
-              [disabled]="isCalculateSubmitted"
               id="numberSeats"
               matNativeControl
               placeholder="{{ 'select_field_placeholder' | translate }}"
@@ -157,7 +156,6 @@
             formGroupName="subscriptionForms">
             <input
               [ngClass]="isCalculateSubmitted ? 'readonly-input' : ''"
-              [disabled]="isCalculateSubmitted"
               matInput
               (click)="pickerdob2.open()"
               (keydown)="(false)"
@@ -181,11 +179,11 @@
           <mat-form-field
             appearance="outline"
             class="mat-form-field"
+            [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
             formGroupName="subscriptionForms">
             <mat-select
               class="list_style"
               id="formulas"
-              [disabled]="isCalculateSubmitted"
               matNativeControl
               (valueChange)="onFormulaValueChange($event)"
               placeholder="{{ 'select_field_placeholder' | translate }}"
@@ -211,13 +209,13 @@
             "cont_length" | translate
           }}</mat-label>
           <mat-form-field
+            [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
             appearance="outline"
             class="mat-form-field"
             formGroupName="subscriptionForms">
             <mat-select
               class="list_style"
               id="contractDuration"
-              [disabled]="isCalculateSubmitted"
               placeholder="{{ 'select_field_placeholder' | translate }}"
               matNativeControl
               formControlName="contractDuration">
