@@ -85,7 +85,6 @@ export class SubscriptionMoloMoloComponent implements OnInit {
   }
 
   handleGoToNextInsuredForm(value: boolean) {
-    console.log("value", value);
     if (value) {
       setTimeout(() => {
         this.myStepper.selectedIndex = 2;
@@ -141,8 +140,12 @@ export class SubscriptionMoloMoloComponent implements OnInit {
   handleSetSommaryFormsValues(event: boolean): void {
     if (!event) return;
 
-    const { emailExistForm, moloMoloInsuredForms, beneficiaryForms } =
+    const { emailExistForm, beneficiaryForms } =
       this.subscriptionMoloMoloForms.value;
+
+    const moloMoloInsuredForms = this.subscriptionMoloMoloForms
+      .get("moloMoloInsuredForms")
+      ?.getRawValue();
 
     this.isOtherToSpecify = beneficiaryForms.beneficiaryType === "OTHER";
 
@@ -158,17 +161,22 @@ export class SubscriptionMoloMoloComponent implements OnInit {
   }
 
   private getInsuredData(
-    data: Partial<MoloMoloInsuredFormsData>,
+    data?: Partial<MoloMoloInsuredFormsData>,
   ): Partial<SommaryFormsData> {
+    if (!data) {
+      return {};
+    }
     return {
       ...data,
-      birthdate: this.formatDate(new Date(data.birthdate)),
+      birthdate: data.birthdate
+        ? this.formatDate(new Date(data.birthdate))
+        : "",
       matrimonialstatus: this.getTranslatedLabel(
-        this.handleMatrimonialstatusMap(data.matrimonialstatus),
+        this.handleMatrimonialstatusMap(data.matrimonialstatus ?? ""),
       ),
-      gender: this.getTranslatedLabel(this.handleGenderMap(data.gender)),
+      gender: this.getTranslatedLabel(this.handleGenderMap(data.gender ?? "")),
       idCardType: this.getTranslatedLabel(
-        this.handleIdCardTypeMap(data.idCardType),
+        this.handleIdCardTypeMap(data.idCardType ?? ""),
       ),
     };
   }

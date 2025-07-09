@@ -89,6 +89,7 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
   ngOnChanges(changes: SimpleChanges): void {
     const isEmailExitCurrentValue = changes.isEmailExit.currentValue;
     this.isEditable = !isEmailExitCurrentValue;
+    this.handledformChange();
   }
 
   ngAfterViewInit(): void {
@@ -97,6 +98,14 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
     ) as FormGroup<MoloMoloInsuredForms>;
 
     this.agentProfile = this.userService.getUserInfos();
+  }
+
+  handledformChange(): void {
+    if (this.isEditable) {
+      this.subscriptionMoloMoloForms?.get("moloMoloInsuredForms")?.enable();
+    } else {
+      this.subscriptionMoloMoloForms?.get("moloMoloInsuredForms")?.disable();
+    }
   }
 
   get firstnameControlErrors() {

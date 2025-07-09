@@ -187,7 +187,7 @@ export class CustomerServiceService {
         map((response) => response),
         catchError((error) => {
           // Handle the error (log, transform, or return a default value)
-          console.error("Email validation error:", error);
+          console.log("Email validation error:", error);
           // You can return a default response or a specific error object
           return of({ exists: false, error: true });
         }),

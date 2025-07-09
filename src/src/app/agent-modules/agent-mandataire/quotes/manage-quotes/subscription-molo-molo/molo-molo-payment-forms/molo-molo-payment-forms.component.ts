@@ -176,9 +176,12 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     const beneficiaryData = this.mapBeneficiaries(
       formData.beneficiaryForms as BeneficiaryFormsData,
     );
+    const molomoloInsuredForms = this.subscriptionMoloMoloForms
+      .get("moloMoloInsuredForms")
+      ?.getRawValue();
 
     this.buypolicyDocuments = this.buildPolicyDocuments(
-      formData.moloMoloInsuredForms.uploadIdDocument,
+      molomoloInsuredForms?.uploadIdDocument,
       formData.beneficiaryForms as BeneficiaryFormsData,
       formData.sommaryForms.sign,
     );
@@ -223,9 +226,12 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
   }
 
   formatToPaymentData() {
-    const { moloPaymentForms, moloMoloInsuredForms, emailExistForm } =
+    const { moloPaymentForms, emailExistForm } =
       this.subscriptionMoloMoloForms.value;
 
+    const moloMoloInsuredForms = this.subscriptionMoloMoloForms
+      .get("moloMoloInsuredForms")
+      ?.getRawValue();
     return {
       totamt: this.totalPayable.toString().replace(/\s/g, ""),
       montant: Number(
@@ -321,7 +327,9 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     const periodicity = this.formatPeriodicity(
       String(this.viewQuotesQuoteData?.periodicity),
     );
-
+    const molomoloInsuredForms = this.subscriptionMoloMoloForms
+      .get("moloMoloInsuredForms")
+      ?.getRawValue();
     return {
       subscriptionType: "AGENT",
       representativeAgentCode: this.agentProfile.codedp,
@@ -329,9 +337,9 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
       periodicite: periodicity,
       dateEffet: this.viewQuotesQuoteData?.effectiveDate,
       contributionAmount: this.viewQuotesQuoteData?.deathPremium,
-      insuredFirstName: formData.moloMoloInsuredForms.firstname,
-      insuredLastName: formData.moloMoloInsuredForms.lastname,
-      insuredPhone: formData.moloMoloInsuredForms.phone,
+      insuredFirstName: molomoloInsuredForms.firstname,
+      insuredLastName: molomoloInsuredForms.lastname,
+      insuredPhone: molomoloInsuredForms.phone,
       typeBeneficiaire: formData.beneficiaryForms.beneficiaryType,
       sign: formData.sommaryForms.sign,
       beneficiaries: validBeneficiaries,

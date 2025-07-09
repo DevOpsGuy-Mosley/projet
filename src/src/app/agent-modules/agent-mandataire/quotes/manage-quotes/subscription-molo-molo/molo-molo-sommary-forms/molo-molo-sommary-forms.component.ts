@@ -92,7 +92,7 @@ export class MoloMoloSommaryFormsComponent {
       this.signed = true;
       this.subscriptionMoloMoloForms.get("sommaryForms").patchValue({
         ...this.subscriptionMoloMoloForms.get("sommaryForms")?.value,
-        sign: this.signValue,
+        sign: this.signValue.split(",")[1],
       });
     } else {
       this.signValue = "";
