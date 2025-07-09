@@ -20,7 +20,6 @@ export class MoloMoloPaymentStrategyService {
     private basicLoaderService: BasicLoaderService,
   ) {}
   processPayment(saveBeforePaymentData: VoyageSaveBeforePaymentDto): void {
-    console.log("saveBeforePaymentData ===>>", saveBeforePaymentData);
     const newData = {
       data: encryptData(saveBeforePaymentData, this.encryptionService),
     };

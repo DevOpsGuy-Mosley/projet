@@ -326,11 +326,8 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
       ? beneficiaries
       : [];
 
-    console.log("this.viewQuotesQuoteData befroe", this.viewQuotesQuoteData);
-
     const option = this.quotationOptions(this.viewQuotesQuoteData?.option);
-    console.log("option", option);
-    console.log("this.viewQuotesQuoteData after", this.viewQuotesQuoteData);
+
     const periodicity = this.formatPeriodicity(
       String(this.viewQuotesQuoteData?.periodicity),
     );
