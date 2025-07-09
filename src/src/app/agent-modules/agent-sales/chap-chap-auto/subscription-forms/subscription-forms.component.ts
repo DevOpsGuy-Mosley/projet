@@ -81,7 +81,6 @@ export class SubscriptionFormsComponent implements OnChanges {
 
   onFormulaValueChange(event: string) {
     this.isEnabledAutoValue = event === "MEDIUM +";
-    console.log("formular changing value", event);
     if (this.isEnabledAutoValue) {
       this.applyFieldValidators();
     } else {
@@ -249,21 +248,33 @@ export class SubscriptionFormsComponent implements OnChanges {
     const formData =
       this.subscriptionChapChapForms?.get("subscriptionForms").value;
     this.handleAfterCalculate.emit(formData);
+    this.handledformChange();
   }
 
   onModify() {
     this.isCalculateSubmitted = false;
     this.isSubmited = false;
     this.handledEdit.emit(false);
+    this.handledformChange();
   }
 
   onCalculate() {
-    const formData =
-      this.subscriptionChapChapForms?.get("subscriptionForms").value;
+    const formData = this.subscriptionChapChapForms
+      ?.get("subscriptionForms")
+      .getRawValue();
 
     console.log("formData", formData);
     this.isSubmited = true;
     this.isCalculateSubmitted = true;
     this.handledEdit.emit(true);
+    this.handledformChange();
+  }
+
+  handledformChange(): void {
+    if (!this.isCalculateSubmitted) {
+      this.subscriptionChapChapForms?.get("subscriptionForms")?.enable();
+    } else {
+      this.subscriptionChapChapForms?.get("subscriptionForms")?.disable();
+    }
   }
 }
