@@ -258,6 +258,7 @@ export class MoloMoloInsuredFormsComponent implements OnChanges, AfterViewInit {
 
   onsetEdit() {
     this.isEditable = true;
+    this.handledformChange();
   }
 
   onEdit(): void {

@@ -188,6 +188,7 @@
         <mat-form-field class="mat-form-field" appearance="outline">
           <mat-select
             class="list_style"
+            [disabled]="!isEditable"
             matNativeControl
             placeholder="{{ 'select_field_placeholder' | translate }}"
             formControlName="idCardType"
@@ -249,6 +250,7 @@
           appearance="outline">
           <mat-select
             class="list_style"
+            [disabled]="!isEditable"
             matNativeControl
             formControlName="gender"
             placeholder="{{ 'select_field_placeholder' | translate }}"
@@ -275,6 +277,7 @@
           <mat-select
             class="list_style"
             matNativeControl
+            [disabled]="!isEditable"
             placeholder="{{ 'select_field_placeholder' | translate }}"
             formControlName="matrimonialstatus"
             required>
