@@ -140,7 +140,7 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     return undefined;
   }
 
-  quotationOptions(value: string) {
+  quotationOptions(value: number) {
     const periodicityMap: Record<string, string> = {
       [0]: "Standard",
       [1]: "Medium",
@@ -192,19 +192,25 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
       paymentData,
     );
 
-    this.viewQuotesQuoteData.option = this.quotationOptions(
-      this.viewQuotesQuoteData?.option as unknown as string,
+    const mappedOption = this.quotationOptions(
+      this.viewQuotesQuoteData?.option,
     ) as unknown as MoloMoloOption;
-
-    this.viewQuotesQuoteData.periodicity = this.formatPeriodicity(
-      String(this.viewQuotesQuoteData.periodicity),
+    const mappedPeriodicity = this.formatPeriodicity(
+      String(this.viewQuotesQuoteData?.periodicity),
     ) as any;
+
+    // Create a new object if needed, or just use mappedOption where required
+    const quotesQuoteData = {
+      ...this.viewQuotesQuoteData,
+      option: mappedOption,
+      periodicity: mappedPeriodicity,
+    };
 
     const subscriptionData =
       MoloMoloPaymentDataFormBuilderService.Builder.setProductCode(12)
-        .setquoteID(this.viewQuotesQuoteData?.quoteID?.toString())
+        .setquoteID(quotesQuoteData?.quoteID?.toString())
         .setBuypolicyDocuments(this.buypolicyDocuments)
-        .setSaveQuoteReqObj(this.viewQuotesQuoteData)
+        .setSaveQuoteReqObj(quotesQuoteData)
         .setinputMoloMoloSubscription(
           inputMoloMoloSubscription as unknown as SubscriptionData,
         )
@@ -320,10 +326,11 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
       ? beneficiaries
       : [];
 
-    const option = this.quotationOptions(
-      String(this.viewQuotesQuoteData?.option),
-    ) as unknown as MoloMoloOption;
+    console.log("this.viewQuotesQuoteData befroe", this.viewQuotesQuoteData);
 
+    const option = this.quotationOptions(this.viewQuotesQuoteData?.option);
+    console.log("option", option);
+    console.log("this.viewQuotesQuoteData after", this.viewQuotesQuoteData);
     const periodicity = this.formatPeriodicity(
       String(this.viewQuotesQuoteData?.periodicity),
     );
