@@ -92,10 +92,6 @@ export class ChapChapAutoComponent {
     this.isReadOnly = value;
   }
 
-  handledEdit(value: boolean) {
-    this.isReadOnly = value;
-  }
-
   handlerSubscriptionChapChapForm() {
     this.subscriptionChapChapForms = this.fb.group({
       vehicleSpecificationsForm: this.fb.group({
@@ -156,17 +152,21 @@ export class ChapChapAutoComponent {
         exactInformationAccepted: [false, Validators.required],
         numberSeats: [0, Validators.required],
         dateFirstCirculation: [new Date(), Validators.required],
-        formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
-        contractDuration: ["", Validators.required],
-        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
-        newValue: [""],
-        marketValue: [""],
-      }),
-      paymentForms: this.fb.group({
+        toitPanoramique: [false, Validators.required],
+        protectionGPS: [false, Validators.required],
         registrationNo: ["", Validators.required],
+        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
+        newValue: ["", [Validators.required, nonZeroAmountValidator()]],
+        marketValue: ["", [Validators.required, nonZeroAmountValidator()]],
         marke: ["", Validators.required],
         model: ["", Validators.required],
-        fullname: ["", Validators.required],
+        tracteurRoutier: [false],
+        remorqueAssocie: [false],
+      }),
+      ownerInformationForm: this.fb.group({
+        firstname: ["", Validators.required],
+        lastname: ["", Validators.required],
+        profession: [Profession.DEFAULT, Validators.required],
         ownerContact: [
           "",
           [
@@ -176,7 +176,10 @@ export class ChapChapAutoComponent {
             Validators.maxLength(10),
           ],
         ],
+        contractDuration: [PERIODICITY.DEFAULT, Validators.required],
         effectiveDate: [new Date(), Validators.required],
+      }),
+      paymentForms: this.fb.group({
         paymentTelephoneNumber: [
           "",
           [

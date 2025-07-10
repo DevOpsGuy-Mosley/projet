@@ -180,3 +180,107 @@ export interface SaveBeforPaymentData {
   annexeQuotationMotor: AutoChapChapAnnexeQuotationMotor;
   formula: AutoChapChapFormulesMotor;
 }
+
+export interface AutoChapChapCotation {
+  profession: Profession;
+  energie: NewEnergy;
+  puissance: number;
+  dmc: string;
+  valeurNeuve: number;
+  valeurVenale: number;
+  nbrePlace: number;
+  typeClient: TypeClient;
+  seniority: Seniority;
+  periodicity: PERIODICITY;
+  effectiveDate: string;
+  immatriculation: string;
+  email: string;
+  toitPanoramique: DirectQuestionFr;
+  protectionGPS: DirectQuestionFr;
+  typeSouscription: TypeSouscription;
+  nomProprietaire: string;
+  prenomsProprietaire: string;
+  telephone: string;
+  marque: string;
+  modele: string;
+}
+
+export interface AutoChapChapAnnexeQuotationMotor {
+  profession: string;
+  motorPower: string;
+  energy: string;
+  dateMiseCirculation: string;
+  valeurNeuve: string;
+  valeurVenale: string;
+  numberSeats: string;
+  bonus: string;
+  redComm: string;
+  periodicity: PERIODICITY;
+  periode: string;
+  motorType: string;
+  categorie: ChapChapAutoType;
+  nbrFormule: number;
+  cotationNumber: string;
+  immatriculation: string;
+  telephone: string;
+  marque: string;
+  modele: string;
+  typeSouscription: string;
+  ipt: string;
+  protectionGPS: DirectQuestionFr;
+  toitPanoramique: DirectQuestionFr;
+  vtc: DirectQuestionFr;
+  ageVehicule: string;
+  lformule: string;
+}
+
+export interface AutoChapChapOfferMotor {
+  formules: AutoChapChapFormulesMotor[];
+}
+export interface AutoChapChapGaranties {
+  id: number;
+  garantie: string;
+  obligatoire: number;
+}
+export interface AutoChapChapAssistance {
+  id: number;
+  indexAA: boolean;
+  assistance: string;
+  montant: number;
+  selectionnable: number;
+  refs: number;
+  mttc: number;
+}
+export interface AutoChapChapCommission {
+  canal: string;
+  numeroPayment: string;
+  codeAgent: string;
+  nomAgent: string;
+  taux: string;
+  isPayable: boolean;
+  comPayer: number;
+}
+
+export interface AutoChapChapFormulesMotor {
+  positionId: number;
+  formula: string;
+  premiumAnnualHT: number;
+  feesAccessory: number;
+  taxes: number;
+  totalPremium: number;
+  amountFGA: number;
+  amountCEDEAO: number;
+  premiumTotalPayer: number;
+  garanties: AutoChapChapGaranties[];
+  assistance: AutoChapChapAssistance[];
+  soucrivableId: number;
+  soucrivable: string;
+  codeFormule: string;
+  primeRC: number;
+  commission: AutoChapChapCommission;
+}
+
+export interface AutoChapChapCotationResp {
+  annexeQuotationMotor: AutoChapChapAnnexeQuotationMotor;
+  offer: AutoChapChapOfferMotor;
+}

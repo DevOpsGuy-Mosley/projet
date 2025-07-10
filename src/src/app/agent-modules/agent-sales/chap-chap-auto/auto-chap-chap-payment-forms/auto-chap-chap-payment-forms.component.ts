@@ -1,9 +1,4 @@
-import {
-  AfterViewInit,
-  Component,
-  Input,
-  TrackByFunction,
-} from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import {
   AutoChapChapAnnexeQuotationMotor,
@@ -65,7 +60,7 @@ import { CommunCheckedValableAcountModaleComponent } from "&app/@shares/componen
   templateUrl: "./auto-chap-chap-payment-forms.component.html",
   styleUrl: "./auto-chap-chap-payment-forms.component.scss",
 })
-export class AutoChapChapPaymentFormsComponent implements AfterViewInit {
+export class AutoChapChapPaymentFormsComponent {
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
 
   paymentData: PaymentMethodeResponse;

@@ -1,10 +1,12 @@
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
   Input,
   OnChanges,
   Output,
   SimpleChanges,
+  TrackByFunction,
 } from "@angular/core";
 import { AutoSubscriptionSteperForms } from "../../models/chap-chap-auto.modules";
 import {
@@ -31,6 +33,21 @@ import { newValueValidator } from "&app/@core/utils/forms-validations/quote-new-
 import { venalValueValidator } from "&app/@core/utils/forms-validations/quote-venal-value-validator";
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
 import { MatStepperModule } from "@angular/material/stepper";
+import {
+  MatSlideToggleChange,
+  MatSlideToggleModule,
+} from "@angular/material/slide-toggle";
+import { MatAutocompleteModule } from "@angular/material/autocomplete";
+import { Observable } from "rxjs/internal/Observable";
+import {
+  GetVechDetailsParam,
+  VechDetails,
+  Vehicle,
+} from "&app/agent-modules/models/InfoServiceDS";
+import { UserModule } from "&app/@shares";
+import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
+import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
+import { UserService } from "&app/@core/services/user-service";
 
 @Component({
   selector: "app-subscription-forms",
@@ -50,12 +67,14 @@ import { MatStepperModule } from "@angular/material/stepper";
     MatStepperModule,
     MatDatepickerModule,
     ThousandsSeparatorModule,
+    MatAutocompleteModule,
+    MatSlideToggleModule,
   ],
   providers: [CurrencyPipe, DecimalPipe],
   templateUrl: "./subscription-forms.component.html",
   styleUrl: "./subscription-forms.component.scss",
 })
-export class SubscriptionFormsComponent implements OnChanges {
+export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
   @Input() isPrivateCar: boolean;
 
@@ -66,11 +85,26 @@ export class SubscriptionFormsComponent implements OnChanges {
   maxiDate = new Date();
 
   isSubmited = false;
+  hasGPSProtection = false;
+  hasToitPanoramique = false;
 
   isEnabledAutoValue = false;
   isCalculateSubmitted = false;
 
-  constructor(private uploadFilesService: UploadFilesService) {}
+  filteredOptions: Observable<Vehicle[]>;
+
+  getVehicleDetailsParam: GetVechDetailsParam = {
+    agentID: "",
+    type: 0,
+  };
+  vehicleDetails: Vehicle[] = [];
+  agentDtls: UserModule;
+
+  constructor(
+    private uploadFilesService: UploadFilesService,
+    private infoservice: InfoserviceServiceService,
+    private userService: UserService,
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     const isPrivateCarCurrenteValue = changes.isPrivateCar.currentValue;
@@ -79,16 +113,42 @@ export class SubscriptionFormsComponent implements OnChanges {
     }
   }
 
-  onFormulaValueChange(event: string) {
-    this.isEnabledAutoValue = event === "MEDIUM +";
-    if (this.isEnabledAutoValue) {
-      this.applyFieldValidators();
-    } else {
-      this.removeFieldValidators();
-    }
+  ngAfterViewInit(): void {
+    this.agentDtls = this.userService.getUserInfos();
+    this.getVehicleDetailsParam.agentID = this.agentDtls.codedp;
+    this.vehicleMakeList();
+    this.applyFieldAutoValueValidators();
   }
 
-  applyFieldValidators(): void {
+  vehicleMakeList() {
+    this.getVehicleDetailsParam.type = 0; // 1 for vehicle make
+    this.infoservice
+      .vehicleList(this.getVehicleDetailsParam)
+      ?.subscribe(async (data: VechDetails) => {
+        if (data.apistatus) {
+          this.vehicleDetails = data.vehicleDtls;
+          this.handleAutocompletion(this.vehicleDetails);
+        }
+      });
+  }
+
+  handleAutocompletion(vehiculeDetails: Vehicle[]) {
+    const makeAbstractControl = this.subscriptionChapChapForms
+      ?.get("subscriptionForms")
+      ?.get("marke");
+
+    this.filteredOptions = handleAutocompletionFilteredOptions(
+      makeAbstractControl,
+      vehiculeDetails,
+    );
+  }
+
+  vehiculeDetailsTrackBy: TrackByFunction<{ make: string; model: string[] }> = (
+    _: number,
+    payementMethod: { make: string; model: string[] },
+  ) => payementMethod.make;
+
+  applyFieldAutoValueValidators(): void {
     this.setFieldValidator("newValue", [
       Validators.required,
       newValueValidator(),
@@ -155,35 +215,41 @@ export class SubscriptionFormsComponent implements OnChanges {
     return undefined;
   }
 
+  get makeErrors() {
+    const field = this.subscriptionChapChapForms
+      ?.get("subscriptionForms")
+      ?.get("marke");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+    return undefined;
+  }
+
+  get modelErrors() {
+    const field = this.subscriptionChapChapForms
+      ?.get("subscriptionForms")
+      ?.get("model");
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+    return undefined;
+  }
+
+  get registrationNoErrors() {
+    const field = this.subscriptionChapChapForms
+      ?.get("subscriptionForms")
+      ?.get("registrationNo");
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+    return null;
+  }
+
   get numberSeatsErrors() {
     const field = this.subscriptionChapChapForms
       ?.get("subscriptionForms")
       ?.get("numberSeats");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "req_field";
-      }
-    }
-    return undefined;
-  }
-
-  get formulasErrors() {
-    const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
-      ?.get("formulas");
-
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["required"]) {
-        return "req_field";
-      }
-    }
-    return undefined;
-  }
-  get contractDurationErrors() {
-    const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
-      ?.get("contractDuration");
 
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
@@ -236,6 +302,28 @@ export class SubscriptionFormsComponent implements OnChanges {
     }
 
     return undefined;
+  }
+
+  onChangeHasGPSProtection(event: MatSlideToggleChange) {
+    this.hasGPSProtection = event.checked;
+    const value = this.hasGPSProtection ? "OUI" : "NON";
+    console.log("hasGPSProtection ===>>", value);
+
+    //  this.subscriptionChapChapForms
+    //   ?.get("subscriptionForms").patchValue({
+    //   protectionGPS: value,
+    // });
+  }
+
+  onChangeToitPanoramique(event: MatSlideToggleChange) {
+    this.hasToitPanoramique = event.checked;
+    const value = this.hasToitPanoramique ? "OUI" : "NON";
+    console.log("hasToitPanoramique ===>>", value);
+
+    // this.subscriptionChapChapForms
+    //   ?.get("subscriptionForms").patchValue({
+    //   toitPanoramique: value,
+    // });
   }
 
   getformContainerColClass() {
