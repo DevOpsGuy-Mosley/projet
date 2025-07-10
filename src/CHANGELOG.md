@@ -38,8 +38,6 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Bug Fixes
 
-<<<<<<< HEAD
-
 - **auto-chap-chap:** fixing qa testing feedback ([22fffe9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/22fffe9f0e648314cb64b2c3c65ec14d50cd20a7))
 - **auto-chap-chap:** fixing testing ([7202a3b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7202a3b717caba5516b862d3949d2dcc7070c0e5))
 - **auto-view-quote:** fixing auto view quote anomalies ([b05c425](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b05c425e794a695aeb3637e55d3555a485f1e711))
@@ -266,13 +264,6 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Bug Fixes
 
-<<<<<<< HEAD
-
-=======
-<<<<<<< HEAD
-
-> > > > > > > d6141238 (chore(release): 1.65.0)
-
 - # **molo-molo:** fixing change method after launching a first method anomalies ([2051102](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2051102972858c0e9b4cf99c98f38679c31dde32))
 - **auto-chap-chap:** fixing qa testing feedback ([601e5b0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/601e5b0b3a5dbdcd0f5a53c1cc70419c49b57a89))
 - **chap-chap:** chap-chap payment anomaile fixing ([39ff982](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/39ff9824f607ff1a7a62a3c17cc0283b34499ab8))
@@ -367,8 +358,6 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Features
 
-<<<<<<< HEAD
-
 - **chap-chap-auto:** chap chap auto stepper implementation ([04c28fe](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/04c28fe4eebff00bfa5ac83554374e4c330e4415))
 - **chap-chap-auto:** download vehicle registration doc subscription forms ([33d059c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/33d059cb55467f2230d1d00b6644dd8a4f706bbb))
 - **chap-chap-auto:** payment forms implementation ([7285efd](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7285efd22490ff9b245d30b62015aa4fbd4d3f94))
@@ -485,8 +474,6 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Bug Fixes
 
-> > > > > > > d6141238 (chore(release): 1.65.0)
-
 - **molo-molo:** fixing change method after launching a first method anomalies ([2197066](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2197066a61bc64e5431ad31c0c4a8ca7e1a0ad51))
 
 ### [1.62.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.6...v1.62.7) (2025-07-09)
@@ -505,26 +492,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Bug Fixes
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-
-> > > > > > > d6141238 (chore(release): 1.65.0)
-
 - **molo-mol:** fixing qa testing feedback ([f8cc71f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f8cc71f05800f58032aacc67fcd846c61b356019))
 - **release:** fiixing qa testing feedback ([306f226](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/306f226b3a959043e60a07439968f1d68ac7f039))
 - **release:** fixing qa testing feedback ([7932e94](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7932e94057ffe8c9ded30a0155262703785d5d3e))
 - **local-merge:** fixing local merge conflict ([6951649](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/695164905657bfcef83c59cea9c052273081917b))
-  <<<<<<< HEAD
-  =======
-
-* **molo-mol:** fixing qa testing feedback ([f8cc71f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/f8cc71f05800f58032aacc67fcd846c61b356019))
-* **release:** fiixing qa testing feedback ([306f226](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/306f226b3a959043e60a07439968f1d68ac7f039))
-* **release:** fixing qa testing feedback ([7932e94](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7932e94057ffe8c9ded30a0155262703785d5d3e))
-* **local-merge:** fixing local merge conflict ([6951649](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/695164905657bfcef83c59cea9c052273081917b))
-  > > > > > > > # 0f70686c (chore(release): 1.63.0)
-  > > > > > > >
-  > > > > > > > d6141238 (chore(release): 1.65.0)
 
 ### [1.62.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.0...v1.62.2) (2025-07-04)
 
@@ -900,8 +871,6 @@ All notable changes to this project will be documented in this file. See [standa
   > > > > > > > 2f6ad514 (chore(release): 1.50.0)
 
 ### Bug Fixes
-
-<<<<<<< HEAD
 
 - **commission-paiement:** fixing auto and voyage commission paiement anomalies ([2877df7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2877df7b348c29dd2e6fc3d50d26c94554fbca72))
 - **feeldBack:** fixing testing feeld back ([dac825e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/dac825e21d4e8eaac3e9a775a5103b7b6770a0b7))
