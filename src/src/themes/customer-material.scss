@@ -1022,8 +1022,9 @@ input::-webkit-inner-spin-button {
   .mdc-text-field--outlined:not(.mdc-text-field--disabled)
     .mdc-notched-outline__trailing {
     border-color: rgb(223 210 210 / 38%) !important;
-    }}
-    
+  }
+}
+
 .mat-chip-set-refronte {
   .mdc-evolution-chip-set__chips {
     display: flex;
@@ -1080,6 +1081,13 @@ input::-webkit-inner-spin-button {
       display: flex;
       width: 50% !important;
     }
+    @media (min-width: 900px) {
+      .mat-chip-set-refronte
+        .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) {
+        display: flex;
+        width: 49.3% !important;
+      }
+    }
     @media (max-width: 375px) {
       width: 50% !important;
     }
@@ -1130,5 +1138,12 @@ input::-webkit-inner-spin-button {
   .mdc-text-field--outlined:not(.mdc-text-field--disabled)
     .mdc-notched-outline__trailing {
     border-color: rgb(223 210 210 / 38%) !important;
+  }
+}
+
+.has-newval-control-errors,
+.has-markt-venal-control-errors {
+  @media (max-width: 400px) {
+    margin-bottom: 1em;
   }
 }
