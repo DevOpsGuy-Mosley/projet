@@ -10,9 +10,9 @@
   "auto_subtitle": "Nous vous assurons à chaque kilomètre !",
   "voyage_subtitle": "Voyagez rassuré , SanlamAllianz s'occupe de tout",
   "share_heading": "Envoi fiche produit : ",
-  "share_subheading": "Saisissez l’adresse e-mail du destinataire ci-dessous. Si vous souhaitez l’envoyer à plusieurs personnes, séparez chaque adresse e-mail par une virgule. ",
+  "share_subheading": "Saisissez l'adresse e-mail du destinataire ci-dessous. Si vous souhaitez l’envoyer à plusieurs personnes, séparez chaque adresse e-mail par une virgule. ",
   "enter_mail": "Entrez les e-mails",
-  "email_sub": "Objet ",
+  "email_sub": "Objet",
   "msg": "Message",
   "cancel": "Annuler",
   "send": "Envoyer",
@@ -77,7 +77,7 @@
   "solidas_popupone3": "Plus d'obligation à cotiser",
 
   "retraite_description1": "La retraite est une étape importante dans la vie et nécessite d’être préparée le plus tôt possible.",
-  "retraite_description2": "Assurance Retraite permet d’anticiper cette étape sereinement en mettant à disposition des revenus complémentaires aux pensions servies par les caisses de retraite.",
+  "retraite_description2": "Assurance Retraite permet d'anticiper cette étape sereinement en mettant à disposition des revenus complémentaires aux pensions servies par les caisses de retraite.",
   "retraite_ques1": "Quels sont les avantages du contrat ?",
   "retraite_ques2": "Quel est le montant de la cotisation périodique ?",
   "retraite_ques3": "Qui peut souscrire ?",
@@ -1480,6 +1480,8 @@
   "vtc_auto": "Le véhicule est-il un VTC ?",
   "has_toit_panoramique": "Le véhicule est-il équipé d'un toit panoramique ?",
   "has_GPS_protection": "Le véhicule est-il équipé d'une protection GPS ?",
+  "remorque_associe": "Le véhicule est-il associé à  une bande-annonce ?",
+  "tracteur_routier": "Le véhicule est-il équipé d'un tracteur routier ?",
   "ipt_field_label": "Veuillez sélectionner votre invalidité permanente totale ",
   "subscription_request": "Désolé,",
   "request_for_VTC_contract": "Nous tenons à vous informer que, nous ne proposons pas d’offres pour les véhicules de transport (VTC). Pour obtenir davantage d’informations, nous vous invitons à vous rapprocher de votre Espace Service.",
@@ -1693,7 +1695,11 @@
   "covers_included": "Couvertures incluses",
   "monthly_bonus": "Prime mensuelle",
   "yearly_bonus": "Prime annuelle",
+<<<<<<< HEAD
   "chap_chap_auto_content_subtext": "Protection complète pour votre véhicule avec souscription",
+=======
+  "chap_chap_auto_content_subtext": "Maximum coverage for top-of-the-range vehicles",
+>>>>>>> 4138a5a2 (refactor(auto-chap-chap): refactoring design for api allianz and integration)
   "auto_chap_chap_401_label": "Voiture particulière de personne physique",
   "auto_chap_chap_402_label": "Camionnette à usage privé",
   "auto_chap_chap_403_label": "Camionnette à usage public",

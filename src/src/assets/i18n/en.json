@@ -1486,6 +1486,8 @@
   "vtc_auto": "Is your vehicle a VTC ?",
   "has_toit_panoramique": "Is your vehicle equipped with a panoramic roof ?",
   "has_GPS_protection": "Is your vehicle equipped with GPS protection?",
+  "tracteur_routier": "Is the vehicle equipped with a road tractor?",
+  "remorque_associe": "Is the vehicle associated with the trailer ?",
   "ipt_field_label": "Please estimate your total permanent disability",
   "subscription_request": "Sorry!",
   "request_for_VTC_contract": "We would like to inform you that we do not have any offers for transport vehicles (VTC). For further information, please contact your Service Center.",

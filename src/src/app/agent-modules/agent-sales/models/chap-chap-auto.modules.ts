@@ -1,21 +1,44 @@
-import { Energy } from "&app/agent-modules/models/commonDS";
+import {
+  DirectQuestionFr,
+  NewEnergy,
+  PERIODICITY,
+  Profession,
+  Seniority,
+  TypeClient,
+  TypeSouscription,
+} from "&app/agent-modules/models/commonDS";
 import { FormControl, FormGroup } from "@angular/forms";
 
 export interface AutoSubscriptionSteperForms {
   subscriptionForms: FormGroup<AutoChapChapSubscriptionForms>;
   paymentForms: FormGroup<PaymentForm>;
+  ownerInformationForm: FormGroup<OwnerInformationForm>;
 }
 
 export interface AutoChapChapSubscriptionForms {
-  energy: FormControl<Energy>;
+  energy: FormControl<NewEnergy>;
   fiscalPower: FormControl<string>;
   numberSeats: FormControl<number>;
   dateFirstCirculation: FormControl<Date>;
-  formulas: FormControl<AutoChapChapFormulas>;
-  contractDuration: FormControl<string>;
+  toitPanoramique: FormControl<boolean>;
+  protectionGPS: FormControl<boolean>;
   autoChapChapType: FormControl<ChapChapAutoType>;
   newValue: FormControl<string>;
   marketValue: FormControl<string>;
+  registrationNo: FormControl<string>;
+  marke: FormControl<string>;
+  model: FormControl<string>;
+  tracteurRoutier: FormControl<boolean>;
+  remorqueAssocie: FormControl<boolean>;
+}
+
+export interface OwnerInformationForm {
+  firstname: FormControl<string>;
+  lastname: FormControl<string>;
+  ownerContact: FormControl<string>;
+  effectiveDate: FormControl<Date>;
+  contractDuration: FormControl<PERIODICITY>;
+  profession: FormControl<Profession>;
 }
 
 export enum AutoChapChapFormulas {
@@ -32,12 +55,110 @@ export enum ChapChapAutoType {
   CAT403 = "403",
 }
 export interface PaymentForm {
-  registrationNo: FormControl<string>;
-  marke: FormControl<string>;
-  model: FormControl<string>;
-  fullname: FormControl<string>;
-  ownerContact: FormControl<string>;
-  effectiveDate: FormControl<Date>;
   paymentTelephoneNumber: FormControl<string>;
   paymentMethod: FormControl<string>;
+}
+
+export interface AutoChapChapCotation {
+  profession: Profession;
+  energie: NewEnergy;
+  puissance: number;
+  dmc: string;
+  valeurNeuve: number;
+  valeurVenale: number;
+  nbrePlace: number;
+  typeClient: TypeClient;
+  seniority: Seniority;
+  periodicity: PERIODICITY;
+  effectiveDate: string;
+  immatriculation: string;
+  email: string;
+  toitPanoramique: DirectQuestionFr;
+  protectionGPS: DirectQuestionFr;
+  typeSouscription: TypeSouscription;
+  nomProprietaire: string;
+  prenomsProprietaire: string;
+  telephone: string;
+  marque: string;
+  modele: string;
+}
+
+export interface AutoChapChapAnnexeQuotationMotor {
+  profession: string;
+  motorPower: string;
+  energy: string;
+  dateMiseCirculation: string;
+  valeurNeuve: string;
+  valeurVenale: string;
+  numberSeats: string;
+  bonus: string;
+  redComm: string;
+  periodicity: PERIODICITY;
+  periode: string;
+  motorType: string;
+  categorie: ChapChapAutoType;
+  nbrFormule: number;
+  cotationNumber: string;
+  immatriculation: string;
+  telephone: string;
+  marque: string;
+  modele: string;
+  typeSouscription: string;
+  ipt: string;
+  protectionGPS: DirectQuestionFr;
+  toitPanoramique: DirectQuestionFr;
+  vtc: DirectQuestionFr;
+  ageVehicule: string;
+  lformule: string;
+}
+
+export interface AutoChapChapOfferMotor {
+  formules: AutoChapChapFormulesMotor[];
+}
+export interface AutoChapChapGaranties {
+  id: number;
+  garantie: string;
+  obligatoire: number;
+}
+export interface AutoChapChapAssistance {
+  id: number;
+  indexAA: boolean;
+  assistance: string;
+  montant: number;
+  selectionnable: number;
+  refs: number;
+  mttc: number;
+}
+export interface AutoChapChapCommission {
+  canal: string;
+  numeroPayment: string;
+  codeAgent: string;
+  nomAgent: string;
+  taux: string;
+  isPayable: boolean;
+  comPayer: number;
+}
+
+export interface AutoChapChapFormulesMotor {
+  positionId: number;
+  formula: string;
+  premiumAnnualHT: number;
+  feesAccessory: number;
+  taxes: number;
+  totalPremium: number;
+  amountFGA: number;
+  amountCEDEAO: number;
+  premiumTotalPayer: number;
+  garanties: AutoChapChapGaranties[];
+  assistance: AutoChapChapAssistance[];
+  soucrivableId: number;
+  soucrivable: string;
+  codeFormule: string;
+  primeRC: number;
+  commission: AutoChapChapCommission;
+}
+
+export interface AutoChapChapCotationResp {
+  annexeQuotationMotor: AutoChapChapAnnexeQuotationMotor;
+  offer: AutoChapChapOfferMotor;
 }

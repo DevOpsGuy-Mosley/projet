@@ -9,15 +9,21 @@ import {
 import { MatStepper, MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import {
-  AutoChapChapFormulas,
+  AutoChapChapCotationResp,
   AutoSubscriptionSteperForms,
   ChapChapAutoType,
 } from "../models/chap-chap-auto.modules";
-import { Energy } from "&app/agent-modules/models/commonDS";
+import {
+  NewEnergy,
+  PERIODICITY,
+  Profession,
+} from "&app/agent-modules/models/commonDS";
 import { MatRadioChange, MatRadioModule } from "@angular/material/radio";
 import { CommonModule } from "@angular/common";
 import { SubscriptionFormsComponent } from "./subscription-forms/subscription-forms.component";
 import { AutoChapChapPaymentFormsComponent } from "./auto-chap-chap-payment-forms/auto-chap-chap-payment-forms.component";
+import { OwnerInformationFormComponent } from "./owner-information-form/owner-information-form.component";
+import { nonZeroAmountValidator } from "&app/@core/utils/forms-validations";
 
 @Component({
   selector: "app-chap-chap-auto",
@@ -31,6 +37,7 @@ import { AutoChapChapPaymentFormsComponent } from "./auto-chap-chap-payment-form
     MatRadioModule,
     SubscriptionFormsComponent,
     AutoChapChapPaymentFormsComponent,
+    OwnerInformationFormComponent,
   ],
   providers: [TranslateService],
   templateUrl: "./chap-chap-auto.component.html",
@@ -55,11 +62,11 @@ export class ChapChapAutoComponent {
     this.isPrivateCar = event.value === this.chapChapAutoType.CAT401;
   }
 
-  handleAfterCalculate(calculateData: any) {
+  handleAfterCalculate(calculateData: AutoChapChapCotationResp) {
     console.log("calculateData ===>>", calculateData);
 
     setTimeout(() => {
-      this.myStepper.selectedIndex = 1;
+      this.myStepper.selectedIndex = 2;
     }, 1);
   }
 
@@ -70,21 +77,25 @@ export class ChapChapAutoComponent {
   handlerSubscriptionChapChapForm() {
     this.subscriptionChapChapForms = this.fb.group({
       subscriptionForms: this.fb.group({
-        energy: [Energy.DEFAULT, Validators.required],
+        energy: [NewEnergy.DEFAULT, Validators.required],
         fiscalPower: ["", Validators.required],
         numberSeats: [0, Validators.required],
         dateFirstCirculation: [new Date(), Validators.required],
-        formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
-        contractDuration: ["", Validators.required],
-        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
-        newValue: [""],
-        marketValue: [""],
-      }),
-      paymentForms: this.fb.group({
+        toitPanoramique: [false, Validators.required],
+        protectionGPS: [false, Validators.required],
         registrationNo: ["", Validators.required],
+        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
+        newValue: ["", [Validators.required, nonZeroAmountValidator()]],
+        marketValue: ["", [Validators.required, nonZeroAmountValidator()]],
         marke: ["", Validators.required],
         model: ["", Validators.required],
-        fullname: ["", Validators.required],
+        tracteurRoutier: [false],
+        remorqueAssocie: [false],
+      }),
+      ownerInformationForm: this.fb.group({
+        firstname: ["", Validators.required],
+        lastname: ["", Validators.required],
+        profession: [Profession.DEFAULT, Validators.required],
         ownerContact: [
           "",
           [
@@ -94,7 +105,10 @@ export class ChapChapAutoComponent {
             Validators.maxLength(10),
           ],
         ],
+        contractDuration: [PERIODICITY.DEFAULT, Validators.required],
         effectiveDate: [new Date(), Validators.required],
+      }),
+      paymentForms: this.fb.group({
         paymentTelephoneNumber: [
           "",
           [
