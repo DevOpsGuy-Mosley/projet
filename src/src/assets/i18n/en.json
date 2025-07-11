@@ -1721,5 +1721,8 @@
   "vehicle_specifications": "Vehicle specifications",
   "owner_information": "Owner information",
   "owner_firstname": "Owner firstname",
-  "owner_lastname": "Owner lastname"
+  "owner_lastname": "Owner lastname",
+  "registration_no_pattern": "The vehicle registration number must correspond to model AB-1234-CD or5474FG01.",
+  "auto_chap_chap_garantees_title": "auto_chap_chap_garantees_title",
+  "recommended": "recommended"
 }

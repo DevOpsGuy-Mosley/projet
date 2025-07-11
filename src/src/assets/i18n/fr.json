@@ -1692,7 +1692,7 @@
   "covers_included": "Couvertures incluses",
   "monthly_bonus": "Prime mensuelle",
   "yearly_bonus": "Prime annuelle",
-  "chap_chap_auto_content_subtext": "Maximum coverage for top-of-the-range vehicles",
+  "chap_chap_auto_content_subtext": "Protection complète pour votre véhicule avec souscription",
   "auto_chap_chap_401_label": "Voiture particulière de personne physique",
   "auto_chap_chap_402_label": "Camionnette à usage privé",
   "auto_chap_chap_403_label": "Camionnette à usage public",
@@ -1714,5 +1714,8 @@
   "vehicle_specifications": "Caractéristiques techniques du véhicule",
   "owner_information": "Information du propriétaire",
   "owner_firstname": "Nom du propriétaire",
-  "owner_lastname": "Prénom du propriétaire"
+  "owner_lastname": "Prénom du propriétaire",
+  "registration_no_pattern": "Le N° d'immatriculation  du véhicule doit correspondre au modèle AB-1234-CD ou 5474FG01",
+  "auto_chap_chap_garantees_title": "Sélectionnez le pack qui correspond le mieux à vos besoins",
+  "recommended": "recommandé"
 }

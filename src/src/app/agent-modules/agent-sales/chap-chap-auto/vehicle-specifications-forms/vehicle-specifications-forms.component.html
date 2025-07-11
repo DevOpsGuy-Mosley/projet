@@ -56,10 +56,11 @@
       </h5>
       <div
         class="col-sm-12 col-md-12 col-lg-6 mb-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column"
-        formGroupName="subscriptionForms">
-        <mat-label class="label d-flex justify-content-sm-start mb-2">{{
-          "fuel_energie" | translate
-        }}</mat-label>
+        formGroupName="vehicleSpecificationsForm">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "fuel_energie" | translate
+          }}<span class="no-star">*</span></mat-label
+        >
 
         <mat-radio-group aria-label="Select an option" formControlName="energy">
           <mat-chip-set
@@ -82,13 +83,38 @@
           </mat-chip-set>
         </mat-radio-group>
       </div>
+
       <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
-        <mat-label class="label mb-2">{{ "tax" | translate }}</mat-label>
+        <mat-label class="label mb-2"
+          >{{ "Vehicle_registration_number" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="vehicleSpecificationsForm">
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="registrationNo" />
+          <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="registrationNoErrors">
+            {{ registrationNoErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "tax" | translate }} <span class="no-star">*</span></mat-label
+        >
         <mat-form-field
           appearance="outline"
           class="mat-form-field"
           [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
-          formGroupName="subscriptionForms">
+          formGroupName="vehicleSpecificationsForm">
           <mat-select
             class="list_style"
             id="fiscalPower"
@@ -118,25 +144,25 @@
       </div>
 
       <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
-        <mat-label class="label mb-2">{{ "no_seat" | translate }}</mat-label>
+        <mat-label class="label mb-2"
+          >{{ "no_seat" | translate }} <span class="no-star">*</span></mat-label
+        >
         <mat-form-field
           appearance="outline"
           class="mat-form-field"
           [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
-          formGroupName="subscriptionForms">
+          formGroupName="vehicleSpecificationsForm">
           <mat-select
             class="list_style"
             id="numberSeats"
             matNativeControl
             placeholder="{{ 'select_field_placeholder' | translate }}"
             formControlName="numberSeats">
-            <mat-option class="list_style" [value]="3">3</mat-option>
-            <mat-option class="list_style" [value]="4">4</mat-option>
-            <mat-option class="list_style" [value]="5">5</mat-option>
-            <mat-option class="list_style" [value]="6">6</mat-option>
-            <mat-option class="list_style" [value]="7">7</mat-option>
-            <mat-option class="list_style" [value]="8">8</mat-option>
-            <mat-option class="list_style" [value]="9">9</mat-option>
+            @for (option of numbersSeat; track option.value; let idx = $index) {
+              <mat-option class="list_style" [value]="option.value">{{
+                option.label
+              }}</mat-option>
+            }
           </mat-select>
 
           <mat-error class="mat-error" *ngIf="numberSeatsErrors">
@@ -146,14 +172,15 @@
       </div>
 
       <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
-        <mat-label class="label mb-2">{{
-          "first_circulation_date" | translate
-        }}</mat-label>
+        <mat-label class="label mb-2"
+          >{{ "first_circulation_date" | translate
+          }}<span class="no-star">*</span></mat-label
+        >
         <mat-form-field
           [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
           appearance="outline"
           class="mat-form-field"
-          formGroupName="subscriptionForms">
+          formGroupName="vehicleSpecificationsForm">
           <input
             [ngClass]="isCalculateSubmitted ? 'readonly-input' : ''"
             matInput
@@ -175,11 +202,13 @@
       </div>
 
       <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
-        <mat-label class="label mb-2">{{ "mke" | translate }}</mat-label>
+        <mat-label class="label mb-2"
+          >{{ "mke" | translate }}<span class="no-star">*</span></mat-label
+        >
         <mat-form-field
           appearance="outline"
           class="mat-form-field"
-          formGroupName="subscriptionForms">
+          formGroupName="vehicleSpecificationsForm">
           <input
             matInput
             type="text"
@@ -207,11 +236,13 @@
       </div>
 
       <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
-        <mat-label class="label mb-2">{{ "mdl" | translate }}</mat-label>
+        <mat-label class="label mb-2"
+          >{{ "mdl" | translate }}<span class="no-star">*</span></mat-label
+        >
         <mat-form-field
           appearance="outline"
           class="mat-form-field"
-          formGroupName="subscriptionForms">
+          formGroupName="vehicleSpecificationsForm">
           <input matInput placeholder="ex: Serie 3" formControlName="model" />
           <mat-error
             id="model-value-errors"
@@ -225,12 +256,14 @@
       <div
         class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
         [ngClass]="{ 'has-newval-control-errors': newValueErrors }">
-        <mat-label class="label mb-2">{{ "new_val" | translate }}</mat-label>
+        <mat-label class="label mb-2"
+          >{{ "new_val" | translate }}<span class="no-star">*</span></mat-label
+        >
         <mat-form-field
           appearance="outline"
           [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
           class="mat-form-field"
-          formGroupName="subscriptionForms">
+          formGroupName="vehicleSpecificationsForm">
           <input
             appThousandsSeparator
             matInput
@@ -250,11 +283,14 @@
         [ngClass]="{
           'has-markt-venal-control-errors': marktvalFormControlErrors,
         }">
-        <mat-label class="label mb-2">{{ "markt_val" | translate }}</mat-label>
+        <mat-label class="label mb-2"
+          >{{ "markt_val" | translate
+          }}<span class="no-star">*</span></mat-label
+        >
         <mat-form-field
           appearance="outline"
           class="mat-form-field"
-          formGroupName="subscriptionForms">
+          formGroupName="vehicleSpecificationsForm">
           <input
             matInput
             appThousandsSeparator
@@ -269,39 +305,16 @@
         </mat-form-field>
       </div>
 
-      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
-        <mat-label class="label mb-2">{{
-          "Vehicle_registration_number" | translate
-        }}</mat-label>
-        <mat-form-field
-          appearance="outline"
-          class="mat-form-field"
-          formGroupName="subscriptionForms">
-          <input
-            matInput
-            placeholder="{{ 'type_here' | translate }}"
-            formControlName="registrationNo" />
-          <mat-error
-            id="markt-value-errors"
-            class="mb-sm-4 mat-error"
-            *ngIf="registrationNoErrors">
-            {{ registrationNoErrors | translate }}
-          </mat-error>
-        </mat-form-field>
-      </div>
-
       <div
         class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group slide-toggle-form-group">
         <div class="row m-0 flex-fill mt-4">
           <div
             class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
-            formGroupName="subscriptionForms">
+            formGroupName="vehicleSpecificationsForm">
             <mat-label class="label mb-2">{{
               "has_toit_panoramique" | translate
             }}</mat-label>
             <mat-slide-toggle
-              [ngClass]="isCalculateSubmitted ? 'readonly-input' : ''"
-              [disabled]="isCalculateSubmitted"
               (change)="onChangeToitPanoramique($event)"
               formControlName="toitPanoramique">
               {{ "yes" | translate }}
@@ -310,13 +323,11 @@
 
           <div
             class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
-            formGroupName="subscriptionForms">
+            formGroupName="vehicleSpecificationsForm">
             <mat-label class="label mb-2">{{
               "has_GPS_protection" | translate
             }}</mat-label>
             <mat-slide-toggle
-              [ngClass]="isCalculateSubmitted ? 'readonly-input' : ''"
-              [disabled]="isCalculateSubmitted"
               (change)="onChangeHasGPSProtection($event)"
               formControlName="protectionGPS">
               {{ "yes" | translate }}
@@ -330,7 +341,7 @@
           <div class="row m-0 flex-fill mt-4">
             <div
               class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
-              formGroupName="subscriptionForms">
+              formGroupName="vehicleSpecificationsForm">
               <mat-label class="label mb-2">{{
                 "tracteur_routier" | translate
               }}</mat-label>
@@ -341,7 +352,7 @@
 
             <div
               class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
-              formGroupName="subscriptionForms">
+              formGroupName="vehicleSpecificationsForm">
               <mat-label class="label mb-2">{{
                 "remorque_associe" | translate
               }}</mat-label>
@@ -359,11 +370,12 @@
           mat-flat-button
           matStepperNext
           [disabled]="
-            subscriptionChapChapForms?.get('subscriptionForms')?.invalid
+            subscriptionChapChapForms?.get('vehicleSpecificationsForm')?.invalid
           "
           [ngClass]="{
-            btndisabled:
-              subscriptionChapChapForms?.get('subscriptionForms')?.invalid,
+            btndisabled: subscriptionChapChapForms?.get(
+              'vehicleSpecificationsForm'
+            )?.invalid,
           }"
           color="primary"
           type="button"

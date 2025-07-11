@@ -49,9 +49,9 @@ describe("ChapChapAutoComponent", () => {
   it("should initialize subscriptionChapChapForms with correct structure", () => {
     const form = component.subscriptionChapChapForms;
     expect(form).toBeTruthy();
-    expect(form.get("subscriptionForms")).toBeTruthy();
+    expect(form.get("vehicleSpecificationsForm")).toBeTruthy();
 
-    const subForm = form.get("subscriptionForms");
+    const subForm = form.get("vehicleSpecificationsForm");
 
     expect(subForm?.get("energy")?.value).toBe(Energy.DEFAULT);
     expect(subForm?.get("fiscalPower")?.value).toBe("");
@@ -66,8 +66,9 @@ describe("ChapChapAutoComponent", () => {
   });
 
   it("should have required validators on all controls", () => {
-    const subForm =
-      component.subscriptionChapChapForms.get("subscriptionForms");
+    const subForm = component.subscriptionChapChapForms.get(
+      "vehicleSpecificationsForm",
+    );
 
     for (const controlName of [
       "energy",

@@ -1,24 +1,49 @@
 import { ApiService } from "&app/@core/services/api.service";
 import { Injectable } from "@angular/core";
 import {
-  AutoChapChapCotation,
+  AutoChapChapCotation401,
+  AutoChapChapCotation402And403,
   AutoChapChapCotationResp,
 } from "../../models/chap-chap-auto.modules";
 import { map } from "rxjs/operators";
+import {
+  ChapChapSaveBeforPaymentResp,
+  SaveBeforePaymentChapChapMotorDto,
+} from "../../models/chap-chap.model";
 
 @Injectable({
   providedIn: "root",
 })
 export class ChapChapAutoService {
-  endPointQuote = "api/ChaChap";
+  endPoint = "api/ChaChap";
   constructor(private apiService: ApiService) {}
 
-  autoChapChapCotation(autoChapChapCotation: AutoChapChapCotation) {
+  autoChapChapCotation401(autoChapChapCotation: AutoChapChapCotation401) {
     return this.apiService
       ._post<
-        AutoChapChapCotation,
+        AutoChapChapCotation401,
         AutoChapChapCotationResp
-      >(`${this.endPointQuote}/quote-auto-401`, autoChapChapCotation)
+      >(`${this.endPoint}/quote-auto-401`, autoChapChapCotation)
+      .pipe(map((responses) => responses));
+  }
+
+  autoChapChapCotation402And403(
+    autoChapChapCotation: AutoChapChapCotation402And403,
+  ) {
+    return this.apiService
+      ._post<
+        AutoChapChapCotation402And403,
+        AutoChapChapCotationResp
+      >(`${this.endPoint}/quote-auto-401`, autoChapChapCotation)
+      .pipe(map((responses) => responses));
+  }
+
+  saveBeforePaymentChapChapMotor(data: SaveBeforePaymentChapChapMotorDto) {
+    return this.apiService
+      ._post<
+        SaveBeforePaymentChapChapMotorDto,
+        ChapChapSaveBeforPaymentResp
+      >(`${this.endPoint}/SaveBeforePaymentChapChapMotor`, data)
       .pipe(map((responses) => responses));
   }
 }
