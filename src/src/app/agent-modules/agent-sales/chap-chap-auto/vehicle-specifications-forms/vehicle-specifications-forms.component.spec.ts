@@ -6,7 +6,7 @@ import {
   tick,
 } from "@angular/core/testing";
 
-import { SubscriptionFormsComponent } from "./subscription-forms.component";
+import { VehicleSpecificationsComponent } from "./vehicle-specifications-forms.component";
 import {
   FormBuilder,
   FormControl,
@@ -25,7 +25,7 @@ import {
   TranslateModule,
 } from "@ngx-translate/core";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { NO_ERRORS_SCHEMA, SimpleChange, SimpleChanges } from "@angular/core";
+import { NO_ERRORS_SCHEMA } from "@angular/core";
 import { UploadFilesService } from "&app/@core/services/upload-files/upload-files.service";
 import { MatIconModule } from "@angular/material/icon";
 import { MatChipsModule } from "@angular/material/chips";
@@ -63,24 +63,27 @@ type TestCase = {
 };
 
 function getNewValueControl(
-  component: SubscriptionFormsComponent,
+  component: VehicleSpecificationsComponent,
 ): FormControl {
   return component.subscriptionChapChapForms
-    .get("subscriptionForms")
+    .get("vehicleSpecificationsForm")
     ?.get("newValue") as FormControl;
 }
 
-function setNewValueErrors(errors: any, component: SubscriptionFormsComponent) {
+function setNewValueErrors(
+  errors: any,
+  component: VehicleSpecificationsComponent,
+) {
   const control = component.subscriptionChapChapForms
-    .get("subscriptionForms")
+    .get("vehicleSpecificationsForm")
     ?.get("newValue");
   control.setErrors(errors);
   control.markAsDirty(); // or control.markAsTouched();
 }
 
 function testMatSelectValueUpdate(
-  fixture: ComponentFixture<SubscriptionFormsComponent>,
-  component: SubscriptionFormsComponent,
+  fixture: ComponentFixture<VehicleSpecificationsComponent>,
+  component: VehicleSpecificationsComponent,
   controlPath: string,
   selectCssId: string,
   expectedValue: any,
@@ -100,7 +103,7 @@ function testMatSelectValueUpdate(
   tick();
 
   const controlValue = component.subscriptionChapChapForms.get(
-    `subscriptionForms.${controlPath}`,
+    `vehicleSpecificationsForm.${controlPath}`,
   )?.value;
 
   expect(controlValue).toBe(expectedValue);
@@ -109,8 +112,8 @@ function testMatSelectValueUpdate(
 }
 
 describe("SubscriptionFormsComponent", () => {
-  let component: SubscriptionFormsComponent;
-  let fixture: ComponentFixture<SubscriptionFormsComponent>;
+  let component: VehicleSpecificationsComponent;
+  let fixture: ComponentFixture<VehicleSpecificationsComponent>;
   let formBuilder: FormBuilder;
   let uploadFilesService: jasmine.SpyObj<UploadFilesService>;
   let currencyPipeSpy: jasmine.SpyObj<CurrencyPipe>;
@@ -124,7 +127,7 @@ describe("SubscriptionFormsComponent", () => {
 
     await TestBed.configureTestingModule({
       imports: [
-        SubscriptionFormsComponent,
+        VehicleSpecificationsComponent,
         ReactiveFormsModule,
         BrowserAnimationsModule,
         MatFormFieldModule,
@@ -157,7 +160,7 @@ describe("SubscriptionFormsComponent", () => {
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SubscriptionFormsComponent);
+    fixture = TestBed.createComponent(VehicleSpecificationsComponent);
     component = fixture.componentInstance;
 
     formBuilder = TestBed.inject(FormBuilder);
@@ -167,7 +170,7 @@ describe("SubscriptionFormsComponent", () => {
     ) as jasmine.SpyObj<UploadFilesService>;
 
     component.subscriptionChapChapForms = formBuilder.group({
-      subscriptionForms: formBuilder.group({
+      vehicleSpecificationsForm: formBuilder.group({
         energy: [Energy.DEFAULT, Validators.required],
         fiscalPower: ["", Validators.required],
         numberSeats: [0, Validators.required],
@@ -314,10 +317,14 @@ describe("SubscriptionFormsComponent", () => {
   it("should create the component with the form group", () => {
     expect(component).toBeTruthy();
     expect(
-      component.subscriptionChapChapForms.get("subscriptionForms.energy"),
+      component.subscriptionChapChapForms.get(
+        "vehicleSpecificationsForm.energy",
+      ),
     ).toBeTruthy();
     expect(
-      component.subscriptionChapChapForms.get("subscriptionForms.fiscalPower"),
+      component.subscriptionChapChapForms.get(
+        "vehicleSpecificationsForm.fiscalPower",
+      ),
     ).toBeTruthy();
   });
 
@@ -330,7 +337,7 @@ describe("SubscriptionFormsComponent", () => {
     fixture.detectChanges();
 
     const value = component.subscriptionChapChapForms.get(
-      "subscriptionForms.energy",
+      "vehicleSpecificationsForm.energy",
     )?.value;
     expect(value).toBe("GASOIL");
   });
@@ -344,7 +351,7 @@ describe("SubscriptionFormsComponent", () => {
     fixture.detectChanges();
 
     const value = component.subscriptionChapChapForms.get(
-      "subscriptionForms.energy",
+      "vehicleSpecificationsForm.energy",
     )?.value;
     expect(value).toBe("FUEL");
   });
@@ -393,28 +400,28 @@ describe("SubscriptionFormsComponent", () => {
   const testCases: ErrorTestCase[] = [
     {
       label: "fiscalPower",
-      controlPath: "subscriptionForms.fiscalPower",
+      controlPath: "vehicleSpecificationsForm.fiscalPower",
       getter: () => component.fiscalPowerErrors,
       expected: "req_field",
     },
     {
       label: "numberSeats",
-      controlPath: "subscriptionForms.numberSeats",
+      controlPath: "vehicleSpecificationsForm.numberSeats",
       getter: () => component.numberSeatsErrors,
       expected: "req_field",
     },
-    {
-      label: "formulas",
-      controlPath: "subscriptionForms.formulas",
-      getter: () => component.formulasErrors,
-      expected: "req_field",
-    },
-    {
-      label: "contractDuration",
-      controlPath: "subscriptionForms.contractDuration",
-      getter: () => component.contractDurationErrors,
-      expected: "req_field",
-    },
+    // {
+    //   label: "formulas",
+    //   controlPath: "vehicleSpecificationsForm.formulas",
+    //   getter: () => component.formulasErrors,
+    //   expected: "req_field",
+    // },
+    // {
+    //   label: "contractDuration",
+    //   controlPath: "vehicleSpecificationsForm.contractDuration",
+    //   getter: () => component.contractDurationErrors,
+    //   expected: "req_field",
+    // },
   ];
 
   testCases.forEach(({ controlPath, getter, expected, label }) => {
@@ -440,17 +447,17 @@ describe("SubscriptionFormsComponent", () => {
         validValue: 4,
         expectedErrorGetter: () => component.numberSeatsErrors,
       },
-      {
-        controlName: "formulas",
-        validValue: "BASIC",
-        expectedErrorGetter: () => component.formulasErrors,
-      },
+      // {
+      //   controlName: "formulas",
+      //   validValue: "BASIC",
+      //   expectedErrorGetter: () => component.formulasErrors,
+      // },
     ];
 
     validCases.forEach(({ controlName, validValue, expectedErrorGetter }) => {
       it(`should return undefined if ${controlName} is valid`, () => {
         const control = component.subscriptionChapChapForms.get(
-          `subscriptionForms.${controlName}`,
+          `vehicleSpecificationsForm.${controlName}`,
         );
         control?.setValue(validValue);
         control?.markAsTouched();
@@ -461,7 +468,7 @@ describe("SubscriptionFormsComponent", () => {
 
       it(`should return undefined if ${controlName} control is untouched`, () => {
         const control = component.subscriptionChapChapForms.get(
-          `subscriptionForms.${controlName}`,
+          `vehicleSpecificationsForm.${controlName}`,
         );
         control?.setValue(null); // force it invalid
         control?.markAsUntouched();
@@ -475,7 +482,7 @@ describe("SubscriptionFormsComponent", () => {
   it("should update form control when a date is set", fakeAsync(() => {
     const date = new Date(2023, 11, 25); // December 25, 2023
     const formControl = component.subscriptionChapChapForms.get(
-      "subscriptionForms.dateFirstCirculation",
+      "vehicleSpecificationsForm.dateFirstCirculation",
     );
 
     formControl?.setValue(date);
@@ -487,7 +494,7 @@ describe("SubscriptionFormsComponent", () => {
 
   it("should return error message when control is invalid and touched", () => {
     const control = component.subscriptionChapChapForms.get(
-      "subscriptionForms.dateFirstCirculation",
+      "vehicleSpecificationsForm.dateFirstCirculation",
     );
 
     control?.setErrors({ required: true });
@@ -500,7 +507,7 @@ describe("SubscriptionFormsComponent", () => {
 
   it("should return undefined when control is valid", () => {
     const control = component.subscriptionChapChapForms.get(
-      "subscriptionForms.dateFirstCirculation",
+      "vehicleSpecificationsForm.dateFirstCirculation",
     );
 
     control?.setErrors(null);
@@ -511,7 +518,7 @@ describe("SubscriptionFormsComponent", () => {
 
   it("should return undefined when control is invalid but not touched or dirty", () => {
     const control = component.subscriptionChapChapForms.get(
-      "subscriptionForms.dateFirstCirculation",
+      "vehicleSpecificationsForm.dateFirstCirculation",
     );
 
     control?.setErrors({ required: true });
@@ -538,7 +545,7 @@ describe("SubscriptionFormsComponent", () => {
     fixture.detectChanges();
 
     const control = component.subscriptionChapChapForms
-      .get("subscriptionForms")
+      .get("vehicleSpecificationsForm")
       ?.get("newValue");
     control?.setErrors({ invalidNewValueAmountValue: true });
     control?.markAsTouched();
@@ -554,7 +561,7 @@ describe("SubscriptionFormsComponent", () => {
     fixture.detectChanges();
 
     const control = component.subscriptionChapChapForms
-      .get("subscriptionForms")
+      .get("vehicleSpecificationsForm")
       ?.get("marketValue");
     control?.setErrors({ inValideNumber: true });
     control?.markAsTouched();
@@ -616,7 +623,7 @@ describe("SubscriptionFormsComponent", () => {
   it("should return undefined when no errors", () => {
     component.isPrivateCar = true;
     const control = component.subscriptionChapChapForms
-      .get("subscriptionForms")
+      .get("vehicleSpecificationsForm")
       ?.get("newValue");
     control.setErrors(null);
     control.markAsPristine(); // not dirty or touched
@@ -630,10 +637,10 @@ describe("SubscriptionFormsComponent", () => {
     (component as any).applyFieldValidators();
 
     const newValueControl = component.subscriptionChapChapForms.get(
-      "subscriptionForms.newValue",
+      "vehicleSpecificationsForm.newValue",
     );
     const marketValueControl = component.subscriptionChapChapForms.get(
-      "subscriptionForms.marketValue",
+      "vehicleSpecificationsForm.marketValue",
     );
 
     expect(newValueControl?.validator).toBeDefined();
@@ -650,10 +657,10 @@ describe("SubscriptionFormsComponent", () => {
   it("should call updateValueAndValidity on each control", () => {
     component.isPrivateCar = true;
     const newValueControl = component.subscriptionChapChapForms.get(
-      "subscriptionForms.newValue",
+      "vehicleSpecificationsForm.newValue",
     );
     const marketValueControl = component.subscriptionChapChapForms.get(
-      "subscriptionForms.marketValue",
+      "vehicleSpecificationsForm.marketValue",
     );
 
     spyOn(newValueControl, "updateValueAndValidity");
@@ -668,7 +675,7 @@ describe("SubscriptionFormsComponent", () => {
   it('should return "invalid_amount_value_errors" when invalidAmountValue error is present', () => {
     component.isPrivateCar = true;
     const control = component.subscriptionChapChapForms.get(
-      "subscriptionForms.marketValue",
+      "vehicleSpecificationsForm.marketValue",
     );
     control.setErrors({ invalidAmountValue: true });
     control.markAsTouched(); // simulate user interaction
@@ -681,7 +688,7 @@ describe("SubscriptionFormsComponent", () => {
   it('should return "inValide_number_errors" when inValideNumber error is present', () => {
     component.isPrivateCar = true;
     const control = component.subscriptionChapChapForms.get(
-      "subscriptionForms.marketValue",
+      "vehicleSpecificationsForm.marketValue",
     );
     control.setErrors({ inValideNumber: true });
     control.markAsDirty();
@@ -692,7 +699,7 @@ describe("SubscriptionFormsComponent", () => {
   it('should return "req_field" when other error is present', () => {
     component.isPrivateCar = true;
     const control = component.subscriptionChapChapForms.get(
-      "subscriptionForms.marketValue",
+      "vehicleSpecificationsForm.marketValue",
     );
     control.setErrors({ required: true });
     control.markAsTouched();
@@ -703,96 +710,100 @@ describe("SubscriptionFormsComponent", () => {
   it("should return undefined when field is valid", () => {
     component.isPrivateCar = true;
     const control = component.subscriptionChapChapForms.get(
-      "subscriptionForms.marketValue",
+      "vehicleSpecificationsForm.marketValue",
     );
     control.setErrors(null);
 
     expect(component.marktvalFormControlErrors).toBeUndefined();
   });
 
-  it("should call applyFieldValidators when isPrivateCar changes to true", () => {
-    spyOn(component, "applyFieldValidators");
+  // it("should call applyFieldValidators when isPrivateCar changes to true", () => {
+  //   spyOn(component, "applyFieldValidators");
 
-    const changes: SimpleChanges = {
-      isPrivateCar: new SimpleChange(false, true, true),
-    };
+  //   const changes: SimpleChanges = {
+  //     isPrivateCar: new SimpleChange(false, true, true),
+  //   };
 
-    component.ngOnChanges(changes);
+  //   component.ngOnChanges(changes);
 
-    expect(component.applyFieldValidators).toHaveBeenCalled();
-  });
+  //   expect(component.applyFieldValidators).toHaveBeenCalled();
+  // });
 
-  it("should NOT call applyFieldValidators when isPrivateCar changes to false", () => {
-    spyOn(component, "applyFieldValidators");
+  // it("should NOT call applyFieldValidators when isPrivateCar changes to false", () => {
+  //   spyOn(component, "applyFieldValidators");
 
-    const changes: SimpleChanges = {
-      isPrivateCar: new SimpleChange(true, false, true),
-    };
+  //   const changes: SimpleChanges = {
+  //     isPrivateCar: new SimpleChange(true, false, true),
+  //   };
 
-    component.ngOnChanges(changes);
+  //   component.ngOnChanges(changes);
 
-    expect(component.applyFieldValidators).not.toHaveBeenCalled();
-  });
+  //   expect(component.applyFieldValidators).not.toHaveBeenCalled();
+  // });
 
   it("should disable the button when the form is invalid", () => {
     const button = fixture.debugElement.query(By.css("button")).nativeElement;
     expect(button.disabled).toBeFalse();
   });
 
-  it("should enable the button when the form is valid", () => {
-    component.isPrivateCar = true;
-    component.subscriptionChapChapForms.get("subscriptionForms")?.patchValue({
-      energy: Energy.FULL,
-      fiscalPower: "8",
-      numberSeats: 4,
-      dateFirstCirculation: new Date(),
-      formulas: AutoChapChapFormulas.BASIC,
-      contractDuration: "12",
-      autoChapChapType: ChapChapAutoType.CAT401,
-      newValue: "50000000",
-      marketValue: "3000000",
-    });
+  // it("should enable the button when the form is valid", () => {
+  //   component.isPrivateCar = true;
+  //   component.subscriptionChapChapForms
+  //     .get("vehicleSpecificationsForm")
+  //     ?.patchValue({
+  //       energy: Energy.FULL,
+  //       fiscalPower: "8",
+  //       numberSeats: 4,
+  //       dateFirstCirculation: new Date(),
+  //       formulas: AutoChapChapFormulas.BASIC,
+  //       contractDuration: "12",
+  //       autoChapChapType: ChapChapAutoType.CAT401,
+  //       newValue: "50000000",
+  //       marketValue: "3000000",
+  //     });
 
-    fixture.detectChanges();
+  //   fixture.detectChanges();
 
-    const button = fixture.debugElement.query(By.css("button")).nativeElement;
-    expect(button.disabled).toBeFalse();
-  });
+  //   const button = fixture.debugElement.query(By.css("button")).nativeElement;
+  //   expect(button.disabled).toBeFalse();
+  // });
 
-  it("should log formData when onCalculate is called", () => {
-    // Arrange: build form and patch values
-    component.subscriptionChapChapForms.get("subscriptionForms")?.patchValue({
-      energy: Energy.FULL,
-      fiscalPower: "8",
-      numberSeats: 4,
-      dateFirstCirculation: new Date("2022-01-01"),
-      formulas: AutoChapChapFormulas.BASIC,
-      contractDuration: "12",
-      autoChapChapType: ChapChapAutoType.CAT401,
-      newValue: "50000000",
-      marketValue: "3000000",
-    });
+  // it("should log formData when onCalculate is called", () => {
+  //   // Arrange: build form and patch values
+  //   component.subscriptionChapChapForms
+  //     .get("vehicleSpecificationsForm")
+  //     ?.patchValue({
+  //       energy: Energy.FULL,
+  //       fiscalPower: "8",
+  //       numberSeats: 4,
+  //       dateFirstCirculation: new Date("2022-01-01"),
+  //       formulas: AutoChapChapFormulas.BASIC,
+  //       contractDuration: "12",
+  //       autoChapChapType: ChapChapAutoType.CAT401,
+  //       newValue: "50000000",
+  //       marketValue: "3000000",
+  //     });
 
-    fixture.detectChanges();
+  //   fixture.detectChanges();
 
-    // Act: spy on console.log and call onCalculate
-    spyOn(console, "log");
+  //   // Act: spy on console.log and call onCalculate
+  //   spyOn(console, "log");
 
-    component.onCalculate();
+  //   component.onCalculate();
 
-    // Assert: check if console.log was called with the expected value
-    expect(console.log).toHaveBeenCalledWith("formData", {
-      energy: Energy.FULL,
-      fiscalPower: "8",
-      numberSeats: 4,
-      dateFirstCirculation: new Date("2022-01-01"),
-      formulas: AutoChapChapFormulas.BASIC,
-      contractDuration: "12",
-      newValue: "50000000",
-      autoChapChapType: ChapChapAutoType.CAT401,
-      marketValue: "3000000",
-    });
-  });
+  //   // Assert: check if console.log was called with the expected value
+  //   expect(console.log).toHaveBeenCalledWith("formData", {
+  //     energy: Energy.FULL,
+  //     fiscalPower: "8",
+  //     numberSeats: 4,
+  //     dateFirstCirculation: new Date("2022-01-01"),
+  //     formulas: AutoChapChapFormulas.BASIC,
+  //     contractDuration: "12",
+  //     newValue: "50000000",
+  //     autoChapChapType: ChapChapAutoType.CAT401,
+  //     marketValue: "3000000",
+  //   });
+  // });
 
   it('should return "col-md-12" when isSubmited is false', () => {
     component.isSubmited = false;

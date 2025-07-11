@@ -1696,10 +1696,14 @@
   "monthly_bonus": "Prime mensuelle",
   "yearly_bonus": "Prime annuelle",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "chap_chap_auto_content_subtext": "Protection complète pour votre véhicule avec souscription",
 =======
   "chap_chap_auto_content_subtext": "Maximum coverage for top-of-the-range vehicles",
 >>>>>>> 4138a5a2 (refactor(auto-chap-chap): refactoring design for api allianz and integration)
+=======
+  "chap_chap_auto_content_subtext": "Protection complète pour votre véhicule avec souscription",
+>>>>>>> 03017cb7 (feat(auto-chap-chap): refront and api integration)
   "auto_chap_chap_401_label": "Voiture particulière de personne physique",
   "auto_chap_chap_402_label": "Camionnette à usage privé",
   "auto_chap_chap_403_label": "Camionnette à usage public",
@@ -1732,4 +1736,5 @@
   "EditLead": "Modification du prospect",
   "lead_create_phone_no_exist": "Ce numéro de téléphone est déjà lié à un autre prospect. Merci de saisir une adresse e-mail ou de changer le numéro.",
   "errors_lead_create_phone_no_exist_title": "Erreur : numéro déjà utilisé."
+
 }

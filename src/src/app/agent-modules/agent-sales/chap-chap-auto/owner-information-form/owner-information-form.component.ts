@@ -7,7 +7,8 @@ import {
   Output,
 } from "@angular/core";
 import {
-  AutoChapChapCotation,
+  AutoChapChapCotation401,
+  AutoChapChapCotation402And403,
   AutoChapChapCotationResp,
   AutoSubscriptionSteperForms,
 } from "../../models/chap-chap-auto.modules";
@@ -57,6 +58,8 @@ import { UserModule } from "&app/@shares";
 })
 export class OwnerInformationFormComponent implements AfterViewInit {
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
+  @Input() isPrivateCar: boolean;
+
   @Output() handleAfterCalculate: EventEmitter<AutoChapChapCotationResp> =
     new EventEmitter<AutoChapChapCotationResp>();
 
@@ -149,36 +152,44 @@ export class OwnerInformationFormComponent implements AfterViewInit {
   }
 
   onCalculate() {
-    const formData = this.subscriptionChapChapForms.value;
-    console.log("formData ===>>>", formData);
-    const cotationData = this.formateFormDataToautoChapChapCotationData();
-    this.chapChapAutoService
-      .autoChapChapCotation(cotationData)
-      .subscribe((CotationResp) => {
-        console.log("CotationResp ==>>", CotationResp);
-      });
+    if (this.isPrivateCar) {
+      const cotationData = this.formateFormDataToAutoChapChapCotation401Data();
+      this.chapChapAutoService
+        .autoChapChapCotation401(cotationData)
+        .subscribe((CotationResp) => {
+          this.handleAfterCalculate.emit(CotationResp);
+        });
+    } else {
+      const cotation402And403Data =
+        this.formateFormDataToAutoChapChapCotation402And403Data();
 
-    // this.isSubmited = true;
-    // this.isCalculateSubmitted = true;
-    // this.handledEdit.emit(true);
-    // this.handledformChange();
+      this.chapChapAutoService
+        .autoChapChapCotation402And403(cotation402And403Data)
+        .subscribe((CotationResp) => {
+          this.handleAfterCalculate.emit(CotationResp);
+        });
+    }
   }
 
-  formateFormDataToautoChapChapCotationData() {
-    const { subscriptionForms, ownerInformationForm } =
+  formateFormDataToAutoChapChapCotation401Data() {
+    const { vehicleSpecificationsForm, ownerInformationForm } =
       this.subscriptionChapChapForms.value;
     const dateFirstCirculationFormated = this.formatDate(
-      subscriptionForms.dateFirstCirculation,
+      vehicleSpecificationsForm.dateFirstCirculation,
       "dd/MM/yyyy",
     );
-    const data: AutoChapChapCotation = {
+    const data: AutoChapChapCotation401 = {
       profession: ownerInformationForm.profession,
-      energie: subscriptionForms.energy,
-      puissance: Number(subscriptionForms.fiscalPower),
+      energie: vehicleSpecificationsForm.energy,
+      puissance: Number(vehicleSpecificationsForm.fiscalPower),
       dmc: dateFirstCirculationFormated,
-      valeurNeuve: Number(subscriptionForms.newValue.replace(/\D+/g, "")),
-      valeurVenale: Number(subscriptionForms.marketValue.replace(/\D+/g, "")),
-      nbrePlace: Number(subscriptionForms.numberSeats),
+      valeurNeuve: Number(
+        vehicleSpecificationsForm.newValue.replace(/\D+/g, ""),
+      ),
+      valeurVenale: Number(
+        vehicleSpecificationsForm.marketValue.replace(/\D+/g, ""),
+      ),
+      nbrePlace: Number(vehicleSpecificationsForm.numberSeats),
       typeClient: TypeClient.NEW_CUSTOMER,
       seniority: Seniority.ZERO_YEAR,
       periodicity: ownerInformationForm.contractDuration,
@@ -186,22 +197,38 @@ export class OwnerInformationFormComponent implements AfterViewInit {
         ownerInformationForm?.effectiveDate,
         "yyyy-MM-dd",
       ),
-      immatriculation: subscriptionForms.registrationNo,
+      immatriculation: vehicleSpecificationsForm.registrationNo,
       email: this.agentDetails.nameid,
-      toitPanoramique: subscriptionForms.toitPanoramique
+      toitPanoramique: vehicleSpecificationsForm.toitPanoramique
         ? DirectQuestionFr.OUI
-        : DirectQuestionFr.DEFAULT,
-      protectionGPS: subscriptionForms.protectionGPS
+        : DirectQuestionFr.NON,
+      protectionGPS: vehicleSpecificationsForm.protectionGPS
         ? DirectQuestionFr.OUI
-        : DirectQuestionFr.DEFAULT,
+        : DirectQuestionFr.NON,
       typeSouscription: TypeSouscription.AGENT,
       nomProprietaire: ownerInformationForm.firstname,
       prenomsProprietaire: ownerInformationForm.firstname,
       telephone: ownerInformationForm.ownerContact,
-      marque: subscriptionForms.marke,
-      modele: subscriptionForms.model,
+      marque: vehicleSpecificationsForm.marke,
+      modele: vehicleSpecificationsForm.model,
     };
     return data;
+  }
+
+  formateFormDataToAutoChapChapCotation402And403Data() {
+    const { vehicleSpecificationsForm } = this.subscriptionChapChapForms.value;
+    const cotation402And403Data: AutoChapChapCotation402And403 = {
+      ...this.formateFormDataToAutoChapChapCotation401Data(),
+      categorie: `${vehicleSpecificationsForm.autoChapChapType}-TPrM`,
+      chargeUtile: 1,
+      tracteurRoutier: vehicleSpecificationsForm.tracteurRoutier
+        ? DirectQuestionFr.OUI
+        : DirectQuestionFr.NON,
+      remorqueAssocie: vehicleSpecificationsForm.remorqueAssocie
+        ? DirectQuestionFr.OUI
+        : DirectQuestionFr.NON,
+    };
+    return cotation402And403Data;
   }
 
   private formatDate(date: Date, format: string): string {

@@ -10,16 +10,16 @@ import {
 import { FormControl, FormGroup } from "@angular/forms";
 
 export interface AutoSubscriptionSteperForms {
-  subscriptionForms: FormGroup<AutoChapChapSubscriptionForms>;
+  vehicleSpecificationsForm: FormGroup<AutoChapChapvehicleSpecificationsForm>;
   paymentForms: FormGroup<PaymentForm>;
   ownerInformationForm: FormGroup<OwnerInformationForm>;
 }
 
-export interface AutoChapChapSubscriptionForms {
+export interface AutoChapChapvehicleSpecificationsForm {
   energy: FormControl<NewEnergy>;
   fiscalPower: FormControl<string>;
   numberSeats: FormControl<number>;
-  dateFirstCirculation: FormControl<Date>;
+  dateFirstCirculation: FormControl<Date | null>;
   toitPanoramique: FormControl<boolean>;
   protectionGPS: FormControl<boolean>;
   autoChapChapType: FormControl<ChapChapAutoType>;
@@ -55,11 +55,14 @@ export enum ChapChapAutoType {
   CAT403 = "403",
 }
 export interface PaymentForm {
+  autoChapChapAssistance: FormControl<AutoChapChapAssistance>;
   paymentTelephoneNumber: FormControl<string>;
   paymentMethod: FormControl<string>;
+  conditionsTermsAccepted: FormControl<boolean>;
+  exactInformationAccepted: FormControl<boolean>;
 }
 
-export interface AutoChapChapCotation {
+export interface AutoChapChapCotation401 {
   profession: Profession;
   energie: NewEnergy;
   puissance: number;
@@ -81,6 +84,13 @@ export interface AutoChapChapCotation {
   telephone: string;
   marque: string;
   modele: string;
+}
+
+export interface AutoChapChapCotation402And403 extends AutoChapChapCotation401 {
+  categorie: string;
+  chargeUtile: number;
+  tracteurRoutier: DirectQuestionFr;
+  remorqueAssocie: DirectQuestionFr;
 }
 
 export interface AutoChapChapAnnexeQuotationMotor {
@@ -126,7 +136,7 @@ export interface AutoChapChapAssistance {
   assistance: string;
   montant: number;
   selectionnable: number;
-  refs: number;
+  refs: string;
   mttc: number;
 }
 export interface AutoChapChapCommission {

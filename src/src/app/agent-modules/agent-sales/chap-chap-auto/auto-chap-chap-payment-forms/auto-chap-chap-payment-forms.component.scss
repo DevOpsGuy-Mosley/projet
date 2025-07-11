@@ -1,47 +1,106 @@
 .auto-chap-chap-payment-forms {
-  .form-group-container {
-    .form-group-content,
-    .payment-method-container {
+  .auto-chap-chap-payment-forms-container {
+    .form-group-container,
+    .auto-chap-chap-garantees {
       background-color: #ffffff;
       padding: 24px;
       border-radius: 24px;
-
-      .title {
-        color: #333e48;
-        font-family: "AllianzNeo-Light", sans-serif;
-        font-size: 24px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: normal;
+      .card-container {
+        .card {
+          border: 1px solid #e5e7eb;
+          border-radius: 10px;
+          .mat-card-header {
+            .mat-card-title {
+              .mat-card-container {
+                .mat-card-content {
+                  font-family: "AllianzNeo-SemiBold", sans-serif;
+                  line-height: 16px;
+                  letter-spacing: 0%;
+                  font-weight: 400;
+                  .recommended {
+                    font-family: "AllianzNeo-Light", sans-serif;
+                    font-weight: 600;
+                    line-height: 16px;
+                    letter-spacing: 0%;
+                    padding: 4px;
+                    border-radius: 8px;
+                    background-color: #e9f6fffc;
+                    text-align: right;
+                    color: #0075c9;
+                  }
+                }
+              }
+            }
+          }
+          .mat-card-content {
+            .subtitle {
+              .subtitle-container {
+                .amount-container {
+                  .amount-content {
+                    font-family: "AllianzNeo-Light", sans-serif;
+                    font-weight: 600;
+                    font-size: 24px;
+                    line-height: 16px;
+                    letter-spacing: 0%;
+                    text-align: right;
+                    color: #0075c9;
+                  }
+                }
+              }
+            }
+          }
+        }
+        .card-selected {
+          border: 2px solid #003781a6 !important;
+          border-top: 4px solid #003781d4 !important;
+          .mat-card-header {
+            .mat-card-title {
+              color: #003781;
+            }
+          }
+        }
       }
-      .button-group {
-        .form-group {
-          button {
-            border-radius: 10px;
-          }
-          .previous-btn-view {
-            color: #0075c9;
-            background-color: #ffffff !important;
-            border: 1px solid #0075c9;
-            &:hover {
-              background-color: #0075c9 !important;
-              color: #ffffff;
-            }
-          }
+      .form-group-content,
+      .payment-method-container,
+      .header-container {
+        .title {
+          color: #333e48;
+          font-family: "AllianzNeo-Light", sans-serif;
+          font-size: 24px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
 
-          .new-btn-pay {
-            color: #ffffff;
-            background-color: #0075c9;
-            border: 1px solid #0075c9;
-            &:hover {
-              background-color: #005ea3;
-              color: #ffffff;
+        .button-group {
+          .form-group {
+            button {
+              border-radius: 10px;
             }
-          }
-          .btndisabled {
-            color: #ffffff !important;
-            background-color: #94bbd6 !important;
-            border: 1px solid #94b9d3 !important;
+            .previous-btn-view {
+              color: #0075c9;
+              background-color: #ffffff !important;
+              border: 1px solid #0075c9;
+              &:hover {
+                background-color: #0075c9 !important;
+                color: #ffffff;
+              }
+            }
+
+            .new-btn-pay {
+              color: #ffffff;
+              background-color: #0075c9;
+              border: 1px solid #0075c9;
+              &:hover {
+                background-color: #005ea3;
+                color: #ffffff;
+              }
+            }
+            .btndisabled {
+              color: #ffffff !important;
+              background-color: #94bbd6 !important;
+              border: 1px solid #94b9d3 !important;
+            }
           }
         }
       }
