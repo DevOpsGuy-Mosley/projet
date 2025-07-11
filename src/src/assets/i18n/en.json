@@ -1728,6 +1728,7 @@
   "owner_lastname": "Owner lastname",
   "registration_no_pattern": "The vehicle registration number must correspond to model AB-1234-CD or5474FG01.",
   "auto_chap_chap_garantees_title": "auto_chap_chap_garantees_title",
+<<<<<<< HEAD
   "recommended": "recommended",
   "vehicle_payload": "Payload (in tons)",
   "charge_utile_warning_message": "The maximum payload is 7.5 tonnes.",
@@ -1736,4 +1737,7 @@
   "EditLead": "Edit Lead",
   "lead_create_phone_no_exist": "This phone number is already linked to another prospect. Please enter an email address or change the number.",
   "errors_lead_create_phone_no_exist_title": "Error: number already in use."
+=======
+  "recommended": "recommended"
+>>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
 }

@@ -74,6 +74,7 @@ export class ChapChapAutoComponent {
   handlerAutoTypeSelected(event: MatRadioChange) {
     this.selectedType = event.value;
     this.isPrivateCar = event.value === this.chapChapAutoType.CAT401;
+    console.log("isPrivateCar ===>>", this.isPrivateCar);
   }
 
   handleAfterCalculate(calculateData: AutoChapChapCotationResp) {
@@ -154,7 +155,15 @@ export class ChapChapAutoComponent {
         dateFirstCirculation: [new Date(), Validators.required],
         toitPanoramique: [false, Validators.required],
         protectionGPS: [false, Validators.required],
-        registrationNo: ["", Validators.required],
+        registrationNo: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern(
+              /^([A-Z]{2}-\d{4}-[A-Z]{2}|\d{4}[A-Z]{2}\d{2})$/,
+            ),
+          ],
+        ],
         autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
         newValue: ["", [Validators.required, nonZeroAmountValidator()]],
         marketValue: ["", [Validators.required, nonZeroAmountValidator()]],
@@ -163,6 +172,7 @@ export class ChapChapAutoComponent {
         tracteurRoutier: [false],
         remorqueAssocie: [false],
       }),
+
       ownerInformationForm: this.fb.group({
         firstname: ["", Validators.required],
         lastname: ["", Validators.required],
@@ -180,6 +190,7 @@ export class ChapChapAutoComponent {
         effectiveDate: [new Date(), Validators.required],
       }),
       paymentForms: this.fb.group({
+        autoChapChapAssistance: [this.autoChapChapAssistance],
         paymentTelephoneNumber: [
           "",
           [
@@ -190,6 +201,8 @@ export class ChapChapAutoComponent {
           ],
         ],
         paymentMethod: ["", Validators.required],
+        conditionsTermsAccepted: [false, Validators.required],
+        exactInformationAccepted: [false, Validators.required],
       }),
     });
   }
