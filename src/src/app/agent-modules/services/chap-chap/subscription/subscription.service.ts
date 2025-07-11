@@ -13,12 +13,12 @@ export class SubscriptionService {
   endPoint = "api/Subscription";
   constructor(private apiService: ApiService) {}
 
-  postSaveBeforePaymentChapChapMotor(data: SaveBeforePaymentChapChapMotorDto) {
+  saveBeforePaymentChapChapMotorcyle(data: SaveBeforePaymentChapChapMotorDto) {
     return this.apiService
       ._post<
         SaveBeforePaymentChapChapMotorDto,
         ChapChapSaveBeforPaymentResp
-      >(`${this.endPoint}/SaveBeforePaymentChapChapMotor`, data)
+      >(`${this.endPoint}/SaveBeforePaymentChapChapMotorcyle`, data)
       .pipe(map((responses) => responses));
   }
 }
