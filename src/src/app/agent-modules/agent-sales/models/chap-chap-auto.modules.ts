@@ -179,7 +179,7 @@ export interface SaveBeforPaymentData {
   formula: AutoChapChapFormulesMotor;
 }
 
-export interface AutoChapChapCotation {
+export interface AutoChapChapCotation401 {
   profession: Profession;
   energie: NewEnergy;
   puissance: number;
@@ -201,6 +201,13 @@ export interface AutoChapChapCotation {
   telephone: string;
   marque: string;
   modele: string;
+}
+
+export interface AutoChapChapCotation402And403 extends AutoChapChapCotation401 {
+  categorie: string;
+  chargeUtile: number;
+  tracteurRoutier: DirectQuestionFr;
+  remorqueAssocie: DirectQuestionFr;
 }
 
 export interface AutoChapChapAnnexeQuotationMotor {
@@ -240,7 +247,6 @@ export interface AutoChapChapGaranties {
   garantie: string;
   obligatoire: number;
 }
-
 export interface AutoChapChapCommission {
   canal: string;
   numeroPayment: string;
