@@ -118,7 +118,7 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   onSubmitPayment() {
     const { paymentForms, subscriptionForms } = this.chapChapForms.value;
     this.subscriptionService
-      .postSaveBeforePaymentChapChapMotor(this.startSaveBeforPaymentData)
+      .saveBeforePaymentChapChapMotorcyle(this.startSaveBeforPaymentData)
       .subscribe({
         next: (response) => {
           const paymentProcessData: PaymentProcessData = {
