@@ -1,6 +1,13 @@
 import { Component, Input } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { AutoSubscriptionSteperForms } from "../../models/chap-chap-auto.modules";
+import {
+  AutoChapChapAnnexeQuotationMotor,
+  AutoChapChapAssistance,
+  AutoChapChapCotationResp,
+  AutoChapChapFormulesMotor,
+  AutoChapChapGaranties,
+  AutoSubscriptionSteperForms,
+} from "../../models/chap-chap-auto.modules";
 import { TranslateModule } from "@ngx-translate/core";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
@@ -14,6 +21,17 @@ import { MatDialog } from "@angular/material/dialog";
 import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-process-modales/payment-process-modales.component";
 import { SUBSCRIPTION_PRODUCT_TYPE } from "&app/agent-modules/models";
 import { MatStepperModule } from "@angular/material/stepper";
+import { MatCardModule } from "@angular/material/card";
+import { MatIconModule } from "@angular/material/icon";
+import { FormateNumbeService } from "&app/@core/services/formte-number.service";
+import { MatSelectModule } from "@angular/material/select";
+import { MatOptionModule } from "@angular/material/core";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
+import { MotorsOverallConditionComponent } from "&app/@shares/components/motors-overall-condition/motors-overall-condition.component";
+import { ChapChapAutoService } from "../../services/chap-chap-auto/chap-chap-auto.service";
+import { PaymentProcessData } from "&app/@shares/models/sycapay";
+import { ChapChapSaveBeforPaymentResp } from "../../models/chap-chap.model";
 
 @Component({
   selector: "app-auto-chap-chap-payment-forms",
@@ -24,11 +42,16 @@ import { MatStepperModule } from "@angular/material/stepper";
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
+    MatSelectModule,
+    MatOptionModule,
     MatAutocompleteModule,
     MatDatepickerModule,
     MatButtonModule,
     MatStepperModule,
     MobilePaymentMethodViewsComponent,
+    MatCardModule,
+    MatIconModule,
+    MatCheckboxModule,
   ],
   templateUrl: "./auto-chap-chap-payment-forms.component.html",
   styleUrl: "./auto-chap-chap-payment-forms.component.scss",
@@ -44,7 +67,149 @@ export class AutoChapChapPaymentFormsComponent {
   isWaveSelected = false;
   isMoovSelected = false;
 
-  constructor(private readonly dialog: MatDialog) {}
+  totalAmount = 0;
+
+  autoChapChapCotationResp: AutoChapChapCotationResp;
+  formulasFormatedPosition: AutoChapChapFormulesMotor[];
+  currentFormulas: AutoChapChapFormulesMotor;
+  autoChapChapGaranties: AutoChapChapGaranties[];
+  autoChapChapAssistance: AutoChapChapAssistance[];
+  annexeQuotationMotor: AutoChapChapAnnexeQuotationMotor;
+
+  isSelectedFormulasArrowDown = false;
+  selectedFormula: string;
+  autoChapChapAssistanceSelected: AutoChapChapAssistance = {
+    id: 0,
+    indexAA: true,
+    assistance: "AVANTAGE",
+    montant: 0,
+    selectionnable: 0,
+    refs: " ASSIST-001",
+    mttc: 0,
+  };
+
+  assistanceType: number;
+
+  private formulaAmounts: Record<string, number> = {};
+
+  formulasRadioButtonSelectedValue = "";
+
+  constructor(
+    private readonly dialog: MatDialog,
+    private chapChapAutoService: ChapChapAutoService,
+    public formateNumbeService: FormateNumbeService,
+  ) {}
+
+  handleAutoChapChapCotationRespToViews(
+    cotationResp: AutoChapChapCotationResp,
+  ) {
+    this.autoChapChapCotationResp = cotationResp;
+    this.annexeQuotationMotor =
+      this.autoChapChapCotationResp.annexeQuotationMotor;
+    const formules = cotationResp?.offer?.formules;
+    this.formulasFormatedPosition =
+      this.handleToPasseMediumFormulaToFirstPosition(formules);
+    const firstFormula = this.formulasFormatedPosition?.[0]?.formula;
+    this.currentFormulas = this.foundCurrenteFormulas(firstFormula);
+
+    this.subscriptionChapChapForms
+      .get("paymentForms.autoChapChapAssistance")
+      ?.setValue(this.currentFormulas?.assistance?.[0]);
+
+    this.autoChapChapGaranties = this.currentFormulas?.garanties;
+    this.totalAmount = this.currentFormulas?.premiumTotalPayer;
+    this.autoChapChapAssistance = this.currentFormulas?.assistance;
+
+    this.mapPremiumsAmountsByFormula();
+  }
+
+  isSelectedFormula(formula: string): boolean {
+    if (
+      !this.isSelectedFormulasArrowDown &&
+      !this.selectedFormula &&
+      formula.includes("MEDIUM+")
+    ) {
+      return true;
+    }
+    return this.selectedFormula === formula;
+  }
+
+  onFormularchecked(value: string) {
+    this.selectedFormula = value;
+    this.currentFormulas = this.foundCurrenteFormulas(this.selectedFormula);
+    this.totalAmount = this.currentFormulas?.premiumTotalPayer;
+    this.autoChapChapGaranties = this.currentFormulas?.garanties;
+    this.autoChapChapAssistance = this.currentFormulas?.assistance;
+  }
+
+  openFormular(isSelected: boolean) {
+    this.isSelectedFormulasArrowDown = !isSelected;
+  }
+
+  getFormulaAmount(formula: string, defaultAmount: number): number {
+    return this.formulaAmounts?.[formula] ?? defaultAmount;
+  }
+
+  handleToPasseMediumFormulaToFirstPosition(
+    formules: AutoChapChapFormulesMotor[],
+  ) {
+    return [
+      ...formules.filter((item) => item.formula === "MEDIUM+"),
+      ...formules.filter((item) => item.formula !== "MEDIUM+"),
+    ];
+  }
+
+  foundCurrenteFormulas(currentFormula: string) {
+    this.formulasRadioButtonSelectedValue = currentFormula;
+
+    return this.formulasFormatedPosition?.find(
+      (value) => value?.formula === currentFormula,
+    );
+  }
+
+  mapPremiumsAmountsByFormula() {
+    this.formulasFormatedPosition?.forEach((value) => {
+      if (value?.formula) {
+        this.formulaAmounts[value.formula] = value.premiumTotalPayer;
+      }
+    });
+  }
+
+  onCheckedTypesAssistance(
+    event: { value: AutoChapChapAssistance },
+    formulas: string,
+  ) {
+    this.autoChapChapAssistanceSelected = event.value;
+
+    this.getSelectedFormulaAmount(formulas);
+    this.totalAmount =
+      this.currentFormulas.premiumTotalPayer +
+      this.autoChapChapAssistanceSelected.mttc;
+
+    this.currentFormulas?.assistance.map((value: AutoChapChapAssistance) =>
+      this.setAssistanceSelectedTrue(
+        value,
+        this.autoChapChapAssistanceSelected.id,
+      ),
+    );
+
+    this.assistanceType = this.autoChapChapAssistanceSelected.id;
+  }
+
+  getSelectedFormulaAmount(formula: string): void {
+    if (!this.currentFormulas || !this.autoChapChapAssistanceSelected) return;
+
+    const total =
+      this.currentFormulas.premiumTotalPayer +
+      this.autoChapChapAssistanceSelected.mttc;
+    this.formulaAmounts[formula] = total;
+  }
+
+  setAssistanceSelectedTrue(value: AutoChapChapAssistance, idSelected: number) {
+    value.selectionnable = value.id === idSelected ? 1 : 0;
+    value.indexAA = value.id === idSelected;
+    return value;
+  }
 
   get paymentTelephoneNumberErrors() {
     const field = this.subscriptionChapChapForms
@@ -91,10 +256,61 @@ export class AutoChapChapPaymentFormsComponent {
     }
   }
 
+  linkCorrectInfo() {
+    this.dialog.open(SouscriptionMotorsCorrectInfosComponent, {
+      width: "50%",
+    });
+  }
+
+  linkTerms() {
+    this.dialog.open(MotorsOverallConditionComponent, {
+      width: "50%",
+    });
+  }
+
   onSubmitToBuy() {
-    const formData = this.subscriptionChapChapForms.value;
-    console.log("formData ===>>", formData);
-    this.handleDialogOpened();
+    const startSaveBeforPaymentData = {
+      cotationNumber: this.annexeQuotationMotor.cotationNumber,
+    };
+
+    this.chapChapAutoService
+      .saveBeforePaymentChapChapMotor(startSaveBeforPaymentData)
+      .subscribe({
+        next: (response) => {
+          this.handledPaymentProcessData(response);
+        },
+      });
+  }
+
+  isInvalidFroms() {
+    const { paymentForms } = this.subscriptionChapChapForms.value;
+    const isValid =
+      this.subscriptionChapChapForms?.get("paymentForms")?.invalid ||
+      !paymentForms.conditionsTermsAccepted ||
+      !paymentForms.exactInformationAccepted;
+    return isValid;
+  }
+
+  handledPaymentProcessData(response: ChapChapSaveBeforPaymentResp) {
+    const { paymentForms, ownerInformationForm } =
+      this.subscriptionChapChapForms.value;
+    const paymentProcessData: PaymentProcessData = {
+      paymentNumber: paymentForms.paymentTelephoneNumber,
+      fullName: `${ownerInformationForm.firstname} ${ownerInformationForm.lastname}`,
+      premiumTotalPayer: this.totalAmount,
+      numeroCotation: this.annexeQuotationMotor.cotationNumber,
+      response: response.details,
+      productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_AUTO,
+      paymentmethodeData: this.paymentData,
+      comPayer: this.currentFormulas.commission.comPayer,
+      customerID: 0,
+      quoteId: 0,
+    };
+    this.dialog.open(PaymentProcessModalesComponent, {
+      data: paymentProcessData,
+      width: "35%",
+      disableClose: true,
+    });
   }
 
   handleDialogOpened() {

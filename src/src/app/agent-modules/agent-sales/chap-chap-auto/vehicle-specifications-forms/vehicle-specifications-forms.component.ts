@@ -3,9 +3,8 @@ import {
   Component,
   EventEmitter,
   Input,
-  OnChanges,
+  OnInit,
   Output,
-  SimpleChanges,
   TrackByFunction,
 } from "@angular/core";
 import { AutoSubscriptionSteperForms } from "../../models/chap-chap-auto.modules";
@@ -48,9 +47,12 @@ import { UserModule } from "&app/@shares";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import { handleAutocompletionFilteredOptions } from "&app/@core/utils/handle-autocompletion-filtered-options";
 import { UserService } from "&app/@core/services/user-service";
+import { OcrDataType, OcrDataVehicle } from "&app/@shares/models/ocr.model";
+import { OcrAgentService } from "&app/@core/services/ocr-agent/ocr-agent.service";
+import { NewEnergy } from "&app/agent-modules/models/commonDS";
 
 @Component({
-  selector: "app-subscription-forms",
+  selector: "app-vehicle-specifications-forms",
   standalone: true,
   imports: [
     CommonModule,
@@ -71,10 +73,10 @@ import { UserService } from "&app/@core/services/user-service";
     MatSlideToggleModule,
   ],
   providers: [CurrencyPipe, DecimalPipe],
-  templateUrl: "./subscription-forms.component.html",
-  styleUrl: "./subscription-forms.component.scss",
+  templateUrl: "./vehicle-specifications-forms.component.html",
+  styleUrl: "./vehicle-specifications-forms.component.scss",
 })
-export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
+export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
   @Input() isPrivateCar: boolean;
 
@@ -90,6 +92,8 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   isEnabledAutoValue = false;
   isCalculateSubmitted = false;
+  isEssence = false;
+  isGasoline = false;
 
   filteredOptions: Observable<Vehicle[]>;
 
@@ -99,25 +103,32 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
   };
   vehicleDetails: Vehicle[] = [];
   agentDtls: UserModule;
+  numbersSeat: { value: number; label: string }[] = [];
 
   constructor(
     private uploadFilesService: UploadFilesService,
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
+    private ocrAgentService: OcrAgentService,
   ) {}
 
-  ngOnChanges(changes: SimpleChanges): void {
-    const isPrivateCarCurrenteValue = changes.isPrivateCar.currentValue;
-    if (isPrivateCarCurrenteValue) {
-      // this.applyFieldValidators();
-    }
+  ngOnInit(): void {
+    this.handleNumberSeatGenerated();
   }
 
   ngAfterViewInit(): void {
     this.agentDtls = this.userService.getUserInfos();
+
     this.getVehicleDetailsParam.agentID = this.agentDtls.codedp;
     this.vehicleMakeList();
     this.applyFieldAutoValueValidators();
+  }
+
+  handleNumberSeatGenerated() {
+    this.numbersSeat = Array.from({ length: 100 }, (_, i) => ({
+      value: i + 1,
+      label: (i + 1).toString(),
+    }));
   }
 
   vehicleMakeList() {
@@ -134,7 +145,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   handleAutocompletion(vehiculeDetails: Vehicle[]) {
     const makeAbstractControl = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("marke");
 
     this.filteredOptions = handleAutocompletionFilteredOptions(
@@ -186,7 +197,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
   private getFormControl(controlName: string): AbstractControl | null {
     return (
       this.subscriptionChapChapForms
-        ?.get("subscriptionForms")
+        ?.get("vehicleSpecificationsForm")
         ?.get(controlName) || null
     );
   }
@@ -197,14 +208,59 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
         await this.uploadFilesService.uploadFileByAsync(event);
       tempfiles.content = tempfiles.content.split(",")[1];
       this.scanVehicleRegistrationDoc = tempfiles.name;
+
+      const ocrData = {
+        customerID: 0,
+        emailID: this.agentDtls.nameid,
+        filesUpload: tempfiles,
+        ocrDataType: OcrDataType.CARTE_GRISE_AUTO,
+      };
+
+      console.log("ocrData==>>", ocrData);
+
+      this.ocrAgentService.postOcrData<OcrDataVehicle>(ocrData).subscribe({
+        next: (response) => {
+          this.updateFormsData(response);
+        },
+        error: (err) => {
+          console.log("ocrData err", err);
+        },
+      });
     } catch (err) {
       console.error("File upload failed:", err);
     }
   }
 
+  updateFormsData(ocrDataVehicle: OcrDataVehicle) {
+    console.log("OcrDataVehicleRegistrationDoc==>", ocrDataVehicle);
+    this.subscriptionChapChapForms
+      ?.get("vehicleSpecificationsForm")
+      .patchValue({
+        ...this.subscriptionChapChapForms?.get("vehicleSpecificationsForm")
+          .value,
+        energy: this.formatFueltypeToFormEnergy(ocrDataVehicle.fuelType),
+        fiscalPower: ocrDataVehicle.enginePower,
+        numberSeats: Number(ocrDataVehicle.numberOfSeats),
+        dateFirstCirculation: new Date(ocrDataVehicle.firstIssueDate),
+        registrationNo: ocrDataVehicle.regCertRegNumber,
+        marke: ocrDataVehicle.regCertCarMark,
+        model: ocrDataVehicle.regCertCarModel,
+      });
+  }
+
+  formatFueltypeToFormEnergy(fuelType: string) {
+    this.isEssence = fuelType.includes("ESSENCE");
+    this.isGasoline = fuelType.includes("GASOLINE");
+    return this.isEssence
+      ? NewEnergy.FUEL
+      : this.isGasoline
+        ? NewEnergy.DIESEL
+        : NewEnergy.DEFAULT;
+  }
+
   get fiscalPowerErrors() {
     const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("fiscalPower");
 
     if (field?.errors && (field.touched || field.dirty)) {
@@ -217,7 +273,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   get makeErrors() {
     const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("marke");
     if (field?.errors && (field.touched || field.dirty)) {
       return "req_field";
@@ -227,7 +283,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   get modelErrors() {
     const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("model");
     if (field?.errors && (field.touched || field.dirty)) {
       return "req_field";
@@ -237,10 +293,13 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   get registrationNoErrors() {
     const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("registrationNo");
 
     if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["pattern"]) {
+        return "registration_no_pattern";
+      }
       return "req_field";
     }
     return null;
@@ -248,7 +307,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   get numberSeatsErrors() {
     const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("numberSeats");
 
     if (field?.errors && (field.touched || field.dirty)) {
@@ -261,7 +320,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   get dateFirstCirculationErrors() {
     const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("dateFirstCirculation");
 
     if (field?.errors && (field.touched || field.dirty)) {
@@ -272,7 +331,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   get newValueErrors() {
     const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("newValue");
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["invalidNewValueAmountValue"]) {
@@ -288,7 +347,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   get marktvalFormControlErrors() {
     const field = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       ?.get("marketValue");
 
     if (field?.errors && (field.touched || field.dirty)) {
@@ -310,7 +369,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
     console.log("hasGPSProtection ===>>", value);
 
     //  this.subscriptionChapChapForms
-    //   ?.get("subscriptionForms").patchValue({
+    //   ?.get("vehicleSpecificationsForm").patchValue({
     //   protectionGPS: value,
     // });
   }
@@ -321,7 +380,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
     console.log("hasToitPanoramique ===>>", value);
 
     // this.subscriptionChapChapForms
-    //   ?.get("subscriptionForms").patchValue({
+    //   ?.get("vehicleSpecificationsForm").patchValue({
     //   toitPanoramique: value,
     // });
   }
@@ -333,8 +392,9 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
   }
 
   onSubscribe() {
-    const formData =
-      this.subscriptionChapChapForms?.get("subscriptionForms").value;
+    const formData = this.subscriptionChapChapForms?.get(
+      "vehicleSpecificationsForm",
+    ).value;
     this.handleAfterCalculate.emit(formData);
     this.handledformChange();
   }
@@ -348,7 +408,7 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   onCalculate() {
     const formData = this.subscriptionChapChapForms
-      ?.get("subscriptionForms")
+      ?.get("vehicleSpecificationsForm")
       .getRawValue();
 
     console.log("formData", formData);
@@ -360,9 +420,13 @@ export class SubscriptionFormsComponent implements OnChanges, AfterViewInit {
 
   handledformChange(): void {
     if (!this.isCalculateSubmitted) {
-      this.subscriptionChapChapForms?.get("subscriptionForms")?.enable();
+      this.subscriptionChapChapForms
+        ?.get("vehicleSpecificationsForm")
+        ?.enable();
     } else {
-      this.subscriptionChapChapForms?.get("subscriptionForms")?.disable();
+      this.subscriptionChapChapForms
+        ?.get("vehicleSpecificationsForm")
+        ?.disable();
     }
   }
 }
