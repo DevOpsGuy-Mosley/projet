@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.66.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.65.2...v1.66.0) (2025-07-14)
+
+
+### Features
+
+* **auto-chap-chap:** refront and api integration ([27f9ab3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/27f9ab3a791aae55f24b505faa50acd872d7140d))
+* **ocr-agent:** api integration ([c0c6cc9](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c0c6cc980a64df02cca126a25a2ce18c5f80a2b2))
+
 ### [1.65.2](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.65.1...v1.65.2) (2025-07-11)
 
 ### [1.65.1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.65.0...v1.65.1) (2025-07-10)
