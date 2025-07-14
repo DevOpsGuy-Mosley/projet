@@ -176,7 +176,7 @@ export class OwnerInformationFormComponent implements AfterViewInit {
       this.subscriptionChapChapForms.value;
     const dateFirstCirculationFormated = this.formatDate(
       vehicleSpecificationsForm.dateFirstCirculation,
-      "dd/MM/yyyy",
+      "dd/MM/YYYY",
     );
     const data: AutoChapChapCotation401 = {
       profession: ownerInformationForm.profession,
@@ -220,7 +220,7 @@ export class OwnerInformationFormComponent implements AfterViewInit {
     const cotation402And403Data: AutoChapChapCotation402And403 = {
       ...this.formateFormDataToAutoChapChapCotation401Data(),
       categorie: `${vehicleSpecificationsForm.autoChapChapType}-TPrM`,
-      chargeUtile: 1,
+      chargeUtile: Number(vehicleSpecificationsForm.chargeUtile),
       tracteurRoutier: vehicleSpecificationsForm.tracteurRoutier
         ? DirectQuestionFr.OUI
         : DirectQuestionFr.NON,

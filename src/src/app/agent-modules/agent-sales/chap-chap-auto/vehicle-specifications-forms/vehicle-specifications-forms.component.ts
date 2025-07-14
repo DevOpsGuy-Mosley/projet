@@ -3,8 +3,10 @@ import {
   Component,
   EventEmitter,
   Input,
+  OnChanges,
   OnInit,
   Output,
+  SimpleChanges,
   TrackByFunction,
 } from "@angular/core";
 import { AutoSubscriptionSteperForms } from "../../models/chap-chap-auto.modules";
@@ -28,7 +30,10 @@ import { MatChipsModule } from "@angular/material/chips";
 import { MatOptionModule } from "@angular/material/core";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
-import { newValueValidator } from "&app/@core/utils/forms-validations/quote-new-value";
+import {
+  chargeUtileValidator,
+  newValueValidator,
+} from "&app/@core/utils/forms-validations/quote-new-value";
 import { venalValueValidator } from "&app/@core/utils/forms-validations/quote-venal-value-validator";
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
 import { MatStepperModule } from "@angular/material/stepper";
@@ -76,7 +81,9 @@ import { NewEnergy } from "&app/agent-modules/models/commonDS";
   templateUrl: "./vehicle-specifications-forms.component.html",
   styleUrl: "./vehicle-specifications-forms.component.scss",
 })
-export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
+export class VehicleSpecificationsComponent
+  implements OnInit, AfterViewInit, OnChanges
+{
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
   @Input() isPrivateCar: boolean;
 
@@ -112,8 +119,28 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
     private ocrAgentService: OcrAgentService,
   ) {}
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes["isPrivateCar"]?.currentValue !== undefined) {
+      const isPrivateCar = changes["isPrivateCar"].currentValue;
+      this.applyChargeUtileValidation(isPrivateCar);
+      this.handleNumberSeatGenerated();
+    }
+  }
+
+  private applyChargeUtileValidation(isPrivateCar: boolean): void {
+    if (!isPrivateCar) {
+      this.setFieldValidator("chargeUtile", [
+        Validators.required,
+        chargeUtileValidator(),
+      ]);
+    } else {
+      this.removeFieldValidators("chargeUtile");
+    }
+  }
+
   ngOnInit(): void {
     this.handleNumberSeatGenerated();
+    this.applyFieldAutoValueValidators();
   }
 
   ngAfterViewInit(): void {
@@ -121,16 +148,24 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
 
     this.getVehicleDetailsParam.agentID = this.agentDtls.codedp;
     this.vehicleMakeList();
-    this.applyFieldAutoValueValidators();
   }
 
-  handleNumberSeatGenerated() {
-    this.numbersSeat = Array.from({ length: 100 }, (_, i) => ({
-      value: i + 1,
-      label: (i + 1).toString(),
-    }));
+  handleNumberSeatGenerated(): void {
+    const start = this.isPrivateCar ? 3 : 1;
+    const count = this.isPrivateCar ? 7 : 100;
+
+    this.numbersSeat = this.generateSeatOptions(start, count);
   }
 
+  private generateSeatOptions(
+    start: number,
+    count: number,
+  ): { value: number; label: string }[] {
+    return Array.from({ length: count }, (_, i) => {
+      const value = start + i;
+      return { value, label: value.toString() };
+    });
+  }
   vehicleMakeList() {
     this.getVehicleDetailsParam.type = 0; // 1 for vehicle make
     this.infoservice
@@ -176,14 +211,13 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
   ): void {
     const control = this.getFormControl(controlName);
     if (control) {
-      control.setValidators(validators);
+      control.setValidators(Validators.compose(validators));
       control.updateValueAndValidity();
     }
   }
 
-  removeFieldValidators(): void {
-    this.clearFieldValidator("newValue");
-    this.clearFieldValidator("marketValue");
+  removeFieldValidators(controlName: string): void {
+    this.clearFieldValidator(controlName);
   }
 
   private clearFieldValidator(controlName: string): void {
@@ -215,8 +249,6 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
         filesUpload: tempfiles,
         ocrDataType: OcrDataType.CARTE_GRISE_AUTO,
       };
-
-      console.log("ocrData==>>", ocrData);
 
       this.ocrAgentService.postOcrData<OcrDataVehicle>(ocrData).subscribe({
         next: (response) => {
@@ -259,6 +291,12 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
   }
 
   get fiscalPowerErrors() {
+    const chargeUtilefield = this.subscriptionChapChapForms
+      ?.get("vehicleSpecificationsForm")
+      ?.get("chargeUtile");
+
+    console.log("chargeUtile error", chargeUtilefield);
+
     const field = this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
       ?.get("fiscalPower");
@@ -276,6 +314,21 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
       ?.get("vehicleSpecificationsForm")
       ?.get("marke");
     if (field?.errors && (field.touched || field.dirty)) {
+      return "req_field";
+    }
+    return undefined;
+  }
+  get chargeUtileErrors() {
+    const field = this.subscriptionChapChapForms
+      ?.get("vehicleSpecificationsForm")
+      ?.get("chargeUtile");
+
+    console.log("chargeUtile error", field);
+
+    if (field?.errors && (field.touched || field.dirty)) {
+      if (field?.errors?.["inValideNumber"]) {
+        return "charge_utile_warning_message";
+      }
       return "req_field";
     }
     return undefined;

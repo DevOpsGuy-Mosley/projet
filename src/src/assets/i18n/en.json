@@ -1726,5 +1726,7 @@
   "owner_lastname": "Owner lastname",
   "registration_no_pattern": "The vehicle registration number must correspond to model AB-1234-CD or5474FG01.",
   "auto_chap_chap_garantees_title": "auto_chap_chap_garantees_title",
-  "recommended": "recommended"
+  "recommended": "recommended",
+  "vehicle_payload": "Payload (in tons)",
+  "charge_utile_warning_message": "The maximum payload is 3.5 tonnes."
 }

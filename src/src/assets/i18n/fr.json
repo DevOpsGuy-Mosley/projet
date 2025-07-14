@@ -1719,5 +1719,7 @@
   "owner_lastname": "Prénom du propriétaire",
   "registration_no_pattern": "Le N° d'immatriculation  du véhicule doit correspondre au modèle AB-1234-CD ou 5474FG01",
   "auto_chap_chap_garantees_title": "Sélectionnez le pack qui correspond le mieux à vos besoins",
-  "recommended": "recommandé"
+  "recommended": "recommandé",
+  "vehicle_payload": "Charge utile (en tonnes)",
+  "charge_utile_warning_message": "La charge utile maximale autorisée est de 3,5 tonnes."
 }
