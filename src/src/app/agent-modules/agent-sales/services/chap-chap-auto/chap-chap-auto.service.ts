@@ -34,7 +34,7 @@ export class ChapChapAutoService {
       ._post<
         AutoChapChapCotation402And403,
         AutoChapChapCotationResp
-      >(`${this.endPoint}/quote-auto-401`, autoChapChapCotation)
+      >(`${this.endPoint}/quote-auto-402-403`, autoChapChapCotation)
       .pipe(map((responses) => responses));
   }
 

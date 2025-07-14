@@ -57,10 +57,10 @@ export class ChapChapAutoComponent {
   autoChapChapAssistance: AutoChapChapAssistance = {
     id: 0,
     indexAA: true,
-    assistance: "AVANTAGE",
+    assistance: "",
     montant: 0,
     selectionnable: 0,
-    refs: " ASSIST-001",
+    refs: "",
     mttc: 0,
   };
 
@@ -117,6 +117,7 @@ export class ChapChapAutoComponent {
         marketValue: ["", [Validators.required, nonZeroAmountValidator()]],
         marke: ["", Validators.required],
         model: ["", Validators.required],
+        chargeUtile: [""],
         tracteurRoutier: [false],
         remorqueAssocie: [false],
       }),
@@ -138,7 +139,7 @@ export class ChapChapAutoComponent {
         effectiveDate: [new Date(), Validators.required],
       }),
       paymentForms: this.fb.group({
-        autoChapChapAssistance: [this.autoChapChapAssistance],
+        autoChapChapAssistance: [null],
         paymentTelephoneNumber: [
           "",
           [
