@@ -63,7 +63,6 @@ export interface PaymentForm {
   paymentMethod: FormControl<string>;
   conditionsTermsAccepted: FormControl<boolean>;
   exactInformationAccepted: FormControl<boolean>;
-<<<<<<< HEAD
 }
 
 export interface AutoChapChapCotation401 {
@@ -180,8 +179,6 @@ export interface AutoChapChapCotationResp {
 export interface SaveBeforPaymentData {
   annexeQuotationMotor: AutoChapChapAnnexeQuotationMotor;
   formula: AutoChapChapFormulesMotor;
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
 }
 
 export interface AutoChapChapCotation401 {

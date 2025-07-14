@@ -13,20 +13,12 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-<<<<<<< HEAD
 import {
   NewEnergy,
   PERIODICITY,
   Profession,
 } from "&app/agent-modules/models/commonDS";
 import { ChapChapAutoType } from "../../models/chap-chap-auto.modules";
-=======
-import { Energy } from "&app/agent-modules/models/commonDS";
-import {
-  AutoChapChapFormulas,
-  ChapChapAutoType,
-} from "../../models/chap-chap-auto.modules";
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
 import { By } from "@angular/platform-browser";
 import {
   TranslateFakeLoader,
@@ -57,13 +49,10 @@ import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
 import { MatStepperModule } from "@angular/material/stepper";
 import { CdkStepper } from "@angular/cdk/stepper";
-<<<<<<< HEAD
 import { nonZeroAmountValidator } from "&app/@core/utils/forms-validations";
 import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
 import { of } from "rxjs";
 import { VechDetails } from "&app/agent-modules/models/InfoServiceDS";
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
 
 interface ErrorTestCase {
   controlPath: string;
@@ -132,25 +121,16 @@ describe("SubscriptionFormsComponent", () => {
   let fixture: ComponentFixture<VehicleSpecificationsComponent>;
   let formBuilder: FormBuilder;
   let uploadFilesService: jasmine.SpyObj<UploadFilesService>;
-<<<<<<< HEAD
   let infoserviceServiceService: jasmine.SpyObj<InfoserviceServiceService>;
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
   let currencyPipeSpy: jasmine.SpyObj<CurrencyPipe>;
 
   beforeEach(async () => {
     const uploadFilesServiceSpy = jasmine.createSpyObj("UploadFilesService", [
       "uploadFileByAsync",
     ]);
-<<<<<<< HEAD
     const infoserviceServiceServiceSpy = jasmine.createSpyObj(
       "InfoserviceServiceService",
-      ["vehicleList"],
     );
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
-
-    currencyPipeSpy = jasmine.createSpyObj("CurrencyPipe", ["transform"]);
 
     await TestBed.configureTestingModule({
       imports: [
@@ -180,13 +160,10 @@ describe("SubscriptionFormsComponent", () => {
         { provide: MAT_DATE_LOCALE, useValue: "fr" },
         { provide: MatDatepickerInput, useValue: mockMatDatepickerInput },
         { provide: UploadFilesService, useValue: uploadFilesServiceSpy },
-<<<<<<< HEAD
         {
           provide: InfoserviceServiceService,
           useValue: infoserviceServiceServiceSpy,
         },
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
         { provide: DateAdapter, useClass: CustomDateAdapter },
         { provide: CdkStepper, useValue: {} },
         { provide: CurrencyPipe, useValue: currencyPipeSpy },
@@ -203,7 +180,6 @@ describe("SubscriptionFormsComponent", () => {
       UploadFilesService,
     ) as jasmine.SpyObj<UploadFilesService>;
 
-<<<<<<< HEAD
     infoserviceServiceService = TestBed.inject(
       InfoserviceServiceService,
     ) as jasmine.SpyObj<InfoserviceServiceService>;
@@ -239,25 +215,6 @@ describe("SubscriptionFormsComponent", () => {
         firstname: ["", Validators.required],
         lastname: ["", Validators.required],
         profession: [Profession.DEFAULT, Validators.required],
-=======
-    component.subscriptionChapChapForms = formBuilder.group({
-      vehicleSpecificationsForm: formBuilder.group({
-        energy: [Energy.DEFAULT, Validators.required],
-        fiscalPower: ["", Validators.required],
-        numberSeats: [0, Validators.required],
-        dateFirstCirculation: [new Date(), Validators.required],
-        formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
-        contractDuration: ["", Validators.required],
-        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
-        newValue: ["", Validators.required],
-        marketValue: ["", Validators.required],
-      }),
-      paymentForms: formBuilder.group({
-        registrationNo: ["", Validators.required],
-        marke: ["", Validators.required],
-        model: ["", Validators.required],
-        fullname: ["", Validators.required],
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
         ownerContact: [
           "",
           [
@@ -267,7 +224,6 @@ describe("SubscriptionFormsComponent", () => {
             Validators.maxLength(10),
           ],
         ],
-<<<<<<< HEAD
         contractDuration: [PERIODICITY.DEFAULT, Validators.required],
         effectiveDate: [new Date(), Validators.required],
       }),
@@ -283,8 +239,6 @@ describe("SubscriptionFormsComponent", () => {
             mttc: 0,
           },
         ],
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
         paymentTelephoneNumber: [
           "",
           [
@@ -295,12 +249,8 @@ describe("SubscriptionFormsComponent", () => {
           ],
         ],
         paymentMethod: ["", Validators.required],
-<<<<<<< HEAD
         conditionsTermsAccepted: [false, Validators.required],
         exactInformationAccepted: [false, Validators.required],
-=======
-        effectiveDate: [new Date(), Validators.required],
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
       }),
     });
     fixture.detectChanges();
@@ -971,7 +921,6 @@ describe("SubscriptionFormsComponent", () => {
     expect(buttons[0].getAttribute("color")).toBe("primary");
     expect(buttons[1].getAttribute("color")).toBe("primary");
   });
-<<<<<<< HEAD
 
   it("should call userService and load vehicle details on ngAfterViewInit", () => {
     const vehicle = { make: "Toyota", model: [""] };
@@ -1008,6 +957,4 @@ describe("SubscriptionFormsComponent", () => {
       mockVehicleData.vehicleDtls,
     );
   });
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
 });

@@ -3,15 +3,10 @@ import {
   Component,
   EventEmitter,
   Input,
-<<<<<<< HEAD
   OnChanges,
   OnInit,
   Output,
   SimpleChanges,
-=======
-  OnInit,
-  Output,
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
   TrackByFunction,
 } from "@angular/core";
 import { AutoSubscriptionSteperForms } from "../../models/chap-chap-auto.modules";
@@ -35,12 +30,7 @@ import { MatChipsModule } from "@angular/material/chips";
 import { MatOptionModule } from "@angular/material/core";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
-<<<<<<< HEAD
 import { chargeUtileValidator } from "&app/@core/utils/forms-validations/quote-new-value";
-=======
-import { newValueValidator } from "&app/@core/utils/forms-validations/quote-new-value";
-import { venalValueValidator } from "&app/@core/utils/forms-validations/quote-venal-value-validator";
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
 import { MatStepperModule } from "@angular/material/stepper";
 import {
@@ -61,10 +51,7 @@ import { UserService } from "&app/@core/services/user-service";
 import { OcrDataType, OcrDataVehicle } from "&app/@shares/models/ocr.model";
 import { OcrAgentService } from "&app/@core/services/ocr-agent/ocr-agent.service";
 import { NewEnergy } from "&app/agent-modules/models/commonDS";
-<<<<<<< HEAD
 import { ChapChapAutoValidatorService } from "&app/@core/services/chap-chap-auto/chap-chap-auto-validator.service";
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
 
 @Component({
   selector: "app-vehicle-specifications-forms",
@@ -91,13 +78,9 @@ import { ChapChapAutoValidatorService } from "&app/@core/services/chap-chap-auto
   templateUrl: "./vehicle-specifications-forms.component.html",
   styleUrl: "./vehicle-specifications-forms.component.scss",
 })
-<<<<<<< HEAD
 export class VehicleSpecificationsComponent
   implements OnInit, AfterViewInit, OnChanges
 {
-=======
-export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
   @Input() isPrivateCar: boolean;
 
@@ -131,7 +114,6 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
     private ocrAgentService: OcrAgentService,
-<<<<<<< HEAD
     private chapChapAutoValidatorService: ChapChapAutoValidatorService,
   ) {}
 
@@ -177,39 +159,10 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
     this.getVehicleDetailsParam.type = 0;
     this.infoservice.vehicleList(this.getVehicleDetailsParam)?.subscribe({
       next: (data: VechDetails) => {
-=======
-  ) {}
-
-  ngOnInit(): void {
-    this.handleNumberSeatGenerated();
-  }
-
-  ngAfterViewInit(): void {
-    this.agentDtls = this.userService.getUserInfos();
-
-    this.getVehicleDetailsParam.agentID = this.agentDtls.codedp;
-    this.vehicleMakeList();
-    this.applyFieldAutoValueValidators();
-  }
-
-  handleNumberSeatGenerated() {
-    this.numbersSeat = Array.from({ length: 100 }, (_, i) => ({
-      value: i + 1,
-      label: (i + 1).toString(),
-    }));
-  }
-
-  vehicleMakeList() {
-    this.getVehicleDetailsParam.type = 0; // 1 for vehicle make
-    this.infoservice
-      .vehicleList(this.getVehicleDetailsParam)
-      ?.subscribe(async (data: VechDetails) => {
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
         if (data.apistatus) {
           this.vehicleDetails = data.vehicleDtls;
           this.handleAutocompletion(this.vehicleDetails);
         }
-<<<<<<< HEAD
       },
       error: (err) => {
         console.error("Failed to fetch vehicle list", err);
@@ -232,9 +185,6 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
       const value = start + i;
       return { value, label: value.toString() };
     });
-=======
-      });
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
   }
 
   handleAutocompletion(vehiculeDetails: Vehicle[]) {
@@ -256,19 +206,11 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
   applyFieldAutoValueValidators(): void {
     this.setFieldValidator("newValue", [
       Validators.required,
-<<<<<<< HEAD
       this.chapChapAutoValidatorService.venalValueValidator(),
     ]);
     this.setFieldValidator("marketValue", [
       Validators.required,
       this.chapChapAutoValidatorService.venalValueValidator(),
-=======
-      newValueValidator(),
-    ]);
-    this.setFieldValidator("marketValue", [
-      Validators.required,
-      venalValueValidator(),
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
     ]);
   }
 
@@ -278,23 +220,13 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
   ): void {
     const control = this.getFormControl(controlName);
     if (control) {
-<<<<<<< HEAD
       control.setValidators(Validators.compose(validators));
-=======
-      control.setValidators(validators);
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
       control.updateValueAndValidity();
     }
   }
 
-<<<<<<< HEAD
   removeFieldValidators(controlName: string): void {
     this.clearFieldValidator(controlName);
-=======
-  removeFieldValidators(): void {
-    this.clearFieldValidator("newValue");
-    this.clearFieldValidator("marketValue");
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
   }
 
   private clearFieldValidator(controlName: string): void {
@@ -327,11 +259,6 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
         ocrDataType: OcrDataType.CARTE_GRISE_AUTO,
       };
 
-<<<<<<< HEAD
-=======
-      console.log("ocrData==>>", ocrData);
-
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
       this.ocrAgentService.postOcrData<OcrDataVehicle>(ocrData).subscribe({
         next: (response) => {
           this.updateFormsData(response);
@@ -346,10 +273,6 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
   }
 
   updateFormsData(ocrDataVehicle: OcrDataVehicle) {
-<<<<<<< HEAD
-=======
-    console.log("OcrDataVehicleRegistrationDoc==>", ocrDataVehicle);
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
     this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
       .patchValue({
@@ -397,7 +320,6 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
     }
     return undefined;
   }
-<<<<<<< HEAD
   get chargeUtileErrors() {
     const field = this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
@@ -411,8 +333,6 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
     }
     return undefined;
   }
-=======
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
 
   get modelErrors() {
     const field = this.subscriptionChapChapForms
@@ -466,16 +386,10 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
     const field = this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
       ?.get("newValue");
-<<<<<<< HEAD
 
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["invalidAmountValue"]) {
         return "invalid_amount_new_value_auto_chap_chap_errors";
-=======
-    if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["invalidNewValueAmountValue"]) {
-        return "newValue_amount_value_errors";
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
       } else if (field?.errors?.["inValideNumber"]) {
         return "inValide_number_errors";
       } else {
@@ -547,14 +461,6 @@ export class VehicleSpecificationsComponent implements OnInit, AfterViewInit {
   }
 
   onCalculate() {
-<<<<<<< HEAD
-=======
-    const formData = this.subscriptionChapChapForms
-      ?.get("vehicleSpecificationsForm")
-      .getRawValue();
-
-    console.log("formData", formData);
->>>>>>> a69e9e93 (feat(auto-chap-chap): refront and api integration)
     this.isSubmited = true;
     this.isCalculateSubmitted = true;
     this.handledEdit.emit(true);
