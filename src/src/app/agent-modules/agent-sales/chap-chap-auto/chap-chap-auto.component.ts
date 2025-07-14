@@ -57,7 +57,7 @@ export class ChapChapAutoComponent {
   autoChapChapAssistance: AutoChapChapAssistance = {
     id: 0,
     indexAA: true,
-    assistance: "AVANTAGE",
+    assistance: "",
     montant: 0,
     selectionnable: 0,
     refs: "",
@@ -137,7 +137,7 @@ export class ChapChapAutoComponent {
         effectiveDate: [new Date(), Validators.required],
       }),
       paymentForms: this.fb.group({
-        autoChapChapAssistance: [this.autoChapChapAssistance],
+        autoChapChapAssistance: [null],
         paymentTelephoneNumber: [
           "",
           [

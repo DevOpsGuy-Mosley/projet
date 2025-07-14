@@ -299,6 +299,12 @@ export class VehicleSpecificationsComponent
   }
 
   get fiscalPowerErrors() {
+    const chargeUtilefield = this.subscriptionChapChapForms
+      ?.get("vehicleSpecificationsForm")
+      ?.get("chargeUtile");
+
+    console.log("chargeUtile error", chargeUtilefield);
+
     const field = this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
       ?.get("fiscalPower");
