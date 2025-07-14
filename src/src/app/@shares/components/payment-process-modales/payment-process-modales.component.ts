@@ -217,37 +217,91 @@ export class PaymentProcessModalesComponent implements OnInit {
     this.startMobilePayment();
   }
 
-  startMobilePayment() {
+  startMobilePayment(): void {
     this.handleStartPaymentData();
     this.isStartMobilePayment = true;
+
     this.quoteBuyService.startMobilePayment(this.startPaymentData).subscribe({
-      next: (data: StartPaymentResp) => {
-        this.isStartMobilePaymentSucess = true;
-        this.isPaymentFailed = false;
-        const referenceData = { paymentRef: data.transactionID };
-        this.getChapChapContratNumber.paymentRef = data.transactionID;
-        if (this.isOrange) {
-          if (data.message === "CODE OTP INCORRECT") {
-            this.invalidOTP = true;
-            this.isStartOrangePayment = false;
-          } else {
-            this.invalidOTP = false;
-
-            this.getCheckPaymentStatus(referenceData);
-          }
-        } else {
-          this.handleEstimatedTime();
-          if (this.isWave) {
-            this.waveScannerUrl = data.url;
-          }
-
-          this.getCheckPaymentStatus(referenceData);
-        }
-      },
-      error: () => {
-        this.isPaymentFailed = true;
-      },
+      next: (data: StartPaymentResp) => this.handleMobilePaymentSuccess(data),
+      error: () => this.handleMobilePaymentError(),
     });
+  }
+
+  private handleMobilePaymentSuccess(data: StartPaymentResp): void {
+    this.isStartMobilePaymentSucess = true;
+    this.isPaymentFailed = false;
+
+    const referenceData = { paymentRef: data.transactionID };
+    this.getChapChapContratNumber.paymentRef = data.transactionID;
+
+    if (this.isOrange) {
+      this.handleOrangePaymentResponse(data);
+    } else {
+      this.handleNonOrangePaymentResponse(data, referenceData);
+    }
+  }
+
+  private handleMobilePaymentError(): void {
+    this.isPaymentFailed = true;
+  }
+
+  private handleOrangePaymentResponse(data: StartPaymentResp): void {
+    if (data.message === "CODE OTP INCORRECT") {
+      this.invalidOTP = true;
+      this.isStartOrangePayment = false;
+      return;
+    }
+
+    if (data.code === 0) {
+      this.invalidOTP = false;
+
+      this.isCheckPaymentStatusSucess = true;
+
+      this.isPaymentFailed = false;
+
+      this.isChapChapMotocycleproductType =
+        this.data.productType === SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE;
+
+      this.isValeblePaymentStatus = true;
+
+      this.isStartOrangePayment = false;
+
+      this.paymentID = data.paiementID;
+
+      this.getChapChapContratNumber.paymentRef = data.transactionID;
+
+      const paymentData = {
+        paymentID: data.paiementID,
+        orderID: data.orderId,
+        paymentRef: data.transactionID,
+      };
+
+      if (this.isChapChapMotocycleproductType) {
+        this.getContratNumberLife();
+        this.isChapChapCommission = true;
+      } else {
+        this.getContratNumber();
+        this.isChapChapCommission = false;
+      }
+
+      this.postStartCommitionMobilePayment(paymentData);
+    } else {
+      this.invalidOTP = true;
+      this.isStartOrangePayment = false;
+    }
+  }
+
+  private handleNonOrangePaymentResponse(
+    data: StartPaymentResp,
+    referenceData: { paymentRef: string },
+  ): void {
+    this.handleEstimatedTime();
+
+    if (this.isWave) {
+      this.waveScannerUrl = data.url;
+    }
+
+    this.getCheckPaymentStatus(referenceData);
   }
 
   getCheckPaymentStatus(checkPaymentStatusData: { paymentRef: string }) {
