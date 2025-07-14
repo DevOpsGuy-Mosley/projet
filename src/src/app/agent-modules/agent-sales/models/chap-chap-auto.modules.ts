@@ -28,6 +28,7 @@ export interface AutoChapChapvehicleSpecificationsForm {
   registrationNo: FormControl<string>;
   marke: FormControl<string>;
   model: FormControl<string>;
+  chargeUtile: FormControl<string>;
   tracteurRoutier: FormControl<boolean>;
   remorqueAssocie: FormControl<boolean>;
 }

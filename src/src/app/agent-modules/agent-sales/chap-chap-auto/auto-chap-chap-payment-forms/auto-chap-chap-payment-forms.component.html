@@ -33,7 +33,7 @@
                     {{ formulaValue.formula | translate }}
 
                     <span
-                      *ngIf="formulaValue.formula.includes('MEDIUM+')"
+                      *ngIf="isSelectedFormula(formulaValue.formula)"
                       class="recommended"
                       >{{ "recommended" | translate }}</span
                     >
@@ -92,10 +92,15 @@
                     "
                     placeholder="{{ 'select_field_placeholder' | translate }}">
                     @for (
-                      typesAssistance of autoChapChapAssistance;
+                      typesAssistance of formulaValue.assistance;
                       track typesAssistance.id;
                       let idx = $index
                     ) {
+                      {{
+                        handleAssistanceLabelAndSetEachDefaultvalue(
+                          typesAssistance
+                        )
+                      }}
                       <mat-option class="list_style" [value]="typesAssistance">
                         {{ typesAssistance.assistance | translate }}</mat-option
                       >
