@@ -74,7 +74,6 @@ export class ChapChapAutoComponent {
   handlerAutoTypeSelected(event: MatRadioChange) {
     this.selectedType = event.value;
     this.isPrivateCar = event.value === this.chapChapAutoType.CAT401;
-    console.log("isPrivateCar ===>>", this.isPrivateCar);
   }
 
   handleAfterCalculate(calculateData: AutoChapChapCotationResp) {
