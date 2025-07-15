@@ -264,7 +264,6 @@ export class VehicleSpecificationsComponent
   }
 
   updateFormsData(ocrDataVehicle: OcrDataVehicle) {
-    console.log("OcrDataVehicleRegistrationDoc==>", ocrDataVehicle);
     this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
       .patchValue({
@@ -291,12 +290,6 @@ export class VehicleSpecificationsComponent
   }
 
   get fiscalPowerErrors() {
-    const chargeUtilefield = this.subscriptionChapChapForms
-      ?.get("vehicleSpecificationsForm")
-      ?.get("chargeUtile");
-
-    console.log("chargeUtile error", chargeUtilefield);
-
     const field = this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
       ?.get("fiscalPower");
@@ -322,8 +315,6 @@ export class VehicleSpecificationsComponent
     const field = this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
       ?.get("chargeUtile");
-
-    console.log("chargeUtile error", field);
 
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["inValideNumber"]) {

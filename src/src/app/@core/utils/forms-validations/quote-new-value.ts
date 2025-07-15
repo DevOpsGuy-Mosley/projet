@@ -18,18 +18,16 @@ export function newValueValidator(): ValidatorFn {
 export function chargeUtileValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     if (control?.value !== "") {
-      console.log("hasvalue control?.value", control?.value);
       const value: number = Number(control?.value);
-      console.log("chargeUtile validator value", value);
+
       if (!isNumberValue(value)) {
         return { inValideNumber: true };
       }
-      const isInValid = value > 3.5;
+      const isInValid = value > 7.5;
 
       return isInValid ? { invalidValue: true } : null;
     }
 
-    console.log("is null control?.value", control?.value);
     return null;
   };
 }

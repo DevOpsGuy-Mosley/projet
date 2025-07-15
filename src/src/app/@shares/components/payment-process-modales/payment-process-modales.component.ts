@@ -77,14 +77,14 @@ export class PaymentProcessModalesComponent implements OnInit {
   getChapChapContratNumber = {
     numeroCotation: "",
     paymentRef: "",
-    subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
+    subscriptionProductType: 0,
   };
   numeroCotation: string;
   premiumTotalPayer: string;
   paymentRef: string;
   checkChapChapPaymentData = {
     paymentRef: "",
-    subscriptionProductType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
+    subscriptionProductType: 0,
   };
   paymentID: string;
   isChapChapCommission: boolean;
@@ -97,7 +97,6 @@ export class PaymentProcessModalesComponent implements OnInit {
   oneMinutsThirtythree = 80000;
   agentDetails: UserModule;
   dateToday: string;
-  isChapChapMotocycleproductType: boolean;
 
   constructor(
     private readonly quoteBuyService: QuoteBuyServiceService,
@@ -115,10 +114,15 @@ export class PaymentProcessModalesComponent implements OnInit {
     const date = new Date();
     this.dateToday = this.datepipe.transform(date, "dd MMM yyyy HH:mm:ss");
     this.agentDetails = this.userService?.getUserInfos();
-    const { paymentNumber, numeroCotation, premiumTotalPayer } = this.data;
+    const { paymentNumber, numeroCotation, premiumTotalPayer, productType } =
+      this.data;
     this.premiumTotalPayer = premiumTotalPayer?.toString();
     this.numeroCotation = numeroCotation;
     this.getChapChapContratNumber.numeroCotation = numeroCotation;
+
+    this.getChapChapContratNumber.subscriptionProductType = Number(productType);
+
+    this.checkChapChapPaymentData.subscriptionProductType = Number(productType);
 
     this.paymentNumber = paymentNumber;
     if (this.data.paymentmethodeData) {
@@ -260,9 +264,6 @@ export class PaymentProcessModalesComponent implements OnInit {
 
       this.isPaymentFailed = false;
 
-      this.isChapChapMotocycleproductType =
-        this.data.productType === SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE;
-
       this.isValeblePaymentStatus = true;
 
       this.isStartOrangePayment = false;
@@ -277,8 +278,8 @@ export class PaymentProcessModalesComponent implements OnInit {
         paymentRef: data.transactionID,
       };
 
-      if (this.isChapChapMotocycleproductType) {
-        this.getContratNumberLife();
+      if (this.isChapChapProductType()) {
+        this.getChapChapContract();
         this.isChapChapCommission = true;
       } else {
         this.getContratNumber();
@@ -290,6 +291,13 @@ export class PaymentProcessModalesComponent implements OnInit {
       this.invalidOTP = true;
       this.isStartOrangePayment = false;
     }
+  }
+
+  isChapChapProductType() {
+    return (
+      this.data.productType === SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE ||
+      this.data.productType === SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_AUTO
+    );
   }
 
   private handleNonOrangePaymentResponse(
@@ -326,11 +334,9 @@ export class PaymentProcessModalesComponent implements OnInit {
                 paymentRef: response.transactionID,
               };
               this.getChapChapContratNumber.paymentRef = response.transactionID;
-              const { productType } = this.data;
-              this.isChapChapMotocycleproductType =
-                productType === SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE;
-              if (this.isChapChapMotocycleproductType) {
-                this.getContratNumberLife();
+
+              if (this.isChapChapProductType()) {
+                this.getChapChapContract();
                 this.isChapChapCommission = true;
               } else {
                 this.isChapChapCommission = false;
@@ -384,7 +390,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     return isSecondCondition;
   }
 
-  getContratNumberLife() {
+  getChapChapContract() {
     setTimeout(() => {
       this.basicLoaderService.handleBundleLoading(true);
       this.quoteBuyService

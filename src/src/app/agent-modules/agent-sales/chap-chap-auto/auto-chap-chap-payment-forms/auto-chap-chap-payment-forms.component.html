@@ -33,7 +33,9 @@
                     {{ formulaValue.formula | translate }}
 
                     <span
-                      *ngIf="isSelectedFormula(formulaValue.formula)"
+                      *ngIf="
+                        isHighestPremium(formulasFormatedPosition, formulaValue)
+                      "
                       class="recommended"
                       >{{ "recommended" | translate }}</span
                     >
@@ -65,7 +67,8 @@
                         formateNumbeService.handleFormateCurrentNumber(
                           getFormulaAmount(
                             formulaValue.formula,
-                            formulaValue.premiumTotalPayer
+                            formulaValue.premiumTotalPayer,
+                            formulaValue.assistance
                           )
                         )
                       }}
@@ -79,6 +82,7 @@
                 <mat-label class="label mb-2">{{
                   "assist_type" | translate
                 }}</mat-label>
+
                 <mat-form-field
                   appearance="outline"
                   formGroupName="paymentForms"
@@ -87,29 +91,39 @@
                     class="list_style"
                     matNativeControl
                     formControlName="autoChapChapAssistance"
-                    (selectionChange)="
-                      onCheckedTypesAssistance($event, formulaValue.formula)
-                    "
-                    placeholder="{{ 'select_field_placeholder' | translate }}">
-                    @for (
-                      typesAssistance of formulaValue.assistance;
-                      track typesAssistance.id;
-                      let idx = $index
-                    ) {
-                      {{
-                        handleAssistanceLabelAndSetEachDefaultvalue(
-                          typesAssistance
-                        )
-                      }}
-                      <mat-option class="list_style" [value]="typesAssistance">
-                        {{ typesAssistance.assistance | translate }}</mat-option
-                      >
-                    } @empty {
+                    [placeholder]="'select_field_placeholder' | translate">
+                    <ng-container
+                      *ngIf="
+                        formulaValue.assistance?.length;
+                        else noAssistances
+                      ">
+                      <mat-option
+                        *ngFor="
+                          let assistance of processAssistances(
+                            formulaValue.assistance
+                          );
+                          trackBy: trackByAssistanceId
+                        "
+                        class="list_style"
+                        (onSelectionChange)="
+                          onCheckedTypesAssistance(
+                            assistance,
+                            formulaValue.formula,
+                            formulaValue.premiumTotalPayer
+                          )
+                        "
+                        [value]="assistance">
+                        {{ assistance.assistance | translate }}
+                      </mat-option>
+                    </ng-container>
+
+                    <ng-template #noAssistances>
                       <div>{{ "empty_assistance_formulas" | translate }}</div>
-                    }
+                    </ng-template>
                   </mat-select>
                 </mat-form-field>
               </div>
+
               <br />
               @if (
                 selectedFormula === formulaValue.formula &&

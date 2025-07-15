@@ -71,14 +71,11 @@ export class ChapChapAutoComponent {
   }
 
   handlerAutoTypeSelected(event: MatRadioChange) {
-    console.log("event.value ===>>", event.value);
     this.selectedType = event.value;
     this.isPrivateCar = event.value === this.chapChapAutoType.CAT401;
-    console.log("isPrivateCar ===>>", this.isPrivateCar);
   }
 
   handleAfterCalculate(calculateData: AutoChapChapCotationResp) {
-    console.log("calculateData ===>>", calculateData);
     if (calculateData) {
       this.autoChapChapPaymentFormsComponent.handleAutoChapChapCotationRespToViews(
         calculateData,
@@ -107,9 +104,9 @@ export class ChapChapAutoComponent {
           "",
           [
             Validators.required,
-            Validators.pattern(
-              /^([A-Z]{2}-\d{4}-[A-Z]{2}|\d{4}[A-Z]{2}\d{2})$/,
-            ),
+            // Validators.pattern(
+            //   /^([A-Z]{2}-\d{4}-[A-Z]{2}|\d{4}[A-Z]{2}\d{2})$/,
+            // ),
           ],
         ],
         autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
