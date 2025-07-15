@@ -221,6 +221,7 @@
         <div class="method-container mb-3">
           <app-mobile-payment-method-views
             [isValideNumber]="!!paymentTelephoneNumberErrors"
+            [isRetrocommissionNumberValid]="isRetrocommissionNumberValid"
             [phoneNumber]="
               this.subscriptionChapChapForms
                 ?.get('paymentForms')

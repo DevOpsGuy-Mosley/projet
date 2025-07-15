@@ -1,0 +1,50 @@
+.mat-dialog-container {
+  background-color: #e97132;
+  display: block;
+  padding: 4%;
+  padding-right: 0;
+  padding-bottom: 0;
+  border-radius: 4px;
+  box-sizing: border-box;
+  overflow: auto;
+  outline: 0;
+  width: 95%;
+  height: 100%;
+  min-height: inherit;
+  max-height: inherit;
+  overflow-x: hidden;
+}
+.cdk-overlay-pane {
+  @media (max-width: 960px) {
+    max-width: 95vw !important;
+    width: 95% !important;
+    overflow-y: scroll;
+    position: static !important;
+  }
+}
+
+.body-valable-acount-modale {
+  background-color: #e97132;
+  padding: 10px;
+  color: #ffff;
+  font-family: "AllianzNeo-Light", sans-serif;
+}
+
+.forms-group-button {
+  .btn-cancel {
+    background-color: #ffff;
+    color: #e97132;
+    width: 20%;
+  }
+}
+
+.button-close-contente {
+  .btn-close {
+    color: #ffff;
+    position: relative;
+    bottom: 1em;
+  }
+  h5 {
+    line-height: 1.5 !important;
+  }
+}
