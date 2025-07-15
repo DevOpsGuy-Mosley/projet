@@ -164,23 +164,25 @@
         {{ "incorrect_payment_errorMessage" | translate }}!!
       </div>
     </div>
-    <app-payment-methode-view
+
+    <app-mobile-payment-method-views
       [isValideNumber]="!!paymentNumberErrors"
-      [isRetrocommissionNumberValid]="!isRetrocommissionNumberValid"
-      (getpaymentmethodeData)="getpaymentmethodeData($event)"
       [phoneNumber]="
         chapChapForms.get('paymentForms').get('paymentNumber').value
-      "></app-payment-methode-view>
+      "
+      (paymentmethodeSelected)="
+        getpaymentmethodeData($event)
+      "></app-mobile-payment-method-views>
 
     <div
       class="row sgci-button-group forms-group-button mb-5 mt-5 flex-fill justify-content-end">
       <div
-        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-22 col-lg-6">
+        class="button-container order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-22 col-lg-6">
         <button
           mat-stroked-button
           color="primary"
           matStepperPrevious
-          class="new-btn-next p-4 col-lg-12">
+          class="new-btn-previs p-4 col-lg-12">
           {{ "previs" | translate }}
         </button>
       </div>
