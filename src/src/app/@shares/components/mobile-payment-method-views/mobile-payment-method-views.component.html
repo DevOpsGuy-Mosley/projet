@@ -10,7 +10,9 @@
   <div class="col-sm-12 col-md-12 col-lg-12 mat-chip-set-container">
     <mat-chip-set
       aria-label="Fish selection"
-      [disabled]="isValideNumber || !phoneNumber"
+      [disabled]="
+        isValideNumber || !phoneNumber || !isRetrocommissionNumberValid
+      "
       class="mat-chip-set-content mat-chip-inline-table row m-0 flex-fill">
       <div class="mat-chip-container col-sm-12 col-md-4 col-lg-3">
         <mat-chip

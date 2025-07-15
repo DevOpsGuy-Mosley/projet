@@ -17,7 +17,7 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MobilePaymentMethodViewsComponent } from "../../../../@shares/components/mobile-payment-method-views/mobile-payment-method-views.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { MatButtonModule } from "@angular/material/button";
-import { MatDialog } from "@angular/material/dialog";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-process-modales/payment-process-modales.component";
 import { SUBSCRIPTION_PRODUCT_TYPE } from "&app/agent-modules/models";
 import { MatStepperModule } from "@angular/material/stepper";
@@ -32,6 +32,8 @@ import { MotorsOverallConditionComponent } from "&app/@shares/components/motors-
 import { ChapChapAutoService } from "../../services/chap-chap-auto/chap-chap-auto.service";
 import { PaymentProcessData } from "&app/@shares/models/sycapay";
 import { ChapChapSaveBeforPaymentResp } from "../../models/chap-chap.model";
+import { UserService } from "&app/@core/services/user-service";
+import { CommunCheckedValableAcountModaleComponent } from "&app/@shares/components/commun-checked-valable-acount-modale/commun-checked-valable-acount-modale.component";
 
 @Component({
   selector: "app-auto-chap-chap-payment-forms",
@@ -48,10 +50,12 @@ import { ChapChapSaveBeforPaymentResp } from "../../models/chap-chap.model";
     MatDatepickerModule,
     MatButtonModule,
     MatStepperModule,
-    MobilePaymentMethodViewsComponent,
     MatCardModule,
     MatIconModule,
     MatCheckboxModule,
+    MatDialogModule,
+    MobilePaymentMethodViewsComponent,
+    CommunCheckedValableAcountModaleComponent,
   ],
   templateUrl: "./auto-chap-chap-payment-forms.component.html",
   styleUrl: "./auto-chap-chap-payment-forms.component.scss",
@@ -87,11 +91,13 @@ export class AutoChapChapPaymentFormsComponent {
   private formulaAmounts: Record<string, number> = {};
 
   formulasRadioButtonSelectedValue = "";
+  isRetrocommissionNumberValid = false;
 
   constructor(
     private readonly dialog: MatDialog,
     private chapChapAutoService: ChapChapAutoService,
     public formateNumbeService: FormateNumbeService,
+    private readonly userService: UserService,
   ) {}
 
   handleAutoChapChapCotationRespToViews(
@@ -119,10 +125,27 @@ export class AutoChapChapPaymentFormsComponent {
     if (control?.value == null && this.autoChapChapAssistance?.length > 0) {
       control.setValue(this.autoChapChapAssistance[0]);
     }
+
+    this.checkedValableAcount();
   }
 
+  checkedValableAcount() {
+    const { reseauPaiement, numeroPaiement } = this.userService.getUserInfos();
+
+    const isNumeroPaiementValid = numeroPaiement && numeroPaiement !== "N/D";
+
+    const isReseauPaiementValid = reseauPaiement && reseauPaiement !== "N/D";
+    this.isRetrocommissionNumberValid =
+      isNumeroPaiementValid && isReseauPaiementValid;
+
+    if (!this.isRetrocommissionNumberValid) {
+      this.dialog.open(CommunCheckedValableAcountModaleComponent, {
+        width: "25%",
+        disableClose: true,
+      });
+    }
+  }
   processAssistances(assistances: AutoChapChapAssistance[]) {
-    console.log("assistances==>>", assistances);
     this.processedAssistances = assistances.map((a) => {
       this.handleAssistanceLabelAndSetEachDefaultvalue(a);
       return a;
@@ -140,8 +163,6 @@ export class AutoChapChapPaymentFormsComponent {
     const control = this.subscriptionChapChapForms.get(
       "paymentForms.autoChapChapAssistance",
     );
-
-    console.log("set formdata assistance", assistance);
 
     control.setValue(assistance);
   }
@@ -232,16 +253,11 @@ export class AutoChapChapPaymentFormsComponent {
     premiumTotalPayer: number,
   ) {
     this.autoChapChapAssistanceSelected = assistance;
-    console.log(
-      "autoChapChapAssistanceSelected",
-      this.autoChapChapAssistanceSelected,
-    );
 
     this.totalAmount = this.getSelectedFormulaAmount(
       formulas,
       premiumTotalPayer,
     );
-    console.log("totalAmount ==>>", this.totalAmount);
     this.currentFormulas?.assistance.map((value: AutoChapChapAssistance) =>
       this.setAssistanceSelectedTrue(
         value,
@@ -340,11 +356,12 @@ export class AutoChapChapPaymentFormsComponent {
 
   isInvalidFroms() {
     const { paymentForms } = this.subscriptionChapChapForms.value;
+
     const isValid =
       this.subscriptionChapChapForms?.get("paymentForms")?.invalid ||
       !paymentForms.conditionsTermsAccepted ||
       !paymentForms.exactInformationAccepted;
-    return isValid;
+    return isValid || !this.isRetrocommissionNumberValid;
   }
 
   handledPaymentProcessData(response: ChapChapSaveBeforPaymentResp) {
