@@ -82,18 +82,18 @@ export class ThousandsSeparatorDirective implements OnInit {
    * @param incognitValue
    * @returns
    */
+
   private formatOnBlur(value: string, incognitValue: string): string {
     if (!value) return "";
-    value = this.currencyPipe.transform(incognitValue, "", "") as string;
-    const arrNumber = value.split(".");
 
-    if (arrNumber.length > 1) {
-      value = `${arrNumber[0].replace(/,/g, " ")}`;
-    } else {
-      value = `${arrNumber[0].replace(/,/g, " ")}`;
-    }
+    const transformedValue = this.currencyPipe.transform(
+      incognitValue,
+      "",
+      "",
+    ) as string;
+    const [integerPart] = transformedValue.split(".");
 
-    return value;
+    return integerPart.replace(/,/g, " ");
   }
 
   // variable to store last valid input
