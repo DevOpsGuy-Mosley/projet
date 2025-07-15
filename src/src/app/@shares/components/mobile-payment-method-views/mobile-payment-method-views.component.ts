@@ -24,6 +24,8 @@ import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 export class MobilePaymentMethodViewsComponent {
   @Input() phoneNumber: string;
   @Input() isValideNumber: boolean;
+  @Input() isRetrocommissionNumberValid: boolean;
+
   @Output() paymentmethodeSelected = new EventEmitter<PaymentMethodeResponse>();
 
   isOrangeSelected = false;
