@@ -80,6 +80,8 @@ export class AutoChapChapPaymentFormsComponent {
   selectedFormula: string;
   autoChapChapAssistanceSelected: AutoChapChapAssistance;
 
+  processedAssistances: AutoChapChapAssistance[] = [];
+
   assistanceType: number;
 
   private formulaAmounts: Record<string, number> = {};
@@ -119,13 +121,27 @@ export class AutoChapChapPaymentFormsComponent {
     }
   }
 
+  processAssistances(assistances: AutoChapChapAssistance[]) {
+    console.log("assistances==>>", assistances);
+    this.processedAssistances = assistances.map((a) => {
+      this.handleAssistanceLabelAndSetEachDefaultvalue(a);
+      return a;
+    });
+    return this.processedAssistances;
+  }
+
+  trackByAssistanceId(_: number, item: AutoChapChapAssistance): string {
+    return item.id.toLocaleString();
+  }
+
   handleAssistanceLabelAndSetEachDefaultvalue(
     assistance: AutoChapChapAssistance,
   ) {
-    console.log("assistance", assistance);
     const control = this.subscriptionChapChapForms.get(
       "paymentForms.autoChapChapAssistance",
     );
+
+    console.log("set formdata assistance", assistance);
 
     control.setValue(assistance);
   }
@@ -135,8 +151,6 @@ export class AutoChapChapPaymentFormsComponent {
       (prev, curr) =>
         curr.premiumTotalPayer > prev.premiumTotalPayer ? curr : prev,
     );
-
-    console.log("highestPremiumTotalPayer==>>", highestPremiumTotalPayer);
 
     if (
       !this.isSelectedFormulasArrowDown &&
@@ -160,8 +174,18 @@ export class AutoChapChapPaymentFormsComponent {
     this.isSelectedFormulasArrowDown = !isSelected;
   }
 
-  getFormulaAmount(formula: string, defaultAmount: number): number {
-    return this.formulaAmounts?.[formula] ?? defaultAmount;
+  getFormulaAmount(
+    formula: string,
+    premiumTotalPayer: number,
+    assistance: AutoChapChapAssistance[],
+  ): number {
+    let total: number = 0;
+    let firstAssistancemttc = 0;
+    firstAssistancemttc = assistance[0]?.mttc ?? 0;
+    total = premiumTotalPayer + firstAssistancemttc;
+
+    this.formulaAmounts[formula] = total;
+    return this.formulaAmounts[formula];
   }
 
   handleToPasseMediumFormulaToFirstPosition(
@@ -176,6 +200,14 @@ export class AutoChapChapPaymentFormsComponent {
     const others = formulas.filter((f) => f !== highest);
 
     return [highest, ...others];
+  }
+
+  isHighestPremium(
+    formules: AutoChapChapFormulesMotor[],
+    currentFormula: AutoChapChapFormulesMotor,
+  ): boolean {
+    const maxPremium = Math.max(...formules.map((f) => f.premiumTotalPayer));
+    return currentFormula.premiumTotalPayer === maxPremium;
   }
 
   foundCurrenteFormulas(currentFormula: string) {
@@ -195,13 +227,21 @@ export class AutoChapChapPaymentFormsComponent {
   }
 
   onCheckedTypesAssistance(
-    event: { value: AutoChapChapAssistance },
+    assistance: AutoChapChapAssistance,
     formulas: string,
+    premiumTotalPayer: number,
   ) {
-    this.autoChapChapAssistanceSelected = event.value;
+    this.autoChapChapAssistanceSelected = assistance;
+    console.log(
+      "autoChapChapAssistanceSelected",
+      this.autoChapChapAssistanceSelected,
+    );
 
-    this.totalAmount = this.getSelectedFormulaAmount(formulas);
-
+    this.totalAmount = this.getSelectedFormulaAmount(
+      formulas,
+      premiumTotalPayer,
+    );
+    console.log("totalAmount ==>>", this.totalAmount);
     this.currentFormulas?.assistance.map((value: AutoChapChapAssistance) =>
       this.setAssistanceSelectedTrue(
         value,
@@ -212,15 +252,13 @@ export class AutoChapChapPaymentFormsComponent {
     this.assistanceType = this.autoChapChapAssistanceSelected.id;
   }
 
-  getSelectedFormulaAmount(formula: string) {
+  getSelectedFormulaAmount(formula: string, premiumTotalPayer: number) {
     if (!this.currentFormulas || !this.autoChapChapAssistanceSelected)
       return null;
 
-    const total =
-      this.currentFormulas.premiumTotalPayer +
-      this.autoChapChapAssistanceSelected.mttc;
+    const total = premiumTotalPayer + this.autoChapChapAssistanceSelected.mttc;
     this.formulaAmounts[formula] = total;
-    return total;
+    return this.formulaAmounts[formula];
   }
 
   setAssistanceSelectedTrue(value: AutoChapChapAssistance, idSelected: number) {
