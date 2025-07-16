@@ -91,30 +91,27 @@
                     class="list_style"
                     matNativeControl
                     formControlName="autoChapChapAssistance"
-                    [placeholder]="'select_field_placeholder' | translate">
+                    [placeholder]="'select_field_placeholder' | translate"
+                    (selectionChange)="
+                      onCheckedTypesAssistance(
+                        $event,
+                        formulaValue.formula,
+                        formulaValue.premiumTotalPayer
+                      )
+                    ">
                     <ng-container
                       *ngIf="
-                        formulaValue.assistance?.length;
+                        processedAssistancesTable[idx]?.length;
                         else noAssistances
                       ">
-                      <mat-option
-                        *ngFor="
-                          let assistance of processAssistances(
-                            formulaValue.assistance
-                          );
-                          trackBy: trackByAssistanceId
-                        "
-                        class="list_style"
-                        (onSelectionChange)="
-                          onCheckedTypesAssistance(
-                            assistance,
-                            formulaValue.formula,
-                            formulaValue.premiumTotalPayer
-                          )
-                        "
-                        [value]="assistance">
-                        {{ assistance.assistance | translate }}
-                      </mat-option>
+                      @for (
+                        assistance of processedAssistancesTable[idx];
+                        track $index
+                      ) {
+                        <mat-option class="list_style" [value]="assistance">
+                          {{ assistance.assistance | translate }}
+                        </mat-option>
+                      }
                     </ng-container>
 
                     <ng-template #noAssistances>

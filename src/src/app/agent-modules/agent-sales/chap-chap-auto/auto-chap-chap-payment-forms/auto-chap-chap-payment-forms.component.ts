@@ -93,6 +93,8 @@ export class AutoChapChapPaymentFormsComponent {
   formulasRadioButtonSelectedValue = "";
   isRetrocommissionNumberValid = false;
 
+  processedAssistancesTable: AutoChapChapAssistance[][] = [];
+
   constructor(
     private readonly dialog: MatDialog,
     private chapChapAutoService: ChapChapAutoService,
@@ -118,15 +120,16 @@ export class AutoChapChapPaymentFormsComponent {
 
     this.mapPremiumsAmountsByFormula();
 
-    const control = this.subscriptionChapChapForms.get(
-      "paymentForms.autoChapChapAssistance",
-    );
+    // const control = this.subscriptionChapChapForms.get(
+    //   "paymentForms.autoChapChapAssistance",
+    // );
 
-    if (control?.value == null && this.autoChapChapAssistance?.length > 0) {
-      control.setValue(this.autoChapChapAssistance[0]);
-    }
+    // if (control?.value == null && this.autoChapChapAssistance?.length > 0) {
+    //   control.setValue(this.autoChapChapAssistance[0]);
+    // }
 
     this.checkedValableAcount();
+    this.processAssistancesList();
   }
 
   checkedValableAcount() {
@@ -145,12 +148,24 @@ export class AutoChapChapPaymentFormsComponent {
       });
     }
   }
-  processAssistances(assistances: AutoChapChapAssistance[]) {
-    this.processedAssistances = assistances.map((a) => {
-      this.handleAssistanceLabelAndSetEachDefaultvalue(a);
-      return a;
-    });
+  processAssistances(assistances: AutoChapChapAssistance[], index: number) {
+    const firstAssistances = assistances[index];
+    this.handleAssistanceLabelAndSetEachDefaultvalue(firstAssistances);
+    this.processedAssistances = assistances;
     return this.processedAssistances;
+  }
+
+  processAssistancesList(): void {
+    this.processedAssistancesTable = this.formulasFormatedPosition.map(
+      (formula) => {
+        const list = formula.assistance || [];
+        const first = list[0];
+        if (first) {
+          this.handleAssistanceLabelAndSetEachDefaultvalue(first);
+        }
+        return list;
+      },
+    );
   }
 
   trackByAssistanceId(_: number, item: AutoChapChapAssistance): string {
@@ -248,11 +263,12 @@ export class AutoChapChapPaymentFormsComponent {
   }
 
   onCheckedTypesAssistance(
-    assistance: AutoChapChapAssistance,
+    assistance: { value: AutoChapChapAssistance },
     formulas: string,
     premiumTotalPayer: number,
   ) {
-    this.autoChapChapAssistanceSelected = assistance;
+    this.autoChapChapAssistanceSelected = assistance.value;
+    console.log("assistance ===>", assistance.value);
 
     this.totalAmount = this.getSelectedFormulaAmount(
       formulas,

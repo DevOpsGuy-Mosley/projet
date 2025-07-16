@@ -163,8 +163,10 @@
             subscriptionChapChapForms?.get('ownerInformationForm')?.invalid
           "
           [ngClass]="{
-            btndisabled: subscriptionChapChapForms?.get('ownerInformationForm')
-              ?.invalid,
+            btndisabled:
+              subscriptionChapChapForms?.get('ownerInformationForm')?.invalid ||
+              subscriptionChapChapForms?.get('vehicleSpecificationsForm')
+                ?.invalid,
           }"
           color="primary"
           type="button"
