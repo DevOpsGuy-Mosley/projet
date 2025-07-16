@@ -147,6 +147,19 @@ export class AutoChapChapPaymentFormsComponent {
     }
   }
 
+  processAssistancesList(): void {
+    this.processedAssistancesTable = this.formulasFormatedPosition.map(
+      (formula) => {
+        const list = formula.assistance || [];
+        const first = list[0];
+        if (first) {
+          this.handleAssistanceLabelAndSetEachDefaultvalue(first);
+        }
+        return list;
+      },
+    );
+  }
+
   trackByAssistanceId(_: number, item: AutoChapChapAssistance): string {
     return item.id.toLocaleString();
   }

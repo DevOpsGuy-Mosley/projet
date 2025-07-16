@@ -100,7 +100,7 @@
                     [placeholder]="'select_field_placeholder' | translate">
                     <ng-container
                       *ngIf="
-                        formulaValue.assistance?.length;
+                        processedAssistancesTable[idx]?.length;
                         else noAssistances
                       ">
                       <mat-option
