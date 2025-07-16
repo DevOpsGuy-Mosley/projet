@@ -317,7 +317,7 @@ export class VehicleSpecificationsComponent
       ?.get("chargeUtile");
 
     if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["inValideNumber"]) {
+      if (field?.errors?.["invalidValue"]) {
         return "charge_utile_warning_message";
       }
       return "req_field";

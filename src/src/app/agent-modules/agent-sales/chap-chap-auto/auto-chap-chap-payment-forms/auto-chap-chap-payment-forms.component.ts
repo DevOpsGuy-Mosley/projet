@@ -129,7 +129,6 @@ export class AutoChapChapPaymentFormsComponent {
     // }
 
     this.checkedValableAcount();
-    this.processAssistancesList();
   }
 
   checkedValableAcount() {
@@ -153,19 +152,6 @@ export class AutoChapChapPaymentFormsComponent {
     this.handleAssistanceLabelAndSetEachDefaultvalue(firstAssistances);
     this.processedAssistances = assistances;
     return this.processedAssistances;
-  }
-
-  processAssistancesList(): void {
-    this.processedAssistancesTable = this.formulasFormatedPosition.map(
-      (formula) => {
-        const list = formula.assistance || [];
-        const first = list[0];
-        if (first) {
-          this.handleAssistanceLabelAndSetEachDefaultvalue(first);
-        }
-        return list;
-      },
-    );
   }
 
   trackByAssistanceId(_: number, item: AutoChapChapAssistance): string {
