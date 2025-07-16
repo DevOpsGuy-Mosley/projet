@@ -1,11 +1,17 @@
 .chap-chap-auto {
   .mat-horizontal-stepper {
     background: transparent;
+    @media (min-width: 900px) and (max-width: 1024px) {
+      margin-top: 10em !important;
+    }
 
     .auto-type-selected {
       padding: 24px;
       background-color: #ffffff;
       border-radius: 10px;
+      @media (max-width: 600px) {
+        padding: 5px !important;
+      }
     }
   }
 }
