@@ -90,33 +90,37 @@
                   <mat-select
                     class="list_style"
                     matNativeControl
-                    formControlName="autoChapChapAssistance"
-                    [placeholder]="'select_field_placeholder' | translate"
                     (selectionChange)="
                       onCheckedTypesAssistance(
                         $event,
                         formulaValue.formula,
                         formulaValue.premiumTotalPayer
                       )
-                    ">
-                    <ng-container
+                    "
+                    formControlName="autoChapChapAssistance"
+                    [placeholder]="'select_field_placeholder' | translate">
+                    <!-- <ng-container
                       *ngIf="
-                        processedAssistancesTable[idx]?.length;
+                        formulaValue.assistance?.length;
                         else noAssistances
-                      ">
-                      @for (
-                        assistance of processedAssistancesTable[idx];
-                        track $index
-                      ) {
-                        <mat-option class="list_style" [value]="assistance">
-                          {{ assistance.assistance | translate }}
-                        </mat-option>
-                      }
-                    </ng-container>
+                      "> -->
+                    <mat-option
+                      *ngFor="
+                        let assistance of processAssistances(
+                          formulaValue.assistance,
+                          0
+                        );
+                        trackBy: trackByAssistanceId
+                      "
+                      class="list_style"
+                      [value]="assistance">
+                      {{ assistance.assistance | translate }}
+                    </mat-option>
+                    <!-- </ng-container>
 
                     <ng-template #noAssistances>
                       <div>{{ "empty_assistance_formulas" | translate }}</div>
-                    </ng-template>
+                    </ng-template> -->
                   </mat-select>
                 </mat-form-field>
               </div>
