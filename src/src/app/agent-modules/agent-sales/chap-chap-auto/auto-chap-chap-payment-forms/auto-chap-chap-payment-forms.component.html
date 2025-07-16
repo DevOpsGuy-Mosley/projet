@@ -100,7 +100,7 @@
                     [placeholder]="'select_field_placeholder' | translate">
                     <ng-container
                       *ngIf="
-                        processedAssistancesTable[idx]?.length;
+                        formulaValue.assistance?.length;
                         else noAssistances
                       ">
                       <mat-option
@@ -116,6 +116,7 @@
                     <ng-template #noAssistances>
                       <div>{{ "empty_assistance_formulas" | translate }}</div>
                     </ng-template>
+                    -->
                   </mat-select>
                 </mat-form-field>
               </div>
