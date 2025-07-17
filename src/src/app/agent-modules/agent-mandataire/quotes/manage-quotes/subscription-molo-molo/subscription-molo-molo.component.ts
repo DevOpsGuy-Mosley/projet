@@ -23,6 +23,7 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
 import { ActivatedRoute } from "@angular/router";
+import { MoloMoloPaymentFormsComponent } from "./molo-molo-payment-forms/molo-molo-payment-forms.component";
 
 @Component({
   selector: "app-subscription-molo-molo",
@@ -31,6 +32,9 @@ import { ActivatedRoute } from "@angular/router";
 })
 export class SubscriptionMoloMoloComponent implements OnInit {
   @ViewChild("stepper") myStepper: MatStepper;
+  @ViewChild(MoloMoloPaymentFormsComponent)
+  autoChapChapPaymentFormsComponent: MoloMoloPaymentFormsComponent;
+
   selectedIndex = 0;
   isEmailExit = false;
 
@@ -88,6 +92,14 @@ export class SubscriptionMoloMoloComponent implements OnInit {
     if (value) {
       setTimeout(() => {
         this.myStepper.selectedIndex = 2;
+      }, 1);
+    }
+  }
+
+  handleGoTopaymentForm(value: boolean) {
+    if (value) {
+      setTimeout(() => {
+        this.autoChapChapPaymentFormsComponent.checkedValableAcount();
       }, 1);
     }
   }

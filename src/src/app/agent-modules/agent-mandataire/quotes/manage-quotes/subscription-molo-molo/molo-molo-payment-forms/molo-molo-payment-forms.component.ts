@@ -45,6 +45,7 @@ import {
   SUBSCRIPTION_PRODUCT_TYPE,
 } from "&app/agent-modules/models";
 import { MatDialog } from "@angular/material/dialog";
+import { CommunCheckedValableAcountModaleComponent } from "&app/@shares/components/commun-checked-valable-acount-modale/commun-checked-valable-acount-modale.component";
 
 @Component({
   selector: "app-molo-molo-payment-forms",
@@ -71,7 +72,7 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
   subscriptionBeneficiaryDataDocument: Files[] = [];
   isValideNumber: boolean;
   isMethodeSelected: boolean;
-  isRetrocommissionNumberValid: any;
+  isRetrocommissionNumberValid: boolean;
   agentProfile: UserModule;
   isOrangeSelected = false;
   isMtnSelected = false;
@@ -97,6 +98,23 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
 
   ngOnInit() {
     this.getAgentProfile();
+  }
+
+  checkedValableAcount() {
+    const { reseauPaiement, numeroPaiement } = this.userService.getUserInfos();
+
+    const isNumeroPaiementValid = numeroPaiement && numeroPaiement !== "N/D";
+
+    const isReseauPaiementValid = reseauPaiement && reseauPaiement !== "N/D";
+    this.isRetrocommissionNumberValid =
+      isNumeroPaiementValid && isReseauPaiementValid;
+
+    if (!this.isRetrocommissionNumberValid) {
+      this.dialog.open(CommunCheckedValableAcountModaleComponent, {
+        width: "25%",
+        disableClose: true,
+      });
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
