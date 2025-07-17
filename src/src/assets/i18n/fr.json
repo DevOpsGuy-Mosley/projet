@@ -1347,7 +1347,7 @@
   "active-status": "Actif",
   "renew-status": "Renouvellement",
   "mature-status": "Mûri",
-  "contrat_generation_in_progress": "Génération de contrat en cours de traitement...",
+  "contrat_generation_in_progress": "Génération de contrat en cours de traitement ...",
   "invalid_otp_message": "Veuillez saisir le code OTP correct.",
   "quote-getquote-voyage": "AZ Assurance Voyage",
   "departure_date": "Date de depart",

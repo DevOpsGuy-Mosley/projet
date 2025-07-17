@@ -59,6 +59,18 @@
           }
         }
       }
+
+      .payment-in-progress {
+        text-align: center;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 30px; /* 166.667% */
+        p {
+          color: #d38e10f5;
+        }
+      }
     }
   }
 }
