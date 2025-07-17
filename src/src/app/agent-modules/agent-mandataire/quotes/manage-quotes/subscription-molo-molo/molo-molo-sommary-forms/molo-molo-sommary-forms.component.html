@@ -241,6 +241,7 @@
           mat-flat-button
           matStepperNext
           [disabled]="!isEnabled()"
+          (click)="onSubmit()"
           color="primary"
           class="new-btn-next p-4">
           {{ "next" | translate }}
