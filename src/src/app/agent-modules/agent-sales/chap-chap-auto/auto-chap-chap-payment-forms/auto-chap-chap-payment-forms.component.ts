@@ -88,7 +88,7 @@ export class AutoChapChapPaymentFormsComponent {
 
   assistanceType: number;
 
-  private formulaAmounts: Record<string, number> = {};
+  formulaAmounts: Record<string, number> = {};
 
   formulasRadioButtonSelectedValue = "";
   isRetrocommissionNumberValid = false;
@@ -120,15 +120,13 @@ export class AutoChapChapPaymentFormsComponent {
 
     this.mapPremiumsAmountsByFormula();
 
-    // const control = this.subscriptionChapChapForms.get(
-    //   "paymentForms.autoChapChapAssistance",
-    // );
-
-    // if (control?.value == null && this.autoChapChapAssistance?.length > 0) {
-    //   control.setValue(this.autoChapChapAssistance[0]);
-    // }
-
     this.checkedValableAcount();
+
+    if (this.autoChapChapAssistance?.length) {
+      this.setSelectedAssistance(this.autoChapChapAssistance[0]);
+    }
+
+    this.initializeDefaultFormulaAmounts();
   }
 
   checkedValableAcount() {
@@ -147,25 +145,9 @@ export class AutoChapChapPaymentFormsComponent {
       });
     }
   }
-  processAssistances(assistances: AutoChapChapAssistance[], index: number) {
-    const firstAssistances = assistances[index];
-    this.handleAssistanceLabelAndSetEachDefaultvalue(firstAssistances);
-    this.processedAssistances = assistances;
-    return this.processedAssistances;
-  }
 
   trackByAssistanceId(_: number, item: AutoChapChapAssistance): string {
     return item.id.toLocaleString();
-  }
-
-  handleAssistanceLabelAndSetEachDefaultvalue(
-    assistance: AutoChapChapAssistance,
-  ) {
-    const control = this.subscriptionChapChapForms.get(
-      "paymentForms.autoChapChapAssistance",
-    );
-
-    control.setValue(assistance);
   }
 
   isSelectedFormula(formula: string): boolean {
@@ -190,38 +172,59 @@ export class AutoChapChapPaymentFormsComponent {
     this.totalAmount = this.currentFormulas?.premiumTotalPayer;
     this.autoChapChapGaranties = this.currentFormulas?.garanties;
     this.autoChapChapAssistance = this.currentFormulas?.assistance;
+
+    if (this.autoChapChapAssistance?.length) {
+      const defaultAssistance = this.autoChapChapAssistance[0];
+      this.setSelectedAssistance(defaultAssistance);
+    }
+  }
+
+  setSelectedAssistance(assistance: AutoChapChapAssistance): void {
+    const control = this.subscriptionChapChapForms.get(
+      "paymentForms.autoChapChapAssistance",
+    );
+
+    if (control) {
+      control.setValue(assistance);
+    }
   }
 
   openFormular(isSelected: boolean) {
     this.isSelectedFormulasArrowDown = !isSelected;
   }
 
+  initializeDefaultFormulaAmounts() {
+    this.formulasFormatedPosition.forEach((formula) => {
+      const defaultAssistance = formula.assistance?.[0] ?? null;
+
+      this.formulaAmounts[formula.formula] = this.getFormulaAmount(
+        formula.formula,
+        formula.premiumTotalPayer,
+        defaultAssistance,
+      );
+    });
+  }
+
   getFormulaAmount(
     formula: string,
     premiumTotalPayer: number,
-    assistance: AutoChapChapAssistance[],
+    selectedAssistance: AutoChapChapAssistance | null,
   ): number {
-    let total: number = 0;
-    let firstAssistancemttc = 0;
-    firstAssistancemttc = assistance[0]?.mttc ?? 0;
-    total = premiumTotalPayer + firstAssistancemttc;
+    const assistanceMttc = selectedAssistance?.mttc ?? 0;
+    const total = premiumTotalPayer + assistanceMttc;
 
     this.formulaAmounts[formula] = total;
-    return this.formulaAmounts[formula];
+    return total;
   }
 
   handleToPasseMediumFormulaToFirstPosition(
     formulas: AutoChapChapFormulesMotor[],
   ): AutoChapChapFormulesMotor[] {
-    if (!formulas?.length) return [];
+    if (!Array.isArray(formulas) || formulas.length === 0) return [];
 
-    const highest = formulas.reduce((prev, curr) =>
-      curr.premiumTotalPayer > prev.premiumTotalPayer ? curr : prev,
+    return [...formulas].sort(
+      (a, b) => b.premiumTotalPayer - a.premiumTotalPayer,
     );
-
-    const others = formulas.filter((f) => f !== highest);
-
-    return [highest, ...others];
   }
 
   isHighestPremium(
@@ -250,26 +253,23 @@ export class AutoChapChapPaymentFormsComponent {
 
   onCheckedTypesAssistance(
     assistance: { value: AutoChapChapAssistance },
-    formulas: string,
+    formula: string,
     premiumTotalPayer: number,
   ) {
     this.autoChapChapAssistanceSelected = assistance.value;
-    console.log("assistance ===>", assistance.value);
 
-    this.totalAmount = this.getSelectedFormulaAmount(
-      formulas,
+    this.formulaAmounts[formula] = this.getFormulaAmount(
+      formula,
       premiumTotalPayer,
-    );
-    this.currentFormulas?.assistance.map((value: AutoChapChapAssistance) =>
-      this.setAssistanceSelectedTrue(
-        value,
-        this.autoChapChapAssistanceSelected.id,
-      ),
+      assistance.value,
     );
 
-    this.assistanceType = this.autoChapChapAssistanceSelected.id;
+    this.currentFormulas?.assistance.forEach((value: AutoChapChapAssistance) =>
+      this.setAssistanceSelectedTrue(value, assistance.value.id),
+    );
+
+    this.assistanceType = assistance.value.id;
   }
-
   getSelectedFormulaAmount(formula: string, premiumTotalPayer: number) {
     if (!this.currentFormulas || !this.autoChapChapAssistanceSelected)
       return null;
@@ -381,30 +381,6 @@ export class AutoChapChapPaymentFormsComponent {
       customerID: 0,
       quoteId: 0,
     };
-    this.dialog.open(PaymentProcessModalesComponent, {
-      data: paymentProcessData,
-      width: "35%",
-      disableClose: true,
-    });
-  }
-
-  handleDialogOpened() {
-    const formValues = this.subscriptionChapChapForms.value;
-
-    const paymentProcessData = {
-      paymentNumber: formValues.paymentForms.paymentTelephoneNumber,
-      fullName: `${formValues.ownerInformationForm.firstname} ${formValues.ownerInformationForm.firstname}`,
-      premiumTotalPayer: 8000,
-      numeroCotation: "DNSC0012458",
-      response: {
-        orderID: "250.638863744822254721",
-        ussdOrange: "*144*1*1*250.638863744822254721#",
-        ussdMtn: "*165*1*1*250.638863744822254721#",
-      },
-      productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_AUTO,
-      paymentmethodeData: this.paymentData,
-    };
-
     this.dialog.open(PaymentProcessModalesComponent, {
       data: paymentProcessData,
       width: "35%",

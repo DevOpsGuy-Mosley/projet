@@ -65,11 +65,12 @@
                     <label class="amount-content">
                       {{
                         formateNumbeService.handleFormateCurrentNumber(
-                          getFormulaAmount(
-                            formulaValue.formula,
-                            formulaValue.premiumTotalPayer,
-                            formulaValue.assistance
-                          )
+                          formulaAmounts[formulaValue.formula] ??
+                            getFormulaAmount(
+                              formulaValue.formula,
+                              formulaValue.premiumTotalPayer,
+                              formulaValue.assistance[0]
+                            )
                         )
                       }}
                     </label>
@@ -88,8 +89,7 @@
                   formGroupName="paymentForms"
                   class="mat-form-field">
                   <mat-select
-                    class="list_style"
-                    matNativeControl
+                    formControlName="autoChapChapAssistance"
                     (selectionChange)="
                       onCheckedTypesAssistance(
                         $event,
@@ -97,30 +97,25 @@
                         formulaValue.premiumTotalPayer
                       )
                     "
-                    formControlName="autoChapChapAssistance"
                     [placeholder]="'select_field_placeholder' | translate">
-                    <!-- <ng-container
+                    <ng-container
                       *ngIf="
                         formulaValue.assistance?.length;
                         else noAssistances
-                      "> -->
-                    <mat-option
-                      *ngFor="
-                        let assistance of processAssistances(
-                          formulaValue.assistance,
-                          0
-                        );
-                        trackBy: trackByAssistanceId
-                      "
-                      class="list_style"
-                      [value]="assistance">
-                      {{ assistance.assistance | translate }}
-                    </mat-option>
-                    <!-- </ng-container>
+                      ">
+                      <mat-option
+                        *ngFor="
+                          let assistance of formulaValue.assistance;
+                          trackBy: trackByAssistanceId
+                        "
+                        [value]="assistance">
+                        {{ assistance.assistance | translate }}
+                      </mat-option>
+                    </ng-container>
 
                     <ng-template #noAssistances>
                       <div>{{ "empty_assistance_formulas" | translate }}</div>
-                    </ng-template> -->
+                    </ng-template>
                   </mat-select>
                 </mat-form-field>
               </div>
