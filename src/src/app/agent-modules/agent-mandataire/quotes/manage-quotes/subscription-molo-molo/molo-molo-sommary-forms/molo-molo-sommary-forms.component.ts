@@ -47,6 +47,8 @@ export class MoloMoloSommaryFormsComponent {
   @Input() subscriptionMoloMoloForms: FormGroup<SubscriptionMoloMoloForms>;
   @Input() isOtherToSpecify: boolean;
   @Output() EditEvent = new EventEmitter<number>();
+  @Output() handleGoTopaymentForm = new EventEmitter<boolean>();
+
   @ViewChild("signature")
   signaturePad: SignaturePadComponent;
 
@@ -136,5 +138,9 @@ export class MoloMoloSommaryFormsComponent {
       (this.signed || this.upload) &&
       this.subscriptionMoloMoloForms.get("sommaryForms").valid
     );
+  }
+
+  onSubmit() {
+    this.handleGoTopaymentForm.emit(true);
   }
 }

@@ -87,6 +87,7 @@
 
       <app-mobile-payment-method-views
         [isValideNumber]="!!phoneNoFormControlErrors"
+        [isRetrocommissionNumberValid]="isRetrocommissionNumberValid"
         [phoneNumber]="
           this.subscriptionMoloMoloForms
             ?.get('moloPaymentForms')
