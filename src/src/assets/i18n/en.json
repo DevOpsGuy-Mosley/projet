@@ -1353,7 +1353,7 @@
   "active-status": "Actif",
   "renew-status": "Renewal",
   "mature-status": "Mature",
-  "contrat_generation_in_progress": "Contrat generation in progress",
+  "contrat_generation_in_progress": "Contrat generation in progress ...",
   "invalid_otp_message": "Your OTP code is incorrect! Please enter the correct OTP",
   "quote-getquote-voyage": "AZ Assurance Voyage",
   "departure_date": "Departure date",
