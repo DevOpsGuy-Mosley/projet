@@ -58,7 +58,7 @@ export class ChapChapAutoComponent {
   autoChapChapAssistance: AutoChapChapAssistance = {
     id: 0,
     indexAA: true,
-    assistance: "",
+    assistance: "AVANTAGE",
     montant: 0,
     selectionnable: 0,
     refs: "",

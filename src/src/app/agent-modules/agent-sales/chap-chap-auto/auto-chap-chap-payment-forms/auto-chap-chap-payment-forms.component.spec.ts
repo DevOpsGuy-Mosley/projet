@@ -35,7 +35,6 @@ describe("AutoChapChapPaymentFormsComponent", () => {
   let component: AutoChapChapPaymentFormsComponent;
   let fixture: ComponentFixture<AutoChapChapPaymentFormsComponent>;
   let formBuilder: FormBuilder;
-  let infoserviceServiceService: jasmine.SpyObj<InfoserviceServiceService>;
 
   beforeEach(async () => {
     const infoserviceServiceServiceSpy = jasmine.createSpyObj(
@@ -89,10 +88,6 @@ describe("AutoChapChapPaymentFormsComponent", () => {
     fixture = TestBed.createComponent(AutoChapChapPaymentFormsComponent);
     component = fixture.componentInstance;
     formBuilder = TestBed.inject(FormBuilder);
-
-    infoserviceServiceService = TestBed.inject(
-      InfoserviceServiceService,
-    ) as jasmine.SpyObj<InfoserviceServiceService>;
 
     component.subscriptionChapChapForms = formBuilder.group({
       vehicleSpecificationsForm: formBuilder.group({
@@ -172,12 +167,6 @@ describe("AutoChapChapPaymentFormsComponent", () => {
 
     fixture.detectChanges();
   });
-
-  function setControlState(controlPath: string, value: any, touched = false) {
-    const control = component.subscriptionChapChapForms.get(controlPath);
-    control.setValue(value);
-    if (touched) control.markAsTouched();
-  }
 
   it("should create", () => {
     expect(component).toBeTruthy();
