@@ -40,6 +40,7 @@
             .subtitle {
               .subtitle-container {
                 .amount-container {
+                  width: 16%;
                   .amount-content {
                     font-family: "AllianzNeo-Light", sans-serif;
                     font-weight: 600;
@@ -48,6 +49,14 @@
                     letter-spacing: 0%;
                     text-align: right;
                     color: #0075c9;
+
+                    @media (max-width: 600px) {
+                      line-height: 30px;
+                    }
+                  }
+                  @media (max-width: 600px) {
+                    line-height: 30px;
+                    width: 100% !important;
                   }
                 }
               }

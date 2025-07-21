@@ -1504,6 +1504,7 @@
   "AddLead": "Add Lead",
   "EditCustomer": "Edit Customer",
   "invalid_amount_value_errors": "The Market Value must be between 1,000,000 FCFA and 75,000,000 FCFA. Please correct your entry.",
+  "invalid_amount_new_value_auto_chap_chap_errors": "Replacement value must be between 1,000,000 FCFA and 75,000,000 FCFA. Please correct your entry.",
 
   "inValide_number_errors": "Please enter a valid number.",
   "travel_destination_warning_message": "Travel destination is required",
