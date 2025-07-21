@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.70.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.69.4...v1.70.0) (2025-07-21)
+
+
+### Features
+
+* **auto-chap-chap:** resposible implementation ([7dd1706](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/7dd1706c9533a8accd8793ec8ecc0719bf3beb78))
+
 ### [1.69.4](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.69.3...v1.69.4) (2025-07-17)
 
 ### [1.69.3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.69.2...v1.69.3) (2025-07-17)
