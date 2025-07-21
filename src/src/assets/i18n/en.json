@@ -1504,6 +1504,7 @@
   "AddLead": "Add Lead",
   "EditCustomer": "Edit Customer",
   "invalid_amount_value_errors": "The Market Value must be between 1,000,000 FCFA and 75,000,000 FCFA. Please correct your entry.",
+  "invalid_amount_new_value_auto_chap_chap_errors": "Replacement value must be between 1,000,000 FCFA and 75,000,000 FCFA. Please correct your entry.",
 
   "inValide_number_errors": "Please enter a valid number.",
   "travel_destination_warning_message": "Travel destination is required",
@@ -1728,5 +1729,6 @@
   "auto_chap_chap_garantees_title": "auto_chap_chap_garantees_title",
   "recommended": "recommended",
   "vehicle_payload": "Payload (in tons)",
-  "charge_utile_warning_message": "The maximum payload is 7.5 tonnes."
+  "charge_utile_warning_message": "The maximum payload is 7.5 tonnes.",
+  "annual_premium_from": "Annual premium from"
 }

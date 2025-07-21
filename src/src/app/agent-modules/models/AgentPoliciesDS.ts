@@ -423,13 +423,13 @@ export enum MaxAge {
 export interface PolicyDetailsToTableData {
   id: number;
   contractNumber: string;
-  dateOfEffect: string;
+  dateOfEffect: string | Date;
   idDiapazon: string;
-  dateEndEffect: string;
+  dateEndEffect: string | Date;
   productModelCode: number;
   nonLifeProduct: boolean;
   status: string;
-  expiration: string;
+  expiration: string | Date;
   productModel: string;
   firstname: string;
   lastname: string;

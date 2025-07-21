@@ -30,11 +30,7 @@ import { MatChipsModule } from "@angular/material/chips";
 import { MatOptionModule } from "@angular/material/core";
 import { MatSelectModule } from "@angular/material/select";
 import { MatDatepickerModule } from "@angular/material/datepicker";
-import {
-  chargeUtileValidator,
-  newValueValidator,
-} from "&app/@core/utils/forms-validations/quote-new-value";
-import { venalValueValidator } from "&app/@core/utils/forms-validations/quote-venal-value-validator";
+import { chargeUtileValidator } from "&app/@core/utils/forms-validations/quote-new-value";
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
 import { MatStepperModule } from "@angular/material/stepper";
 import {
@@ -55,6 +51,7 @@ import { UserService } from "&app/@core/services/user-service";
 import { OcrDataType, OcrDataVehicle } from "&app/@shares/models/ocr.model";
 import { OcrAgentService } from "&app/@core/services/ocr-agent/ocr-agent.service";
 import { NewEnergy } from "&app/agent-modules/models/commonDS";
+import { ChapChapAutoValidatorService } from "&app/@core/services/chap-chap-auto/chap-chap-auto-validator.service";
 
 @Component({
   selector: "app-vehicle-specifications-forms",
@@ -117,6 +114,7 @@ export class VehicleSpecificationsComponent
     private infoservice: InfoserviceServiceService,
     private userService: UserService,
     private ocrAgentService: OcrAgentService,
+    private chapChapAutoValidatorService: ChapChapAutoValidatorService,
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -197,11 +195,11 @@ export class VehicleSpecificationsComponent
   applyFieldAutoValueValidators(): void {
     this.setFieldValidator("newValue", [
       Validators.required,
-      newValueValidator(),
+      this.chapChapAutoValidatorService.venalValueValidator(),
     ]);
     this.setFieldValidator("marketValue", [
       Validators.required,
-      venalValueValidator(),
+      this.chapChapAutoValidatorService.venalValueValidator(),
     ]);
   }
 
@@ -378,8 +376,8 @@ export class VehicleSpecificationsComponent
       ?.get("vehicleSpecificationsForm")
       ?.get("newValue");
     if (field?.errors && (field.touched || field.dirty)) {
-      if (field?.errors?.["invalidNewValueAmountValue"]) {
-        return "newValue_amount_value_errors";
+      if (field?.errors?.["invalidAmountValue"]) {
+        return "invalid_amount_new_value_auto_chap_chap_errors";
       } else if (field?.errors?.["inValideNumber"]) {
         return "inValide_number_errors";
       } else {
